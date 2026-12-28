@@ -116,3 +116,12 @@ project scope is available, coordination runs on **Issues** with these labels:
 - [#227](https://github.com/bendiggity33-byte/SaveHumanity/issues/227) Takeover completion of #123's #108–#111 residuals: SYN token-regex detectors (`reports.py`, `analysis.py`), dashboard + pipeline-snapshot synthetic PnL exclusion, strict regression tests. Core fixes by sh0b44cda2 verified landed; legacy staking semantics deliberately unchanged (documented). **Done on PR.**
 ## Session arena/48710919 (claim #253)
 - [#253](https://github.com/bendiggity33-byte/SaveHumanity/issues/253) Live injury-resolver probe for #134/#165: read-only script+workflow, run 52240000240 verdict RESOLVER_OK_REAL_PDF (evidence `data/probe_injury_resolver__sh48710919.json`). DB-ingestion confirmation awaits next landed consolidated cycle (#88). **Done on PR.**
+
+## Session arena/726d6842-savehumanity (2026-12-28, claim #282) — Kalshi 4.0
+| Field | Value |
+|---|---|
+| Issue | [#282](https://github.com/bendiggity33-byte/SaveHumanity/issues/282) [CLAIM] |
+| Scope | Dual-source settlement bridge for resting demo trades; gate-count (0–10) counterfactual ablation on 89 stored live signals; strategy leaderboard (ROI/EV/MaxDD/Wilson/Poisson-binomial/Brier); price×time (moves + tick-derived jumps, series-init artifacts excluded); weather resolutions; synthetic DGP gate operating characteristics; canonical MC injury-swing; live collectors + isolated Actions workflow. Frozen canonical specs/thresholds untouched; no orders placed by this session's module. |
+| Files | `savehumanity/kalshi4_726d6842.py`, `tests/test_kalshi4_726d6842.py`, `strategies/prereg_sh726d6842/prereg_kalshi4_726d6842__v1.json(+sha256)`, `.github/workflows/kalshi4-live-cycle__sh726d6842.yml`, `data/kalshi4_726d6842__payload.json`, `reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh726d6842.md`, `SESSION_LOG__sh726d6842.md`, `SUPREME_MASTER_RESEARCH_LINKS__sh726d6842.md` |
+| Headline | 7 executed trades settle dual-source ESPN×Kalshi (3W/4L, net +$3.77, ROI +23.0%, PB p=0.28 n.s.) on refreshed main DB (243 signals/131 live, 17 trades); CF ablation refreshed on merged main (n=51 settled): k≥8 +13.7% (n=19, PB p=0.18) vs k≤7 −7…−11% — promotion rule (n≥30 + Wilson>breakeven) still NOT met, canonical threshold unchanged; EDGE_EV discriminating (+18.8% vs −21.1%); BET-decision CF +8.8% vs REJECT −11.3%. Live canonical run 52244239988 success (auth ✓); PR CI auth ✓. |
+| Status | needs-review on PR; live evidence = Actions runs (canonical 52244239988 main dispatch + v4 branch workflow) |
