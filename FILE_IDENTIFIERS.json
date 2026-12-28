@@ -26,8 +26,8 @@
       "uid": "ed65871ec0761eb8"
     },
     "SUPREME_MASTER_RESEARCH_LINKS.md": {
-      "bytes": 24934,
-      "uid": "055cedfae38dfe35"
+      "bytes": 25025,
+      "uid": "3fbe3ea14d8473a3"
     },
     "data/arena_coordinates.csv": {
       "bytes": 2928,
@@ -35,7 +35,7 @@
     },
     "data/auth_check_result.json": {
       "bytes": 378,
-      "uid": "4e134ee8beb1b735"
+      "uid": "985919484456ef70"
     },
     "data/fixtures/sample_slate.json": {
       "bytes": 44100,
@@ -230,8 +230,8 @@
       "uid": "4a35f21919b6ee74"
     },
     "docs/LIMITATIONS_AND_FLAGGED_REVIEW.md": {
-      "bytes": 12045,
-      "uid": "78b28e074a3e414e"
+      "bytes": 12689,
+      "uid": "f8a5d6097bfc7b17"
     },
     "docs/METHODOLOGY.md": {
       "bytes": 4032,
@@ -278,8 +278,8 @@
       "uid": "0c0d983edacdb54a"
     },
     "savehumanity/journal.py": {
-      "bytes": 10724,
-      "uid": "8fcb4c7cac0f57d4"
+      "bytes": 11757,
+      "uid": "f756718d72d2cfa9"
     },
     "savehumanity/kalshi_client.py": {
       "bytes": 13302,
@@ -298,8 +298,8 @@
       "uid": "b8def131c6aeb37f"
     },
     "savehumanity/pipeline.py": {
-      "bytes": 91338,
-      "uid": "6b07509c602aee28"
+      "bytes": 91951,
+      "uid": "1510bdd3c03c0df3"
     },
     "savehumanity/preregistration.py": {
       "bytes": 3158,
@@ -386,8 +386,8 @@
       "uid": "645f4009c5abaf0d"
     },
     "tests/test_live.py": {
-      "bytes": 43606,
-      "uid": "701d14eb75349cf2"
+      "bytes": 46309,
+      "uid": "8494ee7705265750"
     },
     "tools/build_master_links.py": {
       "bytes": 5265,

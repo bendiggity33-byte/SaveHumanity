@@ -1,4 +1,4 @@
-# file-uid: 8fcb4c7cac0f57d4 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: f756718d72d2cfa9 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Trade journal (SQLite): every considered, accepted and rejected trade.
 
 One row per *decision* (including rejections with full gate reasoning) and one
@@ -91,6 +91,22 @@ class TradeJournal:
             "gates": passed, "total": total, "created_at": now_iso(),
         }
         dh = sha256_hex(canonical_json(payload))
+        if str(decision).startswith("PLACED"):
+            # Prevent duplicate open positions: the same (event, selection,
+            # strategy) re-decided in a later cycle must not mint a second
+            # PLACED row (would double-count exposure and double-settle PnL).
+            # Non-PLACED considerations always record (audit trail). Once the
+            # open position has an outcome, a fresh PLACED may record again.
+            with self._lock:
+                row = self.conn.execute(
+                    """SELECT d.id FROM decisions d
+                       WHERE d.event_key=? AND COALESCE(d.selection,'')=COALESCE(?,'')
+                         AND d.strategy_id=? AND d.decision LIKE 'PLACED%'
+                         AND NOT EXISTS (SELECT 1 FROM outcomes o WHERE o.decision_id=d.id)
+                       ORDER BY d.id LIMIT 1""",
+                    (event_key, selection, strategy_id)).fetchone()
+                if row is not None:
+                    return row["id"] if hasattr(row, "keys") else row[0]
         with self._lock:
             cur = self.conn.execute(
                 """INSERT INTO decisions (created_at,event_key,strategy_id,league,category,

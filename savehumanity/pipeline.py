@@ -1,4 +1,4 @@
-# file-uid: 6b07509c602aee28 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 1510bdd3c03c0df3 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """End-to-end autonomous pipeline.
 
 run          collect -> pin home edge to measured rate -> dual estimators ->
@@ -654,6 +654,7 @@ def _rehydrate_journal(journal) -> int:
                 "selection", "model_prob", "market_price_usd", "edge", "ev_per_contract", "gate_results_json",
                 "gate_pass_fraction", "gates_passed", "gates_total", "hard_fail", "decision", "units",
                 "contracts", "unit_usd", "reasoning", "decision_hash", "provenance_json"]
+    seen_placed: set = set()
     for line in JOURNAL_EXPORT.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
@@ -664,6 +665,15 @@ def _rehydrate_journal(journal) -> int:
         kind = r.get("kind")
         try:
             if kind == "decision":
+                if str(r.get("decision") or "").startswith("PLACED"):
+                    # Drop historical duplicate open positions (same event/
+                    # selection/strategy re-recorded across cycles before the
+                    # record_decision guard existed): keep the first only, so
+                    # settlement can never double-count one position's PnL.
+                    _pk = (r.get("event_key"), r.get("selection"), r.get("strategy_id"))
+                    if _pk in seen_placed:
+                        continue
+                    seen_placed.add(_pk)
                 vals = []
                 for c in DEC_COLS:
                     v = r.get(c)

@@ -1,4 +1,4 @@
-# file-uid: 701d14eb75349cf2 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 8494ee7705265750 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -791,3 +791,54 @@ def test_summary_url_for_league_guard():
     assert pl._summary_url_for("NCAA-MB", "401812001") is None
     assert sports_data.ESPN_MBB_INJURIES_URL.endswith("mens-college-basketball/injuries")
     assert sports_data.ESPN_CFB_INJURIES_URL.endswith("college-football/injuries")
+
+
+def test_journal_dedupes_open_placed_positions(tmp_path):
+    from savehumanity.journal import TradeJournal
+    j = TradeJournal(tmp_path / "j.sqlite3")
+    kw = dict(event_key="NBA|2026-12-30|MIA@DAL", strategy_id="STRAT-FULLGAME-SIM",
+              league="NBA", category="sports", market_ticker="T",
+              selection="Dallas Mavericks (YES)", model_prob=0.55, market_price_usd=0.46,
+              edge=0.09, ev_per_contract=0.09, gate_results=[{"status": "PASS"}],
+              hard_fail="G04", decision="PLACED_PAPER_SHADOW", units=3.0,
+              contracts=65, unit_usd=10.0, reasoning="x")
+    a = j.record_decision(**kw)
+    b = j.record_decision(**kw)  # same open position re-decided next cycle
+    assert a == b
+    c = j.record_decision(**{**kw, "decision": "REJECTED"})
+    d = j.record_decision(**{**kw, "decision": "REJECTED"})
+    assert c != d  # non-placed considerations always recorded (audit trail)
+    j.record_outcome(a, "WIN", 35.1, "test settlement")
+    e = j.record_decision(**kw)  # settled -> fresh PLACED may record again
+    assert e != a
+    j.close()
+
+
+def test_rehydrate_drops_duplicate_placed_rows(tmp_path, monkeypatch):
+    import json as _json
+    from savehumanity import pipeline as pl
+    from savehumanity.journal import TradeJournal
+
+    def row(rid, decision):
+        return {"kind": "decision", "id": rid, "created_at": "2026-12-28T05:31:54Z",
+                "event_key": "NBA|2026-12-30|MIA@DAL", "strategy_id": "STRAT-FULLGAME-SIM",
+                "league": "NBA", "category": "sports", "market_ticker": "T",
+                "selection": "Dallas Mavericks (YES)", "model_prob": 0.5485,
+                "market_price_usd": 0.46, "edge": 0.0885, "ev_per_contract": 0.05,
+                "gate_results": [{"gate": "G01_EDGE", "status": "PASS"}],
+                "gate_pass_fraction": 0.8, "gates_passed": 8, "gates_total": 10,
+                "hard_fail": "G04", "decision": decision, "units": 3.0, "contracts": 65,
+                "unit_usd": 10.0, "reasoning": "x", "decision_hash": f"h{rid}",
+                "provenance": {}}
+
+    export = tmp_path / "journal_export.jsonl"
+    export.write_text("\n".join(_json.dumps(r) for r in (
+        row(2543, "PLACED_PAPER_SHADOW"), row(2616, "PLACED_PAPER_SHADOW"),
+        row(2617, "REJECTED"))) + "\n", encoding="utf-8")
+    monkeypatch.setattr(pl, "JOURNAL_EXPORT", export)
+    j = TradeJournal(tmp_path / "j2.sqlite3")
+    pl._rehydrate_journal(j)
+    placed = [r for r in j.all_decisions() if r["decision"] == "PLACED_PAPER_SHADOW"]
+    assert len(placed) == 1 and placed[0]["id"] == 2543  # first wins
+    assert len(j.all_decisions()) == 2  # REJECTED consideration preserved
+    j.close()
