@@ -1,6 +1,6 @@
 # Incident #182, Order Status & Settlement Reconciliation Audit (`arena/05e83428`, #266)
 
-- **Generated at (UTC):** `2026-12-28T06:45:57.274885+00:00`
+- **Generated at (UTC):** `2026-12-28T06:50:44.295157+00:00`
 
 ## 1. DB Trade Status & Realized vs Counterfactual PnL
 

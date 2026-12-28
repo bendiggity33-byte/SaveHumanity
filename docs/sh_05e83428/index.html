@@ -18,22 +18,22 @@
   </header>
   <div class="banner">
     <div><strong>SAFETY BOUNDARY:</strong> Kalshi DEMO Only (<code>external-api.demo.kalshi.co</code>) · Zero Production Orders · Synthetic Seed Excluded From Analytics</div>
-    <div><span class="badge b-warn">OFFLINE MODE (no 2026-12-28 live snapshot loaded)</span></div>
+    <div><span class="badge b-ok">LIVE SNAPSHOT: 2026-12-28T06:50:19.181883+00:00</span></div>
   </div>
   <main class="container">
     <h1>Executive Overview</h1>
     <p class="subtitle">Unified live + historical research audit across Kalshi DEMO, NWS, ESPN, and NBA injury PDFs.</p>
-    
+    <div class="warn-box"><strong>Collection Warnings (17):</strong> kalshi_from_env: type object &#x27;KalshiClient&#x27; has no attribute &#x27;from_env&#x27;; nws_forecast_KNYC: HTTP Error 404: Not Found; nws_forecast_KORD: HTTP Error 404: Not Found; nws_forecast_KMIA: HTTP Error 404: Not Found; nws_forecast_KPHL: HTTP Error 404: Not Found; nws_forecast_KLAX: HTTP Error 404: Not Found ...</div>
     
     <div class="grid">
-      <div class="card"><div class="kpi-label">Live Kalshi Demo Open</div><div class="kpi-val"></div><div class="kpi-sub">Two-sided live books: —</div></div>
+      <div class="card"><div class="kpi-label">Live Kalshi Demo Open</div><div class="kpi-val">0</div><div class="kpi-sub">Two-sided live books: 0</div></div>
       <div class="card"><div class="kpi-label">Combined Resolutions</div><div class="kpi-val">372</div><div class="kpi-sub">DB (0) + Live Tracked + Dec 28</div></div>
       <div class="card"><div class="kpi-label">Resolved Market Brier</div><div class="kpi-val">0.1945</div><div class="kpi-sub">n=54 tickers · Log-Loss 0.5664</div></div>
       <div class="card"><div class="kpi-label">DB Realized PnL</div><div class="kpi-val">-$0.59</div><div class="kpi-sub">2 exited · 8 resting (cf +$6.92)</div></div>
       <div class="card"><div class="kpi-label">NWS Tier-A Stations</div><div class="kpi-val">0</div><div class="kpi-sub">Weather signals evaluated: 0</div></div>
-      <div class="card"><div class="kpi-label">ESPN 5-League Games</div><div class="kpi-val">0</div><div class="kpi-sub">Boxscore player logs: 0</div></div>
-      <div class="card"><div class="kpi-label">NBA Injury PDF Rows</div><div class="kpi-val">0</div><div class="kpi-sub">Consecutive diffs: 0</div></div>
-      <div class="card"><div class="kpi-label">Genuine REAL_MOVEs</div><div class="kpi-val">870 / 4242</div><div class="kpi-sub">Backfill linked: 0</div></div>
+      <div class="card"><div class="kpi-label">ESPN 5-League Games</div><div class="kpi-val">91</div><div class="kpi-sub">Boxscore player logs: 404</div></div>
+      <div class="card"><div class="kpi-label">NBA Injury PDF Rows</div><div class="kpi-val">14</div><div class="kpi-sub">Consecutive diffs: 0</div></div>
+      <div class="card"><div class="kpi-label">Genuine REAL_MOVEs</div><div class="kpi-val">870 / 4242</div><div class="kpi-sub">Backfill linked: 29</div></div>
     </div>
 
     <h2>Empirical Hypothesis Scorecard</h2>
@@ -41,7 +41,7 @@
       <thead><tr><th>Hypothesis</th><th>Metric / Evidence Scope</th><th>Observed Result</th><th>Status</th></tr></thead>
       <tbody>
         <tr><td><strong>H1: Market Calibration</strong></td><td class="wrap">Decile YES-price vs finalized YES rate</td><td class="wrap">n=54 resolved tickers · Brier=0.1945, mean_pred=0.501 vs actual=0.500</td><td><span class="badge b-info">MEASURED</span></td></tr>
-        <tr><td><strong>H2: Jump Attribution (&ge;$0.10)</strong></td><td class="wrap">Artifact suppression + human-readable RSS backfill</td><td class="wrap">870 REAL_MOVEs vs 3372 listing artifacts; RSS linked=0</td><td><span class="badge b-ok">UPGRADED</span></td></tr>
+        <tr><td><strong>H2: Jump Attribution (&ge;$0.10)</strong></td><td class="wrap">Artifact suppression + human-readable RSS backfill</td><td class="wrap">870 REAL_MOVEs vs 3372 listing artifacts; RSS linked=29</td><td><span class="badge b-ok">UPGRADED</span></td></tr>
         <tr><td><strong>H3: UTC-Hour Microstructure</strong></td><td class="wrap">Live-book ticks &amp; |&Delta;mid|/h across UTC 00..23</td><td class="wrap">Full 24h profile computed on 5910 live-book ticks</td><td><span class="badge b-info">MEASURED</span></td></tr>
         <tr><td><strong>H4: Favourite-Longshot Tails</strong></td><td class="wrap">Contracts &lt;$0.10 vs &gt;$0.90 resolved actuals</td><td class="wrap">Longshot (&lt;$0.10) actual YES=0.000 vs pred=0.033 (n=2)</td><td><span class="badge b-info">MEASURED</span></td></tr>
         <tr><td><strong>H5: Expiry Convergence / Theta</strong></td><td class="wrap">5 quantile TTC buckets + accuracy by horizon</td><td class="wrap">5 TTC buckets · &lt;1h Brier vs &gt;72h Brier tracked</td><td><span class="badge b-info">MEASURED</span></td></tr>
@@ -73,7 +73,7 @@
     </div>
     
     <footer class="footer">
-      Generated at 2026-12-28T06:45:57.274885+00:00 · Canonical DB rows: 33472 markets,
+      Generated at 2026-12-28T06:50:44.295157+00:00 · Canonical DB rows: 33472 markets,
       36181 ticks (5910 live-book),
       372 combined resolutions.
       Return to <a href="../index.html">Main Canonical Dashboard</a>.

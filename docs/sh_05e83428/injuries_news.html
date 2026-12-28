@@ -18,23 +18,23 @@
   </header>
   <div class="banner">
     <div><strong>SAFETY BOUNDARY:</strong> Kalshi DEMO Only (<code>external-api.demo.kalshi.co</code>) · Zero Production Orders · Synthetic Seed Excluded From Analytics</div>
-    <div><span class="badge b-warn">OFFLINE MODE (no 2026-12-28 live snapshot loaded)</span></div>
+    <div><span class="badge b-ok">LIVE SNAPSHOT: 2026-12-28T06:50:19.181883+00:00</span></div>
   </div>
   <main class="container">
     <h1>Injuries, Multi-League ESPN &amp; News Backfill</h1>
     <p class="subtitle">Pure-stdlib official NBA PDF parser, consecutive diffing, 5-league ESPN boxscores, and human-readable news RSS.</p>
-    
+    <div class="warn-box"><strong>Collection Warnings (17):</strong> kalshi_from_env: type object &#x27;KalshiClient&#x27; has no attribute &#x27;from_env&#x27;; nws_forecast_KNYC: HTTP Error 404: Not Found; nws_forecast_KORD: HTTP Error 404: Not Found; nws_forecast_KMIA: HTTP Error 404: Not Found; nws_forecast_KPHL: HTTP Error 404: Not Found; nws_forecast_KLAX: HTTP Error 404: Not Found ...</div>
     
     <div class="grid">
-      <div class="card"><div class="kpi-label">Official Injury PDF Rows</div><div class="kpi-val">0</div><div class="kpi-sub">Title time: —</div></div>
+      <div class="card"><div class="kpi-label">Official Injury PDF Rows</div><div class="kpi-val">14</div><div class="kpi-sub">Title time: 12/28/26 01:45 AM</div></div>
       <div class="card"><div class="kpi-label">Consecutive PDF Diffs</div><div class="kpi-val">0</div><div class="kpi-sub">Latest vs previous timestamped PDF</div></div>
       <div class="card"><div class="kpi-label">Estimator A/B Injury Swing</div><div class="kpi-val">0.1365</div><div class="kpi-sub">Star OUT &Delta;pts=-4.12 · Disagreement=0.1025</div></div>
-      <div class="card"><div class="kpi-label">RSS Backfill Linked</div><div class="kpi-val">0 / 0</div><div class="kpi-sub">Human-readable queries replace raw tickers</div></div>
+      <div class="card"><div class="kpi-label">RSS Backfill Linked</div><div class="kpi-val">29 / 30</div><div class="kpi-sub">Human-readable queries replace raw tickers</div></div>
     </div>
     <h2>ESPN 5-League Scoreboards &amp; Quarter-Sum Verification (Tier B)</h2>
     <div class="table-wrap"><table>
       <thead><tr><th>League</th><th class="num">Games Fetched</th><th class="num">Finals</th><th class="num">Quarter-Consistent</th></tr></thead>
-      <tbody><tr><td colspan="4">Run live snapshot workflow to fetch 5-league ESPN scoreboards.</td></tr></tbody>
+      <tbody><tr><td><strong>NBA</strong></td><td class='num'>33</td><td class='num'>20</td><td class='num'>20</td></tr><tr><td><strong>NCAA-FB</strong></td><td class='num'>10</td><td class='num'>5</td><td class='num'>5</td></tr><tr><td><strong>NCAA-MB</strong></td><td class='num'>22</td><td class='num'>4</td><td class='num'>0</td></tr><tr><td><strong>NCAA-WB</strong></td><td class='num'>14</td><td class='num'>2</td><td class='num'>2</td></tr><tr><td><strong>NFL</strong></td><td class='num'>12</td><td class='num'>11</td><td class='num'>11</td></tr></tbody>
     </table></div>
     <h2>Google News RSS Query Upgrade (Top REAL_MOVEs)</h2>
     <div class="table-wrap"><table>
@@ -44,11 +44,11 @@
     <h2>Official NBA Injury Report Structured Extract (Tier A PDF)</h2>
     <div class="table-wrap"><table>
       <thead><tr><th>Date</th><th>Matchup</th><th>Team</th><th>Player</th><th>Status</th><th>Reason</th></tr></thead>
-      <tbody><tr><td colspan="6">Run live snapshot workflow to parse latest official ak-static NBA injury PDF.</td></tr></tbody>
+      <tbody><tr><td>12/28/2026</td><td>NOP@TOR</td><td>New Orleans Pelicans</td><td><strong>Malik Dia</strong></td><td><span class='badge b-bad'>OUT</span></td><td class='wrap'>G League - Two- Way</td></tr><tr><td>12/28/2026</td><td>NOP@TOR</td><td>New Orleans Pelicans</td><td><strong>AJ Johnson</strong></td><td><span class='badge b-bad'>OUT</span></td><td class='wrap'>G League - On Assignment</td></tr><tr><td>12/28/2026</td><td>NOP@TOR</td><td>New Orleans Pelicans</td><td><strong>Jaron Pierre Jr.</strong></td><td><span class='badge b-bad'>OUT</span></td><td class='wrap'>G League - Two- Way</td></tr><tr><td>12/28/2026</td><td>NOP@TOR</td><td>New Orleans Pelicans</td><td><strong>Julian Reese</strong></td><td><span class='badge b-bad'>OUT</span></td><td class='wrap'>G League - Two- Way</td></tr><tr><td>12/28/2026</td><td>NOP@TOR</td><td>Toronto Raptors</td><td><strong>Scottie Barnes</strong></td><td><span class='badge b-bad'>OUT</span></td><td class='wrap'>Injury/Illness - Right Knee Strain</td></tr><tr><td>12/28/2026</td><td>NOP@TOR</td><td>Toronto Raptors</td><td><strong>Jamison Battle</strong></td><td><span class='badge b-warn'>QUESTIONABLE</span></td><td class='wrap'>Injury/Illness - Left Ankle Sprain</td></tr><tr><td>12/28/2026</td><td>NOP@TOR</td><td>Toronto Raptors</td><td><strong>Trayce Jackson- Davis</strong></td><td><span class='badge b-bad'>OUT</span></td><td class='wrap'>Injury/Illness - Left Ankle Sprain</td></tr><tr><td>12/28/2026</td><td>NOP@TOR</td><td>Toronto Raptors</td><td><strong>Tyreke Key</strong></td><td><span class='badge b-bad'>OUT</span></td><td class='wrap'>G League - Two- Way</td></tr><tr><td>12/28/2026</td><td>NOP@TOR</td><td>Toronto Raptors</td><td><strong>Kawhi Leonard</strong></td><td><span class='badge b-bad'>OUT</span></td><td class='wrap'>Injury/Illness - Left Knee Surgery</td></tr><tr><td>12/28/2026</td><td>CLE@BOS</td><td>Boston Celtics</td><td><strong>Christopher Cenac Jr.</strong></td><td><span class='badge b-warn'>QUESTIONABLE</span></td><td class='wrap'>G League - On Assignment</td></tr><tr><td>12/28/2026</td><td>CLE@BOS</td><td>Boston Celtics</td><td><strong>Dillon Mitchell</strong></td><td><span class='badge b-warn'>QUESTIONABLE</span></td><td class='wrap'>G League - Two- Way</td></tr><tr><td>12/28/2026</td><td>CLE@BOS</td><td>Boston Celtics</td><td><strong>Amari Williams</strong></td><td><span class='badge b-warn'>QUESTIONABLE</span></td><td class='wrap'>G League - Two- Way</td></tr><tr><td>12/28/2026</td><td>GSW@PHX</td><td>Phoenix Suns</td><td><strong>Dillon Brooks</strong></td><td><span class='badge b-bad'>OUT</span></td><td class='wrap'>Injury/Illness - Left Knee Tendon Strain</td></tr><tr><td>12/28/2026</td><td>GSW@PHX</td><td>Phoenix Suns</td><td><strong>Koa Peat</strong></td><td><span class='badge b-bad'>OUT</span></td><td class='wrap'>Injury/Illness - Left Ankle Boney Edema</td></tr></tbody>
     </table></div>
     
     <footer class="footer">
-      Generated at 2026-12-28T06:45:57.274885+00:00 · Canonical DB rows: 33472 markets,
+      Generated at 2026-12-28T06:50:44.295157+00:00 · Canonical DB rows: 33472 markets,
       36181 ticks (5910 live-book),
       372 combined resolutions.
       Return to <a href="../index.html">Main Canonical Dashboard</a>.

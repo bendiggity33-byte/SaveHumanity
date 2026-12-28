@@ -1,6 +1,6 @@
 # Weather & Non-Sports Live Research Report (`arena/05e83428`, #266)
 
-- **Generated at (UTC):** `2026-12-28T06:45:57.274885+00:00`
+- **Generated at (UTC):** `2026-12-28T06:50:44.295157+00:00`
 - **Geo-Compliance Context (Decision D2, #110):** Kalshi DEMO returns HTTP 403 on Sports/Elections/Politics/Mentions/Science from Washington Actions runners. **Climate & Weather**, **Financials (`KXINXU`)**, **Crypto (`KXBTCD`/`KXBTC`/`KXETH`)**, **Economics (`KXFED`)**, and **Commodities** remain 100% eligible.
 
 ## 1. Weather Bracket Partition Math Verification
