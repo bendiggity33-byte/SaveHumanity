@@ -4,7 +4,7 @@ _Newest session first. `scripts/build_master_links.py` injects this file verbati
 
 ## 2026-12-28 — arena/04453c81-savehumanity (#280) — settled gate sweep
 
-- Built a checkpointed settled-market collector and analysis (prereg v1 `d4adb80`, v2 addendum `4822726`). v2 run `52248914346` gave primary n=1,307. Result: 0 of 20 configs SUPPORTED. S1 longshot fade is the only candidate and is underpowered (TEST n 105–181 < 200).
+- Built a checkpointed settled-market collector and analysis (prereg v1 `d4adb80`, v2 addendum `4822726`). Final v2 run `52254528742` (`ce9901a`): primary n=3,212, compaction verified. Frozen rule: 2 of 20 SUPPORTED (S1 longshot fade, k=1,2). Post-hoc robustness: TRAIN net negative, TEST spans 2 days, 99.7% Sports. Flagged FRAGILE, not promoted (`reports/SETTLED_ROBUSTNESS__sh04453c81.md`).
 - Disclosed: 4 gates (not 10), no exit rules, listing caps truncate 1M markets, v1 truncation, high-volume selection bias, v1 read before freeze (see `SESSION_LOG__sh04453c81.md`).
 - Next: complete listing coverage, fresh out-of-sample window for S1 (new prereg), net/drawdown columns.
 

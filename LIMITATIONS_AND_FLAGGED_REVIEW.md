@@ -194,3 +194,9 @@ PR #153 conflicted with main's SH-STRAT-006 merge (session 0a49a1c5): two indepe
 | L-S280-7 | Fees excluded (DEMO book, gross). Break-even fee reported, not an assumed fee | report §7 |
 | L-S280-8 | `break_even_fee_per_contract` equals `mean_net_per_contract` in the analysis module. Known issue, see report §7 | open, low severity |
 | L-S280-9 | The Actions sandbox cannot reach Kalshi demo hosts, so all live collection runs in Actions with secrets | same pattern as L23/L24 above |
+| L-S280-10 | **S1 SUPPORTED label is FRAGILE, not promoted.** Frozen rule passes at k=1,2 (n_test 391). TRAIN mean net −0.039; TEST spans 2 calendar days; 99.7% Sports; 13 losses, all Sports. Post-hoc only | `reports/SETTLED_ROBUSTNESS__sh04453c81.md`; session log item 7 |
+| L-S280-11 | Gate sweep has non-binding gates: G2 (volume>0) and G4 (life ≥2× horizon) are enforced by the universe filter, so k=2 = k=1 and k=4 = k=3. Three distinct configs, not five | report §7; fixing needs a new prereg |
+| L-S280-12 | Bootstrap intervals are i.i.d. over trades. Markets closing together share outcomes, so intervals are too narrow. Day-clustered CI not estimable (TEST = 2 days) | robustness report |
+| L-S280-13 | Run `52249117468` ran on the pre-fix checkout (`3d34361`), so it does not test the compaction. Its job-summary step failed (cosmetic). No data from it reached the branch. Verified compaction run: `52254528742` on `cbc4391` | run log; session log |
+| L-S280-14 | The break-even fee column equals mean net per contract by definition (redundant, not a separate result) | report §7 |
+

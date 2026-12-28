@@ -516,6 +516,13 @@ def render_report(result: dict) -> str:
     n_sup = sum(1 for v in result["verdicts"] if v["verdict"] == "SUPPORTED")
     add(f"**Supported configurations: {n_sup} of {len(result['verdicts'])}.**")
     add("")
+    add("> **Read with the robustness note.** The SUPPORTED label above is the frozen, mechanical result. "
+        "Post-hoc diagnostics (`reports/SETTLED_ROBUSTNESS__sh04453c81.md`, not part of the verdict) show that the "
+        "S1 TEST result covers two calendar days, is 99.7% Sports, and has a negative TRAIN mean net. Treat it as "
+        "fragile and **not promoted**. Gates G2 (volume>0) and G4 (life ≥2× horizon) are already enforced by the "
+        "universe filter, so k=2 duplicates k=1 and k=4 duplicates k=3. The gate-count sweep therefore has three "
+        "distinct configurations (k=0, 1, 3).")
+    add("")
     add("## 4. Sweep detail (primary horizon)")
     add("")
     add("| Strategy | k | TRAIN n | TRAIN mean | TEST n | TEST win rate | TEST mean return | 95% CI | net/contract | max DD/contract | break-even fee/contract |")
@@ -545,7 +552,10 @@ def render_report(result: dict) -> str:
     add("## 7. Limitations (pre-registered, plus data-run notes)")
     add("")
     add("- DEMO venue only; results describe the DEMO book, not production Kalshi.")
-    add("- Fees excluded. Read `break_even_fee_per_contract` and `mean_net_per_contract`, not an assumed fee.")
+    add("- Fees excluded. Read `break_even_fee_per_contract` and `mean_net_per_contract`, not an assumed fee. "
+        "The two columns are equal by definition (a flat 1-contract gross edge: the break-even fee is the mean net), so the break-even column is redundant, not an independent result.")
+    add("- Bootstrap intervals resample trades i.i.d. Trades that close together share outcomes, so these intervals are too narrow. Day-clustered intervals are in the robustness report (not estimable with 2 TEST days).")
+    add("- The pre-registered gate sweep is not independent across gates (G2 and G4 are non-binding given the universe filter). Fixing this needs a new pre-registration, so the frozen code is not changed here.")
     add("- `mean_return` is (payout − cost)/cost, which is unbounded for cheap contracts. Cells with a very low entry cost (no price floor below k=3) can show very large ratios (e.g. the S3 TRAIN cell). Compare cells on net per contract and drawdown too.")
     add("- Candle granularity differs by market life (1-minute vs 60-minute); see `candle_period_min` in the entries file.")
     add("- Sampling: v1 (recent-first, archived as run 52245687336) then v2 (volume-first, addendum). The universe pools both; §1 reports the split by sampler version. A v2 result describes the high-volume segment, not thin markets.")

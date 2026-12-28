@@ -56,3 +56,6 @@ recorded here. Nothing enters the gate policy on vibes.
 | S27 | Pre-register a v3 that uses a fresh out-of-sample window (markets settled after the v2 cut-off) to test S1 longshot fade. No re-tuning on TEST | S1 is positive in both TEST halves but underpowered (n 105–181 < 200) | **Queued — needs new prereg file** |
 | S28 | Add a net-per-contract column and a max-drawdown column to the sweep table, not ROI alone | ROI unbounded for cheap contracts (L-S280-5) | **Queued — analysis module** |
 | S29 | Fee model: verify Kalshi fee schedule from official docs before a fee-adjusted claim | Fees excluded in all v1/v2 results (L-S280-7) | **Queued — needs source** |
+| S30 | Pre-register a v3 that fixes the non-binding gates (G2, G4), adds a TRAIN-sign requirement and a day-clustered bootstrap, and tests S1 on a fresh window. Do not re-tune on the current TEST | S1 SUPPORTED at k=1,2 is fragile (L-S280-10, -11, -12) | **Queued — needs new prereg file** |
+| S31 | Verify Kalshi fee schedule from official docs before any fee-adjusted claim (S29 is the prerequisite) | S1 break-even fee +0.035/contract | **Queued — needs source** |
+

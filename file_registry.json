@@ -1,6 +1,6 @@
 {
  "collisions": [],
- "count": 2088,
+ "count": 2098,
  "files": [
   {
    "bytes": 359,
@@ -598,11 +598,11 @@
    "unique_id": "sh-35d3b128cc390a4b"
   },
   {
-   "bytes": 39047,
+   "bytes": 41799,
    "logical_name": "LIMITATIONS_AND_FLAGGED_REVIEW.md",
    "path": "LIMITATIONS_AND_FLAGGED_REVIEW.md",
-   "sha256": "2edaa516dca1041dbbe64fb77e0ffcd04f1e23f884108843c9a74839539a3370",
-   "unique_id": "sh-2edaa516dca1041d"
+   "sha256": "ac9ac7b05edaafe259a59c4c89bacb88c6c62b3107a13f980554949817b3d766",
+   "unique_id": "sh-ac9ac7b05edaafe2"
   },
   {
    "bytes": 6684,
@@ -640,11 +640,11 @@
    "unique_id": "sh-5c63605744070233"
   },
   {
-   "bytes": 6075,
+   "bytes": 7158,
    "logical_name": "RESEARCH_LOG.md",
    "path": "RESEARCH_LOG.md",
-   "sha256": "843f8bb9924e763db3966e7141f730ae3524b5c9248b90d23e26b0c5aa29a4f9",
-   "unique_id": "sh-843f8bb9924e763d"
+   "sha256": "5fed387402427851f4120da817fa50f1df3735e88ca38af8e4e299d4e0822d16",
+   "unique_id": "sh-5fed387402427851"
   },
   {
    "bytes": 3168,
@@ -666,6 +666,13 @@
    "path": "SESSION_LOG__cfe21722.md",
    "sha256": "e29ccb53cc46e4f38583cb58832d010649d2abcfc84b109415857f916f2877ec",
    "unique_id": "sh-e29ccb53cc46e4f3"
+  },
+  {
+   "bytes": 8390,
+   "logical_name": "SESSION_LOG__sh04453c81.md",
+   "path": "SESSION_LOG__sh04453c81.md",
+   "sha256": "4e2c287e7bf226d80266cfa997c9442ff36ca91f894afb1bf3555e14e6e4fa33",
+   "unique_id": "sh-4e2c287e7bf226d8"
   },
   {
    "bytes": 3616,
@@ -808,18 +815,18 @@
    "unique_id": "sh-e7bc80149b65a6ba"
   },
   {
-   "bytes": 15523,
+   "bytes": 16281,
    "logical_name": "SESSION_NOTES.md",
    "path": "SESSION_NOTES.md",
-   "sha256": "c09c8406551560cc0826417f0c263c0fae847fa6787323daa0bce7c249655b66",
-   "unique_id": "sh-c09c8406551560cc"
+   "sha256": "421ec74b903c37d5fb17c02d8964d560b7a1ba1af370742c7d02f0036b40f443",
+   "unique_id": "sh-421ec74b903c37d5"
   },
   {
-   "bytes": 9284,
+   "bytes": 10617,
    "logical_name": "SUGGESTIONS_AND_CHANGES.md",
    "path": "SUGGESTIONS_AND_CHANGES.md",
-   "sha256": "a14915e355ca3ac37686c4b8e9b58d96e7027895910a8fa8d95f574be61ae680",
-   "unique_id": "sh-a14915e355ca3ac3"
+   "sha256": "e81d60d0a558d8e56b11f87ec7ce06153f68aac23842b7b79115799f91e2a3a2",
+   "unique_id": "sh-e81d60d0a558d8e5"
   },
   {
    "bytes": 15375,
@@ -6646,11 +6653,46 @@
    "unique_id": "sh-dfd035bcfa2aca26"
   },
   {
+   "bytes": 183846,
+   "logical_name": "data/settled_history/analysis__sh04453c81.json",
+   "path": "data/settled_history/analysis__sh04453c81.json",
+   "sha256": "c34d2aa3a93c8658a398e0182e1635597b54cce55d4e814d26a63d8c22cda6c0",
+   "unique_id": "sh-c34d2aa3a93c8658"
+  },
+  {
    "bytes": 121633,
    "logical_name": "data/settled_history/archive_analysis_v1__sh04453c81_run52245687336.json",
    "path": "data/settled_history/archive_analysis_v1__sh04453c81_run52245687336.json",
    "sha256": "337cc54f7af40b15f290290f10e097504bd6c21dbf6e9880be5460050f01d9eb",
    "unique_id": "sh-337cc54f7af40b15"
+  },
+  {
+   "bytes": 892258,
+   "logical_name": "data/settled_history/entries__sh04453c81.jsonl.gz",
+   "path": "data/settled_history/entries__sh04453c81.jsonl.gz",
+   "sha256": "bd978a0026e307a6d1d0fde32cdd48e9c0bf8441f527ae195d5631858f34a1c6",
+   "unique_id": "sh-bd978a0026e307a6"
+  },
+  {
+   "bytes": 24383,
+   "logical_name": "data/settled_history/posthoc_robustness__sh04453c81.json",
+   "path": "data/settled_history/posthoc_robustness__sh04453c81.json",
+   "sha256": "8749be456d724b73925f39d663b97875a152a83dc40f0ecee2aee193e18a0e24",
+   "unique_id": "sh-8749be456d724b73"
+  },
+  {
+   "bytes": 960468,
+   "logical_name": "data/settled_history/run_log__sh04453c81.jsonl",
+   "path": "data/settled_history/run_log__sh04453c81.jsonl",
+   "sha256": "7ddcf209f4b1f08f02c4ee911d0fde38a2f124cbbfc87d62241074420b0b25b3",
+   "unique_id": "sh-7ddcf209f4b1f08f"
+  },
+  {
+   "bytes": 5479700,
+   "logical_name": "data/settled_history/settled_markets__sh04453c81.jsonl.gz",
+   "path": "data/settled_history/settled_markets__sh04453c81.jsonl.gz",
+   "sha256": "d6aaf3e646ea17ab62fa3f406124dc761bf4a0c501dc2684489dc9d52d426e81",
+   "unique_id": "sh-d6aaf3e646ea17ab"
   },
   {
    "bytes": 2912,
@@ -7806,6 +7848,20 @@
    "path": "reports/SESSION_32ab3ab8_AUTH_AND_LEDGER_AUDIT.md",
    "sha256": "7d0829c96ed4ea525c58bd1b1f0aa04523090028eee2aee881dbcca7f9a0cfcd",
    "unique_id": "sh-7d0829c96ed4ea52"
+  },
+  {
+   "bytes": 12688,
+   "logical_name": "reports/SETTLED_GATE_SWEEP__sh04453c81.md",
+   "path": "reports/SETTLED_GATE_SWEEP__sh04453c81.md",
+   "sha256": "463eb4262513bd99da570c4ddc97ec4d7f5518f518066654e51cd532ae60377d",
+   "unique_id": "sh-463eb4262513bd99"
+  },
+  {
+   "bytes": 5496,
+   "logical_name": "reports/SETTLED_ROBUSTNESS__sh04453c81.md",
+   "path": "reports/SETTLED_ROBUSTNESS__sh04453c81.md",
+   "sha256": "072372dd1a7d9de4c40cb77f3c28b66df15b0bca7d40258d7a2940614605c5e5",
+   "unique_id": "sh-072372dd1a7d9de4"
   },
   {
    "bytes": 11552,
@@ -10097,11 +10153,11 @@
    "unique_id": "sh-a026cdb9a5735eaf"
   },
   {
-   "bytes": 27163,
+   "bytes": 28415,
    "logical_name": "savehumanity/settled_analysis__sh04453c81.py",
    "path": "savehumanity/settled_analysis__sh04453c81.py",
-   "sha256": "4f31582d7422b4f8b8ef065be880321a7283537474cc8fe1e6480b5470e989d1",
-   "unique_id": "sh-4f31582d7422b4f8"
+   "sha256": "82e416277b9230f1178b64a8f52477af6928ecb94d8f4dd0ccf07e08ebf95238",
+   "unique_id": "sh-82e416277b9230f1"
   },
   {
    "bytes": 22471,
@@ -10109,6 +10165,13 @@
    "path": "savehumanity/settled_history__sh04453c81.py",
    "sha256": "233eb2fca43b468528ba6b68ec24a2b5256634fb5f46b2ffe8d978e8cd9bd97f",
    "unique_id": "sh-233eb2fca43b4685"
+  },
+  {
+   "bytes": 7000,
+   "logical_name": "savehumanity/settled_robustness__sh04453c81.py",
+   "path": "savehumanity/settled_robustness__sh04453c81.py",
+   "sha256": "1f59b54f7e105e757493e0bb9d5a0bb0113052c792133f25195823f3e280136f",
+   "unique_id": "sh-1f59b54f7e105e75"
   },
   {
    "bytes": 8263,
@@ -14386,6 +14449,13 @@
    "path": "tests/test_settled_history__sh04453c81.py",
    "sha256": "21bc2c2cabc043a337302a6491dec7d0f05adc0fa65b5e7a21533eabfdd2430b",
    "unique_id": "sh-21bc2c2cabc043a3"
+  },
+  {
+   "bytes": 1552,
+   "logical_name": "tests/test_settled_robustness__sh04453c81.py",
+   "path": "tests/test_settled_robustness__sh04453c81.py",
+   "sha256": "1983df336643ba07817962e43390bc8232f1d22b7241d51ea2c4fa999821de47",
+   "unique_id": "sh-1983df336643ba07"
   },
   {
    "bytes": 6761,
