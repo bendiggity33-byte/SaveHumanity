@@ -2,24 +2,6 @@
 
 _Newest session first. `scripts/build_master_links.py` injects this file verbatim into SUPREME_MASTER_RESEARCH_LINKS.md, so session write-ups survive regeneration._
 
-## Session arena/22b68fa5 — fee-aware P&L audit on the primary Kalshi fee schedule (2026-12-28)
-
-- Claim: [#274](https://github.com/bendiggity33-byte/SaveHumanity/issues/274) · branch `arena/22b68fa5-savehumanity` (base `ad88931`) · demo only, no orders placed.
-- **Why this line.** Scanning the board showed nearly every research surface already claimed. The unclaimed gap was an unverified fee convention: settlement and exits book P&L fee-free, while the EV gate charges the fee. I checked the fee formula against Kalshi's **primary** PDF (`kalshi.com/docs/kalshi-fee-schedule.pdf`, effective 2026-07-07) rather than a secondary summary.
-- **Built (all verified by offline tests, full suite 1385 passed, 0 failed after the registry rebuild):**
-  - [`savehumanity/kalshi_fees__sh22b68fa5.py`](./savehumanity/kalshi_fees__sh22b68fa5.py): taker and maker fee per the published rule, centicent round-up, Decimal arithmetic, net P&L helper. 40 tests in [`tests/test_kalshi_fees__sh22b68fa5.py`](./tests/test_kalshi_fees__sh22b68fa5.py) anchor every row of the printed table.
-  - [`savehumanity/fee_audit__sh22b68fa5.py`](./savehumanity/fee_audit__sh22b68fa5.py) + read-only CLI [`scripts/fee_pnl_audit__sh22b68fa5.py`](./scripts/fee_pnl_audit__sh22b68fa5.py) (opens the DB `mode=ro`, no network). 14 tests in [`tests/test_fee_audit__sh22b68fa5.py`](./tests/test_fee_audit__sh22b68fa5.py).
-  - Report: [`reports/FEE_PNL_AUDIT__sh22b68fa5.md`](./reports/FEE_PNL_AUDIT__sh22b68fa5.md) (+ `.json`), with input sha256s.
-- **Findings (measured, not claimed):**
-  - Legacy paper ledger arithmetic: 86 settled TRADE records, **0** fee and P&L mismatches against the official rule. The arithmetic is sound. The picks are still paper (80 have no executed order), so they are not performance.
-  - Real demo realized (n=2): gross **−$0.59** (ROI −12.19%). Fee-adjusted, taker upper bound: **−$1.05** (ROI −21.76%). The penny-entry trade alone moves from −50.0% to −60.3%.
-  - Break-even for a one-contract taker buy: 2¢ needs 2.14% win probability, 50¢ needs 51.75%, 95¢ needs 95.34%. Fee share of stake is largest for cheap contracts.
-  - Eight real demo orders are still resting, with $0.92 of taker-fee exposure if all filled. Their status is unverified (#182 / #196).
-- **Not done, on purpose:** settlement and exit rules are frozen pre-registrations, so I did not change them. The fee-aware version is proposed as `SETTLEMENT-FEE-AWARE-v2` (S30), pending ratification. No Kalshi or ESPN calls from the sandbox (egress is GitHub/npm/PyPI only). No orders.
-- **Process lessons for future sessions.** (1) A same-length `sed` mutation test followed by an immediate restore can leave stale `.pyc` bytecode that masks the restore. Clear `__pycache__` before and after every mutation run. (2) `file_registry.json` must be rebuilt with `savehumanity.ids.write_registry` after adding files, or the registry-freshness test fails. The rebuild also refreshes 29 volatile run-output entries. (3) Don't trust a single run of a rounding test without checking that it can fail. The round-up test caught the mutation both times.
-- **Resume from here.** (a) S31: read-only GET of portfolio fills for the 10 demo `kalshi_order_id`s in an Actions run. Compare the exchange-reported fee with `taker_fee_usd`. This is the only check that verifies the taker-upper-bound assumption on real fills. (b) Ratify or reject S30 as a pre-registered v2 before anything touches settlement. (c) Resolve #182 / #196 for the 8 resting orders.
-- Files for the integration agent (not regenerated here): `file_registry.json` is rebuilt (+10 files, 0 removed, 0 collisions). `SUPREME_MASTER_RESEARCH_LINKS.md` is not regenerated, and the new files are not yet linked from it.
-
 ## Session arena/41d75d7f — Kalshi category universe probe + reachability analysis (2026-12-28)
 
 - Claim: [#206](https://github.com/bendiggity33-byte/SaveHumanity/issues/206) · PR (merged): [#218](https://github.com/bendiggity33-byte/SaveHumanity/pull/218) · fixes on branch `arena/41d75d7f-savehumanity`

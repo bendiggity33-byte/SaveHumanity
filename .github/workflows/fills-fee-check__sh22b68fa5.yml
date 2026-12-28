@@ -27,7 +27,7 @@ on:
       - "tests/test_fills_fee_check__sh22b68fa5.py"
 
 permissions:
-  contents: write  # commits only data/fills_fee_check/
+  contents: write  # commits only research/arena-22b68fa5/fills_fee_check/
 
 concurrency:
   group: fills-fee-check-sh22b68fa5
@@ -63,7 +63,7 @@ jobs:
         run: |
           git config user.name "arena-fills-fee-check"
           git config user.email "arena-fills-fee-check@users.noreply.github.com"
-          git add data/fills_fee_check
+          git add research/arena-22b68fa5/fills_fee_check
           if git diff --cached --quiet; then
             echo "No change to commit."
             exit 0
@@ -82,7 +82,7 @@ jobs:
       - name: Job summary
         if: always()
         run: |
-          f=data/fills_fee_check/fills_fee_check__sh22b68fa5.json
+          f=research/arena-22b68fa5/fills_fee_check/fills_fee_check__sh22b68fa5.json
           if [ -f "$f" ]; then
             python3 -c "import json;d=json.load(open('$f'));print('status:',d.get('status'));s=d.get('summary') or {};print('fills:',s.get('n_fills'),'taker:',s.get('n_taker'),'maker:',s.get('n_maker'));print('by_comparison:',s.get('by_comparison'));print('db_linkage:',d.get('db_linkage'))" >> "$GITHUB_STEP_SUMMARY"
           else

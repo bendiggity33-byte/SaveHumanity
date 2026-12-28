@@ -101,13 +101,53 @@ def test_float_inputs_do_not_leak_binary_noise():
     assert taker_fee_usd(0.1, 10) == taker_fee_usd("0.1", 10)
 
 
-def test_cross_check_against_real_settled_ledger_row():
-    # data/LEDGER.jsonl PICK_SETTLED (pick 5cdcea2f...): 17 contracts at 0.58,
-    # outcome YES, recorded pnl_dollars 6.8501 with fees_estimate 0.2899.
+def test_cross_check_against_SYNTHETIC_ledger_row_5cdcea2f():
+    # SYNTHETIC - NOT EVIDENCE. data/LEDGER.jsonl PICK_SETTLED pick 5cdcea2f...
+    # is ticker KXNBAGAME-SYN-BOS-HIST0 with event_label "SYNTHETIC settled
+    # history". This only checks that the arithmetic reproduces the stored
+    # fields; it says nothing about real Kalshi fills.
     res = net_binary_pnl(entry_price="0.58", contracts=17, won=True)
     assert res["fees_usd"] == Decimal("0.2899")
     assert res["net_pnl_usd"] == Decimal("6.8501")
     assert res["gross_pnl_usd"] == Decimal("7.1400")
+
+
+def test_cross_check_against_REAL_settled_ledger_row_77ebdb44():
+    # REAL (non-synthetic) settled pick: data/LEDGER.jsonl PICK_SETTLED
+    # 77ebdb44bee818dafc4e1ea6, KXNBAGAME-26DEC26CHAATL-CHA, side NO, 27
+    # contracts at 0.365, outcome won. Stored fees_estimate 0.4381,
+    # pnl_dollars 16.7069. Gross = (1-0.365)*27 = 17.145.
+    # Fee: 0.07*27*0.365*0.635 = 0.43806... -> round up 0.4381.
+    # 'won' is the NO side winning, so won=True for a NO position.
+    res = net_binary_pnl(entry_price="0.365", contracts=27, won=True)
+    assert res["gross_pnl_usd"] == Decimal("17.1450")
+    assert res["fees_usd"] == Decimal("0.4381")
+    assert res["net_pnl_usd"] == Decimal("16.7069")
+
+
+def test_philal_exit_fee_is_0_0867_ceiling_not_half_up():
+    # Session note (sh22b68fa5) once recorded this fee as 0.0866. That was a
+    # hand-arithmetic error. Exact value: 0.07 x 125 x 0.01 x 0.99 = 0.086625,
+    # which ROUND_CEILING gives as 0.0867. ROUND_HALF_UP or ROUND_FLOOR would
+    # give 0.0866, which is wrong under the published rule.
+    assert taker_fee_usd("0.01", 125) == Decimal("0.0867")
+    assert taker_fee_usd(0.01, 125) == Decimal("0.0867")  # float input too
+    assert taker_fee_usd("0.01", 125) != Decimal("0.0866")
+
+
+def test_philal_entry_fee_is_0_1715():
+    # 0.07 x 125 x 0.02 x 0.98 = 0.1715 exactly (no rounding step needed).
+    assert taker_fee_usd("0.02", 125) == Decimal("0.1715")
+
+
+def test_philal_round_trip_net_is_minus_1_5082():
+    # Demo trade id 1 (savehumanity.db source=kalshi_demo): YES 125 @0.02,
+    # exited at 0.01 (HARD_STOP). Gross -1.25; fees 0.1715 + 0.0867 = 0.2582.
+    res = net_binary_pnl(entry_price="0.02", contracts=125, won=False,
+                         exit_price="0.01")
+    assert res["gross_pnl_usd"] == Decimal("-1.2500")
+    assert res["fees_usd"] == Decimal("0.2582")
+    assert res["net_pnl_usd"] == Decimal("-1.5082")
 
 
 def test_loss_to_settlement_has_no_settlement_fee():

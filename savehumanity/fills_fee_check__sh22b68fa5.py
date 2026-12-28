@@ -11,7 +11,8 @@ Official fill fields used (Kalshi API reference, "Get Fills", retrieved
 ``no_price_dollars``, ``is_taker``, ``fee_cost``, ``created_time``,
 ``fill_id``. ``subaccount_number`` and any balance fields are dropped.
 
-Output: ``data/fills_fee_check/fills_fee_check__sh22b68fa5.json`` (sanitized).
+Output: ``research/arena-22b68fa5/fills_fee_check/fills_fee_check__sh22b68fa5.json``
+(sanitized, branch-scoped; ``reports/`` and ``data/`` are integration-owned).
 """
 from __future__ import annotations
 
@@ -30,7 +31,7 @@ from .kalshi_fees__sh22b68fa5 import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_DIR = ROOT / "data" / "fills_fee_check"
+OUT_DIR = ROOT / "research" / "arena-22b68fa5" / "fills_fee_check"
 OUT_NAME = "fills_fee_check__sh22b68fa5.json"
 MAX_PAGES = 50
 PAGE_LIMIT = 200

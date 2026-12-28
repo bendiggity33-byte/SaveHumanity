@@ -3,8 +3,10 @@
 
 Opens the local SQLite DB and the ledger READ-ONLY, computes the audit in
 ``savehumanity.fee_audit__sh22b68fa5``, and writes:
-  reports/FEE_PNL_AUDIT__sh22b68fa5.md
-  reports/FEE_PNL_AUDIT__sh22b68fa5.json
+  research/arena-22b68fa5/FEE_PNL_AUDIT__sh22b68fa5.md
+  research/arena-22b68fa5/FEE_PNL_AUDIT__sh22b68fa5.json
+
+(Branch-scoped output. reports/ is integration-owned per AGENT_COORDINATION.md.)
 
 No network, no credentials, no order placement, no DB writes.
 Usage:  python scripts/fee_pnl_audit__sh22b68fa5.py [--root REPO_ROOT]
@@ -159,7 +161,13 @@ def render_md(doc: dict) -> str:
     L.append(f"- Resting real-demo orders: {len(doc['real_resting'])}. "
              f"Taker-fee exposure if every one filled as taker at its limit: "
              f"${float(doc['real_resting_fee_exposure_usd']):.4f}.")
-    L.append("- Resting orders incur no fee until they fill (maker fee applies only on fill).\n")
+    L.append("- Resting orders incur no fee until they fill (maker fee applies only on fill).")
+    L.append("- **UNRECONCILED (do not quote as Kalshi-verified).** The DB count above is a DB-side "
+             "figure. Kalshi-side counts disagree: `data/auth_checks/reconcile_latest.json` "
+             "(2026-12-28T05:53:57Z) reports `demo_orders: 4` vs `db_open_trades: 8`, mismatch=true; "
+             "`data/reconcile_demo__sh6e70c39b.json` (complete pagination) reports resting=4. "
+             "The $ exposure above is therefore an upper bound from the DB, not a Kalshi position. "
+             "Resolution needs an order-ID comparison (see the S31 fills check).\n")
     L.append("## 4. Legacy paper ledger reconciliation (data/LEDGER.jsonl PICK_SETTLED)\n")
     r = doc["ledger_reconciliation"]
     L.append(f"- TRADE-decision settled records: {r['n_trade_settled']} "
@@ -202,7 +210,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out-dir", default=None)
     args = ap.parse_args(argv)
     root = Path(args.root)
-    out_dir = Path(args.out_dir) if args.out_dir else root / "reports"
+    out_dir = Path(args.out_dir) if args.out_dir else root / "research" / "arena-22b68fa5"
     out_dir.mkdir(parents=True, exist_ok=True)
     doc = build(root)
     (out_dir / "FEE_PNL_AUDIT__sh22b68fa5.json").write_text(

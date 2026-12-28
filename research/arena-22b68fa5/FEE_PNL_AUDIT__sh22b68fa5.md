@@ -23,6 +23,7 @@
 
 - Resting real-demo orders: 8. Taker-fee exposure if every one filled as taker at its limit: $0.9204.
 - Resting orders incur no fee until they fill (maker fee applies only on fill).
+- **UNRECONCILED (do not quote as Kalshi-verified).** The DB count above is a DB-side figure. Kalshi-side counts disagree: `data/auth_checks/reconcile_latest.json` (2026-12-28T05:53:57Z) reports `demo_orders: 4` vs `db_open_trades: 8`, mismatch=true; `data/reconcile_demo__sh6e70c39b.json` (complete pagination) reports resting=4. The $ exposure above is therefore an upper bound from the DB, not a Kalshi position. Resolution needs an order-ID comparison (see the S31 fills check).
 
 ## 4. Legacy paper ledger reconciliation (data/LEDGER.jsonl PICK_SETTLED)
 
