@@ -1,0 +1,87 @@
+{
+ "fetched_at": 1798464876.3160532,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261228",
+ "sha256": "13653b65dd8ead6aec2a134e8e761b3384695993f1e5dba426e0bdc5cb4b1448",
+ "games": [
+  {
+   "game_id": "401910207",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Toronto Raptors",
+    "abbrev": "TOR",
+    "score": 0,
+    "linescores": [],
+    "record": "12-19"
+   },
+   "away": {
+    "team": "New Orleans Pelicans",
+    "abbrev": "NO",
+    "score": 0,
+    "linescores": [],
+    "record": "8-25"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "New Orleans Pelicans at Toronto Raptors"
+  },
+  {
+   "game_id": "401910208",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Boston Celtics",
+    "abbrev": "BOS",
+    "score": 0,
+    "linescores": [],
+    "record": "23-8"
+   },
+   "away": {
+    "team": "Cleveland Cavaliers",
+    "abbrev": "CLE",
+    "score": 0,
+    "linescores": [],
+    "record": "15-17"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Cleveland Cavaliers at Boston Celtics"
+  },
+  {
+   "game_id": "401910209",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Phoenix Suns",
+    "abbrev": "PHX",
+    "score": 0,
+    "linescores": [],
+    "record": "15-16"
+   },
+   "away": {
+    "team": "Golden State Warriors",
+    "abbrev": "GS",
+    "score": 0,
+    "linescores": [],
+    "record": "16-16"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Golden State Warriors at Phoenix Suns"
+  },
+  {
+   "game_id": "401910210",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Denver Nuggets",
+    "abbrev": "DEN",
+    "score": 0,
+    "linescores": [],
+    "record": "18-12"
+   },
+   "away": {
+    "team": "Minnesota Timberwolves",
+    "abbrev": "MIN",
+    "score": 0,
+    "linescores": [],
+    "record": "21-12"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Minnesota Timberwolves at Denver Nuggets"
+  }
+ ]
+}

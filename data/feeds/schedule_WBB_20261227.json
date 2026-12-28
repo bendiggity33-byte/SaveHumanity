@@ -1,7 +1,7 @@
 {
- "fetched_at": 1798377421.0321484,
+ "fetched_at": 1798464876.1743662,
  "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261227",
- "sha256": "2189eafe18617b7d8984b597df21e79aa3cbdb9325ec7d352f046ac698b45c9f",
+ "sha256": "3dd98cbf220bbaf412a0b3a263736e35cb0f575ffbd476ee583d745c89249a2c",
  "games": [
   {
    "game_id": "401912976",
@@ -9,18 +9,28 @@
    "home": {
     "team": "LSU Tigers",
     "abbrev": "LSU",
-    "score": 0,
-    "linescores": [],
-    "record": "14-0"
+    "score": 125,
+    "linescores": [
+     30.0,
+     31.0,
+     33.0,
+     31.0
+    ],
+    "record": "15-0"
    },
    "away": {
     "team": "Alcorn State Lady Braves",
     "abbrev": "ALCN",
-    "score": 0,
-    "linescores": [],
-    "record": "3-7"
+    "score": 37,
+    "linescores": [
+     13.0,
+     8.0,
+     13.0,
+     3.0
+    ],
+    "record": "3-8"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Alcorn State Lady Braves at LSU Tigers"
   },
   {
@@ -29,18 +39,28 @@
    "home": {
     "team": "Ole Miss Rebels",
     "abbrev": "MISS",
-    "score": 0,
-    "linescores": [],
-    "record": "11-2"
+    "score": 94,
+    "linescores": [
+     21.0,
+     25.0,
+     20.0,
+     28.0
+    ],
+    "record": "12-2"
    },
    "away": {
     "team": "Mississippi Valley State Devilettes",
     "abbrev": "MVSU",
-    "score": 0,
-    "linescores": [],
-    "record": "0-13"
+    "score": 51,
+    "linescores": [
+     14.0,
+     15.0,
+     12.0,
+     10.0
+    ],
+    "record": "0-14"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Mississippi Valley State Devilettes at Ole Miss Rebels"
   }
  ]
