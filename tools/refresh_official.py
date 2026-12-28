@@ -1,4 +1,4 @@
-# file-uid: 40fea94ba7be0856 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 534c44f0beab4da8 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Refresh official sources (GitHub Actions): NBA schedule + injury PDFs.
 
 - Schedule: cdn.nba.com scheduleLeagueV2.json -> data/live/scheduleLeagueV2.<uid>.json
@@ -127,10 +127,21 @@ def refresh_finals() -> dict:
     return {"official_finals_rows": len(seen), "finals_added": added, "cdn_ok": cdn_ok, "cdn_error": cdn_error}
 
 
+_FLAGGED_FINALS_LEAGUES = (
+    ("NBA", "ESPN_NBA_SCOREBOARD_URL"),
+    ("NFL", "ESPN_NFL_SCOREBOARD_URL"),
+    ("NCAA-MB", "ESPN_MBB_SCOREBOARD_URL"),
+    ("NCAA-WB", "ESPN_WBB_SCOREBOARD_URL"),
+    ("NCAA-FB", "ESPN_CFB_SCOREBOARD_URL"),
+)
+
+
 def refresh_espn_finals() -> dict:
     """Accumulate ESPN-flagged finals (yesterday+today) into
     data/live/espn_finals.jsonl for PAPER-SHADOW settlement only — never
-    official settlement. Dedup by game_id."""
+    official settlement. Dedup by (league, game_id). Covers NBA + NFL + NCAA
+    so flagged settlement stamps observations across leagues (G07/G08
+    evidence accrues on unique games in every appended league)."""
     from datetime import datetime, timedelta, timezone
     LIVE.mkdir(parents=True, exist_ok=True)
     path = LIVE / "espn_finals.jsonl"
@@ -139,24 +150,35 @@ def refresh_espn_finals() -> dict:
         for line in path.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 try:
-                    r = json.loads(line); seen[r["game_id"]] = r
+                    r = json.loads(line)
+                    seen[(r.get("league", "NBA"), r["game_id"])] = r
                 except Exception:
                     pass
     added = 0
-    for offset in (1, 0):
-        d = datetime.now(timezone.utc) - timedelta(days=offset)
-        url = f"{sports_data.ESPN_NBA_SCOREBOARD_URL}?dates={d.strftime('%Y%m%d')}"
-        try:
-            payload, _prov = sports_data.fetch_json(url, "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
-        except Exception:
+    for league, url_attr in _FLAGGED_FINALS_LEAGUES:
+        base_url = getattr(sports_data, url_attr, None)
+        if not base_url:
             continue
-        for row in sports_data.espn_finals_to_rows(sports_data.parse_espn_scoreboard(payload)):
-            if row["game_id"] not in seen:
-                seen[row["game_id"]] = row; added += 1
+        for offset in (1, 0):
+            d = datetime.now(timezone.utc) - timedelta(days=offset)
+            url = f"{base_url}?dates={d.strftime('%Y%m%d')}"
+            try:
+                payload, _prov = sports_data.fetch_json(url, "UNOFFICIAL_FLAGGED_ESPN", timeout=30)
+            except Exception:
+                continue
+            for row in sports_data.espn_finals_to_rows(
+                    sports_data.parse_espn_scoreboard(payload), league=league):
+                key = (league, row["game_id"])
+                if key not in seen:
+                    seen[key] = row; added += 1
     with path.open("w", encoding="utf-8") as f:
         for r in sorted(seen.values(), key=lambda x: (x["date"], x["game_id"])):
             f.write(json.dumps(r, sort_keys=True) + "\n")
-    return {"espn_finals_rows": len(seen), "espn_finals_added": added}
+    by_league: dict[str, int] = {}
+    for (lg, _gid) in seen:
+        by_league[lg] = by_league.get(lg, 0) + 1
+    return {"espn_finals_rows": len(seen), "espn_finals_added": added,
+            "espn_finals_by_league": by_league}
 
 
 def refresh_weather_revisions() -> dict:

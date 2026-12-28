@@ -1,4 +1,4 @@
-# file-uid: e512d9ab3849068a (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 1c6ffc76b9f30da2 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Live-enrichment unit tests (synthetic payloads mirroring official schemas).
 
 No network: fetchers are injected fakes. These prove the parsing/matching/
@@ -721,3 +721,17 @@ def test_append_league_dates_ahead_merges_tomorrow(monkeypatch):
         league="NCAA-MB", dates_ahead=1)
     assert diag["dates_fetched"] == 2 and diag["scoreboard_games"] == 2
     assert diag["games_built"] == 1 and slate["games"][0]["event_key"].startswith("NCAA-MB|2026-12-29|")
+
+
+def test_espn_finals_rows_league_param():
+    games = [{"game_id": "ESPN-401871777", "date": "2026-12-27", "final": True,
+              "home_code": "KC", "away_code": "DEN", "home_name": "Kansas City Chiefs",
+              "away_name": "Denver Broncos", "home_score": 24, "away_score": 17,
+              "home_quarter_scores": [7, 10, 0, 7], "away_quarter_scores": [3, 7, 7, 0]}]
+    nfl = sports_data.espn_finals_to_rows(games, league="NFL")
+    assert len(nfl) == 1 and nfl[0]["league"] == "NFL"
+    assert nfl[0]["event_key"] == "NFL|2026-12-27|DEN@KC"
+    nba = sports_data.espn_finals_to_rows(games)  # default preserves NBA behavior
+    assert nba[0]["league"] == "NBA" and nba[0]["event_key"] == "NBA|2026-12-27|DEN@KC"
+    ok, problems = sports_data.validate_official_final(nfl[0])
+    assert ok, problems

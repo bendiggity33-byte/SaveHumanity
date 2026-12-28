@@ -1,4 +1,4 @@
-# file-uid: d2463a31233150c6 (over content excluding this line; see FILE_IDENTIFIERS.json)
+# file-uid: 7198b1aee71a88f6 (over content excluding this line; see FILE_IDENTIFIERS.json)
 """Official-source data adapters with a provenance envelope on EVERYTHING.
 
 Provenance: {source_url, retrieved_at, sha256, http_status, source_class}.
@@ -568,19 +568,22 @@ def espn_games_to_schedule_payload(games: list[dict]) -> dict:
         {"gameDate": d, "games": gs} for d, gs in sorted(by_date.items())]}}
 
 
-def espn_finals_to_rows(games: list[dict]) -> list[dict]:
-    """Final ESPN games -> historical-result rows (pinning/luck only; NOT settlement)."""
+def espn_finals_to_rows(games: list[dict], league: str = "NBA") -> list[dict]:
+    """Final ESPN games -> historical-result rows (pinning/luck only; NOT settlement).
+
+    `league` labels the row + event_key prefix so the same builder serves the
+    NBA fallback history and the multi-league flagged finals feed."""
     out = []
     for g in games:
         if not g.get("final") or g.get("home_score") is None or g.get("away_score") is None:
             continue
-        row = {"game_id": g["game_id"], "date": g["date"], "league": "NBA",
+        row = {"game_id": g["game_id"], "date": g["date"], "league": league,
                "home_team": g["home_name"] or g["home_code"], "away_team": g["away_name"] or g["away_code"],
                "home_code": g["home_code"], "away_code": g["away_code"],
                "home_score": g["home_score"], "away_score": g["away_score"],
                "home_quarter_scores": g["home_quarter_scores"], "away_quarter_scores": g["away_quarter_scores"],
                "status": "FINAL",
-               "event_key": f"NBA|{g['date']}|{g['away_code']}@{g['home_code']}"}
+               "event_key": f"{league}|{g['date']}|{g['away_code']}@{g['home_code']}"}
         ok, _ = validate_official_final(row)
         if ok:
             out.append(row)
