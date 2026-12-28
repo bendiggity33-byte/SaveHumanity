@@ -10,6 +10,8 @@
 
 ## 2. Real realized demo trades (n = 2)
 
+> **UNVERIFIED against Kalshi fills (sh22b68fa5, see FILLS_VERIFICATION__sh22b68fa5.md).** Run 52246127649 shows PHILAL's buy filled at **0.01** (DB says 0.02), its exit was five sell-NO maker fills under an order not in the DB, and OKCMIN has **no** sell fill at all. The totals below come from the DB and are not Kalshi-verified. Do not quote them as P&L.
+
 > **Maker-m1 column is NOT applicable on demo.** Live demo catalogue (sh2a16c81d, `reports/KALSHI-PAYLOAD-FEE-SERIES-AUDIT__sh2a16c81d.md` on main, 2026-12-25): `KXNBAGAME` is `fee_type=quadratic` (x1), so makers pay **no** fee on demo. The maker-m1 column is a production-only hypothetical kept for comparison. Taker is the only applicable demo scenario.
 
 | Trade | Ticker | Contracts | Entry $ | Exit $ (held side) | Gross $ | Fees taker $ | Net taker $ | ROI gross | ROI net (taker) | Net if maker-m1 $ |

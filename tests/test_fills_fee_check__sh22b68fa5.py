@@ -33,6 +33,20 @@ def test_taker_round_up_example_matches():
     assert r["comparison"] == "TAKER_MATCH"
 
 
+def test_one_centicent_below_ceiling_is_its_own_class_not_a_match():
+    # Real demo fill (run 52246127649): 9 @ 0.36 -> raw 0.145152, ceiling 0.1452,
+    # observed 0.1451 (floor). Exact-match must NOT absorb this.
+    r = ff.compare_fill(_fill(count_fp="9.00", yes_price_dollars="0.3600", fee_cost="0.1451"))
+    assert r["comparison"] == "TAKER_ONE_CENTICENT_BELOW"
+    assert r["delta_vs_official"] == "-0.0001"
+    assert r["matches_centicent"] is False
+
+
+def test_one_centicent_above_ceiling_is_a_mismatch():
+    r = ff.compare_fill(_fill(count_fp="9.00", yes_price_dollars="0.3600", fee_cost="0.1453"))
+    assert r["comparison"] == "TAKER_MISMATCH"
+
+
 def test_taker_mismatch_is_flagged():
     r = ff.compare_fill(_fill(fee_cost="0.2000"))
     assert r["comparison"] == "TAKER_MISMATCH"

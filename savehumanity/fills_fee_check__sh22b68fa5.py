@@ -78,12 +78,25 @@ def compare_fill(fill: dict) -> dict:
         return out
     if is_taker:
         predicted = taker_fee_usd(price, count, 1)
+        delta = observed - predicted
         out["fee_predicted_official"] = str(predicted)
-        out["delta_vs_official"] = str(observed - predicted)
-        out["matches_centicent"] = abs(observed - predicted) <= CENTICENT
-        out["matches_whole_cent"] = ceil_to_cent(observed) == ceil_to_cent(predicted)
-        out["comparison"] = "TAKER_MATCH" if out["matches_centicent"] else (
-            "TAKER_MATCH_WHOLE_CENT" if out["matches_whole_cent"] else "TAKER_MISMATCH")
+        out["delta_vs_official"] = str(delta)
+        out["matches_centicent"] = delta == 0
+        # Whole-cent presentation check: only meaningful when the observed fee IS a whole
+        # cent (PDF table convention). A +1 centicent overcharge must not pass this.
+        out["matches_whole_cent"] = (observed == ceil_to_cent(observed)
+                                     and ceil_to_cent(observed) == ceil_to_cent(predicted))
+        # Exact ceiling match is the rule for ~97% of fills. Some fills sit exactly one
+        # centicent BELOW the ceiling (observed fits ROUND_FLOOR). That is reported
+        # separately, never folded into an exact match. Cause unknown; <= $0.0001 per fill.
+        if delta == 0:
+            out["comparison"] = "TAKER_MATCH"
+        elif delta == -CENTICENT:
+            out["comparison"] = "TAKER_ONE_CENTICENT_BELOW"
+        elif out["matches_whole_cent"]:
+            out["comparison"] = "TAKER_MATCH_WHOLE_CENT"
+        else:
+            out["comparison"] = "TAKER_MISMATCH"
     else:
         zero = maker_fee_usd(price, count, 0)
         unit = Decimal("0.0175") * count * price * (Decimal(1) - price)

@@ -36,7 +36,15 @@ The open-issue check found claims that overlap this session. Per the standing ru
 - Tests: `tests/test_fills_fee_check__sh22b68fa5.py` (14 offline tests, including a fake-client test that every request is GET).
 - Demo host: the client uses `https://external-api.demo.kalshi.co/trade-api/v2` (from `config.py`, as documented in `docs/08_kalshi_demo_api.md`). The docs example host `external-api-read.kalshi.com` is not a demo host and was not used.
 - The workflow `fills-fee-check__sh22b68fa5.yml` was added in `a8a83c6` and **removed** in the follow-up commit, to avoid a second live run on the same account as #102. GitHub also does not register a workflow from a non-default branch (dispatch returned HTTP 404), so it could not have run anyway.
-- **No S31 live run happened in this session.**
+- **One S31 run DID happen, unintentionally.** Pushing `883f64c` triggered the workflow (push trigger on its own paths). Run **52246127649** did a read-only paginated `GET /portfolio/fills` and committed a sanitized result. This overlapped #102. The workflow was removed in the follow-up commit. The data is in `FILLS_VERIFICATION__sh22b68fa5.md`.
+- The first plan was to stop before any live pull. The push-trigger behaviour was not foreseen. The lesson is recorded in SUGGESTIONS S38.
+
+## What the fills changed (summary)
+
+- The DB's "8 resting" orders are **filled** on Kalshi. The $0.92 is their realized fee.
+- PHILAL's buy filled at 0.01, not 0.02. Its exit was a sell-NO under an order not in the DB. The DB and audit figures for PHILAL are unverified.
+- OKCMIN has **no** exit fill on Kalshi. Its +0.66 is unverified.
+- The DB covers 10 of 1,176 account orders. Account-level P&L cannot come from this DB.
 
 ## Verification performed this session
 
@@ -48,4 +56,4 @@ The open-issue check found claims that overlap this session. Per the standing ru
 
 ## Resume from here
 
-(a) S31 fill-level fee check: handed to #102 (trade-integrity audit). Offer `savehumanity/fills_fee_check__sh22b68fa5.py` as the offline comparator; do not dispatch a second live pull from this branch. (b) Ratify or reject S30 (`SETTLEMENT-FEE-AWARE-v2`) as a pre-registration before anything touches settlement. (c) 8-vs-4 resting conflict: owned by #196 / #282 / #229. Not worked here. (d) Collapse duplicate settled paper rows (F-LEDGER-3) before any ROI is quoted.
+(a) Fill-level evidence is in `FILLS_VERIFICATION__sh22b68fa5.md` (1,302 fills). Hand to #102. No further live pull from this branch. (b) Ratify or reject S30 (`SETTLEMENT-FEE-AWARE-v2`) as a pre-registration before anything touches settlement. (c) 8-vs-4 resting conflict: owned by #196 / #282 / #229. Not worked here. (d) Collapse duplicate settled paper rows (F-LEDGER-3) before any ROI is quoted.

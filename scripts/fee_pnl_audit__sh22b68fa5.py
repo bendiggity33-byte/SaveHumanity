@@ -140,6 +140,10 @@ def render_md(doc: dict) -> str:
     L.append("- Maker: `round_up(M × 0.0175 × C × P × (1−P))`; M defaults to **0** (no maker fee) "
              "unless a series lists a multiplier. Fees only on fills. No settlement fee.\n")
     L.append("## 2. Real realized demo trades (n = %d)\n" % s["n"])
+    L.append("> **UNVERIFIED against Kalshi fills (sh22b68fa5, see FILLS_VERIFICATION__sh22b68fa5.md).** "
+             "Run 52246127649 shows PHILAL's buy filled at **0.01** (DB says 0.02), its exit was five "
+             "sell-NO maker fills under an order not in the DB, and OKCMIN has **no** sell fill at all. "
+             "The totals below come from the DB and are not Kalshi-verified. Do not quote them as P&L.\n")
     if s["n"]:
         L.append("> **Maker-m1 column is NOT applicable on demo.** Live demo catalogue (sh2a16c81d, "
                  "`reports/KALSHI-PAYLOAD-FEE-SERIES-AUDIT__sh2a16c81d.md` on main, 2026-12-25): "
