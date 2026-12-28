@@ -1,7 +1,7 @@
 {
- "fetched_at": 1798290895.003797,
+ "fetched_at": 1798377419.8969166,
  "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261226",
- "sha256": "d1f28ab2852ec56b0edce978d30217d5d2b27d710eff1d8446124d0bcb516b9c",
+ "sha256": "5121777b782fa6e783332023af2112701068eb959a01addf54469f83d48d90f7",
  "games": [
   {
    "game_id": "401874417",
@@ -9,18 +9,28 @@
    "home": {
     "team": "Northwestern Wildcats",
     "abbrev": "NU",
-    "score": 0,
-    "linescores": [],
-    "record": "7-5"
+    "score": 20,
+    "linescores": [
+     0.0,
+     7.0,
+     3.0,
+     10.0
+    ],
+    "record": "8-5"
    },
    "away": {
     "team": "Virginia Cavaliers",
     "abbrev": "UVA",
-    "score": 0,
-    "linescores": [],
-    "record": "7-5"
+    "score": 14,
+    "linescores": [
+     0.0,
+     7.0,
+     0.0,
+     7.0
+    ],
+    "record": "7-6"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Virginia Cavaliers at Northwestern Wildcats"
   },
   {
@@ -29,18 +39,28 @@
    "home": {
     "team": "Pittsburgh Panthers",
     "abbrev": "PITT",
-    "score": 0,
-    "linescores": [],
-    "record": "6-6"
+    "score": 17,
+    "linescores": [
+     0.0,
+     10.0,
+     7.0,
+     0.0
+    ],
+    "record": "6-7"
    },
    "away": {
     "team": "James Madison Dukes",
     "abbrev": "JMU",
-    "score": 0,
-    "linescores": [],
-    "record": "9-3"
+    "score": 31,
+    "linescores": [
+     7.0,
+     14.0,
+     7.0,
+     3.0
+    ],
+    "record": "10-3"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "James Madison Dukes at Pittsburgh Panthers"
   },
   {
@@ -49,18 +69,28 @@
    "home": {
     "team": "North Carolina Tar Heels",
     "abbrev": "UNC",
-    "score": 0,
-    "linescores": [],
-    "record": "6-6"
+    "score": 14,
+    "linescores": [
+     7.0,
+     0.0,
+     0.0,
+     7.0
+    ],
+    "record": "6-7"
    },
    "away": {
     "team": "Illinois Fighting Illini",
     "abbrev": "ILL",
-    "score": 0,
-    "linescores": [],
-    "record": "6-6"
+    "score": 35,
+    "linescores": [
+     7.0,
+     7.0,
+     14.0,
+     7.0
+    ],
+    "record": "7-6"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Illinois Fighting Illini at North Carolina Tar Heels"
   },
   {
@@ -69,18 +99,28 @@
    "home": {
     "team": "Central Michigan Chippewas",
     "abbrev": "CMU",
-    "score": 0,
-    "linescores": [],
-    "record": "6-6"
+    "score": 24,
+    "linescores": [
+     7.0,
+     10.0,
+     7.0,
+     0.0
+    ],
+    "record": "6-7"
    },
    "away": {
     "team": "Marshall Thundering Herd",
     "abbrev": "MRSH",
-    "score": 0,
-    "linescores": [],
-    "record": "7-5"
+    "score": 41,
+    "linescores": [
+     7.0,
+     14.0,
+     3.0,
+     17.0
+    ],
+    "record": "8-5"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Marshall Thundering Herd at Central Michigan Chippewas"
   },
   {
@@ -89,18 +129,28 @@
    "home": {
     "team": "UCF Knights",
     "abbrev": "UCF",
-    "score": 0,
-    "linescores": [],
-    "record": "6-6"
+    "score": 24,
+    "linescores": [
+     0.0,
+     10.0,
+     7.0,
+     7.0
+    ],
+    "record": "7-6"
    },
    "away": {
     "team": "Minnesota Golden Gophers",
     "abbrev": "MINN",
-    "score": 0,
-    "linescores": [],
-    "record": "6-6"
+    "score": 3,
+    "linescores": [
+     3.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "record": "6-7"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Minnesota Golden Gophers at UCF Knights"
   }
  ]

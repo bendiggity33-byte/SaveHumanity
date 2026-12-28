@@ -1,10 +1,19 @@
 name: Deploy Dashboard (GitHub Pages)
 # UID: deploy_dashboard__sh05e56a7778408887 — requires Settings > Pages > GitHub Actions (Issue #1).
+#
+# SUPERSEDED (defect #158, claim #186, session arena/38396c98): the live site is
+# published from docs/ by pages.yml (build_type=workflow, verified live
+# 2026-12-25). This workflow uploaded the LEGACY dashboard/ surface and:
+#   - fired on nearly every push to main (paths: data/** matches all evidence
+#     workflows), at 22:22:23Z 2026-12-26 it SUCCEEDED and flipped the public
+#     site to the stale legacy copy until the next docs/ deploy re-flipped it;
+#   - failed in 0s on every agent-branch push (github-pages environment branch
+#     policy allows main only), showing red checks on otherwise-green PRs.
+# Push triggers removed; dispatch kept for deliberate manual use only (note:
+# dispatching this REPLACES the public site with the legacy dashboard/ until
+# the next docs/ deploy — prefer pages.yml).
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ["dashboard/**", "data/**", "reports/**", ".github/workflows/deploy_dashboard__sh05e56a7778408887.yml"]
 permissions:
   contents: read
   pages: write

@@ -5,34 +5,34 @@ Demo account only. No real-money trades.
 
 ## Summary
 
-- Trades recorded: 28 (live demo: 16, replay: 12)
-- Settled trades: 13
-- Total PnL (demo): $35.86
-- ROI (demo): 33.30%
-- Gate evaluations logged: 53
-- Sharp jumps (>= $0.10) detected: 4
+- Trades recorded: 33 (live demo: 21, replay: 12)
+- Settled trades: 24
+- Total PnL (demo): $41.71
+- ROI (demo): 35.99%
+- Gate evaluations logged: 43
+- Sharp jumps (>= $0.10) detected: 20
 
 ## Best performing trades (ranked)
 
 | # | Event | Side | Price | Stake | PnL | ROI |
 |---|-------|------|-------|-------|-----|-----|
-| 1 | BT-NFL-2002 (replay) | yes | $0.45 | $9.90 | $12.10 | 122.2% |
-| 2 | BT-NBA-1004 (replay) | yes | $0.56 | $9.52 | $7.48 | 78.6% |
-| 3 | BT-NBA-1011 (replay) | yes | $0.56 | $9.52 | $7.48 | 78.6% |
-| 4 | BT-NBA-1018 (replay) | yes | $0.46 | $4.60 | $5.40 | 117.4% |
-| 5 | BT-NBA-1009 (replay) | yes | $0.49 | $4.90 | $5.10 | 104.1% |
-| 6 | BT-NBA-1015 (replay) | yes | $0.39 | $2.34 | $3.66 | 156.4% |
-| 7 | BT-NBA-1002 (replay) | yes | $0.47 | $2.35 | $2.65 | 112.8% |
-| 8 | BT-NFL-2005 (replay) | yes | $0.48 | $2.40 | $2.60 | 108.3% |
-| 9 | BT-NBA-1017 (replay) | yes | $0.70 | $2.10 | $0.90 | 42.9% |
-| 10 | BT-NBA-1019 (replay) | yes | $0.42 | $2.10 | $-2.10 | -100.0% |
+| 1 | ESPN-401910195 | yes | $0.10 | $1.80 | $17.20 | 955.6% |
+| 2 | BT-NFL-2002 (replay) | yes | $0.45 | $9.90 | $12.10 | 122.2% |
+| 3 | BT-NBA-1004 (replay) | yes | $0.56 | $9.52 | $7.48 | 78.6% |
+| 4 | BT-NBA-1011 (replay) | yes | $0.56 | $9.52 | $7.48 | 78.6% |
+| 5 | BT-NBA-1018 (replay) | yes | $0.46 | $4.60 | $5.40 | 117.4% |
+| 6 | BT-NBA-1009 (replay) | yes | $0.49 | $4.90 | $5.10 | 104.1% |
+| 7 | ESPN-401910188 | yes | $0.34 | $2.01 | $3.99 | 198.5% |
+| 8 | BT-NBA-1015 (replay) | yes | $0.39 | $2.34 | $3.66 | 156.4% |
+| 9 | BT-NBA-1002 (replay) | yes | $0.47 | $2.35 | $2.65 | 112.8% |
+| 10 | BT-NFL-2005 (replay) | yes | $0.48 | $2.40 | $2.60 | 108.3% |
 
 ## Best performing event types (ranked)
 
 | Event type | Trades | PnL | ROI |
 |------------|--------|-----|-----|
 | sports_full_game_backtest | 12 | $38.25 | 67.4% |
-| sports_full_game | 16 | $-2.39 | -4.7% |
+| sports_full_game | 21 | $3.46 | 5.9% |
 
 ## Every trade: reasoning
 
@@ -52,7 +52,7 @@ Demo account only. No real-money trades.
 - **Exit reasoning:** Hold to resolution; settle from official final score feed.
 - **Gates:** 9 passed — 9/10 gates passed (90% vs required 75%); disagreement=0.346, EV=+0.066, luck_z=-0.56
 - **Price / time:** $0.21 at 2026-12-25T23:14:17Z
-- **Outcome:** open | PnL: $0.00
+- **Outcome:** no | PnL: $-2.36 | final 23-41
 
 ### ESPN-401873144 — TRADE [LIVE DEMO]
 
@@ -61,7 +61,7 @@ Demo account only. No real-money trades.
 - **Exit reasoning:** Hold to resolution; settle from official final score feed.
 - **Gates:** 9 passed — 9/10 gates passed (90% vs required 75%); disagreement=0.099, EV=+0.135, luck_z=+0.51
 - **Price / time:** $0.41 at 2026-12-25T23:14:17Z
-- **Outcome:** open | PnL: $0.00
+- **Outcome:** no | PnL: $-2.43 | final 6-16
 
 ### ESPN-401873142 — TRADE [LIVE DEMO]
 
@@ -79,7 +79,7 @@ Demo account only. No real-money trades.
 - **Exit reasoning:** Hold to resolution; settle from official final score feed.
 - **Gates:** 9 passed — 9/10 gates passed (90% vs required 75%); disagreement=0.224, EV=+0.137, luck_z=+0.73
 - **Price / time:** $0.40 at 2026-12-25T23:14:17Z
-- **Outcome:** open | PnL: $0.00
+- **Outcome:** no | PnL: $-2.37 | final 23-20
 
 ### ESPN-401873150 — TRADE [LIVE DEMO]
 
@@ -88,7 +88,7 @@ Demo account only. No real-money trades.
 - **Exit reasoning:** Hold to resolution; settle from official final score feed.
 - **Gates:** 9 passed — 9/10 gates passed (90% vs required 75%); disagreement=0.159, EV=+0.148, luck_z=-1.17
 - **Price / time:** $0.33 at 2026-12-25T23:14:18Z
-- **Outcome:** open | PnL: $0.00
+- **Outcome:** no | PnL: $-2.27 | final 20-22
 
 ### ESPN-401873152 — TRADE [LIVE DEMO]
 
@@ -151,7 +151,7 @@ Demo account only. No real-money trades.
 - **Exit reasoning:** Hold to resolution; settle from official final score feed.
 - **Gates:** 9 passed — 9/10 gates passed (90% vs required 75%); disagreement=0.082, EV=+0.048, luck_z=+1.61
 - **Price / time:** $0.28 at 2026-12-26T06:13:16Z
-- **Outcome:** open | PnL: $0.00
+- **Outcome:** no | PnL: $-2.28 | final 17-31
 
 ### ESPN-401910189 — TRADE [LIVE DEMO]
 
@@ -160,7 +160,7 @@ Demo account only. No real-money trades.
 - **Exit reasoning:** Hold to resolution; settle from official final score feed.
 - **Gates:** 8 passed — 8/10 gates passed (80% vs required 75%); disagreement=0.225, EV=-0.061, luck_z=-1.12
 - **Price / time:** $0.43 at 2026-12-26T16:31:34Z
-- **Outcome:** open | PnL: $0.00
+- **Outcome:** no | PnL: $-2.17 | final 114-118
 
 ### ESPN-401910188 — TRADE [LIVE DEMO]
 
@@ -169,7 +169,7 @@ Demo account only. No real-money trades.
 - **Exit reasoning:** Hold to resolution; settle from official final score feed.
 - **Gates:** 9 passed — 9/10 gates passed (90% vs required 75%); disagreement=0.074, EV=-0.107, luck_z=+0.32
 - **Price / time:** $0.34 at 2026-12-26T16:31:34Z
-- **Outcome:** open | PnL: $0.00
+- **Outcome:** yes | PnL: $3.99 | final 107-111
 
 ### ESPN-401874419 — TRADE [LIVE DEMO]
 
@@ -178,6 +178,51 @@ Demo account only. No real-money trades.
 - **Exit reasoning:** Hold to resolution; settle from official final score feed.
 - **Gates:** 8 passed — 8/10 gates passed (80% vs required 75%); disagreement=0.250, EV=+0.139, luck_z=+2.24
 - **Price / time:** $0.43 at 2026-12-26T21:31:22Z
+- **Outcome:** no | PnL: $-2.17 | final 14-35
+
+### ESPN-401910199 — TRADE [LIVE DEMO]
+
+- **Market / side:** `KXNBAGAME-26DEC27MILORL-ORL` — yes
+- **Entry reasoning:** Buy YES on ORL at $0.76: model 0.825 (home 0.825) vs market 0.768 after fees (EV +0.057); estimators A=0.781 B=0.869, disagreement 0.088; luck_z -0.44; 0.25 unit (Low confidence); pick hash 0b0b475c8cca06ff published before tip.
+- **Exit reasoning:** Hold to resolution; settle from official final score feed.
+- **Gates:** 8 passed — 8/10 gates passed (80% vs required 75%); disagreement=0.088, EV=+0.057, luck_z=-0.44
+- **Price / time:** $0.76 at 2026-12-27T16:33:39Z
+- **Outcome:** open | PnL: $0.00
+
+### ESPN-401910195 — TRADE [LIVE DEMO]
+
+- **Market / side:** `KXNBAGAME-26DEC27OKCHOU-OKC` — yes
+- **Entry reasoning:** Buy YES on OKC at $0.10: model 0.190 (home 0.810) vs market 0.101 after fees (EV +0.089); estimators A=0.719 B=0.902, disagreement 0.183; luck_z -0.59; 0.25 unit (Low confidence); pick hash 39dc1539e1bd4e6c published before tip.
+- **Exit reasoning:** Hold to resolution; settle from official final score feed.
+- **Gates:** 9 passed — 9/10 gates passed (90% vs required 75%); disagreement=0.183, EV=+0.089, luck_z=-0.59
+- **Price / time:** $0.10 at 2026-12-27T16:33:39Z
+- **Outcome:** yes | PnL: $17.20 | final 102-119
+
+### ESPN-401873148 — TRADE [LIVE DEMO]
+
+- **Market / side:** `KXNFLGAME-26DEC27ARINO-NO` — yes
+- **Entry reasoning:** Buy YES on NO at $0.77: model 0.678 (home 0.678) vs market 0.778 after fees (EV -0.100); estimators A=0.718 B=0.638, disagreement 0.080; luck_z +0.85; 0.25 unit (Low confidence); pick hash fccfa306ae4c176f published before tip.
+- **Exit reasoning:** Hold to resolution; settle from official final score feed.
+- **Gates:** 8 passed — 8/10 gates passed (80% vs required 75%); disagreement=0.080, EV=-0.100, luck_z=+0.85
+- **Price / time:** $0.77 at 2026-12-27T17:59:05Z
+- **Outcome:** yes | PnL: $0.47 | final 41-16
+
+### ESPN-401873151 — TRADE [LIVE DEMO]
+
+- **Market / side:** `KXNFLGAME-26DEC27NENYJ-NYJ` — yes
+- **Entry reasoning:** Buy YES on NYJ at $0.88: model 0.539 (home 0.539) vs market 0.887 after fees (EV -0.348); estimators A=0.579 B=0.500, disagreement 0.079; luck_z -0.65; 0.25 unit (Low confidence); pick hash d27a5199e279a9a5 published before tip.
+- **Exit reasoning:** Hold to resolution; settle from official final score feed.
+- **Gates:** 8 passed — 8/10 gates passed (80% vs required 75%); disagreement=0.079, EV=-0.348, luck_z=-0.65
+- **Price / time:** $0.88 at 2026-12-27T19:16:45Z
+- **Outcome:** yes | PnL: $0.24 | final 34-0
+
+### ESPN-401873153 — TRADE [LIVE DEMO]
+
+- **Market / side:** `KXNFLGAME-26DEC27SFKC-SF` — yes
+- **Entry reasoning:** Buy YES on SF at $0.54: model 0.587 (home 0.413) vs market 0.552 after fees (EV +0.035); estimators A=0.562 B=0.263, disagreement 0.299; luck_z +1.32; 0.25 unit (Low confidence); pick hash 8a1ad54aa64a87ce published before tip.
+- **Exit reasoning:** Hold to resolution; settle from official final score feed.
+- **Gates:** 8 passed — 8/10 gates passed (80% vs required 75%); disagreement=0.299, EV=+0.035, luck_z=+1.32
+- **Price / time:** $0.54 at 2026-12-27T21:02:29Z
 - **Outcome:** open | PnL: $0.00
 
 ### BT-NBA-1000 — TRADE [REPLAY]
@@ -290,19 +335,16 @@ Demo account only. No real-money trades.
 
 ## Rejected opportunities (why we did not trade)
 
-- ESPN-401873146: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.176, EV=-0.058, luck_z=-0.96
-- ESPN-401873148: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.101, EV=-0.072, luck_z=+0.85
-- ESPN-401873151: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.237, EV=-0.132, luck_z=-0.65
-- ESPN-401873153: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.330, EV=-0.009, luck_z=+1.32
-- ESPN-401874320: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.202, EV=-0.036, luck_z=+23.22
+- ESPN-401910197: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.253, EV=-0.126, luck_z=+1.55
+- ESPN-401910200: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.402, EV=-0.240, luck_z=-0.75
+- ESPN-401910199: failed gates ['estimator_agreement', 'expected_value_edge', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.129, EV=+0.001, luck_z=-0.44
+- ESPN-401874320: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.200, EV=-0.040, luck_z=+23.22
 - ESPN-401874342: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.690, EV=-0.528, luck_z=+24.25
-- ESPN-401874420: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.322, EV=-0.269, luck_z=+4.90
 - ESPN-401874425: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates passed (50% vs required 75%); disagreement=0.100, EV=+0.023, luck_z=+2.51
 - ESPN-401874428: failed gates ['estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates passed (50% vs required 75%); disagreement=0.141, EV=-0.116, luck_z=+2.49
 - ESPN-401874430: failed gates ['estimator_agreement', 'expected_value_edge', 'market_liquidity'] — 7/10 gates passed (70% vs required 75%); disagreement=0.181, EV=-0.108, luck_z=+1.55
 - ESPN-401874396: failed gates ['estimator_agreement', 'expected_value_edge', 'market_liquidity', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.122, EV=-0.018, luck_z=+1.63
 - ESPN-401874433: failed gates ['estimator_agreement', 'expected_value_edge', 'market_liquidity', 'risk_reward'] — 6/10 gates passed (60% vs required 75%); disagreement=0.206, EV=-0.218, luck_z=+1.32
-- ESPN-401912976: failed gates ['estimator_agreement', 'luck_band', 'risk_reward'] — 7/10 gates passed (70% vs required 75%); disagreement=0.239, EV=+0.323, luck_z=+5.14
 - BT-NBA-1000: failed gates ['data_freshness_provenance', 'estimator_agreement', 'injury_certainty', 'market_liquidity'] — 7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known
 - BT-NBA-1001: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known
 - BT-NBA-1002: failed gates ['data_freshness_provenance', 'estimator_agreement', 'luck_band', 'market_liquidity'] — 7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known
@@ -310,6 +352,9 @@ Demo account only. No real-money trades.
 - BT-NBA-1004: failed gates ['data_freshness_provenance', 'luck_band', 'market_liquidity', 'risk_reward'] — 7/10 gates effective (70%) after 1 replay waiver(s); replay game, settlement known
 - BT-NBA-1005: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'luck_band', 'injury_certainty', 'market_liquidity'] — 5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known
 - BT-NBA-1006: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'luck_band', 'market_liquidity', 'risk_reward'] — 5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known
+- BT-NBA-1007: failed gates ['data_freshness_provenance', 'estimator_agreement', 'expected_value_edge', 'luck_band', 'injury_certainty', 'market_liquidity'] — 5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known
+- BT-NBA-1008: failed gates ['data_freshness_provenance', 'luck_band', 'injury_certainty', 'market_liquidity', 'risk_reward'] — 6/10 gates effective (60%) after 1 replay waiver(s); replay game, settlement known
+- BT-NBA-1010: failed gates ['data_freshness_provenance', 'expected_value_edge', 'luck_band', 'injury_certainty', 'market_liquidity', 'risk_reward'] — 5/10 gates effective (50%) after 1 replay waiver(s); replay game, settlement known
 
 ## Daily parlay — players clearing the line in 9 of their last 10
 
@@ -332,8 +377,24 @@ the rho-adjusted price is the one used for any gated parlay position.
 
 - KXNBAGAME-26DEC25LALGSW-LAL: $0.41 -> $0.51 (+0.10) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
 - KXHIGHNY-26DEC25-T45: $0.45 -> $0.58 (+0.13) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXMVEONEMISS-S2026O25XO246Y73OHYLB-JFXZBOEZJ: $0.45 -> $0.01 (-0.44) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXDEMOFUTHOURLY-26DEC27H03-UP: $0.57 -> $0.77 (+0.20) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXDEMOFUTHOURLY-26DEC27H03-UP: $0.77 -> $0.58 (-0.18) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXDEMOFUTHOURLY-26DEC27H03-UP: $0.63 -> $0.86 (+0.23) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXDEMOFUTHOURLY-26DEC27H22-UP: $0.76 -> $0.30 (-0.46) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXDEMOFUTHOURLY-26DEC27H22-UP: $0.30 -> $0.55 (+0.25) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXDEMOFUTHOURLY-26DEC27H22-UP: $0.55 -> $0.30 (-0.25) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
+- KXDEMOFUTHOURLY-26DEC27H22-UP: $0.30 -> $0.56 (+0.27) — sources: https://www.nba.com, https://www.nfl.com, https://www.espn.com
 - KXNBAGAME-26DEC25LALGSW-LAL: $0.41 -> $0.51 (+0.10) — sources: https://www.weather.gov, https://www.noaa.gov
 - KXHIGHNY-26DEC25-T45: $0.45 -> $0.58 (+0.13) — sources: https://www.weather.gov, https://www.noaa.gov
+- KXMVEONEMISS-S2026O25XO246Y73OHYLB-JFXZBOEZJ: $0.45 -> $0.01 (-0.44) — sources: https://www.weather.gov, https://www.noaa.gov
+- KXDEMOFUTHOURLY-26DEC27H03-UP: $0.57 -> $0.77 (+0.20) — sources: https://www.weather.gov, https://www.noaa.gov
+- KXDEMOFUTHOURLY-26DEC27H03-UP: $0.77 -> $0.58 (-0.18) — sources: https://www.weather.gov, https://www.noaa.gov
+- KXDEMOFUTHOURLY-26DEC27H03-UP: $0.63 -> $0.86 (+0.23) — sources: https://www.weather.gov, https://www.noaa.gov
+- KXDEMOFUTHOURLY-26DEC27H22-UP: $0.76 -> $0.30 (-0.46) — sources: https://www.weather.gov, https://www.noaa.gov
+- KXDEMOFUTHOURLY-26DEC27H22-UP: $0.30 -> $0.55 (+0.25) — sources: https://www.weather.gov, https://www.noaa.gov
+- KXDEMOFUTHOURLY-26DEC27H22-UP: $0.55 -> $0.30 (-0.25) — sources: https://www.weather.gov, https://www.noaa.gov
+- KXDEMOFUTHOURLY-26DEC27H22-UP: $0.30 -> $0.56 (+0.27) — sources: https://www.weather.gov, https://www.noaa.gov
 
 ## Questions to significantly increase performance
 

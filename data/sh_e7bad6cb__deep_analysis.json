@@ -1,24 +1,26 @@
 {
  "session": "sh_e7bad6cb",
- "generated_at": "2026-12-26T21:17:00.920594+00:00",
+ "generated_at": "2026-12-26T22:45:51.934411+00:00",
  "demo_only": true,
  "live_refresh_attempt": {
-  "attempted_at": "2026-12-26T21:16:59.220412+00:00",
+  "attempted_at": "2026-12-26T22:45:50.854608+00:00",
   "kalshi_demo_public": {
-   "ok": false,
-   "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+   "ok": true,
+   "http": 200,
+   "sample_ticker": "KXMVEONEMISS-S20267URJFGONEYOJ7JWM-AL4JZBFDE"
   },
   "espn_nba_scoreboard": {
-   "ok": false,
-   "error": "URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>"
+   "ok": true,
+   "http": 200,
+   "events": 8
   }
  },
  "data_coverage": {
   "live_gate_evals": 27,
   "sim_results": 27,
   "backtest_evals": 26,
-  "ledger_records": 31,
-  "live_trades": 15,
+  "ledger_records": 33,
+  "live_trades": 16,
   "live_settled": 1,
   "backtest_trades": 12,
   "finals_rows": 34,
@@ -26,14 +28,14 @@
  },
  "ledger_chain": {
   "ok": true,
-  "records": 31,
+  "records": 33,
   "linkage_breaks": [],
   "method": "prev_hash continuity in file order (full re-hash in savehumanity.ledger)"
  },
  "portfolio_snapshot": {
-  "bankroll": 886.7,
+  "bankroll": 879.75,
   "realized_pnl_usd": -2.39,
-  "open_positions": 14,
+  "open_positions": 15,
   "win_rate": 0.0,
   "order_mode": "demo_api"
  },
@@ -55,15 +57,15 @@
   },
   "disagreement_live_slate": {
    "n": 27,
-   "mean": 0.1859,
-   "median": 0.1756,
+   "mean": 0.1981,
+   "median": 0.1806,
    "frac_over_0.10_gate": 0.7407,
-   "corr_disagreement_vs_abs_blend_minus_market": 0.1447
+   "corr_disagreement_vs_abs_blend_minus_market": 0.0533
   },
   "estimator_ab_means": {
    "A": 0.587,
-   "B": 0.4978,
-   "mc_se_mean": 0.005813
+   "B": 0.483,
+   "mc_se_mean": 0.005803
   }
  },
  "gate_ablation": {
@@ -79,7 +81,7 @@
    {
     "gate": "estimator_agreement",
     "n": 53,
-    "pass_rate": 0.283,
+    "pass_rate": 0.3019,
     "win_rate_when_pass": null,
     "win_rate_when_fail": null,
     "n_with_outcome": 0
@@ -87,7 +89,7 @@
    {
     "gate": "expected_value_edge",
     "n": 53,
-    "pass_rate": 0.434,
+    "pass_rate": 0.4717,
     "win_rate_when_pass": null,
     "win_rate_when_fail": null,
     "n_with_outcome": 0
@@ -111,7 +113,7 @@
    {
     "gate": "market_liquidity",
     "n": 53,
-    "pass_rate": 0.3774,
+    "pass_rate": 0.3585,
     "win_rate_when_pass": null,
     "win_rate_when_fail": null,
     "n_with_outcome": 0
@@ -135,7 +137,7 @@
    {
     "gate": "risk_reward",
     "n": 53,
-    "pass_rate": 0.4717,
+    "pass_rate": 0.4906,
     "win_rate_when_pass": null,
     "win_rate_when_fail": null,
     "n_with_outcome": 0
@@ -51779,11 +51781,11 @@
  ],
  "time_price_seed_series": {
   "provenance": {
-   "source": "simulated_seed",
-   "note": "Price-vs-time seed paths generated deterministically from the seeded market prices so the time/price analytics and jump detector have input offline. Every row is labelled simulated_seed. Live runs replace this with real Kalshi demo orderbook snapshots from the WebSocket feed.",
-   "seed_fallback": true
+   "source": "kalshi_demo_ws",
+   "note": "Live demo WebSocket ticker snapshots (price vs time, seconds).",
+   "retrieved_at": 1798323273.7267413
   },
-  "series": 5,
+  "series": 12,
   "rows": [
    {
     "ticker": "KXNBAGAME-26DEC25BOSNYK-BOS",
@@ -52198,6 +52200,26 @@
    "settlement_stamp": null,
    "demo_simulated": false,
    "placed_at_iso": "2026-12-26T16:31:34Z"
+  },
+  {
+   "game_id": "ESPN-401874419",
+   "league": "NCAA_FOOTBALL",
+   "ticker": "KXNCAAFGAME-26DEC26ILLUNC-UNC",
+   "side": "yes",
+   "market_price": 0.435,
+   "model_prob": null,
+   "gates_passed": 8,
+   "confidence": "Low",
+   "contracts": 5,
+   "decision": "TRADE",
+   "entry_reasoning": "Buy YES on UNC at $0.43: model 0.591 (home 0.591) vs market 0.452 after fees (EV +0.139); estimators A=0.717 B=0.466, disagreement 0.250; luck_z +2.24; 0.25 unit (Low confidence); pick hash 6a54e5d9ac8d22fb published before tip.",
+   "exit_reasoning": "Hold to resolution; settle from official final score feed.",
+   "decision_reasoning": "8/10 gates passed (80% vs required 75%); disagreement=0.250, EV=+0.139, luck_z=+2.24",
+   "outcome": "open",
+   "pnl_usd": null,
+   "settlement_stamp": null,
+   "demo_simulated": false,
+   "placed_at_iso": "2026-12-26T21:31:22Z"
   }
  ],
  "open_questions": [

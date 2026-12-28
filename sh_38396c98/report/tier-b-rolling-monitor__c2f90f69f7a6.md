@@ -5,25 +5,26 @@
 ## Current state
 
 - **State:** `TIER-C`
-- **Reason:** insufficient sample: 5/40 matched games (fail closed until min_sample met)
-- **Generated (UTC):** 2026-12-26T22:24:20Z
+- **Reason:** insufficient sample: 13/40 matched games (fail closed until min_sample met)
+- **As of newest evidence:** 2026-12-27T13:42:43Z (outputs are deterministic: no wall-clock stamps; the workflow run log carries the wall-clock)
 - **History file:** sh_9ff923da/data/agreement/live-agreement__*.json
 
 ## Measured rolling window
 
 | Metric | Value | PROPOSED threshold | Check |
 | --- | --- | --- | --- |
-| Matched games (sample) | 5 | >= 40 | FAIL |
+| Matched games (sample) | 13 | >= 40 | FAIL |
 | Finals agreement | 1.0000 | >= 0.995 | PASS |
 | Winner agreement | 1.0000 | >= 0.990 | PASS |
 | Coverage (matched / distinct) | 1.0000 | >= 0.950 | PASS |
-| Stats fresh (<= 90 days) | yes | newest success 2026-12-26T21:40:00Z | PASS |
+| Stats fresh (<= 90 days) | yes | newest success 2026-12-27T13:42:43Z | PASS |
 
 ## Per-day detail (deduped: last successful record per game date)
 
 | Date | Run | Matched | Finals mism. | Winner mism. | Coverage gaps |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-25 | 2026-12-26T21:40:00 | 5 | 0 | 0 | 0 |
+| 2026-12-26 | 2026-12-27T13:42:43 | 8 | 0 | 0 | 0 |
 
 Skipped (no-comparison) dates, logged honestly and excluded: _none_
 

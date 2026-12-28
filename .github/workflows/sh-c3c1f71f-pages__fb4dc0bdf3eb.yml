@@ -3,15 +3,17 @@ name: sh-c3c1f71f dashboard (GitHub Pages)
 # The deploy artifact materializes index.html from the hash-named sources —
 # no unhashed files are committed (naming-rule exception lives only in the
 # deploy artifact, which is never committed).
+#
+# SUPERSEDED (defect #158 sweep, claim #186, session arena/38396c98 — this
+# file's lineage): every actions/deploy-pages call publishes to the repo's
+# ONE GitHub Pages site, so this workflow's deploys REPLACED the canonical
+# docs/ surface (published by pages.yml, verified live 2026-12-25). The
+# c3c1f71f site sources remain in-repo under sh_c3c1f71f/site/; push
+# triggers removed and dispatch kept for deliberate manual use only
+# (dispatching this REPLACES the public site with the c3c1f71f surface until
+# the next docs/ deploy — prefer pages.yml).
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "sh_c3c1f71f/site/**"
-      - "sh_c3c1f71f/data/generated/site/**"
-      - ".github/workflows/sh-c3c1f71f-pages__fb4dc0bdf3eb.yml"
-
 permissions:
   contents: read
   pages: write

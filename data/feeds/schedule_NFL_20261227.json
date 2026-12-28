@@ -1,0 +1,187 @@
+{
+ "fetched_at": 1798377420.5290766,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261227",
+ "sha256": "235d5eb19e5e434e64afe66409e56c97e7ba70eeaf3b795f93a04580d5b32b8f",
+ "games": [
+  {
+   "game_id": "401873146",
+   "date": "2026-12-27",
+   "home": {
+    "team": "Atlanta Falcons",
+    "abbrev": "ATL",
+    "score": 0,
+    "linescores": [],
+    "record": "4-10"
+   },
+   "away": {
+    "team": "Tampa Bay Buccaneers",
+    "abbrev": "TB",
+    "score": 0,
+    "linescores": [],
+    "record": "5-9"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Tampa Bay Buccaneers at Atlanta Falcons"
+  },
+  {
+   "game_id": "401873150",
+   "date": "2026-12-27",
+   "home": {
+    "team": "Miami Dolphins",
+    "abbrev": "MIA",
+    "score": 0,
+    "linescores": [],
+    "record": "1-13"
+   },
+   "away": {
+    "team": "Los Angeles Chargers",
+    "abbrev": "LAC",
+    "score": 0,
+    "linescores": [],
+    "record": "2-12"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Los Angeles Chargers at Miami Dolphins"
+  },
+  {
+   "game_id": "401873148",
+   "date": "2026-12-27",
+   "home": {
+    "team": "New Orleans Saints",
+    "abbrev": "NO",
+    "score": 0,
+    "linescores": [],
+    "record": "4-10"
+   },
+   "away": {
+    "team": "Arizona Cardinals",
+    "abbrev": "ARI",
+    "score": 0,
+    "linescores": [],
+    "record": "4-10"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Arizona Cardinals at New Orleans Saints"
+  },
+  {
+   "game_id": "401873151",
+   "date": "2026-12-27",
+   "home": {
+    "team": "New York Jets",
+    "abbrev": "NYJ",
+    "score": 0,
+    "linescores": [],
+    "record": "5-9"
+   },
+   "away": {
+    "team": "New England Patriots",
+    "abbrev": "NE",
+    "score": 0,
+    "linescores": [],
+    "record": "8-6"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "New England Patriots at New York Jets"
+  },
+  {
+   "game_id": "401873144",
+   "date": "2026-12-27",
+   "home": {
+    "team": "Pittsburgh Steelers",
+    "abbrev": "PIT",
+    "score": 0,
+    "linescores": [],
+    "record": "8-5-1"
+   },
+   "away": {
+    "team": "Carolina Panthers",
+    "abbrev": "CAR",
+    "score": 0,
+    "linescores": [],
+    "record": "8-6"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Carolina Panthers at Pittsburgh Steelers"
+  },
+  {
+   "game_id": "401873149",
+   "date": "2026-12-27",
+   "home": {
+    "team": "Baltimore Ravens",
+    "abbrev": "BAL",
+    "score": 0,
+    "linescores": [],
+    "record": "4-9-1"
+   },
+   "away": {
+    "team": "Cleveland Browns",
+    "abbrev": "CLE",
+    "score": 0,
+    "linescores": [],
+    "record": "8-6"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Cleveland Browns at Baltimore Ravens"
+  },
+  {
+   "game_id": "401873152",
+   "date": "2026-12-27",
+   "home": {
+    "team": "Las Vegas Raiders",
+    "abbrev": "LV",
+    "score": 0,
+    "linescores": [],
+    "record": "5-9"
+   },
+   "away": {
+    "team": "Tennessee Titans",
+    "abbrev": "TEN",
+    "score": 0,
+    "linescores": [],
+    "record": "3-11"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Tennessee Titans at Las Vegas Raiders"
+  },
+  {
+   "game_id": "401873153",
+   "date": "2026-12-27",
+   "home": {
+    "team": "Kansas City Chiefs",
+    "abbrev": "KC",
+    "score": 0,
+    "linescores": [],
+    "record": "9-5"
+   },
+   "away": {
+    "team": "San Francisco 49ers",
+    "abbrev": "SF",
+    "score": 0,
+    "linescores": [],
+    "record": "13-1"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "San Francisco 49ers at Kansas City Chiefs"
+  },
+  {
+   "game_id": "401873154",
+   "date": "2026-12-28",
+   "home": {
+    "team": "Dallas Cowboys",
+    "abbrev": "DAL",
+    "score": 0,
+    "linescores": [],
+    "record": "5-9"
+   },
+   "away": {
+    "team": "Jacksonville Jaguars",
+    "abbrev": "JAX",
+    "score": 0,
+    "linescores": [],
+    "record": "10-4"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Jacksonville Jaguars at Dallas Cowboys"
+  }
+ ]
+}

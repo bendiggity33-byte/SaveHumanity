@@ -63,3 +63,54 @@
 {"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-09fe49", "t_s": 1798319517}
 {"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-c5bc2b", "t_s": 1798321198}
 {"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-743a60", "t_s": 1798323037}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-26e790", "t_s": 1798324790}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-7635b0", "t_s": 1798326539}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-26-afbba5", "t_s": 1798328276}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-7094b2", "t_s": 1798329944}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-62372c", "t_s": 1798333410}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-f3f48c", "t_s": 1798336786}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-05fc74", "t_s": 1798339345}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-df4283", "t_s": 1798342121}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-583a7b", "t_s": 1798345172}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-320661", "t_s": 1798348400}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-ddc78c", "t_s": 1798350692}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-330588", "t_s": 1798352958}
+{"backend": "mock", "env": "mock-sandbox", "event": "start", "kind": "cycle", "run_id": "2026-12-27-3e9526", "t_s": 1798354704}
+{"event": "mock-markets", "kind": "cycle", "n_existing": 32, "n_new": 0, "t_s": 1798354704}
+{"duration_s": 0.1, "event": "done", "kind": "cycle", "rejections": 2, "report": "/home/runner/work/SaveHumanity/SaveHumanity/sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-27-3e9526__b5c0d6c484d3.md", "run_id": "2026-12-27-3e9526", "t_s": 1798354704, "trades": 0}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-828139", "t_s": 1798356655}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-7aef70", "t_s": 1798359757}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-11ebed", "t_s": 1798362403}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-2f3613", "t_s": 1798364690}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-a3f586", "t_s": 1798366598}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-b0fa01", "t_s": 1798368974}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-ac5ea7", "t_s": 1798370894}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-19d8e2", "t_s": 1798372756}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-977049", "t_s": 1798375115}
+{"backend": "mock", "env": "mock-sandbox", "event": "start", "kind": "cycle", "run_id": "2026-12-27-68f55a", "t_s": 1798376081}
+{"event": "mock-markets", "kind": "cycle", "n_existing": 32, "n_new": 0, "t_s": 1798376081}
+{"duration_s": 0.08, "event": "done", "kind": "cycle", "rejections": 1, "report": "/home/runner/work/SaveHumanity/SaveHumanity/sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-27-68f55a__07bc3df33936.md", "run_id": "2026-12-27-68f55a", "t_s": 1798376081, "trades": 0}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-35b69b", "t_s": 1798378114}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-b014f2", "t_s": 1798380374}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-d05c35", "t_s": 1798382490}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-994ea5", "t_s": 1798384399}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-ab709b", "t_s": 1798386160}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-747da9", "t_s": 1798388109}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-f2adee", "t_s": 1798390123}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-c8ef61", "t_s": 1798391985}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-2adbe1", "t_s": 1798394072}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-f04ee0", "t_s": 1798395752}
+{"backend": "mock", "env": "mock-sandbox", "event": "start", "kind": "cycle", "run_id": "2026-12-27-6c97ae", "t_s": 1798397308}
+{"event": "mock-markets", "kind": "cycle", "n_existing": 32, "n_new": 0, "t_s": 1798397308}
+{"duration_s": 0.08, "event": "done", "kind": "cycle", "rejections": 0, "report": "/home/runner/work/SaveHumanity/SaveHumanity/sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-27-6c97ae__20aa332cd8fe.md", "run_id": "2026-12-27-6c97ae", "t_s": 1798397308, "trades": 0}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-26aaa8", "t_s": 1798398678}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-75334e", "t_s": 1798400562}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-2bf854", "t_s": 1798402259}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-54a93e", "t_s": 1798404097}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-4915b4", "t_s": 1798405973}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-ad6233", "t_s": 1798407677}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-aa5b61", "t_s": 1798409563}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-4db3ed", "t_s": 1798411418}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-f70031", "t_s": 1798413221}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-27-98228d", "t_s": 1798414886}
+{"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-28-99c0fc", "t_s": 1798416737}

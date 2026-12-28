@@ -97,3 +97,87 @@
 {"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-26T20:51:15.433683+00:00", "series": "KXHIGHNY"}
 {"city": "Chicago", "forecast_high_f": 46, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-26T20:51:16.220666+00:00", "series": "KXHIGHCHI"}
 {"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-26T20:51:16.885101+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-26T22:58:25.038258+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 46, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-26T22:58:25.221928+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-26T22:58:25.378974+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-26T23:56:04.767957+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 46, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-26T23:56:05.827842+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-26T23:56:06.565513+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T02:23:24.249617+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 47, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T02:23:25.095669+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T02:23:26.006426+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T03:15:06.581902+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 47, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T03:15:06.821352+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T03:15:07.064302+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T04:05:31.007805+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 47, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T04:05:31.702362+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T04:05:32.425802+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T04:52:50.126490+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 47, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T04:52:50.410338+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T04:52:50.678811+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T05:34:39.726277+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 47, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T05:34:40.486916+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T05:34:41.251405+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T06:16:48.979760+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 47, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T06:16:49.499141+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T06:16:49.931543+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T07:20:40.261859+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 47, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T07:20:40.532894+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T07:20:40.801506+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T08:09:28.395380+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 47, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T08:09:28.914934+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T08:09:29.441474+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T08:50:04.922467+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 47, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T08:50:05.763278+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T08:50:06.336382+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T09:23:25.871300+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 47, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T09:23:26.534722+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T09:23:27.211285+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T10:04:15.934811+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 47, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T10:04:16.199123+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T10:04:16.512007+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T11:18:34.284191+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 47, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T11:18:34.835540+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T11:18:35.369190+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T11:54:21.276302+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 47, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T11:54:22.068065+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T11:54:22.686667+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T12:31:53.100127+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 47, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T12:31:53.392333+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T12:31:53.688307+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T13:27:35.050012+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 47, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T13:27:35.605924+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T13:27:36.417461+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T14:40:22.238855+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 47, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T14:40:22.426442+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T14:40:22.565394+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T15:49:16.089713+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 47, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T15:49:16.824708+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T15:49:17.546134+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T17:57:08.755500+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 47, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T17:57:09.735761+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T17:57:10.295617+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T19:15:03.751540+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 45, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T19:15:06.390021+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T19:15:08.677979+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T19:51:25.083464+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 45, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T19:51:25.891429+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T19:51:26.723661+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T20:23:27.080250+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 45, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T20:23:27.628798+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T20:23:28.153536+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T22:01:40.127213+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 45, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T22:01:41.742582+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T22:01:42.867000+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T22:40:16.339402+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 45, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T22:40:17.105259+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T22:40:18.044271+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T23:11:57.388295+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 45, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T23:11:57.694162+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T23:11:57.996909+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-27T23:46:58.470869+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 45, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-27T23:46:58.931962+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-27T23:46:59.103068+00:00", "series": "KXHIGHDEN"}
+{"city": "New York", "forecast_high_f": 50, "forecast_source_url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast", "retrieved_at": "2026-12-28T00:19:17.410634+00:00", "series": "KXHIGHNY"}
+{"city": "Chicago", "forecast_high_f": 48, "forecast_source_url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast", "retrieved_at": "2026-12-28T00:19:17.992480+00:00", "series": "KXHIGHCHI"}
+{"city": "Denver", "forecast_high_f": 59, "forecast_source_url": "https://api.weather.gov/gridpoints/BOU/63,62/forecast", "retrieved_at": "2026-12-28T00:19:18.564779+00:00", "series": "KXHIGHDEN"}

@@ -1,0 +1,247 @@
+{
+ "fetched_at": 1798377420.3450072,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261227",
+ "sha256": "b432ebf2212dcc9967cb1570712ce9592a15f951267aec106afd97ac81817254",
+ "games": [
+  {
+   "game_id": "401910195",
+   "date": "2026-12-27",
+   "home": {
+    "team": "Houston Rockets",
+    "abbrev": "HOU",
+    "score": 0,
+    "linescores": [],
+    "record": "22-8"
+   },
+   "away": {
+    "team": "Oklahoma City Thunder",
+    "abbrev": "OKC",
+    "score": 0,
+    "linescores": [],
+    "record": "17-14"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Oklahoma City Thunder at Houston Rockets"
+  },
+  {
+   "game_id": "401910196",
+   "date": "2026-12-27",
+   "home": {
+    "team": "Cleveland Cavaliers",
+    "abbrev": "CLE",
+    "score": 0,
+    "linescores": [],
+    "record": "14-17"
+   },
+   "away": {
+    "team": "Washington Wizards",
+    "abbrev": "WSH",
+    "score": 0,
+    "linescores": [],
+    "record": "12-20"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Washington Wizards at Cleveland Cavaliers"
+  },
+  {
+   "game_id": "401910197",
+   "date": "2026-12-27",
+   "home": {
+    "team": "Miami Heat",
+    "abbrev": "MIA",
+    "score": 0,
+    "linescores": [],
+    "record": "20-11"
+   },
+   "away": {
+    "team": "Charlotte Hornets",
+    "abbrev": "CHA",
+    "score": 0,
+    "linescores": [],
+    "record": "12-18"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Charlotte Hornets at Miami Heat"
+  },
+  {
+   "game_id": "401910198",
+   "date": "2026-12-27",
+   "home": {
+    "team": "New York Knicks",
+    "abbrev": "NY",
+    "score": 0,
+    "linescores": [],
+    "record": "15-16"
+   },
+   "away": {
+    "team": "Brooklyn Nets",
+    "abbrev": "BKN",
+    "score": 0,
+    "linescores": [],
+    "record": "12-19"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Brooklyn Nets at New York Knicks"
+  },
+  {
+   "game_id": "401910199",
+   "date": "2026-12-27",
+   "home": {
+    "team": "Orlando Magic",
+    "abbrev": "ORL",
+    "score": 0,
+    "linescores": [],
+    "record": "16-14"
+   },
+   "away": {
+    "team": "Milwaukee Bucks",
+    "abbrev": "MIL",
+    "score": 0,
+    "linescores": [],
+    "record": "5-27"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Milwaukee Bucks at Orlando Magic"
+  },
+  {
+   "game_id": "401910200",
+   "date": "2026-12-27",
+   "home": {
+    "team": "Sacramento Kings",
+    "abbrev": "SAC",
+    "score": 0,
+    "linescores": [],
+    "record": "4-25"
+   },
+   "away": {
+    "team": "Utah Jazz",
+    "abbrev": "UTAH",
+    "score": 0,
+    "linescores": [],
+    "record": "8-24"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Utah Jazz at Sacramento Kings"
+  },
+  {
+   "game_id": "401910201",
+   "date": "2026-12-28",
+   "home": {
+    "team": "Detroit Pistons",
+    "abbrev": "DET",
+    "score": 0,
+    "linescores": [],
+    "record": "18-13"
+   },
+   "away": {
+    "team": "Portland Trail Blazers",
+    "abbrev": "POR",
+    "score": 0,
+    "linescores": [],
+    "record": "17-14"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Portland Trail Blazers at Detroit Pistons"
+  },
+  {
+   "game_id": "401910202",
+   "date": "2026-12-28",
+   "home": {
+    "team": "San Antonio Spurs",
+    "abbrev": "SA",
+    "score": 0,
+    "linescores": [],
+    "record": "27-6"
+   },
+   "away": {
+    "team": "Atlanta Hawks",
+    "abbrev": "ATL",
+    "score": 0,
+    "linescores": [],
+    "record": "18-12"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Atlanta Hawks at San Antonio Spurs"
+  },
+  {
+   "game_id": "401910203",
+   "date": "2026-12-28",
+   "home": {
+    "team": "Denver Nuggets",
+    "abbrev": "DEN",
+    "score": 0,
+    "linescores": [],
+    "record": "17-12"
+   },
+   "away": {
+    "team": "Indiana Pacers",
+    "abbrev": "IND",
+    "score": 0,
+    "linescores": [],
+    "record": "14-17"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Indiana Pacers at Denver Nuggets"
+  },
+  {
+   "game_id": "401910204",
+   "date": "2026-12-28",
+   "home": {
+    "team": "Golden State Warriors",
+    "abbrev": "GS",
+    "score": 0,
+    "linescores": [],
+    "record": "15-16"
+   },
+   "away": {
+    "team": "Minnesota Timberwolves",
+    "abbrev": "MIN",
+    "score": 0,
+    "linescores": [],
+    "record": "21-11"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Minnesota Timberwolves at Golden State Warriors"
+  },
+  {
+   "game_id": "401910205",
+   "date": "2026-12-28",
+   "home": {
+    "team": "LA Clippers",
+    "abbrev": "LAC",
+    "score": 0,
+    "linescores": [],
+    "record": "6-24"
+   },
+   "away": {
+    "team": "Philadelphia 76ers",
+    "abbrev": "PHI",
+    "score": 0,
+    "linescores": [],
+    "record": "20-11"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Philadelphia 76ers at LA Clippers"
+  },
+  {
+   "game_id": "401910206",
+   "date": "2026-12-28",
+   "home": {
+    "team": "Los Angeles Lakers",
+    "abbrev": "LAL",
+    "score": 0,
+    "linescores": [],
+    "record": "23-8"
+   },
+   "away": {
+    "team": "Memphis Grizzlies",
+    "abbrev": "MEM",
+    "score": 0,
+    "linescores": [],
+    "record": "22-11"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Memphis Grizzlies at Los Angeles Lakers"
+  }
+ ]
+}

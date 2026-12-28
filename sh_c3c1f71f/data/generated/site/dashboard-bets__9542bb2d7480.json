@@ -84,7 +84,7 @@
   }
  ],
  "gate_stats": [],
- "generated_at_s": 1798310878,
+ "generated_at_s": 1798397308,
  "jumps": [
   {
    "attribution_status": "pending-news-review",
@@ -224,7 +224,7 @@
     "settle": 5
    }
   },
-  "stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-26T18:47:58Z",
+  "stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-27T18:48:28Z",
   "verify": {
    "breaks": [],
    "chain_ok": true,
@@ -232,7 +232,7 @@
    "records": 18,
    "sealed_before_close_violations": [],
    "tamper_free": true,
-   "verified_at_s": 1798310878
+   "verified_at_s": 1798397308
   }
  },
  "limitations": [
@@ -388,13 +388,13 @@
   }
  },
  "portfolio": {
-  "balance_dollars": 9985.05,
+  "balance_dollars": 9995.05,
   "environment": "mock",
-  "fetched_at_s": 1798310878,
+  "fetched_at_s": 1798397308,
   "n_filled": 5,
   "n_orders": 5,
   "n_settled": 5,
-  "roi_pct": -0.15,
+  "roi_pct": -0.05,
   "settled_trades": [
    {
     "pnl_c": -2254,
@@ -423,7 +423,7 @@
    }
   ],
   "starting_balance_dollars": 10000.0,
-  "total_pnl_dollars": -14.95,
+  "total_pnl_dollars": -4.95,
   "total_staked_dollars": 59.75,
   "win_rate": 0.4
  },
@@ -438,47 +438,10 @@
   "Does the 9-of-10 clearance rule survive a base-rate correction (players near .900 true rates regress; check the shrinkage-adjusted EV)?",
   "NBA has the worst OOS Brier (0.2538) over 58 games \u2014 which input (pace, injuries, rest, travel) is mis-specified there?",
   "NCAAW has the worst OOS Brier (0.2411) over 29 games \u2014 which input (pace, injuries, rest, travel) is mis-specified there?",
-  "Gated strategy ROI in NFL is -3.18% over 7 trades \u2014 is the edge positive before fees (check edge_c distribution)?",
-  "Gated strategy ROI in NCAAW is -35.33% over 5 trades \u2014 is the edge positive before fees (check edge_c distribution)?"
+  "Gated strategy ROI in NCAAW is -35.33% over 5 trades \u2014 is the edge positive before fees (check edge_c distribution)?",
+  "Gated strategy ROI in NFL is -3.18% over 7 trades \u2014 is the edge positive before fees (check edge_c distribution)?"
  ],
- "rejections": [
-  {
-   "concerns": [
-    "no model mapping for this market \u2014 flagged for review"
-   ],
-   "disagreement": null,
-   "edge_c": null,
-   "event_type": "generic",
-   "gate_ratio": null,
-   "gates_detail": [],
-   "league": null,
-   "p_blend": null,
-   "p_market_anchored": null,
-   "p_power": null,
-   "price_c": 52,
-   "side": "?",
-   "ticker": "KXTEST-DUP",
-   "title": "test market"
-  },
-  {
-   "concerns": [
-    "no model mapping for this market \u2014 flagged for review"
-   ],
-   "disagreement": null,
-   "edge_c": null,
-   "event_type": "generic",
-   "gate_ratio": null,
-   "gates_detail": [],
-   "league": null,
-   "p_blend": null,
-   "p_market_anchored": null,
-   "p_power": null,
-   "price_c": 42,
-   "side": "?",
-   "ticker": "KXTRACK-1",
-   "title": "tracked"
-  }
- ],
+ "rejections": [],
  "selfimprove": {
   "applied": [
    {

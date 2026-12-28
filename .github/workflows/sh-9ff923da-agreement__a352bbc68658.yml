@@ -55,7 +55,7 @@ jobs:
       - name: Live agreement refresh (log and continue)
         run: python3 sh_9ff923da/src/live_probe.py refresh --date "${{ github.event.inputs.date || '' }}"
 
-      - name: Commit evidence if changed
+      - name: Commit evidence + registry if changed
         run: |
           git config user.name "arena-agent-9ff923da"
           git config user.email "arena-agent@users.noreply.github.com"
@@ -63,6 +63,16 @@ jobs:
           if git diff --cached --quiet; then
             echo "No evidence changes to commit."
           else
+            # Defect #183: evidence commits MUST rebuild the registry in the
+            # same commit, or the registry-invariant tests go red on main.
+            python3 -c "from savehumanity.ids import write_registry; from pathlib import Path; write_registry(Path('.'))"
+            git add file_registry.json
             git commit -m "sh_9ff923da: record live probe + agreement evidence (run ${{ github.run_id }})"
-            git push || (git pull --rebase origin main && git push)
+            if ! git push; then
+              git pull --rebase origin main
+              python3 -c "from savehumanity.ids import write_registry; from pathlib import Path; write_registry(Path('.'))"
+              git add file_registry.json
+              git diff --cached --quiet || git commit --amend --no-edit
+              git push
+            fi
           fi

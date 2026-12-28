@@ -10,7 +10,8 @@
   },
   "window": {
     "compared_dates": [
-      "2026-12-25"
+      "2026-12-25",
+      "2026-12-26"
     ],
     "skipped_dates": [],
     "per_day": [
@@ -21,20 +22,28 @@
         "winner_mismatches": 0,
         "coverage_gaps": 0,
         "run_id": "2026-12-26T21:40:00Z"
+      },
+      {
+        "date": "2026-12-26",
+        "games_matched": 8,
+        "finals_mismatches": 0,
+        "winner_mismatches": 0,
+        "coverage_gaps": 0,
+        "run_id": "2026-12-27T13:42:43Z"
       }
     ],
-    "games_matched": 5,
+    "games_matched": 13,
     "games_only_in_espn": 0,
     "games_only_in_br": 0,
-    "distinct_games": 5,
-    "finals_compared": 10,
+    "distinct_games": 13,
+    "finals_compared": 26,
     "finals_mismatches": 0,
     "finals_agreement_rate": 1.0,
-    "winner_compared": 5,
+    "winner_compared": 13,
     "winner_mismatches": 0,
     "winner_agreement_rate": 1.0,
     "coverage_rate": 1.0,
-    "last_successful_comparison": "2026-12-26T21:40:00Z",
+    "last_successful_comparison": "2026-12-27T13:42:43Z",
     "stats_expired": false
   },
   "checks": {
@@ -45,6 +54,6 @@
     "not_expired": true
   },
   "state": "TIER-C",
-  "reason": "insufficient sample: 5/40 matched games (fail closed until min_sample met)",
-  "generated_at_utc": "2026-12-26T22:24:20Z"
+  "reason": "insufficient sample: 13/40 matched games (fail closed until min_sample met)",
+  "as_of_newest_evidence": "2026-12-27T13:42:43Z"
 }
