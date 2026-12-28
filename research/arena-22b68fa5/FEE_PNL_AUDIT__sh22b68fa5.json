@@ -1,0 +1,204 @@
+{
+  "breakeven": [
+    {
+      "breakeven_win_prob": "0.0214",
+      "fee_share_of_stake_pct": "7.00",
+      "price": "0.02",
+      "taker_fee_1_contract_usd": "0.0014"
+    },
+    {
+      "breakeven_win_prob": "0.0534",
+      "fee_share_of_stake_pct": "6.800",
+      "price": "0.05",
+      "taker_fee_1_contract_usd": "0.0034"
+    },
+    {
+      "breakeven_win_prob": "0.1063",
+      "fee_share_of_stake_pct": "6.300",
+      "price": "0.10",
+      "taker_fee_1_contract_usd": "0.0063"
+    },
+    {
+      "breakeven_win_prob": "0.2632",
+      "fee_share_of_stake_pct": "5.2800",
+      "price": "0.25",
+      "taker_fee_1_contract_usd": "0.0132"
+    },
+    {
+      "breakeven_win_prob": "0.5175",
+      "fee_share_of_stake_pct": "3.500",
+      "price": "0.50",
+      "taker_fee_1_contract_usd": "0.0175"
+    },
+    {
+      "breakeven_win_prob": "0.7632",
+      "fee_share_of_stake_pct": "1.7600",
+      "price": "0.75",
+      "taker_fee_1_contract_usd": "0.0132"
+    },
+    {
+      "breakeven_win_prob": "0.9063",
+      "fee_share_of_stake_pct": "0.700",
+      "price": "0.90",
+      "taker_fee_1_contract_usd": "0.0063"
+    },
+    {
+      "breakeven_win_prob": "0.9534",
+      "fee_share_of_stake_pct": "0.3578947368421052631578947368",
+      "price": "0.95",
+      "taker_fee_1_contract_usd": "0.0034"
+    }
+  ],
+  "inputs": {
+    "data/LEDGER.jsonl": {
+      "records": 14251,
+      "sha256": "c82970da6784353a7cd322768d349ad29d76825b8b47584ab32e20cab8833952"
+    },
+    "data/savehumanity.db": {
+      "sha256": "e98d3e7b5874d07911b81fe5ed01423148b0f5233d45c801573f9666fcbfea92",
+      "trades_total": 10
+    }
+  },
+  "ledger_reconciliation": {
+    "max_fee_abs_diff": "0.0001",
+    "max_pnl_abs_diff": "0.0001",
+    "mismatches": [],
+    "n_fee_mismatch": 0,
+    "n_pnl_mismatch": 0,
+    "n_real_ticker_paper": 80,
+    "n_synthetic": 6,
+    "n_trade_settled": 86,
+    "real_ticker_paper_stake_usd": "888.685",
+    "unmatched_pick_ids": 0
+  },
+  "non_real_trade_rows": 0,
+  "real_realized": {
+    "rows": [
+      {
+        "contracts": 125,
+        "cost_usd": "2.50",
+        "entry_price": "0.02",
+        "exit_price": "0.0100",
+        "fees_maker_m1_usd": "0.0646",
+        "fees_taker_usd": "0.2582",
+        "gross_pnl_usd": "-1.2500",
+        "id": 1,
+        "net_maker_m1_usd": "-1.3146",
+        "net_taker_usd": "-1.5082",
+        "stored_matches_gross": true,
+        "stored_pnl_usd": "-1.25",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC25PHILAL-LAL"
+      },
+      {
+        "contracts": 6,
+        "cost_usd": "2.34",
+        "entry_price": "0.39",
+        "exit_price": "0.5000",
+        "fees_maker_m1_usd": "0.0513",
+        "fees_taker_usd": "0.2050",
+        "gross_pnl_usd": "0.6600",
+        "id": 2,
+        "net_maker_m1_usd": "0.6087",
+        "net_taker_usd": "0.4550",
+        "stored_matches_gross": true,
+        "stored_pnl_usd": "0.66",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC"
+      }
+    ],
+    "summary": {
+      "cost_usd": "4.84",
+      "fees_taker_usd": "0.4632",
+      "gross_pnl_usd": "-0.5900",
+      "n": 2,
+      "net_maker_m1_pnl_usd": "-0.7059",
+      "net_taker_pnl_usd": "-1.0532",
+      "roi_drag_taker_pp": "-9.570247933884297520661157025",
+      "roi_gross": "-0.1219008264462809917355371901",
+      "roi_net_maker_m1": "-0.1458471074380165289256198347",
+      "roi_net_taker": "-0.2176033057851239669421487603"
+    }
+  },
+  "real_resting": [
+    {
+      "contracts": 6,
+      "cost_usd": "2.16",
+      "id": 3,
+      "limit_price": "0.36",
+      "taker_fee_if_filled_usd": "0.0968",
+      "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX"
+    },
+    {
+      "contracts": 10,
+      "cost_usd": "2.50",
+      "id": 4,
+      "limit_price": "0.25",
+      "taker_fee_if_filled_usd": "0.1313",
+      "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC"
+    },
+    {
+      "contracts": 6,
+      "cost_usd": "2.22",
+      "id": 5,
+      "limit_price": "0.37",
+      "taker_fee_if_filled_usd": "0.0980",
+      "ticker": "KXNBAGAME-26DEC26CHAATL-CHA"
+    },
+    {
+      "contracts": 8,
+      "cost_usd": "2.32",
+      "id": 6,
+      "limit_price": "0.29",
+      "taker_fee_if_filled_usd": "0.1154",
+      "ticker": "KXNBAGAME-26DEC27PHILAC-LAC"
+    },
+    {
+      "contracts": 7,
+      "cost_usd": "2.45",
+      "id": 7,
+      "limit_price": "0.35",
+      "taker_fee_if_filled_usd": "0.1115",
+      "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA"
+    },
+    {
+      "contracts": 9,
+      "cost_usd": "2.43",
+      "id": 8,
+      "limit_price": "0.27",
+      "taker_fee_if_filled_usd": "0.1242",
+      "ticker": "KXNBAGAME-26DEC27MILORL-MIL"
+    },
+    {
+      "contracts": 8,
+      "cost_usd": "2.32",
+      "id": 9,
+      "limit_price": "0.29",
+      "taker_fee_if_filled_usd": "0.1154",
+      "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC"
+    },
+    {
+      "contracts": 11,
+      "cost_usd": "2.31",
+      "id": 10,
+      "limit_price": "0.21",
+      "taker_fee_if_filled_usd": "0.1278",
+      "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE"
+    }
+  ],
+  "real_resting_fee_exposure_usd": "0.9204",
+  "rules": {
+    "fee_maker": "round_up(M x 0.0175 x C x P x (1-P)), M=0 unless series lists one",
+    "fee_taker": "round_up(M x 0.07 x C x P x (1-P)) to the centicent, M=1",
+    "scenarios": [
+      "taker (upper bound)",
+      "maker_m1 (lower-bound scenario, unverified multiplier)"
+    ],
+    "settlement_fee": "none"
+  },
+  "schema": "fee_pnl_audit__sh22b68fa5.v1",
+  "source": {
+    "effective": "2026-07-07",
+    "fee_schedule_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+  }
+}

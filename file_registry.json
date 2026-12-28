@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2324,
+  "count": 2331,
   "files": [
     {
       "bytes": 359,
@@ -11497,6 +11497,20 @@
       "unique_id": "sh-2ace42ebac163158"
     },
     {
+      "path": "savehumanity/fee_audit__sh22b68fa5.py",
+      "logical_name": "savehumanity/fee_audit__sh22b68fa5.py",
+      "sha256": "ecd144e86ce3c4a06b272f0f4291ab9bdd01633fe9aefdfdacd14331a4754c8f",
+      "unique_id": "sh-ecd144e86ce3c4a0",
+      "bytes": 8249
+    },
+    {
+      "path": "savehumanity/fills_fee_check__sh22b68fa5.py",
+      "logical_name": "savehumanity/fills_fee_check__sh22b68fa5.py",
+      "sha256": "40bd1a72d9617be711d05648b33e4e4f63a60c6790b75d0becda0bbcbcd72648",
+      "unique_id": "sh-40bd1a72d9617be7",
+      "bytes": 8718
+    },
+    {
       "bytes": 38940,
       "logical_name": "savehumanity/gate_sweep__shf7b3867f.py",
       "path": "savehumanity/gate_sweep__shf7b3867f.py",
@@ -11544,6 +11558,13 @@
       "path": "savehumanity/kalshi_client.py",
       "sha256": "e85a02436716b59c822931feb336d5e32cdde30aae0b67eb4a89ba2ccb7e9008",
       "unique_id": "sh-e85a02436716b59c"
+    },
+    {
+      "path": "savehumanity/kalshi_fees__sh22b68fa5.py",
+      "logical_name": "savehumanity/kalshi_fees__sh22b68fa5.py",
+      "sha256": "1ce84eabf263bd1e7115429c72421a54b7d3a9cf2ccdf7edccc46c4b073cb529",
+      "unique_id": "sh-1ce84eabf263bd1e",
+      "bytes": 5395
     },
     {
       "bytes": 14898,
@@ -11950,6 +11971,13 @@
       "path": "scripts/daily_slate_snapshot__sh4590afe6.py",
       "sha256": "a5455cc4d83d19753372bdec934b88b5516d8591204ba4e9a8ddc29485b6d107",
       "unique_id": "sh-a5455cc4d83d1975"
+    },
+    {
+      "path": "scripts/fee_pnl_audit__sh22b68fa5.py",
+      "logical_name": "scripts/fee_pnl_audit__sh22b68fa5.py",
+      "sha256": "eaacfecd9ab39d8f9851e5f4d8f320e590983cce58b3f32b47cdabb37bcaef63",
+      "unique_id": "sh-eaacfecd9ab39d8f",
+      "bytes": 12519
     },
     {
       "bytes": 3373,
@@ -15732,6 +15760,20 @@
       "unique_id": "sh-2d479678b1855b9f"
     },
     {
+      "path": "tests/test_fee_audit__sh22b68fa5.py",
+      "logical_name": "tests/test_fee_audit__sh22b68fa5.py",
+      "sha256": "0575ef13ad4efd3e961d678561e4b762ead8117bd025da879b0cb05361227652",
+      "unique_id": "sh-0575ef13ad4efd3e",
+      "bytes": 7734
+    },
+    {
+      "path": "tests/test_fills_fee_check__sh22b68fa5.py",
+      "logical_name": "tests/test_fills_fee_check__sh22b68fa5.py",
+      "sha256": "dec270eec45e032ee7b17dd9ea5a3b0ad7e740d5ead1da1a3bc34c9526ed1940",
+      "unique_id": "sh-dec270eec45e032e",
+      "bytes": 5686
+    },
+    {
       "bytes": 8073,
       "logical_name": "tests/test_gate_ablation__sh_b9d60c0abb6ac3558f6b7414.py",
       "path": "tests/test_gate_ablation__sh_b9d60c0abb6ac3558f6b7414.py",
@@ -15828,6 +15870,13 @@
       "path": "tests/test_kalshi4_726d6842.py",
       "sha256": "33dc82bac7286766c0ecd64f7b2d82ccb71fb8a7cd96eff6e071234053bec0ec",
       "unique_id": "sh-33dc82bac7286766"
+    },
+    {
+      "path": "tests/test_kalshi_fees__sh22b68fa5.py",
+      "logical_name": "tests/test_kalshi_fees__sh22b68fa5.py",
+      "sha256": "fcbd75486f5cef4a3070ae423f9b99c445b8dae8e6bffd72c0a2bfed9ed28a70",
+      "unique_id": "sh-fcbd75486f5cef4a",
+      "bytes": 7214
     },
     {
       "bytes": 3901,
