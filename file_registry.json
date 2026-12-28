@@ -528,11 +528,11 @@
       "unique_id": "sh-2ba0905fe13e92ba"
     },
     {
-      "bytes": 1676,
+      "bytes": 1726,
       "logical_name": ".github/workflows/ws-tracker__sh-411b692f6e42df65.yml",
       "path": ".github/workflows/ws-tracker__sh-411b692f6e42df65.yml",
-      "sha256": "4032ff24fff1ea88aef2b9725073e49db6aa72ba16548dcb604bd02af99da0d0",
-      "unique_id": "sh-4032ff24fff1ea88"
+      "sha256": "9710e7f9686b07692c862fa11b9ee5bcf3140d60cdcd322d88c92fb537dd86fe",
+      "unique_id": "sh-9710e7f9686b0769"
     },
     {
       "bytes": 609,
@@ -10181,11 +10181,11 @@
       "unique_id": "sh-6ded203bf62c3000"
     },
     {
-      "bytes": 13037,
+      "bytes": 13576,
       "logical_name": "sh8c4f2a9e1b7d6c/cli.py",
       "path": "sh8c4f2a9e1b7d6c/cli.py",
-      "sha256": "a4f853ece4aa2d8661ccc932907f450dcd7c2a66ffaf16a9acd59adbc9482075",
-      "unique_id": "sh-a4f853ece4aa2d86"
+      "sha256": "9720ffd3f0f00e16305f80ada77cc5c3bdbb8c58916b3c414c0b279be0c1895c",
+      "unique_id": "sh-9720ffd3f0f00e16"
     },
     {
       "bytes": 3567,
