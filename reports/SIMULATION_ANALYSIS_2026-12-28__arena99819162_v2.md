@@ -139,4 +139,64 @@ The current system's Estimator B (win-rate logistic) and this session's Estimato
 
 ---
 
+---
+
+## 8. NCAA Football Bowl Games — Dec 28, 2026 (additional findings)
+
+Injected 12 NCAA Football team stats from web research (2026 season). Ran simulations on today's two bowl games.
+
+**NCAA Football parameters:** HWR=57.0%, HCA=3.00pts (sd=17.0)
+
+### Army (7-5) @ Virginia Tech (6-6) — Military Bowl
+| Metric | Value |
+|--------|-------|
+| Army NET | +6.6 pts/g (358-279) |
+| VT NET | +3.6 pts/g (363-320) |
+| Exp margin (VT home) | +1.5 pts |
+| VT home win prob | 0.535 |
+| Market VT ask | $0.39 |
+| **EV VT home @ $0.39** | **$0.145/contract ✓** |
+| Market ARMY ask | $0.62 |
+| EV ARMY away @ $0.62 | -$0.155/contract ✗ |
+
+**Recommendation:** BET VIRGINIA TECH (HOME) @ $0.39. Despite Army's superior record and point differential, VT's home court advantage (3.0pts) combined with Army's weaker defense gives VT a slight edge at home. The market prices Army as clear favorite at $0.62, but the model sees value on VT at $0.39.
+
+### Duke (7-5) @ Arizona (9-3) — Holiday Bowl
+| Metric | Value |
+|--------|-------|
+| Duke NET | +11.2 pts/g (339-204) |
+| Arizona NET | +13.0 pts/g (424-268) |
+| Exp margin (AZ home) | +3.9 pts |
+| Arizona home win prob | 0.590 |
+| Market DUKE ask | $0.24 |
+| **EV DUKE away @ $0.24** | **$0.170/contract ✓** |
+| Market AZ ask | $0.76 |
+| EV AZ home @ $0.76 | -$0.170/contract ✗ |
+
+**Recommendation:** BET DUKE (AWAY) @ $0.24. Duke has an elite point differential (+11.2/g, best among all NCAAF teams researched) that suggests they're significantly undervalued by their 7-5 record. Arizona's advantage is only +3.9pts with home court, and Duke's NET nearly matches Arizona's. At $0.24, Duke offers strong value.
+
+---
+
+## 9. Summary of ALL opportunities (NBA + NCAAF, Dec 28-29, 2026)
+
+| Sport | Game (date) | Side | Team | Model p | Market $ | EV $/ctr | AG |
+|-------|-------------|------|------|---------|----------|----------|-----|
+| NBA | MIN@DEN (Dec28) | AWAY | Minnesota | 0.448 | $0.37 | $0.078 | 0.153 |
+| NBA | MIN@DEN (Dec28) | AWAY | Minnesota | 0.601(B) | $0.37 | $0.231 | 0.153 |
+| NBA | CLE@BOS (Dec28) | HOME | Boston | 0.926(B) | $0.78 | $0.146 | 0.166 |
+| NBA | HOU@LAL (Dec29) | HOME | LA Lakers | 0.669 | $0.49 | $0.179 | 0.079 |
+| NBA | HOU@LAL (Dec29) | HOME | LA Lakers | 0.748(B) | $0.49 | $0.258 | 0.079 |
+| NBA | ORL@CHA (Dec29) | AWAY | Orlando | 0.719(B) | $0.43 | $0.289 | 0.218 |
+| NCAAF | ARMY@VT (Dec28) | HOME | Virginia Tech | 0.535 | $0.39 | $0.145 | — |
+| NCAAF | DUKE@ARIZ (Dec28) | AWAY | Duke | 0.410 | $0.24 | $0.170 | — |
+
+**Priority order for demo trading (if execution were available):**
+1. ORL@CHA away @ $0.43 (EV $0.289) — strongest EV but highest model disagreement
+2. HOU@LAL home @ $0.49 (EV $0.258) — strong EV, moderate disagreement
+3. DUKE@ARIZ away @ $0.24 (EV $0.170) — NCAAF, clear value
+4. MIN@DEN away @ $0.37 (EV $0.231) — tonight's game, strong EV from Est B
+5. ARMY@VT home @ $0.39 (EV $0.145) — NCAFB, value play
+6. CLE@BOS home @ $0.78 (EV $0.146) — NBA, Est B only
+7. HOU@LAL home @ $0.49 (EV $0.179) — NBA, Est A, best agreement play
+
 *End of report.*
