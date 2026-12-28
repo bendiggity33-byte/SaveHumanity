@@ -95,6 +95,10 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Files: `scripts/daily_slate_snapshot__sh4590afe6.py`, `reports/{DAILY_SLATE_2026-12-26,INTEGRATION_VERIFICATION_2026-12-26}__sh4590afe6.md`, `tests/test_integration_verification__sh4590afe6.py`, `SESSION_LOG__sh4590afe6.md`, `PROJECT_BOARD.md`, regenerated `file_registry.json` + `SUPREME_MASTER_RESEARCH_LINKS.md`.
 - Status: needs-review on PR (#145). Canonical shared code untouched by this session.
 
+## Session arena/b43229d2 (2026-12-28, claim #195)
+| Issue | Session | Scope | Status |
+|---|---|---|---|
+| [#195](https://github.com/bendiggity33-byte/SaveHumanity/issues/195) | arena/b43229d2-savehumanity | #188 dashboard latest-per-game/signal dedup; #182 canonical-workflow persistence rewrite (fresh commit on origin + text-ledger mirror + read-only reconcile, NO live dispatch); brittle exact-count test repairs; read-only MAXEXEC session report (rankings, gate ablation, 1-unit re-pricing, time×price, weather flag); registry regen | needs-review on PR |
 
 ## Session arena/2b67ba44-savehumanity (2026-12-28, claim #201)
 | ID | Task | Status | Owner session | Files |
@@ -106,3 +110,7 @@ project scope is available, coordination runs on **Issues** with these labels:
 ## Session arena/6e70c39b (claims #196/#197)
 - [#197](https://github.com/bendiggity33-byte/SaveHumanity/issues/197) DEFECT #188: canonical dashboard dedupe (latest sim per game / latest signal per key) in `savehumanity/dashboard.py` + tests. PR #200 merged; docs regenerate next landed cycle. **Done.**
 - [#196](https://github.com/bendiggity33-byte/SaveHumanity/issues/196) INCIDENT #182: read-only reconciliation script+workflow (`scripts/reconcile_demo_orders__sh6e70c39b.py`), runs 52195565724 (v1) + 52195745299 (v2 complete). Verdict CONFIRMED_UNRECORDED_CANONICAL_ORDERS (4 executed sh- orders 2026-12-26T21:57Z absent from main DB). Report: `reports/INCIDENT_182_RECONCILIATION__sh6e70c39b.md`. Ledger append → integration owner; persistence/cron → #88. **Evidence done; remediation handed off.**
+- [#196](https://github.com/bendiggity33-byte/SaveHumanity/issues/196) INCIDENT #182: read-only reconciliation script+workflow (`scripts/reconcile_demo_orders__sh6e70c39b.py`), runs 52195565724 (v1) + 52195745299 (v2 complete). Verdict CONFIRMED_UNRECORDED_CANONICAL_ORDERS (4 executed sh- orders 2026-12-26T21:57Z absent from main DB). Report: `reports/INCIDENT_182_RECONCILIATION__sh6e70c39b.md`. Ledger append → integration owner; persistence/cron → #88. **Evidence done; remediation handed off.**
+
+## Session arena/aff3a749 (claim #227)
+- [#227](https://github.com/bendiggity33-byte/SaveHumanity/issues/227) Takeover completion of #123's #108–#111 residuals: SYN token-regex detectors (`reports.py`, `analysis.py`), dashboard + pipeline-snapshot synthetic PnL exclusion, strict regression tests. Core fixes by sh0b44cda2 verified landed; legacy staking semantics deliberately unchanged (documented). **Done on PR.**

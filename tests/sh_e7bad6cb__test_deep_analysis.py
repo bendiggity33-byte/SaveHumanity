@@ -78,8 +78,12 @@ def test_artifacts_load_real_repo_data():
     live, bt = da.settled_trades(a)
     assert len(live) >= 15
     settled = [t for t in live if t.get("pnl_usd") is not None]
-    assert any(t["pnl_usd"] == -2.39 for t in settled)  # known trade joined via trade hash; count grows with settlements
-    assert len(settled) >= 1  # (concurrent robustification, claim #207)
+    # Known first trade must remain joined via trade hash; count grows with settlements.
+    assert any(t["pnl_usd"] == -2.39 for t in settled)
+    assert len(settled) >= 1  # (concurrent robustification, claims #195/#207)
+    for t in settled:
+        assert isinstance(t["pnl_usd"], (int, float))
+        assert t.get("won") is (t["pnl_usd"] > 0) or t["pnl_usd"] == 0
     assert da.verify_chain(a["ledger"])["ok"] is True
 
 
