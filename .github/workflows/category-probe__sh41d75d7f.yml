@@ -1,0 +1,69 @@
+name: Kalshi DEMO category probe (read-only, no secrets)
+
+# Issue #206, session arena/41d75d7f. Maps the Kalshi category universe with
+# PUBLIC GET endpoints only (/exchange/status, /events, /markets). It needs no
+# secrets, sends no signed request, and never calls an order endpoint.
+# Manual dispatch only - no schedule is added here (see reports/LIMITATIONS
+# on workflow consolidation, issue #71).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write  # commits only data/category_probe/ and the category report
+
+concurrency:
+  group: category-probe-sh41d75d7f
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Offline self-tests (no network)
+        run: python -m pytest tests/test_category_probe__sh41d75d7f.py -q
+
+      - name: Read-only public category probe (GET only, no credentials)
+        run: python -m savehumanity.category_probe__sh41d75d7f
+
+      - name: Commit probe results to this branch (always, including failures)
+        if: always()
+        run: |
+          git config user.name "arena-category-probe"
+          git config user.email "arena-category-probe@users.noreply.github.com"
+          git add data/category_probe reports/CATEGORY_REACHABILITY__sh41d75d7f.md
+          if git diff --cached --quiet; then
+            echo "No change to commit."
+            exit 0
+          fi
+          git commit -m "chore(probe#206): category reachability run ${GITHUB_RUN_ID}"
+          for i in 1 2 3 4 5; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            sleep $((i * 3))
+          done
+          echo "::error::push failed after retries"
+          exit 1
+
+      - name: Job summary
+        if: always()
+        run: |
+          if [ -f data/category_probe/category_probe__sh41d75d7f.json ]; then
+            python3 -c "import json;d=json.load(open('data/category_probe/category_probe__sh41d75d7f.json'));print('events_seen',d.get('events_seen'),'markets_seen',d.get('markets_seen'),'error',d.get('error',''))" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No result file written." >> "$GITHUB_STEP_SUMMARY"
+          fi
