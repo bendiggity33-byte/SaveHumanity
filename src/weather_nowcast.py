@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW_QUOTES = ROOT / "data" / "raw" / "kalshi_kxhighny_26dec26_quotes.json"
 RAW_KNYC = ROOT / "data" / "raw" / "knyc_observations_2026-12-26.json"
 RAW_NWS = ROOT / "data" / "raw" / "nws_okx_34_45_forecast_2026-12-26.json"
+RAW_SETTLED = ROOT / "data" / "raw" / "kalshi_kxhighny_26dec26_settled__3ET4G77GK6TTKD8AY12N0GNK72.json"
 DECISIONS = ROOT / "data" / "weather" / "decisions.jsonl"
 REPORT = ROOT / "reports" / "WEATHER_KXHIGHNY_26DEC26_NOWCAST.md"
 
@@ -79,6 +80,48 @@ def candidates(quotes: dict, floor_f: int, now: datetime) -> list[dict]:
     return out
 
 
+def _top(b: dict) -> int | None:
+    """Inclusive top of a bucket in whole F; None if unbounded above."""
+    if b["strike_type"] == "less":
+        return b["cap_strike"] - 1
+    if b["strike_type"] == "between":
+        return b["cap_strike"]
+    return None
+
+
+def check_settlement(settled: dict, floor_f: int, candidates_: list[dict]) -> dict:
+    """Compare the finalized Kalshi result with the floor and with each certain-NO candidate."""
+    winners = [b["ticker"] for b in settled["buckets"] if b["result"] == "yes"]
+    if len(winners) != 1:
+        raise ValueError(f"expected exactly one YES bucket, found {len(winners)}")
+    win = next(b for b in settled["buckets"] if b["result"] == "yes")
+    win_top = _top(win)
+    floor_consistent = win_top is None or win_top >= floor_f   # the winning bucket cannot sit below the floor
+    cand_results = []
+    for c in candidates_:
+        if not c["certain_no_given_floor"]:
+            continue
+        res = next(b["result"] for b in settled["buckets"] if b["ticker"] == c["ticker"])
+        cand_results.append({"ticker": c["ticker"], "side": "NO", "settled_result": res,
+                             "outcome_correct": res == "no", "ask_at_snapshot": c["ask"]})
+    return {"winning": winners, "floor_f": floor_f, "floor_consistent": floor_consistent,
+            "candidates": cand_results, "all_candidates_correct": all(r["outcome_correct"] for r in cand_results)}
+
+
+def record_outcome(res: dict, settled_path: Path = RAW_SETTLED, log_path: Path = DECISIONS) -> dict:
+    """Append one outcome record per event; refuse duplicates."""
+    settled = json.loads(settled_path.read_text(encoding="utf-8"))
+    log = ObservationLog(log_path)
+    if any(r["kind"] == "weather_event_settled" and r["payload"].get("event") == settled["event_ticker"]
+           for r in log.read()):
+        return {"skipped": "already recorded", "event": settled["event_ticker"]}
+    chk = check_settlement(settled, res["floor"]["floor_f"], res["candidates"])
+    log.append("weather_event_settled", {"event": settled["event_ticker"], **chk,
+               "settlement_ts": settled["settlement_ts"]}, settled["settlement_ts"].replace(".152735", ""))
+    return chk
+
+
+
 def run(now: datetime | None = None, log_path: Path = DECISIONS, report_path: Path | None = REPORT) -> dict:
     now = now or datetime.now(timezone.utc)
     quotes = json.loads(RAW_QUOTES.read_text(encoding="utf-8"))
@@ -130,7 +173,17 @@ def render(res: dict, quotes: dict) -> str:
           "where the rule is frozen before the bet. It is not out-of-sample evidence for Dec 26.",
           "", "## 4. Decision log", "",
           f"Hash-chained log `data/weather/decisions.jsonl`: chain valid = **{res['log_verify']['valid']}**, "
-          f"records = {res['log_verify']['records']}.", ""]
+          f"records = {res['log_verify'].get('records', 'n/a')}.", ""]
+    if res.get("settlement"):
+        st = res["settlement"]
+        L += ["## 5. Settlement (finalized)", "",
+              f"Kalshi finalized {res['event']} at `settlement_ts` {st.get('settlement_ts', 'n/a')}. "
+              f"Winning bucket: **{', '.join(st['winning'])}**. Floor-consistent: **{st['floor_consistent']}**.", ""]
+        for c in st["candidates"]:
+            L.append(f"- {c['ticker']}: NO certain-given-floor; settled `{c['settled_result']}`; "
+                     f"NO ask at snapshot {c['ask_at_snapshot']} (stale); outcome correct = {c['outcome_correct']}. "
+                     "Not traded.")
+        L += ["", "Settlement source: The Weather Company CLINYC (https://weather.com/kalshi). Raw: data/raw/kalshi_kxhighny_26dec26_settled__3ET4G77GK6TTKD8AY12N0GNK72.json.", ""]
     return "\n".join(L)
 
 

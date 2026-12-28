@@ -60,3 +60,33 @@ class TestNowcast(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSettlementCheck(unittest.TestCase):
+    """Checks the finalized Kalshi result (KXHIGHNY-26DEC26) against the floor rule. Offline, uses committed raw files."""
+
+    def setUp(self):
+        self.settled = json.loads(n.RAW_SETTLED.read_text(encoding="utf-8"))
+        self.quotes = json.loads(n.RAW_QUOTES.read_text(encoding="utf-8"))
+        self.knyc = json.loads(n.RAW_KNYC.read_text(encoding="utf-8"))
+        self.now = datetime(2026, 12, 28, 0, 30, tzinfo=timezone.utc)
+
+    def test_winner_is_b465_and_floor_is_consistent(self):
+        fl = n.observed_floor(self.knyc)
+        chk = n.check_settlement(self.settled, fl["floor_f"], n.candidates(self.quotes, fl["floor_f"], self.now))
+        self.assertEqual(chk["winning"], ["KXHIGHNY-26DEC26-B46.5"])
+        self.assertTrue(chk["floor_consistent"])
+        self.assertEqual({c["ticker"] for c in chk["candidates"]},
+                         {"KXHIGHNY-26DEC26-T44", "KXHIGHNY-26DEC26-B44.5"})
+        self.assertTrue(chk["all_candidates_correct"])
+
+    def test_record_outcome_is_idempotent(self):
+        fl = n.observed_floor(self.knyc)
+        res = {"floor": fl, "candidates": n.candidates(self.quotes, fl["floor_f"], self.now)}
+        with tempfile.TemporaryDirectory() as d:
+            log = Path(d) / "decisions.jsonl"
+            first = n.record_outcome(res, log_path=log)
+            second = n.record_outcome(res, log_path=log)
+            self.assertTrue(first["floor_consistent"])
+            self.assertIn("already recorded", second["skipped"])
+            self.assertEqual(len(log.read_text().splitlines()), 1)

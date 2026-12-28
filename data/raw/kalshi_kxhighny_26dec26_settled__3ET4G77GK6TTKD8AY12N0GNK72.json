@@ -1,0 +1,95 @@
+{
+  "event_ticker": "KXHIGHNY-26DEC26",
+  "series_ticker": "KXHIGHNY",
+  "event_status": "finalized (all six markets)",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXHIGHNY-26DEC26?with_nested_markets=true",
+  "retrieval_method": "fetch_page (Arena), chunks 0-2 of 3, Kalshi DEMO REST, unauthenticated public endpoint. Selected fields copied from the response (result, settlement_value_dollars, last_price_dollars, volume_fp, open_interest_fp, strike bounds); not edited.",
+  "settlement_ts": "2026-12-27T13:26:02.152735Z",
+  "settlement_sources": [
+    {
+      "name": "The Weather Company",
+      "url": "https://weather.com/kalshi"
+    }
+  ],
+  "winning_bucket": "KXHIGHNY-26DEC26-B46.5",
+  "buckets": [
+    {
+      "ticker": "KXHIGHNY-26DEC26-T44",
+      "title": "Will the maximum temperature be <44 on Dec 26, 2026?",
+      "strike_type": "less",
+      "cap_strike": 44,
+      "floor_strike": null,
+      "result": "no",
+      "settlement_value_dollars": "0.0000",
+      "last_price_dollars": "0.1200",
+      "volume_fp": "93.01",
+      "open_interest_fp": "74.01"
+    },
+    {
+      "ticker": "KXHIGHNY-26DEC26-B44.5",
+      "title": "Will the maximum temperature be 44-45 on Dec 26, 2026?",
+      "strike_type": "between",
+      "cap_strike": 45,
+      "floor_strike": 44,
+      "result": "no",
+      "settlement_value_dollars": "0.0000",
+      "last_price_dollars": "0.1200",
+      "volume_fp": "121.00",
+      "open_interest_fp": "89.00"
+    },
+    {
+      "ticker": "KXHIGHNY-26DEC26-B46.5",
+      "title": "Will the maximum temperature be 46-47 on Dec 26, 2026?",
+      "strike_type": "between",
+      "cap_strike": 47,
+      "floor_strike": 46,
+      "result": "yes",
+      "settlement_value_dollars": "1.0000",
+      "last_price_dollars": "0.6800",
+      "volume_fp": "188.01",
+      "open_interest_fp": "153.01"
+    },
+    {
+      "ticker": "KXHIGHNY-26DEC26-B48.5",
+      "title": "Will the maximum temperature be 48-49 on Dec 26, 2026?",
+      "strike_type": "between",
+      "cap_strike": 49,
+      "floor_strike": 48,
+      "result": "no",
+      "settlement_value_dollars": "0.0000",
+      "last_price_dollars": "0.0500",
+      "volume_fp": "133.00",
+      "open_interest_fp": "72.00"
+    },
+    {
+      "ticker": "KXHIGHNY-26DEC26-B50.5",
+      "title": "Will the maximum temperature be 50-51 on Dec 26, 2026?",
+      "strike_type": "between",
+      "cap_strike": 51,
+      "floor_strike": 50,
+      "result": "no",
+      "settlement_value_dollars": "0.0000",
+      "last_price_dollars": "0.0200",
+      "volume_fp": "7.00",
+      "open_interest_fp": "7.00"
+    },
+    {
+      "ticker": "KXHIGHNY-26DEC26-T51",
+      "title": "Will the maximum temperature be >51 on Dec 26, 2026?",
+      "strike_type": "greater",
+      "cap_strike": null,
+      "floor_strike": 51,
+      "result": "no",
+      "settlement_value_dollars": "0.0000",
+      "last_price_dollars": "0.9100",
+      "volume_fp": "23.00",
+      "open_interest_fp": "23.00"
+    }
+  ],
+  "notes": [
+    "The 46-47 bucket settled YES (settlement_value_dollars 1.0000). Every other bucket settled NO.",
+    "KNYC observations for Dec 26 were read only through 20:51Z (feed end, max 46 F at 19:51Z and 20:51Z). Later hours were not in the feed, so the Weather Company value is the authority and the KNYC feed is not the settlement source.",
+    "last_price_dollars is the last-trade print before settlement and is not a tradable quote.",
+    "Settlement ran about 2026-12-27T13:26Z, after the 04:59Z close."
+  ]
+}
