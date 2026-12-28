@@ -1,6 +1,6 @@
 {
  "collisions": [],
- "count": 2087,
+ "count": 2088,
  "files": [
   {
    "bytes": 359,
@@ -10120,9 +10120,9 @@
   {
    "path": "savehumanity/strategy_lab/__main__.py",
    "logical_name": "savehumanity/strategy_lab/__main__.py",
-   "sha256": "402877cf82fbc0458e5d0703683f3648d007f8be5ade1b91b3c1862641b6312e",
-   "unique_id": "sh-402877cf82fbc045",
-   "bytes": 3194
+   "sha256": "112c73094a843b5ffb5182503345ce12768e1cb3a37acd28c559f015d37317b2",
+   "unique_id": "sh-112c73094a843b5f",
+   "bytes": 4541
   },
   {
    "path": "savehumanity/strategy_lab/backtest.py",
@@ -10130,6 +10130,13 @@
    "sha256": "2082a75afdac8acd80690eac79f11bdd5c5c4c2120a6f7d9eacd134da9885ae3",
    "unique_id": "sh-2082a75afdac8acd",
    "bytes": 25920
+  },
+  {
+   "path": "savehumanity/strategy_lab/calibration.py",
+   "logical_name": "savehumanity/strategy_lab/calibration.py",
+   "sha256": "8d2f8809e3e84de67c1f9990f3bb882dfe89f3f391d3d2cbcef1d4f4b7808c84",
+   "unique_id": "sh-8d2f8809e3e84de6",
+   "bytes": 15652
   },
   {
    "path": "savehumanity/strategy_lab/collect.py",
@@ -14488,9 +14495,9 @@
   {
    "path": "tests/test_strategy_lab.py",
    "logical_name": "tests/test_strategy_lab.py",
-   "sha256": "3e1979036171c63a539cf7acfd2c8f8b733fc2c4c0d937006ff3a17af70bc187",
-   "unique_id": "sh-3e1979036171c63a",
-   "bytes": 19141
+   "sha256": "480a165c1ec0d17e88c5be9559be393e0a6c22f312b0c062a13e6fdc73da6d06",
+   "unique_id": "sh-480a165c1ec0d17e",
+   "bytes": 21990
   },
   {
    "bytes": 6171,

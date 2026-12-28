@@ -1,0 +1,208 @@
+{
+  "execution_policy": "PAPER_RESEARCH_ONLY_NO_ORDERS",
+  "generated_at": "2026-12-28T21:04:26.325308Z",
+  "inputs": {
+    "archive": {
+      "counters": {
+        "ambiguous_same_timestamp": 0,
+        "bad_json": 0,
+        "duplicate_rows": 1,
+        "invalid_or_empty_book": 2494,
+        "rows": 478565,
+        "selected_rows": 5290
+      },
+      "path": "data/sh8b3f2a9c_8753329b_time_price__full_archive__50f58bf3d28d.jsonl.gz",
+      "sha256": "7e86b98498dae546e1f9ec0b15567bf39d73f63e5fd59eb15d3df904793b5fce"
+    },
+    "resolutions": {
+      "counters": {
+        "bad_json": 0,
+        "duplicates": 0,
+        "invalid": 0,
+        "rows": 58,
+        "unverified": 0
+      },
+      "path": "data/strategy_lab/verified_resolutions.jsonl",
+      "sha256": "f43b58a343e07deb94fe3de6a48e289324d571356f27afaf79e1ed9fbc02cf99"
+    },
+    "split": {
+      "development_markets": 40,
+      "holdout_markets": 18,
+      "missing_model_quote_observations": 4,
+      "resolved_markets": 58,
+      "rule": "chronological by resolution detected_at; first 70% development, remaining holdout",
+      "split_index": 40
+    }
+  },
+  "limitations": "Archived DEMO quotes and small chronological samples; not live fills or realized ROI.",
+  "method": "latest valid quote strictly before resolution; fixed probability bins; paired ticker bootstrap",
+  "paired_holdout_comparisons": [
+    {
+      "brier_delta": -0.0004433823529411697,
+      "iterations": 1000,
+      "log_loss_delta": -0.0010696610720636226,
+      "model": "momentum_short",
+      "n_paired": 17,
+      "prob_brier_improves": 0.636,
+      "prob_log_loss_improves": 0.614,
+      "scope": "holdout",
+      "seed": 20261228
+    },
+    {
+      "brier_delta": -0.003507743566176466,
+      "iterations": 1000,
+      "log_loss_delta": -0.007906514794080124,
+      "model": "momentum_blend",
+      "n_paired": 17,
+      "prob_brier_improves": 0.944,
+      "prob_log_loss_improves": 0.9,
+      "scope": "holdout",
+      "seed": 20261228
+    },
+    {
+      "brier_delta": 0.000456617647058821,
+      "iterations": 1000,
+      "log_loss_delta": 0.0011223066365570614,
+      "model": "reversion_short",
+      "n_paired": 17,
+      "prob_brier_improves": 0.251,
+      "prob_log_loss_improves": 0.273,
+      "scope": "holdout",
+      "seed": 20261228
+    },
+    {
+      "brier_delta": 0.0037084329044117627,
+      "iterations": 1000,
+      "log_loss_delta": 0.00872922230063966,
+      "model": "reversion_blend",
+      "n_paired": 17,
+      "prob_brier_improves": 0.053,
+      "prob_log_loss_improves": 0.09,
+      "scope": "holdout",
+      "seed": 20261228
+    }
+  ],
+  "schema_version": "1.0",
+  "summary": [
+    {
+      "accuracy": 0.75,
+      "bias": -0.0005000000000000004,
+      "brier": 0.2017875,
+      "ece": 0.10600000000000002,
+      "log_loss": 0.59073622404819,
+      "mean_outcome": 0.5,
+      "mean_predicted": 0.4995,
+      "model": "market_baseline",
+      "n": 40,
+      "scope": "development"
+    },
+    {
+      "accuracy": 0.8333333333333334,
+      "bias": 0.03916666666666668,
+      "brier": 0.17223472222222222,
+      "ece": 0.2086111111111111,
+      "log_loss": 0.5210512711398418,
+      "mean_outcome": 0.5,
+      "mean_predicted": 0.5391666666666667,
+      "model": "market_baseline",
+      "n": 18,
+      "scope": "holdout"
+    },
+    {
+      "accuracy": 0.75,
+      "bias": -0.0011249999999999316,
+      "brier": 0.2007344921875,
+      "ece": 0.10162500000000002,
+      "log_loss": 0.5866470927216868,
+      "mean_outcome": 0.5,
+      "mean_predicted": 0.49887500000000007,
+      "model": "momentum_blend",
+      "n": 40,
+      "scope": "development"
+    },
+    {
+      "accuracy": 0.8235294117647058,
+      "bias": 0.039889705882352966,
+      "brier": 0.17885696231617645,
+      "ece": 0.21753676470588232,
+      "log_loss": 0.5434999757173087,
+      "mean_outcome": 0.47058823529411764,
+      "mean_predicted": 0.5104779411764706,
+      "model": "momentum_blend",
+      "n": 17,
+      "scope": "holdout"
+    },
+    {
+      "accuracy": 0.75,
+      "bias": -0.0005000000000000004,
+      "brier": 0.2017809375,
+      "ece": 0.1060625,
+      "log_loss": 0.5907174067213928,
+      "mean_outcome": 0.5,
+      "mean_predicted": 0.4995,
+      "model": "momentum_short",
+      "n": 40,
+      "scope": "development"
+    },
+    {
+      "accuracy": 0.8235294117647058,
+      "bias": 0.04088235294117648,
+      "brier": 0.1819213235294118,
+      "ece": 0.21970588235294114,
+      "log_loss": 0.550336829439325,
+      "mean_outcome": 0.47058823529411764,
+      "mean_predicted": 0.5114705882352941,
+      "model": "momentum_short",
+      "n": 17,
+      "scope": "holdout"
+    },
+    {
+      "accuracy": 0.75,
+      "bias": 0.00012499999999993072,
+      "brier": 0.20327886718750002,
+      "ece": 0.10912500000000001,
+      "log_loss": 0.5952675674596875,
+      "mean_outcome": 0.5,
+      "mean_predicted": 0.5001249999999999,
+      "model": "reversion_blend",
+      "n": 40,
+      "scope": "development"
+    },
+    {
+      "accuracy": 0.8235294117647058,
+      "bias": 0.043639705882353,
+      "brier": 0.1860731387867647,
+      "ece": 0.22363970588235296,
+      "log_loss": 0.5601357128120283,
+      "mean_outcome": 0.47058823529411764,
+      "mean_predicted": 0.5142279411764706,
+      "model": "reversion_blend",
+      "n": 17,
+      "scope": "holdout"
+    },
+    {
+      "accuracy": 0.75,
+      "bias": -0.0005000000000000004,
+      "brier": 0.2017953125,
+      "ece": 0.10593750000000002,
+      "log_loss": 0.590756986926402,
+      "mean_outcome": 0.5,
+      "mean_predicted": 0.4995,
+      "model": "reversion_short",
+      "n": 40,
+      "scope": "development"
+    },
+    {
+      "accuracy": 0.8235294117647058,
+      "bias": 0.04264705882352937,
+      "brier": 0.18282132352941174,
+      "ece": 0.22147058823529409,
+      "log_loss": 0.5525287971479458,
+      "mean_outcome": 0.47058823529411764,
+      "mean_predicted": 0.513235294117647,
+      "model": "reversion_short",
+      "n": 17,
+      "scope": "holdout"
+    }
+  ]
+}

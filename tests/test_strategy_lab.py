@@ -15,6 +15,9 @@ import pytest
 from savehumanity.strategy_lab.backtest import (
     evaluate_gates, metrics, replay, verify_chain,
 )
+from savehumanity.strategy_lab.calibration import (
+    build_observations, paired_bootstrap, run_calibration, summarize_observations,
+)
 from savehumanity.strategy_lab.data import (
     Quote, Resolution, build_features, load_quotes, load_resolutions,
     make_signals, signals_for_resolution,
@@ -60,6 +63,55 @@ def _signal(spec: StrategySpec, quote: Quote, resolution: Resolution, feature_in
     signals = make_signals(spec, features[feature_index], resolution, "NBA")
     assert signals, "test fixture must produce a positive-EV side"
     return signals[0]
+
+
+def _calibration_fixture(tmp_path: Path, result: str = "yes") -> tuple[Path, Path]:
+    ticker = "KXNBAGAME-TEST-CAL"
+    archive = tmp_path / "calibration_archive.jsonl"
+    archive.write_text("".join(json.dumps({
+        "channel": "ticker", "ticker": ticker, "ts": ts,
+        "yes_bid": bid, "yes_ask": ask, "source": "kalshi_demo_ws",
+    }) + "\n" for ts, bid, ask in [(100, .20, .22), (200, .60, .62), (300, .90, .91)]))
+    resolutions = tmp_path / f"calibration_resolutions_{result}.jsonl"
+    resolutions.write_text(json.dumps({
+        "ticker": ticker, "detected_at": "1970-01-01T00:04:10Z", "result": result,
+        "status": "finalized", "source": "kalshi_demo_poll", "title": "Test wins",
+        "verification_status": "verified",
+        "verification": {"source_url": "https://example.invalid/final", "verified_at": "1970-01-01T00:05:00Z"},
+    }) + "\n")
+    return archive, resolutions
+
+
+def test_calibration_excludes_post_resolution_quotes_and_does_not_use_outcome(tmp_path):
+    archive, resolutions = _calibration_fixture(tmp_path)
+    observations, metadata = build_observations(archive=archive, resolutions_path=resolutions)
+    assert observations
+    assert {row["quote_ts"] for row in observations} == {200.0}
+    assert all(row["resolution_ts"] == 250.0 for row in observations)
+    baseline = next(row for row in observations if row["model"] == "market_baseline")
+    assert baseline["model_p_yes"] == pytest.approx(.61)
+    assert baseline["outcome_yes"] == 1
+    assert metadata["split"]["resolved_markets"] == 1
+
+    other_archive, other_resolutions = _calibration_fixture(tmp_path, "no")
+    other, _ = build_observations(archive=other_archive, resolutions_path=other_resolutions)
+    assert [row["model_p_yes"] for row in observations] == [row["model_p_yes"] for row in other]
+
+
+def test_calibration_metrics_bootstrap_and_durable_outputs(tmp_path):
+    archive, resolutions = _calibration_fixture(tmp_path)
+    payload = run_calibration(root=tmp_path, archive=archive, resolutions_path=resolutions,
+                              write=True, bootstrap_iterations=20)
+    baseline = next(row for row in payload["summary"]
+                    if row["model"] == "market_baseline" and row["scope"] == "holdout")
+    assert baseline["n"] == 1
+    assert baseline["brier"] == pytest.approx((.61 - 1) ** 2)
+    assert baseline["accuracy"] == 1.0
+    assert payload["paired_holdout_comparisons"][0]["n_paired"] == 1
+    assert payload["execution_policy"] == "PAPER_RESEARCH_ONLY_NO_ORDERS"
+    for relative in payload["outputs"].values():
+        assert (tmp_path / relative).exists(), relative
+    assert "NO ORDERS PLACED" in (tmp_path / payload["outputs"]["report"]).read_text()
 
 
 def test_frozen_grid_has_requested_gate_counts_and_hard_vetoes():
