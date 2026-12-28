@@ -6,8 +6,9 @@ exact settlement rule) and its file hash-frozen in the tamper-evident ledger
 
 Standardised betting (1-unit confidence system):
   1 unit = 1% of bankroll risk (default). Stake for an event is chosen from
-  confidence tiers {0.25, 0.5, 1.0, 1.5, 2.0 units} mapped from edge +
-  estimator agreement, capped at quarter-Kelly, never above 2 units.
+  confidence tiers {0.25, 0.5, 1.0} mapped from edge + estimator agreement,
+  capped at quarter-Kelly and hard-capped at 1.0 unit. Larger values in old
+  ledger records are history only and can never authorize a new order.
 """
 from __future__ import annotations
 
@@ -22,7 +23,8 @@ from typing import Any
 from .config import RiskConfig
 from .unique_names import unique_name
 
-CONFIDENCE_TIERS = (0.25, 0.5, 1.0, 1.5, 2.0)
+CONFIDENCE_TIERS = (0.25, 0.5, 1.0)
+HARD_MAX_UNITS_PER_EVENT = 1.0
 
 
 @dataclass(frozen=True)
@@ -151,7 +153,7 @@ def confidence_units(p_model: float, price: float, disagreement: float,
     """Map edge+agreement to standardised units, capped by quarter-Kelly."""
     edge = p_model - price
     if disagreement <= 0.05:
-        tier = 1.5 if edge >= 0.10 else 1.0
+        tier = 1.0
     elif disagreement <= 0.15:
         tier = 1.0 if edge >= 0.08 else 0.5
     elif disagreement <= 0.30:
@@ -160,25 +162,52 @@ def confidence_units(p_model: float, price: float, disagreement: float,
         tier = 0.25
     full_kelly = kelly_fraction(p_model, price)
     kelly_units = (full_kelly * risk.kelly_fraction) / risk.unit_is_bankroll_fraction
-    units = min(tier, max(kelly_units, 0.0), risk.max_units_per_event)
+    # The cap is deliberately independent of the dataclass value: a caller
+    # constructing RiskConfig(max_units_per_event=2.0) must not bypass the
+    # project's standardized one-unit policy.
+    hard_cap = min(HARD_MAX_UNITS_PER_EVENT, max(0.0, float(risk.max_units_per_event)))
+    units = min(tier, max(kelly_units, 0.0), hard_cap)
     # Round DOWN to the standard tier grid (never round a stake up).
     grid = [t for t in CONFIDENCE_TIERS if t <= units + 1e-12]
     units = grid[-1] if grid else 0.0
     return {"units": units, "tier_before_kelly_cap": tier,
             "full_kelly_bankroll_fraction": round(full_kelly, 4),
             "quarter_kelly_units_equivalent": round(kelly_units, 3),
-            "note": "1 unit = 1% bankroll risk; grid {0.25,0.5,1,1.5,2}; quarter-Kelly cap"}
+            "hard_max_units_per_event": HARD_MAX_UNITS_PER_EVENT,
+            "note": "1 unit = 1% bankroll risk; grid {0.25,0.5,1.0}; quarter-Kelly and hard 1-unit caps"}
 
 
 def contracts_for_units(units: float, bankroll: float, price: float,
                         risk: RiskConfig) -> dict:
-    """Contracts whose cost (risk if buying YES at *price*) ≈ units x 1 unit $."""
+    """Return contracts costing no more than ``units`` standardized units.
+
+    Both this function and :func:`confidence_units` enforce the hard cap, so
+    a direct caller cannot accidentally turn a legacy 1.5/2.0-unit request
+    into an executable order. Invalid/non-finite inputs fail closed.
+    """
+    try:
+        requested = float(units)
+        bankroll = float(bankroll)
+        price = float(price)
+    except (TypeError, ValueError):
+        requested, bankroll, price = 0.0, 0.0, 0.0
+    if (not math.isfinite(requested) or not math.isfinite(bankroll)
+            or not math.isfinite(price) or requested <= 0 or bankroll <= 0 or price <= 0):
+        return {"unit_dollars": 0.0, "risk_dollars": 0.0, "contracts": 0,
+                "price_dollars": price if math.isfinite(price) else 0.0,
+                "actual_risk_dollars": 0.0, "units": 0.0,
+                "within_unit_cap": True, "reason": "invalid or non-positive sizing input"}
+    units = min(requested, HARD_MAX_UNITS_PER_EVENT,
+                max(0.0, float(risk.max_units_per_event)))
     unit_dollars = bankroll * risk.unit_is_bankroll_fraction
     risk_dollars = units * unit_dollars
-    contracts = int(math.floor(risk_dollars / price)) if price > 0 else 0
+    contracts = int(math.floor(risk_dollars / price)) if units > 0 else 0
     return {"unit_dollars": round(unit_dollars, 2), "risk_dollars": round(risk_dollars, 2),
-            "contracts": contracts, "price_dollars": price,
-            "actual_risk_dollars": round(contracts * price, 2)}
+            "contracts": contracts, "price_dollars": price, "units": units,
+            "actual_risk_dollars": round(contracts * price, 2),
+            "within_unit_cap": units <= HARD_MAX_UNITS_PER_EVENT + 1e-12,
+            "reason": ("requested units exceeded 1.0 and were capped"
+                       if requested > HARD_MAX_UNITS_PER_EVENT else "")}
 
 
 # ---------------------------------------------------------------------------

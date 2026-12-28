@@ -18,6 +18,7 @@ from collections import defaultdict
 from typing import Any
 
 from .gates import fee_estimate
+from .ledger import is_realized_settlement, is_synthetic_record
 from .models import log_loss
 
 
@@ -50,22 +51,39 @@ def pearson(xs: list[float], ys: list[float]) -> float | None:
 
 
 def analyse_trades(records: list[dict]) -> dict:
-    """records: merged evaluation+settlement dicts (see pipeline.merge_outcomes)."""
-    settled = [r for r in records if r.get("pnl", {}).get("settled")]
+    """Compute realized performance, with invalid/synthetic PnL kept as audit.
+
+    ``records`` are merged evaluation+settlement dictionaries.  A historical
+    PnL field is not sufficient for inclusion: synthetic rows and rows without
+    eligible order/fill evidence are excluded from every realized aggregate.
+    """
+    settled_all = [r for r in records
+                   if isinstance(r.get("pnl"), dict) and r["pnl"].get("settled")]
+    settled = [r for r in settled_all if is_realized_settlement(r)]
+    excluded_settled = [r for r in settled_all if not is_realized_settlement(r)]
     by_strategy: dict[str, dict] = {}
     by_event: dict[str, dict] = {}
 
     def bucket(store, key, r):
         b = store.setdefault(key, {"n": 0, "settled": 0, "wins": 0, "pnl": 0.0,
-                                   "stake": 0.0, "ev_sum": 0.0})
+                                   "stake": 0.0, "ev_sum": 0.0, "ev_n": 0,
+                                   "excluded_settled": 0, "synthetic": 0})
         b["n"] += 1
-        if r.get("pnl", {}).get("settled"):
+        if is_synthetic_record(r):
+            b["synthetic"] += 1
+        if is_realized_settlement(r):
             b["settled"] += 1
             b["pnl"] += r["pnl"]["pnl_dollars"]
             b["stake"] += (r.get("contracts") or 0) * (r.get("price_dollars") or 0)
             if r["pnl"]["pnl_dollars"] > 0:
                 b["wins"] += 1
-        b["ev_sum"] += r.get("ev_per_contract") or 0.0
+        elif isinstance(r.get("pnl"), dict) and r["pnl"].get("settled"):
+            b["excluded_settled"] += 1
+        # EV is research metadata, not realized PnL.  Keep it out of synthetic
+        # aggregates while retaining non-synthetic rejected/dry-run research.
+        if not is_synthetic_record(r):
+            b["ev_sum"] += r.get("ev_per_contract") or 0.0
+            b["ev_n"] += 1
 
     for r in records:
         bucket(by_strategy, r.get("strategy_id", "?"), r)
@@ -77,49 +95,57 @@ def analyse_trades(records: list[dict]) -> dict:
             out[k] = {**b,
                       "roi": round(b["pnl"] / b["stake"], 4) if b["stake"] > 0 else None,
                       "win_rate": round(b["wins"] / b["settled"], 4) if b["settled"] else None,
-                      "mean_ev": round(b["ev_sum"] / max(b["n"], 1), 4)}
-            del out[k]["ev_sum"]
+                      "mean_ev": (round(b["ev_sum"] / b["ev_n"], 4)
+                                  if b["ev_n"] else None)}
+            del out[k]["ev_sum"], out[k]["ev_n"]
         return out
 
     # Gate analysis: does passing more gates actually predict wins?
-    gate_rows = []
-    for r in settled:
-        gate_rows.append({"pass_fraction": r.get("gate_pass_fraction") or 0.0,
-                          "won": 1 if r["pnl"]["pnl_dollars"] > 0 else 0})
+    gate_rows = [{"pass_fraction": r.get("gate_pass_fraction") or 0.0,
+                  "won": 1 if r["pnl"]["pnl_dollars"] > 0 else 0} for r in settled]
     corr_gate = pearson([g["pass_fraction"] for g in gate_rows],
                         [g["won"] for g in gate_rows])
 
-    # Calibration: predicted prob vs realised frequency (settled TRADE rows)
+    # Calibration uses only realized, verified-final settlements.
     calib = {"n": 0}
     probs, outs = [], []
     for r in settled:
         if r.get("model_prob") is not None and r.get("outcome_yes") is not None:
-            # model_prob is the *side* probability; convert back to P(home/YES)
-            # before pairing with outcome_yes (NO-side rows would invert otherwise).
             p_home = r["model_prob"] if r.get("side") == "yes" else 1 - r["model_prob"]
-            probs.append(p_home); outs.append(1 if r["outcome_yes"] else 0)
+            probs.append(p_home)
+            outs.append(1 if r["outcome_yes"] else 0)
     if probs:
         calib = {"n": len(probs), "log_loss": round(log_loss(probs, outs), 4),
                  "mean_predicted": round(statistics.mean(probs), 4),
                  "mean_outcome": round(statistics.mean(outs), 4),
                  "mean_error": round(statistics.mean(probs) - statistics.mean(outs), 4)}
 
-    # Edge calibration: realised edge per contract vs predicted EV
     edge_corr = pearson([r.get("ev_per_contract") or 0.0 for r in settled],
                         [r["pnl"]["pnl_dollars"] / max(r.get("contracts") or 1, 1) for r in settled])
-
     ranked_trades = sorted(
         settled, key=lambda r: (r["pnl"]["roi"] if r["pnl"]["roi"] is not None else -9), reverse=True)
     rank_event = sorted(finalise(by_event).items(),
                         key=lambda kv: (kv[1]["roi"] is None, -(kv[1]["roi"] or 0)))
     rank_strategy = sorted(finalise(by_strategy).items(),
                            key=lambda kv: (kv[1]["roi"] is None, -(kv[1]["roi"] or 0)))
+    audit_rows = [{
+        "pick_id": r.get("pick_id"), "event_label": r.get("event_label"),
+        "strategy_id": r.get("strategy_id"), "order_status": r.get("order_status"),
+        "synthetic": is_synthetic_record(r),
+        "reason": (r.get("settlement_audit") or {}).get("reason")
+                  or r.get("settlement_block_reason") or "excluded from realized performance",
+        "pnl_dollars": r["pnl"].get("pnl_dollars"),
+    } for r in excluded_settled]
 
     return {
         "total_evaluations": len(records),
         "trades_placed": sum(1 for r in records if r.get("decision") == "TRADE"),
         "rejections": sum(1 for r in records if r.get("decision") == "NO_TRADE"),
         "settled": len(settled),
+        "settled_audit_excluded": len(excluded_settled),
+        "synthetic_fixtures": sum(1 for r in records if is_synthetic_record(r)),
+        "performance_basis": "verified-final + matching SENT order + verified order id + full fill; synthetic/invalid PnL excluded",
+        "excluded_settlements": audit_rows,
         "by_strategy": finalise(by_strategy),
         "by_event_type": finalise(by_event),
         "ranked_trades_best_first": [
@@ -183,10 +209,11 @@ def generate_suggestions(analysis: dict, records: list[dict]) -> list[dict]:
             "Increase min edge 3c -> 5c for this strategy family and require G03+G04 both PASS "
             "(auto_safe_candidate: threshold nudge within documented bounds).", auto_safe=True)
 
-    disagree_rows = [r for r in records if r.get("estimator_disagreement") is not None]
+    disagree_rows = [r for r in records if r.get("estimator_disagreement") is not None
+                     and not is_synthetic_record(r)]
     if len(disagree_rows) >= 15:
         hi = [r for r in disagree_rows if (r["estimator_disagreement"] or 0) > 0.15]
-        settled_hi = [r for r in hi if r.get("pnl", {}).get("settled")]
+        settled_hi = [r for r in hi if is_realized_settlement(r)]
         if settled_hi:
             winrate_hi = sum(1 for r in settled_hi if r["pnl"]["pnl_dollars"] > 0) / len(settled_hi)
             add("Tighten estimator-agreement gate if disagreement predicts losses",
