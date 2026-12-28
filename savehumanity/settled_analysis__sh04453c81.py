@@ -103,6 +103,7 @@ def load_universe(root: str = ".", horizon_min: int = PRIMARY_HORIZON):
             "yes": m["result"] == "yes", "yes_bid": bid, "yes_ask": ask,
             "yes_mid": (bid + ask) / 2.0, "volume": m.get("volume") or 0.0,
             "entry_end_ts": ent["end_ts"], "candle_period_min": e.get("candle_period_min"),
+            "sampler": e.get("sampler_version") or "v1_recent_first",
         })
     records.sort(key=lambda r: (r["close_epoch"], r["ticker"]))
     return records, dict(sorted(exclusions.items()))
@@ -309,7 +310,11 @@ def run_analysis(root: str = ".") -> dict:
         records, exclusions = load_universe(root, horizon)
         train, test = split_train_test(records)
         q, train_counts = fit_calibration(train)
+        by_sampler: dict = defaultdict(int)
+        for r in records:
+            by_sampler[r["sampler"]] += 1
         block = {"universe_n": len(records), "exclusions": exclusions,
+                 "universe_by_sampler": dict(sorted(by_sampler.items())),
                  "train_n": len(train), "test_n": len(test),
                  "train_period": _period(train), "test_period": _period(test),
                  "calibration_train_bins": {"counts": train_counts, "q": q},
@@ -382,6 +387,7 @@ def render_report(result: dict) -> str:
     add("")
     add(f"- Universe (settled binary, decided, two-sided entry quote, life ≥ 2× horizon): **{p['universe_n']}** markets")
     add(f"- TRAIN n={p['train_n']} ({p['train_period']}) · TEST n={p['test_n']} ({p['test_period']})")
+    add(f"- Universe by sampler version: `{json.dumps(p.get('universe_by_sampler', {}), sort_keys=True)}` (v1 = recent-first, v2 = volume-first; see addendum)")
     add(f"- Exclusions: `{json.dumps(p['exclusions'], sort_keys=True)}`")
     add("")
     add("## 2. Calibration of entry mids (H1, H3)")

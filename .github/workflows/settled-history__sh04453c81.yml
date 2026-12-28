@@ -34,7 +34,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -55,10 +55,10 @@ jobs:
           MAX_CANDLE_MARKETS: ${{ github.event.inputs.max_candle_markets || '3000' }}
         run: |
           python -m savehumanity.settled_history__sh04453c81 \
-            --max-market-pages 400 \
-            --max-event-pages 400 \
+            --max-market-pages 1000 \
+            --max-event-pages 1000 \
             --max-candle-markets "${MAX_CANDLE_MARKETS}" \
-            --time-budget-s 1500
+            --time-budget-s 2100
 
       - name: Pre-registered analysis (offline, reads collected data)
         if: always()
@@ -89,7 +89,7 @@ jobs:
         if: always()
         run: |
           if [ -f data/settled_history/run_log__sh04453c81.jsonl ]; then
-            tail -n 1 data/settled_history/run_log__sh04453c81.jsonl | python3 -c "import json,sys; d=json.loads(sys.stdin.read()); keys=['markets_seen','events_seen','markets_truncated','events_truncated','binary_decided','candle_markets_attempted_this_run','entry_status_counts','endpoint_counts','stopped_reason','elapsed_s']; print('\n'.join(f'- {k}: {d.get(k)}' for k in keys))" >> "$GITHUB_STEP_SUMMARY"
+            tail -n 1 data/settled_history/run_log__sh04453c81.jsonl | python3 -c "import json,sys; d=json.loads(sys.stdin.read()); keys=['sampler_version','markets_seen','events_seen','markets_truncated','events_truncated','run_listed_total','run_listed_with_volume','candle_markets_attempted_this_run','entry_status_counts','endpoint_counts','stopped_reason','elapsed_s']; print('\n'.join(f'- {k}: {d.get(k)}' for k in keys))" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "No run log written." >> "$GITHUB_STEP_SUMMARY"
           fi

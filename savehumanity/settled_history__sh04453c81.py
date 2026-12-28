@@ -64,6 +64,11 @@ FORBIDDEN_FRAGMENTS = (
 )
 MARKET_PAGE_LIMIT = 1000
 EVENT_PAGE_LIMIT = 200
+# v2 addendum (PREREG ..._v2_sampler_addendum): listing caps raised; v1 used 400/400 (truncated).
+V2_MAX_MARKET_PAGES = 1000
+V2_MAX_EVENT_PAGES = 1000
+SAMPLER_VERSION = "v2_volume_desc"   # candidate order: highest settled volume first (see addendum C1)
+SAMPLER_V1 = "v1_recent_first"        # rows written before the addendum carry no tag
 HORIZONS_MINUTES = (15, 60, 1440)  # primary 60 (prereg); 15 and 1440 are secondary
 ONE_MIN_MAX_LIFE_S = int(3.4 * 86400)  # 1-minute candles only when life <= 3.4 days
 MAX_PERIODS_PER_REQUEST = 5000        # Kalshi cap; see candlestick docs
@@ -368,20 +373,43 @@ def _append_jsonl(path: str, row: dict) -> None:
         fh.write(json.dumps(row, sort_keys=True) + "\n")
 
 
-def select_candle_targets(rows: list[dict], attempted: set[str], limit: int) -> list[dict]:
-    """Deterministic: binary, decided, traded markets not yet attempted; most recent close first."""
+def select_candle_targets(rows: list[dict], attempted: set[str], limit: int,
+                          order: str = "volume") -> list[dict]:
+    """Deterministic candidate selection: binary, decided, traded markets not yet attempted.
+
+    order="volume" (v2 addendum, default): highest settled volume first, ties by most recent close,
+    then ticker.  order="recent" (v1, kept for the archived run and its tests): most recent close first.
+    """
     pool = [r for r in rows
             if r["result"] in ("yes", "no")
             and (r["market_type"] in (None, "binary"))
             and (r["volume"] or 0) > 0
             and r["close_epoch"] is not None and r["open_epoch"] is not None
             and r["ticker"] not in attempted]
-    pool.sort(key=lambda r: (-r["close_epoch"], r["ticker"]))
+    if order == "recent":
+        pool.sort(key=lambda r: (-r["close_epoch"], r["ticker"]))
+    elif order == "volume":
+        pool.sort(key=lambda r: (-(r["volume"] or 0), -r["close_epoch"], r["ticker"]))
+    else:
+        raise ValueError(f"unknown sampler order: {order}")
     return pool[:limit]
 
 
+def _aggregates(rows: list[dict]) -> dict:
+    """Counts over EVERY listed market (not only the traded rows that are persisted)."""
+    traded = [r for r in rows if (r.get("volume") or 0) > 0]
+    return {
+        "listed_total": len(rows),
+        "listed_result_counts": _count(rows, "result"),
+        "listed_category_counts": _count(rows, "category"),
+        "listed_with_volume": len(traded),
+        "listed_with_volume_share": round(len(traded) / len(rows), 4) if rows else None,
+    }
+
+
 def run(max_market_pages: int, max_event_pages: int, max_candle_requests: int,
-        time_budget_s: float, transport=None, data_root: str = ".") -> dict:
+        time_budget_s: float, transport=None, data_root: str = ".",
+        order: str = "volume") -> dict:
     started = time.monotonic()
     started_at = utc_now_iso()
     transport = transport or PublicTransport()
@@ -394,10 +422,14 @@ def run(max_market_pages: int, max_event_pages: int, max_candle_requests: int,
                     "event_pages": ev_pages, "market_pages": mk_pages})
 
     new_rows = build_market_rows(markets, events)
+    summary["sampler_version"] = SAMPLER_VERSION if order == "volume" else "v1_recent_first_replay"
+    summary.update({f"run_{k}": v for k, v in _aggregates(new_rows).items()})
+    # Compact persistence (addendum C3): keep traded rows only; untraded rows are counted above.
     snapshot_path = os.path.join(data_root, MARKETS_PATH)
     merged = {r["ticker"]: r for r in _read_gz_jsonl(snapshot_path)}
     for r in new_rows:
-        merged[r["ticker"]] = r
+        if (r.get("volume") or 0) > 0:
+            merged[r["ticker"]] = r
     all_rows = sorted(merged.values(), key=lambda r: r["ticker"])
     _write_gz_jsonl(snapshot_path, all_rows)
     summary["markets_stored_total"] = len(all_rows)
@@ -408,9 +440,9 @@ def run(max_market_pages: int, max_event_pages: int, max_candle_requests: int,
     entries_path = os.path.join(data_root, ENTRIES_PATH)
     prior_entries = _read_gz_jsonl(entries_path)
     attempted = {e["ticker"] for e in prior_entries}
-    targets = select_candle_targets(all_rows, attempted, max_candle_requests)
+    targets = select_candle_targets(all_rows, attempted, max_candle_requests, order=order)
     summary["candle_targets_pending_before_run"] = len(
-        select_candle_targets(all_rows, attempted, 10**9))
+        select_candle_targets(all_rows, attempted, 10**9, order=order))
 
     new_entries: list[dict] = []
     endpoint_counts: dict = {}
@@ -425,7 +457,9 @@ def run(max_market_pages: int, max_event_pages: int, max_candle_requests: int,
         markets_attempted += 1
         endpoint_counts[endpoint or "none"] = endpoint_counts.get(endpoint or "none", 0) + 1
         for horizon in HORIZONS_MINUTES:
-            new_entries.append(entry_row(row, horizon, period, candles, endpoint, meta))
+            rec = entry_row(row, horizon, period, candles, endpoint, meta)
+            rec["sampler_version"] = summary["sampler_version"]
+            new_entries.append(rec)
         attempted.add(row["ticker"])
 
     if new_entries:
@@ -451,8 +485,8 @@ def _count(rows: list[dict], key: str) -> dict:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="Public settled-market collector (demo, read-only GET).")
-    p.add_argument("--max-market-pages", type=int, default=400)
-    p.add_argument("--max-event-pages", type=int, default=400)
+    p.add_argument("--max-market-pages", type=int, default=V2_MAX_MARKET_PAGES)
+    p.add_argument("--max-event-pages", type=int, default=V2_MAX_EVENT_PAGES)
     p.add_argument("--max-candle-markets", type=int, default=1500)
     p.add_argument("--time-budget-s", type=float, default=1800.0)
     args = p.parse_args(argv)

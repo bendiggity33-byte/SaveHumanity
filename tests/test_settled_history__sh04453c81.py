@@ -233,16 +233,36 @@ def test_fetch_candles_uses_exact_seconds_and_period_params():
 
 # ---------- candle target selection -------------------------------------------------
 
-def test_select_targets_is_deterministic_and_skips_attempted_and_undecided():
+def _three_rows():
     rows = sh.build_market_rows([MARKET_YES, MARKET_NO], EVENTS)
     extra = {**MARKET_YES, "ticker": "KXC-26DEC27-1", "event_ticker": "KXC-26DEC27",
-             "close_time": "2026-12-27T12:00:00Z", "result": "yes"}
+             "close_time": "2026-12-27T12:00:00Z", "result": "yes", "volume_fp": "40.00"}
     rows += sh.build_market_rows([extra], EVENTS)
     rows.append({**rows[0], "ticker": "KXU-undecided", "result": ""})
-    picked = sh.select_candle_targets(rows, attempted=set(), limit=10)
-    tickers = [r["ticker"] for r in picked]
-    assert tickers == ["KXA-26DEC28-1", "KXC-26DEC27-1"]  # most recent close first; zero-volume excluded
-    assert sh.select_candle_targets(rows, attempted={"KXA-26DEC28-1"}, limit=10)[0]["ticker"] == "KXC-26DEC27-1"
+    return rows
+
+
+def test_select_targets_recent_order_replays_v1():
+    rows = _three_rows()
+    picked = sh.select_candle_targets(rows, attempted=set(), limit=10, order="recent")
+    assert [r["ticker"] for r in picked] == ["KXA-26DEC28-1", "KXC-26DEC27-1"]  # recent first, zero-volume excluded
+    assert sh.select_candle_targets(rows, attempted={"KXA-26DEC28-1"}, limit=10, order="recent")[0]["ticker"] == "KXC-26DEC27-1"
+
+
+def test_select_targets_v2_is_volume_first_and_deterministic():
+    rows = _three_rows()
+    picked = sh.select_candle_targets(rows, attempted=set(), limit=10)  # default = v2 volume order
+    assert [r["ticker"] for r in picked] == ["KXC-26DEC27-1", "KXA-26DEC28-1"]  # 40 > 15 volume
+    assert sh.select_candle_targets(rows, attempted=set(), limit=10) == picked
+    with pytest.raises(ValueError):
+        sh.select_candle_targets(rows, attempted=set(), limit=1, order="random")
+
+
+def test_aggregates_count_untraded_markets_that_are_not_persisted():
+    rows = sh.build_market_rows([MARKET_YES, MARKET_NO], EVENTS)
+    agg = sh._aggregates(rows)
+    assert agg["listed_total"] == 2 and agg["listed_with_volume"] == 1
+    assert agg["listed_result_counts"] == {"no": 1, "yes": 1}
 
 
 # ---------- end-to-end run with checkpoint/resume ----------------------------------
@@ -288,10 +308,12 @@ def test_run_end_to_end_writes_snapshot_entries_and_log(tmp_path):
     assert s1["markets_seen"] == 2 and s1["events_seen"] == 1
     assert s1["candle_markets_attempted_this_run"] == 1  # only the traded market (volume>0)
     assert s1["entry_rows_written"] == 3  # one per horizon
+    assert s1["sampler_version"] == "v2_volume_desc" and s1["run_listed_total"] == 2
     snap = sh._read_gz_jsonl(str(tmp_path / sh.MARKETS_PATH))
-    assert {r["ticker"] for r in snap} == {"KXA-26DEC28-1", "KXB-26DEC28-2"}
+    assert {r["ticker"] for r in snap} == {"KXA-26DEC28-1"}  # addendum C3: traded rows only
     entries = sh._read_gz_jsonl(str(tmp_path / sh.ENTRIES_PATH))
     assert len(entries) == 3 and {e["horizon_min"] for e in entries} == {15, 60, 1440}
+    assert {e["sampler_version"] for e in entries} == {"v2_volume_desc"}
     log_lines = (tmp_path / sh.RUN_LOG_PATH).read_text().strip().splitlines()
     assert len(log_lines) == 1 and json.loads(log_lines[0])["stopped_reason"] == "completed_targets"
 
