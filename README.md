@@ -263,6 +263,13 @@ Irregularities and unverified items. They do not block completion. Each has the 
 - **Tests:** 70 passing (`tests/test_kalshi_orders.py` adds 6 offline tests for body mapping, validation and host routing).
 - **Coordination:** the canonical order path on `main` (`savehumanity/kalshi_client.py`) already uses the v2 endpoint. The unrecorded resting order from run 52013461482 (issue #182) is not this branch's concern and was not touched. No live dispatch was performed.
 
+### v9 (2026-12-28 server time, later still still)
+- **KXHIGHNY-26DEC27 close snapshot.** The event is closed (close 2026-12-28T04:59Z) and not yet settled. Raw: `data/raw/kalshi_kxhighny_26dec27_close_snapshot__37TNXVNDNC5YTJCG34G50HXNQG.json` (last prints, volume and open interest; yes bid/ask 0.00/1.00 on every bucket, so no two-sided book). Source: https://external-api.demo.kalshi.co/trade-api/v2/events/KXHIGHNY-26DEC27?with_nested_markets=true
+- **KNYC Dec 27 observations.** 26 readings from 05:51Z Dec 27 to 04:51Z Dec 28, read from all 8 chunks. Raw: `data/raw/knyc_observations_2026-12-27__5VXTCXM72VX21VPAX1AW2Y3KD4.json`. Observed maximum through the last reading: 7.8 °C = 46 °F, first reached at 16:51Z. The 05:00–05:50Z window is missing from the feed.
+- **Study report.** `reports/WEATHER_KXHIGHNY_26DEC27_CLOSE_STUDY__3SN7J002F1SX42QF3CMQF04D56.md`: close prices vs. the floor rule, with volume caveats. It makes no mispricing claim. Thin-volume last prints (T53 2.36 contracts; B50.5 49.25) may be stale.
+- **Clock.** Kalshi `updated_time` for KXHIGHNY-26DEC27 is 2026-12-28T04:59Z, later than the sandbox clock (about 00:40Z when read). The conflict with the 2026-12-25 task date remains open.
+- **No orders, no ledger writes.** Nothing was traded or added to the canonical ledger from this branch.
+
 ## 12. How to Run
 
 ```bash

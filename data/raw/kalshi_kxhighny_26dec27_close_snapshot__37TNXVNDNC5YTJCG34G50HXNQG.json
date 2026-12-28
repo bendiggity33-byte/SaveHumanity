@@ -1,0 +1,84 @@
+{
+  "event": "KXHIGHNY-26DEC27",
+  "status_at_read": "closed (close_time 2026-12-28T04:59:00Z; result empty = not yet settled)",
+  "source_url": "https://external-api.demo.kalshi.co/trade-api/v2/events/KXHIGHNY-26DEC27?with_nested_markets=true",
+  "retrieval": "fetch_page (Arena), chunks 0-2 of 3. Fields copied from the response: last_price_dollars, yes_bid/yes_ask, volume_fp, open_interest_fp, strike bounds, updated_time. Not a tradable quote: every yes_bid is 0.0000 and every yes_ask is 1.0000 (no two-sided book at read time).",
+  "buckets": [
+    {
+      "ticker": "KXHIGHNY-26DEC27-T46",
+      "title": "<46 (45 or below)",
+      "strike_type": "less",
+      "cap_strike": 46,
+      "last_price": 0.01,
+      "yes_bid": 0.0,
+      "yes_ask": 1.0,
+      "volume_fp": 181.81,
+      "open_interest_fp": 163.0,
+      "updated_time": "2026-12-28T04:59:00.732864Z"
+    },
+    {
+      "ticker": "KXHIGHNY-26DEC27-B46.5",
+      "title": "46-47",
+      "strike_type": "between",
+      "floor_strike": 46,
+      "cap_strike": 47,
+      "last_price": 0.98,
+      "yes_bid": 0.0,
+      "yes_ask": 1.0,
+      "volume_fp": 2710.56,
+      "open_interest_fp": 1259.5,
+      "updated_time": "2026-12-28T04:59:00.732864Z"
+    },
+    {
+      "ticker": "KXHIGHNY-26DEC27-B48.5",
+      "title": "48-49",
+      "strike_type": "between",
+      "floor_strike": 48,
+      "cap_strike": 49,
+      "last_price": 0.24,
+      "yes_bid": 0.0,
+      "yes_ask": 1.0,
+      "volume_fp": 1772.94,
+      "open_interest_fp": 409.2,
+      "updated_time": "2026-12-28T04:59:00.707885Z"
+    },
+    {
+      "ticker": "KXHIGHNY-26DEC27-B50.5",
+      "title": "50-51",
+      "strike_type": "between",
+      "floor_strike": 50,
+      "cap_strike": 51,
+      "last_price": 0.23,
+      "yes_bid": 0.0,
+      "yes_ask": 1.0,
+      "volume_fp": 49.25,
+      "open_interest_fp": 19.25,
+      "updated_time": "2026-12-28T04:59:00.707885Z"
+    },
+    {
+      "ticker": "KXHIGHNY-26DEC27-B52.5",
+      "title": "52-53",
+      "strike_type": "between",
+      "floor_strike": 52,
+      "cap_strike": 53,
+      "last_price": 0.06,
+      "yes_bid": 0.0,
+      "yes_ask": 1.0,
+      "volume_fp": 7.0,
+      "open_interest_fp": 7.0,
+      "updated_time": "2026-12-28T04:59:00.733477Z"
+    },
+    {
+      "ticker": "KXHIGHNY-26DEC27-T53",
+      "title": ">53 (54 or above)",
+      "strike_type": "greater",
+      "floor_strike": 53,
+      "last_price": 0.82,
+      "yes_bid": 0.0,
+      "yes_ask": 1.0,
+      "volume_fp": 2.36,
+      "open_interest_fp": 2.0,
+      "updated_time": "2026-12-28T04:59:00.733477Z"
+    }
+  ]
+}
