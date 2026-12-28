@@ -28,7 +28,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import quote, urlencode, urlparse
 
 # Allow direct execution as ``python research/arena-9d216590/<file>.py`` while
 # keeping all imports pointed at the repository's existing canonical package.
@@ -55,6 +55,19 @@ AUDIT_ISSUE_URL = "https://github.com/bendiggity33-byte/SaveHumanity/issues/64"
 DEMO_HOSTS = frozenset({"external-api.demo.kalshi.co", "demo-api.kalshi.co"})
 API_PREFIX = "/trade-api/v2"
 _MAX_API_RESPONSE_BYTES = 16 * 1024 * 1024
+_SERIES_TICKER_PATTERN = re.compile(r"[A-Za-z0-9_.-]{1,120}")
+
+
+def _is_series_ticker(value: Any) -> bool:
+    return isinstance(value, str) and _SERIES_TICKER_PATTERN.fullmatch(value) is not None
+
+
+def _require_series_ticker(value: Any) -> str:
+    if not _is_series_ticker(value):
+        raise KalshiError("invalid or unsafe Kalshi series ticker")
+    return value
+
+
 # Observed demo series whose names are more specific than the canonical
 # prefix map.  This remains a heuristic label, not official league metadata.
 CATEGORY_PREFIX_OVERRIDES = {"KXCRYPTOLEAD15M": "Crypto"}
@@ -305,6 +318,62 @@ class ReadOnlyDemoClient(KalshiClient):
     ) -> dict:
         self._check_read_only(method, body)
         return super().request(method, path, body=None, signed=signed)
+
+    def get_markets(
+        self, *, status="open", limit=100, cursor=None, series_ticker=None,
+        event_ticker=None, mve_filter=None,
+    ) -> dict:
+        """Build a market query without allowing raw query-string injection."""
+        if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+            raise KalshiError("market page limit must be a positive integer")
+        if series_ticker is not None and series_ticker != "":
+            _require_series_ticker(series_ticker)
+        if event_ticker is not None and event_ticker != "":
+            _require_series_ticker(event_ticker)
+        if cursor is not None and cursor != "":
+            if not isinstance(cursor, str):
+                raise KalshiError("pagination cursor must be a string")
+        params: dict[str, Any] = {"status": status, "limit": limit}
+        if cursor:
+            params["cursor"] = cursor
+        if series_ticker:
+            params["series_ticker"] = series_ticker
+        if event_ticker:
+            params["event_ticker"] = event_ticker
+        if mve_filter:
+            params["mve_filter"] = mve_filter
+        return self.request("GET", "/markets?" + urlencode(params), signed=False)
+
+    def get_events(self, *, status="open", limit=100, cursor=None, series_ticker=None) -> dict:
+        if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+            raise KalshiError("event page limit must be a positive integer")
+        if series_ticker is not None and series_ticker != "":
+            _require_series_ticker(series_ticker)
+        if cursor is not None and cursor != "":
+            if not isinstance(cursor, str):
+                raise KalshiError("pagination cursor must be a string")
+        params: dict[str, Any] = {"status": status, "limit": limit}
+        if cursor:
+            params["cursor"] = cursor
+        if series_ticker:
+            params["series_ticker"] = series_ticker
+        return self.request("GET", "/events?" + urlencode(params), signed=False)
+
+    def get_market(self, ticker: str) -> dict:
+        if (
+            not isinstance(ticker, str)
+            or not ticker
+            or ticker in {".", ".."}
+            or any(char in ticker for char in "/?#\\\r\n\t")
+        ):
+            raise KalshiError("invalid or unsafe market ticker")
+        return self.request("GET", "/markets/" + quote(ticker, safe=""), signed=False)
+
+    def get_orders(self, *, status="resting") -> dict:
+        _require_series_ticker(status)
+        return self.request(
+            "GET", "/portfolio/orders?" + urlencode({"status": status}), signed=True
+        )
 
 
 def utc_iso(epoch: float) -> str:
@@ -732,6 +801,8 @@ def fetch_listing(
     errors: list[dict[str, Any]],
 ) -> dict[str, Any]:
     """Fetch one cursor-paged listing with dedupe and repeated-cursor protection."""
+    if series_ticker is not None and series_ticker != "":
+        _require_series_ticker(series_ticker)
     rows: list[dict[str, Any]] = []
     seen_tickers: set[str] = set()
     seen_cursors: set[str] = set()
@@ -820,6 +891,8 @@ def collect_markets(
         listings.extend((series, series) for series in SPORTS_FULLGAME_SERIES)
     existing_series = {series for _, series in listings if series}
     for series in extra_series or []:
+        if series is not None and series != "":
+            _require_series_ticker(series)
         if series and series not in existing_series:
             listings.append((f"extra:{series}", series))
             existing_series.add(series)
@@ -1032,6 +1105,11 @@ def capture_repeated_ticks(
     initial_errors: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Collect a small, explicitly partial time series using GETs only."""
+    if isinstance(targeted_series, (str, bytes)):
+        raise ValueError("targeted series must be a list of exact tickers")
+    targeted_series = list(targeted_series)
+    for series in targeted_series:
+        _require_series_ticker(series)
     targeted_series = list(dict.fromkeys(targeted_series))
     if not targeted_series:
         raise ValueError("at least one exact targeted series is required")
@@ -1246,7 +1324,15 @@ def discover_targeted_series(db_path: str | Path) -> list[str]:
             ORDER BY series_ticker
             """
         ).fetchall()
-        return [str(row[0]) for row in rows if row[0]]
+        result = []
+        for row in rows:
+            if not row[0]:
+                continue
+            value = str(row[0])
+            if not _is_series_ticker(value):
+                raise ValueError("unsafe series ticker in read-only DB candidate")
+            result.append(value)
+        return result
     finally:
         conn.close()
 
@@ -2497,6 +2583,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.repeat_captures > 1 and not args.targeted_only:
         parser.error("repeated captures require --targeted-only")
     targeted_series = [item.strip() for item in (args.targeted_series or "").split(",") if item.strip()]
+    if any(not _is_series_ticker(item) for item in [*args.series, *targeted_series]):
+        parser.error("series tickers must contain only ASCII letters, digits, dot, underscore, or hyphen")
     if args.targeted_only:
         if args.mode != "live_demo":
             parser.error("--targeted-only requires --mode live_demo")
@@ -2506,7 +2594,7 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("--series-from-db cannot be combined with exact --targeted-only series")
         if args.include_sports_series:
             parser.error("--include-sports-series cannot be combined with exact --targeted-only series")
-        if any(not re.fullmatch(r"[A-Za-z0-9_.-]{1,120}", item) for item in targeted_series):
+        if any(not _is_series_ticker(item) for item in targeted_series):
             parser.error("targeted series must contain only ASCII letters, digits, dot, underscore, or hyphen")
     elif targeted_series:
         parser.error("--targeted-series requires --targeted-only")

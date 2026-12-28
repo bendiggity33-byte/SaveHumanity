@@ -80,6 +80,26 @@ def test_read_only_client_rejects_unsafe_paths_before_transport():
     assert transport.calls == []
 
 
+def test_client_encodes_cursors_and_rejects_direct_series_injection():
+    transport = MockKalshiTransport()
+    client = research.ReadOnlyDemoClient(transport=transport)
+    client.get_markets(series_ticker="KXNBAGAME", cursor="a&b=c")
+    assert len(transport.calls) == 1
+    url = transport.calls[0][1]
+    assert "cursor=a%26b%3Dc" in url
+    assert "cursor=a&b=c" not in url
+    for bad in ("KXNBAGAME&status=closed", "KXNBAGAME\nInjected", "KX/NBA"):
+        with pytest.raises(KalshiError):
+            client.get_markets(series_ticker=bad)
+    assert len(transport.calls) == 1
+
+    with pytest.raises(KalshiError):
+        research.capture_repeated_ticks(
+            client, targeted_series=["KXNBAGAME&status=closed"], captures=1, delay_s=0
+        )
+    assert len(transport.calls) == 1
+
+
 def test_signed_get_redirect_is_rejected_before_second_request(monkeypatch):
     class RedirectOpener:
         def __init__(self, handler):
@@ -781,6 +801,7 @@ def test_repeated_capture_records_empty_capture_and_public_metadata(monkeypatch)
         ["--mode", "live_demo", "--targeted-only", "--targeted-series", "KXNBAGAME", "--include-sports-series"],
         ["--mode", "live_demo", "--targeted-only", "--targeted-series", "KXNBAGAME", "--series-from-db", "data/savehumanity.db"],
         ["--mode", "live_demo", "--repeat-captures", "2"],
+        ["--mode", "live_demo", "--series", "KXNBAGAME&status=closed"],
     ],
 )
 def test_targeted_cli_rejects_conflicting_or_ignored_inputs(argv):
