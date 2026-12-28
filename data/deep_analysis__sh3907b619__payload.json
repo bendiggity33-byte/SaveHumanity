@@ -180,40 +180,40 @@
   ],
   "gate_profile": {
     "attribution_notes": [
-      "RISK_LIMITS failed 159 time(s), of which 159 had units=0 planned (the 1-unit ladder prices no stake when EV is below its first tier, and the gate requires units_planned > 0). 40 of those still showed positive raw EV (sub-tier EVs, mostly repeated seed rows). The same root cause therefore often fails both EDGE_EV and the hard RISK_LIMITS gate: correct REJECT, double-counted reason. Any semantics change needs a new pre-registration (see Questions).",
+      "RISK_LIMITS failed 167 time(s), of which 167 had units=0 planned (the 1-unit ladder prices no stake when EV is below its first tier, and the gate requires units_planned > 0). 44 of those still showed positive raw EV (sub-tier EVs, mostly repeated seed rows). The same root cause therefore often fails both EDGE_EV and the hard RISK_LIMITS gate: correct REJECT, double-counted reason. Any semantics change needs a new pre-registration (see Questions).",
       "LIQUIDITY 'float threshold' failures are cent spreads computed as ask-bid floats (0.06000000000000005 > 0.06). Fixed 2026-12-26 with a 1e-9 epsilon in validation.evaluate_gates/evaluate_market_gates; historical rows keep the old verdicts as audit evidence."
     ],
     "gates": [
       {
-        "evaluated": 201,
-        "fail_rate": 0.791,
-        "failed": 159,
+        "evaluated": 209,
+        "fail_rate": 0.799,
+        "failed": 167,
         "failed_float_threshold": 0,
-        "failed_positive_ev": 40,
-        "failed_zero_units": 159,
+        "failed_positive_ev": 44,
+        "failed_zero_units": 167,
         "gate": "RISK_LIMITS"
       },
       {
-        "evaluated": 201,
-        "fail_rate": 0.6915,
-        "failed": 139,
+        "evaluated": 209,
+        "fail_rate": 0.689,
+        "failed": 144,
         "failed_float_threshold": 0,
-        "failed_positive_ev": 20,
+        "failed_positive_ev": 21,
         "failed_zero_units": 0,
         "gate": "EDGE_EV"
       },
       {
-        "evaluated": 201,
-        "fail_rate": 0.5572,
-        "failed": 112,
+        "evaluated": 209,
+        "fail_rate": 0.5742,
+        "failed": 120,
         "failed_float_threshold": 0,
-        "failed_positive_ev": 56,
+        "failed_positive_ev": 60,
         "failed_zero_units": 0,
         "gate": "PROVENANCE"
       },
       {
-        "evaluated": 201,
-        "fail_rate": 0.5075,
+        "evaluated": 209,
+        "fail_rate": 0.488,
         "failed": 102,
         "failed_float_threshold": 52,
         "failed_positive_ev": 38,
@@ -221,20 +221,20 @@
         "gate": "LIQUIDITY"
       },
       {
-        "evaluated": 201,
-        "fail_rate": 0.3234,
-        "failed": 65,
+        "evaluated": 209,
+        "fail_rate": 0.3206,
+        "failed": 67,
         "failed_float_threshold": 0,
-        "failed_positive_ev": 33,
+        "failed_positive_ev": 34,
         "failed_zero_units": 0,
         "gate": "AGREEMENT"
       },
       {
-        "evaluated": 201,
-        "fail_rate": 0.1294,
-        "failed": 26,
+        "evaluated": 209,
+        "fail_rate": 0.1388,
+        "failed": 29,
         "failed_float_threshold": 0,
-        "failed_positive_ev": 16,
+        "failed_positive_ev": 18,
         "failed_zero_units": 0,
         "gate": "FRESHNESS"
       },
@@ -248,7 +248,7 @@
         "gate": "EDGE_VS_MARKET"
       },
       {
-        "evaluated": 112,
+        "evaluated": 120,
         "fail_rate": 0.0,
         "failed": 0,
         "failed_float_threshold": 0,
@@ -257,7 +257,7 @@
         "gate": "LUCK_BAND"
       },
       {
-        "evaluated": 201,
+        "evaluated": 209,
         "fail_rate": 0.0,
         "failed": 0,
         "failed_float_threshold": 0,
@@ -266,7 +266,7 @@
         "gate": "SAMPLE_MC"
       },
       {
-        "evaluated": 112,
+        "evaluated": 120,
         "fail_rate": 0.0,
         "failed": 0,
         "failed_float_threshold": 0,
@@ -275,7 +275,7 @@
         "gate": "INJURY_RISK"
       },
       {
-        "evaluated": 201,
+        "evaluated": 209,
         "fail_rate": 0.0,
         "failed": 0,
         "failed_float_threshold": 0,
@@ -1762,16 +1762,79 @@
         "signal_id": 198,
         "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
         "ticker": "KXNRA-SEEDP026-PROP"
+      },
+      {
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.58,
+        "signal_id": 202,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+        "ticker": "KXNRA-SEED-AUREMP-AUR"
+      },
+      {
+        "ev_per_contract": -0.330643,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.51,
+        "signal_id": 203,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP001-PROP"
+      },
+      {
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 204,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP002-PROP"
+      },
+      {
+        "ev_per_contract": -0.526293,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.51,
+        "signal_id": 205,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP025-PROP"
+      },
+      {
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 206,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP026-PROP"
       }
     ],
-    "near_miss_count": 116,
-    "total_signals": 201
+    "near_miss_count": 121,
+    "total_signals": 209
   },
-  "generated_at_utc": "2026-12-28T06:59:24Z",
+  "generated_at_utc": "2026-12-28T07:20:41Z",
   "open_questions": [
     {
       "how_to_test": "Pre-register a -v3 semantics change, replay the stored signals through both semantics, and compare decision-by-decision: outcomes must be identical on BET/REJECT, only reason attribution may differ. Requires owner/agents sign-off - never edit a frozen spec in place.",
-      "question": "RISK_LIMITS failed 159 time(s) solely because the 1-unit ladder planned 0 units (EV below the first priced tier). Should a 0-unit plan pass RISK_LIMITS (no risk taken) while EDGE_EV still rejects, changing pass fractions without changing any decision?"
+      "question": "RISK_LIMITS failed 167 time(s) solely because the 1-unit ladder planned 0 units (EV below the first priced tier). Should a 0-unit plan pass RISK_LIMITS (no risk taken) while EDGE_EV still rejects, changing pass fractions without changing any decision?"
     },
     {
       "how_to_test": "Offline replay of validation_gates value strings is lossy; definitive check is the per-signal stored spread in gate value text plus decision_reason timestamps around the fix deploy.",
@@ -1787,7 +1850,7 @@
     },
     {
       "how_to_test": "Settle the cohort counterfactually from verified finals (no orders placed); compare realised win rate and EV vs the BET cohort. A cohort that wins at model rate indicts the blocking gate, not the model.",
-      "question": "Near-miss cohort: do 7/10 positive-EV rejects (one soft gate short) win at their model rate? Current cohort size: 116."
+      "question": "Near-miss cohort: do 7/10 positive-EV rejects (one soft gate short) win at their model rate? Current cohort size: 121."
     },
     {
       "how_to_test": "jump_rate_ge_10c by TIME_BUCKETS above + join price_moves news_status: persistent news-backed jumps vs reverting noise jumps separate tradable drift (SH-STRAT-004 pattern) from illiquidity spikes.",
@@ -1810,7 +1873,7 @@
       "mean_ev_per_contract": -0.0109,
       "mean_model_p": 0.5858,
       "mean_price_usd": 0.58,
-      "signals": 32,
+      "signals": 36,
       "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2"
     },
     {
@@ -1837,8 +1900,8 @@
       "mean_ev_per_contract": -0.1265,
       "mean_model_p": 0.401,
       "mean_price_usd": 0.51,
-      "signals": 24,
-      "strategy_id": "SH-STRAT-002-player-prop-edge-z"
+      "signals": 36,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2"
     },
     {
       "bet_rate": 0.0,
@@ -1846,8 +1909,8 @@
       "mean_ev_per_contract": -0.1265,
       "mean_model_p": 0.401,
       "mean_price_usd": 0.51,
-      "signals": 32,
-      "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2"
+      "signals": 24,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z"
     }
   ],
   "strategy_ranking_settled": [
@@ -1871,11 +1934,11 @@
     "buckets": [
       {
         "bucket": "<1h",
-        "jump_rate_ge_10c": 0.3158,
+        "jump_rate_ge_10c": 0.2727,
         "jumps": 6,
-        "mean_abs_delta_usd": 0.0824,
-        "mean_spread_usd": 0.4093,
-        "pairs": 19
+        "mean_abs_delta_usd": 0.0711,
+        "mean_spread_usd": 0.4182,
+        "pairs": 22
       },
       {
         "bucket": "1h-6h",
@@ -1887,27 +1950,27 @@
       },
       {
         "bucket": "6h-24h",
-        "jump_rate_ge_10c": 0.2857,
+        "jump_rate_ge_10c": 0.1818,
         "jumps": 2,
-        "mean_abs_delta_usd": 0.16,
-        "mean_spread_usd": 0.0173,
-        "pairs": 7
+        "mean_abs_delta_usd": 0.1018,
+        "mean_spread_usd": 0.0186,
+        "pairs": 11
       },
       {
         "bucket": "1d-7d",
-        "jump_rate_ge_10c": 0.3126,
+        "jump_rate_ge_10c": 0.3086,
         "jumps": 2458,
-        "mean_abs_delta_usd": 0.1376,
-        "mean_spread_usd": 0.2425,
-        "pairs": 7862
+        "mean_abs_delta_usd": 0.1358,
+        "mean_spread_usd": 0.2417,
+        "pairs": 7964
       },
       {
         "bucket": ">7d",
-        "jump_rate_ge_10c": 0.1529,
+        "jump_rate_ge_10c": 0.1312,
         "jumps": 306,
-        "mean_abs_delta_usd": 0.0737,
-        "mean_spread_usd": 0.4536,
-        "pairs": 2001
+        "mean_abs_delta_usd": 0.0632,
+        "mean_spread_usd": 0.434,
+        "pairs": 2333
       },
       {
         "bucket": "unknown",
@@ -2226,6 +2289,6 @@
       "n_tickers": 88
     },
     "tickers": 26733,
-    "ticks": 36622
+    "ticks": 37063
   }
 }

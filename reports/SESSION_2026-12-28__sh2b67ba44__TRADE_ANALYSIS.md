@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — SESSION 2026-12-28 (sh2b67ba44)
 
-_Generated 2026-12-28T06:59:25Z UTC by `savehumanity/session_analysis__sh2b67ba44.py` (session arena/2b67ba44-savehumanity, claim https://github.com/bendiggity33-byte/SaveHumanity/issues/201). Sources: canonical DB `data/savehumanity.db` (opened read-only), hash-chained ledger `data/h8bfe51cf408__trade_ledger.json`, Kalshi DEMO public snapshot `data/session_snapshot_2026-12-28__sh2b67ba44.json`. **Demo account only — no real-money orders.**_
+_Generated 2026-12-28T07:20:41Z UTC by `savehumanity/session_analysis__sh2b67ba44.py` (session arena/2b67ba44-savehumanity, claim https://github.com/bendiggity33-byte/SaveHumanity/issues/201). Sources: canonical DB `data/savehumanity.db` (opened read-only), hash-chained ledger `data/h8bfe51cf408__trade_ledger.json`, Kalshi DEMO public snapshot `data/session_snapshot_2026-12-28__sh2b67ba44.json`. **Demo account only — no real-money orders.**_
 
 > **Two books, never blended.** (A) The DB/demo book: 10 Kalshi-demo orders with real demo `kalshi_order_id`s. (B) The hash-chained ledger book: pick_hash/trade/settlement entries settled from ESPN finals. They are reported side by side; any future merge needs an explicit reconciliation.
 
@@ -137,11 +137,11 @@ Signal layer by league (selection ranking, not profit):
 
 | League | Signals | BETs | Mean EV $/ctr |
 |---|---|---|---|
-| NBA | 173 | 12 | -0.0575 |
-| NFL | 14 | 0 | -0.0747 |
-| NCAA Men's Basketball | 14 | 0 | 0.0037 |
+| NBA | 179 | 12 | -0.0582 |
+| NFL | 15 | 0 | -0.0747 |
+| NCAA Men's Basketball | 15 | 0 | 0.0037 |
 
-Signals total: 201 · BETs: 12 · REJECTs: 189
+Signals total: 209 · BETs: 12 · REJECTs: 197
 
 ## 4. Validation gates — funnel, hard blocks, repair counterfactual
 
@@ -162,74 +162,74 @@ Ten canonical gates per event, **≥75% (8/10) required**, hard gates PROVENANCE
 | LUCK_BAND | 0 | edge/geometry — DO NOT loosen |
 | SAMPLE_MC | 0 | edge/geometry — DO NOT loosen |
 
-Gate funnel (gates passed → signal count): {5: 9, 6: 64, 7: 77, 8: 43, 9: 7, 10: 1}
-Hard-gate blocks: {'PROVENANCE': 112, 'RISK_LIMITS': 159} (a hard-gate failure is a block doing its job, not a bug to loosen — repair only via better data/execution conditions).
+Gate funnel (gates passed → signal count): {5: 10, 6: 66, 7: 80, 8: 45, 9: 7, 10: 1}
+Hard-gate blocks: {'PROVENANCE': 120, 'RISK_LIMITS': 167} (a hard-gate failure is a block doing its job, not a bug to loosen — repair only via better data/execution conditions).
 
 ## 5. Correlations & calibration checks (signal layer)
 
 | Pair | Pearson r | n |
 |---|---|---|
-| EV vs gates passed | 0.558 | 201 |
-| EV vs price | -0.236 | 201 |
-| EV vs estimator disagreement | 0.242 | 58 |
+| EV vs gates passed | 0.538 | 209 |
+| EV vs price | -0.226 | 209 |
+| EV vs estimator disagreement | 0.223 | 62 |
 | EV vs seconds to close at signal | -0.187 | 89 |
-| abs(model-market) vs disagreement | 0.307 | 58 |
+| abs(model-market) vs disagreement | 0.288 | 62 |
 
 Closed-trade n is too small for ROI correlation claims; the honest test is calibration on settled ledger+DB trades once n≥30 (Q2).
 
 ## 6. Price vs time — today's slate (USD + seconds to close)
 
-Stored ticks: 36622 across 26733 tickers, 2026-12-26T01:15:13Z → 2026-12-28T07:09:04Z. ≥$0.10 moves on file: 4242.
+Stored ticks: 37063 across 26733 tickers, 2026-12-26T01:15:13Z → 2026-12-28T07:20:27Z. ≥$0.10 moves on file: 4242.
 
 Top sports markets by open interest whose **game date (from ticker) is today or later** and close_time ≥ report time (DB snapshot; seconds-to-close computed at generation; past-date/decided games excluded despite their late Kalshi expiration deadlines):
 
 | Ticker | Title | Yes bid $ | Yes ask $ | Last $ | Open int. | Sec to close |
 |---|---|---|---|---|---|---|
-| KXNCAAMBGAME-26DEC28FITFGCU-FGCU | Florida Gulf Coast wins | 0.98 | 0.99 | 0.98 | 66240.8 | 216035 |
-| KXNCAAMBGAME-26DEC28FITFGCU-FIT | Florida Tech wins | 0.01 | 0.02 | 0.01 | 60781.46 | 216035 |
-| KXNCAAFGAME-27JAN01BYUUGA-UGA | Georgia wins | 0.86 | 0.87 | 0.86 | 48734.52 | 568835 |
-| KXNCAAFGAME-27JAN01BYUUGA-BYU | BYU wins | 0.13 | 0.14 | 0.13 | 47006.54 | 568835 |
-| KXNFLGAME-26DEC28NYGDET-NYG | New York G wins | 0.26 | 0.27 | 0.27 | 16018.83 | 238535 |
-| KXNFLGAME-26DEC28NYGDET-DET | Detroit wins | 0.73 | 0.74 | 0.73 | 14956.83 | 238535 |
-| KXNCAAFGAME-26DEC28ARMYVT-VT | Virginia Tech wins | 0.38 | 0.39 | 0.38 | 7224.8 | 216035 |
-| KXNCAAFGAME-26DEC28ARMYVT-ARMY | Army wins | 0.61 | 0.62 | 0.61 | 6878.67 | 216035 |
-| KXNCAAFGAME-26DEC28DUKEARIZ-ARIZ | Arizona wins | 0.75 | 0.76 | 0.75 | 5831.03 | 226835 |
-| KXNCAAFGAME-26DEC28DUKEARIZ-DUKE | Duke wins | 0.23 | 0.24 | 0.24 | 5619.86 | 226835 |
-| KXNCAAFGAME-27JAN01IOWAND-ND | Notre Dame wins | 0.76 | 0.77 | 0.77 | 5449.69 | 554435 |
-| KXNFLGAME-27JAN03BUFMIA-MIA | Miami wins | 0.09 | 0.1 | 0.1 | 5402.05 | 730835 |
-| KXNCAAFGAME-27JAN01TEXWAKE-WAKE | Wake Forest wins | 0.37 | 1.0 | 0.38 | 5278.69 | 583235 |
-| KXNCAAFGAME-27JAN01IOWAND-IOWA | Iowa wins | 0.23 | 0.24 | 0.24 | 3549.33 | 554435 |
-| KXNCAAMBGAME-26DEC30CVSTWIU-CVST | Culver-Stockton wins | 0.01 | 0.02 | 0.01 | 3047.38 | 388835 |
-| KXNFLGAME-27JAN03BUFMIA-BUF | Buffalo wins | 0.9 | 0.91 | 0.91 | 3041.2 | 730835 |
-| KXNFLGAME-27JAN03PHISF-SF | San Francisco wins | 0.91 | 0.92 | 0.92 | 2353.22 | 757235 |
-| KXNCAAFGAME-27JAN01TEXWAKE-TEX | Texas wins | 0.6 | 0.63 | 0.61 | 2285.61 | 583235 |
-| KXNFLGAME-27JAN03PHISF-PHI | Philadelphia wins | 0.09 | 0.1 | 0.1 | 1938.05 | 757235 |
-| KXNCAAMBGAME-26DEC30CVSTWIU-WIU | Western Illinois wins | 0.98 | 0.99 | 0.98 | 1917.65 | 388835 |
-| KXNFLGAME-26DEC31BALCIN-BAL | Baltimore wins | 0.22 | 0.23 | 0.23 | 1648.3 | 497735 |
-| KXNFLGAME-26DEC31BALCIN-CIN | Cincinnati wins | 0.77 | 0.78 | 0.78 | 1558.97 | 497735 |
-| KXNCAAFGAME-26DEC30MIAUTAH-MIA | Miami (FL) wins | 0.5 | 0.51 | 0.51 | 1551.76 | 408635 |
-| KXNCAAFGAME-26DEC30MIAUTAH-UTAH | Utah wins | 0.49 | 0.5 | 0.49 | 1447.16 | 408635 |
-| KXNFLGAME-27JAN03DENNE-DEN | Denver wins | 0.61 | 0.63 | 0.67 | 1323.26 | 757235 |
-| KXNFLGAME-27JAN03PITTEN-TEN | Tennessee wins | 0.45 | 0.46 | 0.46 | 1262.22 | 730835 |
-| KXNBAGAME-26DEC28CLEBOS-CLE | Cleveland wins | 0.22 | 0.23 | 0.23 | 1164.94 | 237635 |
-| KXNBAGAME-26DEC28GSWPHX-GSW | Golden State wins | 0.22 | 0.24 | 0.23 | 1056.69 | 241235 |
-| KXNBAGAME-26DEC28CLEBOS-BOS | Boston wins | 0.77 | 0.78 | 0.78 | 978.02 | 237635 |
-| KXNFLGAME-27JAN03PITTEN-PIT | Pittsburgh wins | 0.55 | 0.56 | 0.56 | 706.65 | 730835 |
+| KXNCAAMBGAME-26DEC28FITFGCU-FGCU | Florida Gulf Coast wins | 0.98 | 0.99 | 0.98 | 66240.8 | 214758 |
+| KXNCAAMBGAME-26DEC28FITFGCU-FIT | Florida Tech wins | 0.01 | 0.02 | 0.01 | 60781.46 | 214758 |
+| KXNCAAFGAME-27JAN01BYUUGA-UGA | Georgia wins | 0.86 | 0.87 | 0.86 | 48734.52 | 567558 |
+| KXNCAAFGAME-27JAN01BYUUGA-BYU | BYU wins | 0.13 | 0.14 | 0.13 | 47006.54 | 567558 |
+| KXNFLGAME-26DEC28NYGDET-NYG | New York G wins | 0.26 | 0.27 | 0.27 | 16018.83 | 237258 |
+| KXNFLGAME-26DEC28NYGDET-DET | Detroit wins | 0.73 | 0.74 | 0.73 | 14956.83 | 237258 |
+| KXNCAAFGAME-26DEC28ARMYVT-VT | Virginia Tech wins | 0.38 | 0.39 | 0.38 | 7224.8 | 214758 |
+| KXNCAAFGAME-26DEC28ARMYVT-ARMY | Army wins | 0.61 | 0.62 | 0.61 | 6878.67 | 214758 |
+| KXNCAAFGAME-26DEC28DUKEARIZ-ARIZ | Arizona wins | 0.75 | 0.76 | 0.75 | 5831.03 | 225558 |
+| KXNCAAFGAME-26DEC28DUKEARIZ-DUKE | Duke wins | 0.23 | 0.24 | 0.24 | 5619.86 | 225558 |
+| KXNCAAFGAME-27JAN01IOWAND-ND | Notre Dame wins | 0.76 | 0.77 | 0.77 | 5449.69 | 553158 |
+| KXNFLGAME-27JAN03BUFMIA-MIA | Miami wins | 0.09 | 0.1 | 0.1 | 5402.05 | 729558 |
+| KXNCAAFGAME-27JAN01TEXWAKE-WAKE | Wake Forest wins | 0.37 | 1.0 | 0.38 | 5278.69 | 581958 |
+| KXNCAAFGAME-27JAN01IOWAND-IOWA | Iowa wins | 0.23 | 0.24 | 0.24 | 3549.33 | 553158 |
+| KXNCAAMBGAME-26DEC30CVSTWIU-CVST | Culver-Stockton wins | 0.01 | 0.02 | 0.01 | 3047.38 | 387558 |
+| KXNFLGAME-27JAN03BUFMIA-BUF | Buffalo wins | 0.9 | 0.91 | 0.91 | 3041.2 | 729558 |
+| KXNFLGAME-27JAN03PHISF-SF | San Francisco wins | 0.91 | 0.92 | 0.92 | 2353.22 | 755958 |
+| KXNCAAFGAME-27JAN01TEXWAKE-TEX | Texas wins | 0.6 | 0.63 | 0.61 | 2285.61 | 581958 |
+| KXNFLGAME-27JAN03PHISF-PHI | Philadelphia wins | 0.09 | 0.1 | 0.1 | 1938.05 | 755958 |
+| KXNCAAMBGAME-26DEC30CVSTWIU-WIU | Western Illinois wins | 0.98 | 0.99 | 0.98 | 1917.65 | 387558 |
+| KXNFLGAME-26DEC31BALCIN-BAL | Baltimore wins | 0.22 | 0.23 | 0.23 | 1648.3 | 496458 |
+| KXNFLGAME-26DEC31BALCIN-CIN | Cincinnati wins | 0.77 | 0.78 | 0.78 | 1558.97 | 496458 |
+| KXNCAAFGAME-26DEC30MIAUTAH-MIA | Miami (FL) wins | 0.5 | 0.51 | 0.51 | 1551.76 | 407358 |
+| KXNCAAFGAME-26DEC30MIAUTAH-UTAH | Utah wins | 0.49 | 0.5 | 0.49 | 1447.16 | 407358 |
+| KXNFLGAME-27JAN03DENNE-DEN | Denver wins | 0.61 | 0.63 | 0.67 | 1323.26 | 755958 |
+| KXNFLGAME-27JAN03PITTEN-TEN | Tennessee wins | 0.45 | 0.46 | 0.46 | 1262.22 | 729558 |
+| KXNBAGAME-26DEC28CLEBOS-CLE | Cleveland wins | 0.22 | 0.23 | 0.23 | 1164.94 | 236358 |
+| KXNBAGAME-26DEC28GSWPHX-GSW | Golden State wins | 0.22 | 0.24 | 0.23 | 1056.69 | 239958 |
+| KXNBAGAME-26DEC28CLEBOS-BOS | Boston wins | 0.77 | 0.78 | 0.78 | 978.02 | 236358 |
+| KXNFLGAME-27JAN03PITTEN-PIT | Pittsburgh wins | 0.55 | 0.56 | 0.56 | 706.65 | 729558 |
 
 Seconds-to-close deciles over all stored ticks (mean mid-price and mean absolute tick-to-tick change per decile — volatility should rise as close approaches if time-price decay is real):
 
 | Decile (low→high sec-to-close) | Ticks | Sec-to-close at decile floor | Mean yes_mid $ | Mean |Δtick| $ |
 |---|---|---|---|---|
-| 1 | 3662 | -17956 | 0.0307 | 0.094 |
-| 2 | 3662 | 125051 | 0.1758 | 0.1273 |
-| 3 | 3662 | 172780 | 0.2796 | 0.1622 |
-| 4 | 3662 | 207880 | 0.284 | 0.1975 |
-| 5 | 3663 | 221575 | 0.1345 | 0.1463 |
-| 6 | 3662 | 231253 | 0.2063 | 0.0953 |
-| 7 | 3662 | 247437 | 0.1593 | 0.0679 |
-| 8 | 3662 | 337478 | 0.1136 | 0.2085 |
-| 9 | 3662 | 428723 | 0.2971 | 0.015 |
-| 10 | 3663 | 849326 | 0.3282 | 0.1151 |
+| 1 | 3706 | -18639 | 0.0323 | 0.0692 |
+| 2 | 3706 | 125051 | 0.1737 | 0.1273 |
+| 3 | 3706 | 172780 | 0.2889 | 0.1604 |
+| 4 | 3707 | 208296 | 0.2679 | 0.2006 |
+| 5 | 3706 | 221576 | 0.1398 | 0.137 |
+| 6 | 3706 | 232375 | 0.2171 | 0.1013 |
+| 7 | 3707 | 251036 | 0.1534 | 0.0539 |
+| 8 | 3706 | 337826 | 0.1244 | 0.1889 |
+| 9 | 3706 | 435325 | 0.3007 | 0.0117 |
+| 10 | 3707 | 844390 | 0.3295 | 0.1139 |
 
 Interpretation: no monotonic time-to-close decay is visible in the stored tick deciles (decile 1 includes post-close ticks with negative seconds-to-close), and the mean |Δtick| is dominated by sparse pre-game sampling — the convergence test (Q5) needs in-game ticks near close, not this far-from-close sample.
 
@@ -296,18 +296,18 @@ Real player game logs (`player_game_stats`) are empty in this DB — the 9-of-10
 
 ## 8. Weather markets
 
-- Distinct weather event tickers tracked: 1 (all `KXHIGH-SEED-DEMO`, source SEED_SYNTHETIC) · forecast revisions stored: 21 · actuals: 0 · weather-category markets in DB: 120
-- Seed forecast revision series (first 21 rows): min 58.5°F, max 61.0°F, last 60.2°F vs threshold 60°F — a synthetic wiring test, **not** evidence about real NWS→price transmission.
+- Distinct weather event tickers tracked: 1 (all `KXHIGH-SEED-DEMO`, source SEED_SYNTHETIC) · forecast revisions stored: 24 · actuals: 0 · weather-category markets in DB: 120
+- Seed forecast revision series (first 24 rows): min 58.5°F, max 61.0°F, last 60.2°F vs threshold 60°F — a synthetic wiring test, **not** evidence about real NWS→price transmission.
 - **Finding:** with 0 actuals and only a seed event, Δprice-per-Δforecast cannot be estimated yet. The event-study instrument exists (revisions + ticks join); it needs one real KXHIGH/KXLOW-type event with NWS revisions and demo ticks (Q4). Until then weather trades stay projections.
 
 ## 9. Injuries banner (revision vs retrieval)
 
+- NBA · Aurora Aces · Robin Sample 1: **QUESTIONABLE** · report/revision time `SYNTHETIC_SEED` · retrieved 2026-12-28T07:10:37Z · seed://synthetic
+- NBA · Empire Statesmen · Jamie Example 25: **OUT** · report/revision time `SYNTHETIC_SEED` · retrieved 2026-12-28T07:10:37Z · seed://synthetic
 - NBA · Aurora Aces · Robin Sample 1: **QUESTIONABLE** · report/revision time `SYNTHETIC_SEED` · retrieved 2026-12-28T06:59:14Z · seed://synthetic
 - NBA · Empire Statesmen · Jamie Example 25: **OUT** · report/revision time `SYNTHETIC_SEED` · retrieved 2026-12-28T06:59:14Z · seed://synthetic
 - NBA · Aurora Aces · Robin Sample 1: **QUESTIONABLE** · report/revision time `SYNTHETIC_SEED` · retrieved 2026-12-26T21:21:12Z · seed://synthetic
 - NBA · Empire Statesmen · Jamie Example 25: **OUT** · report/revision time `SYNTHETIC_SEED` · retrieved 2026-12-26T21:21:12Z · seed://synthetic
-- NBA · Aurora Aces · Robin Sample 1: **QUESTIONABLE** · report/revision time `SYNTHETIC_SEED` · retrieved 2026-12-26T21:18:10Z · seed://synthetic
-- NBA · Empire Statesmen · Jamie Example 25: **OUT** · report/revision time `SYNTHETIC_SEED` · retrieved 2026-12-26T21:18:10Z · seed://synthetic
 - Consecutive-report diffs stored: 0. Latest rows above are seed-synthetic (`SYNTHETIC_SEED`) — the banner timestamps are displayed precisely so a stale or synthetic report can never masquerade as current.
 
 ## 10. Settlement integrity
@@ -345,7 +345,7 @@ Q10 (P2, gates). CONCENTRATION and SAMPLE_MC pass 193/193 — are they dead weig
 ## 13. Limitations & flagged for review
 
 - Open limitations in DB by area: `kalshi` ×44 (detail: `LIMITATIONS_AND_FLAGGED_REVIEW.md`).
-- Open limitations in DB by area: `pipeline` ×35 (detail: `LIMITATIONS_AND_FLAGGED_REVIEW.md`).
+- Open limitations in DB by area: `pipeline` ×40 (detail: `LIMITATIONS_AND_FLAGGED_REVIEW.md`).
 - Open limitations in DB by area: `sports_data` ×7 (detail: `LIMITATIONS_AND_FLAGGED_REVIEW.md`).
 - Open limitations in DB by area: `market_slate` ×4 (detail: `LIMITATIONS_AND_FLAGGED_REVIEW.md`).
 - Open limitations in DB by area: `exits` ×1 (detail: `LIMITATIONS_AND_FLAGGED_REVIEW.md`).
@@ -353,7 +353,7 @@ Q10 (P2, gates). CONCENTRATION and SAMPLE_MC pass 193/193 — are they dead weig
 - Kalshi DEMO book quotes in the snapshot carry `updated_time` 2026-12-23 while retrieval was 2026-12-28 — demo liquidity/prices lag; do not treat demo mid as a live fair price without the timestamp check.
 - `gh project` is unavailable in this environment (no project subcommand) — coordination uses GitHub Issues + `PROJECT_BOARD.md` + the JSON coordination board.
 - GitHub secrets (`KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY`) cannot be listed from this sandbox token (HTTP 403 on the secrets API) — presence is verified by the read-only auth-check workflow in Actions, which runs before any trading step.
-- Recent ingestions (DB): seed_slate/SEED_SYNTHETIC ×6 @2026-12-28T06:59:14Z; kalshi_demo_markets/kalshi_demo ×4806 @2026-12-28T05:53:43Z; kalshi_demo_markets/kalshi_demo ×4798 @2026-12-28T01:45:09Z; seed_slate/SEED_SYNTHETIC ×6 @2026-12-26T21:21:12Z; seed_slate/SEED_SYNTHETIC ×6 @2026-12-26T21:18:10Z.
+- Recent ingestions (DB): seed_slate/SEED_SYNTHETIC ×6 @2026-12-28T07:10:37Z; seed_slate/SEED_SYNTHETIC ×6 @2026-12-28T06:59:14Z; kalshi_demo_markets/kalshi_demo ×4806 @2026-12-28T05:53:43Z; kalshi_demo_markets/kalshi_demo ×4798 @2026-12-28T01:45:09Z; seed_slate/SEED_SYNTHETIC ×6 @2026-12-26T21:21:12Z.
 
 ## 14. Hypothesis & scientific method (testing frame)
 

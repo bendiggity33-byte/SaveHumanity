@@ -1,7 +1,7 @@
 {
   "session": "sh2b67ba44",
-  "generated_utc": "2026-12-28T06:59:25Z",
-  "now_epoch": 1798441165.297754,
+  "generated_utc": "2026-12-28T07:20:41Z",
+  "now_epoch": 1798442441.524032,
   "trades": [
     {
       "id": 1,
@@ -328,19 +328,19 @@
       "open": 5
     }
   },
-  "signals_n": 201,
+  "signals_n": 209,
   "bets_n": 12,
   "funnel": {
-    "5": 9,
-    "6": 64,
-    "7": 77,
-    "8": 43,
+    "5": 10,
+    "6": 66,
+    "7": 80,
+    "8": 45,
     "9": 7,
     "10": 1
   },
   "hard_block": {
-    "PROVENANCE": 112,
-    "RISK_LIMITS": 159
+    "PROVENANCE": 120,
+    "RISK_LIMITS": 167
   },
   "repair": [
     {
@@ -406,104 +406,104 @@
   ],
   "correlations": {
     "EV vs gates passed": {
-      "r": 0.558,
-      "n": 201
+      "r": 0.538,
+      "n": 209
     },
     "EV vs price": {
-      "r": -0.236,
-      "n": 201
+      "r": -0.226,
+      "n": 209
     },
     "EV vs estimator disagreement": {
-      "r": 0.242,
-      "n": 58
+      "r": 0.223,
+      "n": 62
     },
     "EV vs seconds to close at signal": {
       "r": -0.187,
       "n": 89
     },
     "abs(model-market) vs disagreement": {
-      "r": 0.307,
-      "n": 58
+      "r": 0.288,
+      "n": 62
     }
   },
   "ticks": {
-    "n": 36622,
+    "n": 37063,
     "tickers": 26733,
     "range": [
       "2026-12-26T01:15:13Z",
-      "2026-12-28T07:09:04Z"
+      "2026-12-28T07:20:27Z"
     ]
   },
   "deciles": [
     {
       "bin": 1,
-      "n": 3662,
-      "stc_lo": -17956,
-      "mean_mid": 0.0307,
-      "mean_abs_tick_change": 0.094
+      "n": 3706,
+      "stc_lo": -18639,
+      "mean_mid": 0.0323,
+      "mean_abs_tick_change": 0.0692
     },
     {
       "bin": 2,
-      "n": 3662,
+      "n": 3706,
       "stc_lo": 125051,
-      "mean_mid": 0.1758,
+      "mean_mid": 0.1737,
       "mean_abs_tick_change": 0.1273
     },
     {
       "bin": 3,
-      "n": 3662,
+      "n": 3706,
       "stc_lo": 172780,
-      "mean_mid": 0.2796,
-      "mean_abs_tick_change": 0.1622
+      "mean_mid": 0.2889,
+      "mean_abs_tick_change": 0.1604
     },
     {
       "bin": 4,
-      "n": 3662,
-      "stc_lo": 207880,
-      "mean_mid": 0.284,
-      "mean_abs_tick_change": 0.1975
+      "n": 3707,
+      "stc_lo": 208296,
+      "mean_mid": 0.2679,
+      "mean_abs_tick_change": 0.2006
     },
     {
       "bin": 5,
-      "n": 3663,
-      "stc_lo": 221575,
-      "mean_mid": 0.1345,
-      "mean_abs_tick_change": 0.1463
+      "n": 3706,
+      "stc_lo": 221576,
+      "mean_mid": 0.1398,
+      "mean_abs_tick_change": 0.137
     },
     {
       "bin": 6,
-      "n": 3662,
-      "stc_lo": 231253,
-      "mean_mid": 0.2063,
-      "mean_abs_tick_change": 0.0953
+      "n": 3706,
+      "stc_lo": 232375,
+      "mean_mid": 0.2171,
+      "mean_abs_tick_change": 0.1013
     },
     {
       "bin": 7,
-      "n": 3662,
-      "stc_lo": 247437,
-      "mean_mid": 0.1593,
-      "mean_abs_tick_change": 0.0679
+      "n": 3707,
+      "stc_lo": 251036,
+      "mean_mid": 0.1534,
+      "mean_abs_tick_change": 0.0539
     },
     {
       "bin": 8,
-      "n": 3662,
-      "stc_lo": 337478,
-      "mean_mid": 0.1136,
-      "mean_abs_tick_change": 0.2085
+      "n": 3706,
+      "stc_lo": 337826,
+      "mean_mid": 0.1244,
+      "mean_abs_tick_change": 0.1889
     },
     {
       "bin": 9,
-      "n": 3662,
-      "stc_lo": 428723,
-      "mean_mid": 0.2971,
-      "mean_abs_tick_change": 0.015
+      "n": 3706,
+      "stc_lo": 435325,
+      "mean_mid": 0.3007,
+      "mean_abs_tick_change": 0.0117
     },
     {
       "bin": 10,
-      "n": 3663,
-      "stc_lo": 849326,
-      "mean_mid": 0.3282,
-      "mean_abs_tick_change": 0.1151
+      "n": 3707,
+      "stc_lo": 844390,
+      "mean_mid": 0.3295,
+      "mean_abs_tick_change": 0.1139
     }
   ],
   "jump_n_ge_10c": 4242,
@@ -611,7 +611,7 @@
       "close_time": "2026-12-30T19:00:00Z",
       "series_ticker": "KXNCAAMBGAME",
       "market_kind": null,
-      "seconds_to_close": 216035
+      "seconds_to_close": 214758
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC28FITFGCU-FIT",
@@ -624,7 +624,7 @@
       "close_time": "2026-12-30T19:00:00Z",
       "series_ticker": "KXNCAAMBGAME",
       "market_kind": null,
-      "seconds_to_close": 216035
+      "seconds_to_close": 214758
     },
     {
       "ticker": "KXNCAAFGAME-27JAN01BYUUGA-UGA",
@@ -637,7 +637,7 @@
       "close_time": "2027-01-03T21:00:00Z",
       "series_ticker": "KXNCAAFGAME",
       "market_kind": null,
-      "seconds_to_close": 568835
+      "seconds_to_close": 567558
     },
     {
       "ticker": "KXNCAAFGAME-27JAN01BYUUGA-BYU",
@@ -650,7 +650,7 @@
       "close_time": "2027-01-03T21:00:00Z",
       "series_ticker": "KXNCAAFGAME",
       "market_kind": null,
-      "seconds_to_close": 568835
+      "seconds_to_close": 567558
     },
     {
       "ticker": "KXNFLGAME-26DEC28NYGDET-NYG",
@@ -663,7 +663,7 @@
       "close_time": "2026-12-31T01:15:00Z",
       "series_ticker": "KXNFLGAME",
       "market_kind": null,
-      "seconds_to_close": 238535
+      "seconds_to_close": 237258
     },
     {
       "ticker": "KXNFLGAME-26DEC28NYGDET-DET",
@@ -676,7 +676,7 @@
       "close_time": "2026-12-31T01:15:00Z",
       "series_ticker": "KXNFLGAME",
       "market_kind": null,
-      "seconds_to_close": 238535
+      "seconds_to_close": 237258
     },
     {
       "ticker": "KXNCAAFGAME-26DEC28ARMYVT-VT",
@@ -689,7 +689,7 @@
       "close_time": "2026-12-30T19:00:00Z",
       "series_ticker": "KXNCAAFGAME",
       "market_kind": null,
-      "seconds_to_close": 216035
+      "seconds_to_close": 214758
     },
     {
       "ticker": "KXNCAAFGAME-26DEC28ARMYVT-ARMY",
@@ -702,7 +702,7 @@
       "close_time": "2026-12-30T19:00:00Z",
       "series_ticker": "KXNCAAFGAME",
       "market_kind": null,
-      "seconds_to_close": 216035
+      "seconds_to_close": 214758
     },
     {
       "ticker": "KXNCAAFGAME-26DEC28DUKEARIZ-ARIZ",
@@ -715,7 +715,7 @@
       "close_time": "2026-12-30T22:00:00Z",
       "series_ticker": "KXNCAAFGAME",
       "market_kind": null,
-      "seconds_to_close": 226835
+      "seconds_to_close": 225558
     },
     {
       "ticker": "KXNCAAFGAME-26DEC28DUKEARIZ-DUKE",
@@ -728,7 +728,7 @@
       "close_time": "2026-12-30T22:00:00Z",
       "series_ticker": "KXNCAAFGAME",
       "market_kind": null,
-      "seconds_to_close": 226835
+      "seconds_to_close": 225558
     },
     {
       "ticker": "KXNCAAFGAME-27JAN01IOWAND-ND",
@@ -741,7 +741,7 @@
       "close_time": "2027-01-03T17:00:00Z",
       "series_ticker": "KXNCAAFGAME",
       "market_kind": null,
-      "seconds_to_close": 554435
+      "seconds_to_close": 553158
     },
     {
       "ticker": "KXNFLGAME-27JAN03BUFMIA-MIA",
@@ -754,7 +754,7 @@
       "close_time": "2027-01-05T18:00:00Z",
       "series_ticker": "KXNFLGAME",
       "market_kind": null,
-      "seconds_to_close": 730835
+      "seconds_to_close": 729558
     },
     {
       "ticker": "KXNCAAFGAME-27JAN01TEXWAKE-WAKE",
@@ -767,7 +767,7 @@
       "close_time": "2027-01-04T01:00:00Z",
       "series_ticker": "KXNCAAFGAME",
       "market_kind": null,
-      "seconds_to_close": 583235
+      "seconds_to_close": 581958
     },
     {
       "ticker": "KXNCAAFGAME-27JAN01IOWAND-IOWA",
@@ -780,7 +780,7 @@
       "close_time": "2027-01-03T17:00:00Z",
       "series_ticker": "KXNCAAFGAME",
       "market_kind": null,
-      "seconds_to_close": 554435
+      "seconds_to_close": 553158
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC30CVSTWIU-CVST",
@@ -793,7 +793,7 @@
       "close_time": "2027-01-01T19:00:00Z",
       "series_ticker": "KXNCAAMBGAME",
       "market_kind": null,
-      "seconds_to_close": 388835
+      "seconds_to_close": 387558
     },
     {
       "ticker": "KXNFLGAME-27JAN03BUFMIA-BUF",
@@ -806,7 +806,7 @@
       "close_time": "2027-01-05T18:00:00Z",
       "series_ticker": "KXNFLGAME",
       "market_kind": null,
-      "seconds_to_close": 730835
+      "seconds_to_close": 729558
     },
     {
       "ticker": "KXNFLGAME-27JAN03PHISF-SF",
@@ -819,7 +819,7 @@
       "close_time": "2027-01-06T01:20:00Z",
       "series_ticker": "KXNFLGAME",
       "market_kind": null,
-      "seconds_to_close": 757235
+      "seconds_to_close": 755958
     },
     {
       "ticker": "KXNCAAFGAME-27JAN01TEXWAKE-TEX",
@@ -832,7 +832,7 @@
       "close_time": "2027-01-04T01:00:00Z",
       "series_ticker": "KXNCAAFGAME",
       "market_kind": null,
-      "seconds_to_close": 583235
+      "seconds_to_close": 581958
     },
     {
       "ticker": "KXNFLGAME-27JAN03PHISF-PHI",
@@ -845,7 +845,7 @@
       "close_time": "2027-01-06T01:20:00Z",
       "series_ticker": "KXNFLGAME",
       "market_kind": null,
-      "seconds_to_close": 757235
+      "seconds_to_close": 755958
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC30CVSTWIU-WIU",
@@ -858,7 +858,7 @@
       "close_time": "2027-01-01T19:00:00Z",
       "series_ticker": "KXNCAAMBGAME",
       "market_kind": null,
-      "seconds_to_close": 388835
+      "seconds_to_close": 387558
     },
     {
       "ticker": "KXNFLGAME-26DEC31BALCIN-BAL",
@@ -871,7 +871,7 @@
       "close_time": "2027-01-03T01:15:00Z",
       "series_ticker": "KXNFLGAME",
       "market_kind": null,
-      "seconds_to_close": 497735
+      "seconds_to_close": 496458
     },
     {
       "ticker": "KXNFLGAME-26DEC31BALCIN-CIN",
@@ -884,7 +884,7 @@
       "close_time": "2027-01-03T01:15:00Z",
       "series_ticker": "KXNFLGAME",
       "market_kind": null,
-      "seconds_to_close": 497735
+      "seconds_to_close": 496458
     },
     {
       "ticker": "KXNCAAFGAME-26DEC30MIAUTAH-MIA",
@@ -897,7 +897,7 @@
       "close_time": "2027-01-02T00:30:00Z",
       "series_ticker": "KXNCAAFGAME",
       "market_kind": null,
-      "seconds_to_close": 408635
+      "seconds_to_close": 407358
     },
     {
       "ticker": "KXNCAAFGAME-26DEC30MIAUTAH-UTAH",
@@ -910,7 +910,7 @@
       "close_time": "2027-01-02T00:30:00Z",
       "series_ticker": "KXNCAAFGAME",
       "market_kind": null,
-      "seconds_to_close": 408635
+      "seconds_to_close": 407358
     },
     {
       "ticker": "KXNFLGAME-27JAN03DENNE-DEN",
@@ -923,7 +923,7 @@
       "close_time": "2027-01-06T01:20:00Z",
       "series_ticker": "KXNFLGAME",
       "market_kind": null,
-      "seconds_to_close": 757235
+      "seconds_to_close": 755958
     },
     {
       "ticker": "KXNFLGAME-27JAN03PITTEN-TEN",
@@ -936,7 +936,7 @@
       "close_time": "2027-01-05T18:00:00Z",
       "series_ticker": "KXNFLGAME",
       "market_kind": null,
-      "seconds_to_close": 730835
+      "seconds_to_close": 729558
     },
     {
       "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
@@ -949,7 +949,7 @@
       "close_time": "2026-12-31T01:00:00Z",
       "series_ticker": "KXNBAGAME",
       "market_kind": "moneyline",
-      "seconds_to_close": 237635
+      "seconds_to_close": 236358
     },
     {
       "ticker": "KXNBAGAME-26DEC28GSWPHX-GSW",
@@ -962,7 +962,7 @@
       "close_time": "2026-12-31T02:00:00Z",
       "series_ticker": "KXNBAGAME",
       "market_kind": null,
-      "seconds_to_close": 241235
+      "seconds_to_close": 239958
     },
     {
       "ticker": "KXNBAGAME-26DEC28CLEBOS-BOS",
@@ -975,7 +975,7 @@
       "close_time": "2026-12-31T01:00:00Z",
       "series_ticker": "KXNBAGAME",
       "market_kind": "moneyline",
-      "seconds_to_close": 237635
+      "seconds_to_close": 236358
     },
     {
       "ticker": "KXNFLGAME-27JAN03PITTEN-PIT",
@@ -988,7 +988,7 @@
       "close_time": "2027-01-05T18:00:00Z",
       "series_ticker": "KXNFLGAME",
       "market_kind": null,
-      "seconds_to_close": 730835
+      "seconds_to_close": 729558
     }
   ],
   "player_prop_markets": [
@@ -1194,7 +1194,7 @@
   ],
   "weather": {
     "distinct_event_tickers": 1,
-    "revisions": 21,
+    "revisions": 24,
     "actuals": 0,
     "weather_category_markets": 120,
     "seed_forecast_first50": [
@@ -1294,13 +1294,28 @@
         "source": "SEED_SYNTHETIC"
       },
       {
+        "forecast_value": 58.5,
+        "ts": 1798434637.7007515,
+        "source": "SEED_SYNTHETIC"
+      },
+      {
         "forecast_value": 61.0,
         "ts": 1798437554.6622705,
         "source": "SEED_SYNTHETIC"
       },
       {
+        "forecast_value": 61.0,
+        "ts": 1798438237.7007515,
+        "source": "SEED_SYNTHETIC"
+      },
+      {
         "forecast_value": 60.2,
         "ts": 1798441144.6622705,
+        "source": "SEED_SYNTHETIC"
+      },
+      {
+        "forecast_value": 60.2,
+        "ts": 1798441827.7007515,
         "source": "SEED_SYNTHETIC"
       }
     ]
@@ -1313,6 +1328,24 @@
         "player": "Robin Sample 1",
         "status": "QUESTIONABLE",
         "report_time": "SYNTHETIC_SEED",
+        "retrieved_at": 1798441837.6952765,
+        "source_url": "seed://synthetic"
+      },
+      {
+        "league": "NBA",
+        "team": "Empire Statesmen",
+        "player": "Jamie Example 25",
+        "status": "OUT",
+        "report_time": "SYNTHETIC_SEED",
+        "retrieved_at": 1798441837.6952765,
+        "source_url": "seed://synthetic"
+      },
+      {
+        "league": "NBA",
+        "team": "Aurora Aces",
+        "player": "Robin Sample 1",
+        "status": "QUESTIONABLE",
+        "report_time": "SYNTHETIC_SEED",
         "retrieved_at": 1798441154.6571,
         "source_url": "seed://synthetic"
       },
@@ -1341,30 +1374,18 @@
         "status": "OUT",
         "report_time": "SYNTHETIC_SEED",
         "retrieved_at": 1798320072.1295803,
-        "source_url": "seed://synthetic"
-      },
-      {
-        "league": "NBA",
-        "team": "Aurora Aces",
-        "player": "Robin Sample 1",
-        "status": "QUESTIONABLE",
-        "report_time": "SYNTHETIC_SEED",
-        "retrieved_at": 1798319890.9650996,
-        "source_url": "seed://synthetic"
-      },
-      {
-        "league": "NBA",
-        "team": "Empire Statesmen",
-        "player": "Jamie Example 25",
-        "status": "OUT",
-        "report_time": "SYNTHETIC_SEED",
-        "retrieved_at": 1798319890.9650996,
         "source_url": "seed://synthetic"
       }
     ],
     "diffs": 0
   },
   "ingestions_recent": [
+    {
+      "kind": "seed_slate",
+      "source": "SEED_SYNTHETIC",
+      "record_count": 6,
+      "retrieved_at": 1798441837.6952765
+    },
     {
       "kind": "seed_slate",
       "source": "SEED_SYNTHETIC",
@@ -1388,16 +1409,10 @@
       "source": "SEED_SYNTHETIC",
       "record_count": 6,
       "retrieved_at": 1798320072.1295803
-    },
-    {
-      "kind": "seed_slate",
-      "source": "SEED_SYNTHETIC",
-      "record_count": 6,
-      "retrieved_at": 1798319890.9650996
     }
   ],
   "limitations_open_by_area": {
-    "pipeline": 35,
+    "pipeline": 40,
     "sports_data": 7,
     "kalshi": 44,
     "market_slate": 4,
@@ -1589,17 +1604,17 @@
   ],
   "sig_by_league": {
     "NBA": {
-      "n": 173,
+      "n": 179,
       "bets": 12,
-      "mean_ev": -0.0575
+      "mean_ev": -0.0582
     },
     "NFL": {
-      "n": 14,
+      "n": 15,
       "bets": 0,
       "mean_ev": -0.0747
     },
     "NCAA Men's Basketball": {
-      "n": 14,
+      "n": 15,
       "bets": 0,
       "mean_ev": 0.0037
     }

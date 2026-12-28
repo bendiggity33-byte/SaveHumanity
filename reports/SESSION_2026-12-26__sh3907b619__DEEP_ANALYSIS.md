@@ -1,28 +1,28 @@
 # DEEP ANALYSIS - gate ablation, rankings, calibration, time x price
-_Generated 2026-12-28T06:59:24Z UTC by session `arena/3907b619-savehumanity` (read-only over `/home/user/SaveHumanity/data/savehumanity.db`). Kalshi DEMO only; no orders placed by this analysis._
+_Generated 2026-12-28T07:20:41Z UTC by session `arena/3907b619-savehumanity` (read-only over `/home/user/SaveHumanity/data/savehumanity.db`). Kalshi DEMO only; no orders placed by this analysis._
 ## Executive summary
-- Signals evaluated: **201**; near-miss rejects (>=7/10 gates): **116**.
+- Signals evaluated: **209**; near-miss rejects (>=7/10 gates): **121**.
 - Settled trades available for ROI/calibration: **0** (calibration status: `INSUFFICIENT_DATA`). Rankings below label small-n rows explicitly.
 - Demo markets categorised 'Other': **34.37% stored** -> **2.84%** under the extended prefix mapping.
-- Price ticks analysed: **36,622** across 26,733 tickers.
+- Price ticks analysed: **37,063** across 26,733 tickers.
 - Signaled-ticker convergence: mean |mid - model| 0.084 (first tick) -> 0.1181 (last tick), n=88 tickers.
 
 ## 1. Gate ablation (every rejection has a reason - this makes them usable)
 | Gate | Evaluated | Failed | Fail % | Failed on +EV signals | Failed units=0 | Failed float-threshold |
 |---|---|---|---|---|---|---|
-| RISK_LIMITS | 201 | 159 | 79.1 | 40 | 159 | 0 |
-| EDGE_EV | 201 | 139 | 69.2 | 20 | 0 | 0 |
-| PROVENANCE | 201 | 112 | 55.7 | 56 | 0 | 0 |
-| LIQUIDITY | 201 | 102 | 50.7 | 38 | 0 | 52 |
-| AGREEMENT | 201 | 65 | 32.3 | 33 | 0 | 0 |
-| FRESHNESS | 201 | 26 | 12.9 | 16 | 0 | 0 |
+| RISK_LIMITS | 209 | 167 | 79.9 | 44 | 167 | 0 |
+| EDGE_EV | 209 | 144 | 68.9 | 21 | 0 | 0 |
+| PROVENANCE | 209 | 120 | 57.4 | 60 | 0 | 0 |
+| LIQUIDITY | 209 | 102 | 48.8 | 38 | 0 | 52 |
+| AGREEMENT | 209 | 67 | 32.1 | 34 | 0 | 0 |
+| FRESHNESS | 209 | 29 | 13.9 | 18 | 0 | 0 |
 | EDGE_VS_MARKET | 89 | 22 | 24.7 | 4 | 0 | 0 |
-| LUCK_BAND | 112 | 0 | 0.0 | 0 | 0 | 0 |
-| SAMPLE_MC | 201 | 0 | 0.0 | 0 | 0 | 0 |
-| INJURY_RISK | 112 | 0 | 0.0 | 0 | 0 | 0 |
-| CONCENTRATION | 201 | 0 | 0.0 | 0 | 0 | 0 |
+| LUCK_BAND | 120 | 0 | 0.0 | 0 | 0 | 0 |
+| SAMPLE_MC | 209 | 0 | 0.0 | 0 | 0 | 0 |
+| INJURY_RISK | 120 | 0 | 0.0 | 0 | 0 | 0 |
+| CONCENTRATION | 209 | 0 | 0.0 | 0 | 0 | 0 |
 | EVENT_INTEGRITY | 89 | 0 | 0.0 | 0 | 0 | 0 |
-- RISK_LIMITS failed 159 time(s), of which 159 had units=0 planned (the 1-unit ladder prices no stake when EV is below its first tier, and the gate requires units_planned > 0). 40 of those still showed positive raw EV (sub-tier EVs, mostly repeated seed rows). The same root cause therefore often fails both EDGE_EV and the hard RISK_LIMITS gate: correct REJECT, double-counted reason. Any semantics change needs a new pre-registration (see Questions).
+- RISK_LIMITS failed 167 time(s), of which 167 had units=0 planned (the 1-unit ladder prices no stake when EV is below its first tier, and the gate requires units_planned > 0). 44 of those still showed positive raw EV (sub-tier EVs, mostly repeated seed rows). The same root cause therefore often fails both EDGE_EV and the hard RISK_LIMITS gate: correct REJECT, double-counted reason. Any semantics change needs a new pre-registration (see Questions).
 - LIQUIDITY 'float threshold' failures are cent spreads computed as ask-bid floats (0.06000000000000005 > 0.06). Fixed 2026-12-26 with a 1e-9 epsilon in validation.evaluate_gates/evaluate_market_gates; historical rows keep the old verdicts as audit evidence.
 
 ### Near-miss cohort (REJECT with >=7/10 gates - research cohort, not trades)
@@ -103,11 +103,11 @@ _Generated 2026-12-28T06:59:24Z UTC by session `arena/3907b619-savehumanity` (re
 ### Strategies by signal-level EV (pre-settlement signal quality - NOT performance)
 | Strategy | Signals | BETs | BET rate | Mean EV/ctr $ | Mean model p | Mean price $ |
 |---|---|---|---|---|---|---|
-| SH-STRAT-001-fullgame-dual-estimator-v2 | 32 | 0 | 0.0 | -0.0109 | 0.5858 | 0.58 |
+| SH-STRAT-001-fullgame-dual-estimator-v2 | 36 | 0 | 0.0 | -0.0109 | 0.5858 | 0.58 |
 | SH-STRAT-001-fullgame-dual-estimator | 24 | 0 | 0.0 | -0.0109 | 0.5858 | 0.58 |
 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 89 | 12 | 0.1348 | -0.0364 | 0.4892 | 0.5102 |
+| SH-STRAT-002-player-prop-edge-z-v2 | 36 | 0 | 0.0 | -0.1265 | 0.401 | 0.51 |
 | SH-STRAT-002-player-prop-edge-z | 24 | 0 | 0.0 | -0.1265 | 0.401 | 0.51 |
-| SH-STRAT-002-player-prop-edge-z-v2 | 32 | 0 | 0.0 | -0.1265 | 0.401 | 0.51 |
 
 ## 3. Calibration (predicted vs realised)
 - **INSUFFICIENT_DATA**: No settled trades with linked model probabilities yet; bins/log-loss activate automatically once settlement from verified finals produces outcomes.
@@ -115,11 +115,11 @@ _Generated 2026-12-28T06:59:24Z UTC by session `arena/3907b619-savehumanity` (re
 ## 4. Time x price (price as a function of seconds-to-close)
 | Seconds-to-close bucket | Tick pairs | Mean |delta mid| $ | Jump rate >=$0.10 | Jumps | Mean spread $ |
 |---|---|---|---|---|---|
-| <1h | 19 | 0.0824 | 0.3158 | 6 | 0.4093 |
+| <1h | 22 | 0.0711 | 0.2727 | 6 | 0.4182 |
 | 1h-6h | 0 | None | None | 0 | 0.1572 |
-| 6h-24h | 7 | 0.16 | 0.2857 | 2 | 0.0173 |
-| 1d-7d | 7862 | 0.1376 | 0.3126 | 2458 | 0.2425 |
-| >7d | 2001 | 0.0737 | 0.1529 | 306 | 0.4536 |
+| 6h-24h | 11 | 0.1018 | 0.1818 | 2 | 0.0186 |
+| 1d-7d | 7964 | 0.1358 | 0.3086 | 2458 | 0.2417 |
+| >7d | 2333 | 0.0632 | 0.1312 | 306 | 0.434 |
 | unknown | 0 | None | None | 0 | None |
 
 ### Signaled tickers: |mid - model p(yes)| first vs last tick (convergence check)
@@ -235,7 +235,7 @@ Largest prefixes still 'Other' (extend only from title evidence):
 | KXISRNLGAME | 15 |
 
 ## 6. Open questions - answering these most increases performance
-1. **RISK_LIMITS failed 159 time(s) solely because the 1-unit ladder planned 0 units (EV below the first priced tier). Should a 0-unit plan pass RISK_LIMITS (no risk taken) while EDGE_EV still rejects, changing pass fractions without changing any decision?**
+1. **RISK_LIMITS failed 167 time(s) solely because the 1-unit ladder planned 0 units (EV below the first priced tier). Should a 0-unit plan pass RISK_LIMITS (no risk taken) while EDGE_EV still rejects, changing pass fractions without changing any decision?**
    - How to test: Pre-register a -v3 semantics change, replay the stored signals through both semantics, and compare decision-by-decision: outcomes must be identical on BET/REJECT, only reason attribution may differ. Requires owner/agents sign-off - never edit a frozen spec in place.
 2. **LIQUIDITY failed 52 time(s) on the 0.06000000000000005 float artifact (fixed 2026-12-26, 1e-9 epsilon). Did any live-mode signal lose a BET to this? Re-score stored signal contexts at the corrected threshold and diff decisions; expect moves only on seed rows (PROVENANCE still blocks those) - confirm, then close.**
    - How to test: Offline replay of validation_gates value strings is lossy; definitive check is the per-signal stored spread in gate value text plus decision_reason timestamps around the fix deploy.
@@ -243,7 +243,7 @@ Largest prefixes still 'Other' (extend only from title evidence):
    - How to test: calibration() bins + per-strategy log-loss on newly settled trades only (never re-fit on betted data). Promote blend-weight changes only on held-out games.
 4. **Does estimator disagreement predict calibration error (the headline-confidence hypothesis)?**
    - How to test: Regress |model_p - outcome| on simulations.disagreement over settled games; if |r| is weak, re-weight the 1-unit staking ladder tiers instead of the gate limit.
-5. **Near-miss cohort: do 7/10 positive-EV rejects (one soft gate short) win at their model rate? Current cohort size: 116.**
+5. **Near-miss cohort: do 7/10 positive-EV rejects (one soft gate short) win at their model rate? Current cohort size: 121.**
    - How to test: Settle the cohort counterfactually from verified finals (no orders placed); compare realised win rate and EV vs the BET cohort. A cohort that wins at model rate indicts the blocking gate, not the model.
 6. **Do >=$0.10 jumps cluster near close (seconds_to_close->0) or around news/revision timestamps?**
    - How to test: jump_rate_ge_10c by TIME_BUCKETS above + join price_moves news_status: persistent news-backed jumps vs reverting noise jumps separate tradable drift (SH-STRAT-004 pattern) from illiquidity spikes.
