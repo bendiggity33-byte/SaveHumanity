@@ -181,11 +181,164 @@ def rows_from_message(payload: bytes, ts: datetime | None = None) -> list[dict]:
     return rows
 
 
+def _ws_signature(client: KalshiDemoClient, path: str, ts: int) -> str:
+    """Sign '{ts}GET{path}' with the private key.
+
+    Prefers the `cryptography` library over the PEM exactly like the
+    canonical clients (the recipe proven from the GitHub Actions runner);
+    falls back to the package's pure-python Ed25519 (verified against the
+    reference implementation offline) when cryptography is unavailable."""
+    payload = f"{ts}GET{path}".encode()
+    try:
+        pem = getattr(client, "private_key_b64", "") or ""
+        import base64
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+            Ed25519PrivateKey)
+        if "BEGIN" in (pem or ""):
+            key = serialization.load_pem_private_key(pem.encode(), password=None)
+            if isinstance(key, Ed25519PrivateKey):
+                return base64.b64encode(key.sign(payload)).decode()
+        # raw base64 seed form
+        raw = base64.b64decode("".join(
+            l for l in pem.splitlines() if "-----" not in l))
+        seed = raw[:32] if len(raw) >= 32 else raw
+        derived = Ed25519PrivateKey.from_private_bytes(seed)
+        return base64.b64encode(derived.sign(payload)).decode()
+    except Exception:
+        # library absent OR key not in a cryptography-readable form —
+        # fall back to the package's pure-python signer (offline-verified
+        # against the reference implementation).
+        return client._sign("GET", path, ts)
+
+
+def _ws_auth_headers(client: KalshiDemoClient, path: str) -> dict:
+    """Signed handshake headers for the websockets-library transport.
+
+    Same scheme as build_handshake: sign the BARE WS path
+    ('/trade-api/ws/v2') — going through the REST helper would prefix the
+    REST base path and sign '/trade-api/v2/trade-api/ws/v2' -> HTTP 401
+    (the 2026-12-26 scheduled-run failures, regression-tested by
+    tests/test_sh8c_ws_handshake_headers__ed3217f3.py)."""
+    ts = int(time.time() * 1000)
+    headers = {}
+    if client.configured:
+        headers = {
+            "KALSHI-ACCESS-KEY": client.key_id,
+            "KALSHI-ACCESS-TIMESTAMP": str(ts),
+            "KALSHI-ACCESS-SIGNATURE": _ws_signature(client, path, ts),
+        }
+    return headers
+
+
 def run_ws_loop(watchlist: list[str], seconds: int, out_path,
                 client: KalshiDemoClient | None = None) -> dict:
     """Connect to the DEMO WS, subscribe, append price-time rows for
     `seconds` seconds. Any failure is returned (logged), never raised
-    into the caller — cron/workflow retries are the supervisor."""
+    into the caller — cron/workflow retries are the supervisor.
+
+    Transport: prefers the `websockets` library (the PROVEN recipe from
+    scripts/hc2c89f791f0__live_ws_tracker.py, which streams live demo data
+    from the GitHub Actions runner every 15 minutes; the hand-rolled
+    raw-socket handshake below has never completed a connection from the
+    runner — workflow ws-tracker__sh-411b692f6e42df65 had 0 successful
+    runs since creation, even after the official-header fix in PR #237).
+    Falls back to the raw-socket path only when the library is missing."""
+    try:
+        import websockets  # noqa: F401
+    except ImportError:
+        result = _run_raw_socket_loop(watchlist, seconds, out_path, client)
+        result["transport"] = "raw-socket (websockets library unavailable)"
+        return result
+    result = run_ws_loop_websockets(watchlist, seconds, out_path, client)
+    result.setdefault("transport", "websockets")
+    return result
+
+
+def run_ws_loop_websockets(watchlist: list[str], seconds: int, out_path,
+                           client: KalshiDemoClient | None = None) -> dict:
+    """Stream via the websockets library with reconnect-until-budget.
+
+    Mirrors the proven tracker recipe: connect with signed headers, send
+    the subscribe frame, read until the time budget; on idle server
+    closes, reconnect with a short backoff instead of ending early. A
+    handshake failure (401 etc.) is returned as ok:false — the caller's
+    state file records it and the workflow stays honest (exit 2)."""
+    import asyncio
+    import websockets
+    from pathlib import Path
+    from .tracker import append_price_row
+
+    client = client or KalshiDemoClient()
+    out_path = Path(out_path)
+    # primary host, then the documented alternate (config.KALSHI_DEMO_WS_ALT)
+    from .config import KALSHI_DEMO_WS, KALSHI_DEMO_WS_ALT
+    urls = [KALSHI_DEMO_WS, KALSHI_DEMO_WS_ALT]
+    deadline = time.time() + max(1, int(seconds))
+    stats = {"rows": 0, "connects": 0, "reconnects": 0, "last_error": "",
+             "url_used": ""}
+
+    def _handle(raw) -> int:
+        written = 0
+        payload = raw if isinstance(raw, bytes) else str(raw).encode()
+        for row in rows_from_message(payload):
+            if row["ticker"] in watchlist or not watchlist:
+                append_price_row(out_path, row["ticker"],
+                                 row["price_cents"], row["source"])
+                written += 1
+        return written
+
+    async def _stream_one(url: str) -> None:
+        stats["connects"] += 1
+        stats["url_used"] = url
+        path = urllib.parse.urlparse(url).path or "/trade-api/ws/v2"
+        async with websockets.connect(
+                url, additional_headers=_ws_auth_headers(client, path)) as ws:
+            await ws.send(subscribe_message(watchlist))
+            while time.time() < deadline:
+                try:
+                    raw = await asyncio.wait_for(
+                        ws.recv(), timeout=min(30.0, max(1.0, deadline - time.time())))
+                except asyncio.TimeoutError:
+                    continue
+                stats["rows"] += _handle(raw)
+
+    async def _run() -> None:
+        last_handshake_error = None
+        while time.time() < deadline:
+            for url in urls:
+                try:
+                    await _stream_one(url)
+                    return  # budget exhausted inside the stream
+                except websockets.ConnectionClosed as exc:
+                    stats["last_error"] = f"ConnectionClosed: {exc}"[:300]
+                    stats["reconnects"] += 1
+                    await asyncio.sleep(2.0)
+                    break  # retry from the primary URL
+                except Exception as exc:  # handshake/401/etc.
+                    last_handshake_error = f"{type(exc).__name__}: {exc}"[:300]
+                    stats["last_error"] = last_handshake_error
+                    continue  # try the alternate URL
+            else:
+                # both URLs refused the handshake — stop (honest failure)
+                if last_handshake_error:
+                    raise ConnectionError(last_handshake_error)
+                return
+
+    try:
+        asyncio.run(_run())
+        return {"ok": True, "rows": stats["rows"], "ended": "time_budget",
+                **stats}
+    except Exception as exc:
+        return {"ok": False,
+                "error": f"{type(exc).__name__}: {exc}"[:300],
+                "rows": stats["rows"], **stats}
+
+
+def _run_raw_socket_loop(watchlist: list[str], seconds: int, out_path,
+                         client: KalshiDemoClient | None = None) -> dict:
+    """Original raw-socket transport (kept as the no-library fallback and
+    for offline unit tests of the frame codec)."""
     client = client or KalshiDemoClient()
     url = urllib.parse.urlparse(client.ws_url)
     host = url.hostname
