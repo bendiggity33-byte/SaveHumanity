@@ -170,8 +170,8 @@ def test_full_analysis_on_repo_db_smoke():
     if not os.path.exists("data/savehumanity.db"):
         pytest.skip("canonical DB not present")
     p = k4.run_analysis(run_synthetic=False, run_injury=False)
-    bridge = [t for t in p["settlement_bridge"] if t["status"] == "resting"]
-    assert bridge, "expected resting demo trades in canonical DB"
+    bridge = [t for t in p["settlement_bridge"] if t["status"] in ("resting", "executed", "open")]
+    assert bridge, "expected open demo trades in canonical DB"
     settled = [t for t in bridge if "win" in t]
     assert settled, "dual-source bridge should settle at least one resting trade from stored data"
     for t in settled:

@@ -1,11 +1,11 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — Kalshi 4.0 (session arena/726d6842)
 
-_Generated 2026-12-28T07:14:03.792409+00:00 · Preregistration frozen before analysis: `strategies/prereg_sh726d6842/prereg_kalshi4_726d6842__v1.json` (sha256 in sidecar). Canonical frozen strategies/gates unchanged by this session. Kalshi DEMO only._
+_Generated 2026-12-28T07:15:41.757250+00:00 · Preregistration frozen before analysis: `strategies/prereg_sh726d6842/prereg_kalshi4_726d6842__v1.json` (sha256 in sidecar). Canonical frozen strategies/gates unchanged by this session. Kalshi DEMO only._
 
 ## 0. Provenance & honesty box
-- Kalshi resolutions loaded: **372** finalized tickers; ESPN finals loaded: **80**.
+- Kalshi resolutions loaded: **972** finalized tickers; ESPN finals loaded: **80**.
 - Kalshi DEMO auth in this environment: `{"authenticated": false, "reason": "KALSHI_KEY_ID/KALSHI_PRIVATE_KEY not set in this environment (secrets live in GitHub Actions; see workflow). No order attempted."}`
-- DB counts: `{"markets": 33472, "price_ticks": 36181, "price_moves": 4242, "signals": 193, "validation_gates": 1930, "trades": 10, "settlements": 0, "market_resolutions": 0, "games": 30}`
+- DB counts: `{"markets": 37472, "price_ticks": 36774, "price_moves": 4244, "signals": 243, "validation_gates": 2430, "trades": 17, "settlements": 0, "market_resolutions": 600, "games": 41}`
 - SEED_SYNTHETIC rows are **never** settled and never count toward ROI. Counterfactual (rejected-signal) results are labelled CF; they measure threshold policy on identical signals, not live performance.
 - Fee model: taker fee `ceil(0.07·C·P·(1−P))` to the cent (VERIFY vs primary schedule; parallel session #274 owns the official fee module). Gross and net ROI are both reported.
 
@@ -14,14 +14,21 @@ _Generated 2026-12-28T07:14:03.792409+00:00 · Preregistration frozen before ana
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | `KXNBAGAME-26DEC25PHILAL-LAL` | closed | DUAL_SOURCE | 125 @ $0.02 | LOSE | $-2.50 | $0.18 | $-2.68 | Kalshi=no ESPN=no PHI 126 @ LAL 104 (2026-12-25T22:00Z, ESPN scoreboard (league-official feed)) |
 | 2 | `KXNBAGAME-26DEC25OKCMIN-OKC` | closed | DUAL_SOURCE | 6 @ $0.39 | WIN | $3.66 | $0.10 | $3.56 | Kalshi=yes ESPN=yes OKC 114 @ MIN 107 (2026-12-26T01:00Z, ESPN scoreboard (league-official feed)) |
-| 3 | `KXNBAGAME-26DEC26PHXDAL-PHX` | resting | DUAL_SOURCE | 6 @ $0.36 | LOSE | $-2.16 | $0.10 | $-2.26 | Kalshi=no ESPN=no PHX 109 @ DAL 117 (2026-12-27T01:00Z, ESPN scoreboard (league-official feed)) |
-| 4 | `KXNBAGAME-26DEC26MEMLAC-LAC` | resting | DUAL_SOURCE | 10 @ $0.25 | LOSE | $-2.50 | $0.14 | $-2.64 | Kalshi=no ESPN=no MEM 122 @ LAC 100 (2026-12-27T03:30Z, ESPN scoreboard (league-official feed)) |
-| 5 | `KXNBAGAME-26DEC26CHAATL-CHA` | resting | DUAL_SOURCE | 6 @ $0.37 | WIN | $3.78 | $0.10 | $3.68 | Kalshi=yes ESPN=yes CHA 111 @ ATL 107 (2026-12-26T20:30Z, ESPN scoreboard (league-official feed)) |
-| 6 | `KXNBAGAME-26DEC27PHILAC-LAC` | resting | ESPN_ONLY | 8 @ $0.29 | LOSE | $-2.32 | $0.12 | $-2.44 | Kalshi=None ESPN=no PHI 119 @ LAC 117 (2026-12-28T02:00Z, ESPN scoreboard (league-official feed)) |
-| 7 | `KXNBAGAME-26DEC27CHAMIA-CHA` | resting | DUAL_SOURCE | 7 @ $0.35 | WIN | $4.55 | $0.12 | $4.43 | Kalshi=yes ESPN=yes CHA 129 @ MIA 123 (2026-12-27T23:00Z, ESPN scoreboard (league-official feed)) |
-| 8 | `KXNBAGAME-26DEC27MILORL-MIL` | resting | DUAL_SOURCE | 9 @ $0.27 | LOSE | $-2.43 | $0.13 | $-2.56 | Kalshi=no ESPN=no MIL 92 @ ORL 113 (2026-12-27T23:00Z, ESPN scoreboard (league-official feed)) |
-| 9 | `KXNBAGAME-26DEC27OKCHOU-OKC` | resting | DUAL_SOURCE | 8 @ $0.29 | WIN | $5.68 | $0.12 | $5.56 | Kalshi=yes ESPN=yes OKC 119 @ HOU 102 (2026-12-27T20:30Z, ESPN scoreboard (league-official feed)) |
-| 10 | `KXNBAGAME-26DEC28CLEBOS-CLE` | resting | UNSETTLED_NO_SOURCE | 11 @ $0.21 | — | — | — | — | Kalshi=None ESPN=None |
+| 3 | `KXNBAGAME-26DEC26PHXDAL-PHX` | executed | DUAL_SOURCE | 6 @ $0.36 | LOSE | $-2.16 | $0.10 | $-2.26 | Kalshi=no ESPN=no PHX 109 @ DAL 117 (2026-12-27T01:00Z, ESPN scoreboard (league-official feed)) |
+| 4 | `KXNBAGAME-26DEC26MEMLAC-LAC` | executed | DUAL_SOURCE | 10 @ $0.25 | LOSE | $-2.50 | $0.14 | $-2.64 | Kalshi=no ESPN=no MEM 122 @ LAC 100 (2026-12-27T03:30Z, ESPN scoreboard (league-official feed)) |
+| 5 | `KXNBAGAME-26DEC26CHAATL-CHA` | executed | DUAL_SOURCE | 6 @ $0.37 | WIN | $3.78 | $0.10 | $3.68 | Kalshi=yes ESPN=yes CHA 111 @ ATL 107 (2026-12-26T20:30Z, ESPN scoreboard (league-official feed)) |
+| 6 | `KXNBAGAME-26DEC27PHILAC-LAC` | executed | ESPN_ONLY | 8 @ $0.29 | LOSE | $-2.32 | $0.12 | $-2.44 | Kalshi=None ESPN=no PHI 119 @ LAC 117 (2026-12-28T02:00Z, ESPN scoreboard (league-official feed)) |
+| 7 | `KXNBAGAME-26DEC27CHAMIA-CHA` | executed | DUAL_SOURCE | 7 @ $0.35 | WIN | $4.55 | $0.12 | $4.43 | Kalshi=yes ESPN=yes CHA 129 @ MIA 123 (2026-12-27T23:00Z, ESPN scoreboard (league-official feed)) |
+| 8 | `KXNBAGAME-26DEC27MILORL-MIL` | executed | DUAL_SOURCE | 9 @ $0.27 | LOSE | $-2.43 | $0.13 | $-2.56 | Kalshi=no ESPN=no MIL 92 @ ORL 113 (2026-12-27T23:00Z, ESPN scoreboard (league-official feed)) |
+| 9 | `KXNBAGAME-26DEC27OKCHOU-OKC` | executed | DUAL_SOURCE | 8 @ $0.29 | WIN | $5.68 | $0.12 | $5.56 | Kalshi=yes ESPN=yes OKC 119 @ HOU 102 (2026-12-27T20:30Z, ESPN scoreboard (league-official feed)) |
+| 10 | `KXNBAGAME-26DEC28CLEBOS-CLE` | executed | UNSETTLED_NO_SOURCE | 11 @ $0.21 | — | — | — | — | Kalshi=None ESPN=None |
+| 11 | `KXNBAGAME-26DEC28MINDEN-MIN` | executed | UNSETTLED_NO_SOURCE | 14 @ $0.35 | — | — | — | — | Kalshi=None ESPN=None |
+| 12 | `KXNBAGAME-26DEC29MIADAL-MIA` | executed | UNSETTLED_NO_SOURCE | 10 @ $0.47 | — | — | — | — | Kalshi=None ESPN=None |
+| 13 | `KXNBAGAME-26DEC29PHISAC-SAC` | executed | UNSETTLED_NO_SOURCE | 20 @ $0.24 | — | — | — | — | Kalshi=None ESPN=None |
+| 14 | `KXNBAGAME-26DEC29LACIND-LAC` | executed | UNSETTLED_NO_SOURCE | 40 @ $0.25 | — | — | — | — | Kalshi=None ESPN=None |
+| 15 | `KXNBAGAME-26DEC31MILATL-MIL` | executed | UNSETTLED_NO_SOURCE | 17 @ $0.28 | — | — | — | — | Kalshi=None ESPN=None |
+| 16 | `KXNBAGAME-26DEC31ORLIND-ORL` | executed | UNSETTLED_NO_SOURCE | 10 @ $0.50 | — | — | — | — | Kalshi=None ESPN=None |
+| 17 | `KXNBAGAME-26DEC31LACCLE-LAC` | executed | UNSETTLED_NO_SOURCE | 40 @ $0.25 | — | — | — | — | Kalshi=None ESPN=None |
 
 **Settled this bridge: n=7, wins=3 (42.86%), gross $4.60, net $3.77, ROI net 22.99%, max drawdown $4.90. Contract-weighted breakeven 0.3191, mean-trade breakeven 0.327, Wilson95 [0.1582, 0.7495], Poisson-binomial test {'expected_wins_at_breakeven': 2.289, 'z': 0.576, 'p_one_sided': 0.28244}. Two canonically CLOSED (exited) trades are excluded from this settlement summary — their realized exit PnL is in the canonical report; counting both exit and settlement would double-count.
 - **Assumed-held caveat:** canonical pipeline treats open/resting/executed demo orders as held positions. `executed` in the freshest DB implies a fill was recorded by the live pipeline; `resting` fills remain unverified offline. Live Actions reconciliation (order-status read) must confirm fills before this PnL is booked against the demo account. Settlement here is as-if-held.
@@ -87,20 +94,20 @@ Hard-gate variant:
 | risk_limits | 9 / 21.14% | 26 / -4.92% | |
 
 ## 4. Price × time study
-- Moves total 4242; series-init artifacts (from_price=$0) excluded: **3186**; usable ≥$0.10 from positive price: 1056.
+- Moves total 4244; series-init artifacts (from_price=$0) excluded: **3186**; usable ≥$0.10 from positive price: 1058.
 - Jump→resolution alignment: 28/50 = 56.00% (p vs 0.5: 0.23994). Alignment >50% = jumps tend to move toward the eventual winner (continuation); <50% = fade signal.
 - By time-to-close: `{"1-6h": {"aligned": 18, "n": 35, "rate": 0.5143, "p_vs_0.5": 0.5}, "6-24h": {"aligned": 8, "n": 11, "rate": 0.7273, "p_vs_0.5": 0.11328}, "<1h to close": {"aligned": 2, "n": 4, "rate": 0.5, "p_vs_0.5": 0.6875}}`
 - By category: `{"NBA": {"aligned": 20, "n": 27, "rate": 0.7407, "p_vs_0.5": 0.00958}, "NFL": {"aligned": 8, "n": 23, "rate": 0.3478, "p_vs_0.5": 0.95343}}`
 - By series family: `{"KXNBAGAME": {"aligned": 20, "n": 27, "rate": 0.7407, "p_vs_0.5": 0.00958}, "KXNFLGAME": {"aligned": 8, "n": 23, "rate": 0.3478, "p_vs_0.5": 0.95343}}`
-- Tick spread by hours-to-close: `{"1-6h": {"n": 31, "mean": 0.01452, "median": 0.01}, "6-24h": {"n": 24, "mean": 0.01167, "median": 0.01}, "<1h": {"n": 46, "mean": 0.40152, "median": 0.4}, ">24h": {"n": 5363, "mean": 0.04213, "median": 0.02}}` (NOTE: Kalshi close_time can be days after the sporting event; the <1h bucket for unresolved tickers therefore contains post-event illiquid books — read with the by-hours-to-outcome jump buckets, which use resolution time.)
-- Tick activity (|Δmid|/hour) by hours-to-close: `{"1-6h": {"n": 25, "mean": 0.47108, "median": 0.28267}, "6-24h": {"n": 23, "mean": 0.19758, "median": 0.05167}, "<1h": {"n": 14, "mean": 0.30733, "median": 0.18147}, ">24h": {"n": 7531, "mean": 0.12764, "median": 0.00782}}`
-- Last-tick calibration: `{"overall": {"n": 58, "brier": 0.227, "logloss": 0.69336}, "by_family": {"KXNBAGAME": {"n": 34, "brier": 0.24183, "logloss": 0.75658}, "KXNFLGAME": {"n": 24, "brier": 0.20599, "logloss": 0.60381}}}`
+- Tick spread by hours-to-close: `{"1-6h": {"n": 31, "mean": 0.01452, "median": 0.01}, "6-24h": {"n": 24, "mean": 0.01167, "median": 0.01}, "<1h": {"n": 47, "mean": 0.39489, "median": 0.4}, ">24h": {"n": 5863, "mean": 0.04515, "median": 0.02}}` (NOTE: Kalshi close_time can be days after the sporting event; the <1h bucket for unresolved tickers therefore contains post-event illiquid books — read with the by-hours-to-outcome jump buckets, which use resolution time.)
+- Tick activity (|Δmid|/hour) by hours-to-close: `{"1-6h": {"n": 25, "mean": 0.47108, "median": 0.28267}, "6-24h": {"n": 25, "mean": 0.18177, "median": 0.04916}, "<1h": {"n": 14, "mean": 0.30733, "median": 0.18147}, ">24h": {"n": 8016, "mean": 0.12, "median": 0.0069}}`
+- Last-tick calibration: `{"overall": {"n": 60, "brier": 0.22776, "logloss": 0.69336}, "by_family": {"KXNBAGAME": {"n": 34, "brier": 0.24183, "logloss": 0.75658}, "KXNFLGAME": {"n": 24, "brier": 0.20599, "logloss": 0.60381}, "KXQUICKSETTLE": {"n": 2, "brier": 0.25, "logloss": 0.69315}}}`
 - Tick-derived jumps (consecutive valid-quote |Δmid|≥$0.10 on resolved tickers): 11/14 aligned = 0.7857 (p vs 0.5: 0.02869); by hours-to-outcome `{"1-6h": {"aligned": 7, "n": 8, "rate": 0.875, "p_vs_0.5": 0.03516}, "6-24h": {"aligned": 4, "n": 6, "rate": 0.6667, "p_vs_0.5": 0.34375}}`; by family `{"KXNBAGAME": {"aligned": 8, "n": 10, "rate": 0.8, "p_vs_0.5": 0.05469}, "KXNFLGAME": {"aligned": 3, "n": 4, "rate": 0.75, "p_vs_0.5": 0.3125}}`
 
 ## 5. Weather study
 - Resolved weather markets: 96; by family: `{"KXHIGHNY": {"n": 12, "yes_rate": 0.1667}, "KXRAIN": {"n": 84, "yes_rate": 0.1905}}`
 - Last-tick Brier by family: `{}`
-- Stored forecast file ok/errors: 16/8; canonical non-seed revisions: 0; canonical actuals: 0.
+- Stored forecast file ok/errors: 24/8; canonical non-seed revisions: 0; canonical actuals: 0.
 - Note: In-repo forecast snapshots are largely fetch errors (blocked-egress sandbox); canonical weather_revisions are seed-only. Live NWS collection is wired in collect_live() for Actions.
 
 ## 6. Synthetic gate operating characteristics (H3 — mechanics only, NOT market evidence)
@@ -167,7 +174,7 @@ _canonical savehumanity.simulation.simulate_game, fixed synthetic rosters (star-
 - Share of injury scenarios with swing ≥0.03: 0.8333; max swing 0.2201.
 
 ## 8. Estimator A vs market (context, no ROI claimed)
-- Home-win rate used: 0.585 (fallback 0.585 (canonical games have no verified finals; flagged)); linked moneyline games: 24; disagreement stats: `{"n": 24, "mean_abs_disagreement": 0.1738, "median_abs_disagreement": 0.1196, "max_abs_disagreement": 0.5388}`. Moneyline home-side rows only (prop/total markets excluded — their yes_mid is not a game prob). team_stats provenance is a single ESPN Tier-B batch hash for all rows (see limitations).
+- Home-win rate used: 0.585 (fallback 0.585 (canonical games have no verified finals; flagged)); linked moneyline games: 35; disagreement stats: `{"n": 35, "mean_abs_disagreement": 0.1557, "median_abs_disagreement": 0.1196, "max_abs_disagreement": 0.5388}`. Moneyline home-side rows only (prop/total markets excluded — their yes_mid is not a game prob). team_stats provenance is a single ESPN Tier-B batch hash for all rows (see limitations).
 
 ## 9. Rejected opportunities & lessons
 - Every rejected stored signal is preserved in the payload (`counterfactual_signals`) with its failed gates — rejections are training data (§2–3), not waste.
