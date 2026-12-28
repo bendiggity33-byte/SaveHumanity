@@ -1,6 +1,6 @@
 {
   "mode": "collect",
-  "ts": 1798496508.4383676,
+  "ts": 1798498897.8160965,
   "signals": 0,
   "bets": 0,
   "rejections": 0,
@@ -12,43 +12,43 @@
   "preregistrations": [
     {
       "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
-      "frozen_at": 1798496508.4384985,
+      "frozen_at": 1798498897.8163614,
       "sha256": "0a1aa37f46fdd4c8053fb94a4c16badb54f01be61d728546dc2223fd3db0394a"
     },
     {
       "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
-      "frozen_at": 1798496508.4453392,
+      "frozen_at": 1798498898.038276,
       "sha256": "80ed6c5810cff057f1e0932bc2ef49be141827fbbbba055c33015d63b7dc8756"
     },
     {
       "strategy_id": "SH-STRAT-003-parlay-rho-9of10-v2",
-      "frozen_at": 1798496508.446967,
+      "frozen_at": 1798498898.0484364,
       "sha256": "cc37f0708458980c9d06446645c3d87fd5b79e42104c5fa2e3f38a259b631eb7"
     },
     {
       "strategy_id": "SH-STRAT-004-weather-revision-drift-v2",
-      "frozen_at": 1798496508.4486449,
+      "frozen_at": 1798498898.0520868,
       "sha256": "80f9ec7edeb0461fad0c17f4967cb1c639bd12d9a7dbc4d32126deeb9d561c97"
     },
     {
       "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
-      "frozen_at": 1798496508.4501429,
+      "frozen_at": 1798498898.055122,
       "sha256": "85858273d8777057cd74415a14be2630a886a47ccfc5501cb6af527097787466"
     },
     {
       "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
-      "frozen_at": 1798496508.4521003,
+      "frozen_at": 1798498898.058446,
       "sha256": "289a6e0bc6f362e25f79ad3826c72cfdc3ce7ec3dee1d9dec879fd8fc2a78a93"
     },
     {
       "strategy_id": "SH-STRAT-006-market-slate-neutral-fullgame-v2",
-      "frozen_at": 1798496508.4536033,
+      "frozen_at": 1798498898.0616574,
       "sha256": "4fdc651e1a036bb013e27a7a50e62d1dd1b260d0733efe483d44805531a26937"
     }
   ],
   "ledger_verify": {
     "ok": true,
-    "entries": 1661,
+    "entries": 1726,
     "first_bad_seq": null,
     "reason": ""
   },
@@ -68,6 +68,6 @@
   },
   "db_compaction": {
     "ran": false,
-    "bytes_before": 18874368
+    "bytes_before": 18984960
   }
 }
