@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh_e7bad6cb deep-analysis cycle
 
-Generated 2026-12-28T03:00:17.847612+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': True, 'http': 200, 'sample_ticker': 'KXDEMOFUTHOURLY-26DEC28H04-UP'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
+Generated 2026-12-28T05:21:27.901178+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': True, 'http': 200, 'sample_ticker': 'KXMVECROSSCATEGORY-S2026AX25CYYPDPVCMBMC-MT76MM57S'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
 
 ## Coverage (honest denominators)
 | artifact | n |
@@ -12,10 +12,10 @@ Generated 2026-12-28T03:00:17.847612+00:00 · demo only · live-refresh probe: K
 | live_trades | 22 |
 | live_settled | 16 |
 | backtest_trades | 12 |
-| finals_rows | 68 |
-| jump_events | 97 |
+| finals_rows | 74 |
+| jump_events | 233 |
 
-Ledger chain audit: {'ok': True, 'records': 60, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 637.49, 'realized_pnl_usd': -0.98, 'open_positions': 6, 'win_rate': 0.3125, 'order_mode': 'demo_api'}
+Ledger chain audit: {'ok': True, 'records': 60, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 635.53, 'realized_pnl_usd': -0.98, 'open_positions': 6, 'win_rate': 0.3125, 'order_mode': 'demo_api'}
 
 ## Best performing trades (settled, ranked)
 | rank | game | league | ticker | PnL $ | won | gates |
@@ -54,21 +54,21 @@ Ledger chain audit: {'ok': True, 'records': 60, 'linkage_breaks': [], 'method': 
 Coverage: {'settled_with_prob': 12, 'live': 0, 'replay': 12}
 - model: {'n': 12, 'brier': 0.2172, 'log_loss': 0.6254}
 - market: {'n': 12, 'brier': 0.2332, 'log_loss': 0.658}
-- disagreement on live slate: {'n': 12, 'mean': 0.1989, 'median': 0.1606, 'frac_over_0.10_gate': 0.8333, 'corr_disagreement_vs_abs_blend_minus_market': 0.5411}
-- estimator means: {'A': 0.5541, 'B': 0.5494, 'mc_se_mean': 0.005663}
+- disagreement on live slate: {'n': 12, 'mean': 0.201, 'median': 0.1606, 'frac_over_0.10_gate': 0.9167, 'corr_disagreement_vs_abs_blend_minus_market': 0.5341}
+- estimator means: {'A': 0.5541, 'B': 0.5507, 'mc_se_mean': 0.005659}
 
 ## Gate ablation (10 gates; trade allowed at >=75% = 8/10)
 | gate | n | pass_rate | win%|pass | win%|fail | n_outcome_joined |
 |---|---|---|---|---|---|
 | data_freshness_provenance | 38 | 0.3158 | None | None | 0 |
 | estimator_agreement | 38 | 0.3158 | None | None | 0 |
-| expected_value_edge | 38 | 0.4737 | None | None | 0 |
+| expected_value_edge | 38 | 0.5 | None | None | 0 |
 | injury_certainty | 38 | 0.7895 | None | None | 0 |
 | luck_band | 38 | 0.3421 | None | None | 0 |
 | market_liquidity | 38 | 0.1316 | None | None | 0 |
 | preregistration_ledger | 38 | 1.0 | None | None | 0 |
 | rest_travel_sanity | 38 | 1.0 | None | None | 0 |
-| risk_reward | 38 | 0.4737 | None | None | 0 |
+| risk_reward | 38 | 0.5 | None | None | 0 |
 | simulation_convergence | 38 | 1.0 | None | None | 0 |
 
 Live gate evaluations lack joined official outcomes for most events; win-rate columns populate only where a settlement joins. Backtest (replay) evaluations are counted in pass rates and labelled replay in the report.
@@ -117,14 +117,14 @@ Rows scanned 300001 · tickers 5992 · mean corr(t,p) -0.101 · mean |corr| 0.37
 | KXNFLRECYDS-26DEC25LARSEA-SEAABARNER88-15 | 79 | 1.37 | 0.8 | 0.45 | -0.35 | -0.9968 | 0.1515 | 2 |
 | KXT20MATCH-26DEC260700BLUSTRFORT-BLUSTR | 66 | 0.97 | 0.5549999999999999 | 0.015 | -0.54 | -0.9965 | 0.181 | 2 |
 
-Seed series (simulated_seed labelled): {'source': 'kalshi_demo_ws', 'note': 'Live demo WebSocket ticker snapshots (price vs time, seconds).', 'retrieved_at': 1798425851.4808207}
+Seed series (simulated_seed labelled): {'source': 'kalshi_demo_ws', 'note': 'Live demo WebSocket ticker snapshots (price vs time, seconds).', 'retrieved_at': 1798433908.6609828}
 
 ## >=$0.10 jumps — news attribution sources
 - [ESPN official scoreboard/news](https://www.espn.com/nba/)
 - [NBA official injury reports](https://official.nba.com/nba-injury-report/)
 - [Kalshi demo market page](https://demo.kalshi.co/markets)
 - [NOAA/NWS weather (events)](https://www.weather.gov/)
-Jump events on file: 97 (see data/hca571eda900__jump_events.json)
+Jump events on file: 233 (see data/hca571eda900__jump_events.json)
 
 ## Every live trade — entry/exit reasoning (audit trail)
 
