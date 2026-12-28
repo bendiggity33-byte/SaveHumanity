@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2035,
+  "count": 2037,
   "files": [
     {
       "bytes": 359,
@@ -5797,6 +5797,13 @@
       "path": "data/official/price_ticks/ticks__20261228T032434Z.csv",
       "sha256": "5fd38f55a4c0e82488a78f82e36a97812b7d34b3264ca34df4c47cba86def0c2",
       "unique_id": "sh-5fd38f55a4c0e824"
+    },
+    {
+      "bytes": 119562,
+      "logical_name": "data/official/price_ticks/ticks__20261228T053919Z.csv",
+      "path": "data/official/price_ticks/ticks__20261228T053919Z.csv",
+      "sha256": "90e5e365a5ea020329095ed839c62d44dd926c30e057e689e58b3f58ff05d70c",
+      "unique_id": "sh-90e5e365a5ea0203"
     },
     {
       "bytes": 1098,
@@ -13343,6 +13350,13 @@
       "path": "state/trades__sh-171d7d74b2e9da57.jsonl",
       "sha256": "a1d91118dbf97d191f5804dfad15b794b40f2bcd6bdfa5a40b09cbb98d0913ff",
       "unique_id": "sh-a1d91118dbf97d19"
+    },
+    {
+      "bytes": 177,
+      "logical_name": "state/ws-track-last-run.json",
+      "path": "state/ws-track-last-run.json",
+      "sha256": "3a82e84bbe122d3ac97e4b0be1985fe23c0a847f20cfa1c9259da1e513ee962a",
+      "unique_id": "sh-3a82e84bbe122d3a"
     },
     {
       "bytes": 370,
