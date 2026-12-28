@@ -87,7 +87,7 @@ def league_home_rate(c: sqlite3.Connection, league: str) -> float:
     return 0.58  # documented prior if insufficient verified finals (flagged in reports)
 
 # ---------- Kalshi ingest ----------
-def ingest_kalshi_markets(c: sqlite3.Connection, client: KalshiDemoClient, limit_series_per_cat: int = 3) -> dict:
+def ingest_kalshi_markets(c: sqlite3.Connection, client: KalshiDemoClient, limit_series_per_cat: int = 12) -> dict:
     summary = {"categories": {}, "ticks": 0, "errors": []}
     for cat in KALSHI_CATEGORIES:
         data, meta = client.list_series(category=cat, limit=20)
@@ -102,8 +102,8 @@ def ingest_kalshi_markets(c: sqlite3.Connection, client: KalshiDemoClient, limit
             if not mdata: continue
             for m in mdata.get("markets", []):
                 bid, ask, mid_f, last_f = parse_market_fields(m)
-                c.execute("INSERT INTO price_ticks(ts_epoch,ticker,series_ticker,category,yes_bid,yes_ask,yes_mid,last_price,source) VALUES(?,?,?,?,?,?,?,?,?)",
-                          (time.time(), m.get("ticker"), s.get("ticker"), cat, bid, ask, mid_f, last_f, "kalshi-demo"))
+                c.execute("INSERT INTO price_ticks(ts_epoch,ticker,series_ticker,category,yes_bid,yes_ask,yes_mid,last_price,source,title) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                          (time.time(), m.get("ticker"), s.get("ticker"), cat, bid, ask, mid_f, last_f, "kalshi-demo", m.get("title") or ""))
                 summary["ticks"] += 1
     c.commit(); return summary
 
@@ -396,10 +396,17 @@ def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = 
                                rest_home=rt["rest_home_days"], rest_away=rt["rest_away_days"],
                                travel_home_mi=rt["travel_home_mi"], travel_away_mi=rt["travel_away_mi"],
                                injury_adj_home_pts=adj_h, injury_adj_away_pts=adj_a)
-        # market prob: latest Kalshi tick for a ticker containing team last names, else synthetic mid near blend (labelled)
-        mkt_row = c.execute("SELECT yes_mid FROM price_ticks WHERE yes_mid IS NOT NULL ORDER BY ts_epoch DESC LIMIT 1").fetchone()
-        synthetic_market = not (mkt_row and espn_ok)
-        market_p = float(mkt_row["yes_mid"]) if (mkt_row and mkt_row["yes_mid"]) else min(max(est.blend_p_home + random.Random(hash(g["game_id"]) & 9999).gauss(0,0.02), 0.02), 0.98)
+        # market prob: matched Kalshi market for THIS game (title/codes matcher) else labelled synthetic mid
+        from .matching import match_market as _mm
+        _cand_rows = c.execute("""SELECT ticker, title, series_ticker, yes_mid FROM price_ticks
+            WHERE yes_mid IS NOT NULL AND (ticker, ts_epoch) IN
+              (SELECT ticker, MAX(ts_epoch) FROM price_ticks WHERE yes_mid IS NOT NULL AND ts_epoch>=? GROUP BY ticker)""", (time.time()-7*86400,)).fetchall()
+        _match = _mm([dict(r) for r in _cand_rows], lg, g["home_team"], g["away_team"])
+        synthetic_market = not (_match and _match.get("p_home") is not None)
+        if _match and _match.get("p_home") is not None:
+            market_p = float(_match["p_home"])
+        else:
+            market_p = min(max(est.blend_p_home + random.Random(hash(g["game_id"]) & 9999).gauss(0,0.02), 0.02), 0.98)
         anchored, w_model = market_anchor_blend(est.blend_p_home, market_p, bt.get("ll_blend") or 0.62, bt.get("ll_market") or 0.62)
         side_home = anchored >= 0.5
         model_p = anchored if side_home else 1 - anchored
@@ -413,7 +420,7 @@ def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = 
                 "model_prob":model_p,"market_prob":mkt_p_side,"prob_a":est.p_home_a if side_home else 1-est.p_home_a,
                 "prob_b":est.p_home_b if side_home else 1-est.p_home_b,"disagreement":est.disagreement,"ev":ev,
                 "stake_units":units,"strategy_id":strat_id,"tip_epoch":tip_epoch,"surface":"bet",
-                "backed_team": g["home_team"] if side_home else g["away_team"],
+                "backed_team": g["home_team"] if side_home else g["away_team"], "market_ticker": ("" if synthetic_market else (_match or {}).get("ticker","")), "market_match_how": (None if synthetic_market else (_match or {}).get("how")),
                 "exp_home_pts":est.exp_home_pts,"exp_away_pts":est.exp_away_pts,"market_p_synthetic":synthetic_market,
                 "anchor_weight_model":w_model,"fee_per_contract_usd":round(fee_pc,6),"rest":rt,
                 "injury_adj_home_pts":adj_h,"injury_adj_away_pts":adj_a,"injury_out_home":out_h,"injury_out_away":out_a,

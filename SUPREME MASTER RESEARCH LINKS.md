@@ -36,6 +36,7 @@ Demo-only Kalshi system. Never enter credentials in this document.
 - [reports/BACKTEST_OOS.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/BACKTEST_OOS.md) — file-id `acaa65526f15`
 - [reports/DAILY_SLATE_2026-12-25.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/DAILY_SLATE_2026-12-25.md) — file-id `3206ca0f4938`
 - [reports/DAILY_SLATE_2026-12-26.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/DAILY_SLATE_2026-12-26.md) — file-id `f7807c58849b`
+- [reports/DAILY_SLATE_2026-12-28.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/DAILY_SLATE_2026-12-28.md) — file-id `61f9780ad90b`
 - [reports/TIME_PRICE_STUDY.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/TIME_PRICE_STUDY.md) — file-id `b477295a7577`
 - [reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — file-id `194dcdb34d3b`
 - [reports/VERIFICATION.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/reports/VERIFICATION.md) — file-id `df5249becde1`
@@ -68,6 +69,7 @@ Demo-only Kalshi system. Never enter credentials in this document.
 - [src/savehumanity/http_util.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/src/savehumanity/http_util.py) — file-id `18ca85992e87`
 - [src/savehumanity/kalshi_client.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/src/savehumanity/kalshi_client.py) — file-id `561ed1211275`
 - [src/savehumanity/ledger.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/src/savehumanity/ledger.py) — file-id `40bdab249f90`
+- [src/savehumanity/matching.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/src/savehumanity/matching.py) — file-id `222a7ed15d7e`
 - [src/savehumanity/pipeline.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/src/savehumanity/pipeline.py) — file-id `ea6237e50009`
 - [src/savehumanity/reports.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/src/savehumanity/reports.py) — file-id `c7d1a7ef86f2`
 - [src/savehumanity/simulation.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/e9ea5b8e-savehumanity/src/savehumanity/simulation.py) — file-id `6a34510d2e36`

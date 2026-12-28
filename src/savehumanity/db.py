@@ -6,7 +6,7 @@ from pathlib import Path
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS runs(run_id TEXT PRIMARY KEY, started_epoch REAL, mode TEXT, meta TEXT);
 CREATE TABLE IF NOT EXISTS price_ticks(id INTEGER PRIMARY KEY AUTOINCREMENT, ts_epoch REAL, ticker TEXT,
-  series_ticker TEXT, category TEXT, yes_bid REAL, yes_ask REAL, yes_mid REAL, last_price REAL, source TEXT);
+  series_ticker TEXT, category TEXT, yes_bid REAL, yes_ask REAL, yes_mid REAL, last_price REAL, source TEXT, title TEXT);
 CREATE TABLE IF NOT EXISTS games(game_id TEXT PRIMARY KEY, league TEXT, date TEXT, home_team TEXT, away_team TEXT,
   home_score INT, away_score INT, q1_home INT, q2_home INT, q3_home INT, q4_home INT,
   q1_away INT, q2_away INT, q3_away INT, q4_away INT, status TEXT, verified INT DEFAULT 0, source TEXT, fetched_epoch REAL);
@@ -42,7 +42,11 @@ CREATE TABLE IF NOT EXISTS limitations_log(id INTEGER PRIMARY KEY AUTOINCREMENT,
 def connect(path: str | Path) -> sqlite3.Connection:
     p = Path(path); p.parent.mkdir(parents=True, exist_ok=True)
     c = sqlite3.connect(str(p)); c.row_factory = sqlite3.Row
-    c.executescript(SCHEMA); return c
+    c.executescript(SCHEMA)
+    cols = [r["name"] for r in c.execute("PRAGMA table_info(price_ticks)").fetchall()]
+    if "title" not in cols:
+        c.execute("ALTER TABLE price_ticks ADD COLUMN title TEXT"); c.commit()
+    return c
 
 def log_limitation(c: sqlite3.Connection, area: str, detail: str, workaround: str = ""):
     c.execute("INSERT INTO limitations_log(ts_epoch,area,detail,workaround) VALUES(?,?,?,?)",

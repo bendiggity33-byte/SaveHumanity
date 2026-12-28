@@ -23,6 +23,7 @@ generated artifacts created by the pipeline embed the *content* sha256[:12] in t
 | `reports/BACKTEST_OOS.md` | `acaa65526f15` | `BACKTEST_OOS.acaa65526f15.md` |
 | `reports/DAILY_SLATE_2026-12-25.md` | `3206ca0f4938` | `DAILY_SLATE_2026-12-25.3206ca0f4938.md` |
 | `reports/DAILY_SLATE_2026-12-26.md` | `f7807c58849b` | `DAILY_SLATE_2026-12-26.f7807c58849b.md` |
+| `reports/DAILY_SLATE_2026-12-28.md` | `61f9780ad90b` | `DAILY_SLATE_2026-12-28.61f9780ad90b.md` |
 | `reports/TIME_PRICE_STUDY.md` | `b477295a7577` | `TIME_PRICE_STUDY.b477295a7577.md` |
 | `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md` | `194dcdb34d3b` | `TRADE_ANALYSIS_STRATEGY_RESEARCH.194dcdb34d3b.md` |
 | `reports/VERIFICATION.md` | `df5249becde1` | `VERIFICATION.df5249becde1.md` |
@@ -46,6 +47,7 @@ generated artifacts created by the pipeline embed the *content* sha256[:12] in t
 | `src/savehumanity/http_util.py` | `18ca85992e87` | `http_util.18ca85992e87.py` |
 | `src/savehumanity/kalshi_client.py` | `561ed1211275` | `kalshi_client.561ed1211275.py` |
 | `src/savehumanity/ledger.py` | `40bdab249f90` | `ledger.40bdab249f90.py` |
+| `src/savehumanity/matching.py` | `222a7ed15d7e` | `matching.222a7ed15d7e.py` |
 | `src/savehumanity/pipeline.py` | `ea6237e50009` | `pipeline.ea6237e50009.py` |
 | `src/savehumanity/reports.py` | `c7d1a7ef86f2` | `reports.c7d1a7ef86f2.py` |
 | `src/savehumanity/simulation.py` | `6a34510d2e36` | `simulation.6a34510d2e36.py` |

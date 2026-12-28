@@ -293,3 +293,24 @@ def test_gate_sensitivity_monotonic():
     for d in (0.08, 0.12, 0.20):
         ns = [g[f"edge>={e},dis<={d}"]["n"] for e in (0.02, 0.03, 0.05, 0.08)]
         assert ns == sorted(ns, reverse=True)  # tightening edge cannot add signals
+
+def test_market_matcher():
+    from savehumanity.matching import match_market
+    cands = [
+        {"ticker": "KXNBAGAME-26DEC25BOSNYK-BOS", "title": "yes Boston,yes New York", "series_ticker": "KXNBAGAME", "yes_mid": 0.62},
+        {"ticker": "KXNBAGAME-26DEC25BOSNYK-NYK", "title": "yes Boston,yes New York", "series_ticker": "KXNBAGAME", "yes_mid": 0.40},
+        {"ticker": "KXOTHER-1", "title": "yes Chicago,yes Miami", "series_ticker": "KXOTHER", "yes_mid": 0.5},
+    ]
+    m = match_market(cands, "NBA", "Boston Celtics", "New York Knicks")
+    assert m and m["ticker"].endswith("-BOS") and abs(m["p_home"] - 0.62) < 1e-9
+    m2 = match_market(cands[1:], "NBA", "Boston Celtics", "New York Knicks")  # only away leg available
+    assert m2 and abs(m2["p_home"] - 0.60) < 1e-9  # 1 - 0.40
+    assert match_market(cands, "NBA", "Denver Nuggets", "Phoenix Suns") is None
+
+def test_price_ticks_title_column_migration():
+    d = Path(tempfile.mkdtemp())/"old.sqlite3"
+    import sqlite3 as _sq
+    cc = _sq.connect(str(d)); cc.execute("CREATE TABLE price_ticks(id INTEGER PRIMARY KEY, ticker TEXT)"); cc.commit(); cc.close()
+    c = connect(d)
+    cols = [r["name"] for r in c.execute("PRAGMA table_info(price_ticks)").fetchall()]
+    assert "title" in cols

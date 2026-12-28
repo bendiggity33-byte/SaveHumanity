@@ -2,7 +2,7 @@
 
 Mechanical checks only; anything unverifiable offline is listed, not assumed.
 
-## 1. Ledger hash-chain: PASS (count=4, head=e65f3adbd709595e…, broken=[])
+## 1. Ledger hash-chain: PASS (count=4, head=bf57a3db54cf1bf2…, broken=[])
 
 ## 2. Pre-registration freezes
 - SH-FULLGAME-EDGE v1.0.0: PASS db_digest=5fe7492ab2e1 code_digest=5fe7492ab2e1 frozen_files=['SH-FULLGAME-EDGE.v1.0.0.5fe7492ab2e1.json']
@@ -17,7 +17,7 @@ Mechanical checks only; anything unverifiable offline is listed, not assumed.
 - pages.yml: PASS name='Publish dashboard to GitHub Pages' triggers=['push', 'workflow_dispatch']
 
 ## 4. Master links coverage
-- files on disk: 52; missing from master links: none
+- files on disk: 54; missing from master links: none
 - HTTP link check skipped (run with --check-links; requires pushed branch).
 
 ## 5. Code invariants
