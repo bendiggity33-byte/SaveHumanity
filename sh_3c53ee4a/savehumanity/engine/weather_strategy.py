@@ -169,6 +169,34 @@ def score_weather_probs(pairs) -> dict:
     }
 
 
+def calibration_stats(rows: list[dict]) -> dict:
+    """Per-city forecast-error statistics from calibration rows
+    (forecast day extremes minus observed day extremes, °F).
+    Population sd; sd is None below n=3 (too thin to quote)."""
+    by_city: dict[str, dict[str, list[float]]] = {}
+    for r in rows or []:
+        if r.get("err_max_f") is None or r.get("err_min_f") is None:
+            continue
+        g = by_city.setdefault(r.get("city", "?"), {"max": [], "min": []})
+        g["max"].append(float(r["err_max_f"]))
+        g["min"].append(float(r["err_min_f"]))
+    def _stats(xs):
+        if not xs:
+            return None, None
+        mean = sum(xs) / len(xs)
+        if len(xs) < 3:
+            return round(mean, 2), None
+        var = sum((x - mean) ** 2 for x in xs) / len(xs)
+        return round(mean, 2), round(var ** 0.5, 2)
+    out = {}
+    for city, g in sorted(by_city.items()):
+        b_max, sd_max = _stats(g["max"])
+        b_min, sd_min = _stats(g["min"])
+        out[city] = {"n": len(g["max"]), "bias_max_f": b_max, "sd_max_f": sd_max,
+                     "bias_min_f": b_min, "sd_min_f": sd_min}
+    return out
+
+
 def _row_prob_variant(row: dict, *, source: str, sd: float = DEFAULT_FORECAST_SD_F):
     """Recompute a tracked row's probability under a variant forecast source:
     'hourpoint' (as tracked), 'daymax' (daily max for above/interval,

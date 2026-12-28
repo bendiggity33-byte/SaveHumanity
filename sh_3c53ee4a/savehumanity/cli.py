@@ -1076,6 +1076,22 @@ def cmd_weather_track(_args) -> int:
                           f"- by direction (mean model-market log-loss diff): {_d['by_direction']}",
                           f"- by lead time: {_d['by_lead']}",
                           "- Diagnosis only; G5 definition unchanged until preregistration amendment."]
+            _cal_path = DATA / "weather" / "calibration.jsonl"
+            if _cal_path.exists():
+                from .engine.weather_strategy import calibration_stats as _cal_stats
+                _cal_rows = [json.loads(x) for x in _cal_path.read_text(encoding="utf-8").splitlines() if x.strip()]
+                _cs = _cal_stats(_cal_rows)
+                diag_lines.append("")
+                diag_lines.append("## Forecast calibration (IMP-06: forecast − observed day extremes)")
+                if _cs:
+                    for _city, _s in _cs.items():
+                        diag_lines.append(f"- {_city}: n={_s['n']} days, bias_max {_s['bias_max_f']}°F "
+                                          f"sd_max {_s['sd_max_f']}°F, bias_min {_s['bias_min_f']}°F "
+                                          f"sd_min {_s['sd_min_f']}°F (config sd={3.5}°F)")
+                else:
+                    diag_lines.append("- No completed-date calibration joins yet.")
+                store.log_finding(now_iso(), "weather_calibration",
+                                  json.dumps(_cs, default=str)[:400])
     except Exception as e:
         store.log_finding(now_iso(), "weather_oos_diagnosis_failure", str(e))
     lines = ["# WEATHER TRACKING (NWS revisions × Kalshi demo weather markets)", "",

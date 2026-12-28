@@ -14,7 +14,8 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-from ..collectors.weather_nws import diff_revisions, fetch_hourly_forecast
+from ..collectors.weather_nws import (diff_revisions, fetch_hourly_forecast,
+                                      fetch_station_observations)
 from ..timeutil import epoch_s, now_iso, now_utc
 from .weather_strategy import (DEFAULT_REVISION_THRESHOLD, measure_lags,
                                prob_interval_cross, prob_threshold_cross,
@@ -131,6 +132,25 @@ def _forecast_at(hourly: list[dict], expires_iso: str | None):
     return best[1], best[2]
 
 
+# Kalshi KXHIGH settlement stations (named in market rules_primary);
+# ICAO ids for IMP-06 observed-extreme calibration.
+CITY_STATIONS = {
+    "new york": "KNYC", "chicago": "KMDW", "miami": "KMIA", "los angeles": "KLAX",
+}
+
+
+def _daily_extremes(hourly: list[dict]) -> dict:
+    """{local_date_iso: (max_f, min_f)} over hourly forecast rows."""
+    by_date: dict[str, list[float]] = {}
+    for r in hourly:
+        st = _parse_iso(r.get("start_iso"))
+        temp = r.get("temperature_f")
+        if st is None or temp is None:
+            continue
+        by_date.setdefault(st.date().isoformat(), []).append(float(temp))
+    return {d: (max(v), min(v)) for d, v in by_date.items()}
+
+
 def _day_aggregates(hourly: list[dict], valid_iso: str | None):
     """(forecast_day_max_f, forecast_day_min_f) over the LOCAL date of
     valid_iso. Daily-high/low markets settle on the day's extreme, not the
@@ -172,7 +192,8 @@ def _load_jsonl(path: Path) -> list[dict]:
 
 
 def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir: Path,
-                  *, fetch_fn=fetch_hourly_forecast, outcome_markets=None) -> dict:
+                  *, fetch_fn=fetch_hourly_forecast, outcome_markets=None,
+                  obs_fn=fetch_station_observations) -> dict:
     """outcome_markets: settled quotes joined ONLY for outcome resolution
     (OOS scoring). They never enter prob tracking (no lookahead rows for
     already-resolved markets) and never count as seen weather markets."""
@@ -182,11 +203,14 @@ def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir
     revisions_path = weather_dir / "revisions.jsonl"
     rev_events_path = weather_dir / "revision_events.jsonl"
     probs_path = weather_dir / "model_probs.jsonl"
+    calib_path = weather_dir / "calibration.jsonl"
+    calib_keys = {(r.get("city"), r.get("local_date")) for r in _load_jsonl(calib_path)}
     cat_counts = Counter((getattr(q, "category", "") or "(empty)") for q in markets)
     series_counts = Counter((getattr(q, "series_ticker", "") or "(empty)") for q in markets)
     summary = {"weather_markets": 0, "snapshots": 0, "revision_events": 0,
                "revisions_logged": 0, "material_revision_events": 0,
                "model_probs_tracked": 0, "model_probs_total": 0,
+               "calibration_rows_added": 0, "obs_cities_failed": 0,
                "probs_skipped_no_threshold": 0, "probs_skipped_no_valid": 0,
                "lag_events": [], "oos_weather": {"n": 0, "note": "no resolved tracked markets yet"},
                "subtitle_samples": [], "_forecasts": {}, "notes": [],
@@ -235,6 +259,49 @@ def track_weather(markets, ticks_by_ticker: dict[str, list[dict]], snapshots_dir
         source_url = getattr(prov, "source_url", "") or ""
         summary["_forecasts"][city] = {"current": hourly, "prev": prev,
                                        "source_url": source_url, "retrieved_iso": issued}
+        # IMP-06 calibration: observed day extremes (completed local dates
+        # only) vs same-issue forecast day extremes.
+        station = CITY_STATIONS.get(city)
+        if station:
+            try:
+                obs_rows, obs_prov = obs_fn(station)
+                obs_by_date: dict[str, list[float]] = {}
+                for o in obs_rows:
+                    st = _parse_iso(o.get("timestamp_iso"))
+                    if st is not None and o.get("temperature_f") is not None:
+                        obs_by_date.setdefault(st.date().isoformat(), []).append(float(o["temperature_f"]))
+                # Current hourly covers only future dates; the PREVIOUS issue
+                # covers yesterday (completed obs dates). Merge both
+                # (current wins same-date) so joins actually happen.
+                fc_extremes = _daily_extremes(prev) if prev else {}
+                fc_extremes.update(_daily_extremes(hourly))
+                if obs_by_date:
+                    latest_date = max(obs_by_date)  # today: incomplete day, excluded
+                    for dstr in sorted(obs_by_date):
+                        if dstr == latest_date or len(obs_by_date[dstr]) < 12:
+                            continue
+                        if dstr not in fc_extremes:
+                            continue
+                        key = (city, dstr)
+                        if key in calib_keys:
+                            continue
+                        fc_max, fc_min = fc_extremes[dstr]
+                        ob_max = max(obs_by_date[dstr])
+                        ob_min = min(obs_by_date[dstr])
+                        _append_jsonl(calib_path, {
+                            "city": city, "station_id": station, "local_date": dstr,
+                            "fc_day_max_f": fc_max, "fc_day_min_f": fc_min,
+                            "obs_day_max_f": ob_max, "obs_day_min_f": ob_min,
+                            "err_max_f": round(fc_max - ob_max, 1),
+                            "err_min_f": round(fc_min - ob_min, 1),
+                            "obs_count": len(obs_by_date[dstr]),
+                            "obs_source_url": getattr(obs_prov, "source_url", "") or "",
+                            "retrieved_iso": issued})
+                        calib_keys.add(key)
+                        summary["calibration_rows_added"] += 1
+            except Exception as e:
+                summary["obs_cities_failed"] += 1
+                summary["notes"].append(f"{city}: station observations failed: {e}")
         for q in qs:
             text = (f"{getattr(q, 'title', '')} {getattr(q, 'subtitle', '')} "
                     f"{getattr(q, 'rules_primary', '')}")

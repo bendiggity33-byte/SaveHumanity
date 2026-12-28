@@ -13,6 +13,7 @@ from .http_client import CollectorError, fetch_json
 from .provenance import Provenance
 
 POINTS = "https://api.weather.gov/points/{lat:.4f},{lon:.4f}"
+OBSERVATIONS = "https://api.weather.gov/stations/{station}/observations?limit=500"
 
 
 def fetch_hourly_forecast(lat: float, lon: float) -> tuple[list[dict], Provenance]:
@@ -34,6 +35,32 @@ def fetch_hourly_forecast(lat: float, lon: float) -> tuple[list[dict], Provenanc
         "short_forecast": p.get("shortForecast"),
     } for p in periods]
     return rows, prov2
+
+
+def fetch_station_observations(station_id: str) -> tuple[list[dict], Provenance]:
+    """Recent station observations (NWS keeps ~7 days), °C converted to °F.
+
+    Returns rows {timestamp_iso, temperature_f} sorted by time, following
+    pagination.next up to 3 pages. Used for IMP-06 forecast-error
+    calibration: observed daily extremes vs forecast daily extremes."""
+    url = OBSERVATIONS.format(station=station_id)
+    rows: list[dict] = []
+    prov = None
+    for _page in range(3):
+        if not url:
+            break
+        payload, prov = fetch_json(url)
+        for f in payload.get("features", []) or []:
+            p = f.get("properties", {}) or {}
+            t = (p.get("temperature") or {}).get("value")
+            ts = p.get("timestamp")
+            if ts is None or t is None:
+                continue
+            rows.append({"timestamp_iso": ts,
+                         "temperature_f": round(float(t) * 9.0 / 5.0 + 32.0, 1)})
+        url = ((payload.get("pagination") or {}).get("next") or "")
+    rows.sort(key=lambda r: r["timestamp_iso"])
+    return rows, prov
 
 
 def diff_revisions(old: list[dict], new: list[dict]) -> list[dict]:
