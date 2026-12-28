@@ -13,9 +13,8 @@
       "move": 0.1,
       "ts": 1766716800,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -26,9 +25,8 @@
       "move": 0.13,
       "ts": 1766702400,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -39,9 +37,8 @@
       "move": -0.44,
       "ts": 1798325391.317181,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -52,9 +49,8 @@
       "move": 0.2,
       "ts": 1798336829.4762514,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -65,9 +61,8 @@
       "move": -0.185,
       "ts": 1798336830.4763129,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -78,9 +73,8 @@
       "move": 0.23,
       "ts": 1798336891.4763682,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -91,9 +85,8 @@
       "move": -0.455,
       "ts": 1798405241.254694,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -104,9 +97,8 @@
       "move": 0.25,
       "ts": 1798405242.2546036,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -117,9 +109,8 @@
       "move": -0.25,
       "ts": 1798405247.254708,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
@@ -130,131 +121,1055 @@
       "move": 0.265,
       "ts": 1798405248.254655,
       "news_links": [
-        "https://www.nba.com",
-        "https://www.nfl.com",
-        "https://www.espn.com"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
     {
-      "event_id": "KXNBAGAME-26DEC25LALGSW-LAL",
-      "from_price": 0.41,
-      "to_price": 0.51,
-      "move": 0.1,
-      "ts": 1766716800,
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.05,
+      "to_price": 0.63,
+      "move": 0.58,
+      "ts": 1798425146.3275077,
       "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
     {
-      "event_id": "KXHIGHNY-26DEC25-T45",
-      "from_price": 0.45,
-      "to_price": 0.58,
-      "move": 0.13,
-      "ts": 1766702400,
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.65,
+      "to_price": 0.05,
+      "move": -0.6,
+      "ts": 1798425153.2941468,
       "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
     {
-      "event_id": "KXMVEONEMISS-S2026O25XO246Y73OHYLB-JFXZBOEZJ",
-      "from_price": 0.45,
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.05,
+      "to_price": 0.65,
+      "move": 0.6,
+      "ts": 1798425153.3714085,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.63,
+      "to_price": 0.05,
+      "move": -0.58,
+      "ts": 1798425179.834459,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.05,
+      "to_price": 0.63,
+      "move": 0.58,
+      "ts": 1798425183.0107105,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.63,
+      "to_price": 0.05,
+      "move": -0.58,
+      "ts": 1798425216.3221798,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.05,
+      "to_price": 0.63,
+      "move": 0.58,
+      "ts": 1798425218.1958866,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.64,
+      "to_price": 0.06,
+      "move": -0.58,
+      "ts": 1798425246.0988004,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.06,
+      "to_price": 0.65,
+      "move": 0.59,
+      "ts": 1798425263.938293,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.65,
+      "to_price": 0.07,
+      "move": -0.58,
+      "ts": 1798425266.5609558,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.07,
+      "to_price": 0.65,
+      "move": 0.58,
+      "ts": 1798425286.5153236,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.65,
+      "to_price": 0.07,
+      "move": -0.58,
+      "ts": 1798425299.13386,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.07,
+      "to_price": 0.65,
+      "move": 0.58,
+      "ts": 1798425322.4131055,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.63,
+      "to_price": 0.07,
+      "move": -0.56,
+      "ts": 1798425388.5441804,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.07,
+      "to_price": 0.63,
+      "move": 0.56,
+      "ts": 1798425404.6546917,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.63,
+      "to_price": 0.07,
+      "move": -0.56,
+      "ts": 1798425409.9741018,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.07,
+      "to_price": 0.63,
+      "move": 0.56,
+      "ts": 1798425430.5262387,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.63,
+      "to_price": 0.07,
+      "move": -0.56,
+      "ts": 1798425441.3060224,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.07,
+      "to_price": 0.63,
+      "move": 0.56,
+      "ts": 1798425446.745354,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.63,
+      "to_price": 0.07,
+      "move": -0.56,
+      "ts": 1798425449.4979556,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.07,
+      "to_price": 0.63,
+      "move": 0.56,
+      "ts": 1798425465.693012,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.63,
+      "to_price": 0.07,
+      "move": -0.56,
+      "ts": 1798425472.282999,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.07,
+      "to_price": 0.65,
+      "move": 0.58,
+      "ts": 1798425479.4645202,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.65,
+      "to_price": 0.03,
+      "move": -0.62,
+      "ts": 1798425497.093422,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.03,
+      "to_price": 0.65,
+      "move": 0.62,
+      "ts": 1798425513.6263933,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.65,
+      "to_price": 0.05,
+      "move": -0.6,
+      "ts": 1798425541.0763423,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.05,
+      "to_price": 0.65,
+      "move": 0.6,
+      "ts": 1798425550.3036065,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.65,
+      "to_price": 0.05,
+      "move": -0.6,
+      "ts": 1798425566.8391266,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.05,
+      "to_price": 0.65,
+      "move": 0.6,
+      "ts": 1798425587.0673482,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.65,
+      "to_price": 0.06,
+      "move": -0.59,
+      "ts": 1798425590.883587,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.06,
+      "to_price": 0.65,
+      "move": 0.59,
+      "ts": 1798425601.4033,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.65,
+      "to_price": 0.06,
+      "move": -0.59,
+      "ts": 1798425613.7101336,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.07,
+      "to_price": 0.63,
+      "move": 0.56,
+      "ts": 1798425634.2443886,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.63,
+      "to_price": 0.07,
+      "move": -0.56,
+      "ts": 1798425654.8153486,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.07,
+      "to_price": 0.65,
+      "move": 0.58,
+      "ts": 1798425690.0315645,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.65,
+      "to_price": 0.07,
+      "move": -0.58,
+      "ts": 1798425690.3352675,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.07,
+      "to_price": 0.63,
+      "move": 0.56,
+      "ts": 1798425708.3473065,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.63,
+      "to_price": 0.06,
+      "move": -0.57,
+      "ts": 1798425711.4029114,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.06,
+      "to_price": 0.63,
+      "move": 0.57,
+      "ts": 1798425720.5908291,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.63,
+      "to_price": 0.06,
+      "move": -0.57,
+      "ts": 1798425763.476044,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.06,
+      "to_price": 0.63,
+      "move": 0.57,
+      "ts": 1798425809.5684204,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.63,
+      "to_price": 0.07,
+      "move": -0.56,
+      "ts": 1798425828.6284661,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.07,
+      "to_price": 0.63,
+      "move": 0.56,
+      "ts": 1798425841.656181,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-1",
+      "from_price": 0.63,
+      "to_price": 0.07,
+      "move": -0.56,
+      "ts": 1798425845.3810773,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.69,
       "to_price": 0.01,
-      "move": -0.44,
-      "ts": 1798325391.317181,
+      "move": -0.68,
+      "ts": 1798425166.5478601,
       "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
     {
-      "event_id": "KXDEMOFUTHOURLY-26DEC27H03-UP",
-      "from_price": 0.57,
-      "to_price": 0.77,
-      "move": 0.2,
-      "ts": 1798336829.4762514,
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.68,
+      "move": 0.67,
+      "ts": 1798425173.6194546,
       "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
     {
-      "event_id": "KXDEMOFUTHOURLY-26DEC27H03-UP",
-      "from_price": 0.77,
-      "to_price": 0.585,
-      "move": -0.185,
-      "ts": 1798336830.4763129,
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.68,
+      "to_price": 0.01,
+      "move": -0.67,
+      "ts": 1798425192.5263917,
       "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
     {
-      "event_id": "KXDEMOFUTHOURLY-26DEC27H03-UP",
-      "from_price": 0.63,
-      "to_price": 0.86,
-      "move": 0.23,
-      "ts": 1798336891.4763682,
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.66,
+      "move": 0.65,
+      "ts": 1798425213.9534183,
       "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
     {
-      "event_id": "KXDEMOFUTHOURLY-26DEC27H22-UP",
-      "from_price": 0.755,
-      "to_price": 0.3,
-      "move": -0.455,
-      "ts": 1798405241.254694,
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.66,
+      "to_price": 0.01,
+      "move": -0.65,
+      "ts": 1798425223.7012587,
       "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
     {
-      "event_id": "KXDEMOFUTHOURLY-26DEC27H22-UP",
-      "from_price": 0.3,
-      "to_price": 0.55,
-      "move": 0.25,
-      "ts": 1798405242.2546036,
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.66,
+      "move": 0.65,
+      "ts": 1798425231.060684,
       "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
     {
-      "event_id": "KXDEMOFUTHOURLY-26DEC27H22-UP",
-      "from_price": 0.55,
-      "to_price": 0.3,
-      "move": -0.25,
-      "ts": 1798405247.254708,
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.67,
+      "to_price": 0.01,
+      "move": -0.66,
+      "ts": 1798425259.2307198,
       "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     },
     {
-      "event_id": "KXDEMOFUTHOURLY-26DEC27H22-UP",
-      "from_price": 0.3,
-      "to_price": 0.565,
-      "move": 0.265,
-      "ts": 1798405248.254655,
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.68,
+      "move": 0.67,
+      "ts": 1798425268.9332848,
       "news_links": [
-        "https://www.weather.gov",
-        "https://www.noaa.gov"
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.69,
+      "to_price": 0.01,
+      "move": -0.68,
+      "ts": 1798425309.4357722,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.69,
+      "move": 0.68,
+      "ts": 1798425325.11017,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.69,
+      "to_price": 0.01,
+      "move": -0.68,
+      "ts": 1798425326.4097388,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.67,
+      "move": 0.66,
+      "ts": 1798425369.5186758,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.67,
+      "to_price": 0.01,
+      "move": -0.66,
+      "ts": 1798425375.0107284,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.67,
+      "move": 0.66,
+      "ts": 1798425382.8924692,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.67,
+      "to_price": 0.01,
+      "move": -0.66,
+      "ts": 1798425385.48363,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.67,
+      "move": 0.66,
+      "ts": 1798425407.4457483,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.67,
+      "to_price": 0.01,
+      "move": -0.66,
+      "ts": 1798425425.2446702,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.67,
+      "move": 0.66,
+      "ts": 1798425460.2280815,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.67,
+      "to_price": 0.01,
+      "move": -0.66,
+      "ts": 1798425471.0762208,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.67,
+      "move": 0.66,
+      "ts": 1798425476.5726287,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.67,
+      "to_price": 0.01,
+      "move": -0.66,
+      "ts": 1798425482.4420674,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.69,
+      "move": 0.68,
+      "ts": 1798425505.2628055,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.69,
+      "to_price": 0.01,
+      "move": -0.68,
+      "ts": 1798425524.6195054,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.69,
+      "move": 0.68,
+      "ts": 1798425538.1953316,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.69,
+      "to_price": 0.01,
+      "move": -0.68,
+      "ts": 1798425558.874449,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.69,
+      "move": 0.68,
+      "ts": 1798425572.4701514,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.69,
+      "to_price": 0.01,
+      "move": -0.68,
+      "ts": 1798425612.82638,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.69,
+      "move": 0.68,
+      "ts": 1798425613.9090643,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.69,
+      "to_price": 0.01,
+      "move": -0.68,
+      "ts": 1798425619.2542892,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.67,
+      "move": 0.66,
+      "ts": 1798425634.145978,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.67,
+      "to_price": 0.01,
+      "move": -0.66,
+      "ts": 1798425645.7662466,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.67,
+      "move": 0.66,
+      "ts": 1798425657.8156807,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.69,
+      "to_price": 0.01,
+      "move": -0.68,
+      "ts": 1798425690.1343265,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.69,
+      "move": 0.68,
+      "ts": 1798425693.260815,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.67,
+      "to_price": 0.01,
+      "move": -0.66,
+      "ts": 1798425717.4278517,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.68,
+      "move": 0.67,
+      "ts": 1798425730.00526,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.68,
+      "to_price": 0.01,
+      "move": -0.67,
+      "ts": 1798425742.1905303,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.68,
+      "move": 0.67,
+      "ts": 1798425751.6289485,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.68,
+      "to_price": 0.01,
+      "move": -0.67,
+      "ts": 1798425791.2035425,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.67,
+      "move": 0.66,
+      "ts": 1798425831.7279663,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.67,
+      "to_price": 0.01,
+      "move": -0.66,
+      "ts": 1798425841.3340778,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNFLTDPROT-26DEC27JACDAL-DALTGOODSON32-2",
+      "from_price": 0.01,
+      "to_price": 0.67,
+      "move": 0.66,
+      "ts": 1798425845.0603206,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
+      ],
+      "note": "Sharp move detected; review linked official sources for the cause."
+    },
+    {
+      "event_id": "KXNBAPTS-26DEC27MINGSW-MINTLYLES41-10",
+      "from_price": 0.31,
+      "to_price": 0.1,
+      "move": -0.21,
+      "ts": 1798425351.6370249,
+      "news_links": [
+        "https://www.reuters.com",
+        "https://www.apnews.com"
       ],
       "note": "Sharp move detected; review linked official sources for the cause."
     }
-  ]
+  ],
+  "updated_at": 1798425860.2056065
 }
