@@ -203,8 +203,18 @@ def settle_trades(c: sqlite3.Connection) -> dict:
                     outcome_yes = 1 if (home_won if r["side"]=="yes" else not home_won) else 0
                 src = f"official-final game {g['game_id']} {g['away_score']}@{g['home_score']} winner={winner}"
         elif len(parts) == 3 and parts[0] == "PROP":
-            # settled in prop loop below via payload line + latest gamelog? Use stored payload result if set
-            outcome_yes = None
+            # Settle from the first official gamelog row AFTER the seal date: pts > line wins (over).
+            import json as _json2
+            prow2 = c.execute("SELECT payload, sealed_epoch FROM picks WHERE pick_id=?", (r["pick_id"],)).fetchone()
+            if prow2:
+                pl = _json2.loads(prow2["payload"])
+                pl_player, pl_line = pl.get("player"), pl.get("line")
+                seal_date = time.strftime("%Y-%m-%d", time.gmtime(prow2["sealed_epoch"]))
+                grow = c.execute("SELECT pts, game_date FROM player_game_log WHERE player=? AND game_date>? ORDER BY game_date ASC LIMIT 1",
+                                 (pl_player, seal_date)).fetchone() if pl_player else None
+                if grow and grow["pts"] is not None and pl_line is not None:
+                    outcome_yes = 1 if grow["pts"] > pl_line else 0
+                    src = f"official gamelog {pl_player} pts={grow['pts']} vs line {pl_line} on {grow['game_date']} source=player_game_log"
         if outcome_yes is None: continue
         won = outcome_yes
         _fee_total = fee_per_contract_usd(r["price_cents"]) * (r["contracts"] or 0)  # taker-fee assumption, labelled
@@ -455,7 +465,7 @@ def run_cycle(settings: Settings, mode: str = "auto", place_demo: bool | None = 
         else:
             rec["reason_no_trade"] = f"Rejected/not placed: {why}. units={units}. This rejection is logged for false-reject analysis."
     # player props 9-of-10 + parlays
-    summary["props"] = _props_and_parlays(c, settings, run_id, client, place_demo, bt)
+    summary["props"] = _props_and_parlays(c, settings, run_id, client, place_demo, bt, prereg=prereg)
     # weather (best effort)
     try:
         from .weather import record_forecasts
@@ -526,8 +536,67 @@ def _execute(c, client, pick, sealed, settings: Settings, place_demo, entry_reas
     return {"trade_id": trade_id, "mode": mode, "status": status, "contracts": contracts, "price_cents": price_cents,
             "stake_units": pick["stake_units"], "client_order_id": coid, "ticker": ticker or pick["event_key"]}
 
-def _props_and_parlays(c, settings, run_id, client, place_demo, bt) -> dict:
-    out = {"candidates": [], "daily_parlay": None}
+
+def _seal_prop_pick(c, settings, run_id, client, place_demo, player, line, p_model, cleared, mean_p, sd_p, prereg, bt) -> dict | None:
+    """Match -> seal (surface=bet) -> 10 gates -> gated execution. Unmatched: sealed as
+    surface=projection with explicit no-trade reason (audit trail), never executed."""
+    from .matching import match_prop
+    rows = c.execute("""SELECT ticker, title, series_ticker, yes_mid FROM price_ticks
+        WHERE yes_mid IS NOT NULL AND (ticker, ts_epoch) IN
+          (SELECT ticker, MAX(ts_epoch) FROM price_ticks WHERE yes_mid IS NOT NULL AND ts_epoch>=? GROUP BY ticker)""",
+        (time.time()-7*86400,)).fetchall()
+    m = match_prop([dict(r) for r in rows], player)
+    matched = bool(m)
+    market_p = float(m["yes_mid"]) if m else p_model  # projection implied falls back to model (edge 0 by construction)
+    fee = fee_per_contract_usd(max(1, min(99, round(market_p*100))))
+    ev = ev_per_contract(p_model, max(1, min(99, round(market_p*100))), include_fees=True)
+    edge = p_model - break_even_prob(max(1, min(99, round(market_p*100))), fee)
+    units = stake_units(0.05, edge, ev, settings.max_units_per_event) if matched else 0.0
+    team_row = c.execute("SELECT team FROM player_game_log WHERE player=? ORDER BY game_date DESC LIMIT 1", (player,)).fetchone()
+    pick = {"league": "NBA", "event_key": f"PROP|{player}|{line}", "side": "yes",
+            "model_prob": p_model, "market_prob": market_p, "prob_a": p_model, "prob_b": p_model,
+            "disagreement": 0.05, "ev": ev, "stake_units": units, "strategy_id": "SH-PROP-9OF10",
+            "tip_epoch": time.time() + 6*3600, "surface": "bet" if matched else "projection",
+            "player": player, "line": line, "team": team_row["team"] if team_row else "",
+            "market_ticker": m["ticker"] if m else "", "cleared_last10": cleared,
+            "mean_last10": round(float(mean_p), 2), "sd_last10": round(float(sd_p), 2),
+            "fee_per_contract_usd": round(fee, 6)}
+    sealed = seal_pick(c, pick)
+    _sa = c.execute("SELECT MAX(fetched_epoch) m FROM team_stats").fetchone()
+    stats_age_h = (time.time() - _sa["m"])/3600 if _sa and _sa["m"] else 999.0
+    inj = c.execute("SELECT MAX(fetched_epoch) m FROM injuries").fetchone()
+    ctx = {"stats_source_ok": True, "schedule_source_ok": True, "data_age_hours": stats_age_h,
+           "edge": edge, "ev_per_unit": ev, "disagreement": 0.05,
+           "model_oos_logloss": bt.get("ll_blend") if isinstance(bt, dict) else None,
+           "market_oos_logloss": bt.get("ll_market") if isinstance(bt, dict) else None,
+           "luck_z_home": 0.0, "luck_z_away": 0.0, "side_is_home": True,
+           "injury_fresh": bool(inj and inj["m"] and (time.time()-inj["m"])/3600 <= settings.injury_max_age_hours),
+           "injury_known": bool(inj and inj["m"]),
+           "liquidity_usable": matched, "seconds_to_tip": 6*3600, "min_seconds_to_tip": 300,
+           "demo_only": True, "duplicate": _is_duplicate(c, sealed["pick_id"]),
+           "open_units": _open_units(c), "max_open_units": settings.max_open_units,
+           "sealed": True, "preregistered_ok": (prereg or {}).get("SH-PROP-9OF10", {}).get("frozen", False)}
+    gates = evaluate_gates(ctx)
+    for gr in gates:
+        c.execute("INSERT INTO gate_results(pick_id,run_id,ts_epoch,gate_id,passed,detail,value) VALUES(?,?,?,?,?,?,?)",
+                  (sealed["pick_id"], run_id, time.time(), gr.gate_id, 1 if gr.passed else 0, gr.detail, gr.value))
+    c.commit()
+    allow, frac, why = gates_allow_trade(gates, settings.min_gate_pass_fraction)
+    rec = {"pick_id": sealed["pick_id"], "player": player, "matched": matched,
+           "ticker": m["ticker"] if m else "", "gates_passed": sum(g.passed for g in gates), "allow": allow, "why": why}
+    if allow and units > 0 and matched:
+        exec_pick = dict(pick); exec_pick["market_prob"] = market_p
+        tr = _execute(c, client, exec_pick, sealed, settings, place_demo,
+                      f"PROP 9of10: cleared {cleared}/10 line={line} model={p_model:.3f} market={market_p:.3f} edge={edge:.3f} ev={ev:.3f} gates {why}")
+        rec["trade"] = tr
+    elif not matched:
+        rec["reason_no_trade"] = "No matched Kalshi prop market in ingested ticks — projection only, sealed for false-reject/audit analysis."
+    else:
+        rec["reason_no_trade"] = f"Gates rejected: {why}"
+    return rec
+
+def _props_and_parlays(c, settings, run_id, client, place_demo, bt, prereg=None) -> dict:
+    out = {"candidates": [], "daily_parlay": None, "sealed_prop_picks": []}
     rows = c.execute("SELECT player, team, pts FROM player_game_log ORDER BY player, game_date").fetchall()
     by_player: dict[str, list] = {}
     for r in rows: by_player.setdefault(r["player"], []).append(r["pts"])
@@ -545,6 +614,10 @@ def _props_and_parlays(c, settings, run_id, client, place_demo, bt) -> dict:
         out["candidates"].append(cand)
         if cleared >= 9:
             legs.append((player, float(line), p_over, cleared))
+            # Sealed gated prop pick ONLY when a real Kalshi prop market matches; else projection-only.
+            if prereg:
+                _rec = _seal_prop_pick(c, settings, run_id, client, place_demo, player, float(line), p_over, cleared, mean_p, sd_p, prereg, bt)
+                if _rec: out["sealed_prop_picks"].append(_rec)
     legs.sort(key=lambda x: -x[2])
     if len(legs) >= 2:
         chosen = legs[:4]

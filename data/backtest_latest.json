@@ -59,7 +59,7 @@
   "mean_disagreement": 0.0843,
   "scored": [
     {
-      "date": "2026-10-20",
+      "date": "2026-10-22",
       "home": "Atlanta Hawks",
       "away": "Chicago Bulls",
       "y": 0,
@@ -69,7 +69,7 @@
       "disagreement": 0.07069768545954336
     },
     {
-      "date": "2026-10-30",
+      "date": "2026-11-01",
       "home": "Dallas Mavericks",
       "away": "Boston Celtics",
       "y": 1,
@@ -79,7 +79,7 @@
       "disagreement": 0.10247368710661675
     },
     {
-      "date": "2026-11-01",
+      "date": "2026-11-03",
       "home": "Los Angeles Lakers",
       "away": "Chicago Bulls",
       "y": 1,
@@ -89,7 +89,7 @@
       "disagreement": 0.10129635112463031
     },
     {
-      "date": "2026-11-03",
+      "date": "2026-11-05",
       "home": "Boston Celtics",
       "away": "Chicago Bulls",
       "y": 1,
@@ -99,7 +99,7 @@
       "disagreement": 0.030448804228546567
     },
     {
-      "date": "2026-11-04",
+      "date": "2026-11-06",
       "home": "Chicago Bulls",
       "away": "Milwaukee Bucks",
       "y": 1,

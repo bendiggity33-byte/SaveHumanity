@@ -314,3 +314,29 @@ def test_price_ticks_title_column_migration():
     c = connect(d)
     cols = [r["name"] for r in c.execute("PRAGMA table_info(price_ticks)").fetchall()]
     assert "title" in cols
+
+def test_prop_matcher_and_settlement():
+    from savehumanity.matching import match_prop
+    cands = [{"ticker": "KXNBAPTS-1", "title": "LeBron James over 25.5 points", "yes_mid": 0.55},
+             {"ticker": "KXOTHER-2", "title": "Someone Else points", "yes_mid": 0.5}]
+    m = match_prop(cands, "LeBron James")
+    assert m and m["ticker"] == "KXNBAPTS-1" and abs(m["yes_mid"] - 0.55) < 1e-9
+    assert match_prop(cands, "Absent Player") is None
+    # settlement: seal PROP pick, add next-day gamelog, settle
+    import time as _t
+    from savehumanity.pipeline import settle_trades
+    from savehumanity.ledger import seal_pick as _seal
+    c = connect(Path(tempfile.mkdtemp())/"t.sqlite3")
+    sealed = _seal(c, {"event_key": "PROP|Jane Star|20.5", "side": "yes", "player": "Jane Star", "line": 20.5,
+                       "sealed_epoch": _t.time(), "tip_epoch": _t.time()+3600, "strategy_id": "SH-PROP-9OF10", "surface": "bet"})
+    c.execute("INSERT INTO trades VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+              ("tprop", sealed["pick_id"], _t.time(), "KXPROP", "yes", 10, 50, 0.5, "paper", "", "coidp", "entry", "", "paper", "{}"))
+    import datetime as _dt
+    tomorrow = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=1)).date().isoformat()
+    c.execute("INSERT INTO player_game_log(league,player,team,game_date,minutes,pts,reb,ast,source,fetched_epoch) VALUES(?,?,?,?,?,?,?,?,?,?)",
+              ("NBA", "Jane Star", "Boston Celtics", tomorrow, 33, 27, 5, 4, "test", _t.time()))
+    c.commit()
+    res = settle_trades(c)
+    assert res["settled"] == 1
+    srow = c.execute("SELECT won, pnl_dollars FROM settlements WHERE trade_id='tprop'").fetchone()
+    assert srow["won"] == 1 and srow["pnl_dollars"] > 0  # 27 > 20.5 over wins, net of fee

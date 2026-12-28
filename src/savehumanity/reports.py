@@ -78,6 +78,8 @@ def build_reports(c: sqlite3.Connection, summary: dict) -> dict:
     L.append("\n## Daily slate — player props (9-of-10) & parlay pricing\n")
     for cand in (props.get("candidates") or [])[:20]:
         L.append(f"- **{cand['player']}**: cleared median line in {cand['cleared_last10']}/10 · mean {cand['mean_last10']} · MC over-prob {cand['mc_over_prob']}")
+    for sp in (props.get("sealed_prop_picks") or []):
+        L.append(f"- Sealed prop pick {sp.get('pick_id')}: {sp.get('player')} matched={sp.get('matched')} ticker={sp.get('ticker')} gates={sp.get('gates_passed')}/10 allow={sp.get('allow')} {sp.get('reason_no_trade','')}")
     par = props.get("daily_parlay")
     if par:
         L.append(f"\n**Daily parlay (copula-priced):** fair P={par['fair_prob_copula']} vs naive product P={par['naive_product_prob']} · rho used={par['rho_used']} measured={par['rho_measured']}")

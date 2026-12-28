@@ -104,3 +104,23 @@ def match_market(candidates: list[dict], league: str, home: str, away: str) -> d
                "p_home": p_home, "how": "title" if title_hit else "codes", "score": score}
         if best is None or score > best["score"]: best = rec
     return best
+
+def match_prop(candidates: list[dict], player: str, stat: str = "pts") -> dict | None:
+    """Best-effort Kalshi player-prop matcher. Live prop titles/structures vary by series;
+    we require the player's surname in the title (or ticker) and an over/points hint when
+    available. Returns {ticker, yes_mid(=P(over)), how} or None — unmatched props are
+    projection-only by design (never forced into a bet)."""
+    surname = _norm(player).split()[-1] if _norm(player) else ""
+    if len(surname) < 3: return None
+    best = None
+    for cand in candidates:
+        mid = cand.get("yes_mid")
+        if mid is None: continue
+        hay = _norm((cand.get("title") or "") + " " + (cand.get("ticker") or ""))
+        if surname not in hay: continue
+        score = 2
+        if any(w in hay for w in ("pts", "points", "over", "o/u")): score += 1
+        rec = {"ticker": cand.get("ticker"), "title": cand.get("title"), "yes_mid": float(mid),
+               "how": "prop-title", "score": score}
+        if best is None or score > best["score"]: best = rec
+    return best
