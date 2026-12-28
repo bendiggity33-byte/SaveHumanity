@@ -18,5 +18,5 @@ The owner delegated the open decisions to the agent ("Make all rec decisions and
 - **Evidence:** `gh api graphql createProjectV2` returned `Resource not accessible by integration` (this session).
 
 ## Follow-ups
-- Integration agent: merge `origin/main` into this branch so D2's breaker takes effect here.
+- Integration agent: merge `origin/main` into this branch so D2's breaker takes effect here. A dry-run merge (2026-12-28) found 40 conflicts, almost all in shared generated outputs (docs/*.html, docs/dashboard_data.json, data/savehumanity.db, file_registry.json, reports/*.md). Those files are integration-owned per AGENT_COORDINATION.md, so this branch did not merge main. Resolve by regenerating outputs from the merged code, not by hand-merging.
 - Owner: if a Tier-A source is ever approved for Actions, D1 needs no change; the pipeline will pick it up through the official ingest.
