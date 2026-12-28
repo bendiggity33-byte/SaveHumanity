@@ -184,31 +184,24 @@ def rows_from_message(payload: bytes, ts: datetime | None = None) -> list[dict]:
 def _ws_signature(client: KalshiDemoClient, path: str, ts: int) -> str:
     """Sign '{ts}GET{path}' with the private key.
 
-    Prefers the `cryptography` library over the PEM exactly like the
-    canonical clients (the recipe proven from the GitHub Actions runner);
-    falls back to the package's pure-python Ed25519 (verified against the
-    reference implementation offline) when cryptography is unavailable."""
+    The seed is extracted by kalshi.load_private_key (arena/ed3217f3): the
+    GitHub secret arrives in escaped/CRLF/base64-DER forms, and naive
+    raw[:32] reads the DER header as the seed -> wrong key -> 401 (the bug
+    that re-broke the WS handshake after 2026-12-28T05:55Z). Signing
+    operation prefers the cryptography library on the correctly-extracted
+    seed; the client's pure-python signer is the fallback."""
     payload = f"{ts}GET{path}".encode()
     try:
-        pem = getattr(client, "private_key_b64", "") or ""
+        from .kalshi import load_private_key
+        seed = load_private_key(getattr(client, "private_key_b64", "") or "")
         import base64
-        from cryptography.hazmat.primitives import serialization
         from cryptography.hazmat.primitives.asymmetric.ed25519 import (
             Ed25519PrivateKey)
-        if "BEGIN" in (pem or ""):
-            key = serialization.load_pem_private_key(pem.encode(), password=None)
-            if isinstance(key, Ed25519PrivateKey):
-                return base64.b64encode(key.sign(payload)).decode()
-        # raw base64 seed form
-        raw = base64.b64decode("".join(
-            l for l in pem.splitlines() if "-----" not in l))
-        seed = raw[:32] if len(raw) >= 32 else raw
-        derived = Ed25519PrivateKey.from_private_bytes(seed)
-        return base64.b64encode(derived.sign(payload)).decode()
+        return base64.b64encode(
+            Ed25519PrivateKey.from_private_bytes(seed).sign(payload)).decode()
     except Exception:
-        # library absent OR key not in a cryptography-readable form —
-        # fall back to the package's pure-python signer (offline-verified
-        # against the reference implementation).
+        # unextractable key material or missing cryptography — the client's
+        # own signer (same seed-extraction rules) is the fallback
         return client._sign("GET", path, ts)
 
 

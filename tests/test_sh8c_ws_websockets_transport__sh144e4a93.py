@@ -215,3 +215,36 @@ def test_budget_expiry_during_handshake_backoff_is_not_success(tmp_path, monkeyp
     assert res["ok"] is False
     assert res["ended"] == "never_connected"
     assert "401" in res.get("error", "")
+
+
+def test_signers_extract_seed_from_base64_der_secret_not_header():
+    """The real GitHub secret arrives as base64 PKCS#8 DER (no PEM armor).
+    Naive raw[:32] reads the DER header as the seed -> wrong key -> 401
+    (regression: 2026-12-28T05:55Z-06:10Z). Both signers must verify
+    against the true public key for every supported secret form."""
+    import base64
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+        Ed25519PrivateKey, Ed25519PublicKey)
+    from cryptography.hazmat.primitives import serialization
+    from sh8c4f2a9e1b7d6c.kalshi import KalshiDemoClient
+    from sh8c4f2a9e1b7d6c.wsfeed import _ws_signature
+
+    kp = Ed25519PrivateKey.generate()
+    pub = kp.public_key().public_bytes(serialization.Encoding.Raw,
+                                       serialization.PublicFormat.Raw)
+    der = kp.private_bytes(serialization.Encoding.DER,
+                           serialization.PrivateFormat.PKCS8,
+                           serialization.NoEncryption())
+    secret_forms = [
+        base64.b64encode(der).decode(),          # base64 DER (the real form)
+        base64.b64encode(der[:16] + der[16:]).decode(),  # sanity same value
+    ]
+    for secret in secret_forms:
+        client = KalshiDemoClient(key_id="k", private_key_b64=secret)
+        sig_rest = client._sign("GET", "/trade-api/v2/portfolio/balance", 1)
+        Ed25519PublicKey.from_public_bytes(pub).verify(
+            base64.b64decode(sig_rest),
+            b"1GET/trade-api/v2/portfolio/balance")
+        sig_ws = _ws_signature(client, "/trade-api/ws/v2", 2)
+        Ed25519PublicKey.from_public_bytes(pub).verify(
+            base64.b64decode(sig_ws), b"2GET/trade-api/ws/v2")

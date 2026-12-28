@@ -153,27 +153,20 @@ class KalshiDemoClient:
 
     def _sign(self, method: str, path: str, ts_ms: int) -> str:
         msg = f"{ts_ms}{method.upper()}{path}".encode()
-        # Prefer the cryptography library over the PEM (the recipe proven
-        # from the GitHub Actions runner; the pure-python seed extraction
-        # mis-parsed the repo's real secret and every signed call 401'd —
-        # see claim #239). Falls back to the pure-python signer.
-        pem = self.private_key_b64 or ""
+        # The seed MUST come from load_private_key (arena/ed3217f3): the
+        # GitHub secret is not a clean PEM (escaped/CRLF/base64-DER forms),
+        # and naive raw[:32] reads the DER header as the seed -> wrong key
+        # -> Kalshi 401 on every signed call (the bug that re-broke auth
+        # after 2026-12-28T05:55Z). Cryptography is used only for the
+        # signing operation on the correctly-extracted seed; the
+        # pure-python signer is the fallback.
+        seed = load_private_key(self.private_key_b64 or "")
         try:
-            from cryptography.hazmat.primitives import serialization
             from cryptography.hazmat.primitives.asymmetric.ed25519 import (
                 Ed25519PrivateKey)
-            if "BEGIN" in pem:
-                key = serialization.load_pem_private_key(pem.encode(),
-                                                         password=None)
-                if isinstance(key, Ed25519PrivateKey):
-                    return base64.b64encode(key.sign(msg)).decode()
-            raw = base64.b64decode("".join(
-                l for l in pem.splitlines() if "-----" not in l))
-            seed = raw[:32] if len(raw) >= 32 else raw
             return base64.b64encode(
                 Ed25519PrivateKey.from_private_bytes(seed).sign(msg)).decode()
         except Exception:
-            seed = load_private_key(pem)
             return base64.b64encode(ed25519_sign(msg, seed)).decode()
 
     def _request(self, method: str, path: str, body: dict | None = None,
