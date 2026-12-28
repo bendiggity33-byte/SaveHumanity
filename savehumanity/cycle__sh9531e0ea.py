@@ -58,6 +58,31 @@ REQUESTED_CATEGORIES = (
 )
 
 
+_CATEGORY_HINTS = (
+    (("TEMP", "PRECIP", "SNOWM", "RAIN", "WIND", "HURRICANE", "TORNADO"), "Weather"),
+    (("KXNBA", "NBAGAME"), "NBA"), (("KXNFL", "NFLGAME"), "NFL"),
+    (("KXNCAAF", "NCAAF"), "NCAA Football"),
+    (("KXNCAAM", "NCAAM"), "NCAA Basketball (Men)"),
+    (("KXNCAAW", "NCAAW"), "NCAA Basketball (Women)"),
+    (("PERP",), "Perps (crypto/finance)"),
+    (("BTC", "ETH", "DOGE", "SOL", "XRP"), "Crypto"),
+    (("MENTION",), "Mentions"), (("CPI", "FOMC", "PAYROLL", "GDP"), "Economics"),
+    (("GOLD", "SILVER", "COPPER", "WTI", "BRENT"), "Commodities"),
+    (("SPX", "QQQ", "DOW", "NASDAQ"), "Finance"),
+    (("ELECTION", "SENATE", "CONGRESS", "GOVERNOR"), "Elections"),
+    (("OSCARS", "GRAMMY", "EMMY", "SUPERBOWL"), "Culture"),
+)
+
+
+def categorize(ticker: str, cfg: Config) -> str:
+    """Canonical categorize_series plus glued-prefix hints (KXTEMPMIAH...)."""
+    s = (ticker or "").upper()
+    for hints, cat in _CATEGORY_HINTS:
+        if any(h in s for h in hints):
+            return cat
+    return categorize_series(ticker, cfg)
+
+
 def iso(ts: float) -> str:
     return datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
 
@@ -397,7 +422,7 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
         stc = seconds_to_close(m.get("close_time"), now_ts)
         tick_rows.append({"ts": now_ts, "iso": iso(now_ts), "ticker": ticker,
                           "series_ticker": m.get("series_ticker"),
-                          "category": categorize_series(m.get("series_ticker") or ticker, cfg),
+                          "category": categorize(m.get("series_ticker") or ticker, cfg),
                           "yes_bid_usd": bid, "yes_ask_usd": ask, "yes_mid_usd": mid,
                           "seconds_to_close": stc, "title": m.get("title", "")})
         jump = detect_jump(prev_mid.get(ticker), mid)
@@ -468,7 +493,7 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
                                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                             (c["signal_id"], coid, ticker, evd["side"], plan["contracts"],
                              plan["limit_price_usd"], evd["sizing"]["units"], STRATEGY_ID,
-                             categorize_series(ticker, cfg), "resting",
+                             categorize(ticker, cfg), "resting",
                              f"gates {dec['n_pass']}/10; {dec['reason']}; "
                              f"EV=${evd['ev_usd']:.4f}/contract; {evd['sizing']['reason']}; "
                              f"seconds_to_close={seconds_to_close(c.get('close_time'), now_ts)}",
