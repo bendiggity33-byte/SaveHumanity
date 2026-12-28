@@ -27,8 +27,8 @@ _________________ test_injury_archived_defect_audit_real_repo __________________
         assert audit["magic_byte_breakdown"].get("HTML_DISGUISED_AS_PDF", 0) >= 40
 >       assert audit["magic_byte_breakdown"].get("REAL_PDF", 0) == 0
 E       AssertionError: assert 1 == 0
-E        +  where 1 = <built-in method get of dict object at 0x7f8c9f35b7c0>('REAL_PDF', 0)
-E        +    where <built-in method get of dict object at 0x7f8c9f35b7c0> = {'HTML_DISGUISED_AS_PDF': 97, 'REAL_PDF': 1}.get
+E        +  where 1 = <built-in method get of dict object at 0x7ff86a41f740>('REAL_PDF', 0)
+E        +    where <built-in method get of dict object at 0x7ff86a41f740> = {'HTML_DISGUISED_AS_PDF': 103, 'REAL_PDF': 1}.get
 
 tests/test_sh5d9766f0_suite.py:106: AssertionError
 _________________ test_microstructure_and_trade_audit_real_db __________________
@@ -172,8 +172,8 @@ E       ModuleNotFoundError: No module named 'websockets'
 tests/test_ws_tracker_ad912669__1afeb983e02f.py:130: ModuleNotFoundError
 =========================== short test summary info ============================
 FAILED tests/test_sh5d9766f0_suite.py::test_injury_archived_defect_audit_real_repo - AssertionError: assert 1 == 0
- +  where 1 = <built-in method get of dict object at 0x7f8c9f35b7c0>('REAL_PDF', 0)
- +    where <built-in method get of dict object at 0x7f8c9f35b7c0> = {'HTML_DISGUISED_AS_PDF': 97, 'REAL_PDF': 1}.get
+ +  where 1 = <built-in method get of dict object at 0x7ff86a41f740>('REAL_PDF', 0)
+ +    where <built-in method get of dict object at 0x7ff86a41f740> = {'HTML_DISGUISED_AS_PDF': 103, 'REAL_PDF': 1}.get
 FAILED tests/test_sh5d9766f0_suite.py::test_microstructure_and_trade_audit_real_db - assert 18 == 19
 FAILED tests/test_ws_tracker_ad912669__1afeb983e02f.py::test_stream_captures_raw_frames_and_persists_them - ModuleNotFoundError: No module named 'websockets'
 FAILED tests/test_ws_tracker_ad912669__1afeb983e02f.py::test_sequence_gap_is_flagged_without_dropping_the_frame - ModuleNotFoundError: No module named 'websockets'
