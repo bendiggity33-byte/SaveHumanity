@@ -256,3 +256,17 @@ def test_weather_category_keeps_full_series_list():
     crypto = next(c for c in s["categories"] if c["category"] == "Crypto")
     assert {x["series"] for x in weather["all_series"]} == {"KXHIGHNY", "KXRAINNYC"}
     assert "all_series" not in crypto
+
+
+def test_science_and_technology_is_inside_the_documented_block():
+    # Kalshi labels the category "Science and Technology"; the 403 text says
+    # "Tech and Science". Both must be treated as the same restricted class.
+    assert probe.is_documented_block("Science and Technology")
+    assert probe.is_documented_block("Tech and Science")
+    assert probe.is_documented_block("Sports")
+    assert not probe.is_documented_block("Crypto")
+    assert not probe.is_documented_block("Climate and Weather")
+    events = [_event("E1", "Science and Technology", "KXAI")]
+    markets = [_market("T1", "E1", "0.3", "0.4", NOW + 60)]
+    t = probe.build_summary(events, markets, NOW, False, False, {})["totals"]
+    assert t["open_markets_documented_block"] == 1

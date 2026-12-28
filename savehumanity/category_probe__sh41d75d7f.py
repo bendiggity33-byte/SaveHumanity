@@ -79,6 +79,10 @@ UNIVERSE_LABELS = {
 DOCUMENTED_GEO_BLOCK_CATEGORIES = (
     "Sports", "Elections", "Politics", "Culture", "Tech and Science", "Mentions",
 )
+# The 403 message says "Tech and Science"; Kalshi's category label is
+# "Science and Technology". Both must match, or the block total is understated
+# (run 52198141826 missed this and was corrected in the next run).
+DOCUMENTED_GEO_BLOCK_ALIASES = {"science and technology", "tech and science"}
 DOCUMENTED_GEO_BLOCK_MESSAGE = (
     "Trading is not currently allowed in Washington on markets in Sports, "
     "Elections, Politics, Culture, Tech and Science, and Mentions."
@@ -136,6 +140,13 @@ def paginate(guard: _ReadOnlyGuard, base_path: str, key: str, max_pages: int | N
         if not cursor:
             return items, False
     return items, True  # hit the page cap -> listing is truncated
+
+
+def is_documented_block(category: str) -> bool:
+    low = (category or "").strip().lower()
+    if low in DOCUMENTED_GEO_BLOCK_ALIASES:
+        return True
+    return any(low == c.lower() for c in DOCUMENTED_GEO_BLOCK_CATEGORIES)
 
 
 def map_universe(category: str) -> str:
@@ -208,7 +219,7 @@ def build_summary(events: list[dict], markets: list[dict], now_s: float,
             "seconds_to_close_min": offs[0] if offs else None,
             "seconds_to_close_median": round(statistics.median(offs), 1) if offs else None,
             "seconds_to_close_max": offs[-1] if offs else None,
-            "documented_geo_block": cat in DOCUMENTED_GEO_BLOCK_CATEGORIES,
+            "documented_geo_block": is_documented_block(cat),
             # Full series list only for the weather category (the focus of the
             # weather research); other categories keep the top-25 view to bound size.
             **({"all_series": [
