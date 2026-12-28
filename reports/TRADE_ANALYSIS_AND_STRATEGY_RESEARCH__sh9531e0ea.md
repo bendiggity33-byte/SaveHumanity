@@ -1,11 +1,11 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2026-12-28T06:31:52.465966+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2026-12-28T06:37:00.845977+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
-- Auth verdict: `NO_CREDENTIALS` (KALSHI_KEY_ID/KALSHI_PRIVATE_KEY unset; DB-state analysis only)
-- Live markets fetched: 0; ticks recorded: 0; jumps >= $0.1: 0
+- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3190768, 'balance_breakdown': [{'balance': '31770.4427', 'exchange_index')
+- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 0
 - Candidates evaluated: 8; BET decisions: 0; demo orders placed: 0; rejections logged: 8
 - Open trades exit-evaluated: 8; settled this cycle: 0
 
@@ -147,12 +147,12 @@ _Generated 2026-12-28T06:31:52.465966+00:00 by `savehumanity/cycle__sh9531e0ea.p
 ## Rejections this cycle (why no position was taken)
 
 - `KXNCAAM-SEED-GLKPA` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], RISK_LIMITS [risk_limits]
-- `KXNRA-SEED-HARLAK-HAR` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], AGREEMENT [agreement], RISK_LIMITS [risk_limits]
+- `KXNRA-SEED-HARLAK-HAR` — 7/10 weighted gates (70%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], AGREEMENT [agreement]
 - `KXNFL-SEED-MTNSUM-MTN` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], AGREEMENT [agreement], RISK_LIMITS [risk_limits]
-- `KXNRA-SEEDP026-PROP` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market], RISK_LIMITS [risk_limits]
-- `KXNRA-SEEDP025-PROP` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market], RISK_LIMITS [risk_limits]
-- `KXNRA-SEEDP002-PROP` — 7/10 weighted gates (70%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], RISK_LIMITS [risk_limits]
-- `KXNRA-SEEDP001-PROP` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market], RISK_LIMITS [risk_limits]
+- `KXNRA-SEEDP026-PROP` — 7/10 weighted gates (70%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market]
+- `KXNRA-SEEDP025-PROP` — 7/10 weighted gates (70%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market]
+- `KXNRA-SEEDP002-PROP` — 8/10 weighted gates (80%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance]
+- `KXNRA-SEEDP001-PROP` — 7/10 weighted gates (70%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market]
 - `KXNRA-SEED-AUREMP-AUR` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], RISK_LIMITS [risk_limits]
 
 ## Price–time leaders (most-ticked markets in DB)
