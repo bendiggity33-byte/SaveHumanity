@@ -10,7 +10,9 @@ Generated during the 2026-12-28 UTC session. This file is session-scoped and doe
 - **Actions not taken:** no authenticated balance request, no WebSocket connection, no order, no real-money operation, and no attempt to retrieve GitHub Actions secrets.
 - **Impact:** exchange order/position state, current prices, account authentication, fills, fees, and live portfolio performance remain unverified here.
 - **Evidence:** [connection_probe__sh-60be4fd6.json](reports/connection_probe__sh-60be4fd6.json)
-- **Next safe step:** run the repository's existing read-only authentication-check workflow in GitHub Actions with the repository's demo secrets, then perform a separate read-only orders/positions reconciliation. Do not rerun a trading cycle until the lost-order incident is reconciled.
+- **Actions read-only run:** [run 52196579422](https://github.com/bendiggity33-byte/SaveHumanity/actions/runs/52196579422) completed successfully on this branch. Its step used `savehumanity.arena_d6aa.cli auth-check`, which performs signed GETs only for exchange status and balance. The workflow required both repository secrets to proceed.
+- **Evidence limitation:** GitHub's run-log archive request failed with EOF. Job API shows the step succeeded, but the response body was not retrievable here, so the exact balance/authentication response remains unverified. This is **not** treated as proof of authenticated access.
+- **Next safe step:** retrieve the run log or rerun only that existing read-only workflow through an owner, then perform a separate read-only orders/positions reconciliation. Do not rerun a trading cycle until the lost-order incident is reconciled.
 
 ## Offline audit limits
 
