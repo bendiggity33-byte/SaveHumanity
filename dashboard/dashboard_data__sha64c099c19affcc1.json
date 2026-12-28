@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T11:20:12.260683+00:00",
+  "generated_at": "2026-12-28T12:17:04.834463+00:00",
   "mode": "live",
   "demo_only": true,
   "hca_points_pinned": 2.873,
@@ -13,15 +13,15 @@
       "event_type": "sports_nba",
       "title": "Portland wins",
       "side": "yes",
-      "price": 0.49,
+      "price": 0.48,
       "yes_bid": 0.39,
-      "yes_ask": 0.49,
+      "yes_ask": 0.48,
       "p_a": null,
       "p_b": null,
-      "p_market": 0.44,
+      "p_market": 0.435,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 27817,
+      "seconds_since_open": 31228,
       "open_time": "2026-12-28T03:36:33Z",
       "close_time": "2027-01-05T03:00:00Z",
       "event_start": "2027-01-03T06:00:00Z",
@@ -43,8 +43,8 @@
           "status": "PASS",
           "evidence": {
             "bid": 0.39,
-            "ask": 0.49,
-            "spread": 0.1,
+            "ask": 0.48,
+            "spread": 0.09,
             "liquid": true
           },
           "detail": "Zero-price / no-book demo listings fail here (observed 2026-12-25 KXNBAGAME)."
@@ -130,20 +130,20 @@
         "title": "Portland wins",
         "status": "active",
         "yes_bid_usd": 0.39,
-        "yes_ask_usd": 0.49,
+        "yes_ask_usd": 0.48,
         "last_price_usd": 0.39,
-        "mid_usd": 0.44,
+        "mid_usd": 0.435,
         "volume_fp": 47.0,
         "open_interest_fp": 23.0,
         "open_time": "2026-12-28T03:36:33Z",
         "created_time": "2026-12-28T03:08:27.38549Z",
         "close_time": "2027-01-05T03:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 27817,
-        "seconds_since_created": 29502,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 31228,
+        "seconds_since_created": 32914,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-27JAN02BOSPOR-BOS",
@@ -151,15 +151,15 @@
       "event_type": "sports_nba",
       "title": "Boston wins",
       "side": "yes",
-      "price": 0.56,
-      "yes_bid": 0.52,
-      "yes_ask": 0.56,
+      "price": 0.63,
+      "yes_bid": 0.56,
+      "yes_ask": 0.63,
       "p_a": null,
       "p_b": null,
-      "p_market": 0.54,
+      "p_market": 0.595,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 27817,
+      "seconds_since_open": 31228,
       "open_time": "2026-12-28T03:36:33Z",
       "close_time": "2027-01-05T03:00:00Z",
       "event_start": "2027-01-03T06:00:00Z",
@@ -180,9 +180,9 @@
           "name": "Tradable price with acceptable spread & liquidity",
           "status": "PASS",
           "evidence": {
-            "bid": 0.52,
-            "ask": 0.56,
-            "spread": 0.04,
+            "bid": 0.56,
+            "ask": 0.63,
+            "spread": 0.07,
             "liquid": true
           },
           "detail": "Zero-price / no-book demo listings fail here (observed 2026-12-25 KXNBAGAME)."
@@ -267,21 +267,21 @@
         "event_ticker": "KXNBAGAME-27JAN02BOSPOR",
         "title": "Boston wins",
         "status": "active",
-        "yes_bid_usd": 0.52,
-        "yes_ask_usd": 0.56,
+        "yes_bid_usd": 0.56,
+        "yes_ask_usd": 0.63,
         "last_price_usd": 0.52,
-        "mid_usd": 0.54,
+        "mid_usd": 0.595,
         "volume_fp": 4.0,
         "open_interest_fp": 4.0,
         "open_time": "2026-12-28T03:36:33Z",
         "created_time": "2026-12-28T03:08:27.38549Z",
         "close_time": "2027-01-05T03:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 27817,
-        "seconds_since_created": 29502,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 31228,
+        "seconds_since_created": 32914,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-26DEC31NYKPHX-PHX",
@@ -289,15 +289,15 @@
       "event_type": "sports_nba",
       "title": "Phoenix wins",
       "side": "yes",
-      "price": 0.53,
+      "price": 0.52,
       "yes_bid": 0.42,
-      "yes_ask": 0.53,
+      "yes_ask": 0.52,
       "p_a": null,
       "p_b": null,
-      "p_market": 0.475,
+      "p_market": 0.47,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-03T02:00:00Z",
       "event_start": "2027-01-01T05:00:00Z",
@@ -319,8 +319,8 @@
           "status": "FAIL",
           "evidence": {
             "bid": 0.42,
-            "ask": 0.53,
-            "spread": 0.11,
+            "ask": 0.52,
+            "spread": 0.1,
             "liquid": true
           },
           "detail": "Zero-price / no-book demo listings fail here (observed 2026-12-25 KXNBAGAME)."
@@ -408,20 +408,20 @@
         "title": "Phoenix wins",
         "status": "active",
         "yes_bid_usd": 0.42,
-        "yes_ask_usd": 0.53,
+        "yes_ask_usd": 0.52,
         "last_price_usd": 0.53,
-        "mid_usd": 0.475,
+        "mid_usd": 0.47,
         "volume_fp": 2.0,
         "open_interest_fp": 2.0,
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:15.176584Z",
         "close_time": "2027-01-03T02:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33115,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36526,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-26DEC31NYKPHX-NYK",
@@ -437,7 +437,7 @@
       "p_market": 0.53,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-03T02:00:00Z",
       "event_start": "2027-01-01T05:00:00Z",
@@ -556,12 +556,12 @@
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:15.176584Z",
         "close_time": "2027-01-03T02:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33115,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36526,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-27JAN01DALHOU-HOU",
@@ -569,15 +569,15 @@
       "event_type": "sports_nba",
       "title": "Houston wins",
       "side": "yes",
-      "price": 0.68,
+      "price": 0.69,
       "yes_bid": 0.62,
-      "yes_ask": 0.68,
+      "yes_ask": 0.69,
       "p_a": null,
       "p_b": null,
-      "p_market": 0.65,
+      "p_market": 0.655,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-04T01:30:00Z",
       "event_start": "2027-01-02T04:30:00Z",
@@ -599,8 +599,8 @@
           "status": "PASS",
           "evidence": {
             "bid": 0.62,
-            "ask": 0.68,
-            "spread": 0.06,
+            "ask": 0.69,
+            "spread": 0.07,
             "liquid": true
           },
           "detail": "Zero-price / no-book demo listings fail here (observed 2026-12-25 KXNBAGAME)."
@@ -686,20 +686,20 @@
         "title": "Houston wins",
         "status": "active",
         "yes_bid_usd": 0.62,
-        "yes_ask_usd": 0.68,
+        "yes_ask_usd": 0.69,
         "last_price_usd": 0.68,
-        "mid_usd": 0.65,
+        "mid_usd": 0.655,
         "volume_fp": 2.0,
         "open_interest_fp": 1.0,
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:11.587054Z",
         "close_time": "2027-01-04T01:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33118,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36530,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-27JAN01DALHOU-DAL",
@@ -708,14 +708,14 @@
       "title": "Dallas wins",
       "side": "yes",
       "price": 0.41,
-      "yes_bid": 0.31,
+      "yes_bid": 0.33,
       "yes_ask": 0.41,
       "p_a": null,
       "p_b": null,
-      "p_market": 0.36,
+      "p_market": 0.37,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-04T01:30:00Z",
       "event_start": "2027-01-02T04:30:00Z",
@@ -736,9 +736,9 @@
           "name": "Tradable price with acceptable spread & liquidity",
           "status": "FAIL",
           "evidence": {
-            "bid": 0.31,
+            "bid": 0.33,
             "ask": 0.41,
-            "spread": 0.1,
+            "spread": 0.08,
             "liquid": false
           },
           "detail": "Zero-price / no-book demo listings fail here (observed 2026-12-25 KXNBAGAME)."
@@ -825,21 +825,21 @@
         "event_ticker": "KXNBAGAME-27JAN01DALHOU",
         "title": "Dallas wins",
         "status": "active",
-        "yes_bid_usd": 0.31,
+        "yes_bid_usd": 0.33,
         "yes_ask_usd": 0.41,
         "last_price_usd": 0.0,
-        "mid_usd": 0.36,
+        "mid_usd": 0.37,
         "volume_fp": 0.0,
         "open_interest_fp": 0.0,
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:11.587054Z",
         "close_time": "2027-01-04T01:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33118,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36530,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-27JAN03MEMORL-ORL",
@@ -847,15 +847,15 @@
       "event_type": "sports_nba",
       "title": "Orlando wins",
       "side": "yes",
-      "price": 0.51,
-      "yes_bid": 0.47,
-      "yes_ask": 0.51,
+      "price": 0.5,
+      "yes_bid": 0.46,
+      "yes_ask": 0.5,
       "p_a": null,
       "p_b": null,
-      "p_market": 0.49,
+      "p_market": 0.48,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-05T23:00:00Z",
       "event_start": "2027-01-04T02:00:00Z",
@@ -876,8 +876,8 @@
           "name": "Tradable price with acceptable spread & liquidity",
           "status": "PASS",
           "evidence": {
-            "bid": 0.47,
-            "ask": 0.51,
+            "bid": 0.46,
+            "ask": 0.5,
             "spread": 0.04,
             "liquid": true
           },
@@ -963,21 +963,21 @@
         "event_ticker": "KXNBAGAME-27JAN03MEMORL",
         "title": "Orlando wins",
         "status": "active",
-        "yes_bid_usd": 0.47,
-        "yes_ask_usd": 0.51,
+        "yes_bid_usd": 0.46,
+        "yes_ask_usd": 0.5,
         "last_price_usd": 0.51,
-        "mid_usd": 0.49,
+        "mid_usd": 0.48,
         "volume_fp": 1.0,
         "open_interest_fp": 1.0,
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:11.087899Z",
         "close_time": "2027-01-05T23:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33119,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36530,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-27JAN03MEMORL-MEM",
@@ -993,7 +993,7 @@
       "p_market": 0.51,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-05T23:00:00Z",
       "event_start": "2027-01-04T02:00:00Z",
@@ -1112,12 +1112,12 @@
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:11.087899Z",
         "close_time": "2027-01-05T23:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33119,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36530,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-26DEC31MIAOKC-OKC",
@@ -1126,14 +1126,14 @@
       "title": "Oklahoma City wins",
       "side": "yes",
       "price": 0.52,
-      "yes_bid": 0.47,
+      "yes_bid": 0.48,
       "yes_ask": 0.52,
       "p_a": null,
       "p_b": null,
-      "p_market": 0.495,
+      "p_market": 0.5,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 35028,
+      "seconds_since_open": 38439,
       "open_time": "2026-12-28T01:36:22Z",
       "close_time": "2027-01-03T01:00:00Z",
       "event_start": "2027-01-01T04:00:00Z",
@@ -1154,9 +1154,9 @@
           "name": "Tradable price with acceptable spread & liquidity",
           "status": "PASS",
           "evidence": {
-            "bid": 0.47,
+            "bid": 0.48,
             "ask": 0.52,
-            "spread": 0.05,
+            "spread": 0.04,
             "liquid": true
           },
           "detail": "Zero-price / no-book demo listings fail here (observed 2026-12-25 KXNBAGAME)."
@@ -1241,21 +1241,21 @@
         "event_ticker": "KXNBAGAME-26DEC31MIAOKC",
         "title": "Oklahoma City wins",
         "status": "active",
-        "yes_bid_usd": 0.47,
+        "yes_bid_usd": 0.48,
         "yes_ask_usd": 0.52,
         "last_price_usd": 0.52,
-        "mid_usd": 0.495,
+        "mid_usd": 0.5,
         "volume_fp": 38.0,
         "open_interest_fp": 8.0,
         "open_time": "2026-12-28T01:36:22Z",
         "created_time": "2026-12-28T01:08:21.344408Z",
         "close_time": "2027-01-03T01:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 35028,
-        "seconds_since_created": 36708,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 38439,
+        "seconds_since_created": 40120,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-26DEC31MIAOKC-MIA",
@@ -1263,15 +1263,15 @@
       "event_type": "sports_nba",
       "title": "Miami wins",
       "side": "yes",
-      "price": 0.53,
+      "price": 0.51,
       "yes_bid": 0.48,
-      "yes_ask": 0.53,
+      "yes_ask": 0.51,
       "p_a": null,
       "p_b": null,
-      "p_market": 0.505,
+      "p_market": 0.495,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 35028,
+      "seconds_since_open": 38439,
       "open_time": "2026-12-28T01:36:22Z",
       "close_time": "2027-01-03T01:00:00Z",
       "event_start": "2027-01-01T04:00:00Z",
@@ -1293,8 +1293,8 @@
           "status": "PASS",
           "evidence": {
             "bid": 0.48,
-            "ask": 0.53,
-            "spread": 0.05,
+            "ask": 0.51,
+            "spread": 0.03,
             "liquid": true
           },
           "detail": "Zero-price / no-book demo listings fail here (observed 2026-12-25 KXNBAGAME)."
@@ -1380,20 +1380,20 @@
         "title": "Miami wins",
         "status": "active",
         "yes_bid_usd": 0.48,
-        "yes_ask_usd": 0.53,
+        "yes_ask_usd": 0.51,
         "last_price_usd": 0.52,
-        "mid_usd": 0.505,
+        "mid_usd": 0.495,
         "volume_fp": 47.0,
         "open_interest_fp": 9.0,
         "open_time": "2026-12-28T01:36:22Z",
         "created_time": "2026-12-28T01:08:21.344408Z",
         "close_time": "2027-01-03T01:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 35028,
-        "seconds_since_created": 36708,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 38439,
+        "seconds_since_created": 40120,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-26DEC31LALNOP-NOP",
@@ -1409,7 +1409,7 @@
       "p_market": 0.28,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 35028,
+      "seconds_since_open": 38439,
       "open_time": "2026-12-28T01:36:22Z",
       "close_time": "2027-01-03T01:00:00Z",
       "event_start": "2027-01-01T04:00:00Z",
@@ -1526,12 +1526,12 @@
         "open_time": "2026-12-28T01:36:22Z",
         "created_time": "2026-12-28T01:08:21.336867Z",
         "close_time": "2027-01-03T01:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 35028,
-        "seconds_since_created": 36708,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 38439,
+        "seconds_since_created": 40120,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-26DEC31LALNOP-LAL",
@@ -1539,15 +1539,15 @@
       "event_type": "sports_nba",
       "title": "Los Angeles L wins",
       "side": "yes",
-      "price": 0.73,
-      "yes_bid": 0.69,
-      "yes_ask": 0.73,
+      "price": 0.72,
+      "yes_bid": 0.7,
+      "yes_ask": 0.72,
       "p_a": null,
       "p_b": null,
       "p_market": 0.71,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 35028,
+      "seconds_since_open": 38439,
       "open_time": "2026-12-28T01:36:22Z",
       "close_time": "2027-01-03T01:00:00Z",
       "event_start": "2027-01-01T04:00:00Z",
@@ -1568,9 +1568,9 @@
           "name": "Tradable price with acceptable spread & liquidity",
           "status": "PASS",
           "evidence": {
-            "bid": 0.69,
-            "ask": 0.73,
-            "spread": 0.04,
+            "bid": 0.7,
+            "ask": 0.72,
+            "spread": 0.02,
             "liquid": true
           },
           "detail": "Zero-price / no-book demo listings fail here (observed 2026-12-25 KXNBAGAME)."
@@ -1655,8 +1655,8 @@
         "event_ticker": "KXNBAGAME-26DEC31LALNOP",
         "title": "Los Angeles L wins",
         "status": "active",
-        "yes_bid_usd": 0.69,
-        "yes_ask_usd": 0.73,
+        "yes_bid_usd": 0.7,
+        "yes_ask_usd": 0.72,
         "last_price_usd": 0.72,
         "mid_usd": 0.71,
         "volume_fp": 67.0,
@@ -1664,12 +1664,12 @@
         "open_time": "2026-12-28T01:36:22Z",
         "created_time": "2026-12-28T01:08:21.336867Z",
         "close_time": "2027-01-03T01:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 35028,
-        "seconds_since_created": 36708,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 38439,
+        "seconds_since_created": 40120,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-26DEC31BKNSAC-SAC",
@@ -1677,15 +1677,15 @@
       "event_type": "sports_nba",
       "title": "Sacramento wins",
       "side": "yes",
-      "price": 0.49,
-      "yes_bid": 0.37,
-      "yes_ask": 0.49,
+      "price": 0.48,
+      "yes_bid": 0.39,
+      "yes_ask": 0.48,
       "p_a": null,
       "p_b": null,
-      "p_market": 0.43,
+      "p_market": 0.435,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 38620,
+      "seconds_since_open": 42031,
       "open_time": "2026-12-28T00:36:30Z",
       "close_time": "2027-01-02T23:00:00Z",
       "event_start": "2027-01-01T02:00:00Z",
@@ -1704,11 +1704,11 @@
         {
           "id": "G02_PRICE_LIQUIDITY",
           "name": "Tradable price with acceptable spread & liquidity",
-          "status": "FAIL",
+          "status": "PASS",
           "evidence": {
-            "bid": 0.37,
-            "ask": 0.49,
-            "spread": 0.12,
+            "bid": 0.39,
+            "ask": 0.48,
+            "spread": 0.09,
             "liquid": true
           },
           "detail": "Zero-price / no-book demo listings fail here (observed 2026-12-25 KXNBAGAME)."
@@ -1780,36 +1780,34 @@
           "detail": ""
         }
       ],
-      "gate_pass_rate": 0.75,
+      "gate_pass_rate": 1.0,
       "threshold": 0.75,
-      "failed_gates": [
-        "G02_PRICE_LIQUIDITY"
-      ],
-      "decision": "NO_TRADE",
-      "surface": "projection",
+      "failed_gates": [],
+      "decision": "TRADE",
+      "surface": "bet",
       "prereg_ok": true,
       "stake": null,
-      "reasoning": "No team ratings yet for Brooklyn/Sacramento (need >=3 verified finals each); projection only. | 3/4 applicable gates passed (75.0%); threshold 75%; hard-veto failures: ['G02_PRICE_LIQUIDITY']; decision=NO_TRADE.",
+      "reasoning": "No team ratings yet for Brooklyn/Sacramento (need >=3 verified finals each); projection only. | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.",
       "snapshot": {
         "ticker": "KXNBAGAME-26DEC31BKNSAC-SAC",
         "event_ticker": "KXNBAGAME-26DEC31BKNSAC",
         "title": "Sacramento wins",
         "status": "active",
-        "yes_bid_usd": 0.37,
-        "yes_ask_usd": 0.49,
+        "yes_bid_usd": 0.39,
+        "yes_ask_usd": 0.48,
         "last_price_usd": 0.5,
-        "mid_usd": 0.43,
+        "mid_usd": 0.435,
         "volume_fp": 3.0,
         "open_interest_fp": 1.0,
         "open_time": "2026-12-28T00:36:30Z",
         "created_time": "2026-12-28T00:08:29.300577Z",
         "close_time": "2027-01-02T23:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 38620,
-        "seconds_since_created": 40300,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 42031,
+        "seconds_since_created": 43712,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-26DEC31BKNSAC-BKN",
@@ -1825,7 +1823,7 @@
       "p_market": 0.55,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 38620,
+      "seconds_since_open": 42031,
       "open_time": "2026-12-28T00:36:30Z",
       "close_time": "2027-01-02T23:00:00Z",
       "event_start": "2027-01-01T02:00:00Z",
@@ -1942,12 +1940,12 @@
         "open_time": "2026-12-28T00:36:30Z",
         "created_time": "2026-12-28T00:08:29.300577Z",
         "close_time": "2027-01-02T23:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 38620,
-        "seconds_since_created": 40300,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 42031,
+        "seconds_since_created": 43712,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-26DEC31MILATL-MIL",
@@ -1963,7 +1961,7 @@
       "p_market": 0.265,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 51209,
+      "seconds_since_open": 54620,
       "open_time": "2026-12-27T21:06:41Z",
       "close_time": "2027-01-02T20:00:00Z",
       "event_start": "2026-12-31T23:00:00Z",
@@ -2080,12 +2078,12 @@
         "open_time": "2026-12-27T21:06:41Z",
         "created_time": "2026-12-27T20:38:45.055563Z",
         "close_time": "2027-01-02T20:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 51209,
-        "seconds_since_created": 52885,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 54620,
+        "seconds_since_created": 56296,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-26DEC31MILATL-ATL",
@@ -2101,7 +2099,7 @@
       "p_market": 0.72,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 51209,
+      "seconds_since_open": 54620,
       "open_time": "2026-12-27T21:06:41Z",
       "close_time": "2027-01-02T20:00:00Z",
       "event_start": "2026-12-31T23:00:00Z",
@@ -2218,12 +2216,12 @@
         "open_time": "2026-12-27T21:06:41Z",
         "created_time": "2026-12-27T20:38:45.055563Z",
         "close_time": "2027-01-02T20:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 51209,
-        "seconds_since_created": 52885,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 54620,
+        "seconds_since_created": 56296,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
@@ -2239,7 +2237,7 @@
       "p_market": 0.485,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 51209,
+      "seconds_since_open": 54620,
       "open_time": "2026-12-27T21:06:41Z",
       "close_time": "2027-01-02T20:00:00Z",
       "event_start": "2026-12-31T23:00:00Z",
@@ -2356,12 +2354,12 @@
         "open_time": "2026-12-27T21:06:41Z",
         "created_time": "2026-12-27T20:38:45.052227Z",
         "close_time": "2027-01-02T20:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 51209,
-        "seconds_since_created": 52885,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 54620,
+        "seconds_since_created": 56296,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-26DEC31ORLIND-IND",
@@ -2377,7 +2375,7 @@
       "p_market": 0.5,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 51209,
+      "seconds_since_open": 54620,
       "open_time": "2026-12-27T21:06:41Z",
       "close_time": "2027-01-02T20:00:00Z",
       "event_start": "2026-12-31T23:00:00Z",
@@ -2494,12 +2492,12 @@
         "open_time": "2026-12-27T21:06:41Z",
         "created_time": "2026-12-27T20:38:45.052227Z",
         "close_time": "2027-01-02T20:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 51209,
-        "seconds_since_created": 52885,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 54620,
+        "seconds_since_created": 56296,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-26DEC31SASCHA-SAS",
@@ -2515,7 +2513,7 @@
       "p_market": 0.715,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 58424,
+      "seconds_since_open": 61835,
       "open_time": "2026-12-27T19:06:26Z",
       "close_time": "2027-01-02T18:00:00Z",
       "event_start": "2026-12-31T21:00:00Z",
@@ -2632,12 +2630,12 @@
         "open_time": "2026-12-27T19:06:26Z",
         "created_time": "2026-12-27T18:38:35.206125Z",
         "close_time": "2027-01-02T18:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 58424,
-        "seconds_since_created": 60095,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 61835,
+        "seconds_since_created": 63506,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNBAGAME-26DEC31SASCHA-CHA",
@@ -2646,14 +2644,14 @@
       "title": "Charlotte wins",
       "side": "yes",
       "price": 0.3,
-      "yes_bid": 0.26,
+      "yes_bid": 0.25,
       "yes_ask": 0.3,
       "p_a": null,
       "p_b": null,
-      "p_market": 0.28,
+      "p_market": 0.275,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 58424,
+      "seconds_since_open": 61835,
       "open_time": "2026-12-27T19:06:26Z",
       "close_time": "2027-01-02T18:00:00Z",
       "event_start": "2026-12-31T21:00:00Z",
@@ -2674,9 +2672,9 @@
           "name": "Tradable price with acceptable spread & liquidity",
           "status": "PASS",
           "evidence": {
-            "bid": 0.26,
+            "bid": 0.25,
             "ask": 0.3,
-            "spread": 0.04,
+            "spread": 0.05,
             "liquid": true
           },
           "detail": "Zero-price / no-book demo listings fail here (observed 2026-12-25 KXNBAGAME)."
@@ -2761,21 +2759,21 @@
         "event_ticker": "KXNBAGAME-26DEC31SASCHA",
         "title": "Charlotte wins",
         "status": "active",
-        "yes_bid_usd": 0.26,
+        "yes_bid_usd": 0.25,
         "yes_ask_usd": 0.3,
         "last_price_usd": 0.27,
-        "mid_usd": 0.28,
+        "mid_usd": 0.275,
         "volume_fp": 111.0,
         "open_interest_fp": 95.0,
         "open_time": "2026-12-27T19:06:26Z",
         "created_time": "2026-12-27T18:38:35.206125Z",
         "close_time": "2027-01-02T18:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 58424,
-        "seconds_since_created": 60095,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 61835,
+        "seconds_since_created": 63506,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-27JAN02KCLAC-LAC",
@@ -2783,15 +2781,15 @@
       "event_type": "sports_nfl",
       "title": "Los Angeles C wins",
       "side": "yes",
-      "price": 0.23,
-      "yes_bid": 0.22,
-      "yes_ask": 0.23,
+      "price": 0.22,
+      "yes_bid": 0.21,
+      "yes_ask": 0.22,
       "p_a": null,
       "p_b": null,
-      "p_market": 0.225,
+      "p_market": 0.215,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 461633,
+      "seconds_since_open": 465044,
       "open_time": "2026-12-23T03:06:17Z",
       "close_time": "2027-01-05T01:00:00Z",
       "event_start": "2027-01-03T04:00:00Z",
@@ -2812,8 +2810,8 @@
           "name": "Tradable price with acceptable spread & liquidity",
           "status": "PASS",
           "evidence": {
-            "bid": 0.22,
-            "ask": 0.23,
+            "bid": 0.21,
+            "ask": 0.22,
             "spread": 0.01,
             "liquid": true
           },
@@ -2899,21 +2897,21 @@
         "event_ticker": "KXNFLGAME-27JAN02KCLAC",
         "title": "Los Angeles C wins",
         "status": "active",
-        "yes_bid_usd": 0.22,
-        "yes_ask_usd": 0.23,
+        "yes_bid_usd": 0.21,
+        "yes_ask_usd": 0.22,
         "last_price_usd": 0.22,
-        "mid_usd": 0.225,
-        "volume_fp": 463.48,
-        "open_interest_fp": 423.48,
+        "mid_usd": 0.215,
+        "volume_fp": 513.48,
+        "open_interest_fp": 473.48,
         "open_time": "2026-12-23T03:06:17Z",
         "created_time": "2026-12-23T02:38:19.436787Z",
         "close_time": "2027-01-05T01:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 461633,
-        "seconds_since_created": 463310,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 465044,
+        "seconds_since_created": 466722,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-27JAN02KCLAC-KC",
@@ -2929,7 +2927,7 @@
       "p_market": 0.775,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 461633,
+      "seconds_since_open": 465044,
       "open_time": "2026-12-23T03:06:17Z",
       "close_time": "2027-01-05T01:00:00Z",
       "event_start": "2027-01-03T04:00:00Z",
@@ -3041,17 +3039,17 @@
         "yes_ask_usd": 0.78,
         "last_price_usd": 0.78,
         "mid_usd": 0.775,
-        "volume_fp": 97.0,
-        "open_interest_fp": 43.0,
+        "volume_fp": 147.0,
+        "open_interest_fp": 92.0,
         "open_time": "2026-12-23T03:06:17Z",
         "created_time": "2026-12-23T02:38:19.436787Z",
         "close_time": "2027-01-05T01:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 461633,
-        "seconds_since_created": 463310,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 465044,
+        "seconds_since_created": 466722,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-27JAN02WASJAC-WAS",
@@ -3067,7 +3065,7 @@
       "p_market": 0.255,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 461633,
+      "seconds_since_open": 465044,
       "open_time": "2026-12-23T03:06:17Z",
       "close_time": "2027-01-04T21:30:00Z",
       "event_start": "2027-01-03T00:30:00Z",
@@ -3184,12 +3182,12 @@
         "open_time": "2026-12-23T03:06:17Z",
         "created_time": "2026-12-23T02:38:19.41728Z",
         "close_time": "2027-01-04T21:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 461633,
-        "seconds_since_created": 463310,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 465044,
+        "seconds_since_created": 466722,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-27JAN02WASJAC-JAC",
@@ -3198,14 +3196,14 @@
       "title": "Jacksonville wins",
       "side": "yes",
       "price": 0.75,
-      "yes_bid": 0.73,
+      "yes_bid": 0.74,
       "yes_ask": 0.75,
       "p_a": null,
       "p_b": null,
-      "p_market": 0.74,
+      "p_market": 0.745,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 461633,
+      "seconds_since_open": 465044,
       "open_time": "2026-12-23T03:06:17Z",
       "close_time": "2027-01-04T21:30:00Z",
       "event_start": "2027-01-03T00:30:00Z",
@@ -3226,9 +3224,9 @@
           "name": "Tradable price with acceptable spread & liquidity",
           "status": "PASS",
           "evidence": {
-            "bid": 0.73,
+            "bid": 0.74,
             "ask": 0.75,
-            "spread": 0.02,
+            "spread": 0.01,
             "liquid": true
           },
           "detail": "Zero-price / no-book demo listings fail here (observed 2026-12-25 KXNBAGAME)."
@@ -3313,21 +3311,21 @@
         "event_ticker": "KXNFLGAME-27JAN02WASJAC",
         "title": "Jacksonville wins",
         "status": "active",
-        "yes_bid_usd": 0.73,
+        "yes_bid_usd": 0.74,
         "yes_ask_usd": 0.75,
         "last_price_usd": 0.74,
-        "mid_usd": 0.74,
+        "mid_usd": 0.745,
         "volume_fp": 711.6,
         "open_interest_fp": 434.6,
         "open_time": "2026-12-23T03:06:17Z",
         "created_time": "2026-12-23T02:38:19.41728Z",
         "close_time": "2027-01-04T21:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 461633,
-        "seconds_since_created": 463310,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 465044,
+        "seconds_since_created": 466722,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-27JAN03DENNE-NE",
@@ -3343,7 +3341,7 @@
       "p_market": 0.39,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 461633,
+      "seconds_since_open": 465044,
       "open_time": "2026-12-23T03:06:17Z",
       "close_time": "2027-01-06T01:20:00Z",
       "event_start": "2027-01-04T04:20:00Z",
@@ -3460,12 +3458,12 @@
         "open_time": "2026-12-23T03:06:17Z",
         "created_time": "2026-12-23T02:38:18.935748Z",
         "close_time": "2027-01-06T01:20:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 461633,
-        "seconds_since_created": 463311,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 465044,
+        "seconds_since_created": 466722,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-27JAN03DENNE-DEN",
@@ -3481,7 +3479,7 @@
       "p_market": 0.615,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 461633,
+      "seconds_since_open": 465044,
       "open_time": "2026-12-23T03:06:17Z",
       "close_time": "2027-01-06T01:20:00Z",
       "event_start": "2027-01-04T04:20:00Z",
@@ -3598,12 +3596,12 @@
         "open_time": "2026-12-23T03:06:17Z",
         "created_time": "2026-12-23T02:38:18.935748Z",
         "close_time": "2027-01-06T01:20:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 461633,
-        "seconds_since_created": 463311,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 465044,
+        "seconds_since_created": 466722,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-27JAN03LARTB-TB",
@@ -3619,7 +3617,7 @@
       "p_market": 0.345,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 461633,
+      "seconds_since_open": 465044,
       "open_time": "2026-12-23T03:06:17Z",
       "close_time": "2027-01-05T18:00:00Z",
       "event_start": "2027-01-03T21:00:00Z",
@@ -3736,12 +3734,12 @@
         "open_time": "2026-12-23T03:06:17Z",
         "created_time": "2026-12-23T02:38:18.927957Z",
         "close_time": "2027-01-05T18:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 461633,
-        "seconds_since_created": 463311,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 465044,
+        "seconds_since_created": 466722,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-27JAN03LARTB-LAR",
@@ -3757,7 +3755,7 @@
       "p_market": 0.655,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 461633,
+      "seconds_since_open": 465044,
       "open_time": "2026-12-23T03:06:17Z",
       "close_time": "2027-01-05T18:00:00Z",
       "event_start": "2027-01-03T21:00:00Z",
@@ -3874,12 +3872,12 @@
         "open_time": "2026-12-23T03:06:17Z",
         "created_time": "2026-12-23T02:38:18.927957Z",
         "close_time": "2027-01-05T18:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 461633,
-        "seconds_since_created": 463311,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 465044,
+        "seconds_since_created": 466722,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-27JAN03DETCHI-DET",
@@ -3895,7 +3893,7 @@
       "p_market": 0.375,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 535441,
+      "seconds_since_open": 538852,
       "open_time": "2026-12-22T06:36:09Z",
       "close_time": "2027-01-05T21:25:00Z",
       "event_start": "2027-01-04T00:25:00Z",
@@ -4012,12 +4010,12 @@
         "open_time": "2026-12-22T06:36:09Z",
         "created_time": "2026-12-22T06:08:05.397812Z",
         "close_time": "2027-01-05T21:25:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 535441,
-        "seconds_since_created": 537124,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 538852,
+        "seconds_since_created": 540536,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-27JAN03DETCHI-CHI",
@@ -4033,7 +4031,7 @@
       "p_market": 0.635,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 535441,
+      "seconds_since_open": 538852,
       "open_time": "2026-12-22T06:36:09Z",
       "close_time": "2027-01-05T21:25:00Z",
       "event_start": "2027-01-04T00:25:00Z",
@@ -4150,12 +4148,12 @@
         "open_time": "2026-12-22T06:36:09Z",
         "created_time": "2026-12-22T06:08:05.397812Z",
         "close_time": "2027-01-05T21:25:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 535441,
-        "seconds_since_created": 537124,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 538852,
+        "seconds_since_created": 540536,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-27JAN03PHISF-SF",
@@ -4171,7 +4169,7 @@
       "p_market": 0.915,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 535441,
+      "seconds_since_open": 538852,
       "open_time": "2026-12-22T06:36:09Z",
       "close_time": "2027-01-06T01:20:00Z",
       "event_start": "2027-01-04T04:20:00Z",
@@ -4283,17 +4281,17 @@
         "yes_ask_usd": 0.92,
         "last_price_usd": 0.92,
         "mid_usd": 0.915,
-        "volume_fp": 509621.05,
-        "open_interest_fp": 2395.82,
+        "volume_fp": 526186.25,
+        "open_interest_fp": 2448.32,
         "open_time": "2026-12-22T06:36:09Z",
         "created_time": "2026-12-22T06:08:05.1698Z",
         "close_time": "2027-01-06T01:20:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 535441,
-        "seconds_since_created": 537125,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 538852,
+        "seconds_since_created": 540536,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-27JAN03PHISF-PHI",
@@ -4309,7 +4307,7 @@
       "p_market": 0.08499999999999999,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 535441,
+      "seconds_since_open": 538852,
       "open_time": "2026-12-22T06:36:09Z",
       "close_time": "2027-01-06T01:20:00Z",
       "event_start": "2027-01-04T04:20:00Z",
@@ -4419,19 +4417,19 @@
         "status": "active",
         "yes_bid_usd": 0.08,
         "yes_ask_usd": 0.09,
-        "last_price_usd": 0.08,
+        "last_price_usd": 0.09,
         "mid_usd": 0.08499999999999999,
-        "volume_fp": 520432.42,
-        "open_interest_fp": 2172.18,
+        "volume_fp": 534536.72,
+        "open_interest_fp": 2412.9,
         "open_time": "2026-12-22T06:36:09Z",
         "created_time": "2026-12-22T06:08:05.1698Z",
         "close_time": "2027-01-06T01:20:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 535441,
-        "seconds_since_created": 537125,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 538852,
+        "seconds_since_created": 540536,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-27JAN04HOUGB-HOU",
@@ -4447,7 +4445,7 @@
       "p_market": 0.36,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 535441,
+      "seconds_since_open": 538852,
       "open_time": "2026-12-22T06:36:09Z",
       "close_time": "2027-01-07T01:15:00Z",
       "event_start": "2027-01-05T04:15:00Z",
@@ -4564,12 +4562,12 @@
         "open_time": "2026-12-22T06:36:09Z",
         "created_time": "2026-12-22T06:08:05.107688Z",
         "close_time": "2027-01-07T01:15:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 535441,
-        "seconds_since_created": 537125,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 538852,
+        "seconds_since_created": 540536,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-27JAN04HOUGB-GB",
@@ -4585,7 +4583,7 @@
       "p_market": 0.64,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 535441,
+      "seconds_since_open": 538852,
       "open_time": "2026-12-22T06:36:09Z",
       "close_time": "2027-01-07T01:15:00Z",
       "event_start": "2027-01-05T04:15:00Z",
@@ -4702,12 +4700,12 @@
         "open_time": "2026-12-22T06:36:09Z",
         "created_time": "2026-12-22T06:08:05.107688Z",
         "close_time": "2027-01-07T01:15:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 535441,
-        "seconds_since_created": 537125,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 538852,
+        "seconds_since_created": 540536,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-26DEC31BALCIN-CIN",
@@ -4723,7 +4721,7 @@
       "p_market": 0.785,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 539031,
+      "seconds_since_open": 542442,
       "open_time": "2026-12-22T05:36:19Z",
       "close_time": "2027-01-03T01:15:00Z",
       "event_start": "2027-01-01T04:15:00Z",
@@ -4833,19 +4831,19 @@
         "status": "active",
         "yes_bid_usd": 0.78,
         "yes_ask_usd": 0.79,
-        "last_price_usd": 0.78,
+        "last_price_usd": 0.79,
         "mid_usd": 0.785,
-        "volume_fp": 156017.71,
-        "open_interest_fp": 1555.83,
+        "volume_fp": 166647.51,
+        "open_interest_fp": 1400.44,
         "open_time": "2026-12-22T05:36:19Z",
         "created_time": "2026-12-22T05:08:17.882178Z",
         "close_time": "2027-01-03T01:15:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 539031,
-        "seconds_since_created": 540712,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 542442,
+        "seconds_since_created": 544123,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-26DEC31BALCIN-BAL",
@@ -4861,7 +4859,7 @@
       "p_market": 0.215,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 539031,
+      "seconds_since_open": 542442,
       "open_time": "2026-12-22T05:36:19Z",
       "close_time": "2027-01-03T01:15:00Z",
       "event_start": "2027-01-01T04:15:00Z",
@@ -4971,19 +4969,19 @@
         "status": "active",
         "yes_bid_usd": 0.21,
         "yes_ask_usd": 0.22,
-        "last_price_usd": 0.22,
+        "last_price_usd": 0.21,
         "mid_usd": 0.215,
-        "volume_fp": 158773.16,
-        "open_interest_fp": 1842.01,
+        "volume_fp": 169906.93,
+        "open_interest_fp": 1605.71,
         "open_time": "2026-12-22T05:36:19Z",
         "created_time": "2026-12-22T05:08:17.882178Z",
         "close_time": "2027-01-03T01:15:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 539031,
-        "seconds_since_created": 540712,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 542442,
+        "seconds_since_created": 544123,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-27JAN03BUFMIA-MIA",
@@ -4999,7 +4997,7 @@
       "p_market": 0.095,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 539031,
+      "seconds_since_open": 542442,
       "open_time": "2026-12-22T05:36:19Z",
       "close_time": "2027-01-05T18:00:00Z",
       "event_start": "2027-01-03T21:00:00Z",
@@ -5109,19 +5107,19 @@
         "status": "active",
         "yes_bid_usd": 0.09,
         "yes_ask_usd": 0.1,
-        "last_price_usd": 0.09,
+        "last_price_usd": 0.1,
         "mid_usd": 0.095,
-        "volume_fp": 833587.09,
-        "open_interest_fp": 5551.78,
+        "volume_fp": 846367.93,
+        "open_interest_fp": 5507.02,
         "open_time": "2026-12-22T05:36:19Z",
         "created_time": "2026-12-22T05:08:17.022833Z",
         "close_time": "2027-01-05T18:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 539031,
-        "seconds_since_created": 540713,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 542442,
+        "seconds_since_created": 544124,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-27JAN03BUFMIA-BUF",
@@ -5137,7 +5135,7 @@
       "p_market": 0.905,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 539031,
+      "seconds_since_open": 542442,
       "open_time": "2026-12-22T05:36:19Z",
       "close_time": "2027-01-05T18:00:00Z",
       "event_start": "2027-01-03T21:00:00Z",
@@ -5247,19 +5245,19 @@
         "status": "active",
         "yes_bid_usd": 0.9,
         "yes_ask_usd": 0.91,
-        "last_price_usd": 0.91,
+        "last_price_usd": 0.9,
         "mid_usd": 0.905,
-        "volume_fp": 809143.58,
-        "open_interest_fp": 4204.79,
+        "volume_fp": 823001.0,
+        "open_interest_fp": 4319.49,
         "open_time": "2026-12-22T05:36:19Z",
         "created_time": "2026-12-22T05:08:17.022833Z",
         "close_time": "2027-01-05T18:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 539031,
-        "seconds_since_created": 540713,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 542442,
+        "seconds_since_created": 544124,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-27JAN03NOATL-NO",
@@ -5275,7 +5273,7 @@
       "p_market": 0.6,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 539031,
+      "seconds_since_open": 542442,
       "open_time": "2026-12-22T05:36:19Z",
       "close_time": "2027-01-05T18:00:00Z",
       "event_start": "2027-01-03T21:00:00Z",
@@ -5392,12 +5390,12 @@
         "open_time": "2026-12-22T05:36:19Z",
         "created_time": "2026-12-22T05:08:16.961244Z",
         "close_time": "2027-01-05T18:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 539031,
-        "seconds_since_created": 540713,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 542442,
+        "seconds_since_created": 544124,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNFLGAME-27JAN03NOATL-ATL",
@@ -5413,7 +5411,7 @@
       "p_market": 0.405,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 539031,
+      "seconds_since_open": 542442,
       "open_time": "2026-12-22T05:36:19Z",
       "close_time": "2027-01-05T18:00:00Z",
       "event_start": "2027-01-03T21:00:00Z",
@@ -5530,12 +5528,12 @@
         "open_time": "2026-12-22T05:36:19Z",
         "created_time": "2026-12-22T05:08:16.961244Z",
         "close_time": "2027-01-05T18:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 539031,
-        "seconds_since_created": 540713,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 542442,
+        "seconds_since_created": 544124,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31TNSTUSI-USI",
@@ -5551,7 +5549,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 27817,
+      "seconds_since_open": 31228,
       "open_time": "2026-12-28T03:36:33Z",
       "close_time": "2027-01-03T01:30:00Z",
       "event_start": "2027-01-03T01:30:00Z",
@@ -5668,12 +5666,12 @@
         "open_time": "2026-12-28T03:36:33Z",
         "created_time": "2026-12-28T03:08:31.877035Z",
         "close_time": "2027-01-03T01:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 27817,
-        "seconds_since_created": 29498,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 31228,
+        "seconds_since_created": 32909,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31TNSTUSI-TNST",
@@ -5689,7 +5687,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 27817,
+      "seconds_since_open": 31228,
       "open_time": "2026-12-28T03:36:33Z",
       "close_time": "2027-01-03T01:30:00Z",
       "event_start": "2027-01-03T01:30:00Z",
@@ -5806,12 +5804,12 @@
         "open_time": "2026-12-28T03:36:33Z",
         "created_time": "2026-12-28T03:08:31.877035Z",
         "close_time": "2027-01-03T01:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 27817,
-        "seconds_since_created": 29498,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 31228,
+        "seconds_since_created": 32909,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31UTUIDHO-UTU",
@@ -5827,7 +5825,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 27817,
+      "seconds_since_open": 31228,
       "open_time": "2026-12-28T03:36:33Z",
       "close_time": "2027-01-03T02:00:00Z",
       "event_start": "2027-01-03T02:00:00Z",
@@ -5944,12 +5942,12 @@
         "open_time": "2026-12-28T03:36:33Z",
         "created_time": "2026-12-28T03:08:31.679006Z",
         "close_time": "2027-01-03T02:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 27817,
-        "seconds_since_created": 29498,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 31228,
+        "seconds_since_created": 32910,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31UTUIDHO-IDHO",
@@ -5965,7 +5963,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 27817,
+      "seconds_since_open": 31228,
       "open_time": "2026-12-28T03:36:33Z",
       "close_time": "2027-01-03T02:00:00Z",
       "event_start": "2027-01-03T02:00:00Z",
@@ -6082,12 +6080,12 @@
         "open_time": "2026-12-28T03:36:33Z",
         "created_time": "2026-12-28T03:08:31.679006Z",
         "close_time": "2027-01-03T02:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 27817,
-        "seconds_since_created": 29498,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 31228,
+        "seconds_since_created": 32910,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31UCSBCBU-UCSB",
@@ -6103,7 +6101,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 27817,
+      "seconds_since_open": 31228,
       "open_time": "2026-12-28T03:36:33Z",
       "close_time": "2027-01-03T02:00:00Z",
       "event_start": "2027-01-03T02:00:00Z",
@@ -6220,12 +6218,12 @@
         "open_time": "2026-12-28T03:36:33Z",
         "created_time": "2026-12-28T03:08:31.667963Z",
         "close_time": "2027-01-03T02:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 27817,
-        "seconds_since_created": 29498,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 31228,
+        "seconds_since_created": 32910,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31UCSBCBU-CBU",
@@ -6241,7 +6239,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 27817,
+      "seconds_since_open": 31228,
       "open_time": "2026-12-28T03:36:33Z",
       "close_time": "2027-01-03T02:00:00Z",
       "event_start": "2027-01-03T02:00:00Z",
@@ -6358,12 +6356,12 @@
         "open_time": "2026-12-28T03:36:33Z",
         "created_time": "2026-12-28T03:08:31.667963Z",
         "close_time": "2027-01-03T02:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 27817,
-        "seconds_since_created": 29498,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 31228,
+        "seconds_since_created": 32910,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31CORGONZ-GONZ",
@@ -6379,7 +6377,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-03T01:00:00Z",
       "event_start": "2027-01-03T01:00:00Z",
@@ -6496,12 +6494,12 @@
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:15.412778Z",
         "close_time": "2027-01-03T01:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33114,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36526,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31CORGONZ-COR",
@@ -6517,7 +6515,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-03T01:00:00Z",
       "event_start": "2027-01-03T01:00:00Z",
@@ -6636,12 +6634,12 @@
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:15.412778Z",
         "close_time": "2027-01-03T01:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33114,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36526,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31UNTWICH-WICH",
@@ -6649,15 +6647,15 @@
       "event_type": "sports_ncaam",
       "title": "Wichita St. wins",
       "side": "yes",
-      "price": 0.0,
+      "price": 1.0,
       "yes_bid": 0.0,
-      "yes_ask": 0.0,
+      "yes_ask": 1.0,
       "p_a": null,
       "p_b": null,
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-03T01:00:00Z",
       "event_start": "2027-01-03T01:00:00Z",
@@ -6679,9 +6677,11 @@
           "status": "FAIL",
           "evidence": {
             "bid": 0.0,
-            "ask": 0.0
+            "ask": 1.0,
+            "spread": 1.0,
+            "liquid": false
           },
-          "detail": "No usable two-sided price."
+          "detail": "Zero-price / no-book demo listings fail here (observed 2026-12-25 KXNBAGAME)."
         },
         {
           "id": "G03_NET_EDGE_AFTER_FEES",
@@ -6766,20 +6766,20 @@
         "title": "Wichita St. wins",
         "status": "active",
         "yes_bid_usd": 0.0,
-        "yes_ask_usd": 0.0,
+        "yes_ask_usd": 1.0,
         "last_price_usd": 0.0,
-        "mid_usd": 0.0,
+        "mid_usd": 0.5,
         "volume_fp": 0.0,
         "open_interest_fp": 0.0,
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:15.21797Z",
         "close_time": "2027-01-03T01:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33114,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36526,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31UNTWICH-UNT",
@@ -6787,15 +6787,15 @@
       "event_type": "sports_ncaam",
       "title": "North Texas wins",
       "side": "yes",
-      "price": 0.0,
+      "price": 1.0,
       "yes_bid": 0.0,
-      "yes_ask": 0.0,
+      "yes_ask": 1.0,
       "p_a": null,
       "p_b": null,
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-03T01:00:00Z",
       "event_start": "2027-01-03T01:00:00Z",
@@ -6817,9 +6817,11 @@
           "status": "FAIL",
           "evidence": {
             "bid": 0.0,
-            "ask": 0.0
+            "ask": 1.0,
+            "spread": 1.0,
+            "liquid": false
           },
-          "detail": "No usable two-sided price."
+          "detail": "Zero-price / no-book demo listings fail here (observed 2026-12-25 KXNBAGAME)."
         },
         {
           "id": "G03_NET_EDGE_AFTER_FEES",
@@ -6904,20 +6906,20 @@
         "title": "North Texas wins",
         "status": "active",
         "yes_bid_usd": 0.0,
-        "yes_ask_usd": 0.0,
+        "yes_ask_usd": 1.0,
         "last_price_usd": 0.0,
-        "mid_usd": 0.0,
+        "mid_usd": 0.5,
         "volume_fp": 0.0,
         "open_interest_fp": 0.0,
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:15.21797Z",
         "close_time": "2027-01-03T01:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33114,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36526,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31CONNBUT-CONN",
@@ -6933,7 +6935,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 35028,
+      "seconds_since_open": 38439,
       "open_time": "2026-12-28T01:36:22Z",
       "close_time": "2027-01-03T00:00:00Z",
       "event_start": "2027-01-03T00:00:00Z",
@@ -7052,12 +7054,12 @@
         "open_time": "2026-12-28T01:36:22Z",
         "created_time": "2026-12-28T01:08:21.668879Z",
         "close_time": "2027-01-03T00:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 35028,
-        "seconds_since_created": 36708,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 38439,
+        "seconds_since_created": 40120,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31CONNBUT-BUT",
@@ -7073,7 +7075,7 @@
       "p_market": 0.58,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 35028,
+      "seconds_since_open": 38439,
       "open_time": "2026-12-28T01:36:22Z",
       "close_time": "2027-01-03T00:00:00Z",
       "event_start": "2027-01-03T00:00:00Z",
@@ -7192,12 +7194,12 @@
         "open_time": "2026-12-28T01:36:22Z",
         "created_time": "2026-12-28T01:08:21.668879Z",
         "close_time": "2027-01-03T00:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 35028,
-        "seconds_since_created": 36708,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 38439,
+        "seconds_since_created": 40120,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31CHARFAU-FAU",
@@ -7213,7 +7215,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 38620,
+      "seconds_since_open": 42031,
       "open_time": "2026-12-28T00:36:30Z",
       "close_time": "2027-01-02T23:00:00Z",
       "event_start": "2027-01-02T23:00:00Z",
@@ -7330,12 +7332,12 @@
         "open_time": "2026-12-28T00:36:30Z",
         "created_time": "2026-12-28T00:08:29.190047Z",
         "close_time": "2027-01-02T23:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 38620,
-        "seconds_since_created": 40301,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 42031,
+        "seconds_since_created": 43712,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31CHARFAU-CHAR",
@@ -7351,7 +7353,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 38620,
+      "seconds_since_open": 42031,
       "open_time": "2026-12-28T00:36:30Z",
       "close_time": "2027-01-02T23:00:00Z",
       "event_start": "2027-01-02T23:00:00Z",
@@ -7470,12 +7472,12 @@
         "open_time": "2026-12-28T00:36:30Z",
         "created_time": "2026-12-28T00:08:29.190047Z",
         "close_time": "2027-01-02T23:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 38620,
-        "seconds_since_created": 40301,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 42031,
+        "seconds_since_created": 43712,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31UCILBSU-UCI",
@@ -7491,7 +7493,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 38620,
+      "seconds_since_open": 42031,
       "open_time": "2026-12-28T00:36:30Z",
       "close_time": "2027-01-02T23:00:00Z",
       "event_start": "2027-01-02T23:00:00Z",
@@ -7610,12 +7612,12 @@
         "open_time": "2026-12-28T00:36:30Z",
         "created_time": "2026-12-28T00:08:29.155652Z",
         "close_time": "2027-01-02T23:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 38620,
-        "seconds_since_created": 40301,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 42031,
+        "seconds_since_created": 43712,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31UCILBSU-LBSU",
@@ -7631,7 +7633,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 38620,
+      "seconds_since_open": 42031,
       "open_time": "2026-12-28T00:36:30Z",
       "close_time": "2027-01-02T23:00:00Z",
       "event_start": "2027-01-02T23:00:00Z",
@@ -7748,12 +7750,12 @@
         "open_time": "2026-12-28T00:36:30Z",
         "created_time": "2026-12-28T00:08:29.155652Z",
         "close_time": "2027-01-02T23:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 38620,
-        "seconds_since_created": 40301,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 42031,
+        "seconds_since_created": 43712,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31UNCOMONT-UNCO",
@@ -7769,7 +7771,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 38620,
+      "seconds_since_open": 42031,
       "open_time": "2026-12-28T00:36:30Z",
       "close_time": "2027-01-02T23:00:00Z",
       "event_start": "2027-01-02T23:00:00Z",
@@ -7886,12 +7888,12 @@
         "open_time": "2026-12-28T00:36:30Z",
         "created_time": "2026-12-28T00:08:28.953991Z",
         "close_time": "2027-01-02T23:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 38620,
-        "seconds_since_created": 40301,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 42031,
+        "seconds_since_created": 43712,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31UNCOMONT-MONT",
@@ -7907,7 +7909,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 38620,
+      "seconds_since_open": 42031,
       "open_time": "2026-12-28T00:36:30Z",
       "close_time": "2027-01-02T23:00:00Z",
       "event_start": "2027-01-02T23:00:00Z",
@@ -8024,12 +8026,12 @@
         "open_time": "2026-12-28T00:36:30Z",
         "created_time": "2026-12-28T00:08:28.953991Z",
         "close_time": "2027-01-02T23:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 38620,
-        "seconds_since_created": 40301,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 42031,
+        "seconds_since_created": 43712,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31WKUKENN-WKU",
@@ -8045,7 +8047,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 38620,
+      "seconds_since_open": 42031,
       "open_time": "2026-12-28T00:36:30Z",
       "close_time": "2027-01-02T23:00:00Z",
       "event_start": "2027-01-02T23:00:00Z",
@@ -8162,12 +8164,12 @@
         "open_time": "2026-12-28T00:36:30Z",
         "created_time": "2026-12-28T00:08:28.94824Z",
         "close_time": "2027-01-02T23:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 38620,
-        "seconds_since_created": 40301,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 42031,
+        "seconds_since_created": 43712,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAMBGAME-26DEC31WKUKENN-KENN",
@@ -8183,7 +8185,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 38620,
+      "seconds_since_open": 42031,
       "open_time": "2026-12-28T00:36:30Z",
       "close_time": "2027-01-02T23:00:00Z",
       "event_start": "2027-01-02T23:00:00Z",
@@ -8300,12 +8302,12 @@
         "open_time": "2026-12-28T00:36:30Z",
         "created_time": "2026-12-28T00:08:28.94824Z",
         "close_time": "2027-01-02T23:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 38620,
-        "seconds_since_created": 40301,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 42031,
+        "seconds_since_created": 43712,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31EWUSUU-SUU",
@@ -8321,7 +8323,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 27817,
+      "seconds_since_open": 31228,
       "open_time": "2026-12-28T03:36:33Z",
       "close_time": "2027-01-03T01:30:00Z",
       "event_start": "2027-01-03T01:30:00Z",
@@ -8438,12 +8440,12 @@
         "open_time": "2026-12-28T03:36:33Z",
         "created_time": "2026-12-28T03:08:31.693574Z",
         "close_time": "2027-01-03T01:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 27817,
-        "seconds_since_created": 29498,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 31228,
+        "seconds_since_created": 32910,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31EWUSUU-EWU",
@@ -8459,7 +8461,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 27817,
+      "seconds_since_open": 31228,
       "open_time": "2026-12-28T03:36:33Z",
       "close_time": "2027-01-03T01:30:00Z",
       "event_start": "2027-01-03T01:30:00Z",
@@ -8576,12 +8578,12 @@
         "open_time": "2026-12-28T03:36:33Z",
         "created_time": "2026-12-28T03:08:31.693574Z",
         "close_time": "2027-01-03T01:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 27817,
-        "seconds_since_created": 29498,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 31228,
+        "seconds_since_created": 32910,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31ARKVAN-VAN",
@@ -8597,7 +8599,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 27817,
+      "seconds_since_open": 31228,
       "open_time": "2026-12-28T03:36:33Z",
       "close_time": "2027-01-03T02:00:00Z",
       "event_start": "2027-01-03T02:00:00Z",
@@ -8714,12 +8716,12 @@
         "open_time": "2026-12-28T03:36:33Z",
         "created_time": "2026-12-28T03:08:31.642114Z",
         "close_time": "2027-01-03T02:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 27817,
-        "seconds_since_created": 29498,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 31228,
+        "seconds_since_created": 32910,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31ARKVAN-ARK",
@@ -8735,7 +8737,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 27817,
+      "seconds_since_open": 31228,
       "open_time": "2026-12-28T03:36:33Z",
       "close_time": "2027-01-03T02:00:00Z",
       "event_start": "2027-01-03T02:00:00Z",
@@ -8852,12 +8854,12 @@
         "open_time": "2026-12-28T03:36:33Z",
         "created_time": "2026-12-28T03:08:31.642114Z",
         "close_time": "2027-01-03T02:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 27817,
-        "seconds_since_created": 29498,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 31228,
+        "seconds_since_created": 32910,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31CCARLT-LT",
@@ -8873,7 +8875,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-03T00:30:00Z",
       "event_start": "2027-01-03T00:30:00Z",
@@ -8990,12 +8992,12 @@
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:15.44906Z",
         "close_time": "2027-01-03T00:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33114,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36526,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31CCARLT-CCAR",
@@ -9011,7 +9013,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-03T00:30:00Z",
       "event_start": "2027-01-03T00:30:00Z",
@@ -9128,12 +9130,12 @@
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:15.44906Z",
         "close_time": "2027-01-03T00:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33114,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36526,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31GASTUSA-USA",
@@ -9149,7 +9151,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-03T00:30:00Z",
       "event_start": "2027-01-03T00:30:00Z",
@@ -9266,12 +9268,12 @@
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:15.424331Z",
         "close_time": "2027-01-03T00:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33114,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36526,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31GASTUSA-GAST",
@@ -9287,7 +9289,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-03T00:30:00Z",
       "event_start": "2027-01-03T00:30:00Z",
@@ -9404,12 +9406,12 @@
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:15.424331Z",
         "close_time": "2027-01-03T00:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33114,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36526,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31DUKEUVA-UVA",
@@ -9425,7 +9427,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-03T01:00:00Z",
       "event_start": "2027-01-03T01:00:00Z",
@@ -9542,12 +9544,12 @@
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:15.218038Z",
         "close_time": "2027-01-03T01:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33114,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36526,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31DUKEUVA-DUKE",
@@ -9563,7 +9565,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-03T01:00:00Z",
       "event_start": "2027-01-03T01:00:00Z",
@@ -9680,12 +9682,12 @@
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:15.218038Z",
         "close_time": "2027-01-03T01:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33114,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36526,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31OKLAMISS-OKLA",
@@ -9701,7 +9703,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-03T01:00:00Z",
       "event_start": "2027-01-03T01:00:00Z",
@@ -9818,12 +9820,12 @@
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:15.148015Z",
         "close_time": "2027-01-03T01:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33115,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36526,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31OKLAMISS-MISS",
@@ -9839,7 +9841,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-03T01:00:00Z",
       "event_start": "2027-01-03T01:00:00Z",
@@ -9956,12 +9958,12 @@
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:15.148015Z",
         "close_time": "2027-01-03T01:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33115,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36526,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31UVUCSB-UVU",
@@ -9977,7 +9979,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-03T01:00:00Z",
       "event_start": "2027-01-03T01:00:00Z",
@@ -10094,12 +10096,12 @@
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:15.108915Z",
         "close_time": "2027-01-03T01:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33115,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36526,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31UVUCSB-CSB",
@@ -10115,7 +10117,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 31429,
+      "seconds_since_open": 34840,
       "open_time": "2026-12-28T02:36:21Z",
       "close_time": "2027-01-03T01:00:00Z",
       "event_start": "2027-01-03T01:00:00Z",
@@ -10232,12 +10234,12 @@
         "open_time": "2026-12-28T02:36:21Z",
         "created_time": "2026-12-28T02:08:15.108915Z",
         "close_time": "2027-01-03T01:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 31429,
-        "seconds_since_created": 33115,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 34840,
+        "seconds_since_created": 36526,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31ALASCAR-SCAR",
@@ -10253,7 +10255,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 35028,
+      "seconds_since_open": 38439,
       "open_time": "2026-12-28T01:36:22Z",
       "close_time": "2027-01-03T00:00:00Z",
       "event_start": "2027-01-03T00:00:00Z",
@@ -10370,12 +10372,12 @@
         "open_time": "2026-12-28T01:36:22Z",
         "created_time": "2026-12-28T01:08:21.641302Z",
         "close_time": "2027-01-03T00:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 35028,
-        "seconds_since_created": 36708,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 38439,
+        "seconds_since_created": 40120,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31ALASCAR-ALA",
@@ -10391,7 +10393,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 35028,
+      "seconds_since_open": 38439,
       "open_time": "2026-12-28T01:36:22Z",
       "close_time": "2027-01-03T00:00:00Z",
       "event_start": "2027-01-03T00:00:00Z",
@@ -10508,12 +10510,12 @@
         "open_time": "2026-12-28T01:36:22Z",
         "created_time": "2026-12-28T01:08:21.641302Z",
         "close_time": "2027-01-03T00:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 35028,
-        "seconds_since_created": 36708,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 38439,
+        "seconds_since_created": 40120,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31APPUSM-USM",
@@ -10529,7 +10531,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 35028,
+      "seconds_since_open": 38439,
       "open_time": "2026-12-28T01:36:22Z",
       "close_time": "2027-01-03T00:00:00Z",
       "event_start": "2027-01-03T00:00:00Z",
@@ -10646,12 +10648,12 @@
         "open_time": "2026-12-28T01:36:22Z",
         "created_time": "2026-12-28T01:08:21.543018Z",
         "close_time": "2027-01-03T00:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 35028,
-        "seconds_since_created": 36708,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 38439,
+        "seconds_since_created": 40120,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31APPUSM-APP",
@@ -10667,7 +10669,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 35028,
+      "seconds_since_open": 38439,
       "open_time": "2026-12-28T01:36:22Z",
       "close_time": "2027-01-03T00:00:00Z",
       "event_start": "2027-01-03T00:00:00Z",
@@ -10784,12 +10786,12 @@
         "open_time": "2026-12-28T01:36:22Z",
         "created_time": "2026-12-28T01:08:21.543018Z",
         "close_time": "2027-01-03T00:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 35028,
-        "seconds_since_created": 36708,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 38439,
+        "seconds_since_created": 40120,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31ILSTMURR-MURR",
@@ -10805,7 +10807,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 35028,
+      "seconds_since_open": 38439,
       "open_time": "2026-12-28T01:36:22Z",
       "close_time": "2027-01-03T00:00:00Z",
       "event_start": "2027-01-03T00:00:00Z",
@@ -10922,12 +10924,12 @@
         "open_time": "2026-12-28T01:36:22Z",
         "created_time": "2026-12-28T01:08:21.481772Z",
         "close_time": "2027-01-03T00:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 35028,
-        "seconds_since_created": 36708,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 38439,
+        "seconds_since_created": 40120,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAWBGAME-26DEC31ILSTMURR-ILST",
@@ -10943,7 +10945,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 35028,
+      "seconds_since_open": 38439,
       "open_time": "2026-12-28T01:36:22Z",
       "close_time": "2027-01-03T00:00:00Z",
       "event_start": "2027-01-03T00:00:00Z",
@@ -11060,12 +11062,12 @@
         "open_time": "2026-12-28T01:36:22Z",
         "created_time": "2026-12-28T01:08:21.481772Z",
         "close_time": "2027-01-03T00:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 35028,
-        "seconds_since_created": 36708,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 38439,
+        "seconds_since_created": 40120,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-26DEC30MIAUTAH-UTAH",
@@ -11081,7 +11083,7 @@
       "p_market": 0.495,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 708233,
+      "seconds_since_open": 711644,
       "open_time": "2026-12-20T06:36:17Z",
       "close_time": "2027-01-02T00:30:00Z",
       "event_start": "2026-12-31T03:30:00Z",
@@ -11191,19 +11193,19 @@
         "status": "active",
         "yes_bid_usd": 0.49,
         "yes_ask_usd": 0.5,
-        "last_price_usd": 0.49,
+        "last_price_usd": 0.5,
         "mid_usd": 0.495,
-        "volume_fp": 634414.38,
-        "open_interest_fp": 2768.67,
+        "volume_fp": 643418.55,
+        "open_interest_fp": 2880.87,
         "open_time": "2026-12-20T06:36:17Z",
         "created_time": "2026-12-20T06:08:15.660696Z",
         "close_time": "2027-01-02T00:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 708233,
-        "seconds_since_created": 709914,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 711644,
+        "seconds_since_created": 713326,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-26DEC30MIAUTAH-MIA",
@@ -11219,7 +11221,7 @@
       "p_market": 0.505,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 708233,
+      "seconds_since_open": 711644,
       "open_time": "2026-12-20T06:36:17Z",
       "close_time": "2027-01-02T00:30:00Z",
       "event_start": "2026-12-31T03:30:00Z",
@@ -11329,19 +11331,19 @@
         "status": "active",
         "yes_bid_usd": 0.5,
         "yes_ask_usd": 0.51,
-        "last_price_usd": 0.51,
+        "last_price_usd": 0.5,
         "mid_usd": 0.505,
-        "volume_fp": 632535.74,
-        "open_interest_fp": 2371.79,
+        "volume_fp": 641738.14,
+        "open_interest_fp": 3029.96,
         "open_time": "2026-12-20T06:36:17Z",
         "created_time": "2026-12-20T06:08:15.660696Z",
         "close_time": "2027-01-02T00:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 708233,
-        "seconds_since_created": 709914,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 711644,
+        "seconds_since_created": 713326,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-27JAN11SDSTMTST-SDST",
@@ -11357,7 +11359,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 711831,
+      "seconds_since_open": 715242,
       "open_time": "2026-12-20T05:36:19Z",
       "close_time": "2027-01-14T00:30:00Z",
       "event_start": "2027-01-12T03:30:00Z",
@@ -11476,12 +11478,12 @@
         "open_time": "2026-12-20T05:36:19Z",
         "created_time": "2026-12-20T05:08:15.833577Z",
         "close_time": "2027-01-14T00:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 711831,
-        "seconds_since_created": 713514,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 715242,
+        "seconds_since_created": 716925,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-27JAN11SDSTMTST-MTST",
@@ -11497,7 +11499,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 711831,
+      "seconds_since_open": 715242,
       "open_time": "2026-12-20T05:36:19Z",
       "close_time": "2027-01-14T00:30:00Z",
       "event_start": "2027-01-12T03:30:00Z",
@@ -11616,12 +11618,12 @@
         "open_time": "2026-12-20T05:36:19Z",
         "created_time": "2026-12-20T05:08:15.833577Z",
         "close_time": "2027-01-14T00:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 711831,
-        "seconds_since_created": 713514,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 715242,
+        "seconds_since_created": 716925,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-27JAN01TEXWAKE-WAKE",
@@ -11637,7 +11639,7 @@
       "p_market": 0.685,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 722628,
+      "seconds_since_open": 726039,
       "open_time": "2026-12-20T02:36:22Z",
       "close_time": "2027-01-04T01:00:00Z",
       "event_start": "2027-01-02T04:00:00Z",
@@ -11756,12 +11758,12 @@
         "open_time": "2026-12-20T02:36:22Z",
         "created_time": "2026-12-20T02:08:26.784387Z",
         "close_time": "2027-01-04T01:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 722628,
-        "seconds_since_created": 724303,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 726039,
+        "seconds_since_created": 727714,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-27JAN01TEXWAKE-TEX",
@@ -11777,7 +11779,7 @@
       "p_market": null,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 722628,
+      "seconds_since_open": 726039,
       "open_time": "2026-12-20T02:36:22Z",
       "close_time": "2027-01-04T01:00:00Z",
       "event_start": "2027-01-02T04:00:00Z",
@@ -11896,12 +11898,12 @@
         "open_time": "2026-12-20T02:36:22Z",
         "created_time": "2026-12-20T02:08:26.784387Z",
         "close_time": "2027-01-04T01:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 722628,
-        "seconds_since_created": 724303,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 726039,
+        "seconds_since_created": 727714,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-27JAN01IOWAND-ND",
@@ -11917,7 +11919,7 @@
       "p_market": 0.765,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 733422,
+      "seconds_since_open": 736833,
       "open_time": "2026-12-19T23:36:28Z",
       "close_time": "2027-01-03T17:00:00Z",
       "event_start": "2027-01-01T20:00:00Z",
@@ -12027,19 +12029,19 @@
         "status": "active",
         "yes_bid_usd": 0.76,
         "yes_ask_usd": 0.77,
-        "last_price_usd": 0.77,
+        "last_price_usd": 0.76,
         "mid_usd": 0.765,
-        "volume_fp": 1152733.75,
-        "open_interest_fp": 6510.77,
+        "volume_fp": 1165890.37,
+        "open_interest_fp": 6802.69,
         "open_time": "2026-12-19T23:36:28Z",
         "created_time": "2026-12-19T23:08:34.062357Z",
         "close_time": "2027-01-03T17:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 733422,
-        "seconds_since_created": 735096,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 736833,
+        "seconds_since_created": 738507,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-27JAN01IOWAND-IOWA",
@@ -12055,7 +12057,7 @@
       "p_market": 0.235,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 733422,
+      "seconds_since_open": 736833,
       "open_time": "2026-12-19T23:36:28Z",
       "close_time": "2027-01-03T17:00:00Z",
       "event_start": "2027-01-01T20:00:00Z",
@@ -12165,19 +12167,19 @@
         "status": "active",
         "yes_bid_usd": 0.23,
         "yes_ask_usd": 0.24,
-        "last_price_usd": 0.24,
+        "last_price_usd": 0.23,
         "mid_usd": 0.235,
-        "volume_fp": 1217060.53,
-        "open_interest_fp": 4214.28,
+        "volume_fp": 1228588.71,
+        "open_interest_fp": 4141.35,
         "open_time": "2026-12-19T23:36:28Z",
         "created_time": "2026-12-19T23:08:34.062357Z",
         "close_time": "2027-01-03T17:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 733422,
-        "seconds_since_created": 735096,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 736833,
+        "seconds_since_created": 738507,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-27JAN01BYUUGA-UGA",
@@ -12193,7 +12195,7 @@
       "p_market": 0.865,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 794640,
+      "seconds_since_open": 798051,
       "open_time": "2026-12-19T06:36:10Z",
       "close_time": "2027-01-03T21:00:00Z",
       "event_start": "2027-01-02T00:00:00Z",
@@ -12305,17 +12307,17 @@
         "yes_ask_usd": 0.87,
         "last_price_usd": 0.86,
         "mid_usd": 0.865,
-        "volume_fp": 3461769.9,
-        "open_interest_fp": 49036.47,
+        "volume_fp": 3499433.26,
+        "open_interest_fp": 49404.95,
         "open_time": "2026-12-19T06:36:10Z",
         "created_time": "2026-12-19T06:08:12.266576Z",
         "close_time": "2027-01-03T21:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 794640,
-        "seconds_since_created": 796317,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 798051,
+        "seconds_since_created": 799729,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-27JAN01BYUUGA-BYU",
@@ -12323,15 +12325,15 @@
       "event_type": "sports_ncaaf",
       "title": "BYU wins",
       "side": "yes",
-      "price": 0.14,
+      "price": 0.16,
       "yes_bid": 0.13,
-      "yes_ask": 0.14,
+      "yes_ask": 0.16,
       "p_a": null,
       "p_b": null,
-      "p_market": 0.135,
+      "p_market": 0.14500000000000002,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 794640,
+      "seconds_since_open": 798051,
       "open_time": "2026-12-19T06:36:10Z",
       "close_time": "2027-01-03T21:00:00Z",
       "event_start": "2027-01-02T00:00:00Z",
@@ -12353,8 +12355,8 @@
           "status": "PASS",
           "evidence": {
             "bid": 0.13,
-            "ask": 0.14,
-            "spread": 0.01,
+            "ask": 0.16,
+            "spread": 0.03,
             "liquid": true
           },
           "detail": "Zero-price / no-book demo listings fail here (observed 2026-12-25 KXNBAGAME)."
@@ -12440,20 +12442,20 @@
         "title": "BYU wins",
         "status": "active",
         "yes_bid_usd": 0.13,
-        "yes_ask_usd": 0.14,
-        "last_price_usd": 0.13,
-        "mid_usd": 0.135,
-        "volume_fp": 3476329.57,
-        "open_interest_fp": 47529.2,
+        "yes_ask_usd": 0.16,
+        "last_price_usd": 0.16,
+        "mid_usd": 0.14500000000000002,
+        "volume_fp": 3513814.31,
+        "open_interest_fp": 47685.31,
         "open_time": "2026-12-19T06:36:10Z",
         "created_time": "2026-12-19T06:08:12.266576Z",
         "close_time": "2027-01-03T21:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 794640,
-        "seconds_since_created": 796317,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 798051,
+        "seconds_since_created": 799729,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-26DEC28DUKEARIZ-DUKE",
@@ -12462,14 +12464,14 @@
       "title": "Duke wins",
       "side": "yes",
       "price": 0.24,
-      "yes_bid": 0.22,
+      "yes_bid": 0.23,
       "yes_ask": 0.24,
       "p_a": null,
       "p_b": null,
-      "p_market": 0.22999999999999998,
+      "p_market": 0.235,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 1838740,
+      "seconds_since_open": 1842151,
       "open_time": "2026-12-07T04:34:30Z",
       "close_time": "2026-12-30T22:00:00Z",
       "event_start": "2026-12-29T01:00:00Z",
@@ -12490,9 +12492,9 @@
           "name": "Tradable price with acceptable spread & liquidity",
           "status": "PASS",
           "evidence": {
-            "bid": 0.22,
+            "bid": 0.23,
             "ask": 0.24,
-            "spread": 0.02,
+            "spread": 0.01,
             "liquid": true
           },
           "detail": "Zero-price / no-book demo listings fail here (observed 2026-12-25 KXNBAGAME)."
@@ -12577,21 +12579,21 @@
         "event_ticker": "KXNCAAFGAME-26DEC28DUKEARIZ",
         "title": "Duke wins",
         "status": "active",
-        "yes_bid_usd": 0.22,
+        "yes_bid_usd": 0.23,
         "yes_ask_usd": 0.24,
-        "last_price_usd": 0.22,
-        "mid_usd": 0.22999999999999998,
-        "volume_fp": 265983.42,
-        "open_interest_fp": 18435.95,
+        "last_price_usd": 0.24,
+        "mid_usd": 0.235,
+        "volume_fp": 304075.06,
+        "open_interest_fp": 20343.09,
         "open_time": "2026-12-07T04:34:30Z",
         "created_time": "2026-12-07T04:06:22.793479Z",
         "close_time": "2026-12-30T22:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 1838740,
-        "seconds_since_created": 1840427,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 1842151,
+        "seconds_since_created": 1843838,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-26DEC28DUKEARIZ-ARIZ",
@@ -12607,7 +12609,7 @@
       "p_market": 0.775,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 1838740,
+      "seconds_since_open": 1842151,
       "open_time": "2026-12-07T04:34:30Z",
       "close_time": "2026-12-30T22:00:00Z",
       "event_start": "2026-12-29T01:00:00Z",
@@ -12719,17 +12721,17 @@
         "yes_ask_usd": 0.78,
         "last_price_usd": 0.78,
         "mid_usd": 0.775,
-        "volume_fp": 262709.01,
-        "open_interest_fp": 20936.94,
+        "volume_fp": 302024.14,
+        "open_interest_fp": 23834.65,
         "open_time": "2026-12-07T04:34:30Z",
         "created_time": "2026-12-07T04:06:22.793479Z",
         "close_time": "2026-12-30T22:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 1838740,
-        "seconds_since_created": 1840427,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 1842151,
+        "seconds_since_created": 1843838,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-26DEC28ARMYVT-VT",
@@ -12745,7 +12747,7 @@
       "p_market": 0.375,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 1838740,
+      "seconds_since_open": 1842151,
       "open_time": "2026-12-07T04:34:30Z",
       "close_time": "2026-12-30T19:00:00Z",
       "event_start": "2026-12-28T22:00:00Z",
@@ -12855,19 +12857,19 @@
         "status": "active",
         "yes_bid_usd": 0.37,
         "yes_ask_usd": 0.38,
-        "last_price_usd": 0.37,
+        "last_price_usd": 0.38,
         "mid_usd": 0.375,
-        "volume_fp": 324256.96,
-        "open_interest_fp": 30529.98,
+        "volume_fp": 360100.85,
+        "open_interest_fp": 32592.45,
         "open_time": "2026-12-07T04:34:30Z",
         "created_time": "2026-12-07T04:06:22.747616Z",
         "close_time": "2026-12-30T19:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 1838740,
-        "seconds_since_created": 1840427,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 1842151,
+        "seconds_since_created": 1843838,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-26DEC28ARMYVT-ARMY",
@@ -12883,7 +12885,7 @@
       "p_market": 0.625,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 1838740,
+      "seconds_since_open": 1842151,
       "open_time": "2026-12-07T04:34:30Z",
       "close_time": "2026-12-30T19:00:00Z",
       "event_start": "2026-12-28T22:00:00Z",
@@ -12993,19 +12995,19 @@
         "status": "active",
         "yes_bid_usd": 0.62,
         "yes_ask_usd": 0.63,
-        "last_price_usd": 0.62,
+        "last_price_usd": 0.63,
         "mid_usd": 0.625,
-        "volume_fp": 310585.19,
-        "open_interest_fp": 26446.2,
+        "volume_fp": 344145.44,
+        "open_interest_fp": 28426.31,
         "open_time": "2026-12-07T04:34:30Z",
         "created_time": "2026-12-07T04:06:22.747616Z",
         "close_time": "2026-12-30T19:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 1838740,
-        "seconds_since_created": 1840427,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 1842151,
+        "seconds_since_created": 1843838,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-26DEC30LOUAUB-LOU",
@@ -13021,7 +13023,7 @@
       "p_market": 0.655,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 1838740,
+      "seconds_since_open": 1842151,
       "open_time": "2026-12-07T04:34:30Z",
       "close_time": "2027-01-01T16:30:00Z",
       "event_start": "2026-12-30T19:30:00Z",
@@ -13140,12 +13142,12 @@
         "open_time": "2026-12-07T04:34:30Z",
         "created_time": "2026-12-07T04:06:22.502163Z",
         "close_time": "2027-01-01T16:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 1838740,
-        "seconds_since_created": 1840427,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 1842151,
+        "seconds_since_created": 1843839,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-26DEC30LOUAUB-AUB",
@@ -13161,7 +13163,7 @@
       "p_market": 0.73,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 1838740,
+      "seconds_since_open": 1842151,
       "open_time": "2026-12-07T04:34:30Z",
       "close_time": "2027-01-01T16:30:00Z",
       "event_start": "2026-12-30T19:30:00Z",
@@ -13278,12 +13280,12 @@
         "open_time": "2026-12-07T04:34:30Z",
         "created_time": "2026-12-07T04:06:22.502163Z",
         "close_time": "2027-01-01T16:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 1838740,
-        "seconds_since_created": 1840427,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 1842151,
+        "seconds_since_created": 1843839,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-26DEC29OKSTCLEM-OKST",
@@ -13299,7 +13301,7 @@
       "p_market": 0.745,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 1838740,
+      "seconds_since_open": 1842151,
       "open_time": "2026-12-07T04:34:30Z",
       "close_time": "2026-12-31T22:30:00Z",
       "event_start": "2026-12-30T01:30:00Z",
@@ -13418,12 +13420,12 @@
         "open_time": "2026-12-07T04:34:30Z",
         "created_time": "2026-12-07T04:06:22.489113Z",
         "close_time": "2026-12-31T22:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 1838740,
-        "seconds_since_created": 1840427,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 1842151,
+        "seconds_since_created": 1843839,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-26DEC29OKSTCLEM-CLEM",
@@ -13439,7 +13441,7 @@
       "p_market": 0.54,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 1838740,
+      "seconds_since_open": 1842151,
       "open_time": "2026-12-07T04:34:30Z",
       "close_time": "2026-12-31T22:30:00Z",
       "event_start": "2026-12-30T01:30:00Z",
@@ -13558,12 +13560,12 @@
         "open_time": "2026-12-07T04:34:30Z",
         "created_time": "2026-12-07T04:06:22.489113Z",
         "close_time": "2026-12-31T22:30:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 1838740,
-        "seconds_since_created": 1840427,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 1842151,
+        "seconds_since_created": 1843839,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-26DEC29ECUSCAR-SCAR",
@@ -13572,14 +13574,14 @@
       "title": "South Carolina wins",
       "side": "yes",
       "price": 0.85,
-      "yes_bid": 0.0,
+      "yes_bid": 0.83,
       "yes_ask": 0.85,
       "p_a": null,
       "p_b": null,
-      "p_market": null,
+      "p_market": 0.84,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 1838740,
+      "seconds_since_open": 1842151,
       "open_time": "2026-12-07T04:34:30Z",
       "close_time": "2026-12-31T19:00:00Z",
       "event_start": "2026-12-29T22:00:00Z",
@@ -13598,11 +13600,11 @@
         {
           "id": "G02_PRICE_LIQUIDITY",
           "name": "Tradable price with acceptable spread & liquidity",
-          "status": "FAIL",
+          "status": "PASS",
           "evidence": {
-            "bid": 0.0,
+            "bid": 0.83,
             "ask": 0.85,
-            "spread": 0.85,
+            "spread": 0.02,
             "liquid": true
           },
           "detail": "Zero-price / no-book demo listings fail here (observed 2026-12-25 KXNBAGAME)."
@@ -13674,36 +13676,34 @@
           "detail": ""
         }
       ],
-      "gate_pass_rate": 0.75,
+      "gate_pass_rate": 1.0,
       "threshold": 0.75,
-      "failed_gates": [
-        "G02_PRICE_LIQUIDITY"
-      ],
-      "decision": "NO_TRADE",
-      "surface": "projection",
+      "failed_gates": [],
+      "decision": "TRADE",
+      "surface": "bet",
       "prereg_ok": true,
       "stake": null,
-      "reasoning": "Could not parse matchup teams from market rules (flagged for review). | 3/4 applicable gates passed (75.0%); threshold 75%; hard-veto failures: ['G02_PRICE_LIQUIDITY']; decision=NO_TRADE.",
+      "reasoning": "Could not parse matchup teams from market rules (flagged for review). | 4/4 applicable gates passed (100.0%); threshold 75%; hard-veto failures: none; decision=TRADE.",
       "snapshot": {
         "ticker": "KXNCAAFGAME-26DEC29ECUSCAR-SCAR",
         "event_ticker": "KXNCAAFGAME-26DEC29ECUSCAR",
         "title": "South Carolina wins",
         "status": "active",
-        "yes_bid_usd": 0.0,
+        "yes_bid_usd": 0.83,
         "yes_ask_usd": 0.85,
         "last_price_usd": 0.81,
-        "mid_usd": 0.425,
+        "mid_usd": 0.84,
         "volume_fp": 10.0,
         "open_interest_fp": 10.0,
         "open_time": "2026-12-07T04:34:30Z",
         "created_time": "2026-12-07T04:06:22.466334Z",
         "close_time": "2026-12-31T19:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 1838740,
-        "seconds_since_created": 1840427,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 1842151,
+        "seconds_since_created": 1843839,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     },
     {
       "ticker": "KXNCAAFGAME-26DEC29ECUSCAR-ECU",
@@ -13719,7 +13719,7 @@
       "p_market": 0.585,
       "disagreement": null,
       "blended_p": null,
-      "seconds_since_open": 1838740,
+      "seconds_since_open": 1842151,
       "open_time": "2026-12-07T04:34:30Z",
       "close_time": "2026-12-31T19:00:00Z",
       "event_start": "2026-12-29T22:00:00Z",
@@ -13838,12 +13838,12 @@
         "open_time": "2026-12-07T04:34:30Z",
         "created_time": "2026-12-07T04:06:22.466334Z",
         "close_time": "2026-12-31T19:00:00Z",
-        "retrieved_at": "2026-12-28T11:20:10.216883+00:00",
-        "seconds_since_open": 1838740,
-        "seconds_since_created": 1840427,
+        "retrieved_at": "2026-12-28T12:17:01.731506+00:00",
+        "seconds_since_open": 1842151,
+        "seconds_since_created": 1843839,
         "seconds_to_close": null
       },
-      "retrieved_at": "2026-12-28T11:20:10.216883+00:00"
+      "retrieved_at": "2026-12-28T12:17:01.731506+00:00"
     }
   ],
   "bets": [],
@@ -13858,24 +13858,24 @@
   "parlays": [],
   "injury_banner": {
     "NBA": {
-      "revision_time": "2026-12-28T11:20:06Z",
-      "retrieved_at": "2026-12-28T11:20:11.653398+00:00"
+      "revision_time": "2026-12-28T12:16:59Z",
+      "retrieved_at": "2026-12-28T12:17:03.692703+00:00"
     },
     "NFL": {
-      "revision_time": "2026-12-28T11:20:01Z",
-      "retrieved_at": "2026-12-28T11:20:11.935922+00:00"
+      "revision_time": "2026-12-28T12:17:03Z",
+      "retrieved_at": "2026-12-28T12:17:04.214537+00:00"
     },
     "NCAAF": {
-      "revision_time": "2026-12-28T11:20:08Z",
-      "retrieved_at": "2026-12-28T11:20:12.006440+00:00"
+      "revision_time": "2026-12-28T12:16:59Z",
+      "retrieved_at": "2026-12-28T12:17:04.591199+00:00"
     },
     "NCAAM": {
-      "revision_time": "2026-12-28T11:20:07Z",
-      "retrieved_at": "2026-12-28T11:20:12.083575+00:00"
+      "revision_time": "2026-12-28T12:16:59Z",
+      "retrieved_at": "2026-12-28T12:17:04.734925+00:00"
     },
     "NCAAW": {
-      "revision_time": "2026-12-28T11:20:02Z",
-      "retrieved_at": "2026-12-28T11:20:12.236887+00:00"
+      "revision_time": "2026-12-28T12:16:52Z",
+      "retrieved_at": "2026-12-28T12:17:04.810906+00:00"
     }
   },
   "rankings": {},
