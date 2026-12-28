@@ -1,8 +1,9 @@
 {
-  "ok": false,
-  "error": "handshake refused: HTTP/1.1 401 Unauthorized",
+  "ok": true,
   "rows": 0,
-  "ts_utc": "2026-12-28T05:42:12Z",
-  "seconds_requested": 120,
+  "ended": "time_budget",
+  "transport": "raw-socket (websockets library unavailable)",
+  "ts_utc": "2026-12-28T05:51:28Z",
+  "seconds_requested": 90,
   "watchlist_size": 3
 }
