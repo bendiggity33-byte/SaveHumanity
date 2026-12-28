@@ -1,0 +1,20 @@
+{
+  "preregistration_id": "SH-KALSHI4-726D6842-V1",
+  "session": "arena/726d6842-savehumanity",
+  "frozen_at_utc": "2026-12-28T07:00:00Z",
+  "note": "Written and hashed BEFORE any gate-count ablation, settlement PnL, or price-time outcome statistics were computed in this session. Thresholds below are frozen; changing them requires a new preregistration version. Historical counterfactuals never retroactively authorize live trades.",
+  "universe": {
+    "signals": "canonical data/savehumanity.db signals with markets.source='kalshi_demo' (89 rows expected) joined to validation_gates (10 rows/signal expected)",
+    "resolutions": "Kalshi DEMO finalized poll file data/sh8b3f2a9c_74c494d2_resolutions.jsonl cross-checked against ESPN verified finals data/finals/official_finals_feed.csv",
+    "excluded": "SEED_SYNTHETIC signals/games (never settle, never count toward ROI); series-initialization price moves with from_price=0"
+  },
+  "hypotheses": [
+    {"id": "H1-gate-count", "statement": "Counterfactual net ROI (after Kalshi taker fees) of stored live signals is monotone non-decreasing in required gates passed k for k=7..10, holding signal generation frozen.", "primary_metric": "net ROI at $10/unit stake, contracts=floor(units*10/price) using stored signal units (REJECTED signals with units=0 use 0.25u Low tier stake for counterfactual comparability, flagged)", "promotion_rule": "A k-variant may be PROPOSED for live demo only if settled counterfactual n>=30, net ROI>0, and Wilson 95% CI lower bound on win rate exceeds the stake-weighted breakeven win rate. Otherwise it remains research-only. No live threshold is changed by this session regardless of result (frozen canonical specs govern live trading)."},
+    {"id": "H2-price-time", "statement": ">= $0.10 moves with from_price>0 align with the eventual Kalshi resolution more often than chance (continuation), measured directionally: move sign vs (resolved_yes ? +1 : -1) using final to_price direction from from_price.", "primary_metric": "alignment rate by seconds-to-close bucket (<1h, 1-6h, 6-24h, >24h) and by market category; binomial p vs 0.5"},
+    {"id": "H3-synthetic-gates", "statement": "Under a seeded DGP where gates are informative about latent edge, higher required-gate-count k raises per-trade EV but lowers selection rate; under uninformative gates k changes selection only; under adversarial gates (pass prob higher when edge is fake) ROI is non-monotone. Frozen regimes: informative/independent/adversarial, 20000 opportunities each, seed 7266842.", "primary_metric": "net ROI and selection rate by k=0..10 per regime"},
+    {"id": "H4-injury-swing", "statement": "Full-game Monte Carlo (canonical simulate_game) injury swing (healthy minus reported win prob) is material (>=0.03) for a non-trivial share of player-OUT scenarios; redistribution dampens but does not erase the swing.", "primary_metric": "distribution of injury_swing over frozen synthetic roster scenarios derived from canonical players table structure"}
+  ],
+  "fees": {"model": "Kalshi taker fee_usd = ceil_to_cent(0.07 * contracts * price * (1-price)) per order; VERIFY against primary fee schedule (session #274 owns the official fee module; this is the long-standing published formula used by canonical staking.ev_per_contract with fee_rate=0.07)", "reporting": "gross and net ROI both reported"},
+  "settlement_rule": "A resting demo trade settles only when (a) Kalshi finalized result exists, or (b) ESPN verified final exists, with tier DUAL_SOURCE when both exist and agree, SINGLE_SOURCE otherwise, CONFLICT (no settle, flag) when they disagree. Seed/synthetic finals never settle demo trades.",
+  "multiple_testing": "Gate ablation k=0..10 and category slices are exploratory; H1 promotion rule above is the only confirmatory decision rule and uses n>=30 + CI criteria to resist data dredging."
+}
