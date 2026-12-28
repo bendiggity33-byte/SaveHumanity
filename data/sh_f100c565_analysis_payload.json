@@ -1,0 +1,607 @@
+{
+  "session_id": "sh_f100c565",
+  "generated_at_utc": "2026-12-28T00:30:57Z",
+  "source_db": "data/savehumanity.db (read-only)",
+  "table_counts": {
+    "games": 30,
+    "ingestions": 51,
+    "injuries": 20,
+    "injury_diffs": 0,
+    "ledger": 640,
+    "limitations_log": 84,
+    "market_resolutions": 0,
+    "markets": 26227,
+    "meta": 1,
+    "player_game_stats": 0,
+    "players": 60,
+    "portfolio_snapshots": 13,
+    "preregistrations": 11,
+    "price_moves": 4231,
+    "price_ticks": 35217,
+    "research_log": 0,
+    "settlements": 0,
+    "signals": 193,
+    "simulations": 52,
+    "sqlite_sequence": 15,
+    "suggestions": 13,
+    "team_abbreviations": 30,
+    "team_stats": 42,
+    "trades": 10,
+    "validation_gates": 1930,
+    "weather_actuals": 0,
+    "weather_events": 6,
+    "weather_revisions": 18
+  },
+  "category_summary": [
+    {
+      "category": "Other",
+      "markets": 10686,
+      "avg_yes_mid": 0.1844,
+      "markets_with_volume": 1704,
+      "total_volume": 211436
+    },
+    {
+      "category": "NBA",
+      "markets": 9796,
+      "avg_yes_mid": 0.1332,
+      "markets_with_volume": 451,
+      "total_volume": 4670756
+    },
+    {
+      "category": "NFL",
+      "markets": 4569,
+      "avg_yes_mid": 0.0522,
+      "markets_with_volume": 190,
+      "total_volume": 23085463
+    },
+    {
+      "category": "NCAA Football",
+      "markets": 368,
+      "avg_yes_mid": 0.118,
+      "markets_with_volume": 38,
+      "total_volume": 10155138
+    },
+    {
+      "category": "NCAA Men's Basketball",
+      "markets": 333,
+      "avg_yes_mid": 0.0552,
+      "markets_with_volume": 3,
+      "total_volume": 1297331
+    },
+    {
+      "category": "Crypto",
+      "markets": 255,
+      "avg_yes_mid": 0.0,
+      "markets_with_volume": 0,
+      "total_volume": 0
+    },
+    {
+      "category": "Weather",
+      "markets": 120,
+      "avg_yes_mid": 0.0,
+      "markets_with_volume": 0,
+      "total_volume": 0
+    },
+    {
+      "category": "NCAA Women's Basketball",
+      "markets": 100,
+      "avg_yes_mid": 0.02,
+      "markets_with_volume": 1,
+      "total_volume": 46
+    }
+  ],
+  "league_summary": [
+    {
+      "league": "none",
+      "markets": 11061
+    },
+    {
+      "league": "NBA",
+      "markets": 9796
+    },
+    {
+      "league": "NFL",
+      "markets": 4569
+    },
+    {
+      "league": "NCAA-FB",
+      "markets": 368
+    },
+    {
+      "league": "NCAA-MB",
+      "markets": 332
+    },
+    {
+      "league": "NCAA-WB",
+      "markets": 100
+    },
+    {
+      "league": "NCAA Men's Basketball",
+      "markets": 1
+    }
+  ],
+  "signals_summary": {
+    "total": 193,
+    "by_decision": {
+      "REJECT": 181,
+      "BET": 12
+    },
+    "by_strategy": {
+      "SH-STRAT-001-fullgame-dual-estimator": 24,
+      "SH-STRAT-002-player-prop-edge-z": 24,
+      "SH-STRAT-001-fullgame-dual-estimator-v2": 28,
+      "SH-STRAT-002-player-prop-edge-z-v2": 28,
+      "SH-STRAT-005-market-slate-neutral-fullgame-v1": 89
+    },
+    "ev_mean": -0.0538,
+    "ev_median": -0.0236,
+    "units_mean": 0.3951,
+    "units_median": 0.0
+  },
+  "gate_ranking": [
+    {
+      "gate_name": "RISK_LIMITS",
+      "evaluations": 193,
+      "passed": 42,
+      "failed": 151,
+      "pass_rate": 0.2176
+    },
+    {
+      "gate_name": "EDGE_EV",
+      "evaluations": 193,
+      "passed": 59,
+      "failed": 134,
+      "pass_rate": 0.3057
+    },
+    {
+      "gate_name": "PROVENANCE",
+      "evaluations": 193,
+      "passed": 89,
+      "failed": 104,
+      "pass_rate": 0.4611
+    },
+    {
+      "gate_name": "LIQUIDITY",
+      "evaluations": 193,
+      "passed": 91,
+      "failed": 102,
+      "pass_rate": 0.4715
+    },
+    {
+      "gate_name": "AGREEMENT",
+      "evaluations": 193,
+      "passed": 130,
+      "failed": 63,
+      "pass_rate": 0.6736
+    },
+    {
+      "gate_name": "EDGE_VS_MARKET",
+      "evaluations": 89,
+      "passed": 67,
+      "failed": 22,
+      "pass_rate": 0.7528
+    },
+    {
+      "gate_name": "FRESHNESS",
+      "evaluations": 193,
+      "passed": 170,
+      "failed": 23,
+      "pass_rate": 0.8808
+    },
+    {
+      "gate_name": "CONCENTRATION",
+      "evaluations": 193,
+      "passed": 193,
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    {
+      "gate_name": "EVENT_INTEGRITY",
+      "evaluations": 89,
+      "passed": 89,
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    {
+      "gate_name": "INJURY_RISK",
+      "evaluations": 104,
+      "passed": 104,
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    {
+      "gate_name": "LUCK_BAND",
+      "evaluations": 104,
+      "passed": 104,
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    {
+      "gate_name": "SAMPLE_MC",
+      "evaluations": 193,
+      "passed": 193,
+      "failed": 0,
+      "pass_rate": 1.0
+    }
+  ],
+  "threshold_sweep": [
+    {
+      "threshold_pct": 50,
+      "signals_eligible": 193,
+      "pct_of_signals": 100.0
+    },
+    {
+      "threshold_pct": 60,
+      "signals_eligible": 185,
+      "pct_of_signals": 95.85
+    },
+    {
+      "threshold_pct": 70,
+      "signals_eligible": 123,
+      "pct_of_signals": 63.73
+    },
+    {
+      "threshold_pct": 75,
+      "signals_eligible": 49,
+      "pct_of_signals": 25.39
+    },
+    {
+      "threshold_pct": 80,
+      "signals_eligible": 49,
+      "pct_of_signals": 25.39
+    },
+    {
+      "threshold_pct": 90,
+      "signals_eligible": 8,
+      "pct_of_signals": 4.15
+    },
+    {
+      "threshold_pct": 100,
+      "signals_eligible": 1,
+      "pct_of_signals": 0.52
+    }
+  ],
+  "trades_summary": {
+    "total": 10,
+    "by_status": {
+      "closed": 2,
+      "resting": 8
+    },
+    "by_source": {
+      "kalshi_demo": 10
+    },
+    "rows": [
+      {
+        "id": 1,
+        "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+        "side": "yes",
+        "contracts": 125,
+        "price_usd": 0.02,
+        "units": 0.25,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "status": "closed",
+        "outcome": null,
+        "pnl_usd": -1.25,
+        "source": "kalshi_demo"
+      },
+      {
+        "id": 2,
+        "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+        "side": "yes",
+        "contracts": 6,
+        "price_usd": 0.39,
+        "units": 0.25,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "status": "closed",
+        "outcome": null,
+        "pnl_usd": 0.66,
+        "source": "kalshi_demo"
+      },
+      {
+        "id": 3,
+        "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+        "side": "yes",
+        "contracts": 6,
+        "price_usd": 0.36,
+        "units": 0.25,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "status": "resting",
+        "outcome": null,
+        "pnl_usd": null,
+        "source": "kalshi_demo"
+      },
+      {
+        "id": 4,
+        "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+        "side": "yes",
+        "contracts": 10,
+        "price_usd": 0.25,
+        "units": 0.25,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "status": "resting",
+        "outcome": null,
+        "pnl_usd": null,
+        "source": "kalshi_demo"
+      },
+      {
+        "id": 5,
+        "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+        "side": "yes",
+        "contracts": 6,
+        "price_usd": 0.37,
+        "units": 0.25,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "status": "resting",
+        "outcome": null,
+        "pnl_usd": null,
+        "source": "kalshi_demo"
+      },
+      {
+        "id": 6,
+        "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+        "side": "yes",
+        "contracts": 8,
+        "price_usd": 0.29,
+        "units": 0.25,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "status": "resting",
+        "outcome": null,
+        "pnl_usd": null,
+        "source": "kalshi_demo"
+      },
+      {
+        "id": 7,
+        "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+        "side": "yes",
+        "contracts": 7,
+        "price_usd": 0.35,
+        "units": 0.25,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "status": "resting",
+        "outcome": null,
+        "pnl_usd": null,
+        "source": "kalshi_demo"
+      },
+      {
+        "id": 8,
+        "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+        "side": "yes",
+        "contracts": 9,
+        "price_usd": 0.27,
+        "units": 0.25,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "status": "resting",
+        "outcome": null,
+        "pnl_usd": null,
+        "source": "kalshi_demo"
+      },
+      {
+        "id": 9,
+        "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+        "side": "yes",
+        "contracts": 8,
+        "price_usd": 0.29,
+        "units": 0.25,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "status": "resting",
+        "outcome": null,
+        "pnl_usd": null,
+        "source": "kalshi_demo"
+      },
+      {
+        "id": 10,
+        "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+        "side": "yes",
+        "contracts": 11,
+        "price_usd": 0.21,
+        "units": 0.25,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "status": "resting",
+        "outcome": null,
+        "pnl_usd": null,
+        "source": "kalshi_demo"
+      }
+    ]
+  },
+  "price_moves_summary": {
+    "total_moves": 4231,
+    "moves_ge_010": 4231,
+    "news_status_counts": {
+      "NO_NEWS_FOUND": 3793,
+      "NEWS_FETCH_FAILED: HTTP Error 503: Service Unavailable": 387,
+      "NEWS_FETCH_FAILED: HTTP Error 429: Too Many Requests": 27,
+      "LINKED": 21,
+      "PENDING_NEWS_LOOKUP": 3
+    },
+    "top_moves": [
+      {
+        "ticker": "KXNFLRRYDS-26DEC25BUFDEN-DENJCOLEMAN20-45",
+        "ts": 1798242271.0185595,
+        "from_price": 0.0,
+        "to_price": 0.995,
+        "move_usd": 0.995,
+        "news_status": "NO_NEWS_FOUND",
+        "has_news_url": false
+      },
+      {
+        "ticker": "KXNBATOTAL-26DEC25PHILAL-208",
+        "ts": 1798243173.9639394,
+        "from_price": 0.0,
+        "to_price": 0.995,
+        "move_usd": 0.995,
+        "news_status": "NO_NEWS_FOUND",
+        "has_news_url": false
+      },
+      {
+        "ticker": "KXNFLREC-26DEC25BUFDEN-BUFKCOLEMAN0-1",
+        "ts": 1798243173.944116,
+        "from_price": 0.0,
+        "to_price": 0.995,
+        "move_usd": 0.995,
+        "news_status": "NO_NEWS_FOUND",
+        "has_news_url": false
+      },
+      {
+        "ticker": "KXNFLRRYDS-26DEC25BUFDEN-BUFJCOOK4-75",
+        "ts": 1798243173.9563541,
+        "from_price": 0.0,
+        "to_price": 0.995,
+        "move_usd": 0.995,
+        "news_status": "NO_NEWS_FOUND",
+        "has_news_url": false
+      },
+      {
+        "ticker": "KXNBA3PT-26DEC25OKCMIN-MINDDIVINCENZO0-1",
+        "ts": 1798248883.814558,
+        "from_price": 0.0,
+        "to_price": 0.995,
+        "move_usd": 0.995,
+        "news_status": "NO_NEWS_FOUND",
+        "has_news_url": false
+      },
+      {
+        "ticker": "KXNBA3PT-26DEC25OKCMIN-MINDDIVINCENZO0-2",
+        "ts": 1798250974.1344354,
+        "from_price": 0.0,
+        "to_price": 0.995,
+        "move_usd": 0.995,
+        "news_status": "NO_NEWS_FOUND",
+        "has_news_url": false
+      },
+      {
+        "ticker": "KXNBA3PT-26DEC25OKCMIN-MINDDIVINCENZO0-3",
+        "ts": 1798251821.7883728,
+        "from_price": 0.0,
+        "to_price": 0.995,
+        "move_usd": 0.995,
+        "news_status": "NO_NEWS_FOUND",
+        "has_news_url": false
+      },
+      {
+        "ticker": "KXNFLRRYDS-26DEC25LARSEA-SEAEWILSON23-56",
+        "ts": 1798251822.1134374,
+        "from_price": 0.0,
+        "to_price": 0.995,
+        "move_usd": 0.995,
+        "news_status": "NEWS_FETCH_FAILED: HTTP Error 503: Service Unavailable",
+        "has_news_url": false
+      },
+      {
+        "ticker": "KXNFLRECYDS-26DEC25LARSEA-LARKWILLIAMS23-5",
+        "ts": 1798253815.3927875,
+        "from_price": 0.0,
+        "to_price": 0.995,
+        "move_usd": 0.995,
+        "news_status": "NO_NEWS_FOUND",
+        "has_news_url": false
+      },
+      {
+        "ticker": "KXNBATOTAL-26DEC25PHILAL-208",
+        "ts": 1798243352.8154824,
+        "from_price": 0.0,
+        "to_price": 0.99,
+        "move_usd": 0.99,
+        "news_status": "NO_NEWS_FOUND",
+        "has_news_url": false
+      },
+      {
+        "ticker": "KXNBATOTAL-26DEC25PHILAL-208",
+        "ts": 1798240976.9963331,
+        "from_price": 0.0,
+        "to_price": 0.985,
+        "move_usd": 0.985,
+        "news_status": "NO_NEWS_FOUND",
+        "has_news_url": false
+      },
+      {
+        "ticker": "KXNBATOTAL-26DEC25PHILAL-208",
+        "ts": 1798241348.7607872,
+        "from_price": 0.0,
+        "to_price": 0.98,
+        "move_usd": 0.98,
+        "news_status": "NO_NEWS_FOUND",
+        "has_news_url": false
+      },
+      {
+        "ticker": "KXNBATOTAL-26DEC26MEMLAC-193",
+        "ts": 1798256426.6433783,
+        "from_price": 0.0,
+        "to_price": 0.955,
+        "move_usd": 0.955,
+        "news_status": "NEWS_FETCH_FAILED: HTTP Error 503: Service Unavailable",
+        "has_news_url": false
+      },
+      {
+        "ticker": "KXNBATOTAL-26DEC26CHAATL-187",
+        "ts": 1798256426.3769023,
+        "from_price": 0.0,
+        "to_price": 0.95,
+        "move_usd": 0.95,
+        "news_status": "NEWS_FETCH_FAILED: HTTP Error 503: Service Unavailable",
+        "has_news_url": false
+      },
+      {
+        "ticker": "KXNBATOTAL-26DEC26TORORL-188",
+        "ts": 1798256426.5266821,
+        "from_price": 0.0,
+        "to_price": 0.95,
+        "move_usd": 0.95,
+        "news_status": "NEWS_FETCH_FAILED: HTTP Error 503: Service Unavailable",
+        "has_news_url": false
+      }
+    ]
+  },
+  "price_ticks_summary": {
+    "total_ticks": 35217,
+    "distinct_tickers": 26228,
+    "min_ts": 1798247713.7675705,
+    "max_ts": 1798320002.1352,
+    "avg_yes_mid": 0.194,
+    "min_seconds_to_close": -14674.224504470825,
+    "max_seconds_to_close": 22088678.248260975
+  },
+  "simulations_summary": {
+    "total": 52,
+    "abs_disagreement_mean": 0.1838,
+    "abs_disagreement_median": 0.1358,
+    "abs_inj_swing_mean": 0.0203,
+    "abs_inj_swing_max": 0.0812
+  },
+  "weather_summary": {
+    "events": 6,
+    "revision_stats": [
+      {
+        "ticker": "KXHIGH-SEED-DEMO",
+        "revisions": 18,
+        "min_forecast": 58.5,
+        "max_forecast": 61.0,
+        "spread": 2.5
+      }
+    ]
+  },
+  "ledger_integrity": {
+    "total_entries": 640,
+    "prev_hash_chain_breaks": 0,
+    "by_kind": {
+      "preregistration": 322,
+      "pick": 193,
+      "parlay_candidate": 39,
+      "pipeline_run": 13,
+      "auth_check": 21,
+      "exit_evaluation": 7,
+      "collect_run": 33,
+      "demo_order": 10,
+      "exit": 2
+    }
+  }
+}

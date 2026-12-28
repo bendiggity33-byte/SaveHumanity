@@ -1,0 +1,228 @@
+{
+  "session_id": "sh_f100c565",
+  "generated_at_utc": "2026-12-28T00:31:53Z",
+  "sources": [
+    "data/sh8b3f2a9c_8753329b_time_price.jsonl",
+    "data/sh8b3f2a9c_74c494d2_resolutions.jsonl"
+  ],
+  "ticks": {
+    "total": 428676,
+    "bad_lines": 0,
+    "distinct_tickers": 16799,
+    "min_ts": 1798175188,
+    "max_ts": 1798413596,
+    "top_prefixes": [
+      [
+        "KXNFLRECYDS",
+        29165
+      ],
+      [
+        "KXNFLTD",
+        26020
+      ],
+      [
+        "KXNFLSPREAD",
+        21036
+      ],
+      [
+        "KXESOCCERGAME",
+        20288
+      ],
+      [
+        "KXMAXSHARDINGTEST",
+        20195
+      ],
+      [
+        "KXRAINSHARD2",
+        15890
+      ],
+      [
+        "KXNFLTOTAL",
+        13552
+      ],
+      [
+        "KXPRESNOMD",
+        13213
+      ],
+      [
+        "KXPRESNOMR",
+        11326
+      ],
+      [
+        "KXPRESPERSON",
+        11173
+      ],
+      [
+        "KXNBA1HTEAMTOTAL",
+        10176
+      ],
+      [
+        "KXMARMAD",
+        10095
+      ]
+    ],
+    "spread_sample_n": 9329,
+    "spread_mean_usd": 0.2758,
+    "spread_median_usd": 0.01
+  },
+  "jumps_ge_010": {
+    "total": 25238,
+    "up": 12275,
+    "down": 12963,
+    "reverted_next_tick": 19049,
+    "continued_next_tick": 2800,
+    "flat_next_tick": 1716,
+    "reversion_rate": 0.8084,
+    "continuation_rate": 0.1188,
+    "top_prefixes": [
+      [
+        "KXNBA1HTEAMTOTAL",
+        6629
+      ],
+      [
+        "KXNBA4QTOTAL",
+        2218
+      ],
+      [
+        "KXNFLRECYDS",
+        1488
+      ],
+      [
+        "KXNFLTDPROT",
+        1194
+      ],
+      [
+        "KXNBA3QTOTAL",
+        824
+      ],
+      [
+        "KXNBA2H",
+        818
+      ],
+      [
+        "KXNBA2QTOTAL",
+        775
+      ],
+      [
+        "KXNBA4Q",
+        631
+      ],
+      [
+        "KXNBAREB",
+        586
+      ],
+      [
+        "KXNBA1QTOTAL",
+        561
+      ]
+    ],
+    "top_jumps": [
+      {
+        "ticker": "KXNBAGAME-26DEC27OKCHOU-HOU",
+        "ts": 1798413541,
+        "from": 0.005,
+        "to": 1.0,
+        "delta": 0.995
+      },
+      {
+        "ticker": "KXRAIN-26DEC27-STL",
+        "ts": 1798386183,
+        "from": 1.0,
+        "to": 0.01,
+        "delta": -0.99
+      },
+      {
+        "ticker": "KXRAIN-26DEC27-SGF",
+        "ts": 1798386183,
+        "from": 1.0,
+        "to": 0.01,
+        "delta": -0.99
+      },
+      {
+        "ticker": "KXRAIN-26DEC27-SFO",
+        "ts": 1798386183,
+        "from": 1.0,
+        "to": 0.01,
+        "delta": -0.99
+      },
+      {
+        "ticker": "KXRAIN-26DEC27-PVD",
+        "ts": 1798386183,
+        "from": 1.0,
+        "to": 0.01,
+        "delta": -0.99
+      },
+      {
+        "ticker": "KXRAIN-26DEC27-MCI",
+        "ts": 1798386183,
+        "from": 1.0,
+        "to": 0.01,
+        "delta": -0.99
+      },
+      {
+        "ticker": "KXRAIN-26DEC27-BOS",
+        "ts": 1798386183,
+        "from": 1.0,
+        "to": 0.01,
+        "delta": -0.99
+      },
+      {
+        "ticker": "KXRAIN-26DEC27-SGF",
+        "ts": 1798300594,
+        "from": 0.015,
+        "to": 1.0,
+        "delta": 0.985
+      },
+      {
+        "ticker": "KXRAIN-26DEC27-DEN",
+        "ts": 1798300594,
+        "from": 0.015,
+        "to": 1.0,
+        "delta": 0.985
+      },
+      {
+        "ticker": "KXBTC-26DEC2617-B47375",
+        "ts": 1798265240,
+        "from": 1.0,
+        "to": 0.02,
+        "delta": -0.98
+      }
+    ]
+  },
+  "resolutions": {
+    "total_resolved_tickers": 314,
+    "by_outcome": {
+      "no": 267,
+      "yes": 47
+    },
+    "top_prefixes": [
+      [
+        "KXBTC",
+        160
+      ],
+      [
+        "KXRAIN",
+        84
+      ],
+      [
+        "KXNBAGAME",
+        22
+      ],
+      [
+        "KXNFLGAME",
+        20
+      ],
+      [
+        "KXDOGE15M",
+        16
+      ],
+      [
+        "KXHIGHNY",
+        12
+      ]
+    ],
+    "matched_with_ticks": 219,
+    "brier_first_observed": 0.3549,
+    "brier_last_observed": 0.4445
+  }
+}
