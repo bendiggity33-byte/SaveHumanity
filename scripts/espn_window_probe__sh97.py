@@ -8,7 +8,7 @@ limits, single day) so the window adapter can be fixed on evidence.
 
 Properties (audited in tests/test_espn_window_probe__sh97.py):
 - GET requests only, to site.api.espn.com scoreboard paths.
-- No credentials, no Kalshi host, no order/portfolio path, no DB writes.
+- No credentials, no Kalshi host, no order or account endpoints, no DB writes.
 - stdlib only; writes data/espn_window_probe__sh97.json.
 """
 from __future__ import annotations
