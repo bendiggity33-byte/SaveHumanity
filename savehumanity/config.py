@@ -191,6 +191,21 @@ class Config:
         # series in the demo DB verified: V.League 1 titles are goals/BTTS
         # soccer markets; artist-streams titles are Luminate music streams):
         "KXVLEAGUE1": "Soccer", "KXARTISTSTREAMSY": "Culture",
+        # Fourth wave (session arena/ff24f1a9, 2026-12-28, Issue #261; every
+        # title verified in data/savehumanity.db): hourly/15m FX pairs
+        # ("Will USD/SGD be above 1.3008...?", USDINR, USD/CNY ...),
+        # city temperature series ("Will the temp in Chicago ... above
+        # 38.99...?"), Billboard Mexico chart novelty markets, Truflation
+        # commodity index, Talen Energy generation (Companies), quick-settle
+        # novelty math markets ("1+1 = 3"), Trump-endorsement / Mamdani
+        # executive-order politics markets:
+        "KXUSD": "Finance (FX)", "KXTEMP": "Weather",
+        "KX1SONGMEXICO": "Culture", "KX2SONGMEXICO": "Culture",
+        "KXTRUEV": "Commodities", "KXTLNA": "Companies",
+        # NOTE: KXQUICKSETTLE intentionally stays "Other": session sh_6cc22927
+        # pinned it as a mystery/joke series (test_snowm_series_categorize_as_weather).
+        "KXTRUMPENDORSEMENTS": "Politics", "KXTRUMPVH": "Politics",
+        "KXMAMDANIEO": "Politics",
     })
 
     @classmethod
@@ -244,6 +259,10 @@ def categorize_series(ticker_or_series: str, cfg: Config) -> str:
     # every title is "Snow in <city> ... Above N inches" (session sh_6cc22927).
     first_token = s.replace("_", "-").split("-")[0] if s else ""
     if first_token.endswith("SNOWM"):
+        return "Weather"
+    # Fourth wave (arena/ff24f1a9, Issue #261): glued SNOW suffix without the
+    # monthly M (KXNORTHSTARSNOW, titles "Above 255 inches" snowfall totals).
+    if first_token.endswith("SNOW"):
         return "Weather"
     tokens = {t for t in s.replace("_", "-").split("-") if t}
     # series tickers glue the asset token to the KX prefix (KXPERP, KXBTC...):

@@ -1,0 +1,1528 @@
+{
+  "amendment": "KXQUICKSETTLE (72 rows) reverted to Other per sh_6cc22927 pinned test; net updated=11339, remaining_other=161. DB sha256_after superseded by post-amendment hash recorded in PR body.",
+  "by_series": {
+    "KX1SONGMEXICO|Other->Culture": 25,
+    "KX2SONGMEXICO|Other->Culture": 25,
+    "KXAAAGASCDAK|Other->Commodities": 5,
+    "KXAAAGASCDAL|Other->Commodities": 5,
+    "KXAAAGASCDAR|Other->Commodities": 5,
+    "KXAAAGASCDAZ|Other->Commodities": 5,
+    "KXAAAGASCDCA|Other->Commodities": 5,
+    "KXAAAGASCDCO|Other->Commodities": 5,
+    "KXAAAGASCDCT|Other->Commodities": 5,
+    "KXAAAGASCDDE|Other->Commodities": 5,
+    "KXAAAGASCDFL|Other->Commodities": 5,
+    "KXAAAGASCDGA|Other->Commodities": 5,
+    "KXAAAGASCDHI|Other->Commodities": 5,
+    "KXAAAGASCDIA|Other->Commodities": 5,
+    "KXAAAGASCDID|Other->Commodities": 5,
+    "KXAAAGASCDIL|Other->Commodities": 5,
+    "KXAAAGASCDIN|Other->Commodities": 5,
+    "KXAAAGASCDKS|Other->Commodities": 5,
+    "KXAAAGASCDKY|Other->Commodities": 5,
+    "KXAAAGASCDLA|Other->Commodities": 5,
+    "KXAAAGASCDMA|Other->Commodities": 5,
+    "KXAAAGASCDMD|Other->Commodities": 5,
+    "KXAAAGASCDME|Other->Commodities": 5,
+    "KXAAAGASCDMI|Other->Commodities": 5,
+    "KXAAAGASCDMN|Other->Commodities": 5,
+    "KXAAAGASCDMO|Other->Commodities": 5,
+    "KXAAAGASCDMS|Other->Commodities": 5,
+    "KXAAAGASCDMT|Other->Commodities": 5,
+    "KXAAAGASCDNC|Other->Commodities": 5,
+    "KXAAAGASCDND|Other->Commodities": 5,
+    "KXAAAGASCDNE|Other->Commodities": 5,
+    "KXAAAGASCDNH|Other->Commodities": 5,
+    "KXAAAGASCDNJ|Other->Commodities": 5,
+    "KXAAAGASCDNM|Other->Commodities": 5,
+    "KXAAAGASCDNV|Other->Commodities": 5,
+    "KXAAAGASCDNY|Other->Commodities": 5,
+    "KXAAAGASCDOH|Other->Commodities": 5,
+    "KXAAAGASCDOK|Other->Commodities": 5,
+    "KXAAAGASCDOR|Other->Commodities": 5,
+    "KXAAAGASCDPA|Other->Commodities": 5,
+    "KXAAAGASCDRI|Other->Commodities": 5,
+    "KXAAAGASCDSC|Other->Commodities": 5,
+    "KXAAAGASCDSD|Other->Commodities": 5,
+    "KXAAAGASCDTN|Other->Commodities": 5,
+    "KXAAAGASCDTX|Other->Commodities": 5,
+    "KXAAAGASCDUT|Other->Commodities": 5,
+    "KXAAAGASCDVA|Other->Commodities": 5,
+    "KXAAAGASCDVT|Other->Commodities": 5,
+    "KXAAAGASCDWA|Other->Commodities": 5,
+    "KXAAAGASCDWI|Other->Commodities": 5,
+    "KXAAAGASCDWV|Other->Commodities": 5,
+    "KXAAAGASCDWY|Other->Commodities": 5,
+    "KXAAAGASD|Other->Commodities": 17,
+    "KXABASPREAD|Other->Intl Basketball": 12,
+    "KXABATOTAL|Other->Intl Basketball": 11,
+    "KXACTBLUETOP|Other->Politics": 5,
+    "KXAFCCL1HBTTS|Other->Soccer": 1,
+    "KXAFCCL1HSPREAD|Other->Soccer": 2,
+    "KXAFCCL1HTOTAL|Other->Soccer": 4,
+    "KXAFCCL1H|Other->Soccer": 3,
+    "KXAFCCLFTTS|Other->Soccer": 3,
+    "KXAFCCLSCORE|Other->Soccer": 30,
+    "KXAFCCLTEAMTOTAL|Other->Soccer": 6,
+    "KXAHLGAME|Other->Intl Hockey": 6,
+    "KXALEAGUE1HBTTS|Other->Soccer": 2,
+    "KXALEAGUE1HSPREAD|Other->Soccer": 4,
+    "KXALEAGUE1HTOTAL|Other->Soccer": 8,
+    "KXALEAGUE1H|Other->Soccer": 6,
+    "KXALEAGUEBTTS|Other->Soccer": 1,
+    "KXALEAGUEGAME|Other->Soccer": 6,
+    "KXALEAGUESPREAD|Other->Soccer": 5,
+    "KXALEAGUETOTAL|Other->Soccer": 9,
+    "KXALEAGUEWBTTS|Other->Soccer": 2,
+    "KXALEAGUEWGAME|Other->Soccer": 3,
+    "KXALEAGUEWSPREAD|Other->Soccer": 8,
+    "KXALEAGUEWTOTAL|Other->Soccer": 12,
+    "KXAPRPOTUS|Other->Politics": 8,
+    "KXARGLNBGAME|Other->Soccer": 6,
+    "KXARTISTSTREAMSY|Other->Culture": 3,
+    "KXBABELMANDEBWEEKLY|Other->Economics": 12,
+    "KXBBLGAME|Other->Intl Basketball": 4,
+    "KXBBLSPREAD|Other->Intl Basketball": 36,
+    "KXBBLTOTAL|Other->Intl Basketball": 36,
+    "KXBELGIANPLBTTS|Other->Soccer": 5,
+    "KXBELGIANPLSPREAD|Other->Soccer": 20,
+    "KXBELGIANPLTOTAL|Other->Soccer": 30,
+    "KXBNBD|Other->Crypto": 40,
+    "KXBNBLGAME|Other->Intl Basketball": 6,
+    "KXBNB|Other->Crypto": 40,
+    "KXBOSPORUSWEEKLY|Other->Economics": 8,
+    "KXBOSSNOWM|Other->Weather": 6,
+    "KXBOTOLABTTS|Other->Soccer": 2,
+    "KXBOTOLAGAME|Other->Soccer": 6,
+    "KXBOTOLASPREAD|Other->Soccer": 8,
+    "KXBOTOLATOTAL|Other->Soccer": 12,
+    "KXBSLSPREAD|Other->Intl Basketball": 36,
+    "KXBSLTOTAL|Other->Intl Basketball": 33,
+    "KXBUNDESLIGAGAME|Other->Soccer": 18,
+    "KXBWISNOWM|Other->Weather": 6,
+    "KXCBAGAME|Other->Intl Basketball": 4,
+    "KXCBASPREAD|Other->Intl Basketball": 36,
+    "KXCBATOTAL|Other->Intl Basketball": 33,
+    "KXCHISNOWM|Other->Weather": 6,
+    "KXCLESNOWM|Other->Weather": 6,
+    "KXCLTSNOWM|Other->Weather": 6,
+    "KXCMHSNOWM|Other->Weather": 6,
+    "KXCRYPTOLEAD15M|Other->Crypto": 195,
+    "KXCS2GAME|Other->Esports": 22,
+    "KXCS2MAP|Other->Esports": 32,
+    "KXCS2TOTALMAPS|Other->Esports": 7,
+    "KXDCSNOWM|Other->Weather": 7,
+    "KXDEMOFUTHOURLY|Other->Perps/Futures": 14,
+    "KXDENSNOWM|Other->Weather": 6,
+    "KXDETSNOWM|Other->Weather": 6,
+    "KXDIESELD|Other->Commodities": 21,
+    "KXDOGED|Other->Crypto": 27,
+    "KXDOGE|Other->Crypto": 27,
+    "KXDOTA2GAME|Other->Esports": 18,
+    "KXDOTA2MAP|Other->Esports": 40,
+    "KXDOTA2TOTALMAPS|Other->Esports": 8,
+    "KXDSMSNOWM|Other->Weather": 6,
+    "KXEBASKETBALLGAME|Other->Esports": 132,
+    "KXEFLCHAMPIONSHIP1HBTTS|Other->Soccer": 12,
+    "KXEFLCHAMPIONSHIP1HSPREAD|Other->Soccer": 24,
+    "KXEFLCHAMPIONSHIP1HTOTAL|Other->Soccer": 48,
+    "KXEFLCHAMPIONSHIP1H|Other->Soccer": 36,
+    "KXEFLL11HBTTS|Other->Soccer": 12,
+    "KXEFLL11HSPREAD|Other->Soccer": 24,
+    "KXEFLL11HTOTAL|Other->Soccer": 48,
+    "KXEFLL11H|Other->Soccer": 36,
+    "KXEFLL1GAME|Other->Soccer": 9,
+    "KXEFLL1SPREAD|Other->Soccer": 1,
+    "KXEFLL2BTTS|Other->Soccer": 12,
+    "KXEFLL2SPREAD|Other->Soccer": 48,
+    "KXEFLL2TOTAL|Other->Soccer": 72,
+    "KXEFOOTBALLGAME|Other->Esports": 56,
+    "KXELHGAME|Other->Intl Hockey": 6,
+    "KXENGNLBTTS|Other->Soccer": 12,
+    "KXENGNLSPREAD|Other->Soccer": 48,
+    "KXENGNLTOTAL|Other->Soccer": 72,
+    "KXEOWEEK|Other->Politics": 4,
+    "KXEPL1HBTTS|Other->Soccer": 3,
+    "KXEPL1HSCORE|Other->Soccer": 43,
+    "KXEPL1HSPREAD|Other->Soccer": 6,
+    "KXEPL1HTOTAL|Other->Soccer": 12,
+    "KXEPL1H|Other->Soccer": 9,
+    "KXEPL2HBTTS|Other->Soccer": 3,
+    "KXEPL2HSPREAD|Other->Soccer": 6,
+    "KXEPL2HTOTAL|Other->Soccer": 9,
+    "KXEPL2H|Other->Soccer": 9,
+    "KXEPLBTTS|Other->Soccer": 1,
+    "KXEPLFTTS|Other->Soccer": 9,
+    "KXEPLSCORE|Other->Soccer": 102,
+    "KXEPLSPREAD|Other->Soccer": 4,
+    "KXEPLTEAMTOTAL|Other->Soccer": 18,
+    "KXEPLTOTAL|Other->Soccer": 6,
+    "KXESOCCERGAME|Other->Esports": 939,
+    "KXEUROCUPGAME|Other->Intl Basketball": 16,
+    "KXEUROLEAGUEGAME|Other->Intl Basketball": 10,
+    "KXEWRSNOWM|Other->Weather": 6,
+    "KXGOODHOPEWEEKLY|Other->Economics": 10,
+    "KXHORMUZMAX|Other->Economics": 7,
+    "KXHORMUZPEAK|Other->Economics": 11,
+    "KXHORMUZWEEKLY|Other->Economics": 18,
+    "KXHYPED|Other->Crypto": 40,
+    "KXHYPE|Other->Crypto": 40,
+    "KXIDNSLBTTS|Other->Soccer": 4,
+    "KXIDNSLSPREAD|Other->Soccer": 20,
+    "KXIDNSLTOTAL|Other->Soccer": 26,
+    "KXINDSNOWM|Other->Weather": 6,
+    "KXISLGAME|Other->Intl Basketball": 4,
+    "KXISLSPREAD|Other->Intl Basketball": 12,
+    "KXISLTOTAL|Other->Intl Basketball": 11,
+    "KXISRPLGAME|Other->Soccer": 9,
+    "KXITFDOUBLES|Other->Tennis": 4,
+    "KXITFMATCH|Other->Tennis": 10,
+    "KXITFSETWINNER|Other->Tennis": 24,
+    "KXITFWDOUBLES|Other->Tennis": 6,
+    "KXITFWMATCH|Other->Tennis": 12,
+    "KXITFWSETWINNER|Other->Tennis": 24,
+    "KXJBLEAGUEGAME|Other->Intl Basketball": 2,
+    "KXJBLEAGUESPREAD|Other->Intl Basketball": 120,
+    "KXJBLEAGUETOTAL|Other->Intl Basketball": 110,
+    "KXKBLGAME|Other->Intl Basketball": 2,
+    "KXKBLSPREAD|Other->Intl Basketball": 24,
+    "KXKBLTOTAL|Other->Intl Basketball": 22,
+    "KXKHLGAME|Other->Intl Hockey": 12,
+    "KXLALIGACORNERS|Other->Soccer": 5,
+    "KXLALIGAGAME|Other->Soccer": 9,
+    "KXLALIGATCORNERS|Other->Soccer": 2,
+    "KXLBPRCGAME|Other->Intl Basketball": 6,
+    "KXLIDOMGAME|Other->Baseball": 4,
+    "KXLIDOMSPREAD|Other->Baseball": 8,
+    "KXLIDOMTOTAL|Other->Baseball": 6,
+    "KXLIGAMXGAME|Other->Soccer": 12,
+    "KXLIGAPORTUGAL2GAME|Other->Soccer": 6,
+    "KXLIGAPORTUGALBTTS|Other->Soccer": 2,
+    "KXLIGAPORTUGALGAME|Other->Soccer": 3,
+    "KXLIGAPORTUGALSPREAD|Other->Soccer": 8,
+    "KXLIGAPORTUGALTOTAL|Other->Soccer": 12,
+    "KXLIGMAGGAME|Other->Intl Hockey": 12,
+    "KXLKLSPREAD|Other->Intl Basketball": 12,
+    "KXLKLTOTAL|Other->Intl Basketball": 11,
+    "KXLMPGAME|Other->Baseball": 10,
+    "KXLMPSPREAD|Other->Baseball": 24,
+    "KXLMPTOTAL|Other->Baseball": 18,
+    "KXLNBELITESPREAD|Other->Intl Basketball": 12,
+    "KXLNBELITETOTAL|Other->Intl Basketball": 11,
+    "KXMALACCAWEEKLY|Other->Economics": 8,
+    "KXMAMDANIEO|Other->Politics": 1,
+    "KXMKESNOWM|Other->Weather": 6,
+    "KXMSNSNOWM|Other->Weather": 6,
+    "KXMSPSNOWM|Other->Weather": 6,
+    "KXMVECROSSCATEGORY0|Other->Multivariate (MVE)": 19,
+    "KXMVECROSSCATEGORY|Other->Multivariate (MVE)": 1104,
+    "KXMVEONEMISS|Other->Multivariate (MVE)": 836,
+    "KXNBBGAME|Other->Intl Basketball": 12,
+    "KXNBLGAME|Other->Intl Basketball": 2,
+    "KXNBLSPREAD|Other->Intl Basketball": 12,
+    "KXNBLTOTAL|Other->Intl Basketball": 11,
+    "KXNHL1PSPREAD|Other->NHL": 14,
+    "KXNHL1PTOTAL|Other->NHL": 21,
+    "KXNHL1P|Other->NHL": 21,
+    "KXNHL2PSPREAD|Other->NHL": 14,
+    "KXNHL2PTOTAL|Other->NHL": 21,
+    "KXNHL2P|Other->NHL": 21,
+    "KXNHL3PSPREAD|Other->NHL": 14,
+    "KXNHL3PTOTAL|Other->NHL": 21,
+    "KXNHL3P|Other->NHL": 21,
+    "KXNHLF10G|Other->NHL": 7,
+    "KXNHLGAME|Other->NHL": 10,
+    "KXNHLOT|Other->NHL": 7,
+    "KXNHLSPREAD|Other->NHL": 28,
+    "KXNHLTEAMTOTAL|Other->NHL": 70,
+    "KXNHLTOTAL|Other->NHL": 63,
+    "KXNORTHSTARSNOW|Other->Weather": 2,
+    "KXNYCSNOWM|Other->Weather": 6,
+    "KXODIMATCH|Other->Cricket": 16,
+    "KXOPENSOURCESHARE|Other->Tech/Science": 9,
+    "KXPANAMAWEEKLY|Other->Economics": 11,
+    "KXPHILSNOWM|Other->Weather": 6,
+    "KXPITSNOWM|Other->Weather": 6,
+    "KXPLKGAME|Other->Intl Basketball": 8,
+    "KXPVDSNOWM|Other->Weather": 6,
+    "KXPWMSNOWM|Other->Weather": 6,
+    "KXQUICKSETTLE|Other->Culture": 72,
+    "KXRAINABQM|Other->Weather": 7,
+    "KXRAINATLM|Other->Weather": 7,
+    "KXRAINAUSM|Other->Weather": 7,
+    "KXRAINBOSM|Other->Weather": 7,
+    "KXRAINCHIM|Other->Weather": 7,
+    "KXRAINCLLM|Other->Weather": 7,
+    "KXRAINCLTM|Other->Weather": 7,
+    "KXRAINCMHM|Other->Weather": 7,
+    "KXRAINDALM|Other->Weather": 7,
+    "KXRAINDCM|Other->Weather": 7,
+    "KXRAINDENM|Other->Weather": 7,
+    "KXRAINDTWM|Other->Weather": 7,
+    "KXRAINEWRM|Other->Weather": 7,
+    "KXRAINHOUM|Other->Weather": 7,
+    "KXRAININDM|Other->Weather": 7,
+    "KXRAINLAXM|Other->Weather": 7,
+    "KXRAINLEXM|Other->Weather": 7,
+    "KXRAINLVM|Other->Weather": 7,
+    "KXRAINMCIM|Other->Weather": 7,
+    "KXRAINMIAM|Other->Weather": 7,
+    "KXRAINMINM|Other->Weather": 7,
+    "KXRAINMKEM|Other->Weather": 7,
+    "KXRAINNAPAM|Other->Weather": 6,
+    "KXRAINNOLAM|Other->Weather": 7,
+    "KXRAINNYCM|Other->Weather": 7,
+    "KXRAINOKCM|Other->Weather": 7,
+    "KXRAINORLM|Other->Weather": 7,
+    "KXRAINPHILM|Other->Weather": 10,
+    "KXRAINPHXM|Other->Weather": 7,
+    "KXRAINPITM|Other->Weather": 7,
+    "KXRAINPVDM|Other->Weather": 7,
+    "KXRAINSATXM|Other->Weather": 7,
+    "KXRAINSEAM|Other->Weather": 7,
+    "KXRAINSFOM|Other->Weather": 7,
+    "KXRAINSGFM|Other->Weather": 7,
+    "KXRAINSHARD2|Other->Weather": 35,
+    "KXRAINSLCM|Other->Weather": 7,
+    "KXRAINSTLM|Other->Weather": 7,
+    "KXRAINTPAM|Other->Weather": 7,
+    "KXRAINTTNM|Other->Weather": 7,
+    "KXRAINWPBM|Other->Weather": 7,
+    "KXSAUDIPLGAME|Other->Soccer": 9,
+    "KXSCOCHAMPBTTS|Other->Soccer": 3,
+    "KXSCOCHAMPSPREAD|Other->Soccer": 12,
+    "KXSCOCHAMPTOTAL|Other->Soccer": 18,
+    "KXSCOTTISHPREM1HBTTS|Other->Soccer": 5,
+    "KXSCOTTISHPREM1HSPREAD|Other->Soccer": 10,
+    "KXSCOTTISHPREM1HTOTAL|Other->Soccer": 20,
+    "KXSCOTTISHPREM1H|Other->Soccer": 15,
+    "KXSCOTTISHPREMGAME|Other->Soccer": 12,
+    "KXSEASNOWM|Other->Weather": 6,
+    "KXSERIEAGAME|Other->Soccer": 9,
+    "KXSERIEBBTTS|Other->Soccer": 1,
+    "KXSERIEBSPREAD|Other->Soccer": 4,
+    "KXSERIEBTOTAL|Other->Soccer": 6,
+    "KXSGFSNOWM|Other->Weather": 6,
+    "KXSHIBAD|Other->Crypto": 25,
+    "KXSHIBA|Other->Crypto": 25,
+    "KXSHLGAME|Other->Intl Hockey": 10,
+    "KXSLCSNOWM|Other->Weather": 6,
+    "KXSOLD|Other->Crypto": 75,
+    "KXSOLE|Other->Crypto": 75,
+    "KXSTLSNOWM|Other->Weather": 6,
+    "KXSUEZWEEKLY|Other->Economics": 11,
+    "KXT20MATCH|Other->Cricket": 12,
+    "KXTAIWANSTRAITWEEKLY|Other->Economics": 9,
+    "KXTEMPCHIHS|Other->Weather": 20,
+    "KXTEMPLAXHS|Other->Weather": 20,
+    "KXTEMPMIAH|Other->Weather": 20,
+    "KXTEMPNYCHS|Other->Weather": 20,
+    "KXTHAIL1BTTS|Other->Soccer": 4,
+    "KXTHAIL1GAME|Other->Soccer": 6,
+    "KXTHAIL1SPREAD|Other->Soccer": 16,
+    "KXTHAIL1TOTAL|Other->Soccer": 24,
+    "KXTLNA|Other->Companies": 3,
+    "KXTRUEV|Other->Commodities": 15,
+    "KXTRUMPACTD|Other->Politics": 1,
+    "KXTRUMPACT|Other->Politics": 7,
+    "KXTRUMPAPPROVE|Other->Politics": 9,
+    "KXTRUMPENDORSEMENTS|Other->Politics": 3,
+    "KXTRUMPNOMNUM|Other->Politics": 5,
+    "KXTRUMPPHOTO|Other->Mentions": 6,
+    "KXTRUMPVH|Other->Politics": 1,
+    "KXTRUTHSOCIALD|Other->Mentions": 8,
+    "KXTRUTHSOCIAL|Other->Mentions": 7,
+    "KXTSAD|Other->Economics": 15,
+    "KXTTNSNOWM|Other->Weather": 6,
+    "KXTXERCOTPEAKD|Other->Weather": 19,
+    "KXUAEPLGAME|Other->Soccer": 9,
+    "KXUSDCNH15M|Other->Finance (FX)": 1,
+    "KXUSDCNHAH|Other->Finance (FX)": 40,
+    "KXUSDCNY15M|Other->Finance (FX)": 1,
+    "KXUSDCNYAD|Other->Finance (FX)": 20,
+    "KXUSDCNYAH|Other->Finance (FX)": 20,
+    "KXUSDCZK15M|Other->Finance (FX)": 1,
+    "KXUSDCZKAH|Other->Finance (FX)": 40,
+    "KXUSDHKD15M|Other->Finance (FX)": 1,
+    "KXUSDHKDAH|Other->Finance (FX)": 40,
+    "KXUSDHUF15M|Other->Finance (FX)": 1,
+    "KXUSDHUFAH|Other->Finance (FX)": 40,
+    "KXUSDIDR15M|Other->Finance (FX)": 1,
+    "KXUSDIDRAH|Other->Finance (FX)": 40,
+    "KXUSDINRAD|Other->Finance (FX)": 20,
+    "KXUSDKRW15M|Other->Finance (FX)": 1,
+    "KXUSDKRWAH|Other->Finance (FX)": 40,
+    "KXUSDMYR15M|Other->Finance (FX)": 1,
+    "KXUSDMYRAH|Other->Finance (FX)": 40,
+    "KXUSDPHP15M|Other->Finance (FX)": 1,
+    "KXUSDPHPAH|Other->Finance (FX)": 40,
+    "KXUSDPLN15M|Other->Finance (FX)": 1,
+    "KXUSDPLNAH|Other->Finance (FX)": 40,
+    "KXUSDSGD15M|Other->Finance (FX)": 1,
+    "KXUSDSGDAH|Other->Finance (FX)": 40,
+    "KXUSDTHB15M|Other->Finance (FX)": 1,
+    "KXUSDTHBAH|Other->Finance (FX)": 40,
+    "KXUSDTRY15M|Other->Finance (FX)": 1,
+    "KXUSDTRYAH|Other->Finance (FX)": 40,
+    "KXUSDTWD15M|Other->Finance (FX)": 1,
+    "KXUSDTWDAH|Other->Finance (FX)": 40,
+    "KXUSDZAR15M|Other->Finance (FX)": 1,
+    "KXUSDZARAH|Other->Finance (FX)": 40,
+    "KXVHAPRPOTUS|Other->Politics": 8,
+    "KXVLEAGUE1BTTS|Other->Soccer": 1,
+    "KXVLEAGUE1SPREAD|Other->Soccer": 4,
+    "KXVLEAGUE1TOTAL|Other->Soccer": 6,
+    "KXVTBSPREAD|Other->Intl Basketball": 12,
+    "KXVTBTOTAL|Other->Intl Basketball": 11,
+    "KXWT20MATCH|Other->Cricket": 8,
+    "KXWTIW|Other->Commodities": 27,
+    "KXXRPD|Other->Crypto": 1387,
+    "KXXRP|Other->Crypto": 1471,
+    "KXYTVIEWSHIGH|Other->Culture": 262,
+    "KXYTVIEWSW|Other->Culture": 18
+  },
+  "db_sha256_after": "5c7bb0d6c437bc202c4738260f815a29a57f3c4fd9d11dd96ac93a25862f37f8",
+  "db_sha256_before": "480b9a8ad748cc83552cf6a54c3a7df8b21e8d726187b7edf44e8b9a3a4fa48b",
+  "evidence_titles": {
+    "KX1SONGMEXICO->Culture": [
+      "Will Tus Mentiras be #1 on the Billboard Mexico Songs chart during the week of Jan 16, 2027?"
+    ],
+    "KX2SONGMEXICO->Culture": [
+      "Will Tus Mentiras be #2 on the Billboard Mexico Songs chart during the week of Jan 16, 2027?"
+    ],
+    "KXAAAGASCDAK->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDAL->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDAR->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDAZ->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDCA->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDCO->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDCT->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDDE->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDFL->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDGA->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDHI->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDIA->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDID->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDIL->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDIN->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDKS->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDKY->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDLA->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDMA->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDMD->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDME->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDMI->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDMN->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDMO->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDMS->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDMT->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDNC->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDND->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDNE->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDNH->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDNJ->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDNM->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDNV->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDNY->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDOH->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDOK->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDOR->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDPA->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDRI->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDSC->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDSD->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDTN->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDTX->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDUT->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDVA->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDVT->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDWA->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDWI->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDWV->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASCDWY->Commodities": [
+      "Will gas prices show a small increase?"
+    ],
+    "KXAAAGASD->Commodities": [
+      "Will average **gas prices** be above $3.3900?"
+    ],
+    "KXABASPREAD->Intl Basketball": [
+      "U-BT Cluj-Napoca wins by over 6.5 points"
+    ],
+    "KXABATOTAL->Intl Basketball": [
+      "Over 199.5 points scored"
+    ],
+    "KXACTBLUETOP->Politics": [
+      "Will Kelly Morrison be the top ActBlue fundraiser on Jan 1 at 10:00 AM ET?"
+    ],
+    "KXAFCCL1H->Soccer": [
+      "Al Wasl wins 1st Half"
+    ],
+    "KXAFCCL1HBTTS->Soccer": [
+      "Both teams score in the 1st Half?"
+    ],
+    "KXAFCCL1HSPREAD->Soccer": [
+      "Al Wasl wins by more than 1.5 goals in the 1st Half"
+    ],
+    "KXAFCCL1HTOTAL->Soccer": [
+      "Over 3.5 1H goals scored"
+    ],
+    "KXAFCCLFTTS->Soccer": [
+      "Will Al Wasl FC record the first goal of the game?"
+    ],
+    "KXAFCCLSCORE->Soccer": [
+      "Final score Al Nassr Club wins 5-2?"
+    ],
+    "KXAFCCLTEAMTOTAL->Soccer": [
+      "Will Al Wasl score over 2.5 goals?"
+    ],
+    "KXAHLGAME->Intl Hockey": [
+      "Tucson Roadrunners wins"
+    ],
+    "KXALEAGUE1H->Soccer": [
+      "Tie 1st Half"
+    ],
+    "KXALEAGUE1HBTTS->Soccer": [
+      "Both teams score in the 1st Half?"
+    ],
+    "KXALEAGUE1HSPREAD->Soccer": [
+      "Melbourne City wins by more than 1.5 goals in the 1st Half"
+    ],
+    "KXALEAGUE1HTOTAL->Soccer": [
+      "Over 3.5 1H goals scored"
+    ],
+    "KXALEAGUEBTTS->Soccer": [
+      "Both Teams To Score"
+    ],
+    "KXALEAGUEGAME->Soccer": [
+      "Wellington wins"
+    ],
+    "KXALEAGUESPREAD->Soccer": [
+      "Western Sydney Wanderers wins by more than 3.5 goals?"
+    ],
+    "KXALEAGUETOTAL->Soccer": [
+      "Will over 6.5 goals be scored?"
+    ],
+    "KXALEAGUEWBTTS->Soccer": [
+      "Both Teams To Score"
+    ],
+    "KXALEAGUEWGAME->Soccer": [
+      "Tie is the result"
+    ],
+    "KXALEAGUEWSPREAD->Soccer": [
+      "Sydney FC wins by more than 2.5 goals?"
+    ],
+    "KXALEAGUEWTOTAL->Soccer": [
+      "Will over 5.5 goals be scored?"
+    ],
+    "KXAPRPOTUS->Politics": [
+      "Will the President's approval rating be above 38.3 according to RealClearPolitics?"
+    ],
+    "KXARGLNBGAME->Soccer": [
+      "Independiente de Oliva wins"
+    ],
+    "KXARTISTSTREAMSY->Culture": [
+      "Will Rihanna have 14500000000 Streams on Luminate during January 01 - December 31, 2026?"
+    ],
+    "KXBABELMANDEBWEEKLY->Economics": [
+      "Will there be more than 230 transit calls through the Bab el-Mandeb Strait from Dec 28, 2026 to Jan 3, 2027?"
+    ],
+    "KXBBLGAME->Intl Basketball": [
+      "TBB Trier wins"
+    ],
+    "KXBBLSPREAD->Intl Basketball": [
+      "Phoenix Hagen wins by over 6.5 points"
+    ],
+    "KXBBLTOTAL->Intl Basketball": [
+      "Over 199.5 points scored"
+    ],
+    "KXBELGIANPLBTTS->Soccer": [
+      "Both Teams To Score"
+    ],
+    "KXBELGIANPLSPREAD->Soccer": [
+      "La Louviere wins by more than 2.5 goals?"
+    ],
+    "KXBELGIANPLTOTAL->Soccer": [
+      "Will over 5.5 goals be scored?"
+    ],
+    "KXBNB->Crypto": [
+      "BNB price on Dec 27, 2026?"
+    ],
+    "KXBNBD->Crypto": [
+      "BNB price on Dec 27, 2026?"
+    ],
+    "KXBNBLGAME->Intl Basketball": [
+      "BC Polytechnica Dupnitsa wins"
+    ],
+    "KXBOSPORUSWEEKLY->Economics": [
+      "Will there be more than 400 transit calls through the Bosporus Strait from Dec 28, 2026 to Jan 3, 2027?"
+    ],
+    "KXBOSSNOWM->Weather": [
+      "Snow in Boston \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXBOTOLABTTS->Soccer": [
+      "Both Teams To Score"
+    ],
+    "KXBOTOLAGAME->Soccer": [
+      "Wydad wins"
+    ],
+    "KXBOTOLASPREAD->Soccer": [
+      "Maghreb F\u00e8s wins by more than 2.5 goals?"
+    ],
+    "KXBOTOLATOTAL->Soccer": [
+      "Will over 5.5 goals be scored?"
+    ],
+    "KXBSLSPREAD->Intl Basketball": [
+      "Merkezefendi Belediyesi Denizli Basket wins by over 6.5 points"
+    ],
+    "KXBSLTOTAL->Intl Basketball": [
+      "Over 199.5 points scored"
+    ],
+    "KXBUNDESLIGAGAME->Soccer": [
+      "Tie is the result"
+    ],
+    "KXBWISNOWM->Weather": [
+      "Snow in Baltimore \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXCBAGAME->Intl Basketball": [
+      "Ningbo Rockets wins"
+    ],
+    "KXCBASPREAD->Intl Basketball": [
+      "Jilin Northeast Tigers wins by over 6.5 points"
+    ],
+    "KXCBATOTAL->Intl Basketball": [
+      "Over 199.5 points scored"
+    ],
+    "KXCHISNOWM->Weather": [
+      "Snow in Chicago (O'Hare) \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXCLESNOWM->Weather": [
+      "Snow in Cleveland \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXCLTSNOWM->Weather": [
+      "Snow in Charlotte, NC \u00b7 January 2027 \u00b7 Above 6 inches"
+    ],
+    "KXCMHSNOWM->Weather": [
+      "Snow in Columbus, OH \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXCRYPTOLEAD15M->Crypto": [
+      "Which of these cryptocurrencies will have the highest return from Dec 26 - 12:00AM EST to 12:15AM EST?"
+    ],
+    "KXCS2GAME->Esports": [
+      "WW Team wins"
+    ],
+    "KXCS2MAP->Esports": [
+      "WW Team wins map 2"
+    ],
+    "KXCS2TOTALMAPS->Esports": [
+      "Will over 2.5 maps be played?"
+    ],
+    "KXDCSNOWM->Weather": [
+      "Snow in Washington DC \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXDEMOFUTHOURLY->Perps/Futures": [
+      "Demo BTC at or above 49365.47 USD"
+    ],
+    "KXDENSNOWM->Weather": [
+      "Snow in Denver \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXDETSNOWM->Weather": [
+      "Snow in Detroit \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXDIESELD->Commodities": [
+      "Will Diesel Price on December 26, 2026 be above $5.025?"
+    ],
+    "KXDOGE->Crypto": [
+      "Dogecoin price range on Dec 27, 2026?"
+    ],
+    "KXDOGED->Crypto": [
+      "Dogecoin price on Dec 27, 2026?"
+    ],
+    "KXDOTA2GAME->Esports": [
+      "Yellow Submarine wins"
+    ],
+    "KXDOTA2MAP->Esports": [
+      "Natus Vincere wins map 2"
+    ],
+    "KXDOTA2TOTALMAPS->Esports": [
+      "Will over 2.5 maps be played?"
+    ],
+    "KXDSMSNOWM->Weather": [
+      "Snow in Des Moines \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXEBASKETBALLGAME->Esports": [
+      "Denver Nuggets (Melo) wins"
+    ],
+    "KXEFLCHAMPIONSHIP1H->Soccer": [
+      "Tie 1st Half"
+    ],
+    "KXEFLCHAMPIONSHIP1HBTTS->Soccer": [
+      "Both teams score in the 1st Half?"
+    ],
+    "KXEFLCHAMPIONSHIP1HSPREAD->Soccer": [
+      "Blackburn wins by more than 1.5 goals in the 1st Half"
+    ],
+    "KXEFLCHAMPIONSHIP1HTOTAL->Soccer": [
+      "Over 3.5 1H goals scored"
+    ],
+    "KXEFLL11H->Soccer": [
+      "Tie 1st Half"
+    ],
+    "KXEFLL11HBTTS->Soccer": [
+      "Both teams score in the 1st Half?"
+    ],
+    "KXEFLL11HSPREAD->Soccer": [
+      "Stockport wins by more than 1.5 goals in the 1st Half"
+    ],
+    "KXEFLL11HTOTAL->Soccer": [
+      "Over 3.5 1H goals scored"
+    ],
+    "KXEFLL1GAME->Soccer": [
+      "Tie is the result"
+    ],
+    "KXEFLL1SPREAD->Soccer": [
+      "Huddersfield wins by more than 3.5 goals?"
+    ],
+    "KXEFLL2BTTS->Soccer": [
+      "Both Teams To Score"
+    ],
+    "KXEFLL2SPREAD->Soccer": [
+      "Colchester wins by more than 2.5 goals?"
+    ],
+    "KXEFLL2TOTAL->Soccer": [
+      "Will over 5.5 goals be scored?"
+    ],
+    "KXEFOOTBALLGAME->Esports": [
+      "Houston (Sheerpy) wins"
+    ],
+    "KXELHGAME->Intl Hockey": [
+      "HC Vitkovice wins"
+    ],
+    "KXENGNLBTTS->Soccer": [
+      "Both Teams To Score"
+    ],
+    "KXENGNLSPREAD->Soccer": [
+      "Fylde wins by more than 2.5 goals?"
+    ],
+    "KXENGNLTOTAL->Soccer": [
+      "Will over 5.5 goals be scored?"
+    ],
+    "KXEOWEEK->Politics": [
+      "Will the President sign at least 4 Executive Orders between Dec 27, 2026 and Jan 2, 2027?"
+    ],
+    "KXEPL1H->Soccer": [
+      "Tie 1st Half"
+    ],
+    "KXEPL1HBTTS->Soccer": [
+      "Both teams score in the 1st Half?"
+    ],
+    "KXEPL1HSCORE->Soccer": [
+      "Will the 1st half score be Crystal Palace wins 3-1?"
+    ],
+    "KXEPL1HSPREAD->Soccer": [
+      "Crystal Palace wins by more than 1.5 goals in the 1st Half"
+    ],
+    "KXEPL1HTOTAL->Soccer": [
+      "Over 3.5 1H goals scored"
+    ],
+    "KXEPL2H->Soccer": [
+      "Tie 2nd Half"
+    ],
+    "KXEPL2HBTTS->Soccer": [
+      "Both teams score in the 2nd Half?"
+    ],
+    "KXEPL2HSPREAD->Soccer": [
+      "Crystal Palace wins by more than 1.5 goals in the 2nd Half"
+    ],
+    "KXEPL2HTOTAL->Soccer": [
+      "Over 2.5 2H goals scored"
+    ],
+    "KXEPLBTTS->Soccer": [
+      "Both Teams To Score"
+    ],
+    "KXEPLFTTS->Soccer": [
+      "Will no goal be scored?"
+    ],
+    "KXEPLSCORE->Soccer": [
+      "Final score Crystal Palace wins 4-3?"
+    ],
+    "KXEPLSPREAD->Soccer": [
+      "Leeds United wins by more than 2.5 goals?"
+    ],
+    "KXEPLTEAMTOTAL->Soccer": [
+      "Will Crystal Palace score over 2.5 goals?"
+    ],
+    "KXEPLTOTAL->Soccer": [
+      "Will over 5.5 goals be scored?"
+    ],
+    "KXESOCCERGAME->Esports": [
+      "Game ends in a tie"
+    ],
+    "KXEUROCUPGAME->Intl Basketball": [
+      "Turk Telekom wins"
+    ],
+    "KXEUROLEAGUEGAME->Intl Basketball": [
+      "Panathinaikos BC wins"
+    ],
+    "KXEWRSNOWM->Weather": [
+      "Snow in Newark \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXGOODHOPEWEEKLY->Economics": [
+      "Will there be more than 600 transit calls through the Cape of Good Hope from Dec 28, 2026 to Jan 3, 2027?"
+    ],
+    "KXHORMUZMAX->Economics": [
+      "Will January 3 be the day with the most transit calls through the Strait of Hormuz (12/28 - 1/3)?"
+    ],
+    "KXHORMUZPEAK->Economics": [
+      "Will the highest single-day number of transit calls through the Strait of Hormuz be more than 9 from Dec 28, 2026 to Jan 3, 2027?"
+    ],
+    "KXHORMUZWEEKLY->Economics": [
+      "Will there be more than 50 transit calls through the Strait of Hormuz from Dec 28, 2026 to Jan 3, 2027?"
+    ],
+    "KXHYPE->Crypto": [
+      "HYPE price on Dec 27, 2026?"
+    ],
+    "KXHYPED->Crypto": [
+      "HYPE price on Dec 27, 2026?"
+    ],
+    "KXIDNSLBTTS->Soccer": [
+      "Both Teams To Score"
+    ],
+    "KXIDNSLSPREAD->Soccer": [
+      "Garuda Yaksa wins by more than 2.5 goals?"
+    ],
+    "KXIDNSLTOTAL->Soccer": [
+      "Will over 5.5 goals be scored?"
+    ],
+    "KXINDSNOWM->Weather": [
+      "Snow in Indianapolis \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXISLGAME->Intl Basketball": [
+      "Hapoel Jerusalem wins"
+    ],
+    "KXISLSPREAD->Intl Basketball": [
+      "Maccabi Tel-Aviv wins by over 6.5 points"
+    ],
+    "KXISLTOTAL->Intl Basketball": [
+      "Over 199.5 points scored"
+    ],
+    "KXISRPLGAME->Soccer": [
+      "Tie is the result"
+    ],
+    "KXITFDOUBLES->Tennis": [
+      "Vuk Radjenovic / Ali Yazdani wins"
+    ],
+    "KXITFMATCH->Tennis": [
+      "Pyotr Nesterov wins"
+    ],
+    "KXITFSETWINNER->Tennis": [
+      "Ryuki Matsuda wins Set 1"
+    ],
+    "KXITFWDOUBLES->Tennis": [
+      "Selina Dal / Yasmin Ezzat wins"
+    ],
+    "KXITFWMATCH->Tennis": [
+      "Ada Kumru wins"
+    ],
+    "KXITFWSETWINNER->Tennis": [
+      "Ella Seidel wins Set 1"
+    ],
+    "KXJBLEAGUEGAME->Intl Basketball": [
+      "Sun Rockers Shibuya wins"
+    ],
+    "KXJBLEAGUESPREAD->Intl Basketball": [
+      "Shinshu Brave Warriors wins by over 6.5 points"
+    ],
+    "KXJBLEAGUETOTAL->Intl Basketball": [
+      "Over 204.5 points scored"
+    ],
+    "KXKBLGAME->Intl Basketball": [
+      "Wonju DB Promy wins"
+    ],
+    "KXKBLSPREAD->Intl Basketball": [
+      "Wonju DB Promy wins by over 6.5 points"
+    ],
+    "KXKBLTOTAL->Intl Basketball": [
+      "Over 204.5 points scored"
+    ],
+    "KXKHLGAME->Intl Hockey": [
+      "Sibir Novosibirsk wins"
+    ],
+    "KXLALIGACORNERS->Soccer": [
+      "9+ total corners"
+    ],
+    "KXLALIGAGAME->Soccer": [
+      "Tie is the result"
+    ],
+    "KXLALIGATCORNERS->Soccer": [
+      "Real Madrid: 8+ corners"
+    ],
+    "KXLBPRCGAME->Intl Basketball": [
+      "Cangrejeros de Santurce wins"
+    ],
+    "KXLIDOMGAME->Baseball": [
+      "Estrellas Orientales wins"
+    ],
+    "KXLIDOMSPREAD->Baseball": [
+      "Will the Estrellas Orientales win by over 3.5 runs?"
+    ],
+    "KXLIDOMTOTAL->Baseball": [
+      "Over 6.5 runs scored?"
+    ],
+    "KXLIGAMXGAME->Soccer": [
+      "Tie is the result"
+    ],
+    "KXLIGAPORTUGAL2GAME->Soccer": [
+      "Tie is the result"
+    ],
+    "KXLIGAPORTUGALBTTS->Soccer": [
+      "Both Teams To Score"
+    ],
+    "KXLIGAPORTUGALGAME->Soccer": [
+      "Tie is the result"
+    ],
+    "KXLIGAPORTUGALSPREAD->Soccer": [
+      "Vicente Barcelos wins by more than 2.5 goals?"
+    ],
+    "KXLIGAPORTUGALTOTAL->Soccer": [
+      "Will over 5.5 goals be scored?"
+    ],
+    "KXLIGMAGGAME->Intl Hockey": [
+      "Aigles de Nice wins"
+    ],
+    "KXLKLSPREAD->Intl Basketball": [
+      "BC Zalgiris Kaunas wins by over 6.5 points"
+    ],
+    "KXLKLTOTAL->Intl Basketball": [
+      "Over 224.5 points scored"
+    ],
+    "KXLMPGAME->Baseball": [
+      "Aguilas de Mexicali wins"
+    ],
+    "KXLMPSPREAD->Baseball": [
+      "Will the Yaquis de Obregon win by over 3.5 runs?"
+    ],
+    "KXLMPTOTAL->Baseball": [
+      "Over 6.5 runs scored?"
+    ],
+    "KXLNBELITESPREAD->Intl Basketball": [
+      "Sluc Nancy Basket wins by over 6.5 points"
+    ],
+    "KXLNBELITETOTAL->Intl Basketball": [
+      "Over 199.5 points scored"
+    ],
+    "KXMALACCAWEEKLY->Economics": [
+      "Will there be more than 1700 transit calls through the Malacca Strait from Dec 28, 2026 to Jan 3, 2027?"
+    ],
+    "KXMAMDANIEO->Politics": [
+      "Will Mamdani sign above 0 executive orders between Dec 27, 2026 and Jan 2, 2027?"
+    ],
+    "KXMKESNOWM->Weather": [
+      "Snow in Milwaukee \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXMSNSNOWM->Weather": [
+      "Snow in Madison \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXMSPSNOWM->Weather": [
+      "Snow in Minneapolis \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXMVECROSSCATEGORY->Multivariate (MVE)": [
+      "yes Miami (FL),yes Detroit"
+    ],
+    "KXMVECROSSCATEGORY0->Multivariate (MVE)": [
+      "yes Arizona,yes Miami"
+    ],
+    "KXMVEONEMISS->Multivariate (MVE)": [
+      "yes Sun Rockers Shibuya,yes Utah,yes Miami,yes Columbus"
+    ],
+    "KXNBBGAME->Intl Basketball": [
+      "EC Pinheiros SP wins"
+    ],
+    "KXNBLGAME->Intl Basketball": [
+      "Sydney Kings wins"
+    ],
+    "KXNBLSPREAD->Intl Basketball": [
+      "Tasmania JackJumpers wins by over 6.5 points"
+    ],
+    "KXNBLTOTAL->Intl Basketball": [
+      "Over 199.5 points scored"
+    ],
+    "KXNHL1P->NHL": [
+      "1st period tie"
+    ],
+    "KXNHL1PSPREAD->NHL": [
+      "Philadelphia wins 1st Period by over 1.5 goals"
+    ],
+    "KXNHL1PTOTAL->NHL": [
+      "1st Period: Over 2.5 goals scored"
+    ],
+    "KXNHL2P->NHL": [
+      "2nd period tie"
+    ],
+    "KXNHL2PSPREAD->NHL": [
+      "Philadelphia wins 2nd Period by over 1.5 goals"
+    ],
+    "KXNHL2PTOTAL->NHL": [
+      "2nd Period: Over 2.5 goals scored"
+    ],
+    "KXNHL3P->NHL": [
+      "3rd period tie"
+    ],
+    "KXNHL3PSPREAD->NHL": [
+      "Philadelphia wins 3rd Period by over 1.5 goals"
+    ],
+    "KXNHL3PTOTAL->NHL": [
+      "3rd Period: Over 2.5 goals scored"
+    ],
+    "KXNHLF10G->NHL": [
+      "Either team to score in the first 10 minutes"
+    ],
+    "KXNHLGAME->NHL": [
+      "Nashville wins"
+    ],
+    "KXNHLOT->NHL": [
+      "Game goes to overtime"
+    ],
+    "KXNHLSPREAD->NHL": [
+      "Vegas wins by over 2.5 goals"
+    ],
+    "KXNHLTEAMTOTAL->NHL": [
+      "Philadelphia over 5.5 goals scored"
+    ],
+    "KXNHLTOTAL->NHL": [
+      "Full Game: Over 8.5 goals scored"
+    ],
+    "KXNORTHSTARSNOW->Weather": [
+      "Above 255 inches"
+    ],
+    "KXNYCSNOWM->Weather": [
+      "Snow in New York City \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXODIMATCH->Cricket": [
+      "Odisha wins"
+    ],
+    "KXOPENSOURCESHARE->Tech/Science": [
+      "Open-weight share of token volume above 67.7%"
+    ],
+    "KXPANAMAWEEKLY->Economics": [
+      "Will there be more than 220 transit calls through the Panama Canal from Dec 28, 2026 to Jan 3, 2027?"
+    ],
+    "KXPHILSNOWM->Weather": [
+      "Snow in Philadelphia \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXPITSNOWM->Weather": [
+      "Snow in Pittsburgh \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXPLKGAME->Intl Basketball": [
+      "Arka Gdynia wins"
+    ],
+    "KXPVDSNOWM->Weather": [
+      "Snow in Providence \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXPWMSNOWM->Weather": [
+      "Snow in Portland, ME \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXQUICKSETTLE->Culture": [
+      "1+1 = 3"
+    ],
+    "KXRAINABQM->Weather": [
+      "Rain in Albuquerque in Jan 2027?"
+    ],
+    "KXRAINATLM->Weather": [
+      "Rain in Atlanta in Jan 2027?"
+    ],
+    "KXRAINAUSM->Weather": [
+      "Rain in Austin in Jan 2027?"
+    ],
+    "KXRAINBOSM->Weather": [
+      "Rain in Boston in Jan 2027?"
+    ],
+    "KXRAINCHIM->Weather": [
+      "Rain in Chicago in Jan 2027?"
+    ],
+    "KXRAINCLLM->Weather": [
+      "Rain in College Station in Jan 2027?"
+    ],
+    "KXRAINCLTM->Weather": [
+      "Rain in Charlotte in Jan 2027?"
+    ],
+    "KXRAINCMHM->Weather": [
+      "Rain in Columbus in Jan 2027?"
+    ],
+    "KXRAINDALM->Weather": [
+      "Rain in Dallas in Jan 2027?"
+    ],
+    "KXRAINDCM->Weather": [
+      "Rain in Washington DC in Jan 2027?"
+    ],
+    "KXRAINDENM->Weather": [
+      "Rain in Denver in Jan 2027?"
+    ],
+    "KXRAINDTWM->Weather": [
+      "Rain in Detroit in Jan 2027?"
+    ],
+    "KXRAINEWRM->Weather": [
+      "Rain in Newark in Jan 2027?"
+    ],
+    "KXRAINHOUM->Weather": [
+      "Rain in Houston in Jan 2027?"
+    ],
+    "KXRAININDM->Weather": [
+      "Rain in Indianapolis in Jan 2027?"
+    ],
+    "KXRAINLAXM->Weather": [
+      "Rain in Los Angeles in Jan 2027?"
+    ],
+    "KXRAINLEXM->Weather": [
+      "Rain in Lexington in Jan 2027?"
+    ],
+    "KXRAINLVM->Weather": [
+      "Rain in Las Vegas in Jan 2027?"
+    ],
+    "KXRAINMCIM->Weather": [
+      "Rain in Kansas City in Jan 2027?"
+    ],
+    "KXRAINMIAM->Weather": [
+      "Rain in Miami in Jan 2027?"
+    ],
+    "KXRAINMINM->Weather": [
+      "Rain in Minneapolis in Jan 2027?"
+    ],
+    "KXRAINMKEM->Weather": [
+      "Rain in Milwaukee in Jan 2027?"
+    ],
+    "KXRAINNAPAM->Weather": [
+      "How much will it rain in Napa in January 2027?"
+    ],
+    "KXRAINNOLAM->Weather": [
+      "Rain in New Orleans in Jan 2027?"
+    ],
+    "KXRAINNYCM->Weather": [
+      "Rain in NYC in Jan 2027?"
+    ],
+    "KXRAINOKCM->Weather": [
+      "Rain in Oklahoma City in Jan 2027?"
+    ],
+    "KXRAINORLM->Weather": [
+      "Rain in Orlando in Jan 2027?"
+    ],
+    "KXRAINPHILM->Weather": [
+      "Rain in Philadelphia in Dec 2026?"
+    ],
+    "KXRAINPHXM->Weather": [
+      "Rain in Phoenix in Jan 2027?"
+    ],
+    "KXRAINPITM->Weather": [
+      "Rain in Pittsburgh in Jan 2027?"
+    ],
+    "KXRAINPVDM->Weather": [
+      "Rain in Providence in Jan 2027?"
+    ],
+    "KXRAINSATXM->Weather": [
+      "Rain in San Antonio in Jan 2027?"
+    ],
+    "KXRAINSEAM->Weather": [
+      "Rain in Seattle in Jan 2027?"
+    ],
+    "KXRAINSFOM->Weather": [
+      "Rain in San Francisco in Jan 2027?"
+    ],
+    "KXRAINSGFM->Weather": [
+      "Rain in Springfield in Jan 2027?"
+    ],
+    "KXRAINSHARD2->Weather": [
+      "Will it rain in West Palm Beach on Dec 27, 2026?"
+    ],
+    "KXRAINSLCM->Weather": [
+      "Rain in Salt Lake City in Jan 2027?"
+    ],
+    "KXRAINSTLM->Weather": [
+      "Rain in St. Louis in Jan 2027?"
+    ],
+    "KXRAINTPAM->Weather": [
+      "Rain in Tampa in Jan 2027?"
+    ],
+    "KXRAINTTNM->Weather": [
+      "Rain in Trenton in Jan 2027?"
+    ],
+    "KXRAINWPBM->Weather": [
+      "Rain in West Palm Beach in Jan 2027?"
+    ],
+    "KXSAUDIPLGAME->Soccer": [
+      "Tie is the result"
+    ],
+    "KXSCOCHAMPBTTS->Soccer": [
+      "Both Teams To Score"
+    ],
+    "KXSCOCHAMPSPREAD->Soccer": [
+      "Stenhousemuir wins by more than 2.5 goals?"
+    ],
+    "KXSCOCHAMPTOTAL->Soccer": [
+      "Will over 5.5 goals be scored?"
+    ],
+    "KXSCOTTISHPREM1H->Soccer": [
+      "Tie 1st Half"
+    ],
+    "KXSCOTTISHPREM1HBTTS->Soccer": [
+      "Both teams score in the 1st Half?"
+    ],
+    "KXSCOTTISHPREM1HSPREAD->Soccer": [
+      "Rangers wins by more than 1.5 goals in the 1st Half"
+    ],
+    "KXSCOTTISHPREM1HTOTAL->Soccer": [
+      "Over 3.5 1H goals scored"
+    ],
+    "KXSCOTTISHPREMGAME->Soccer": [
+      "Tie is the result"
+    ],
+    "KXSEASNOWM->Weather": [
+      "Snow in Seattle \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXSERIEAGAME->Soccer": [
+      "Tie is the result"
+    ],
+    "KXSERIEBBTTS->Soccer": [
+      "Both Teams To Score"
+    ],
+    "KXSERIEBSPREAD->Soccer": [
+      "Avellino wins by more than 2.5 goals?"
+    ],
+    "KXSERIEBTOTAL->Soccer": [
+      "Will over 5.5 goals be scored?"
+    ],
+    "KXSGFSNOWM->Weather": [
+      "Snow in Springfield, MO \u00b7 January 2027 \u00b7 Above 6 inches"
+    ],
+    "KXSHIBA->Crypto": [
+      "Shiba Inu price range on Dec 27, 2026?"
+    ],
+    "KXSHIBAD->Crypto": [
+      "Shiba Inu price on Dec 27, 2026?"
+    ],
+    "KXSHLGAME->Intl Hockey": [
+      "V\u00e4xj\u00f6 Lakers wins"
+    ],
+    "KXSLCSNOWM->Weather": [
+      "Snow in Salt Lake City \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXSOLD->Crypto": [
+      "SOL price on Dec 27, 2026?"
+    ],
+    "KXSOLE->Crypto": [
+      "SOL price on Dec 27, 2026?"
+    ],
+    "KXSTLSNOWM->Weather": [
+      "Snow in St. Louis \u00b7 January 2027 \u00b7 Above 6 inches"
+    ],
+    "KXSUEZWEEKLY->Economics": [
+      "Will there be more than 360 transit calls through the Suez Canal from Dec 28, 2026 to Jan 3, 2027?"
+    ],
+    "KXT20MATCH->Cricket": [
+      "Melbourne Pirates wins"
+    ],
+    "KXTAIWANSTRAITWEEKLY->Economics": [
+      "Will there be more than 1750 transit calls through the Taiwan Strait from Dec 28, 2026 to Jan 3, 2027?"
+    ],
+    "KXTEMPCHIHS->Weather": [
+      "Will the temp in Chicago Metro Area be above 38.99\u00b0 on Dec 27, 2026 at 9pm EST?"
+    ],
+    "KXTEMPLAXHS->Weather": [
+      "Will the temp in Coastal Los Angeles be above 71.99\u00b0 on Dec 27, 2026 at 9pm EST?"
+    ],
+    "KXTEMPMIAH->Weather": [
+      "Will the temp in Miami be above 71.99\u00b0 on Dec 27, 2026 at 9pm EST?"
+    ],
+    "KXTEMPNYCHS->Weather": [
+      "Will the temp in New York City be above 45.99\u00b0 on Dec 27, 2026 at 9pm EST?"
+    ],
+    "KXTHAIL1BTTS->Soccer": [
+      "Both Teams To Score"
+    ],
+    "KXTHAIL1GAME->Soccer": [
+      "Tie is the result"
+    ],
+    "KXTHAIL1SPREAD->Soccer": [
+      "Rayong FC wins by more than 2.5 goals?"
+    ],
+    "KXTHAIL1TOTAL->Soccer": [
+      "Will over 5.5 goals be scored?"
+    ],
+    "KXTLNA->Companies": [
+      "Will Talen Energy Corporation report Above 75 twh total generation (twh) in fiscal 2026?"
+    ],
+    "KXTRUEV->Commodities": [
+      "Will the Truflation EV Commodity Index on Dec 28, 2026 be above 992.15?"
+    ],
+    "KXTRUMPACT->Politics": [
+      "Will there be at least 8 presidential actions in the week of Dec 27, 2026?"
+    ],
+    "KXTRUMPACTD->Politics": [
+      "Will Trump issue a presidential action on Dec 26, 2026?"
+    ],
+    "KXTRUMPAPPROVE->Politics": [
+      "Will Trump's RCP approval average be below 37.4 on Dec 26, 2026?"
+    ],
+    "KXTRUMPENDORSEMENTS->Politics": [
+      "Will Trump endorse at least 3 people on Truth Social this week?"
+    ],
+    "KXTRUMPNOMNUM->Politics": [
+      "Will there be at least 5 presidential nominations sent to the Senate in the week of Dec 27, 2026?"
+    ],
+    "KXTRUMPPHOTO->Mentions": [
+      "Will the number of distinct days with a Getty Images editorial photo of Trump be fewer than 3 between Dec 28, 2026 and Jan 3, 2027?"
+    ],
+    "KXTRUMPVH->Politics": [
+      "Will Donald Trump's VoteHub approval polling average be above 37.0% at 10:00 AM ET on Jan 1, 2027?"
+    ],
+    "KXTRUTHSOCIAL->Mentions": [
+      "Will Donald Trump make below 60 Truth Social posts the week of Dec 27, 2026?"
+    ],
+    "KXTRUTHSOCIALD->Mentions": [
+      "Will Donald Trump make below 5 Truth Social posts on Dec 26, 2026?"
+    ],
+    "KXTSAD->Economics": [
+      "At least 3,200,000 passengers TSA passenger screenings on December 25, 2026?"
+    ],
+    "KXTTNSNOWM->Weather": [
+      "Snow in Trenton \u00b7 January 2027 \u00b7 Above 8 inches"
+    ],
+    "KXTXERCOTPEAKD->Weather": [
+      "Will the highest hourly total system load reported for the ERCOT grid on December 26, 2026 be above 58,000 MW?"
+    ],
+    "KXUAEPLGAME->Soccer": [
+      "Tie is the result"
+    ],
+    "KXUSDCNH15M->Finance (FX)": [
+      "Will USD/CNH end at or above its opening rate at 2026-12-28T14:00:00+08:00 (Asia/Hong_Kong)?"
+    ],
+    "KXUSDCNHAH->Finance (FX)": [
+      "Will USD/CNH be above 6.6890 at 9:00 PM ET on December 27, 2026?"
+    ],
+    "KXUSDCNY15M->Finance (FX)": [
+      "Will USD/CNY end at or above its opening rate at 2026-12-28T14:00:00+08:00 (Asia/Shanghai)?"
+    ],
+    "KXUSDCNYAD->Finance (FX)": [
+      "Will USD/CNY be above 6.6980 at 11:30 PM China Standard Time on December 28, 2026?"
+    ],
+    "KXUSDCNYAH->Finance (FX)": [
+      "Will USD/CNY be above 6.6890 at 1:00 AM ET on December 28, 2026?"
+    ],
+    "KXUSDCZK15M->Finance (FX)": [
+      "Will USD/CZK end at or above its opening rate at 2026-12-28T07:00:00+01:00 (Europe/Prague)?"
+    ],
+    "KXUSDCZKAH->Finance (FX)": [
+      "Will USD/CZK be above 22.9500 at 9:00 PM ET on December 27, 2026?"
+    ],
+    "KXUSDHKD15M->Finance (FX)": [
+      "Will USD/HKD end at or above its opening rate at 2026-12-28T14:00:00+08:00 (Asia/Hong_Kong)?"
+    ],
+    "KXUSDHKDAH->Finance (FX)": [
+      "Will USD/HKD be above 7.8396 at 9:00 PM ET on December 27, 2026?"
+    ],
+    "KXUSDHUF15M->Finance (FX)": [
+      "Will USD/HUF end at or above its opening rate at 2026-12-28T07:00:00+01:00 (Europe/Budapest)?"
+    ],
+    "KXUSDHUFAH->Finance (FX)": [
+      "Will USD/HUF be above 346.00 at 9:00 PM ET on December 27, 2026?"
+    ],
+    "KXUSDIDR15M->Finance (FX)": [
+      "Will USD/IDR end at or above its opening rate at 2026-12-28T13:00:00+07:00 (Asia/Jakarta)?"
+    ],
+    "KXUSDIDRAH->Finance (FX)": [
+      "Will USD/IDR be above 18465.00 at 9:00 PM ET on December 27, 2026?"
+    ],
+    "KXUSDINRAD->Finance (FX)": [
+      "Will USDINR be Above 92.877 at 5pm ET on Dec 28?"
+    ],
+    "KXUSDKRW15M->Finance (FX)": [
+      "Will USD/KRW end at or above its opening rate at 2026-12-28T15:00:00+09:00 (Asia/Seoul)?"
+    ],
+    "KXUSDKRWAH->Finance (FX)": [
+      "Will USD/KRW be above 1345.00 at 9:00 PM ET on December 27, 2026?"
+    ],
+    "KXUSDMYR15M->Finance (FX)": [
+      "Will USD/MYR end at or above its opening rate at 2026-12-28T14:00:00+08:00 (Asia/Kuala_Lumpur)?"
+    ],
+    "KXUSDMYRAH->Finance (FX)": [
+      "Will USD/MYR be above 4.1640 at 9:00 PM ET on December 27, 2026?"
+    ],
+    "KXUSDPHP15M->Finance (FX)": [
+      "Will USD/PHP end at or above its opening rate at 2026-12-28T14:00:00+08:00 (Asia/Manila)?"
+    ],
+    "KXUSDPHPAH->Finance (FX)": [
+      "Will USD/PHP be above 64.2800 at 9:00 PM ET on December 27, 2026?"
+    ],
+    "KXUSDPLN15M->Finance (FX)": [
+      "Will USD/PLN end at or above its opening rate at 2026-12-28T07:00:00+01:00 (Europe/Warsaw)?"
+    ],
+    "KXUSDPLNAH->Finance (FX)": [
+      "Will USD/PLN be above 4.1520 at 9:00 PM ET on December 27, 2026?"
+    ],
+    "KXUSDSGD15M->Finance (FX)": [
+      "Will USD/SGD end at or above its opening rate at 2026-12-28T14:00:00+08:00 (Asia/Singapore)?"
+    ],
+    "KXUSDSGDAH->Finance (FX)": [
+      "Will USD/SGD be above 1.3008 at 9:00 PM ET on December 27, 2026?"
+    ],
+    "KXUSDTHB15M->Finance (FX)": [
+      "Will USD/THB end at or above its opening rate at 2026-12-28T13:00:00+07:00 (Asia/Bangkok)?"
+    ],
+    "KXUSDTHBAH->Finance (FX)": [
+      "Will USD/THB be above 34.2000 at 9:00 PM ET on December 27, 2026?"
+    ],
+    "KXUSDTRY15M->Finance (FX)": [
+      "Will USD/TRY end at or above its opening rate at 2026-12-28T09:00:00+03:00 (Europe/Istanbul)?"
+    ],
+    "KXUSDTRYAH->Finance (FX)": [
+      "Will USD/TRY be above 51.7400 at 9:00 PM ET on December 27, 2026?"
+    ],
+    "KXUSDTWD15M->Finance (FX)": [
+      "Will USD/TWD end at or above its opening rate at 2026-12-28T14:00:00+08:00 (Asia/Taipei)?"
+    ],
+    "KXUSDTWDAH->Finance (FX)": [
+      "Will USD/TWD be above 33.130 at 9:00 PM ET on December 27, 2026?"
+    ],
+    "KXUSDZAR15M->Finance (FX)": [
+      "Will USD/ZAR end at or above its opening rate at 2026-12-28T08:00:00+02:00 (Africa/Johannesburg)?"
+    ],
+    "KXUSDZARAH->Finance (FX)": [
+      "Will USD/ZAR be above 17.8300 at 9:00 PM ET on December 27, 2026?"
+    ],
+    "KXVHAPRPOTUS->Politics": [
+      "Will Donald Trump's VoteHub approval polling average be below 36.0 at 10:00 AM ET on Jan 1, 2027?"
+    ],
+    "KXVLEAGUE1BTTS->Soccer": [
+      "Both Teams To Score"
+    ],
+    "KXVLEAGUE1SPREAD->Soccer": [
+      "Truong Tuoi Dong Nai wins by more than 2.5 goals?"
+    ],
+    "KXVLEAGUE1TOTAL->Soccer": [
+      "Will over 5.5 goals be scored?"
+    ],
+    "KXVTBSPREAD->Intl Basketball": [
+      "Enisey Krasnoyarsk wins by over 6.5 points"
+    ],
+    "KXVTBTOTAL->Intl Basketball": [
+      "Over 199.5 points scored"
+    ],
+    "KXWT20MATCH->Cricket": [
+      "Philippines wins"
+    ],
+    "KXWTIW->Commodities": [
+      "Will the WTI crude oil settlement price be above 93.99 USD/Bbl on Dec 31, 2026?"
+    ],
+    "KXXRP->Crypto": [
+      "Ripple price at Dec 26, 2026 at 1am EST?"
+    ],
+    "KXXRPD->Crypto": [
+      "Ripple price at Dec 26, 2026 at 1am EST?"
+    ],
+    "KXYTVIEWSHIGH->Culture": [
+      "Will Justin Bieber have above 24.5M daily views at any point during December 2026?"
+    ],
+    "KXYTVIEWSW->Culture": [
+      "Will Justin Bieber have above 23.75M daily views at any point during December 21, 2026 - December 27, 2026?"
+    ]
+  },
+  "remaining_other": 89,
+  "updated": 11411,
+  "updated_net": 11339
+}

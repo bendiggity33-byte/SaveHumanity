@@ -1,0 +1,26 @@
+{
+  "note": "Public Kalshi DEMO REST GET (no auth, no orders), fetched 2026-12-28 via fetch tool because sandbox TLS to kalshi.co is blocked (documented limitation). Trimmed to decision fields; full payloads are re-fetchable from source_url. retrieved_at is approximate (fetch minute, marked approx). NOT a substitute for the authenticated Actions ingest.",
+  "retrieved_at_utc_approx": "2026-12-28T06:33:00Z",
+  "source_url": "https://demo-api.kalshi.co/trade-api/v2/markets?series_ticker=KXNBAGAME&status=open&limit=20",
+  "markets": [
+    {"ticker": "KXNBAGAME-27JAN02BOSPOR-POR", "series_ticker": "KXNBAGAME", "title": "Portland wins",
+     "yes_bid_dollars": "0.4400", "yes_ask_dollars": "0.4800", "last_price_dollars": "0.4700",
+     "close_time": "2027-01-05T03:00:00Z", "open_interest_fp": "4.00", "volume_fp": "26.00", "status": "active"},
+    {"ticker": "KXNBAGAME-27JAN02BOSPOR-BOS", "series_ticker": "KXNBAGAME", "title": "Boston wins",
+     "yes_bid_dollars": "0.5200", "yes_ask_dollars": "0.5600", "last_price_dollars": "0.5200",
+     "close_time": "2027-01-05T03:00:00Z", "open_interest_fp": "4.00", "volume_fp": "4.00", "status": "active"},
+    {"ticker": "KXNBAGAME-26DEC31NYKPHX-PHX", "series_ticker": "KXNBAGAME", "title": "Phoenix wins",
+     "yes_bid_dollars": "0.4100", "yes_ask_dollars": "0.5000", "last_price_dollars": "0.0000",
+     "close_time": "2027-01-03T02:00:00Z", "open_interest_fp": "0.00", "volume_fp": "0.00", "status": "active"},
+    {"ticker": "KXNBAGAME-26DEC31NYKPHX-NYK", "series_ticker": "KXNBAGAME", "title": "New York wins",
+     "yes_bid_dollars": "0.4100", "yes_ask_dollars": "0.5000", "last_price_dollars": "0.0000",
+     "close_time": "2027-01-03T02:00:00Z", "open_interest_fp": "0.00", "volume_fp": "0.00", "status": "active"}
+  ],
+  "placeholder_quote_evidence": {
+    "note": "Same fetch session, series KXNCAAMBGAME: Dec31 TNST/USI and UTU-IDHO quotes were yes_bid 0.0000 / yes_ask 0.0000 with no_ask 1.0000 (no market making) — midpoints of such rows are artefacts. Source: https://demo-api.kalshi.co/trade-api/v2/markets?series_ticker=KXNCAAMBGAME&status=open&limit=10",
+    "examples": [
+      {"ticker": "KXNCAAMBGAME-26DEC31TNSTUSI-USI", "yes_bid_dollars": "0.0000", "yes_ask_dollars": "0.0000", "no_ask_dollars": "1.0000"},
+      {"ticker": "KXNCAAMBGAME-26DEC31TNSTUSI-TNST", "yes_bid_dollars": "0.0000", "yes_ask_dollars": "0.0000", "no_ask_dollars": "1.0000"}
+    ]
+  }
+}

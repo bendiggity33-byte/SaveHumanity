@@ -1303,3 +1303,18 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 
 ## Session arena/aff3a749 addition (2026-12-28)
 Canonical #108–#111 residual completion (claim [#227](https://github.com/bendiggity33-byte/SaveHumanity/issues/227), takeover of stale #123): log [`SESSION_LOG__shaff3a749.md`](./SESSION_LOG__shaff3a749.md) · tests [`tests/test_defects108_111__shaff3a749.py`](./tests/test_defects108_111__shaff3a749.py)
+## Session arena/ff24f1a9-savehumanity (2026-12-28, claim #261) — incremental appendix
+
+> Append-only session section (full regeneration owned by integration agent).
+> Branch `arena/ff24f1a9-savehumanity`.
+
+- Claim: https://github.com/bendiggity33-byte/SaveHumanity/issues/261
+- Session report (time×price, weather revisions, gate ablation, 1-unit MARK audit, 2026-12-28/29 slate with price USD + seconds-to-close, rankings, open questions): `reports/SESSION_2026-12-28__shff24f1a9__TIME_PRICE_GATES_SLATE.md` — https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/ff24f1a9-savehumanity/reports/SESSION_2026-12-28__shff24f1a9__TIME_PRICE_GATES_SLATE.md
+- Research pack README: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/ff24f1a9-savehumanity/sh_ff24f1a9_ff24f1a9/README__shff24f1a9.md
+- Analysis module: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/ff24f1a9-savehumanity/sh_ff24f1a9_ff24f1a9/analysis__shff24f1a9.py
+- CLI (read-only; `--backfill-categories` for the audited DB update): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/ff24f1a9-savehumanity/sh_ff24f1a9_ff24f1a9/run_research__shff24f1a9.py
+- Live snapshot evidence (public Kalshi demo GET ≈2026-12-28T06:33Z): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/ff24f1a9-savehumanity/sh_ff24f1a9_ff24f1a9/live_snapshot_2026-12-28__shff24f1a9.json
+- Category backfill audit (net 11,339 rows after KXQUICKSETTLE revert, 'Other' 11,500→161): https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/ff24f1a9-savehumanity/sh_ff24f1a9_ff24f1a9/category_backfill_audit__shff24f1a9.json
+- Tests: https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/ff24f1a9-savehumanity/tests/test_ff24f1a9_time_price_gates.py
+- Session log: `SESSION_LOG__shff24f1a9.md`
+- Canonical fix (title-verified categories): `savehumanity/config.py` fourth-wave extension (KXUSD Finance (FX), KXTEMP Weather, SNOW suffix, Billboard-Mexico Culture, KXTRUEV Commodities, KXTLNA Companies, KXQUICKSETTLE Culture, Trump/Mamdani Politics).
