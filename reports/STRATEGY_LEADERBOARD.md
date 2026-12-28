@@ -1,0 +1,38 @@
+# STRATEGY LEADERBOARD — Kalshi DEMO book
+
+_Generated 2026-12-28T06:57:58Z by `savehumanity/leaderboard.py` · trade-set SHA-256 `82b4806d9eca278c…` · source: canonical DB `trades` (`source='kalshi_demo'`), opened read-only._
+
+> **Demo money only.** ROI uses settled/closed trades only. Resting trades are exposure, not results.
+> A strategy is **RANKED** only with ≥30 settled trades; otherwise it is **PROVISIONAL** and sorted below every ranked strategy. t-stat is a one-sample test on per-trade PnL.
+
+## 1. Strategy ranking
+
+| Rank | Strategy | Status | Trades | Settled | Resting | Win rate | PnL $ | ROI | EV/trade $ | t-stat | Max DD $ | Risk:Reward |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | PROVISIONAL | 10 | 2 | 8 | 50.0% | $-0.59 | -12.2% | $-0.29 | -0.309 | $+1.25 | 0.528 |
+
+## 2. Performance by validation-gate count
+
+| Gates passed | Trades | Settled | Win rate | PnL $ | ROI | Status |
+|---|---|---|---|---|---|---|
+| 8/10 | 3 | 0 | — | — | — | PROVISIONAL |
+| 9/10 | 7 | 2 | 50.0% | $-0.59 | -12.2% | PROVISIONAL |
+
+## 3. Performance by category
+
+| Category | Trades | Settled | Win rate | PnL $ | ROI | Status |
+|---|---|---|---|---|---|---|
+| NBA | 10 | 2 | 50.0% | $-0.59 | -12.2% | PROVISIONAL |
+
+## 4. Strategy × gate-count cells
+
+| Strategy | Gates | Trades | Settled | Resting exposure $ | Status |
+|---|---|---|---|---|---|
+| `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 8/10 | 3 | 0 | $+6.91 | PROVISIONAL |
+| `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 9/10 | 7 | 2 | $+11.80 | PROVISIONAL |
+
+## 5. Reading this board
+
+- With the current demo book every strategy is PROVISIONAL. Ranks are ordering only and must not be used to promote or retire a strategy.
+- Settled-trade counts come from `trades.status` ∈ {closed, settled} with a recorded `pnl_usd`. Overdue resting trades are listed as exposure until a verified settlement or an exit path closes them (see reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md).
+- Gate counts come from `validation_gates` rows per signal. A trade with no gate rows is shown as `0/10` and is a data-quality flag, not a 0-gate pass.
