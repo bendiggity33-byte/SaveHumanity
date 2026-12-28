@@ -39,6 +39,11 @@ recorded here. Nothing enters the gate policy on vibes.
 | S18 | Kalshi series->category coverage: extend prefix map from ingested demo titles (Other was 40.76% of 26,219 markets) | deep_analysis category_coverage: remapped Other = 1.15%; regression tests pin NBA/NFL/NCAA mappings unchanged | **Implemented & tested** (savehumanity/config.py; stored rows self-heal on next ingest via upsert category refresh). Remaining ~1.15% = KXQUICKSETTLE novelty + city-suffix snow long tail. |
 | S19 | Read-only deep_analysis as a standing cycle step (gate ablation + Wilson-CI rankings + calibration + time-price buckets) | Runs in ~2s over 640,941 ticks; DB opened mode=ro (hash-unchanged test) | **Implemented & tested** (savehumanity/deep_analysis.py). Recommend wiring into the canonical daily workflow by the #71 consolidation owner; not added here to avoid workflow-scope overlap. |
 
+## Session arena/b43229d2 (2026-12-28, claim #195)
+- IMPLEMENTED: Dashboard shows latest-per-game / latest-per-signal only (defect #188) with all-history totals printed alongside — repeated pipeline cycles no longer repeat headline rows.
+- IMPLEMENTED: Canonical cycle persistence rewritten (#182): never rebase the binary DB; fresh whole-file commit on latest origin + TEXT-ONLY fallback + DB workflow-artifact upload + `data/ledger_export.jsonl` text mirror + read-only demo-order reconcile step.
+- TESTED: Seed E2E (8 signals, 0 bets by PROVENANCE design, ledger verified); dashboard dedup regression tests; YAML + embedded bash syntax validated.
+- OPEN (needs owner/Actions): reconcile run 52013461482 demo orders vs DB before next live dispatch (#182); RISK_LIMITS 0-unit-plan pass semantics (deep_analysis Q1, pre-register -v3 if adopted); persist live NWS revisions (canonical weather table is seed-only to date).
 
 ## Session arena/2b67ba44-savehumanity (2026-12-28) — suggestions implemented / queued
 | ID | Suggestion | Evidence | Status |

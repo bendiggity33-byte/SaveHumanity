@@ -217,6 +217,16 @@ def cmd_ws_track(args) -> int:
     from .wsfeed import run_ws_loop
     watchlist = [w.strip() for w in args.tickers.split(",") if w.strip()]
     result = run_ws_loop(watchlist, args.seconds, PRICE_PATH)
+    # Persist the outcome so it is visible in the repo even when Actions logs are unavailable.
+    from datetime import datetime, timezone
+    status = {**result, "ts_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "seconds_requested": args.seconds, "watchlist_size": len(watchlist)}
+    out = PRICE_PATH.parent / "ws-track-last-run.json"
+    try:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(status, indent=2, default=str) + "\n")
+    except OSError:
+        pass
     print(json.dumps(result, default=str))
     return 0 if result.get("ok") else 2
 
