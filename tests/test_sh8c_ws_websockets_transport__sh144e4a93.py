@@ -192,3 +192,26 @@ def test_rest_sign_prefers_cryptography_and_verifies():
     sig = client._sign("GET", "/trade-api/v2/portfolio/balance", 1234567890123)
     Ed25519PublicKey.from_public_bytes(pub).verify(
         base64.b64decode(sig), b"1234567890123GET/trade-api/v2/portfolio/balance")
+
+
+def test_run_ws_loop_falls_back_to_raw_when_library_fails(tmp_path, monkeypatch):
+    fake = _FakeWebsockets(error=RuntimeError("HTTP 401"))
+    _install(monkeypatch, fake)
+    out = tmp_path / "series.jsonl"
+    # offline sandbox: raw-socket connect also fails — but the result must
+    # carry BOTH transports' evidence, and the routing must have happened
+    res = wsfeed.run_ws_loop(["KX-TEST"], 1, out, client=_FakeClient())
+    assert res["transport"].startswith("raw-socket (fallback")
+    assert "401" in res.get("websockets_error", "")
+    assert res["ok"] is False  # both failed offline — honest
+
+
+def test_budget_expiry_during_handshake_backoff_is_not_success(tmp_path, monkeypatch):
+    fake = _FakeWebsockets(error=RuntimeError("HTTP 401"))
+    _install(monkeypatch, fake)
+    out = tmp_path / "series.jsonl"
+    res = wsfeed.run_ws_loop_websockets(["KX-TEST"], 1, out,
+                                        client=_FakeClient())
+    assert res["ok"] is False
+    assert res["ended"] == "never_connected"
+    assert "401" in res.get("error", "")
