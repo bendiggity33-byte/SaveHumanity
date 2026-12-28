@@ -1,0 +1,175 @@
+{
+  "audit": {
+    "conflicting_outcomes": [],
+    "db_client_order_ids": [
+      "sh-0fd08e05026618ad6ffa1f96",
+      "sh-19ed91a3972192bf1e23af77",
+      "sh-2918e4c046e838504fcdd474",
+      "sh-35beec44562110abff47efd0",
+      "sh-5e14d7c1bae11646714fbfae",
+      "sh-78ca707081117fa91fa9edb3",
+      "sh-7bea3b1072f2eead5f02db10",
+      "sh-ae4027725c9ac5930180364c",
+      "sh-dcf7b31af62214c959ddb09c",
+      "sh-e687a5be1caee52bcd76577a"
+    ],
+    "db_ledger": {
+      "entries": 704,
+      "first_bad_seq": null,
+      "ok": true,
+      "reason": ""
+    },
+    "db_path": "data/savehumanity.db",
+    "db_sha256": "e98d3e7b5874d07911b81fe5ed01423148b0f5233d45c801573f9666fcbfea92",
+    "db_without_intent": [
+      {
+        "client_order_id": "sh-5e14d7c1bae11646714fbfae",
+        "status": "closed",
+        "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+        "trade_id": 1
+      },
+      {
+        "client_order_id": "sh-78ca707081117fa91fa9edb3",
+        "status": "closed",
+        "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+        "trade_id": 2
+      },
+      {
+        "client_order_id": "sh-0fd08e05026618ad6ffa1f96",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+        "trade_id": 3
+      },
+      {
+        "client_order_id": "sh-e687a5be1caee52bcd76577a",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+        "trade_id": 4
+      },
+      {
+        "client_order_id": "sh-35beec44562110abff47efd0",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+        "trade_id": 5
+      },
+      {
+        "client_order_id": "sh-19ed91a3972192bf1e23af77",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+        "trade_id": 6
+      },
+      {
+        "client_order_id": "sh-dcf7b31af62214c959ddb09c",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+        "trade_id": 7
+      },
+      {
+        "client_order_id": "sh-2918e4c046e838504fcdd474",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+        "trade_id": 8
+      },
+      {
+        "client_order_id": "sh-ae4027725c9ac5930180364c",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+        "trade_id": 9
+      },
+      {
+        "client_order_id": "sh-7bea3b1072f2eead5f02db10",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+        "trade_id": 10
+      }
+    ],
+    "duplicate_journal_client_ids": [],
+    "errors": [],
+    "invalid_outcomes": [],
+    "journal": {
+      "entries": 0,
+      "exists": false,
+      "first_bad_seq": null,
+      "head_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "ok": true,
+      "path": "/tmp/savehumanity-e7cf33b9-empty.jsonl",
+      "reason": "",
+      "sha256": ""
+    },
+    "journal_client_ids": [],
+    "journal_errors": 0,
+    "journal_intents": 0,
+    "journal_responses": 0,
+    "open_tickers": [
+      "KXNBAGAME-26DEC26CHAATL-CHA",
+      "KXNBAGAME-26DEC26MEMLAC-LAC",
+      "KXNBAGAME-26DEC26PHXDAL-PHX",
+      "KXNBAGAME-26DEC27CHAMIA-CHA",
+      "KXNBAGAME-26DEC27MILORL-MIL",
+      "KXNBAGAME-26DEC27OKCHOU-OKC",
+      "KXNBAGAME-26DEC27PHILAC-LAC",
+      "KXNBAGAME-26DEC28CLEBOS-CLE"
+    ],
+    "open_unjournaled": [
+      {
+        "client_order_id": "sh-0fd08e05026618ad6ffa1f96",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+        "trade_id": 3
+      },
+      {
+        "client_order_id": "sh-e687a5be1caee52bcd76577a",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+        "trade_id": 4
+      },
+      {
+        "client_order_id": "sh-35beec44562110abff47efd0",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+        "trade_id": 5
+      },
+      {
+        "client_order_id": "sh-19ed91a3972192bf1e23af77",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+        "trade_id": 6
+      },
+      {
+        "client_order_id": "sh-dcf7b31af62214c959ddb09c",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+        "trade_id": 7
+      },
+      {
+        "client_order_id": "sh-2918e4c046e838504fcdd474",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+        "trade_id": 8
+      },
+      {
+        "client_order_id": "sh-ae4027725c9ac5930180364c",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+        "trade_id": 9
+      },
+      {
+        "client_order_id": "sh-7bea3b1072f2eead5f02db10",
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+        "trade_id": 10
+      }
+    ],
+    "orphan_outcomes": [],
+    "outcome_fingerprint_mismatches": [],
+    "status": "BLOCK_PENDING_MIGRATION",
+    "trades": 10,
+    "unrecorded_intents": [],
+    "unresolved_intents": []
+  },
+  "checkpoint_version": 1,
+  "generated_at": "2026-12-28T07:04:09.941513+00:00",
+  "metadata": {
+    "branch": "arena/e7cf33b9-savehumanity"
+  }
+}

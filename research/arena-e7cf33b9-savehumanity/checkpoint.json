@@ -1,0 +1,36 @@
+{
+  "checkpoint_version": 1,
+  "session": "arena/e7cf33b9-savehumanity",
+  "issue": 278,
+  "date_utc": "2026-12-28",
+  "base_commit": "ad88931d3cac638f42a5ac24266d3e6c93320fd7",
+  "status": "OFFLINE_COMPONENT_COMPLETE_NOT_INTEGRATED",
+  "focused_tests": {
+    "command": ".venv/bin/python -m pytest -q tests/test_durable_order_journal__sh_e7cf33b9.py -o addopts=''",
+    "result": "15 passed"
+  },
+  "full_tests": {
+    "command": ".venv/bin/python -m pytest tests/ -q -rA",
+    "result": "exit 0; existing skip/xfail/xpass markers retained"
+  },
+  "canonical_audit": {
+    "status": "BLOCK_PENDING_MIGRATION",
+    "db": "data/savehumanity.db",
+    "db_sha256": "e98d3e7b5874d07911b81fe5ed01423148b0f5233d45c801573f9666fcbfea92",
+    "db_unchanged": true,
+    "db_ledger_entries": 704,
+    "db_ledger_valid": true,
+    "trades": 10,
+    "journal_intents": 0,
+    "open_unjournaled": 8
+  },
+  "exchange": {
+    "fresh_authentication_check": false,
+    "fresh_exchange_reconciliation": false,
+    "orders_placed": 0,
+    "live_mode_dispatched": false
+  },
+  "integration": "not wired into canonical pipeline",
+  "pretrade_requires_fresh_demo_reconciliation_attestation": true,
+  "next_action": "owner review followed by GET-only legacy/incident reconciliation; no blind retries"
+}
