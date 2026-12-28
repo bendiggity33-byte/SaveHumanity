@@ -10461,11 +10461,11 @@
       "unique_id": "sh-17f861bf46c400fc"
     },
     {
-      "bytes": 17212,
+      "bytes": 18337,
       "logical_name": "sh8c4f2a9e1b7d6c/wsfeed.py",
       "path": "sh8c4f2a9e1b7d6c/wsfeed.py",
-      "sha256": "e0397d7a22dc7400d1f8e33bfc4908af94357340f859edfb571b7240024f7366",
-      "unique_id": "sh-e0397d7a22dc7400"
+      "sha256": "30b73262f768329ba883210917ebbd52610c12f1c895f097bde511587d8e4db2",
+      "unique_id": "sh-30b73262f768329b"
     },
     {
       "bytes": 1849,
@@ -13366,11 +13366,11 @@
       "unique_id": "sh-1237fc01de6f02a4"
     },
     {
-      "bytes": 1427,
+      "bytes": 746250,
       "logical_name": "state/price-series__sh-98fac96a54f6fae7.jsonl",
       "path": "state/price-series__sh-98fac96a54f6fae7.jsonl",
-      "sha256": "0cd85dcde71a85323942429c9f3da6588768eefb3225604fce900f001f09a7cd",
-      "unique_id": "sh-0cd85dcde71a8532"
+      "sha256": "7c86b86e36e8299359845ac29d38d0985491b68b960725f41682c8e92c7c9a86",
+      "unique_id": "sh-7c86b86e36e82993"
     },
     {
       "bytes": 14502,
@@ -13380,11 +13380,11 @@
       "unique_id": "sh-a1d91118dbf97d19"
     },
     {
-      "bytes": 204,
+      "bytes": 209,
       "logical_name": "state/ws-track-last-run.json",
       "path": "state/ws-track-last-run.json",
-      "sha256": "430a09682b2947276abb6f73f21e5fa0278f92f1452c855ef4442a13d2a206fa",
-      "unique_id": "sh-430a09682b294727"
+      "sha256": "a03767b31e000bd0d6a8a803210c7e975eb3e09084b1e19acaeecf2f0035a715",
+      "unique_id": "sh-a03767b31e000bd0"
     },
     {
       "bytes": 370,
@@ -14129,11 +14129,11 @@
       "unique_id": "sh-41b4bafafe23f888"
     },
     {
-      "bytes": 6764,
+      "bytes": 7832,
       "logical_name": "tests/test_sh8c_ws_websockets_transport__sh144e4a93.py",
       "path": "tests/test_sh8c_ws_websockets_transport__sh144e4a93.py",
-      "sha256": "259397d31aa0eb8e2b1f8eba5b10f4ca00056a44e4c54b45f7ca5d5699e065ba",
-      "unique_id": "sh-259397d31aa0eb8e"
+      "sha256": "1fdfd84ec2991fb10975be7b0e7b522cd88d4e4a66acfcd0d1345b706dbaa990",
+      "unique_id": "sh-1fdfd84ec2991fb1"
     },
     {
       "bytes": 2792,
