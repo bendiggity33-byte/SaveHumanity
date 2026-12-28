@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — Kalshi 4.0
 
-**Session:** `arena/e666cf7e-savehumanity`  ·  **Generated:** 2026-12-28T07:29:21Z  ·  **Demo only** (no real-money path exists in this package)
+**Session:** `arena/e666cf7e-savehumanity`  ·  **Generated:** 2026-12-28T07:35:48Z  ·  **Demo only** (no real-money path exists in this package)
 
 This report is the primary output of the project. Predictions are inputs;
 the artefact that matters is the ranking below, the reasoning behind every
@@ -10,14 +10,16 @@ accept and every rejection, and the list of what the evidence says to do next.
 
 | Question | Answer |
 |---|---|
-| Strategies scored (current universe `u2` / execution `x2`) | 23 (18 ranked hypotheses + 3 null controls) |
+| Strategies scored (current universe `u2` / execution `x3`) | 26 (21 ranked hypotheses + 3 null controls) |
 | Shared event universe | 14,368 horizon events · 721 settlement events |
 | Markets covered | 49,476 tickers · 26 categories |
-| Profitable after costs | 0 of 18 hypotheses |
-| Statistically significant (p<=0.05, n>=30) | 0 |
-| Positive out-of-sample ROI | 0 |
-| Best hypothesis (n >= 30) | `K40-MAKER-FLOW-H5` at -1.8% ROI over 2670 trades |
+| Profitable after costs (zero-cost maker assumption) | 3 of 21 hypotheses |
+| Profitable after **stressed** maker fills | 0 of 21 hypotheses |
+| Statistically significant (p<=0.05, n>=30) | 3 — all `stress_fragile`: the test measures the zero-cost fill assumption, not an edge |
+| Positive out-of-sample ROI | 3 — same 3 `stress_fragile` strategies; out-of-sample agreement does not repair a cost assumption |
+| Best hypothesis under zero-cost fills (n >= 30) | `K40-MAKER2-REV-H5` at +3.9% ROI over 720 trades |
 | Unranked (too few trades to judge) | 2 |
+| Verdict | no edge — the 3 nominally profitable strategies are `stress_fragile`: they die as soon as a maker fee or one tick of adverse selection is charged |
 
 The honest summary: **crossing the spread twice on a 15-minute horizon is
 negative-sum for every rule tested.**  The interesting results are all on the
@@ -27,9 +29,9 @@ settlement side, where only one fee is paid and there is no exit spread.
 
 | # | Strategy | Family | Trades | ROI | OOS ROI | Decay | Net/trade | Win | PF | MaxDD | p | Dir-null p | Sel-null p | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 10 | `K40-NULL-ALWAYS-NO-H5` | control | 13051 | -8.3% | -7.9% | -0.7% | -0.0623 | 0.5% | 0.00 | -813.47 | 1.000 | 0.170 | 1.000 | control |
-| 13 | `K40-NULL-RANDOM-H5` | control | 13247 | -12.2% | -11.8% | -0.5% | -0.0609 | 0.7% | 0.00 | -806.71 | 1.000 | 0.813 | 0.000 | control |
-| 17 | `K40-NULL-ALWAYS-YES-H5` | control | 13474 | -23.5% | -21.9% | -2.8% | -0.0586 | 0.7% | 0.01 | -789.63 | 1.000 | 0.000 | 0.000 | control |
+| 13 | `K40-NULL-ALWAYS-NO-H5` | control | 13051 | -8.3% | -7.9% | -0.7% | -0.0623 | 0.5% | 0.00 | -813.47 | 1.000 | 0.170 | 1.000 | control |
+| 16 | `K40-NULL-RANDOM-H5` | control | 13247 | -12.2% | -11.8% | -0.5% | -0.0609 | 0.7% | 0.00 | -806.71 | 1.000 | 0.813 | 0.000 | control |
+| 20 | `K40-NULL-ALWAYS-YES-H5` | control | 13474 | -23.5% | -21.9% | -2.8% | -0.0586 | 0.7% | 0.01 | -789.63 | 1.000 | 0.000 | 0.000 | control |
 
 A hypothesis is only evidence of skill if it beats **both** nulls:
 
@@ -43,43 +45,46 @@ A hypothesis is only evidence of skill if it beats **both** nulls:
 
 | # | Strategy | Family | Trades | ROI | OOS ROI | Decay | Net/trade | Win | PF | MaxDD | p | Dir-null p | Sel-null p | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `K40-MAKER-FLOW-H5` | maker | 2670 | -1.8% | -2.2% | +0.7% | -0.0095 | 3.3% | 0.04 | -25.34 | 1.000 | 0.000 | 0.127 | retired |
-| 2 | `K40-MAKER-MOM-H5` | maker | 1100 | -3.3% | -4.1% | +1.5% | -0.0209 | 7.2% | 0.05 | -23.01 | 1.000 | 0.000 | 1.000 | retired |
+| 1 | `K40-MAKER2-REV-H5` | maker | 720 | +3.9% | +4.0% | -0.3% | +0.0143 | 84.7% | 4.61 | -1.18 | 0.000 | 0.000 | 1.000 | stress_fragile |
+| 2 | `K40-MAKER2-FLOW-H5` | maker | 1829 | +2.5% | +2.8% | -0.5% | +0.0127 | 96.9% | 28.97 | -0.16 | 0.000 | 0.000 | 1.000 | stress_fragile |
+| 3 | `K40-MAKER2-MOM-H5` | maker | 773 | +1.8% | +1.3% | +0.7% | +0.0113 | 84.5% | 3.68 | -0.70 | 0.000 | 0.000 | 1.000 | stress_fragile |
+| 4 | `K40-MAKER-FLOW-H5` | maker | 2670 | -1.8% | -2.2% | +0.7% | -0.0095 | 3.3% | 0.04 | -25.34 | 1.000 | 0.000 | 0.127 | retired |
+| 5 | `K40-MAKER-MOM-H5` | maker | 1100 | -3.3% | -4.1% | +1.5% | -0.0209 | 7.2% | 0.05 | -23.01 | 1.000 | 0.000 | 1.000 | retired |
 | unranked | `K40-EXTREME-TREND-H20` | momentum | 503 | -4.2% | -4.7% | +0.8% | -0.0387 | 5.2% | 0.03 | -19.45 | 1.000 | 1.000 | 0.980 | retired |
-| 3 | `K40-EXTREME-TREND-H20` | momentum | 503 | -4.2% | -4.7% | +0.8% | -0.0387 | 5.2% | 0.03 | -19.45 | 1.000 | 0.767 | 0.973 | retired |
-| 4 | `K40-MAKER-REV-H5` | maker | 1042 | -5.0% | -5.3% | +0.5% | -0.0182 | 6.9% | 0.06 | -19.00 | 1.000 | 0.000 | 1.000 | retired |
+| 6 | `K40-EXTREME-TREND-H20` | momentum | 503 | -4.2% | -4.7% | +0.8% | -0.0387 | 5.2% | 0.03 | -19.45 | 1.000 | 0.767 | 0.973 | retired |
+| 7 | `K40-MAKER-REV-H5` | maker | 1042 | -5.0% | -5.3% | +0.5% | -0.0182 | 6.9% | 0.06 | -19.00 | 1.000 | 0.000 | 1.000 | retired |
 | unranked | `K40-FLOW-FADE-H5` | order_flow | 2973 | -5.5% | -6.7% | +2.0% | -0.0274 | 0.4% | 0.00 | -81.39 | 1.000 | 0.867 | 0.000 | retired |
-| 5 | `K40-FLOW-FADE-H5` | order_flow | 3015 | -5.5% | -6.7% | +2.0% | -0.0274 | 0.5% | 0.00 | -82.76 | 1.000 | 0.087 | 0.000 | retired |
+| 8 | `K40-FLOW-FADE-H5` | order_flow | 3015 | -5.5% | -6.7% | +2.0% | -0.0274 | 0.5% | 0.00 | -82.76 | 1.000 | 0.087 | 0.000 | retired |
 | unranked | `K40-FLOW-FOLLOW-H5` | order_flow | 3159 | -5.8% | -6.4% | +1.0% | -0.0270 | 0.4% | 0.00 | -85.40 | 1.000 | 1.000 | 0.000 | retired |
-| 6 | `K40-FLOW-FOLLOW-H5` | order_flow | 3200 | -5.8% | -6.4% | +0.9% | -0.0272 | 0.3% | 0.00 | -86.96 | 1.000 | 0.900 | 0.000 | retired |
+| 9 | `K40-FLOW-FOLLOW-H5` | order_flow | 3200 | -5.8% | -6.4% | +0.9% | -0.0272 | 0.3% | 0.00 | -86.96 | 1.000 | 0.900 | 0.000 | retired |
 | unranked | `K40-FLOW-FOLLOW-H20` | order_flow | 406 | -6.0% | -6.5% | +0.7% | -0.0291 | 6.9% | 0.14 | -11.82 | 1.000 | 0.233 | 0.000 | retired |
-| 7 | `K40-FLOW-FOLLOW-H20` | order_flow | 409 | -6.0% | -6.5% | +0.7% | -0.0292 | 6.9% | 0.14 | -11.93 | 1.000 | 0.030 | 0.000 | retired |
+| 10 | `K40-FLOW-FOLLOW-H20` | order_flow | 409 | -6.0% | -6.5% | +0.7% | -0.0292 | 6.9% | 0.14 | -11.93 | 1.000 | 0.030 | 0.000 | retired |
 | unranked | `K40-NULL-ALWAYS-NO-H5` | control | 12565 | -6.5% | -6.3% | -0.4% | -0.0495 | 0.6% | 0.00 | -622.56 | 1.000 | 1.000 | 0.000 | retired |
 | unranked | `K40-MOM-STAGED-H5` | momentum | 1209 | -6.8% | -7.7% | +1.4% | -0.0434 | 9.4% | 0.14 | -52.43 | 1.000 | 0.027 | 0.000 | retired |
 | unranked | `K40-MOM-Z2-H5` | momentum | 2456 | -7.2% | -7.0% | -0.2% | -0.0400 | 2.2% | 0.02 | -98.28 | 1.000 | 0.000 | 0.000 | retired |
-| 8 | `K40-MOM-Z2-H5` | momentum | 2482 | -7.2% | -7.2% | -0.1% | -0.0405 | 2.2% | 0.02 | -100.45 | 1.000 | 0.483 | 0.000 | retired |
-| 9 | `K40-MOM-STAGED-H5` | momentum | 1253 | -7.4% | -7.8% | +0.8% | -0.0467 | 9.2% | 0.13 | -58.53 | 1.000 | 0.250 | 0.000 | retired |
-| 10 | `K40-NULL-ALWAYS-NO-H5` | control | 13051 | -8.3% | -7.9% | -0.7% | -0.0623 | 0.5% | 0.00 | -813.47 | 1.000 | 0.170 | 1.000 | control |
-| 11 | `K40-MAKER-EXTREME-H20` | maker | 334 | -8.5% | -10.1% | +2.6% | -0.0070 | 8.7% | 0.25 | -2.35 | 1.000 | 0.000 | 1.000 | retired |
+| 11 | `K40-MOM-Z2-H5` | momentum | 2482 | -7.2% | -7.2% | -0.1% | -0.0405 | 2.2% | 0.02 | -100.45 | 1.000 | 0.483 | 0.000 | retired |
+| 12 | `K40-MOM-STAGED-H5` | momentum | 1253 | -7.4% | -7.8% | +0.8% | -0.0467 | 9.2% | 0.13 | -58.53 | 1.000 | 0.250 | 0.000 | retired |
+| 13 | `K40-NULL-ALWAYS-NO-H5` | control | 13051 | -8.3% | -7.9% | -0.7% | -0.0623 | 0.5% | 0.00 | -813.47 | 1.000 | 0.170 | 1.000 | control |
+| 14 | `K40-MAKER-EXTREME-H20` | maker | 334 | -8.5% | -10.1% | +2.6% | -0.0070 | 8.7% | 0.25 | -2.35 | 1.000 | 0.000 | 1.000 | retired |
 | unranked | `K40-NULL-RANDOM-H5` | control | 12744 | -9.7% | -9.4% | -0.5% | -0.0484 | 0.7% | 0.00 | -617.33 | 1.000 | 1.000 | 1.000 | retired |
 | unranked | `K40-REV-Z2-H5` | reversion | 2506 | -9.8% | -11.0% | +1.8% | -0.0400 | 1.7% | 0.01 | -100.19 | 1.000 | 0.000 | 0.013 | retired |
-| 12 | `K40-REV-Z2-H5` | reversion | 2536 | -9.9% | -11.0% | +1.8% | -0.0403 | 1.7% | 0.01 | -102.13 | 1.000 | 0.310 | 0.000 | retired |
+| 15 | `K40-REV-Z2-H5` | reversion | 2536 | -9.9% | -11.0% | +1.8% | -0.0403 | 1.7% | 0.01 | -102.13 | 1.000 | 0.310 | 0.000 | retired |
 | unranked | `K40-MOM-JUMP-H5` | momentum | 2202 | -10.5% | -9.4% | -1.9% | -0.0713 | 3.1% | 0.02 | -157.00 | 1.000 | 1.000 | 0.000 | retired |
-| 13 | `K40-NULL-RANDOM-H5` | control | 13247 | -12.2% | -11.8% | -0.5% | -0.0609 | 0.7% | 0.00 | -806.71 | 1.000 | 0.813 | 0.000 | control |
+| 16 | `K40-NULL-RANDOM-H5` | control | 13247 | -12.2% | -11.8% | -0.5% | -0.0609 | 0.7% | 0.00 | -806.71 | 1.000 | 0.813 | 0.000 | control |
 | unranked | `K40-REV-STAGED-H5` | reversion | 1275 | -12.9% | -11.5% | -2.2% | -0.0465 | 6.4% | 0.09 | -59.24 | 1.000 | 0.473 | 0.000 | retired |
-| 14 | `K40-REV-STAGED-H5` | reversion | 1334 | -13.6% | -12.0% | -2.6% | -0.0490 | 6.2% | 0.08 | -65.31 | 1.000 | 0.633 | 0.000 | retired |
-| 15 | `K40-MOM-JUMP-H5` | momentum | 2382 | -13.9% | -10.9% | -5.0% | -0.0955 | 2.9% | 0.01 | -227.50 | 1.000 | 1.000 | 1.000 | retired |
+| 17 | `K40-REV-STAGED-H5` | reversion | 1334 | -13.6% | -12.0% | -2.6% | -0.0490 | 6.2% | 0.08 | -65.31 | 1.000 | 0.633 | 0.000 | retired |
+| 18 | `K40-MOM-JUMP-H5` | momentum | 2382 | -13.9% | -10.9% | -5.0% | -0.0955 | 2.9% | 0.01 | -227.50 | 1.000 | 1.000 | 1.000 | retired |
 | unranked | `K40-MOM-JUMP-H20` | momentum | 263 | -13.9% | -14.1% | +0.2% | -0.0895 | 38.8% | 0.26 | -23.53 | 1.000 | 1.000 | 1.000 | retired |
-| 16 | `K40-MOM-JUMP-H20` | momentum | 271 | -14.7% | -14.4% | -0.5% | -0.0948 | 37.6% | 0.24 | -25.70 | 1.000 | 0.537 | 1.000 | retired |
+| 19 | `K40-MOM-JUMP-H20` | momentum | 271 | -14.7% | -14.4% | -0.5% | -0.0948 | 37.6% | 0.24 | -25.70 | 1.000 | 0.537 | 1.000 | retired |
 | unranked | `K40-NULL-ALWAYS-YES-H5` | control | 12967 | -19.5% | -17.8% | -2.9% | -0.0467 | 0.7% | 0.01 | -605.67 | 1.000 | 1.000 | 1.000 | retired |
 | unranked | `K40-REV-JUMP-H5` | reversion | 2501 | -22.5% | -19.8% | -4.3% | -0.0779 | 2.6% | 0.02 | -194.91 | 1.000 | 1.000 | 0.000 | retired |
-| 17 | `K40-NULL-ALWAYS-YES-H5` | control | 13474 | -23.5% | -21.9% | -2.8% | -0.0586 | 0.7% | 0.01 | -789.63 | 1.000 | 0.000 | 0.000 | control |
+| 20 | `K40-NULL-ALWAYS-YES-H5` | control | 13474 | -23.5% | -21.9% | -2.8% | -0.0586 | 0.7% | 0.01 | -789.63 | 1.000 | 0.000 | 0.000 | control |
 | unranked | `K40-REV-JUMP-H20` | reversion | 297 | -29.4% | -28.5% | -1.4% | -0.1241 | 19.5% | 0.23 | -38.02 | 1.000 | 1.000 | 1.000 | retired |
-| 18 | `K40-REV-JUMP-H5` | reversion | 2976 | -35.6% | -29.7% | -9.5% | -0.1303 | 2.2% | 0.01 | -387.85 | 1.000 | 0.000 | 1.000 | retired |
-| 19 | `K40-REV-JUMP-H20` | reversion | 383 | -44.0% | -39.2% | -8.2% | -0.1896 | 15.4% | 0.13 | -73.76 | 1.000 | 0.030 | 1.000 | retired |
+| 21 | `K40-REV-JUMP-H5` | reversion | 2976 | -35.6% | -29.7% | -9.5% | -0.1303 | 2.2% | 0.01 | -387.85 | 1.000 | 0.000 | 1.000 | retired |
+| 22 | `K40-REV-JUMP-H20` | reversion | 383 | -44.0% | -39.2% | -8.2% | -0.1896 | 15.4% | 0.13 | -73.76 | 1.000 | 0.030 | 1.000 | retired |
 | unranked | `K40-EXTREME-FADE-H20` | reversion | 892 | -44.8% | -51.3% | +10.8% | -0.0382 | 1.7% | 0.05 | -34.03 | 1.000 | 1.000 | 1.000 | retired |
-| 20 | `K40-EXTREME-FADE-H20` | reversion | 897 | -45.1% | -51.4% | +10.4% | -0.0385 | 1.7% | 0.05 | -34.50 | 1.000 | 0.207 | 1.000 | retired |
-| 21 | `K40-SETTLE-LONGSHOT` | settlement | 40 | -106.8% | -106.7% | -0.2% | -0.0232 | 0.0% | 0.00 | -0.93 | 1.000 | 1.000 | 0.603 | insufficient_sample |
+| 23 | `K40-EXTREME-FADE-H20` | reversion | 897 | -45.1% | -51.4% | +10.4% | -0.0385 | 1.7% | 0.05 | -34.50 | 1.000 | 0.207 | 1.000 | retired |
+| 24 | `K40-SETTLE-LONGSHOT` | settlement | 40 | -106.8% | -106.7% | -0.2% | -0.0232 | 0.0% | 0.00 | -0.93 | 1.000 | 1.000 | 0.603 | insufficient_sample |
 | unranked | `K40-SETTLE-NOFAV` | settlement | 1 | +8.1% | +8.1% | -8.1% | +0.0748 | 100.0% | 999.00 | +0.00 | 1.000 | 0.467 | 0.367 | insufficient_sample |
 | unranked | `K40-SETTLE-NOFAV` | settlement | 3 | +6.7% | +6.5% | +0.5% | +0.0623 | 100.0% | 999.00 | +0.00 | 0.000 | 0.000 | 0.287 | insufficient_sample |
 | unranked | `K40-SETTLE-FAV` | settlement | 18 | -8.4% | +1.7% | -18.4% | -0.0596 | 66.7% | 0.73 | -2.53 | 0.740 | 0.607 | 0.553 | insufficient_sample |
@@ -100,6 +105,95 @@ Every strategy was priced **once** (no gates), then re-selected at each gate
 count k = 0…len(ladder) on that identical priced set. The curves below are
 therefore comparable across strategies: the only thing that changes between
 rows is how many validation gates were demanded.
+
+### `K40-MAKER2-REV-H5` — 11 gate ladder (selected at k=2)
+
+| Gates | Trades | ROI | Net/trade | Win | Total net | p |
+|---|---|---|---|---|---|---|
+| 0 | 1302 | +9.1% | +0.0289 | +88.0% | +37.63 | 0.000 |
+| 1 | 829 | +4.7% | +0.0150 | +85.5% | +12.45 | 0.000 |
+| 2 | 720 | +3.9% | +0.0143 | +84.7% | +10.26 | 0.000 |
+| 3 | 720 | +3.9% | +0.0143 | +84.7% | +10.26 | 0.000 |
+| 4 | 695 | +3.9% | +0.0143 | +84.5% | +9.97 | 0.000 |
+| 5 | 656 | +4.0% | +0.0148 | +84.9% | +9.73 | 0.000 |
+| 6 | 19 | +1.8% | +0.0079 | +84.2% | +0.15 | 0.113 |
+| 7 | 14 | +1.0% | +0.0036 | +78.6% | +0.05 | 0.297 |
+| 8 | 14 | +1.0% | +0.0036 | +78.6% | +0.05 | 0.297 |
+| 9 | 14 | +1.0% | +0.0036 | +78.6% | +0.05 | 0.297 |
+| 10 | 14 | +1.0% | +0.0036 | +78.6% | +0.05 | 0.297 |
+
+**Leave-one-out from the full ladder** (positive ΔROI means the gate *costs* money):
+
+| Gate dropped | Trades | ROI | ΔROI vs all gates | Net/trade |
+|---|---|---|---|---|
+| PRICE_BAND | 16 | +6.2% | +5.2% | +0.0200 |
+| LIQUIDITY | 44 | +5.0% | +4.0% | +0.0205 |
+| FLOW_CONFIRM | 79 | +4.5% | +3.5% | +0.0170 |
+| STALENESS | 19 | +1.8% | +0.8% | +0.0079 |
+| JUMP_SIZE | 14 | +1.0% | +0.0% | +0.0036 |
+| JUMP_Z | 14 | +1.0% | +0.0% | +0.0036 |
+| VOL_FILTER | 14 | +1.0% | +0.0% | +0.0036 |
+| TIME_TO_CLOSE | 14 | +1.0% | +0.0% | +0.0036 |
+| CATEGORY_ALLOW | 14 | +1.0% | +0.0% | +0.0036 |
+| EXIT_AVAILABLE | 14 | +1.0% | +0.0% | +0.0036 |
+
+### `K40-MAKER2-FLOW-H5` — 9 gate ladder (selected at k=1)
+
+| Gates | Trades | ROI | Net/trade | Win | Total net | p |
+|---|---|---|---|---|---|---|
+| 0 | 2577 | +3.6% | +0.0185 | +96.2% | +47.59 | 0.000 |
+| 1 | 1829 | +2.5% | +0.0127 | +96.9% | +23.21 | 0.000 |
+| 2 | 1153 | +2.5% | +0.0139 | +95.3% | +16.04 | 0.000 |
+| 3 | 1153 | +2.5% | +0.0139 | +95.3% | +16.04 | 0.000 |
+| 4 | 1129 | +2.4% | +0.0137 | +95.3% | +15.45 | 0.000 |
+| 5 | 62 | +1.2% | +0.0065 | +77.4% | +0.40 | 0.007 |
+| 6 | 62 | +1.2% | +0.0065 | +77.4% | +0.40 | 0.007 |
+| 7 | 62 | +1.2% | +0.0065 | +77.4% | +0.40 | 0.007 |
+| 8 | 62 | +1.2% | +0.0065 | +77.4% | +0.40 | 0.007 |
+
+**Leave-one-out from the full ladder** (positive ΔROI means the gate *costs* money):
+
+| Gate dropped | Trades | ROI | ΔROI vs all gates | Net/trade |
+|---|---|---|---|---|
+| LIQUIDITY | 198 | +2.7% | +1.5% | +0.0151 |
+| STALENESS | 1129 | +2.4% | +1.3% | +0.0137 |
+| PRICE_BAND | 81 | +2.1% | +0.9% | +0.0112 |
+| VOL_FILTER | 70 | +1.4% | +0.3% | +0.0084 |
+| FLOW_CONFIRM | 62 | +1.2% | +0.0% | +0.0065 |
+| TIME_TO_CLOSE | 62 | +1.2% | +0.0% | +0.0065 |
+| CATEGORY_ALLOW | 62 | +1.2% | +0.0% | +0.0065 |
+| EXIT_AVAILABLE | 62 | +1.2% | +0.0% | +0.0065 |
+
+### `K40-MAKER2-MOM-H5` — 11 gate ladder (selected at k=2)
+
+| Gates | Trades | ROI | Net/trade | Win | Total net | p |
+|---|---|---|---|---|---|---|
+| 0 | 1332 | +3.4% | +0.0223 | +87.2% | +29.65 | 0.000 |
+| 1 | 850 | +1.7% | +0.0114 | +85.3% | +9.73 | 0.000 |
+| 2 | 773 | +1.8% | +0.0113 | +84.5% | +8.70 | 0.000 |
+| 3 | 773 | +1.8% | +0.0113 | +84.5% | +8.70 | 0.000 |
+| 4 | 744 | +1.7% | +0.0110 | +84.1% | +8.16 | 0.000 |
+| 5 | 699 | +1.7% | +0.0105 | +83.5% | +7.37 | 0.000 |
+| 6 | 252 | +2.1% | +0.0141 | +83.3% | +3.55 | 0.000 |
+| 7 | 27 | +0.4% | +0.0026 | +59.3% | +0.07 | 0.260 |
+| 8 | 27 | +0.4% | +0.0026 | +59.3% | +0.07 | 0.260 |
+| 9 | 27 | +0.4% | +0.0026 | +59.3% | +0.07 | 0.260 |
+| 10 | 27 | +0.4% | +0.0026 | +59.3% | +0.07 | 0.260 |
+
+**Leave-one-out from the full ladder** (positive ΔROI means the gate *costs* money):
+
+| Gate dropped | Trades | ROI | ΔROI vs all gates | Net/trade |
+|---|---|---|---|---|
+| STALENESS | 252 | +2.1% | +1.7% | +0.0141 |
+| LIQUIDITY | 81 | +1.8% | +1.4% | +0.0117 |
+| VOL_FILTER | 28 | +1.0% | +0.6% | +0.0068 |
+| FLOW_CONFIRM | 83 | +0.7% | +0.3% | +0.0041 |
+| PRICE_BAND | 29 | +0.4% | +0.1% | +0.0031 |
+| JUMP_SIZE | 27 | +0.4% | +0.0% | +0.0026 |
+| JUMP_Z | 27 | +0.4% | +0.0% | +0.0026 |
+| TIME_TO_CLOSE | 27 | +0.4% | +0.0% | +0.0026 |
+| CATEGORY_ALLOW | 27 | +0.4% | +0.0% | +0.0026 |
+| EXIT_AVAILABLE | 27 | +0.4% | +0.0% | +0.0026 |
 
 ### `K40-MAKER-FLOW-H5` — 9 gate ladder (selected at k=1)
 
@@ -183,91 +277,6 @@ rows is how many validation gates were demanded.
 | EXIT_AVAILABLE | 10 | -2.5% | +0.0% | -0.0227 |
 | LIQUIDITY | 19 | -2.9% | -0.3% | -0.0260 |
 | STALENESS | 494 | -4.1% | -1.6% | -0.0377 |
-
-### `K40-MAKER-REV-H5` — 11 gate ladder (selected at k=2)
-
-| Gates | Trades | ROI | Net/trade | Win | Total net | p |
-|---|---|---|---|---|---|---|
-| 0 | 1889 | -3.5% | -0.0111 | +9.2% | -21.05 | 1.000 |
-| 1 | 1193 | -5.1% | -0.0163 | +7.0% | -19.39 | 1.000 |
-| 2 | 1042 | -5.0% | -0.0182 | +6.9% | -19.00 | 1.000 |
-| 3 | 1042 | -5.0% | -0.0182 | +6.9% | -19.00 | 1.000 |
-| 4 | 1003 | -5.0% | -0.0183 | +7.1% | -18.34 | 1.000 |
-| 5 | 936 | -4.9% | -0.0180 | +7.5% | -16.89 | 1.000 |
-| 6 | 33 | -3.9% | -0.0162 | +0.0% | -0.53 | 1.000 |
-| 7 | 26 | -4.4% | -0.0166 | +0.0% | -0.43 | 1.000 |
-| 8 | 26 | -4.4% | -0.0166 | +0.0% | -0.43 | 1.000 |
-| 9 | 26 | -4.4% | -0.0166 | +0.0% | -0.43 | 1.000 |
-| 10 | 26 | -4.4% | -0.0166 | +0.0% | -0.43 | 1.000 |
-
-**Leave-one-out from the full ladder** (positive ΔROI means the gate *costs* money):
-
-| Gate dropped | Trades | ROI | ΔROI vs all gates | Net/trade |
-|---|---|---|---|---|
-| LIQUIDITY | 81 | -3.4% | +1.0% | -0.0140 |
-| STALENESS | 33 | -3.9% | +0.6% | -0.0162 |
-| FLOW_CONFIRM | 122 | -4.1% | +0.3% | -0.0163 |
-| JUMP_SIZE | 26 | -4.4% | +0.0% | -0.0166 |
-| JUMP_Z | 26 | -4.4% | +0.0% | -0.0166 |
-| VOL_FILTER | 26 | -4.4% | +0.0% | -0.0166 |
-| TIME_TO_CLOSE | 26 | -4.4% | +0.0% | -0.0166 |
-| CATEGORY_ALLOW | 26 | -4.4% | +0.0% | -0.0166 |
-| EXIT_AVAILABLE | 26 | -4.4% | +0.0% | -0.0166 |
-| PRICE_BAND | 28 | -4.4% | -0.0% | -0.0156 |
-
-### `K40-FLOW-FADE-H5` — 9 gate ladder (selected at k=1)
-
-| Gates | Trades | ROI | Net/trade | Win | Total net | p |
-|---|---|---|---|---|---|---|
-| 0 | 4392 | -7.2% | -0.0359 | +0.5% | -157.68 | 1.000 |
-| 1 | 3015 | -5.5% | -0.0274 | +0.5% | -82.76 | 1.000 |
-| 2 | 1762 | -8.8% | -0.0384 | +0.8% | -67.59 | 1.000 |
-| 3 | 0 | +0.0% | +0.0000 | +0.0% | +0.00 | 1.000 |
-| 4 | 0 | +0.0% | +0.0000 | +0.0% | +0.00 | 1.000 |
-| 5 | 0 | +0.0% | +0.0000 | +0.0% | +0.00 | 1.000 |
-| 6 | 0 | +0.0% | +0.0000 | +0.0% | +0.00 | 1.000 |
-| 7 | 0 | +0.0% | +0.0000 | +0.0% | +0.00 | 1.000 |
-| 8 | 0 | +0.0% | +0.0000 | +0.0% | +0.00 | 1.000 |
-
-**Leave-one-out from the full ladder** (positive ΔROI means the gate *costs* money):
-
-| Gate dropped | Trades | ROI | ΔROI vs all gates | Net/trade |
-|---|---|---|---|---|
-| LIQUIDITY | 0 | +0.0% | +0.0% | +0.0000 |
-| PRICE_BAND | 0 | +0.0% | +0.0% | +0.0000 |
-| VOL_FILTER | 0 | +0.0% | +0.0% | +0.0000 |
-| STALENESS | 0 | +0.0% | +0.0% | +0.0000 |
-| TIME_TO_CLOSE | 0 | +0.0% | +0.0% | +0.0000 |
-| CATEGORY_ALLOW | 0 | +0.0% | +0.0% | +0.0000 |
-| EXIT_AVAILABLE | 0 | +0.0% | +0.0% | +0.0000 |
-| FLOW_CONFIRM | 115 | -7.4% | -7.4% | -0.0327 |
-
-### `K40-FLOW-FOLLOW-H5` — 9 gate ladder (selected at k=1)
-
-| Gates | Trades | ROI | Net/trade | Win | Total net | p |
-|---|---|---|---|---|---|---|
-| 0 | 4607 | -7.6% | -0.0368 | +0.4% | -169.35 | 1.000 |
-| 1 | 3200 | -5.8% | -0.0272 | +0.3% | -86.96 | 1.000 |
-| 2 | 1719 | -7.6% | -0.0399 | +0.6% | -68.56 | 1.000 |
-| 3 | 1719 | -7.6% | -0.0399 | +0.6% | -68.56 | 1.000 |
-| 4 | 1680 | -7.6% | -0.0399 | +0.6% | -67.02 | 1.000 |
-| 5 | 114 | -8.7% | -0.0438 | +0.0% | -4.99 | 1.000 |
-| 6 | 114 | -8.7% | -0.0438 | +0.0% | -4.99 | 1.000 |
-| 7 | 114 | -8.7% | -0.0438 | +0.0% | -4.99 | 1.000 |
-| 8 | 114 | -8.7% | -0.0438 | +0.0% | -4.99 | 1.000 |
-
-**Leave-one-out from the full ladder** (positive ΔROI means the gate *costs* money):
-
-| Gate dropped | Trades | ROI | ΔROI vs all gates | Net/trade |
-|---|---|---|---|---|
-| PRICE_BAND | 157 | -6.9% | +1.8% | -0.0367 |
-| STALENESS | 1680 | -7.6% | +1.0% | -0.0399 |
-| VOL_FILTER | 123 | -8.2% | +0.5% | -0.0429 |
-| FLOW_CONFIRM | 114 | -8.7% | +0.0% | -0.0438 |
-| TIME_TO_CLOSE | 114 | -8.7% | +0.0% | -0.0438 |
-| CATEGORY_ALLOW | 114 | -8.7% | +0.0% | -0.0438 |
-| EXIT_AVAILABLE | 114 | -8.7% | +0.0% | -0.0438 |
-| LIQUIDITY | 384 | -10.0% | -1.3% | -0.0519 |
 
 ## 4b. Market calibration study (does price predict outcome?)
 
@@ -439,7 +448,100 @@ in the multiple-comparisons correction.
 | 20 | 383 | -44.0% | -39.2% | -0.1896 | 15.4% | 1.000 | -73.76 |
 | 60 | 12 | +107.5% | +65.8% | +0.2374 | 66.7% | 0.033 | -0.55 |
 
+## 4d. Maker execution stress test (S-40-01)
+
+The maker strategies are profitable **only** under the base assumption:
+a zero maker fee and no adverse selection. Both are assumptions, not
+measurements — Kalshi's maker fee is flagged VERIFY, and a resting order is
+filled preferentially when the market is moving against it. The matrix below
+re-prices each passive strategy under progressively pessimistic fills; a
+result that dies in every stressed column is not an edge.
+
+| Strategy | Scenario | Trades | ROI | Net/trade | Win | Avg win | Avg loss |
+|---|---|---|---|---|---|---|---|
+| `K40-MAKER2-REV-H5` | base_zero_cost | 720 | +3.9% | +0.0143 | 84.7% | +0.0215 | -0.0424 |
+| `K40-MAKER2-REV-H5` | maker_fee_at_taker_rate | 720 | -2.8% | -0.0101 | 23.3% | +0.0259 | -0.0211 |
+| `K40-MAKER2-REV-H5` | adverse_1_tick_per_leg | 720 | -1.5% | -0.0057 | 17.5% | +0.0367 | -0.0182 |
+| `K40-MAKER2-REV-H5` | adverse_2_ticks_per_leg | 720 | -6.7% | -0.0257 | 6.8% | +0.0535 | -0.0327 |
+| `K40-MAKER2-REV-H5` | adverse_1_tick_plus_fee | 720 | -8.0% | -0.0302 | 8.3% | +0.0422 | -0.0367 |
+| `K40-MAKER2-FLOW-H5` | base_zero_cost | 1829 | +2.5% | +0.0127 | 96.9% | +0.0136 | -0.0296 |
+| `K40-MAKER2-FLOW-H5` | maker_fee_at_taker_rate | 1829 | -0.3% | -0.0018 | 43.6% | +0.0118 | -0.0123 |
+| `K40-MAKER2-FLOW-H5` | adverse_1_tick_per_leg | 1829 | -1.4% | -0.0071 | 7.9% | +0.0346 | -0.0128 |
+| `K40-MAKER2-FLOW-H5` | adverse_2_ticks_per_leg | 1829 | -4.9% | -0.0263 | 2.2% | +0.0693 | -0.0291 |
+| `K40-MAKER2-FLOW-H5` | adverse_1_tick_plus_fee | 1829 | -4.1% | -0.0215 | 4.9% | +0.0377 | -0.0246 |
+| `K40-MAKER2-MOM-H5` | base_zero_cost | 773 | +1.8% | +0.0113 | 84.5% | +0.0183 | -0.0401 |
+| `K40-MAKER2-MOM-H5` | maker_fee_at_taker_rate | 773 | -1.9% | -0.0121 | 25.2% | +0.0175 | -0.0221 |
+| `K40-MAKER2-MOM-H5` | adverse_1_tick_per_leg | 773 | -1.3% | -0.0087 | 13.2% | +0.0286 | -0.0186 |
+| `K40-MAKER2-MOM-H5` | adverse_2_ticks_per_leg | 773 | -4.3% | -0.0287 | 4.8% | +0.0359 | -0.0329 |
+| `K40-MAKER2-MOM-H5` | adverse_1_tick_plus_fee | 773 | -4.9% | -0.0321 | 7.0% | +0.0267 | -0.0365 |
+| `K40-MAKER-FLOW-H5` | base_zero_cost | 2670 | -1.8% | -0.0095 | 3.3% | +0.0132 | -0.0103 |
+| `K40-MAKER-FLOW-H5` | maker_fee_at_taker_rate | 2670 | -3.1% | -0.0165 | 2.1% | +0.0144 | -0.0172 |
+| `K40-MAKER-FLOW-H5` | adverse_1_tick_per_leg | 2670 | -3.6% | -0.0194 | 0.8% | +0.0274 | -0.0198 |
+| `K40-MAKER-FLOW-H5` | adverse_2_ticks_per_leg | 2670 | -5.3% | -0.0290 | 0.4% | +0.0332 | -0.0293 |
+| `K40-MAKER-FLOW-H5` | adverse_1_tick_plus_fee | 2670 | -4.9% | -0.0264 | 0.6% | +0.0281 | -0.0267 |
+| `K40-MAKER-MOM-H5` | base_zero_cost | 1100 | -3.3% | -0.0209 | 7.2% | +0.0144 | -0.0237 |
+| `K40-MAKER-MOM-H5` | maker_fee_at_taker_rate | 1100 | -5.1% | -0.0327 | 3.0% | +0.0196 | -0.0344 |
+| `K40-MAKER-MOM-H5` | adverse_1_tick_per_leg | 1100 | -4.7% | -0.0309 | 2.5% | +0.0246 | -0.0323 |
+| `K40-MAKER-MOM-H5` | adverse_2_ticks_per_leg | 1100 | -6.2% | -0.0409 | 1.5% | +0.0273 | -0.0419 |
+| `K40-MAKER-MOM-H5` | adverse_1_tick_plus_fee | 1100 | -6.5% | -0.0425 | 1.6% | +0.0240 | -0.0436 |
+| `K40-MAKER-REV-H5` | base_zero_cost | 1042 | -5.0% | -0.0182 | 6.9% | +0.0164 | -0.0208 |
+| `K40-MAKER-REV-H5` | maker_fee_at_taker_rate | 1042 | -8.3% | -0.0303 | 4.0% | +0.0142 | -0.0322 |
+| `K40-MAKER-REV-H5` | adverse_1_tick_per_leg | 1042 | -7.5% | -0.0282 | 3.9% | +0.0158 | -0.0300 |
+| `K40-MAKER-REV-H5` | adverse_2_ticks_per_leg | 1042 | -10.0% | -0.0382 | 2.3% | +0.0137 | -0.0395 |
+| `K40-MAKER-REV-H5` | adverse_1_tick_plus_fee | 1042 | -10.8% | -0.0405 | 2.0% | +0.0131 | -0.0416 |
+| `K40-MAKER-EXTREME-H20` | base_zero_cost | 334 | -8.5% | -0.0070 | 8.7% | +0.0272 | -0.0103 |
+| `K40-MAKER-EXTREME-H20` | maker_fee_at_taker_rate | 334 | -14.9% | -0.0124 | 6.0% | +0.0324 | -0.0152 |
+| `K40-MAKER-EXTREME-H20` | adverse_1_tick_per_leg | 334 | -18.3% | -0.0170 | 4.5% | +0.0390 | -0.0197 |
+| `K40-MAKER-EXTREME-H20` | adverse_2_ticks_per_leg | 334 | -26.2% | -0.0270 | 2.1% | +0.0705 | -0.0291 |
+| `K40-MAKER-EXTREME-H20` | adverse_1_tick_plus_fee | 334 | -24.7% | -0.0229 | 2.4% | +0.0643 | -0.0251 |
+
+**Verdict: 3 of 7 passive strategies are
+`stress_fragile`** — each is profitable at zero cost and non-positive under
+every stressed fill. The high win rate in the base column (85–97%) is the
+tell: the model captures the spread on most trades and gives it back in the
+loss tail, which is exactly what a passive fill looks like when you ignore
+queue position and adverse selection.
+
 ## 5. Per-category performance
+
+### `K40-MAKER2-REV-H5`
+
+| Category | Trades | ROI | Net/trade | Win |
+|---|---|---|---|---|
+| Commodities | 1 | +6.7% | +0.0100 | 100.0% |
+| Crypto | 63 | +3.1% | +0.0111 | 88.9% |
+| Elections/Politics | 3 | +4.3% | +0.0070 | 100.0% |
+| NBA | 98 | -2.6% | -0.0085 | 46.9% |
+| NCAA Football | 1 | +4.3% | +0.0300 | 100.0% |
+| NFL | 495 | +4.9% | +0.0186 | 90.3% |
+| Other | 16 | +7.9% | +0.0262 | 100.0% |
+| Soccer | 13 | +3.5% | +0.0108 | 100.0% |
+
+### `K40-MAKER2-FLOW-H5`
+
+| Category | Trades | ROI | Net/trade | Win |
+|---|---|---|---|---|
+| Commodities | 2 | +2.3% | +0.0100 | 100.0% |
+| Cricket | 1 | +1.0% | +0.0100 | 100.0% |
+| Crypto | 92 | +2.2% | +0.0115 | 98.9% |
+| Economics | 5 | +2.4% | +0.0100 | 100.0% |
+| Elections/Politics | 313 | +0.8% | +0.0028 | 100.0% |
+| Mentions | 1 | +50.0% | +0.0200 | 100.0% |
+| NBA | 63 | +0.7% | +0.0041 | 69.8% |
+| NCAA Football | 92 | +2.5% | +0.0125 | 100.0% |
+
+### `K40-MAKER2-MOM-H5`
+
+| Category | Trades | ROI | Net/trade | Win |
+|---|---|---|---|---|
+| Commodities | 1 | +2.4% | +0.0200 | 100.0% |
+| Crypto | 80 | +1.2% | +0.0071 | 81.2% |
+| Elections/Politics | 2 | +0.2% | +0.0015 | 100.0% |
+| NBA | 93 | -1.7% | -0.0122 | 49.5% |
+| NCAA Football | 1 | +7.1% | +0.0200 | 100.0% |
+| NFL | 532 | +2.4% | +0.0150 | 89.7% |
+| Other | 15 | +4.0% | +0.0260 | 100.0% |
+| Soccer | 14 | +1.4% | +0.0100 | 100.0% |
 
 ### `K40-MAKER-FLOW-H5`
 
@@ -454,45 +556,6 @@ in the multiple-comparisons correction.
 | NBA | 101 | -1.8% | -0.0118 | 20.8% |
 | NCAA Football | 140 | -2.2% | -0.0110 | 1.4% |
 
-### `K40-MAKER-MOM-H5`
-
-| Category | Trades | ROI | Net/trade | Win |
-|---|---|---|---|---|
-| Commodities | 2 | -0.9% | -0.0043 | 50.0% |
-| Crypto | 103 | -2.7% | -0.0162 | 3.9% |
-| Elections/Politics | 5 | -0.9% | -0.0078 | 0.0% |
-| Mentions | 1 | -0.8% | -0.0053 | 0.0% |
-| NBA | 131 | -4.5% | -0.0313 | 15.3% |
-| NCAA Football | 5 | -3.9% | -0.0161 | 0.0% |
-| NFL | 778 | -3.2% | -0.0206 | 6.3% |
-| NHL | 3 | -2.9% | -0.0190 | 0.0% |
-
-### `K40-EXTREME-TREND-H20`
-
-| Category | Trades | ROI | Net/trade | Win |
-|---|---|---|---|---|
-| Commodities | 1 | -2.0% | -0.0170 | 0.0% |
-| Crypto | 24 | -3.9% | -0.0353 | 25.0% |
-| Economics | 3 | -3.4% | -0.0306 | 0.0% |
-| Elections/Politics | 24 | -1.6% | -0.0145 | 0.0% |
-| NBA | 28 | -2.1% | -0.0196 | 14.3% |
-| NCAA Football | 27 | -2.9% | -0.0262 | 0.0% |
-| NFL | 107 | -2.9% | -0.0264 | 12.2% |
-| Other | 285 | -5.3% | -0.0494 | 0.0% |
-
-### `K40-MAKER-REV-H5`
-
-| Category | Trades | ROI | Net/trade | Win |
-|---|---|---|---|---|
-| Commodities | 2 | -1.9% | -0.0092 | 0.0% |
-| Crypto | 94 | -3.7% | -0.0135 | 2.1% |
-| Elections/Politics | 4 | -5.9% | -0.0083 | 0.0% |
-| Mentions | 1 | -8.0% | -0.0247 | 0.0% |
-| NBA | 129 | -9.7% | -0.0321 | 13.2% |
-| NCAA Football | 7 | -3.1% | -0.0176 | 0.0% |
-| NFL | 735 | -4.5% | -0.0167 | 6.9% |
-| NHL | 1 | -5.6% | -0.0117 | 0.0% |
-
 ## 6. Rejected opportunities (what the gates refused, and why)
 
 Gates exist to refuse trades. The table below quantifies the refusals that
@@ -503,6 +566,9 @@ catastrophic is earning its keep.
 
 | Strategy | Eligible | Traded | Refused | ROI traded | ROI refused | Verdict |
 |---|---|---|---|---|---|---|
+| `K40-MAKER2-REV-H5` | 1302 | 720 | 582 | +3.9% | +18.2% | gating too hard |
+| `K40-MAKER2-FLOW-H5` | 2577 | 1829 | 748 | +2.5% | +6.1% | gating too hard |
+| `K40-MAKER2-MOM-H5` | 1332 | 773 | 559 | +1.8% | +5.6% | gating too hard |
 | `K40-MAKER-FLOW-H5` | 3896 | 2670 | 1226 | -1.8% | -2.1% | gates earn their keep |
 | `K40-MAKER-MOM-H5` | 2070 | 1100 | 970 | -3.3% | -1.8% | neutral |
 | `K40-EXTREME-TREND-H20` | 1564 | 503 | 1061 | -4.2% | -3.2% | neutral |
@@ -556,7 +622,7 @@ catastrophic is earning its keep.
 
 | # | Strategy | Family | Trades | ROI | OOS ROI | Decay | Net/trade | Win | PF | MaxDD | p | Dir-null p | Sel-null p | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 21 | `K40-SETTLE-LONGSHOT` | settlement | 40 | -106.8% | -106.7% | -0.2% | -0.0232 | 0.0% | 0.00 | -0.93 | 1.000 | 1.000 | 0.603 | insufficient_sample |
+| 24 | `K40-SETTLE-LONGSHOT` | settlement | 40 | -106.8% | -106.7% | -0.2% | -0.0232 | 0.0% | 0.00 | -0.93 | 1.000 | 1.000 | 0.603 | insufficient_sample |
 | unranked | `K40-SETTLE-NOFAV` | settlement | 3 | +6.7% | +6.5% | +0.5% | +0.0623 | 100.0% | 999.00 | +0.00 | 0.000 | 0.000 | 0.287 | insufficient_sample |
 | unranked | `K40-SETTLE-FAV` | settlement | 22 | -27.5% | -13.4% | -24.3% | -0.2015 | 54.5% | 0.40 | -5.21 | 0.984 | 0.000 | 0.997 | insufficient_sample |
 

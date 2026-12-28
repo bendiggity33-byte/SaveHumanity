@@ -1,6 +1,6 @@
 # SUGGESTIONS & IMPROVEMENTS — Kalshi 4.0
 
-**Session:** `arena/e666cf7e-savehumanity`  ·  **Generated:** 2026-12-28T07:29:21Z
+**Session:** `arena/e666cf7e-savehumanity`  ·  **Generated:** 2026-12-28T07:35:48Z
 
 Every entry states the proposal, what was measured, and whether it was
 implemented. Defects found by measurement are recorded alongside
@@ -29,9 +29,9 @@ improvements — a system that hides its own failures cannot improve.
 
 ## Current champion
 
-`K40-MAKER-FLOW-H5` — ROI -1.8%, out-of-sample
--2.2%, 2670 trades,
-p=1.000. Champion status is provisional: it is
+`K40-MAKER2-REV-H5` — ROI +3.9%, out-of-sample
++4.0%, 720 trades,
+p=0.000. Champion status is provisional: it is
 recomputed from the leaderboard on every run and the strategy must keep its
 sign out-of-sample to hold it.
 

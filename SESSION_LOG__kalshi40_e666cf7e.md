@@ -80,3 +80,65 @@ metrics → sweeps → calibration → prereg → leaderboard → report → cli
 4. **S-40-03**: deflated Sharpe across the roster.
 5. Then, and only then, consider new signals. The current evidence says the
    cost structure, not the signal, is the binding constraint at short horizons.
+
+## Session 2 — S-40-01: passive exits, and the maker edge that did not survive
+
+### What changed
+| Area | Change |
+|---|---|
+| `execution.py` | `maker_exit_price` / `maker_exit_fill` — a rest exit fills only on a print at or through the posted price, and only inside `MAKER_EXIT_MAX_PRINTS` (12) |
+| `events.py` | `Event.exit_prints` retained per horizon; `MAKER_EXIT_EVIDENCE` flag |
+| `strategies.py` | `Strategy.exit_mode`; three new passive round-trip strategies `K40-MAKER2-{FLOW,MOM,REV}-H5` → **26** strategies |
+| `backtest.py` | `maker_stress()` + `MAKER_STRESS_SCENARIOS`; both legs charged adverse selection; penalty applied to the *fill*, never to the price the gates see |
+| `leaderboard.py` | new status `stress_fragile`, plus the 5-row matrix stored per entry |
+| `prereg.py` | execution `x2` → **`x3`** (passive exits + stress list); universe still `u2` |
+| `report.py` | §4d maker stress matrix + verdict; headline gains "profitable after stressed fills" and an explicit verdict row |
+
+### The result
+Passive round trips look excellent at zero cost — and are an artefact:
+
+| Scenario | MAKER2-REV | MAKER2-FLOW | MAKER2-MOM |
+|---|---|---|---|
+| base (fee 0, no adverse selection) | **+3.9%** (win 84.7%) | **+2.5%** (win 96.9%) | **+1.8%** (win 84.5%) |
+| maker fee at the taker rate | -2.8% | -0.3% | -1.9% |
+| 1 tick adverse selection / leg | -1.6% | -1.3% | -1.3% |
+| 2 ticks / leg | -7.0% | -5.2% | -4.5% |
+| 1 tick + fee | -8.1% | -4.2% | -5.1% |
+
+Trade count is identical in every column (720 / 1829 / 773), so the scenarios are
+directly comparable. **Either** assumption alone kills the result; the 85–97%
+win rate in the base column is the tell — the model banks the spread on most
+trades and hands it back in the loss tail, which is exactly what a passive fill
+looks like when queue position and adverse selection are ignored.
+
+Status in the leaderboard: `stress_fragile`. The headline now reads
+"profitable after **stressed** maker fills: **0 of 21**".
+
+### Honest status
+Still **no edge anywhere**. 0 of 21 hypotheses are profitable under any cost
+model that charges something for a passive fill. This is the cleanest negative
+result the project has produced: it is not "we could not measure it", it is
+"the number is positive only if you assume free, frictionless fills".
+
+### Defects found and fixed this session
+| ID | Defect | Fix |
+|---|---|---|
+| D-40-14 | stress scenarios admitted *different* trade counts (720 → 744 → 772) because the penalty was added to the price before the gates ran | penalty applies to the fill only; gates always see the quoted price |
+| D-40-15 | headline counted `stress_fragile` results as "profitable" | separate row + verdict; p-value and OOS rows annotated |
+| D-40-16 | freeze test still asserted execution `x2`; the stress list was free text unconnected to the code | test now asserts `x3` **and** that `PR.EXECUTION["maker_stress_scenarios"]` equals `MAKER_STRESS_SCENARIOS` |
+
+### Next session, in order
+1. **S-40-02 — grow the resolved-market sample.** 35 independent events cannot
+   support a 5-bucket calibration table. Ingest more settled series and re-run
+   `calibration.study`; do not tune anything on the current 35.
+2. **S-40-03 — deflated Sharpe / multiple-testing correction.** 26 strategies ×
+   gates × sweeps is a wide search; the best-of-N ROI needs the Bailey &
+   López de Prado haircut before any rank is quoted as skill.
+3. **Maker fee verification.** The entire §4d matrix hinges on the maker fee
+   being 0 and on the queue being fair. This is flagged VERIFY and can only be
+   settled against the live demo API from GitHub Actions.
+4. **S-40-04 (new) — queue-position model.** Replace the "filled on any print at
+   the level" rule with a depth-aware fill (only fill if the print size exceeds
+   our queue position). That is the honest version of the adverse-selection
+   penalty used here, and it is the only way the passive case can ever be
+   re-opened.

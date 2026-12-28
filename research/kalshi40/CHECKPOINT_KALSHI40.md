@@ -2,8 +2,8 @@
 
 **Session:** `arena/e666cf7e-savehumanity`
 **Branch:** `arena/e666cf7e-savehumanity`
-**Last run:** 2026-12-28T07:29:21Z
-**Pre-registration digest:** `f3b2e3655f214443`
+**Last run:** 2026-12-28T07:35:48Z
+**Pre-registration digest:** `d33cdebfa688b972`
 
 ## Honest status
 
@@ -29,22 +29,22 @@ its signal earns. That is the finding, not a failure to report around — see
 | Event universe | 14,368 horizon events, 721 settlement events |
 | Markets | 49,476 tickers, 26 categories |
 | Resolved markets | 390 |
-| Strategies scored (current versions) | 42 |
-| Leaderboard runs recorded | 7 |
-| Current champion | `K40-MAKER-FLOW-H5` — ROI -1.8% |
+| Strategies scored (current versions) | 45 |
+| Leaderboard runs recorded | 9 |
+| Current champion | `K40-MAKER2-REV-H5` — ROI +3.9% |
 
 ## Leaderboard snapshot
 
 | # | Strategy | ROI | OOS ROI | Trades |
 |---|---|---|---|---|
-| 1 | `K40-MAKER-FLOW-H5` | -1.8% | -2.2% | 2670 |
-| 2 | `K40-MAKER-MOM-H5` | -3.3% | -4.1% | 1100 |
+| 1 | `K40-MAKER2-REV-H5` | +3.9% | +4.0% | 720 |
+| 2 | `K40-MAKER2-FLOW-H5` | +2.5% | +2.8% | 1829 |
+| 3 | `K40-MAKER2-MOM-H5` | +1.8% | +1.3% | 773 |
+| 4 | `K40-MAKER-FLOW-H5` | -1.8% | -2.2% | 2670 |
+| 5 | `K40-MAKER-MOM-H5` | -3.3% | -4.1% | 1100 |
 | None | `K40-EXTREME-TREND-H20` | -4.2% | -4.7% | 503 |
-| 3 | `K40-EXTREME-TREND-H20` | -4.2% | -4.7% | 503 |
-| 4 | `K40-MAKER-REV-H5` | -5.0% | -5.3% | 1042 |
-| None | `K40-FLOW-FADE-H5` | -5.5% | -6.7% | 2973 |
-| 5 | `K40-FLOW-FADE-H5` | -5.5% | -6.7% | 3015 |
-| None | `K40-FLOW-FOLLOW-H5` | -5.8% | -6.4% | 3159 |
+| 6 | `K40-EXTREME-TREND-H20` | -4.2% | -4.7% | 503 |
+| 7 | `K40-MAKER-REV-H5` | -5.0% | -5.3% | 1042 |
 
 ## Do not redo
 

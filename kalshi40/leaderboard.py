@@ -86,8 +86,20 @@ def record_run(
         metrics = result["metrics"]
         walk = result.get("walk_forward", {})
         nulls = result.get("null_controls", {})
+        stress = result.get("maker_stress") or []
         if result["strategy"]["family"] == "control":
             status, reason = "control", "null model; never traded, used as the comparison bar"
+        elif stress and metrics["roi"] > 0:
+            # A passive result is only an edge if it survives realistic fills.
+            stress_by = {row["scenario"]: row["roi"] for row in stress}
+            robust = [v for k, v in stress_by.items() if k != "base_zero_cost"]
+            if robust and max(robust) <= 0:
+                status = "stress_fragile"
+                reason = ("profitable only under the zero-cost maker assumption; "
+                          "every stressed fill scenario is non-positive "
+                          f"(best stressed ROI {max(robust):+.3f})")
+            else:
+                status, reason = _retirement(metrics, walk, nulls, tests)
         else:
             status, reason = _retirement(metrics, walk, nulls, tests)
         entries.append({
@@ -98,6 +110,7 @@ def record_run(
             "strategy": result["strategy"],
             "metrics": metrics,
             "refused_metrics": result.get("refused_metrics"),
+            "maker_stress": stress,
             "in_sample_roi": walk.get("in_sample", {}).get("roi"),
             "out_of_sample_roi": walk.get("out_of_sample", {}).get("roi"),
             "roi_decay": walk.get("roi_decay"),

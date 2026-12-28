@@ -53,7 +53,7 @@ UNIVERSE = {
 }
 
 EXECUTION = {
-    "version": "x2",
+    "version": "x3",
     "entry": "cross the spread: YES at yes_ask, NO at 1 - yes_bid",
     "exit_horizon": "cross the spread back: YES at yes_bid, NO at 1 - yes_ask",
     "exit_settlement": "payoff 1.00 on the winning side, 0.00 otherwise",
@@ -62,6 +62,10 @@ EXECUTION = {
     "reference_contracts": 100,
     "maker_fee_coefficient": 0.0,
     "maker_fill_rule": "filled only on a print at or through the posted price within MAKER_WAIT_S",
+    "maker_exit_fill_rule": "resting exit filled only on a print at or through the posted price after the horizon",
+    "maker_stress_scenarios": ["base_zero_cost", "maker_fee_at_taker_rate",
+                               "adverse_1_tick_per_leg", "adverse_2_ticks_per_leg",
+                               "adverse_1_tick_plus_fee"],
     "slippage_usd": 0.0,
 }
 

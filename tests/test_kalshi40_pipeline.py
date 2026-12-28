@@ -160,9 +160,17 @@ def test_prereg_round_trip_in_repo(tmp_path, monkeypatch):
 
 def test_universe_and_execution_versions_are_frozen():
     assert PR.UNIVERSE["version"] == "u2"
-    assert PR.EXECUTION["version"] == "x2"
+    assert PR.EXECUTION["version"] == "x3"
     # the horizon caps quoted in the pre-registration must match the code
     from kalshi40.events import HORIZON_MAX_HOLD_S
 
     for horizon, cap in PR.UNIVERSE["horizon_max_hold_s"].items():
         assert HORIZON_MAX_HOLD_S[int(horizon)] == cap
+
+    # the free-text assumption list must stay in sync with the code that
+    # actually charges the cost, otherwise the pre-registration lies
+    from kalshi40.backtest import MAKER_STRESS_SCENARIOS
+
+    assert PR.EXECUTION["maker_stress_scenarios"] == [
+        name for name, _ in MAKER_STRESS_SCENARIOS]
+    assert "maker_exit_fill_rule" in PR.EXECUTION

@@ -34,6 +34,8 @@ from .execution import (
     entry_price,
     exit_price,
     maker_entry_price,
+    maker_exit_fill,
+    maker_exit_price,
     maker_fill,
     round_trip_pnl,
     settlement_pnl,
@@ -130,7 +132,8 @@ def _round_trip(side: str, entry: float, exit_: float,
 
 
 def _staged_exit(
-    event: Event, side: str, entry: float, take_profit: float, slippage: float
+    event: Event, side: str, entry: float, take_profit: float, slippage: float,
+    *, maker: bool = False,
 ) -> tuple[Quote, float, str] | None:
     """First horizon whose held-side value clears take-profit, else the last.
 
@@ -142,7 +145,14 @@ def _staged_exit(
         quote = event.exit_quote(h)
         if quote is None:
             continue
-        value = exit_price(side, quote, slippage)
+        if maker:
+            posted = maker_exit_price(side, quote)
+            filled, value = maker_exit_fill(side, posted, quote,
+                                            event.exit_prints.get(h, ()))
+            if not filled:
+                continue
+        else:
+            value = exit_price(side, quote, slippage)
         if value is None:
             continue
         reason = f"staged_h{h}"
@@ -158,6 +168,7 @@ def evaluate_strategy(
     *,
     fee_rate: float = DEFAULT_FEE_RATE,
     maker_fee_rate: float = DEFAULT_MAKER_FEE_RATE,
+    maker_adverse_selection_usd: float = 0.0,
     slippage: float = 0.0,
 ) -> list[Trial]:
     """Price every candidate the strategy has an opinion on.
@@ -173,7 +184,9 @@ def evaluate_strategy(
     trials: list[Trial] = []
     settle_mode = strategy.exit_rule == EXIT_SETTLE
     maker = strategy.execution_mode == "maker"
+    maker_exit = strategy.exit_mode == "maker"
     entry_fee_rate = maker_fee_rate if maker else fee_rate
+    exit_fee_rate = maker_fee_rate if maker_exit else fee_rate
     for event in events:
         side = decide(strategy, event)
         if side is None:
@@ -184,16 +197,24 @@ def evaluate_strategy(
             filled, entry = maker_fill(side, posted, quote, event.prints_after)
             if not filled or entry is None:
                 continue
+
         else:
             entry = entry_price(side, quote, slippage)
         if entry is None or entry <= 0.0 or entry >= 1.0:
             continue
+        # The gate decision must be identical in every stress scenario, so the
+        # penalty is applied to the *fill* only, never to the price the gates
+        # see. Otherwise stressing the model silently changes which trades it
+        # takes and the scenarios stop being comparable.
+        entry_fill = entry
+        if maker and maker_adverse_selection_usd:
+            entry_fill = round(min(1.0, entry + maker_adverse_selection_usd), 4)
 
         if settle_mode:
             if not event.settle_known():
                 continue
             pnl_row = settlement_pnl(
-                side=side, entry=entry, outcome=event.settle_outcome or "",
+                side=side, entry=entry_fill, outcome=event.settle_outcome or "",
                 contracts=1.0, fee_rate=entry_fee_rate,
             )
             exit_px = pnl_row["exit_price"]
@@ -201,11 +222,12 @@ def evaluate_strategy(
             reason = "settlement"
             settle_outcome = event.settle_outcome
         elif strategy.exit_rule == EXIT_STAGED:
-            result = _staged_exit(event, side, entry, strategy.take_profit_usd, slippage)
+            result = _staged_exit(event, side, entry, strategy.take_profit_usd,
+                                  slippage, maker=maker_exit)
             if result is None:
                 continue
             _quote, exit_px, reason = result
-            pnl_row = _round_trip(side, entry, exit_px, entry_fee_rate, fee_rate)
+            pnl_row = _round_trip(side, entry_fill, exit_px, entry_fee_rate, exit_fee_rate)
             horizon_used = int(reason.split("_h")[1].split("_")[0])
             hold = event.hold_seconds(horizon_used)
             settle_outcome = None
@@ -213,10 +235,21 @@ def evaluate_strategy(
             quote_exit = event.exit_quote(strategy.horizon)
             if quote_exit is None:
                 continue
-            exit_px = exit_price(side, quote_exit, slippage)
-            if exit_px is None:
-                continue
-            pnl_row = _round_trip(side, entry, exit_px, entry_fee_rate, fee_rate)
+            if maker_exit:
+                posted_exit = maker_exit_price(side, quote_exit)
+                filled, exit_px = maker_exit_fill(
+                    side, posted_exit, quote_exit,
+                    event.exit_prints.get(strategy.horizon, ()),
+                )
+                if not filled or exit_px is None:
+                    continue  # resting ask never traded into: no exit, no trial
+                # exit leg pays its own adverse selection
+                exit_px = round(max(0.0, exit_px - maker_adverse_selection_usd), 4)
+            else:
+                exit_px = exit_price(side, quote_exit, slippage)
+                if exit_px is None:
+                    continue
+            pnl_row = _round_trip(side, entry_fill, exit_px, entry_fee_rate, exit_fee_rate)
             hold = event.hold_seconds(strategy.horizon)
             reason = f"horizon_h{strategy.horizon}"
             settle_outcome = None
@@ -240,7 +273,7 @@ def evaluate_strategy(
                 entry=entry,
                 exit=float(exit_px),
                 pnl=float(pnl_row["net_per_contract"]),
-                cost=entry,
+                cost=entry_fill,
                 fee=float(pnl_row["fees_usd"]),
                 mask=mask,
                 hold_s=hold,
@@ -347,6 +380,50 @@ def leave_one_out(
             "total_net_usd": s.total_net_usd,
         })
     out.sort(key=lambda r: -r["delta_roi_vs_all_gates"])
+    return out
+
+
+# ---------------------------------------------------------------------------
+# maker execution stress test
+# ---------------------------------------------------------------------------
+#: Scenarios a passive (maker) result must survive before it may be called an
+#: edge.  The base case assumes a zero maker fee and no adverse selection —
+#: both are assumptions, not measurements, which is exactly why the stress
+#: cases exist.
+MAKER_STRESS_SCENARIOS: tuple[tuple[str, dict], ...] = (
+    ("base_zero_cost", {}),
+    ("maker_fee_at_taker_rate", {"maker_fee_rate": DEFAULT_FEE_RATE}),
+    ("adverse_1_tick_per_leg", {"maker_adverse_selection_usd": 0.01}),
+    ("adverse_2_ticks_per_leg", {"maker_adverse_selection_usd": 0.02}),
+    ("adverse_1_tick_plus_fee",
+     {"maker_adverse_selection_usd": 0.01, "maker_fee_rate": DEFAULT_FEE_RATE}),
+)
+
+
+def maker_stress(
+    strategy: Strategy,
+    events: list[Event],
+    *,
+    scenarios=MAKER_STRESS_SCENARIOS,
+    n_boot: int = 300,
+) -> list[dict]:
+    """ROI of the same passive strategy under increasingly pessimistic fills."""
+    out = []
+    for name, kwargs in scenarios:
+        trials = evaluate_strategy(strategy, events, **kwargs)
+        selected = apply_ladder(trials, strategy.gates_required, strategy.ladder)
+        s = summary(selected, n_boot=n_boot)
+        out.append({
+            "scenario": name,
+            "n_trades": s.n_trades,
+            "roi": s.roi,
+            "net_per_trade": s.net_per_trade,
+            "win_rate": s.win_rate,
+            "avg_win_usd": s.avg_win_usd,
+            "avg_loss_usd": s.avg_loss_usd,
+            "total_net_usd": s.total_net_usd,
+            "p_value": s.p_value,
+        })
     return out
 
 
@@ -515,6 +592,9 @@ def run_strategy(
             selected, rows(pool), draws=null_draws
         ),
     }
+    if strategy.execution_mode == "maker" or strategy.exit_mode == "maker":
+        result["maker_stress"] = maker_stress(strategy, events, n_boot=min(n_boot, 400))
+
     if include_ablations:
         result["gate_ladder"] = gate_ladder_ablation(pool, ladder=strategy.ladder, n_boot=400)
         result["leave_one_out"] = leave_one_out(pool, ladder=strategy.ladder, n_boot=400)

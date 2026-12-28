@@ -16,7 +16,9 @@ from kalshi40 import prereg as PR
 from kalshi40 import sweeps as SW
 from kalshi40.archive import iso_to_epoch, series_prefix
 from kalshi40.backtest import (
+    MAKER_STRESS_SCENARIOS,
     Trial,
+    maker_stress,
     apply_ladder,
     evaluate_strategy,
     gate_ladder_ablation,
@@ -27,6 +29,8 @@ from kalshi40.backtest import (
 from kalshi40.events import HORIZON_MAX_HOLD_S, build_events, build_settlement_events
 from kalshi40.execution import (
     DEFAULT_FEE_RATE,
+    maker_exit_fill,
+    maker_exit_price,
     REFERENCE_CONTRACTS,
     Quote,
     effective_fee_per_contract,
@@ -129,6 +133,43 @@ def test_maker_requires_a_print_through_the_posted_price():
     # a print at our bid fills us, at our price (no improvement assumed)
     filled, price = maker_fill("yes", posted, q, ((1, 0.40, 5.0),))
     assert filled is True and price == 0.40
+
+
+def test_maker_exit_rests_at_the_far_side_and_needs_a_buyer():
+    q = Quote(ts=0, yes_bid=0.40, yes_ask=0.44)
+    assert maker_exit_price("yes", q) == 0.44
+    assert maker_exit_price("no", q) == pytest.approx(0.60)
+    # nothing on the tape -> no fill
+    assert maker_exit_fill("yes", 0.44, q, ()) == (False, None)
+    # a buyer crossing into our ask fills us at our posted price
+    filled, px = maker_exit_fill("yes", 0.44, q, ((1, 0.45, 3.0),))
+    assert filled is True and px == 0.44
+    # a print below our ask does not fill us
+    assert maker_exit_fill("yes", 0.44, q, ((1, 0.41, 3.0),))[0] is False
+
+
+def test_adverse_selection_makes_passive_fills_worth_less(jump_market):
+    events = build_events(jump_market, {})
+    if not events:
+        pytest.skip("fixture produced no events")
+    strategy = _strategy("K40-MAKER-FLOW-H5", params=(0.0,))
+    best = evaluate_strategy(strategy, events, maker_adverse_selection_usd=0.0)
+    worse = evaluate_strategy(strategy, events, maker_adverse_selection_usd=0.02)
+    if not best or not worse:
+        pytest.skip("fixture produced no passive fills")
+    assert sum(t.pnl for t in worse) <= sum(t.pnl for t in best) + 1e-9
+
+
+def test_maker_stress_covers_every_scenario(jump_market):
+    events = build_events(jump_market, {})
+    if not events:
+        pytest.skip("fixture produced no events")
+    rows = maker_stress(ROSTER_BY_SID["K40-MAKER2-REV-H5"], events, n_boot=40)
+    assert [r["scenario"] for r in rows] == [n for n, _ in MAKER_STRESS_SCENARIOS]
+    base = rows[0]
+    for row in rows[1:]:
+        # every stressed scenario can only make the same trades worse
+        assert row["roi"] <= base["roi"] + 1e-9
 
 
 # ---------------------------------------------------------------------------

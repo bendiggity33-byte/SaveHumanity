@@ -135,6 +135,32 @@ def trade_analysis(run: dict) -> str:
     unranked = [e for e in entries if e.get("rank") is None]
     best = ranked[0] if ranked else None
     profitable = [e for e in ranked if e["metrics"]["roi"] > 0]
+    # A maker result that only exists under the zero-cost assumption is not a
+    # profit. Only count it when a stressed scenario stays positive too.
+    def _survives_stress(e):
+        rows = e.get("maker_stress") or []
+        if not rows:
+            return e["metrics"]["roi"] > 0
+        return any(r["roi"] > 0 for r in rows if r["scenario"] != "base_zero_cost") and \
+            e["metrics"]["roi"] > 0
+    profitable_stressed = [e for e in ranked if _survives_stress(e)]
+
+    fragile = [e for e in ranked if e.get("status") == "stress_fragile"]
+    sig_note = (" — all `stress_fragile`: the test measures the zero-cost fill "
+                "assumption, not an edge") if fragile else ""
+    oos_note = (" — same 3 `stress_fragile` strategies; out-of-sample agreement "
+                "does not repair a cost assumption") if fragile else ""
+    if fragile and not profitable_stressed:
+        headline_verdict = (
+            f"no edge — the {len(fragile)} nominally profitable strategies are "
+            "`stress_fragile`: they die as soon as a maker fee or one tick of "
+            "adverse selection is charged")
+    elif profitable_stressed:
+        headline_verdict = (
+            f"{len(profitable_stressed)} strategies stay profitable after a "
+            "stressed fill (still unproven out-of-sample)")
+    else:
+        headline_verdict = "no strategy is profitable under any cost model tested"
     significant = [e for e in ranked
                    if e["metrics"]["p_value"] <= 0.05 and e["metrics"]["n_trades"] >= 30]
     oos_positive = [e for e in ranked if (e.get("out_of_sample_roi") or 0) > 0]
@@ -162,11 +188,13 @@ accept and every rejection, and the list of what the evidence says to do next.
 | Strategies scored (current universe `{current_u}` / execution `{current_x}`) | {len(entries)} ({len(ranked)} ranked hypotheses + {len(controls)} null controls) |
 | Shared event universe | {audit.get('events', 0):,} horizon events · {audit.get('settlement_events', 0):,} settlement events |
 | Markets covered | {audit.get('tickers', 0):,} tickers · {audit.get('n_categories', 0)} categories |
-| Profitable after costs | {len(profitable)} of {len(ranked)} hypotheses |
-| Statistically significant (p<=0.05, n>=30) | {len(significant)} |
-| Positive out-of-sample ROI | {len(oos_positive)} |
-| Best hypothesis (n >= 30) | {("`" + best['sid'] + "` at " + _pct(best['metrics']['roi']) + " ROI over " + str(best['metrics']['n_trades']) + " trades") if best else "—"} |
+| Profitable after costs (zero-cost maker assumption) | {len(profitable)} of {len(ranked)} hypotheses |
+| Profitable after **stressed** maker fills | {len(profitable_stressed)} of {len(ranked)} hypotheses |
+| Statistically significant (p<=0.05, n>=30) | {len(significant)}{sig_note} |
+| Positive out-of-sample ROI | {len(oos_positive)}{oos_note} |
+| Best hypothesis under zero-cost fills (n >= 30) | {("`" + best['sid'] + "` at " + _pct(best['metrics']['roi']) + " ROI over " + str(best['metrics']['n_trades']) + " trades") if best else "—"} |
 | Unranked (too few trades to judge) | {len(unranked)} |
+| Verdict | {headline_verdict} |
 
 The honest summary: **crossing the spread twice on a 15-minute horizon is
 negative-sum for every rule tested.**  The interesting results are all on the
@@ -280,6 +308,39 @@ in the multiple-comparisons correction.
                                  f"{_pct_abs(row['win_rate'])} | {_num(row['p_value'], 3)} | "
                                  f"{_usd(row['max_drawdown_usd'])} |")
                 parts.append("")
+
+    # --- maker stress test ----------------------------------------------------
+    stressed = [e for e in entries if e.get("maker_stress")]
+    if stressed:
+        parts.append("## 4d. Maker execution stress test (S-40-01)\n")
+        parts.append("""The maker strategies are profitable **only** under the base assumption:
+a zero maker fee and no adverse selection. Both are assumptions, not
+measurements — Kalshi's maker fee is flagged VERIFY, and a resting order is
+filled preferentially when the market is moving against it. The matrix below
+re-prices each passive strategy under progressively pessimistic fills; a
+result that dies in every stressed column is not an edge.
+""")
+        parts.append("| Strategy | Scenario | Trades | ROI | Net/trade | Win | Avg win | Avg loss |")
+        parts.append("|---|---|---|---|---|---|---|---|")
+        for entry in stressed:
+            for row in entry["maker_stress"]:
+                parts.append(
+                    f"| `{entry['sid']}` | {row['scenario']} | {row['n_trades']} | "
+                    f"{_pct(row['roi'])} | {row['net_per_trade']:+.4f} | "
+                    f"{_pct_abs(row['win_rate'])} | {row['avg_win_usd']:+.4f} | "
+                    f"{row['avg_loss_usd']:+.4f} |")
+        fragile = [e for e in stressed if e.get("status") == "stress_fragile"]
+        if fragile:
+            parts.append(f"""
+**Verdict: {len(fragile)} of {len(stressed)} passive strategies are
+`stress_fragile`** — each is profitable at zero cost and non-positive under
+every stressed fill. The high win rate in the base column (85–97%) is the
+tell: the model captures the spread on most trades and gives it back in the
+loss tail, which is exactly what a passive fill looks like when you ignore
+queue position and adverse selection.
+""")
+        else:
+            parts.append("\n**Verdict: at least one passive strategy survives a stressed fill.**\n")
 
     parts.append("## 5. Per-category performance\n")
     for entry in focus[:4]:

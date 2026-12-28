@@ -51,6 +51,9 @@ class Strategy:
     #: 'taker' crosses the spread (default, conservative).  'maker' posts
     #: passively and is only filled when the tape proves it.
     execution_mode: str = "taker"
+    #: 'taker' exits by crossing back (default).  'maker' rests at the far side
+    #: and is only credited when a print trades into it.
+    exit_mode: str = "taker"
 
     # ---- identity -------------------------------------------------------
     @property
@@ -73,6 +76,7 @@ class Strategy:
             "gate_cfg": self.gate_cfg.as_dict(),
             "description": self.description,
             "execution_mode": self.execution_mode,
+            "exit_mode": self.exit_mode,
         }
 
     def with_overrides(self, **kwargs) -> "Strategy":
@@ -351,6 +355,32 @@ def build_roster() -> list[Strategy]:
         gate_cfg=_gate(min_jump_usd=0.0, min_delta_z=0.0), ladder=LADDER_EXTREME,
         gates_required=2,
         description="Post at the bid against >=0.85/<=0.15 quotes, exit 20 quotes later.",
+    ))
+
+    # --- family: full maker round trips (S-40-01 part 2) ------------------
+    roster.append(Strategy(
+        sid="K40-MAKER2-FLOW-H5", family="maker",
+        hypothesis="With both legs passive, the flow signal is the only cost left.",
+        signal="flow_follow", params=(0.30,), horizon=5,
+        execution_mode="maker", exit_mode="maker",
+        gate_cfg=_gate(min_abs_flow=0.30), ladder=LADDER_FLOW, gates_required=1,
+        description="Post both entry and exit; each leg must be proven by a print.",
+    ))
+    roster.append(Strategy(
+        sid="K40-MAKER2-MOM-H5", family="maker",
+        hypothesis="Momentum pays when neither leg crosses the spread.",
+        signal="jump_continuation", params=(0.05,), horizon=5,
+        execution_mode="maker", exit_mode="maker",
+        gate_cfg=_gate(), ladder=LADDER_JUMP, gates_required=2,
+        description="Passive momentum entry and exit, both proven by prints.",
+    ))
+    roster.append(Strategy(
+        sid="K40-MAKER2-REV-H5", family="maker",
+        hypothesis="Reversion pays when neither leg crosses the spread.",
+        signal="jump_reversion", params=(0.05,), horizon=5,
+        execution_mode="maker", exit_mode="maker",
+        gate_cfg=_gate(), ladder=LADDER_JUMP, gates_required=2,
+        description="Passive reversion entry and exit, both proven by prints.",
     ))
 
     # --- family: controls (null models, never 'traded') -------------------

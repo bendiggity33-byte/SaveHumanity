@@ -32,6 +32,13 @@ from dataclasses import dataclass
 #: Published taker coefficient (fee = ceiled 0.07 * C * P * (1-P)).
 DEFAULT_FEE_RATE = 0.07
 
+#: Adverse-selection charge applied to each *maker* leg.  A resting order is
+#: filled preferentially when the market is moving against it, so a fill is
+#: worth less than the quoted price.  The base case charges nothing (documented
+#: optimism); the stress cases charge 1 and 2 ticks per leg, which is the
+#: standard way to bound this bias without an L2 order book.
+DEFAULT_MAKER_ADVERSE_SELECTION_USD = 0.0
+
 #: Maker (passive) fee.  Kalshi's published schedule charges no maker fee on
 #: most series, but this is **VERIFY**: if a maker fee is introduced every
 #: maker result in the reports shifts by 2 * this value per contract.
@@ -171,6 +178,50 @@ def maker_fill(
         if side == "yes" and price <= posted_price + 1e-9:
             return True, posted_price
         if side == "no" and price >= quote.yes_ask - 1e-9:
+            return True, posted_price
+    return False, None
+
+
+def maker_exit_price(side: str, quote: Quote) -> float | None:
+    """Price of a passive *exit* posted at the far side of the book.
+
+    Selling YES passively means resting at the ``yes_ask``; the mirror for a NO
+    position is resting at ``1 - yes_bid``.  The fill is only credited when the
+    tape proves it (`maker_exit_fill`).
+    """
+    if not quote.is_sane() or not quote.has_liquidity():
+        return None
+    if side == "yes":
+        price = quote.yes_ask
+    elif side == "no":
+        price = 1.0 - quote.yes_bid
+    else:
+        raise ValueError(f"side must be 'yes' or 'no', got {side!r}")
+    if price <= 0.0:
+        return None
+    return round(min(1.0, max(0.0, price)), 4)
+
+
+def maker_exit_fill(
+    side: str,
+    posted_price: float,
+    quote: Quote,
+    prints: tuple,
+) -> tuple[bool, float | None]:
+    """Conservative fill rule for a passive exit.
+
+    A resting ask is filled when a buyer crosses into it: a print at or above
+    the posted YES ask (selling YES), or at or below the posted YES bid (the
+    mirror for selling NO).  Price improvement is never assumed.
+    """
+    if posted_price is None or posted_price <= 0.0:
+        return False, None
+    for _ts, price, size in prints:
+        if size <= 0:
+            continue
+        if side == "yes" and price >= posted_price - 1e-9:
+            return True, posted_price
+        if side == "no" and price <= quote.yes_bid + 1e-9:
             return True, posted_price
     return False, None
 

@@ -56,6 +56,11 @@ MIN_QUOTES = 6
 #: many prints are retained per event as fill evidence.
 MAKER_WAIT_S = 900.0
 MAKER_MAX_PRINTS = 40
+#: Retain the prints that arrive just after each horizon so a passive *exit*
+#: can be validated the same way a passive entry is.  Costs a few tuples per
+#: event and removes the last assumption in the cost model.
+MAKER_EXIT_EVIDENCE = True
+MAKER_EXIT_MAX_PRINTS = 12
 
 
 @dataclass(slots=True)
@@ -95,6 +100,9 @@ class Event:
     prints_after: tuple = ()
     # --- forward outcomes ------------------------------------------------
     exits: dict = field(default_factory=dict)       # horizon -> (ts, bid, ask, mid)
+    #: horizon -> prints in (exit_ts, exit_ts + MAKER_WAIT_S]; the tape evidence
+    #: a passive *exit* needs before it can be credited with a fill.
+    exit_prints: dict = field(default_factory=dict)
     settle_outcome: str | None = None
     settle_ts: float | None = None
 
@@ -250,6 +258,7 @@ def build_events(
                 count += 1
 
             exits: dict = {}
+            exit_prints: dict = {}
             for h in horizons:
                 j = i + h
                 if j >= len(quotes):
@@ -263,6 +272,12 @@ def build_events(
                 if cap is not None and (e_ts - ts) > cap:
                     continue  # too far away to count as this horizon
                 exits[h] = (e_ts, e_bid, e_ask, mids[j])
+                if MAKER_EXIT_EVIDENCE:
+                    lo_e = bisect.bisect_right(print_ts, e_ts)
+                    hi_e = bisect.bisect_right(print_ts, e_ts + MAKER_WAIT_S)
+                    exit_prints[h] = tuple(
+                        prints[lo_e:min(hi_e, lo_e + MAKER_EXIT_MAX_PRINTS)]
+                    )
             if not exits:
                 continue
 
@@ -301,6 +316,7 @@ def build_events(
                     prints_after=prints_after,
                     time_to_close_s=round(close_ts - ts, 1) if close_ts else None,
                     exits=exits,
+                    exit_prints=exit_prints if exits else {},
                     settle_outcome=settle_outcome,
                     settle_ts=settle_ts,
                 )

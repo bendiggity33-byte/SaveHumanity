@@ -3,6 +3,2237 @@
   {
    "by_category": {
     "Commodities": {
+     "n_trades": 1,
+     "net_per_trade": 0.01,
+     "net_usd": 0.01,
+     "roi": 0.0667,
+     "win_rate": 1.0
+    },
+    "Crypto": {
+     "n_trades": 63,
+     "net_per_trade": 0.011111,
+     "net_usd": 0.7,
+     "roi": 0.031,
+     "win_rate": 0.8889
+    },
+    "Elections/Politics": {
+     "n_trades": 3,
+     "net_per_trade": 0.007,
+     "net_usd": 0.021,
+     "roi": 0.0434,
+     "win_rate": 1.0
+    },
+    "NBA": {
+     "n_trades": 98,
+     "net_per_trade": -0.008469,
+     "net_usd": -0.83,
+     "roi": -0.0258,
+     "win_rate": 0.4694
+    },
+    "NCAA Football": {
+     "n_trades": 1,
+     "net_per_trade": 0.03,
+     "net_usd": 0.03,
+     "roi": 0.0429,
+     "win_rate": 1.0
+    },
+    "NFL": {
+     "n_trades": 495,
+     "net_per_trade": 0.018646,
+     "net_usd": 9.23,
+     "roi": 0.0494,
+     "win_rate": 0.903
+    },
+    "Other": {
+     "n_trades": 16,
+     "net_per_trade": 0.02625,
+     "net_usd": 0.42,
+     "roi": 0.0791,
+     "win_rate": 1.0
+    },
+    "Soccer": {
+     "n_trades": 13,
+     "net_per_trade": 0.010769,
+     "net_usd": 0.14,
+     "roi": 0.0347,
+     "win_rate": 1.0
+    },
+    "Tennis": {
+     "n_trades": 2,
+     "net_per_trade": 0.01,
+     "net_usd": 0.02,
+     "roi": 0.04,
+     "win_rate": 1.0
+    },
+    "Weather": {
+     "n_trades": 28,
+     "net_per_trade": 0.018571,
+     "net_usd": 0.52,
+     "roi": 0.0489,
+     "win_rate": 0.8929
+    }
+   },
+   "consistent_sign": true,
+   "direction_null_p": 0.0,
+   "eligible_candidates": 1302,
+   "equity_curve": [
+    {
+     "equity": 0.02,
+     "i": 0,
+     "ts": 1798250384.0
+    },
+    {
+     "equity": 0.16,
+     "i": 12,
+     "ts": 1798250399.0
+    },
+    {
+     "equity": 0.34,
+     "i": 24,
+     "ts": 1798252834.0
+    },
+    {
+     "equity": 0.57,
+     "i": 36,
+     "ts": 1798252836.0
+    },
+    {
+     "equity": 0.72,
+     "i": 48,
+     "ts": 1798252839.0
+    },
+    {
+     "equity": 0.76,
+     "i": 60,
+     "ts": 1798254699.483906
+    },
+    {
+     "equity": 0.2,
+     "i": 72,
+     "ts": 1798255307.0
+    },
+    {
+     "equity": 0.54,
+     "i": 84,
+     "ts": 1798255307.0
+    },
+    {
+     "equity": 0.83,
+     "i": 96,
+     "ts": 1798255308.0
+    },
+    {
+     "equity": 1.01,
+     "i": 108,
+     "ts": 1798255308.0
+    },
+    {
+     "equity": 0.93,
+     "i": 120,
+     "ts": 1798255309.0
+    },
+    {
+     "equity": 0.94,
+     "i": 132,
+     "ts": 1798255312.0
+    },
+    {
+     "equity": 1.09,
+     "i": 144,
+     "ts": 1798260268.184392
+    },
+    {
+     "equity": 1.28,
+     "i": 156,
+     "ts": 1798260739.0
+    },
+    {
+     "equity": 1.34,
+     "i": 168,
+     "ts": 1798297180.0
+    },
+    {
+     "equity": 1.501,
+     "i": 180,
+     "ts": 1798298785.0
+    },
+    {
+     "equity": 1.651,
+     "i": 192,
+     "ts": 1798302297.0
+    },
+    {
+     "equity": 1.831,
+     "i": 204,
+     "ts": 1798388128.0
+    },
+    {
+     "equity": 2.071,
+     "i": 216,
+     "ts": 1798392317.0
+    },
+    {
+     "equity": 2.251,
+     "i": 228,
+     "ts": 1798407774.0
+    },
+    {
+     "equity": 2.591,
+     "i": 240,
+     "ts": 1798407774.0
+    },
+    {
+     "equity": 2.781,
+     "i": 252,
+     "ts": 1798407775.0
+    },
+    {
+     "equity": 3.031,
+     "i": 264,
+     "ts": 1798407776.0
+    },
+    {
+     "equity": 3.211,
+     "i": 276,
+     "ts": 1798407777.0
+    },
+    {
+     "equity": 3.421,
+     "i": 288,
+     "ts": 1798407780.0
+    },
+    {
+     "equity": 3.541,
+     "i": 300,
+     "ts": 1798409646.0
+    },
+    {
+     "equity": 3.711,
+     "i": 312,
+     "ts": 1798409670.0
+    },
+    {
+     "equity": 4.591,
+     "i": 324,
+     "ts": 1798409670.0
+    },
+    {
+     "equity": 4.781,
+     "i": 336,
+     "ts": 1798409670.0
+    },
+    {
+     "equity": 4.911,
+     "i": 348,
+     "ts": 1798409671.0
+    },
+    {
+     "equity": 5.091,
+     "i": 360,
+     "ts": 1798409672.0
+    },
+    {
+     "equity": 5.451,
+     "i": 372,
+     "ts": 1798409673.0
+    },
+    {
+     "equity": 5.541,
+     "i": 384,
+     "ts": 1798409675.0
+    },
+    {
+     "equity": 5.601,
+     "i": 396,
+     "ts": 1798409678.0
+    },
+    {
+     "equity": 5.751,
+     "i": 408,
+     "ts": 1798411565.0
+    },
+    {
+     "equity": 5.831,
+     "i": 420,
+     "ts": 1798411566.0
+    },
+    {
+     "equity": 5.991,
+     "i": 432,
+     "ts": 1798411566.0
+    },
+    {
+     "equity": 6.171,
+     "i": 444,
+     "ts": 1798411566.0
+    },
+    {
+     "equity": 6.331,
+     "i": 456,
+     "ts": 1798411567.0
+    },
+    {
+     "equity": 6.481,
+     "i": 468,
+     "ts": 1798411568.0
+    },
+    {
+     "equity": 6.661,
+     "i": 480,
+     "ts": 1798411569.0
+    },
+    {
+     "equity": 6.801,
+     "i": 492,
+     "ts": 1798411580.0
+    },
+    {
+     "equity": 7.371,
+     "i": 504,
+     "ts": 1798413567.0
+    },
+    {
+     "equity": 7.561,
+     "i": 516,
+     "ts": 1798413567.0
+    },
+    {
+     "equity": 7.801,
+     "i": 528,
+     "ts": 1798413568.0
+    },
+    {
+     "equity": 8.051,
+     "i": 540,
+     "ts": 1798413570.0
+    },
+    {
+     "equity": 8.291,
+     "i": 552,
+     "ts": 1798413571.0
+    },
+    {
+     "equity": 8.521,
+     "i": 564,
+     "ts": 1798413577.0
+    },
+    {
+     "equity": 8.151,
+     "i": 576,
+     "ts": 1798421800.634149
+    },
+    {
+     "equity": 7.421,
+     "i": 588,
+     "ts": 1798421800.634149
+    },
+    {
+     "equity": 7.431,
+     "i": 600,
+     "ts": 1798422254.0
+    },
+    {
+     "equity": 7.801,
+     "i": 612,
+     "ts": 1798422267.0
+    },
+    {
+     "equity": 7.971,
+     "i": 624,
+     "ts": 1798422268.0
+    },
+    {
+     "equity": 8.201,
+     "i": 636,
+     "ts": 1798422269.0
+    },
+    {
+     "equity": 8.471,
+     "i": 648,
+     "ts": 1798422271.0
+    },
+    {
+     "equity": 8.561,
+     "i": 660,
+     "ts": 1798425046.811408
+    },
+    {
+     "equity": 8.691,
+     "i": 672,
+     "ts": 1798425046.811408
+    },
+    {
+     "equity": 8.981,
+     "i": 684,
+     "ts": 1798425155.0
+    },
+    {
+     "equity": 9.711,
+     "i": 696,
+     "ts": 1798425156.0
+    },
+    {
+     "equity": 9.891,
+     "i": 708,
+     "ts": 1798425158.0
+    },
+    {
+     "equity": 10.261,
+     "i": 719,
+     "ts": 1798425169.0
+    }
+   ],
+   "execution_version": "x3",
+   "family": "maker",
+   "fingerprint": "35782a31e03f4c7f",
+   "gate_ladder": [
+    {
+     "gates_required": 0,
+     "max_drawdown_usd": -1.24,
+     "n_trades": 1302,
+     "net_per_trade": 0.028903,
+     "p_value": 0.0,
+     "roi": 0.0908,
+     "total_net_usd": 37.632,
+     "win_rate": 0.8802
+    },
+    {
+     "gates_required": 1,
+     "max_drawdown_usd": -1.24,
+     "n_trades": 829,
+     "net_per_trade": 0.015021,
+     "p_value": 0.0,
+     "roi": 0.0468,
+     "total_net_usd": 12.452,
+     "win_rate": 0.8552
+    },
+    {
+     "gates_required": 2,
+     "max_drawdown_usd": -1.18,
+     "n_trades": 720,
+     "net_per_trade": 0.014251,
+     "p_value": 0.0,
+     "roi": 0.0389,
+     "total_net_usd": 10.261,
+     "win_rate": 0.8472
+    },
+    {
+     "gates_required": 3,
+     "max_drawdown_usd": -1.18,
+     "n_trades": 720,
+     "net_per_trade": 0.014251,
+     "p_value": 0.0,
+     "roi": 0.0389,
+     "total_net_usd": 10.261,
+     "win_rate": 0.8472
+    },
+    {
+     "gates_required": 4,
+     "max_drawdown_usd": -1.18,
+     "n_trades": 695,
+     "net_per_trade": 0.014347,
+     "p_value": 0.0,
+     "roi": 0.0388,
+     "total_net_usd": 9.971,
+     "win_rate": 0.8446
+    },
+    {
+     "gates_required": 5,
+     "max_drawdown_usd": -0.98,
+     "n_trades": 656,
+     "net_per_trade": 0.014834,
+     "p_value": 0.0,
+     "roi": 0.0396,
+     "total_net_usd": 9.731,
+     "win_rate": 0.8491
+    },
+    {
+     "gates_required": 6,
+     "max_drawdown_usd": -0.09,
+     "n_trades": 19,
+     "net_per_trade": 0.007947,
+     "p_value": 0.1125,
+     "roi": 0.0183,
+     "total_net_usd": 0.151,
+     "win_rate": 0.8421
+    },
+    {
+     "gates_required": 7,
+     "max_drawdown_usd": -0.09,
+     "n_trades": 14,
+     "net_per_trade": 0.003571,
+     "p_value": 0.2975,
+     "roi": 0.0099,
+     "total_net_usd": 0.05,
+     "win_rate": 0.7857
+    },
+    {
+     "gates_required": 8,
+     "max_drawdown_usd": -0.09,
+     "n_trades": 14,
+     "net_per_trade": 0.003571,
+     "p_value": 0.2975,
+     "roi": 0.0099,
+     "total_net_usd": 0.05,
+     "win_rate": 0.7857
+    },
+    {
+     "gates_required": 9,
+     "max_drawdown_usd": -0.09,
+     "n_trades": 14,
+     "net_per_trade": 0.003571,
+     "p_value": 0.2975,
+     "roi": 0.0099,
+     "total_net_usd": 0.05,
+     "win_rate": 0.7857
+    },
+    {
+     "gates_required": 10,
+     "max_drawdown_usd": -0.09,
+     "n_trades": 14,
+     "net_per_trade": 0.003571,
+     "p_value": 0.2975,
+     "roi": 0.0099,
+     "total_net_usd": 0.05,
+     "win_rate": 0.7857
+    }
+   ],
+   "in_sample_roi": 0.0379,
+   "key": "K40-MAKER2-REV-H5@1.1.0",
+   "leave_one_out": [
+    {
+     "delta_roi_vs_all_gates": 0.0525,
+     "dropped_gate": "PRICE_BAND",
+     "n_trades": 16,
+     "net_per_trade": 0.02,
+     "roi": 0.0624,
+     "total_net_usd": 0.32
+    },
+    {
+     "delta_roi_vs_all_gates": 0.04,
+     "dropped_gate": "LIQUIDITY",
+     "n_trades": 44,
+     "net_per_trade": 0.020455,
+     "roi": 0.0499,
+     "total_net_usd": 0.9
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0348,
+     "dropped_gate": "FLOW_CONFIRM",
+     "n_trades": 79,
+     "net_per_trade": 0.016962,
+     "roi": 0.0447,
+     "total_net_usd": 1.34
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0084,
+     "dropped_gate": "STALENESS",
+     "n_trades": 19,
+     "net_per_trade": 0.007947,
+     "roi": 0.0183,
+     "total_net_usd": 0.151
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0,
+     "dropped_gate": "JUMP_SIZE",
+     "n_trades": 14,
+     "net_per_trade": 0.003571,
+     "roi": 0.0099,
+     "total_net_usd": 0.05
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0,
+     "dropped_gate": "JUMP_Z",
+     "n_trades": 14,
+     "net_per_trade": 0.003571,
+     "roi": 0.0099,
+     "total_net_usd": 0.05
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0,
+     "dropped_gate": "VOL_FILTER",
+     "n_trades": 14,
+     "net_per_trade": 0.003571,
+     "roi": 0.0099,
+     "total_net_usd": 0.05
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0,
+     "dropped_gate": "TIME_TO_CLOSE",
+     "n_trades": 14,
+     "net_per_trade": 0.003571,
+     "roi": 0.0099,
+     "total_net_usd": 0.05
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0,
+     "dropped_gate": "CATEGORY_ALLOW",
+     "n_trades": 14,
+     "net_per_trade": 0.003571,
+     "roi": 0.0099,
+     "total_net_usd": 0.05
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0,
+     "dropped_gate": "EXIT_AVAILABLE",
+     "n_trades": 14,
+     "net_per_trade": 0.003571,
+     "roi": 0.0099,
+     "total_net_usd": 0.05
+    }
+   ],
+   "maker_stress": [
+    {
+     "avg_loss_usd": -0.0424,
+     "avg_win_usd": 0.0215,
+     "n_trades": 720,
+     "net_per_trade": 0.014251,
+     "p_value": 0.0,
+     "roi": 0.0389,
+     "scenario": "base_zero_cost",
+     "total_net_usd": 10.261,
+     "win_rate": 0.8472
+    },
+    {
+     "avg_loss_usd": -0.0211,
+     "avg_win_usd": 0.0259,
+     "n_trades": 720,
+     "net_per_trade": -0.010144,
+     "p_value": 1.0,
+     "roi": -0.0277,
+     "scenario": "maker_fee_at_taker_rate",
+     "total_net_usd": -7.3035,
+     "win_rate": 0.2333
+    },
+    {
+     "avg_loss_usd": -0.0182,
+     "avg_win_usd": 0.0367,
+     "n_trades": 720,
+     "net_per_trade": -0.005749,
+     "p_value": 1.0,
+     "roi": -0.0153,
+     "scenario": "adverse_1_tick_per_leg",
+     "total_net_usd": -4.139,
+     "win_rate": 0.175
+    },
+    {
+     "avg_loss_usd": -0.0327,
+     "avg_win_usd": 0.0535,
+     "n_trades": 720,
+     "net_per_trade": -0.025735,
+     "p_value": 1.0,
+     "roi": -0.0667,
+     "scenario": "adverse_2_ticks_per_leg",
+     "total_net_usd": -18.529,
+     "win_rate": 0.0681
+    },
+    {
+     "avg_loss_usd": -0.0367,
+     "avg_win_usd": 0.0422,
+     "n_trades": 720,
+     "net_per_trade": -0.030156,
+     "p_value": 1.0,
+     "roi": -0.0802,
+     "scenario": "adverse_1_tick_plus_fee",
+     "total_net_usd": -21.7125,
+     "win_rate": 0.0833
+    }
+   ],
+   "metrics": {
+    "avg_entry_price": 0.366,
+    "avg_loss_usd": -0.0424,
+    "avg_win_usd": 0.0215,
+    "ci_high": 0.017236,
+    "ci_low": 0.011793,
+    "cost_basis_usd": 263.554,
+    "expectancy_usd": 0.014251,
+    "max_drawdown_pct": -0.138,
+    "max_drawdown_usd": -1.18,
+    "median_hold_s": 15.0,
+    "n_trades": 720,
+    "net_per_trade": 0.014251,
+    "p_value": 0.0,
+    "profit_factor": 4.613,
+    "roi": 0.0389,
+    "sharpe_per_trade": 0.4006,
+    "t_stat": 10.749,
+    "total_net_usd": 10.261,
+    "win_rate": 0.8472
+   },
+   "out_of_sample_roi": 0.0405,
+   "rank": 1,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
+   "refused_metrics": {
+    "avg_entry_price": 0.259,
+    "avg_loss_usd": -0.0171,
+    "avg_win_usd": 0.0515,
+    "ci_high": 0.056777,
+    "ci_low": 0.038481,
+    "cost_basis_usd": 150.735,
+    "expectancy_usd": 0.047029,
+    "max_drawdown_pct": -0.0041,
+    "max_drawdown_usd": -0.08,
+    "median_hold_s": 14.0,
+    "n_trades": 582,
+    "net_per_trade": 0.047029,
+    "p_value": 0.0,
+    "profit_factor": 115.0458,
+    "roi": 0.1816,
+    "sharpe_per_trade": 0.4009,
+    "t_stat": 9.672,
+    "total_net_usd": 27.371,
+    "win_rate": 0.921
+   },
+   "roi_decay": -0.0026,
+   "run_id": "d33cdebfa688b972",
+   "selection_null_p": 1.0,
+   "sid": "K40-MAKER2-REV-H5",
+   "status": "stress_fragile",
+   "status_reason": "profitable only under the zero-cost maker assumption; every stressed fill scenario is non-positive (best stressed ROI -0.015)",
+   "strategy": {
+    "description": "Passive reversion entry and exit, both proven by prints.",
+    "execution_mode": "maker",
+    "exit_mode": "maker",
+    "exit_rule": "horizon",
+    "family": "maker",
+    "gate_cfg": {
+     "allowed_categories": [],
+     "max_price": 0.95,
+     "max_spread": 0.12,
+     "max_staleness_s": 900.0,
+     "max_time_to_close_s": 1000000000000.0,
+     "max_vol": 0.2,
+     "min_abs_flow": 0.2,
+     "min_age_s": 600.0,
+     "min_delta_z": 1.0,
+     "min_jump_usd": 0.05,
+     "min_price": 0.05,
+     "min_prior_quotes": 10,
+     "min_time_to_close_s": 0.0,
+     "ttc_unknown_passes": true
+    },
+    "gates_required": 2,
+    "horizon": 5,
+    "hypothesis": "Reversion pays when neither leg crosses the spread.",
+    "ladder": [
+     "LIQUIDITY",
+     "PRICE_BAND",
+     "JUMP_SIZE",
+     "JUMP_Z",
+     "VOL_FILTER",
+     "FLOW_CONFIRM",
+     "STALENESS",
+     "TIME_TO_CLOSE",
+     "CATEGORY_ALLOW",
+     "EXIT_AVAILABLE"
+    ],
+    "params": [
+     0.05
+    ],
+    "sid": "K40-MAKER2-REV-H5",
+    "signal": "jump_reversion",
+    "take_profit_usd": 0.1,
+    "version": "1.1.0"
+   },
+   "universe_version": "u2"
+  },
+  {
+   "by_category": {
+    "Commodities": {
+     "n_trades": 2,
+     "net_per_trade": 0.01,
+     "net_usd": 0.02,
+     "roi": 0.0227,
+     "win_rate": 1.0
+    },
+    "Cricket": {
+     "n_trades": 1,
+     "net_per_trade": 0.01,
+     "net_usd": 0.01,
+     "roi": 0.0102,
+     "win_rate": 1.0
+    },
+    "Crypto": {
+     "n_trades": 92,
+     "net_per_trade": 0.011522,
+     "net_usd": 1.06,
+     "roi": 0.0225,
+     "win_rate": 0.9891
+    },
+    "Economics": {
+     "n_trades": 5,
+     "net_per_trade": 0.01,
+     "net_usd": 0.05,
+     "roi": 0.0236,
+     "win_rate": 1.0
+    },
+    "Elections/Politics": {
+     "n_trades": 313,
+     "net_per_trade": 0.00284,
+     "net_usd": 0.889,
+     "roi": 0.0077,
+     "win_rate": 1.0
+    },
+    "Mentions": {
+     "n_trades": 1,
+     "net_per_trade": 0.02,
+     "net_usd": 0.02,
+     "roi": 0.5,
+     "win_rate": 1.0
+    },
+    "NBA": {
+     "n_trades": 63,
+     "net_per_trade": 0.004127,
+     "net_usd": 0.26,
+     "roi": 0.0068,
+     "win_rate": 0.6984
+    },
+    "NCAA Football": {
+     "n_trades": 92,
+     "net_per_trade": 0.0125,
+     "net_usd": 1.15,
+     "roi": 0.0248,
+     "win_rate": 1.0
+    },
+    "NCAA Men's Basketball": {
+     "n_trades": 4,
+     "net_per_trade": 0.01,
+     "net_usd": 0.04,
+     "roi": 0.0102,
+     "win_rate": 1.0
+    },
+    "NFL": {
+     "n_trades": 1016,
+     "net_per_trade": 0.016905,
+     "net_usd": 17.175,
+     "roi": 0.0301,
+     "win_rate": 0.9646
+    },
+    "Other": {
+     "n_trades": 208,
+     "net_per_trade": 0.009558,
+     "net_usd": 1.988,
+     "roi": 0.021,
+     "win_rate": 1.0
+    },
+    "Soccer": {
+     "n_trades": 23,
+     "net_per_trade": 0.010435,
+     "net_usd": 0.24,
+     "roi": 0.0196,
+     "win_rate": 1.0
+    },
+    "Tennis": {
+     "n_trades": 2,
+     "net_per_trade": 0.015,
+     "net_usd": 0.03,
+     "roi": 0.021,
+     "win_rate": 1.0
+    },
+    "Weather": {
+     "n_trades": 7,
+     "net_per_trade": 0.04,
+     "net_usd": 0.28,
+     "roi": 0.0833,
+     "win_rate": 1.0
+    }
+   },
+   "consistent_sign": true,
+   "direction_null_p": 0.0,
+   "eligible_candidates": 2577,
+   "equity_curve": [
+    {
+     "equity": 0.01,
+     "i": 0,
+     "ts": 1798250395.0
+    },
+    {
+     "equity": 0.304,
+     "i": 30,
+     "ts": 1798250398.0
+    },
+    {
+     "equity": 0.694,
+     "i": 60,
+     "ts": 1798252835.0
+    },
+    {
+     "equity": 1.183,
+     "i": 90,
+     "ts": 1798252836.0
+    },
+    {
+     "equity": 1.761,
+     "i": 120,
+     "ts": 1798252841.0
+    },
+    {
+     "equity": 2.108,
+     "i": 150,
+     "ts": 1798255307.0
+    },
+    {
+     "equity": 2.599,
+     "i": 180,
+     "ts": 1798255308.0
+    },
+    {
+     "equity": 2.865,
+     "i": 210,
+     "ts": 1798255308.0
+    },
+    {
+     "equity": 3.138,
+     "i": 240,
+     "ts": 1798255309.0
+    },
+    {
+     "equity": 3.488,
+     "i": 270,
+     "ts": 1798255310.0
+    },
+    {
+     "equity": 4.056,
+     "i": 300,
+     "ts": 1798255314.0
+    },
+    {
+     "equity": 4.406,
+     "i": 330,
+     "ts": 1798260740.0
+    },
+    {
+     "equity": 4.721,
+     "i": 360,
+     "ts": 1798260745.0
+    },
+    {
+     "equity": 4.996,
+     "i": 390,
+     "ts": 1798297180.0
+    },
+    {
+     "equity": 5.314,
+     "i": 420,
+     "ts": 1798297182.0
+    },
+    {
+     "equity": 5.617,
+     "i": 450,
+     "ts": 1798298785.0
+    },
+    {
+     "equity": 5.917,
+     "i": 480,
+     "ts": 1798298790.0
+    },
+    {
+     "equity": 6.319,
+     "i": 510,
+     "ts": 1798300629.0
+    },
+    {
+     "equity": 6.655,
+     "i": 540,
+     "ts": 1798300629.0
+    },
+    {
+     "equity": 6.922,
+     "i": 570,
+     "ts": 1798300630.0
+    },
+    {
+     "equity": 7.267,
+     "i": 600,
+     "ts": 1798300630.0
+    },
+    {
+     "equity": 7.646,
+     "i": 630,
+     "ts": 1798300631.0
+    },
+    {
+     "equity": 7.963,
+     "i": 660,
+     "ts": 1798300632.0
+    },
+    {
+     "equity": 8.264,
+     "i": 690,
+     "ts": 1798300633.0
+    },
+    {
+     "equity": 8.518,
+     "i": 720,
+     "ts": 1798300637.0
+    },
+    {
+     "equity": 8.823,
+     "i": 750,
+     "ts": 1798302293.0
+    },
+    {
+     "equity": 9.134,
+     "i": 780,
+     "ts": 1798302295.0
+    },
+    {
+     "equity": 9.42,
+     "i": 810,
+     "ts": 1798302298.0
+    },
+    {
+     "equity": 9.718,
+     "i": 840,
+     "ts": 1798386209.0
+    },
+    {
+     "equity": 10.031,
+     "i": 870,
+     "ts": 1798386211.0
+    },
+    {
+     "equity": 10.255,
+     "i": 900,
+     "ts": 1798388144.0
+    },
+    {
+     "equity": 10.603,
+     "i": 930,
+     "ts": 1798388144.0
+    },
+    {
+     "equity": 10.838,
+     "i": 960,
+     "ts": 1798388145.0
+    },
+    {
+     "equity": 11.184,
+     "i": 990,
+     "ts": 1798388145.0
+    },
+    {
+     "equity": 11.492,
+     "i": 1020,
+     "ts": 1798388146.0
+    },
+    {
+     "equity": 11.724,
+     "i": 1050,
+     "ts": 1798388147.0
+    },
+    {
+     "equity": 11.998,
+     "i": 1080,
+     "ts": 1798388149.0
+    },
+    {
+     "equity": 12.265,
+     "i": 1110,
+     "ts": 1798392316.0
+    },
+    {
+     "equity": 12.672,
+     "i": 1140,
+     "ts": 1798392317.0
+    },
+    {
+     "equity": 13.152,
+     "i": 1170,
+     "ts": 1798392317.0
+    },
+    {
+     "equity": 13.433,
+     "i": 1200,
+     "ts": 1798392317.0
+    },
+    {
+     "equity": 13.839,
+     "i": 1230,
+     "ts": 1798407774.0
+    },
+    {
+     "equity": 14.233,
+     "i": 1260,
+     "ts": 1798407776.0
+    },
+    {
+     "equity": 14.665,
+     "i": 1290,
+     "ts": 1798409670.0
+    },
+    {
+     "equity": 15.595,
+     "i": 1320,
+     "ts": 1798409670.0
+    },
+    {
+     "equity": 15.846,
+     "i": 1350,
+     "ts": 1798409670.0
+    },
+    {
+     "equity": 16.766,
+     "i": 1380,
+     "ts": 1798409671.0
+    },
+    {
+     "equity": 17.38,
+     "i": 1410,
+     "ts": 1798409672.0
+    },
+    {
+     "equity": 17.597,
+     "i": 1440,
+     "ts": 1798409673.0
+    },
+    {
+     "equity": 18.137,
+     "i": 1470,
+     "ts": 1798409674.0
+    },
+    {
+     "equity": 18.56,
+     "i": 1500,
+     "ts": 1798411566.0
+    },
+    {
+     "equity": 18.975,
+     "i": 1530,
+     "ts": 1798411566.0
+    },
+    {
+     "equity": 19.423,
+     "i": 1560,
+     "ts": 1798411566.0
+    },
+    {
+     "equity": 19.806,
+     "i": 1590,
+     "ts": 1798413567.0
+    },
+    {
+     "equity": 20.323,
+     "i": 1620,
+     "ts": 1798413569.0
+    },
+    {
+     "equity": 21.28,
+     "i": 1650,
+     "ts": 1798413573.0
+    },
+    {
+     "equity": 21.577,
+     "i": 1680,
+     "ts": 1798422268.0
+    },
+    {
+     "equity": 21.676,
+     "i": 1710,
+     "ts": 1798422277.0
+    },
+    {
+     "equity": 22.052,
+     "i": 1740,
+     "ts": 1798425155.0
+    },
+    {
+     "equity": 22.337,
+     "i": 1770,
+     "ts": 1798425157.0
+    },
+    {
+     "equity": 22.665,
+     "i": 1800,
+     "ts": 1798425159.0
+    },
+    {
+     "equity": 23.212,
+     "i": 1828,
+     "ts": 1798425172.0
+    }
+   ],
+   "execution_version": "x3",
+   "family": "maker",
+   "fingerprint": "eafd7378c11013ee",
+   "gate_ladder": [
+    {
+     "gates_required": 0,
+     "max_drawdown_usd": -0.16,
+     "n_trades": 2577,
+     "net_per_trade": 0.018469,
+     "p_value": 0.0,
+     "roi": 0.0356,
+     "total_net_usd": 47.594,
+     "win_rate": 0.9616
+    },
+    {
+     "gates_required": 1,
+     "max_drawdown_usd": -0.16,
+     "n_trades": 1829,
+     "net_per_trade": 0.012691,
+     "p_value": 0.0,
+     "roi": 0.0247,
+     "total_net_usd": 23.212,
+     "win_rate": 0.9694
+    },
+    {
+     "gates_required": 2,
+     "max_drawdown_usd": -0.16,
+     "n_trades": 1153,
+     "net_per_trade": 0.013908,
+     "p_value": 0.0,
+     "roi": 0.0247,
+     "total_net_usd": 16.036,
+     "win_rate": 0.9532
+    },
+    {
+     "gates_required": 3,
+     "max_drawdown_usd": -0.16,
+     "n_trades": 1153,
+     "net_per_trade": 0.013908,
+     "p_value": 0.0,
+     "roi": 0.0247,
+     "total_net_usd": 16.036,
+     "win_rate": 0.9532
+    },
+    {
+     "gates_required": 4,
+     "max_drawdown_usd": -0.16,
+     "n_trades": 1129,
+     "net_per_trade": 0.013681,
+     "p_value": 0.0,
+     "roi": 0.0244,
+     "total_net_usd": 15.446,
+     "win_rate": 0.9531
+    },
+    {
+     "gates_required": 5,
+     "max_drawdown_usd": -0.14,
+     "n_trades": 62,
+     "net_per_trade": 0.006452,
+     "p_value": 0.0075,
+     "roi": 0.0117,
+     "total_net_usd": 0.4,
+     "win_rate": 0.7742
+    },
+    {
+     "gates_required": 6,
+     "max_drawdown_usd": -0.14,
+     "n_trades": 62,
+     "net_per_trade": 0.006452,
+     "p_value": 0.0075,
+     "roi": 0.0117,
+     "total_net_usd": 0.4,
+     "win_rate": 0.7742
+    },
+    {
+     "gates_required": 7,
+     "max_drawdown_usd": -0.14,
+     "n_trades": 62,
+     "net_per_trade": 0.006452,
+     "p_value": 0.0075,
+     "roi": 0.0117,
+     "total_net_usd": 0.4,
+     "win_rate": 0.7742
+    },
+    {
+     "gates_required": 8,
+     "max_drawdown_usd": -0.14,
+     "n_trades": 62,
+     "net_per_trade": 0.006452,
+     "p_value": 0.0075,
+     "roi": 0.0117,
+     "total_net_usd": 0.4,
+     "win_rate": 0.7742
+    }
+   ],
+   "in_sample_roi": 0.0226,
+   "key": "K40-MAKER2-FLOW-H5@1.1.0",
+   "leave_one_out": [
+    {
+     "delta_roi_vs_all_gates": 0.015,
+     "dropped_gate": "LIQUIDITY",
+     "n_trades": 198,
+     "net_per_trade": 0.015051,
+     "roi": 0.0267,
+     "total_net_usd": 2.98
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0127,
+     "dropped_gate": "STALENESS",
+     "n_trades": 1129,
+     "net_per_trade": 0.013681,
+     "roi": 0.0244,
+     "total_net_usd": 15.446
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0089,
+     "dropped_gate": "PRICE_BAND",
+     "n_trades": 81,
+     "net_per_trade": 0.011235,
+     "roi": 0.0206,
+     "total_net_usd": 0.91
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0027,
+     "dropped_gate": "VOL_FILTER",
+     "n_trades": 70,
+     "net_per_trade": 0.008429,
+     "roi": 0.0144,
+     "total_net_usd": 0.59
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0,
+     "dropped_gate": "FLOW_CONFIRM",
+     "n_trades": 62,
+     "net_per_trade": 0.006452,
+     "roi": 0.0117,
+     "total_net_usd": 0.4
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0,
+     "dropped_gate": "TIME_TO_CLOSE",
+     "n_trades": 62,
+     "net_per_trade": 0.006452,
+     "roi": 0.0117,
+     "total_net_usd": 0.4
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0,
+     "dropped_gate": "CATEGORY_ALLOW",
+     "n_trades": 62,
+     "net_per_trade": 0.006452,
+     "roi": 0.0117,
+     "total_net_usd": 0.4
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0,
+     "dropped_gate": "EXIT_AVAILABLE",
+     "n_trades": 62,
+     "net_per_trade": 0.006452,
+     "roi": 0.0117,
+     "total_net_usd": 0.4
+    }
+   ],
+   "maker_stress": [
+    {
+     "avg_loss_usd": -0.0296,
+     "avg_win_usd": 0.0136,
+     "n_trades": 1829,
+     "net_per_trade": 0.012691,
+     "p_value": 0.0,
+     "roi": 0.0247,
+     "scenario": "base_zero_cost",
+     "total_net_usd": 23.212,
+     "win_rate": 0.9694
+    },
+    {
+     "avg_loss_usd": -0.0123,
+     "avg_win_usd": 0.0118,
+     "n_trades": 1829,
+     "net_per_trade": -0.001765,
+     "p_value": 1.0,
+     "roi": -0.0034,
+     "scenario": "maker_fee_at_taker_rate",
+     "total_net_usd": -3.2282,
+     "win_rate": 0.4363
+    },
+    {
+     "avg_loss_usd": -0.0128,
+     "avg_win_usd": 0.0346,
+     "n_trades": 1829,
+     "net_per_trade": -0.007055,
+     "p_value": 1.0,
+     "roi": -0.0135,
+     "scenario": "adverse_1_tick_per_leg",
+     "total_net_usd": -12.904,
+     "win_rate": 0.0793
+    },
+    {
+     "avg_loss_usd": -0.0291,
+     "avg_win_usd": 0.0693,
+     "n_trades": 1829,
+     "net_per_trade": -0.026302,
+     "p_value": 1.0,
+     "roi": -0.0494,
+     "scenario": "adverse_2_ticks_per_leg",
+     "total_net_usd": -48.106,
+     "win_rate": 0.0219
+    },
+    {
+     "avg_loss_usd": -0.0246,
+     "avg_win_usd": 0.0377,
+     "n_trades": 1829,
+     "net_per_trade": -0.021528,
+     "p_value": 1.0,
+     "roi": -0.0412,
+     "scenario": "adverse_1_tick_plus_fee",
+     "total_net_usd": -39.3755,
+     "win_rate": 0.0487
+    }
+   ],
+   "metrics": {
+    "avg_entry_price": 0.513,
+    "avg_loss_usd": -0.0296,
+    "avg_win_usd": 0.0136,
+    "ci_high": 0.013926,
+    "ci_low": 0.011682,
+    "cost_basis_usd": 938.333,
+    "expectancy_usd": 0.012691,
+    "max_drawdown_pct": -0.0596,
+    "max_drawdown_usd": -0.16,
+    "median_hold_s": 14.0,
+    "n_trades": 1829,
+    "net_per_trade": 0.012691,
+    "p_value": 0.0,
+    "profit_factor": 28.9663,
+    "roi": 0.0247,
+    "sharpe_per_trade": 0.514,
+    "t_stat": 21.981,
+    "total_net_usd": 23.212,
+    "win_rate": 0.9694
+   },
+   "out_of_sample_roi": 0.0276,
+   "rank": 2,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
+   "refused_metrics": {
+    "avg_entry_price": 0.5338,
+    "avg_loss_usd": -0.0264,
+    "avg_win_usd": 0.0351,
+    "ci_high": 0.039916,
+    "ci_low": 0.02594,
+    "cost_basis_usd": 399.253,
+    "expectancy_usd": 0.032596,
+    "max_drawdown_pct": -0.0072,
+    "max_drawdown_usd": -0.12,
+    "median_hold_s": 12.0,
+    "n_trades": 748,
+    "net_per_trade": 0.032596,
+    "p_value": 0.0,
+    "profit_factor": 66.8973,
+    "roi": 0.0611,
+    "sharpe_per_trade": 0.3319,
+    "t_stat": 9.078,
+    "total_net_usd": 24.382,
+    "win_rate": 0.9425
+   },
+   "roi_decay": -0.005,
+   "run_id": "d33cdebfa688b972",
+   "selection_null_p": 1.0,
+   "sid": "K40-MAKER2-FLOW-H5",
+   "status": "stress_fragile",
+   "status_reason": "profitable only under the zero-cost maker assumption; every stressed fill scenario is non-positive (best stressed ROI -0.003)",
+   "strategy": {
+    "description": "Post both entry and exit; each leg must be proven by a print.",
+    "execution_mode": "maker",
+    "exit_mode": "maker",
+    "exit_rule": "horizon",
+    "family": "maker",
+    "gate_cfg": {
+     "allowed_categories": [],
+     "max_price": 0.95,
+     "max_spread": 0.12,
+     "max_staleness_s": 900.0,
+     "max_time_to_close_s": 1000000000000.0,
+     "max_vol": 0.2,
+     "min_abs_flow": 0.3,
+     "min_age_s": 600.0,
+     "min_delta_z": 1.0,
+     "min_jump_usd": 0.05,
+     "min_price": 0.05,
+     "min_prior_quotes": 10,
+     "min_time_to_close_s": 0.0,
+     "ttc_unknown_passes": true
+    },
+    "gates_required": 1,
+    "horizon": 5,
+    "hypothesis": "With both legs passive, the flow signal is the only cost left.",
+    "ladder": [
+     "LIQUIDITY",
+     "PRICE_BAND",
+     "FLOW_CONFIRM",
+     "VOL_FILTER",
+     "STALENESS",
+     "TIME_TO_CLOSE",
+     "CATEGORY_ALLOW",
+     "EXIT_AVAILABLE"
+    ],
+    "params": [
+     0.3
+    ],
+    "sid": "K40-MAKER2-FLOW-H5",
+    "signal": "flow_follow",
+    "take_profit_usd": 0.1,
+    "version": "1.1.0"
+   },
+   "universe_version": "u2"
+  },
+  {
+   "by_category": {
+    "Commodities": {
+     "n_trades": 1,
+     "net_per_trade": 0.02,
+     "net_usd": 0.02,
+     "roi": 0.0241,
+     "win_rate": 1.0
+    },
+    "Crypto": {
+     "n_trades": 80,
+     "net_per_trade": 0.007125,
+     "net_usd": 0.57,
+     "roi": 0.0117,
+     "win_rate": 0.8125
+    },
+    "Elections/Politics": {
+     "n_trades": 2,
+     "net_per_trade": 0.0015,
+     "net_usd": 0.003,
+     "roi": 0.0017,
+     "win_rate": 1.0
+    },
+    "NBA": {
+     "n_trades": 93,
+     "net_per_trade": -0.012151,
+     "net_usd": -1.13,
+     "roi": -0.0173,
+     "win_rate": 0.4946
+    },
+    "NCAA Football": {
+     "n_trades": 1,
+     "net_per_trade": 0.02,
+     "net_usd": 0.02,
+     "roi": 0.0714,
+     "win_rate": 1.0
+    },
+    "NFL": {
+     "n_trades": 532,
+     "net_per_trade": 0.015019,
+     "net_usd": 7.99,
+     "roi": 0.0236,
+     "win_rate": 0.8966
+    },
+    "Other": {
+     "n_trades": 15,
+     "net_per_trade": 0.026,
+     "net_usd": 0.39,
+     "roi": 0.0402,
+     "win_rate": 1.0
+    },
+    "Soccer": {
+     "n_trades": 14,
+     "net_per_trade": 0.01,
+     "net_usd": 0.14,
+     "roi": 0.0143,
+     "win_rate": 1.0
+    },
+    "Tennis": {
+     "n_trades": 2,
+     "net_per_trade": 0.015,
+     "net_usd": 0.03,
+     "roi": 0.0203,
+     "win_rate": 1.0
+    },
+    "Weather": {
+     "n_trades": 33,
+     "net_per_trade": 0.020303,
+     "net_usd": 0.67,
+     "roi": 0.0341,
+     "win_rate": 0.9091
+    }
+   },
+   "consistent_sign": true,
+   "direction_null_p": 0.0,
+   "eligible_candidates": 1332,
+   "equity_curve": [
+    {
+     "equity": 0.01,
+     "i": 0,
+     "ts": 1798250384.0
+    },
+    {
+     "equity": 0.15,
+     "i": 12,
+     "ts": 1798250398.0
+    },
+    {
+     "equity": 0.37,
+     "i": 24,
+     "ts": 1798252834.0
+    },
+    {
+     "equity": 0.55,
+     "i": 36,
+     "ts": 1798252835.0
+    },
+    {
+     "equity": 0.81,
+     "i": 48,
+     "ts": 1798252836.0
+    },
+    {
+     "equity": 1.06,
+     "i": 60,
+     "ts": 1798252840.0
+    },
+    {
+     "equity": 0.91,
+     "i": 72,
+     "ts": 1798254699.483906
+    },
+    {
+     "equity": 0.76,
+     "i": 84,
+     "ts": 1798255307.0
+    },
+    {
+     "equity": 1.03,
+     "i": 96,
+     "ts": 1798255307.0
+    },
+    {
+     "equity": 1.3,
+     "i": 108,
+     "ts": 1798255307.0
+    },
+    {
+     "equity": 1.41,
+     "i": 120,
+     "ts": 1798255308.0
+    },
+    {
+     "equity": 1.69,
+     "i": 132,
+     "ts": 1798255309.0
+    },
+    {
+     "equity": 2.01,
+     "i": 144,
+     "ts": 1798255313.0
+    },
+    {
+     "equity": 2.21,
+     "i": 156,
+     "ts": 1798260268.184392
+    },
+    {
+     "equity": 2.28,
+     "i": 168,
+     "ts": 1798260739.0
+    },
+    {
+     "equity": 2.45,
+     "i": 180,
+     "ts": 1798260741.0
+    },
+    {
+     "equity": 1.861,
+     "i": 192,
+     "ts": 1798297181.0
+    },
+    {
+     "equity": 1.991,
+     "i": 204,
+     "ts": 1798298786.0
+    },
+    {
+     "equity": 2.121,
+     "i": 216,
+     "ts": 1798386209.0
+    },
+    {
+     "equity": 2.251,
+     "i": 228,
+     "ts": 1798388145.0
+    },
+    {
+     "equity": 2.451,
+     "i": 240,
+     "ts": 1798392316.0
+    },
+    {
+     "equity": 2.611,
+     "i": 252,
+     "ts": 1798407774.0
+    },
+    {
+     "equity": 2.791,
+     "i": 264,
+     "ts": 1798407774.0
+    },
+    {
+     "equity": 3.001,
+     "i": 276,
+     "ts": 1798407775.0
+    },
+    {
+     "equity": 3.251,
+     "i": 288,
+     "ts": 1798407776.0
+    },
+    {
+     "equity": 3.431,
+     "i": 300,
+     "ts": 1798407777.0
+    },
+    {
+     "equity": 3.611,
+     "i": 312,
+     "ts": 1798407781.0
+    },
+    {
+     "equity": 3.801,
+     "i": 324,
+     "ts": 1798409646.0
+    },
+    {
+     "equity": 4.371,
+     "i": 336,
+     "ts": 1798409670.0
+    },
+    {
+     "equity": 4.511,
+     "i": 348,
+     "ts": 1798409670.0
+    },
+    {
+     "equity": 4.711,
+     "i": 360,
+     "ts": 1798409671.0
+    },
+    {
+     "equity": 4.791,
+     "i": 372,
+     "ts": 1798409671.0
+    },
+    {
+     "equity": 5.051,
+     "i": 384,
+     "ts": 1798409672.0
+    },
+    {
+     "equity": 5.031,
+     "i": 396,
+     "ts": 1798409673.0
+    },
+    {
+     "equity": 5.291,
+     "i": 408,
+     "ts": 1798409674.0
+    },
+    {
+     "equity": 5.421,
+     "i": 420,
+     "ts": 1798409676.0
+    },
+    {
+     "equity": 5.641,
+     "i": 432,
+     "ts": 1798411565.0
+    },
+    {
+     "equity": 5.791,
+     "i": 444,
+     "ts": 1798411566.0
+    },
+    {
+     "equity": 5.961,
+     "i": 456,
+     "ts": 1798411566.0
+    },
+    {
+     "equity": 6.231,
+     "i": 468,
+     "ts": 1798411566.0
+    },
+    {
+     "equity": 6.431,
+     "i": 480,
+     "ts": 1798411567.0
+    },
+    {
+     "equity": 6.601,
+     "i": 492,
+     "ts": 1798411567.0
+    },
+    {
+     "equity": 6.811,
+     "i": 504,
+     "ts": 1798411568.0
+    },
+    {
+     "equity": 6.941,
+     "i": 516,
+     "ts": 1798411570.0
+    },
+    {
+     "equity": 6.981,
+     "i": 528,
+     "ts": 1798412983.995497
+    },
+    {
+     "equity": 6.791,
+     "i": 540,
+     "ts": 1798413567.0
+    },
+    {
+     "equity": 7.071,
+     "i": 552,
+     "ts": 1798413567.0
+    },
+    {
+     "equity": 7.311,
+     "i": 564,
+     "ts": 1798413567.0
+    },
+    {
+     "equity": 7.631,
+     "i": 576,
+     "ts": 1798413568.0
+    },
+    {
+     "equity": 7.891,
+     "i": 588,
+     "ts": 1798413569.0
+    },
+    {
+     "equity": 8.031,
+     "i": 600,
+     "ts": 1798413571.0
+    },
+    {
+     "equity": 8.321,
+     "i": 612,
+     "ts": 1798413575.0
+    },
+    {
+     "equity": 8.421,
+     "i": 624,
+     "ts": 1798421800.634149
+    },
+    {
+     "equity": 8.471,
+     "i": 636,
+     "ts": 1798422254.0
+    },
+    {
+     "equity": 8.391,
+     "i": 648,
+     "ts": 1798422267.0
+    },
+    {
+     "equity": 8.531,
+     "i": 660,
+     "ts": 1798422268.0
+    },
+    {
+     "equity": 8.611,
+     "i": 672,
+     "ts": 1798422269.0
+    },
+    {
+     "equity": 8.591,
+     "i": 684,
+     "ts": 1798422271.0
+    },
+    {
+     "equity": 8.461,
+     "i": 696,
+     "ts": 1798425046.811408
+    },
+    {
+     "equity": 8.091,
+     "i": 708,
+     "ts": 1798425046.811408
+    },
+    {
+     "equity": 8.121,
+     "i": 720,
+     "ts": 1798425046.811408
+    },
+    {
+     "equity": 8.101,
+     "i": 732,
+     "ts": 1798425046.811408
+    },
+    {
+     "equity": 8.391,
+     "i": 744,
+     "ts": 1798425156.0
+    },
+    {
+     "equity": 8.513,
+     "i": 756,
+     "ts": 1798425158.0
+    },
+    {
+     "equity": 8.643,
+     "i": 768,
+     "ts": 1798425167.0
+    },
+    {
+     "equity": 8.703,
+     "i": 772,
+     "ts": 1798425168.0
+    }
+   ],
+   "execution_version": "x3",
+   "family": "maker",
+   "fingerprint": "87f61321709c5478",
+   "gate_ladder": [
+    {
+     "gates_required": 0,
+     "max_drawdown_usd": -0.7,
+     "n_trades": 1332,
+     "net_per_trade": 0.022259,
+     "p_value": 0.0,
+     "roi": 0.0341,
+     "total_net_usd": 29.649,
+     "win_rate": 0.8716
+    },
+    {
+     "gates_required": 1,
+     "max_drawdown_usd": -0.7,
+     "n_trades": 850,
+     "net_per_trade": 0.011446,
+     "p_value": 0.0,
+     "roi": 0.0172,
+     "total_net_usd": 9.729,
+     "win_rate": 0.8529
+    },
+    {
+     "gates_required": 2,
+     "max_drawdown_usd": -0.7,
+     "n_trades": 773,
+     "net_per_trade": 0.011259,
+     "p_value": 0.0,
+     "roi": 0.0175,
+     "total_net_usd": 8.703,
+     "win_rate": 0.8448
+    },
+    {
+     "gates_required": 3,
+     "max_drawdown_usd": -0.7,
+     "n_trades": 773,
+     "net_per_trade": 0.011259,
+     "p_value": 0.0,
+     "roi": 0.0175,
+     "total_net_usd": 8.703,
+     "win_rate": 0.8448
+    },
+    {
+     "gates_required": 4,
+     "max_drawdown_usd": -0.7,
+     "n_trades": 744,
+     "net_per_trade": 0.010972,
+     "p_value": 0.0,
+     "roi": 0.0172,
+     "total_net_usd": 8.163,
+     "win_rate": 0.8414
+    },
+    {
+     "gates_required": 5,
+     "max_drawdown_usd": -0.7,
+     "n_trades": 699,
+     "net_per_trade": 0.010548,
+     "p_value": 0.0,
+     "roi": 0.0166,
+     "total_net_usd": 7.373,
+     "win_rate": 0.8355
+    },
+    {
+     "gates_required": 6,
+     "max_drawdown_usd": -0.16,
+     "n_trades": 252,
+     "net_per_trade": 0.014087,
+     "p_value": 0.0,
+     "roi": 0.0211,
+     "total_net_usd": 3.55,
+     "win_rate": 0.8333
+    },
+    {
+     "gates_required": 7,
+     "max_drawdown_usd": -0.17,
+     "n_trades": 27,
+     "net_per_trade": 0.002593,
+     "p_value": 0.26,
+     "roi": 0.0039,
+     "total_net_usd": 0.07,
+     "win_rate": 0.5926
+    },
+    {
+     "gates_required": 8,
+     "max_drawdown_usd": -0.17,
+     "n_trades": 27,
+     "net_per_trade": 0.002593,
+     "p_value": 0.26,
+     "roi": 0.0039,
+     "total_net_usd": 0.07,
+     "win_rate": 0.5926
+    },
+    {
+     "gates_required": 9,
+     "max_drawdown_usd": -0.17,
+     "n_trades": 27,
+     "net_per_trade": 0.002593,
+     "p_value": 0.26,
+     "roi": 0.0039,
+     "total_net_usd": 0.07,
+     "win_rate": 0.5926
+    },
+    {
+     "gates_required": 10,
+     "max_drawdown_usd": -0.17,
+     "n_trades": 27,
+     "net_per_trade": 0.002593,
+     "p_value": 0.26,
+     "roi": 0.0039,
+     "total_net_usd": 0.07,
+     "win_rate": 0.5926
+    }
+   ],
+   "in_sample_roi": 0.0203,
+   "key": "K40-MAKER2-MOM-H5@1.1.0",
+   "leave_one_out": [
+    {
+     "delta_roi_vs_all_gates": 0.0172,
+     "dropped_gate": "STALENESS",
+     "n_trades": 252,
+     "net_per_trade": 0.014087,
+     "roi": 0.0211,
+     "total_net_usd": 3.55
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0136,
+     "dropped_gate": "LIQUIDITY",
+     "n_trades": 81,
+     "net_per_trade": 0.011728,
+     "roi": 0.0175,
+     "total_net_usd": 0.95
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0061,
+     "dropped_gate": "VOL_FILTER",
+     "n_trades": 28,
+     "net_per_trade": 0.006786,
+     "roi": 0.01,
+     "total_net_usd": 0.19
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0026,
+     "dropped_gate": "FLOW_CONFIRM",
+     "n_trades": 83,
+     "net_per_trade": 0.004096,
+     "roi": 0.0065,
+     "total_net_usd": 0.34
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0006,
+     "dropped_gate": "PRICE_BAND",
+     "n_trades": 29,
+     "net_per_trade": 0.003103,
+     "roi": 0.0045,
+     "total_net_usd": 0.09
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0,
+     "dropped_gate": "JUMP_SIZE",
+     "n_trades": 27,
+     "net_per_trade": 0.002593,
+     "roi": 0.0039,
+     "total_net_usd": 0.07
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0,
+     "dropped_gate": "JUMP_Z",
+     "n_trades": 27,
+     "net_per_trade": 0.002593,
+     "roi": 0.0039,
+     "total_net_usd": 0.07
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0,
+     "dropped_gate": "TIME_TO_CLOSE",
+     "n_trades": 27,
+     "net_per_trade": 0.002593,
+     "roi": 0.0039,
+     "total_net_usd": 0.07
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0,
+     "dropped_gate": "CATEGORY_ALLOW",
+     "n_trades": 27,
+     "net_per_trade": 0.002593,
+     "roi": 0.0039,
+     "total_net_usd": 0.07
+    },
+    {
+     "delta_roi_vs_all_gates": 0.0,
+     "dropped_gate": "EXIT_AVAILABLE",
+     "n_trades": 27,
+     "net_per_trade": 0.002593,
+     "roi": 0.0039,
+     "total_net_usd": 0.07
+    }
+   ],
+   "maker_stress": [
+    {
+     "avg_loss_usd": -0.0401,
+     "avg_win_usd": 0.0183,
+     "n_trades": 773,
+     "net_per_trade": 0.011259,
+     "p_value": 0.0,
+     "roi": 0.0175,
+     "scenario": "base_zero_cost",
+     "total_net_usd": 8.703,
+     "win_rate": 0.8448
+    },
+    {
+     "avg_loss_usd": -0.0221,
+     "avg_win_usd": 0.0175,
+     "n_trades": 773,
+     "net_per_trade": -0.012073,
+     "p_value": 1.0,
+     "roi": -0.0188,
+     "scenario": "maker_fee_at_taker_rate",
+     "total_net_usd": -9.3321,
+     "win_rate": 0.2523
+    },
+    {
+     "avg_loss_usd": -0.0186,
+     "avg_win_usd": 0.0286,
+     "n_trades": 773,
+     "net_per_trade": -0.008741,
+     "p_value": 1.0,
+     "roi": -0.0134,
+     "scenario": "adverse_1_tick_per_leg",
+     "total_net_usd": -6.757,
+     "win_rate": 0.132
+    },
+    {
+     "avg_loss_usd": -0.0329,
+     "avg_win_usd": 0.0359,
+     "n_trades": 773,
+     "net_per_trade": -0.028741,
+     "p_value": 1.0,
+     "roi": -0.0434,
+     "scenario": "adverse_2_ticks_per_leg",
+     "total_net_usd": -22.217,
+     "win_rate": 0.0479
+    },
+    {
+     "avg_loss_usd": -0.0365,
+     "avg_win_usd": 0.0267,
+     "n_trades": 773,
+     "net_per_trade": -0.03207,
+     "p_value": 1.0,
+     "roi": -0.0492,
+     "scenario": "adverse_1_tick_plus_fee",
+     "total_net_usd": -24.7899,
+     "win_rate": 0.0699
+    }
+   ],
+   "metrics": {
+    "avg_entry_price": 0.6417,
+    "avg_loss_usd": -0.0401,
+    "avg_win_usd": 0.0183,
+    "ci_high": 0.013495,
+    "ci_low": 0.008519,
+    "cost_basis_usd": 496.057,
+    "expectancy_usd": 0.011259,
+    "max_drawdown_pct": -0.2811,
+    "max_drawdown_usd": -0.7,
+    "median_hold_s": 16.0,
+    "n_trades": 773,
+    "net_per_trade": 0.011259,
+    "p_value": 0.0,
+    "profit_factor": 3.6778,
+    "roi": 0.0175,
+    "sharpe_per_trade": 0.3156,
+    "t_stat": 8.776,
+    "total_net_usd": 8.703,
+    "win_rate": 0.8448
+   },
+   "out_of_sample_roi": 0.0133,
+   "rank": 3,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
+   "refused_metrics": {
+    "avg_entry_price": 0.6698,
+    "avg_loss_usd": -0.0316,
+    "avg_win_usd": 0.0424,
+    "ci_high": 0.045553,
+    "ci_low": 0.029497,
+    "cost_basis_usd": 374.415,
+    "expectancy_usd": 0.03747,
+    "max_drawdown_pct": -0.0123,
+    "max_drawdown_usd": -0.12,
+    "median_hold_s": 14.0,
+    "n_trades": 559,
+    "net_per_trade": 0.03747,
+    "p_value": 0.0,
+    "profit_factor": 35.91,
+    "roi": 0.0559,
+    "sharpe_per_trade": 0.3766,
+    "t_stat": 8.903,
+    "total_net_usd": 20.946,
+    "win_rate": 0.9088
+   },
+   "roi_decay": 0.007,
+   "run_id": "d33cdebfa688b972",
+   "selection_null_p": 1.0,
+   "sid": "K40-MAKER2-MOM-H5",
+   "status": "stress_fragile",
+   "status_reason": "profitable only under the zero-cost maker assumption; every stressed fill scenario is non-positive (best stressed ROI -0.013)",
+   "strategy": {
+    "description": "Passive momentum entry and exit, both proven by prints.",
+    "execution_mode": "maker",
+    "exit_mode": "maker",
+    "exit_rule": "horizon",
+    "family": "maker",
+    "gate_cfg": {
+     "allowed_categories": [],
+     "max_price": 0.95,
+     "max_spread": 0.12,
+     "max_staleness_s": 900.0,
+     "max_time_to_close_s": 1000000000000.0,
+     "max_vol": 0.2,
+     "min_abs_flow": 0.2,
+     "min_age_s": 600.0,
+     "min_delta_z": 1.0,
+     "min_jump_usd": 0.05,
+     "min_price": 0.05,
+     "min_prior_quotes": 10,
+     "min_time_to_close_s": 0.0,
+     "ttc_unknown_passes": true
+    },
+    "gates_required": 2,
+    "horizon": 5,
+    "hypothesis": "Momentum pays when neither leg crosses the spread.",
+    "ladder": [
+     "LIQUIDITY",
+     "PRICE_BAND",
+     "JUMP_SIZE",
+     "JUMP_Z",
+     "VOL_FILTER",
+     "FLOW_CONFIRM",
+     "STALENESS",
+     "TIME_TO_CLOSE",
+     "CATEGORY_ALLOW",
+     "EXIT_AVAILABLE"
+    ],
+    "params": [
+     0.05
+    ],
+    "sid": "K40-MAKER2-MOM-H5",
+    "signal": "jump_continuation",
+    "take_profit_usd": 0.1,
+    "version": "1.1.0"
+   },
+   "universe_version": "u2"
+  },
+  {
+   "by_category": {
+    "Commodities": {
      "n_trades": 3,
      "net_per_trade": -0.010033,
      "net_usd": -0.0301,
@@ -423,7 +2654,7 @@
      "ts": 1798425173.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "maker",
    "fingerprint": "b999f80033048e8b",
    "gate_ladder": [
@@ -586,6 +2817,63 @@
      "total_net_usd": -2.1672
     }
    ],
+   "maker_stress": [
+    {
+     "avg_loss_usd": -0.0103,
+     "avg_win_usd": 0.0132,
+     "n_trades": 2670,
+     "net_per_trade": -0.009491,
+     "p_value": 1.0,
+     "roi": -0.0179,
+     "scenario": "base_zero_cost",
+     "total_net_usd": -25.3419,
+     "win_rate": 0.0333
+    },
+    {
+     "avg_loss_usd": -0.0172,
+     "avg_win_usd": 0.0144,
+     "n_trades": 2670,
+     "net_per_trade": -0.016532,
+     "p_value": 1.0,
+     "roi": -0.0312,
+     "scenario": "maker_fee_at_taker_rate",
+     "total_net_usd": -44.1414,
+     "win_rate": 0.0206
+    },
+    {
+     "avg_loss_usd": -0.0198,
+     "avg_win_usd": 0.0274,
+     "n_trades": 2670,
+     "net_per_trade": -0.0194,
+     "p_value": 1.0,
+     "roi": -0.0359,
+     "scenario": "adverse_1_tick_per_leg",
+     "total_net_usd": -51.7969,
+     "win_rate": 0.0079
+    },
+    {
+     "avg_loss_usd": -0.0293,
+     "avg_win_usd": 0.0332,
+     "n_trades": 2670,
+     "net_per_trade": -0.028988,
+     "p_value": 1.0,
+     "roi": -0.0528,
+     "scenario": "adverse_2_ticks_per_leg",
+     "total_net_usd": -77.3989,
+     "win_rate": 0.0045
+    },
+    {
+     "avg_loss_usd": -0.0267,
+     "avg_win_usd": 0.0281,
+     "n_trades": 2670,
+     "net_per_trade": -0.026395,
+     "p_value": 1.0,
+     "roi": -0.0489,
+     "scenario": "adverse_1_tick_plus_fee",
+     "total_net_usd": -70.4756,
+     "win_rate": 0.0056
+    }
+   ],
    "metrics": {
     "avg_entry_price": 0.5298,
     "avg_loss_usd": -0.0103,
@@ -608,8 +2896,8 @@
     "win_rate": 0.0333
    },
    "out_of_sample_roi": -0.0222,
-   "rank": 1,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 4,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.5258,
     "avg_loss_usd": -0.0155,
@@ -632,7 +2920,7 @@
     "win_rate": 0.0587
    },
    "roi_decay": 0.0074,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 0.1267,
    "sid": "K40-MAKER-FLOW-H5",
    "status": "retired",
@@ -640,6 +2928,7 @@
    "strategy": {
     "description": "Post at the bid with the flow, exit 5 quotes later as taker.",
     "execution_mode": "maker",
+    "exit_mode": "taker",
     "exit_rule": "horizon",
     "family": "maker",
     "gate_cfg": {
@@ -1088,7 +3377,7 @@
      "ts": 1798425169.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "maker",
    "fingerprint": "548359d814a7e8b6",
    "gate_ladder": [
@@ -1287,6 +3576,63 @@
      "total_net_usd": -3.6062
     }
    ],
+   "maker_stress": [
+    {
+     "avg_loss_usd": -0.0237,
+     "avg_win_usd": 0.0144,
+     "n_trades": 1100,
+     "net_per_trade": -0.020921,
+     "p_value": 1.0,
+     "roi": -0.0326,
+     "scenario": "base_zero_cost",
+     "total_net_usd": -23.0129,
+     "win_rate": 0.0718
+    },
+    {
+     "avg_loss_usd": -0.0344,
+     "avg_win_usd": 0.0196,
+     "n_trades": 1100,
+     "net_per_trade": -0.032735,
+     "p_value": 1.0,
+     "roi": -0.051,
+     "scenario": "maker_fee_at_taker_rate",
+     "total_net_usd": -36.0086,
+     "win_rate": 0.03
+    },
+    {
+     "avg_loss_usd": -0.0323,
+     "avg_win_usd": 0.0246,
+     "n_trades": 1100,
+     "net_per_trade": -0.030921,
+     "p_value": 1.0,
+     "roi": -0.0474,
+     "scenario": "adverse_1_tick_per_leg",
+     "total_net_usd": -34.0129,
+     "win_rate": 0.0245
+    },
+    {
+     "avg_loss_usd": -0.0419,
+     "avg_win_usd": 0.0273,
+     "n_trades": 1100,
+     "net_per_trade": -0.040921,
+     "p_value": 1.0,
+     "roi": -0.0618,
+     "scenario": "adverse_2_ticks_per_leg",
+     "total_net_usd": -45.0129,
+     "win_rate": 0.0145
+    },
+    {
+     "avg_loss_usd": -0.0436,
+     "avg_win_usd": 0.024,
+     "n_trades": 1100,
+     "net_per_trade": -0.042526,
+     "p_value": 1.0,
+     "roi": -0.0652,
+     "scenario": "adverse_1_tick_plus_fee",
+     "total_net_usd": -46.7787,
+     "win_rate": 0.0155
+    }
+   ],
    "metrics": {
     "avg_entry_price": 0.6418,
     "avg_loss_usd": -0.0237,
@@ -1309,8 +3655,8 @@
     "win_rate": 0.0718
    },
    "out_of_sample_roi": -0.0414,
-   "rank": 2,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 5,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.7111,
     "avg_loss_usd": -0.0172,
@@ -1333,7 +3679,7 @@
     "win_rate": 0.0887
    },
    "roi_decay": 0.0147,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 1.0,
    "sid": "K40-MAKER-MOM-H5",
    "status": "retired",
@@ -1341,6 +3687,7 @@
    "strategy": {
     "description": "Post at the bid after a >=5c move (momentum), exit 5 quotes later as taker.",
     "execution_mode": "maker",
+    "exit_mode": "taker",
     "exit_rule": "horizon",
     "family": "maker",
     "gate_cfg": {
@@ -2397,7 +4744,7 @@
      "ts": 1798422271.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "momentum",
    "fingerprint": "1dac15384e90134c",
    "gate_ladder": [
@@ -2542,6 +4889,7 @@
      "total_net_usd": -18.6178
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.9195,
     "avg_loss_usd": -0.0422,
@@ -2564,8 +4912,8 @@
     "win_rate": 0.0517
    },
    "out_of_sample_roi": -0.0466,
-   "rank": 3,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 6,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.9776,
     "avg_loss_usd": -0.0326,
@@ -2588,7 +4936,7 @@
     "win_rate": 0.0236
    },
    "roi_decay": 0.0076,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 0.9733,
    "sid": "K40-EXTREME-TREND-H20",
    "status": "retired",
@@ -2596,6 +4944,7 @@
    "strategy": {
     "description": "Buy >=0.85 / sell <=0.15, exit 20 quotes later (mirror of EXTREME-FADE).",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "horizon",
     "family": "momentum",
     "gate_cfg": {
@@ -3044,7 +5393,7 @@
      "ts": 1798425169.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "maker",
    "fingerprint": "9f46a6f9bd802d8c",
    "gate_ladder": [
@@ -3243,6 +5592,63 @@
      "total_net_usd": -0.4364
     }
    ],
+   "maker_stress": [
+    {
+     "avg_loss_usd": -0.0208,
+     "avg_win_usd": 0.0164,
+     "n_trades": 1042,
+     "net_per_trade": -0.018233,
+     "p_value": 1.0,
+     "roi": -0.0501,
+     "scenario": "base_zero_cost",
+     "total_net_usd": -18.9983,
+     "win_rate": 0.0691
+    },
+    {
+     "avg_loss_usd": -0.0322,
+     "avg_win_usd": 0.0142,
+     "n_trades": 1042,
+     "net_per_trade": -0.030341,
+     "p_value": 1.0,
+     "roi": -0.0834,
+     "scenario": "maker_fee_at_taker_rate",
+     "total_net_usd": -31.6152,
+     "win_rate": 0.0403
+    },
+    {
+     "avg_loss_usd": -0.03,
+     "avg_win_usd": 0.0158,
+     "n_trades": 1042,
+     "net_per_trade": -0.028233,
+     "p_value": 1.0,
+     "roi": -0.0755,
+     "scenario": "adverse_1_tick_per_leg",
+     "total_net_usd": -29.4183,
+     "win_rate": 0.0393
+    },
+    {
+     "avg_loss_usd": -0.0395,
+     "avg_win_usd": 0.0137,
+     "n_trades": 1042,
+     "net_per_trade": -0.038233,
+     "p_value": 1.0,
+     "roi": -0.0996,
+     "scenario": "adverse_2_ticks_per_leg",
+     "total_net_usd": -39.8383,
+     "win_rate": 0.023
+    },
+    {
+     "avg_loss_usd": -0.0416,
+     "avg_win_usd": 0.0131,
+     "n_trades": 1042,
+     "net_per_trade": -0.040527,
+     "p_value": 1.0,
+     "roi": -0.1084,
+     "scenario": "adverse_1_tick_plus_fee",
+     "total_net_usd": -42.2295,
+     "win_rate": 0.0202
+    }
+   ],
    "metrics": {
     "avg_entry_price": 0.364,
     "avg_loss_usd": -0.0208,
@@ -3265,8 +5671,8 @@
     "win_rate": 0.0691
    },
    "out_of_sample_roi": -0.053,
-   "rank": 4,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 7,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.265,
     "avg_loss_usd": -0.0131,
@@ -3289,7 +5695,7 @@
     "win_rate": 0.1204
    },
    "roi_decay": 0.0049,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 1.0,
    "sid": "K40-MAKER-REV-H5",
    "status": "retired",
@@ -3297,6 +5703,7 @@
    "strategy": {
     "description": "Post at the bid after a >=5c move (reversion), exit 5 quotes later as taker.",
     "execution_mode": "maker",
+    "exit_mode": "taker",
     "exit_rule": "horizon",
     "family": "maker",
     "gate_cfg": {
@@ -4421,7 +6828,7 @@
      "ts": 1798425175.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "order_flow",
    "fingerprint": "aca070e619d7d64b",
    "gate_ladder": [
@@ -4584,6 +6991,7 @@
      "total_net_usd": -3.7605
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.5006,
     "avg_loss_usd": -0.0277,
@@ -4606,8 +7014,8 @@
     "win_rate": 0.0046
    },
    "out_of_sample_roi": -0.0673,
-   "rank": 5,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 8,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.4878,
     "avg_loss_usd": -0.0548,
@@ -4630,7 +7038,7 @@
     "win_rate": 0.0051
    },
    "roi_decay": 0.0198,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 0.0,
    "sid": "K40-FLOW-FADE-H5",
    "status": "retired",
@@ -4638,6 +7046,7 @@
    "strategy": {
     "description": "Fade signed print imbalance >= 0.30, exit 5 quote updates later.",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "horizon",
     "family": "order_flow",
     "gate_cfg": {
@@ -5760,7 +8169,7 @@
      "ts": 1798425175.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "order_flow",
    "fingerprint": "e6e3f000e4bb257d",
    "gate_ladder": [
@@ -5923,6 +8332,7 @@
      "total_net_usd": -19.9122
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.4665,
     "avg_loss_usd": -0.0274,
@@ -5945,8 +8355,8 @@
     "win_rate": 0.0034
    },
    "out_of_sample_roi": -0.0636,
-   "rank": 6,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 9,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.5279,
     "avg_loss_usd": -0.059,
@@ -5969,7 +8379,7 @@
     "win_rate": 0.005
    },
    "roi_decay": 0.0095,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 0.0,
    "sid": "K40-FLOW-FOLLOW-H5",
    "status": "retired",
@@ -5977,6 +8387,7 @@
    "strategy": {
     "description": "Follow signed print imbalance >= 0.30, exit 5 quote updates later.",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "horizon",
     "family": "order_flow",
     "gate_cfg": {
@@ -7113,7 +9524,7 @@
      "ts": 1798422272.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "order_flow",
    "fingerprint": "24d5a9c3c6766318",
    "gate_ladder": [
@@ -7276,6 +9687,7 @@
      "total_net_usd": -2.2474
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.4821,
     "avg_loss_usd": -0.0364,
@@ -7298,8 +9710,8 @@
     "win_rate": 0.0685
    },
    "out_of_sample_roi": -0.0646,
-   "rank": 7,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 10,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.5709,
     "avg_loss_usd": -0.0664,
@@ -7322,7 +9734,7 @@
     "win_rate": 0.1258
    },
    "roi_decay": 0.0071,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 0.0,
    "sid": "K40-FLOW-FOLLOW-H20",
    "status": "retired",
@@ -7330,6 +9742,7 @@
    "strategy": {
     "description": "Follow signed print imbalance >= 0.30, exit 20 quote updates later.",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "horizon",
     "family": "order_flow",
     "gate_cfg": {
@@ -9878,7 +12291,7 @@
      "ts": 1798425175.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "momentum",
    "fingerprint": "aa94b70b910b2fb8",
    "gate_ladder": [
@@ -10077,6 +12490,7 @@
      "total_net_usd": -6.1473
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.5588,
     "avg_loss_usd": -0.0424,
@@ -10099,8 +12513,8 @@
     "win_rate": 0.0218
    },
    "out_of_sample_roi": -0.0721,
-   "rank": 8,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 11,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.6463,
     "avg_loss_usd": -0.0731,
@@ -10123,7 +12537,7 @@
     "win_rate": 0.0042
    },
    "roi_decay": -0.0006,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 0.0,
    "sid": "K40-MOM-Z2-H5",
    "status": "retired",
@@ -10131,6 +12545,7 @@
    "strategy": {
     "description": "Momentum restricted to |delta_z| >= 2, gated by liquidity and price band.",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "horizon",
     "family": "momentum",
     "gate_cfg": {
@@ -10586,7 +13001,7 @@
      "ts": 1798425169.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "momentum",
    "fingerprint": "c17e08334a5fc9e4",
    "gate_ladder": [
@@ -10785,6 +13200,7 @@
      "total_net_usd": -7.8578
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.6333,
     "avg_loss_usd": -0.0591,
@@ -10807,8 +13223,8 @@
     "win_rate": 0.0918
    },
    "out_of_sample_roi": -0.0784,
-   "rank": 9,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 12,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.7448,
     "avg_loss_usd": -0.1566,
@@ -10831,7 +13247,7 @@
     "win_rate": 0.042
    },
    "roi_decay": 0.0078,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 0.0,
    "sid": "K40-MOM-STAGED-H5",
    "status": "retired",
@@ -10839,6 +13255,7 @@
    "strategy": {
     "description": "Momentum entry, take profit at +10c within 5/20/60 quotes.",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "staged_take",
     "family": "momentum",
     "gate_cfg": {
@@ -11333,7 +13750,7 @@
      "ts": 1798425175.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "control",
    "fingerprint": "4fb23bb056c7b5ad",
    "gate_ladder": [
@@ -11532,6 +13949,7 @@
      "total_net_usd": -7.2067
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.755,
     "avg_loss_usd": -0.0629,
@@ -11554,8 +13972,8 @@
     "win_rate": 0.0055
    },
    "out_of_sample_roi": -0.0786,
-   "rank": 10,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 13,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.0,
     "avg_loss_usd": 0.0,
@@ -11578,7 +13996,7 @@
     "win_rate": 0.0
    },
    "roi_decay": -0.0066,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 1.0,
    "sid": "K40-NULL-ALWAYS-NO-H5",
    "status": "control",
@@ -11586,6 +14004,7 @@
    "strategy": {
     "description": "Buy NO on every event, exit 5 quotes later.",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "horizon",
     "family": "control",
     "gate_cfg": {
@@ -12045,7 +14464,7 @@
      "ts": 1798422271.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "maker",
    "fingerprint": "bc24b25bdff491b4",
    "gate_ladder": [
@@ -12190,6 +14609,63 @@
      "total_net_usd": -0.308
     }
    ],
+   "maker_stress": [
+    {
+     "avg_loss_usd": -0.0103,
+     "avg_win_usd": 0.0272,
+     "n_trades": 334,
+     "net_per_trade": -0.007023,
+     "p_value": 1.0,
+     "roi": -0.0846,
+     "scenario": "base_zero_cost",
+     "total_net_usd": -2.3456,
+     "win_rate": 0.0868
+    },
+    {
+     "avg_loss_usd": -0.0152,
+     "avg_win_usd": 0.0324,
+     "n_trades": 334,
+     "net_per_trade": -0.012352,
+     "p_value": 1.0,
+     "roi": -0.1489,
+     "scenario": "maker_fee_at_taker_rate",
+     "total_net_usd": -4.1255,
+     "win_rate": 0.0599
+    },
+    {
+     "avg_loss_usd": -0.0197,
+     "avg_win_usd": 0.039,
+     "n_trades": 334,
+     "net_per_trade": -0.017023,
+     "p_value": 1.0,
+     "roi": -0.1831,
+     "scenario": "adverse_1_tick_per_leg",
+     "total_net_usd": -5.6856,
+     "win_rate": 0.0449
+    },
+    {
+     "avg_loss_usd": -0.0291,
+     "avg_win_usd": 0.0705,
+     "n_trades": 334,
+     "net_per_trade": -0.027023,
+     "p_value": 1.0,
+     "roi": -0.2624,
+     "scenario": "adverse_2_ticks_per_leg",
+     "total_net_usd": -9.0256,
+     "win_rate": 0.021
+    },
+    {
+     "avg_loss_usd": -0.0251,
+     "avg_win_usd": 0.0643,
+     "n_trades": 334,
+     "net_per_trade": -0.022928,
+     "p_value": 1.0,
+     "roi": -0.2466,
+     "scenario": "adverse_1_tick_plus_fee",
+     "total_net_usd": -7.6581,
+     "win_rate": 0.024
+    }
+   ],
    "metrics": {
     "avg_entry_price": 0.083,
     "avg_loss_usd": -0.0103,
@@ -12212,8 +14688,8 @@
     "win_rate": 0.0868
    },
    "out_of_sample_roi": -0.1005,
-   "rank": 11,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 14,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.0254,
     "avg_loss_usd": -0.004,
@@ -12236,7 +14712,7 @@
     "win_rate": 0.0574
    },
    "roi_decay": 0.0265,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 1.0,
    "sid": "K40-MAKER-EXTREME-H20",
    "status": "retired",
@@ -12244,6 +14720,7 @@
    "strategy": {
     "description": "Post at the bid against >=0.85/<=0.15 quotes, exit 20 quotes later.",
     "execution_mode": "maker",
+    "exit_mode": "taker",
     "exit_rule": "horizon",
     "family": "maker",
     "gate_cfg": {
@@ -14119,7 +16596,7 @@
      "ts": 1798425175.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "reversion",
    "fingerprint": "1587c3f850b096f0",
    "gate_ladder": [
@@ -14318,6 +16795,7 @@
      "total_net_usd": -4.1778
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.4067,
     "avg_loss_usd": -0.0415,
@@ -14340,8 +16818,8 @@
     "win_rate": 0.017
    },
    "out_of_sample_roi": -0.1102,
-   "rank": 12,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 15,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.3894,
     "avg_loss_usd": -0.0735,
@@ -14364,7 +16842,7 @@
     "win_rate": 0.0056
    },
    "roi_decay": 0.0175,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 0.0,
    "sid": "K40-REV-Z2-H5",
    "status": "retired",
@@ -14372,6 +16850,7 @@
    "strategy": {
     "description": "Reversion restricted to |delta_z| >= 2, gated by liquidity and price band.",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "horizon",
     "family": "reversion",
     "gate_cfg": {
@@ -15574,7 +18053,7 @@
      "ts": 1798425175.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "control",
    "fingerprint": "a9a27f60cbe5ead8",
    "gate_ladder": [
@@ -15773,6 +18252,7 @@
      "total_net_usd": -6.866
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.5007,
     "avg_loss_usd": -0.0616,
@@ -15795,8 +18275,8 @@
     "win_rate": 0.007
    },
    "out_of_sample_roi": -0.1185,
-   "rank": 13,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 16,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.0,
     "avg_loss_usd": 0.0,
@@ -15819,7 +18299,7 @@
     "win_rate": 0.0
    },
    "roi_decay": -0.0052,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 0.0,
    "sid": "K40-NULL-RANDOM-H5",
    "status": "control",
@@ -15827,6 +18307,7 @@
    "strategy": {
     "description": "Deterministic pseudo-random side per event; the direction null model.",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "horizon",
     "family": "control",
     "gate_cfg": {
@@ -16947,7 +19428,7 @@
      "ts": 1798425169.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "reversion",
    "fingerprint": "ea0e00261929a100",
    "gate_ladder": [
@@ -17146,6 +19627,7 @@
      "total_net_usd": -5.4218
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.361,
     "avg_loss_usd": -0.0567,
@@ -17168,8 +19650,8 @@
     "win_rate": 0.0615
    },
    "out_of_sample_roi": -0.1199,
-   "rank": 14,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 17,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.3769,
     "avg_loss_usd": -0.2155,
@@ -17192,7 +19674,7 @@
     "win_rate": 0.0188
    },
    "roi_decay": -0.0262,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 0.0,
    "sid": "K40-REV-STAGED-H5",
    "status": "retired",
@@ -17200,6 +19682,7 @@
    "strategy": {
     "description": "Reversion entry, take profit at +10c within 5/20/60 quotes.",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "staged_take",
     "family": "reversion",
     "gate_cfg": {
@@ -17678,7 +20161,7 @@
      "ts": 1798425175.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "momentum",
    "fingerprint": "f88a02d35fda6839",
    "gate_ladder": [
@@ -17877,6 +20360,7 @@
      "total_net_usd": -8.9555
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.688,
     "avg_loss_usd": -0.0997,
@@ -17899,8 +20383,8 @@
     "win_rate": 0.029
    },
    "out_of_sample_roi": -0.1095,
-   "rank": 15,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 18,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.0,
     "avg_loss_usd": 0.0,
@@ -17923,7 +20407,7 @@
     "win_rate": 0.0
    },
    "roi_decay": -0.0495,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 1.0,
    "sid": "K40-MOM-JUMP-H5",
    "status": "retired",
@@ -17931,6 +20415,7 @@
    "strategy": {
     "description": "Buy the direction of a >=5c move, exit 5 quote updates later.",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "horizon",
     "family": "momentum",
     "gate_cfg": {
@@ -19083,7 +21568,7 @@
      "ts": 1798425155.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "momentum",
    "fingerprint": "ad3189b8141b6e8d",
    "gate_ladder": [
@@ -19282,6 +21767,7 @@
      "total_net_usd": -0.5287
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.6466,
     "avg_loss_usd": -0.2009,
@@ -19304,8 +21790,8 @@
     "win_rate": 0.3764
    },
    "out_of_sample_roi": -0.1438,
-   "rank": 16,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 19,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.0,
     "avg_loss_usd": 0.0,
@@ -19328,7 +21814,7 @@
     "win_rate": 0.0
    },
    "roi_decay": -0.0047,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 1.0,
    "sid": "K40-MOM-JUMP-H20",
    "status": "retired",
@@ -19336,6 +21822,7 @@
    "strategy": {
     "description": "Buy the direction of a >=5c move, exit 20 quote updates later.",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "horizon",
     "family": "momentum",
     "gate_cfg": {
@@ -21255,7 +23742,7 @@
      "ts": 1798425175.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "control",
    "fingerprint": "cba80d5998b7fd5f",
    "gate_ladder": [
@@ -21454,6 +23941,7 @@
      "total_net_usd": -6.724
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.2491,
     "avg_loss_usd": -0.0595,
@@ -21476,8 +23964,8 @@
     "win_rate": 0.0071
    },
    "out_of_sample_roi": -0.2189,
-   "rank": 17,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 20,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.0,
     "avg_loss_usd": 0.0,
@@ -21500,7 +23988,7 @@
     "win_rate": 0.0
    },
    "roi_decay": -0.0282,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 0.0,
    "sid": "K40-NULL-ALWAYS-YES-H5",
    "status": "control",
@@ -21508,6 +23996,7 @@
    "strategy": {
     "description": "Buy YES on every event, exit 5 quotes later.",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "horizon",
     "family": "control",
     "gate_cfg": {
@@ -22705,7 +25194,7 @@
      "ts": 1798425175.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "reversion",
    "fingerprint": "b6a2fa62bb271f39",
    "gate_ladder": [
@@ -22904,6 +25393,7 @@
      "total_net_usd": -5.1502
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.366,
     "avg_loss_usd": -0.1349,
@@ -22926,8 +25416,8 @@
     "win_rate": 0.0222
    },
    "out_of_sample_roi": -0.2966,
-   "rank": 18,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 21,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.0,
     "avg_loss_usd": 0.0,
@@ -22950,7 +25440,7 @@
     "win_rate": 0.0
    },
    "roi_decay": -0.0954,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 1.0,
    "sid": "K40-REV-JUMP-H5",
    "status": "retired",
@@ -22958,6 +25448,7 @@
    "strategy": {
     "description": "Fade a >=5c move, exit 5 quote updates later (exact mirror of K40-MOM-JUMP-H5).",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "horizon",
     "family": "reversion",
     "gate_cfg": {
@@ -23404,7 +25895,7 @@
      "ts": 1798425155.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "reversion",
    "fingerprint": "f01d55374f222954",
    "gate_ladder": [
@@ -23603,6 +26094,7 @@
      "total_net_usd": -0.6998
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.4304,
     "avg_loss_usd": -0.2582,
@@ -23625,8 +26117,8 @@
     "win_rate": 0.154
    },
    "out_of_sample_roi": -0.392,
-   "rank": 19,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 22,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.0,
     "avg_loss_usd": 0.0,
@@ -23649,7 +26141,7 @@
     "win_rate": 0.0
    },
    "roi_decay": -0.0823,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 1.0,
    "sid": "K40-REV-JUMP-H20",
    "status": "retired",
@@ -23657,6 +26149,7 @@
    "strategy": {
     "description": "Fade a >=5c move, exit 20 quote updates later (exact mirror of K40-MOM-JUMP-H20).",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "horizon",
     "family": "reversion",
     "gate_cfg": {
@@ -24723,7 +27216,7 @@
      "ts": 1798422271.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "reversion",
    "fingerprint": "8e91de69219527bf",
    "gate_ladder": [
@@ -24868,6 +27361,7 @@
      "total_net_usd": -1.76
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.0852,
     "avg_loss_usd": -0.0413,
@@ -24890,8 +27384,8 @@
     "win_rate": 0.0167
    },
    "out_of_sample_roi": -0.5138,
-   "rank": 20,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 23,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.0444,
     "avg_loss_usd": -0.0295,
@@ -24914,7 +27408,7 @@
     "win_rate": 0.0205
    },
    "roi_decay": 0.1043,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 1.0,
    "sid": "K40-EXTREME-FADE-H20",
    "status": "retired",
@@ -24922,6 +27416,7 @@
    "strategy": {
     "description": "Sell >=0.85 / buy <=0.15, exit 20 quotes later, liquidity+band gates.",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "horizon",
     "family": "reversion",
     "gate_cfg": {
@@ -25199,7 +27694,7 @@
      "ts": 1798413595.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "settlement",
    "fingerprint": "714eb82c22bd4d24",
    "gate_ladder": [
@@ -25362,6 +27857,7 @@
      "total_net_usd": -0.3542
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.0218,
     "avg_loss_usd": -0.0232,
@@ -25384,8 +27880,8 @@
     "win_rate": 0.0
    },
    "out_of_sample_roi": -1.0668,
-   "rank": 21,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "rank": 24,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.0426,
     "avg_loss_usd": -0.0436,
@@ -25408,7 +27904,7 @@
     "win_rate": 0.0286
    },
    "roi_decay": -0.002,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 0.6033,
    "sid": "K40-SETTLE-LONGSHOT",
    "status": "insufficient_sample",
@@ -25416,6 +27912,7 @@
    "strategy": {
     "description": "Buy YES longshots <=0.10 and hold to settlement; the null 'buy NO' is the control.",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "settle",
     "family": "settlement",
     "gate_cfg": {
@@ -25749,7 +28246,7 @@
      "ts": 1798413595.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "settlement",
    "fingerprint": "9ef0abfa2a51ac4c",
    "gate_ladder": [
@@ -25912,6 +28409,7 @@
      "total_net_usd": 0.0932
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.9333,
     "avg_loss_usd": 0.0,
@@ -25935,7 +28433,7 @@
    },
    "out_of_sample_roi": 0.0649,
    "rank": null,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.9393,
     "avg_loss_usd": -0.9032,
@@ -25958,7 +28456,7 @@
     "win_rate": 0.9286
    },
    "roi_decay": 0.0054,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 0.2867,
    "sid": "K40-SETTLE-NOFAV",
    "status": "insufficient_sample",
@@ -25966,6 +28464,7 @@
    "strategy": {
     "description": "Buy NO when YES <= 0.15 and hold to verified settlement.",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "settle",
     "family": "settlement",
     "gate_cfg": {
@@ -26487,7 +28986,7 @@
      "ts": 1798413595.0
     }
    ],
-   "execution_version": "x2",
+   "execution_version": "x3",
    "family": "settlement",
    "fingerprint": "776d21cea6a9e4c0",
    "gate_ladder": [
@@ -26650,6 +29149,7 @@
      "total_net_usd": -2.1796
     }
    ],
+   "maker_stress": [],
    "metrics": {
     "avg_entry_price": 0.7336,
     "avg_loss_usd": -0.7329,
@@ -26673,7 +29173,7 @@
    },
    "out_of_sample_roi": -0.1342,
    "rank": null,
-   "recorded_at": "2026-12-28T07:29:21.223700+00:00",
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
    "refused_metrics": {
     "avg_entry_price": 0.7147,
     "avg_loss_usd": -0.7285,
@@ -26696,7 +29196,7 @@
     "win_rate": 0.7823
    },
    "roi_decay": -0.2428,
-   "run_id": "f3b2e3655f214443",
+   "run_id": "d33cdebfa688b972",
    "selection_null_p": 0.9967,
    "sid": "K40-SETTLE-FAV",
    "status": "insufficient_sample",
@@ -26704,6 +29204,7 @@
    "strategy": {
     "description": "Buy YES favorites in [0.60,0.85] and hold to verified settlement.",
     "execution_mode": "taker",
+    "exit_mode": "taker",
     "exit_rule": "settle",
     "family": "settlement",
     "gate_cfg": {
@@ -27002,8 +29503,8 @@
    "universe_version": "u1"
   }
  ],
- "execution_version": "x2",
- "n_entries": 42,
+ "execution_version": "x3",
+ "n_entries": 45,
  "runs": [
   {
    "best_roi": 0.0813,
@@ -27060,9 +29561,25 @@
    "recorded_at": "2026-12-28T07:29:21.223700+00:00",
    "run_id": "f3b2e3655f214443",
    "session": "arena/e666cf7e-savehumanity"
+  },
+  {
+   "best_roi": 0.0389,
+   "n_results": 26,
+   "n_tests": 366,
+   "recorded_at": "2026-12-28T07:33:04.444591+00:00",
+   "run_id": "d33cdebfa688b972",
+   "session": "arena/e666cf7e-savehumanity"
+  },
+  {
+   "best_roi": 0.0389,
+   "n_results": 26,
+   "n_tests": 366,
+   "recorded_at": "2026-12-28T07:35:47.989510+00:00",
+   "run_id": "d33cdebfa688b972",
+   "session": "arena/e666cf7e-savehumanity"
   }
  ],
  "schema": "kalshi40.leaderboard/1",
  "universe_version": "u2",
- "updated_at": "2026-12-28T07:29:21.223700+00:00"
+ "updated_at": "2026-12-28T07:35:47.989510+00:00"
 }
