@@ -1,6 +1,6 @@
 # Kalshi DEMO category reachability & universe map (sh41d75d7f)
 
-- Run (UTC): `2026-12-28T00:50:29Z`  ·  base URL: `https://external-api.demo.kalshi.co/trade-api/v2`
+- Run (UTC): `2026-12-28T00:53:30Z`  ·  base URL: `https://external-api.demo.kalshi.co/trade-api/v2`
 - Requests: 258 (public GET only; no orders, no credentials)
 - Events seen: 17710 (truncated: False)  ·  Markets seen: 167587 (truncated: False)
 - **Eligibility tested: False** - this probe cannot place orders, so tradability per category is NOT verified here.
@@ -9,30 +9,30 @@
 
 | Category | Universe label | Open events | Series | Open markets | Two-sided books | Median sec to close | Documented geo-block |
 |---|---|---:|---:|---:|---:|---:|:---:|
-| Sports | sports | 4989 | 1033 | 82761 | 3909 | 1865370.1 | yes |
-| Elections | elections | 7132 | 759 | 19959 | 261 | 90338970.1 | yes |
-| Financials | finance | 1134 | 789 | 15067 | 197 | 1601610.1 | no |
-| Entertainment | other | 902 | 363 | 12325 | 250 | 31846170.1 | no |
-| Crypto | crypto | 418 | 117 | 10771 | 173 | 61770.1 | no |
-| Commodities | commodities | 222 | 85 | 6707 | 92 | 58170.1 | no |
-| Economics | economics | 650 | 493 | 5420 | 104 | 3933510.1 | no |
-| Politics | politics | 1216 | 1119 | 5325 | 555 | 16031370.1 | yes |
-| Mentions | mentions | 207 | 206 | 3068 | 0 | 11709570.1 | yes |
-| Climate and Weather | weather | 414 | 279 | 2837 | 209 | 360569.1 | no |
-| Science and Technology | tech and science | 216 | 151 | 1565 | 20 | 5458110.1 | no |
-| Companies | companies | 162 | 145 | 1229 | 15 | 10674570.1 | no |
-| (no event in listing) | other | 0 | 0 | 150 | 2 | 31846170.1 | no |
-| Social | other | 11 | 11 | 92 | 16 | 396510.1 | no |
-| World | other | 8 | 8 | 61 | 10 | 396570.1 | no |
-| (blank) | other | 1 | 1 | 40 | 17 | 47592570.1 | no |
-| harrison-test | other | 9 | 9 | 31 | 17 | 35309370.1 | no |
-| Health | other | 7 | 7 | 16 | 0 | 63554970.1 | no |
-| Transportation | other | 3 | 3 | 15 | 0 | 8082570.1 | no |
-| AI | other | 4 | 4 | 7 | 0 | 396570.1 | no |
-| Test | other | 2 | 2 | 2 | 0 | 47527770.1 | no |
-| Business | other | 1 | 1 | 1 | 0 | 63518910.1 | no |
-| Science & Technology | other | 1 | 1 | 1 | 0 | 31896510.1 | no |
-| test_category | other | 1 | 1 | 1 | 0 | 304770.1 | no |
+| Sports | sports | 4989 | 1033 | 82761 | 3877 | 1865189.6 | yes |
+| Elections | elections | 7132 | 759 | 19959 | 263 | 90338789.6 | yes |
+| Financials | finance | 1134 | 789 | 15067 | 195 | 1601429.6 | no |
+| Entertainment | other | 902 | 363 | 12325 | 250 | 31845989.6 | no |
+| Crypto | crypto | 418 | 117 | 10771 | 172 | 61589.6 | no |
+| Commodities | commodities | 222 | 85 | 6707 | 92 | 57989.6 | no |
+| Economics | economics | 650 | 493 | 5420 | 101 | 3933329.6 | no |
+| Politics | politics | 1216 | 1119 | 5325 | 555 | 16031189.6 | yes |
+| Mentions | mentions | 207 | 206 | 3068 | 0 | 11709389.6 | yes |
+| Climate and Weather | weather | 414 | 279 | 2837 | 209 | 360388.6 | no |
+| Science and Technology | tech and science | 216 | 151 | 1565 | 20 | 5457929.6 | no |
+| Companies | companies | 162 | 145 | 1229 | 15 | 10674389.6 | no |
+| (no event in listing) | other | 0 | 0 | 150 | 2 | 31845989.6 | no |
+| Social | other | 11 | 11 | 92 | 16 | 396329.6 | no |
+| World | other | 8 | 8 | 61 | 10 | 396389.6 | no |
+| (blank) | other | 1 | 1 | 40 | 17 | 47592389.6 | no |
+| harrison-test | other | 9 | 9 | 31 | 17 | 35309189.6 | no |
+| Health | other | 7 | 7 | 16 | 0 | 63554789.6 | no |
+| Transportation | other | 3 | 3 | 15 | 0 | 8082389.6 | no |
+| AI | other | 4 | 4 | 7 | 0 | 396389.6 | no |
+| Test | other | 2 | 2 | 2 | 0 | 47527589.6 | no |
+| Business | other | 1 | 1 | 1 | 0 | 63518729.6 | no |
+| Science & Technology | other | 1 | 1 | 1 | 0 | 31896329.6 | no |
+| test_category | other | 1 | 1 | 1 | 0 | 304589.6 | no |
 
 ## Top series per category (open markets / two-sided books)
 
@@ -71,9 +71,9 @@
 
 ## Totals
 
-- Open markets (all categories): **167451**, two-sided books: **5847** (3.5%).
-- In the documented-block categories: 111113 open, 4725 two-sided.
-- Not in the documented-block list: 56338 open, 1122 two-sided. **Tradability of these is untested.**
+- Open markets (all categories): **167451**, two-sided books: **5811** (3.5%).
+- In the documented-block categories: 111113 open, 4695 two-sided.
+- Not in the documented-block list: 56338 open, 1116 two-sided. **Tradability of these is untested.**
 
 ## Documented geo-block (not re-tested)
 

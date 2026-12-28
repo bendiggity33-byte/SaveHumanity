@@ -26,7 +26,7 @@
           "ticker": "KXNFLRECYDS-26DEC27TENLV-LVJNAILOR9-5",
           "title": "Jalen Nailor: 5+ receiving yards",
           "yes_ask": 1.0,
-          "yes_bid": 0.07
+          "yes_bid": 0.01
         },
         {
           "close_time": "2026-12-29T21:05:00Z",
@@ -43,9 +43,9 @@
           "yes_bid": 0.01
         }
       ],
-      "seconds_to_close_max": 598198170.1,
-      "seconds_to_close_median": 1865370.1,
-      "seconds_to_close_min": 14910.1,
+      "seconds_to_close_max": 598197989.6,
+      "seconds_to_close_median": 1865189.6,
+      "seconds_to_close_min": 14729.6,
       "series_count": 1033,
       "top_series": [
         {
@@ -136,12 +136,12 @@
         {
           "open_markets": 569,
           "series": "KXNBAREB",
-          "two_sided_markets": 152
+          "two_sided_markets": 145
         },
         {
           "open_markets": 565,
           "series": "KXNBAREBPROT",
-          "two_sided_markets": 0
+          "two_sided_markets": 1
         },
         {
           "open_markets": 556,
@@ -151,7 +151,7 @@
         {
           "open_markets": 533,
           "series": "KXNBAPTS",
-          "two_sided_markets": 245
+          "two_sided_markets": 234
         },
         {
           "open_markets": 522,
@@ -174,7 +174,7 @@
           "two_sided_markets": 0
         }
       ],
-      "two_sided_markets": 3909,
+      "two_sided_markets": 3877,
       "universe_label": "sports"
     },
     {
@@ -219,9 +219,9 @@
           "yes_bid": 0.01
         }
       ],
-      "seconds_to_close_max": 2273148570.1,
-      "seconds_to_close_median": 90338970.1,
-      "seconds_to_close_min": 310110.1,
+      "seconds_to_close_max": 2273148389.6,
+      "seconds_to_close_median": 90338789.6,
+      "seconds_to_close_min": 309929.6,
       "series_count": 759,
       "top_series": [
         {
@@ -350,7 +350,7 @@
           "two_sided_markets": 0
         }
       ],
-      "two_sided_markets": 261,
+      "two_sided_markets": 263,
       "universe_label": "elections"
     },
     {
@@ -395,9 +395,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 410587710.1,
-      "seconds_to_close_median": 1601610.1,
-      "seconds_to_close_min": 510.1,
+      "seconds_to_close_max": 410587529.6,
+      "seconds_to_close_median": 1601429.6,
+      "seconds_to_close_min": 329.6,
       "series_count": 789,
       "top_series": [
         {
@@ -526,7 +526,7 @@
           "two_sided_markets": 0
         }
       ],
-      "two_sided_markets": 197,
+      "two_sided_markets": 195,
       "universe_label": "finance"
     },
     {
@@ -571,9 +571,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 473746110.1,
-      "seconds_to_close_median": 31846170.1,
-      "seconds_to_close_min": 14910.1,
+      "seconds_to_close_max": 473745929.6,
+      "seconds_to_close_median": 31845989.6,
+      "seconds_to_close_min": 14729.6,
       "series_count": 363,
       "top_series": [
         {
@@ -747,9 +747,9 @@
           "yes_bid": 0.01
         }
       ],
-      "seconds_to_close_max": 201841770.1,
-      "seconds_to_close_median": 61770.1,
-      "seconds_to_close_min": 270.1,
+      "seconds_to_close_max": 201841589.6,
+      "seconds_to_close_median": 61589.6,
+      "seconds_to_close_min": 89.6,
       "series_count": 117,
       "top_series": [
         {
@@ -878,7 +878,7 @@
           "two_sided_markets": 6
         }
       ],
-      "two_sided_markets": 173,
+      "two_sided_markets": 172,
       "universe_label": "crypto"
     },
     {
@@ -923,9 +923,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 49579770.1,
-      "seconds_to_close_median": 58170.1,
-      "seconds_to_close_min": 570.1,
+      "seconds_to_close_max": 49579589.6,
+      "seconds_to_close_median": 57989.6,
+      "seconds_to_close_min": 389.6,
       "series_count": 85,
       "top_series": [
         {
@@ -1099,9 +1099,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 347459910.1,
-      "seconds_to_close_median": 3933510.1,
-      "seconds_to_close_min": 14910.1,
+      "seconds_to_close_max": 347459729.6,
+      "seconds_to_close_median": 3933329.6,
+      "seconds_to_close_min": 14729.6,
       "series_count": 493,
       "top_series": [
         {
@@ -1177,7 +1177,7 @@
         {
           "open_markets": 45,
           "series": "KXFEDDECISION",
-          "two_sided_markets": 8
+          "two_sided_markets": 7
         },
         {
           "open_markets": 38,
@@ -1230,7 +1230,7 @@
           "two_sided_markets": 0
         }
       ],
-      "two_sided_markets": 104,
+      "two_sided_markets": 101,
       "universe_label": "economics"
     },
     {
@@ -1275,9 +1275,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 569081370.1,
-      "seconds_to_close_median": 16031370.1,
-      "seconds_to_close_min": 14910.1,
+      "seconds_to_close_max": 569081189.6,
+      "seconds_to_close_median": 16031189.6,
+      "seconds_to_close_min": 14729.6,
       "series_count": 1119,
       "top_series": [
         {
@@ -1451,9 +1451,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 16974570.1,
-      "seconds_to_close_median": 11709570.1,
-      "seconds_to_close_min": 310170.1,
+      "seconds_to_close_max": 16974389.6,
+      "seconds_to_close_median": 11709389.6,
+      "seconds_to_close_min": 309989.6,
       "series_count": 206,
       "top_series": [
         {
@@ -1586,6 +1586,1403 @@
       "universe_label": "mentions"
     },
     {
+      "all_series": [
+        {
+          "open_markets": 85,
+          "series": "KXRAIN",
+          "two_sided_markets": 10
+        },
+        {
+          "open_markets": 70,
+          "series": "KXRAINSHARD2",
+          "two_sided_markets": 70
+        },
+        {
+          "open_markets": 51,
+          "series": "KXRAINNYE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 48,
+          "series": "KXSNOW",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 39,
+          "series": "KXCDDCUB",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 37,
+          "series": "KXRAINWKND",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 34,
+          "series": "KXPRECIPNIGHTSWEEKENDS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 33,
+          "series": "KXPRECIPDAYSWEEKDAYS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 26,
+          "series": "KXHDDCUB",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 26,
+          "series": "KXTORNADO",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 24,
+          "series": "KXSNOWNYE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 23,
+          "series": "KXSNOWDAYS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 20,
+          "series": "KXRAINPVDM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 19,
+          "series": "KXWINDSPEEDNYC",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 19,
+          "series": "KXWINDSPEEDSFO",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 18,
+          "series": "KXBIGGESTQUAKEMONTH",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 18,
+          "series": "KXRAINNAPAM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 17,
+          "series": "KXRAINATLM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 17,
+          "series": "KXRAINBOSM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 17,
+          "series": "KXRAINEWRM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 17,
+          "series": "KXRAINLAXM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 17,
+          "series": "KXRAINNOLAM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 17,
+          "series": "KXRAINNYCM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 17,
+          "series": "KXRAINPHILM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 17,
+          "series": "KXRAINSEAM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 17,
+          "series": "KXRAINSFOM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 17,
+          "series": "KXRAINTPAM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 17,
+          "series": "KXRAINTTNM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 17,
+          "series": "KXRAINWPBM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 16,
+          "series": "KXALTASNOW",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 16,
+          "series": "KXRONI",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 16,
+          "series": "KXWINDSPEEDBOS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 15,
+          "series": "KXBIGGESTQUAKEY",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINABQM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINAUSM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINCHIM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINCLLM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINCMHM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINDALM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINDCM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINDENM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINDTWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINHOUM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAININDM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINLEXM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINLVM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINMIAM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINMINM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINMKEM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINOKCM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINORLM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINPHXM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINPITM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINSATXM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINSGFM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 14,
+          "series": "KXRAINSTLM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 13,
+          "series": "KXDCSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 13,
+          "series": "KXNORTHSTARSNOW",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 13,
+          "series": "KXWINDSPEEDCHI",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXARCTICICEMAX",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXBOSSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXCHISNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXCLTSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXDENSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXDETSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHAUS",
+          "two_sided_markets": 6
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHCHI",
+          "two_sided_markets": 6
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHCSBGR",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHDEN",
+          "two_sided_markets": 5
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHLAX",
+          "two_sided_markets": 5
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHMIA",
+          "two_sided_markets": 8
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHNY",
+          "two_sided_markets": 7
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHPHIL",
+          "two_sided_markets": 8
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHTATL",
+          "two_sided_markets": 5
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHTBOS",
+          "two_sided_markets": 4
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHTDAL",
+          "two_sided_markets": 5
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHTDC",
+          "two_sided_markets": 4
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHTEWR",
+          "two_sided_markets": 2
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHTHOU",
+          "two_sided_markets": 6
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHTLV",
+          "two_sided_markets": 4
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHTMIN",
+          "two_sided_markets": 6
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHTNOLA",
+          "two_sided_markets": 5
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHTOKC",
+          "two_sided_markets": 5
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHTORL",
+          "two_sided_markets": 2
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHTPHX",
+          "two_sided_markets": 4
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHTSAN",
+          "two_sided_markets": 2
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHTSATX",
+          "two_sided_markets": 6
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHTSDF",
+          "two_sided_markets": 4
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHTSEA",
+          "two_sided_markets": 4
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHTSFO",
+          "two_sided_markets": 5
+        },
+        {
+          "open_markets": 12,
+          "series": "KXHIGHTTTN",
+          "two_sided_markets": 2
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWCSBGR",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTATL",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTAUS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTBOS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTCHI",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTDAL",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTDC",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTDEN",
+          "two_sided_markets": 4
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTEWR",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTHOU",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTLAX",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTLV",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTMIA",
+          "two_sided_markets": 1
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTMIN",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTNOLA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTNYC",
+          "two_sided_markets": 3
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTOKC",
+          "two_sided_markets": 1
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTORL",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTPHIL",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTPHX",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTSAN",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTSATX",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTSDF",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTSEA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTSFO",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXLOWTTTN",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXMKESNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXMSPSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXNYCSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXPHILSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXPITSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXSEASNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXTTNSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 12,
+          "series": "KXWAVECOLUMBIABAR",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 11,
+          "series": "KXMAMMOTHSNOW",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 11,
+          "series": "KXWAVEBARNEGAT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 10,
+          "series": "KXBIGGESTQUAKE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 10,
+          "series": "KXPRIMEENGCONSUMPTION",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 10,
+          "series": "KXRAINGTF",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 10,
+          "series": "KXTEMPCHIHS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 10,
+          "series": "KXTEMPLAXHS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 10,
+          "series": "KXTEMPMIAH",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 10,
+          "series": "KXTEMPNYCHS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 10,
+          "series": "KXTSNOWFALLBIGSKYM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 10,
+          "series": "KXWAVESFBAR",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 10,
+          "series": "KXWAVESTAUGUSTINE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 10,
+          "series": "KXWAVESTPETE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 10,
+          "series": "KXWAVEWAIMEA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 9,
+          "series": "KXBACHELORCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 9,
+          "series": "KXBEAVERSNOW",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 9,
+          "series": "KXHDDCVG",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 9,
+          "series": "KXKEYSTONESNOW",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 9,
+          "series": "KXKILLINGTONSNOW",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 9,
+          "series": "KXPARKCSNOW",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 9,
+          "series": "KXSTEVENSSNOW",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 9,
+          "series": "KXSTOWESNOW",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 9,
+          "series": "KXSTRATTONSNOW",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 8,
+          "series": "KXBRECKCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 8,
+          "series": "KXMAMMOTHCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 8,
+          "series": "KXMEAD",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 8,
+          "series": "KXSNOWBIRDCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 8,
+          "series": "KXWINTERPARKCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 7,
+          "series": "KXALYCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 7,
+          "series": "KXRAINCLTM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 7,
+          "series": "KXRAINMCIM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 7,
+          "series": "KXRAINSLCM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 7,
+          "series": "KXSIERRACLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KX7SPRINGSCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXAFTONCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXALTACLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXATTITASHCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXBALDYCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXBEAVERCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXBIGBEARCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXBIGSKYCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXBWISNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXCLESNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXCMHSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXCOPPERCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXCRESTEDCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXDEERVALLEYCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXDROUGHTAUS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXDROUGHTGA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXDROUGHTIA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXDROUGHTKS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXDROUGHTND",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXDSMSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXEWRSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXHEAVENLYCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXHIGHCEBBR",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXHIGHCEDDB",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXHIGHCEGLL",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXHIGHCEHAM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXHIGHCLSGG",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXHIGHCLTFM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXHIGHCRJTT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXHIGHCRKSI",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXHIGHCVHHH",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXHMONTHRANGE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXHUNTERCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXINDSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXJACKSONCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXKEYSTONECLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXKILLINGTONCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXKIRKWOODCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXLANINA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXLOWCEBBR",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXLOWCEDDB",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXLOWCEGLL",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXLOWCEHAM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXLOWCLSGG",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXLOWCLTFM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXLOWCRJTT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXLOWCRKSI",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXLOWCVHHH",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXMSNSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXMTSNOWCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXNORTHSTARCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXOKEMOCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXPARKCCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXPVDSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXPWMSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXSGFSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXSLCSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXSNOWBASINCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXSTEAMBOATCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXSTEVENSCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXSTLSNOWM",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXSTOWECLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXSTRATTONCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXSUGARBUSHCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXSUNAPEECLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXVAILCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXWAVENYHARBOR",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXWHISTLERCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 6,
+          "series": "KXWILDCATCLOSE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 5,
+          "series": "KXWAVEBLOCKISLAND",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 5,
+          "series": "KXWAVEDIAMONDSHOALS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 5,
+          "series": "KXWAVERINCON",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 5,
+          "series": "KXWAVESCRIPPS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 5,
+          "series": "KXWINDSPEEDDAL",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 5,
+          "series": "KXWINDSPEEDLV",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 5,
+          "series": "KXWINDSPEEDMIN",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 5,
+          "series": "KXWINDSPEEDSEA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 4,
+          "series": "EVSHARE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 4,
+          "series": "KXEARTHQUAKECALIFORNIA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 4,
+          "series": "KXQUAKEMEXMONTH",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 4,
+          "series": "KXRAINDAYSLAX",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 3,
+          "series": "KXDROUGHTCORN",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 3,
+          "series": "KXDROUGHTMIDWEST",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 3,
+          "series": "KXDROUGHTURBAN",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 3,
+          "series": "KXGTEMP",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 3,
+          "series": "KXHURCITYTPA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 3,
+          "series": "KXTXURI",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 3,
+          "series": "KXVEI4",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 2,
+          "series": "BUGBASHNEW",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 2,
+          "series": "KXDROUGHTPLAINS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 2,
+          "series": "KXHURCROSSMEX",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 2,
+          "series": "KXRAINCOACHELLA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 2,
+          "series": "USCLIMATE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "EUCLIMATE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "INDIACLIMATE",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXEARTHQUAKEJAPAN",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXEARTHQUAKEMEX",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXELNINO",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXERUPTETNA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXERUPTSUPER",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXHMONTH",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXHURPATHHAWAII",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXHURPATHNC",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXHURRLANDFL4",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXHURRLANDNE3",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXHURRLANDTX3",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXMSPDAILYSNOW",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXNYEPRECIPNYC",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXRAINDAUS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXRAINDBOS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXRAINDHOU",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXRAINDMIA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXRAINDNOLA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXRAINDNYC",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXRAINDPARIS",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXRAINDSFO",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXRAINDTPA",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXRAINONT",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXSKPRECPERIOD",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXSNOWDAYSATL",
+          "two_sided_markets": 0
+        },
+        {
+          "open_markets": 1,
+          "series": "KXWARMING",
+          "two_sided_markets": 0
+        }
+      ],
       "category": "Climate and Weather",
       "documented_geo_block": false,
       "open_events": 414,
@@ -1627,9 +3024,9 @@
           "yes_bid": 0.01
         }
       ],
-      "seconds_to_close_max": 726206910.1,
-      "seconds_to_close_median": 360569.1,
-      "seconds_to_close_min": 570.1,
+      "seconds_to_close_max": 726206729.6,
+      "seconds_to_close_median": 360388.6,
+      "seconds_to_close_min": 389.6,
       "series_count": 279,
       "top_series": [
         {
@@ -1803,9 +3200,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 726206910.1,
-      "seconds_to_close_median": 5458110.1,
-      "seconds_to_close_min": 570.1,
+      "seconds_to_close_max": 726206729.6,
+      "seconds_to_close_median": 5457929.6,
+      "seconds_to_close_min": 389.6,
       "series_count": 151,
       "top_series": [
         {
@@ -1979,9 +3376,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 284332170.1,
-      "seconds_to_close_median": 10674570.1,
-      "seconds_to_close_min": 274110.1,
+      "seconds_to_close_max": 284331989.6,
+      "seconds_to_close_median": 10674389.6,
+      "seconds_to_close_min": 273929.6,
       "series_count": 145,
       "top_series": [
         {
@@ -2155,9 +3552,9 @@
           "yes_bid": 0.01
         }
       ],
-      "seconds_to_close_max": 284306970.1,
-      "seconds_to_close_median": 31846170.1,
-      "seconds_to_close_min": 274110.1,
+      "seconds_to_close_max": 284306789.6,
+      "seconds_to_close_median": 31845989.6,
+      "seconds_to_close_min": 273929.6,
       "series_count": 0,
       "top_series": [
         {
@@ -2211,9 +3608,9 @@
           "yes_bid": 0.06
         }
       ],
-      "seconds_to_close_max": 315842970.1,
-      "seconds_to_close_median": 396510.1,
-      "seconds_to_close_min": 310170.1,
+      "seconds_to_close_max": 315842789.6,
+      "seconds_to_close_median": 396329.6,
+      "seconds_to_close_min": 309989.6,
       "series_count": 11,
       "top_series": [
         {
@@ -2317,9 +3714,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 2290824510.1,
-      "seconds_to_close_median": 396570.1,
-      "seconds_to_close_min": 360510.1,
+      "seconds_to_close_max": 2290824329.6,
+      "seconds_to_close_median": 396389.6,
+      "seconds_to_close_min": 360329.6,
       "series_count": 8,
       "top_series": [
         {
@@ -2408,9 +3805,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 47592570.1,
-      "seconds_to_close_median": 47592570.1,
-      "seconds_to_close_min": 47592570.1,
+      "seconds_to_close_max": 47592389.6,
+      "seconds_to_close_median": 47592389.6,
+      "seconds_to_close_min": 47592389.6,
       "series_count": 1,
       "top_series": [
         {
@@ -2464,9 +3861,9 @@
           "yes_bid": 0.12
         }
       ],
-      "seconds_to_close_max": 37814970.1,
-      "seconds_to_close_median": 35309370.1,
-      "seconds_to_close_min": 32458170.1,
+      "seconds_to_close_max": 37814789.6,
+      "seconds_to_close_median": 35309189.6,
+      "seconds_to_close_min": 32457989.6,
       "series_count": 9,
       "top_series": [
         {
@@ -2560,9 +3957,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 63554970.1,
-      "seconds_to_close_median": 63554970.1,
-      "seconds_to_close_min": 310170.1,
+      "seconds_to_close_max": 63554789.6,
+      "seconds_to_close_median": 63554789.6,
+      "seconds_to_close_min": 309989.6,
       "series_count": 7,
       "top_series": [
         {
@@ -2646,9 +4043,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 8082570.1,
-      "seconds_to_close_median": 8082570.1,
-      "seconds_to_close_min": 8082570.1,
+      "seconds_to_close_max": 8082389.6,
+      "seconds_to_close_median": 8082389.6,
+      "seconds_to_close_min": 8082389.6,
       "series_count": 3,
       "top_series": [
         {
@@ -2712,9 +4109,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 63482910.1,
-      "seconds_to_close_median": 396570.1,
-      "seconds_to_close_min": 324510.1,
+      "seconds_to_close_max": 63482729.6,
+      "seconds_to_close_median": 396389.6,
+      "seconds_to_close_min": 324329.6,
       "series_count": 4,
       "top_series": [
         {
@@ -2752,7 +4149,7 @@
           "ticker": "KXDEMOFUTHOURLY-26DEC28H01-UP",
           "title": "Demo BTC at or above 49249.08 USD",
           "yes_ask": 1.0,
-          "yes_bid": 0.05
+          "yes_bid": 0.04
         },
         {
           "close_time": "2030-01-01T05:00:00Z",
@@ -2762,9 +4159,9 @@
           "yes_bid": 0.01
         }
       ],
-      "seconds_to_close_max": 95054970.1,
-      "seconds_to_close_median": 47527770.1,
-      "seconds_to_close_min": 570.1,
+      "seconds_to_close_max": 95054789.6,
+      "seconds_to_close_median": 47527589.6,
+      "seconds_to_close_min": 389.6,
       "series_count": 2,
       "top_series": [
         {
@@ -2795,9 +4192,9 @@
           "yes_bid": 0.25
         }
       ],
-      "seconds_to_close_max": 63518910.1,
-      "seconds_to_close_median": 63518910.1,
-      "seconds_to_close_min": 63518910.1,
+      "seconds_to_close_max": 63518729.6,
+      "seconds_to_close_median": 63518729.6,
+      "seconds_to_close_min": 63518729.6,
       "series_count": 1,
       "top_series": [
         {
@@ -2823,9 +4220,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 31896510.1,
-      "seconds_to_close_median": 31896510.1,
-      "seconds_to_close_min": 31896510.1,
+      "seconds_to_close_max": 31896329.6,
+      "seconds_to_close_median": 31896329.6,
+      "seconds_to_close_min": 31896329.6,
       "series_count": 1,
       "top_series": [
         {
@@ -2851,9 +4248,9 @@
           "yes_bid": 0.0
         }
       ],
-      "seconds_to_close_max": 304770.1,
-      "seconds_to_close_median": 304770.1,
-      "seconds_to_close_min": 304770.1,
+      "seconds_to_close_max": 304589.6,
+      "seconds_to_close_median": 304589.6,
+      "seconds_to_close_min": 304589.6,
       "series_count": 1,
       "top_series": [
         {
@@ -2947,11 +4344,11 @@
     "open_markets_all": 167451,
     "open_markets_documented_block": 111113,
     "open_markets_not_documented_block": 56338,
-    "two_sided_all": 5847,
-    "two_sided_documented_block": 4725,
-    "two_sided_not_documented_block": 1122
+    "two_sided_all": 5811,
+    "two_sided_documented_block": 4695,
+    "two_sided_not_documented_block": 1116
   },
-  "ts_utc": "2026-12-28T00:50:29Z",
+  "ts_utc": "2026-12-28T00:53:30Z",
   "universe_cover": {
     "commodities": [
       "Commodities"
