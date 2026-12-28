@@ -152,9 +152,29 @@ class KalshiDemoClient:
         return bool(self.key_id and self.private_key_b64)
 
     def _sign(self, method: str, path: str, ts_ms: int) -> str:
-        seed = load_private_key(self.private_key_b64 or "")
         msg = f"{ts_ms}{method.upper()}{path}".encode()
-        return base64.b64encode(ed25519_sign(msg, seed)).decode()
+        # Prefer the cryptography library over the PEM (the recipe proven
+        # from the GitHub Actions runner; the pure-python seed extraction
+        # mis-parsed the repo's real secret and every signed call 401'd —
+        # see claim #239). Falls back to the pure-python signer.
+        pem = self.private_key_b64 or ""
+        try:
+            from cryptography.hazmat.primitives import serialization
+            from cryptography.hazmat.primitives.asymmetric.ed25519 import (
+                Ed25519PrivateKey)
+            if "BEGIN" in pem:
+                key = serialization.load_pem_private_key(pem.encode(),
+                                                         password=None)
+                if isinstance(key, Ed25519PrivateKey):
+                    return base64.b64encode(key.sign(msg)).decode()
+            raw = base64.b64decode("".join(
+                l for l in pem.splitlines() if "-----" not in l))
+            seed = raw[:32] if len(raw) >= 32 else raw
+            return base64.b64encode(
+                Ed25519PrivateKey.from_private_bytes(seed).sign(msg)).decode()
+        except Exception:
+            seed = load_private_key(pem)
+            return base64.b64encode(ed25519_sign(msg, seed)).decode()
 
     def _request(self, method: str, path: str, body: dict | None = None,
                  signed: bool = True) -> dict:
@@ -181,9 +201,18 @@ class KalshiDemoClient:
         except Exception as exc:  # logged by caller; cycle continues
             return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
 
-    def list_markets(self, series_ticker: str = "", limit: int = 100) -> dict:
-        """Public (unsigned) demo market listing."""
-        q = f"?limit={limit}" + (f"&series_ticker={series_ticker}" if series_ticker else "")
+    def list_markets(self, series_ticker: str = "", limit: int = 100,
+                     status: str = "open",
+                     mve_filter: str = "exclude") -> dict:
+        """Public (unsigned) demo market listing.
+
+        status=open + mve_filter=exclude mirrors the proven query in
+        scripts/hc2c89f791f0__live_ws_tracker.py: unfiltered listings
+        include settled markets, which subscribe silently and never tick
+        (docs.kalshi.com/api-reference/market/get-markets)."""
+        q = f"?limit={limit}&status={status}&mve_filter={mve_filter}"
+        if series_ticker:
+            q += f"&series_ticker={series_ticker}"
         return self._request("GET", f"/markets{q}", signed=False)
 
     def get_market(self, ticker: str) -> dict:

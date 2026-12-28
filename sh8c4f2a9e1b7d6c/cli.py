@@ -214,13 +214,28 @@ def cmd_ws_track(args) -> int:
     """Stream Kalshi DEMO ticker/trade messages for --seconds, appending
     price-time rows. Connection failure is logged and exit-neutral
     (the workflow cron is the supervisor/retry)."""
-    from .wsfeed import run_ws_loop
+    from .wsfeed import run_ws_loop, select_watchlist
     watchlist = [w.strip() for w in args.tickers.split(",") if w.strip()]
+    watchlist_source = "cli-static"
+    if not watchlist:
+        # dynamic: top open markets by 24h volume (settled/quiet markets
+        # never tick — the old static Dec-25 list collected 0 rows/run)
+        try:
+            from .kalshi import KalshiDemoClient as _K
+            watchlist = select_watchlist(_K())
+            watchlist_source = "dynamic-top-volume"
+        except Exception as exc:
+            print(json.dumps({"watchlist_selection": "failed",
+                              "error": f"{type(exc).__name__}: {exc}"[:200],
+                              "fallback": "static default"}))
+            watchlist = ["KXNBAGAME-26DEC28CHAMIA-MIA"]
+            watchlist_source = "fallback-static"
     result = run_ws_loop(watchlist, args.seconds, PRICE_PATH)
     # Persist the outcome so it is visible in the repo even when Actions logs are unavailable.
     from datetime import datetime, timezone
     status = {**result, "ts_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-              "seconds_requested": args.seconds, "watchlist_size": len(watchlist)}
+              "seconds_requested": args.seconds, "watchlist_size": len(watchlist),
+              "watchlist_source": watchlist_source}
     out = PRICE_PATH.parent / "ws-track-last-run.json"
     try:
         out.parent.mkdir(parents=True, exist_ok=True)

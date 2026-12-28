@@ -212,6 +212,30 @@ def _ws_signature(client: KalshiDemoClient, path: str, ts: int) -> str:
         return client._sign("GET", path, ts)
 
 
+def select_watchlist(client: KalshiDemoClient, limit: int = 50) -> list[str]:
+    """Top open non-combo markets by trailing-24h volume (unsigned REST).
+
+    Quiet/settled markets send no ticker frames — a static watchlist of
+    already-settled games collected 0 rows per run forever. Mirrors the
+    proven selection in scripts/hc2c89f791f0__live_ws_tracker.py:
+    status=open (settled markets subscribe silently), mve_filter=exclude,
+    rank by volume_24h (fixed-point string or numeric). Raises on REST
+    failure; the caller falls back to the static default."""
+    markets = client.list_markets(limit=1000, status="open",
+                                  mve_filter="exclude").get("markets", [])
+    def _vol(m: dict) -> float:
+        for key in ("volume_24h_fp", "volume_24h"):
+            try:
+                if m.get(key) not in (None, ""):
+                    return float(m[key])
+            except (TypeError, ValueError):
+                continue
+        return 0.0
+    ranked = sorted((m for m in markets if m.get("ticker")),
+                    key=_vol, reverse=True)
+    return [m["ticker"] for m in ranked[:limit]]
+
+
 def _ws_auth_headers(client: KalshiDemoClient, path: str) -> dict:
     """Signed handshake headers for the websockets-library transport.
 
