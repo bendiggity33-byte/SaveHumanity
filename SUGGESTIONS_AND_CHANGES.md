@@ -89,3 +89,14 @@ recorded here. Nothing enters the gate policy on vibes.
 | S-5b3 | Frozen-spec realized settlement replay (v1 S1-only → v2 multi-source) joining all stored signals to verified outcomes with ladder staking, 144-config grid, Bonferroni + walk-forward flags | Specs sha256 b0d26f05…/822066b5…; `reports/SETTLEMENT_REPLAY__sh5b82e809.md`; 17 settled = 5 games, stored-BET +$8.46 (p=0.37), 0 STABLE / 0 significant | **Implemented & tested** (20 tests); re-run as settlements accumulate (target ≥30 distinct games) |
 | S-5b4 | ISO-timestamp-safe settlement evidence handling (`_to_epoch`) for all resolution consumers | `market_resolutions.settlement_ts` is ISO text; v1 float() latent crash | **Implemented in replay module**; audit `resolution_settlement.py` queued |
 | S-5b5 | Effective-sample disclosure in replay report (distinct games/tickers alongside signal n) | 17 signals = 5 games; calibration buckets are paired-leg noise | **Implemented** in report rendering |
+
+## Session arena/6cae3694-savehumanity (2026-12-29) — Kalshi 4.0: ROI analysis, simple + reproducible + ranked
+
+| ID | Suggestion | Evidence | Status |
+|----|-----------|----------|--------|
+| S31 | ROI analysis needs a human front door: one page separating recorded vs counterfactual vs ladder-replay vs model-implied ROI (R1–R6), plus the ranked best-signals table by realized ROI | `reports/ROI_ANALYSIS.md` (all numbers recomputed, none hand-copied) | **Implemented** |
+| S32 | Reproduce the ROI results with one command and gate it in CI (content-addressed payload; `--check` fails on drift) | `python3 -m savehumanity.roi_rank`; `scripts/reproduce_roi.sh`; `.github/workflows/roi-reproduce__sh6cae3694.yml`; 17 tests | **Implemented & tested** (firewall: committed DB is the fixture) |
+| S33 | Rank best signals by realized ROI (not model-implied EV) and publish CSV for downstream joins | `data/signal_roi_rankings__sh6cae3694.csv` (51 settled rows, total order, unstaked last) | **Implemented** |
+| S34 | Regenerate `file_registry.json` — committed registry was stale (8 tracked files unregistered incl. injuries 20261229T053110Z + trade_analysis_report_20261229_sh23c06cc66c8c1.md) | test `test_registry_current_except_volatile_run_outputs` failed pre-session; clean after regen (2416 files, 0 collisions) | **Implemented & tested** |
+| S35 | Adopt `roi_rank --check` into the canonical daily workflow (path-scoped standalone workflow added this session) | `.github/workflows/roi-reproduce__sh6cae3694.yml` | **Queued — canonical workflow owner (avoid scope overlap)** |
+| S36 | DB drift vs frozen replay hash (`dd56cf…` vs frozen `58b8d3c2…`): frozen artifacts must not be rewritten; new report pins current hashes instead | `reports/ROI_ANALYSIS.md §9`; this session's flagged-limitations entry L-6c1 | **Documented; frozen spec untouched** |

@@ -9,6 +9,30 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## 2026-12-29 session sh6cae3694 — Simple ROI analysis: one page, one command, ranked signals
+
+- **`reports/ROI_ANALYSIS.md`** is now the front door to the ROI analysis, written
+  for humans: what each ROI number means (R1 recorded → R6 model-implied, never
+  blended), the headline table, and **every settled signal ranked by realized
+  ladder ROI** (§3a system BET picks, §3b all settled). Machine-readable ranking:
+  `data/signal_roi_rankings__sh6cae3694.csv`; full payload:
+  `data/roi_rankings__sh6cae3694.json`.
+- **Reproducible end-to-end, one command**: `python3 -m savehumanity.roi_rank`
+  recomputes every number from the committed DBs (read-only, no network);
+  `python3 -m savehumanity.roi_rank --check` is the CI gate that fails on any
+  drift (new workflow `.github/workflows/roi-reproduce__sh6cae3694.yml`;
+  bash wrapper `scripts/reproduce_roi.sh`). The payload is content-addressed
+  (`payload_sha256`, wall-clock excluded → identical fingerprint on rerun).
+  Current fingerprint `a9caaddf…` reproduces exactly: 51 settled / 14 games;
+  stored-BET +$2.13 on $23.70 (+9.0%); 144-config grid 0 STABLE / 0
+  Bonferroni-significant.
+- **Honest verdict (unchanged, now easier to see)**: nothing is promotable at
+  n=51 settled signals/14 games; R3 is a hypothesis, R4 a diagnostic, R6 an
+  ordering of hypotheses. The report says so in plain English on page one.
+- `file_registry.json` regenerated (was stale vs tree: picked up 8 previously
+  committed-but-unregistered files); full suite green (1588 passed).
+  Log: `SESSION_LOG__sh6cae3694.md`. Gaps: real book still mostly resting/executed.
+
 ## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay
 
 - **P0: every Kalshi GET was HTTP 410 `read_endpoint_moved`** (Kalshi split demo

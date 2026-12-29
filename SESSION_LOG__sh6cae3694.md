@@ -1,0 +1,107 @@
+# Session log — arena/6cae3694-savehumanity (sh6cae3694), 2026-12-29
+
+Branch: `arena/6cae3694-savehumanity` (from `c2d5826` on main). Demo-only throughout;
+no orders placed, no network calls to Kalshi/ESPN (sandbox egress), no credentials used.
+
+Directive (Kalshi github 4.0): turn the ROI analysis into something **simple to
+understand**, with **a way to reproduce the results**, and **rank the best signals by
+ROI**. Autonomous decision-making per standing directive; all choices documented here.
+
+## Baseline (verified, not assumed)
+
+- Committed tree clean at `c2d5826`. Canonical `data/savehumanity.db` sha256
+  `dd56cf124df0bd120a28f2bedb849831054994aa1612ae94c5e2eb269fb3a24c` — **not** the
+  `58b8d3c2…` pinned in the sh5b82e809 frozen replay/report. The current DB still
+  reproduces that report's headline exactly (51 settled / 14 games; stored-BET
+  +$2.13 on $23.70; 4 wins; p=0.83), so the ROI report pins the *current* hashes
+  instead of editing a frozen artifact.
+- `data/savehumanity.sqlite3` (ESPN finals fallback) sha256
+  `8d4e4f2736f74d89fd0f25123f94e592abad2b389fab0268fcfd69acedd32c89`.
+- Full test suite green at start (1587 passed / 1 skipped / xfail-xpass as marked);
+  3 collection errors for missing optional deps (`cryptography`, `requests`,
+  `websockets`) — installed from PyPI, after which 1588 passed.
+
+## What was built
+
+1. **`reports/ROI_ANALYSIS.md`** — the ROI analysis for humans:
+   - §0 30-second version with the honest bottom line (nothing promotable; the
+     ranking is a hypothesis ordering, not discovered edge);
+   - §1 R1–R6 taxonomy separating recorded PnL / hold-to-settlement counterfactual /
+     stored-BET ladder replay / all-settled replay / per-contract baseline /
+     model-implied — the one conceptual fix that makes prior reports confusing;
+   - §2 headline table (R1–R5) with per-ticker dedup sensitivity;
+   - §3 best signals by realized ROI (3a: system BET picks 10/10 ranked; 3b: top 15
+     of all 51) — the requested signal ranking;
+   - §4 frozen 144-config realized grid, top 10, guardrails (0 STABLE / 0 Bonferroni);
+   - §5 strategies realized vs model-implied;
+   - §6 slices by decision / gates-passed / category / side;
+   - §7 reproduce-me instructions; §8 what changes the ranking; §9 audit appendix.
+2. **`savehumanity/roi_rank.py`** — single generator; read-only; computes everything
+   from the committed DBs; emits the md/csv/json; `payload_sha256` fingerprints every
+   number (wall-clock excluded → reruns fingerprint identically — verified by
+   `--check` exit 0 twice, and byte-identical md/csv modulo the normalized
+   `run at` timestamp). Reuses the frozen settlement-replay helpers
+   (`resolve_signal`, `stake_bet`, `frozen_grid`, `summarize_bets`) so this report
+   cannot silently disagree with `SETTLEMENT_REPLAY__sh5b82e809.md`.
+3. **`data/signal_roi_rankings__sh6cae3694.csv`** — all 51 settled signals ranked by
+   realized ladder ROI (total order; ties → PnL → signal_id; unstaked rows last).
+4. **`data/roi_rankings__sh6cae3694.json`** — full payload incl. demo trades,
+   slices, grid top-10, counts, input hashes, `payload_sha256`.
+5. **Reproducibility gates**: `python3 -m savehumanity.roi_rank --check`;
+   `scripts/reproduce_roi.sh` (bash sugar; python module is the cross-platform
+   canonical entry); CI workflow `.github/workflows/roi-reproduce__sh6cae3694.yml`
+   (path-scoped; read-only; no secrets); `tests/test_roi_rank.py` (17 tests:
+   pure helpers + invariants pinned to the committed DB: 297/51/14/25,
+   stored-BET +2.13, grid guardrails, artifact-fingerprint equality).
+6. **`file_registry.json` regenerated** via `savehumanity.ids.write_registry`
+   (2416 files; +14 vs committed — 6 new artifacts of this session + **8 files that
+   were tracked but missing from the committed registry**, incl.
+   `data/injuries/*20261229T053110Z.json` and
+   `reports/trade_analysis_report_20261229_sh23c06cc66c8c1.md`; pre-existing drift,
+   now fixed). Collisions: 0.
+
+## Verification
+
+- `python3 -m savehumanity.roi_rank` → fingerprint `a9caaddf9516526c…`
+- `python3 -m savehumanity.roi_rank --check` → `REPRODUCE OK` (exit 0), twice.
+- `bash scripts/reproduce_roi.sh` → `REPRODUCE OK`.
+- `python3 -m pytest tests/ -q` → **1588 passed, 1 skipped, 4 xfailed, 5 xpassed**.
+  (Fixed en route: optional deps missing in sandbox; `test_registry_current…`
+  failed because the committed registry predates my new code files —
+  resolved by regenerating the registry, not by editing the test.)
+- Cross-check: stored-BET ladder replay matches the frozen sh5b82e809 report
+  (+$2.13 / $23.70 / 40% win) — same DB content, same helpers.
+
+## Deviations / notes
+
+- The sh5b82e809 frozen replay's DB hash does not match the committed DB
+  (`58b8d3c2…` vs `dd56cf…`); this session does **not** rewrite that frozen
+  artifact or its report. The new report pins current hashes and documents the
+  drift (also in LIMITATIONS_AND_FLAGGED_REVIEW.md this session).
+- R1 (recorded demo PnL) remains n=2 closed trades (−$0.59, −12.2% ROI); R2
+  hold-to-settlement counterfactual of actual trades nets **+$4.69** over 9
+  resolved trades (4 wins) — counterfactual, recorded exits stand.
+- R4 (all-settled ladder) says +$8.59 on $47.22 (+18.2%), driven by 10 staked
+  REJECT signals outperforming 10 staked BETs (+$6.46 vs +$2.13) — a diagnostic
+  about the model undervaluing winners, not a license to bet everything.
+- Windows: `scripts/reproduce_roi.sh` is bash sugar; the canonical cross-platform
+  entry is `python -m savehumanity.roi_rank` (documented in the report §7).
+- Manifest (`FILE_MANIFEST.json`) not regenerated — owned by the integration step
+  per project protocol; new files registered in `file_registry.json` (which the
+  integration test enforces) and listed in the session report instead.
+
+## Flagged for review
+
+See `LIMITATIONS_AND_FLAGGED_REVIEW.md` (2026-12-29 sh6cae3694 section): DB/frozen-spec
+hash drift; R5 per-contract sanity (−$1.33 while ladder is +$8.59 — staking explains
+the gap, but both rest on 14 games); R2 counterfactual vs recorded exits divergence;
+fees still ASSUMED; manifest regeneration deferred to integration.
+
+## Next highest-value steps (unchanged priorities)
+
+1. Live/Actions cycles must keep ingesting KXNBAGAME resolutions/finals; re-run the
+   frozen replay as games accrue; ≥30 distinct settled games before any promotion.
+2. Wire `roi_rank --check` into the canonical daily workflow once it is stable
+   (path-scoped workflow added here; canonical owner to adopt).
+3. Verify Kalshi fee schedule vs ASSUMED 7% of price×(1−price).
+4. Resolve RISK_LIMITS / AGREEMENT semantics via pre-registered v3 (S17/S24 queue).
