@@ -286,6 +286,10 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
             conn, _data / "weather_calibration__sh4c8a1f2e.jsonl")
         if _impc:
             summary["weather_calibration_imported"] = _impc
+        from .market_rules import import_rules_jsonl, settled_rule_universe
+        summary["market_rules"] = import_rules_jsonl(
+            conn, _data / "market_rules__sh4c8a1f2e.jsonl")
+        summary["rule_universe"] = settled_rule_universe(conn)
         from .category_signals import evaluate_rain_day, evaluate_rain_month
         summary["category_weather"] = evaluate_rain_month(
             conn, cfg, mode=mode, kalshi_client=kalshi_client, summary=summary)

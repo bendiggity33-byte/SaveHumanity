@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2378,
+  "count": 2381,
   "files": [
     {
       "bytes": 359,
@@ -155,6 +155,13 @@
       "path": ".github/workflows/h7a644a53057__live_tracker_workflow.yml",
       "sha256": "728da010442051867c23a363a13c58887a25a78d4b62fc733e0d020aed793b5d",
       "unique_id": "sh-728da01044205186"
+    },
+    {
+      "bytes": 2589,
+      "logical_name": ".github/workflows/h8d4f2b61a7__market_rules_collect__sh4c8a1f2e.yml",
+      "path": ".github/workflows/h8d4f2b61a7__market_rules_collect__sh4c8a1f2e.yml",
+      "sha256": "4811d4b5570346f810351a759bb71ee6cad342334269fe5d29623a2e0b9df0d9",
+      "unique_id": "sh-4811d4b5570346f8"
     },
     {
       "bytes": 2847,
@@ -11840,6 +11847,13 @@
       "unique_id": "sh-2f7fc37c4dd37812"
     },
     {
+      "bytes": 3083,
+      "logical_name": "savehumanity/market_rules.py",
+      "path": "savehumanity/market_rules.py",
+      "sha256": "06691688f40a00f8b8a7217566350e5e75d230a93520f59adb21c31ff6c622ca",
+      "unique_id": "sh-06691688f40a00f8"
+    },
+    {
       "bytes": 38915,
       "logical_name": "savehumanity/market_slate.py",
       "path": "savehumanity/market_slate.py",
@@ -11861,11 +11875,11 @@
       "unique_id": "sh-82fb7b32c98711a2"
     },
     {
-      "bytes": 63870,
+      "bytes": 64123,
       "logical_name": "savehumanity/pipeline.py",
       "path": "savehumanity/pipeline.py",
-      "sha256": "6e3154b2b99ab16bd4e3b67f7ee4f379cbb79778df070f4415c1d1e677fa7f3d",
-      "unique_id": "sh-6e3154b2b99ab16b"
+      "sha256": "7588e2321fedfc31b5607c533d9e4e2db0e9fd50733aa66e3d34f2c74b100a27",
+      "unique_id": "sh-7588e2321fedfc31"
     },
     {
       "bytes": 4642,
@@ -12293,6 +12307,13 @@
       "path": "scripts/h7d6de3ea1a5__run_pipeline.py",
       "sha256": "e8baf2dfc849718bc5ecbdfb171e5bfaf97081e12c366a03cd3dc18655c08668",
       "unique_id": "sh-e8baf2dfc849718b"
+    },
+    {
+      "bytes": 5978,
+      "logical_name": "scripts/h8d4f2b61a7__collect_market_rules.py",
+      "path": "scripts/h8d4f2b61a7__collect_market_rules.py",
+      "sha256": "49ca56df8ad847747200e9d64eda08c921c67870dda9a2be74abf2d4e963c367",
+      "unique_id": "sh-49ca56df8ad84774"
     },
     {
       "bytes": 2214,
@@ -15865,11 +15886,11 @@
       "unique_id": "sh-0b05d3b61e8163ac"
     },
     {
-      "bytes": 10248,
+      "bytes": 11616,
       "logical_name": "tests/h6f1c8d20b7__test_weather_daily_and_calibration.py",
       "path": "tests/h6f1c8d20b7__test_weather_daily_and_calibration.py",
-      "sha256": "f99958a2448fde8f71317deafb0998527b7af73159fd48014a8e949439e26e93",
-      "unique_id": "sh-f99958a2448fde8f"
+      "sha256": "7ae849514a1f88ddd6e2d2d217ce6573602626fe3e8ffa37fc9e5dd0f435bb94",
+      "unique_id": "sh-7ae849514a1f88dd"
     },
     {
       "bytes": 2894,

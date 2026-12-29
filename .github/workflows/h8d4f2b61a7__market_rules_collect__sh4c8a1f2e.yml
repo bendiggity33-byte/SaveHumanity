@@ -1,0 +1,64 @@
+name: Market rules collection (READ-ONLY, demo)
+# UID: h8d4f2b61a7__market_rules_collect__sh4c8a1f2e
+# Session arena/00b08ac8-savehumanity, 2026-12-29.
+#
+# Why: 0 of 37,472 stored markets had rules_primary, so a category model could
+# not tell "any rain" from ">= 2 inches" and refused to price anything (correctly,
+# but uselessly). The rule text comes from the demo market payload; this job
+# collects it READ-ONLY into a small JSONL the pipeline imports, so it never
+# races the 19 MB binary DB that several sessions push every few minutes.
+#
+# Safety: no order endpoints are called at all (GET /markets only). Credentials
+# come from Actions secrets and are never echoed. Demo host enforced by
+# kalshi_client._assert_demo_base_url.
+on:
+  push:
+    branches: ["arena/00b08ac8-savehumanity"]
+    paths:
+      - "scripts/h8d4f2b61a7__collect_market_rules.py"
+      - ".github/workflows/h8d4f2b61a7__market_rules_collect__sh4c8a1f2e.yml"
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: savehumanity-market-rules
+  cancel-in-progress: true
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Collect rules (GET /markets only)
+        run: python scripts/h8d4f2b61a7__collect_market_rules.py
+      - name: Commit rules JSONL
+        run: |
+          BR="${GITHUB_REF_NAME}"
+          git config user.name "savehumanity-bot"
+          git config user.email "bot@users.noreply.github.com"
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin "$BR" || true
+            git rebase --autostash "origin/$BR" || { git rebase --abort || true; sleep $((attempt * 5)); continue; }
+            git add data/market_rules__sh4c8a1f2e.jsonl data/market_rules_collection__sh4c8a1f2e.json 2>/dev/null || true
+            if git diff --cached --quiet; then echo "no rule changes"; exit 0; fi
+            git commit -q -m "data: market settlement rules $(date -u +%Y-%m-%dT%H:%M:%SZ) [read-only] [skip ci]" || true
+            if git push origin "HEAD:$BR"; then echo pushed; exit 0; fi
+            sleep $((attempt * 5))
+          done
+          echo "::error::market rules push failed after 6 attempts"
+          exit 1

@@ -204,3 +204,28 @@ def test_calibration_jsonl_roundtrip(tmp_path):
     assert ev["n_pairs"] == 40 and ev["usable"] is True
     # Import is idempotent: re-importing the same rows changes nothing.
     assert import_calibration_jsonl(dst, path) == 0
+
+
+def test_market_rules_import_never_clears_or_invents(tmp_path):
+    from savehumanity.market_rules import import_rules_jsonl, settled_rule_universe
+    conn = dbmod.connect(tmp_path / "t.db")
+    _market(conn, "KX-RULE-1", "Rain in Tampa in Jan 2027?", rules="")   # no rule yet
+    conn.execute("UPDATE markets SET rules_primary=NULL WHERE ticker='KX-RULE-1'")
+    conn.commit()
+    path = tmp_path / "rules.jsonl"
+    path.write_text("\n".join([
+        '{"ticker": "KX-RULE-1", "rules_primary": "Settles YES if it rains.", '
+        '"status": "active", "result": null, "expiration_value": null, '
+        '"settlement_sources": "[]"}',
+        '{"ticker": "KX-NOT-STORED", "rules_primary": "invented"}',
+    ]) + "\n")
+    stats = import_rules_jsonl(conn, path)
+    assert stats["applied"] == 1 and stats["missing_market"] == 1
+    assert conn.execute("SELECT rules_primary FROM markets WHERE ticker='KX-RULE-1'"
+                        ).fetchone()[0] == "Settles YES if it rains."
+    assert conn.execute("SELECT COUNT(*) FROM markets WHERE ticker='KX-NOT-STORED'"
+                        ).fetchone()[0] == 0, "rule text must never create a market row"
+    # Re-import is a no-op and does not clear existing text.
+    assert import_rules_jsonl(conn, path)["already_set"] == 1
+    uni = settled_rule_universe(conn)
+    assert uni["Weather"]["with_rules"] == 1
