@@ -26,8 +26,10 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: python3 -m pip install -r requirements.txt
+      # The main suite is pytest-based; `unittest discover` collects only
+      # ~171 of ~1700 tests, so it was not a real gate.
       - name: Tests
-        run: python3 -m unittest discover -s tests
+        run: python3 -m pytest tests -q
       - name: Full cycle (collect -> simulate -> gates -> demo trade -> settle -> report)
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}

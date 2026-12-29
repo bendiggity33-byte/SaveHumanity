@@ -16,8 +16,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
+      - name: Install deps (the suite needs pytest; signing needs cryptography)
+        run: pip install -r requirements.txt
+      # `unittest discover` collected only ~171 of ~1700 tests.
       - name: Unit tests
-        run: python3 -m unittest discover -s tests -p "*test*.py" -v
+        run: python3 -m pytest tests -q
       - name: Backfill verified finals into results history (7 days, deduped)
         run: python3 system/sh8b3f2a9c_e08a1218_main.py backfill --days 7 | tee backfill-summary.json || true
       - name: Demo portfolio snapshot (read-only; paper-safe without secrets)

@@ -16,10 +16,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
+      - name: Install deps (auth signing needs cryptography)
+        run: pip install -r requirements.txt
       - name: Read-only demo auth check (GET /portfolio/balance)
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: python -m sh8c4f2a9e1b7d6c.cli auth-check
+      # `unittest discover` collected only ~171 of ~1700 tests.
       - name: Unit tests
-        run: python -m unittest discover -s tests -v
+        run: python -m pytest tests -q

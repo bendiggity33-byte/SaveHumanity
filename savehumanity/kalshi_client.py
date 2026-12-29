@@ -404,8 +404,25 @@ class KalshiClient:
         sent (#111). Legacy ``yes_price_cents`` (1..99) still works.
         For NO-side exposure the caller converts to YES terms first
         (see exits.apply_exit). Returns ``{"order": {...}}`` normalized."""
-        if ALLOW_REAL_MONEY and not self.allow_live_trading:
-            raise KalshiError("real-money trading is disabled by project policy")
+        # Two-key gate (session sh322a3fd6, pinned by
+        # tests/test_demo_safety_invariants__sh322a3fd6.py): an order may only
+        # proceed when the project policy flag and the per-client opt-in AGREE.
+        #   policy False + opt-in False -> allowed  (the normal demo path)
+        #   policy True  + opt-in True  -> allowed  (both keys turned)
+        #   policy True  + opt-in False -> refused  (the original gate)
+        #   policy False + opt-in True  -> refused  (added: an opt-in can no
+        #     longer outrun a project policy that forbids real money — the
+        #     quadrant the pre-reconciliation form left silently open)
+        # Read the module global, never a captured local, so tests can
+        # monkeypatch ``savehumanity.kalshi_client.ALLOW_REAL_MONEY``.
+        # The exact-host demo allowlist below remains the hard boundary either
+        # way: no configuration reaches a production host from this client.
+        if bool(ALLOW_REAL_MONEY) != bool(self.allow_live_trading):
+            raise KalshiError(
+                "real-money trading requires BOTH keys to agree: project policy "
+                f"ALLOW_REAL_MONEY={ALLOW_REAL_MONEY!r} and per-client "
+                f"allow_live_trading={self.allow_live_trading!r}; this client is "
+                "demo-only")
         # Revalidate at the order boundary as well as construction time. This
         # protects callers that mutate a client or reuse it after configuration
         # changes; no order can be sent to a lookalike or production host.
