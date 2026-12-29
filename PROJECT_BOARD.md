@@ -42,7 +42,10 @@ project scope is available, coordination runs on **Issues** with these labels:
 |---|---|
 | Scope | Make ROI analysis simple, reproducible, and ranked by signal ROI |
 | Branch | `arena/214a4f89-savehumanity` |
-| Status | implemented + tested locally, needs-review on push |
+| Status | **MERGED** — PRs [#338](https://github.com/bendiggity33-byte/SaveHumanity/pull/338) and [#345](https://github.com/bendiggity33-byte/SaveHumanity/pull/345) |
+| Live now | `reports/ROI_BOTTOM_LINE.md` (20 lines), `reports/SIGNAL_ROI_RANKING.md`, dashboard tab `docs/roi.html`, workflow `h2f9a7c3d15__roi_ranking.yml` running green on `main` |
+| Current answer | 63 resolved / 160 pending / 128 synthetic excluded → **−$1.65 on $32.65 staked, ROI −5.1%**, win 49.2%, p=0.654, nothing FDR-significant; fingerprint `21c2dc8ea498d416…` |
+| Defects found by running it | R9 (Actions checkout published a stale ranking, 51 vs 63) · R10 (a bot commit silently deleted six settled bets; repaired, tripwire added) |
 
 **Task list**
 
