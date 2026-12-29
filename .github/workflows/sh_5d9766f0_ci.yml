@@ -56,38 +56,22 @@ jobs:
           python-version: "3.11"
       - name: Install auth deps
         run: pip install -q cryptography requests
-      - name: Read-only Kalshi DEMO Ed25519 auth check (never prints secrets)
+      - name: Read-only Kalshi DEMO auth check (sanitized; never prints secrets or balances)
+        id: auth_check
+        continue-on-error: true
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
-          python -c "
-          import base64, json, os, time, requests
-          from cryptography.hazmat.primitives import serialization
-          key_id = os.environ.get('KALSHI_KEY_ID', '').strip()
-          pem = os.environ.get('KALSHI_PRIVATE_KEY', '').strip()
-          if not key_id or not pem:
-              print(json.dumps({'secrets_present': False, 'authenticated': False}))
-              raise SystemExit(0)
-          # Normalize escaped newlines if present
-          pem = pem.replace('\\\\n', '\n')
-          priv = serialization.load_pem_private_key(pem.encode(), password=None)
-          ts = str(int(time.time() * 1000))
-          path = '/trade-api/v2/portfolio/balance'
-          msg = (ts + 'GET' + path).encode('utf-8')
-          sig = base64.b64encode(priv.sign(msg)).decode('ascii')
-          headers = {
-              'KALSHI-ACCESS-KEY': key_id,
-              'KALSHI-ACCESS-SIGNATURE': sig,
-              'KALSHI-ACCESS-TIMESTAMP': ts,
-          }
-          r = requests.get('https://external-api-read.demo.kalshi.co' + path, headers=headers, timeout=15)
-          st = requests.get('https://external-api-read.demo.kalshi.co/trade-api/v2/exchange/status', timeout=15)
-          print(json.dumps({
-              'secrets_present': True,
-              'balance_http_status': r.status_code,
-              'authenticated': r.status_code == 200,
-              'exchange_status_http': st.status_code,
-              'key_type': type(priv).__name__,
-          }))
-          "
+          python -m savehumanity.auth_check --output "$RUNNER_TEMP/kalshi-demo-auth.json" || true
+          if [ -f "$RUNNER_TEMP/kalshi-demo-auth.json" ]; then
+            cat "$RUNNER_TEMP/kalshi-demo-auth.json"
+          fi
+      - name: Upload sanitized read-only auth result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sh-5d9766f0-kalshi-demo-auth-${{ github.run_id }}
+          path: ${{ runner.temp }}/kalshi-demo-auth.json
+          if-no-files-found: warn
+          retention-days: 14
