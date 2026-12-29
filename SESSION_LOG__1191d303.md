@@ -1,16 +1,18 @@
-# SESSION LOG — sh_1191d303 (Kalshi GitHub 4.0 capture pack)
+# SESSION LOG — sh_1191d303 (Kalshi GitHub 4.0 capture + ROI replay)
 
 - **Branch:** `arena/1191d303-savehumanity` (base `013891099f5f35b22238417342eac4e5cc3d3cc1`)
 - **Claim:** issue #313 — https://github.com/bendiggity33-byte/SaveHumanity/issues/313
 - **Date:** 2026-12-29 UTC
-- **Mode:** public GET only; no credentials and no orders
+- **Mode:** public GET capture plus read-only local ROI replay; no credentials and no orders
 
 ## Scope and non-overlap
 
-Implemented an isolated capture/analysis pack rather than changing the canonical
-order client, frozen strategies, gate thresholds, canonical SQLite database,
-settlement writer, or another agent's workflow. The claim explicitly excludes
-the concurrent work in issues #294–#299.
+Implemented an isolated capture/analysis pack and a separate read-only ROI
+replay rather than changing the canonical order client, frozen strategies, gate
+thresholds, canonical SQLite database, settlement writer, or another agent's
+workflow. The claim explicitly excludes the concurrent work in issues #294–#299.
+PR #331 remains a separate, open candidate design; it was inspected but not
+merged or adopted.
 
 ## Implemented
 
@@ -43,9 +45,36 @@ the concurrent work in issues #294–#299.
   pages, maximum **1,000**, routine push fallback **100**; retry overlays the
   saved run after resetting to origin and regenerates the registry.
 
+## ROI replay increment
+
+- `savehumanity/roi_ranking__1191d303.py` reads the canonical DB with SQLite
+  `mode=ro`, finalized Kalshi JSONL/DB resolutions, official-finals cross-checks,
+  and all indexed capture runs. It never emits signals, changes gates, places
+  orders, or writes the canonical DB.
+- The replay uses one contract per earliest `(ticker, side, strategy_id)` leg,
+  the published taker-fee formula rounded up to a centicent, and no settlement
+  fee. Recorded demo exits remain a separate accounting book.
+- Current settled-outcome result: **51 raw rows -> 27 deduplicated legs across
+  14 NBA games**, net ROI **-5.47%**, gross ROI **-2.40%**, evidence tier
+  **PROVISIONAL**. Stored BET replay is **+49.70% (n=9, MICRO)**; REJECT-as-bets
+  is **-18.78% (n=18, PROVISIONAL)**. Neither subgroup is promoted. The
+  dependence audit finds **13 two-leg games with 13/13 opposite-outcome pairs**
+  and ticker-pair win correlation **-1.0**, so legs are not independent samples.
+- Recorded demo exits are **2**, PnL **$-0.59**, ROI **-12.19%**; they are not
+  blended with signal replay. The CSV is a lossless **243-row** audit of all
+  signals, including duplicates, unresolved rows, and synthetic exclusions.
+- Durable outputs are `reports/ROI_RANKING__1191D303.md`,
+  `reports/roi_ranking__1191d303.json`, `reports/roi_signals__1191d303.csv`, and
+  `data/roi_ranking_history__1191d303.jsonl` (full payload checkpoints).
+
 ## Verification completed
 
 - Focused capture + overlay selection: **18 passed**.
+- ROI replay: **12 focused tests passed**; combined focused capture/ROI/Kalshi
+  selection: **42 passed**; `--verify` passes; canonical DB SHA-256 remained
+  `50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa`.
+- Final ROI-increment full suite: exit **0** in **115 seconds**, **1,566 tests
+  collected**; registry **2,442** entries, no collisions or drift.
 - Earlier related canonical Kalshi/pipeline/leaderboard checks: **29 passed**;
   focused capture/integrity/naming checks: **34 passed**; registry/capture
   focused selection: **20 passed**.
@@ -82,6 +111,7 @@ resolved.
 
 ## Safety invariant
 
-This pack reads public data only. It does not read `KALSHI_KEY_ID` or
-`KALSHI_PRIVATE_KEY`, does not call an order endpoint, and does not write the
-canonical `data/savehumanity.db`.
+Capture reads public data only. ROI replay reads the canonical DB and durable
+research inputs read-only. Neither pack reads `KALSHI_KEY_ID` or
+`KALSHI_PRIVATE_KEY`, calls an order endpoint, or writes the canonical
+`data/savehumanity.db`.

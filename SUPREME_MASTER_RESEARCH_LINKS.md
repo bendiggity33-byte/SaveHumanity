@@ -16,11 +16,15 @@ _Single entry point to every resource in this project. Each file carries a uniqu
 - [Dispatch workflow](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/1191d303-savehumanity/.github/workflows/kalshi40-1191d303-capture.yml)
 - [Durable capture data](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/1191d303-savehumanity/data/kalshi40_1191d303)
 - [Trade Analysis & Strategy Research](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/1191d303-savehumanity/reports/KALSHI40_1191D303_TRADE_ANALYSIS.md)
+- [Reproducible ROI ranking](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/1191d303-savehumanity/reports/ROI_RANKING__1191D303.md)
+- [ROI module](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/1191d303-savehumanity/savehumanity/roi_ranking__1191d303.py)
+- [Permanent ROI history](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/1191d303-savehumanity/data/roi_ranking_history__1191d303.jsonl)
 - [Session-specific master links](SUPREME_MASTER_RESEARCH_LINKS__1191d303.md)
 
-Public GET only; no credentials or orders. ESPN is Tier B and exploratory
-simulations are non-emitting. See the session limitations before using any
-result for a trading decision.
+Capture uses public GET only; ROI analysis reads local inputs read-only. No
+credentials or orders are used. ESPN is Tier B and exploratory simulations are
+non-emitting. See the session limitations before using any result for a trading
+decision.
 
 ## Every file (click through)
 

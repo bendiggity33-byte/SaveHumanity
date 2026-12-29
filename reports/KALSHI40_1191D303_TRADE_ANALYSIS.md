@@ -101,10 +101,20 @@ Exploratory Tier-B baseline only; not a validated strategy, full-game player mod
 
 Skip reasons: `{"ambiguous_market_match": 23, "event_not_scheduled": 18, "missing_complementary_leg": 1, "missing_scoring_average": 6, "no_unique_exact_market_match": 16, "unusable_market_quote": 3}`.
 
+## Separate settled-outcome ROI replay
+
+The read-only `savehumanity.roi_ranking__1191d303` increment joins finalized
+Kalshi outcomes to stored signals without changing this capture report's public
+GET scope. Its current result is **27 deduplicated settled legs / 14 NBA games,
+-5.47% net ROI, PROVISIONAL**. Recorded demo exits remain separate. See
+[ROI_RANKING__1191D303.md](ROI_RANKING__1191D303.md) for the reproducible
+leaderboard, per-signal audit, fees, risk, same-game dependence (13/13 paired
+opposite outcomes), and limitations.
+
 ## Suggestions & improvements / rejected opportunities
 
 - Preserve every failed source response and every unmatched event; do not silently fill missing quotes or team codes.
-- Next validation increment: join verified Kalshi settlements to these frozen snapshots, then run out-of-sample gate-count and fee-adjusted ROI tests. No threshold is changed here.
+- The first settlement join is complete; the next increment is additional-category and walk-forward/out-of-sample validation. No threshold is changed here, and positive small subgroups were not promoted.
 - Independent news/culture/political event verification remains a flagged limitation; market titles alone are not news evidence.
 
 ## Flagged for review

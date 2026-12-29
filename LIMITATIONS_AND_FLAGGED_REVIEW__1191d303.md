@@ -39,13 +39,21 @@
    than deleted. Repository size/retention policy must be reviewed as daily or
    frequent captures accumulate; no temporary workflow storage is the only
    copy when the commit succeeds.
-9. **No realized ROI yet:** the pack captures current/open/settled market rows
-   and event states. It does not join outcomes to frozen signals or calculate
-   fee-adjusted strategy ROI. That requires the separate verified settlement
-   and out-of-sample research increment.
+9. **ROI evidence is provisional and narrow:** the replay joins only finalized
+   Kalshi outcomes to 131 non-synthetic stored signals. After deduplication it
+   has 27 settled legs from 14 NBA games; 80 raw signals remain unresolved and
+   112 synthetic rows are excluded. One-contract replay fees are estimates, not
+   fill receipts, and REJECT-as-bets is counterfactual. Recorded demo exits are
+   a separate two-row book. No full-universe, out-of-sample, or live-edge claim
+   is made; positive small subgroups are not promoted. Thirteen two-leg games
+   have 13/13 opposite-outcome pairs (ticker-pair win correlation -1.0), so the
+   leg count is not an independent-sample count.
 10. **Generic CI is separately red:** the pre-existing
     `test_pipeline_seed_fallback_skipped_when_real_rows_exist` test allows live
     ESPN Tier-B rows into a database where it expects only one sentinel row.
     This is visible in the base commit's `data/ci-tests.txt` and is not changed
     by this capture pack. Fixing that canonical test/network interaction is
     separate scope; no claim of generic CI resolution is made.
+11. **Independent implementation:** open PR #331 was inspected as a candidate
+    design only. This branch did not merge or adopt it; the numbers and tests in
+    this session come from the local read-only replay and its offline fixtures.
