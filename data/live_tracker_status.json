@@ -1,5 +1,16 @@
 {
-  "status": "skipped",
-  "reason": "demo REST market list failed: HTTPError: 410 Client Error: Gone for url: https://external-api.demo.kalshi.co/trade-api/v2/markets?limit=1000&status=open&mve_filter=exclude",
-  "ts_utc": "2026-12-29T00:58:01Z"
+  "status": "ok",
+  "snapshots": 25,
+  "connects": 9,
+  "last_error": "ConnectionClosed: received 1000 (OK); then sent 1000 (OK)",
+  "msg_types": {
+    "ticker": 25
+  },
+  "server_error": "",
+  "tickers_subscribed": 1,
+  "unpriced_frames": 0,
+  "sample_ticker_frame": "{\"type\": \"ticker\", \"msg\": {\"market_ticker\": \"TEST-A\", \"price_dollars\": \"0.4000\"}}",
+  "markets": 624,
+  "jumps": 234,
+  "ts_utc": "2026-12-29T03:11:38Z"
 }
