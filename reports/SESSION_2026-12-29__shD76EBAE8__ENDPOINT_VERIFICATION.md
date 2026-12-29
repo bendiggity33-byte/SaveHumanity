@@ -21,7 +21,7 @@ Earlier commits on this branch:
 
 ## Offline validation
 
-The full offline suite at code commit `4af0782` exited 0 with **1,538 passed, 1 skipped, 4 xfailed, and 5 xpassed** (1,548 collected), and the same counts were reproduced after adding these audit artifacts. The XPASS results are non-strict existing limitation markers, not hidden failures. The two routing test modules reported **12 passed** after the workflow change. Compilation and `git diff --check` were clean. The source database SHA-256 remained `50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa` after the replay; test-generated database changes were restored. The final registry contains **2,397 files and zero collisions**.
+The full offline suite at code commit `4af0782` exited 0 with **1,538 passed, 1 skipped, 4 xfailed, and 5 xpassed** (1,548 collected), and the same counts were reproduced after adding these audit artifacts and after the final hermetic-test fix. The XPASS results are non-strict existing limitation markers, not hidden failures. The two routing test modules reported **12 passed** after the workflow change. Compilation and `git diff --check` were clean. The source database SHA-256 remained `50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa` after the replay; test-generated database changes were restored. The final registry contains **2,397 files and zero collisions**.
 
 ## Offline research replay — not realized ROI
 
@@ -64,4 +64,6 @@ Synthetic gate operating characteristics used invented parameters and 20,000 tri
 
 ## Remote automation follow-up
 
-The earlier queued canonical dispatch `52434909422` eventually started and failed its offline unit-test step. Because its artifact-commit step used `if: always()`, it nevertheless pushed commit `a6c709a` with a stale overlay that removed this report and left a stale registry. That run has finished. The follow-up change makes the canonical artifact commit conditional on `success()` while retaining `always()` only for failure-artifact upload. This report is restored and the registry is regenerated from the actual final tree. The separate full CI failure is being diagnosed with explicit failed-test annotations because Actions log downloads are blocked in this sandbox.
+The earlier queued canonical dispatch `52434909422` eventually started and failed its offline unit-test step. Because its artifact-commit step used `if: always()`, it nevertheless pushed commit `a6c709a` with a stale overlay that removed this report and left a stale registry. That run has finished. The follow-up change makes the canonical artifact commit conditional on `success()` while retaining `always()` only for failure-artifact upload. This report is restored and the registry is regenerated from the actual final tree.
+
+The separate full CI failure was diagnosed through explicit failed-test annotations because Actions log downloads are blocked in this sandbox. It was an environment-dependent test-isolation defect: live ESPN calls succeeded on Actions and changed the expected team rows. The test now stubs ESPN, weather, and injury feeds. Full CI then passed on both the push run `52439116465` and dispatch run `52439129354` at commit `ba049d4776f0e96299d09bd48b9442934b10785e`, including the offline seed smoke run.
