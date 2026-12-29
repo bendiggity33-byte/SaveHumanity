@@ -128,11 +128,17 @@ def sign_message(private_key, timestamp_ms: str, method: str, path: str) -> str:
     if isinstance(private_key, ed25519.Ed25519PrivateKey):
         raw = private_key.sign(message)
     elif isinstance(private_key, rsa.RSAPrivateKey):
+        # Kalshi's RSA spec: PSS with SHA-256, MGF1(SHA-256) and a salt
+        # length equal to the digest length. This module previously used
+        # MAX_LENGTH, which PSS verification accepts but which diverges
+        # from the documented scheme and from kalshi_client.load_signer
+        # (the canonical client). DIGEST_LENGTH keeps all three
+        # implementations byte-for-byte consistent in scheme.
         raw = private_key.sign(
             message,
             padding.PSS(
                 mgf=padding.MGF1(hashes.SHA256()),
-                salt_length=padding.PSS.MAX_LENGTH,
+                salt_length=padding.PSS.DIGEST_LENGTH,
             ),
             hashes.SHA256(),
         )

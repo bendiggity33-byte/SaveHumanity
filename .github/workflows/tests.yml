@@ -3,9 +3,14 @@ on:
   push:
     branches: ["main", "arena/**"]
   pull_request:
+# Least-privilege token: this was the only workflow in the repo with no
+# permissions block (repo-default, potentially permissive token).
+permissions:
+  contents: read
 jobs:
   unit:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       matrix:
         python-version: ["3.11", "3.12"]

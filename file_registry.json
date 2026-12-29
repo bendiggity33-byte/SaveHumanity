@@ -1,7 +1,14 @@
 {
   "collisions": [],
-  "count": 2616,
+  "count": 2619,
   "files": [
+    {
+      "bytes": 803,
+      "logical_name": ".env.example",
+      "path": ".env.example",
+      "sha256": "0522ae977f4dfbe26eb9ea8bd3e0eb23d371ecb70cdc3ef8ccd6c726314d66e1",
+      "unique_id": "sh-0522ae977f4dfbe2"
+    },
     {
       "bytes": 359,
       "logical_name": ".gitattributes",
@@ -73,11 +80,11 @@
       "unique_id": "sh-0ef192414aae6684"
     },
     {
-      "bytes": 1409,
+      "bytes": 1564,
       "logical_name": ".github/workflows/ci.yml",
       "path": ".github/workflows/ci.yml",
-      "sha256": "5ad6a4cdaf1375c2ed0bf6c8b9c1640938a33447e51822470f1f95b6efccee61",
-      "unique_id": "sh-5ad6a4cdaf1375c2"
+      "sha256": "3b2b76e26fb26c289dfdfd5428bec534a816709c09d53d8048027269bf6c9b7d",
+      "unique_id": "sh-3b2b76e26fb26c28"
     },
     {
       "bytes": 4264,
@@ -612,11 +619,11 @@
       "unique_id": "sh-51f1573d847c5724"
     },
     {
-      "bytes": 739,
+      "bytes": 931,
       "logical_name": ".github/workflows/tests.yml",
       "path": ".github/workflows/tests.yml",
-      "sha256": "2ba0905fe13e92ba31b51c82f9201664f17209565f28da1b6e0644ab8f90a644",
-      "unique_id": "sh-2ba0905fe13e92ba"
+      "sha256": "d8181e7637f1279b6f051ba7ac4fbcadf9292caf5bfd5972c8438fdf312ae23c",
+      "unique_id": "sh-d8181e7637f1279b"
     },
     {
       "bytes": 2097,
@@ -626,11 +633,11 @@
       "unique_id": "sh-ffde92cd755c9d59"
     },
     {
-      "bytes": 609,
+      "bytes": 984,
       "logical_name": ".gitignore",
       "path": ".gitignore",
-      "sha256": "ef36f8f7d411599a74d741f1866f5707f959208a5c7da1501eb53de95b6f2619",
-      "unique_id": "sh-ef36f8f7d411599a"
+      "sha256": "3a2ed99523664ffe9b30c4706ecf674590612ab227e4559b73d97931319b195e",
+      "unique_id": "sh-3a2ed99523664ffe"
     },
     {
       "bytes": 2413,
@@ -703,11 +710,11 @@
       "unique_id": "sh-85ed4fe910686519"
     },
     {
-      "bytes": 54946,
+      "bytes": 55953,
       "logical_name": "README.md",
       "path": "README.md",
-      "sha256": "e03166d0ccbe5388720a6710898bcc0d9976d86bce099c8b24228658f0a70217",
-      "unique_id": "sh-e03166d0ccbe5388"
+      "sha256": "d3564bbc26ec92f54da504e136cb313f6a8d3edb69d1d1fcc3ad61ff28c5ccaf",
+      "unique_id": "sh-d3564bbc26ec92f5"
     },
     {
       "bytes": 3591,
@@ -9075,11 +9082,11 @@
       "unique_id": "sh-c9e70f19d43cb1af"
     },
     {
-      "bytes": 58476,
+      "bytes": 58887,
       "logical_name": "data/roi_rankings__sh6cae3694.json",
       "path": "data/roi_rankings__sh6cae3694.json",
-      "sha256": "87a1bab6b256c6014dde0c6d70b4e6b100d8e1b98d76a423d363bde9d461751e",
-      "unique_id": "sh-87a1bab6b256c601"
+      "sha256": "e99895398f77af9ed532358efe257f83cb49f2da7c6b7390daaa6e381235da3c",
+      "unique_id": "sh-e99895398f77af9e"
     },
     {
       "bytes": 3520,
@@ -10489,6 +10496,13 @@
       "unique_id": "sh-681747a1d4b64812"
     },
     {
+      "bytes": 6640,
+      "logical_name": "reports/REPO_REVIEW__arena052e7e62.md",
+      "path": "reports/REPO_REVIEW__arena052e7e62.md",
+      "sha256": "032156f6293e96ac31f09e113b625b9344bff9951fa070ef96bd1307452d4bd1",
+      "unique_id": "sh-032156f6293e96ac"
+    },
+    {
       "bytes": 9982,
       "logical_name": "reports/RESEARCH_MARKET_SLATE__sh685652bf.md",
       "path": "reports/RESEARCH_MARKET_SLATE__sh685652bf.md",
@@ -10499,8 +10513,8 @@
       "bytes": 16505,
       "logical_name": "reports/ROI_ANALYSIS.md",
       "path": "reports/ROI_ANALYSIS.md",
-      "sha256": "b85ae1abf6b486ceb1f07309ce8186ded28fb09aedddd542de3deca953470bd4",
-      "unique_id": "sh-b85ae1abf6b486ce"
+      "sha256": "3ad56e317f58517449eba1727f15c9c72ea5a9c2592fa3dbe2dfc7e57c61bbe7",
+      "unique_id": "sh-3ad56e317f585174"
     },
     {
       "bytes": 2197,
@@ -13079,11 +13093,11 @@
       "unique_id": "sh-376c9c905f41ec10"
     },
     {
-      "bytes": 18456,
+      "bytes": 20109,
       "logical_name": "savehumanity/config.py",
       "path": "savehumanity/config.py",
-      "sha256": "85eaa75dc3a91f17e9a39999a91c5ee1ca71c8f4059f8dc167af7851a4a2dbf1",
-      "unique_id": "sh-85eaa75dc3a91f17"
+      "sha256": "7f8d954bb285dd4717a7c31f778d50e2495b82b9d4a73347f209e4ff387b1f15",
+      "unique_id": "sh-7f8d954bb285dd47"
     },
     {
       "bytes": 30667,
@@ -13366,11 +13380,11 @@
       "unique_id": "sh-21798795ce32913e"
     },
     {
-      "bytes": 6367,
+      "bytes": 6785,
       "logical_name": "savehumanity/signing.py",
       "path": "savehumanity/signing.py",
-      "sha256": "3b7fb9d4abfa84cfd97e73b81a8dc885795257aaa3eefb13169750019edcc75d",
-      "unique_id": "sh-3b7fb9d4abfa84cf"
+      "sha256": "336f8415c7de6479cbbaed8927ac669a61824b7a3524f4641c3fdc374b372459",
+      "unique_id": "sh-336f8415c7de6479"
     },
     {
       "bytes": 16941,
@@ -13527,11 +13541,11 @@
       "unique_id": "sh-e4606c4837b413a8"
     },
     {
-      "bytes": 6367,
+      "bytes": 6418,
       "logical_name": "savehumanity_534a81c9/signing.py",
       "path": "savehumanity_534a81c9/signing.py",
-      "sha256": "3b7fb9d4abfa84cfd97e73b81a8dc885795257aaa3eefb13169750019edcc75d",
-      "unique_id": "sh-3b7fb9d4abfa84cf"
+      "sha256": "11e1fa804bde9390fe3826c154e62cfca71ac9782f2d25cb105d84a24c977ebc",
+      "unique_id": "sh-11e1fa804bde9390"
     },
     {
       "bytes": 4734,
@@ -18154,6 +18168,13 @@
       "unique_id": "sh-3059da5c00dab93d"
     },
     {
+      "bytes": 4708,
+      "logical_name": "tests/test_signing_config_hardening__arena052e7e62.py",
+      "path": "tests/test_signing_config_hardening__arena052e7e62.py",
+      "sha256": "507da716826d129518e85443f5e29248d87ecefb08829de86f17548db92eccc9",
+      "unique_id": "sh-507da716826d1295"
+    },
+    {
       "bytes": 8248,
       "logical_name": "tests/test_sim_coverage__shc90b98dd.py",
       "path": "tests/test_sim_coverage__shc90b98dd.py",
@@ -18567,13 +18588,6 @@
         "savehumanity_534a81c9/sample_data.py"
       ],
       "unique_id": "sh-e4606c4837b413a8"
-    },
-    {
-      "paths": [
-        "savehumanity/signing.py",
-        "savehumanity_534a81c9/signing.py"
-      ],
-      "unique_id": "sh-3b7fb9d4abfa84cf"
     },
     {
       "paths": [

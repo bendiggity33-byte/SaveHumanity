@@ -264,13 +264,55 @@ class Config:
 
     @classmethod
     def from_env(cls) -> "Config":
+        """Config with SH_* environment overrides.
+
+        Hardened (repo review 2026-12-29): a malformed override used to
+        surface as a bare ``ValueError: could not convert string to float``
+        deep in startup. It now fails fast naming the variable, and
+        physically meaningless values (non-finite/non-positive bankroll,
+        non-positive simulation count) are refused instead of silently
+        corrupting sizing downstream. Blank values count as unset, which
+        matches how GitHub Actions expands empty secrets/vars.
+        """
+        import math
+
         c = cls()
         env = os.environ
-        def f(name, cur):
-            return float(env[name]) if name in env else cur
-        c.bankroll_usd = f("SH_BANKROLL_USD", c.bankroll_usd)
-        c.n_simulations = int(env.get("SH_N_SIMULATIONS", c.n_simulations))
-        c.rng_seed = int(env.get("SH_RNG_SEED", c.rng_seed))
+
+        def _raw(name: str):
+            value = env.get(name)
+            if value is None or not str(value).strip():
+                return None
+            return str(value).strip()
+
+        def _float(name: str, cur: float) -> float:
+            raw = _raw(name)
+            if raw is None:
+                return cur
+            try:
+                return float(raw)
+            except ValueError as exc:
+                raise ValueError(f"invalid {name}={raw!r}: expected a number") from exc
+
+        def _int(name: str, cur: int) -> int:
+            raw = _raw(name)
+            if raw is None:
+                return cur
+            try:
+                return int(raw)
+            except ValueError as exc:
+                raise ValueError(f"invalid {name}={raw!r}: expected an integer") from exc
+
+        c.bankroll_usd = _float("SH_BANKROLL_USD", c.bankroll_usd)
+        if not math.isfinite(c.bankroll_usd) or c.bankroll_usd <= 0:
+            raise ValueError(
+                f"invalid SH_BANKROLL_USD={c.bankroll_usd!r}: bankroll must be a "
+                "finite number > 0")
+        c.n_simulations = _int("SH_N_SIMULATIONS", c.n_simulations)
+        if c.n_simulations <= 0:
+            raise ValueError(
+                f"invalid SH_N_SIMULATIONS={c.n_simulations!r}: must be > 0")
+        c.rng_seed = _int("SH_RNG_SEED", c.rng_seed)
         return c
 
     @property

@@ -9,6 +9,22 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## 2026-12-29 session arena/052e7e62 — repo review & hardening
+
+Full review: [`reports/REPO_REVIEW__arena052e7e62.md`](reports/REPO_REVIEW__arena052e7e62.md).
+Headline: the credential/demo-only path verified sound (exact-match host
+allowlist, fail-closed env-only secrets, no tracked key material); the only
+baseline test failures were 2 ROI artifact-drift tests, fixed by regenerating
+`reports/ROI_ANALYSIS.md` + `data/roi_rankings__sh6cae3694.json` from the
+committed DBs (`--check` → `REPRODUCE OK`). Also: RSA-PSS salt aligned to
+Kalshi's `DIGEST_LENGTH` spec in both signing copies, `Config.from_env()`
+now names bad `SH_*` values and refuses meaningless ones, the one workflow
+with no `permissions:` block (`tests.yml`) is now `contents: read` with job
+timeouts, SQLite WAL sidecars are git-ignored, and `.env.example` documents
+variable names only. Consolidation of the many session trees/workflows is
+sequenced in the review doc as owner-led follow-ups — deliberately not
+blind-deleted here.
+
 ## 2026-12-29 session arena/214a4f89 — **ROI you can read in 60 seconds, and reproduce**
 
 The ask was to make the ROI analysis simple to understand, reproducible, and to rank the

@@ -132,7 +132,7 @@ def sign_message(private_key, timestamp_ms: str, method: str, path: str) -> str:
             message,
             padding.PSS(
                 mgf=padding.MGF1(hashes.SHA256()),
-                salt_length=padding.PSS.MAX_LENGTH,
+                salt_length=padding.PSS.DIGEST_LENGTH,  # Kalshi RSA spec; see savehumanity/signing.py
             ),
             hashes.SHA256(),
         )

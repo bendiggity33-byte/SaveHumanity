@@ -29,3 +29,12 @@ track-summary.json
 ledger-verify.json
 .arena-venv/
 venv/
+# --- repo review 2026-12-29 (arena/052e7e62) additions ---
+# SQLite sidecars of the intentionally-tracked data/savehumanity.db:
+# a committed -wal/-shm would corrupt the ledger other cycles rely on.
+*.db-journal
+*.db-wal
+*.db-shm
+# The template documents variable NAMES only; real values stay in
+# untracked .env files or GitHub Actions secrets, never in git.
+!.env.example
