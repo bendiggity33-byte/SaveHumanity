@@ -422,3 +422,53 @@ No settled trades yet — correlations require settled history (n>=3 per pair).
 
 ## Weather markets — what to watch
 See WEATHER_RESEARCH.md: forecast revisions precede price moves; the event study estimates Δprice per unit forecast revision. Unexpected weather (actuals far from forecast) resolves threshold contracts abruptly — injury-style swing analysis applies: price the contract off the forecast distribution, never off a point forecast.
+
+---
+
+## Session sh5b82e809 (2026-12-29) — first realized settlement replay on the canonical DB
+
+Full detail: `reports/SETTLEMENT_REPLAY__sh5b82e809.md` (+ JSON payload
+`data/settlement_replay__sh5b82e809.json`). Frozen specs:
+`strategies_prereg/SH-5B82E809-SETTLEMENT-REPLAY-v1.json` (S1 only) and `-v2.json`
+(S1 + main-DB finals + ESPN finals DB), each hashed before its joins.
+
+**Why this exists:** the gate tournament could only report model-implied EV
+(settled_n=0 in the canonical DB). This session joined stored signals to verified
+outcomes and measured realized PnL with the real 1-unit ladder.
+
+**Coverage lesson (v1 = 0/243):** `market_resolutions` held 600 rows but zero
+KXNBAGAME moneyline resolutions — the generic settled sweep is crowded out by FX
+15M/hourly series. Fixed in `kalshi_markets.ingest_resolutions` (per-series settled
+pulls for the five full-game sports series). v2 settled **17 signals** (5 distinct
+games, 9 tickers; all via ESPN finals in the legacy sqlite DB, linkage hand-audited:
+every complementary pair has exactly one winner). 112 seed signals excluded by rule;
+114 real signals unresolved because finals evidence ends at Dec-27 games.
+
+**Realized results (small-n — read the caveats):**
+- Stored BETs (5 ladder bets): net **+$8.46** on $11.92 cost, 3W/2L, t=1.00, p=0.37.
+  Not significant. Per-contract over all 17 settled: −$0.0228 net/contract.
+- 144-config grid: 40 configs admit ≥1 settled bet; best n=4 (+$11.13, p=0.22);
+  **0 STABLE, 0 Bonferroni-significant**. No gate configuration is distinguishable
+  from noise at this n. Hypotheses (model overstates edge / stricter gates better /
+  calibration) all remain open — the binding constraint is settlement count
+  (5 distinct games), not gate tuning.
+- Calibration: Brier model 0.2597 vs market 0.3428 at n=17 signals / 5 games —
+  game-level noise (a 0/6 bucket and a 6/6 bucket are the same games from both
+  legs). Not evidence of model skill.
+- Trade-level: trade 1 (decided-event incident, LAL $0.02) hold-to-settlement
+  −$2.67 vs recorded exit −$1.25 → early exit saved $1.42. Trades 5/7/9 won,
+  trade 8 lost on hold-to-settlement. 13 trades still have no finals evidence.
+
+**Strategy comparison standing:** SH-STRAT-005 v1 emitted all 19 canonical BETs;
+v2 emitted 7 of the stored BET signals in the replay pool but only v1 signals
+appear in the settled set (v2 signals are Dec28+ games without finals evidence).
+No promotion/retirement justified. Next checkpoint: re-run replay after live
+cycles accumulate ≥30 distinct settled games (per-series resolution ingest +
+ESPN finals), with `--allow-different-db` deviation logging.
+
+**Rejected opportunities note:** the 224 stored REJECTs are the training pool for
+the grid — 104/144 configs admit zero settled bets entirely, i.e. the current
+hard gates (PROVENANCE/RISK_LIMITS) plus EV floor already exclude almost
+everything; loosening gates on stored signals mostly admits negative-EV model
+noise (see gate funnel in the replay JSON). Do not relax hard gates to manufacture
+sample size.

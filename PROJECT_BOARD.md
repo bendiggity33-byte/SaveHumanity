@@ -135,3 +135,12 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Files: `savehumanity/sim_coverage__shc90b98dd.py`, `scripts/sim_coverage__shc90b98dd.py`, `tests/test_sim_coverage__shc90b98dd.py`, `reports/SESSION_2026-12-28__shc90b98dd__SIM_COVERAGE.md`, `data/sh_c90b98dd__sim_coverage_payload.json`, `file_registry.json` (regenerated), `SESSION_LOG__shc90b98dd.md`.
 - Defect filed: #277 (simulations table not idempotent + slate sims never persisted).
 - Baseline suite green; 9 new tests pass; fresh-seed reproducibility verified bitwise (20000 sims x 4 games).
+
+## Session arena/5b82e809-savehumanity (2026-12-29, sh5b82e809)
+| ID | Task | Status | Owner session | Files |
+|----|------|--------|---------------|-------|
+| T-5b1 | P0 Kalshi demo read/trade host split (HTTP 410 read_endpoint_moved dead cycles) | done on branch; live-verified via Actions live run 52435785809 | arena/5b82e809-savehumanity | `savehumanity/config.py`, `kalshi_client.py`, `maxexec_c57367ad.py`, `tests/test_kalshi_read_trade_routing__sh5b82e809.py` |
+| T-5b2 | Per-series settled pulls in resolution ingest (generic sweep captured 0 traded moneylines) | done on branch | arena/5b82e809-savehumanity | `savehumanity/kalshi_markets.py`, `tests/test_resolution_ingest__sh5b82e809.py` |
+| T-5b3 | Frozen realized settlement replay v1/v2 (144-config grid, ladder staking, calibration) on canonical DB | done on branch; 17 settled = 5 games, 0 STABLE/significant — re-run as evidence accumulates | arena/5b82e809-savehumanity | `savehumanity/settlement_replay__sh5b82e809.py`, `strategies_prereg/SH-5B82E809-SETTLEMENT-REPLAY-v*.json`, `reports/SETTLEMENT_REPLAY__sh5b82e809.md` |
+| T-5b4 | Accumulate ≥30 distinct settled games, re-run v2 replay (--allow-different-db), revisit gate-config conclusions | OPEN — next sessions / scheduled live cycles | any | replay module + live pipeline |
+| T-5b5 | Audit other settlement_ts consumers for ISO-string float() crashes (`resolution_settlement.py` family) | OPEN | any | `savehumanity/resolution_settlement.py` |

@@ -1,0 +1,133 @@
+# Session log — arena/5b82e809-savehumanity (sh5b82e809), 2026-12-29
+
+Branch: `arena/5b82e809-savehumanity` (from `0138910` on main). Demo-only throughout.
+Directive: continuous autonomous research loop (maximize verified data, simulations,
+gate-configuration testing, ROI tracking). No questions asked; all routine decisions
+taken autonomously and documented here.
+
+## Baseline at session start (verified, not assumed)
+
+- Canonical DB `data/savehumanity.db` (19.3 MB): 37,472 markets, 243 signals
+  (19 BET / 224 REJECT), 19 trades (2 closed: −$1.25, +$0.66; 15 executed, 2 resting),
+  600 `market_resolutions`, 39,966 price ticks, 56 simulations, only 41 games
+  (35 Kalshi-ticker slate games, all `scheduled`; 2 synthetic finals).
+- **Last cycle was dead**: `pipeline_summary.json` + `auth_check_summary.json` at base
+  show HTTP 410 `read_endpoint_moved` on every GET — Kalshi split demo REST on
+  2026-12-24 (GETs → read host, writes → trading host; demo GET cutoff 2026-12-28).
+- Test baseline: full suite green except 2 WS tests needing the `websockets` package
+  (sandbox venv lacked it; installed from PyPI — env issue, not code).
+
+## 1. P0 fix — Kalshi demo read/trade host routing
+
+- `config.py`: `KALSHI_DEMO_READ_BASE_URLS` / `_TRADE_` / `_SHARED_` split;
+  union `KALSHI_DEMO_BASE_URLS` now read-first so GET-only callers (`settled_history`
+  transport, `validation` provenance prefixes, category probe) land correctly.
+- `kalshi_client.py`: `_demo_base_pair()` + `_base_for_method()` — GETs route to
+  `external-api-read.demo.kalshi.co`, writes to `external-api.demo.kalshi.co`,
+  shared host (`demo-api.kalshi.co`) serves both. Explicit read/trade overrides
+  supported. Signing unchanged (Kalshi signs timestamp+method+path, never host).
+  Production read host deliberately NOT allowlisted. Mutation-safety preserved
+  (anchor + routed base revalidated every request).
+- `maxexec_c57367ad.py` public GET probe moved to read host.
+- Docs basis: https://docs.kalshi.com/getting_started/api_environments (demo read
+  host for every GET incl. authenticated reads; trading host for POST/PUT/DELETE;
+  410 `read_endpoint_moved` is the documented failure mode).
+- Tests: `tests/test_kalshi_read_trade_routing__sh5b82e809.py` (12 tests: routing per
+  method/family, allowlist incl. lookalike + production-read refusal, mutation
+  fail-closed, signed-message invariance, 410 surfacing).
+
+## 2. Realized settlement replay (frozen specs v1→v2)
+
+Spec-first discipline: `strategies_prereg/SH-5B82E809-SETTLEMENT-REPLAY-v1.json`
+frozen (sha256 `b0d26f05…`, DB hash pinned) BEFORE any signal↔outcome join.
+
+- **v1 result: 0/243 settled.** `market_resolutions` (600 rows) contains zero
+  KXNBAGAME moneyline resolutions — the generic `status=settled` sweep is crowded
+  out by continuously-settling FX 15M/hourly series. Honest zero, kept on record.
+- **v2 spec** (`822066b5…`, frozen before finals joins) adds, in priority order:
+  S3 main-DB finals (non-seed, scores present), S2 ESPN finals in
+  `data/savehumanity.sqlite3` (ESPN source URL + sha256 required, linked by exact
+  date + both team names, leg via `markets.side_team`). Seed signals (112)
+  excluded from the primary pool by rule (synthetic-vs-synthetic settlement would
+  measure generator self-consistency). Lookahead guard on every source.
+- Implementation: `savehumanity/settlement_replay__sh5b82e809.py` reusing
+  `gate_tournament.signal_qualifies` + the real `confidence_tier_units`/`order_plan`
+  ladder verbatim; 144-config frozen grid (k=5..10 × 3 hard sets × EV × disagreement
+  × price floor) + stored-BET baseline; gross + fee-assumed net; drawdown;
+  walk-forward halves; Bonferroni over 144; calibration/Brier. Pure-python Student-t
+  p-values via adaptive Simpson integration of the t-pdf (an incomplete-beta
+  continued-fraction draft failed closed-form checks I_x(1,1)=x in testing and was
+  replaced — both implementations' test evidence is in the test file).
+- **v2 results** (`reports/SETTLEMENT_REPLAY__sh5b82e809.md`, JSON payload):
+  - Coverage: 17 settled (all S2), 112 seed-excluded, 114 unresolved (finals DB
+    snapshot ends at Dec-27 games; Dec28+ slate has no finals evidence yet).
+  - Linkage audit: all 17 hand-checked — every complementary leg pair has exactly
+    one winner; team names/scorelines consistent. Trades 5/7/8/9 also resolve.
+  - **Effective sample = 5 distinct games / 9 tickers** (signals repeat across
+    cycles; both legs emitted). Calibration buckets are therefore game-level noise:
+    Brier model 0.2597 vs market 0.3428 at n=17 must not be read as model skill.
+  - Stored-BET (n=5 ladder bets): net **+$8.46** on $11.92 cost (ROI +71%), t=1.00,
+    p=0.37 — **not significant**. Per-contract all-settled: −$0.0228/contract net.
+  - Grid: 40/144 configs admit ≥1 settled bet (best n=4, +$11.13, p=0.22);
+    **0 STABLE, 0 Bonferroni-significant**. Hypotheses H1/H2/H3 all remain
+    unresolved at this n — the correct conclusion is "collect more settlements",
+    not "the 8/10 config works". H2's stricter-gate configurations cannot be
+    distinguished from noise yet.
+  - Trade 1 (the decided-event incident): hold-to-settlement −$2.67 vs recorded
+    early-exit −$1.25 → the hard-stop exit saved $1.42 vs holding. Trade 2's game
+    (OKC Dec25) has no finals evidence in either DB yet.
+
+## 3. Resolution-ingest anti-crowding fix
+
+`kalshi_markets.ingest_resolutions` now follows the generic settled sweep with one
+bounded settled pull per sports full-game series (KXNBAGAME, KXNFLGAME,
+KXNCAAFGAME, KXNCAAMBGAME, KXNCAAWBGAME) — the same pattern open-market ingest
+already uses. Per-series failures are logged, never fatal. Tests:
+`tests/test_resolution_ingest__sh5b82e809.py` (2 tests). This is what makes future
+S1 joins (and the resolution-settlement planner) actually cover traded markets.
+
+## 4. Offline simulation verification
+
+Seed-mode pipeline into a throwaway DB (`--db /tmp/… --artifact-root /tmp/…`):
+4 games × 20,000 MC sims, 8 signals all REJECT (PROVENANCE fails on synthetic seed
+by design), 0 trades, zero tracked-file mutation. Real-rating sims require the
+Actions live ingest (sandbox egress is GitHub/PyPI-only).
+
+## 5. Live verification via GitHub Actions
+
+- Push-triggered CI on this branch: green (see PR checks).
+- `auth-check` dispatch (run 52435601400): workflow success; step output itself is
+  not readable from the sandbox (Actions log host not allowlisted — known limit),
+  and auth-check mode exits 0 either way, so no auth claim is made from it.
+- `live` dispatch (run 52435785809): full cycle — signed balance check on read host,
+  market + per-series resolution ingest, ESPN Tier-B, slate sims/signals under frozen
+  gates, tournament, pytest gate, commit-back to this branch. Results are appended
+  below once the run lands and the commit is pulled.
+
+## Files changed
+
+- `savehumanity/config.py`, `kalshi_client.py`, `kalshi_markets.py`,
+  `maxexec_c57367ad.py` (host routing + resolution ingest)
+- `savehumanity/settlement_replay__sh5b82e809.py` (new)
+- `strategies_prereg/SH-5B82E809-SETTLEMENT-REPLAY-v1/v2.json` (+.sha256) (new, frozen)
+- `reports/SETTLEMENT_REPLAY__sh5b82e809.md`, `data/settlement_replay__sh5b82e809.json` (new)
+- `tests/test_kalshi_read_trade_routing__sh5b82e809.py`,
+  `tests/test_resolution_ingest__sh5b82e809.py`,
+  `tests/test_settlement_replay__sh5b82e809.py` (new, 32 tests)
+- `file_registry.json` regenerated (repo convention)
+- Docs: this log, README session section, TRADE_ANALYSIS append, leaderboard pointer,
+  LIMITATIONS entry, SUGGESTIONS entry, PROJECT_BOARD update, master links regen.
+
+## Open items carried forward (next highest value first)
+
+1. More settlements: after the live cycle's per-series resolution ingest + ESPN
+   finals accumulate, re-run replay v2 spec (--allow-different-db, deviation logged)
+   — target n≥30 distinct games before any gate-config conclusion.
+2. Official Tier-A ingest still lands nothing from Actions (stats.nba.com timeouts);
+   PROVENANCE remains the binding hard gate for the sports profile. Tier-B policy
+   decision (Issue #97 family) still open — not changed unilaterally this session.
+3. Trade settlement in canonical pipeline still waits on verified finals; S2-style
+   finals evidence exists in the legacy DB but the emitting path doesn't consume it
+   (resolution_settlement planner remains dry-run behind owner flag).
+4. 82 workflow files; v4 canonical proposed replacement still pending owner
+   consolidation (Issue #71).

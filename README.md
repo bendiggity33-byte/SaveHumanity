@@ -9,6 +9,25 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay
+
+- **P0: every Kalshi GET was HTTP 410 `read_endpoint_moved`** (Kalshi split demo
+  REST 2026-12-24; demo GET cutoff 2026-12-28). `kalshi_client` now routes GETs to
+  `external-api-read.demo.kalshi.co` and writes to the trading host (shared host
+  serves both; production hosts still refused; signing unchanged — host is never
+  signed). Live-verified via the v4 Actions cycle on this branch.
+- **Resolution-ingest crowding fixed**: the generic settled sweep captured 600
+  resolutions but zero traded KXNBAGAME moneylines (FX 15M/hourly crowding).
+  `ingest_resolutions` now also pulls settled markets per sports full-game series.
+- **First realized settlement replay on the canonical DB** (frozen specs
+  `SH-5B82E809-SETTLEMENT-REPLAY-v1/v2`, hashed before joining outcomes):
+  v1 (Kalshi resolutions only) settled **0/243** — the crowding bug above;
+  v2 (+ ESPN finals) settles **17 signals = 5 distinct games**. Stored-BET ladder
+  replay +$8.46 net on $11.92 cost (p=0.37, **not significant**); 144-config grid:
+  **0 STABLE, 0 Bonferroni-significant**. No gate configuration is promotable at
+  this n — the constraint is settlement count, not gate tuning. Full detail:
+  `reports/SETTLEMENT_REPLAY__sh5b82e809.md`, log `SESSION_LOG__sh5b82e809.md`.
+
 ## 2026-12-28 max-execution session (arena/4b843912, sh_4b843912)
 
 - **P0 dead-book fix**: markets ingest stored fictitious mids ($0.00/$0.50)
