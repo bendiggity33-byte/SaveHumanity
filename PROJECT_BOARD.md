@@ -36,6 +36,50 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Files: `savehumanity/{ids,pipeline,sports_data,kalshi_markets,db}.py`, `sh_arena8804f45e/kalshi_client.py` (log-env only), `tests/{conftest,test_market_linking__sh3b07645c,test_pipeline_seed,test_collect_scoreboard,test_exits_tiers_official_ingest__sh3210d634,h9c4e2a7b803__test_data_integrity}.py`, `reports/snapshots/*` (9 deletions), `file_registry.json`, session report + logs.
 - Status: needs-review on PR. Live confirmation (linked slate counts, first gated demo trade) pending post-merge Actions run — sandbox egress blocked, secrets list 403.
 
+## Session arena/214a4f89-savehumanity (2026-12-29) — "Kalshi github 4.0"
+
+| Field | Value |
+|---|---|
+| Scope | Make ROI analysis simple, reproducible, and ranked by signal ROI |
+| Branch | `arena/214a4f89-savehumanity` |
+| Status | implemented + tested locally, needs-review on push |
+
+**Task list**
+
+- [x] One-page ROI ranking generated from the canonical DB
+      (`reports/SIGNAL_ROI_RANKING.md`, `data/roi/signal_roi_latest.json`)
+- [x] Single comparable metric: 1 contract at recorded price, held to verified
+      settlement, net of the published taker fee
+- [x] Rank by strategy, gate count, BET/REJECT, category, price band, side,
+      resolver source, individual signal; per-gate discrimination diagnostics
+- [x] Calibration block (model vs market vs realized: Brier, log-loss, edge)
+- [x] Pending queue + synthetic/lookahead/bad-data exclusions, never scored as zero
+- [x] Reproducibility contract: input + result SHA-256 fingerprints, `--verify`,
+      read-only DB, determinism test, verify-fails-on-change test
+- [x] Resolution backfill for the exact signalled tickers (read-only demo API)
+- [x] Wire into `run_pipeline` (step 8, after ledger seal, before registry) and the
+      dashboard (`docs/roi.html`, nav entry)
+- [x] Scheduled workflow `h2f9a7c3d15__roi_ranking.yml`: backfill → regenerate →
+      verify (build fails on drift)
+- [x] 16 tests: hand-computed fee/PnL, Wilson CI, universe rules, determinism,
+      read-only proof, history dedupe, empty-DB behaviour, CLI exit codes
+- [ ] **Next lever:** resolved-sample growth — 126 signals pending, 120 synthetic.
+      Run the backfill in Actions with secrets; each settled ticker raises the
+      ranking's n without any threshold change
+- [ ] **Next lever:** first non-sports signals (weather/crypto/economics/politics/
+      culture) — §13.0 of the report shows settled markets in those categories with
+      zero signalled markets
+- [ ] **Open question:** `edge_vs_market` shows a −20.4 pt ROI edge (passing it
+      predicts *worse* ROI). Not actionable at n=51; re-check at n≥100
+
+**Files touched:** `savehumanity/signal_roi.py` (new), `savehumanity/pipeline.py`,
+`savehumanity/dashboard.py`, `scripts/h8c1d4f7a92b__roi_rank.py` (new),
+`scripts/h9b7e2d5c481__backfill_signal_resolutions.py` (new),
+`.github/workflows/h2f9a7c3d15__roi_ranking.yml` (new),
+`tests/test_roi_rank__sh214a4f89.py` (new), `reports/SIGNAL_ROI_RANKING.md` (new),
+`data/roi/*` (new), `docs/ROI_IN_60_SECONDS.md` (new), `docs/roi.html` (new),
+`README.md`, `file_registry.json`.
+
 ## Session arena/98297a21 (2026-12-25)
 | Issue | Session | Scope | Status |
 |---|---|---|---|
@@ -158,6 +202,12 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Live read-only Actions verification: run `52242977079` (`success`, 0 POST order calls verified by AST) captured `data/sh_05e83428/live_snapshot_20261228.json` (balance `+$31,907.68`, `6,791` markets / `1,612` two-sided live books, `1,000` live resolutions, `16/16` NWS station forecasts + METARs, `68` live weather signals incl. `KXHIGHMIA-26DEC28-B73.5` 10/10 `BET`, `91` ESPN 5-league games / `404` player boxscores, `8` live NBA injury PDFs / `14` rows, `29/30` news RSS backfill links, and `8/8` DB `resting` trades confirmed `executed` on Kalshi DEMO with `+$4.60` settled counterfactual vs `-$0.59` realized).
 - Deliverables: `reports/SH_05E83428_{MASTER_RESEARCH_REPORT,WEATHER_AND_NONSPORTS_REPORT,INCIDENT_182_AND_SETTLEMENT_AUDIT}.md`, `reports/SESSION_2026-12-28__sh05e83428__CANONICAL_AND_RESEARCH.md`, 7-file split dashboard `docs/sh_05e83428/`, `tests/test_sh05e83428_canonical_and_research.py`. **Ready for review on PR.**
 
+## Session arena/36463c76-savehumanity (2026-12-29, sh36463c76)
+| ID | Task | Status | Owner session | Files |
+|----|------|--------|---------------|-------|
+| T-36463c76-1 | F6 float-edge epsilon in live price_tracker + deep_analysis (exact-$0.10 moves dropped) | done; regression test added | arena/36463c76-savehumanity | `savehumanity/price_tracker.py`, `deep_analysis.py`, `tests/test_price_move_integrity__sh385f96.py` |
+| T-36463c76-2 | Live cycle accumulation + frozen v2 replay re-run (57 settled / 15 games; stored-BET −$0.30; 0 STABLE) | done; ≥30-game target still OPEN for scheduled cycles | arena/36463c76-savehumanity | `SESSION_LOG__sh36463c76.md`, `reports/SETTLEMENT_REPLAY__sh5b82e809.md` |
+| T-36463c76-3 | Category probe reports effective read/trade hosts post-split | done | arena/36463c76-savehumanity | `savehumanity/category_probe__sh41d75d7f.py` |
 ## Session arena/2f20767d-savehumanity (2026-12-29) — category expansion
 | ID | Task | Status | Owner session | Files |
 |----|------|--------|---------------|-------|

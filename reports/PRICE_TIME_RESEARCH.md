@@ -1,15 +1,15 @@
 # PRICE × TIME RESEARCH (futures/forex/contracts/perps-style series)
 
-_Generated 2026-12-29 03:25:18Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC', 'espn_scoreboard_tierb']._
+_Generated 2026-12-29 06:27:43Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC', 'espn_scoreboard_tierb']._
 
-> **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **19 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).
+> **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **26 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).
 
 ## Move-feed integrity audit (why this section was rebuilt 2026-12-25)
-Logged moves: 4252. Classified genuine (established live baseline): 912. First-quote/empty-book artifacts: 3340 (78.6%).
+Logged moves: 4259. Classified genuine (established live baseline): 919. First-quote/empty-book artifacts: 3340 (78.4%).
 | Class | Moves |
 |---|---|
 | OPEN_BOOK_ARTIFACT | 3189 |
-| REAL_MOVE | 912 |
+| REAL_MOVE | 919 |
 | WARMUP | 140 |
 | YOUNG_SERIES | 8 |
 | NO_BASELINE | 3 |
@@ -1829,29 +1829,36 @@ Grouped by series + from/to price + class, so a thousand identical listing artif
 | 4250 | KXNBAGAME-26DEC30PHIPHX-PHX | 0.455 | 0.58 | 0.125 | NO_NEWS_FOUND |
 | 4251 | KXNFLGAME-26DEC28NYGDET-DET | 0.735 | 0.955 | 0.22 | NO_NEWS_FOUND |
 | 4252 | KXNFLGAME-26DEC28NYGDET-NYG | 0.265 | 0.045 | -0.22 | NO_NEWS_FOUND |
+| 4253 | KXNBAGAME-26DEC28MINDEN-DEN | 0.695 | 0.235 | -0.46 | LINKED |
+| 4254 | KXNBAGAME-26DEC28MINDEN-MIN | 0.315 | 0.795 | 0.48 | LINKED |
+| 4255 | KXNBAPTS-26DEC28MINDEN-MINCWILLIAMS5-10 | 0.245 | 0.36 | 0.115 | NO_NEWS_FOUND |
+| 4256 | KXNBAGAME-26DEC28MINDEN-DEN | 0.695 | 0.185 | -0.51 | LINKED |
+| 4257 | KXNBAGAME-26DEC28MINDEN-MIN | 0.315 | 0.815 | 0.5 | LINKED |
+| 4258 | KXNBAPTS-26DEC28MINDEN-MINCWILLIAMS5-10 | 0.245 | 0.575 | 0.33 | NO_NEWS_FOUND |
+| 4259 | KXNBAPTS-26DEC28MINDEN-MINCWILLIAMS5-15 | 0.07 | 0.175 | 0.105 | NO_NEWS_FOUND |
 
 ### Tick-store book-quality audit (the deeper root cause)
 | Metric | Ticks | Share |
 |---|---|---|
-| Total ticks stored | 40858 | 100.0% |
-| Live two-sided book (0 < bid <= ask < 1) | 10587 | 25.9% |
-| Empty book reported as bid 0 / ask 0 | 20702 | 50.7% |
-| Empty book reported as bid 0 / ask 100 | 6161 | 15.1% |
-| Stored with no mid (post-fix behaviour) | 30271 | 74.1% |
+| Total ticks stored | 44099 | 100.0% |
+| Live two-sided book (0 < bid <= ask < 1) | 13828 | 31.4% |
+| Empty book reported as bid 0 / ask 0 | 20702 | 46.9% |
+| Empty book reported as bid 0 / ask 100 | 6161 | 14.0% |
+| Stored with no mid (post-fix behaviour) | 30271 | 68.6% |
 
-30271 of 40858 ticks (74.1%) came from a book with no real quote. Averaging an empty book produced $0.00 and $0.50 prices that never traded. Two changes land with this report: (1) `record_tick` now stores a mid only when 0 < bid <= ask < 1, and (2) the collector ticks only markets with a live book, counting the rest as a liquidity statistic instead of writing them as prices. Historical ticks are preserved; every analysis below ignores dead-book rows.
+30271 of 44099 ticks (68.6%) came from a book with no real quote. Averaging an empty book produced $0.00 and $0.50 prices that never traded. Two changes land with this report: (1) `record_tick` now stores a mid only when 0 < bid <= ask < 1, and (2) the collector ticks only markets with a live book, counting the rest as a liquidity statistic instead of writing them as prices. Historical ticks are preserved; every analysis below ignores dead-book rows.
 
 ## Time-to-close volatility (the price-vs-time question)
 Per-hour absolute mid-price movement, bucketed by hours remaining before contract close. Empty-book ticks (mid exactly $0.00, i.e. no bid and no ask) are counted, never averaged in as prices.
 | Bucket | Hours to close (lo–hi) | Obs | Mean |Δmid|/h | Median |Δmid|/h | Mean tick gap (h) |
 |---|---|---|---|---|---|
-| 1 | -25.4–50.1 | 1670 | 0.0506 | 0.0 | 2.07 |
-| 2 | 50.1–66.1 | 1670 | 0.0241 | 0.0067 | 1.64 |
-| 3 | 66.1–165.2 | 1670 | 0.0148 | 0.0083 | 2.57 |
-| 4 | 165.2–187.6 | 1670 | 0.0004 | 0.0 | 1.26 |
-| 5 | 187.6–404.8 | 1672 | 0.0032 | 0.0 | 5.09 |
+| 1 | -28.5–48.7 | 2299 | 0.0376 | 0.0 | 1.72 |
+| 2 | 48.7–68.0 | 2299 | 0.0206 | 0.0064 | 1.41 |
+| 3 | 68.0–179.5 | 2299 | 0.01 | 0.0032 | 2.1 |
+| 4 | 179.5–187.0 | 2299 | 0.0001 | 0.0 | 1.17 |
+| 5 | 187.0–404.8 | 2299 | 0.0028 | 0.0 | 3.91 |
 
-Ticks examined: 40858; of those with a zero-empty book: 30271. A monotone rise in |Δmid|/h as hours-to-close fall supports the convergence hypothesis; flat or falling volatility near expiry supports the opposite (prices already resolved, or illiquid noise). One collect sample is not enough to conclude — the table is regenerated every run so the slope becomes testable.
+Ticks examined: 44099; of those with a zero-empty book: 30271. A monotone rise in |Δmid|/h as hours-to-close fall supports the convergence hypothesis; flat or falling volatility near expiry supports the opposite (prices already resolved, or illiquid noise). One collect sample is not enough to conclude — the table is regenerated every run so the slope becomes testable.
 
 ## Per-contract time-price summaries (sample)
 | Ticker | Ticks | First $ | Last $ | Range $ |

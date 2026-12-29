@@ -1,0 +1,142 @@
+name: Signal ROI ranking (reproducible)
+
+# Session arena/214a4f89-savehumanity ("Kalshi github 4.0").
+#
+# Purpose: keep reports/SIGNAL_ROI_RANKING.md current and PROVE it reproduces.
+# Two jobs, in order:
+#   1. resolutions — read-only GET /markets/{ticker} for the exact tickers the
+#      model signalled, so finished events actually reach the ranking instead of
+#      waiting behind a crowded settled-market sweep. DEMO API only, no orders.
+#   2. rank        — regenerate the one-page ROI ranking, then run --verify and
+#      FAIL the build if the published numbers cannot be recomputed from the DB.
+#
+# No order path exists in either step. Credentials are Actions secrets and are
+# never printed.
+
+on:
+  schedule:
+    - cron: "20 */6 * * *"        # every 6 hours, offset from the 30-min cycle
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Max signal tickers to query for resolutions"
+        default: "80"
+      apply:
+        description: "Write resolutions (false = dry run)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roi-ranking
+  cancel-in-progress: false
+
+jobs:
+  resolutions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Read-only demo auth check (never trades)
+        run: python scripts/ha7435206100__auth_check.py
+        continue-on-error: true
+
+      - name: Backfill resolutions for signalled tickers (read-only API)
+        run: |
+          LIMIT="${{ github.event.inputs.limit }}"
+          LIMIT="${LIMIT:-80}"
+          if [ "${{ github.event.inputs.apply }}" = "false" ]; then
+            python scripts/h9b7e2d5c481__backfill_signal_resolutions.py \
+              --dry-run --limit "$LIMIT" --sleep 0.25
+          else
+            python scripts/h9b7e2d5c481__backfill_signal_resolutions.py \
+              --apply --limit "$LIMIT" --sleep 0.25
+          fi
+
+      - name: Commit new resolutions
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A data
+          if git diff --cached --quiet; then
+            echo "no new resolutions"
+          else
+            git commit -m "chore(roi): resolution backfill $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            git push
+          fi
+        continue-on-error: true
+
+  rank:
+    needs: resolutions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: ROI ranking tests (arithmetic, universe rules, reproducibility)
+        run: python -m pytest tests/test_roi_rank__sh214a4f89.py -q
+
+      - name: Regenerate the ROI ranking
+        run: python scripts/h8c1d4f7a92b__roi_rank.py
+
+      - name: Reproduce the published numbers (fails the build on drift)
+        run: python scripts/h8c1d4f7a92b__roi_rank.py --verify
+
+      - name: Commit ranking + history snapshot
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A data/roi reports/SIGNAL_ROI_RANKING.md
+          if git diff --cached --quiet; then
+            echo "no ranking change"
+          else
+            git commit -m "chore(roi): ranking snapshot $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            git push
+          fi
+        continue-on-error: true
+
+      - name: Summary
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          p = json.load(open("data/roi/signal_roi_latest.json"))
+          t = p["totals"]
+          print("## Signal ROI ranking\n")
+          print(f"**{p['headline']}**\n")
+          print(f"- resolved {t['resolved']} / pending {t['pending']} / "
+                f"synthetic excluded {t['excluded_synthetic']}")
+          print(f"- ROI {t['roi']} on ${t['staked_usd']} staked, p={t['p_value']}")
+          print(f"- result fingerprint `{p['reproduce']['result_fingerprint'][:16]}…`")
+          for s in p["rankings"]["strategies"][:5]:
+              print(f"- `{s['group']}` n={s['n']} ROI={s['roi']} — {s['verdict']}")
+          PY

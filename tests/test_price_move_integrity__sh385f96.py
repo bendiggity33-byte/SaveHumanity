@@ -145,3 +145,19 @@ def test_gate_counterfactual_only_credits_legitimate_repairs(tmp_path):
         "repairing provenance (ingestion) plus the edge gate should clear 9/10 with both hard gates"
     assert all("RISK_LIMITS" not in c["repair"] for c in cf["combos"]), \
         "a hard safety gate must never be patched in a scenario"
+
+
+def test_exact_ten_cent_move_not_dropped_by_float_edge(tmp_path):
+    """F6 float-edge (session sh36463c76): 0.60-0.50 == 0.09999999999999998
+    in binary floated below the $0.10 threshold and the move was silently
+    skipped as below_threshold. An established baseline at 0.50 moving to
+    0.60 must be logged."""
+    conn = _dbc(tmp_path)
+    now = time.time()
+    record_tick(conn, "EXACT10", yes_bid=0.49, yes_ask=0.51, ts=now - 7200, source="test")
+    record_tick(conn, "EXACT10", yes_bid=0.59, yes_ask=0.61, ts=now, source="test")
+    diag = {}
+    moves = detect_moves(conn, threshold_usd=0.10, lookback_s=3600, diag=diag)
+    assert diag["below_threshold"] == 0
+    assert len(moves) == 1
+    assert moves[0]["move_usd"] == pytest.approx(0.10, abs=1e-9)
