@@ -82,6 +82,7 @@ jobs:
               git rebase --abort || true
               sleep $((attempt * 5)); continue; }
             git add data/weather_normals__sh4c8a1f2e.jsonl \
+                    data/weather_calibration__sh4c8a1f2e.jsonl \
                     data/weather_normals_collection__sh4c8a1f2e.json \
                     reports/WEATHER_NORMALS_COLLECTION.md 2>/dev/null || true
             if git diff --cached --quiet; then echo "no changes"; exit 0; fi

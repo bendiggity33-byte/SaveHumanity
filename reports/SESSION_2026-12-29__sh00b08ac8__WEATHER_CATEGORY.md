@@ -133,3 +133,48 @@ Real-data state at 03:50Z: 35 daily rain contracts are live with volume, and the
 daily pass correctly refuses all 35 — 33 for missing settlement rules, 2 for an
 ambiguous city. Nothing is being bet, and every refusal names its cause in the
 signal reason and in the run summary.
+
+## 6. Addendum — the amount model on REAL totals (04:15Z)
+
+Monthly totals per year are now stored (`totals_json`), so the estimator the data
+demands actually runs. Real output for `P(monthly total >= 1 inch)`, January and
+December, 9 ERA5 years (threshold 25.4 mm, nonparametric exceedance + bootstrap):
+
+| city | Jan | Dec | max observed month |
+|---|---|---|---|
+| Albuquerque | 0.333 (se 0.160) | 0.111 (se 0.105) | 57.2 mm |
+| Atlanta | 1.000 (se 0) | 1.000 (se 0) | 220.1 mm |
+| Austin | 0.889 (se 0.106) | 0.778 (se 0.141) | 104.6 mm |
+| Boston | 1.000 (se 0) | 1.000 (se 0) | 192.6 mm |
+| Columbus | 1.000 (se 0) | 1.000 (se 0) | 127.2 mm |
+| Dallas | 1.000 (se 0) | 0.889 (se 0.106) | 149.7 mm |
+| Denver | 0.444 (se 0.164) | 0.111 (se 0.105) | 38.9 mm |
+
+These are usable, discriminating probabilities for dry/marginal cities and
+correctly saturated for wet ones — the opposite of the any-rain model. They still
+cannot trade: the contracts' rule text is not on file yet (W1), so
+`EVENT_INTEGRITY`/rule interpretation fails closed, and no weather demo order is
+placed.
+
+Data plumbing added so the evidence survives the branch: `weather_calibration`
+buckets (POP vs observed, per city) are now exported/imported as JSONL exactly
+like the normals, because the 19 MB binary DB is written by several sessions every
+few minutes and a collector cannot race it.
+
+## 7. Checkpoint for the next session
+
+State to resume from:
+
+* `data/weather_normals__sh4c8a1f2e.jsonl` — ERA5 climatology (20 rows / 11 cities
+  at 04:15Z, growing ~6 cities per 4-hourly collector run; 45 cities needed).
+* `data/weather_calibration__sh4c8a1f2e.jsonl` — forecast-vs-observed buckets
+  (appears once the collector has ≥20 matched pairs per city/bucket).
+* Code: `weather_normals.py` (climatology + amount + POP), `weather_calibration.py`
+  (empirical evidence), `category_signals.py` (two estimators, rule routing),
+  `weather_backtest.py` (degeneracy-aware scoring), `price_move_report.py`
+  (honest move feed).
+* Blocked on ONE ingest: `rules_primary` population. Until that lands, every
+  weather contract is refused by design and the run summary says why.
+* Next three actions: (1) let the collector finish the city list; (2) land a
+  canonical ingest so rules exist; (3) re-run the amount model against the real
+  contract thresholds and only then evaluate gates on merit.

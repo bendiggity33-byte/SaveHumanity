@@ -184,3 +184,23 @@ def test_amount_contract_uses_amount_model_not_any_rain(tmp_path):
         # The monthly candidate filter needs a live book; with 0.05/0.08 it is
         # live, so a skip here must be an explicit, named reason.
         assert s["weather_rain_month_skipped"], s
+
+
+def test_calibration_jsonl_roundtrip(tmp_path):
+    from savehumanity.weather_calibration import (export_calibration_jsonl,
+                                                 import_calibration_jsonl)
+    src = dbmod.connect(tmp_path / "src.db")
+    today = date.today()
+    days = [(today - timedelta(days=k)).isoformat() for k in range(1, 41)]
+    store_forecast_days(src, "Denver", [(d, 0.6, 0.0) for d in days])
+    store_observed_days(src, "Denver", [(d, 3.0 if i % 2 else 0.0)
+                                        for i, d in enumerate(days)])
+    compute_calibration(src)
+    path = tmp_path / "cal.jsonl"
+    assert export_calibration_jsonl(src, path) == 1
+    dst = dbmod.connect(tmp_path / "dst.db")
+    assert import_calibration_jsonl(dst, path) == 1
+    ev = evidence_for(dst, "Denver", 0.62)
+    assert ev["n_pairs"] == 40 and ev["usable"] is True
+    # Import is idempotent: re-importing the same rows changes nothing.
+    assert import_calibration_jsonl(dst, path) == 0

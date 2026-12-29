@@ -259,6 +259,13 @@ def main() -> int:
     summary["requests"] = requests_made
     summary["normals_exported"] = export_normals_jsonl(conn, a.jsonl)
     print(f"exported {summary['normals_exported']} normals rows -> {a.jsonl}")
+    try:
+        from savehumanity.weather_calibration import export_calibration_jsonl
+        cal_path = Path(a.jsonl).with_name("weather_calibration__sh4c8a1f2e.jsonl")
+        summary["calibration_exported"] = export_calibration_jsonl(conn, cal_path)
+        print(f"exported {summary['calibration_exported']} calibration rows -> {cal_path}")
+    except Exception as e:
+        summary["failures"].append({"calibration_export_error": str(e)[:200]})
     Path(a.summary).parent.mkdir(parents=True, exist_ok=True)
     Path(a.summary).write_text(json.dumps(summary, indent=1, sort_keys=True))
 

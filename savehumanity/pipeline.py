@@ -277,11 +277,15 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     try:
         from pathlib import Path as _Path
         from .weather_normals import import_normals_jsonl
-        _imp = import_normals_jsonl(
-            conn, _Path(__file__).resolve().parent.parent / "data"
-            / "weather_normals__sh4c8a1f2e.jsonl")
+        _data = _Path(__file__).resolve().parent.parent / "data"
+        _imp = import_normals_jsonl(conn, _data / "weather_normals__sh4c8a1f2e.jsonl")
         if _imp:
             summary["weather_normals_imported"] = _imp
+        from .weather_calibration import import_calibration_jsonl
+        _impc = import_calibration_jsonl(
+            conn, _data / "weather_calibration__sh4c8a1f2e.jsonl")
+        if _impc:
+            summary["weather_calibration_imported"] = _impc
         from .category_signals import evaluate_rain_day, evaluate_rain_month
         summary["category_weather"] = evaluate_rain_month(
             conn, cfg, mode=mode, kalshi_client=kalshi_client, summary=summary)
@@ -385,6 +389,11 @@ def _post_run_analytics(conn, artifact_root, summary) -> None:
             summary["weather_normals_imported"] = _n
     except Exception as e:  # noqa: BLE001
         summary["errors"].append(f"weather normals import: {e}")
+    try:
+        from .weather_calibration import import_calibration_jsonl
+        import_calibration_jsonl(conn, root / "data" / "weather_calibration__sh4c8a1f2e.jsonl")
+    except Exception as e:  # noqa: BLE001
+        summary["errors"].append(f"weather calibration import: {e}")
     try:
         from .weather_backtest import write_backtest_report
         summary["weather_backtest"] = write_backtest_report(conn, reports_dir)

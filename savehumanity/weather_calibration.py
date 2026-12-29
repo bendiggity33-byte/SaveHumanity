@@ -109,3 +109,52 @@ def evidence_for(conn, city: str, pop: float) -> dict | None:
         return None
     return {"bucket": b, "n_pairs": r[0], "observed_rate": r[1], "stderr": r[2],
             "brier": r[3], "usable": bool(r[4])}
+
+
+def export_calibration_jsonl(conn, path) -> int:
+    """Dump calibration buckets to JSONL (same reason as normals: the binary DB
+    is pushed by many sessions every few minutes and cannot be raced)."""
+    import json as _json
+    import time as _time
+    from pathlib import Path as _P
+    ensure_schema(conn)
+    conn.executescript(SCHEMA_SQL)
+    rows = conn.execute("SELECT * FROM weather_calibration ORDER BY city, bucket_lo").fetchall()
+    out = _P(path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", encoding="utf-8") as fh:
+        for r in rows:
+            fh.write(_json.dumps(dict(r), sort_keys=True) + "\n")
+    return len(rows)
+
+
+def import_calibration_jsonl(conn, path) -> int:
+    from pathlib import Path as _P
+    import json as _json
+    ensure_schema(conn)
+    conn.executescript(SCHEMA_SQL)
+    p = _P(path)
+    if not p.exists():
+        return 0
+    n = 0
+    for line in p.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            r = _json.loads(line)
+        except ValueError:
+            continue
+        existing = conn.execute(
+            "SELECT computed_at FROM weather_calibration WHERE city=? AND bucket_lo=? "
+            "AND bucket_hi=?", (r["city"], r["bucket_lo"], r["bucket_hi"])).fetchone()
+        if existing and (existing[0] or 0) >= (r.get("computed_at") or 0):
+            continue
+        conn.execute(
+            "INSERT OR REPLACE INTO weather_calibration(city,bucket_lo,bucket_hi,n_pairs,"
+            "observed_rate,stderr,brier,usable,source,computed_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+            (r["city"], r["bucket_lo"], r["bucket_hi"], r["n_pairs"], r["observed_rate"],
+             r["stderr"], r["brier"], r["usable"], r.get("source"), r.get("computed_at")))
+        n += 1
+    conn.commit()
+    return n
