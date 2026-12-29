@@ -420,3 +420,18 @@ No settled trades yet — correlations require settled history (n>=3 per pair).
 
 ## Weather markets — what to watch
 See WEATHER_RESEARCH.md: forecast revisions precede price moves; the event study estimates Δprice per unit forecast revision. Unexpected weather (actuals far from forecast) resolves threshold contracts abruptly — injury-style swing analysis applies: price the contract off the forecast distribution, never off a point forecast.
+
+### Addendum (session sh36463c76, second post-live re-run)
+
+Live run 52463068054 (branch arena/36463c76-savehumanity) added 54 signals,
+2 executed demo bets (#25 MILOKC @0.16, #26 BOSCHI @0.21), and 615 net-new
+resolutions. Frozen v2 replay re-run (`--allow-different-db`, deviation in
+report header) now settles **57 signals / 15 distinct games** (all S1):
+
+- Stored-BET ladder: n=11, net **−$0.30** (−1.16% ROI, p=0.996) — the prior
+  +$2.13 has fully regressed to zero with one more settled BET.
+- Grid: 20/144 net-positive, 0 STABLE, 0 significant.
+- Brier model 0.1955 vs market 0.1967 (15 games) — tied; no skill evidence.
+
+Nothing promotable. Keep accumulating to ≥30 distinct games; emitting
+configuration stays frozen. Detail: `SESSION_LOG__sh36463c76.md`.
