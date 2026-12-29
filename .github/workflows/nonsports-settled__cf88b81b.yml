@@ -11,16 +11,10 @@ name: Non-sports settled + quote collector (read-only, no secrets)
 # carries [skip ci] so it cannot re-trigger itself.
 
 on:
+  # Dispatch only. A push trigger re-ran the v2 collection on analysis-only edits,
+  # which would silently re-collect a frozen frame. Collection runs need an explicit
+  # dispatch after the frame's prereg is confirmed.
   workflow_dispatch:
-  push:
-    branches: ["arena/cf88b81b-savehumanity"]
-    paths:
-      - ".github/workflows/nonsports-settled__cf88b81b.yml"
-      - "savehumanity/nonsports_settled__cf88b81b.py"
-      - "savehumanity/category_research__cf88b81b.py"
-      - "tests/test_nonsports_settled__cf88b81b.py"
-      - "tests/test_category_research__cf88b81b.py"
-      - "strategies_prereg/PREREG_cf88b81b_category_calibration_v2_series_frame.json"
 
 permissions:
   contents: write  # commits only data/category_research/ and the v2 category report
