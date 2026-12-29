@@ -18007,18 +18007,18 @@
       "unique_id": "sh-84778d9640200c04"
     },
     {
-      "bytes": 5257,
+      "bytes": 5715,
       "logical_name": "tests/test_registry_sync__sh3d8c3258.py",
       "path": "tests/test_registry_sync__sh3d8c3258.py",
-      "sha256": "3d9015c024b23963a5acb1a1a7e4778de32f059d3c33502da5808c05479a52b5",
-      "unique_id": "sh-3d9015c024b23963"
+      "sha256": "2296a3c3e23c6be6a50ea1720e00a61ff9491acfc5ae28bcd8299ea21df9dd09",
+      "unique_id": "sh-2296a3c3e23c6be6"
     },
     {
-      "bytes": 10195,
+      "bytes": 11336,
       "logical_name": "tests/test_repo_health__sh3d8c3258.py",
       "path": "tests/test_repo_health__sh3d8c3258.py",
-      "sha256": "ac895447ecc320be84c608bc425a62eb6df7a5a5067ee2d8d5c31cc64e6ff5c8",
-      "unique_id": "sh-ac895447ecc320be"
+      "sha256": "d2720d43102127dbe8d128ae3ec32bbb232df4fc813fdec64076d1a02b6ca4b6",
+      "unique_id": "sh-d2720d43102127db"
     },
     {
       "bytes": 16876,
