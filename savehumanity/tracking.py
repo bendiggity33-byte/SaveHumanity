@@ -20,7 +20,7 @@ import json
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable
+from typing import Callable
 
 from .collectors import fetch_news_rss, google_news_search_url
 from .unique_names import unique_name

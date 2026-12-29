@@ -422,7 +422,7 @@ def _md_table(headers, data_rows) -> str:
 def render_markdown(payload: dict) -> str:
     gp, cov, tp, cal = (payload["gate_profile"], payload["category_coverage"],
                         payload["time_price"], payload["calibration"])
-    L = [f"# DEEP ANALYSIS - gate ablation, rankings, calibration, time x price\n",
+    L = ["# DEEP ANALYSIS - gate ablation, rankings, calibration, time x price\n",
          f"_Generated {payload['generated_at_utc']} UTC by session "
          f"`{payload['session']}` (read-only over `{payload['db_path']}`). "
          "Kalshi DEMO only; no orders placed by this analysis._\n"]

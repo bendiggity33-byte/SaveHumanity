@@ -43,7 +43,6 @@ import csv
 import hashlib
 import io
 import json
-import math
 import sqlite3
 import statistics
 import time
@@ -747,7 +746,7 @@ def render_markdown(payload: dict) -> str:
 
     A("## 9. Reproduce-me appendix (audit trail)")
     A("")
-    A(f"- generator: `savehumanity/roi_rank__sh6cae3694.py` (this file's `payload_sha256` covers every number)")
+    A("- generator: `savehumanity/roi_rank__sh6cae3694.py` (this file's `payload_sha256` covers every number)")
     A(f"- input hashes: main DB `{payload['db_sha256']}`; finals DB `{payload['finals_sha256']}`")
     A(f"- counts: `{json.dumps(counts, sort_keys=True)}`")
     A(f"- distinct settled games={payload['distinct_settled_games']}, tickers={payload['distinct_settled_tickers']}, wins={payload['wins']}/{counts.get('settled', 0)}")
@@ -774,6 +773,14 @@ def render_markdown(payload: dict) -> str:
 def _normalize_md(text: str) -> str:
     import re
     return re.sub(r"run at [^ ·]+ ·", "run at <VOLATILE> ·", text)
+
+
+def _display_path(p: Path) -> str:
+    """Repo-relative display when possible; never crashes on paths outside ROOT."""
+    try:
+        return str(p.resolve().relative_to(ROOT))
+    except ValueError:
+        return str(p)
 
 
 def _write_all(payload: dict, md_path: Path, csv_path: Path, json_path: Path) -> None:
@@ -846,9 +853,8 @@ def main(argv: list[str] | None = None) -> int:
     payload = compute(args.db, args.finals)
     _write_all(payload, args.out_md, args.out_csv, args.out_json)
     counts = payload["counts"]
-    print(f"wrote {args.out_md.relative_to(ROOT) if args.out_md.is_absolute() else args.out_md}")
-    print(f"wrote {args.out_csv.relative_to(ROOT) if args.out_csv.is_absolute() else args.out_csv}")
-    print(f"wrote {args.out_json.relative_to(ROOT) if args.out_json.is_absolute() else args.out_json}")
+    for p in (args.out_md, args.out_csv, args.out_json):
+        print(f"wrote {_display_path(p)}")
     print(f"settled={counts.get('settled', 0)} "
           f"games={payload['distinct_settled_games']} "
           f"payload_sha256={payload['payload_sha256']}")

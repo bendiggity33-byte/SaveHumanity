@@ -130,8 +130,6 @@ def parse_scoreboard(payload: dict, game_date: str) -> list[dict]:
         def g(k):
             return raw[idx[k]] if k in idx else None
         hs, vs = g("HOME_SCORE"), g("VISITOR_SCORE")
-        qs = [g(f"PTS_QTR{i}") for i in range(1, 5)]
-        home_qs = None
         # scoreboardV2 carries per-team rows in some versions; only trust the
         # header path when quarter headers exist for the displayed team.
         rows.append({
@@ -837,8 +835,8 @@ def fetch_official_nba(conn, *, fetcher=None, season: str = "2026-27",
     try:
         purl = OFFICIAL_SOURCES["nba_player_stats"]
         pblob = fetch(purl)
-        prec = record_ingestion(conn, src, purl, pblob, "nba_player_stats", 0,
-                                retrieved_at=ts)
+        record_ingestion(conn, src, purl, pblob, "nba_player_stats", 0,
+                         retrieved_at=ts)
         prows = parse_player_stats_payload(
             json.loads(pblob.decode("utf-8", errors="replace")), id_name)
         out["player_rows"] = upsert_players(conn, prows, src, ts)

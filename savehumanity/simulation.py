@@ -135,7 +135,6 @@ def simulate_game(*, league: str, home_players: list[dict], away_players: list[d
     for pid, ln in line_map.items():
         p = prop_hits[pid] / n_sims
         mean = prop_sums[pid] / n_sims
-        var = max(statistics.variance([0]) if n_sims < 2 else 0.0, 0.0)
         psd = float(player_by_id[pid].get("season_sd") or max(1.0, math.sqrt(mean)))
         props[pid] = {"prob": p, "sim_mean": mean, "sim_sd": psd,
                       "line": float(ln["line"]), "side": ln.get("side", "over"),

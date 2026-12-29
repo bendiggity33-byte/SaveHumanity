@@ -10,7 +10,6 @@ market's log-loss on held-out games (ties broken toward the market prior).
 """
 from __future__ import annotations
 
-import json
 import time
 
 from .config import Config

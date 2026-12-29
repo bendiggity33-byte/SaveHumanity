@@ -181,7 +181,6 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
     realized = settled + exited  # both are realized cash (fix sh20e0bddf)
     pnl = sum(t["pnl_usd"] or 0 for t in settled)
     r_pnl = sum(t["pnl_usd"] or 0 for t in realized)
-    cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in settled)
     r_cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in realized)
     body = "<h1>Trade Analysis (main focus)</h1>"
     body += (f"<p>Settled: {len(settled)} · PnL ${pnl:.2f} · Exited: {len(exited)} · "

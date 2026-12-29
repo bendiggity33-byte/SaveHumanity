@@ -753,7 +753,7 @@ def run(datasets=("pinnacle", "sbr"), quick_leagues: set[str] | None = None,
 
 
 def render_report(p: dict) -> str:
-    L = [f"# BACKTEST TOURNAMENT — historical walk-forward (session sh73ffd36c)",
+    L = ["# BACKTEST TOURNAMENT — historical walk-forward (session sh73ffd36c)",
          f"_Generated {p['generated_at']} · spec sha256 `{p['spec_sha256'][:16]}…` · "
          f"{p['n_configs']} pre-registered configs · DEMO/paper units only._", "",
          "> **How to read this:** every strategy was frozen (hash above) BEFORE "
