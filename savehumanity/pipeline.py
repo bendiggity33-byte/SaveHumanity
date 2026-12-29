@@ -325,6 +325,19 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
             conn, artifact_root / "reports")
     except Exception as e:
         summary["errors"].append(f"price move audit: {e}")
+    try:
+        from .weather_normals import import_normals_jsonl
+        _n = import_normals_jsonl(conn, root / "data" / "weather_normals__sh4c8a1f2e.jsonl")
+        if _n:
+            summary["weather_normals_imported"] = _n
+    except Exception as e:  # noqa: BLE001
+        summary["errors"].append(f"weather normals import: {e}")
+    try:
+        from .weather_backtest import write_backtest_report
+        summary["weather_backtest"] = write_backtest_report(
+            conn, artifact_root / "reports")
+    except Exception as e:
+        summary["errors"].append(f"weather backtest: {e}")
     summary["dashboard"] = generate_dashboard(conn, cfg, artifact_root / "docs")
     # The ledger entry mutates data/savehumanity.db, so it MUST be sealed
     # BEFORE the registry is hashed — otherwise the committed registry is
@@ -339,6 +352,38 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     summary["file_registry_collisions"] = reg["collisions"]
     conn.close()
     return summary
+
+
+def _post_run_analytics(conn, artifact_root, summary) -> None:
+    """Cheap, purely-local research artifacts that both the 15-minute collect
+    cycle and the full live cycle should publish.
+
+    Cost is two full-table scans of small tables (price_moves, weather_normals),
+    so it is safe inside the collect SLA; nothing here touches the network or
+    places an order.
+    """
+    root = artifact_root
+    if root is None:
+        from .config import ROOT as _ROOT
+        root = _ROOT
+    reports_dir = root / "reports"
+    try:
+        from .price_move_report import write_price_move_report
+        summary["price_move_audit"] = write_price_move_report(conn, reports_dir)
+    except Exception as e:  # noqa: BLE001
+        summary["errors"].append(f"price move audit: {e}")
+    try:
+        from .weather_normals import import_normals_jsonl
+        _n = import_normals_jsonl(conn, root / "data" / "weather_normals__sh4c8a1f2e.jsonl")
+        if _n:
+            summary["weather_normals_imported"] = _n
+    except Exception as e:  # noqa: BLE001
+        summary["errors"].append(f"weather normals import: {e}")
+    try:
+        from .weather_backtest import write_backtest_report
+        summary["weather_backtest"] = write_backtest_report(conn, reports_dir)
+    except Exception as e:  # noqa: BLE001
+        summary["errors"].append(f"weather backtest: {e}")
 
 
 def _collect(conn, cfg, kalshi_client, summary, artifact_root=None) -> dict:
@@ -372,8 +417,12 @@ def _collect(conn, cfg, kalshi_client, summary, artifact_root=None) -> dict:
         summary["db_compaction"] = maybe_compact_db(conn, _db_file)
     except Exception as e:
         summary["errors"].append(f"db compaction: {e}")
+    # Cheap local research artifacts (move labels + weather backtest) so the
+    # 15-minute cycle keeps the honest move feed current between full runs.
+    _post_run_analytics(conn, artifact_root, summary)
     append_entry(conn, "collect_run", {"fetched": fetched, "errors": summary["errors"],
-                                       "db_compaction": summary.get("db_compaction")})
+                                       "db_compaction": summary.get("db_compaction"),
+                                       "move_audit": summary.get("price_move_audit")})
     from .ids import write_registry
     write_registry(Path(artifact_root) if artifact_root else ROOT)
     conn.close()
