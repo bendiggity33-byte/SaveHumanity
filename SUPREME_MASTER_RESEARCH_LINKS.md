@@ -2560,7 +2560,7 @@ signals ranked by realized ROI. Demo-only; no live orders; no credentials.
 | [.github/workflows/roi-reproduce__sh6cae3694.yml](./.github/workflows/roi-reproduce__sh6cae3694.yml) | CI gate: `python -m savehumanity.roi_rank --check` + invariant tests on every push/PR (path-scoped, no secrets). |
 | [SESSION_LOG__sh6cae3694.md](./SESSION_LOG__sh6cae3694.md) | Session log (baseline verification, deviations incl. DB hash drift vs frozen replay, next steps). |
 
-Current fingerprint `a9caaddf9516526c15e3b12180116818bfbc5ccb45eadc5015f870f81e475b66`
+Current fingerprint `9e195e29e81559f374e9f717b7c05982609755d74b24eb029497b2ab855f0dec`
 reproduces exactly from the committed databases (`--check` exit 0). Headline: 51
 settled signals / 14 games / 25 wins; stored-BET ladder +$2.13 on $23.70 (+9.0%,
 p≈0.83, not significant); grid 0 STABLE / 0 Bonferroni-significant — **no

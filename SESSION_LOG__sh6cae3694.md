@@ -11,12 +11,21 @@ ROI**. Autonomous decision-making per standing directive; all choices documented
 
 - Committed tree clean at `c2d5826`. Canonical `data/savehumanity.db` sha256
   `dd56cf124df0bd120a28f2bedb849831054994aa1612ae94c5e2eb269fb3a24c` — **not** the
-  `58b8d3c2…` pinned in the sh5b82e809 frozen replay/report. The current DB still
+  `58b8d3c2…` pinned in the sh5b82e809 frozen replay/report. The DB still
   reproduces that report's headline exactly (51 settled / 14 games; stored-BET
   +$2.13 on $23.70; 4 wins; p=0.83), so the ROI report pins the *current* hashes
   instead of editing a frozen artifact.
 - `data/savehumanity.sqlite3` (ESPN finals fallback) sha256
   `8d4e4f2736f74d89fd0f25123f94e592abad2b389fab0268fcfd69acedd32c89`.
+- **Mid-session:** `main` advanced (`8d8f4d2` live-tracking ticks, `365aa9a` SH v4
+  cycle collect, `e348868` price ticks) and was merged into this branch to make
+  PR #339 mergeable. The live cycle re-committed both DBs (main DB now
+  `23fed6931d32e4938c027bca290d436bcd95d5f8ba54adcc613fc59e962a3465`; finals DB
+  now `4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33`).
+  Settled outcomes were unchanged (51 signals / 14 games / 25 wins / +$2.13);
+  market marks/ticks grew (46,063 markets). **ROI artifacts were regenerated on
+  the merged tree** (fingerprint `9e195e29e81559f3…`, previously `a9caaddf…`),
+  as were `file_registry.json` (2418 files) and the doc references.
 - Full test suite green at start (1587 passed / 1 skipped / xfail-xpass as marked);
   3 collection errors for missing optional deps (`cryptography`, `requests`,
   `websockets`) — installed from PyPI, after which 1588 passed.
@@ -62,7 +71,8 @@ ROI**. Autonomous decision-making per standing directive; all choices documented
 
 ## Verification
 
-- `python3 -m savehumanity.roi_rank` → fingerprint `a9caaddf9516526c…`
+- `python3 -m savehumanity.roi_rank` → fingerprint `9e195e29e81559f3…` (post-merge
+  regeneration; pre-merge `a9caaddf…` over DB `dd56cf…`)
 - `python3 -m savehumanity.roi_rank --check` → `REPRODUCE OK` (exit 0), twice.
 - `bash scripts/reproduce_roi.sh` → `REPRODUCE OK`.
 - `python3 -m pytest tests/ -q` → **1588 passed, 1 skipped, 4 xfailed, 5 xpassed**.
@@ -105,3 +115,16 @@ fees still ASSUMED; manifest regeneration deferred to integration.
    (path-scoped workflow added here; canonical owner to adopt).
 3. Verify Kalshi fee schedule vs ASSUMED 7% of price×(1−price).
 4. Resolve RISK_LIMITS / AGREEMENT semantics via pre-registered v3 (S17/S24 queue).
+
+## Addendum — merging main (PR #339 was blocked on conflicts)
+
+`gh pr merge 339 --merge` refused: `file_registry.json` conflicted with main's
+live-cycle commits. Resolution (staying on this branch): `git merge origin/main`,
+regenerate `file_registry.json` via `savehumanity.ids.write_registry` from the
+merged tree (2418 files, 0 collisions), then **regenerate the ROI artifacts on
+the merged databases** (fingerprint changed; settled outcomes identical), then
+update doc hashes. Registry regeneration happened twice (once before, once after
+the ROI artifacts changed content). Frozen settlement-replay artifacts still
+untouched. Re-verified after the merge: `--check` → OK; full suite green
+(see below). The 8 tracked-but-unregistered files discovered pre-merge remain
+registered post-merge.
