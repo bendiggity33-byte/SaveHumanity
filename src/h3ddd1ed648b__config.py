@@ -17,6 +17,7 @@ CONFIG_DIR = PROJECT_ROOT / "config"
 # ---------------------------------------------------------------------------
 # Kalshi DEMO ONLY. Real-money hosts are refused by the client module.
 # ---------------------------------------------------------------------------
+KALSHI_DEMO_READ_REST_BASE = "https://external-api-read.demo.kalshi.co/trade-api/v2"
 KALSHI_DEMO_REST_BASE = "https://external-api.demo.kalshi.co/trade-api/v2"
 KALSHI_DEMO_REST_ALT = "https://demo-api.kalshi.co/trade-api/v2"
 KALSHI_DEMO_WS = "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2"

@@ -7,7 +7,7 @@ import json, sys
 
 
 def main() -> int:
-    from sh_arena8804f45e.config import Settings
+    from sh_arena8804f45e.config import Settings, DEMO_READ_BASE
     from sh_arena8804f45e.kalshi_client import KalshiDemoClient
 
     strict = "--strict" in sys.argv
@@ -26,7 +26,7 @@ def main() -> int:
     c = KalshiDemoClient(s, log_path="data/sh-arena8804f45e-auth-check-log.jsonl")
     r = c.auth_check()                      # GET /portfolio/balance only
     out = {"status": r.status, "endpoint": r.endpoint, "detail": r.detail,
-           "base": s.demo_base_url, "demo_only": True,
+           "base": s.demo_base_url, "read_base": DEMO_READ_BASE, "demo_only": True,
            "key_id_fingerprint": (s.kalshi_key_id[:4] + "…" +
                                   str(len(s.kalshi_key_id)) + " chars")
            if s.kalshi_key_id else "absent"}

@@ -59,7 +59,8 @@ class KalshiDemoClient:
     # -- transport ---------------------------------------------------------
     def _request(self, method: str, path: str, params: dict | None = None,
                  json_body: dict | None = None, auth: bool = False) -> dict:
-        url = self.config.rest_base.rstrip("/") + path
+        base = self.config.read_rest_base if method.upper() == "GET" else self.config.rest_base
+        url = base.rstrip("/") + path
         if params:
             url += "?" + urllib.parse.urlencode(params)
         assert_demo_url(url)

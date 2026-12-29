@@ -6,7 +6,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 # --- Kalshi DEMO only. Never point these at the production host. ---
-KALSHI_DEMO_REST = "https://external-api.demo.kalshi.co/trade-api/v2"
+KALSHI_DEMO_REST = "https://external-api-read.demo.kalshi.co/trade-api/v2"
 KALSHI_DEMO_REST_ALT = "https://demo-api.kalshi.co/trade-api/v2"
 KALSHI_DEMO_WS = "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2"
 KALSHI_DEMO_WS_ALT = "wss://demo-api.kalshi.co/trade-api/ws/v2"

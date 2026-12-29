@@ -15,7 +15,7 @@ AND secrets are present AND host is demo.
 from __future__ import annotations
 import base64, hashlib, json, os, subprocess, tempfile, time, urllib.request, urllib.error, uuid
 from urllib.parse import urlparse
-from .config import DEMO_REST_BASE, ALLOWED_HOSTS, LIVE_DEMO_TRADING
+from .config import DEMO_REST_BASE, DEMO_READ_BASE, ALLOWED_HOSTS, LIVE_DEMO_TRADING
 
 class KalshiError(RuntimeError): pass
 
@@ -67,14 +67,17 @@ def sign_request(key_id: str, pem: str, method: str, path_without_query: str, ti
 class KalshiDemoClient:
     def __init__(self, base_url: str = DEMO_REST_BASE, key_id: str | None = None, private_pem: str | None = None):
         assert_demo_host(base_url)
+        assert_demo_host(DEMO_READ_BASE)
         self.base = base_url.rstrip("/")
+        self.read_base = DEMO_READ_BASE.rstrip("/")
         self.key_id = key_id or os.environ.get("KALSHI_KEY_ID")
         pem = private_pem or os.environ.get("KALSHI_PRIVATE_KEY")
         self.pem = pem.replace("\\n", "\n") if pem else None  # Actions secret may be escaped
         self.authenticated = bool(self.key_id and self.pem)
     # ---- transport ----
     def _request(self, method: str, path: str, body: dict | None = None, auth: bool = False, timeout: float = 20) -> dict:
-        url = self.base + path
+        base = self.read_base if method.upper() == "GET" else self.base
+        url = base + path
         full = urlparse(url); sign_path = full.path  # excludes query by construction
         headers = {"Accept": "application/json", "Content-Type": "application/json"}
         if auth:

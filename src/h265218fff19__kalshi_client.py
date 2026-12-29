@@ -25,6 +25,7 @@ except ImportError:  # pragma: no cover
     requests = None  # type: ignore
 
 from h3ddd1ed648b__config import (
+    KALSHI_DEMO_READ_REST_BASE,
     KALSHI_DEMO_REST_BASE,
     KALSHI_DEMO_WS,
     KALSHI_KEY_ID_ENV,
@@ -32,7 +33,8 @@ from h3ddd1ed648b__config import (
     env,
 )
 
-DEMO_HOSTS = ("demo.kalshi.co", "external-api.demo.kalshi.co")
+DEMO_HOSTS = ("demo.kalshi.co", "external-api.demo.kalshi.co",
+              "external-api-read.demo.kalshi.co")
 
 
 def _normalise_pem(value: str) -> str:
@@ -116,6 +118,7 @@ class KalshiDemoClient:
     key_id: str = ""
     private_key_pem: str = ""
     base_url: str = KALSHI_DEMO_REST_BASE
+    read_url: str = KALSHI_DEMO_READ_REST_BASE
     ws_url: str = KALSHI_DEMO_WS
     simulated: bool = True
     _signer: Any = field(default=None, repr=False)
@@ -123,7 +126,7 @@ class KalshiDemoClient:
     force_simulated: bool = False
 
     def __post_init__(self) -> None:
-        if not _is_demo_url(self.base_url) or not _is_demo_url(self.ws_url):
+        if not _is_demo_url(self.base_url) or not _is_demo_url(self.read_url) or not _is_demo_url(self.ws_url):
             raise ValueError("Refusing non-demo Kalshi host. Demo-only policy.")
         if self.force_simulated:
             self.simulated = True
@@ -167,7 +170,8 @@ class KalshiDemoClient:
             return {"simulated": True, "path": path, "payload": payload or {}}
         if requests is None:
             raise RuntimeError("requests library required for live demo calls")
-        url = self.base_url + path
+        host = (self.read_url or self.base_url) if method.upper() == "GET" else self.base_url
+        url = host + path
         last_exc: Exception | None = None
         for attempt in range(4):
             resp = requests.request(

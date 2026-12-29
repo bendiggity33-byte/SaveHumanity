@@ -15,7 +15,9 @@ from __future__ import annotations
 import base64, hashlib, json, os, subprocess, tempfile, time, urllib.request, urllib.error, uuid
 
 DEMO_BASES = ["https://external-api.demo.kalshi.co/trade-api/v2",
+              "https://external-api-read.demo.kalshi.co/trade-api/v2",
               "https://demo-api.kalshi.co/trade-api/v2"]
+DEMO_READ = "https://external-api-read.demo.kalshi.co/trade-api/v2"
 DEMO_WS = "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2"
 NS = uuid.UUID("12345678-1234-5678-1234-567812345678")  # project namespace for client_order_id
 
@@ -90,7 +92,8 @@ class KalshiDemoClient:
         return h
 
     def request(self, method, path, params=None, body=None, signed=False):
-        url = self.base + path
+        host = (DEMO_READ if method.upper() == "GET" else self.base)
+        url = host + path
         if params:
             from urllib.parse import urlencode
             url += "?" + urlencode({k: v for k, v in params.items() if v is not None})

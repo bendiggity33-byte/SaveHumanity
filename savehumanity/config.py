@@ -6,9 +6,21 @@ import os
 from dataclasses import dataclass, field
 
 # --- Kalshi (DEMO ONLY — real-money trading is hard-disabled) ---
+# Kalshi split its REST API across two demo hosts on 2026-12-24 (docs
+# https://docs.kalshi.com/getting_started/api_environments): ALL GET requests
+# belong on the dedicated read host; POST/PUT/DELETE stay on the trading host.
+# The trading host stopped accepting GETs on 2026-12-28 (410 read_endpoint_moved).
+# WebSocket hosts are unchanged. See README + LIMITATIONS for the migration note.
+KALSHI_DEMO_READ_BASE_URL = "https://external-api-read.demo.kalshi.co/trade-api/v2"
+KALSHI_DEMO_WRITE_BASE_URL = "https://external-api.demo.kalshi.co/trade-api/v2"
+KALSHI_DEMO_LEGACY_SHARED_BASE_URL = "https://demo-api.kalshi.co/trade-api/v2"
+# Ordered allow-list (read host first: it is the host that serves data reads;
+# the legacy shared host remains accepted for POST/PUT/DELETE and for older
+# single-host clients). New code must use the explicit READ/WRITE constants.
 KALSHI_DEMO_BASE_URLS = [
-    "https://external-api.demo.kalshi.co/trade-api/v2",
-    "https://demo-api.kalshi.co/trade-api/v2",
+    KALSHI_DEMO_READ_BASE_URL,
+    KALSHI_DEMO_WRITE_BASE_URL,
+    KALSHI_DEMO_LEGACY_SHARED_BASE_URL,
 ]
 KALSHI_DEMO_WS_URLS = [
     "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",

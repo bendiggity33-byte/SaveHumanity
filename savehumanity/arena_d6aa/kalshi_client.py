@@ -69,7 +69,10 @@ class KalshiDemoClient:
         if params:
             clean = {k: v for k, v in params.items() if v is not None}
             qs = "?" + urllib.parse.urlencode(clean)
-        url = self.base + path + qs
+        # GETs go to the dedicated read host (Kalshi read-host migration);
+        # writes stay on the trading host.
+        host = self.settings.read_base if method.upper() == "GET" else self.base
+        url = host + path + qs
         data = json.dumps(body).encode() if body is not None else None
         headers = {"Accept": "application/json"}
         if signed:

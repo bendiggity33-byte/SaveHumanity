@@ -17,9 +17,10 @@ import urllib.request
 from datetime import datetime, timezone
 from typing import Any, Callable, Mapping
 
-DEMO_REST_BASE = "https://external-api.demo.kalshi.co/trade-api/v2"
+DEMO_REST_BASE = "https://external-api-read.demo.kalshi.co/trade-api/v2"
 DEMO_WS_BASE = "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2"
 ALLOWED_DEMO_HOSTS = {
+    "external-api-read.demo.kalshi.co",
     "external-api.demo.kalshi.co",
     "demo-api.kalshi.co",
 }

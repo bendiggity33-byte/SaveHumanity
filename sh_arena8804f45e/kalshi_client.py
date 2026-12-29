@@ -212,9 +212,12 @@ class KalshiDemoClient:
             return KalshiResult("unavailable", path, {}, "no KALSHI_KEY_ID/KALSHI_PRIVATE_KEY", at)
         is_read = method.upper() == "GET"
         n = attempts if attempts is not None else (3 if is_read else 1)
+        # Kalshi split REST reads across the read host on 2026-12-24; the
+        # trading host stopped accepting GETs (410 read_endpoint_moved).
+        host = DEMO_READ_BASE if is_read else self.base
         for i in range(n):
             self._throttle()
-            url = self.base + path
+            url = host + path
             data = json.dumps(body).encode() if body is not None else None
             req = urllib.request.Request(url, data=data, method=method,
                                          headers=self._headers(method, path))

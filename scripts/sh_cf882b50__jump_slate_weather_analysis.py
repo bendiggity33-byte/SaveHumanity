@@ -276,7 +276,7 @@ NEWS_TRIGGERS = [
 LIVE_OBSERVATIONS = [
     {
         "source": "Kalshi DEMO public markets API (unauthenticated GET)",
-        "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?event_ticker=KXHIGHCRJTT-26DEC26&limit=10",
+        "url": "https://external-api-read.demo.kalshi.co/trade-api/v2/markets?event_ticker=KXHIGHCRJTT-26DEC26&limit=10",
         "retrieved_at": "2026-12-26T21:23Z (fetch tool)",
         "finding": "Tokyo (RJTT) Dec 26 high-temp buckets status=closed, "
                    "result='' (unresolved at retrieval; expected_expiration "

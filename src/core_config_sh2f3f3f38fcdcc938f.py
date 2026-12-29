@@ -12,8 +12,10 @@ import os
 # --- Kalshi DEMO endpoints (never api.elections.kalshi.com / production) ---
 KALSHI_DEMO_BASES = [
     "https://external-api.demo.kalshi.co/trade-api/v2",
+    "https://external-api-read.demo.kalshi.co/trade-api/v2",
     "https://demo-api.kalshi.co/trade-api/v2",
 ]
+KALSHI_DEMO_READ = "https://external-api-read.demo.kalshi.co/trade-api/v2"
 KALSHI_WS_DEMO = [
     "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
     "wss://demo-api.kalshi.co/trade-api/ws/v2",

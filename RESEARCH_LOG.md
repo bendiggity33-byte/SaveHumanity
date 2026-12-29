@@ -67,3 +67,22 @@ unless the repo/file was actually fetched.
 - Market linker v2: Kalshi tickers encode date+club codes (`KXNBAGAME-26DEC29MILOKC-OKC`); v1 required both full names in title ("Oklahoma City wins") so 0/5,961 live markets linked. V2 parses event tickers against a sourced TEAM_ABBREVIATION map (new `team_abbreviations` table), refuses ambiguous splits/dates, sets moneyline `side_team`. Verified on a DB copy: 42 real markets linked.
 - Per-series sports fetch (KXNBAGAME etc.) after global listing; Kalshi auth failure no longer aborts sports ingest; away-YES moneyline can no longer be priced as P(home).
 - No demo trade placed this session (sandbox egress blocked; secrets list 403). Last live auth evidence: data/auth_checks/latest_auth_check.json 2026-12-25T21:32:34Z authenticated=true.
+
+## 2026-12-29 — session arena/865d98b2-savehumanity (Kalshi read-host migration)
+- **Problem:** every live read on the demo environment exited HTTP 410
+  (`read_endpoint_moved`) — the canonical `collect` cycle (2026-12-29T02:29:54Z, commit
+  `0138910`) logged `Kalshi market fetch failed` and the auth check recorded the same.
+  Kalshi split REST reads across a dedicated read host on 2026-12-24 and stopped accepting
+  GETs on the trading host on 2026-12-28 (docs: https://docs.kalshi.com/getting_started/api_environments).
+- **Decision:** implement the documented two-host split in the central package rather than
+  re-pointing everything at the read host or the shared host (writes MUST stay on the
+  trading host; reads MUST use the read host; WebSockets unchanged).
+- **Evidence & sources:** Kalshi docs (assets: demo env table + 2026-12-24 changelog);
+  410 response bodies captured in `auth_check_summary.json` / `pipeline_summary.json`
+  / `data/h0a7c3e59b21__run_manifest.json` (2026-12-29 collect cycle).
+- **Impact:** collect/live pipeline, category probe, auth check, category resolutions
+  sweep and ingest provenance all now read via the read host; writes unchanged; tests
+  re-run green (1534 passed). Live verification must happen in GitHub Actions (egress).
+- **Residual note:** `savehumanity/auth_check.py` (broken import of `KalshiConfig`)
+  and `maxexec_c57367ad.py`'s stale `KalshiDemoClient` usage were left as pre-existing
+  defects, documented in the session log; the back-compat alias keeps imports resolvable.

@@ -16,8 +16,15 @@ from datetime import timezone
 # Production hosts (api.elections.kalshi.com / external-api.kalshi.com) are
 # deliberately NOT listed anywhere in this codebase.
 # ---------------------------------------------------------------------------
+KALSHI_DEMO_READ_BASE = "https://external-api-read.demo.kalshi.co/trade-api/v2"
 DEMO_REST_BASES = (
     "https://external-api.demo.kalshi.co/trade-api/v2",
+    "https://demo-api.kalshi.co/trade-api/v2",
+)
+# Kalshi split REST reads (GET) across the read host on 2026-12-24; the
+# trading host stopped accepting GETs (410 read_endpoint_moved).
+DEMO_READ_REST_BASES = (
+    KALSHI_DEMO_READ_BASE,
     "https://demo-api.kalshi.co/trade-api/v2",
 )
 DEMO_WS_URLS = (
@@ -36,7 +43,8 @@ def assert_demo_url(url: str) -> str:
                 f"REFUSING non-demo Kalshi host in URL: {url!r}. "
                 "This system is demo-only by design."
             )
-    if not any(host.split("/")[2] in lowered for host in DEMO_REST_BASES + DEMO_WS_URLS):
+    if not any(host.split("/")[2] in lowered
+               for host in DEMO_REST_BASES + DEMO_READ_REST_BASES + DEMO_WS_URLS):
         # Allow bare paths ("/portfolio/balance") — they inherit the demo base.
         if url.startswith("/"):
             return url
@@ -71,6 +79,7 @@ class KalshiConfig:
     key_id: str = ""
     private_key_pem: str = ""
     rest_base: str = DEMO_REST_BASES[0]
+    read_rest_base: str = KALSHI_DEMO_READ_BASE
     ws_url: str = DEMO_WS_URLS[0]
     live_demo: bool = False  # True only with KALSHI_DEMO_LIVE=1
 
@@ -90,6 +99,7 @@ class KalshiConfig:
             key_id=key_id,
             private_key_pem=pem,
             rest_base=os.environ.get("KALSHI_DEMO_REST_BASE", DEMO_REST_BASES[0]),
+            read_rest_base=os.environ.get("KALSHI_DEMO_READ_REST_BASE", KALSHI_DEMO_READ_BASE),
             ws_url=os.environ.get("KALSHI_DEMO_WS_URL", DEMO_WS_URLS[0]),
             live_demo=live,
         )

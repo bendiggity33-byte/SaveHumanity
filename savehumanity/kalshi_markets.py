@@ -14,7 +14,8 @@ from __future__ import annotations
 import json
 import time
 
-from .config import Config, KALSHI_DEMO_BASE_URLS, categorize_series
+from .config import (Config, KALSHI_DEMO_BASE_URLS,
+                     KALSHI_DEMO_READ_BASE_URL, categorize_series)
 
 # Series-prefix -> league. Conservative: anything not listed stays None (unclassified).
 # TODO(verify): confirm each prefix against the official Kalshi series list before relying on it.
@@ -150,7 +151,7 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
     series ahead of it in the global listing. Per-series failures are
     logged and never abort the run."""
     from .db import log_limitation
-    base_url = getattr(client, "base_url", None)
+    base_url = getattr(client, "read_base_url", None) or getattr(client, "base_url", None)
     if base_url is not None:
         try:
             from .kalshi_client import _assert_demo_base_url
@@ -163,7 +164,7 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
     else:
         # Offline fake clients in tests do not implement a transport.  Real
         # pipeline clients always carry an exact validated demo base URL.
-        base_url = KALSHI_DEMO_BASE_URLS[0]
+        base_url = KALSHI_DEMO_READ_BASE_URL
     ts = time.time()
     try:
         raw, pages, truncated = fetch_open_markets(client, max_pages=max_pages)

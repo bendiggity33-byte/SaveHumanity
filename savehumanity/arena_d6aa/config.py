@@ -8,7 +8,10 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent  # subpackage: arena_d6aa -> savehumanity -> repo
 
 # Only Kalshi DEMO hosts are permitted anywhere in this codebase.
+# Kalshi split REST reads (GET) across the read host on 2026-12-24; the
+# trading host stopped accepting GETs (410 read_endpoint_moved).
 DEMO_HTTP_BASES = (
+    "https://external-api-read.demo.kalshi.co",
     "https://demo-api.kalshi.co",
     "https://external-api.demo.kalshi.co",
 )
@@ -36,6 +39,7 @@ class Settings:
     kalshi_key_id: str = ""
     kalshi_private_key: str = ""
     http_base: str = "https://demo-api.kalshi.co"
+    read_base: str = "https://external-api-read.demo.kalshi.co"
     ws_url: str = "wss://demo-api.kalshi.co/trade-api/ws/v2"
     bankroll_cents: int = 100000          # $1,000 demo bankroll for unit sizing
     unit_fraction: float = 0.01           # 1 unit = 1% of bankroll
@@ -55,6 +59,8 @@ class Settings:
         s.kalshi_private_key = pk.strip()
         base = os.environ.get("KALSHI_DEMO_BASE", s.http_base)
         s.http_base = assert_demo_url(base)
+        rbase = os.environ.get("KALSHI_DEMO_READ_BASE", s.read_base)
+        s.read_base = assert_demo_url(rbase)
         ws = os.environ.get("KALSHI_DEMO_WS", s.ws_url)
         s.ws_url = assert_demo_url(ws)
         if os.environ.get("KALSHI_BANKROLL_CENTS"):

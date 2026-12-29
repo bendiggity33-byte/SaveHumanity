@@ -80,3 +80,12 @@ recorded here. Nothing enters the gate policy on vibes.
 | S34 | Wire multi-league Tier-B ESPN (standings+scoreboards, 5 leagues) + slate-final linker; fix CODE_FEED_SPORT NCAA keys | NFL/NCAA team_stats were seed-only; `NCAAB`/`NCAAW` matched no SPORT_MAP key | **Implemented & tested** (live landing awaits Actions cycle) |
 | S35 | Exchange-resolution settlement planner (dry-run) + owner flag; live weather via Open-Meteo for international universe | market_resolutions had no consumer; weather_events seed-only; NWS cannot cover Tokyo..Sao Paulo titles | **Implemented & tested**; flag decision -> owner |
 | S36 | Canonical v4 workflow consolidating auth/collect/live/tournament/tests/commit-back | 79 workflow files flagged since #71; v4 proposed replacement, nothing deleted | **Implemented** (owner consolidation pending) |
+
+## Session arena/865d98b2-savehumanity (2026-12-29) — Kalshi read-host migration
+| ID | Suggestion | Evidence | Status |
+|---|---|---|---|
+| R1 | After live auth-check is green on this branch, re-run the daily `collect` (no trades) and the `live` cycle via Actions; collect confirms price ticks record against the new read host; live re-applies gates with fresh prices | `SESSION_LOG__sh865d98b2.md`; `tests/test_read_write_hosts__sh_508432e.py` | **Implemented (code); live verification pending — dispatching Actions next** |
+| R2 | `savehumanity/auth_check.py` (broken import) either gets a real `KalshiConfig` shim or is retired to a documented dead path; deprecate silently-broken module | Code inspection; L38 | Queued — owner decision |
+| R3 | `maxexec_c57367ad.py`'s dead-alphabet `place_order(price_dollars=...)` call site — port or retire; the alias now makes imports resolve, but the order call still fails closed | L39 | Queued — owner decision |
+| R4 | Provenance source_url for market ingest now records the read host; confirm no gate/provenance code path matches against the old trading-host prefix (I-check: `DEMO_MARKET_URL_PREFIXES` derives from `KALSHI_DEMO_BASE_URLS`, read host first) | `savehumanity/validation.py`; test suite green | Implemented; verified locally |
+| R5 | Sweep/tournament re-run after each landed collect cycle (leaderboard is regenerated deterministically from the canonical DB; timestamp-only diff) | `reports/STRATEGY_LEADERBOARD__sh4b843912.md` (re-run 2026-12-29; content identical, 243 signals, 8 bets emitting) | Implemented |
