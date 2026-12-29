@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — Kalshi 4.0 capture pack (1191d303)
 
-_Run `20261229T032101Z-1d77e1177c` · generated 2026-12-29T03:22:45.723488Z · session `arena/1191d303-savehumanity`._
+_Run `20261229T032618Z-5c09bfe089` · generated 2026-12-29T03:27:59.882372Z · session `arena/1191d303-savehumanity`._
 
 ## Safety and provenance
 
@@ -11,7 +11,7 @@ _Run `20261229T032101Z-1d77e1177c` · generated 2026-12-29T03:22:45.723488Z · s
 
 ## Capture inventory
 
-- Markets: **20000**; indexed events: **5157**; ESPN events: **67**; NWS periods: **70**.
+- Markets: **20000**; indexed events: **5150**; ESPN events: **67**; NWS periods: **70**.
 - Source errors: **0** (see manifest; failed feeds remain visible).
 - Kalshi pagination complete: **false**; if false, this is a bounded snapshot (page cap, cursor loop, or source error), not the full market universe.
 
@@ -21,19 +21,19 @@ _Run `20261229T032101Z-1d77e1177c` · generated 2026-12-29T03:22:45.723488Z · s
 | Cricket | 22 | 0 | 0 | — | — |
 | Crypto | 773 | 0 | 773 | — | — |
 | Culture | 6 | 0 | 0 | — | — |
-| Economics | 6015 | 3 | 5520 | 0.46833 | 0.91667 |
+| Economics | 5933 | 3 | 5438 | 0.45833 | 0.89667 |
 | Esports | 1281 | 4 | 1052 | 0.5 | 0.05 |
 | Intl Basketball | 203 | 0 | 162 | — | — |
 | Intl Hockey | 22 | 0 | 0 | — | — |
 | Mentions | 8 | 0 | 0 | — | — |
-| Multivariate (MVE) | 2359 | 0 | 537 | — | — |
-| NBA | 2375 | 529 | 7 | 0.36526 | 0.02367 |
+| Multivariate (MVE) | 2355 | 0 | 533 | — | — |
+| NBA | 2375 | 525 | 7 | 0.36736 | 0.0236 |
 | NCAA Football | 211 | 0 | 30 | — | — |
 | NCAA Men's Basketball | 906 | 1 | 99 | 0.035 | 0.03 |
 | NCAA Women's Basketball | 579 | 0 | 94 | — | — |
-| NFL | 2578 | 120 | 0 | 0.26365 | 0.05517 |
-| NHL | 956 | 2 | 740 | 0.035 | 0.01 |
-| Other | 760 | 6 | 292 | 0.5 | 0.76 |
+| NFL | 2578 | 120 | 0 | 0.28407 | 0.10569 |
+| NHL | 1042 | 2 | 826 | 0.035 | 0.01 |
+| Other | 760 | 6 | 292 | 0.5 | 0.73333 |
 | Perps/Futures | 19 | 0 | 18 | — | — |
 | Politics | 50 | 0 | 0 | — | — |
 | Politics/Elections | 19 | 0 | 0 | — | — |
