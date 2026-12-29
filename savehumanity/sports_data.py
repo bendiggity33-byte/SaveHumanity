@@ -873,6 +873,230 @@ def fetch_official_nba(conn, *, fetcher=None, season: str = "2026-27",
     return out
 
 
+def _pdf_unescape(s: bytes) -> str:
+    txt = s.decode("latin-1", errors="replace")
+    txt = txt.replace(r"\(", "(").replace(r"\)", ")").replace(r"\\", "\\")
+    return txt
+
+
+def _extract_pdf_blocks(blob: bytes) -> list[dict]:
+    """Decode FlateDecode PDF content streams into positioned text blocks
+    ``[{stream_idx, x, y, text}]`` using stdlib ``zlib`` only."""
+    import zlib
+    blocks: list[dict] = []
+    for s_idx, m in enumerate(re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", blob, re.S)):
+        raw = m.group(1)
+        try:
+            data = zlib.decompress(raw)
+        except Exception:
+            data = raw
+        if b"BT" not in data or b"ET" not in data:
+            continue
+        for bt in re.finditer(rb"(?:^|[\r\n])\s*BT\s*[\r\n](.*?)[\r\n]\s*ET(?:\s|[\r\n]|$)", data, re.S):
+            seg = bt.group(1)
+            x, y = 0.0, 0.0
+            first_xy = None
+            parts: list[str] = []
+            for tok in re.finditer(
+                rb"(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+Td\b|\((?:[^()\\]|\\.)*\)",
+                seg,
+            ):
+                if tok.group(1) is not None:
+                    x += float(tok.group(1))
+                    y += float(tok.group(2))
+                    if first_xy is None:
+                        first_xy = (x, y)
+                else:
+                    parts.append(_pdf_unescape(tok.group(0)[1:-1]))
+            text = " ".join(p.strip() for p in parts if p.strip())
+            if text:
+                bx, by = first_xy if first_xy is not None else (0.0, 0.0)
+                blocks.append({"stream": s_idx, "x": bx, "y": by, "text": text})
+    return blocks
+
+
+def extract_pdf_text_clean(blob: bytes) -> str:
+    """Extract readable line-structured text from a PDF without third-party
+    dependencies (prefers ``pypdf`` when installed, else reconstructs lines
+    from FlateDecode ``BT...ET`` coordinates)."""
+    try:
+        import pypdf  # type: ignore
+        import io
+        reader = pypdf.PdfReader(io.BytesIO(blob))
+        txt = "\n".join((page.extract_text() or "") for page in reader.pages)
+        if txt.strip():
+            return txt
+    except Exception:
+        pass
+    blocks = _extract_pdf_blocks(blob)
+    if not blocks:
+        return ""
+    lines: list[str] = []
+    cur_stream = None
+    cur_y = None
+    cur_cells: list[tuple[float, str]] = []
+    for b in sorted(blocks, key=lambda r: (r["stream"], round(r["y"] / 4.0), r["x"])):
+        if cur_stream != b["stream"] or cur_y is None or abs(b["y"] - cur_y) > 8.0:
+            if cur_cells:
+                lines.append(" | ".join(t for _, t in sorted(cur_cells, key=lambda c: c[0])))
+            cur_stream = b["stream"]
+            cur_y = b["y"]
+            cur_cells = [(b["x"], b["text"])]
+        else:
+            cur_cells.append((b["x"], b["text"]))
+    if cur_cells:
+        lines.append(" | ".join(t for _, t in sorted(cur_cells, key=lambda c: c[0])))
+    return "\n".join(lines)
+
+
+def _normalize_nba_player_name(raw_name: str) -> str:
+    s = re.sub(r"\s+", " ", (raw_name or "")).strip()
+    if "," in s:
+        last, rest = [p.strip() for p in s.split(",", 1)]
+        if last and rest:
+            return f"{rest} {last}".strip()
+    return s
+
+
+def parse_nba_injury_pdf(blob_or_text: bytes | str) -> dict:
+    """Parse an official ``ak-static.cms.nba.com`` injury PDF into structured
+    player rows ``[{game_date, game_time, matchup, team, player, raw_player,
+    status, reason}]`` + ``report_title_time``."""
+    STATUS_NORM = {
+        "OUT": "OUT", "DOUBTFUL": "DOUBTFUL", "QUESTIONABLE": "QUESTIONABLE",
+        "PROBABLE": "PROBABLE", "AVAILABLE": "AVAILABLE",
+    }
+    report_time = None
+    rows: list[dict] = []
+
+    if isinstance(blob_or_text, (bytes, bytearray)):
+        blob = bytes(blob_or_text)
+        blocks = _extract_pdf_blocks(blob)
+        if blocks:
+            for b in blocks:
+                if b["text"].startswith("Injury Report:"):
+                    report_time = b["text"].replace("Injury Report:", "").strip()
+                    break
+            # NBA official PDF table x-coordinates:
+            # Date ~24, Time ~120, Matchup ~200, Team ~265, Player ~426, Status ~586, Reason ~667
+            # Anchor each player entry by Status cells around x in [540, 640], then attach same-stream
+            # Date/Time/Matchup/Team/Player carried down from latest y <= row_y and nearby Reason.
+            by_stream: dict[int, list[dict]] = {}
+            for b in blocks:
+                by_stream.setdefault(b["stream"], []).append(b)
+            cur_date, cur_time, cur_matchup, cur_team = None, None, None, None
+            for s_idx in sorted(by_stream):
+                sblocks = sorted(by_stream[s_idx], key=lambda r: (r["y"], r["x"]))
+                # Ignore header/footer y-bands (<122 is header, >530 is footer)
+                body = [b for b in sblocks if 122.0 <= b["y"] <= 530.0]
+                players = [b for b in body if 390.0 <= b["x"] <= 540.0]
+                statuses = [b for b in body if 540.0 < b["x"] <= 645.0
+                            and b["text"].strip().upper() in STATUS_NORM]
+                dates = [b for b in body if b["x"] < 95.0 and re.match(r"\d{2}/\d{2}/\d{4}", b["text"])]
+                times = [b for b in body if 95.0 <= b["x"] < 185.0 and "ET" in b["text"]]
+                matchups = [b for b in body if 185.0 <= b["x"] < 250.0 and "@" in b["text"]]
+                teams = [b for b in body if 250.0 <= b["x"] < 390.0
+                         and "NOT YET SUBMITTED" not in b["text"].upper()]
+                reasons = [b for b in body if b["x"] > 645.0]
+
+                def _nearest_le(cands, target_y, fallback):
+                    le = [c for c in cands if c["y"] <= target_y + 4.0]
+                    return le[-1]["text"] if le else fallback
+
+                for st_b in sorted(statuses, key=lambda r: r["y"]):
+                    sy = st_b["y"]
+                    cur_date = _nearest_le(dates, sy, cur_date)
+                    cur_time = _nearest_le(times, sy, cur_time)
+                    cur_matchup = _nearest_le(matchups, sy, cur_matchup)
+                    cur_team = _nearest_le(teams, sy, cur_team)
+                    pl_cands = [p for p in players if abs(p["y"] - sy) <= 8.0]
+                    if not pl_cands:
+                        continue
+                    raw_pl = " ".join(p["text"] for p in pl_cands)
+                    rs_cands = [r for r in reasons if abs(r["y"] - sy) <= 14.0]
+                    reason = " ".join(r["text"] for r in sorted(rs_cands, key=lambda r: (r["y"], r["x"])))
+                    rows.append({
+                        "game_date": cur_date, "game_time": cur_time,
+                        "matchup": cur_matchup, "team": cur_team,
+                        "player": _normalize_nba_player_name(raw_pl),
+                        "raw_player": raw_pl,
+                        "status": STATUS_NORM[st_b["text"].strip().upper()],
+                        "reason": reason,
+                    })
+            if rows:
+                return {"report_title_time": report_time, "rows": rows}
+        text = extract_pdf_text_clean(blob)
+    else:
+        text = str(blob_or_text or "")
+
+    # Plain-text line fallback (pypdf / unit test text fixtures)
+    m_hdr = re.search(r"Injury Report:\s*([^\n|]+)", text)
+    if m_hdr:
+        report_time = m_hdr.group(1).strip()
+    cur_date, cur_time, cur_matchup, cur_team = None, None, None, None
+    for line in text.splitlines():
+        m_d = re.search(r"\b(\d{2}/\d{2}/\d{4})\b", line)
+        if m_d:
+            cur_date = m_d.group(1)
+        m_t = re.search(r"\b(\d{2}:\d{2}\s*\(ET\))", line)
+        if m_t:
+            cur_time = m_t.group(1)
+        m_m = re.search(r"\b([A-Z]{2,4}@[A-Z]{2,4})\b", line)
+        if m_m:
+            cur_matchup = m_m.group(1)
+        m_st = re.search(r"\b(Out|Doubtful|Questionable|Probable|Available)\b", line, re.I)
+        if not m_st:
+            continue
+        cells = [c.strip() for c in line.split("|") if c.strip()]
+        raw_pl = ""
+        for i, c in enumerate(cells):
+            if re.fullmatch(r"(Out|Doubtful|Questionable|Probable|Available)", c, re.I) and i > 0:
+                raw_pl = cells[i - 1]
+                if i >= 2 and "@" not in cells[i - 2] and "ET" not in cells[i - 2] and not re.match(r"\d{2}/\d{2}", cells[i - 2]):
+                    cur_team = cells[i - 2]
+                break
+        if not raw_pl:
+            # Handle space-delimited lines like "MIA | Butler, Jimmy | Out | Knee" or "Jimmy Butler - Out"
+            before = line[:m_st.start()].strip(" -—:|")
+            seg = [s.strip() for s in re.split(r"\s*\|\s*|\s+-\s+", before) if s.strip()]
+            if seg:
+                raw_pl = seg[-1]
+        if raw_pl and "Player Name" not in raw_pl:
+            reason = line[m_st.end():].strip(" |-—:")
+            rows.append({
+                "game_date": cur_date, "game_time": cur_time,
+                "matchup": cur_matchup, "team": cur_team,
+                "player": _normalize_nba_player_name(raw_pl),
+                "raw_player": raw_pl,
+                "status": m_st.group(1).upper(),
+                "reason": reason,
+            })
+    return {"report_title_time": report_time, "rows": rows}
+
+
+def compute_last10_over_counts(player_logs: list[dict], *, stat_key: str = "PTS",
+                               lines: tuple[float, ...] = (14.5, 19.5, 24.5, 29.5)) -> dict[str, int]:
+    """Compute real ``last10_over_counts`` from verified/Tier-B per-game player
+    stat logs sorted most-recent first (up to 10 games)."""
+    valid = []
+    for g in player_logs:
+        val = g.get(stat_key)
+        if val is None:
+            continue
+        try:
+            valid.append((str(g.get("date") or ""), float(val)))
+        except (TypeError, ValueError):
+            continue
+    valid.sort(key=lambda x: x[0], reverse=True)
+    last10 = [v for _, v in valid[:10]]
+    if not last10:
+        return {}
+    out: dict[str, int] = {"games": len(last10)}
+    for ln in lines:
+        out[str(ln)] = sum(1 for v in last10 if v > float(ln))
+    return out
+
+
 # ---------------------------------------------------------------------------
 # Multi-league Tier-B ingest (session sh_4b843912, 2026-12-28)
 #

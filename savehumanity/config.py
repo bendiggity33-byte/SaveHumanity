@@ -6,10 +6,34 @@ import os
 from dataclasses import dataclass, field
 
 # --- Kalshi (DEMO ONLY — real-money trading is hard-disabled) ---
-KALSHI_DEMO_BASE_URLS = [
+# Host split (Kalshi docs, 2026-12-24; demo GET cutoff 2026-12-28):
+#   * every GET (public markets AND authenticated account reads: balance,
+#     orders, fills, positions) must go to the dedicated READ host;
+#   * POST/PUT/DELETE (order submission/cancel) stay on the TRADING host
+#     (the read host refuses writes with 403);
+#   * the shared host accepts both reads and writes.
+# Evidence: pipeline_summary.json / auth_check_summary.json at base commit
+# 0138910 show HTTP 410 `read_endpoint_moved` on GET /exchange/status and
+# GET /markets against the old single-host client, which killed the whole
+# collect cycle. Past sessions never migrated because the split post-dates
+# them. Docs: https://docs.kalshi.com/getting_started/api_environments
+# Signing is unaffected: Kalshi signs timestamp+method+full path, never the
+# hostname. WebSocket addresses are unchanged by the split.
+KALSHI_DEMO_READ_BASE_URLS = [
+    "https://external-api-read.demo.kalshi.co/trade-api/v2",
+]
+KALSHI_DEMO_TRADE_BASE_URLS = [
     "https://external-api.demo.kalshi.co/trade-api/v2",
+]
+KALSHI_DEMO_SHARED_BASE_URLS = [
     "https://demo-api.kalshi.co/trade-api/v2",
 ]
+# Union, read-host first: existing GET-only callers that take
+# KALSHI_DEMO_BASE_URLS[0] now land on the correct host by construction.
+KALSHI_DEMO_BASE_URLS = (
+    KALSHI_DEMO_READ_BASE_URLS + KALSHI_DEMO_TRADE_BASE_URLS
+    + KALSHI_DEMO_SHARED_BASE_URLS
+)
 KALSHI_DEMO_WS_URLS = [
     "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
     "wss://demo-api.kalshi.co/trade-api/ws/v2",
@@ -227,6 +251,15 @@ class Config:
         # on main ("Will the Nasdaq-100 be above 29989.99 at the end of
         # Dec 29, 2026...", 2,612 rows in the merged DB — all titles verified):
         "KXNASDAQ": "Finance",
+        # Fifth wave (session arena/2f20767d, 2026-12-29; every title below
+        # verified in the stored demo DB audit): Truth Social endorsement
+        # counts ("Will Trump endorse at least 3 people on Truth Social
+        # this week?"), Mamdani executive-order counts, VoteHub approval
+        # thresholds, daily copper close prices, Northstar snow totals
+        # ("Above 255 inches"), Israeli league game winners/ties.
+        "KXTRUMPENDORSEMENTS": "Politics", "KXMAMDANIEO": "Politics",
+        "KXTRUMPVH": "Politics", "KXCOPPERD": "Commodities",
+        "KXNORTHSTARSNOW": "Weather", "KXISRNLGAME": "Soccer",
     })
 
     @classmethod

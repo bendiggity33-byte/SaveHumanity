@@ -1,0 +1,1395 @@
+{
+  "spec_sha256": "1d8de28bf36b66fb13bf2506ebab40abc5614fa175dfc7694cd081b75e253dd2",
+  "frozen_at": "2026-12-29T02:56:25.446423+00:00",
+  "session": "sh73ffd36c",
+  "fee_rate": 0.07,
+  "gates": [
+    "FRESHNESS",
+    "PROVENANCE",
+    "EDGE_EV",
+    "AGREEMENT",
+    "LUCK_BAND",
+    "SAMPLE_MC",
+    "INJURY_RISK",
+    "LIQUIDITY",
+    "CONCENTRATION",
+    "RISK_LIMITS"
+  ],
+  "hard_gates": [
+    "PROVENANCE",
+    "RISK_LIMITS"
+  ],
+  "mc_sims": 20000,
+  "specs": [
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.0,
+      "id": "blend|open|edge0.00|gates0.00",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.6,
+      "id": "blend|open|edge0.00|gates0.60",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.75,
+      "id": "blend|open|edge0.00|gates0.75",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.8,
+      "id": "blend|open|edge0.00|gates0.80",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.9,
+      "id": "blend|open|edge0.00|gates0.90",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 1.0,
+      "id": "blend|open|edge0.00|gates1.00",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.0,
+      "id": "blend|open|edge0.03|gates0.00",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.6,
+      "id": "blend|open|edge0.03|gates0.60",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.75,
+      "id": "blend|open|edge0.03|gates0.75",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.8,
+      "id": "blend|open|edge0.03|gates0.80",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.9,
+      "id": "blend|open|edge0.03|gates0.90",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 1.0,
+      "id": "blend|open|edge0.03|gates1.00",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.0,
+      "id": "blend|open|edge0.06|gates0.00",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.6,
+      "id": "blend|open|edge0.06|gates0.60",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.75,
+      "id": "blend|open|edge0.06|gates0.75",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.8,
+      "id": "blend|open|edge0.06|gates0.80",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.9,
+      "id": "blend|open|edge0.06|gates0.90",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 1.0,
+      "id": "blend|open|edge0.06|gates1.00",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.0,
+      "id": "blend|open|edge0.10|gates0.00",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.6,
+      "id": "blend|open|edge0.10|gates0.60",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.75,
+      "id": "blend|open|edge0.10|gates0.75",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.8,
+      "id": "blend|open|edge0.10|gates0.80",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 0.9,
+      "id": "blend|open|edge0.10|gates0.90",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "blend",
+      "gate_threshold": 1.0,
+      "id": "blend|open|edge0.10|gates1.00",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.0,
+      "id": "blend|close|edge0.00|gates0.00",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.6,
+      "id": "blend|close|edge0.00|gates0.60",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.75,
+      "id": "blend|close|edge0.00|gates0.75",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.8,
+      "id": "blend|close|edge0.00|gates0.80",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.9,
+      "id": "blend|close|edge0.00|gates0.90",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 1.0,
+      "id": "blend|close|edge0.00|gates1.00",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.0,
+      "id": "blend|close|edge0.03|gates0.00",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.6,
+      "id": "blend|close|edge0.03|gates0.60",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.75,
+      "id": "blend|close|edge0.03|gates0.75",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.8,
+      "id": "blend|close|edge0.03|gates0.80",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.9,
+      "id": "blend|close|edge0.03|gates0.90",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 1.0,
+      "id": "blend|close|edge0.03|gates1.00",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.0,
+      "id": "blend|close|edge0.06|gates0.00",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.6,
+      "id": "blend|close|edge0.06|gates0.60",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.75,
+      "id": "blend|close|edge0.06|gates0.75",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.8,
+      "id": "blend|close|edge0.06|gates0.80",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.9,
+      "id": "blend|close|edge0.06|gates0.90",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 1.0,
+      "id": "blend|close|edge0.06|gates1.00",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.0,
+      "id": "blend|close|edge0.10|gates0.00",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.6,
+      "id": "blend|close|edge0.10|gates0.60",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.75,
+      "id": "blend|close|edge0.10|gates0.75",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.8,
+      "id": "blend|close|edge0.10|gates0.80",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 0.9,
+      "id": "blend|close|edge0.10|gates0.90",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "close",
+      "estimator": "blend",
+      "gate_threshold": 1.0,
+      "id": "blend|close|edge0.10|gates1.00",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.0,
+      "id": "elo|open|edge0.00|gates0.00",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.6,
+      "id": "elo|open|edge0.00|gates0.60",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.75,
+      "id": "elo|open|edge0.00|gates0.75",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.8,
+      "id": "elo|open|edge0.00|gates0.80",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.9,
+      "id": "elo|open|edge0.00|gates0.90",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 1.0,
+      "id": "elo|open|edge0.00|gates1.00",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.0,
+      "id": "elo|open|edge0.03|gates0.00",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.6,
+      "id": "elo|open|edge0.03|gates0.60",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.75,
+      "id": "elo|open|edge0.03|gates0.75",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.8,
+      "id": "elo|open|edge0.03|gates0.80",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.9,
+      "id": "elo|open|edge0.03|gates0.90",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 1.0,
+      "id": "elo|open|edge0.03|gates1.00",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.0,
+      "id": "elo|open|edge0.06|gates0.00",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.6,
+      "id": "elo|open|edge0.06|gates0.60",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.75,
+      "id": "elo|open|edge0.06|gates0.75",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.8,
+      "id": "elo|open|edge0.06|gates0.80",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.9,
+      "id": "elo|open|edge0.06|gates0.90",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 1.0,
+      "id": "elo|open|edge0.06|gates1.00",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.0,
+      "id": "elo|open|edge0.10|gates0.00",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.6,
+      "id": "elo|open|edge0.10|gates0.60",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.75,
+      "id": "elo|open|edge0.10|gates0.75",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.8,
+      "id": "elo|open|edge0.10|gates0.80",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 0.9,
+      "id": "elo|open|edge0.10|gates0.90",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "elo",
+      "gate_threshold": 1.0,
+      "id": "elo|open|edge0.10|gates1.00",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.0,
+      "id": "elo|close|edge0.00|gates0.00",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.6,
+      "id": "elo|close|edge0.00|gates0.60",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.75,
+      "id": "elo|close|edge0.00|gates0.75",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.8,
+      "id": "elo|close|edge0.00|gates0.80",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.9,
+      "id": "elo|close|edge0.00|gates0.90",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 1.0,
+      "id": "elo|close|edge0.00|gates1.00",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.0,
+      "id": "elo|close|edge0.03|gates0.00",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.6,
+      "id": "elo|close|edge0.03|gates0.60",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.75,
+      "id": "elo|close|edge0.03|gates0.75",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.8,
+      "id": "elo|close|edge0.03|gates0.80",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.9,
+      "id": "elo|close|edge0.03|gates0.90",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 1.0,
+      "id": "elo|close|edge0.03|gates1.00",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.0,
+      "id": "elo|close|edge0.06|gates0.00",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.6,
+      "id": "elo|close|edge0.06|gates0.60",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.75,
+      "id": "elo|close|edge0.06|gates0.75",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.8,
+      "id": "elo|close|edge0.06|gates0.80",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.9,
+      "id": "elo|close|edge0.06|gates0.90",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 1.0,
+      "id": "elo|close|edge0.06|gates1.00",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.0,
+      "id": "elo|close|edge0.10|gates0.00",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.6,
+      "id": "elo|close|edge0.10|gates0.60",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.75,
+      "id": "elo|close|edge0.10|gates0.75",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.8,
+      "id": "elo|close|edge0.10|gates0.80",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 0.9,
+      "id": "elo|close|edge0.10|gates0.90",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "close",
+      "estimator": "elo",
+      "gate_threshold": 1.0,
+      "id": "elo|close|edge0.10|gates1.00",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.0,
+      "id": "diff|open|edge0.00|gates0.00",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.6,
+      "id": "diff|open|edge0.00|gates0.60",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.75,
+      "id": "diff|open|edge0.00|gates0.75",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.8,
+      "id": "diff|open|edge0.00|gates0.80",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.9,
+      "id": "diff|open|edge0.00|gates0.90",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 1.0,
+      "id": "diff|open|edge0.00|gates1.00",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.0,
+      "id": "diff|open|edge0.03|gates0.00",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.6,
+      "id": "diff|open|edge0.03|gates0.60",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.75,
+      "id": "diff|open|edge0.03|gates0.75",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.8,
+      "id": "diff|open|edge0.03|gates0.80",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.9,
+      "id": "diff|open|edge0.03|gates0.90",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 1.0,
+      "id": "diff|open|edge0.03|gates1.00",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.0,
+      "id": "diff|open|edge0.06|gates0.00",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.6,
+      "id": "diff|open|edge0.06|gates0.60",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.75,
+      "id": "diff|open|edge0.06|gates0.75",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.8,
+      "id": "diff|open|edge0.06|gates0.80",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.9,
+      "id": "diff|open|edge0.06|gates0.90",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 1.0,
+      "id": "diff|open|edge0.06|gates1.00",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.0,
+      "id": "diff|open|edge0.10|gates0.00",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.6,
+      "id": "diff|open|edge0.10|gates0.60",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.75,
+      "id": "diff|open|edge0.10|gates0.75",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.8,
+      "id": "diff|open|edge0.10|gates0.80",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 0.9,
+      "id": "diff|open|edge0.10|gates0.90",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "diff",
+      "gate_threshold": 1.0,
+      "id": "diff|open|edge0.10|gates1.00",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.0,
+      "id": "diff|close|edge0.00|gates0.00",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.6,
+      "id": "diff|close|edge0.00|gates0.60",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.75,
+      "id": "diff|close|edge0.00|gates0.75",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.8,
+      "id": "diff|close|edge0.00|gates0.80",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.9,
+      "id": "diff|close|edge0.00|gates0.90",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 1.0,
+      "id": "diff|close|edge0.00|gates1.00",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.0,
+      "id": "diff|close|edge0.03|gates0.00",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.6,
+      "id": "diff|close|edge0.03|gates0.60",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.75,
+      "id": "diff|close|edge0.03|gates0.75",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.8,
+      "id": "diff|close|edge0.03|gates0.80",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.9,
+      "id": "diff|close|edge0.03|gates0.90",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 1.0,
+      "id": "diff|close|edge0.03|gates1.00",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.0,
+      "id": "diff|close|edge0.06|gates0.00",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.6,
+      "id": "diff|close|edge0.06|gates0.60",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.75,
+      "id": "diff|close|edge0.06|gates0.75",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.8,
+      "id": "diff|close|edge0.06|gates0.80",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.9,
+      "id": "diff|close|edge0.06|gates0.90",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 1.0,
+      "id": "diff|close|edge0.06|gates1.00",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.0,
+      "id": "diff|close|edge0.10|gates0.00",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.6,
+      "id": "diff|close|edge0.10|gates0.60",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.75,
+      "id": "diff|close|edge0.10|gates0.75",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.8,
+      "id": "diff|close|edge0.10|gates0.80",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 0.9,
+      "id": "diff|close|edge0.10|gates0.90",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "close",
+      "estimator": "diff",
+      "gate_threshold": 1.0,
+      "id": "diff|close|edge0.10|gates1.00",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.0,
+      "id": "blend_shrunk_open|open|edge0.00|gates0.00",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.6,
+      "id": "blend_shrunk_open|open|edge0.00|gates0.60",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.75,
+      "id": "blend_shrunk_open|open|edge0.00|gates0.75",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.8,
+      "id": "blend_shrunk_open|open|edge0.00|gates0.80",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.9,
+      "id": "blend_shrunk_open|open|edge0.00|gates0.90",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 1.0,
+      "id": "blend_shrunk_open|open|edge0.00|gates1.00",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.0,
+      "id": "blend_shrunk_open|open|edge0.03|gates0.00",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.6,
+      "id": "blend_shrunk_open|open|edge0.03|gates0.60",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.75,
+      "id": "blend_shrunk_open|open|edge0.03|gates0.75",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.8,
+      "id": "blend_shrunk_open|open|edge0.03|gates0.80",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.9,
+      "id": "blend_shrunk_open|open|edge0.03|gates0.90",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 1.0,
+      "id": "blend_shrunk_open|open|edge0.03|gates1.00",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.0,
+      "id": "blend_shrunk_open|open|edge0.06|gates0.00",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.6,
+      "id": "blend_shrunk_open|open|edge0.06|gates0.60",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.75,
+      "id": "blend_shrunk_open|open|edge0.06|gates0.75",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.8,
+      "id": "blend_shrunk_open|open|edge0.06|gates0.80",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.9,
+      "id": "blend_shrunk_open|open|edge0.06|gates0.90",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 1.0,
+      "id": "blend_shrunk_open|open|edge0.06|gates1.00",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.0,
+      "id": "blend_shrunk_open|open|edge0.10|gates0.00",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.6,
+      "id": "blend_shrunk_open|open|edge0.10|gates0.60",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.75,
+      "id": "blend_shrunk_open|open|edge0.10|gates0.75",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.8,
+      "id": "blend_shrunk_open|open|edge0.10|gates0.80",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 0.9,
+      "id": "blend_shrunk_open|open|edge0.10|gates0.90",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "blend_shrunk_open",
+      "gate_threshold": 1.0,
+      "id": "blend_shrunk_open|open|edge0.10|gates1.00",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.0,
+      "id": "market_open|open|edge0.00|gates0.00",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.6,
+      "id": "market_open|open|edge0.00|gates0.60",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.75,
+      "id": "market_open|open|edge0.00|gates0.75",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.8,
+      "id": "market_open|open|edge0.00|gates0.80",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.9,
+      "id": "market_open|open|edge0.00|gates0.90",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 1.0,
+      "id": "market_open|open|edge0.00|gates1.00",
+      "min_edge": 0.0
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.0,
+      "id": "market_open|open|edge0.03|gates0.00",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.6,
+      "id": "market_open|open|edge0.03|gates0.60",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.75,
+      "id": "market_open|open|edge0.03|gates0.75",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.8,
+      "id": "market_open|open|edge0.03|gates0.80",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.9,
+      "id": "market_open|open|edge0.03|gates0.90",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 1.0,
+      "id": "market_open|open|edge0.03|gates1.00",
+      "min_edge": 0.03
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.0,
+      "id": "market_open|open|edge0.06|gates0.00",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.6,
+      "id": "market_open|open|edge0.06|gates0.60",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.75,
+      "id": "market_open|open|edge0.06|gates0.75",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.8,
+      "id": "market_open|open|edge0.06|gates0.80",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.9,
+      "id": "market_open|open|edge0.06|gates0.90",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 1.0,
+      "id": "market_open|open|edge0.06|gates1.00",
+      "min_edge": 0.06
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.0,
+      "id": "market_open|open|edge0.10|gates0.00",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.6,
+      "id": "market_open|open|edge0.10|gates0.60",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.75,
+      "id": "market_open|open|edge0.10|gates0.75",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.8,
+      "id": "market_open|open|edge0.10|gates0.80",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.9,
+      "id": "market_open|open|edge0.10|gates0.90",
+      "min_edge": 0.1
+    },
+    {
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 1.0,
+      "id": "market_open|open|edge0.10|gates1.00",
+      "min_edge": 0.1
+    },
+    {
+      "baseline": "favorite",
+      "entry": "close",
+      "estimator": "market_close",
+      "gate_threshold": 0.0,
+      "id": "BASE|favorite_close|always",
+      "min_edge": -1.0
+    },
+    {
+      "baseline": "home",
+      "entry": "close",
+      "estimator": "market_close",
+      "gate_threshold": 0.0,
+      "id": "BASE|home_close|always",
+      "min_edge": -1.0
+    },
+    {
+      "baseline": "favorite",
+      "entry": "open",
+      "estimator": "market_open",
+      "gate_threshold": 0.0,
+      "id": "BASE|favorite_open|always",
+      "min_edge": -1.0
+    }
+  ],
+  "train_fraction": 0.4,
+  "unit_stake_usd": 10.0
+}

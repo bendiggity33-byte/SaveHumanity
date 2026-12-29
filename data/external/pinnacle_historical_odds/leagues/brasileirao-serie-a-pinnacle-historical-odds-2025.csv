@@ -1,0 +1,338 @@
+match_id,sport,league,season,date,start_time_utc,home,away,home_score,away_score,result,open_home,open_draw,open_away,close_home,close_draw,close_away,open_prob_home,close_prob_home,close_prob_draw,close_prob_away,margin_pct,prob_move_pts,favorite,favorite_won
+6Lg7utWP,Soccer,Brasileirão Série A,2025,2025-03-29,2025-03-29T21:30:00Z,Gremio,Atletico-MG,2,1,home,2.25,3.17,3.32,2.74,3.11,2.88,0.4188,0.3531,0.3111,0.3359,3.37,-6.58,home,True
+MXJ3LKvf,Soccer,Brasileirão Série A,2025,2025-03-29,2025-03-29T21:30:00Z,Sao Paulo,Sport Recife,0,0,draw,1.42,4.4,7.14,1.78,3.41,5.5,0.6572,0.5418,0.2828,0.1754,3.69,-11.54,home,False
+QPGKHxvJ,Soccer,Brasileirão Série A,2025,2025-03-29,2025-03-29T21:30:00Z,Cruzeiro,Mirassol,2,1,home,1.66,3.34,6.05,1.6,3.62,7.31,0.5645,0.6021,0.2661,0.1318,3.8,3.76,home,True
+WpngWygC,Soccer,Brasileirão Série A,2025,2025-03-29,2025-03-29T21:30:00Z,Juventude,Vitoria,2,0,home,2.14,3.36,3.37,2.21,3.17,3.77,0.4402,0.4379,0.3053,0.2567,3.32,-0.22,home,True
+bXmoYcOa,Soccer,Brasileirão Série A,2025,2025-03-29,2025-03-29T21:30:00Z,Fortaleza,Fluminense,2,0,home,2.21,3.02,3.62,2.52,3.02,3.28,0.4269,0.3842,0.3206,0.2952,3.28,-4.27,home,True
+4dmw5afD,Soccer,Brasileirão Série A,2025,2025-03-29,2025-03-30T00:00:00Z,Flamengo RJ,Internacional,1,1,draw,2.02,3.27,3.82,1.82,3.51,4.96,0.4659,0.5304,0.275,0.1946,3.6,6.45,home,False
+lKLeNtAs,Soccer,Brasileirão Série A,2025,2025-03-30,2025-03-30T19:00:00Z,Palmeiras,Botafogo RJ,0,0,draw,1.92,3.37,4.08,1.7,3.59,5.89,0.4901,0.5675,0.2687,0.1638,3.66,7.74,home,False
+W2uPS2nK,Soccer,Brasileirão Série A,2025,2025-03-30,2025-03-30T21:30:00Z,Vasco,Santos,2,1,home,2.28,3.2,3.24,2.33,3.13,3.51,0.4139,0.4152,0.3091,0.2756,3.36,0.14,home,True
+25fxzKgm,Soccer,Brasileirão Série A,2025,2025-03-30,2025-03-30T23:00:00Z,Bahia,Corinthians,1,1,draw,2.3,3.28,3.12,1.8,3.56,5.04,0.4101,0.5368,0.2714,0.1917,3.49,12.67,home,False
+IaDCJb96,Soccer,Brasileirão Série A,2025,2025-03-31,2025-03-31T23:00:00Z,Bragantino,Ceara,2,2,draw,1.98,3.34,3.86,1.99,3.35,4.28,0.4749,0.4857,0.2885,0.2258,3.47,1.08,home,False
+pAm3cEiB,Soccer,Brasileirão Série A,2025,2025-04-05,2025-04-05T21:30:00Z,Ceara,Gremio,2,0,home,2.44,3.19,2.97,2.14,3.19,3.96,0.3866,0.4522,0.3034,0.2444,3.33,6.56,home,True
+xO8Kncwg,Soccer,Brasileirão Série A,2025,2025-04-05,2025-04-05T21:30:00Z,Corinthians,Vasco,3,0,home,1.63,3.89,5.12,1.58,3.91,6.62,0.5756,0.6087,0.246,0.1453,3.97,3.32,home,True
+G8KBlJ8t,Soccer,Brasileirão Série A,2025,2025-04-05,2025-04-06T00:00:00Z,Botafogo RJ,Juventude,2,0,home,1.53,3.86,6.4,1.39,4.61,9.73,0.6115,0.6923,0.2088,0.0989,3.91,8.09,home,True
+ET3qsg7U,Soccer,Brasileirão Série A,2025,2025-04-06,2025-04-06T19:00:00Z,Atletico-MG,Sao Paulo,0,0,draw,2.36,2.87,3.47,2.02,3.03,4.74,0.3996,0.4778,0.3185,0.2036,3.61,7.82,home,False
+SCu2UFNO,Soccer,Brasileirão Série A,2025,2025-04-06,2025-04-06T19:00:00Z,Fluminense,Bragantino,2,1,home,1.99,3.26,3.96,1.86,3.37,4.94,0.4733,0.5186,0.2862,0.1952,3.68,4.53,home,True
+GUen1dhn,Soccer,Brasileirão Série A,2025,2025-04-06,2025-04-06T21:30:00Z,Internacional,Cruzeiro,3,0,home,1.74,3.52,4.8,1.62,3.77,6.53,0.5386,0.596,0.2561,0.1479,3.57,5.75,home,True
+OfafazNb,Soccer,Brasileirão Série A,2025,2025-04-06,2025-04-06T21:30:00Z,Vitoria,Flamengo RJ,1,2,away,3.52,3.2,2.15,5.52,3.36,1.79,0.2676,0.1746,0.2869,0.5385,3.74,-9.3,away,True
+j9Fzu6yp,Soccer,Brasileirão Série A,2025,2025-04-06,2025-04-06T21:30:00Z,Sport Recife,Palmeiras,1,2,away,5.83,3.43,1.66,3.2,3.0,2.59,0.161,0.3028,0.323,0.3742,3.19,14.18,away,True
+tG5yqFxI,Soccer,Brasileirão Série A,2025,2025-04-06,2025-04-06T21:30:00Z,Mirassol,Fortaleza,1,1,draw,3.27,3.12,2.31,2.36,3.04,3.58,0.2887,0.4106,0.3187,0.2707,3.2,12.19,home,False
+plCSpy85,Soccer,Brasileirão Série A,2025,2025-04-06,2025-04-06T23:30:00Z,Santos,Bahia,2,2,draw,1.92,3.35,4.11,2.11,3.15,4.11,0.4901,0.458,0.3068,0.2351,3.47,-3.21,home,False
+Cd7a4M4e,Soccer,Brasileirão Série A,2025,2025-04-12,2025-04-12T19:00:00Z,Juventude,Ceara,2,1,home,2.14,3.17,3.58,2.3,3.12,3.6,0.44,0.4209,0.3103,0.2689,3.31,-1.91,home,True
+CxqIiqLk,Soccer,Brasileirão Série A,2025,2025-04-12,2025-04-12T19:00:00Z,Bragantino,Botafogo RJ,1,0,home,3.09,2.85,2.59,3.05,3.11,2.61,0.3051,0.3175,0.3114,0.3711,3.26,1.24,away,False
+Kv4waRSF,Soccer,Brasileirão Série A,2025,2025-04-12,2025-04-12T21:30:00Z,Palmeiras,Corinthians,2,0,home,1.68,3.75,4.85,1.79,3.4,5.41,0.5573,0.5384,0.2835,0.1781,3.76,-1.89,home,True
+OCAU0mb3,Soccer,Brasileirão Série A,2025,2025-04-12,2025-04-13T00:00:00Z,Vasco,Sport Recife,3,1,home,1.88,3.33,4.32,1.97,3.36,4.33,0.5001,0.4899,0.2872,0.2229,3.62,-1.02,home,True
+nFNKB4CL,Soccer,Brasileirão Série A,2025,2025-04-13,2025-04-13T19:00:00Z,Bahia,Mirassol,1,1,draw,1.5,4.16,6.2,1.5,4.21,7.48,0.624,0.6423,0.2289,0.1288,3.79,1.83,home,False
+E1PCDQs9,Soccer,Brasileirão Série A,2025,2025-04-13,2025-04-13T20:30:00Z,Gremio,Flamengo RJ,0,2,away,3.07,3.25,2.34,4.78,3.54,1.84,0.3071,0.2021,0.2729,0.525,3.52,-10.5,away,True
+S47oc5cS,Soccer,Brasileirão Série A,2025,2025-04-13,2025-04-13T20:30:00Z,Sao Paulo,Cruzeiro,1,1,draw,2.05,3.15,3.88,1.91,3.23,4.94,0.4589,0.5056,0.299,0.1955,3.56,4.67,home,False
+WINrwp6d,Soccer,Brasileirão Série A,2025,2025-04-13,2025-04-13T22:30:00Z,Fluminense,Santos,1,0,home,2.02,3.25,3.83,1.81,3.34,5.42,0.4653,0.5331,0.2889,0.178,3.64,6.77,home,True
+6a4i6rzq,Soccer,Brasileirão Série A,2025,2025-04-13,2025-04-13T23:00:00Z,Fortaleza,Internacional,0,0,draw,2.63,3.07,2.83,3.08,3.14,2.57,0.3589,0.3145,0.3085,0.3769,3.23,-4.44,away,False
+bgsQkNk2,Soccer,Brasileirão Série A,2025,2025-04-13,2025-04-13T23:30:00Z,Atletico-MG,Vitoria,2,2,draw,1.74,3.46,4.91,1.57,3.92,6.85,0.5384,0.6136,0.2458,0.1406,3.8,7.52,home,False
+EaA6F7Ug,Soccer,Brasileirão Série A,2025,2025-04-15,2025-04-16T00:30:00Z,Ceara,Vasco,2,1,home,2.42,3.03,3.16,2.26,3.21,3.59,0.3899,0.4285,0.3017,0.2698,3.26,3.86,home,True
+0ImfQ3RE,Soccer,Brasileirão Série A,2025,2025-04-16,2025-04-16T21:30:00Z,Botafogo RJ,Sao Paulo,2,2,draw,1.79,3.45,4.62,1.85,3.19,5.46,0.5246,0.5212,0.3022,0.1766,3.72,-0.34,home,False
+bTcZGal1,Soccer,Brasileirão Série A,2025,2025-04-16,2025-04-16T22:00:00Z,Mirassol,Gremio,4,1,home,3.04,3.12,2.44,3.09,3.08,2.6,0.3105,0.3133,0.3143,0.3724,3.29,0.28,away,False
+nD8EDoa6,Soccer,Brasileirão Série A,2025,2025-04-16,2025-04-16T22:00:00Z,Sport Recife,Bragantino,0,1,away,2.23,3.2,3.33,2.48,3.23,3.12,0.4226,0.3902,0.2996,0.3102,3.33,-3.23,home,False
+dps3OsdR,Soccer,Brasileirão Série A,2025,2025-04-16,2025-04-16T22:30:00Z,Corinthians,Fluminense,0,2,away,2.03,3.05,4.11,2.26,3.06,3.79,0.4631,0.4283,0.3163,0.2554,3.31,-3.48,home,False
+lIQRMkxK,Soccer,Brasileirão Série A,2025,2025-04-16,2025-04-16T22:30:00Z,Internacional,Palmeiras,0,1,away,2.79,2.69,3.03,2.79,2.97,2.96,0.3381,0.347,0.326,0.3271,3.3,0.89,home,False
+K0HcHTas,Soccer,Brasileirão Série A,2025,2025-04-16,2025-04-17T00:30:00Z,Vitoria,Fortaleza,2,1,home,2.44,3.01,3.14,2.38,3.09,3.46,0.3864,0.4068,0.3133,0.2798,3.28,2.04,home,True
+YBe820Z7,Soccer,Brasileirão Série A,2025,2025-04-16,2025-04-17T00:30:00Z,Flamengo RJ,Juventude,6,0,home,1.29,5.24,9.84,1.21,6.58,15.69,0.7261,0.793,0.1458,0.0612,4.22,6.69,home,True
+hGSYILJl,Soccer,Brasileirão Série A,2025,2025-04-16,2025-04-17T00:30:00Z,Santos,Atletico-MG,2,0,home,2.65,3.16,2.73,2.53,3.17,3.1,0.356,0.3825,0.3053,0.3122,3.33,2.66,home,True
+6g1sFwJD,Soccer,Brasileirão Série A,2025,2025-04-17,2025-04-18T00:30:00Z,Cruzeiro,Bahia,3,0,home,2.44,3.21,2.96,2.33,3.11,3.54,0.3869,0.4154,0.3112,0.2734,3.32,2.85,home,True
+UZ6sHK5b,Soccer,Brasileirão Série A,2025,2025-04-19,2025-04-19T19:00:00Z,Corinthians,Sport Recife,2,1,home,1.41,4.5,7.24,1.77,3.44,5.55,0.6631,0.5454,0.2806,0.1739,3.58,-11.77,home,True
+8KIYItyn,Soccer,Brasileirão Série A,2025,2025-04-19,2025-04-19T21:30:00Z,Vasco,Flamengo RJ,0,0,draw,5.33,3.69,1.65,9.08,4.26,1.44,0.1762,0.106,0.2259,0.6682,3.93,-7.03,away,False
+OdSGVJKi,Soccer,Brasileirão Série A,2025,2025-04-19,2025-04-20T00:00:00Z,Gremio,Internacional,1,1,draw,2.97,3.12,2.48,3.49,3.0,2.42,0.3175,0.2774,0.3227,0.4,3.31,-4.02,away,False
+ppxuQFlT,Soccer,Brasileirão Série A,2025,2025-04-20,2025-04-20T14:00:00Z,Juventude,Mirassol,2,2,draw,2.04,3.25,3.77,2.43,3.08,3.37,0.4611,0.3984,0.3143,0.2873,3.29,-6.27,home,False
+8lpU7GSp,Soccer,Brasileirão Série A,2025,2025-04-20,2025-04-20T19:00:00Z,Atletico-MG,Botafogo RJ,1,0,home,2.68,3.01,2.81,2.24,3.36,3.46,0.3516,0.4321,0.2881,0.2798,3.31,8.05,home,True
+Gj5kFbzB,Soccer,Brasileirão Série A,2025,2025-04-20,2025-04-20T19:00:00Z,Sao Paulo,Santos,2,1,home,1.95,3.21,4.18,2.38,2.95,3.66,0.4822,0.407,0.3284,0.2647,3.24,-7.52,home,True
+ru2NBPTI,Soccer,Brasileirão Série A,2025,2025-04-20,2025-04-20T21:30:00Z,Fluminense,Vitoria,1,1,draw,1.68,3.6,5.13,1.68,3.56,6.15,0.5574,0.573,0.2704,0.1565,3.87,1.57,home,False
+xKYWRyKG,Soccer,Brasileirão Série A,2025,2025-04-20,2025-04-20T21:30:00Z,Fortaleza,Palmeiras,1,2,away,3.67,3.21,2.09,4.4,3.22,2.01,0.2565,0.2195,0.3,0.4805,3.53,-3.69,away,True
+CIbbDx5N,Soccer,Brasileirão Série A,2025,2025-04-20,2025-04-20T23:30:00Z,Bragantino,Cruzeiro,1,0,home,2.04,3.34,3.66,2.21,3.32,3.58,0.4612,0.438,0.2916,0.2704,3.3,-2.32,home,True
+G4pOTck4,Soccer,Brasileirão Série A,2025,2025-04-21,2025-04-21T23:00:00Z,Bahia,Ceara,1,0,home,1.73,3.44,5.07,1.81,3.73,4.62,0.5423,0.5328,0.2585,0.2087,3.7,-0.95,home,True
+UToYfzl3,Soccer,Brasileirão Série A,2025,2025-04-26,2025-04-26T19:00:00Z,Internacional,Juventude,3,1,home,1.41,4.45,7.32,1.4,4.77,8.52,0.6625,0.686,0.2013,0.1127,4.13,2.35,home,True
+8O0wZhRq,Soccer,Brasileirão Série A,2025,2025-04-26,2025-04-26T21:30:00Z,Mirassol,Atletico-MG,2,2,draw,3.32,3.16,2.26,3.31,3.11,2.44,0.2841,0.2923,0.3111,0.3966,3.35,0.82,away,False
+b9wkihmS,Soccer,Brasileirão Série A,2025,2025-04-26,2025-04-26T21:30:00Z,Ceara,Sao Paulo,1,1,draw,2.33,2.9,3.5,2.39,2.86,3.76,0.405,0.4046,0.3381,0.2572,3.4,-0.04,home,False
+UiUKoWAk,Soccer,Brasileirão Série A,2025,2025-04-26,2025-04-26T23:00:00Z,Sport Recife,Fortaleza,0,0,draw,2.4,3.09,3.13,2.05,3.29,4.14,0.3932,0.4721,0.2942,0.2338,3.33,7.89,home,False
+dO5crc4c,Soccer,Brasileirão Série A,2025,2025-04-26,2025-04-27T00:00:00Z,Botafogo RJ,Fluminense,2,0,home,2.26,2.89,3.67,2.17,3.07,4.06,0.417,0.4462,0.3154,0.2385,3.29,2.91,home,True
+4UIBKgCj,Soccer,Brasileirão Série A,2025,2025-04-27,2025-04-27T19:00:00Z,Flamengo RJ,Corinthians,4,0,home,1.57,3.88,5.76,1.48,4.3,7.7,0.5962,0.6509,0.224,0.1251,3.81,5.46,home,True
+2sptgEIF,Soccer,Brasileirão Série A,2025,2025-04-27,2025-04-27T21:30:00Z,Vitoria,Gremio,1,1,draw,2.44,3.08,3.08,2.41,3.13,3.34,0.3869,0.4014,0.309,0.2896,3.38,1.44,home,False
+GQLbtyZ9,Soccer,Brasileirão Série A,2025,2025-04-27,2025-04-27T21:30:00Z,Palmeiras,Bahia,0,1,away,1.63,3.97,4.98,1.57,4.1,6.6,0.5754,0.617,0.2363,0.1468,3.24,4.16,home,False
+Gl4oXWed,Soccer,Brasileirão Série A,2025,2025-04-27,2025-04-27T21:30:00Z,Cruzeiro,Vasco,1,0,home,1.89,3.52,4.0,2.27,3.05,3.77,0.4977,0.4262,0.3172,0.2566,3.36,-7.15,home,True
+OjP6vF3M,Soccer,Brasileirão Série A,2025,2025-04-27,2025-04-27T23:30:00Z,Santos,Bragantino,1,2,away,1.76,3.52,4.71,2.26,3.17,3.65,0.5337,0.4288,0.3057,0.2655,3.19,-10.49,home,False
+ATzemqnf,Soccer,Brasileirão Série A,2025,2025-05-02,2025-05-03T00:30:00Z,Sao Paulo,Fortaleza,0,0,draw,2.01,2.94,4.44,1.87,3.24,5.22,0.4681,0.5167,0.2982,0.1851,3.5,4.86,home,False
+Kbfw0MVa,Soccer,Brasileirão Série A,2025,2025-05-03,2025-05-03T21:30:00Z,Ceara,Vitoria,1,0,home,1.85,3.42,4.33,2.31,2.91,3.89,0.5081,0.4188,0.3325,0.2487,3.36,-8.93,home,True
+j7ITqAu2,Soccer,Brasileirão Série A,2025,2025-05-03,2025-05-03T21:30:00Z,Fluminense,Sport Recife,2,1,home,1.79,3.42,4.68,1.79,3.47,5.29,0.5247,0.5393,0.2782,0.1825,3.59,1.46,home,True
+xGxmk5Hs,Soccer,Brasileirão Série A,2025,2025-05-03,2025-05-03T21:30:00Z,Corinthians,Internacional,4,2,home,2.45,2.84,3.33,2.7,2.88,3.18,0.3849,0.3589,0.3364,0.3047,3.21,-2.6,home,True
+OW0U1r1m,Soccer,Brasileirão Série A,2025,2025-05-03,2025-05-04T00:00:00Z,Bahia,Botafogo RJ,1,0,home,2.21,3.17,3.42,2.0,3.39,4.15,0.4267,0.4826,0.2847,0.2326,3.59,5.59,home,True
+hlAb74wQ,Soccer,Brasileirão Série A,2025,2025-05-04,2025-05-04T19:00:00Z,Gremio,Santos,1,0,home,2.42,3.15,3.04,2.32,3.14,3.51,0.39,0.4167,0.3079,0.2754,3.44,2.67,home,True
+rFKE7DX8,Soccer,Brasileirão Série A,2025,2025-05-04,2025-05-04T19:00:00Z,Vasco,Palmeiras,0,1,away,4.29,3.1,1.97,6.68,3.76,1.61,0.2192,0.1444,0.2565,0.5991,3.68,-7.48,away,True
+ChXBq1oJ,Soccer,Brasileirão Série A,2025,2025-05-04,2025-05-04T21:30:00Z,Cruzeiro,Flamengo RJ,2,1,home,4.6,3.3,1.84,4.85,3.29,1.91,0.2043,0.1995,0.294,0.5065,3.37,-0.49,away,False
+6eU3oNG6,Soccer,Brasileirão Série A,2025,2025-05-05,2025-05-05T22:00:00Z,Bragantino,Mirassol,1,0,home,1.89,3.15,4.58,1.85,3.43,4.95,0.4969,0.5227,0.2819,0.1954,3.41,2.59,home,True
+hChob00C,Soccer,Brasileirão Série A,2025,2025-05-05,2025-05-05T23:00:00Z,Juventude,Atletico-MG,0,1,away,3.67,3.35,2.04,3.58,3.17,2.28,0.2568,0.2703,0.3053,0.4244,3.34,1.35,away,True
+hn9fPxaB,Soccer,Brasileirão Série A,2025,2025-05-10,2025-05-10T19:00:00Z,Fortaleza,Juventude,5,0,home,1.69,3.69,4.91,1.59,4.05,6.18,0.5549,0.6061,0.238,0.1559,3.77,5.12,home,True
+CSmLAwpI,Soccer,Brasileirão Série A,2025,2025-05-10,2025-05-10T21:30:00Z,Mirassol,Corinthians,2,1,home,2.53,3.29,2.77,2.87,3.07,2.79,0.3728,0.3374,0.3155,0.3471,3.26,-3.54,away,False
+O6HwTKan,Soccer,Brasileirão Série A,2025,2025-05-10,2025-05-10T21:30:00Z,Gremio,Bragantino,1,1,draw,2.57,3.31,2.71,2.71,3.2,2.84,0.367,0.357,0.3023,0.3407,3.36,-1.0,home,False
+WWKoRbUb,Soccer,Brasileirão Série A,2025,2025-05-10,2025-05-10T21:30:00Z,Vitoria,Vasco,2,1,home,2.18,3.22,3.42,1.98,3.43,4.21,0.4321,0.4884,0.2819,0.2297,3.41,5.63,home,True
+CE8ndvVO,Soccer,Brasileirão Série A,2025,2025-05-10,2025-05-11T00:00:00Z,Flamengo RJ,Bahia,1,0,home,1.51,4.05,6.28,1.4,4.62,9.18,0.6199,0.687,0.2082,0.1048,3.97,6.72,home,True
+v372NGTN,Soccer,Brasileirão Série A,2025,2025-05-11,2025-05-11T19:00:00Z,Sport Recife,Cruzeiro,0,4,away,2.02,3.28,3.8,2.51,3.03,3.28,0.4657,0.3856,0.3194,0.295,3.33,-8.01,home,False
+Ohx5ELpg,Soccer,Brasileirão Série A,2025,2025-05-11,2025-05-11T20:30:00Z,Palmeiras,Sao Paulo,1,0,home,1.6,3.6,6.04,1.77,3.39,5.7,0.585,0.5457,0.2849,0.1694,3.54,-3.94,home,True
+ptnT8HEU,Soccer,Brasileirão Série A,2025,2025-05-11,2025-05-11T20:30:00Z,Atletico-MG,Fluminense,3,2,home,2.05,3.07,4.01,1.94,3.32,4.56,0.4589,0.4976,0.2907,0.2117,3.6,3.86,home,True
+2wldGsGt,Soccer,Brasileirão Série A,2025,2025-05-11,2025-05-11T23:00:00Z,Botafogo RJ,Internacional,4,0,home,2.1,2.98,4.0,1.72,3.58,5.69,0.4485,0.5609,0.2695,0.1696,3.65,11.24,home,True
+WIuDCaF5,Soccer,Brasileirão Série A,2025,2025-05-12,2025-05-12T23:00:00Z,Santos,Ceara,0,0,draw,1.75,3.5,4.83,2.52,2.95,3.35,0.537,0.3837,0.3277,0.2886,3.43,-15.33,home,False
+vuZYHF8r,Soccer,Brasileirão Série A,2025,2025-05-17,2025-05-17T19:00:00Z,Ceara,Sport Recife,2,0,home,1.97,3.21,4.1,1.93,3.33,4.64,0.4775,0.5011,0.2904,0.2084,3.4,2.36,home,True
+jsyLubqh,Soccer,Brasileirão Série A,2025,2025-05-17,2025-05-17T21:30:00Z,Vasco,Fortaleza,3,0,home,2.35,2.78,3.64,2.49,2.99,3.38,0.4015,0.3892,0.3241,0.2867,3.19,-1.23,home,True
+h6XyxGrH,Soccer,Brasileirão Série A,2025,2025-05-17,2025-05-18T00:00:00Z,Sao Paulo,Gremio,2,1,home,1.75,3.36,5.03,1.64,3.74,6.26,0.5351,0.5881,0.2579,0.1541,3.69,5.29,home,True
+A9GANyoL,Soccer,Brasileirão Série A,2025,2025-05-18,2025-05-18T19:00:00Z,Bahia,Vitoria,2,1,home,1.61,3.79,5.46,1.71,3.63,5.6,0.5815,0.5629,0.2652,0.1719,3.88,-1.86,home,True
+n5xsGgwe,Soccer,Brasileirão Série A,2025,2025-05-18,2025-05-18T19:00:00Z,Juventude,Fluminense,1,1,draw,3.18,3.28,2.27,4.11,3.33,2.04,0.2967,0.2354,0.2905,0.4742,3.38,-6.13,away,False
+n9UTwxE4,Soccer,Brasileirão Série A,2025,2025-05-18,2025-05-18T19:00:00Z,Corinthians,Santos,1,0,home,1.98,3.27,3.98,2.17,3.11,3.97,0.4755,0.4456,0.3109,0.2435,3.43,-2.99,home,True
+CfpAJ7Sk,Soccer,Brasileirão Série A,2025,2025-05-18,2025-05-18T21:30:00Z,Bragantino,Palmeiras,1,2,away,2.86,3.03,2.63,4.04,3.23,2.1,0.3299,0.2395,0.2996,0.4608,3.33,-9.03,away,True
+bmlZHfio,Soccer,Brasileirão Série A,2025,2025-05-18,2025-05-18T21:30:00Z,Flamengo RJ,Botafogo RJ,0,0,draw,1.54,3.92,6.04,1.77,3.52,5.36,0.6069,0.5455,0.2743,0.1801,3.56,-6.13,home,False
+KKmIHoc2,Soccer,Brasileirão Série A,2025,2025-05-18,2025-05-18T23:30:00Z,Cruzeiro,Atletico-MG,0,0,draw,2.87,2.89,2.74,2.6,3.15,3.02,0.3289,0.3723,0.3073,0.3205,3.32,4.34,home,False
+xdI2PcG8,Soccer,Brasileirão Série A,2025,2025-05-18,2025-05-18T23:30:00Z,Internacional,Mirassol,1,1,draw,1.48,4.17,6.45,1.73,3.75,5.25,0.6312,0.5584,0.2576,0.184,3.52,-7.28,home,False
+8KQkEX77,Soccer,Brasileirão Série A,2025,2025-05-24,2025-05-24T21:30:00Z,Fluminense,Vasco,2,1,home,1.8,3.42,4.62,1.83,3.45,4.98,0.5219,0.5269,0.2795,0.1936,3.71,0.5,home,True
+QecGUhhl,Soccer,Brasileirão Série A,2025,2025-05-24,2025-05-24T21:30:00Z,Sao Paulo,Mirassol,0,2,away,1.72,3.4,5.26,1.72,3.53,5.78,0.5456,0.5603,0.273,0.1667,3.77,1.47,home,False
+UmfXQAiD,Soccer,Brasileirão Série A,2025,2025-05-24,2025-05-25T00:00:00Z,Atletico-MG,Corinthians,0,0,draw,1.71,3.58,4.91,1.74,3.5,5.73,0.5477,0.5553,0.2761,0.1686,3.49,0.76,home,False
+AqXJlEqK,Soccer,Brasileirão Série A,2025,2025-05-25,2025-05-25T14:00:00Z,Gremio,Bahia,1,0,home,2.57,3.11,2.87,2.46,3.23,3.15,0.3674,0.3933,0.2995,0.3072,3.36,2.59,home,True
+UPBpzFUQ,Soccer,Brasileirão Série A,2025,2025-05-25,2025-05-25T19:00:00Z,Palmeiras,Flamengo RJ,0,2,away,2.43,3.02,3.15,2.24,3.14,3.72,0.3882,0.4319,0.3081,0.26,3.37,4.37,home,False
+lbA6uA66,Soccer,Brasileirão Série A,2025,2025-05-25,2025-05-25T19:00:00Z,Sport Recife,Internacional,1,1,draw,2.8,3.21,2.56,2.59,3.08,3.09,0.3372,0.3733,0.3139,0.3129,3.44,3.61,home,False
+KIIkqh7s,Soccer,Brasileirão Série A,2025,2025-05-25,2025-05-25T21:30:00Z,Vitoria,Santos,0,1,away,2.2,3.05,3.59,2.27,3.1,3.71,0.4284,0.4266,0.3124,0.261,3.27,-0.18,home,False
+GpCbsWyf,Soccer,Brasileirão Série A,2025,2025-05-25,2025-05-25T23:30:00Z,Fortaleza,Cruzeiro,0,2,away,2.31,3.03,3.37,2.3,3.15,3.55,0.4085,0.4205,0.307,0.2724,3.39,1.2,home,False
+MNjPSWM0,Soccer,Brasileirão Série A,2025,2025-05-26,2025-05-26T23:00:00Z,Bragantino,Juventude,1,0,home,1.48,4.31,6.18,1.45,4.42,8.3,0.6318,0.6654,0.2183,0.1163,3.64,3.37,home,True
+2ZD8eMd4,Soccer,Brasileirão Série A,2025,2025-05-31,2025-05-31T21:30:00Z,Bahia,Sao Paulo,2,1,home,2.09,3.16,3.76,1.88,3.19,5.31,0.451,0.5146,0.3033,0.1822,3.37,6.36,home,True
+dEA01iTP,Soccer,Brasileirão Série A,2025,2025-05-31,2025-06-01T00:00:00Z,Vasco,Bragantino,0,2,away,2.35,3.11,3.19,2.46,3.25,3.13,0.4012,0.3933,0.2977,0.3091,3.37,-0.8,home,False
+pvqlhmjC,Soccer,Brasileirão Série A,2025,2025-06-01,2025-06-01T14:00:00Z,Mirassol,Sport Recife,1,0,home,2.11,3.13,3.74,1.87,3.39,4.86,0.4468,0.5164,0.2849,0.1987,3.55,6.97,home,True
+WE5PivdT,Soccer,Brasileirão Série A,2025,2025-06-01,2025-06-01T19:00:00Z,Juventude,Gremio,0,2,away,2.47,3.23,2.89,3.17,3.24,2.45,0.3818,0.3056,0.299,0.3954,3.23,-7.62,away,True
+lCkuf9La,Soccer,Brasileirão Série A,2025,2025-06-01,2025-06-01T19:00:00Z,Santos,Botafogo RJ,0,1,away,2.68,2.98,2.85,2.14,3.19,4.01,0.3522,0.4536,0.3043,0.2421,3.01,10.15,home,False
+Ol2Hg0RG,Soccer,Brasileirão Série A,2025,2025-06-01,2025-06-01T21:30:00Z,Ceara,Atletico-MG,0,1,away,3.12,3.01,2.45,2.8,2.95,2.97,0.3021,0.3458,0.3282,0.326,3.28,4.37,home,False
+pQ3FwlyJ,Soccer,Brasileirão Série A,2025,2025-06-01,2025-06-01T21:30:00Z,Flamengo RJ,Fortaleza,5,0,home,1.44,4.33,6.97,1.34,5.1,10.25,0.6497,0.7176,0.1886,0.0938,3.99,6.79,home,True
+tnnXeVjm,Soccer,Brasileirão Série A,2025,2025-06-01,2025-06-01T21:30:00Z,Corinthians,Vitoria,0,0,draw,1.7,3.56,5.06,1.72,3.41,6.08,0.5514,0.5595,0.2822,0.1583,3.91,0.81,home,False
+GQ5LZvzo,Soccer,Brasileirão Série A,2025,2025-06-01,2025-06-01T22:30:00Z,Cruzeiro,Palmeiras,2,1,home,3.98,2.78,2.22,3.06,2.95,2.72,0.2367,0.3162,0.328,0.3558,3.34,7.95,away,False
+f9A0crSi,Soccer,Brasileirão Série A,2025,2025-06-01,2025-06-01T23:30:00Z,Internacional,Fluminense,0,2,away,1.97,3.35,3.9,2.17,3.11,3.99,0.4777,0.4461,0.3113,0.2426,3.3,-3.16,home,False
+zRIyxy0E,Soccer,Brasileirão Série A,2025,2025-06-04,2025-06-04T23:00:00Z,Botafogo RJ,Ceara,3,2,home,1.62,3.78,5.43,1.57,3.87,7.1,0.5791,0.6147,0.2494,0.1359,3.62,3.56,home,True
+Uk7V0HYq,Soccer,Brasileirão Série A,2025,2025-06-12,2025-06-12T22:00:00Z,Bragantino,Bahia,0,3,away,2.08,2.96,4.08,2.3,3.14,3.58,0.452,0.4211,0.3084,0.2705,3.26,-3.09,home,False
+jw1XKxQF,Soccer,Brasileirão Série A,2025,2025-06-12,2025-06-12T22:00:00Z,Vitoria,Cruzeiro,0,0,draw,2.64,3.16,2.74,3.5,3.05,2.39,0.3573,0.2769,0.3177,0.4054,3.2,-8.04,away,False
+n5ftJGfS,Soccer,Brasileirão Série A,2025,2025-06-12,2025-06-12T22:30:00Z,Fortaleza,Santos,2,3,away,2.12,3.15,3.66,2.27,3.17,3.61,0.444,0.4265,0.3054,0.2682,3.3,-1.75,home,False
+IP2PMbe3,Soccer,Brasileirão Série A,2025,2025-06-12,2025-06-12T23:00:00Z,Gremio,Corinthians,1,1,draw,2.34,3.09,3.21,2.38,2.92,3.68,0.4022,0.4062,0.3311,0.2627,3.44,0.4,home,False
+2HKxae3d,Soccer,Brasileirão Série A,2025,2025-06-12,2025-06-13T00:30:00Z,Atletico-MG,Internacional,2,0,home,1.89,3.28,4.32,1.91,3.39,4.64,0.4966,0.5063,0.2853,0.2084,3.41,0.97,home,True
+pIVb6wBM,Soccer,Brasileirão Série A,2025,2025-06-12,2025-06-13T00:30:00Z,Sao Paulo,Vasco,1,3,away,1.89,3.37,4.18,1.9,3.18,5.17,0.4968,0.5089,0.3041,0.187,3.42,1.21,home,False
+422snFOE,Soccer,Brasileirão Série A,2025,2025-07-12,2025-07-12T19:30:00Z,Internacional,Vitoria,1,0,home,1.64,3.67,5.62,1.56,3.88,7.17,0.5751,0.6174,0.2482,0.1343,3.82,4.23,home,True
+xzZKBYn2,Soccer,Brasileirão Série A,2025,2025-07-12,2025-07-12T19:30:00Z,Flamengo RJ,Sao Paulo,2,0,home,1.32,4.81,10.37,1.46,4.12,9.18,0.7134,0.6608,0.2342,0.1051,3.66,-5.27,home,True
+4tR6Zyu9,Soccer,Brasileirão Série A,2025,2025-07-12,2025-07-12T21:30:00Z,Vasco,Botafogo RJ,0,2,away,3.17,3.12,2.36,3.8,3.18,2.19,0.2977,0.2544,0.3041,0.4415,3.42,-4.32,away,True
+A1UET68m,Soccer,Brasileirão Série A,2025,2025-07-12,2025-07-13T00:00:00Z,Bahia,Atletico-MG,2,1,home,2.28,3.37,3.09,2.13,3.13,4.08,0.4142,0.454,0.309,0.237,3.41,3.98,home,True
+08KFXF9L,Soccer,Brasileirão Série A,2025,2025-07-13,2025-07-13T22:00:00Z,Corinthians,Bragantino,1,2,away,2.12,3.28,3.53,1.96,3.32,4.5,0.4451,0.4936,0.2914,0.215,3.36,4.85,home,False
+O6PfOBW7,Soccer,Brasileirão Série A,2025,2025-07-13,2025-07-13T23:30:00Z,Cruzeiro,Gremio,4,1,home,1.78,3.37,4.88,1.62,3.77,6.51,0.5283,0.5958,0.256,0.1483,3.61,6.75,home,True
+jBxNRpw0,Soccer,Brasileirão Série A,2025,2025-07-13,2025-07-13T23:30:00Z,Fortaleza,Ceara,0,1,away,2.21,3.05,3.57,2.3,3.02,3.72,0.4267,0.4202,0.32,0.2598,3.47,-0.65,home,False
+OOzVPO7C,Soccer,Brasileirão Série A,2025,2025-07-14,2025-07-14T23:00:00Z,Juventude,Sport Recife,2,0,home,2.99,3.12,2.47,2.86,3.06,2.79,0.3156,0.3379,0.3158,0.3463,3.49,2.23,away,False
+WUcdtphg,Soccer,Brasileirão Série A,2025,2025-07-16,2025-07-16T22:00:00Z,Palmeiras,Mirassol,1,1,draw,1.41,4.33,8.21,1.4,4.58,9.48,0.6678,0.6881,0.2103,0.1016,3.81,2.02,home,False
+fXdpyAXA,Soccer,Brasileirão Série A,2025,2025-07-16,2025-07-16T22:30:00Z,Ceara,Corinthians,0,1,away,2.46,2.98,3.16,2.47,2.93,3.49,0.384,0.392,0.3305,0.2775,3.27,0.8,home,False
+Iod4vOM5,Soccer,Brasileirão Série A,2025,2025-07-16,2025-07-16T23:00:00Z,Santos,Flamengo RJ,1,0,home,4.44,3.41,1.84,4.61,3.39,1.92,0.2121,0.21,0.2856,0.5043,3.27,-0.2,away,False
+AF9mr6Nt,Soccer,Brasileirão Série A,2025,2025-07-16,2025-07-17T00:30:00Z,Botafogo RJ,Vitoria,0,0,draw,1.56,3.92,5.95,1.37,4.9,9.79,0.6024,0.7045,0.197,0.0986,3.62,10.21,home,False
+EDkDx2iI,Soccer,Brasileirão Série A,2025,2025-07-16,2025-07-17T00:30:00Z,Bragantino,Sao Paulo,2,2,draw,2.09,3.13,3.85,2.56,2.92,3.33,0.4524,0.378,0.3314,0.2906,3.34,-7.44,home,False
+KjUwO2xP,Soccer,Brasileirão Série A,2025,2025-07-17,2025-07-17T22:30:00Z,Fluminense,Cruzeiro,0,2,away,2.05,3.21,3.83,2.42,2.98,3.5,0.46,0.3994,0.3244,0.2762,3.45,-6.06,home,False
+06uRqvGr,Soccer,Brasileirão Série A,2025,2025-07-19,2025-07-19T19:00:00Z,Fortaleza,Bahia,1,1,draw,2.52,3.06,2.98,2.99,3.18,2.6,0.3746,0.3236,0.3043,0.3721,3.35,-5.11,away,False
+EyUAiVHi,Soccer,Brasileirão Série A,2025,2025-07-19,2025-07-19T20:30:00Z,Vasco,Gremio,1,1,draw,2.15,3.21,3.54,2.18,3.15,3.88,0.4391,0.4437,0.307,0.2493,3.39,0.45,home,False
+lUjSoRoT,Soccer,Brasileirão Série A,2025,2025-07-19,2025-07-19T21:30:00Z,Mirassol,Santos,3,0,home,2.49,2.99,3.1,2.77,3.11,2.85,0.3794,0.3493,0.3111,0.3395,3.34,-3.0,home,True
+SE2JmmHG,Soccer,Brasileirão Série A,2025,2025-07-19,2025-07-20T00:00:00Z,Sao Paulo,Corinthians,2,0,home,2.35,2.68,3.85,2.27,2.85,4.14,0.402,0.4265,0.3397,0.2338,3.3,2.44,home,True
+YiPp481c,Soccer,Brasileirão Série A,2025,2025-07-20,2025-07-20T14:00:00Z,Internacional,Ceara,1,0,home,1.64,3.64,5.58,1.62,3.76,6.54,0.5732,0.5957,0.2567,0.1476,3.61,2.25,home,True
+65Nh2nW9,Soccer,Brasileirão Série A,2025,2025-07-20,2025-07-20T19:00:00Z,Vitoria,Bragantino,1,0,home,2.58,3.0,2.96,2.49,3.03,3.32,0.3661,0.3888,0.3195,0.2916,3.28,2.28,home,True
+KCsbt59j,Soccer,Brasileirão Série A,2025,2025-07-20,2025-07-20T19:00:00Z,Cruzeiro,Juventude,4,0,home,1.28,5.18,11.42,1.33,5.03,11.58,0.7357,0.725,0.1917,0.0833,3.7,-1.07,home,True
+8WrZsIpe,Soccer,Brasileirão Série A,2025,2025-07-20,2025-07-20T20:30:00Z,Sport Recife,Botafogo RJ,0,1,away,3.51,3.14,2.19,3.85,3.2,2.17,0.2688,0.2514,0.3025,0.4461,3.31,-1.74,away,True
+KlaBk9n4,Soccer,Brasileirão Série A,2025,2025-07-20,2025-07-20T20:30:00Z,Palmeiras,Atletico-MG,3,2,home,1.69,3.71,4.97,1.73,3.51,5.75,0.5569,0.5575,0.2748,0.1677,3.68,0.06,home,True
+MssPTRPp,Soccer,Brasileirão Série A,2025,2025-07-20,2025-07-20T22:30:00Z,Flamengo RJ,Fluminense,1,0,home,1.65,3.71,5.43,1.76,3.37,5.83,0.5719,0.5482,0.2863,0.1655,3.64,-2.37,home,True
+OMXk9fqf,Soccer,Brasileirão Série A,2025,2025-07-23,2025-07-23T22:00:00Z,Ceara,Mirassol,0,2,away,2.09,3.14,3.83,2.19,3.11,3.91,0.4522,0.4416,0.311,0.2474,3.39,-1.06,home,False
+UoXstdF7,Soccer,Brasileirão Série A,2025,2025-07-23,2025-07-23T22:00:00Z,Fluminense,Palmeiras,1,2,away,2.64,3.12,2.79,2.96,2.95,2.8,0.3581,0.3267,0.3278,0.3454,3.4,-3.14,away,True
+WADx2wxR,Soccer,Brasileirão Série A,2025,2025-07-23,2025-07-23T22:30:00Z,Corinthians,Cruzeiro,0,0,draw,2.37,3.02,3.27,2.85,2.94,2.91,0.3985,0.3391,0.3287,0.3321,3.47,-5.94,home,False
+O8hHfeU0,Soccer,Brasileirão Série A,2025,2025-07-23,2025-07-24T00:30:00Z,Bragantino,Flamengo RJ,1,2,away,3.82,3.24,2.04,4.19,3.38,2.0,0.2468,0.2307,0.286,0.4833,3.45,-1.61,away,True
+SfvsBGEs,Soccer,Brasileirão Série A,2025,2025-07-23,2025-07-24T00:30:00Z,Vitoria,Sport Recife,2,2,draw,2.06,3.12,3.93,2.41,3.0,3.5,0.4578,0.4013,0.3224,0.2763,3.4,-5.65,home,False
+Sta8dHal,Soccer,Brasileirão Série A,2025,2025-07-23,2025-07-24T00:30:00Z,Santos,Internacional,1,2,away,2.34,3.03,3.32,2.51,3.12,3.19,0.4037,0.3859,0.3105,0.3036,3.24,-1.78,home,False
+dzWc7YD6,Soccer,Brasileirão Série A,2025,2025-07-24,2025-07-24T22:00:00Z,Juventude,Sao Paulo,0,1,away,3.27,3.13,2.3,4.66,3.21,1.96,0.2885,0.2071,0.3006,0.4923,3.63,-8.14,away,True
+AaX7YAC5,Soccer,Brasileirão Série A,2025,2025-07-26,2025-07-26T21:30:00Z,Fortaleza,Bragantino,3,1,home,2.28,3.2,3.38,2.24,3.32,3.5,0.4189,0.432,0.2915,0.2765,3.33,1.31,home,True
+UuCYJBcC,Soccer,Brasileirão Série A,2025,2025-07-26,2025-07-26T21:30:00Z,Mirassol,Vitoria,1,1,draw,1.91,3.29,4.5,1.71,3.6,5.72,0.4988,0.5637,0.2678,0.1685,3.74,6.5,home,False
+rRpFWlsI,Soccer,Brasileirão Série A,2025,2025-07-26,2025-07-26T21:30:00Z,Sport Recife,Santos,2,2,draw,2.59,3.08,2.96,2.68,3.22,2.85,0.3682,0.3607,0.3002,0.3392,3.46,-0.75,home,False
+rqvoTFzQ,Soccer,Brasileirão Série A,2025,2025-07-26,2025-07-26T21:30:00Z,Botafogo RJ,Corinthians,1,1,draw,1.64,3.72,5.74,1.63,3.68,6.6,0.5792,0.5917,0.2621,0.1461,3.68,1.26,home,False
+SGFHNgbm,Soccer,Brasileirão Série A,2025,2025-07-26,2025-07-27T00:00:00Z,Palmeiras,Gremio,1,0,home,1.39,4.48,8.38,1.38,4.76,9.94,0.6774,0.6999,0.2029,0.0972,3.53,2.25,home,True
+2gAtIkSO,Soccer,Brasileirão Série A,2025,2025-07-27,2025-07-27T19:00:00Z,Cruzeiro,Ceara,1,2,away,1.5,4.09,7.11,1.49,4.16,8.03,0.6338,0.6478,0.232,0.1202,3.61,1.4,home,False
+zsJPLXSa,Soccer,Brasileirão Série A,2025,2025-07-27,2025-07-27T19:00:00Z,Sao Paulo,Fluminense,3,1,home,2.53,3.11,3.02,2.08,3.15,4.25,0.3772,0.4652,0.3072,0.2277,3.35,8.8,home,True
+lpqazXsg,Soccer,Brasileirão Série A,2025,2025-07-27,2025-07-27T21:30:00Z,Bahia,Juventude,3,0,home,1.4,4.75,7.85,1.3,5.7,11.24,0.6788,0.7442,0.1697,0.0861,3.36,6.53,home,True
+tKuixgDt,Soccer,Brasileirão Série A,2025,2025-07-27,2025-07-27T21:30:00Z,Internacional,Vasco,1,1,draw,1.62,3.77,5.89,1.61,3.99,6.17,0.5866,0.6008,0.2424,0.1568,3.38,1.42,home,False
+Gxna5CrJ,Soccer,Brasileirão Série A,2025,2025-07-27,2025-07-27T23:30:00Z,Flamengo RJ,Atletico-MG,1,0,home,1.43,4.28,8.46,1.42,4.4,9.45,0.6653,0.6789,0.2191,0.102,3.73,1.36,home,True
+SK5TvhYo,Soccer,Brasileirão Série A,2025,2025-07-29,2025-07-29T23:30:00Z,Gremio,Fortaleza,2,1,home,2.26,3.18,3.32,1.95,3.5,4.25,0.4182,0.496,0.2764,0.2276,3.38,7.79,home,True
+2kEduJPk,Soccer,Brasileirão Série A,2025,2025-08-02,2025-08-02T19:00:00Z,Sport Recife,Bahia,0,0,draw,2.86,3.16,2.55,3.24,3.25,2.4,0.3304,0.2988,0.2979,0.4034,3.3,-3.16,away,False
+GINMSutp,Soccer,Brasileirão Série A,2025,2025-08-02,2025-08-02T21:30:00Z,Mirassol,Vasco,3,2,home,2.05,2.96,4.26,1.9,3.32,4.83,0.46,0.5087,0.2911,0.2001,3.46,4.87,home,True
+xS2mEtRj,Soccer,Brasileirão Série A,2025,2025-08-02,2025-08-03T00:00:00Z,Fluminense,Gremio,1,0,home,1.75,3.48,4.93,1.89,3.4,4.7,0.5383,0.5107,0.2839,0.2054,3.6,-2.75,home,True
+QmqrzOmA,Soccer,Brasileirão Série A,2025,2025-08-03,2025-08-03T19:00:00Z,Corinthians,Fortaleza,1,1,draw,1.88,3.27,4.51,2.04,3.25,4.22,0.5021,0.4737,0.2973,0.229,3.49,-2.84,home,False
+ULkZypJc,Soccer,Brasileirão Série A,2025,2025-08-03,2025-08-03T19:00:00Z,Botafogo RJ,Cruzeiro,0,2,away,2.1,3.15,3.9,2.17,3.26,3.77,0.4535,0.4462,0.297,0.2568,3.28,-0.73,home,False
+OrRUQJAd,Soccer,Brasileirão Série A,2025,2025-08-03,2025-08-03T21:30:00Z,Atletico-MG,Bragantino,2,1,home,1.87,3.39,4.33,1.94,3.51,4.28,0.5042,0.4985,0.2755,0.226,3.4,-0.57,home,True
+W6NQpu2S,Soccer,Brasileirão Série A,2025,2025-08-03,2025-08-03T21:30:00Z,Ceara,Flamengo RJ,1,1,draw,4.5,3.24,1.88,5.79,3.52,1.72,0.2091,0.1664,0.2736,0.56,3.82,-4.27,away,False
+C47Pn1XF,Soccer,Brasileirão Série A,2025,2025-08-03,2025-08-03T22:30:00Z,Vitoria,Palmeiras,2,2,draw,4.63,3.34,1.83,3.21,2.84,2.7,0.2034,0.3013,0.3405,0.3582,3.4,9.79,away,False
+vi9HlN23,Soccer,Brasileirão Série A,2025,2025-08-03,2025-08-03T23:30:00Z,Internacional,Sao Paulo,1,2,away,1.96,3.22,4.15,2.12,3.21,4.0,0.4805,0.4565,0.3015,0.242,3.32,-2.4,home,False
+WpnjY1IM,Soccer,Brasileirão Série A,2025,2025-08-04,2025-08-04T23:00:00Z,Santos,Juventude,3,1,home,1.49,4.11,6.84,1.37,5.01,9.35,0.6328,0.7042,0.1926,0.1032,3.65,7.15,home,True
+O425wcf2,Soccer,Brasileirão Série A,2025,2025-08-09,2025-08-09T21:30:00Z,Flamengo RJ,Mirassol,2,1,home,1.34,4.81,9.05,1.35,5.06,10.2,0.7009,0.7147,0.1907,0.0946,3.64,1.38,home,True
+OIsvhd9e,Soccer,Brasileirão Série A,2025,2025-08-09,2025-08-09T21:30:00Z,Bragantino,Internacional,1,3,away,2.44,3.22,3.05,2.45,3.26,3.15,0.391,0.3954,0.2971,0.3075,3.24,0.44,home,False
+SjlVgIvq,Soccer,Brasileirão Série A,2025,2025-08-09,2025-08-09T21:30:00Z,Sao Paulo,Vitoria,2,0,home,1.6,3.79,6.08,1.61,3.77,6.65,0.5934,0.5991,0.2559,0.145,3.67,0.57,home,True
+K8kBj4kl,Soccer,Brasileirão Série A,2025,2025-08-09,2025-08-09T23:30:00Z,Fortaleza,Botafogo RJ,0,5,away,3.32,2.84,2.54,2.56,3.1,3.12,0.2877,0.3779,0.3121,0.3101,3.37,9.02,home,False
+0O8vdQRQ,Soccer,Brasileirão Série A,2025,2025-08-09,2025-08-10T00:00:00Z,Bahia,Fluminense,3,3,draw,2.01,3.25,4.09,1.65,3.76,6.14,0.474,0.5856,0.257,0.1574,3.49,11.17,home,False
+WK2aavHL,Soccer,Brasileirão Série A,2025,2025-08-10,2025-08-10T19:00:00Z,Palmeiras,Ceara,2,1,home,1.42,4.5,8.05,1.43,4.52,8.86,0.6703,0.6767,0.2141,0.1092,3.34,0.64,home,True
+jBfi10n9,Soccer,Brasileirão Série A,2025,2025-08-10,2025-08-10T19:00:00Z,Vasco,Atletico-MG,1,1,draw,2.7,2.95,2.86,2.7,3.05,2.98,0.3497,0.3583,0.3171,0.3246,3.38,0.85,home,False
+Wronjzv8,Soccer,Brasileirão Série A,2025,2025-08-10,2025-08-10T21:30:00Z,Cruzeiro,Santos,1,2,away,1.58,3.79,6.42,1.58,4.2,6.01,0.6013,0.6101,0.2295,0.1604,3.74,0.88,home,False
+E7AWcncE,Soccer,Brasileirão Série A,2025,2025-08-10,2025-08-10T23:30:00Z,Gremio,Sport Recife,0,1,away,1.91,3.39,4.33,1.82,3.55,4.9,0.4989,0.5308,0.2721,0.1971,3.52,3.19,home,False
+hMmJlrK0,Soccer,Brasileirão Série A,2025,2025-08-11,2025-08-11T23:00:00Z,Juventude,Corinthians,2,1,home,3.54,3.17,2.22,4.5,3.19,2.01,0.2694,0.2151,0.3034,0.4815,3.32,-5.44,away,False
+SCuU2YvB,Soccer,Brasileirão Série A,2025,2025-08-16,2025-08-16T19:00:00Z,Ceara,Bragantino,1,0,home,2.01,3.25,3.92,2.09,3.22,4.08,0.4692,0.4627,0.3003,0.237,3.41,-0.65,home,True
+llsSnMlD,Soccer,Brasileirão Série A,2025,2025-08-16,2025-08-16T19:00:00Z,Fluminense,Fortaleza,2,1,home,1.82,3.28,4.82,1.76,3.61,5.2,0.5175,0.5476,0.267,0.1854,3.75,3.02,home,True
+6ciL4fAb,Soccer,Brasileirão Série A,2025,2025-08-16,2025-08-16T21:30:00Z,Vitoria,Juventude,2,2,draw,1.67,3.72,5.44,1.75,3.67,5.2,0.5695,0.5515,0.263,0.1856,3.62,-1.8,home,False
+zwqx1C9N,Soccer,Brasileirão Série A,2025,2025-08-16,2025-08-16T21:30:00Z,Sport Recife,Sao Paulo,2,2,draw,2.9,3.04,2.68,2.23,3.14,3.76,0.3294,0.4342,0.3083,0.2575,3.29,10.48,home,False
+YFonhHQh,Soccer,Brasileirão Série A,2025,2025-08-16,2025-08-17T00:00:00Z,Corinthians,Bahia,1,2,away,2.35,3.08,3.35,2.73,3.04,2.94,0.4058,0.3538,0.3177,0.3285,3.54,-5.2,home,False
+ALtBnDfU,Soccer,Brasileirão Série A,2025,2025-08-17,2025-08-17T19:00:00Z,Atletico-MG,Gremio,1,3,away,1.68,3.74,5.29,1.75,3.67,5.17,0.566,0.5509,0.2627,0.1865,3.73,-1.51,home,False
+ttkfjee5,Soccer,Brasileirão Série A,2025,2025-08-17,2025-08-17T19:00:00Z,Santos,Vasco,0,6,away,1.96,3.47,3.96,1.92,3.66,4.18,0.4855,0.5041,0.2644,0.2315,3.33,1.86,home,False
+bXmD6Gun,Soccer,Brasileirão Série A,2025,2025-08-17,2025-08-17T21:30:00Z,Internacional,Flamengo RJ,1,3,away,3.48,3.14,2.21,4.29,3.11,2.09,0.2715,0.2256,0.3112,0.4631,3.31,-4.59,away,True
+C0cwfwdt,Soccer,Brasileirão Série A,2025,2025-08-17,2025-08-17T23:30:00Z,Botafogo RJ,Palmeiras,0,1,away,2.36,3.04,3.28,2.94,2.9,2.86,0.4007,0.3288,0.3333,0.338,3.46,-7.19,away,True
+x8r3lZPH,Soccer,Brasileirão Série A,2025,2025-08-18,2025-08-18T23:00:00Z,Mirassol,Cruzeiro,1,1,draw,3.26,3.14,2.31,3.11,3.28,2.46,0.2899,0.3113,0.2952,0.3935,3.29,2.14,away,False
+2c0hZm2N,Soccer,Brasileirão Série A,2025,2025-08-20,2025-08-20T22:00:00Z,Juventude,Vasco,2,0,home,3.12,3.21,2.4,3.29,3.3,2.35,0.3056,0.2944,0.2935,0.4121,3.25,-1.12,away,False
+AecKDkgT,Soccer,Brasileirão Série A,2025,2025-08-23,2025-08-23T19:00:00Z,Bragantino,Fluminense,4,2,home,2.41,3.08,3.14,2.65,3.06,3.03,0.3922,0.3649,0.316,0.3191,3.42,-2.73,home,True
+KUrj8TGj,Soccer,Brasileirão Série A,2025,2025-08-23,2025-08-23T21:30:00Z,Cruzeiro,Internacional,2,1,home,1.71,3.38,5.79,1.78,3.56,5.21,0.5552,0.543,0.2715,0.1855,3.46,-1.22,home,True
+zwRxWW8c,Soccer,Brasileirão Série A,2025,2025-08-23,2025-08-24T00:00:00Z,Gremio,Ceara,0,0,draw,2.07,3.16,3.99,2.15,3.09,4.09,0.46,0.4502,0.3132,0.2366,3.32,-0.99,home,False
+8jPpUAwA,Soccer,Brasileirão Série A,2025,2025-08-24,2025-08-24T19:00:00Z,Bahia,Santos,2,0,home,1.68,3.79,5.15,1.66,3.94,5.54,0.5651,0.5811,0.2448,0.1741,3.67,1.59,home,True
+plCfJgPi,Soccer,Brasileirão Série A,2025,2025-08-24,2025-08-24T19:00:00Z,Vasco,Corinthians,2,3,away,2.37,3.08,3.2,2.15,3.2,3.89,0.3984,0.4495,0.302,0.2485,3.47,5.11,home,False
+4IIgSl8M,Soccer,Brasileirão Série A,2025,2025-08-24,2025-08-24T21:30:00Z,Fortaleza,Mirassol,0,1,away,2.04,3.35,3.84,2.5,3.22,3.1,0.4672,0.3872,0.3006,0.3122,3.31,-8.01,home,False
+KrOOMSVq,Soccer,Brasileirão Série A,2025,2025-08-24,2025-08-24T21:30:00Z,Juventude,Botafogo RJ,1,3,away,4.37,3.53,1.83,3.83,3.4,2.09,0.2162,0.2526,0.2845,0.4629,3.37,3.64,away,True
+lt9BFBOG,Soccer,Brasileirão Série A,2025,2025-08-24,2025-08-24T23:30:00Z,Sao Paulo,Atletico-MG,2,0,home,2.13,3.13,3.86,1.76,3.44,5.62,0.448,0.548,0.2804,0.1716,3.68,10.0,home,True
+tG53HXg4,Soccer,Brasileirão Série A,2025,2025-08-25,2025-08-25T22:00:00Z,Palmeiras,Sport Recife,3,0,home,1.38,4.69,8.58,1.32,5.48,10.45,0.6872,0.7314,0.1762,0.0924,3.58,4.42,home,True
+hfP8ejXp,Soccer,Brasileirão Série A,2025,2025-08-25,2025-08-26T00:00:00Z,Flamengo RJ,Vitoria,8,0,home,1.27,5.55,11.78,1.2,6.84,16.98,0.7481,0.8025,0.1408,0.0567,3.84,5.44,home,True
+8O0zyJjf,Soccer,Brasileirão Série A,2025,2025-08-30,2025-08-30T19:00:00Z,Ceara,Juventude,0,1,away,1.58,3.87,5.88,1.74,3.59,5.5,0.5963,0.5552,0.2691,0.1757,3.51,-4.11,home,False
+844JrAh3,Soccer,Brasileirão Série A,2025,2025-08-30,2025-08-30T21:30:00Z,Botafogo RJ,Bragantino,4,1,home,1.49,4.12,6.62,1.63,3.98,5.87,0.6302,0.5927,0.2427,0.1646,3.51,-3.75,home,True
+2ov9Kc6D,Soccer,Brasileirão Série A,2025,2025-08-30,2025-08-31T00:00:00Z,Cruzeiro,Sao Paulo,1,0,home,1.8,3.42,4.91,2.04,3.14,4.44,0.5283,0.4741,0.308,0.2178,3.39,-5.42,home,True
+tbCXK60d,Soccer,Brasileirão Série A,2025,2025-08-31,2025-08-31T19:00:00Z,Flamengo RJ,Gremio,1,1,draw,1.29,5.44,11.11,1.24,6.12,13.95,0.739,0.7743,0.1569,0.0688,4.15,3.53,home,False
+zJKaOu7l,Soccer,Brasileirão Série A,2025,2025-08-31,2025-08-31T19:00:00Z,Santos,Fluminense,0,0,draw,2.29,3.26,3.29,2.47,3.23,3.14,0.4169,0.392,0.2997,0.3083,3.29,-2.5,home,False
+4WcStlNF,Soccer,Brasileirão Série A,2025,2025-08-31,2025-08-31T21:30:00Z,Corinthians,Palmeiras,1,1,draw,3.21,3.03,2.46,3.66,3.09,2.29,0.2972,0.2644,0.3131,0.4225,3.35,-3.29,away,False
+EP7RxuMs,Soccer,Brasileirão Série A,2025,2025-08-31,2025-08-31T21:30:00Z,Vitoria,Atletico-MG,1,0,home,2.93,2.97,2.7,3.25,2.94,2.59,0.3256,0.2976,0.329,0.3734,3.39,-2.8,away,False
+fLz1MJy1,Soccer,Brasileirão Série A,2025,2025-08-31,2025-08-31T21:30:00Z,Mirassol,Bahia,5,1,home,2.66,3.18,2.73,2.25,3.23,3.58,0.3558,0.4301,0.2996,0.2703,3.34,7.43,home,True
+rsHer1bK,Soccer,Brasileirão Série A,2025,2025-08-31,2025-08-31T23:30:00Z,Internacional,Fortaleza,2,1,home,1.72,3.61,4.89,1.62,3.97,6.03,0.547,0.5964,0.2434,0.1602,3.5,4.94,home,True
+txarZdL6,Soccer,Brasileirão Série A,2025,2025-08-31,2025-08-31T23:30:00Z,Sport Recife,Vasco,2,3,away,2.38,3.3,3.08,2.47,3.3,3.08,0.401,0.3921,0.2935,0.3144,3.26,-0.89,home,False
+UFdr4HKt,Soccer,Brasileirão Série A,2025,2025-09-13,2025-09-13T19:00:00Z,Gremio,Mirassol,0,1,away,2.23,3.26,3.42,2.24,3.18,3.67,0.4281,0.432,0.3043,0.2637,3.34,0.39,home,False
+dSma0ZJ5,Soccer,Brasileirão Série A,2025,2025-09-13,2025-09-13T19:00:00Z,Fortaleza,Vitoria,2,0,home,1.93,3.36,4.24,1.87,3.46,4.76,0.4927,0.5172,0.2796,0.2032,3.39,2.45,home,True
+lrM9kI5m,Soccer,Brasileirão Série A,2025,2025-09-13,2025-09-13T21:30:00Z,Palmeiras,Internacional,4,1,home,1.67,3.7,5.49,1.51,4.1,7.75,0.5696,0.6397,0.2356,0.1246,3.52,7.01,home,True
+x4hiXzjJ,Soccer,Brasileirão Série A,2025,2025-09-13,2025-09-14T00:00:00Z,Fluminense,Corinthians,0,1,away,2.03,3.08,4.27,2.25,2.97,3.97,0.4685,0.4302,0.3259,0.2438,3.3,-3.83,home,False
+IyTPoz5C,Soccer,Brasileirão Série A,2025,2025-09-14,2025-09-14T14:00:00Z,Bragantino,Sport Recife,1,1,draw,1.94,3.41,4.12,1.75,3.71,5.15,0.4902,0.552,0.2604,0.1876,3.51,6.18,home,False
+4hi7bDlI,Soccer,Brasileirão Série A,2025,2025-09-14,2025-09-14T19:00:00Z,Juventude,Flamengo RJ,0,2,away,8.11,4.59,1.41,8.74,4.81,1.4,0.1174,0.1104,0.2006,0.6891,3.66,-0.7,away,True
+jkRXqEZO,Soccer,Brasileirão Série A,2025,2025-09-14,2025-09-14T19:00:00Z,Atletico-MG,Santos,1,1,draw,1.93,3.42,4.19,1.91,3.43,4.6,0.4938,0.5071,0.2824,0.2105,3.25,1.32,home,False
+M9ZGmdz0,Soccer,Brasileirão Série A,2025,2025-09-14,2025-09-14T20:30:00Z,Sao Paulo,Botafogo RJ,1,0,home,2.34,2.95,3.53,2.39,2.96,3.61,0.4071,0.4049,0.327,0.2681,3.33,-0.22,home,True
+4ApwevrQ,Soccer,Brasileirão Série A,2025,2025-09-14,2025-09-14T23:30:00Z,Vasco,Ceara,2,2,draw,1.84,3.4,4.7,1.98,3.37,4.29,0.5174,0.488,0.2867,0.2252,3.49,-2.94,home,False
+zDaj2ekg,Soccer,Brasileirão Série A,2025,2025-09-15,2025-09-15T23:00:00Z,Bahia,Cruzeiro,1,2,away,2.33,3.07,3.42,2.92,3.13,2.69,0.4098,0.3313,0.3091,0.3596,3.37,-7.85,away,True
+tQYsALBc,Soccer,Brasileirão Série A,2025,2025-09-17,2025-09-17T22:30:00Z,Botafogo RJ,Mirassol,3,3,draw,1.67,3.74,5.37,1.74,3.62,5.41,0.569,0.5548,0.2667,0.1785,3.58,-1.41,home,False
+vmmJj42F,Soccer,Brasileirão Série A,2025,2025-09-20,2025-09-20T19:00:00Z,Vitoria,Fluminense,0,1,away,3.13,2.99,2.53,2.71,2.96,3.06,0.3045,0.357,0.3268,0.3162,3.36,5.25,home,False
+GWKPGf4n,Soccer,Brasileirão Série A,2025,2025-09-20,2025-09-20T21:30:00Z,Botafogo RJ,Atletico-MG,1,0,home,1.68,3.61,5.53,1.78,3.53,5.28,0.5652,0.5431,0.2738,0.1831,3.45,-2.22,home,True
+zFtSlrXR,Soccer,Brasileirão Série A,2025,2025-09-20,2025-09-20T21:30:00Z,Ceara,Bahia,1,1,draw,2.56,3.07,3.02,2.66,3.05,3.03,0.3729,0.3636,0.3171,0.3192,3.38,-0.93,home,False
+zZzREYYb,Soccer,Brasileirão Série A,2025,2025-09-20,2025-09-21T00:00:00Z,Palmeiras,Fortaleza,4,1,home,1.35,4.91,9.33,1.41,4.72,8.79,0.7044,0.6853,0.2047,0.1099,3.48,-1.91,home,True
+2mi7f4mp,Soccer,Brasileirão Série A,2025,2025-09-21,2025-09-21T19:00:00Z,Mirassol,Juventude,2,0,home,1.53,4.19,6.32,1.49,4.44,7.14,0.6222,0.6476,0.2173,0.1351,3.64,2.54,home,True
+0KpGdiJU,Soccer,Brasileirão Série A,2025,2025-09-21,2025-09-21T20:30:00Z,Flamengo RJ,Vasco,1,1,draw,1.34,4.93,8.61,1.32,5.39,10.8,0.7006,0.7315,0.1791,0.0894,3.57,3.09,home,False
+6ZlBhQX2,Soccer,Brasileirão Série A,2025,2025-09-21,2025-09-21T20:30:00Z,Internacional,Gremio,2,3,away,1.82,3.5,4.65,1.89,3.54,4.46,0.5232,0.5108,0.2727,0.2165,3.58,-1.24,home,False
+6cXcqMfk,Soccer,Brasileirão Série A,2025,2025-09-21,2025-09-21T20:30:00Z,Sport Recife,Corinthians,1,0,home,2.65,3.08,2.9,3.08,3.03,2.64,0.3605,0.3142,0.3193,0.3665,3.35,-4.63,away,False
+ADfFhrId,Soccer,Brasileirão Série A,2025,2025-09-21,2025-09-21T23:30:00Z,Cruzeiro,Bragantino,2,1,home,1.54,4.1,6.34,1.53,4.26,6.82,0.6179,0.6315,0.2268,0.1417,3.5,1.37,home,True
+ravZCC3B,Soccer,Brasileirão Série A,2025,2025-09-21,2025-09-21T23:30:00Z,Santos,Sao Paulo,1,0,home,2.54,3.11,3.01,2.51,3.14,3.16,0.3759,0.3856,0.3082,0.3062,3.33,0.97,home,True
+dCmBGxiK,Soccer,Brasileirão Série A,2025,2025-09-24,2025-09-24T22:30:00Z,Gremio,Botafogo RJ,1,1,draw,2.99,3.13,2.48,2.92,3.05,2.75,0.3164,0.3312,0.3171,0.3517,3.4,1.49,away,False
+zqKT3a7E,Soccer,Brasileirão Série A,2025,2025-09-24,2025-09-24T22:30:00Z,Vasco,Bahia,3,1,home,2.29,3.27,3.17,2.35,3.26,3.33,0.4128,0.4121,0.2971,0.2908,3.26,-0.07,home,True
+zw7FAbgl,Soccer,Brasileirão Série A,2025,2025-09-27,2025-09-27T19:00:00Z,Fortaleza,Sport Recife,1,0,home,1.68,3.76,4.99,1.81,3.64,4.82,0.5607,0.534,0.2655,0.2005,3.47,-2.67,home,True
+8j5N8xO0,Soccer,Brasileirão Série A,2025,2025-09-27,2025-09-27T21:30:00Z,Juventude,Internacional,1,1,draw,3.54,3.41,2.07,3.71,3.19,2.22,0.2668,0.2608,0.3033,0.4359,3.35,-0.6,away,False
+Y98h53H8,Soccer,Brasileirão Série A,2025,2025-09-27,2025-09-27T21:30:00Z,Vasco,Cruzeiro,2,0,home,3.05,3.15,2.49,2.95,3.09,2.69,0.3132,0.3277,0.3129,0.3594,3.44,1.46,away,False
+SWqlfw97,Soccer,Brasileirão Série A,2025,2025-09-27,2025-09-28T00:00:00Z,Atletico-MG,Mirassol,1,0,home,1.88,3.52,4.25,2.13,3.19,3.98,0.506,0.4539,0.3031,0.2429,3.42,-5.2,home,True
+8SMzIt1E,Soccer,Brasileirão Série A,2025,2025-09-28,2025-09-28T14:00:00Z,Gremio,Vitoria,3,1,home,1.78,3.6,4.72,1.85,3.57,4.71,0.5343,0.5233,0.2712,0.2055,3.3,-1.1,home,True
+GhQrGKVQ,Soccer,Brasileirão Série A,2025,2025-09-28,2025-09-28T19:00:00Z,Bahia,Palmeiras,1,0,home,3.31,3.3,2.26,4.16,3.53,1.96,0.2884,0.2325,0.274,0.4935,3.39,-5.59,away,False
+SCL6s0P1,Soccer,Brasileirão Série A,2025,2025-09-28,2025-09-28T19:00:00Z,Fluminense,Botafogo RJ,2,0,home,2.47,3.07,3.15,2.24,3.1,3.78,0.3863,0.4319,0.3121,0.256,3.36,4.56,home,True
+MZttdave,Soccer,Brasileirão Série A,2025,2025-09-28,2025-09-28T21:30:00Z,Bragantino,Santos,2,2,draw,2.25,3.27,3.35,2.27,3.15,3.64,0.4238,0.4266,0.3074,0.266,3.27,0.28,home,False
+Uy213snL,Soccer,Brasileirão Série A,2025,2025-09-28,2025-09-28T23:30:00Z,Corinthians,Flamengo RJ,1,2,away,4.52,3.36,1.84,4.36,3.15,2.05,0.2083,0.2217,0.3068,0.4715,3.46,1.34,away,True
+Q7mXcL9r,Soccer,Brasileirão Série A,2025,2025-09-29,2025-09-29T23:00:00Z,Sao Paulo,Ceara,0,1,away,1.63,3.66,6.13,1.69,3.57,6.11,0.5844,0.5714,0.2705,0.1581,3.55,-1.29,home,False
+0Kb5JgxJ,Soccer,Brasileirão Série A,2025,2025-09-30,2025-10-01T00:30:00Z,Atletico-MG,Juventude,0,0,draw,1.51,4.13,6.68,1.65,3.73,6.1,0.6283,0.5838,0.2583,0.1579,3.81,-4.45,home,False
+Qs4tPc8s,Soccer,Brasileirão Série A,2025,2025-10-01,2025-10-01T22:00:00Z,Palmeiras,Vasco,3,0,home,1.38,4.76,8.67,1.35,5.18,10.0,0.6901,0.7165,0.1867,0.0967,3.38,2.64,home,True
+S60cLF76,Soccer,Brasileirão Série A,2025,2025-10-01,2025-10-01T22:00:00Z,Mirassol,Bragantino,1,1,draw,1.93,3.31,4.31,1.8,3.57,5.01,0.4924,0.5366,0.2706,0.1928,3.53,4.42,home,False
+UcetL6DN,Soccer,Brasileirão Série A,2025,2025-10-01,2025-10-01T22:00:00Z,Sport Recife,Fluminense,2,2,draw,3.05,3.07,2.53,3.7,3.17,2.23,0.3126,0.2613,0.305,0.4336,3.42,-5.13,away,False
+E15HQAqn,Soccer,Brasileirão Série A,2025,2025-10-01,2025-10-01T22:30:00Z,Internacional,Corinthians,1,1,draw,2.07,3.22,3.92,2.03,3.06,4.68,0.4606,0.4768,0.3163,0.2068,3.31,1.62,home,False
+Y77lNywf,Soccer,Brasileirão Série A,2025,2025-10-01,2025-10-02T00:30:00Z,Santos,Gremio,1,1,draw,2.12,3.46,3.46,1.88,3.53,4.59,0.4494,0.5149,0.2742,0.2109,3.31,6.55,home,False
+tAS9UJpK,Soccer,Brasileirão Série A,2025,2025-10-01,2025-10-02T00:30:00Z,Botafogo RJ,Bahia,2,1,home,1.79,3.77,4.45,1.88,3.56,4.52,0.5328,0.5144,0.2716,0.214,3.41,-1.84,home,True
+MR8POlEb,Soccer,Brasileirão Série A,2025,2025-10-02,2025-10-02T22:00:00Z,Vitoria,Ceara,1,0,home,2.48,3.05,3.15,2.43,3.03,3.43,0.3846,0.3983,0.3195,0.2822,3.31,1.38,home,True
+rscYMSrB,Soccer,Brasileirão Série A,2025,2025-10-02,2025-10-02T22:30:00Z,Fortaleza,Sao Paulo,0,2,away,2.69,3.07,2.86,2.87,3.02,2.82,0.355,0.3369,0.3202,0.3429,3.42,-1.81,away,True
+E3zO6GhD,Soccer,Brasileirão Série A,2025,2025-10-02,2025-10-02T23:30:00Z,Flamengo RJ,Cruzeiro,0,0,draw,1.59,3.9,5.98,1.58,4.11,6.29,0.5975,0.6114,0.235,0.1536,3.52,1.39,home,False
+jRONXqcT,Soccer,Brasileirão Série A,2025,2025-10-04,2025-10-04T21:30:00Z,Bragantino,Gremio,1,0,home,2.09,3.3,3.6,1.9,3.48,4.54,0.4517,0.509,0.2779,0.213,3.39,5.73,home,True
+lrxDFpyo,Soccer,Brasileirão Série A,2025,2025-10-04,2025-10-04T21:30:00Z,Fluminense,Atletico-MG,3,0,home,1.97,3.13,4.29,2.02,3.17,4.5,0.4788,0.4794,0.3055,0.2152,3.27,0.06,home,True
+xIctjRCc,Soccer,Brasileirão Série A,2025,2025-10-04,2025-10-04T21:30:00Z,Internacional,Botafogo RJ,2,0,home,2.58,3.2,2.79,2.33,3.3,3.32,0.3662,0.4153,0.2932,0.2915,3.34,4.91,home,True
+x4I7ySc4,Soccer,Brasileirão Série A,2025,2025-10-04,2025-10-05T00:00:00Z,Corinthians,Mirassol,3,0,home,2.06,3.18,4.0,2.11,3.2,4.05,0.4624,0.4586,0.3024,0.2389,3.33,-0.37,home,True
+UBzFZ5SG,Soccer,Brasileirão Série A,2025,2025-10-05,2025-10-05T19:00:00Z,Sao Paulo,Palmeiras,2,3,away,3.44,3.03,2.34,3.71,3.02,2.31,0.2774,0.2608,0.3204,0.4188,3.36,-1.66,away,True
+txPbwlTi,Soccer,Brasileirão Série A,2025,2025-10-05,2025-10-05T19:00:00Z,Vasco,Vitoria,4,3,home,1.75,3.8,4.67,1.68,3.93,5.38,0.5449,0.5748,0.2457,0.1795,3.56,2.99,home,True
+0G2LtNZq,Soccer,Brasileirão Série A,2025,2025-10-05,2025-10-05T21:30:00Z,Juventude,Fortaleza,1,2,away,2.84,3.12,2.67,2.77,3.16,2.8,0.3363,0.3489,0.3059,0.3452,3.46,1.27,home,False
+AVell5sA,Soccer,Brasileirão Série A,2025,2025-10-05,2025-10-05T21:30:00Z,Bahia,Flamengo RJ,1,0,home,5.18,3.7,1.7,5.93,3.74,1.67,0.1836,0.163,0.2584,0.5787,3.48,-2.06,away,False
+M9FgSNKj,Soccer,Brasileirão Série A,2025,2025-10-05,2025-10-05T23:30:00Z,Cruzeiro,Sport Recife,1,1,draw,1.42,4.61,7.76,1.55,4.06,7.02,0.6707,0.624,0.2382,0.1378,3.39,-4.67,home,False
+UXBknqCM,Soccer,Brasileirão Série A,2025,2025-10-05,2025-10-05T23:30:00Z,Ceara,Santos,3,0,home,2.4,3.01,3.35,2.56,3.01,3.22,0.3978,0.378,0.3215,0.3005,3.34,-1.98,home,True
+nRmLztMU,Soccer,Brasileirão Série A,2025,2025-10-08,2025-10-08T22:00:00Z,Atletico-MG,Sport Recife,3,1,home,1.64,3.78,5.61,1.7,3.65,5.77,0.5793,0.5681,0.2646,0.1674,3.55,-1.12,home,True
+GtMnQX1e,Soccer,Brasileirão Série A,2025,2025-10-08,2025-10-09T00:00:00Z,Mirassol,Fluminense,2,1,home,2.84,3.02,2.67,2.53,3.07,3.19,0.3329,0.3821,0.3149,0.303,3.45,4.92,home,True
+xhSj8atA,Soccer,Brasileirão Série A,2025,2025-10-11,2025-10-11T22:00:00Z,Palmeiras,Juventude,4,1,home,1.2,6.68,13.35,1.25,6.05,13.61,0.7877,0.7701,0.1591,0.0707,3.88,-1.75,home,True
+ryxP0rRF,Soccer,Brasileirão Série A,2025,2025-10-15,2025-10-15T22:00:00Z,Palmeiras,Bragantino,5,1,home,1.35,5.14,8.67,1.39,5.11,8.28,0.705,0.6945,0.1889,0.1166,3.59,-1.05,home,True
+lxqG24d3,Soccer,Brasileirão Série A,2025,2025-10-15,2025-10-15T22:30:00Z,Botafogo RJ,Flamengo RJ,0,3,away,3.64,3.13,2.2,4.5,3.19,2.01,0.262,0.2151,0.3034,0.4815,3.32,-4.69,away,True
+OzRogiP6,Soccer,Brasileirão Série A,2025,2025-10-15,2025-10-15T23:00:00Z,Sport Recife,Ceara,1,1,draw,2.37,3.04,3.35,2.53,3.17,3.1,0.4021,0.3825,0.3053,0.3122,3.33,-1.96,home,False
+zZG3g0Jk,Soccer,Brasileirão Série A,2025,2025-10-15,2025-10-15T23:00:00Z,Mirassol,Internacional,3,1,home,2.08,3.31,3.61,2.16,3.26,3.8,0.4536,0.4482,0.297,0.2548,3.29,-0.54,home,True
+GlzXbMeS,Soccer,Brasileirão Série A,2025,2025-10-15,2025-10-16T00:30:00Z,Santos,Corinthians,3,1,home,2.21,3.03,3.73,2.15,3.13,4.02,0.4307,0.4501,0.3092,0.2407,3.34,1.94,home,True
+jNSweDff,Soccer,Brasileirão Série A,2025,2025-10-15,2025-10-16T00:30:00Z,Fortaleza,Vasco,0,2,away,2.2,3.25,3.5,2.38,3.34,3.2,0.4337,0.4071,0.2901,0.3028,3.21,-2.66,home,False
+raKBivl2,Soccer,Brasileirão Série A,2025,2025-10-15,2025-10-16T00:30:00Z,Atletico-MG,Cruzeiro,1,1,draw,2.71,3.06,2.84,3.51,3.08,2.36,0.3521,0.2757,0.3142,0.4101,3.33,-7.64,away,False
+OfcbFst9,Soccer,Brasileirão Série A,2025,2025-10-16,2025-10-16T22:00:00Z,Gremio,Sao Paulo,2,0,home,2.65,3.15,2.83,3.52,3.04,2.38,0.36,0.275,0.3184,0.4067,3.32,-8.51,away,False
+MVjUv14d,Soccer,Brasileirão Série A,2025,2025-10-16,2025-10-17T00:30:00Z,Fluminense,Juventude,1,0,home,1.4,4.52,8.7,1.36,4.94,10.32,0.68,0.7107,0.1957,0.0937,3.46,3.07,home,True
+feZUdZPs,Soccer,Brasileirão Série A,2025,2025-10-16,2025-10-17T00:30:00Z,Vitoria,Bahia,2,1,home,3.01,3.19,2.42,2.69,3.0,3.03,0.3137,0.3591,0.322,0.3188,3.51,4.54,home,True
+UDmD9C9m,Soccer,Brasileirão Série A,2025,2025-10-18,2025-10-18T21:30:00Z,Corinthians,Atletico-MG,1,0,home,2.14,3.1,3.86,2.04,3.19,4.35,0.4455,0.4743,0.3033,0.2224,3.36,2.88,home,True
+AmNx8Kkt,Soccer,Brasileirão Série A,2025,2025-10-18,2025-10-19T00:00:00Z,Cruzeiro,Fortaleza,1,0,home,1.56,4.03,6.05,1.57,4.29,5.99,0.6079,0.6142,0.2248,0.161,3.7,0.63,home,True
+K2KfiVgJ,Soccer,Brasileirão Série A,2025,2025-10-19,2025-10-19T19:00:00Z,Flamengo RJ,Palmeiras,3,2,home,1.91,3.18,4.75,1.99,3.36,4.29,0.4993,0.4864,0.288,0.2256,3.32,-1.3,home,True
+6Jrx48wP,Soccer,Brasileirão Série A,2025,2025-10-19,2025-10-19T21:30:00Z,Mirassol,Sao Paulo,3,0,home,2.38,3.01,3.26,2.62,3.09,3.05,0.3967,0.3694,0.3132,0.3173,3.32,-2.73,home,True
+IDQp6bKh,Soccer,Brasileirão Série A,2025,2025-10-19,2025-10-19T21:30:00Z,Internacional,Sport Recife,2,0,home,1.63,3.86,5.56,1.65,3.96,5.62,0.5829,0.5847,0.2436,0.1717,3.65,0.18,home,True
+ngI12GJH,Soccer,Brasileirão Série A,2025,2025-10-19,2025-10-19T21:30:00Z,Ceara,Botafogo RJ,0,2,away,2.97,2.96,2.69,2.5,3.03,3.3,0.3218,0.3872,0.3195,0.2933,3.31,6.54,home,False
+vTEg4xk5,Soccer,Brasileirão Série A,2025,2025-10-19,2025-10-19T23:30:00Z,Bahia,Gremio,4,0,home,1.7,3.75,5.12,1.75,3.8,5.01,0.5601,0.5525,0.2545,0.193,3.42,-0.76,home,True
+S2Q90flU,Soccer,Brasileirão Série A,2025,2025-10-20,2025-10-20T22:00:00Z,Juventude,Bragantino,1,0,home,2.69,3.27,2.72,2.95,3.28,2.57,0.3557,0.3282,0.2951,0.3767,3.3,-2.75,away,False
+ptCtFYoQ,Soccer,Brasileirão Série A,2025,2025-10-20,2025-10-20T22:30:00Z,Vasco,Fluminense,2,0,home,2.92,3.01,2.69,2.86,3.07,2.79,0.3273,0.3382,0.3151,0.3467,3.38,1.09,away,False
+Y5pU5U8C,Soccer,Brasileirão Série A,2025,2025-10-20,2025-10-21T00:30:00Z,Santos,Vitoria,0,1,away,1.6,4.04,5.61,1.61,3.85,6.42,0.5948,0.5992,0.2506,0.1503,3.66,0.44,home,False
+YH8ywW2b,Soccer,Brasileirão Série A,2025,2025-10-22,2025-10-22T22:00:00Z,Bahia,Internacional,1,0,home,2.03,3.34,3.87,1.79,3.68,4.88,0.469,0.5396,0.2625,0.1979,3.53,7.06,home,True
+2q7IThIG,Soccer,Brasileirão Série A,2025,2025-10-25,2025-10-25T19:00:00Z,Vitoria,Corinthians,0,1,away,2.81,2.97,2.82,2.76,2.98,2.86,0.3398,0.3459,0.3203,0.3338,4.75,0.6,home,False
+Y3F1XzJi,Soccer,Brasileirão Série A,2025,2025-10-25,2025-10-25T19:00:00Z,Atletico-MG,Ceara,1,0,home,1.88,3.28,4.71,2.01,3.14,4.26,0.507,0.4735,0.3031,0.2234,5.07,-3.35,home,True
+rF0JKcZo,Soccer,Brasileirão Série A,2025,2025-10-25,2025-10-25T20:30:00Z,Fluminense,Internacional,1,0,home,1.9,3.39,4.21,1.85,3.48,4.48,0.4971,0.5143,0.2734,0.2124,5.11,1.72,home,True
+SUMb9OW1,Soccer,Brasileirão Série A,2025,2025-10-25,2025-10-25T21:30:00Z,Sport Recife,Mirassol,1,2,away,2.56,3.26,2.86,2.75,3.3,2.62,0.3731,0.3469,0.2891,0.3641,4.83,-2.62,away,True
+6FYkBp2k,Soccer,Brasileirão Série A,2025,2025-10-25,2025-10-25T22:30:00Z,Fortaleza,Flamengo RJ,1,0,home,5.59,3.85,1.61,5.21,3.76,1.68,0.1688,0.1823,0.2525,0.5652,5.31,1.34,away,False
+8MoqFg3N,Soccer,Brasileirão Série A,2025,2025-10-25,2025-10-26T00:30:00Z,Sao Paulo,Bahia,2,0,home,1.88,3.39,4.23,1.93,3.39,4.2,0.5002,0.4929,0.2806,0.2265,5.12,-0.74,home,True
+6HD9VEm4,Soccer,Brasileirão Série A,2025,2025-10-26,2025-10-26T19:00:00Z,Gremio,Juventude,3,1,home,1.67,3.68,5.24,1.64,3.84,5.49,0.5642,0.5794,0.2475,0.1731,5.23,1.53,home,True
+vsfSIy4b,Soccer,Brasileirão Série A,2025,2025-10-26,2025-10-26T19:00:00Z,Botafogo RJ,Santos,2,2,draw,1.87,3.45,4.44,1.81,3.54,4.68,0.5094,0.5269,0.2694,0.2038,4.86,1.75,home,False
+IeXE9XQp,Soccer,Brasileirão Série A,2025,2025-10-26,2025-10-26T21:30:00Z,Bragantino,Vasco,0,3,away,2.17,3.5,3.19,2.3,3.46,3.08,0.4347,0.4147,0.2757,0.3097,4.85,-2.01,home,False
+n7czHFYA,Soccer,Brasileirão Série A,2025,2025-10-26,2025-10-26T23:30:00Z,Palmeiras,Cruzeiro,0,0,draw,1.56,3.91,6.0,1.63,3.88,5.6,0.6028,0.5844,0.2455,0.1701,4.98,-1.84,home,False
+dv6oSgXr,Soccer,Brasileirão Série A,2025,2025-11-15,2025-11-16T00:00:00Z,Santos,Palmeiras,1,0,home,3.72,3.13,2.13,3.56,3.12,2.23,0.2541,0.2676,0.3053,0.4271,4.98,1.34,away,False
+IB3eLqrm,Soccer,Brasileirão Série A,2025,2025-11-22,2025-11-22T22:30:00Z,Botafogo RJ,Gremio,3,2,home,1.58,3.85,6.28,1.68,3.7,5.84,0.6017,0.5741,0.2607,0.1652,3.67,-2.75,home,True
+Qy73JNCa,Soccer,Brasileirão Série A,2025,2025-11-22,2025-11-23T00:30:00Z,Palmeiras,Fluminense,0,0,draw,1.56,4.06,6.16,1.55,4.0,7.03,0.6107,0.6219,0.241,0.1371,3.74,1.12,home,False
+bNjNwhbE,Soccer,Brasileirão Série A,2025,2025-11-22,2025-11-23T00:30:00Z,Flamengo RJ,Bragantino,3,0,home,1.3,5.41,9.9,1.35,5.31,9.49,0.7291,0.7161,0.1821,0.1019,3.44,-1.3,home,True
+6oFBH1sC,Soccer,Brasileirão Série A,2025,2025-11-23,2025-11-23T19:00:00Z,Sao Paulo,Juventude,2,1,home,1.48,4.23,7.04,1.65,3.73,6.12,0.641,0.5841,0.2584,0.1575,3.76,-5.69,home,True
+n5zoW0d5,Soccer,Brasileirão Série A,2025,2025-11-23,2025-11-23T19:00:00Z,Bahia,Vasco,1,0,home,1.68,3.85,5.06,1.68,3.91,5.35,0.5655,0.5735,0.2464,0.1801,3.79,0.8,home,True
+UmS1SIeU,Soccer,Brasileirão Série A,2025,2025-11-23,2025-11-23T21:30:00Z,Sport Recife,Vitoria,1,3,away,3.61,3.44,2.07,3.56,3.34,2.21,0.2636,0.272,0.2899,0.4381,3.28,0.84,away,True
+IPrUZrct,Soccer,Brasileirão Série A,2025,2025-11-23,2025-11-23T23:30:00Z,Cruzeiro,Corinthians,3,0,home,1.8,3.46,4.85,1.7,3.68,5.7,0.5287,0.5681,0.2624,0.1694,3.54,3.94,home,True
+vaDJFuCO,Soccer,Brasileirão Série A,2025,2025-11-24,2025-11-24T22:00:00Z,Mirassol,Ceara,3,0,home,1.7,3.64,5.25,1.81,3.46,5.15,0.5584,0.5335,0.2791,0.1875,3.57,-2.49,home,True
+QknxYMRh,Soccer,Brasileirão Série A,2025,2025-11-24,2025-11-25T00:00:00Z,Internacional,Santos,1,1,draw,2.2,3.13,3.64,1.95,3.34,4.51,0.4334,0.496,0.2896,0.2144,3.4,6.26,home,False
+SrK1cwe4,Soccer,Brasileirão Série A,2025,2025-11-25,2025-11-26T00:30:00Z,Gremio,Palmeiras,3,2,home,4.01,3.53,1.9,2.42,3.2,3.25,0.2355,0.3999,0.3024,0.2977,3.34,16.44,home,True
+fVLgaaQi,Soccer,Brasileirão Série A,2025,2025-11-25,2025-11-26T00:30:00Z,Atletico-MG,Flamengo RJ,1,1,draw,4.26,3.51,1.85,4.05,3.15,2.13,0.2214,0.2388,0.3071,0.4541,3.39,1.74,away,False
+vNw7ydYp,Soccer,Brasileirão Série A,2025,2025-11-26,2025-11-26T22:00:00Z,Bragantino,Fortaleza,0,1,away,2.05,3.45,3.52,1.82,3.84,4.46,0.4594,0.5313,0.2518,0.2168,3.41,7.19,home,False
+p02BnMtn,Soccer,Brasileirão Série A,2025,2025-11-27,2025-11-27T23:30:00Z,Fluminense,Sao Paulo,6,0,home,1.96,3.15,4.23,1.55,3.89,7.53,0.4795,0.6233,0.2484,0.1283,3.5,14.38,home,True
+QgUtlZHj,Soccer,Brasileirão Série A,2025,2025-11-28,2025-11-28T22:00:00Z,Juventude,Bahia,1,1,draw,3.64,3.29,2.08,3.24,3.45,2.3,0.2593,0.2987,0.2805,0.4208,3.33,3.94,away,False
+tSeKp0Bb,Soccer,Brasileirão Série A,2025,2025-11-28,2025-11-28T22:30:00Z,Vasco,Internacional,5,1,home,2.08,3.42,3.49,2.54,3.18,3.07,0.4537,0.3808,0.3042,0.3151,3.39,-7.29,home,True
+8vmysIAN,Soccer,Brasileirão Série A,2025,2025-11-28,2025-11-29T00:30:00Z,Santos,Sport Recife,3,0,home,1.31,5.18,9.38,1.32,5.71,9.62,0.7181,0.7308,0.1689,0.1003,3.67,1.27,home,True
+Yek2eHPG,Soccer,Brasileirão Série A,2025,2025-11-29,2025-11-29T19:00:00Z,Vitoria,Mirassol,2,0,home,2.45,3.11,3.04,2.44,3.19,3.23,0.3855,0.3968,0.3035,0.2997,3.29,1.12,home,True
+tMhAgefT,Soccer,Brasileirão Série A,2025,2025-11-29,2025-11-30T00:00:00Z,Ceara,Cruzeiro,1,1,draw,3.23,3.37,2.21,2.71,3.13,2.89,0.2924,0.3567,0.3088,0.3345,3.45,6.43,home,False
+nPbSrvtB,Soccer,Brasileirão Série A,2025,2025-11-30,2025-11-30T19:00:00Z,Corinthians,Botafogo RJ,2,2,draw,2.36,3.16,3.14,2.14,3.27,3.85,0.4003,0.4524,0.2961,0.2515,3.28,5.22,home,False
+YLYhUvRH,Soccer,Brasileirão Série A,2025,2025-11-30,2025-11-30T21:30:00Z,Fortaleza,Atletico-MG,1,0,home,2.29,3.22,3.21,2.31,3.27,3.39,0.4124,0.4188,0.2958,0.2854,3.37,0.63,home,True
+naFyAGvA,Soccer,Brasileirão Série A,2025,2025-12-02,2025-12-02T22:00:00Z,Vasco,Mirassol,0,2,away,2.1,3.45,3.41,2.15,3.47,3.58,0.4495,0.4504,0.2791,0.2705,3.26,0.09,home,False
+ljAK97pR,Soccer,Brasileirão Série A,2025,2025-12-02,2025-12-03T00:30:00Z,Gremio,Fluminense,1,2,away,2.63,3.14,2.78,3.11,3.11,2.56,0.3592,0.3111,0.3111,0.3779,3.37,-4.82,away,True
+URz3J2e2,Soccer,Brasileirão Série A,2025,2025-12-03,2025-12-03T22:00:00Z,Bragantino,Vitoria,4,0,home,2.33,3.36,3.01,1.85,3.53,4.77,0.4053,0.523,0.2741,0.2029,3.35,11.78,home,True
+tlka2Px1,Soccer,Brasileirão Série A,2025,2025-12-03,2025-12-03T22:00:00Z,Fortaleza,Corinthians,2,1,home,2.08,3.4,3.51,1.85,3.41,4.97,0.4536,0.5223,0.2833,0.1944,3.5,6.86,home,True
+xGr8037D,Soccer,Brasileirão Série A,2025,2025-12-03,2025-12-03T22:30:00Z,Juventude,Santos,0,3,away,3.41,3.4,2.12,5.52,3.88,1.68,0.2769,0.1752,0.2492,0.5756,3.41,-10.17,away,True
+8zii4o8l,Soccer,Brasileirão Série A,2025,2025-12-03,2025-12-03T23:00:00Z,Bahia,Sport Recife,2,0,home,1.26,5.76,10.17,1.2,7.37,13.52,0.7448,0.799,0.1301,0.0709,4.3,5.42,home,True
+EDVHknge,Soccer,Brasileirão Série A,2025,2025-12-03,2025-12-03T23:00:00Z,Sao Paulo,Internacional,3,0,home,2.49,3.13,2.96,2.58,3.11,3.08,0.3793,0.3749,0.311,0.3141,3.38,-0.43,home,True
+Cj0mREE8,Soccer,Brasileirão Série A,2025,2025-12-03,2025-12-04T00:30:00Z,Atletico-MG,Palmeiras,0,3,away,3.15,3.16,2.35,3.47,3.11,2.36,0.2996,0.2789,0.3111,0.41,3.35,-2.08,away,True
+h0MSBxAc,Soccer,Brasileirão Série A,2025,2025-12-03,2025-12-04T00:30:00Z,Flamengo RJ,Ceara,1,0,home,1.2,6.21,13.35,1.25,6.07,13.68,0.7793,0.7708,0.1587,0.0704,3.78,-0.85,home,True
+2ZBCBTFE,Soccer,Brasileirão Série A,2025,2025-12-04,2025-12-04T22:30:00Z,Cruzeiro,Botafogo RJ,2,2,draw,2.02,3.27,3.88,1.73,3.67,5.39,0.4676,0.5579,0.263,0.1791,3.6,9.03,home,False
+AsMlDtiJ,Soccer,Brasileirão Série A,2025,2025-12-06,2025-12-06T21:30:00Z,Mirassol,Flamengo RJ,3,3,draw,3.82,3.57,1.93,1.34,4.74,8.78,0.247,0.6967,0.197,0.1063,7.11,44.98,home,False
+K8HaVN6m,Soccer,Brasileirão Série A,2025,2025-12-07,2025-12-07T19:00:00Z,Internacional,Bragantino,3,1,home,1.81,3.64,4.3,1.56,4.19,5.57,0.5213,0.6052,0.2253,0.1695,5.92,8.39,home,True
+YyRPIpNs,Soccer,Brasileirão Série A,2025,2025-12-07,2025-12-07T19:00:00Z,Botafogo RJ,Fortaleza,4,2,home,1.83,3.74,4.09,1.7,4.0,4.58,0.5163,0.5567,0.2366,0.2066,5.66,4.04,home,True
+l4kgO6aK,Soccer,Brasileirão Série A,2025,2025-12-07,2025-12-07T19:00:00Z,Fluminense,Bahia,2,0,home,1.74,3.62,4.76,1.79,3.66,4.44,0.5417,0.5285,0.2585,0.2131,5.71,-1.32,home,True
+lQQTzpqQ,Soccer,Brasileirão Série A,2025,2025-12-07,2025-12-07T19:00:00Z,Atletico-MG,Vasco,5,0,home,1.79,3.63,4.38,1.51,4.11,6.65,0.5258,0.6272,0.2304,0.1424,5.59,10.13,home,True
+ll9GRu6C,Soccer,Brasileirão Série A,2025,2025-12-07,2025-12-07T19:00:00Z,Ceara,Palmeiras,1,3,away,4.15,3.39,1.91,1.99,3.31,3.98,0.2274,0.4759,0.2861,0.238,5.59,24.85,home,False
+rm2PPJzP,Soccer,Brasileirão Série A,2025,2025-12-07,2025-12-07T19:00:00Z,Sport Recife,Gremio,0,4,away,3.23,3.65,2.1,4.04,3.64,1.87,0.2921,0.2342,0.2599,0.5059,5.7,-5.8,away,True
+t2UXGOif,Soccer,Brasileirão Série A,2025,2025-12-07,2025-12-07T19:00:00Z,Corinthians,Juventude,1,1,draw,1.38,4.63,7.96,1.76,3.39,5.12,0.6796,0.5368,0.2787,0.1845,5.85,-14.28,home,False
+tO58T1y0,Soccer,Brasileirão Série A,2025,2025-12-07,2025-12-07T19:00:00Z,Vitoria,Sao Paulo,1,0,home,2.19,3.2,3.45,2.47,3.08,3.1,0.4312,0.3848,0.3086,0.3066,5.21,-4.64,home,True
+xUNtF2M6,Soccer,Brasileirão Série A,2025,2025-12-07,2025-12-07T19:00:00Z,Santos,Cruzeiro,3,0,home,1.65,4.01,4.87,1.35,4.8,9.47,0.5713,0.7023,0.1975,0.1001,5.47,13.1,home,True

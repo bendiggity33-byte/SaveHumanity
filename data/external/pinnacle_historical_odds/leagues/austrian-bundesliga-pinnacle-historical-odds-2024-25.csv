@@ -1,0 +1,196 @@
+match_id,sport,league,season,date,start_time_utc,home,away,home_score,away_score,result,open_home,open_draw,open_away,close_home,close_draw,close_away,open_prob_home,close_prob_home,close_prob_draw,close_prob_away,margin_pct,prob_move_pts,favorite,favorite_won
+K8BW1ubC,Soccer,Austrian Bundesliga,2024-2025,2024-08-02,2024-08-02T18:30:00Z,Grazer AK,Salzburg,2,3,away,7.32,5.16,1.35,9.49,5.97,1.3,0.1275,0.1011,0.1607,0.7381,4.21,-2.64,away,True
+63Gj7zzh,Soccer,Austrian Bundesliga,2024-2025,2024-08-03,2024-08-03T15:00:00Z,Hartberg,LASK,1,2,away,2.77,3.25,2.55,3.41,3.68,2.13,0.3403,0.2835,0.2627,0.4538,3.45,-5.68,away,True
+Q7w4qXso,Soccer,Austrian Bundesliga,2024-2025,2024-08-03,2024-08-03T15:00:00Z,Altach,Tirol,1,2,away,1.81,3.45,4.48,1.93,3.59,4.23,0.5185,0.5015,0.2696,0.2288,3.31,-1.7,home,False
+ETJb5E44,Soccer,Austrian Bundesliga,2024-2025,2024-08-03,2024-08-03T17:30:00Z,Wolfsberger AC,A. Klagenfurt,4,1,home,1.78,3.7,4.3,1.85,3.97,4.12,0.5277,0.5222,0.2433,0.2345,3.51,-0.55,home,True
+8SC73hZG,Soccer,Austrian Bundesliga,2024-2025,2024-08-04,2024-08-04T15:00:00Z,SK Rapid,Sturm Graz,1,0,home,2.98,3.41,2.31,2.87,3.58,2.47,0.3161,0.3374,0.2705,0.3921,3.26,2.14,away,False
+ttBF1W3T,Soccer,Austrian Bundesliga,2024-2025,2024-08-04,2024-08-04T15:00:00Z,BW Linz,Austria Vienna,1,0,home,3.05,3.22,2.37,2.56,3.62,2.73,0.3092,0.3781,0.2674,0.3545,3.32,6.89,home,True
+0QindARj,Soccer,Austrian Bundesliga,2024-2025,2024-08-10,2024-08-10T15:00:00Z,LASK,Altach,1,2,away,1.9,3.46,4.01,1.68,3.97,5.22,0.4943,0.5731,0.2425,0.1844,3.87,7.87,home,False
+SWqYJDJc,Soccer,Austrian Bundesliga,2024-2025,2024-08-10,2024-08-10T15:00:00Z,Tirol,Grazer AK,0,0,draw,2.33,3.57,2.86,2.35,3.48,3.12,0.4053,0.4118,0.2781,0.3102,3.34,0.65,home,False
+lnYtIilA,Soccer,Austrian Bundesliga,2024-2025,2024-08-10,2024-08-10T17:30:00Z,Salzburg,BW Linz,5,1,home,1.26,5.73,9.66,1.33,5.81,8.64,0.7406,0.7231,0.1655,0.1113,3.97,-1.74,home,True
+EBQS8mBd,Soccer,Austrian Bundesliga,2024-2025,2024-08-11,2024-08-11T15:00:00Z,A. Klagenfurt,SK Rapid,1,1,draw,4.12,3.87,1.78,4.71,4.07,1.73,0.2284,0.2049,0.2372,0.5579,3.6,-2.34,away,False
+MDolGVIM,Soccer,Austrian Bundesliga,2024-2025,2024-08-11,2024-08-11T15:00:00Z,Austria Vienna,Wolfsberger AC,3,1,home,1.9,3.63,3.82,2.15,3.82,3.25,0.4949,0.4496,0.253,0.2974,3.46,-4.53,home,True
+tbSKA9tp,Soccer,Austrian Bundesliga,2024-2025,2024-08-11,2024-08-11T15:00:00Z,Sturm Graz,Hartberg,2,0,home,1.56,4.23,5.3,1.57,4.47,5.61,0.6013,0.6131,0.2153,0.1716,3.89,1.18,home,True
+UJ8FWj33,Soccer,Austrian Bundesliga,2024-2025,2024-08-17,2024-08-17T15:00:00Z,Grazer AK,BW Linz,2,2,draw,2.31,3.61,2.85,2.07,3.58,3.67,0.4081,0.4668,0.2699,0.2633,3.49,5.87,home,False
+zHBNUUXF,Soccer,Austrian Bundesliga,2024-2025,2024-08-17,2024-08-17T15:00:00Z,A. Klagenfurt,Sturm Graz,0,2,away,3.04,4.8,1.9,7.25,5.06,1.42,0.3093,0.1327,0.1901,0.6773,3.98,-17.66,away,True
+dWaWS82S,Soccer,Austrian Bundesliga,2024-2025,2024-08-17,2024-08-17T17:30:00Z,LASK,Salzburg,0,1,away,2.71,4.26,2.18,3.57,4.19,1.93,0.3473,0.2701,0.2302,0.4997,3.69,-7.72,away,True
+GzXdqUn9,Soccer,Austrian Bundesliga,2024-2025,2024-08-18,2024-08-18T15:00:00Z,Hartberg,Austria Vienna,1,1,draw,2.69,3.48,2.49,2.72,3.76,2.5,0.3505,0.3557,0.2573,0.387,3.36,0.52,away,False
+OtpBLQf2,Soccer,Austrian Bundesliga,2024-2025,2024-08-18,2024-08-18T15:00:00Z,Altach,Wolfsberger AC,2,0,home,2.9,3.67,2.25,2.39,3.5,3.04,0.3248,0.405,0.2766,0.3184,3.31,8.02,home,True
+SEj2NnQk,Soccer,Austrian Bundesliga,2024-2025,2024-08-18,2024-08-18T15:00:00Z,SK Rapid,Tirol,2,0,home,1.5,3.97,6.63,1.35,5.34,9.02,0.6234,0.713,0.1803,0.1067,3.89,8.96,home,True
+6LwUynuq,Soccer,Austrian Bundesliga,2024-2025,2024-08-24,2024-08-24T15:00:00Z,Tirol,A. Klagenfurt,0,1,away,2.14,3.47,3.25,2.36,3.56,3.04,0.4395,0.41,0.2718,0.3183,3.36,-2.96,home,False
+SzSxzQ9e,Soccer,Austrian Bundesliga,2024-2025,2024-08-24,2024-08-24T17:30:00Z,Sturm Graz,Altach,2,1,home,1.54,4.14,5.63,1.54,4.23,6.55,0.6077,0.6253,0.2277,0.147,3.84,1.76,home,True
+29nEFwvm,Soccer,Austrian Bundesliga,2024-2025,2024-08-25,2024-08-25T15:00:00Z,BW Linz,SK Rapid,3,0,home,3.8,3.75,1.88,4.7,3.72,1.81,0.2479,0.2058,0.26,0.5343,3.41,-4.21,away,False
+WMPtYofE,Soccer,Austrian Bundesliga,2024-2025,2024-08-25,2024-08-25T15:00:00Z,Austria Vienna,LASK,2,1,home,2.57,3.41,2.65,2.34,3.65,3.0,0.3672,0.413,0.2648,0.3222,3.47,4.59,home,True
+z1VpY3v8,Soccer,Austrian Bundesliga,2024-2025,2024-08-25,2024-08-25T15:00:00Z,Wolfsberger AC,Grazer AK,4,2,home,1.7,4.08,4.28,2.13,3.61,3.48,0.5513,0.4541,0.2679,0.2779,3.38,-9.72,home,True
+61qVBewC,Soccer,Austrian Bundesliga,2024-2025,2024-08-31,2024-08-31T15:00:00Z,Hartberg,Grazer AK,1,1,draw,1.61,4.08,5.02,1.96,4.11,3.55,0.583,0.4929,0.235,0.2721,3.52,-9.01,home,False
+bytNDH8a,Soccer,Austrian Bundesliga,2024-2025,2024-08-31,2024-08-31T15:00:00Z,A. Klagenfurt,BW Linz,3,1,home,1.89,3.79,3.67,2.82,3.59,2.5,0.4966,0.3432,0.2696,0.3872,3.32,-15.34,away,False
+SGXwAZ7O,Soccer,Austrian Bundesliga,2024-2025,2024-08-31,2024-08-31T17:30:00Z,Sturm Graz,Tirol,4,2,home,1.32,5.16,8.34,1.33,5.46,9.52,0.7072,0.7229,0.1761,0.101,4.01,1.57,home,True
+QBa4Qfh5,Soccer,Austrian Bundesliga,2024-2025,2024-09-01,2024-09-01T15:00:00Z,Altach,Austria Vienna,1,1,draw,2.65,3.29,2.63,3.16,3.77,2.21,0.3555,0.306,0.2565,0.4375,3.42,-4.95,away,False
+dW7mUxgt,Soccer,Austrian Bundesliga,2024-2025,2024-09-01,2024-09-01T15:00:00Z,LASK,Wolfsberger AC,1,5,away,1.71,3.94,4.39,1.97,3.76,3.81,0.5484,0.49,0.2567,0.2533,3.6,-5.84,home,False
+hb1dSGNh,Soccer,Austrian Bundesliga,2024-2025,2024-09-01,2024-09-01T15:00:00Z,SK Rapid,Salzburg,3,2,home,3.3,3.98,1.97,3.38,4.02,2.04,0.2854,0.2859,0.2404,0.4737,3.48,0.05,away,False
+SzdLMCiU,Soccer,Austrian Bundesliga,2024-2025,2024-09-14,2024-09-14T15:00:00Z,Wolfsberger AC,SK Rapid,1,1,draw,3.3,3.65,2.05,3.09,3.84,2.22,0.2846,0.3128,0.2517,0.4354,3.45,2.82,away,False
+vFPwuf7b,Soccer,Austrian Bundesliga,2024-2025,2024-09-14,2024-09-14T17:30:00Z,BW Linz,LASK,1,0,home,3.25,3.56,2.11,3.71,3.58,2.06,0.2896,0.2606,0.2701,0.4693,3.43,-2.9,away,False
+zsJnwYyB,Soccer,Austrian Bundesliga,2024-2025,2024-09-15,2024-09-15T12:30:00Z,Grazer AK,Altach,1,1,draw,2.7,3.34,2.56,2.44,3.45,3.0,0.3493,0.3967,0.2806,0.3227,3.3,4.75,home,False
+QoGDiXj4,Soccer,Austrian Bundesliga,2024-2025,2024-09-21,2024-09-21T15:00:00Z,A. Klagenfurt,Hartberg,2,2,draw,2.97,3.75,2.18,2.86,3.69,2.42,0.317,0.3382,0.2621,0.3997,3.39,2.12,away,False
+SACUmkjT,Soccer,Austrian Bundesliga,2024-2025,2024-09-21,2024-09-21T15:00:00Z,Altach,BW Linz,0,1,away,2.11,3.36,3.45,2.45,3.34,3.07,0.4465,0.395,0.2898,0.3152,3.33,-5.15,home,False
+xQZIVkUp,Soccer,Austrian Bundesliga,2024-2025,2024-09-21,2024-09-21T15:00:00Z,LASK,Grazer AK,4,2,home,1.64,4.15,4.64,1.79,3.87,4.53,0.5719,0.5383,0.249,0.2127,3.78,-3.36,home,True
+4WR4ggMi,Soccer,Austrian Bundesliga,2024-2025,2024-09-22,2024-09-22T12:30:00Z,Sturm Graz,Wolfsberger AC,0,3,away,1.6,4.37,4.68,1.71,4.34,4.52,0.5855,0.5642,0.2223,0.2135,3.64,-2.12,home,False
+Otb0rTDj,Soccer,Austrian Bundesliga,2024-2025,2024-09-22,2024-09-22T12:30:00Z,Tirol,Salzburg,0,0,draw,7.52,5.56,1.32,9.08,6.14,1.3,0.1242,0.1057,0.1563,0.7381,4.22,-1.86,away,False
+YBJLkBLG,Soccer,Austrian Bundesliga,2024-2025,2024-09-22,2024-09-22T15:00:00Z,SK Rapid,Austria Vienna,2,1,home,1.78,3.94,4.03,1.73,4.3,4.42,0.5281,0.5575,0.2243,0.2182,3.68,2.94,home,True
+WlMVtGxn,Soccer,Austrian Bundesliga,2024-2025,2024-09-25,2024-09-25T16:30:00Z,Austria Vienna,Sturm Graz,2,2,draw,3.23,3.63,2.1,2.8,3.66,2.48,0.2917,0.3455,0.2643,0.3901,3.36,5.38,away,False
+8fHfyC6N,Soccer,Austrian Bundesliga,2024-2025,2024-09-26,2024-09-26T16:30:00Z,Hartberg,Tirol,1,0,home,1.75,3.84,4.28,2.02,3.72,3.7,0.5363,0.4787,0.2599,0.2613,3.41,-5.76,home,True
+63dTo2Kr,Soccer,Austrian Bundesliga,2024-2025,2024-09-28,2024-09-28T15:00:00Z,SK Rapid,LASK,1,1,draw,1.92,3.69,3.71,1.88,4.05,3.9,0.4907,0.5138,0.2385,0.2477,3.52,2.31,home,False
+hKfyptke,Soccer,Austrian Bundesliga,2024-2025,2024-09-28,2024-09-28T15:00:00Z,BW Linz,Sturm Graz,1,2,away,3.64,3.63,1.95,3.62,3.61,2.08,0.2584,0.2672,0.2679,0.465,3.4,0.87,away,True
+vktm6W5c,Soccer,Austrian Bundesliga,2024-2025,2024-09-28,2024-09-28T15:00:00Z,Salzburg,Austria Vienna,2,0,home,1.39,5.0,6.63,1.45,5.46,6.09,0.6722,0.665,0.1766,0.1583,3.7,-0.72,home,True
+nFqe4AzA,Soccer,Austrian Bundesliga,2024-2025,2024-09-29,2024-09-29T12:30:00Z,Wolfsberger AC,Tirol,1,3,away,1.63,3.98,4.93,1.67,4.13,5.14,0.5747,0.5783,0.2338,0.1879,3.55,0.36,home,False
+ttyW5NBE,Soccer,Austrian Bundesliga,2024-2025,2024-09-29,2024-09-29T12:30:00Z,Hartberg,Altach,2,0,home,2.48,3.36,2.79,1.98,3.5,4.11,0.3807,0.4884,0.2763,0.2353,3.41,10.77,home,True
+lnlprKJ7,Soccer,Austrian Bundesliga,2024-2025,2024-09-29,2024-09-29T15:00:00Z,Grazer AK,A. Klagenfurt,0,1,away,2.55,3.39,2.68,2.29,3.5,3.21,0.3699,0.4224,0.2763,0.3013,3.39,5.25,home,False
+EmOIdJY0,Soccer,Austrian Bundesliga,2024-2025,2024-10-05,2024-10-05T15:00:00Z,Austria Vienna,Grazer AK,2,1,home,1.82,3.91,3.84,1.72,4.28,4.5,0.5156,0.5605,0.2253,0.2142,3.73,4.49,home,True
+YieqDvJs,Soccer,Austrian Bundesliga,2024-2025,2024-10-05,2024-10-05T15:00:00Z,Tirol,BW Linz,1,1,draw,2.75,3.31,2.54,2.81,3.23,2.72,0.3432,0.3445,0.2997,0.3559,3.31,0.12,away,False
+hYZ9bu4l,Soccer,Austrian Bundesliga,2024-2025,2024-10-05,2024-10-05T15:00:00Z,Wolfsberger AC,Hartberg,2,3,away,1.99,3.73,3.44,2.47,3.35,3.04,0.4735,0.3922,0.2892,0.3187,3.23,-8.13,home,False
+x8Uv41tR,Soccer,Austrian Bundesliga,2024-2025,2024-10-06,2024-10-06T12:30:00Z,LASK,A. Klagenfurt,4,0,home,1.55,4.45,5.03,1.67,4.26,4.92,0.6037,0.5776,0.2264,0.196,3.68,-2.61,home,True
+xM9DI0eK,Soccer,Austrian Bundesliga,2024-2025,2024-10-06,2024-10-06T12:30:00Z,Altach,SK Rapid,0,1,away,4.18,3.83,1.77,4.58,4.06,1.75,0.2246,0.2107,0.2377,0.5515,3.61,-1.38,away,True
+MDRQfc3D,Soccer,Austrian Bundesliga,2024-2025,2024-10-06,2024-10-06T15:00:00Z,Sturm Graz,Salzburg,5,0,home,3.16,3.76,2.08,3.71,3.86,1.98,0.2976,0.2608,0.2506,0.4886,3.37,-3.69,away,False
+0KEh9dI6,Soccer,Austrian Bundesliga,2024-2025,2024-10-19,2024-10-19T15:00:00Z,Sturm Graz,Grazer AK,5,2,home,1.44,4.89,5.84,1.4,5.09,7.77,0.6489,0.6872,0.189,0.1238,3.94,3.83,home,True
+6cyKPH2m,Soccer,Austrian Bundesliga,2024-2025,2024-10-19,2024-10-19T15:00:00Z,BW Linz,Wolfsberger AC,0,1,away,2.63,3.35,2.62,2.53,3.45,2.88,0.3586,0.3829,0.2808,0.3363,3.23,2.43,home,False
+hfBpBImf,Soccer,Austrian Bundesliga,2024-2025,2024-10-19,2024-10-19T15:00:00Z,Salzburg,Altach,2,1,home,1.28,5.77,8.55,1.28,6.14,10.12,0.7291,0.7491,0.1562,0.0947,4.29,2.0,home,True
+MZ217zmJ,Soccer,Austrian Bundesliga,2024-2025,2024-10-20,2024-10-20T12:30:00Z,A. Klagenfurt,Austria Vienna,0,1,away,3.3,3.81,2.01,3.5,3.66,2.11,0.2851,0.2766,0.2645,0.4589,3.29,-0.84,away,True
+vBZRNeXa,Soccer,Austrian Bundesliga,2024-2025,2024-10-20,2024-10-20T12:30:00Z,Tirol,LASK,1,2,away,3.76,3.76,1.88,3.4,3.47,2.22,0.25,0.2848,0.279,0.4362,3.28,3.48,away,True
+ltemVwuQ,Soccer,Austrian Bundesliga,2024-2025,2024-10-20,2024-10-20T15:00:00Z,SK Rapid,Hartberg,2,1,home,1.67,4.06,4.54,1.54,4.7,5.65,0.5621,0.6249,0.2048,0.1703,3.91,6.29,home,True
+KrA0xeng,Soccer,Austrian Bundesliga,2024-2025,2024-10-26,2024-10-26T15:00:00Z,Altach,A. Klagenfurt,2,2,draw,2.2,3.52,3.11,2.2,3.43,3.47,0.4287,0.4395,0.2819,0.2786,3.43,1.07,home,False
+lO1HYCoI,Soccer,Austrian Bundesliga,2024-2025,2024-10-26,2024-10-26T15:00:00Z,Hartberg,BW Linz,2,1,home,2.02,3.59,3.46,2.09,3.59,3.63,0.4659,0.4634,0.2698,0.2668,3.25,-0.25,home,True
+nHdgvHHt,Soccer,Austrian Bundesliga,2024-2025,2024-10-26,2024-10-26T15:00:00Z,Austria Vienna,Tirol,3,0,home,1.63,4.2,4.67,1.6,4.42,5.36,0.5757,0.6022,0.218,0.1798,3.78,2.66,home,True
+GA39zZG5,Soccer,Austrian Bundesliga,2024-2025,2024-10-27,2024-10-27T13:30:00Z,Grazer AK,SK Rapid,1,1,draw,4.65,4.06,1.65,6.39,4.69,1.5,0.2015,0.151,0.2057,0.6433,3.64,-5.05,away,False
+r3WrKDWO,Soccer,Austrian Bundesliga,2024-2025,2024-10-27,2024-10-27T13:30:00Z,Wolfsberger AC,Salzburg,0,0,draw,4.69,4.51,1.58,4.45,4.2,1.75,0.1997,0.2173,0.2302,0.5525,3.42,1.76,away,False
+zwTzMZ1C,Soccer,Austrian Bundesliga,2024-2025,2024-10-27,2024-10-27T16:00:00Z,LASK,Sturm Graz,1,2,away,2.93,3.56,2.28,2.76,3.51,2.6,0.3217,0.3511,0.2761,0.3727,3.18,2.94,away,True
+82Byv8Nc,Soccer,Austrian Bundesliga,2024-2025,2024-11-02,2024-11-02T16:00:00Z,LASK,Hartberg,1,1,draw,1.85,3.75,3.88,1.82,3.65,4.7,0.5076,0.5303,0.2644,0.2053,3.62,2.27,home,False
+rPJkG4Vj,Soccer,Austrian Bundesliga,2024-2025,2024-11-02,2024-11-02T16:00:00Z,Salzburg,Grazer AK,0,0,draw,1.23,6.43,9.25,1.26,6.46,10.29,0.7551,0.759,0.148,0.0929,4.56,0.39,home,False
+xr3hzQMM,Soccer,Austrian Bundesliga,2024-2025,2024-11-02,2024-11-02T16:00:00Z,Sturm Graz,SK Rapid,1,1,draw,2.45,3.44,2.77,2.43,3.4,3.05,0.3851,0.3982,0.2846,0.3172,3.35,1.31,home,False
+UurXSsFd,Soccer,Austrian Bundesliga,2024-2025,2024-11-03,2024-11-03T13:30:00Z,Tirol,Altach,1,0,home,2.67,3.29,2.62,3.16,3.31,2.41,0.3533,0.3062,0.2923,0.4015,3.35,-4.71,away,False
+dSqPU3pp,Soccer,Austrian Bundesliga,2024-2025,2024-11-03,2024-11-03T13:30:00Z,A. Klagenfurt,Wolfsberger AC,2,1,home,3.0,3.49,2.27,3.38,3.5,2.21,0.3143,0.2861,0.2763,0.4376,3.41,-2.82,away,False
+UHapxnhA,Soccer,Austrian Bundesliga,2024-2025,2024-11-03,2024-11-03T16:00:00Z,Austria Vienna,BW Linz,2,1,home,1.78,3.83,4.18,1.88,3.76,4.21,0.5289,0.5137,0.2569,0.2294,3.54,-1.52,home,True
+AiZ9zfY2,Soccer,Austrian Bundesliga,2024-2025,2024-11-09,2024-11-09T16:00:00Z,Wolfsberger AC,Austria Vienna,0,1,away,2.55,3.48,2.62,3.03,3.38,2.46,0.3695,0.3197,0.2866,0.3937,3.24,-4.99,away,True
+jPP4PTP1,Soccer,Austrian Bundesliga,2024-2025,2024-11-09,2024-11-09T16:00:00Z,Grazer AK,Tirol,2,1,home,2.26,3.49,3.02,1.88,3.56,4.5,0.4174,0.5139,0.2714,0.2147,3.5,9.65,home,True
+rJCjmXH8,Soccer,Austrian Bundesliga,2024-2025,2024-11-09,2024-11-09T16:00:00Z,Hartberg,Sturm Graz,1,2,away,3.56,3.87,1.91,3.81,3.61,2.02,0.2643,0.2537,0.2678,0.4785,3.45,-1.06,away,True
+AFHdRkek,Soccer,Austrian Bundesliga,2024-2025,2024-11-10,2024-11-10T13:30:00Z,Altach,LASK,1,2,away,3.39,3.44,2.1,3.78,3.26,2.16,0.2778,0.2558,0.2966,0.4476,3.43,-2.2,away,True
+vXQQWBXR,Soccer,Austrian Bundesliga,2024-2025,2024-11-10,2024-11-10T13:30:00Z,BW Linz,Salzburg,2,0,home,5.43,4.62,1.5,5.65,4.58,1.56,0.1726,0.1708,0.2107,0.6185,3.64,-0.18,away,False
+IHxIYX2F,Soccer,Austrian Bundesliga,2024-2025,2024-11-10,2024-11-10T16:00:00Z,SK Rapid,A. Klagenfurt,2,0,home,1.38,5.07,6.68,1.45,4.84,7.03,0.6762,0.6641,0.1989,0.137,3.85,-1.22,home,True
+6LPtblWQ,Soccer,Austrian Bundesliga,2024-2025,2024-11-23,2024-11-23T16:00:00Z,Tirol,SK Rapid,0,0,draw,5.52,4.44,1.51,6.95,4.63,1.47,0.1695,0.1383,0.2076,0.654,4.01,-3.12,away,False
+Iaqnx797,Soccer,Austrian Bundesliga,2024-2025,2024-11-23,2024-11-23T16:00:00Z,Sturm Graz,A. Klagenfurt,7,0,home,1.45,4.68,6.07,1.34,5.25,9.79,0.6457,0.7183,0.1833,0.0983,3.89,7.26,home,True
+vo6aoBnL,Soccer,Austrian Bundesliga,2024-2025,2024-11-23,2024-11-23T16:00:00Z,Salzburg,LASK,1,2,away,1.65,4.25,4.72,1.79,3.99,4.41,0.5754,0.5392,0.2419,0.2189,3.6,-3.62,home,False
+ATdVukAr,Soccer,Austrian Bundesliga,2024-2025,2024-11-24,2024-11-24T13:30:00Z,Wolfsberger AC,Altach,2,0,home,1.84,3.66,4.04,1.91,3.47,4.49,0.5107,0.5061,0.2786,0.2153,3.45,-0.46,home,True
+Y7RYaA1E,Soccer,Austrian Bundesliga,2024-2025,2024-11-24,2024-11-24T13:30:00Z,BW Linz,Grazer AK,1,2,away,1.95,3.63,3.62,2.07,3.39,3.89,0.4817,0.4667,0.285,0.2483,3.51,-1.5,home,False
+WrovvTve,Soccer,Austrian Bundesliga,2024-2025,2024-11-24,2024-11-24T16:00:00Z,Austria Vienna,Hartberg,1,0,home,1.81,3.78,4.02,1.96,3.71,3.91,0.5184,0.4927,0.2603,0.247,3.55,-2.57,home,True
+EP7lfuVh,Soccer,Austrian Bundesliga,2024-2025,2024-11-30,2024-11-30T16:00:00Z,Grazer AK,Wolfsberger AC,3,4,away,2.94,3.53,2.29,3.2,3.33,2.38,0.3209,0.3025,0.2907,0.4068,3.3,-1.83,away,True
+IcEud10t,Soccer,Austrian Bundesliga,2024-2025,2024-11-30,2024-11-30T16:00:00Z,Altach,Sturm Graz,1,1,draw,4.82,4.11,1.63,5.79,3.99,1.63,0.1949,0.1666,0.2417,0.5917,3.68,-2.84,away,False
+nw6dhJa5,Soccer,Austrian Bundesliga,2024-2025,2024-11-30,2024-11-30T16:00:00Z,Hartberg,Salzburg,1,1,draw,4.51,4.08,1.67,4.16,3.96,1.84,0.2081,0.2319,0.2437,0.5244,3.64,2.39,away,False
+W29Lj6O0,Soccer,Austrian Bundesliga,2024-2025,2024-12-01,2024-12-01T13:30:00Z,A. Klagenfurt,Tirol,0,3,away,2.09,3.56,3.3,2.34,3.21,3.4,0.4504,0.4137,0.3016,0.2847,3.3,-3.67,home,False
+hIcUlpgD,Soccer,Austrian Bundesliga,2024-2025,2024-12-01,2024-12-01T13:30:00Z,SK Rapid,BW Linz,0,1,away,1.47,4.57,5.92,1.65,3.96,5.67,0.637,0.5856,0.244,0.1704,3.5,-5.14,home,False
+Q56DhSgl,Soccer,Austrian Bundesliga,2024-2025,2024-12-01,2024-12-01T16:00:00Z,LASK,Austria Vienna,1,3,away,2.23,3.47,3.09,2.32,3.38,3.27,0.423,0.4174,0.2865,0.2961,3.27,-0.56,home,False
+zwmbs8HL,Soccer,Austrian Bundesliga,2024-2025,2024-12-04,2024-12-04T19:30:00Z,Salzburg,Hartberg,4,0,home,1.38,5.06,6.76,1.32,5.67,9.52,0.6771,0.7292,0.1697,0.1011,3.9,5.2,home,True
+0Gv5lyaU,Soccer,Austrian Bundesliga,2024-2025,2024-12-07,2024-12-07T16:00:00Z,Wolfsberger AC,LASK,2,1,home,2.64,3.39,2.59,2.72,3.4,2.7,0.3574,0.3562,0.285,0.3588,3.21,-0.12,away,False
+hjycjcUH,Soccer,Austrian Bundesliga,2024-2025,2024-12-07,2024-12-07T16:00:00Z,Salzburg,SK Rapid,2,2,draw,1.89,3.81,3.66,2.19,3.56,3.35,0.4969,0.4407,0.2711,0.2881,3.6,-5.62,home,False
+v7av3zEN,Soccer,Austrian Bundesliga,2024-2025,2024-12-07,2024-12-07T16:00:00Z,Tirol,Sturm Graz,0,3,away,5.67,4.42,1.5,7.42,4.42,1.48,0.1649,0.13,0.2182,0.6518,3.67,-3.49,away,True
+6g1W4dqB,Soccer,Austrian Bundesliga,2024-2025,2024-12-08,2024-12-08T13:30:00Z,Grazer AK,Hartberg,0,3,away,2.79,3.41,2.45,2.48,3.43,2.95,0.3382,0.3901,0.282,0.3279,3.38,5.19,home,False
+Cf8N6IEb,Soccer,Austrian Bundesliga,2024-2025,2024-12-08,2024-12-08T13:30:00Z,BW Linz,A. Klagenfurt,2,1,home,2.01,3.61,3.46,1.76,3.92,4.72,0.4678,0.5489,0.2464,0.2047,3.51,8.11,home,True
+4U4F8vpn,Soccer,Austrian Bundesliga,2024-2025,2024-12-08,2024-12-08T16:00:00Z,Austria Vienna,Altach,3,0,home,1.63,3.97,4.96,1.5,4.24,7.45,0.575,0.643,0.2275,0.1295,3.67,6.81,home,True
+MwgDOYMH,Soccer,Austrian Bundesliga,2024-2025,2024-12-14,2024-12-14T16:00:00Z,Salzburg,A. Klagenfurt,3,0,home,1.17,7.67,11.16,1.14,9.24,18.46,0.7953,0.8438,0.1041,0.0521,3.96,4.85,home,True
+QcYdLHTi,Soccer,Austrian Bundesliga,2024-2025,2025-02-07,2025-02-07T19:30:00Z,Sturm Graz,Austria Vienna,2,2,draw,1.88,3.36,4.25,2.24,3.26,3.56,0.4995,0.4317,0.2966,0.2716,3.41,-6.78,home,False
+UeEMFDcT,Soccer,Austrian Bundesliga,2024-2025,2025-02-08,2025-02-08T16:00:00Z,Altach,Grazer AK,1,2,away,2.37,3.35,2.93,2.17,3.21,3.82,0.3974,0.4456,0.3012,0.2531,3.41,4.82,home,False
+YTKDHZSG,Soccer,Austrian Bundesliga,2024-2025,2025-02-08,2025-02-08T16:00:00Z,SK Rapid,Wolfsberger AC,1,3,away,1.65,4.05,4.7,1.79,3.8,4.67,0.5687,0.5393,0.254,0.2067,3.59,-2.94,home,False
+QRahAiLj,Soccer,Austrian Bundesliga,2024-2025,2025-02-09,2025-02-09T13:30:00Z,Tirol,Hartberg,0,0,draw,3.17,3.3,2.26,3.25,3.36,2.34,0.2973,0.298,0.2882,0.4138,3.27,0.06,away,False
+nDM5Jeb4,Soccer,Austrian Bundesliga,2024-2025,2025-02-09,2025-02-09T13:30:00Z,A. Klagenfurt,Salzburg,0,0,draw,7.02,5.1,1.37,6.89,4.8,1.46,0.1333,0.1398,0.2006,0.6596,3.84,0.64,away,False
+bitBcEyo,Soccer,Austrian Bundesliga,2024-2025,2025-02-09,2025-02-09T16:00:00Z,LASK,BW Linz,0,0,draw,1.81,3.77,4.04,2.42,2.99,3.5,0.5186,0.3999,0.3236,0.2765,3.34,-11.88,home,False
+QuuROjzp,Soccer,Austrian Bundesliga,2024-2025,2025-02-15,2025-02-15T16:00:00Z,BW Linz,Altach,1,3,away,2.04,3.28,3.75,2.03,3.22,4.33,0.4617,0.4764,0.3003,0.2233,3.41,1.47,home,False
+Ys0nWYsA,Soccer,Austrian Bundesliga,2024-2025,2025-02-15,2025-02-15T16:00:00Z,Wolfsberger AC,Sturm Graz,3,0,home,3.07,3.73,2.13,3.14,3.49,2.33,0.3063,0.3079,0.2771,0.415,3.42,0.16,away,False
+tzruYfDc,Soccer,Austrian Bundesliga,2024-2025,2025-02-15,2025-02-15T16:00:00Z,Salzburg,Tirol,1,1,draw,1.23,6.09,10.11,1.39,5.05,8.24,0.7555,0.6926,0.1906,0.1168,3.88,-6.29,home,False
+E1LLpYd3,Soccer,Austrian Bundesliga,2024-2025,2025-02-16,2025-02-16T13:30:00Z,Hartberg,A. Klagenfurt,1,1,draw,1.85,3.75,3.9,1.87,3.67,4.4,0.5082,0.5169,0.2634,0.2197,3.45,0.87,home,False
+M7YZMU4d,Soccer,Austrian Bundesliga,2024-2025,2025-02-16,2025-02-16T13:30:00Z,Grazer AK,LASK,0,0,draw,3.36,3.43,2.12,3.81,3.45,2.07,0.2805,0.2535,0.2799,0.4666,3.54,-2.71,away,False
+fcleUCCM,Soccer,Austrian Bundesliga,2024-2025,2025-02-16,2025-02-16T16:00:00Z,Austria Vienna,SK Rapid,2,1,home,2.89,3.44,2.36,3.06,3.2,2.54,0.3263,0.3164,0.3025,0.3811,3.3,-0.99,away,False
+8reBMLAD,Soccer,Austrian Bundesliga,2024-2025,2025-02-22,2025-02-22T16:00:00Z,A. Klagenfurt,Grazer AK,4,2,home,2.7,3.32,2.57,2.77,3.16,2.81,0.3492,0.3494,0.3062,0.3444,3.33,0.02,home,True
+IgOTv3Qs,Soccer,Austrian Bundesliga,2024-2025,2025-02-22,2025-02-22T16:00:00Z,Tirol,Wolfsberger AC,3,3,draw,3.68,3.31,2.05,3.73,3.31,2.16,0.256,0.2595,0.2924,0.4481,3.32,0.35,away,False
+v33fQ3Bl,Soccer,Austrian Bundesliga,2024-2025,2025-02-22,2025-02-22T16:00:00Z,Austria Vienna,Salzburg,0,1,away,3.08,3.58,2.19,2.72,3.33,2.74,0.3061,0.3559,0.2907,0.3533,3.29,4.98,home,False
+0Ii3Ost1,Soccer,Austrian Bundesliga,2024-2025,2025-02-23,2025-02-23T13:30:00Z,Sturm Graz,BW Linz,2,1,home,1.57,4.07,5.34,1.68,3.94,5.28,0.5953,0.5732,0.2444,0.1824,3.84,-2.21,home,True
+MNxbpP2K,Soccer,Austrian Bundesliga,2024-2025,2025-02-23,2025-02-23T13:30:00Z,Altach,Hartberg,0,0,draw,2.71,3.19,2.65,2.59,3.27,2.93,0.3482,0.3737,0.296,0.3303,3.32,2.55,home,False
+Y3yNrCRF,Soccer,Austrian Bundesliga,2024-2025,2025-02-23,2025-02-23T16:00:00Z,LASK,SK Rapid,2,1,home,2.9,3.45,2.34,3.48,3.34,2.24,0.3247,0.2781,0.2898,0.4321,3.32,-4.66,away,False
+S6jJkKv0,Soccer,Austrian Bundesliga,2024-2025,2025-03-01,2025-03-01T16:00:00Z,Hartberg,Wolfsberger AC,0,3,away,2.99,3.44,2.3,2.97,3.48,2.44,0.3155,0.3257,0.2779,0.3964,3.39,1.01,away,True
+fghBitAm,Soccer,Austrian Bundesliga,2024-2025,2025-03-01,2025-03-01T16:00:00Z,Grazer AK,Austria Vienna,1,2,away,3.71,3.63,1.93,4.41,3.6,1.88,0.2535,0.2188,0.268,0.5132,3.65,-3.47,away,True
+r19gZbfJ,Soccer,Austrian Bundesliga,2024-2025,2025-03-01,2025-03-01T16:00:00Z,SK Rapid,Altach,5,0,home,1.55,4.37,6.11,1.45,4.47,7.86,0.6217,0.6628,0.215,0.1223,4.06,4.1,home,True
+MoLpyLP6,Soccer,Austrian Bundesliga,2024-2025,2025-03-02,2025-03-02T13:30:00Z,A. Klagenfurt,LASK,1,2,away,4.16,3.8,1.78,4.24,3.65,1.9,0.2256,0.2276,0.2644,0.508,3.61,0.2,away,True
+z9Bvc2nQ,Soccer,Austrian Bundesliga,2024-2025,2025-03-02,2025-03-02T13:30:00Z,BW Linz,Tirol,2,1,home,1.95,3.13,4.3,2.15,3.03,4.2,0.4816,0.4502,0.3194,0.2304,3.32,-3.14,home,True
+ELHxwsef,Soccer,Austrian Bundesliga,2024-2025,2025-03-02,2025-03-02T16:00:00Z,Salzburg,Sturm Graz,3,1,home,2.08,3.55,3.32,1.93,3.6,4.17,0.452,0.5003,0.2682,0.2315,3.57,4.83,home,True
+OYqSmb9C,Soccer,Austrian Bundesliga,2024-2025,2025-03-09,2025-03-09T16:00:00Z,LASK,Tirol,2,1,home,1.61,4.07,5.03,1.5,4.39,6.92,0.5829,0.6417,0.2192,0.1391,3.9,5.88,home,True
+UVnznxvP,Soccer,Austrian Bundesliga,2024-2025,2025-03-09,2025-03-09T16:00:00Z,Wolfsberger AC,BW Linz,1,2,away,1.89,3.63,3.85,1.97,3.46,4.21,0.4971,0.4908,0.2795,0.2297,3.42,-0.63,home,False
+rw3jlSKh,Soccer,Austrian Bundesliga,2024-2025,2025-03-09,2025-03-09T16:00:00Z,Altach,Salzburg,1,1,draw,5.03,4.07,1.61,6.4,4.1,1.57,0.1866,0.1507,0.2352,0.6142,3.71,-3.59,away,False
+zDarjljt,Soccer,Austrian Bundesliga,2024-2025,2025-03-09,2025-03-09T16:00:00Z,Austria Vienna,A. Klagenfurt,2,0,home,1.47,4.56,5.92,1.45,4.43,8.1,0.6367,0.6639,0.2173,0.1188,3.88,2.72,home,True
+v5dan6k5,Soccer,Austrian Bundesliga,2024-2025,2025-03-09,2025-03-09T16:15:00Z,Grazer AK,Sturm Graz,1,2,away,4.06,4.05,1.75,5.69,3.93,1.65,0.2313,0.1696,0.2455,0.5849,3.63,-6.18,away,True
+CIf7ppKH,Soccer,Austrian Bundesliga,2024-2025,2025-03-09,2025-03-09T16:45:00Z,Hartberg,SK Rapid,2,1,home,4.15,3.81,1.78,4.45,3.78,1.83,0.2262,0.217,0.2554,0.5276,3.57,-0.92,away,False
+2LCEvFmd,Soccer,Austrian Bundesliga,2024-2025,2025-03-16,2025-03-16T16:00:00Z,Tirol,Austria Vienna,0,2,away,4.29,3.78,1.76,4.05,3.55,1.98,0.2187,0.2389,0.2725,0.4886,3.37,2.02,away,True
+MqjI2RZo,Soccer,Austrian Bundesliga,2024-2025,2025-03-16,2025-03-16T16:00:00Z,Sturm Graz,LASK,4,2,home,1.99,3.59,3.59,1.82,3.91,4.35,0.4742,0.5308,0.2471,0.2221,3.51,5.66,home,True
+U7E6tyJq,Soccer,Austrian Bundesliga,2024-2025,2025-03-16,2025-03-16T16:00:00Z,BW Linz,Hartberg,4,1,home,2.1,3.42,3.41,2.14,3.32,3.77,0.4485,0.452,0.2914,0.2566,3.37,0.36,home,True
+WKA8rOlU,Soccer,Austrian Bundesliga,2024-2025,2025-03-16,2025-03-16T16:00:00Z,Salzburg,Wolfsberger AC,1,0,home,1.65,4.04,4.71,1.52,4.67,5.98,0.5686,0.633,0.206,0.1609,3.93,6.45,home,True
+jPsZbqZA,Soccer,Austrian Bundesliga,2024-2025,2025-03-16,2025-03-16T16:00:00Z,SK Rapid,Grazer AK,3,0,home,1.38,4.84,7.13,1.3,5.76,11.26,0.6763,0.7456,0.1683,0.0861,3.17,6.93,home,True
+ravR054b,Soccer,Austrian Bundesliga,2024-2025,2025-03-16,2025-03-16T16:00:00Z,A. Klagenfurt,Altach,2,2,draw,2.64,3.3,2.65,3.05,3.17,2.56,0.3576,0.3171,0.3051,0.3778,3.4,-4.05,away,False
+CzSOgxQF,Soccer,Austrian Bundesliga,2024-2025,2025-03-28,2025-03-28T18:30:00Z,Altach,LASK,0,2,away,3.13,3.42,2.23,3.38,3.49,2.22,0.3013,0.2865,0.2774,0.4361,3.28,-1.49,away,True
+4Y63nfIk,Soccer,Austrian Bundesliga,2024-2025,2025-03-29,2025-03-29T16:00:00Z,Grazer AK,Tirol,0,0,draw,2.31,3.27,3.12,2.36,3.21,3.35,0.4087,0.4099,0.3014,0.2888,3.38,0.12,home,False
+YkGXiGfS,Soccer,Austrian Bundesliga,2024-2025,2025-03-29,2025-03-29T16:00:00Z,Hartberg,A. Klagenfurt,2,3,away,1.97,3.24,4.04,1.95,3.41,4.35,0.4772,0.495,0.2831,0.2219,3.6,1.78,home,False
+0no4nQs9,Soccer,Austrian Bundesliga,2024-2025,2025-03-30,2025-03-30T12:30:00Z,Wolfsberger AC,Sturm Graz,1,1,draw,2.96,3.5,2.29,3.2,3.36,2.36,0.3186,0.3023,0.2879,0.4099,3.38,-1.64,away,False
+8ClCp4CL,Soccer,Austrian Bundesliga,2024-2025,2025-03-30,2025-03-30T12:30:00Z,BW Linz,Austria Vienna,0,2,away,2.92,3.37,2.37,3.3,3.33,2.33,0.3227,0.2935,0.2908,0.4157,3.25,-2.92,away,True
+hpQrurzq,Soccer,Austrian Bundesliga,2024-2025,2025-03-30,2025-03-30T15:00:00Z,SK Rapid,Salzburg,0,2,away,2.49,3.43,2.73,2.36,3.47,3.12,0.3791,0.4104,0.2791,0.3104,3.24,3.14,home,False
+0ATjwM4e,Soccer,Austrian Bundesliga,2024-2025,2025-04-04,2025-04-04T17:30:00Z,Sturm Graz,SK Rapid,2,0,home,2.35,3.49,2.87,2.8,3.3,2.68,0.4013,0.3456,0.2933,0.3611,3.33,-5.56,away,False
+bXaCpYn2,Soccer,Austrian Bundesliga,2024-2025,2025-04-05,2025-04-05T15:00:00Z,Tirol,Hartberg,1,3,away,2.94,3.25,2.43,2.51,3.24,3.08,0.3211,0.3862,0.2992,0.3147,3.17,6.51,home,False
+jRnb8yu9,Soccer,Austrian Bundesliga,2024-2025,2025-04-05,2025-04-05T15:00:00Z,A. Klagenfurt,Altach,2,3,away,2.56,3.28,2.74,3.21,3.23,2.43,0.3684,0.3017,0.2998,0.3985,3.26,-6.67,away,True
+pS4WkTOs,Soccer,Austrian Bundesliga,2024-2025,2025-04-05,2025-04-05T15:00:00Z,LASK,Grazer AK,1,0,home,1.56,4.19,5.36,1.75,3.74,5.03,0.6012,0.5507,0.2577,0.1916,3.76,-5.05,home,True
+f9May0Z7,Soccer,Austrian Bundesliga,2024-2025,2025-04-06,2025-04-06T12:30:00Z,Salzburg,BW Linz,2,1,home,1.48,4.43,5.99,1.61,4.11,5.83,0.6324,0.5996,0.2349,0.1656,3.6,-3.29,home,True
+n39oa3RE,Soccer,Austrian Bundesliga,2024-2025,2025-04-06,2025-04-06T15:00:00Z,Austria Vienna,Wolfsberger AC,0,0,draw,2.03,3.54,3.46,2.18,3.36,3.61,0.4629,0.4439,0.288,0.2681,3.33,-1.9,home,False
+rV2fcsdR,Soccer,Austrian Bundesliga,2024-2025,2025-04-11,2025-04-11T17:30:00Z,BW Linz,Wolfsberger AC,1,2,away,2.75,3.23,2.58,3.31,3.09,2.45,0.3428,0.2922,0.313,0.3948,3.39,-5.06,away,True
+0OfepPhJ,Soccer,Austrian Bundesliga,2024-2025,2025-04-12,2025-04-12T15:00:00Z,Grazer AK,Altach,1,0,home,2.51,3.19,2.88,3.47,3.15,2.34,0.3762,0.279,0.3073,0.4137,3.3,-9.72,away,False
+E7dmnoO6,Soccer,Austrian Bundesliga,2024-2025,2025-04-12,2025-04-12T15:00:00Z,Hartberg,LASK,0,1,away,2.97,3.39,2.34,3.4,3.51,2.2,0.3179,0.2846,0.2756,0.4398,3.36,-3.34,away,True
+hh8vl7gf,Soccer,Austrian Bundesliga,2024-2025,2025-04-12,2025-04-12T15:00:00Z,Tirol,A. Klagenfurt,5,3,home,2.32,3.27,3.09,2.47,3.37,3.01,0.4065,0.3916,0.287,0.3214,3.38,-1.48,home,True
+EDgQiLJl,Soccer,Austrian Bundesliga,2024-2025,2025-04-13,2025-04-13T12:30:00Z,Salzburg,Sturm Graz,1,2,away,1.9,3.28,4.29,1.93,3.6,4.18,0.4945,0.5005,0.2683,0.2311,3.51,0.6,home,False
+zTsZkal1,Soccer,Austrian Bundesliga,2024-2025,2025-04-13,2025-04-13T15:00:00Z,SK Rapid,Austria Vienna,2,0,home,1.95,3.32,4.0,2.28,3.25,3.48,0.482,0.4243,0.2977,0.278,3.36,-5.76,home,True
+GWxr8SpQ,Soccer,Austrian Bundesliga,2024-2025,2025-04-18,2025-04-18T17:30:00Z,LASK,Tirol,2,0,home,1.6,4.01,5.16,1.64,3.98,5.72,0.5851,0.5887,0.2426,0.1688,3.58,0.35,home,True
+8UHM0pw0,Soccer,Austrian Bundesliga,2024-2025,2025-04-19,2025-04-19T15:00:00Z,Altach,Hartberg,1,1,draw,2.5,3.22,2.86,2.2,3.28,3.63,0.3773,0.4392,0.2946,0.2662,3.49,6.19,home,False
+C2OD268m,Soccer,Austrian Bundesliga,2024-2025,2025-04-19,2025-04-19T15:00:00Z,A. Klagenfurt,Grazer AK,0,0,draw,2.56,3.24,2.79,2.82,3.27,2.68,0.3693,0.3431,0.2959,0.361,3.36,-2.62,away,False
+8fetlwJD,Soccer,Austrian Bundesliga,2024-2025,2025-04-20,2025-04-20T12:30:00Z,Wolfsberger AC,SK Rapid,5,1,home,3.23,3.48,2.16,2.69,3.64,2.58,0.2921,0.3595,0.2657,0.3748,3.41,6.74,away,False
+O4lju3it,Soccer,Austrian Bundesliga,2024-2025,2025-04-20,2025-04-20T12:30:00Z,Sturm Graz,BW Linz,2,0,home,1.61,4.05,5.04,1.54,4.24,6.46,0.5824,0.6244,0.2268,0.1488,4.0,4.2,home,True
+dInbwsMh,Soccer,Austrian Bundesliga,2024-2025,2025-04-20,2025-04-20T15:00:00Z,Austria Vienna,Salzburg,1,3,away,2.94,3.45,2.33,3.11,3.38,2.4,0.3211,0.3109,0.2861,0.4029,3.41,-1.02,away,True
+0xzUbO7C,Soccer,Austrian Bundesliga,2024-2025,2025-04-22,2025-04-22T16:30:00Z,Grazer AK,Hartberg,0,3,away,2.77,3.3,2.52,2.11,3.45,3.71,0.3403,0.4586,0.2805,0.2608,3.33,11.83,home,False
+MiOxc2xP,Soccer,Austrian Bundesliga,2024-2025,2025-04-22,2025-04-22T16:30:00Z,Tirol,Altach,1,0,home,2.84,3.12,2.59,3.81,3.16,2.2,0.3326,0.254,0.3062,0.4398,3.35,-7.86,away,False
+CG3nH5Nt,Soccer,Austrian Bundesliga,2024-2025,2025-04-22,2025-04-22T18:30:00Z,A. Klagenfurt,LASK,1,4,away,4.15,3.75,1.79,4.2,3.74,1.88,0.226,0.2295,0.2577,0.5127,3.74,0.35,away,True
+bsqFZbLH,Soccer,Austrian Bundesliga,2024-2025,2025-04-23,2025-04-23T16:30:00Z,BW Linz,SK Rapid,2,1,home,4.18,3.65,1.81,3.75,3.71,2.01,0.2245,0.258,0.2607,0.4813,3.37,3.35,away,False
+hpt7yLj5,Soccer,Austrian Bundesliga,2024-2025,2025-04-23,2025-04-23T16:30:00Z,Salzburg,Wolfsberger AC,1,1,draw,1.71,3.96,4.36,1.78,3.93,4.53,0.5482,0.5418,0.2454,0.2129,3.7,-0.65,home,False
+KdXNXxjU,Soccer,Austrian Bundesliga,2024-2025,2025-04-23,2025-04-23T18:30:00Z,Austria Vienna,Sturm Graz,2,1,home,2.6,3.37,2.64,2.79,3.33,2.67,0.3628,0.3469,0.2906,0.3625,3.33,-1.59,away,False
+8rceFqhg,Soccer,Austrian Bundesliga,2024-2025,2025-04-25,2025-04-25T17:30:00Z,Hartberg,Grazer AK,1,1,draw,2.08,3.45,3.45,2.06,3.48,3.75,0.4534,0.467,0.2764,0.2565,3.95,1.37,home,False
+0bB4B1iI,Soccer,Austrian Bundesliga,2024-2025,2025-04-26,2025-04-26T15:00:00Z,LASK,A. Klagenfurt,6,0,home,1.56,4.22,5.22,1.62,4.41,5.18,0.5993,0.5952,0.2186,0.1861,3.71,-0.41,home,True
+tde3DNM5,Soccer,Austrian Bundesliga,2024-2025,2025-04-26,2025-04-26T15:00:00Z,Altach,Tirol,3,0,home,1.86,3.48,4.17,1.85,3.6,4.58,0.5049,0.5214,0.268,0.2106,3.67,1.65,home,True
+0nVQuUrp,Soccer,Austrian Bundesliga,2024-2025,2025-04-27,2025-04-27T12:30:00Z,Wolfsberger AC,Salzburg,2,1,home,3.05,3.69,2.16,4.0,3.76,1.93,0.3088,0.2418,0.2572,0.5011,3.41,-6.7,away,False
+GvJYjF8r,Soccer,Austrian Bundesliga,2024-2025,2025-04-27,2025-04-27T12:30:00Z,SK Rapid,BW Linz,0,0,draw,1.61,4.03,5.04,1.66,4.22,5.07,0.5818,0.5811,0.2286,0.1903,3.66,-0.06,home,False
+W6s2dyoL,Soccer,Austrian Bundesliga,2024-2025,2025-04-27,2025-04-27T15:00:00Z,Sturm Graz,Austria Vienna,0,1,away,2.14,3.13,3.65,2.38,3.2,3.33,0.4405,0.4068,0.3025,0.2907,3.3,-3.38,home,False
+8OEC9uMU,Soccer,Austrian Bundesliga,2024-2025,2025-05-02,2025-05-02T17:30:00Z,Grazer AK,A. Klagenfurt,1,1,draw,2.13,3.4,3.36,1.82,3.69,4.56,0.4424,0.5284,0.2606,0.2109,3.98,8.6,home,False
+E5RKDiYo,Soccer,Austrian Bundesliga,2024-2025,2025-05-03,2025-05-03T15:00:00Z,Tirol,LASK,1,3,away,4.13,3.72,1.81,4.19,4.08,1.81,0.2277,0.2303,0.2365,0.5332,3.62,0.26,away,True
+KloSw8Dd,Soccer,Austrian Bundesliga,2024-2025,2025-05-04,2025-05-04T12:30:00Z,SK Rapid,Wolfsberger AC,0,1,away,1.83,3.73,3.98,2.47,3.77,2.75,0.5127,0.3916,0.2566,0.3518,3.37,-12.11,home,False
+MVUSBV2b,Soccer,Austrian Bundesliga,2024-2025,2025-05-04,2025-05-04T12:30:00Z,Hartberg,Altach,2,0,home,2.33,3.27,3.08,3.11,3.09,2.58,0.405,0.3113,0.3134,0.3753,3.28,-9.37,away,False
+OtvfbcG8,Soccer,Austrian Bundesliga,2024-2025,2025-05-04,2025-05-04T12:30:00Z,BW Linz,Sturm Graz,0,1,away,3.93,3.63,1.88,3.96,3.45,2.03,0.2396,0.244,0.2801,0.476,3.5,0.44,away,True
+xSCzBz0E,Soccer,Austrian Bundesliga,2024-2025,2025-05-04,2025-05-04T15:00:00Z,Salzburg,Austria Vienna,2,0,home,1.78,3.79,4.18,1.78,4.02,4.42,0.5276,0.5419,0.2399,0.2182,3.68,1.43,home,True
+6599joc2,Soccer,Austrian Bundesliga,2024-2025,2025-05-09,2025-05-09T17:30:00Z,Sturm Graz,Salzburg,4,2,home,2.68,3.41,2.54,2.73,3.5,2.62,0.352,0.3544,0.2764,0.3692,3.37,0.24,away,False
+8S2G2RPp,Soccer,Austrian Bundesliga,2024-2025,2025-05-10,2025-05-10T15:00:00Z,Altach,Grazer AK,2,2,draw,2.03,3.35,3.7,2.15,3.34,3.71,0.4641,0.4498,0.2895,0.2607,3.41,-1.43,home,False
+GUNyA9XA,Soccer,Austrian Bundesliga,2024-2025,2025-05-10,2025-05-10T15:00:00Z,A. Klagenfurt,Tirol,1,4,away,2.46,3.23,2.91,2.89,3.47,2.51,0.3836,0.3351,0.2791,0.3858,3.26,-4.85,away,True
+lrMq8m2N,Soccer,Austrian Bundesliga,2024-2025,2025-05-10,2025-05-10T15:00:00Z,LASK,Hartberg,0,0,draw,1.7,3.91,4.5,1.79,3.89,4.5,0.5517,0.5382,0.2477,0.2141,3.8,-1.35,home,False
+newE1B53,Soccer,Austrian Bundesliga,2024-2025,2025-05-11,2025-05-11T12:30:00Z,Wolfsberger AC,BW Linz,2,0,home,1.68,3.86,4.75,1.63,4.0,5.77,0.559,0.5917,0.2411,0.1672,3.68,3.27,home,True
+Yg6q9EUQ,Soccer,Austrian Bundesliga,2024-2025,2025-05-11,2025-05-11T15:00:00Z,Austria Vienna,SK Rapid,1,2,away,2.3,3.57,2.9,2.09,3.69,3.51,0.4103,0.4626,0.262,0.2754,3.44,5.23,home,False
+UFdIMnHG,Soccer,Austrian Bundesliga,2024-2025,2025-05-17,2025-05-17T15:00:00Z,Altach,A. Klagenfurt,0,0,draw,1.78,3.63,4.39,1.65,3.84,5.46,0.5275,0.5774,0.2481,0.1745,4.96,4.99,home,False
+dlqBO8n4,Soccer,Austrian Bundesliga,2024-2025,2025-05-17,2025-05-17T15:00:00Z,Grazer AK,LASK,1,0,home,3.28,3.57,2.1,3.44,3.72,2.04,0.2873,0.2769,0.2561,0.467,4.97,-1.04,away,False
+zZf2QUHi,Soccer,Austrian Bundesliga,2024-2025,2025-05-17,2025-05-17T15:00:00Z,Hartberg,Tirol,3,2,home,2.05,3.42,3.54,1.8,3.75,4.38,0.459,0.5288,0.2538,0.2173,5.05,6.98,home,True
+8ARMakzG,Soccer,Austrian Bundesliga,2024-2025,2025-05-18,2025-05-18T15:00:00Z,Wolfsberger AC,Austria Vienna,1,2,away,2.29,3.43,3.02,2.61,3.18,2.85,0.4122,0.3654,0.2999,0.3347,4.85,-4.68,home,False
+YiB1h7Sk,Soccer,Austrian Bundesliga,2024-2025,2025-05-18,2025-05-18T15:00:00Z,SK Rapid,Sturm Graz,3,1,home,2.45,3.58,2.69,3.23,3.71,2.13,0.3853,0.2952,0.257,0.4477,4.86,-9.01,away,False
+l6Wukgwe,Soccer,Austrian Bundesliga,2024-2025,2025-05-18,2025-05-18T15:00:00Z,BW Linz,Salzburg,1,2,away,5.04,4.02,1.61,5.87,4.6,1.51,0.1857,0.1622,0.207,0.6307,5.0,-2.35,away,True
+CxeoQLN8,Soccer,Austrian Bundesliga,2024-2025,2025-05-23,2025-05-23T17:30:00Z,A. Klagenfurt,Hartberg,0,1,away,2.41,3.35,2.8,2.29,3.66,2.96,0.3876,0.4168,0.2608,0.3224,4.77,2.92,home,False
+OGEj4v1k,Soccer,Austrian Bundesliga,2024-2025,2025-05-23,2025-05-23T17:30:00Z,LASK,Altach,0,0,draw,1.88,3.42,3.98,3.09,3.57,2.25,0.4945,0.3087,0.2672,0.424,4.82,-18.58,away,False
+dUCb2IV1,Soccer,Austrian Bundesliga,2024-2025,2025-05-23,2025-05-23T17:30:00Z,Tirol,Grazer AK,1,1,draw,2.73,3.08,2.63,3.32,2.82,2.43,0.342,0.2822,0.3322,0.3856,6.73,-5.97,away,False
+29dF3hhl,Soccer,Austrian Bundesliga,2024-2025,2025-05-24,2025-05-24T15:00:00Z,Salzburg,SK Rapid,4,2,home,1.81,3.71,3.92,1.49,4.86,5.73,0.5129,0.6383,0.1957,0.166,5.14,12.54,home,True
+GzVUcT4S,Soccer,Austrian Bundesliga,2024-2025,2025-05-24,2025-05-24T15:00:00Z,Sturm Graz,Wolfsberger AC,1,1,draw,2.0,3.45,3.55,1.86,3.58,4.26,0.4666,0.5112,0.2656,0.2232,5.17,4.46,home,False
+pYPlmX77,Soccer,Austrian Bundesliga,2024-2025,2025-05-24,2025-05-24T15:00:00Z,Austria Vienna,BW Linz,2,2,draw,1.57,3.87,5.39,1.34,5.13,9.19,0.5893,0.7107,0.1856,0.1036,5.0,12.14,home,False
+xW4nw6d2,Soccer,Austrian Bundesliga,2024-2025,2025-05-26,2025-05-26T17:00:00Z,LASK,Hartberg,2,0,home,1.75,3.71,4.25,1.61,4.11,5.8,0.5309,0.599,0.2347,0.1663,3.68,6.81,home,True
+SnYDGKtT,Soccer,Austrian Bundesliga,2024-2025,2025-05-29,2025-05-29T15:00:00Z,LASK,SK Rapid,3,1,home,2.13,3.64,3.15,2.38,3.51,3.05,0.4422,0.4068,0.2758,0.3174,3.29,-3.54,home,True
+CK9pBb4j,Soccer,Austrian Bundesliga,2024-2025,2025-06-01,2025-06-01T15:00:00Z,SK Rapid,LASK,3,0,home,1.95,3.66,3.59,2.02,3.86,3.56,0.4817,0.4783,0.2503,0.2714,3.5,-0.34,home,True

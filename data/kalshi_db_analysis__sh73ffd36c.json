@@ -1,0 +1,129 @@
+{
+ "ticks_with_mid": 9695,
+ "tickers": 1905,
+ "jumps_ge_10c": 164,
+ "top_jumps": [
+  {
+   "ticker": "KXNBAREB-26DEC25DENGSW-GSWBWILLIAMS10-4",
+   "ts": 1798259302.870272,
+   "move": 0.58,
+   "seconds_to_close": 169297.12972807884
+  },
+  {
+   "ticker": "KXNBABLK-26DEC25DENGSW-DENCBRAUN0-2",
+   "ts": 1798254961.1477764,
+   "move": -0.445,
+   "seconds_to_close": 173638.85222363472
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC25OKCMIN-MIN",
+   "ts": 1798254957.4278107,
+   "move": -0.44,
+   "seconds_to_close": 164642.57218933105
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+   "ts": 1798254957.4267938,
+   "move": 0.44,
+   "seconds_to_close": 164642.5732061863
+  },
+  {
+   "ticker": "KXNBA3QTOTAL-26DEC26PORWAS-43",
+   "ts": 1798274263.7928457,
+   "move": 0.435,
+   "seconds_to_close": 206536.207154274
+  },
+  {
+   "ticker": "KXNFLREC-26DEC25LARSEA-SEACKUPP10-1",
+   "ts": 1798256424.9155395,
+   "move": -0.41,
+   "seconds_to_close": 164075.0844604969
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC27PORDET-POR",
+   "ts": 1798422322.3259356,
+   "move": -0.405,
+   "seconds_to_close": 166477.6740643978
+  },
+  {
+   "ticker": "KXNBA1HTOTAL-26DEC26PORWAS-130",
+   "ts": 1798274263.6701791,
+   "move": 0.4,
+   "seconds_to_close": 206536.32982087135
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC27PORDET-DET",
+   "ts": 1798422322.326676,
+   "move": 0.395,
+   "seconds_to_close": 166477.67332410812
+  },
+  {
+   "ticker": "KXNBA2HSPREAD-26DEC26CHAATL-CHA9",
+   "ts": 1798280966.2967572,
+   "move": 0.385,
+   "seconds_to_close": 208833.70324277878
+  }
+ ],
+ "resolutions_by_category_result": [
+  {
+   "category": "Crypto",
+   "result": "no",
+   "c": 46
+  },
+  {
+   "category": "Esports",
+   "result": "no",
+   "c": 42
+  },
+  {
+   "category": "Esports",
+   "result": "yes",
+   "c": 24
+  },
+  {
+   "category": "NBA",
+   "result": "no",
+   "c": 10
+  },
+  {
+   "category": "NBA",
+   "result": "yes",
+   "c": 2
+  },
+  {
+   "category": "NFL",
+   "result": "no",
+   "c": 16
+  },
+  {
+   "category": "NHL",
+   "result": "no",
+   "c": 3
+  },
+  {
+   "category": "Other",
+   "result": "no",
+   "c": 242
+  },
+  {
+   "category": "Other",
+   "result": "yes",
+   "c": 212
+  },
+  {
+   "category": "Perps/Futures",
+   "result": "no",
+   "c": 2
+  },
+  {
+   "category": "Perps/Futures",
+   "result": "yes",
+   "c": 1
+  }
+ ],
+ "markets_join_resolutions_with_last_price": {
+  "n": 76,
+  "avg_last": 0.01631578947368421
+ },
+ "note": "DB ticks are ~15-min Actions cycle snapshots, not continuous stream; jump timing vs close is therefore coarse. Resolved tickers (mostly 15-min FX) were rarely ticked before settlement: only 2 tickers join ticks+resolutions \u2014 coverage gap flagged."
+}

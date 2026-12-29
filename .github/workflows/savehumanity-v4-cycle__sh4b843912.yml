@@ -66,6 +66,12 @@ jobs:
           python -m savehumanity.gate_tournament \
             --out-md reports/STRATEGY_LEADERBOARD__sh4b843912.md \
             --out-json data/strategy_leaderboard__sh4b843912.json
+      - name: Historical walk-forward backtest tournament (paper, pre-registered)
+        if: steps.mode.outputs.mode == 'live'
+        # Session sh73ffd36c: 195 frozen configs over pinnacle (20,401 games,
+        # open+close odds) + SBR 2011-2021 + 538 Elo 1946-2015 from
+        # data/external/. ~3-4 min; writes JSON payload + MD leaderboard.
+        run: python -m savehumanity.backtest_tournament
       - name: Unit tests (daily gate before commit-back)
         if: steps.mode.outputs.mode == 'live'
         run: python -m pytest tests/ -q
