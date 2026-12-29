@@ -1,0 +1,689 @@
+{
+  "audit_schema": "sh24f09b77-league-identity-v1",
+  "comparisons": [
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NFL",
+      "event_id": "401873140",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NFL",
+      "event_id": "401873141",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NFL",
+      "event_id": "401873142",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NFL",
+      "event_id": "401873143",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NFL",
+      "event_id": "401873145",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NFL",
+      "event_id": "401873147",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NFL",
+      "event_id": "401873146",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NFL",
+      "event_id": "401873150",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NFL",
+      "event_id": "401873148",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NFL",
+      "event_id": "401873151",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NFL",
+      "event_id": "401873144",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NFL",
+      "event_id": "401873149",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NFL",
+      "event_id": "401873152",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NFL",
+      "event_id": "401873153",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NFL",
+      "event_id": "401873154",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874423",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874421",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874403",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874404",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401932016",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874295",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874406",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874405",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874297",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874296",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874298",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401935634",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401935635",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874407",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874408",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874411",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874409",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874410",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874412",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874413",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401915245",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874414",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874415",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874416",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874417",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874418",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874419",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874420",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAF",
+      "event_id": "401874422",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAWB",
+      "event_id": "401918268",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAWB",
+      "event_id": "401911502",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAWB",
+      "event_id": "401929061",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    },
+    {
+      "away_mismatch": false,
+      "away_score_mismatch": false,
+      "corrected_league": "NCAAWB",
+      "event_id": "401916023",
+      "home_mismatch": false,
+      "home_score_mismatch": false,
+      "league_mismatch": true,
+      "original_league": "NBA",
+      "original_rows": 1
+    }
+  ],
+  "derived_at": "2026-12-29T03:06:19.400311+00:00",
+  "rejected_events": [],
+  "summary": {
+    "all_event_pair_collisions": {
+      "cross_league_pairs": 0,
+      "duplicate_pair_group_count": 1,
+      "examples": [
+        {
+          "away": "TBD",
+          "events": [
+            {
+              "date": "2027-01-15T00:30Z",
+              "event_id": "401874300",
+              "league": "NCAAF",
+              "status": "STATUS_SCHEDULED"
+            },
+            {
+              "date": "2027-01-16T00:30Z",
+              "event_id": "401874301",
+              "league": "NCAAF",
+              "status": "STATUS_SCHEDULED"
+            },
+            {
+              "date": "2027-01-26T00:30Z",
+              "event_id": "401874322",
+              "league": "NCAAF",
+              "status": "STATUS_SCHEDULED"
+            }
+          ],
+          "home": "TBD"
+        }
+      ],
+      "unique_pairs": 81
+    },
+    "away_mismatch_count": 0,
+    "away_score_mismatch_count": 0,
+    "corrected_league_counts": {
+      "NCAAF": 29,
+      "NCAAWB": 4,
+      "NFL": 15
+    },
+    "corrected_result_count": 48,
+    "duplicate_original_event_id_count": 0,
+    "event_count": 83,
+    "final_event_count": 48,
+    "final_event_pair_collisions": {
+      "cross_league_pairs": 0,
+      "duplicate_pair_group_count": 0,
+      "examples": [],
+      "unique_pairs": 48
+    },
+    "home_mismatch_count": 0,
+    "home_score_mismatch_count": 0,
+    "league_mismatch_count": 48,
+    "linescore_status_counts": {
+      "consistent": 48
+    },
+    "mislabeled_actual_league_counts": {
+      "NCAAF": 29,
+      "NCAAWB": 4,
+      "NFL": 15
+    },
+    "missing_original_event_id_count": 0,
+    "mode": "read-only derivation; no network, DB, ledger, source mutation, or orders",
+    "original_league_counts": {
+      "NBA": 48
+    },
+    "original_result_count": 48,
+    "rejected_event_count": 0,
+    "shared_abbreviation_count": 19,
+    "shared_abbreviations": {
+      "ARIZ": [
+        "NCAAF",
+        "NCAAMB"
+      ],
+      "CIN": [
+        "NCAAF",
+        "NFL"
+      ],
+      "CLE": [
+        "NBA",
+        "NFL"
+      ],
+      "DEN": [
+        "NBA",
+        "NFL"
+      ],
+      "DUKE": [
+        "NCAAF",
+        "NCAAWB"
+      ],
+      "GWEB": [
+        "NCAAMB",
+        "NCAAWB"
+      ],
+      "HOU": [
+        "NCAAF",
+        "NFL"
+      ],
+      "LSU": [
+        "NCAAF",
+        "NCAAMB"
+      ],
+      "MIA": [
+        "NCAAF",
+        "NFL"
+      ],
+      "MIN": [
+        "NBA",
+        "NFL"
+      ],
+      "MISS": [
+        "NCAAF",
+        "NCAAMB"
+      ],
+      "ND": [
+        "NCAAF",
+        "NCAAWB"
+      ],
+      "NO": [
+        "NBA",
+        "NFL"
+      ],
+      "PITT": [
+        "NCAAF",
+        "NCAAWB"
+      ],
+      "SC": [
+        "NCAAF",
+        "NCAAWB"
+      ],
+      "TEX": [
+        "NCAAF",
+        "NCAAWB"
+      ],
+      "TTU": [
+        "NCAAF",
+        "NCAAMB"
+      ],
+      "UK": [
+        "NCAAF",
+        "NCAAMB",
+        "NCAAWB"
+      ],
+      "VT": [
+        "NCAAF",
+        "NCAAWB"
+      ]
+    },
+    "source_generated_at": "2026-12-29T00:57:25.497725+00:00",
+    "source_path": "data/league_identity_source_snapshot__sh24f09b77.json",
+    "source_sha256_after": "475b3d7b54822d7f5388f3a4deb40854553796423935f7db5bcaab7243261ded",
+    "source_sha256_before": "475b3d7b54822d7f5388f3a4deb40854553796423935f7db5bcaab7243261ded",
+    "source_unchanged": true,
+    "valid_corrected_final_count": 48
+  }
+}

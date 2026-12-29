@@ -1,0 +1,225 @@
+match_id,sport,league,season,date,start_time_utc,home,away,home_score,away_score,result,open_home,open_draw,open_away,close_home,close_draw,close_away,open_prob_home,close_prob_home,close_prob_draw,close_prob_away,margin_pct,prob_move_pts,favorite,favorite_won
+pYw7ve3E,Soccer,Allsvenskan,2025,2025-03-29,2025-03-29T14:00:00Z,Djurgarden,Malmo FF,0,1,away,2.8,3.29,2.51,2.8,3.29,2.69,0.3371,0.3458,0.2943,0.3599,3.28,0.87,away,True
+KEA2TUfD,Soccer,Allsvenskan,2025,2025-03-29,2025-03-29T16:30:00Z,Hacken,Brommapojkarna,2,0,home,1.67,4.37,4.2,1.64,4.31,5.15,0.5619,0.5886,0.224,0.1874,3.59,2.67,home,True
+hbsFxZXQ,Soccer,Allsvenskan,2025,2025-03-30,2025-03-30T12:00:00Z,Hammarby,Goteborg,4,0,home,1.75,3.51,4.79,1.94,3.55,4.2,0.5365,0.4979,0.2721,0.23,3.52,-3.86,home,True
+xWIoXCel,Soccer,Allsvenskan,2025,2025-03-30,2025-03-30T12:00:00Z,Elfsborg,Mjallby,2,2,draw,1.57,4.22,5.17,2.26,3.26,3.51,0.5968,0.4279,0.2966,0.2755,3.41,-16.89,home,False
+C8cliYnK,Soccer,Allsvenskan,2025,2025-03-30,2025-03-30T14:30:00Z,Norrkoping,Oster,4,3,home,1.86,3.7,3.9,1.97,3.72,3.86,0.5051,0.4902,0.2596,0.2502,3.55,-1.49,home,True
+WhvLoCAs,Soccer,Allsvenskan,2025,2025-03-30,2025-03-30T14:30:00Z,Halmstad,Degerfors,0,5,away,2.22,3.46,3.12,2.33,3.11,3.54,0.425,0.4154,0.3112,0.2734,3.32,-0.96,home,False
+xjsTqjuf,Soccer,Allsvenskan,2025,2025-03-31,2025-03-31T17:00:00Z,Varnamo,Sirius,1,2,away,2.15,3.41,3.29,2.27,3.45,3.3,0.4378,0.4263,0.2805,0.2932,3.34,-1.15,home,False
+OnHgVjQ0,Soccer,Allsvenskan,2025,2025-03-31,2025-03-31T17:10:00Z,GAIS,AIK,0,1,away,2.56,3.41,2.66,2.81,2.91,3.0,0.3686,0.3446,0.3327,0.3227,3.28,-2.4,home,False
+MwHW3BWP,Soccer,Allsvenskan,2025,2025-04-05,2025-04-05T13:00:00Z,Goteborg,Halmstad,1,0,home,1.61,3.99,5.13,1.48,4.41,7.29,0.5823,0.6499,0.2181,0.1319,3.96,6.76,home,True
+jylqxawo,Soccer,Allsvenskan,2025,2025-04-05,2025-04-05T13:00:00Z,Sirius,Djurgarden,0,1,away,3.08,3.42,2.26,3.32,3.46,2.26,0.3064,0.2917,0.2799,0.4285,3.27,-1.48,away,True
+I922bkfm,Soccer,Allsvenskan,2025,2025-04-05,2025-04-05T15:30:00Z,Oster,Hacken,2,0,home,3.24,3.82,2.03,3.69,3.72,2.02,0.2903,0.2619,0.2598,0.4784,3.49,-2.85,away,False
+6VYqt8vJ,Soccer,Allsvenskan,2025,2025-04-06,2025-04-06T12:00:00Z,Brommapojkarna,Hammarby,0,2,away,3.08,3.63,2.16,3.82,3.46,2.07,0.3054,0.2532,0.2795,0.4673,3.39,-5.22,away,True
+b5VyrU96,Soccer,Allsvenskan,2025,2025-04-06,2025-04-06T12:00:00Z,AIK,Norrkoping,4,3,home,1.6,3.93,5.29,1.81,3.54,4.99,0.5849,0.5336,0.2728,0.1936,3.54,-5.13,home,True
+IstVa2Vi,Soccer,Allsvenskan,2025,2025-04-06,2025-04-06T14:30:00Z,Degerfors,Varnamo,1,0,home,1.92,3.61,3.78,2.27,3.24,3.52,0.4902,0.4263,0.2987,0.2749,3.33,-6.39,home,True
+WnyBf7gC,Soccer,Allsvenskan,2025,2025-04-06,2025-04-06T14:30:00Z,Mjallby,GAIS,1,1,draw,2.03,3.48,3.55,2.03,3.33,4.14,0.464,0.4762,0.2903,0.2335,3.45,1.22,home,False
+OMX2dTOa,Soccer,Allsvenskan,2025,2025-04-07,2025-04-07T17:10:00Z,Malmo FF,Elfsborg,2,1,home,1.62,4.08,4.88,1.78,3.85,4.7,0.5784,0.5432,0.2511,0.2057,3.43,-3.52,home,True
+h0fDCuFc,Soccer,Allsvenskan,2025,2025-04-12,2025-04-12T13:00:00Z,Hacken,Mjallby,0,3,away,2.06,3.6,3.33,2.4,3.58,2.96,0.4564,0.403,0.2702,0.3268,3.38,-5.34,home,False
+tMQffbaT,Soccer,Allsvenskan,2025,2025-04-12,2025-04-12T15:30:00Z,Elfsborg,Norrkoping,2,0,home,1.61,4.09,4.92,1.68,4.14,5.02,0.5811,0.5746,0.2332,0.1923,3.6,-0.65,home,True
+WEXa3yxp,Soccer,Allsvenskan,2025,2025-04-13,2025-04-13T12:00:00Z,Varnamo,Goteborg,0,1,away,3.06,3.42,2.27,2.75,3.45,2.63,0.3084,0.3518,0.2804,0.3678,3.37,4.34,away,True
+pfXodKUG,Soccer,Allsvenskan,2025,2025-04-13,2025-04-13T12:00:00Z,Hammarby,Djurgarden,2,0,home,2.31,3.34,3.06,2.33,3.3,3.33,0.4087,0.4157,0.2935,0.2908,3.25,0.69,home,True
+C4HQlxNj,Soccer,Allsvenskan,2025,2025-04-13,2025-04-13T14:30:00Z,GAIS,Degerfors,2,0,home,2.05,3.08,3.99,1.83,3.62,4.66,0.4588,0.5268,0.2663,0.2069,3.73,6.8,home,True
+vHhLAJqA,Soccer,Allsvenskan,2025,2025-04-13,2025-04-13T14:30:00Z,Sirius,Brommapojkarna,0,3,away,1.92,3.72,3.68,2.25,3.59,3.22,0.4907,0.43,0.2695,0.3005,3.36,-6.07,home,False
+zqnU8cEM,Soccer,Allsvenskan,2025,2025-04-14,2025-04-14T17:00:00Z,Halmstad,Oster,1,0,home,2.37,3.41,2.89,3.09,3.24,2.49,0.3976,0.313,0.2985,0.3884,3.39,-8.46,away,False
+CtZwbt04,Soccer,Allsvenskan,2025,2025-04-14,2025-04-14T17:10:00Z,AIK,Malmo FF,0,0,draw,3.11,3.19,2.36,4.3,3.36,1.98,0.3037,0.2246,0.2875,0.4879,3.52,-7.91,away,False
+084kEhj2,Soccer,Allsvenskan,2025,2025-04-18,2025-04-18T13:00:00Z,Mjallby,Hammarby,3,1,home,2.63,3.3,2.65,2.65,3.25,2.88,0.3585,0.3656,0.2981,0.3364,3.23,0.71,home,True
+Sf6sGELk,Soccer,Allsvenskan,2025,2025-04-18,2025-04-18T13:00:00Z,Malmo FF,Sirius,1,1,draw,1.41,4.79,6.55,1.41,4.83,8.13,0.6624,0.6824,0.1992,0.1184,3.93,2.0,home,False
+nHCxzzDL,Soccer,Allsvenskan,2025,2025-04-19,2025-04-19T13:00:00Z,Degerfors,Elfsborg,0,1,away,3.63,3.55,1.98,3.94,3.5,2.02,0.2593,0.2453,0.2762,0.4785,3.46,-1.4,away,True
+vi9Uydr9,Soccer,Allsvenskan,2025,2025-04-19,2025-04-19T13:00:00Z,Norrkoping,Halmstad,3,0,home,1.76,3.75,4.33,1.67,3.94,5.44,0.5331,0.5778,0.2449,0.1774,3.64,4.46,home,True
+8APALzbS,Soccer,Allsvenskan,2025,2025-04-20,2025-04-20T12:00:00Z,Oster,AIK,0,1,away,3.46,3.3,2.13,3.89,3.45,2.05,0.2723,0.2484,0.2801,0.4714,3.47,-2.38,away,True
+vVXgPIb3,Soccer,Allsvenskan,2025,2025-04-20,2025-04-20T12:00:00Z,Brommapojkarna,Varnamo,3,2,home,2.46,3.09,3.04,1.92,3.68,4.12,0.3838,0.5031,0.2625,0.2344,3.53,11.93,home,True
+0pM2NdTF,Soccer,Allsvenskan,2025,2025-04-20,2025-04-20T14:30:00Z,Goteborg,Hacken,2,3,away,2.27,3.49,3.01,2.25,3.44,3.34,0.4159,0.4296,0.281,0.2894,3.45,1.37,home,False
+StR81F6d,Soccer,Allsvenskan,2025,2025-04-21,2025-04-21T12:00:00Z,Djurgarden,GAIS,0,0,draw,1.75,3.57,4.7,2.2,3.3,3.62,0.5369,0.4397,0.2931,0.2672,3.38,-9.72,home,False
+K8kpWQBm,Soccer,Allsvenskan,2025,2025-04-23,2025-04-23T17:00:00Z,Hacken,Degerfors,3,4,away,1.54,4.44,5.19,1.81,3.81,4.57,0.6084,0.5344,0.2539,0.2117,3.38,-7.4,home,False
+YDpQQVZ7,Soccer,Allsvenskan,2025,2025-04-23,2025-04-23T17:00:00Z,Elfsborg,Sirius,4,3,home,1.67,4.07,4.53,1.72,4.02,4.8,0.5621,0.5598,0.2395,0.2006,3.85,-0.23,home,True
+lls1SrBC,Soccer,Allsvenskan,2025,2025-04-23,2025-04-23T17:00:00Z,Halmstad,Mjallby,1,3,away,4.57,3.85,1.7,5.27,3.71,1.73,0.2051,0.1829,0.2598,0.5572,3.73,-2.22,away,True
+vFiHSi5e,Soccer,Allsvenskan,2025,2025-04-23,2025-04-23T17:00:00Z,Hammarby,Malmo FF,2,0,home,2.63,3.36,2.62,2.31,3.38,3.29,0.3589,0.4192,0.2865,0.2943,3.27,6.03,home,True
+MFf8QMuP,Soccer,Allsvenskan,2025,2025-04-24,2025-04-24T17:00:00Z,Varnamo,AIK,1,2,away,3.05,3.02,2.5,2.89,3.05,2.78,0.3096,0.3348,0.3172,0.348,3.36,2.52,away,True
+Q7XBlZRE,Soccer,Allsvenskan,2025,2025-04-24,2025-04-24T17:00:00Z,GAIS,Brommapojkarna,1,1,draw,2.09,3.55,3.32,2.1,3.61,3.57,0.4508,0.4608,0.2681,0.2711,3.33,1.0,home,False
+SYhhU4t0,Soccer,Allsvenskan,2025,2025-04-24,2025-04-24T17:00:00Z,Norrkoping,Goteborg,2,3,away,2.63,3.47,2.55,2.49,3.43,2.94,0.3585,0.3887,0.2822,0.3292,3.33,3.02,home,False
+Wll9UDzq,Soccer,Allsvenskan,2025,2025-04-24,2025-04-24T17:00:00Z,Djurgarden,Oster,1,0,home,1.45,4.56,6.16,1.41,4.94,7.91,0.6438,0.6832,0.195,0.1218,3.81,3.94,home,True
+lQzbsCyn,Soccer,Allsvenskan,2025,2025-04-27,2025-04-27T12:00:00Z,Mjallby,Degerfors,4,1,home,1.56,4.25,5.17,1.61,4.07,5.87,0.5992,0.5989,0.2369,0.1643,3.72,-0.04,home,True
+xn7uPULH,Soccer,Allsvenskan,2025,2025-04-27,2025-04-27T12:00:00Z,Hacken,Hammarby,1,1,draw,3.1,3.6,2.17,2.94,3.6,2.41,0.304,0.3293,0.2689,0.4017,3.29,2.53,away,False
+29CGUYit,Soccer,Allsvenskan,2025,2025-04-27,2025-04-27T14:00:00Z,AIK,Elfsborg,2,0,home,2.21,3.33,3.23,2.15,3.25,3.83,0.4259,0.4499,0.2976,0.2525,3.39,2.39,home,True
+I5SEwUzB,Soccer,Allsvenskan,2025,2025-04-27,2025-04-27T14:30:00Z,Varnamo,Norrkoping,1,3,away,2.31,3.62,2.85,2.38,3.47,3.07,0.4084,0.4063,0.2787,0.315,3.41,-0.21,home,False
+phU6uj6b,Soccer,Allsvenskan,2025,2025-04-27,2025-04-27T14:30:00Z,Sirius,Halmstad,1,1,draw,1.71,3.95,4.41,1.63,4.15,5.48,0.5492,0.5916,0.2324,0.176,3.69,4.24,home,False
+Wl4XQji5,Soccer,Allsvenskan,2025,2025-04-28,2025-04-28T17:10:00Z,Goteborg,GAIS,1,1,draw,2.17,3.14,3.53,2.58,3.33,2.9,0.4337,0.3753,0.2908,0.3339,3.27,-5.84,home,False
+b1elN8jU,Soccer,Allsvenskan,2025,2025-04-29,2025-04-29T17:00:00Z,Malmo FF,Oster,2,0,home,1.37,4.83,7.63,1.24,6.28,13.39,0.6834,0.7752,0.1531,0.0718,4.04,9.17,home,True
+dQfF6S4c,Soccer,Allsvenskan,2025,2025-05-03,2025-05-03T13:00:00Z,Degerfors,Sirius,1,1,draw,2.16,3.51,3.18,2.51,3.45,2.9,0.4358,0.3856,0.2806,0.3338,3.31,-5.02,home,False
+UJ2TrPCj,Soccer,Allsvenskan,2025,2025-05-03,2025-05-03T15:30:00Z,Halmstad,Varnamo,4,2,home,3.56,3.25,2.12,3.42,3.25,2.31,0.2649,0.2831,0.2979,0.4191,3.3,1.81,away,False
+AZLdlokT,Soccer,Allsvenskan,2025,2025-05-04,2025-05-04T12:00:00Z,Norrkoping,Hacken,0,2,away,2.67,3.59,2.46,2.63,3.94,2.5,0.3535,0.3677,0.2455,0.3868,3.4,1.42,away,True
+x8rGy85N,Soccer,Allsvenskan,2025,2025-05-04,2025-05-04T12:00:00Z,Djurgarden,AIK,1,1,draw,2.27,3.12,3.33,2.73,2.95,3.06,0.4151,0.3549,0.3284,0.3166,3.21,-6.02,home,False
+lnCYgkLi,Soccer,Allsvenskan,2025,2025-05-04,2025-05-04T14:30:00Z,Oster,Hammarby,0,3,away,4.87,3.77,1.68,6.53,4.46,1.51,0.1927,0.1473,0.2157,0.637,3.96,-4.54,away,True
+xMNlj7KG,Soccer,Allsvenskan,2025,2025-05-04,2025-05-04T14:30:00Z,Mjallby,Goteborg,1,0,home,1.91,3.62,3.8,1.9,3.66,4.24,0.4925,0.5083,0.2639,0.2278,3.54,1.58,home,True
+dCFthTk4,Soccer,Allsvenskan,2025,2025-05-05,2025-05-05T17:00:00Z,Malmo FF,Brommapojkarna,1,2,away,1.44,4.68,6.17,1.39,5.15,8.15,0.6489,0.6942,0.1874,0.1184,3.63,4.53,home,False
+8jZoWoTp,Soccer,Allsvenskan,2025,2025-05-05,2025-05-05T17:10:00Z,Elfsborg,GAIS,2,0,home,1.85,3.58,4.12,2.29,3.62,3.11,0.5087,0.4221,0.267,0.3108,3.45,-8.66,home,True
+bca4pxle,Soccer,Allsvenskan,2025,2025-05-10,2025-05-10T13:00:00Z,Brommapojkarna,Halmstad,0,1,away,1.62,3.96,5.05,1.55,4.45,6.0,0.5781,0.6224,0.2168,0.1608,3.65,4.43,home,False
+WAcCrGI7,Soccer,Allsvenskan,2025,2025-05-10,2025-05-10T15:30:00Z,GAIS,Varnamo,1,1,draw,1.94,3.26,4.14,1.9,3.57,4.34,0.4846,0.5076,0.2702,0.2222,3.68,2.3,home,False
+xlKway3l,Soccer,Allsvenskan,2025,2025-05-10,2025-05-10T15:30:00Z,Sirius,Hacken,2,0,home,2.63,3.44,2.57,2.66,3.71,2.58,0.3587,0.3639,0.2609,0.3752,3.31,0.52,away,False
+2V5enbJr,Soccer,Allsvenskan,2025,2025-05-11,2025-05-11T12:00:00Z,Hammarby,Norrkoping,1,1,draw,1.57,4.15,5.29,1.46,4.84,6.8,0.597,0.6595,0.1989,0.1416,3.86,6.25,home,False
+IuqO46Z9,Soccer,Allsvenskan,2025,2025-05-11,2025-05-11T12:00:00Z,AIK,Mjallby,2,1,home,2.22,2.95,3.69,2.47,2.99,3.41,0.4248,0.3921,0.3239,0.284,3.26,-3.27,home,True
+hGr74cuR,Soccer,Allsvenskan,2025,2025-05-11,2025-05-11T14:30:00Z,Oster,Elfsborg,0,1,away,4.24,3.74,1.78,3.31,3.62,2.07,0.2214,0.2846,0.2603,0.4551,6.14,6.32,away,True
+pENocFX0,Soccer,Allsvenskan,2025,2025-05-11,2025-05-11T14:30:00Z,Degerfors,Malmo FF,1,4,away,5.13,3.95,1.62,5.3,4.05,1.66,0.183,0.1818,0.2379,0.5804,3.8,-0.12,away,True
+nJua6JAE,Soccer,Allsvenskan,2025,2025-05-12,2025-05-12T17:10:00Z,Goteborg,Djurgarden,1,2,away,3.09,3.04,2.45,2.46,3.44,2.98,0.3051,0.3936,0.2815,0.3249,3.28,8.85,home,False
+WpEL9hH6,Soccer,Allsvenskan,2025,2025-05-14,2025-05-14T17:00:00Z,Hacken,AIK,3,3,draw,2.73,3.24,2.6,2.84,3.47,2.55,0.3457,0.341,0.2791,0.3798,3.25,-0.47,away,False
+YZ3tJdfK,Soccer,Allsvenskan,2025,2025-05-14,2025-05-14T17:00:00Z,Hammarby,Sirius,3,2,home,1.47,4.38,6.25,1.75,4.09,4.58,0.6366,0.5525,0.2364,0.2111,3.43,-8.41,home,True
+hjaGVZwQ,Soccer,Allsvenskan,2025,2025-05-14,2025-05-14T17:00:00Z,Halmstad,GAIS,1,3,away,4.52,3.36,1.83,3.93,3.27,2.11,0.2077,0.246,0.2957,0.4583,3.42,3.84,away,True
+25M4DzIs,Soccer,Allsvenskan,2025,2025-05-15,2025-05-15T17:00:00Z,Elfsborg,Brommapojkarna,4,3,home,1.69,3.94,4.52,1.96,3.93,3.72,0.5547,0.4937,0.2462,0.2601,3.35,-6.1,home,True
+AVPCBEnf,Soccer,Allsvenskan,2025,2025-05-15,2025-05-15T17:00:00Z,Goteborg,Oster,0,1,away,1.58,4.01,5.36,1.45,4.75,7.22,0.5921,0.664,0.2027,0.1333,3.87,7.18,home,False
+lMpnQD1m,Soccer,Allsvenskan,2025,2025-05-15,2025-05-15T17:00:00Z,Varnamo,Malmo FF,2,2,draw,4.76,3.75,1.7,4.74,3.83,1.78,0.1973,0.2041,0.2525,0.5434,3.39,0.68,away,False
+ttHfeg2D,Soccer,Allsvenskan,2025,2025-05-15,2025-05-15T17:00:00Z,Djurgarden,Mjallby,1,3,away,2.15,3.2,3.53,2.38,3.51,3.05,0.4384,0.4068,0.2758,0.3174,3.29,-3.16,home,False
+vBHT7WoJ,Soccer,Allsvenskan,2025,2025-05-15,2025-05-15T17:00:00Z,Norrkoping,Degerfors,1,2,away,2.05,3.53,3.44,2.13,3.67,3.44,0.4594,0.4546,0.2639,0.2815,3.27,-0.48,home,False
+ETVBK9VO,Soccer,Allsvenskan,2025,2025-05-18,2025-05-18T12:00:00Z,Hacken,Varnamo,2,0,home,1.72,4.11,4.16,2.01,3.89,3.57,0.5459,0.4808,0.2484,0.2707,3.47,-6.5,home,True
+plveOiWa,Soccer,Allsvenskan,2025,2025-05-18,2025-05-18T12:00:00Z,AIK,Hammarby,0,0,draw,2.76,2.91,2.83,3.43,3.1,2.38,0.342,0.2819,0.3119,0.4062,3.43,-6.02,away,False
+rq6LvDGt,Soccer,Allsvenskan,2025,2025-05-18,2025-05-18T14:30:00Z,Oster,GAIS,1,1,draw,3.85,3.41,1.96,4.17,3.49,1.97,0.2443,0.2319,0.2771,0.4909,3.4,-1.24,away,False
+vBaUxiog,Soccer,Allsvenskan,2025,2025-05-18,2025-05-18T14:30:00Z,Malmo FF,Halmstad,3,0,home,1.17,7.01,12.78,1.22,6.84,13.03,0.7946,0.7862,0.1402,0.0736,4.26,-0.85,home,True
+8jioZ8pI,Soccer,Allsvenskan,2025,2025-05-19,2025-05-19T17:00:00Z,Sirius,Norrkoping,1,2,away,2.32,3.44,2.96,2.14,3.91,3.21,0.4068,0.4517,0.2472,0.3011,3.46,4.49,home,False
+COcxyVF5,Soccer,Allsvenskan,2025,2025-05-19,2025-05-19T17:00:00Z,Mjallby,Brommapojkarna,1,0,home,1.57,4.27,5.12,1.71,4.1,4.76,0.5973,0.563,0.2348,0.2022,3.88,-3.43,home,True
+bXXHG0Uj,Soccer,Allsvenskan,2025,2025-05-19,2025-05-19T17:00:00Z,Degerfors,Goteborg,1,3,away,3.11,3.54,2.19,2.93,3.47,2.48,0.3032,0.3305,0.2791,0.3905,3.27,2.73,away,True
+hEs3MV0C,Soccer,Allsvenskan,2025,2025-05-19,2025-05-19T17:10:00Z,Elfsborg,Djurgarden,4,0,home,2.2,3.26,3.35,2.17,3.62,3.38,0.4289,0.4461,0.2674,0.2864,3.29,1.72,home,True
+0zgg113b,Soccer,Allsvenskan,2025,2025-05-22,2025-05-22T17:00:00Z,Malmo FF,AIK,0,0,draw,1.81,3.61,4.22,1.74,3.74,5.12,0.5181,0.554,0.2577,0.1883,3.74,3.59,home,False
+K0JT2gN5,Soccer,Allsvenskan,2025,2025-05-22,2025-05-22T17:00:00Z,Hammarby,Mjallby,1,2,away,1.78,3.65,4.36,1.69,4.21,4.81,0.5274,0.5705,0.229,0.2005,3.71,4.31,home,False
+fugema5S,Soccer,Allsvenskan,2025,2025-05-24,2025-05-24T13:00:00Z,Varnamo,Oster,1,1,draw,1.78,3.63,4.39,2.1,3.4,3.8,0.5275,0.4608,0.2846,0.2546,3.35,-6.67,home,False
+vigiVaqp,Soccer,Allsvenskan,2025,2025-05-24,2025-05-24T15:30:00Z,GAIS,Sirius,2,1,home,1.85,3.63,4.04,2.04,3.75,3.62,0.5082,0.4745,0.2581,0.2674,3.31,-3.38,home,True
+bg9hTwEd,Soccer,Allsvenskan,2025,2025-05-25,2025-05-25T12:00:00Z,Goteborg,Malmo FF,1,0,home,3.56,3.48,2.02,2.84,3.54,2.51,0.2642,0.3409,0.2735,0.3857,3.3,7.67,away,False
+nFkmkLzG,Soccer,Allsvenskan,2025,2025-05-25,2025-05-25T12:00:00Z,Halmstad,Elfsborg,1,4,away,4.39,3.78,1.84,4.97,3.91,1.72,0.2199,0.1938,0.2463,0.5599,3.84,-2.61,away,True
+rL7LzMLM,Soccer,Allsvenskan,2025,2025-05-25,2025-05-25T14:30:00Z,Brommapojkarna,AIK,0,1,away,2.97,3.27,2.39,3.28,3.54,2.24,0.3174,0.2949,0.2733,0.4318,3.38,-2.25,away,True
+vTA4v4Mc,Soccer,Allsvenskan,2025,2025-05-25,2025-05-25T14:30:00Z,Djurgarden,Hacken,1,1,draw,2.02,3.44,3.63,2.25,3.63,3.2,0.4665,0.4305,0.2668,0.3027,3.24,-3.6,home,False
+Qa1vis63,Soccer,Allsvenskan,2025,2025-05-26,2025-05-26T17:00:00Z,Norrkoping,Mjallby,1,1,draw,3.13,3.59,2.16,4.03,3.96,1.87,0.3011,0.2396,0.2439,0.5165,3.54,-6.15,away,False
+ngECxriA,Soccer,Allsvenskan,2025,2025-05-26,2025-05-26T17:10:00Z,Hammarby,Degerfors,1,0,home,1.41,4.63,6.93,1.37,5.3,8.24,0.6631,0.7019,0.1814,0.1167,4.0,3.87,home,True
+zNAOSCMh,Soccer,Allsvenskan,2025,2025-05-29,2025-05-29T16:00:00Z,Brommapojkarna,Djurgarden,0,1,away,3.29,3.47,2.13,2.3,3.72,3.03,0.2863,0.4206,0.2601,0.3193,3.36,13.43,home,False
+GWz1060E,Soccer,Allsvenskan,2025,2025-05-31,2025-05-31T13:00:00Z,Degerfors,Oster,1,2,away,1.85,3.82,3.8,1.75,3.88,4.81,0.5073,0.551,0.2485,0.2005,3.71,4.37,home,False
+fqsato9r,Soccer,Allsvenskan,2025,2025-05-31,2025-05-31T13:00:00Z,Norrkoping,GAIS,0,3,away,3.22,3.5,2.15,3.3,3.79,2.14,0.2926,0.293,0.2551,0.4518,3.42,0.04,away,True
+pAXZuHc2,Soccer,Allsvenskan,2025,2025-05-31,2025-05-31T13:00:00Z,Elfsborg,Hammarby,0,2,away,2.7,3.34,2.56,2.42,3.57,2.94,0.3493,0.3998,0.271,0.3291,3.35,5.06,home,False
+2o2KmTG8,Soccer,Allsvenskan,2025,2025-06-01,2025-06-01T12:00:00Z,Malmo FF,Hacken,3,0,home,1.47,4.52,5.91,1.69,4.08,5.0,0.6353,0.5707,0.2364,0.1929,3.68,-6.46,home,True
+CdZRswTk,Soccer,Allsvenskan,2025,2025-06-01,2025-06-01T12:00:00Z,Brommapojkarna,Goteborg,1,3,away,2.52,3.38,2.72,2.69,3.57,2.62,0.3742,0.3597,0.271,0.3693,3.35,-1.46,away,True
+OxlFx387,Soccer,Allsvenskan,2025,2025-06-01,2025-06-01T12:00:00Z,Halmstad,Djurgarden,1,0,home,4.35,3.56,1.81,4.57,3.51,1.88,0.2162,0.2113,0.2751,0.5136,3.56,-0.49,away,False
+AB5So7oL,Soccer,Allsvenskan,2025,2025-06-01,2025-06-01T14:30:00Z,Mjallby,Varnamo,2,0,home,1.53,4.01,6.0,1.4,5.08,7.83,0.611,0.6876,0.1895,0.1229,3.89,7.65,home,True
+SAf6vPwe,Soccer,Allsvenskan,2025,2025-06-01,2025-06-01T14:30:00Z,Sirius,AIK,3,1,home,3.21,3.23,2.28,3.68,3.28,2.19,0.294,0.263,0.2951,0.4419,3.32,-3.1,away,False
+2T8li2N0,Soccer,Allsvenskan,2025,2025-06-28,2025-06-28T13:00:00Z,Hammarby,Halmstad,2,0,home,1.25,5.75,9.76,1.25,6.19,10.88,0.7432,0.7594,0.1534,0.0872,5.35,1.62,home,True
+OzJ8dcat,Soccer,Allsvenskan,2025,2025-06-28,2025-06-28T15:30:00Z,Oster,Sirius,2,2,draw,2.87,3.35,2.42,2.69,3.42,2.64,0.3287,0.3564,0.2804,0.3632,4.29,2.78,away,False
+CbU9bpVQ,Soccer,Allsvenskan,2025,2025-06-29,2025-06-29T12:00:00Z,AIK,Goteborg,3,0,home,1.9,3.36,4.19,2.23,3.21,3.53,0.4953,0.4298,0.2986,0.2715,4.32,-6.55,home,True
+GjXHhFb5,Soccer,Allsvenskan,2025,2025-06-29,2025-06-29T12:00:00Z,Degerfors,Brommapojkarna,0,3,away,2.47,3.43,2.75,2.25,3.71,3.04,0.3819,0.4261,0.2584,0.3154,4.29,4.42,home,False
+AgCdkthD,Soccer,Allsvenskan,2025,2025-06-29,2025-06-29T14:30:00Z,Hacken,GAIS,1,3,away,2.54,3.61,2.57,2.98,3.5,2.38,0.3715,0.3222,0.2743,0.4034,4.15,-4.93,away,True
+OGzQjgTH,Soccer,Allsvenskan,2025,2025-06-29,2025-06-29T14:30:00Z,Varnamo,Elfsborg,0,0,draw,3.32,3.41,2.14,3.79,3.72,1.95,0.2837,0.2524,0.2571,0.4905,4.55,-3.13,away,False
+dlHGfyUh,Soccer,Allsvenskan,2025,2025-06-30,2025-06-30T17:00:00Z,Mjallby,Malmo FF,1,1,draw,2.72,3.27,2.59,2.4,3.27,3.12,0.347,0.3995,0.2932,0.3073,4.3,5.25,home,False
+tEKugOhl,Soccer,Allsvenskan,2025,2025-06-30,2025-06-30T17:00:00Z,Djurgarden,Norrkoping,1,1,draw,1.67,3.93,4.67,1.63,4.36,4.9,0.561,0.586,0.2191,0.1949,4.69,2.5,home,False
+GSfwbAzo,Soccer,Allsvenskan,2025,2025-07-05,2025-07-05T13:00:00Z,Oster,Mjallby,0,1,away,4.38,3.64,1.76,5.56,4.29,1.58,0.2131,0.172,0.2229,0.6052,4.59,-4.12,away,True
+lIAb5hrB,Soccer,Allsvenskan,2025,2025-07-05,2025-07-05T13:00:00Z,GAIS,Malmo FF,0,0,draw,2.88,3.39,2.36,3.04,3.52,2.33,0.3257,0.3156,0.2726,0.4118,4.22,-1.01,away,False
+ze4r9zqn,Soccer,Allsvenskan,2025,2025-07-05,2025-07-05T15:30:00Z,Hammarby,Varnamo,1,0,home,1.36,4.81,7.59,1.33,5.63,8.73,0.684,0.7202,0.1701,0.1097,4.4,3.61,home,True
+pp473WCN,Soccer,Allsvenskan,2025,2025-07-06,2025-07-06T12:00:00Z,Goteborg,Sirius,3,1,home,1.78,3.74,4.11,1.75,4.03,4.46,0.5238,0.5475,0.2377,0.2148,4.38,2.36,home,True
+ruWXJic4,Soccer,Allsvenskan,2025,2025-07-06,2025-07-06T12:00:00Z,Halmstad,AIK,2,0,home,4.96,3.45,1.71,4.91,3.56,1.78,0.1873,0.1946,0.2685,0.5369,4.64,0.73,away,False
+G4Cj7EDb,Soccer,Allsvenskan,2025,2025-07-06,2025-07-06T14:30:00Z,Elfsborg,Hacken,0,2,away,1.87,3.77,3.69,1.74,4.13,4.37,0.4993,0.5496,0.2316,0.2188,4.57,5.03,home,False
+pWOYlXcU,Soccer,Allsvenskan,2025,2025-07-06,2025-07-06T14:30:00Z,Djurgarden,Degerfors,5,1,home,1.7,3.88,4.38,1.68,4.12,4.82,0.5476,0.5694,0.2322,0.1985,4.54,2.18,home,True
+dOXPLDSi,Soccer,Allsvenskan,2025,2025-07-07,2025-07-07T17:00:00Z,Norrkoping,Brommapojkarna,0,1,away,2.59,3.72,2.43,2.61,3.97,2.46,0.362,0.3679,0.2418,0.3903,4.15,0.58,away,True
+drd7YjCc,Soccer,Allsvenskan,2025,2025-07-12,2025-07-12T13:00:00Z,Goteborg,Elfsborg,1,2,away,2.36,3.41,2.85,2.44,3.5,2.89,0.3968,0.3935,0.2743,0.3322,4.16,-0.33,home,False
+QNmOU8BM,Soccer,Allsvenskan,2025,2025-07-12,2025-07-12T15:30:00Z,Malmo FF,Norrkoping,3,1,home,1.34,5.13,7.26,1.26,6.06,11.16,0.6917,0.7571,0.1574,0.0855,4.83,6.54,home,True
+CKNlG9dT,Soccer,Allsvenskan,2025,2025-07-13,2025-07-13T12:00:00Z,Brommapojkarna,Oster,2,0,home,1.65,3.97,4.68,1.51,4.56,6.16,0.5656,0.6344,0.2101,0.1555,4.39,6.89,home,True
+W44LAmKj,Soccer,Allsvenskan,2025,2025-07-13,2025-07-13T12:00:00Z,GAIS,Hammarby,3,2,home,2.63,3.28,2.61,2.52,3.33,2.89,0.3559,0.3804,0.2879,0.3317,4.31,2.45,home,True
+ILS2NQ3d,Soccer,Allsvenskan,2025,2025-07-13,2025-07-13T14:30:00Z,Varnamo,Djurgarden,1,0,home,3.74,3.49,1.94,4.44,3.9,1.78,0.25,0.2159,0.2457,0.5384,4.34,-3.42,away,False
+v7PtIVRG,Soccer,Allsvenskan,2025,2025-07-13,2025-07-13T14:30:00Z,AIK,Degerfors,3,0,home,1.55,3.8,5.99,1.71,3.7,5.24,0.6,0.5591,0.2584,0.1825,4.59,-4.09,home,True
+IcpGWUtA,Soccer,Allsvenskan,2025,2025-07-13,2025-07-13T16:30:00Z,Hacken,Halmstad,4,1,home,1.53,4.5,5.01,1.71,4.12,4.58,0.6078,0.5592,0.2321,0.2088,4.59,-4.86,home,True
+p8UfPnZq,Soccer,Allsvenskan,2025,2025-07-14,2025-07-14T17:00:00Z,Sirius,Mjallby,1,2,away,3.3,3.57,2.05,2.62,3.53,2.65,0.283,0.3662,0.2718,0.362,4.23,8.32,home,False
+AT2NQaAl,Soccer,Allsvenskan,2025,2025-07-19,2025-07-19T13:00:00Z,Oster,Malmo FF,0,2,away,6.37,4.45,1.44,6.02,4.26,1.55,0.1459,0.1588,0.2244,0.6168,4.6,1.29,away,True
+rFnsoUe3,Soccer,Allsvenskan,2025,2025-07-19,2025-07-19T13:00:00Z,Djurgarden,Elfsborg,1,0,home,2.43,3.3,2.84,1.73,3.98,4.63,0.3858,0.553,0.2404,0.2066,4.53,16.72,home,True
+WdW4wwff,Soccer,Allsvenskan,2025,2025-07-19,2025-07-19T15:30:00Z,Degerfors,GAIS,0,3,away,2.96,3.28,2.36,3.83,3.67,1.96,0.3168,0.2501,0.2611,0.4888,4.38,-6.66,away,True
+4nnQpL1K,Soccer,Allsvenskan,2025,2025-07-20,2025-07-20T12:00:00Z,Sirius,Goteborg,0,1,away,2.69,3.36,2.52,2.79,3.63,2.45,0.3487,0.344,0.2644,0.3917,4.21,-0.47,away,True
+Ig6VOwu1,Soccer,Allsvenskan,2025,2025-07-20,2025-07-20T12:00:00Z,Mjallby,AIK,2,0,home,2.06,3.27,3.59,2.27,3.21,3.43,0.4538,0.4221,0.2985,0.2794,4.36,-3.16,home,True
+OWSduaPs,Soccer,Allsvenskan,2025,2025-07-20,2025-07-20T14:30:00Z,Halmstad,Hacken,0,0,draw,3.39,3.58,2.02,3.12,3.54,2.27,0.2759,0.3071,0.2707,0.4222,4.35,3.13,away,False
+jujkq8QF,Soccer,Allsvenskan,2025,2025-07-20,2025-07-20T14:30:00Z,Hammarby,Brommapojkarna,3,2,home,1.44,4.66,5.93,1.71,4.13,4.61,0.6444,0.5602,0.232,0.2078,4.38,-8.42,home,True
+ChavNH9D,Soccer,Allsvenskan,2025,2025-07-21,2025-07-21T17:00:00Z,Norrkoping,Varnamo,3,1,home,1.91,3.71,3.58,2.31,3.65,2.97,0.4882,0.4148,0.2625,0.3226,4.36,-7.34,home,True
+j7nvhx9m,Soccer,Allsvenskan,2025,2025-07-26,2025-07-26T13:00:00Z,GAIS,Halmstad,3,0,home,1.43,4.45,6.62,1.34,5.16,9.33,0.6505,0.7126,0.1851,0.1023,4.72,6.21,home,True
+vTILZfgJ,Soccer,Allsvenskan,2025,2025-07-26,2025-07-26T13:00:00Z,Brommapojkarna,Malmo FF,2,3,away,3.53,3.83,1.9,3.78,3.77,1.94,0.2646,0.2531,0.2538,0.4931,4.53,-1.15,away,True
+0dn3nYxP,Soccer,Allsvenskan,2025,2025-07-26,2025-07-26T15:30:00Z,Degerfors,Norrkoping,0,0,draw,2.06,3.59,3.27,2.21,3.78,3.06,0.4538,0.4335,0.2534,0.3131,4.38,-2.03,home,False
+hCKDyHO6,Soccer,Allsvenskan,2025,2025-07-27,2025-07-27T12:00:00Z,AIK,Oster,0,0,draw,1.45,4.23,6.69,1.58,4.02,6.14,0.6412,0.6059,0.2382,0.1559,4.45,-3.53,home,False
+nZumjGw0,Soccer,Allsvenskan,2025,2025-07-27,2025-07-27T12:00:00Z,Hacken,Djurgarden,1,6,away,2.64,3.36,2.55,3.08,3.71,2.23,0.3545,0.3114,0.2585,0.4301,4.26,-4.31,away,True
+jLRC6yOt,Soccer,Allsvenskan,2025,2025-07-27,2025-07-27T14:30:00Z,Varnamo,Hammarby,2,3,away,4.38,3.76,1.72,4.61,4.16,1.7,0.2123,0.2075,0.2299,0.5626,4.55,-0.48,away,True
+vsbflf8C,Soccer,Allsvenskan,2025,2025-07-27,2025-07-27T14:30:00Z,Mjallby,Sirius,2,1,home,1.65,4.03,4.57,1.54,4.42,5.89,0.5648,0.6212,0.2164,0.1624,4.54,5.63,home,True
+fy18cboQ,Soccer,Allsvenskan,2025,2025-07-28,2025-07-28T17:00:00Z,Elfsborg,Goteborg,4,3,home,1.83,3.79,3.83,2.12,3.7,3.3,0.51,0.4514,0.2586,0.29,4.5,-5.86,home,True
+v3ZU0XiI,Soccer,Allsvenskan,2025,2025-08-02,2025-08-02T13:00:00Z,Brommapojkarna,Norrkoping,6,4,home,1.81,4.17,3.72,1.65,4.67,4.43,0.5207,0.5794,0.2047,0.2158,4.59,5.88,home,True
+QL8ZtXHq,Soccer,Allsvenskan,2025,2025-08-02,2025-08-02T15:30:00Z,Varnamo,GAIS,2,2,draw,3.92,3.55,1.91,5.1,4.13,1.65,0.2406,0.1878,0.2319,0.5804,4.43,-5.28,away,False
+hAko3NYo,Soccer,Allsvenskan,2025,2025-08-03,2025-08-03T12:00:00Z,Hacken,Elfsborg,1,2,away,2.83,3.64,2.32,3.17,3.93,2.11,0.3336,0.3022,0.2438,0.454,4.38,-3.14,away,True
+nmLL4Fhg,Soccer,Allsvenskan,2025,2025-08-03,2025-08-03T12:00:00Z,Djurgarden,Halmstad,1,1,draw,1.38,4.68,7.11,1.26,6.42,10.01,0.6716,0.7564,0.1484,0.0952,4.93,8.47,home,False
+fZo2auYA,Soccer,Allsvenskan,2025,2025-08-03,2025-08-03T14:30:00Z,Sirius,Oster,1,1,draw,1.7,3.91,4.63,1.7,4.1,4.7,0.555,0.563,0.2334,0.2036,4.49,0.8,home,False
+nTxwaBMU,Soccer,Allsvenskan,2025,2025-08-04,2025-08-04T17:00:00Z,Goteborg,Degerfors,3,0,home,1.74,4.09,4.16,1.65,4.15,5.05,0.5424,0.5799,0.2306,0.1895,4.5,3.75,home,True
+2LxHgA1k,Soccer,Allsvenskan,2025,2025-08-09,2025-08-09T13:00:00Z,Malmo FF,Mjallby,1,3,away,1.88,3.63,3.92,1.88,3.62,4.24,0.5006,0.5095,0.2646,0.2259,4.4,0.89,home,False
+jsJBFiO8,Soccer,Allsvenskan,2025,2025-08-09,2025-08-09T15:30:00Z,Halmstad,Sirius,0,1,away,2.93,3.36,2.32,3.42,3.58,2.12,0.319,0.2802,0.2677,0.4521,4.34,-3.88,away,True
+Mm2ruBnd,Soccer,Allsvenskan,2025,2025-08-10,2025-08-10T12:00:00Z,AIK,Djurgarden,0,0,draw,2.55,3.32,2.74,2.7,3.17,2.8,0.3705,0.3551,0.3025,0.3424,4.3,-1.54,home,False
+dvMJDVhL,Soccer,Allsvenskan,2025,2025-08-10,2025-08-10T12:00:00Z,Degerfors,Hacken,0,0,draw,2.58,3.4,2.65,2.72,3.58,2.53,0.366,0.3527,0.268,0.3792,4.22,-1.32,away,False
+rydpaWwS,Soccer,Allsvenskan,2025,2025-08-10,2025-08-10T14:30:00Z,Oster,Brommapojkarna,1,1,draw,2.95,3.64,2.2,2.76,3.73,2.42,0.3173,0.3472,0.2569,0.3959,4.36,2.98,away,False
+zZzPilW1,Soccer,Allsvenskan,2025,2025-08-10,2025-08-10T14:30:00Z,Norrkoping,Hammarby,0,2,away,4.52,4.05,1.65,4.79,4.39,1.64,0.206,0.1995,0.2177,0.5828,4.63,-0.64,away,True
+A9rw1h9F,Soccer,Allsvenskan,2025,2025-08-11,2025-08-11T17:00:00Z,GAIS,Goteborg,0,1,away,2.07,3.48,3.45,2.02,3.51,3.8,0.4556,0.4746,0.2731,0.2523,4.31,1.9,home,False
+lffU2Ev3,Soccer,Allsvenskan,2025,2025-08-11,2025-08-11T17:00:00Z,Elfsborg,Varnamo,2,2,draw,1.5,4.47,5.43,1.46,5.0,6.23,0.6204,0.6552,0.1913,0.1535,4.54,3.47,home,False
+lbxZIQU0,Soccer,Allsvenskan,2025,2025-08-16,2025-08-16T13:00:00Z,Halmstad,Malmo FF,0,4,away,6.7,4.58,1.44,6.01,4.27,1.55,0.1405,0.1591,0.2239,0.6169,4.57,1.86,away,True
+SrlQKn0l,Soccer,Allsvenskan,2025,2025-08-16,2025-08-16T15:30:00Z,Norrkoping,Elfsborg,2,1,home,3.58,3.84,1.93,3.45,3.77,2.04,0.264,0.2773,0.2538,0.469,4.53,1.32,away,False
+lx1b6moe,Soccer,Allsvenskan,2025,2025-08-17,2025-08-17T12:00:00Z,Brommapojkarna,Sirius,2,4,away,2.01,3.94,3.24,2.19,4.06,2.94,0.4694,0.4378,0.2361,0.3261,4.31,-3.16,home,False
+p4f74RF7,Soccer,Allsvenskan,2025,2025-08-17,2025-08-17T12:00:00Z,Goteborg,AIK,2,1,home,2.34,3.21,3.12,2.23,3.14,3.63,0.4034,0.4302,0.3055,0.2643,4.24,2.68,home,True
+d0cfQ8xR,Soccer,Allsvenskan,2025,2025-08-17,2025-08-17T14:30:00Z,Mjallby,Djurgarden,1,1,draw,2.17,3.43,3.25,2.2,3.54,3.26,0.4347,0.4355,0.2706,0.2939,4.38,0.08,home,False
+tCcj89Gr,Soccer,Allsvenskan,2025,2025-08-17,2025-08-17T14:30:00Z,Hammarby,GAIS,1,2,away,1.96,3.57,3.69,1.98,3.75,3.66,0.4807,0.4833,0.2552,0.2615,4.49,0.26,home,False
+xbsgSU7E,Soccer,Allsvenskan,2025,2025-08-17,2025-08-17T14:30:00Z,Hacken,Oster,0,2,away,1.62,4.16,4.92,1.72,4.14,4.49,0.5818,0.556,0.231,0.213,4.57,-2.58,home,False
+dOusH4aD,Soccer,Allsvenskan,2025,2025-08-18,2025-08-18T17:00:00Z,Varnamo,Degerfors,3,2,home,2.38,3.43,2.89,2.22,3.6,3.19,0.3972,0.4324,0.2667,0.3009,4.17,3.52,home,True
+MNKZzajn,Soccer,Allsvenskan,2025,2025-08-24,2025-08-24T12:00:00Z,Sirius,Hammarby,3,1,home,4.38,3.88,1.7,4.13,4.05,1.8,0.2125,0.2318,0.2364,0.5318,4.46,1.93,away,False
+dExTv8iK,Soccer,Allsvenskan,2025,2025-08-24,2025-08-24T12:00:00Z,Djurgarden,Brommapojkarna,1,0,home,1.61,4.15,4.72,1.61,4.47,5.03,0.5784,0.5951,0.2144,0.1905,4.36,1.68,home,True
+Ii9OTsqJ,Soccer,Allsvenskan,2025,2025-08-24,2025-08-24T14:30:00Z,Malmo FF,Goteborg,0,0,draw,1.66,3.98,4.81,1.72,3.92,4.75,0.5675,0.5553,0.2436,0.2011,4.7,-1.22,home,False
+IkErZxLb,Soccer,Allsvenskan,2025,2025-08-24,2025-08-24T14:30:00Z,Degerfors,AIK,0,1,away,4.04,3.3,1.93,4.02,3.36,2.01,0.2316,0.2383,0.2851,0.4766,4.39,0.67,away,True
+hpObZoFs,Soccer,Allsvenskan,2025,2025-08-24,2025-08-24T14:30:00Z,Elfsborg,Halmstad,1,2,away,1.37,4.89,6.9,1.42,4.99,7.05,0.6763,0.673,0.1915,0.1355,4.65,-0.33,home,False
+j3CjXGkB,Soccer,Allsvenskan,2025,2025-08-24,2025-08-24T14:30:00Z,Varnamo,Hacken,1,5,away,3.09,3.67,2.12,3.2,3.9,2.11,0.3031,0.2997,0.2459,0.4545,4.28,-0.34,away,True
+dxLFV3E6,Soccer,Allsvenskan,2025,2025-08-25,2025-08-25T17:00:00Z,Oster,Norrkoping,1,2,away,2.32,3.37,2.95,2.46,3.42,2.92,0.4041,0.3904,0.2808,0.3289,4.14,-1.37,home,False
+lCH7XPqf,Soccer,Allsvenskan,2025,2025-08-25,2025-08-25T17:00:00Z,GAIS,Mjallby,0,2,away,2.21,3.46,3.16,2.4,3.52,2.92,0.4277,0.3994,0.2723,0.3283,4.32,-2.83,home,False
+0YVYqfZG,Soccer,Allsvenskan,2025,2025-08-30,2025-08-30T13:00:00Z,Goteborg,Varnamo,1,0,home,1.52,4.48,5.12,1.46,5.21,5.88,0.6112,0.6542,0.1833,0.1624,4.69,4.3,home,True
+dtZHmxzh,Soccer,Allsvenskan,2025,2025-08-30,2025-08-30T13:00:00Z,Brommapojkarna,Elfsborg,3,0,home,2.76,3.64,2.32,2.45,3.67,2.76,0.3392,0.3914,0.2613,0.3474,4.3,5.21,home,True
+2Hn5xCRj,Soccer,Allsvenskan,2025,2025-08-30,2025-08-30T15:30:00Z,Mjallby,Halmstad,1,0,home,1.36,4.97,7.69,1.46,4.65,6.77,0.6894,0.6538,0.2053,0.141,4.77,-3.57,home,True
+UNvi0FJc,Soccer,Allsvenskan,2025,2025-08-31,2025-08-31T12:00:00Z,Norrkoping,Djurgarden,0,4,away,4.37,3.96,1.72,4.09,3.97,1.83,0.2153,0.2345,0.2415,0.524,4.28,1.91,away,True
+YoUtrY3T,Soccer,Allsvenskan,2025,2025-08-31,2025-08-31T12:00:00Z,Malmo FF,Degerfors,1,1,draw,1.29,5.28,8.92,1.34,5.35,8.96,0.72,0.7143,0.1789,0.1068,4.48,-0.57,home,False
+nV5aVfKN,Soccer,Allsvenskan,2025,2025-08-31,2025-08-31T12:00:00Z,AIK,Sirius,2,1,home,1.71,3.64,4.67,1.79,3.85,4.38,0.5447,0.5337,0.2481,0.2181,4.67,-1.09,home,True
+46xQoG44,Soccer,Allsvenskan,2025,2025-08-31,2025-08-31T14:30:00Z,GAIS,Hacken,2,1,home,1.76,4.12,4.0,1.82,4.15,3.95,0.5356,0.5265,0.2309,0.2426,4.36,-0.91,home,True
+GpdVPYso,Soccer,Allsvenskan,2025,2025-08-31,2025-08-31T14:30:00Z,Hammarby,Oster,4,0,home,1.26,5.86,9.46,1.36,5.11,8.47,0.7417,0.7009,0.1865,0.1125,4.91,-4.08,home,True
+reWL3lQk,Soccer,Allsvenskan,2025,2025-09-13,2025-09-13T13:00:00Z,Degerfors,Mjallby,0,1,away,3.96,3.72,1.86,4.38,3.74,1.82,0.2385,0.2184,0.2558,0.5257,4.51,-2.0,away,True
+YLpj9A2S,Soccer,Allsvenskan,2025,2025-09-13,2025-09-13T15:30:00Z,Halmstad,Norrkoping,1,1,draw,2.57,3.31,2.73,2.88,3.24,2.59,0.3679,0.3332,0.2962,0.3706,4.2,-3.47,away,False
+4tgZCh33,Soccer,Allsvenskan,2025,2025-09-14,2025-09-14T12:00:00Z,Oster,Varnamo,4,3,home,2.08,3.59,3.32,2.19,3.67,3.17,0.4533,0.4371,0.2609,0.302,4.46,-1.62,home,True
+b3W7dXIM,Soccer,Allsvenskan,2025,2025-09-14,2025-09-14T12:00:00Z,Djurgarden,Hammarby,3,3,draw,2.35,3.59,2.81,2.59,3.55,2.67,0.4015,0.3704,0.2703,0.3593,4.23,-3.1,home,False
+C6dsBWXF,Soccer,Allsvenskan,2025,2025-09-14,2025-09-14T14:30:00Z,Sirius,GAIS,3,0,home,2.84,3.43,2.41,2.92,3.57,2.38,0.3326,0.3284,0.2686,0.4029,4.27,-0.42,away,False
+GKCviBtp,Soccer,Allsvenskan,2025,2025-09-14,2025-09-14T14:30:00Z,Elfsborg,Malmo FF,2,2,draw,3.31,3.51,2.12,3.76,3.68,1.97,0.2854,0.2544,0.26,0.4856,4.53,-3.09,away,False
+jwTabglA,Soccer,Allsvenskan,2025,2025-09-15,2025-09-15T17:00:00Z,AIK,Brommapojkarna,2,1,home,1.71,3.74,4.78,1.65,3.92,5.42,0.551,0.5796,0.244,0.1764,4.57,2.86,home,True
+lYAnkkBd,Soccer,Allsvenskan,2025,2025-09-15,2025-09-15T17:10:00Z,Hacken,Goteborg,1,2,away,2.33,3.78,2.74,2.23,4.12,2.83,0.4054,0.4293,0.2324,0.3383,4.45,2.39,home,False
+IPnd511f,Soccer,Allsvenskan,2025,2025-09-20,2025-09-20T13:00:00Z,Malmo FF,Djurgarden,0,1,away,2.0,3.5,3.65,1.81,3.87,4.27,0.4718,0.5287,0.2473,0.2241,4.51,5.68,home,False
+WGCGPVn9,Soccer,Allsvenskan,2025,2025-09-20,2025-09-20T13:00:00Z,GAIS,Elfsborg,2,0,home,1.93,3.76,3.65,1.87,3.81,4.06,0.4897,0.5125,0.2515,0.236,4.35,2.28,home,True
+vuy53uW6,Soccer,Allsvenskan,2025,2025-09-20,2025-09-20T15:30:00Z,Mjallby,Oster,1,1,draw,1.41,4.57,6.67,1.53,4.34,6.14,0.6579,0.6243,0.2201,0.1556,4.69,-3.36,home,False
+QHUl7NWs,Soccer,Allsvenskan,2025,2025-09-21,2025-09-21T12:00:00Z,Goteborg,Brommapojkarna,0,1,away,1.75,4.12,4.05,1.73,4.23,4.34,0.5385,0.5532,0.2263,0.2205,4.49,1.47,home,False
+vNPU1Sf2,Soccer,Allsvenskan,2025,2025-09-21,2025-09-21T12:00:00Z,Hammarby,Hacken,4,0,home,1.52,4.56,5.43,1.59,4.61,4.99,0.6199,0.6011,0.2073,0.1915,4.63,-1.87,home,True
+bqK911GP,Soccer,Allsvenskan,2025,2025-09-21,2025-09-21T14:30:00Z,Sirius,Degerfors,1,3,away,1.62,4.26,4.79,1.55,4.59,5.45,0.5819,0.6165,0.2082,0.1753,4.65,3.46,home,False
+fF5uduvm,Soccer,Allsvenskan,2025,2025-09-22,2025-09-22T17:00:00Z,Varnamo,Halmstad,1,2,away,2.04,3.57,3.45,2.32,3.62,2.98,0.4624,0.4133,0.2649,0.3218,4.28,-4.91,home,False
+n5vD1J0J,Soccer,Allsvenskan,2025,2025-09-22,2025-09-22T17:10:00Z,Norrkoping,AIK,3,1,home,3.82,3.45,1.96,3.97,3.51,1.97,0.2465,0.2412,0.2728,0.486,4.44,-0.54,away,False
+YLh7Avgt,Soccer,Allsvenskan,2025,2025-09-27,2025-09-27T13:00:00Z,Elfsborg,Degerfors,1,2,away,1.52,4.31,5.39,1.78,3.84,4.52,0.6117,0.5384,0.2496,0.212,4.35,-7.33,home,False
+SKoG8INh,Soccer,Allsvenskan,2025,2025-09-27,2025-09-27T15:30:00Z,Hacken,Norrkoping,2,0,home,1.61,4.37,4.47,1.65,4.33,4.76,0.5785,0.5788,0.2206,0.2006,4.71,0.03,home,True
+4Qtu3EiU,Soccer,Allsvenskan,2025,2025-09-28,2025-09-28T12:00:00Z,Halmstad,Hammarby,1,0,home,5.73,4.23,1.5,4.58,4.04,1.72,0.162,0.2085,0.2364,0.5552,4.73,4.65,away,False
+rcDcjy8O,Soccer,Allsvenskan,2025,2025-09-28,2025-09-28T12:00:00Z,Brommapojkarna,Mjallby,0,1,away,3.29,3.53,2.12,3.45,3.61,2.1,0.287,0.2779,0.2656,0.4565,4.31,-0.91,away,True
+EHLtfJ8a,Soccer,Allsvenskan,2025,2025-09-28,2025-09-28T14:30:00Z,AIK,GAIS,1,1,draw,2.17,3.27,3.33,2.22,3.29,3.47,0.4319,0.4321,0.2915,0.2764,4.26,0.01,home,False
+d0wX4zNH,Soccer,Allsvenskan,2025,2025-09-28,2025-09-28T14:30:00Z,Malmo FF,Varnamo,3,2,home,1.22,6.3,9.61,1.2,7.17,13.07,0.7572,0.7942,0.1329,0.0729,4.93,3.69,home,True
+MsPlhcwC,Soccer,Allsvenskan,2025,2025-09-29,2025-09-29T17:00:00Z,Djurgarden,Sirius,8,2,home,1.82,3.85,3.99,1.85,4.02,3.89,0.5184,0.5166,0.2377,0.2457,4.64,-0.19,home,True
+0YqO6dh5,Soccer,Allsvenskan,2025,2025-09-29,2025-09-29T17:10:00Z,Oster,Goteborg,0,2,away,3.26,3.74,2.06,3.43,3.88,2.02,0.2895,0.2792,0.2468,0.474,4.43,-1.03,away,True
+OlxmWCLG,Soccer,Allsvenskan,2025,2025-10-04,2025-10-04T13:00:00Z,Degerfors,Djurgarden,1,1,draw,3.71,3.58,1.95,3.71,3.83,1.94,0.2539,0.2577,0.2496,0.4927,4.61,0.38,away,False
+UVhpCiUp,Soccer,Allsvenskan,2025,2025-10-04,2025-10-04T13:00:00Z,Oster,Halmstad,3,0,home,2.23,3.01,3.58,2.3,3.24,3.35,0.4231,0.4173,0.2962,0.2865,4.19,-0.58,home,True
+f9pWZfMi,Soccer,Allsvenskan,2025,2025-10-04,2025-10-04T13:00:00Z,Mjallby,Elfsborg,2,0,home,1.78,3.9,4.16,1.79,3.84,4.39,0.5307,0.5336,0.2488,0.2176,4.69,0.29,home,True
+xYD5JZyB,Soccer,Allsvenskan,2025,2025-10-04,2025-10-04T15:30:00Z,GAIS,Norrkoping,2,1,home,1.51,4.48,5.64,1.43,4.74,7.18,0.6231,0.6663,0.201,0.1327,4.95,4.32,home,True
+8v7kNHxn,Soccer,Allsvenskan,2025,2025-10-05,2025-10-05T12:00:00Z,AIK,Varnamo,2,3,away,1.45,4.53,6.44,1.41,4.98,7.35,0.6471,0.678,0.192,0.1301,4.61,3.08,home,False
+AoCDHD6N,Soccer,Allsvenskan,2025,2025-10-05,2025-10-05T12:00:00Z,Goteborg,Hammarby,1,2,away,2.85,3.52,2.36,2.9,3.69,2.34,0.3314,0.3306,0.2598,0.4097,4.32,-0.09,away,True
+GOYvYYj4,Soccer,Allsvenskan,2025,2025-10-05,2025-10-05T14:30:00Z,Sirius,Malmo FF,5,1,home,3.42,3.67,2.03,2.72,3.7,2.47,0.2765,0.3526,0.2592,0.3883,4.28,7.61,away,False
+t6KdLe7b,Soccer,Allsvenskan,2025,2025-10-05,2025-10-05T14:30:00Z,Brommapojkarna,Hacken,1,3,away,2.4,3.86,2.61,3.21,3.82,2.13,0.3935,0.2987,0.251,0.4502,4.28,-9.48,away,True
+U9ueQske,Soccer,Allsvenskan,2025,2025-10-18,2025-10-18T13:00:00Z,Norrkoping,Malmo FF,0,2,away,4.44,4.0,1.7,4.76,4.18,1.68,0.2118,0.2011,0.229,0.5698,4.46,-1.07,away,True
+MqxmS3Kr,Soccer,Allsvenskan,2025,2025-10-18,2025-10-18T15:30:00Z,Hacken,Sirius,1,1,draw,2.11,3.88,3.05,2.05,3.96,3.31,0.4473,0.4679,0.2422,0.2898,4.24,2.06,home,False
+IkfLD45k,Soccer,Allsvenskan,2025,2025-10-19,2025-10-19T12:00:00Z,Hammarby,AIK,2,1,home,1.67,3.82,5.01,1.66,3.92,5.33,0.5648,0.5764,0.2441,0.1795,4.51,1.16,home,True
+Uoc8ZoS8,Soccer,Allsvenskan,2025,2025-10-19,2025-10-19T12:00:00Z,GAIS,Djurgarden,3,2,home,2.26,3.44,3.08,2.31,3.31,3.24,0.4183,0.4148,0.2895,0.2957,4.37,-0.35,home,True
+2DzknPBE,Soccer,Allsvenskan,2025,2025-10-19,2025-10-19T14:30:00Z,Varnamo,Brommapojkarna,1,1,draw,2.71,3.55,2.45,2.73,3.83,2.4,0.3485,0.3508,0.2501,0.3991,4.41,0.23,away,False
+j3hTBrz2,Soccer,Allsvenskan,2025,2025-10-19,2025-10-19T14:30:00Z,Elfsborg,Oster,5,1,home,1.59,4.38,4.83,1.88,4.01,3.83,0.5909,0.5103,0.2392,0.2505,4.24,-8.07,home,True
+AJm3OLJ7,Soccer,Allsvenskan,2025,2025-10-20,2025-10-20T17:00:00Z,Degerfors,Halmstad,0,1,away,1.88,3.55,4.03,1.93,3.45,4.23,0.501,0.4961,0.2775,0.2264,4.44,-0.49,home,False
+xC0GXPdL,Soccer,Allsvenskan,2025,2025-10-20,2025-10-20T17:10:00Z,Goteborg,Mjallby,0,2,away,2.66,3.43,2.55,2.86,3.59,2.41,0.3548,0.3352,0.267,0.3978,4.31,-1.96,away,True
+UNKTvs4l,Soccer,Allsvenskan,2025,2025-10-25,2025-10-25T13:00:00Z,Djurgarden,Varnamo,6,2,home,1.28,5.67,9.45,1.25,6.1,9.47,0.7346,0.748,0.1533,0.0987,6.95,1.33,home,True
+xf7pya3D,Soccer,Allsvenskan,2025,2025-10-25,2025-10-25T15:30:00Z,Oster,Degerfors,1,2,away,2.37,3.41,2.9,2.37,3.43,2.9,0.398,0.3987,0.2755,0.3258,5.83,0.06,home,False
+lYz3gtJs,Soccer,Allsvenskan,2025,2025-10-26,2025-10-26T13:00:00Z,Mjallby,Norrkoping,2,1,home,1.71,3.98,4.42,1.71,3.96,4.42,0.5505,0.5498,0.2374,0.2127,6.36,-0.07,home,True
+p0UBiKmf,Soccer,Allsvenskan,2025,2025-10-26,2025-10-26T13:00:00Z,Sirius,Elfsborg,4,0,home,1.9,3.93,3.58,2.08,3.86,3.12,0.4965,0.4534,0.2443,0.3023,6.03,-4.31,home,True
+buUcp3tR,Soccer,Allsvenskan,2025,2025-10-26,2025-10-26T15:30:00Z,AIK,Hacken,2,2,draw,2.21,3.36,3.14,2.12,3.45,3.36,0.4234,0.4453,0.2737,0.281,5.92,2.19,home,False
+jcXJkbI6,Soccer,Allsvenskan,2025,2025-10-26,2025-10-26T15:30:00Z,Halmstad,Goteborg,0,3,away,3.85,3.55,1.93,3.68,3.63,1.95,0.2451,0.2563,0.2599,0.4838,6.0,1.12,away,True
+jw9xwLY0,Soccer,Allsvenskan,2025,2025-10-27,2025-10-27T18:00:00Z,Brommapojkarna,GAIS,0,2,away,3.21,3.52,2.12,3.26,3.49,2.15,0.2919,0.2898,0.2707,0.4395,5.84,-0.21,away,True
+h2kXb2eK,Soccer,Allsvenskan,2025,2025-10-27,2025-10-27T18:10:00Z,Malmo FF,Hammarby,1,3,away,2.18,3.49,3.12,2.15,3.51,3.24,0.4304,0.4393,0.2691,0.2915,5.87,0.89,home,False
