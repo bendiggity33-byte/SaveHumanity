@@ -1,0 +1,49 @@
+name: ROI simple (regenerate + verify)
+# Session arena/ade47268-savehumanity ("Kalshi github 4.0"): keep the simple
+# ROI report honest as new settlements land in the canonical DB. Offline and
+# read-only over data/savehumanity.db — no secrets, no network, no trading.
+# Regenerates reports/ROI_SIMPLE.md (+json/csv), verifies with --check and
+# the roi test module, then commits back only if the numbers moved.
+on:
+  schedule:
+    - cron: "30 13 * * 1"   # Mondays 13:30 UTC, after weekend settlements
+  workflow_dispatch:
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  roi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Regenerate simple ROI report from canonical DB (read-only)
+        run: python -m savehumanity.roi
+      - name: Verify committed outputs reproduce from the DB
+        run: python -m savehumanity.roi --check
+      - name: ROI tests
+        run: python -m pytest tests/test_roi_simple.py -q
+      - name: Commit back if ROI moved
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "savehumanity-bot@users.noreply.github.com"
+          git add reports/ROI_SIMPLE.md reports/roi_simple.json reports/roi_signals.csv reports/roi_rankings.csv
+          if git diff --cached --quiet; then
+            echo "ROI unchanged; nothing to commit"; exit 0
+          fi
+          git commit -m "roi: refresh simple ROI report $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
+          for i in 1 2 3; do
+            if git push origin HEAD:${{ github.ref_name }}; then exit 0; fi
+            git pull --rebase origin ${{ github.ref_name }}
+          done
+          git push origin HEAD:${{ github.ref_name }}

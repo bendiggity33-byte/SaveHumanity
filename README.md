@@ -9,6 +9,28 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## ROI, simply (start here for ROI) — session arena/ade47268 (2026-12-29)
+
+**[`reports/ROI_SIMPLE.md`](reports/ROI_SIMPLE.md)** is the 2-minute ROI view:
+one formula, three labelled numbers that are never blended — **BOOKED**
+demo trades closed (−12.2%, n=2), **REALIZED** signals settled vs Kalshi
+resolutions (deduped 1-contract ROI −5.5%, n=27 signals / 14 games;
+stored-BET ladder +$2.13 on $23.70, p=0.83), and **MODEL-IMPLIED\***
+expectations (not profit). Signal groups are ranked by ROI with
+RANKED (≥30 settled over ≥10 distinct games) always above PROVISIONAL —
+today **nothing is promotable**. Verdict and best/worst signals included.
+
+```bash
+python -m savehumanity.roi            # regenerate ROI_SIMPLE.md/.json/.csv (offline, read-only)
+python -m savehumanity.roi --check    # verify the committed outputs still match the DB
+```
+
+`savehumanity/roi.py` reuses the frozen settlement/staking/gate math
+unchanged (its stored-BET ladder and k-sweep reproduce
+`reports/SETTLEMENT_REPLAY__sh5b82e809.md` exactly), so the old reports
+remain the audit trail and this is the readable front page. Tests:
+`tests/test_roi_simple.py`. Weekly regeneration: `roi-simple` workflow.
+
 ## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay
 
 - **P0: every Kalshi GET was HTTP 410 `read_endpoint_moved`** (Kalshi split demo

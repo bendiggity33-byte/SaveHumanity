@@ -89,3 +89,8 @@ recorded here. Nothing enters the gate policy on vibes.
 | S-5b3 | Frozen-spec realized settlement replay (v1 S1-only → v2 multi-source) joining all stored signals to verified outcomes with ladder staking, 144-config grid, Bonferroni + walk-forward flags | Specs sha256 b0d26f05…/822066b5…; `reports/SETTLEMENT_REPLAY__sh5b82e809.md`; 17 settled = 5 games, stored-BET +$8.46 (p=0.37), 0 STABLE / 0 significant | **Implemented & tested** (20 tests); re-run as settlements accumulate (target ≥30 distinct games) |
 | S-5b4 | ISO-timestamp-safe settlement evidence handling (`_to_epoch`) for all resolution consumers | `market_resolutions.settlement_ts` is ISO text; v1 float() latent crash | **Implemented in replay module**; audit `resolution_settlement.py` queued |
 | S-5b5 | Effective-sample disclosure in replay report (distinct games/tickers alongside signal n) | 17 signals = 5 games; calibration buckets are paired-leg noise | **Implemented** in report rendering |
+
+## Session arena/ade47268-savehumanity (2026-12-29) — simple reproducible ROI
+| ID | Suggestion | Evidence | Status |
+|---|---|---|---|
+| S37 | One simple ROI front page: booked vs realized vs model-implied never blended, best signals/groups ranked by ROI, one offline reproduce command + `--check` verification | `savehumanity/roi.py`; `reports/ROI_SIMPLE.md` (BOOKED −12.2% n=2; REALIZED deduped −5.5% n=27/14 games, stored-BET ladder +$2.13/$23.70 p=0.83 reconciling to frozen replay; sweep k5–k8 +$4.81); `tests/test_roi_simple.py` (12 tests); weekly `roi-simple` workflow | **Implemented & tested**; nothing promotable until ≥30 settled signals over ≥10 distinct games in one group |
