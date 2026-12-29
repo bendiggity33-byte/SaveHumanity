@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2633,
+  "count": 2636,
   "files": [
     {
       "bytes": 359,
@@ -750,6 +750,13 @@
       "path": "SECURITY.md",
       "sha256": "e0362d56bf5dee43029ee2a1c5333098f558c5a05cac5fa1a5321d37f11fd86f",
       "unique_id": "sh-e0362d56bf5dee43"
+    },
+    {
+      "bytes": 6064,
+      "logical_name": "SECURITY_REVIEW__59406df1.md",
+      "path": "SECURITY_REVIEW__59406df1.md",
+      "sha256": "7ed0db06ad1a548d0c8c8bb9cedae84f8834b90a41be03da7a9f6017470f6cb6",
+      "unique_id": "sh-7ed0db06ad1a548d"
     },
     {
       "bytes": 3679,
@@ -9173,11 +9180,11 @@
       "unique_id": "sh-c9e70f19d43cb1af"
     },
     {
-      "bytes": 58886,
+      "bytes": 58887,
       "logical_name": "data/roi_rankings__sh6cae3694.json",
       "path": "data/roi_rankings__sh6cae3694.json",
-      "sha256": "8965265f36d9aa0090d35c484638b8512a7c6da2394acacd4f5d3fb5cd04879b",
-      "unique_id": "sh-8965265f36d9aa00"
+      "sha256": "8771c62a714273e5f0cc035e423d5eeff4031c2735e9ad98c4c51e4d79a01dbb",
+      "unique_id": "sh-8771c62a714273e5"
     },
     {
       "bytes": 3520,
@@ -10597,8 +10604,8 @@
       "bytes": 16505,
       "logical_name": "reports/ROI_ANALYSIS.md",
       "path": "reports/ROI_ANALYSIS.md",
-      "sha256": "ae782121197c895bdef8c28d45c2854ed0ed3f98d2489ca0c568bbcd328b8038",
-      "unique_id": "sh-ae782121197c895b"
+      "sha256": "3524f6f62421f977bfadc100885cd9b50db3839224aa77dc2eda039d33308c05",
+      "unique_id": "sh-3524f6f62421f977"
     },
     {
       "bytes": 2197,
@@ -13114,11 +13121,11 @@
       "unique_id": "sh-62bdb959c4b5ef4c"
     },
     {
-      "bytes": 2412,
+      "bytes": 2772,
       "logical_name": "savehumanity/auth_check.py",
       "path": "savehumanity/auth_check.py",
-      "sha256": "eb56d1deb1cb19ed0dd651f73c1b5f919b9f379a54e4cd332c48f9c8761824c0",
-      "unique_id": "sh-eb56d1deb1cb19ed"
+      "sha256": "96f924f6cb2e2f68646bf8b4caa6d3b5d51fb396bd23cfec66aea770cefd9964",
+      "unique_id": "sh-96f924f6cb2e2f68"
     },
     {
       "bytes": 41582,
@@ -13182,6 +13189,13 @@
       "path": "savehumanity/config.py",
       "sha256": "c39705c4c16a08953a6be98cf241b41a0604d625f7e5c89e0af6835bcbb55122",
       "unique_id": "sh-c39705c4c16a0895"
+    },
+    {
+      "bytes": 10000,
+      "logical_name": "savehumanity/credentials__59406df1.py",
+      "path": "savehumanity/credentials__59406df1.py",
+      "sha256": "6585cae5fa69fd0519fa5307811896a15e4485ba2e6e5f17c98792888b9853cc",
+      "unique_id": "sh-6585cae5fa69fd05"
     },
     {
       "bytes": 30667,
@@ -17648,6 +17662,13 @@
       "path": "tests/test_collect_scoreboard.py",
       "sha256": "704affbc350566b2527c040e91c045a5b8a4329b537e81a6e46779e8e7b56860",
       "unique_id": "sh-704affbc350566b2"
+    },
+    {
+      "bytes": 5690,
+      "logical_name": "tests/test_credentials__59406df1.py",
+      "path": "tests/test_credentials__59406df1.py",
+      "sha256": "c72312fa911718849ae02820ec914300bf2f87ca3cf0e4318cee650be49d8968",
+      "unique_id": "sh-c72312fa91171884"
     },
     {
       "bytes": 5300,
