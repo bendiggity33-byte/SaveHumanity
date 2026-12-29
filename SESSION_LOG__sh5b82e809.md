@@ -131,3 +131,54 @@ Actions live ingest (sandbox egress is GitHub/PyPI-only).
    (resolution_settlement planner remains dry-run behind owner flag).
 4. 82 workflow files; v4 canonical proposed replacement still pending owner
    consolidation (Issue #71).
+
+## Addendum — live Actions cycle results (run 52439434475, commit c315a39)
+
+First live attempt (52435785809) failed at the post-pipeline pytest gate and its
+commit-back was skipped. Diagnosis via a temporary commit-back diagnostic workflow
+(diag commit abb265d, since removed): exactly one failure,
+`test_pipeline_seed_fallback_skipped_when_real_rows_exist` — a pre-existing
+non-hermetic test whose real-network ESPN Tier-B ingest succeeds in Actions
+(open egress) but fails silently in the sandbox. Fixed hermetically
+(`fetch_espn_league_tierb` pinned in the test); CI green on cb870ff.
+
+Re-dispatched live cycle: **all steps green** (auth-check → repairs → live →
+tournament → pytest → commit-back), 11m39s. Verified live outcomes:
+
+- `kalshi_authenticated: true` — signed GET /portfolio/balance on the **read host**
+  works with repo secrets. The 410 routing fix is live-verified end-to-end.
+- Markets fetched 4,838 (sports series: NBA 74, NFL 42, NCAAF 36, NCAAMB 352,
+  NCAAWB 340); price ticks +1,839; 8 ≥$0.10 moves flagged.
+- **Resolutions recorded: 3,560** (DB total 4,160), including **600 KXNBAGAME**
+  moneyline resolutions — per-series settled pulls work. This is what unblocks
+  S1 settlement joins.
+- ESPN Tier-B landed for all five leagues (NBA 30 teams/11 games/1 final;
+  NCAAMB 365 teams; NCAAWB 363; NCAAF 124; NFL 32). Official Tier-A NBA stats
+  still time out from Actions (`provenance_ok: false` unchanged).
+- 54 new signals, 2 BET decisions attempted — both orders returned HTTP 409
+  `order_already_exists` (deterministic client_order_id already resting from a
+  prior cycle; exchange-side idempotency prevented duplicates). No new trades
+  recorded (19 total unchanged); summary `bets: 0` counts accepted placements.
+- Ledger chain verified (1,937 entries, ok).
+
+**Replay re-run on the enriched DB** (frozen v2 spec, `--allow-different-db`,
+deviation logged in-report): settled 17 → **51 signals / 14 distinct games**,
+all via S1 (Kalshi's own resolutions — strongest source). Headlines move
+materially and honestly downward:
+
+- Stored-BET ladder replay: n=10, net **+$2.13** on $23.70 cost (ROI +9.0%),
+  p=0.83. The frozen-DB +71% (n=5) was small-sample fluke; more settlements
+  regressed it toward zero. Per-contract net −$0.026.
+- Grid: 40/144 net-positive, **0 STABLE, 0 Bonferroni-significant** (best config
+  n=9, +$4.81, p=0.65). Gate counts k=5..8 admit identical bet sets — pass-count
+  is not the discriminating axis at this n.
+- Calibration: Brier model 0.2048 vs market 0.2138 (n=51 signals / 14 games) —
+  still far too few independent games to claim model skill.
+- Trades hold-to-settlement now resolves 9 of 19: trade 2 +$3.56 hold vs +$0.66
+  recorded exit (THESIS_INVALIDATED exit forfeited ~$2.90 — cf. suggestion S26);
+  trade 1 hold −$2.67 vs recorded −$1.25 (exit saved $1.42). Dec28+ games still
+  await finals/resolutions evidence in this snapshot.
+
+Conclusion unchanged but firmer: **no gate configuration is promotable; keep
+collecting settlements** (target ≥30 distinct games; scheduled */15 collect +
+daily live will get there). The emitting ≥8/10 + hard-gate config stays frozen.

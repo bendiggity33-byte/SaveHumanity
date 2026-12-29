@@ -422,3 +422,23 @@ No settled trades yet — correlations require settled history (n>=3 per pair).
 
 ## Weather markets — what to watch
 See WEATHER_RESEARCH.md: forecast revisions precede price moves; the event study estimates Δprice per unit forecast revision. Unexpected weather (actuals far from forecast) resolves threshold contracts abruptly — injury-style swing analysis applies: price the contract off the forecast distribution, never off a point forecast.
+
+### Addendum (post-live re-run, same day): 51 settled / 14 games
+
+After the live Actions cycle landed 3,560 resolutions (600 KXNBAGAME), the frozen
+v2 replay was re-run (`--allow-different-db`, deviation in report header). Numbers
+supersede the frozen-DB run above where they conflict:
+
+- Settled: **51 signals, 14 distinct games, all via S1** (Kalshi resolutions).
+- Stored-BET ladder: n=10, net **+$2.13** (ROI +9.0% on $23.70), p=0.83 — the
+  frozen-DB +$8.46/+71% was 5-game fluke; regression to ~zero with more data is
+  itself the finding (H1 model-overstates-edge remains unproven either way).
+- Grid: 40/144 net-positive, 0 STABLE, 0 significant. k=5..8 identical bet sets.
+- Brier model 0.2048 vs market 0.2138 (14 games) — still not skill evidence.
+- Hold-to-settlement: trade 2 +$3.56 vs recorded exit +$0.66 (exit forfeited
+  ~$2.90); trade 1 −$2.67 vs recorded −$1.25 (exit saved $1.42). 9/19 trades resolve.
+
+Standing instruction to future sessions: re-run this frozen replay as settlements
+accumulate; do not promote any configuration until ≥30 distinct settled games
+AND walk-forward stability. Live auth on the read host verified this session
+(`kalshi_authenticated: true`, run 52439434475).

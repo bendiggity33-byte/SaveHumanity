@@ -49,3 +49,8 @@ replay on the canonical DB now exists: `reports/SETTLEMENT_REPLAY__sh5b82e809.md
   replay: +$8.46 net on $11.92 cost, p=0.37. Grid (144 configs): 0 STABLE,
   0 Bonferroni-significant. **No config is promotable at this n**; treat every
   ROI figure here as provisional until ≥30 distinct settled games accumulate.
+
+**Update (post-live re-run, same session):** after the live cycle ingested 600
+KXNBAGAME resolutions, the frozen v2 replay settles 51 signals / 14 games (all S1):
+stored-BET net +$2.13 on $23.70 (p=0.83), grid 0 STABLE / 0 significant. The
+17-signal figures above are superseded; see `reports/SETTLEMENT_REPLAY__sh5b82e809.md`.

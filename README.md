@@ -22,10 +22,13 @@ decision, ROI by event type, correlations, lessons, and open questions.
 - **First realized settlement replay on the canonical DB** (frozen specs
   `SH-5B82E809-SETTLEMENT-REPLAY-v1/v2`, hashed before joining outcomes):
   v1 (Kalshi resolutions only) settled **0/243** — the crowding bug above;
-  v2 (+ ESPN finals) settles **17 signals = 5 distinct games**. Stored-BET ladder
-  replay +$8.46 net on $11.92 cost (p=0.37, **not significant**); 144-config grid:
-  **0 STABLE, 0 Bonferroni-significant**. No gate configuration is promotable at
-  this n — the constraint is settlement count, not gate tuning. Full detail:
+  v2 (+ ESPN finals) initially settled 17 signals / 5 games. The live cycle then
+  ingested 3,560 resolutions (600 KXNBAGAME) with `kalshi_authenticated: true`,
+  and the frozen v2 re-run settles **51 signals / 14 games** (all S1): stored-BET
+  ladder +$2.13 net on $23.70 cost (p=0.83, **not significant** — the initial
+  +71% was 5-game fluke); 144-config grid: **0 STABLE, 0 Bonferroni-significant**.
+  No gate configuration is promotable at this n — the constraint is settlement
+  count, not gate tuning. Full detail:
   `reports/SETTLEMENT_REPLAY__sh5b82e809.md`, log `SESSION_LOG__sh5b82e809.md`.
 
 ## 2026-12-28 max-execution session (arena/4b843912, sh_4b843912)

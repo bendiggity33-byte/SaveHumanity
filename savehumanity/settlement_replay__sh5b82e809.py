@@ -763,7 +763,8 @@ def render_markdown(p: dict) -> str:
              f"{p.get('distinct_settled_tickers')} distinct tickers (signals repeat across "
              "cycles and both legs of an event are emitted). Calibration buckets at this "
              "scale are game-level noise — a 0/6 bucket and a 6/6 bucket are the same few "
-             "games seen from both legs. Do not read calibration into n=17.")
+             f"games seen from both legs. Do not read calibration into n={cal['brier_model_n']} "
+             "signals from a handful of games.")
     L.append("")
     L.append("| bucket | n | mean model_prob | realized win freq |")
     L.append("|---|---:|---:|---:|")

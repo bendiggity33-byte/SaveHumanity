@@ -1,7 +1,7 @@
 # Settlement Replay — realized ROI vs Kalshi resolutions (sh5b82e809)
 
 - Frozen spec: `SH-5B82E809-SETTLEMENT-REPLAY-v2` sha256 `822066b544b26e190e7e2293f75bee6a963b14f82a0ef011e233a07f96ad5d33` (written before any outcome join; see `strategies_prereg/`)
-- DB sha256 at run: `50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa` (matches freeze)
+- DB sha256 at run: `58b8d3c2f842a8de04c871fad4b3f985d3e68e01b640e8f18cf174da56ede887` — DEVIATION: main DB sha256 at run 58b8d3c2f842a8de04c871fad4b3f985d3e68e01b640e8f18cf174da56ede887 != frozen 50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa
 - Fee assumption: 0.07 * price*(1-price) per contract (project frozen assumption, labeled ASSUMED; gross shown alongside net)
 - Settlement sources: resolutions, finals (S1 Kalshi resolution > S3 main-DB final > S2 ESPN finals DB; first match wins). Staking: real 1-unit ladder replay (`confidence_tier_units` + `order_plan`).
 
@@ -11,25 +11,25 @@
 
 | class | n |
 |---|---:|
-| signals_total | 243 |
-| settled | 17 |
-| seed_excluded | 112 |
-| unresolved_no_evidence | 114 |
+| signals_total | 297 |
+| settled | 51 |
+| seed_excluded | 120 |
+| unresolved_no_evidence | 126 |
 
 ### Per-source breakdown (settled pool)
 
 | source | n | win_rate | net $ (1 contract each) |
 |---|---:|---:|---:|
-| S2_espn_finals_sqlite | 17 | 0.471 | -0.39 |
+| S1_kalshi_resolution | 51 | 0.490 | -1.33 |
 
 ## Per-contract baseline (ALL settled signals, 1 contract each)
 
-- n=17 win_rate=0.471 gross/contract=$-0.0088 net/contract=$-0.0228 (1-contract totals: gross $-0.15, net $-0.39)
+- n=51 win_rate=0.490 gross/contract=$-0.0108 net/contract=$-0.0260 (1-contract totals: gross $-0.55, net $-1.33)
 
 ## STORED-BET baseline (signals actually emitted as BET, ladder stakes replayed)
 
-- n_bets=5 (skipped_no_contracts=0) win_rate=0.6 total_net=$+8.46 total_gross=$+9.08 fees=$0.62 cost=$11.92 ROI_on_cost=70.97% max_drawdown=$2.55 t=1.001 p=0.373472
-- Per-ticker dedup sensitivity (first signal per ticker): n=5 net=$+8.46 ROI=70.97%
+- n_bets=10 (skipped_no_contracts=0) win_rate=0.4 total_net=$+2.13 total_gross=$+3.30 fees=$1.17 cost=$23.70 ROI_on_cost=9.01% max_drawdown=$7.45 t=0.2261 p=0.826175
+- Per-ticker dedup sensitivity (first signal per ticker): n=10 net=$+2.13 ROI=9.01%
 
 ## Gate-configuration grid — REALIZED settlement (144 frozen configs)
 
@@ -37,46 +37,46 @@ Ranked: STABLE (n>=3 and net>0 in both walk-forward halves) first, then total ne
 
 | # | config | n | win% | net $ | ROI% | maxDD $ | t | p | stable | sig* |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|:--:|:--:|
-| 1 | k5|prov+risk|ev0.0|disNone|px0.1 | 4 | 75.0 | +11.13 | 118.16% | 2.55 | 1.5671 | 0.215081 | no | no |
-| 2 | k5|prov+risk|ev0.03|disNone|px0.1 | 4 | 75.0 | +11.13 | 118.16% | 2.55 | 1.5671 | 0.215081 | no | no |
-| 3 | k6|prov+risk|ev0.0|disNone|px0.1 | 4 | 75.0 | +11.13 | 118.16% | 2.55 | 1.5671 | 0.215081 | no | no |
-| 4 | k6|prov+risk|ev0.03|disNone|px0.1 | 4 | 75.0 | +11.13 | 118.16% | 2.55 | 1.5671 | 0.215081 | no | no |
-| 5 | k7|prov+risk|ev0.0|disNone|px0.1 | 4 | 75.0 | +11.13 | 118.16% | 2.55 | 1.5671 | 0.215081 | no | no |
-| 6 | k7|prov+risk|ev0.03|disNone|px0.1 | 4 | 75.0 | +11.13 | 118.16% | 2.55 | 1.5671 | 0.215081 | no | no |
-| 7 | k8|prov+risk|ev0.0|disNone|px0.1 | 4 | 75.0 | +11.13 | 118.16% | 2.55 | 1.5671 | 0.215081 | no | no |
-| 8 | k8|prov+risk|ev0.03|disNone|px0.1 | 4 | 75.0 | +11.13 | 118.16% | 2.55 | 1.5671 | 0.215081 | no | no |
-| 9 | k5|market-hard|ev0.0|disNone|px0.1 | 4 | 75.0 | +11.13 | 118.16% | 2.55 | 1.5671 | 0.215081 | no | no |
-| 10 | k5|market-hard|ev0.03|disNone|px0.1 | 4 | 75.0 | +11.13 | 118.16% | 2.55 | 1.5671 | 0.215081 | no | no |
-| 11 | k6|market-hard|ev0.0|disNone|px0.1 | 4 | 75.0 | +11.13 | 118.16% | 2.55 | 1.5671 | 0.215081 | no | no |
-| 12 | k6|market-hard|ev0.03|disNone|px0.1 | 4 | 75.0 | +11.13 | 118.16% | 2.55 | 1.5671 | 0.215081 | no | no |
-| 13 | k7|market-hard|ev0.0|disNone|px0.1 | 4 | 75.0 | +11.13 | 118.16% | 2.55 | 1.5671 | 0.215081 | no | no |
-| 14 | k7|market-hard|ev0.03|disNone|px0.1 | 4 | 75.0 | +11.13 | 118.16% | 2.55 | 1.5671 | 0.215081 | no | no |
-| 15 | k8|market-hard|ev0.0|disNone|px0.1 | 4 | 75.0 | +11.13 | 118.16% | 2.55 | 1.5671 | 0.215081 | no | no |
-| 16 | k8|market-hard|ev0.03|disNone|px0.1 | 4 | 75.0 | +11.13 | 118.16% | 2.55 | 1.5671 | 0.215081 | no | no |
-| 17 | k5|prov+risk|ev0.0|disNone|px0.0 | 5 | 60.0 | +8.46 | 70.97% | 2.55 | 1.001 | 0.373472 | no | no |
-| 18 | k5|prov+risk|ev0.03|disNone|px0.0 | 5 | 60.0 | +8.46 | 70.97% | 2.55 | 1.001 | 0.373472 | no | no |
-| 19 | k6|prov+risk|ev0.0|disNone|px0.0 | 5 | 60.0 | +8.46 | 70.97% | 2.55 | 1.001 | 0.373472 | no | no |
-| 20 | k6|prov+risk|ev0.03|disNone|px0.0 | 5 | 60.0 | +8.46 | 70.97% | 2.55 | 1.001 | 0.373472 | no | no |
+| 1 | k5|prov+risk|ev0.0|disNone|px0.1 | 9 | 44.4 | +4.81 | 22.67% | 7.45 | 0.4643 | 0.654806 | no | no |
+| 2 | k5|prov+risk|ev0.03|disNone|px0.1 | 9 | 44.4 | +4.81 | 22.67% | 7.45 | 0.4643 | 0.654806 | no | no |
+| 3 | k6|prov+risk|ev0.0|disNone|px0.1 | 9 | 44.4 | +4.81 | 22.67% | 7.45 | 0.4643 | 0.654806 | no | no |
+| 4 | k6|prov+risk|ev0.03|disNone|px0.1 | 9 | 44.4 | +4.81 | 22.67% | 7.45 | 0.4643 | 0.654806 | no | no |
+| 5 | k7|prov+risk|ev0.0|disNone|px0.1 | 9 | 44.4 | +4.81 | 22.67% | 7.45 | 0.4643 | 0.654806 | no | no |
+| 6 | k7|prov+risk|ev0.03|disNone|px0.1 | 9 | 44.4 | +4.81 | 22.67% | 7.45 | 0.4643 | 0.654806 | no | no |
+| 7 | k8|prov+risk|ev0.0|disNone|px0.1 | 9 | 44.4 | +4.81 | 22.67% | 7.45 | 0.4643 | 0.654806 | no | no |
+| 8 | k8|prov+risk|ev0.03|disNone|px0.1 | 9 | 44.4 | +4.81 | 22.67% | 7.45 | 0.4643 | 0.654806 | no | no |
+| 9 | k5|market-hard|ev0.0|disNone|px0.1 | 9 | 44.4 | +4.81 | 22.67% | 7.45 | 0.4643 | 0.654806 | no | no |
+| 10 | k5|market-hard|ev0.03|disNone|px0.1 | 9 | 44.4 | +4.81 | 22.67% | 7.45 | 0.4643 | 0.654806 | no | no |
+| 11 | k6|market-hard|ev0.0|disNone|px0.1 | 9 | 44.4 | +4.81 | 22.67% | 7.45 | 0.4643 | 0.654806 | no | no |
+| 12 | k6|market-hard|ev0.03|disNone|px0.1 | 9 | 44.4 | +4.81 | 22.67% | 7.45 | 0.4643 | 0.654806 | no | no |
+| 13 | k7|market-hard|ev0.0|disNone|px0.1 | 9 | 44.4 | +4.81 | 22.67% | 7.45 | 0.4643 | 0.654806 | no | no |
+| 14 | k7|market-hard|ev0.03|disNone|px0.1 | 9 | 44.4 | +4.81 | 22.67% | 7.45 | 0.4643 | 0.654806 | no | no |
+| 15 | k8|market-hard|ev0.0|disNone|px0.1 | 9 | 44.4 | +4.81 | 22.67% | 7.45 | 0.4643 | 0.654806 | no | no |
+| 16 | k8|market-hard|ev0.03|disNone|px0.1 | 9 | 44.4 | +4.81 | 22.67% | 7.45 | 0.4643 | 0.654806 | no | no |
+| 17 | k9|prov+risk|ev0.0|disNone|px0.1 | 6 | 50.0 | +4.05 | 28.36% | 5.19 | 0.507 | 0.633717 | no | no |
+| 18 | k9|prov+risk|ev0.03|disNone|px0.1 | 6 | 50.0 | +4.05 | 28.36% | 5.19 | 0.507 | 0.633717 | no | no |
+| 19 | k9|market-hard|ev0.0|disNone|px0.1 | 6 | 50.0 | +4.05 | 28.36% | 5.19 | 0.507 | 0.633717 | no | no |
+| 20 | k9|market-hard|ev0.03|disNone|px0.1 | 6 | 50.0 | +4.05 | 28.36% | 5.19 | 0.507 | 0.633717 | no | no |
 
-*sig = Bonferroni-significant across the 144-config grid. Configs admitting zero settled bets: 104/144 (names in JSON).
-- STABLE configs: 0; net-positive configs: 40/40 with bets; Bonferroni-significant: 0.
+*sig = Bonferroni-significant across the 144-config grid. Configs admitting zero settled bets: 0/144 (names in JSON).
+- STABLE configs: 0; net-positive configs: 40/144 with bets; Bonferroni-significant: 0.
 
 ## Calibration (settled signals)
 
-- Brier model=0.2597 (n=17) vs market=0.3428 (n=17) — lower is better.
-- Effective sample: settled signals span 5 distinct games / 9 distinct tickers (signals repeat across cycles and both legs of an event are emitted). Calibration buckets at this scale are game-level noise — a 0/6 bucket and a 6/6 bucket are the same few games seen from both legs. Do not read calibration into n=17.
+- Brier model=0.2048 (n=51) vs market=0.2138 (n=51) — lower is better.
+- Effective sample: settled signals span 14 distinct games / 27 distinct tickers (signals repeat across cycles and both legs of an event are emitted). Calibration buckets at this scale are game-level noise — a 0/6 bucket and a 6/6 bucket are the same few games seen from both legs. Do not read calibration into n=51 signals from a handful of games.
 
 | bucket | n | mean model_prob | realized win freq |
 |---|---:|---:|---:|
 | [0.2,0.3) | 1 | 0.261 | 0.000 |
-| [0.3,0.4) | 2 | 0.333 | 0.000 |
-| [0.4,0.5) | 6 | 0.427 | 1.000 |
-| [0.5,0.6) | 6 | 0.565 | 0.000 |
-| [0.6,0.7) | 2 | 0.654 | 1.000 |
+| [0.3,0.4) | 10 | 0.365 | 0.000 |
+| [0.4,0.5) | 16 | 0.441 | 0.500 |
+| [0.5,0.6) | 18 | 0.565 | 0.611 |
+| [0.6,0.7) | 6 | 0.639 | 1.000 |
 
 | strategy | n | win_rate | Brier model | Brier market |
 |---|---:|---:|---:|---:|
-| SH-STRAT-005-market-slate-neutral-fullgame-v1 | 17 | 0.471 | 0.2597 | 0.3428 |
+| SH-STRAT-005-market-slate-neutral-fullgame-v1 | 51 | 0.490 | 0.2048 | 0.2138 |
 
 ## Actual demo trades vs resolutions (hold-to-settlement counterfactual)
 
@@ -85,11 +85,11 @@ Recorded exit PnL is shown as stored; hold-to-settlement is a counterfactual at 
 | trade | ticker | side | contracts | price | status | recorded $ | hold net $ |
 |---:|---|---|---:|---:|---|---:|---:|
 | 1 | KXNBAGAME-26DEC25PHILAL-LAL | yes | 125 | 0.02 | closed | -1.25 | -2.67 |
-| 2 | KXNBAGAME-26DEC25OKCMIN-OKC | yes | 6 | 0.39 | closed | +0.66 | unresolved |
-| 3 | KXNBAGAME-26DEC26PHXDAL-PHX | yes | 6 | 0.36 | executed |  | unresolved |
-| 4 | KXNBAGAME-26DEC26MEMLAC-LAC | yes | 10 | 0.25 | executed |  | unresolved |
+| 2 | KXNBAGAME-26DEC25OKCMIN-OKC | yes | 6 | 0.39 | closed | +0.66 | +3.56 |
+| 3 | KXNBAGAME-26DEC26PHXDAL-PHX | yes | 6 | 0.36 | executed |  | -2.26 |
+| 4 | KXNBAGAME-26DEC26MEMLAC-LAC | yes | 10 | 0.25 | executed |  | -2.63 |
 | 5 | KXNBAGAME-26DEC26CHAATL-CHA | yes | 6 | 0.37 | executed |  | +3.68 |
-| 6 | KXNBAGAME-26DEC27PHILAC-LAC | yes | 8 | 0.29 | executed |  | unresolved |
+| 6 | KXNBAGAME-26DEC27PHILAC-LAC | yes | 8 | 0.29 | executed |  | -2.44 |
 | 7 | KXNBAGAME-26DEC27CHAMIA-CHA | yes | 7 | 0.35 | executed |  | +4.44 |
 | 8 | KXNBAGAME-26DEC27MILORL-MIL | yes | 9 | 0.27 | executed |  | -2.55 |
 | 9 | KXNBAGAME-26DEC27OKCHOU-OKC | yes | 8 | 0.29 | executed |  | +5.56 |
@@ -106,7 +106,8 @@ Recorded exit PnL is shown as stored; hold-to-settlement is a counterfactual at 
 
 ## Deviations
 
-- none
+- main DB sha256 at run 58b8d3c2f842a8de04c871fad4b3f985d3e68e01b640e8f18cf174da56ede887 != frozen 50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa
+- DEVIATION: v1 classify_settlement settlement_ts float() would have crashed on ISO-string settlement_ts at first real S1 match; v2 uses _to_epoch ISO parsing.
 
 ## Reading this honestly
 
