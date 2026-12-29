@@ -1,0 +1,107 @@
+{
+ "fetched_at": 1798550912.1689398,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261229",
+ "sha256": "d1bff63d859daf6f8d1ed77d7c72d50df18b5219584bb5e27209e2fce56b9fec",
+ "games": [
+  {
+   "game_id": "401921856",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Illinois Fighting Illini",
+    "abbrev": "ILL",
+    "score": 0,
+    "linescores": [],
+    "record": "13-0"
+   },
+   "away": {
+    "team": "Iowa Hawkeyes",
+    "abbrev": "IOWA",
+    "score": 0,
+    "linescores": [],
+    "record": "12-1"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Iowa Hawkeyes at Illinois Fighting Illini"
+  },
+  {
+   "game_id": "401922062",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Wisconsin Badgers",
+    "abbrev": "WIS",
+    "score": 0,
+    "linescores": [],
+    "record": "10-4"
+   },
+   "away": {
+    "team": "USC Trojans",
+    "abbrev": "USC",
+    "score": 0,
+    "linescores": [],
+    "record": "13-1"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "USC Trojans at Wisconsin Badgers"
+  },
+  {
+   "game_id": "401921857",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Michigan Wolverines",
+    "abbrev": "MICH",
+    "score": 0,
+    "linescores": [],
+    "record": "12-0"
+   },
+   "away": {
+    "team": "Michigan State Spartans",
+    "abbrev": "MSU",
+    "score": 0,
+    "linescores": [],
+    "record": "12-1"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Michigan State Spartans at Michigan Wolverines"
+  },
+  {
+   "game_id": "401921858",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Ohio State Buckeyes",
+    "abbrev": "OSU",
+    "score": 0,
+    "linescores": [],
+    "record": "12-2"
+   },
+   "away": {
+    "team": "Oregon Ducks",
+    "abbrev": "ORE",
+    "score": 0,
+    "linescores": [],
+    "record": "10-5"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Oregon Ducks at Ohio State Buckeyes"
+  },
+  {
+   "game_id": "401922063",
+   "date": "2026-12-30",
+   "home": {
+    "team": "Nebraska Cornhuskers",
+    "abbrev": "NEB",
+    "score": 0,
+    "linescores": [],
+    "record": "11-1"
+   },
+   "away": {
+    "team": "Washington Huskies",
+    "abbrev": "WASH",
+    "score": 0,
+    "linescores": [],
+    "record": "12-1"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Washington Huskies at Nebraska Cornhuskers"
+  }
+ ]
+}

@@ -1,86 +1,32 @@
 {
- "fetched_at": 1798464876.8693516,
+ "fetched_at": 1798550910.9825444,
  "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261228",
- "sha256": "3c0fc270a70d06c5703b3f3f7e7b2f26d3040d470291286f3795c89f89118bed",
+ "sha256": "8f777842d1665eadce71aaa0e9cd5ecf0aa8b4152194d7293494149b40512142",
  "games": [
-  {
-   "game_id": "401921041",
-   "date": "2026-12-29",
-   "home": {
-    "team": "Ole Miss Rebels",
-    "abbrev": "MISS",
-    "score": 0,
-    "linescores": [],
-    "record": "12-1"
-   },
-   "away": {
-    "team": "Jackson State Tigers",
-    "abbrev": "JKST",
-    "score": 0,
-    "linescores": [],
-    "record": "2-11"
-   },
-   "status": "STATUS_SCHEDULED",
-   "name": "Jackson State Tigers at Ole Miss Rebels"
-  },
-  {
-   "game_id": "401911400",
-   "date": "2026-12-29",
-   "home": {
-    "team": "Kentucky Wildcats",
-    "abbrev": "UK",
-    "score": 0,
-    "linescores": [],
-    "record": "10-3"
-   },
-   "away": {
-    "team": "Gardner-Webb Runnin' Bulldogs",
-    "abbrev": "GWEB",
-    "score": 0,
-    "linescores": [],
-    "record": "4-10"
-   },
-   "status": "STATUS_SCHEDULED",
-   "name": "Gardner-Webb Runnin' Bulldogs at Kentucky Wildcats"
-  },
-  {
-   "game_id": "401921138",
-   "date": "2026-12-29",
-   "home": {
-    "team": "Texas Tech Red Raiders",
-    "abbrev": "TTU",
-    "score": 0,
-    "linescores": [],
-    "record": "9-3"
-   },
-   "away": {
-    "team": "Mississippi Valley State Delta Devils",
-    "abbrev": "MVSU",
-    "score": 0,
-    "linescores": [],
-    "record": "0-12"
-   },
-   "status": "STATUS_SCHEDULED",
-   "name": "Mississippi Valley State Delta Devils at Texas Tech Red Raiders"
-  },
   {
    "game_id": "401921814",
    "date": "2026-12-29",
    "home": {
     "team": "LSU Tigers",
     "abbrev": "LSU",
-    "score": 0,
-    "linescores": [],
-    "record": "12-0"
+    "score": 86,
+    "linescores": [
+     44.0,
+     42.0
+    ],
+    "record": "13-0"
    },
    "away": {
     "team": "Washington State Cougars",
     "abbrev": "WSU",
-    "score": 0,
-    "linescores": [],
-    "record": "6-9"
+    "score": 63,
+    "linescores": [
+     29.0,
+     34.0
+    ],
+    "record": "6-10"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Washington State Cougars at LSU Tigers"
   },
   {
@@ -89,19 +35,103 @@
    "home": {
     "team": "Arizona Wildcats",
     "abbrev": "ARIZ",
-    "score": 0,
-    "linescores": [],
-    "record": "11-2"
+    "score": 91,
+    "linescores": [
+     55.0,
+     36.0
+    ],
+    "record": "12-2"
    },
    "away": {
     "team": "Incarnate Word Cardinals",
     "abbrev": "UIW",
-    "score": 0,
-    "linescores": [],
+    "score": 61,
+    "linescores": [
+     24.0,
+     37.0
+    ],
+    "record": "2-13"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Incarnate Word Cardinals at Arizona Wildcats"
+  },
+  {
+   "game_id": "401921138",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Texas Tech Red Raiders",
+    "abbrev": "TTU",
+    "score": 93,
+    "linescores": [
+     45.0,
+     48.0
+    ],
+    "record": "10-3"
+   },
+   "away": {
+    "team": "Mississippi Valley State Delta Devils",
+    "abbrev": "MVSU",
+    "score": 55,
+    "linescores": [
+     26.0,
+     29.0
+    ],
+    "record": "0-13"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Mississippi Valley State Delta Devils at Texas Tech Red Raiders"
+  },
+  {
+   "game_id": "401921041",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Ole Miss Rebels",
+    "abbrev": "MISS",
+    "score": 94,
+    "linescores": [
+     42.0,
+     52.0
+    ],
+    "record": "13-1"
+   },
+   "away": {
+    "team": "Jackson State Tigers",
+    "abbrev": "JKST",
+    "score": 49,
+    "linescores": [
+     21.0,
+     28.0
+    ],
     "record": "2-12"
    },
-   "status": "STATUS_SCHEDULED",
-   "name": "Incarnate Word Cardinals at Arizona Wildcats"
+   "status": "STATUS_FINAL",
+   "name": "Jackson State Tigers at Ole Miss Rebels"
+  },
+  {
+   "game_id": "401911400",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Kentucky Wildcats",
+    "abbrev": "UK",
+    "score": 73,
+    "linescores": [
+     39.0,
+     34.0
+    ],
+    "record": "11-3"
+   },
+   "away": {
+    "team": "Gardner-Webb Runnin' Bulldogs",
+    "abbrev": "GWEB",
+    "score": 60,
+    "linescores": [
+     29.0,
+     31.0
+    ],
+    "record": "4-11"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Gardner-Webb Runnin' Bulldogs at Kentucky Wildcats"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
- "fetched_at": 1798464876.5156393,
+ "fetched_at": 1798550910.6796753,
  "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261228",
- "sha256": "07cae3a6af272b999e9579bac295e11494b1b7423190857a8fe2cad4a1ab84c1",
+ "sha256": "d06f5193197f3ae1fe8d0ae3cdb9f10a147016a9f086113a1ede5a38c3fe2302",
  "games": [
   {
    "game_id": "401873155",
@@ -9,18 +9,28 @@
    "home": {
     "team": "Detroit Lions",
     "abbrev": "DET",
-    "score": 0,
-    "linescores": [],
-    "record": "11-3"
+    "score": 17,
+    "linescores": [
+     0.0,
+     14.0,
+     0.0,
+     3.0
+    ],
+    "record": "12-3"
    },
    "away": {
     "team": "New York Giants",
     "abbrev": "NYG",
-    "score": 0,
-    "linescores": [],
-    "record": "8-5-1"
+    "score": 10,
+    "linescores": [
+     0.0,
+     0.0,
+     0.0,
+     10.0
+    ],
+    "record": "8-6-1"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "New York Giants at Detroit Lions"
   }
  ]

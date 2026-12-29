@@ -1,27 +1,67 @@
 {
- "fetched_at": 1798464877.057507,
+ "fetched_at": 1798550911.1964908,
  "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261228",
- "sha256": "e78ddc4dc68728df85d8b9724623b8db6f85d9666707ea31ba695c1173247ebe",
+ "sha256": "f594fa3a2b9ca8bf8b724a146d7fbcc55bd8cb0beeed0a428d26ad3453a18ccd",
  "games": [
   {
-   "game_id": "401916023",
+   "game_id": "401911502",
    "date": "2026-12-28",
    "home": {
-    "team": "Virginia Tech Hokies",
-    "abbrev": "VT",
-    "score": 0,
-    "linescores": [],
-    "record": "14-0"
+    "team": "South Carolina Gamecocks",
+    "abbrev": "SC",
+    "score": 107,
+    "linescores": [
+     34.0,
+     28.0,
+     29.0,
+     16.0
+    ],
+    "record": "16-0"
    },
    "away": {
-    "team": "Charleston Cougars",
-    "abbrev": "COFC",
-    "score": 0,
-    "linescores": [],
-    "record": "6-5"
+    "team": "Gardner-Webb Runnin' Bulldogs",
+    "abbrev": "GWEB",
+    "score": 38,
+    "linescores": [
+     9.0,
+     18.0,
+     2.0,
+     9.0
+    ],
+    "record": "1-13"
    },
-   "status": "STATUS_SCHEDULED",
-   "name": "Charleston Cougars at Virginia Tech Hokies"
+   "status": "STATUS_FINAL",
+   "name": "Gardner-Webb Runnin' Bulldogs at South Carolina Gamecocks"
+  },
+  {
+   "game_id": "401913926",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Texas Longhorns",
+    "abbrev": "TEX",
+    "score": 76,
+    "linescores": [
+     24.0,
+     16.0,
+     23.0,
+     13.0
+    ],
+    "record": "16-0"
+   },
+   "away": {
+    "team": "Harvard Crimson",
+    "abbrev": "HARV",
+    "score": 60,
+    "linescores": [
+     11.0,
+     15.0,
+     15.0,
+     19.0
+    ],
+    "record": "9-6"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Harvard Crimson at Texas Longhorns"
   },
   {
    "game_id": "401929061",
@@ -29,59 +69,29 @@
    "home": {
     "team": "Kentucky Wildcats",
     "abbrev": "UK",
-    "score": 0,
-    "linescores": [],
-    "record": "13-0"
+    "score": 81,
+    "linescores": [
+     21.0,
+     17.0,
+     22.0,
+     21.0
+    ],
+    "record": "14-0"
    },
    "away": {
     "team": "Kent State Golden Flashes",
     "abbrev": "KENT",
-    "score": 0,
-    "linescores": [],
-    "record": "2-10"
+    "score": 42,
+    "linescores": [
+     11.0,
+     8.0,
+     12.0,
+     11.0
+    ],
+    "record": "2-11"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Kent State Golden Flashes at Kentucky Wildcats"
-  },
-  {
-   "game_id": "401911502",
-   "date": "2026-12-28",
-   "home": {
-    "team": "South Carolina Gamecocks",
-    "abbrev": "SC",
-    "score": 0,
-    "linescores": [],
-    "record": "15-0"
-   },
-   "away": {
-    "team": "Gardner-Webb Runnin' Bulldogs",
-    "abbrev": "GWEB",
-    "score": 0,
-    "linescores": [],
-    "record": "1-12"
-   },
-   "status": "STATUS_SCHEDULED",
-   "name": "Gardner-Webb Runnin' Bulldogs at South Carolina Gamecocks"
-  },
-  {
-   "game_id": "401918268",
-   "date": "2026-12-28",
-   "home": {
-    "team": "Duke Blue Devils",
-    "abbrev": "DUKE",
-    "score": 0,
-    "linescores": [],
-    "record": "7-5"
-   },
-   "away": {
-    "team": "Syracuse Orange",
-    "abbrev": "SYR",
-    "score": 0,
-    "linescores": [],
-    "record": "11-1"
-   },
-   "status": "STATUS_SCHEDULED",
-   "name": "Syracuse Orange at Duke Blue Devils"
   },
   {
    "game_id": "401918269",
@@ -89,18 +99,28 @@
    "home": {
     "team": "Pittsburgh Panthers",
     "abbrev": "PITT",
-    "score": 0,
-    "linescores": [],
-    "record": "10-2"
+    "score": 78,
+    "linescores": [
+     21.0,
+     12.0,
+     22.0,
+     23.0
+    ],
+    "record": "10-3"
    },
    "away": {
     "team": "Notre Dame Fighting Irish",
     "abbrev": "ND",
-    "score": 0,
-    "linescores": [],
-    "record": "11-2"
+    "score": 95,
+    "linescores": [
+     24.0,
+     22.0,
+     31.0,
+     18.0
+    ],
+    "record": "12-2"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Notre Dame Fighting Irish at Pittsburgh Panthers"
   },
   {
@@ -109,39 +129,89 @@
    "home": {
     "team": "Vanderbilt Commodores",
     "abbrev": "VAN",
-    "score": 0,
-    "linescores": [],
-    "record": "12-2"
+    "score": 98,
+    "linescores": [
+     28.0,
+     27.0,
+     24.0,
+     19.0
+    ],
+    "record": "13-2"
    },
    "away": {
     "team": "Little Rock Trojans",
     "abbrev": "LR",
-    "score": 0,
-    "linescores": [],
-    "record": "4-9"
+    "score": 46,
+    "linescores": [
+     6.0,
+     13.0,
+     17.0,
+     10.0
+    ],
+    "record": "4-10"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Little Rock Trojans at Vanderbilt Commodores"
   },
   {
-   "game_id": "401913926",
-   "date": "2026-12-29",
+   "game_id": "401918268",
+   "date": "2026-12-28",
    "home": {
-    "team": "Texas Longhorns",
-    "abbrev": "TEX",
-    "score": 0,
-    "linescores": [],
+    "team": "Duke Blue Devils",
+    "abbrev": "DUKE",
+    "score": 74,
+    "linescores": [
+     12.0,
+     20.0,
+     29.0,
+     13.0
+    ],
+    "record": "8-5"
+   },
+   "away": {
+    "team": "Syracuse Orange",
+    "abbrev": "SYR",
+    "score": 55,
+    "linescores": [
+     6.0,
+     12.0,
+     11.0,
+     26.0
+    ],
+    "record": "11-2"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Syracuse Orange at Duke Blue Devils"
+  },
+  {
+   "game_id": "401916023",
+   "date": "2026-12-28",
+   "home": {
+    "team": "Virginia Tech Hokies",
+    "abbrev": "VT",
+    "score": 88,
+    "linescores": [
+     22.0,
+     26.0,
+     25.0,
+     15.0
+    ],
     "record": "15-0"
    },
    "away": {
-    "team": "Harvard Crimson",
-    "abbrev": "HARV",
-    "score": 0,
-    "linescores": [],
-    "record": "9-5"
+    "team": "Charleston Cougars",
+    "abbrev": "COFC",
+    "score": 52,
+    "linescores": [
+     11.0,
+     14.0,
+     16.0,
+     11.0
+    ],
+    "record": "6-6"
    },
-   "status": "STATUS_SCHEDULED",
-   "name": "Harvard Crimson at Texas Longhorns"
+   "status": "STATUS_FINAL",
+   "name": "Charleston Cougars at Virginia Tech Hokies"
   }
  ]
 }

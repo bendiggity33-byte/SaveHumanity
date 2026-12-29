@@ -1,7 +1,7 @@
 {
- "fetched_at": 1798464876.3160532,
+ "fetched_at": 1798550910.5656958,
  "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261228",
- "sha256": "13653b65dd8ead6aec2a134e8e761b3384695993f1e5dba426e0bdc5cb4b1448",
+ "sha256": "64a8ad79636a31cc5373f0322a9292ce7910a04e0379d35c80b081ec8955f0b4",
  "games": [
   {
    "game_id": "401910207",
@@ -9,18 +9,28 @@
    "home": {
     "team": "Toronto Raptors",
     "abbrev": "TOR",
-    "score": 0,
-    "linescores": [],
-    "record": "12-19"
+    "score": 108,
+    "linescores": [
+     27.0,
+     28.0,
+     31.0,
+     22.0
+    ],
+    "record": "13-19"
    },
    "away": {
     "team": "New Orleans Pelicans",
     "abbrev": "NO",
-    "score": 0,
-    "linescores": [],
-    "record": "8-25"
+    "score": 95,
+    "linescores": [
+     26.0,
+     26.0,
+     17.0,
+     26.0
+    ],
+    "record": "8-26"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "New Orleans Pelicans at Toronto Raptors"
   },
   {
@@ -29,18 +39,28 @@
    "home": {
     "team": "Boston Celtics",
     "abbrev": "BOS",
-    "score": 0,
-    "linescores": [],
-    "record": "23-8"
+    "score": 134,
+    "linescores": [
+     31.0,
+     29.0,
+     35.0,
+     39.0
+    ],
+    "record": "24-8"
    },
    "away": {
     "team": "Cleveland Cavaliers",
     "abbrev": "CLE",
-    "score": 0,
-    "linescores": [],
-    "record": "15-17"
+    "score": 120,
+    "linescores": [
+     26.0,
+     30.0,
+     37.0,
+     27.0
+    ],
+    "record": "15-18"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Cleveland Cavaliers at Boston Celtics"
   },
   {
@@ -49,18 +69,28 @@
    "home": {
     "team": "Phoenix Suns",
     "abbrev": "PHX",
-    "score": 0,
-    "linescores": [],
-    "record": "15-16"
+    "score": 110,
+    "linescores": [
+     21.0,
+     39.0,
+     31.0,
+     19.0
+    ],
+    "record": "16-16"
    },
    "away": {
     "team": "Golden State Warriors",
     "abbrev": "GS",
-    "score": 0,
-    "linescores": [],
-    "record": "16-16"
+    "score": 107,
+    "linescores": [
+     26.0,
+     21.0,
+     33.0,
+     27.0
+    ],
+    "record": "16-17"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Golden State Warriors at Phoenix Suns"
   },
   {
@@ -69,18 +99,28 @@
    "home": {
     "team": "Denver Nuggets",
     "abbrev": "DEN",
-    "score": 0,
-    "linescores": [],
-    "record": "18-12"
+    "score": 101,
+    "linescores": [
+     22.0,
+     27.0,
+     24.0,
+     28.0
+    ],
+    "record": "18-13"
    },
    "away": {
     "team": "Minnesota Timberwolves",
     "abbrev": "MIN",
-    "score": 0,
-    "linescores": [],
-    "record": "21-12"
+    "score": 113,
+    "linescores": [
+     31.0,
+     37.0,
+     18.0,
+     27.0
+    ],
+    "record": "22-12"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Minnesota Timberwolves at Denver Nuggets"
   }
  ]
