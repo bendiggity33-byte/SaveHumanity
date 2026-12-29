@@ -1,7 +1,7 @@
 {
   "session": "arena/f10f1aa9-savehumanity",
   "module": "category_strategy__shf10f1aa9",
-  "generated_at_utc": "2026-12-29T02:50:45+0000",
+  "generated_at_utc": "2026-12-29T02:54:10+0000",
   "source_db": "data/savehumanity.db",
   "source_probe": "data/category_probe/category_probe__sh41d75d7f.json",
   "price_path_integrity_by_category": [
@@ -10726,6 +10726,592 @@
     "total_markets_with_live_mid": 1896,
     "total_live_mid_ticks_in_snapshot": 1896
   },
+  "spread_distribution_by_category": [
+    {
+      "category": "Commodities",
+      "live_book_ticks": 9,
+      "median_spread": 0.010000000000000009,
+      "mean_spread": 0.01777777777777779,
+      "min_spread": 0.009999999999999998,
+      "max_spread": 0.08000000000000007,
+      "thin_share_le_0_05": 0.8888888888888888,
+      "top_series_by_live_ticks": [
+        [
+          "KXDIESELD",
+          6
+        ],
+        [
+          "KXAAAGASD",
+          3
+        ]
+      ]
+    },
+    {
+      "category": "Crypto",
+      "live_book_ticks": 9,
+      "median_spread": 0.92,
+      "mean_spread": 0.9200000000000002,
+      "min_spread": 0.92,
+      "max_spread": 0.92,
+      "thin_share_le_0_05": 0.0,
+      "top_series_by_live_ticks": [
+        [
+          "KXBTCMAXH",
+          9
+        ]
+      ]
+    },
+    {
+      "category": "Economics",
+      "live_book_ticks": 1,
+      "median_spread": 0.6699999999999999,
+      "mean_spread": 0.6699999999999999,
+      "min_spread": 0.6699999999999999,
+      "max_spread": 0.6699999999999999,
+      "thin_share_le_0_05": 0.0,
+      "top_series_by_live_ticks": [
+        [
+          "KXSUEZWEEKLY",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "Esports",
+      "live_book_ticks": 136,
+      "median_spread": 0.040000000000000036,
+      "mean_spread": 0.3309558823529413,
+      "min_spread": 0.030000000000000027,
+      "max_spread": 0.98,
+      "thin_share_le_0_05": 0.5588235294117647,
+      "top_series_by_live_ticks": [
+        [
+          "KXEBASKETBALLGAME",
+          92
+        ],
+        [
+          "KXESOCCERGAME",
+          38
+        ],
+        [
+          "KXDOTA2MAP",
+          2
+        ],
+        [
+          "KXEFOOTBALLGAME",
+          2
+        ],
+        [
+          "KXDOTA2GAME",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "Finance",
+      "live_book_ticks": 693,
+      "median_spread": 0.9199999999999999,
+      "mean_spread": 0.7991919191919178,
+      "min_spread": 0.049999999999999996,
+      "max_spread": 0.97,
+      "thin_share_le_0_05": 0.030303030303030304,
+      "top_series_by_live_ticks": [
+        [
+          "KXINXU",
+          588
+        ],
+        [
+          "KXNASDAQ100U",
+          105
+        ]
+      ]
+    },
+    {
+      "category": "Intl Basketball",
+      "live_book_ticks": 22,
+      "median_spread": 0.87,
+      "mean_spread": 0.8663636363636363,
+      "min_spread": 0.7999999999999999,
+      "max_spread": 0.97,
+      "thin_share_le_0_05": 0.0,
+      "top_series_by_live_ticks": [
+        [
+          "KXCBATOTAL",
+          9
+        ],
+        [
+          "KXCBASPREAD",
+          7
+        ],
+        [
+          "KXBBLTOTAL",
+          2
+        ],
+        [
+          "KXVTBSPREAD",
+          1
+        ],
+        [
+          "KXBSLSPREAD",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "Mentions",
+      "live_book_ticks": 21,
+      "median_spread": 0.87,
+      "mean_spread": 0.8652380952380955,
+      "min_spread": 0.77,
+      "max_spread": 0.96,
+      "thin_share_le_0_05": 0.0,
+      "top_series_by_live_ticks": [
+        [
+          "KXTRUTHSOCIALD",
+          19
+        ],
+        [
+          "KXTRUMPPHOTO",
+          2
+        ]
+      ]
+    },
+    {
+      "category": "NBA",
+      "live_book_ticks": 4665,
+      "median_spread": 0.020000000000000018,
+      "mean_spread": 0.08136334405144746,
+      "min_spread": 0.009999999999999898,
+      "max_spread": 0.98,
+      "thin_share_le_0_05": 0.812433011789925,
+      "top_series_by_live_ticks": [
+        [
+          "KXNBASPREAD",
+          1621
+        ],
+        [
+          "KXNBATOTAL",
+          1307
+        ],
+        [
+          "KXNBAGAME",
+          1056
+        ],
+        [
+          "KXNBA3PT",
+          120
+        ],
+        [
+          "KXNBA1HTEAMTOTAL",
+          93
+        ]
+      ]
+    },
+    {
+      "category": "NCAA Football",
+      "live_book_ticks": 168,
+      "median_spread": 0.010000000000000009,
+      "mean_spread": 0.011547619047619053,
+      "min_spread": 0.009999999999999898,
+      "max_spread": 0.030000000000000027,
+      "thin_share_le_0_05": 1.0,
+      "top_series_by_live_ticks": [
+        [
+          "KXNCAAFGAME",
+          168
+        ]
+      ]
+    },
+    {
+      "category": "NCAA Men's Basketball",
+      "live_book_ticks": 39,
+      "median_spread": 0.010000000000000009,
+      "mean_spread": 0.01051282051282052,
+      "min_spread": 0.01,
+      "max_spread": 0.020000000000000018,
+      "thin_share_le_0_05": 1.0,
+      "top_series_by_live_ticks": [
+        [
+          "KXNCAAMBGAME",
+          39
+        ]
+      ]
+    },
+    {
+      "category": "NFL",
+      "live_book_ticks": 3707,
+      "median_spread": 0.09,
+      "mean_spread": 0.10201510655516807,
+      "min_spread": 0.009999999999999898,
+      "max_spread": 0.9299999999999999,
+      "thin_share_le_0_05": 0.22524952792015107,
+      "top_series_by_live_ticks": [
+        [
+          "KXNFLSPREAD",
+          1996
+        ],
+        [
+          "KXNFLTOTAL",
+          902
+        ],
+        [
+          "KXNFLGAME",
+          549
+        ],
+        [
+          "KXNFLRSHYDS",
+          59
+        ],
+        [
+          "KXNFLRECYDS",
+          53
+        ]
+      ]
+    },
+    {
+      "category": "Other",
+      "live_book_ticks": 72,
+      "median_spread": 0.39999999999999997,
+      "mean_spread": 0.39999999999999947,
+      "min_spread": 0.39999999999999997,
+      "max_spread": 0.39999999999999997,
+      "thin_share_le_0_05": 0.0,
+      "top_series_by_live_ticks": [
+        [
+          "KXQUICKSETTLE",
+          72
+        ]
+      ]
+    },
+    {
+      "category": "Perps/Futures",
+      "live_book_ticks": 2,
+      "median_spread": 0.47,
+      "mean_spread": 0.28,
+      "min_spread": 0.09000000000000008,
+      "max_spread": 0.47,
+      "thin_share_le_0_05": 0.0,
+      "top_series_by_live_ticks": [
+        [
+          "KXDEMOFUTHOURLY",
+          2
+        ]
+      ]
+    },
+    {
+      "category": "Politics",
+      "live_book_ticks": 6,
+      "median_spread": 0.98,
+      "mean_spread": 0.9133333333333334,
+      "min_spread": 0.78,
+      "max_spread": 0.98,
+      "thin_share_le_0_05": 0.0,
+      "top_series_by_live_ticks": [
+        [
+          "KXAPRPOTUS",
+          2
+        ],
+        [
+          "KXTRUMPNOMNUM",
+          2
+        ],
+        [
+          "KXACTBLUETOP",
+          2
+        ]
+      ]
+    },
+    {
+      "category": "Soccer",
+      "live_book_ticks": 47,
+      "median_spread": 0.040000000000000036,
+      "mean_spread": 0.14787234042553193,
+      "min_spread": 0.010000000000000002,
+      "max_spread": 0.96,
+      "thin_share_le_0_05": 0.6595744680851063,
+      "top_series_by_live_ticks": [
+        [
+          "KXLIGAMXGAME",
+          35
+        ],
+        [
+          "KXALEAGUETOTAL",
+          4
+        ],
+        [
+          "KXIDNSLTOTAL",
+          2
+        ],
+        [
+          "KXAFCCLTEAMTOTAL",
+          1
+        ],
+        [
+          "KXAFCCLSCORE",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "Tennis",
+      "live_book_ticks": 1,
+      "median_spread": 0.96,
+      "mean_spread": 0.96,
+      "min_spread": 0.96,
+      "max_spread": 0.96,
+      "thin_share_le_0_05": 0.0,
+      "top_series_by_live_ticks": [
+        [
+          "KXITFSETWINNER",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "Weather",
+      "live_book_ticks": 83,
+      "median_spread": 0.040000000000000036,
+      "mean_spread": 0.12337349397590364,
+      "min_spread": 0.020000000000000018,
+      "max_spread": 0.92,
+      "thin_share_le_0_05": 0.9036144578313253,
+      "top_series_by_live_ticks": [
+        [
+          "KXRAINSHARD2",
+          75
+        ],
+        [
+          "KXTEMPNYCHS",
+          8
+        ]
+      ]
+    }
+  ],
+  "near_term_opportunities_by_category": [
+    {
+      "category": "NBA",
+      "markets_near_close_with_live_book": 996,
+      "live_ticks": 4021,
+      "top_series": [
+        [
+          "KXNBASPREAD",
+          330
+        ],
+        [
+          "KXNBATOTAL",
+          290
+        ],
+        [
+          "KXNBA3PT",
+          47
+        ],
+        [
+          "KXNBA1HTEAMTOTAL",
+          39
+        ],
+        [
+          "KXNBAGAME",
+          38
+        ]
+      ]
+    },
+    {
+      "category": "Finance",
+      "markets_near_close_with_live_book": 99,
+      "live_ticks": 693,
+      "top_series": [
+        [
+          "KXINXU",
+          84
+        ],
+        [
+          "KXNASDAQ100U",
+          15
+        ]
+      ]
+    },
+    {
+      "category": "NFL",
+      "markets_near_close_with_live_book": 81,
+      "live_ticks": 348,
+      "top_series": [
+        [
+          "KXNFLRECYDS",
+          15
+        ],
+        [
+          "KXNFLRSHYDS",
+          14
+        ],
+        [
+          "KXNFLRSHYDSPROT",
+          12
+        ],
+        [
+          "KXNFLGAME",
+          10
+        ],
+        [
+          "KXNFLREC",
+          7
+        ]
+      ]
+    },
+    {
+      "category": "Other",
+      "markets_near_close_with_live_book": 42,
+      "live_ticks": 44,
+      "top_series": [
+        [
+          "KXQUICKSETTLE",
+          42
+        ]
+      ]
+    },
+    {
+      "category": "Weather",
+      "markets_near_close_with_live_book": 35,
+      "live_ticks": 75,
+      "top_series": [
+        [
+          "KXRAINSHARD2",
+          35
+        ]
+      ]
+    },
+    {
+      "category": "Intl Basketball",
+      "markets_near_close_with_live_book": 11,
+      "live_ticks": 22,
+      "top_series": [
+        [
+          "KXCBATOTAL",
+          4
+        ],
+        [
+          "KXBBLTOTAL",
+          2
+        ],
+        [
+          "KXABASPREAD",
+          1
+        ],
+        [
+          "KXBSLSPREAD",
+          1
+        ],
+        [
+          "KXCBASPREAD",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "NCAA Football",
+      "markets_near_close_with_live_book": 10,
+      "live_ticks": 69,
+      "top_series": [
+        [
+          "KXNCAAFGAME",
+          10
+        ]
+      ]
+    },
+    {
+      "category": "Commodities",
+      "markets_near_close_with_live_book": 9,
+      "live_ticks": 9,
+      "top_series": [
+        [
+          "KXDIESELD",
+          6
+        ],
+        [
+          "KXAAAGASD",
+          3
+        ]
+      ]
+    },
+    {
+      "category": "Soccer",
+      "markets_near_close_with_live_book": 6,
+      "live_ticks": 9,
+      "top_series": [
+        [
+          "KXALEAGUETOTAL",
+          2
+        ],
+        [
+          "KXEFLCHAMPIONSHIP1HBTTS",
+          1
+        ],
+        [
+          "KXEFLL11HBTTS",
+          1
+        ],
+        [
+          "KXENGNLTOTAL",
+          1
+        ],
+        [
+          "KXIDNSLTOTAL",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "Esports",
+      "markets_near_close_with_live_book": 4,
+      "live_ticks": 4,
+      "top_series": [
+        [
+          "KXDOTA2MAP",
+          2
+        ],
+        [
+          "KXCS2MAP",
+          1
+        ],
+        [
+          "KXDOTA2GAME",
+          1
+        ]
+      ]
+    },
+    {
+      "category": "Mentions",
+      "markets_near_close_with_live_book": 4,
+      "live_ticks": 19,
+      "top_series": [
+        [
+          "KXTRUTHSOCIALD",
+          4
+        ]
+      ]
+    },
+    {
+      "category": "NCAA Men's Basketball",
+      "markets_near_close_with_live_book": 3,
+      "live_ticks": 19,
+      "top_series": [
+        [
+          "KXNCAAMBGAME",
+          3
+        ]
+      ]
+    },
+    {
+      "category": "Perps/Futures",
+      "markets_near_close_with_live_book": 2,
+      "live_ticks": 2,
+      "top_series": [
+        [
+          "KXDEMOFUTHOURLY",
+          2
+        ]
+      ]
+    }
+  ],
   "watchlist_non_sports_categories": [
     {
       "category": "Entertainment",

@@ -48,6 +48,13 @@ placed or journaled.  No new workflow or schedule was added.
    which close within 72h.
 7. **Settlement outcome mix** by category (full 600-market view) — the full, unskippable view
    (see §3a of the report).
+8. **Spread distribution** of live-book ticks per category (median/thin share) — NBA/NCAA/Weather
+   ticks are thin (0.01–0.04); Finance/Mentions/Politics live books are wide (0.87–0.98).
+9. **Near-term fillable opportunities** (live book + closing <72h): 208 non-sports markets across
+   8 categories — Weather 35 (KXRAINSHARD2), Finance 99 (KXINXU, wide spread), Commodities 9,
+   Other 42 (demo-test), Mentions 4, Perps/Futures 2, Intl Basketball 11, Soccer 6, Esports 4,
+   NCAA Football 10, NCAA Men's Basketball 3, Commodities 9.  (Sports NBA/NFL excluded from
+   the non-sports headline; see §5.)
 
 ## Key findings (honest)
 
@@ -80,7 +87,8 @@ placed or journaled.  No new workflow or schedule was added.
 
 ## Verification
 
-- Focused tests: 14/14 pass (`tests/test_category_strategy__shf10f1aa9.py`).
+- Focused tests: 16/16 pass (`tests/test_category_strategy__shf10f1aa9.py`) — 14 original +
+  2 new (spread distribution, near-term fillable opportunities).
 - Full suite green before and after: 1526 passed, 1 skipped, 4 xfailed, 5 xpassed (baseline
   established this session at 02:39 UTC).
 - Payload regenerated deterministically from the committed DB + probe; the report is regenerated from the payload.

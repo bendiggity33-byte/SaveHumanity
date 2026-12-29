@@ -334,3 +334,38 @@ def test_build_payload_end_to_end(tmp_path):
     assert report.startswith("# Non-sports category strategy")
     assert "## 3. Final-mid" in report
     assert "3a. Settlement outcomes by category" in report
+
+
+# --------------------------------------------------------------------------
+# two new analysis components
+# --------------------------------------------------------------------------
+
+def test_spread_distribution_on_fixture(tmp_path):
+    from savehumanity.category_strategy__shf10f1aa9 import db_spread_distribution
+    db = _build_fixture_db(tmp_path)
+    con = sqlite3.connect(db)
+    con.row_factory = sqlite3.Row
+    rows = db_spread_distribution(con)
+    con.close()
+    by_cat = {r["category"]: r for r in rows}
+    assert "Weather" in by_cat
+    assert "Crypto" in by_cat
+    # Weather: A-1 ticks spread = 0.20 (0.70-0.50) and 0.20 (0.75-0.55); SEED-1 spread 0.30
+    # (synthetic excluded from the live-book distribution section)
+    assert by_cat["Weather"]["live_book_ticks"] == 2
+    assert by_cat["Weather"]["median_spread"] == pytest.approx(0.20)
+
+
+def test_near_term_opportunities_on_fixture(tmp_path):
+    from savehumanity.category_strategy__shf10f1aa9 import db_near_term_opportunities
+    db = _build_fixture_db(tmp_path)
+    con = sqlite3.connect(db)
+    con.row_factory = sqlite3.Row
+    rows = db_near_term_opportunities(con)
+    con.close()
+    by_cat = {r["category"]: r for r in rows}
+    # A-1 (<1h, live tick) and A-2 (1h-24h, dead book -> skipped) and A-3 (1h-24h, live)
+    assert "Weather" in by_cat
+    assert by_cat["Weather"]["markets_near_close_with_live_book"] == 1  # A-1 only
+    assert by_cat["Crypto"]["markets_near_close_with_live_book"] == 1  # A-3 only
+    assert "Culture" not in by_cat

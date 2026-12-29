@@ -1,6 +1,6 @@
 # Non-sports category strategy & settlement research — session arena/f10f1aa9
 
-Generated 2026-12-29T02:50:45+0000Z · source DB data/savehumanity.db · source probe data/category_probe/category_probe__sh41d75d7f.json
+Generated 2026-12-29T02:54:10+0000Z · source DB data/savehumanity.db · source probe data/category_probe/category_probe__sh41d75d7f.json
 
 Read-only. No orders, no writes, no secrets. SEED_SYNTHETIC rows are reported separately and never feed calibration or ROI.
 
@@ -10,8 +10,10 @@ Read-only. No orders, no writes, no secrets. SEED_SYNTHETIC rows are reported se
 - Settlement mix: **239 YES / 361 NO** (39.8% YES, 95% CI [36.0%, 43.8%]).
 - On the 2 resolved markets with live mids (n=2, NOT statistically meaningful): majority-side accuracy 50.0% (1/2), 95% CI [9.5%, 90.5%].
 - Same two markets: majority-side ROI per $1 gross **+0.0%**, fee-adjusted **-3.5%** (Kalshi taker formula). Avg Brier 0.2500.
+- **Near-term fillable (live book + closing <72h), non-sports categories:** 208 markets across 8 categories. Strongest: Weather (35 markets, KXRAINSHARD2), Finance (99, KXINXU — wide spread 0.92, not profitable), Commodities (9).
+- **Spread:** NBA/NCAA live books are thin (median spread 0.02 / 0.01, ~81%/100% thin); Weather ticks are thin (median 0.04, 90.4% thin); Finance/Mentions/Politics live books are WIDE (median 0.92 / 0.87 / 0.98) — not profitable post-fee.
 
-This is a **calibration check, not a trading strategy**. The probe payload records no fees and no orders; see §7.
+This is a **calibration check, not a trading strategy**. The probe payload records no fees and no orders; see §8.
 
 ## 2. Price-path integrity by category (DB `price_ticks` × `markets`)
 
@@ -43,7 +45,7 @@ This is a **calibration check, not a trading strategy**. The probe payload recor
 | Perps/Futures | 17 | 28 | 2 | 2 | 1.65 | 7.1% | 7.1% |
 | Tech/Science | 9 | 9 | 0 | 0 | 1.00 | 0.0% | 0.0% |
 
-Synthetic/SEED ticks: 14 ticks marked SEED_SYNTHETIC (reported separately, excluded from calibration). See §8.
+Synthetic/SEED ticks: 14 ticks marked SEED_SYNTHETIC (reported separately, excluded from calibration). See §9.
 
 ## 3. Final-mid vs settled outcome (per category)
 
@@ -99,7 +101,47 @@ Skipped (no live final mid on file): 598 markets. Ticker list (hashed order): KX
 | Tennis | 1 | 0.49 | 0.49 | 0.0% | 0.0% | 100.0% | 0.0% | 0.0% | KXITFSETWINNER (1) |
 | Weather | 36 | 0.50 | 0.50 | 0.0% | 0.0% | 100.0% | 0.0% | 0.0% | KXRAINSHARD2 (35), KXTEMPNYCHS (1) |
 
-## 5. Weather deep dive (KXHIGH/KXLOW/KXRAIN/KXSNOW)
+## 4c. Spread distribution of live-book ticks (per category)
+
+| Category | Live ticks | Median spread | Mean spread | Thin (<=0.05) share | Top series (live ticks) |
+|---|---:|---:|---:|---:|---|
+| Commodities | 9 | 0.010 | 0.018 | 88.9% | KXDIESELD (6), KXAAAGASD (3) |
+| Crypto | 9 | 0.920 | 0.920 | 0.0% | KXBTCMAXH (9) |
+| Economics | 1 | 0.670 | 0.670 | 0.0% | KXSUEZWEEKLY (1) |
+| Esports | 136 | 0.040 | 0.331 | 55.9% | KXEBASKETBALLGAME (92), KXESOCCERGAME (38), KXDOTA2MAP (2) |
+| Finance | 693 | 0.920 | 0.799 | 3.0% | KXINXU (588), KXNASDAQ100U (105) |
+| Intl Basketball | 22 | 0.870 | 0.866 | 0.0% | KXCBATOTAL (9), KXCBASPREAD (7), KXBBLTOTAL (2) |
+| Mentions | 21 | 0.870 | 0.865 | 0.0% | KXTRUTHSOCIALD (19), KXTRUMPPHOTO (2) |
+| NBA | 4665 | 0.020 | 0.081 | 81.2% | KXNBASPREAD (1621), KXNBATOTAL (1307), KXNBAGAME (1056) |
+| NCAA Football | 168 | 0.010 | 0.012 | 100.0% | KXNCAAFGAME (168) |
+| NCAA Men's Basketball | 39 | 0.010 | 0.011 | 100.0% | KXNCAAMBGAME (39) |
+| NFL | 3707 | 0.090 | 0.102 | 22.5% | KXNFLSPREAD (1996), KXNFLTOTAL (902), KXNFLGAME (549) |
+| Other | 72 | 0.400 | 0.400 | 0.0% | KXQUICKSETTLE (72) |
+| Perps/Futures | 2 | 0.470 | 0.280 | 0.0% | KXDEMOFUTHOURLY (2) |
+| Politics | 6 | 0.980 | 0.913 | 0.0% | KXAPRPOTUS (2), KXTRUMPNOMNUM (2), KXACTBLUETOP (2) |
+| Soccer | 47 | 0.040 | 0.148 | 66.0% | KXLIGAMXGAME (35), KXALEAGUETOTAL (4), KXIDNSLTOTAL (2) |
+| Tennis | 1 | 0.960 | 0.960 | 0.0% | KXITFSETWINNER (1) |
+| Weather | 83 | 0.040 | 0.123 | 90.4% | KXRAINSHARD2 (75), KXTEMPNYCHS (8) |
+
+## 5. Near-term fillable opportunities (live book + closing <72h)
+
+| Category | Markets | Live ticks | Top series (markets) |
+|---|---:|---:|---|
+| NBA | 996 | 4021 | KXNBASPREAD (330), KXNBATOTAL (290), KXNBA3PT (47) |
+| Finance | 99 | 693 | KXINXU (84), KXNASDAQ100U (15) |
+| NFL | 81 | 348 | KXNFLRECYDS (15), KXNFLRSHYDS (14), KXNFLRSHYDSPROT (12) |
+| Other | 42 | 44 | KXQUICKSETTLE (42) |
+| Weather | 35 | 75 | KXRAINSHARD2 (35) |
+| Intl Basketball | 11 | 22 | KXCBATOTAL (4), KXBBLTOTAL (2), KXABASPREAD (1) |
+| NCAA Football | 10 | 69 | KXNCAAFGAME (10) |
+| Commodities | 9 | 9 | KXDIESELD (6), KXAAAGASD (3) |
+| Soccer | 6 | 9 | KXALEAGUETOTAL (2), KXEFLCHAMPIONSHIP1HBTTS (1), KXEFLL11HBTTS (1) |
+| Esports | 4 | 4 | KXDOTA2MAP (2), KXCS2MAP (1), KXDOTA2GAME (1) |
+| Mentions | 4 | 19 | KXTRUTHSOCIALD (4) |
+| NCAA Men's Basketball | 3 | 19 | KXNCAAMBGAME (3) |
+| Perps/Futures | 2 | 2 | KXDEMOFUTHOURLY (2) |
+
+## 6. Weather deep dive (KXHIGH/KXLOW/KXRAIN/KXSNOW)
 
 - Probe (2026-12-28 00:57:12Z): open markets 2837, two-sided 208 (7.3%), series 279.
 - Family concentration (probe all_series, 279 weather series): KXHIGH 35 series / 366 markets / 119 books (in 25 series); KXRAIN 57 series / 854 markets / 80 books (2 series); KXLOW 35 series / 366 markets / 9 books (4 series).
@@ -107,7 +149,7 @@ Skipped (no live final mid on file): 598 markets. Ticker list (hashed order): KX
 - Probe per-series split (top of the family): [{'open_markets': 85, 'series': 'KXRAIN', 'two_sided_markets': 10}, {'open_markets': 70, 'series': 'KXRAINSHARD2', 'two_sided_markets': 70}, {'open_markets': 51, 'series': 'KXRAINNYE', 'two_sided_markets': 0}, {'open_markets': 48, 'series': 'KXSNOW', 'two_sided_markets': 0}, {'open_markets': 39, 'series': 'KXCDDCUB', 'two_sided_markets': 0}, {'open_markets': 37, 'series': 'KXRAINWKND', 'two_sided_markets': 0}, {'open_markets': 34, 'series': 'KXPRECIPNIGHTSWEEKENDS', 'two_sided_markets': 0}, {'open_markets': 33, 'series': 'KXPRECIPDAYSWEEKDAYS', 'two_sided_markets': 0}, {'open_markets': 26, 'series': 'KXHDDCUB', 'two_sided_markets': 0}, {'open_markets': 26, 'series': 'KXTORNADO', 'two_sided_markets': 0}, {'open_markets': 24, 'series': 'KXSNOWNYE', 'two_sided_markets': 0}, {'open_markets': 23, 'series': 'KXSNOWDAYS', 'two_sided_markets': 0}, {'open_markets': 20, 'series': 'KXRAINPVDM', 'two_sided_markets': 0}, {'open_markets': 19, 'series': 'KXWINDSPEEDNYC', 'two_sided_markets': 0}, {'open_markets': 19, 'series': 'KXWINDSPEEDSFO', 'two_sided_markets': 0}, {'open_markets': 18, 'series': 'KXRAINNAPAM', 'two_sided_markets': 0}, {'open_markets': 18, 'series': 'KXBIGGESTQUAKEMONTH', 'two_sided_markets': 0}, {'open_markets': 17, 'series': 'KXRAINSFOM', 'two_sided_markets': 0}, {'open_markets': 17, 'series': 'KXRAINNYCM', 'two_sided_markets': 0}, {'open_markets': 17, 'series': 'KXRAINPHILM', 'two_sided_markets': 0}, {'open_markets': 17, 'series': 'KXRAINATLM', 'two_sided_markets': 0}, {'open_markets': 17, 'series': 'KXRAINBOSM', 'two_sided_markets': 0}, {'open_markets': 17, 'series': 'KXRAINEWRM', 'two_sided_markets': 0}, {'open_markets': 17, 'series': 'KXRAINLAXM', 'two_sided_markets': 0}, {'open_markets': 17, 'series': 'KXRAINNOLAM', 'two_sided_markets': 0}]
 - Seed weather data: 6 events / 18 revisions / 0 actuals — **6 synthetic events, 0 real NWS sources**. weather_events/weather_revisions/weather_actuals are all SEED_SYNTHETIC; there is no verified NWS-sourced weather event, revision, or actual in the DB. The question 'does an NWS forecast revision move the KXHIGH mid?' is NOT answerable from stored data.
 
-## 6. Category ranking by fillable books (probe payload)
+## 7. Category ranking by fillable books (probe payload)
 
 | Category | Universe label | Open markets | Two-sided | Two-sided % | Median close | Geo-blocked? |
 |---|---|---:|---:|---:|---:|:---:|
@@ -132,7 +174,7 @@ Skipped (no live final mid on file): 598 markets. Ticker list (hashed order): KX
 | Business | other | 1 | 0 | 0.0% | 17644.0 h | no |
 | Science & Technology | other | 1 | 0 | 0.0% | 8860.0 h | no |
 
-## 7. Watchlist: non-sports categories with two-sided books, ranked
+## 8. Watchlist: non-sports categories with two-sided books, ranked
 
 | Category | Two-sided | Two-sided % | Median close | Closes <72h? | Geo-blocked? |
 |---|---:|---:|---:|:---:|:---:|
@@ -157,7 +199,7 @@ Skipped (no live final mid on file): 598 markets. Ticker list (hashed order): KX
 | Science and Technology | 20 | 1.3% | 1516.0 h | no | yes |
 | Mentions | 0 | 0.0% | 3252.5 h | no | yes |
 
-## 8. Honest gaps and rejected paths
+## 9. Honest gaps and rejected paths
 
 - 14 SEED_SYNTHETIC ticks across 9 markets (+ 8 SEED_SYNTHETIC markets) reported, excluded from calibration and from live-distribution sections.
 - weather_events/weather_revisions/weather_actuals are 100% SEED_SYNTHETIC; no verified NWS data.
@@ -170,7 +212,7 @@ Skipped (no live final mid on file): 598 markets. Ticker list (hashed order): KX
 
 Rejected this session (not alternatives): placing an order, changing a frozen threshold, blending seed/demo rows, or trusting the probe snapshot for live decisions.
 
-## 9. Questions this report does not answer
+## 10. Questions this report does not answer
 
 1. Can the demo account trade `KXHIGH*`, `KXINXU`, `KXFED`, or other non-sports families from the Actions runner? (needs an owner-approved canary order, D1 in the 41d75d7f analysis; no canary placed here)
 2. Does an NWS forecast revision actually move the `KXHIGH` mid? (no verified NWS data in the DB; all weather events are synthetic)

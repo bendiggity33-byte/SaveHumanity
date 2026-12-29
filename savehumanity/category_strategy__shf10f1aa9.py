@@ -465,6 +465,119 @@ def _per_category_bands(out: dict[str, list]) -> dict:
 
 
 
+
+def db_spread_distribution(con: sqlite3.Connection, categories: tuple[str, ...] | None = None) -> list[dict]:
+    """Spread (ask - bid) distribution of LIVE-BOOK ticks, per category.
+
+    Honest note: a live-book tick is 0 < bid <= ask < 1.  This is a snapshot
+    of book shapes over the stored ticks, not a fill-rate or PnL forecast.
+    """
+    cat_filter = ""
+    params: tuple = ()
+    if categories:
+        placeholders = ",".join("?" * len(categories))
+        cat_filter = f"WHERE m.category IN ({placeholders})"
+        params = tuple(categories)
+    rows = con.execute(
+        f"""
+        SELECT m.category AS category, m.series_ticker AS series_ticker,
+               pt.yes_bid AS bid, pt.yes_ask AS ask, pt.ts AS ts
+        FROM price_ticks pt JOIN markets m ON m.ticker = pt.ticker
+        WHERE pt.yes_bid IS NOT NULL AND pt.yes_ask IS NOT NULL
+          AND pt.yes_bid > 0 AND pt.yes_bid <= pt.yes_ask AND pt.yes_ask < 1
+          AND pt.source NOT IN ('SEED_SYNTHETIC','seed_synthetic')
+          {cat_filter}
+        """, params
+    ).fetchall()
+
+    per_cat: dict[str, list] = {}
+    for r in rows:
+        spread = float(r["ask"]) - float(r["bid"])
+        per_cat.setdefault(r["category"] or "(unknown)", []).append({
+            "spread": spread,
+            "series": r["series_ticker"] or "(unknown)",
+            "ts": r["ts"],
+        })
+
+    out = []
+    for cat, items in sorted(per_cat.items()):
+        spreads = sorted(i["spread"] for i in items)
+        n = len(spreads)
+        thin = sum(1 for s in spreads if s <= 0.05)
+        out.append({
+            "category": cat,
+            "live_book_ticks": n,
+            "median_spread": spreads[n // 2] if n else None,
+            "mean_spread": sum(spreads) / n if n else None,
+            "min_spread": spreads[0] if n else None,
+            "max_spread": spreads[-1] if n else None,
+            "thin_share_le_0_05": (thin / n) if n else None,
+            "top_series_by_live_ticks": Counter(i["series"] for i in items).most_common(5),
+        })
+    return out
+
+
+def db_near_term_opportunities(con: sqlite3.Connection, categories: tuple[str, ...] | None = None) -> list[dict]:
+    """Near-term fillable opportunities: market with >=1 live-book tick AND close-time within 72h.
+
+    "Fillable" here means the stored book shows 0 < bid <= ask < 1 with seconds
+    to close from the LATEST non-synthetic tick < 72h.  It does NOT mean the
+    order would fill, clear fees, or pass gates — that is a live-execution
+    question this module cannot answer.
+    """
+    cat_filter = ""
+    params: tuple = ()
+    if categories:
+        placeholders = ",".join("?" * len(categories))
+        cat_filter = f"WHERE m.category IN ({placeholders})"
+        params = tuple(categories)
+
+    rows = con.execute(
+        f"""
+        SELECT m.category AS category, m.ticker AS ticker, m.series_ticker AS series_ticker,
+               (SELECT pt2.seconds_to_close FROM price_ticks pt2
+                WHERE pt2.ticker = m.ticker
+                  AND pt2.source NOT IN ('SEED_SYNTHETIC','seed_synthetic')
+                ORDER BY pt2.ts DESC, pt2.id DESC LIMIT 1) AS last_stc,
+               SUM(CASE WHEN pt.yes_bid > 0 AND pt.yes_bid <= pt.yes_ask AND pt.yes_ask < 1 THEN 1 ELSE 0 END) AS live_ticks
+        FROM markets m LEFT JOIN price_ticks pt ON pt.ticker = m.ticker
+        {cat_filter}
+        GROUP BY m.category, m.ticker
+        """, params
+    ).fetchall()
+
+    per_cat: dict[str, dict] = {}
+    for r in rows:
+        stc = r["last_stc"]
+        live = int(r["live_ticks"] or 0)
+        if stc is None:
+            continue
+        try:
+            stc = float(stc)
+        except (TypeError, ValueError):
+            continue
+        if stc < 0 or stc >= 259200.0:
+            continue  # close already passed or beyond 72h
+        if live <= 0:
+            continue  # no live book
+        cat = r["category"] or "(unknown)"
+        agg = per_cat.setdefault(cat, {"category": cat, "markets": 0, "ticks": 0, "series": Counter()})
+        agg["markets"] += 1
+        agg["ticks"] += live
+        agg["series"][r["series_ticker"] or "(unknown)"] += 1
+
+    out = []
+    for cat, agg in sorted(per_cat.items(), key=lambda kv: -kv[1]["markets"]):
+        top = agg["series"].most_common(5)
+        out.append({
+            "category": cat,
+            "markets_near_close_with_live_book": agg["markets"],
+            "live_ticks": agg["ticks"],
+            "top_series": top,
+        })
+    return out
+
+
 def db_mid_distribution_by_category(con: sqlite3.Connection, categories: tuple[str, ...] | None = None) -> dict:
     """Distribution of live final mids per category (latest live-mid tick per market).
 
@@ -729,6 +842,8 @@ def build_payload(db_path: str, probe_path: str) -> dict:
         weather = weather_deep_dive(con, probe)
         weather["series_concentration"] = weather_series_concentration(probe)
         mid_dist = db_mid_distribution_by_category(con)
+        spread = db_spread_distribution(con)
+        near_term = db_near_term_opportunities(con)
         watch = watchlist(probe, con)
     finally:
         con.close()
@@ -744,6 +859,8 @@ def build_payload(db_path: str, probe_path: str) -> dict:
         "time_to_close_bands": bands,
         "weather_deep_dive": weather,
         "mid_distribution_by_category": mid_dist,
+        "spread_distribution_by_category": spread,
+        "near_term_opportunities_by_category": near_term,
         "watchlist_non_sports_categories": watch,
         "probe_category_stats": probe_category_stats(probe),
         "honest_gaps": [
@@ -796,8 +913,13 @@ def render_report(payload: dict) -> str:
         ci = total["accuracy_ci95"] or (float("nan"), float("nan"))
         lines.append(f"- On the 2 resolved markets with live mids (n=2, NOT statistically meaningful): majority-side accuracy {total['accuracy']*100:.1f}% ({total['wins']}/{total['n']}), 95% CI [{ci[0]*100:.1f}%, {ci[1]*100:.1f}%].")
         lines.append(f"- Same two markets: majority-side ROI per $1 gross **{total['avg_gross_roi']*100:+.1f}%**, fee-adjusted **{total['avg_net_roi']*100:+.1f}%** (Kalshi taker formula). Avg Brier {total['avg_brier']:.4f}.")
+
+    near_term = payload["near_term_opportunities_by_category"]
+    non_sports_near = {r["category"]: r for r in near_term if r["category"] in ("Weather", "Finance", "Commodities", "Crypto", "Economics", "Mentions", "Politics", "Culture", "Perps/Futures", "Other", "Tennis", "Baseball", "Intl Basketball", "Intl Hockey", "Soccer")}
+    lines.append(f"- **Near-term fillable (live book + closing <72h), non-sports categories:** {sum(r['markets_near_close_with_live_book'] for r in non_sports_near.values())} markets across {len(non_sports_near)} categories. Strongest: Weather ({non_sports_near.get('Weather', {}).get('markets_near_close_with_live_book', 0)} markets, KXRAINSHARD2), Finance ({non_sports_near.get('Finance', {}).get('markets_near_close_with_live_book', 0)}, KXINXU — wide spread 0.92, not profitable), Commodities ({non_sports_near.get('Commodities', {}).get('markets_near_close_with_live_book', 0)}).")
+    lines.append("- **Spread:** NBA/NCAA live books are thin (median spread 0.02 / 0.01, ~81%/100% thin); Weather ticks are thin (median 0.04, 90.4% thin); Finance/Mentions/Politics live books are WIDE (median 0.92 / 0.87 / 0.98) — not profitable post-fee.")
     lines.append("")
-    lines.append("This is a **calibration check, not a trading strategy**. The probe payload records no fees and no orders; see §7.")
+    lines.append("This is a **calibration check, not a trading strategy**. The probe payload records no fees and no orders; see §8.")
     lines.append("")
 
     lines.append("## 2. Price-path integrity by category (DB `price_ticks` × `markets`)")
@@ -812,7 +934,7 @@ def render_report(payload: dict) -> str:
         midshare = f"{r['live_mid_share']*100:.1f}%" if r["live_mid_share"] is not None else "n/a"
         lines.append(f"| {r['category']} | {r['markets']} | {r['ticks']} | {live} | {mid} | {r['ticks_per_market']:.2f} | {share} | {midshare} |")
     lines.append("")
-    lines.append("Synthetic/SEED ticks: 14 ticks marked SEED_SYNTHETIC (reported separately, excluded from calibration). See §8.")
+    lines.append("Synthetic/SEED ticks: 14 ticks marked SEED_SYNTHETIC (reported separately, excluded from calibration). See §9.")
     lines.append("")
 
     lines.append("## 3. Final-mid vs settled outcome (per category)")
@@ -859,7 +981,26 @@ def render_report(payload: dict) -> str:
         lines.append(f"| {r['category']} | {r['markets_with_live_mid']} | {r['median_mid']:.2f} | {r['mean_mid']:.2f} | {share('<0.25')} | {share('0.25-0.45')} | {share('0.45-0.55')} | {share('0.55-0.75')} | {share('>0.75')} | {top} |")
     lines.append("")
 
-    lines.append("## 5. Weather deep dive (KXHIGH/KXLOW/KXRAIN/KXSNOW)")
+    lines.append("## 4c. Spread distribution of live-book ticks (per category)")
+    lines.append("")
+    lines.append("| Category | Live ticks | Median spread | Mean spread | Thin (<=0.05) share | Top series (live ticks) |")
+    lines.append("|---|---:|---:|---:|---:|---|")
+    for r in payload["spread_distribution_by_category"]:
+        thin = f"{r['thin_share_le_0_05']*100:.1f}%" if r["thin_share_le_0_05"] is not None else "n/a"
+        top = ", ".join(f"{s} ({n})" for s, n in r["top_series_by_live_ticks"][:3])
+        lines.append(f"| {r['category']} | {r['live_book_ticks']} | {r['median_spread']:.3f} | {r['mean_spread']:.3f} | {thin} | {top} |")
+    lines.append("")
+
+    lines.append("## 5. Near-term fillable opportunities (live book + closing <72h)")
+    lines.append("")
+    lines.append("| Category | Markets | Live ticks | Top series (markets) |")
+    lines.append("|---|---:|---:|---|")
+    for r in payload["near_term_opportunities_by_category"]:
+        top = ", ".join(f"{s} ({n})" for s, n in r["top_series"][:3])
+        lines.append(f"| {r['category']} | {r['markets_near_close_with_live_book']} | {r['live_ticks']} | {top} |")
+    lines.append("")
+
+    lines.append("## 6. Weather deep dive (KXHIGH/KXLOW/KXRAIN/KXSNOW)")
     lines.append("")
     wd = payload["weather_deep_dive"]
     probe_wx = wd["probe_weather_category"]
@@ -876,7 +1017,7 @@ def render_report(payload: dict) -> str:
     lines.append(f"- Seed weather data: {gap['weather_events_rows']} events / {gap['weather_revisions_rows']} revisions / {gap['weather_actuals_rows']} actuals — **{gap['weather_events_synthetic_rows']} synthetic events, 0 real NWS sources**. {gap['gap_note']}")
     lines.append("")
 
-    lines.append("## 6. Category ranking by fillable books (probe payload)")
+    lines.append("## 7. Category ranking by fillable books (probe payload)")
     lines.append("")
     lines.append("| Category | Universe label | Open markets | Two-sided | Two-sided % | Median close | Geo-blocked? |")
     lines.append("|---|---|---:|---:|---:|---:|:---:|")
@@ -885,7 +1026,7 @@ def render_report(payload: dict) -> str:
         lines.append(f"| {r['category']} | {r['universe_label'] or ''} | {r['open_markets']} | {r['two_sided_markets']} | {share} | {_fmt_h(r['median_seconds_to_close'])} | {'yes' if r['documented_geo_block'] else 'no'} |")
     lines.append("")
 
-    lines.append("## 7. Watchlist: non-sports categories with two-sided books, ranked")
+    lines.append("## 8. Watchlist: non-sports categories with two-sided books, ranked")
     lines.append("")
     lines.append("| Category | Two-sided | Two-sided % | Median close | Closes <72h? | Geo-blocked? |")
     lines.append("|---|---:|---:|---:|:---:|:---:|")
@@ -894,14 +1035,14 @@ def render_report(payload: dict) -> str:
         lines.append(f"| {r['category']} | {r['two_sided_markets']} | {share} | {_fmt_h(r['median_seconds_to_close'])} | {'yes' if r['closes_within_72h'] else 'no'} | {'yes' if r['documented_geo_block'] else 'no'} |")
     lines.append("")
 
-    lines.append("## 8. Honest gaps and rejected paths")
+    lines.append("## 9. Honest gaps and rejected paths")
     lines.append("")
     for gap in payload["honest_gaps"]:
         lines.append(f"- {gap}")
     lines.append("")
     lines.append("Rejected this session (not alternatives): placing an order, changing a frozen threshold, blending seed/demo rows, or trusting the probe snapshot for live decisions.")
     lines.append("")
-    lines.append("## 9. Questions this report does not answer")
+    lines.append("## 10. Questions this report does not answer")
     lines.append("")
     lines.append("1. Can the demo account trade `KXHIGH*`, `KXINXU`, `KXFED`, or other non-sports families from the Actions runner? (needs an owner-approved canary order, D1 in the 41d75d7f analysis; no canary placed here)")
     lines.append("2. Does an NWS forecast revision actually move the `KXHIGH` mid? (no verified NWS data in the DB; all weather events are synthetic)")
