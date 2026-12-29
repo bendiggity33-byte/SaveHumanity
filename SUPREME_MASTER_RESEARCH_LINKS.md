@@ -2190,3 +2190,17 @@ Gate-count ablation (0–10) + strategy leaderboard + full-game MC rerun + price
 | Canonical v4 workflow | [.github/workflows/savehumanity-v4-cycle__sh4b843912.yml](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/4b843912-savehumanity/.github/workflows/savehumanity-v4-cycle__sh4b843912.yml) |
 | Tests (20 new) | [tests/test_gate_tournament_deadbook__sh4b843912.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/4b843912-savehumanity/tests/test_gate_tournament_deadbook__sh4b843912.py) · [tests/test_multileague_resolution_weather__sh4b843912.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/4b843912-savehumanity/tests/test_multileague_resolution_weather__sh4b843912.py) |
 | Refreshed main report / price-time / rankings | [TRADE_ANALYSIS_STRATEGY_RESEARCH.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) · [PRICE_TIME_RESEARCH.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/PRICE_TIME_RESEARCH.md) · [RANKINGS.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/RANKINGS.md) |
+
+---
+
+## Session arena/9d9fab98-savehumanity — Kalshi 4.0 (#277 slate-sim persistence + settlement audit, claim #296)
+
+| Resource | Link |
+|---|---|
+| Session log | [SESSION_LOG__sh9d9fab98.md](SESSION_LOG__sh9d9fab98.md) |
+| Settlement/exposure audit report | [reports/KALSHI4_9d9fab98__SETTLEMENT_EXPOSURE_AUDIT.md](reports/KALSHI4_9d9fab98__SETTLEMENT_EXPOSURE_AUDIT.md) |
+| Audit payload (JSON) | [data/kalshi4_9d9fab98__settlement_audit.json](data/kalshi4_9d9fab98__settlement_audit.json) |
+| Audit module (read-only) | [savehumanity/kalshi4_9d9fab98.py](savehumanity/kalshi4_9d9fab98.py) |
+| Slate-sim persistence | [savehumanity/market_slate.py](savehumanity/market_slate.py) (`persist_slate_simulation`) |
+| Tests | [tests/test_kalshi4_9d9fab98.py](tests/test_kalshi4_9d9fab98.py) |
+| Workflow | [.github/workflows/kalshi4-9d9fab98-audit.yml](.github/workflows/kalshi4-9d9fab98-audit.yml) |
