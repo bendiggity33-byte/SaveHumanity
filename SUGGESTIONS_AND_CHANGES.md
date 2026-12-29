@@ -120,7 +120,7 @@ recorded here. Nothing enters the gate policy on vibes.
 | S35 | Adopt `roi_rank --check` into the canonical daily workflow (path-scoped standalone workflow added this session) | `.github/workflows/roi-reproduce__sh6cae3694.yml` | **Queued — canonical workflow owner (avoid scope overlap)** |
 | S36 | DB drift vs frozen replay hash (`dd56cf…` at session start, `23fed693…` after merging main) vs frozen `58b8d3c2…`: frozen artifacts must not be rewritten; new report pins current hashes instead (regenerated post-merge) | `reports/ROI_ANALYSIS.md §9`; this session's flagged-limitations entry L-6c1 | **Documented; frozen spec untouched** |
 
-## Session arena/d83c46fd-savehumanity (2026-12-29) — repo review: CI red, dead guard, latent crashes
+## Session arena/d83c46fd-savehumanity (2026-12-29) — repo review: red CI, under-tested order gate, latent crashes
 | ID | Suggestion | Evidence | Status |
 |----|-----------|----------|--------|
 | S-D1 | Treat "committed derived artifacts must match the committed DB" as part of the **write** transaction, not a later repair: any cycle that commits `data/savehumanity.db` must regenerate `reports/ROI_ANALYSIS.md`, `data/roi_rankings__sh6cae3694.json`, `data/roi_dataset/`, `data/roi/` in the same commit | 3 scheduled jobs were red on main at their *test* step ("Refresh Official Data & Rebuild" ×6 consecutive, "SH2 24-7", "canonical cycle"); artifacts pinned at 51 settled vs DB at 63. Proven by stashing the fix → `FAILED (failures=2)` | **Implemented & tested** — `scripts/regenerate_derived_artifacts.sh` wired into the 2 scheduled DB-committers; regeneration placed inside the `with-db` branch so the #182 text-only fallback cannot re-create drift |
@@ -132,3 +132,28 @@ recorded here. Nothing enters the gate policy on vibes.
 | S-D7 | Consolidate the 88 workflow files (52 scheduled; 7 commit the canonical DB) — the redundancy flagged in #71/S36 is now the main reason the same drift can be re-introduced by any one of them | `yaml` trigger census: 48 schedule+dispatch, 16 dispatch-only, 9 push | **Proposed — needs owner sign-off; nothing deleted this session** |
 | S-D8 | Credential hygiene was **re-verified, not assumed**: 0 tracked `.pem/.key/.env`; a DER-decode scan of every `BEGIN…END PRIVATE KEY` block across all 2617 tracked files found **0** real key bodies (all hits are framing code, doc placeholders, test fixtures) | scan output: `files containing REAL private key bytes: 0` | **Confirmed clean** |
 | S-D9 | With ~8 concurrent agent sessions each merging to a main that bot-commits every few minutes, a branch that is green at push time can be red at merge time for reasons that are nobody's bug but everybody's. Two mitigations worth adopting: (a) re-sync + re-run gates immediately **before** merging rather than trusting an older green check, and (b) never hand-merge generated files — take either side and re-derive with `scripts/regenerate_derived_artifacts.sh` + the registry rebuild, since `.gitattributes`' `merge=ours` driver is opt-in per clone and is NOT set here, so GitHub merges generated files as if it were absent | Observed live: main drifted again at `f5dd31b` (cycle committed a new DB) minutes after this branch fixed the first drift; a naive merge of PR #375 would have landed main already-red on `roi_rank__sh6cae3694 --check` (verified: main's DB `c1e63ab2` vs branch pin `2355d89d`); PR #369's merge made main's `ci.yml` fail outright | **Proposed — process change, no code owner yet** |
+
+## Session arena/65d45e94-savehumanity (2026-12-29) — repo review & hardening pass
+
+Full-suite review (`python -m pytest tests`) plus a security read of the
+credential and demo-boundary code. Baseline was **1770 passed, 1 skipped,
+4 xfailed, 5 xpassed** once the stale ROI artifact (below) was refreshed.
+
+| ID | Suggestion | Evidence | Status |
+|----|-----------|----------|--------|
+| R-65d1 | ROI reproducibility firewall was RED on the branch tip: `data/roi_rankings__sh6cae3694.json` + `reports/ROI_ANALYSIS.md` were stale vs `data/savehumanity.db` (payload `4dca03…` committed vs `5e09d6…` recomputed; a recorded resting trade #27 had landed without regenerating artifacts) | `tests/test_roi_rank__sh6cae3694.py` (2 failures) → both pass after `python3 -m savehumanity.roi_rank__sh6cae3694` | **Fixed & tested** |
+| R-65d2 | The lookalike-demo-host guard test was still a non-strict `xfail` documenting a defect that is now FIXED — misleading ("substring check lets `demo…evil` through") and unenforced | `kalshi_client._assert_demo_base_url` is now exact-match (scheme + exact hostname + `/trade-api/v2` + port + no userinfo/query/fragment), re-validated at construction/request/retry/order. Test converted to a real parametrized regression guard (8 lookalike vectors refused) + positive test for the 3 real demo hosts | **Implemented & tested** |
+| R-65d3 | No root `SECURITY.md`; the demo-only guarantee and the "keys are env-only, never logged/committed" policy were spread across code and session logs | `SECURITY.md` consolidates: demo hard guard, exact-host allowlist, POST-never-retried, secret handling (`signing.pem_header`/`auth_check` framing-only diagnostics), rotation steps, disclosure | **Implemented** |
+| R-65d4 | `file_registry.json` staleness after code edits | regenerated via `write_registry(Path('.'))` (2617 files); both registry tests green | **Implemented & tested** |
+
+Credential audit (no code change needed): `git ls-files` tracks no key/`.env`/
+`.pem` files; secrets are read only from `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY`
+env vars; no code path prints key material (only presence booleans + PEM framing);
+`ALLOW_REAL_MONEY=False` and the demo-URL allowlist re-validate at four boundaries.
+Confirmed the operator's note that the API key and key are secure.
+
+Repo-size note (not changed here, would need history rewrite): ~350 MB of generated
+data is tracked (e.g. `data/sh8b3f2a9c_8753329b_time_price.jsonl` 74 MB,
+`state/price-series-…jsonl` 40 MB, duplicate 17 MB dashboard payloads). Forward-only
+mitigation belongs with the #71 workflow-consolidation owner; deleting tracked
+artifacts is out of scope for a review pass.
