@@ -1,6 +1,6 @@
 {
   "mode": "auth-check",
-  "ts": 1798567555.5913575,
+  "ts": 1798570609.511089,
   "errors": [],
   "authenticated": true,
   "exchange_status": {
@@ -46,10 +46,10 @@
     "trading_active": true
   },
   "balance": {
-    "balance": 3005349,
+    "balance": 3003099,
     "balance_breakdown": [
       {
-        "balance": "29916.2513",
+        "balance": "29893.7513",
         "exchange_index": 0
       },
       {
@@ -69,9 +69,9 @@
         "exchange_index": 4
       }
     ],
-    "balance_dollars": "30053.4906",
-    "portfolio_value": 344023,
-    "portfolio_value_dollars": "3440.2315",
-    "updated_ts": 1798567556
+    "balance_dollars": "30030.9906",
+    "portfolio_value": 332678,
+    "portfolio_value_dollars": "3326.7855",
+    "updated_ts": 1798570610
   }
 }
