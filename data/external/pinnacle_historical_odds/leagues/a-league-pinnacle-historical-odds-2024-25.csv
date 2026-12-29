@@ -1,0 +1,177 @@
+match_id,sport,league,season,date,start_time_utc,home,away,home_score,away_score,result,open_home,open_draw,open_away,close_home,close_draw,close_away,open_prob_home,close_prob_home,close_prob_draw,close_prob_away,margin_pct,prob_move_pts,favorite,favorite_won
+nLp3LkBa,Soccer,A-League Men,2024-2025,2024-10-18,2024-10-18T08:35:00Z,Central Coast Mariners,Melbourne Victory,0,0,draw,2.1,3.38,3.46,3.18,3.62,2.26,0.4488,0.3044,0.2674,0.4283,3.32,-14.44,away,False
+xddoQ2Y0,Soccer,A-League Men,2024-2025,2024-10-19,2024-10-19T04:00:00Z,Auckland FC,Brisbane Roar,2,0,home,2.64,3.31,2.64,2.24,3.59,3.18,0.3575,0.4295,0.268,0.3025,3.94,7.2,home,True
+KYrBJTuC,Soccer,A-League Men,2024-2025,2024-10-19,2024-10-19T06:00:00Z,Newcastle Jets,Melbourne City,0,1,away,3.17,3.7,2.1,3.15,3.89,2.17,0.2971,0.3066,0.2483,0.4451,3.54,0.96,away,True
+G0xKH7AO,Soccer,A-League Men,2024-2025,2024-10-19,2024-10-19T08:35:00Z,WS Wanderers,Sydney FC,1,2,away,2.7,3.65,2.41,3.75,3.93,1.94,0.3496,0.2573,0.2455,0.4973,3.66,-9.24,away,True
+YNkfOt3D,Soccer,A-League Men,2024-2025,2024-10-20,2024-10-20T03:00:00Z,Wellington Phoenix,Western United,1,1,draw,1.89,3.78,3.71,2.16,3.66,3.36,0.4977,0.4478,0.2643,0.2879,3.38,-4.98,home,False
+4dHTyBet,Soccer,A-League Men,2024-2025,2024-10-20,2024-10-20T05:00:00Z,Macarthur FC,Perth Glory,6,1,home,2.21,3.89,2.84,1.83,4.13,4.02,0.4262,0.5268,0.2334,0.2398,3.73,10.06,home,True
+QB5xzkQh,Soccer,A-League Men,2024-2025,2024-10-25,2024-10-25T08:35:00Z,Macarthur FC,Newcastle Jets,1,2,away,2.16,3.83,2.97,1.66,4.34,4.9,0.4364,0.581,0.2222,0.1968,3.69,14.45,home,False
+Yy9pYSf5,Soccer,A-League Men,2024-2025,2024-10-26,2024-10-26T06:00:00Z,Adelaide United,Central Coast Mariners,1,1,draw,2.99,3.71,2.19,1.93,4.1,3.7,0.3153,0.5019,0.2363,0.2618,3.23,18.66,home,False
+U32gW6PH,Soccer,A-League Men,2024-2025,2024-10-26,2024-10-26T08:35:00Z,Melbourne City,Melbourne Victory,1,3,away,2.45,3.43,2.78,2.79,3.48,2.58,0.3853,0.3468,0.2781,0.3751,3.34,-3.84,away,True
+0UstnpeK,Soccer,A-League Men,2024-2025,2024-10-26,2024-10-26T10:45:00Z,Perth Glory,Wellington Phoenix,0,2,away,2.86,3.55,2.33,2.66,3.71,2.58,0.3297,0.3639,0.2609,0.3752,3.31,3.42,away,True
+p2JCtOIs,Soccer,A-League Men,2024-2025,2024-10-27,2024-10-27T03:00:00Z,Auckland FC,Sydney FC,1,0,home,2.92,3.67,2.24,2.96,3.86,2.29,0.3227,0.3269,0.2506,0.4225,3.36,0.42,away,False
+2H01UpfU,Soccer,A-League Men,2024-2025,2024-10-27,2024-10-27T05:00:00Z,Western United,WS Wanderers,1,1,draw,2.75,3.66,2.36,2.92,3.72,2.37,0.3429,0.3315,0.2602,0.4084,3.32,-1.14,away,False
+jT73llun,Soccer,A-League Men,2024-2025,2024-11-01,2024-11-01T08:35:00Z,Brisbane Roar,Sydney FC,2,3,away,3.27,3.81,2.02,3.1,3.67,2.28,0.2876,0.3121,0.2636,0.4243,3.37,2.45,away,True
+WIHKv2mf,Soccer,A-League Men,2024-2025,2024-11-02,2024-11-02T04:00:00Z,Wellington Phoenix,Auckland FC,0,2,away,2.42,3.47,2.78,2.7,3.33,2.76,0.3894,0.3585,0.2907,0.3507,3.3,-3.09,home,False
+bgBBnS9b,Soccer,A-League Men,2024-2025,2024-11-02,2024-11-02T06:00:00Z,Central Coast Mariners,Perth Glory,0,0,draw,1.48,4.58,5.73,1.71,4.42,4.46,0.6323,0.5649,0.2185,0.2166,3.53,-6.75,home,False
+K8aKp6vB,Soccer,A-League Men,2024-2025,2024-11-02,2024-11-02T08:35:00Z,WS Wanderers,Adelaide United,3,4,away,2.24,4.02,2.96,2.33,3.8,2.93,0.4322,0.4152,0.2546,0.3302,3.36,-1.69,home,False
+SY2Srp9N,Soccer,A-League Men,2024-2025,2024-11-03,2024-11-03T05:00:00Z,Melbourne Victory,Macarthur FC,2,1,home,1.58,4.36,4.84,1.79,4.19,4.18,0.5921,0.539,0.2302,0.2308,3.66,-5.32,home,True
+pjqawOWp,Soccer,A-League Men,2024-2025,2024-11-04,2024-11-04T08:00:00Z,Western United,Melbourne City,0,1,away,3.37,3.84,1.98,3.32,3.93,2.09,0.2794,0.2913,0.2461,0.4627,3.41,1.19,away,True
+xpWp1ROi,Soccer,A-League Men,2024-2025,2024-11-08,2024-11-08T08:35:00Z,WS Wanderers,Newcastle Jets,4,1,home,1.76,4.03,4.01,2.07,3.86,3.43,0.5332,0.4673,0.2506,0.282,3.37,-6.58,home,True
+YBPga5g4,Soccer,A-League Men,2024-2025,2024-11-09,2024-11-09T06:00:00Z,Melbourne Victory,Brisbane Roar,2,0,home,1.79,3.81,4.12,1.56,4.55,5.61,0.5251,0.6169,0.2115,0.1716,3.91,9.18,home,True
+2iHAeNhT,Soccer,A-League Men,2024-2025,2024-11-09,2024-11-09T08:35:00Z,Adelaide United,Western United,2,1,home,1.7,4.24,4.12,1.76,4.32,4.25,0.5514,0.549,0.2237,0.2273,3.5,-0.24,home,True
+SpBTxtI6,Soccer,A-League Men,2024-2025,2024-11-10,2024-11-10T05:00:00Z,Central Coast Mariners,Wellington Phoenix,0,3,away,1.9,3.5,3.96,2.48,3.37,2.99,0.4944,0.3898,0.2869,0.3233,3.44,-10.46,home,False
+txT1cqOG,Soccer,A-League Men,2024-2025,2024-11-10,2024-11-10T07:00:00Z,Sydney FC,Macarthur FC,1,2,away,1.47,5.06,5.26,1.74,4.28,4.38,0.637,0.5544,0.2254,0.2202,3.67,-8.26,home,False
+CQ2tj1Gj,Soccer,A-League Men,2024-2025,2024-11-10,2024-11-10T09:45:00Z,Perth Glory,Melbourne City,0,5,away,3.33,3.74,2.02,2.91,3.68,2.4,0.2826,0.333,0.2633,0.4037,3.2,5.04,away,True
+SYpTD48c,Soccer,A-League Men,2024-2025,2024-11-22,2024-11-22T06:30:00Z,Perth Glory,Western United,1,3,away,2.69,3.51,2.48,4.18,4.14,1.8,0.3507,0.2308,0.2331,0.5361,3.63,-11.99,away,True
+0nqyCrwA,Soccer,A-League Men,2024-2025,2024-11-22,2024-11-22T09:00:00Z,Newcastle Jets,Central Coast Mariners,1,2,away,3.03,3.71,2.17,3.25,3.35,2.34,0.3112,0.2977,0.2888,0.4135,3.36,-1.35,away,True
+fm19gzNr,Soccer,A-League Men,2024-2025,2024-11-23,2024-11-23T06:00:00Z,Brisbane Roar,Adelaide United,2,3,away,3.57,4.06,1.86,3.56,4.08,1.97,0.2633,0.2718,0.2371,0.4911,3.36,0.85,away,True
+neJGiEie,Soccer,A-League Men,2024-2025,2024-11-23,2024-11-23T08:35:00Z,Sydney FC,WS Wanderers,4,2,home,1.9,4.02,3.46,1.65,4.64,4.65,0.4946,0.5846,0.2079,0.2075,3.66,9.0,home,True
+0b9yyKnJ,Soccer,A-League Men,2024-2025,2024-11-24,2024-11-24T02:30:00Z,Wellington Phoenix,Melbourne Victory,1,0,home,3.24,3.61,2.1,4.18,3.46,1.97,0.2907,0.231,0.279,0.49,3.59,-5.97,away,False
+EuGmryfn,Soccer,A-League Men,2024-2025,2024-11-24,2024-11-24T05:00:00Z,Macarthur FC,Auckland FC,0,1,away,2.86,3.53,2.34,2.9,3.46,2.51,0.3298,0.3341,0.28,0.386,3.23,0.43,away,True
+8A7PkhM7,Soccer,A-League Men,2024-2025,2024-11-29,2024-11-29T08:35:00Z,Adelaide United,Perth Glory,2,2,draw,1.56,4.62,4.78,1.32,6.23,8.17,0.601,0.7281,0.1543,0.1176,4.05,12.71,home,False
+6mYftFOb,Soccer,A-League Men,2024-2025,2024-11-30,2024-11-30T04:00:00Z,Auckland FC,Newcastle Jets,2,0,home,1.58,4.16,5.17,1.56,4.36,5.99,0.5933,0.618,0.2211,0.1609,3.73,2.46,home,True
+zHaBDeEE,Soccer,A-League Men,2024-2025,2024-11-30,2024-11-30T06:00:00Z,Melbourne City,WS Wanderers,0,2,away,1.81,3.96,3.83,1.89,4.12,3.77,0.5182,0.5102,0.234,0.2558,3.71,-0.8,home,False
+SEvj6D6l,Soccer,A-League Men,2024-2025,2024-11-30,2024-11-30T08:35:00Z,Macarthur FC,Brisbane Roar,4,4,draw,2.02,3.81,3.27,1.89,4.01,3.9,0.4656,0.5113,0.241,0.2478,3.49,4.57,home,False
+WrgKBZrR,Soccer,A-League Men,2024-2025,2024-12-01,2024-12-01T05:00:00Z,Western United,Melbourne Victory,1,3,away,3.5,3.63,2.0,4.65,3.93,1.76,0.2692,0.2072,0.2452,0.5475,3.77,-6.2,away,True
+nHfi4iy1,Soccer,A-League Men,2024-2025,2024-12-06,2024-12-06T08:35:00Z,Brisbane Roar,Melbourne City,1,4,away,3.23,3.62,2.1,3.14,3.94,2.21,0.2915,0.3108,0.2477,0.4416,2.48,1.93,away,True
+S2M3vggB,Soccer,A-League Men,2024-2025,2024-12-07,2024-12-07T04:00:00Z,Auckland FC,Wellington Phoenix,2,1,home,1.96,3.33,3.95,1.73,3.69,5.35,0.4797,0.558,0.2616,0.1804,3.6,7.83,home,True
+fsba2V5D,Soccer,A-League Men,2024-2025,2024-12-07,2024-12-07T07:00:00Z,Newcastle Jets,Adelaide United,0,1,away,3.68,4.02,1.84,4.01,4.48,1.78,0.2554,0.2411,0.2158,0.5431,3.44,-1.43,away,True
+zwynQYcK,Soccer,A-League Men,2024-2025,2024-12-07,2024-12-07T07:00:00Z,Western United,Macarthur FC,0,0,draw,2.41,3.75,2.63,2.71,3.67,2.56,0.3908,0.3575,0.264,0.3785,3.21,-3.33,away,False
+0KKQIjjf,Soccer,A-League Men,2024-2025,2024-12-08,2024-12-08T06:00:00Z,Melbourne Victory,Perth Glory,2,0,home,1.35,4.96,7.82,1.25,6.7,10.34,0.6921,0.7648,0.1427,0.0925,4.6,7.27,home,True
+6LRHKCLs,Soccer,A-League Men,2024-2025,2024-12-08,2024-12-08T07:00:00Z,Central Coast Mariners,Sydney FC,2,1,home,2.96,3.53,2.27,4.07,3.94,1.87,0.3182,0.2376,0.2454,0.517,3.43,-8.07,away,False
+YXIYGUK6,Soccer,A-League Men,2024-2025,2024-12-13,2024-12-13T08:35:00Z,Central Coast Mariners,Adelaide United,0,4,away,2.59,3.58,2.53,3.09,3.8,2.24,0.364,0.3132,0.2547,0.4321,3.32,-5.08,away,True
+zTPBxXNN,Soccer,A-League Men,2024-2025,2024-12-14,2024-12-14T04:00:00Z,Wellington Phoenix,Macarthur FC,1,2,away,2.11,3.64,3.21,2.04,3.75,3.62,0.447,0.4745,0.2581,0.2674,3.31,2.75,home,False
+UaCsF8kJ,Soccer,A-League Men,2024-2025,2024-12-14,2024-12-14T06:00:00Z,Sydney FC,Western United,3,4,away,1.55,4.58,4.91,1.52,5.1,5.58,0.6046,0.6368,0.1898,0.1735,3.32,3.22,home,False
+d64TxCsQ,Soccer,A-League Men,2024-2025,2024-12-14,2024-12-14T08:35:00Z,WS Wanderers,Brisbane Roar,2,2,draw,1.85,3.93,3.69,1.71,4.23,4.71,0.5071,0.5658,0.2287,0.2054,3.35,5.88,home,False
+tvt0Xk5m,Soccer,A-League Men,2024-2025,2024-12-14,2024-12-14T10:45:00Z,Perth Glory,Newcastle Jets,0,4,away,2.36,3.49,2.86,2.86,3.75,2.4,0.3998,0.3385,0.2582,0.4034,3.3,-6.13,away,True
+fD6rXAoo,Soccer,A-League Men,2024-2025,2024-12-15,2024-12-15T06:00:00Z,Melbourne City,Auckland FC,2,2,draw,2.11,3.6,3.22,2.65,3.43,2.75,0.4462,0.3655,0.2824,0.3522,3.25,-8.07,home,False
+E5g7VTZa,Soccer,A-League Men,2024-2025,2024-12-20,2024-12-20T08:35:00Z,Adelaide United,Sydney FC,3,3,draw,2.3,3.86,2.72,2.14,4.13,3.07,0.4096,0.4514,0.2339,0.3147,3.52,4.18,home,False
+n7gUfEwh,Soccer,A-League Men,2024-2025,2024-12-21,2024-12-21T04:00:00Z,Auckland FC,Western United,0,4,away,1.6,4.03,5.16,1.56,4.53,5.65,0.5858,0.6171,0.2125,0.1704,3.88,3.13,home,False
+AXnGT74C,Soccer,A-League Men,2024-2025,2024-12-21,2024-12-21T06:00:00Z,Brisbane Roar,Perth Glory,0,1,away,1.68,4.18,4.27,1.41,5.25,7.24,0.557,0.6834,0.1835,0.1331,3.78,12.64,home,False
+rooORoZO,Soccer,A-League Men,2024-2025,2024-12-21,2024-12-21T08:35:00Z,Melbourne Victory,Melbourne City,1,1,draw,1.83,3.79,3.96,1.95,3.7,3.96,0.5141,0.4952,0.261,0.2438,3.56,-1.9,home,False
+699Vhh84,Soccer,A-League Men,2024-2025,2024-12-22,2024-12-22T06:00:00Z,WS Wanderers,Wellington Phoenix,4,1,home,2.07,3.58,3.34,2.21,3.61,3.28,0.455,0.4375,0.2678,0.2947,3.44,-1.75,home,True
+MBGYokKt,Soccer,A-League Men,2024-2025,2024-12-23,2024-12-23T08:00:00Z,Macarthur FC,Central Coast Mariners,1,1,draw,1.76,4.01,4.06,1.94,3.85,3.83,0.5341,0.4974,0.2506,0.252,3.63,-3.67,home,False
+S8JtpTlg,Soccer,A-League Men,2024-2025,2024-12-27,2024-12-27T08:35:00Z,Adelaide United,WS Wanderers,2,3,away,1.75,4.28,3.84,1.65,4.64,4.68,0.5363,0.5854,0.2082,0.2064,3.53,4.91,home,False
+lO7kr7J5,Soccer,A-League Men,2024-2025,2024-12-27,2024-12-27T11:45:00Z,Perth Glory,Macarthur FC,0,3,away,3.95,4.13,1.76,3.99,4.1,1.85,0.2381,0.2421,0.2356,0.5222,3.51,0.41,away,True
+EZCwiWxH,Soccer,A-League Men,2024-2025,2024-12-28,2024-12-28T04:00:00Z,Wellington Phoenix,Newcastle Jets,2,1,home,1.85,3.7,3.97,1.96,3.78,3.83,0.5086,0.4925,0.2554,0.2521,3.59,-1.61,home,True
+zk1nkA7T,Soccer,A-League Men,2024-2025,2024-12-28,2024-12-28T06:00:00Z,Central Coast Mariners,Auckland FC,1,4,away,3.06,3.36,2.29,2.98,3.22,2.59,0.308,0.3251,0.3009,0.374,3.22,1.71,away,True
+dlBctolI,Soccer,A-League Men,2024-2025,2024-12-28,2024-12-28T08:35:00Z,Sydney FC,Melbourne Victory,3,0,home,2.5,3.62,2.6,2.97,3.85,2.29,0.3771,0.3259,0.2514,0.4227,3.31,-5.11,away,False
+jkTVNxYj,Soccer,A-League Men,2024-2025,2024-12-29,2024-12-29T06:00:00Z,Western United,Brisbane Roar,1,0,home,1.99,3.88,3.31,1.67,4.29,4.9,0.473,0.578,0.225,0.197,3.6,10.5,home,True
+rqGHotQc,Soccer,A-League Men,2024-2025,2024-12-31,2024-12-31T08:00:00Z,Central Coast Mariners,Melbourne City,1,1,draw,2.84,3.39,2.42,3.11,3.38,2.41,0.3321,0.3115,0.2866,0.4019,3.23,-2.06,away,False
+6XiIqlVj,Soccer,A-League Men,2024-2025,2025-01-01,2025-01-01T04:00:00Z,Auckland FC,Melbourne Victory,0,0,draw,2.68,3.32,2.6,2.45,3.37,3.03,0.3524,0.3944,0.2867,0.3189,3.49,4.2,home,False
+2oWIqKfA,Soccer,A-League Men,2024-2025,2025-01-01,2025-01-01T07:00:00Z,WS Wanderers,Macarthur FC,2,3,away,2.17,3.88,2.92,2.27,4.0,2.9,0.4343,0.4255,0.2415,0.3331,3.54,-0.88,home,False
+KCZ47iNc,Soccer,A-League Men,2024-2025,2025-01-03,2025-01-03T06:00:00Z,Melbourne City,Wellington Phoenix,2,0,home,1.78,3.78,4.18,1.88,3.71,4.29,0.5272,0.5141,0.2605,0.2253,3.46,-1.31,home,True
+ABZQsbPM,Soccer,A-League Men,2024-2025,2025-01-03,2025-01-03T08:35:00Z,Brisbane Roar,Central Coast Mariners,1,3,away,2.33,3.46,2.92,2.42,3.42,3.05,0.4046,0.3998,0.2829,0.3172,3.35,-0.48,home,False
+fqBcxxmp,Soccer,A-League Men,2024-2025,2025-01-03,2025-01-03T10:45:00Z,Perth Glory,Western United,2,3,away,4.0,4.24,1.72,5.44,4.5,1.58,0.2342,0.1769,0.2139,0.6092,3.9,-5.73,away,True
+29E5zGHd,Soccer,A-League Men,2024-2025,2025-01-04,2025-01-04T06:00:00Z,Newcastle Jets,Sydney FC,2,2,draw,3.93,4.13,1.76,3.57,4.3,1.92,0.239,0.271,0.225,0.5039,3.35,3.21,away,False
+4SckrSz3,Soccer,A-League Men,2024-2025,2025-01-04,2025-01-04T08:35:00Z,Melbourne Victory,WS Wanderers,2,2,draw,1.69,4.23,4.16,1.73,4.44,4.28,0.5538,0.5575,0.2172,0.2253,3.69,0.37,home,False
+xtdct65F,Soccer,A-League Men,2024-2025,2025-01-06,2025-01-06T08:00:00Z,Macarthur FC,Adelaide United,1,2,away,2.71,3.81,2.33,2.71,3.88,2.46,0.3479,0.3571,0.2494,0.3934,3.32,0.92,away,True
+Y7k6vpzS,Soccer,A-League Men,2024-2025,2025-01-07,2025-01-07T07:00:00Z,Melbourne City,Western United,2,0,home,1.9,4.04,3.46,2.29,3.59,3.14,0.4952,0.4224,0.2695,0.3081,3.37,-7.27,home,True
+4jtxZNck,Soccer,A-League Men,2024-2025,2025-01-07,2025-01-07T09:00:00Z,Brisbane Roar,Newcastle Jets,0,1,away,2.1,3.68,3.2,2.39,3.82,2.83,0.4491,0.4048,0.2533,0.3419,3.35,-4.42,home,False
+Q5UpX1S1,Soccer,A-League Men,2024-2025,2025-01-08,2025-01-08T08:00:00Z,Sydney FC,Perth Glory,3,0,home,1.25,6.21,8.73,1.23,7.31,10.73,0.7438,0.7795,0.1312,0.0894,4.3,3.57,home,True
+W2HWf5K8,Soccer,A-League Men,2024-2025,2025-01-10,2025-01-10T08:35:00Z,Melbourne Victory,Western United,3,4,away,1.68,4.11,4.41,1.78,4.21,4.23,0.5587,0.5424,0.2293,0.2283,3.57,-1.63,home,False
+hQXC5ViA,Soccer,A-League Men,2024-2025,2025-01-11,2025-01-11T04:00:00Z,Wellington Phoenix,Adelaide United,1,2,away,3.03,3.78,2.14,4.12,3.91,1.86,0.3108,0.2343,0.2468,0.5189,3.61,-7.65,away,True
+SUAugqkL,Soccer,A-League Men,2024-2025,2025-01-11,2025-01-11T06:00:00Z,Melbourne City,Brisbane Roar,1,0,home,1.42,4.94,6.17,1.51,4.42,6.67,0.6589,0.6377,0.2179,0.1444,3.84,-2.12,home,True
+O0dBmNCr,Soccer,A-League Men,2024-2025,2025-01-11,2025-01-11T08:35:00Z,Sydney FC,Central Coast Mariners,4,1,home,1.63,4.29,4.55,1.63,4.3,5.21,0.5753,0.591,0.224,0.1849,3.8,1.57,home,True
+lhRL39MM,Soccer,A-League Men,2024-2025,2025-01-11,2025-01-11T10:45:00Z,Perth Glory,Auckland FC,1,0,home,7.31,5.19,1.35,6.83,4.77,1.47,0.1278,0.1413,0.2023,0.6564,3.63,1.35,away,False
+KSkKo1se,Soccer,A-League Men,2024-2025,2025-01-12,2025-01-12T06:00:00Z,Newcastle Jets,Macarthur FC,1,3,away,2.83,3.69,2.29,2.67,3.63,2.61,0.333,0.3625,0.2666,0.3708,3.32,2.95,away,True
+QPhSquC7,Soccer,A-League Men,2024-2025,2025-01-14,2025-01-14T10:45:00Z,Perth Glory,WS Wanderers,1,2,away,4.13,4.25,1.7,5.48,5.05,1.52,0.2272,0.1757,0.1907,0.6336,3.84,-5.15,away,True
+KzIibmpp,Soccer,A-League Men,2024-2025,2025-01-15,2025-01-15T06:00:00Z,Wellington Phoenix,Sydney FC,0,0,draw,3.38,3.75,2.0,4.91,4.19,1.68,0.2784,0.1963,0.23,0.5737,3.76,-8.22,away,False
+YVFg00dl,Soccer,A-League Men,2024-2025,2025-01-17,2025-01-17T06:00:00Z,Western United,Newcastle Jets,3,1,home,1.83,4.03,3.68,1.7,4.3,4.63,0.5125,0.5674,0.2243,0.2083,3.68,5.49,home,True
+6LVE7r4E,Soccer,A-League Men,2024-2025,2025-01-17,2025-01-17T08:35:00Z,WS Wanderers,Central Coast Mariners,1,3,away,1.91,3.77,3.64,1.96,3.8,3.81,0.4923,0.4926,0.2541,0.2534,3.58,0.03,home,False
+tj60dREd,Soccer,A-League Men,2024-2025,2025-01-18,2025-01-18T04:00:00Z,Auckland FC,Melbourne City,3,0,home,2.14,3.37,3.35,2.44,3.3,3.13,0.4398,0.397,0.2935,0.3095,3.24,-4.28,home,True
+EoZM5MYQ,Soccer,A-League Men,2024-2025,2025-01-18,2025-01-18T06:00:00Z,Sydney FC,Brisbane Roar,3,4,away,1.45,5.01,5.58,1.43,5.25,6.78,0.6455,0.6742,0.1836,0.1422,3.73,2.87,home,False
+6qE1bvR0,Soccer,A-League Men,2024-2025,2025-01-18,2025-01-18T08:35:00Z,Adelaide United,Melbourne Victory,3,2,home,2.48,3.63,2.62,2.06,4.01,3.35,0.3803,0.4698,0.2413,0.2889,3.33,8.95,home,True
+Yc8oKU63,Soccer,A-League Men,2024-2025,2025-01-20,2025-01-20T08:00:00Z,Macarthur FC,Wellington Phoenix,1,2,away,1.81,3.8,4.03,1.73,4.13,4.63,0.5194,0.5579,0.2337,0.2084,3.61,3.85,home,False
+UP1fI8yG,Soccer,A-League Men,2024-2025,2025-01-22,2025-01-22T08:30:00Z,Adelaide United,Auckland FC,2,2,draw,1.99,3.78,3.37,2.05,3.63,3.67,0.4724,0.471,0.266,0.2631,3.58,-0.14,home,False
+Cdq2dIeD,Soccer,A-League Men,2024-2025,2025-01-24,2025-01-24T08:35:00Z,Melbourne Victory,Sydney FC,2,0,home,2.23,3.76,2.89,2.11,4.02,3.2,0.4229,0.4578,0.2403,0.3019,3.52,3.49,home,True
+2w02Gn6S,Soccer,A-League Men,2024-2025,2025-01-25,2025-01-25T04:00:00Z,Wellington Phoenix,Central Coast Mariners,0,0,draw,2.42,3.32,2.89,2.93,3.43,2.47,0.3897,0.3289,0.281,0.3901,3.77,-6.08,away,False
+bilM1DXh,Soccer,A-League Men,2024-2025,2025-01-25,2025-01-25T06:00:00Z,Newcastle Jets,Perth Glory,2,2,draw,1.68,4.21,4.31,1.81,4.1,4.17,0.559,0.5332,0.2354,0.2314,3.62,-2.58,home,False
+6HiUai25,Soccer,A-League Men,2024-2025,2025-01-25,2025-01-25T08:35:00Z,Macarthur FC,Melbourne City,1,0,home,2.65,3.5,2.52,2.71,3.54,2.62,0.356,0.3572,0.2734,0.3694,3.32,0.11,away,False
+MNtZAQTk,Soccer,A-League Men,2024-2025,2025-01-26,2025-01-26T06:00:00Z,WS Wanderers,Auckland FC,0,1,away,2.46,3.53,2.7,2.81,3.78,2.42,0.3834,0.3443,0.2559,0.3998,3.36,-3.91,away,True
+0GpwbVWH,Soccer,A-League Men,2024-2025,2025-01-29,2025-01-29T08:00:00Z,Western United,Central Coast Mariners,2,2,draw,1.85,3.86,3.77,1.79,3.98,4.39,0.5076,0.5384,0.2421,0.2195,3.77,3.07,home,False
+YTrod91U,Soccer,A-League Men,2024-2025,2025-01-31,2025-01-31T08:35:00Z,Brisbane Roar,WS Wanderers,0,1,away,2.54,3.57,2.59,2.81,3.89,2.38,0.3714,0.3445,0.2488,0.4067,3.31,-2.7,away,True
+SKqs94b2,Soccer,A-League Men,2024-2025,2025-02-01,2025-02-01T04:00:00Z,Auckland FC,Macarthur FC,2,1,home,1.8,3.93,3.94,1.74,4.03,4.69,0.5222,0.5547,0.2395,0.2058,3.61,3.25,home,True
+CfEeGCnn,Soccer,A-League Men,2024-2025,2025-02-01,2025-02-01T06:00:00Z,Sydney FC,Adelaide United,4,1,home,2.19,3.86,2.9,2.09,4.18,3.17,0.4306,0.4631,0.2316,0.3053,3.32,3.25,home,True
+KKH3EjHb,Soccer,A-League Men,2024-2025,2025-02-01,2025-02-01T08:35:00Z,Central Coast Mariners,Newcastle Jets,2,2,draw,1.97,3.68,3.52,2.55,3.55,2.78,0.4773,0.3794,0.2725,0.348,3.36,-9.79,home,False
+tz6CCUoB,Soccer,A-League Men,2024-2025,2025-02-01,2025-02-01T10:45:00Z,Perth Glory,Melbourne Victory,0,2,away,6.5,5.09,1.39,6.45,5.34,1.44,0.1438,0.1495,0.1806,0.6698,3.67,0.57,away,True
+4nKw9nE8,Soccer,A-League Men,2024-2025,2025-02-06,2025-02-06T04:00:00Z,Wellington Phoenix,Brisbane Roar,1,1,draw,2.31,3.54,2.9,2.55,3.53,2.8,0.4083,0.3798,0.2743,0.3459,3.26,-2.85,home,False
+Sj4KA8GN,Soccer,A-League Men,2024-2025,2025-02-07,2025-02-07T08:35:00Z,Adelaide United,Melbourne City,1,0,home,1.98,3.86,3.34,2.06,3.99,3.36,0.4749,0.4696,0.2425,0.2879,3.37,-0.53,home,True
+nyoi5nvo,Soccer,A-League Men,2024-2025,2025-02-07,2025-02-07T10:45:00Z,Perth Glory,Central Coast Mariners,1,1,draw,3.7,3.78,1.89,3.14,3.73,2.24,0.254,0.3083,0.2595,0.4322,3.3,5.43,away,False
+vVXxTkWi,Soccer,A-League Men,2024-2025,2025-02-08,2025-02-08T06:00:00Z,Newcastle Jets,Melbourne Victory,3,0,home,4.09,3.94,1.76,4.07,4.05,1.84,0.2293,0.2371,0.2383,0.5245,3.61,0.79,away,False
+zcRoRT04,Soccer,A-League Men,2024-2025,2025-02-08,2025-02-08T08:35:00Z,Sydney FC,WS Wanderers,3,3,draw,1.75,4.25,3.85,1.89,4.06,3.87,0.5358,0.5118,0.2383,0.2499,3.38,-2.4,home,False
+S4qgP7VG,Soccer,A-League Men,2024-2025,2025-02-09,2025-02-09T06:00:00Z,Macarthur FC,Western United,2,2,draw,2.26,3.84,2.79,2.72,3.92,2.44,0.4169,0.356,0.2471,0.3969,3.26,-6.09,away,False
+AonBjvbs,Soccer,A-League Men,2024-2025,2025-02-14,2025-02-14T08:35:00Z,Melbourne Victory,Wellington Phoenix,1,0,home,1.41,4.61,6.86,1.4,4.97,8.08,0.6616,0.6873,0.1936,0.1191,3.93,2.57,home,True
+lKX1No0T,Soccer,A-League Men,2024-2025,2025-02-15,2025-02-15T06:00:00Z,Melbourne City,Perth Glory,1,0,home,1.32,5.4,8.02,1.36,5.39,8.65,0.7097,0.7094,0.179,0.1115,3.64,-0.03,home,True
+6DuKlISg,Soccer,A-League Men,2024-2025,2025-02-15,2025-02-15T07:00:00Z,Western United,Auckland FC,0,2,away,2.86,3.45,2.37,2.84,3.56,2.5,0.3294,0.3409,0.2719,0.3872,3.3,1.15,away,True
+K2OXHPNj,Soccer,A-League Men,2024-2025,2025-02-15,2025-02-15T08:35:00Z,Adelaide United,Newcastle Jets,1,2,away,1.48,4.89,5.34,1.64,4.83,4.52,0.633,0.5874,0.1995,0.2131,3.8,-4.56,home,False
+zB6KuTFc,Soccer,A-League Men,2024-2025,2025-02-16,2025-02-16T06:00:00Z,WS Wanderers,Macarthur FC,2,1,home,2.18,3.94,2.87,1.81,4.46,3.85,0.4324,0.5331,0.2163,0.2506,3.64,10.07,home,True
+8O4Sw7pA,Soccer,A-League Men,2024-2025,2025-02-21,2025-02-21T08:35:00Z,Newcastle Jets,Brisbane Roar,3,1,home,2.11,3.69,3.16,2.23,3.84,3.07,0.4465,0.4334,0.2517,0.3148,3.46,-1.31,home,True
+vRwSndc6,Soccer,A-League Men,2024-2025,2025-02-22,2025-02-22T04:00:00Z,Auckland FC,Wellington Phoenix,6,1,home,1.54,4.1,5.7,1.52,4.34,6.75,0.6076,0.6348,0.2223,0.1429,3.65,2.71,home,True
+SQKTyoFM,Soccer,A-League Men,2024-2025,2025-02-22,2025-02-22T06:00:00Z,Central Coast Mariners,WS Wanderers,0,4,away,2.79,3.56,2.38,3.28,3.55,2.24,0.3383,0.2951,0.2727,0.4322,3.3,-4.32,away,True
+b9BaWOxp,Soccer,A-League Men,2024-2025,2025-02-22,2025-02-22T08:35:00Z,Melbourne Victory,Melbourne City,2,2,draw,2.02,3.56,3.48,2.42,3.5,3.0,0.4656,0.4003,0.2768,0.3229,3.23,-6.53,home,False
+KOa8U27d,Soccer,A-League Men,2024-2025,2025-02-22,2025-02-22T10:45:00Z,Perth Glory,Sydney FC,0,0,draw,5.13,4.88,1.5,4.12,4.37,1.77,0.1828,0.2342,0.2208,0.5451,3.65,5.14,away,False
+nVifh6a3,Soccer,A-League Men,2024-2025,2025-02-23,2025-02-23T06:00:00Z,Western United,Adelaide United,3,0,home,2.57,3.78,2.46,2.08,4.14,3.22,0.367,0.4655,0.2339,0.3007,3.29,9.84,home,True
+bTgTpzSI,Soccer,A-League Men,2024-2025,2025-02-28,2025-02-28T06:30:00Z,Wellington Phoenix,Melbourne City,0,1,away,3.68,3.49,1.99,3.88,3.55,2.02,0.2562,0.2491,0.2723,0.4786,3.45,-0.7,away,True
+tUp3jpUF,Soccer,A-League Men,2024-2025,2025-02-28,2025-02-28T08:35:00Z,Central Coast Mariners,Western United,1,3,away,3.08,3.57,2.19,3.71,3.9,1.96,0.3059,0.2601,0.2475,0.4924,3.62,-4.58,away,True
+QZoF8wKP,Soccer,A-League Men,2024-2025,2025-03-01,2025-03-01T04:00:00Z,Auckland FC,Adelaide United,4,4,draw,2.09,3.76,3.15,1.67,4.33,4.86,0.4506,0.5783,0.223,0.1987,3.55,12.77,home,False
+CG7zYyEl,Soccer,A-League Men,2024-2025,2025-03-01,2025-03-01T06:00:00Z,Brisbane Roar,Melbourne Victory,1,1,draw,4.47,4.22,1.74,4.55,4.12,1.74,0.2161,0.2119,0.234,0.5541,3.72,-0.42,away,False
+8r1qWFr1,Soccer,A-League Men,2024-2025,2025-03-01,2025-03-01T08:35:00Z,Macarthur FC,Sydney FC,0,2,away,2.95,3.9,2.15,3.37,4.07,2.03,0.3196,0.2867,0.2374,0.4759,3.5,-3.3,away,True
+G84iUgDD,Soccer,A-League Men,2024-2025,2025-03-02,2025-03-02T06:00:00Z,WS Wanderers,Perth Glory,4,1,home,1.45,4.96,5.63,1.64,4.66,4.73,0.6452,0.5887,0.2072,0.2041,3.58,-5.65,home,True
+d4svhc5K,Soccer,A-League Men,2024-2025,2025-03-07,2025-03-07T08:35:00Z,Melbourne City,Macarthur FC,2,0,home,1.75,3.89,4.23,1.57,4.46,5.71,0.5366,0.6146,0.2164,0.169,3.63,7.8,home,True
+hlr9nyTs,Soccer,A-League Men,2024-2025,2025-03-08,2025-03-08T06:00:00Z,Adelaide United,Brisbane Roar,1,1,draw,1.49,4.93,5.16,1.62,4.8,4.76,0.6285,0.596,0.2012,0.2028,3.57,-3.25,home,False
+A7No3Hsm,Soccer,A-League Men,2024-2025,2025-03-08,2025-03-08T07:00:00Z,Western United,Wellington Phoenix,4,1,home,1.6,4.28,4.76,1.44,5.09,6.73,0.5848,0.6681,0.189,0.1429,3.95,8.33,home,True
+lGyIpFcf,Soccer,A-League Men,2024-2025,2025-03-08,2025-03-08T08:35:00Z,Melbourne Victory,Central Coast Mariners,3,0,home,1.52,4.65,5.16,1.52,4.33,6.78,0.6167,0.6348,0.2228,0.1423,3.63,1.81,home,True
+IXQg1eCa,Soccer,A-League Men,2024-2025,2025-03-09,2025-03-09T06:00:00Z,Newcastle Jets,Auckland FC,1,1,draw,4.26,4.0,1.72,3.16,3.72,2.25,0.2202,0.3073,0.2611,0.4316,2.97,8.71,away,False
+MTZPrgS6,Soccer,A-League Men,2024-2025,2025-03-12,2025-03-12T08:00:00Z,Melbourne City,Newcastle Jets,0,1,away,1.56,4.31,5.14,1.48,4.75,6.52,0.6004,0.65,0.2025,0.1475,3.96,4.95,home,False
+IeTYtXdJ,Soccer,A-League Men,2024-2025,2025-03-14,2025-03-14T08:35:00Z,Adelaide United,Macarthur FC,4,5,away,1.69,4.34,4.09,1.6,4.53,5.23,0.5548,0.6027,0.2129,0.1844,3.7,4.8,home,False
+rZKK4zkQ,Soccer,A-League Men,2024-2025,2025-03-15,2025-03-15T08:30:00Z,WS Wanderers,Melbourne Victory,4,2,home,2.69,3.59,2.43,2.57,3.85,2.57,0.3501,0.3749,0.2502,0.3749,3.8,2.48,,
+S6diaECm,Soccer,A-League Men,2024-2025,2025-03-15,2025-03-15T10:45:00Z,Perth Glory,Brisbane Roar,1,3,away,2.81,3.61,2.34,3.0,3.59,2.37,0.3357,0.3224,0.2694,0.4081,3.38,-1.32,away,True
+WfX9cDBO,Soccer,A-League Men,2024-2025,2025-03-16,2025-03-16T04:00:00Z,Auckland FC,Central Coast Mariners,2,2,draw,1.46,4.61,5.96,1.45,4.55,7.65,0.6403,0.663,0.2113,0.1257,4.02,2.27,home,False
+zXaachs0,Soccer,A-League Men,2024-2025,2025-03-16,2025-03-16T06:00:00Z,Newcastle Jets,Western United,2,6,away,3.22,3.94,2.13,3.31,3.9,2.1,0.3004,0.292,0.2478,0.4602,3.47,-0.84,away,True
+bsZ1aZtC,Soccer,A-League Men,2024-2025,2025-03-16,2025-03-16T08:00:00Z,Sydney FC,Wellington Phoenix,1,1,draw,1.35,5.13,7.56,1.28,5.92,10.94,0.6936,0.7501,0.1622,0.0878,4.16,5.65,home,False
+Wbg8eWBC,Soccer,A-League Men,2024-2025,2025-03-28,2025-03-28T08:35:00Z,Macarthur FC,Newcastle Jets,3,3,draw,2.17,3.69,3.04,2.4,3.78,2.84,0.4344,0.4032,0.256,0.3408,3.33,-3.12,home,False
+AL2KHGdt,Soccer,A-League Men,2024-2025,2025-03-29,2025-03-29T04:00:00Z,Wellington Phoenix,WS Wanderers,2,2,draw,3.68,3.78,1.89,4.42,4.48,1.7,0.2551,0.218,0.2151,0.5669,3.77,-3.7,away,False
+8tWGcMht,Soccer,A-League Men,2024-2025,2025-03-29,2025-03-29T06:00:00Z,Sydney FC,Melbourne City,2,3,away,2.41,3.61,2.71,2.6,3.59,2.7,0.3911,0.3721,0.2695,0.3584,3.35,-1.9,home,False
+G6ZOe0Nh,Soccer,A-League Men,2024-2025,2025-03-29,2025-03-29T08:35:00Z,Melbourne Victory,Adelaide United,5,3,home,1.87,3.97,3.61,2.24,3.93,3.0,0.5028,0.4317,0.246,0.3223,3.42,-7.11,home,True
+xMNXgvh5,Soccer,A-League Men,2024-2025,2025-03-30,2025-03-30T04:00:00Z,Central Coast Mariners,Perth Glory,3,1,home,1.88,3.65,3.85,1.93,4.06,3.69,0.4992,0.5004,0.2379,0.2617,3.54,0.12,home,True
+Io6SFfRh,Soccer,A-League Men,2024-2025,2025-03-30,2025-03-30T06:00:00Z,Brisbane Roar,Auckland FC,0,2,away,3.38,3.43,2.11,4.06,3.52,1.98,0.2788,0.2379,0.2744,0.4878,3.54,-4.09,away,True
+pnRuhIMH,Soccer,A-League Men,2024-2025,2025-04-04,2025-04-04T08:35:00Z,Brisbane Roar,Macarthur FC,1,5,away,2.32,3.65,2.81,2.31,3.63,3.07,0.4063,0.4186,0.2664,0.315,3.41,1.23,home,False
+v1fyEYe5,Soccer,A-League Men,2024-2025,2025-04-05,2025-04-05T04:00:00Z,Auckland FC,WS Wanderers,1,1,draw,1.81,3.9,3.9,2.01,3.84,3.61,0.5186,0.4807,0.2516,0.2677,3.49,-3.79,home,False
+QeZmjdiU,Soccer,A-League Men,2024-2025,2025-04-05,2025-04-05T06:00:00Z,Melbourne City,Central Coast Mariners,1,0,home,1.41,4.59,6.96,1.37,5.21,8.66,0.6624,0.7037,0.185,0.1113,3.73,4.13,home,True
+t89cAaxn,Soccer,A-League Men,2024-2025,2025-04-05,2025-04-05T07:00:00Z,Western United,Perth Glory,3,1,home,1.4,5.21,6.21,1.29,6.2,9.0,0.6693,0.74,0.154,0.1061,4.76,7.07,home,True
+xz368w7b,Soccer,A-League Men,2024-2025,2025-04-05,2025-04-05T08:35:00Z,Adelaide United,Sydney FC,2,3,away,2.23,4.0,2.75,2.79,4.15,2.3,0.4222,0.3466,0.233,0.4204,3.42,-7.56,away,True
+QHhqCCQH,Soccer,A-League Men,2024-2025,2025-04-06,2025-04-06T07:00:00Z,Newcastle Jets,Wellington Phoenix,1,2,away,1.87,3.93,3.64,1.77,4.23,4.28,0.5026,0.5459,0.2284,0.2257,3.5,4.32,home,False
+p06E6HyB,Soccer,A-League Men,2024-2025,2025-04-11,2025-04-11T09:35:00Z,Melbourne City,Brisbane Roar,3,2,home,1.53,4.28,5.47,1.42,5.14,7.09,0.6108,0.6773,0.1871,0.1356,3.98,6.65,home,True
+MqnhAjeU,Soccer,A-League Men,2024-2025,2025-04-12,2025-04-12T05:00:00Z,Wellington Phoenix,Melbourne Victory,2,3,away,4.62,3.96,1.67,4.38,4.53,1.7,0.2027,0.2201,0.2128,0.5671,3.73,1.74,away,True
+xdM1Ugtn,Soccer,A-League Men,2024-2025,2025-04-12,2025-04-12T07:00:00Z,Sydney FC,Auckland FC,2,2,draw,2.19,3.61,3.05,2.57,3.65,2.71,0.4302,0.377,0.2655,0.3575,3.21,-5.32,home,False
+4lJnl9Lq,Soccer,A-League Men,2024-2025,2025-04-12,2025-04-12T09:35:00Z,Newcastle Jets,Central Coast Mariners,6,0,home,2.13,3.77,3.05,2.0,4.12,3.42,0.4418,0.483,0.2345,0.2825,3.51,4.12,home,True
+j5Hfnmjd,Soccer,A-League Men,2024-2025,2025-04-12,2025-04-12T11:45:00Z,Perth Glory,Adelaide United,4,1,home,4.58,4.72,1.65,3.42,4.3,1.96,0.2107,0.2825,0.2247,0.4929,3.52,7.18,away,False
+6DasAjr3,Soccer,A-League Men,2024-2025,2025-04-13,2025-04-13T07:00:00Z,WS Wanderers,Western United,2,0,home,2.38,3.61,2.74,2.34,4.24,2.7,0.3956,0.4135,0.2282,0.3583,3.36,1.79,home,True
+vRck8UCF,Soccer,A-League Men,2024-2025,2025-04-17,2025-04-17T09:35:00Z,Brisbane Roar,Western United,2,1,home,3.23,3.78,2.05,4.32,4.44,1.69,0.2915,0.2208,0.2148,0.5644,4.84,-7.07,away,False
+YNFASXAb,Soccer,A-League Men,2024-2025,2025-04-18,2025-04-18T09:35:00Z,Adelaide United,Wellington Phoenix,3,2,home,1.47,4.81,5.53,1.47,5.33,5.9,0.6364,0.6558,0.1809,0.1634,3.74,1.94,home,True
+vLIIQBuB,Soccer,A-League Men,2024-2025,2025-04-19,2025-04-19T07:00:00Z,Melbourne Victory,Auckland FC,0,2,away,2.27,3.43,3.06,2.29,3.66,3.1,0.416,0.4229,0.2646,0.3124,3.25,0.69,home,False
+zgib68sS,Soccer,A-League Men,2024-2025,2025-04-19,2025-04-19T09:35:00Z,WS Wanderers,Melbourne City,2,2,draw,2.62,3.5,2.55,2.95,3.88,2.29,0.3602,0.328,0.2494,0.4226,3.34,-3.22,away,False
+QNVxaQZ1,Soccer,A-League Men,2024-2025,2025-04-20,2025-04-20T05:00:00Z,Sydney FC,Newcastle Jets,3,2,home,1.53,4.67,4.98,1.54,5.08,5.16,0.6117,0.6244,0.1893,0.1863,4.0,1.27,home,True
+48sU0n5k,Soccer,A-League Men,2024-2025,2025-04-20,2025-04-20T07:00:00Z,Central Coast Mariners,Macarthur FC,2,2,draw,2.45,3.47,2.74,3.79,3.98,1.93,0.3846,0.2554,0.2432,0.5015,3.32,-12.92,away,False
+xx0D3Z2t,Soccer,A-League Men,2024-2025,2025-04-22,2025-04-22T09:00:00Z,Brisbane Roar,Adelaide United,1,1,draw,2.84,4.0,2.18,3.2,3.84,2.17,0.3319,0.3023,0.2519,0.4458,3.37,-2.96,away,False
+hUNOMTR8,Soccer,A-League Men,2024-2025,2025-04-25,2025-04-25T09:35:00Z,Macarthur FC,Melbourne Victory,1,2,away,3.08,3.9,2.08,2.81,4.12,2.27,0.3058,0.3425,0.2336,0.4239,3.91,3.67,away,True
+0z7ROkAN,Soccer,A-League Men,2024-2025,2025-04-26,2025-04-26T05:00:00Z,Brisbane Roar,Wellington Phoenix,1,0,home,1.95,3.74,3.52,1.94,3.85,3.84,0.4818,0.4977,0.2508,0.2515,3.56,1.59,home,True
+ldHXK7dL,Soccer,A-League Men,2024-2025,2025-04-26,2025-04-26T07:00:00Z,Newcastle Jets,WS Wanderers,0,1,away,2.89,3.83,2.2,2.85,4.43,2.19,0.3259,0.3396,0.2185,0.4419,3.32,1.37,away,True
+pS23FoKr,Soccer,A-League Men,2024-2025,2025-04-26,2025-04-26T09:35:00Z,Melbourne City,Adelaide United,0,0,draw,1.79,4.09,3.85,1.72,4.38,4.26,0.5256,0.5567,0.2186,0.2248,4.44,3.11,home,False
+WIccJTXp,Soccer,A-League Men,2024-2025,2025-04-27,2025-04-27T05:00:00Z,Auckland FC,Perth Glory,1,0,home,1.28,5.79,8.45,1.44,5.2,6.58,0.7286,0.6686,0.1851,0.1463,3.87,-6.0,home,True
+juY3DPle,Soccer,A-League Men,2024-2025,2025-04-27,2025-04-27T07:00:00Z,Western United,Sydney FC,1,0,home,2.47,3.92,2.49,2.42,3.94,2.68,0.3814,0.3973,0.244,0.3587,4.02,1.59,home,True
+b5yCB3J7,Soccer,A-League Men,2024-2025,2025-05-02,2025-05-02T09:35:00Z,Central Coast Mariners,Brisbane Roar,1,2,away,2.36,3.5,2.85,3.71,3.85,1.98,0.3996,0.2606,0.2511,0.4883,3.43,-13.9,away,True
+v1EbZ6BE,Soccer,A-League Men,2024-2025,2025-05-03,2025-05-03T07:00:00Z,Melbourne City,Sydney FC,5,1,home,1.97,3.81,3.4,1.81,4.17,4.32,0.477,0.5397,0.2342,0.2261,2.38,6.27,home,True
+KvvhuBf4,Soccer,A-League Men,2024-2025,2025-05-03,2025-05-03T08:00:00Z,Western United,Auckland FC,4,2,home,1.99,3.81,3.36,2.5,3.67,2.77,0.4729,0.387,0.2636,0.3493,3.35,-8.59,home,True
+nRH6XptR,Soccer,A-League Men,2024-2025,2025-05-03,2025-05-03T09:35:00Z,Macarthur FC,WS Wanderers,1,3,away,2.62,3.74,2.43,3.64,4.45,1.86,0.3599,0.2649,0.2167,0.5184,3.71,-9.5,away,True
+nRupsXPi,Soccer,A-League Men,2024-2025,2025-05-04,2025-05-04T05:00:00Z,Wellington Phoenix,Perth Glory,0,2,away,2.17,3.85,2.93,2.25,4.01,2.92,0.434,0.4289,0.2406,0.3305,3.63,-0.51,home,False
+4rbwSO3l,Soccer,A-League Men,2024-2025,2025-05-04,2025-05-04T07:00:00Z,Melbourne Victory,Newcastle Jets,1,1,draw,1.32,5.53,7.52,1.61,4.85,4.79,0.7071,0.5995,0.199,0.2015,3.61,-10.76,home,False
+IBmYEi7D,Soccer,A-League Men,2024-2025,2025-05-09,2025-05-09T09:35:00Z,Western United,Adelaide United,3,2,home,1.8,4.29,3.62,2.06,3.95,3.32,0.5217,0.4669,0.2435,0.2897,3.98,-5.48,home,True
+bJIUitNE,Soccer,A-League Men,2024-2025,2025-05-10,2025-05-10T09:35:00Z,WS Wanderers,Melbourne Victory,1,2,away,2.45,3.7,2.62,2.38,3.86,2.83,0.385,0.4069,0.2509,0.3422,3.26,2.19,home,False
+xbFOuncK,Soccer,A-League Men,2024-2025,2025-05-16,2025-05-16T09:35:00Z,Western United,Melbourne City,0,3,away,2.57,3.55,2.57,3.39,3.52,2.2,0.3671,0.2854,0.2749,0.4398,3.36,-8.17,away,True
+MeUQmR4m,Soccer,A-League Men,2024-2025,2025-05-17,2025-05-17T09:35:00Z,Melbourne Victory,Auckland FC,0,1,away,2.3,3.52,2.93,2.59,3.32,2.9,0.4101,0.3741,0.2918,0.3341,3.21,-3.6,home,False
+f9SYo5Za,Soccer,A-League Men,2024-2025,2025-05-24,2025-05-24T06:00:00Z,Auckland FC,Melbourne Victory,0,2,away,2.06,3.6,3.33,2.05,3.59,3.72,0.4564,0.4712,0.2691,0.2597,3.52,1.48,home,False
+8t6fzQKs,Soccer,A-League Men,2024-2025,2025-05-24,2025-05-24T09:35:00Z,Melbourne City,Western United,1,1,draw,1.68,4.04,4.48,1.91,3.98,3.84,0.5584,0.5057,0.2427,0.2516,3.52,-5.27,home,False
+8Ay7v9Mj,Soccer,A-League Men,2024-2025,2025-05-31,2025-05-31T09:40:00Z,Melbourne City,Melbourne Victory,1,0,home,2.44,3.5,2.74,2.05,3.51,3.83,0.3865,0.4719,0.2756,0.2526,3.38,8.54,home,True

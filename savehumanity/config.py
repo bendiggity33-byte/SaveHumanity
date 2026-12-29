@@ -251,6 +251,15 @@ class Config:
         # on main ("Will the Nasdaq-100 be above 29989.99 at the end of
         # Dec 29, 2026...", 2,612 rows in the merged DB — all titles verified):
         "KXNASDAQ": "Finance",
+        # Fifth wave (session arena/2f20767d, 2026-12-29; every title below
+        # verified in the stored demo DB audit): Truth Social endorsement
+        # counts ("Will Trump endorse at least 3 people on Truth Social
+        # this week?"), Mamdani executive-order counts, VoteHub approval
+        # thresholds, daily copper close prices, Northstar snow totals
+        # ("Above 255 inches"), Israeli league game winners/ties.
+        "KXTRUMPENDORSEMENTS": "Politics", "KXMAMDANIEO": "Politics",
+        "KXTRUMPVH": "Politics", "KXCOPPERD": "Commodities",
+        "KXNORTHSTARSNOW": "Weather", "KXISRNLGAME": "Soccer",
     })
 
     @classmethod

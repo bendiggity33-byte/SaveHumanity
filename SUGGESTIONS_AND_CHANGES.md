@@ -19,6 +19,7 @@ recorded here. Nothing enters the gate policy on vibes.
 | S12 | Always-on WS host (24/7) replacing 5-min polls | Platform limit L6; dispatch-mode WS implemented. | **Removed from Actions design**; revisit if a host is provided. |
 
 ## Change log
+- 2026-12-29 — arena/2d33ae93: ROI ranking made reproducible and simple (S30, S31). Snapshot + manifests committed; report `reports/ROI_RANKING.md`; CI check added.
 - 2026-12-25 — Initial end-to-end build (session claim: issue #1). Stdlib-only core:
   dual Ed25519/RSA-PSS signing, Kalshi demo REST+WS clients, ESPN/BRef/injury/NWS feed
   adapters with provenance, two-estimator simulation, 10-gate policy at 75% (8/10),
@@ -67,6 +68,8 @@ recorded here. Nothing enters the gate policy on vibes.
 | S27 | Gate-count counterfactual ablation k=0..10 on identical frozen signals before any threshold change | CF n=35 settled of 89 live signals; k≥8 ROI net +32.0% (n=14, PB p=0.10), k≤7 ≈0–2%, k=10 n=1 −104%. Preregistered promotion rule (n≥30 + Wilson>breakeven) NOT met → canonical ≥8/10+hard unchanged | **Implemented & tested; no live threshold changed** |
 | S28 | Poisson-binomial breakeven test (per-trade p_i=(cost+fee)/contracts) instead of comparing trade-count Win% to contract-weighted breakeven | `summarise_pnl` PB test in payload; penny trade (125@2¢) no longer distorts significance | **Implemented & tested** |
 | S29 | Exclude placeholder books (bid=0/ask=1, spread≥0.5) from tick spread/activity/jump statistics | Tick-derived jumps: 11/14 aligned (p=0.029, small n); spread buckets recomputed on valid quotes only | **Implemented & tested** |
+| S30 | Freeze the ROI inputs as a checksummed snapshot CSV (not a 23 MB DB) so any reviewer can reproduce the ranking. Replay spec's DB hash had already drifted. | Export of the live DB reproduces 297/51/120/126 status counts; `rank --check` passes; tamper test rejects a changed row. | **Implemented** (`savehumanity/roi_rank.py`, `tests/test_roi_rank.py`). |
+| S31 | Rank signal groups by counterfactual flat-stake ROI with Bonferroni family correction, Wilson CI and a chronological walk-forward check; collapse identical signal sets into one test. | Hand-computed unit test; NBA-level net matches replay per-contract total (−$1.33). Result: 0 significant groups at n=51. | **Implemented**; re-run when v2 signals settle. |
 | S30 | Estimator A vs market restricted to home-side moneylines (prop yes_mid is not a game prob) | n=24 linked, mean \|A−market\|=0.174 — estimator A (single-hash ESPN Tier-B batch) disagrees with demo market materially; no ROI claimed | **Implemented; input provenance flagged (L26)** |
 ## Session arena/292edc48 (2026-12-28, claim #275) — Kalshi 4.0
 | S26 | Pipeline re-emission idempotency: skip identical simulations/signals inside the market SLA window instead of inserting duplicates every cycle | Canonical DB audit: 48 redundant sim rows/4 games, 98 redundant signals/10 keys (95 unique of 193); second seed run now adds 0 rows | **Implemented & tested** (`pipeline.py` guards + regression test) |
@@ -81,6 +84,12 @@ recorded here. Nothing enters the gate policy on vibes.
 | S35 | Exchange-resolution settlement planner (dry-run) + owner flag; live weather via Open-Meteo for international universe | market_resolutions had no consumer; weather_events seed-only; NWS cannot cover Tokyo..Sao Paulo titles | **Implemented & tested**; flag decision -> owner |
 | S36 | Canonical v4 workflow consolidating auth/collect/live/tournament/tests/commit-back | 79 workflow files flagged since #71; v4 proposed replacement, nothing deleted | **Implemented** (owner consolidation pending) |
 
+| S37 | sh73ffd36c: enforce universal price-integrity precondition [0.05,0.95] in live slate path too (currently Config.min_entry_price_usd=0.10 is gate-level; backtest showed thr=0 configs bet artifact prices) | backtest_tournament universal precondition; audit market_slate signal path for the same hole | **Proposed** (backtest-side implemented) |
+| S38 | sh73ffd36c: ridge-stabilized blend logistic (ridge≈1.0 on standardized features) as amendment v2 — NBA blend elo-coefficient flips negative (−0.074); tennis blend logloss 0.69-0.70 vs diff 0.655 | coefficients diagnostic in session report §3 | **Proposed, test in-sample first** |
+| S39 | sh73ffd36c: NCAA prob-quality ingestion (KenPom-style ratings history) — no odds, calibration only; and SBR quarter-score 1H/2H market study (home_2H_spread exists in source) | data/external has NBA/NFL/MLB/NHL/tennis/soccer only | **Proposed** |
+| S40 | sh73ffd36c: live collector — also tick short-dated series near settlement (only 2/600 resolved tickers have ticks) | kalshi_db_analysis__sh73ffd36c.json | **Proposed** (Actions collect change) |
+| S41 | sh73ffd36c: tiered/Kelly sizing evaluation on tournament winners is meaningless while all fee-adj ROIs ≤0 on sharp prices — revisit only if a config clears Bonferroni | BACKTEST_TOURNAMENT__sh73ffd36c.md | **Deferred by evidence** |
+| S42 | sh73ffd36c: src/ parallel client (h265218fff19) received the same 410 read-host routing + exact-hostname guard as canonical savehumanity client; canonical remains authoritative, src kept consistent to avoid a silently-broken second live path | src/h265218fff19__kalshi_client.py; tests/test_src_read_routing__sh73ffd36c.py | **Implemented & tested** |
 ## Session arena/5b82e809-savehumanity (2026-12-29) — implemented this session
 | ID | Suggestion | Evidence | Status |
 |---|---|---|---|
@@ -89,3 +98,14 @@ recorded here. Nothing enters the gate policy on vibes.
 | S-5b3 | Frozen-spec realized settlement replay (v1 S1-only → v2 multi-source) joining all stored signals to verified outcomes with ladder staking, 144-config grid, Bonferroni + walk-forward flags | Specs sha256 b0d26f05…/822066b5…; `reports/SETTLEMENT_REPLAY__sh5b82e809.md`; 17 settled = 5 games, stored-BET +$8.46 (p=0.37), 0 STABLE / 0 significant | **Implemented & tested** (20 tests); re-run as settlements accumulate (target ≥30 distinct games) |
 | S-5b4 | ISO-timestamp-safe settlement evidence handling (`_to_epoch`) for all resolution consumers | `market_resolutions.settlement_ts` is ISO text; v1 float() latent crash | **Implemented in replay module**; audit `resolution_settlement.py` queued |
 | S-5b5 | Effective-sample disclosure in replay report (distinct games/tickers alongside signal n) | 17 signals = 5 games; calibration buckets are paired-leg noise | **Implemented** in report rendering |
+
+## Session arena/2f20767d-savehumanity (2026-12-29) — category expansion
+| ID | Suggestion | Evidence | Status |
+|---|---|---|---|
+| S-C1 | Discover elections/politics/mentions/culture series from the live `/events` category listing instead of hard-coding tickers | 19,959 Elections + 12,325 Entertainment markets live (category_probe 2026-12-28) vs 0 stored; `discover_category_series()` + tests | **Implemented & tested**; live landing on first workflow dispatch (sandbox egress blocked) |
+| S-C2 | Wire `ingest_research_markets` into the hourly live leg (it had no production caller) + extend default resolution sweeps beyond sports | Pipeline called global+sports only in `_collect`/`_live_ingest`; 0 tick-joined non-sports resolutions | **Implemented & tested** (fail-soft wrapper) |
+| S-C3 | Category-specific probabilistic models (weather Normal σ-by-lead, GBM thresholds, Poisson/NB counts, shrunk-poll elections, shrunk-trend culture) frozen in prereg `SH-CATEGORY-EXPANSION-v1` before evaluation | `category_models.py`; 21 new tests | **Implemented & tested**; REAL ROI still INSUFFICIENT_DATA (inputs not yet persisted live) |
+| S-C4 | Per-category 10-gate rosters + k=1..10 × 4 hard-set tournament (40 configs/cat) with geo-block research-only semantics | `category_gates.py`, `category_sweep.py`; synthetic corr(k,ROI)=+0.01, max best |t|=2.51/400 cells (winner's curse) | **Implemented & tested**; no config promoted (spec rule) |
+| S-C5 | Fix `refresh_live_weather` closed-contract ordering (ASC close_time selected only already-closed markets → zero live events) | DB held only 6 SEED_SYNTHETIC weather_events; regression test (300 closed + 1 open) | **Implemented & tested**; verify `events_created≥1` next Actions live run |
+| S-C6 | Emit research-only category signals (model prob + gate eval logged) for Weather/Crypto/Economics, then accumulate ≥30 settled/category before any promotion discussion | REAL tier: 0 tick-joined non-sports resolutions; inputs never persisted | **Queued — next session** (needs S-C1 live landing first) |
+| S-C7 | Validate weather lead-time σ table against realised forecast errors from stored revisions; amend only via -v2 prereg | Synthetic tier: weather best ≈ breakeven (t=0.01) under 1.3×σ_true DGP | **Queued** |

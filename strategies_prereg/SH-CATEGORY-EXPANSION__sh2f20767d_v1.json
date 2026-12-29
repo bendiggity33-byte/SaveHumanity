@@ -1,0 +1,38 @@
+{
+  "spec_id": "SH-CATEGORY-EXPANSION-v1",
+  "session_branch": "arena/2f20767d-savehumanity",
+  "frozen_at_utc": "2026-12-29",
+  "freeze_rule": "This file is hashed (sha256 sidecar) BEFORE the category sweep is run against the canonical DB or any synthetic study. No threshold, gate roster, model parameter or ROI definition below may be edited after the first evaluation run; changes require a -v2 spec frozen before re-testing.",
+  "objective": "Expand the research universe beyond sports to weather, culture, elections, politics, mentions, crypto, economics, finance, commodities, companies and tech/science; develop category-specific probabilistic models; test competing validation-gate configurations (1..10 gates) with ROI measured independently per category.",
+  "evidence_tiers": {
+    "REAL": "Canonical DB (data/savehumanity.db): markets, price_ticks, market_resolutions, trades, validation_gates. Read-only (mode=ro).",
+    "SYNTHETIC_STUDY": "Seeded simulation study with fixed RNG seed 20261229. Used ONLY to validate gate mechanics, ROI accounting and model calibration code paths where REAL settled non-sports samples are too small. Never reported as real ROI.",
+    "INSUFFICIENT_DATA": "Any (category x configuration) cell with n_settled < 30 is reported as INSUFFICIENT_DATA and excluded from promotion decisions, mirroring leaderboard.MIN_RANKED_N."
+  },
+  "models": {
+    "weather": "Normal temperature distribution: P = Phi((mu - T)/sigma) family. mu = ensemble/provider forecast mean; sigma from lead time and observed forecast-error scale (documented defaults, never fitted on the evaluation sample). Between-range contracts use Phi((hi-mu)/sigma)-Phi((lo-mu)/sigma).",
+    "crypto_finance_commodities_econ": "Geometric Brownian motion (lognormal) threshold probability: P(X_T >= K) = Phi((ln(S/K) + (drift - sigma^2/2)*tau) / (sigma*sqrt(tau))), drift shrunk to 0 by default (random-walk benchmark). Sigma estimated from trailing returns where a price history is supplied, else a documented per-category default.",
+    "mentions_politics_counts": "Poisson and Negative-Binomial count models: P(count >= k), P(a <= count <= b), P(count == k). Rate lambda from trailing observed counts supplied by the caller; NB dispersion estimated by method of moments when >= 8 observations are supplied, else Poisson.",
+    "elections_politics_approval": "Normal vote-share/approval model with poll-average shrinkage: posterior mean = precision-weighted blend of poll average and a fundamentals/base-rate prior; P(win) = Phi(margin / sqrt(poll_noise^2 + systematic_error^2)); threshold form for approval-rating contracts.",
+    "culture": "Lognormal/NB count model for views/streams with log-linear trend extrapolation shrunk toward the trailing mean (shrinkage 0.5 default, frozen here)."
+  },
+  "gate_system": {
+    "description": "Each category has a 10-gate roster (savehumanity/category_gates.py). A strategy config is (category, min_gates_passed k in 1..10, hard_gate_set). NA is never a pass. Hard gates must all pass. Geo-blocked categories (Elections, Politics, Culture, Tech/Science, Mentions, Sports per documented Kalshi DEMO 403) are RESEARCH-ONLY: the DEMO_ALLOWED gate fails closed in trading mode; research mode records would-be decisions without orders.",
+    "hard_sets": {
+      "STRICT": ["PROVENANCE", "RISK_LIMITS", "EDGE_EV"],
+      "STANDARD": ["PROVENANCE", "RISK_LIMITS"],
+      "PROV_ONLY": ["PROVENANCE"],
+      "NONE_DIAGNOSTIC": []
+    },
+    "gate_counts_tested": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  },
+  "roi_definition": {
+    "stake": "1-unit standardized staking (Config: 1 unit = unit_fraction of bankroll; confidence tiers from savehumanity.staking). Counterfactual backtests use the same tiering.",
+    "pnl_per_contract": "YES side: (1 - price) if result=yes else -price. NO side mirrored. Fees: fee_estimate = 0.07 * contracts * price * (1-price) (canonical approximation, gates.fee_estimate).",
+    "entry_price": "REAL tier: last usable live-book mid tick at or before entry horizon (default: final tick before close_time); counterfactual only, never blended with booked demo ROI.",
+    "metrics": ["n", "win_rate", "roi_pct_on_stake", "mean_ev_per_contract", "t_stat", "max_drawdown_usd", "risk_reward", "brier", "logloss"]
+  },
+  "categories_tested": ["Weather", "Culture", "Elections/Politics", "Politics", "Mentions", "Crypto", "Economics", "Finance", "Commodities", "Tech/Science"],
+  "promotion_rule": "No configuration is promotable on SYNTHETIC_STUDY evidence. REAL promotion requires n_settled >= 30, t_stat >= 2.0 and positive net ROI after fees (mirrors existing guards). All cells are published regardless of outcome.",
+  "discovery_rule": "Elections/politics/mentions/culture series are discovered dynamically from the public GET /events listing grouped by Kalshi's own category field (category_probe pattern) rather than hard-coding guessed tickers. Hard-coded series lists contain only tickers whose titles were verified in the stored demo DB."
+}
