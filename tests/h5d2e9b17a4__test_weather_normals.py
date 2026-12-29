@@ -199,3 +199,15 @@ def test_market_row_captures_settlement_rules():
 
 def test_rain_day_threshold_is_measurable_precipitation():
     assert RAIN_DAY_MM == pytest.approx(0.254)
+
+
+def test_pipeline_summary_stays_json_serializable(tmp_path):
+    """Regression (2026-12-29 CI): the category pass must not hand the shared
+    run summary back, or json.dump(summary) raises "Circular reference"."""
+    import json
+    conn = dbmod.connect(tmp_path / "t.db")
+    _insert_market(conn, "KXRAINSHARD2-27JAN-TPA", "Rain in Tampa in Jan 2027?")
+    summary = {"errors": [], "signals": 0}
+    res = evaluate_rain_month(conn, Config(), mode="live", summary=summary)
+    summary["category_weather"] = res
+    assert json.dumps(summary)  # must not raise

@@ -1,17 +1,17 @@
 # PRICE × TIME RESEARCH (futures/forex/contracts/perps-style series)
 
-_Generated 2026-12-28 07:12:19Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
+_Generated 2026-12-29 03:14:06Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
 
-> **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **17 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).
+> **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **19 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).
 
 ## Move-feed integrity audit (why this section was rebuilt 2026-12-25)
-Logged moves: 4244. Classified genuine (established live baseline): 872. First-quote/empty-book artifacts: 3372 (79.5%).
+Logged moves: 4244. Classified genuine (established live baseline): 904. First-quote/empty-book artifacts: 3340 (78.7%).
 | Class | Moves |
 |---|---|
 | OPEN_BOOK_ARTIFACT | 3189 |
-| REAL_MOVE | 872 |
+| REAL_MOVE | 904 |
 | WARMUP | 140 |
-| YOUNG_SERIES | 40 |
+| YOUNG_SERIES | 8 |
 | NO_BASELINE | 3 |
 
 Root cause: the detector compared the newest tick to the previous observable tick, with a fallback to the oldest tick in the series. For a just-listed market the first tick has an empty book (no bid, no ask → mid $0.00); minutes later the book fills and the series 'jumps' to ~$0.50. 219 of 240 historical rows started from exactly $0.00 and 174 landed on exactly $0.505 — those are listing artifacts, not news events.
@@ -558,7 +558,6 @@ Grouped by series + from/to price + class, so a thousand identical listing artif
 | KXNFLRSHYDS | 0.625 | 0.5 | WARMUP | 1 |
 | KXNFLRSHYDS | 0.385 | 0.5 | WARMUP | 1 |
 | KXDEMOFUTHOURLY | 0.6 | 0.775 | NO_BASELINE | 1 |
-| KXDEMOFUTHOURLY | 0.695 | 0.86 | YOUNG_SERIES | 1 |
 | KXDOTA2TOTALMAPS | 0.0 | 0.505 | OPEN_BOOK_ARTIFACT | 1 |
 | KXEFLL1SPREAD | 0.0 | 0.505 | OPEN_BOOK_ARTIFACT | 1 |
 | KXLIGAMXGAME | 0.0 | 0.41 | OPEN_BOOK_ARTIFACT | 1 |
@@ -581,7 +580,6 @@ Grouped by series + from/to price + class, so a thousand identical listing artif
 | KXNBAPTS | 0.0 | 0.21 | OPEN_BOOK_ARTIFACT | 1 |
 | KXNBAPTS | 0.0 | 0.86 | OPEN_BOOK_ARTIFACT | 1 |
 | KXNFLRSHYDS | 0.385 | 0.5 | NO_BASELINE | 1 |
-| KXNFLRSHYDSPROT | 0.505 | 0.33 | YOUNG_SERIES | 1 |
 | KXESOCCERGAME | 0.0 | 0.48 | OPEN_BOOK_ARTIFACT | 1 |
 | KXLIGAMXGAME | 0.0 | 0.405 | OPEN_BOOK_ARTIFACT | 1 |
 | KXLIGAMXGAME | 0.0 | 0.16 | OPEN_BOOK_ARTIFACT | 1 |
@@ -624,7 +622,6 @@ Grouped by series + from/to price + class, so a thousand identical listing artif
 | KXNBAPTSPROT | 0.0 | 0.825 | OPEN_BOOK_ARTIFACT | 1 |
 | KXNBAPTSPROT | 0.0 | 0.475 | OPEN_BOOK_ARTIFACT | 1 |
 | KXNBAREB | 0.0 | 0.23 | OPEN_BOOK_ARTIFACT | 1 |
-| KXNBASTOCK | 0.5 | 0.78 | YOUNG_SERIES | 1 |
 | KXNBASTOCK | 0.0 | 0.675 | OPEN_BOOK_ARTIFACT | 1 |
 | KXNBASTOCK | 0.0 | 0.355 | OPEN_BOOK_ARTIFACT | 1 |
 | KXNBASTOCKPROT | 0.0 | 0.485 | OPEN_BOOK_ARTIFACT | 1 |
@@ -778,36 +775,13 @@ Grouped by series + from/to price + class, so a thousand identical listing artif
 | KXNBAPTS | 0.0 | 0.11 | OPEN_BOOK_ARTIFACT | 1 |
 | KXJBLEAGUETOTAL | 0.0 | 0.13 | OPEN_BOOK_ARTIFACT | 1 |
 | KXITFSETWINNER | 0.0 | 0.435 | OPEN_BOOK_ARTIFACT | 1 |
-| KXNBA1HSPREAD | 0.5 | 0.15 | YOUNG_SERIES | 1 |
-| KXNBA1HSPREAD | 0.5 | 0.215 | YOUNG_SERIES | 1 |
-| KXNBA1HTOTAL | 0.935 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBA1HTOTAL | 0.92 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBA1HTOTAL | 0.895 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBA1HTOTAL | 0.87 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBA1HTOTAL | 0.815 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBA1HTOTAL | 0.745 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBA1HTOTAL | 0.71 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBA1HTOTAL | 0.5 | 0.68 | YOUNG_SERIES | 1 |
-| KXNBA1HTOTAL | 0.135 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBA1HTOTAL | 0.09 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBA1HTOTAL | 0.95 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBA1QSPREAD | 0.68 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBA1QTOTAL | 0.5 | 0.865 | YOUNG_SERIES | 1 |
 | KXNBA2HSPREAD | 0.235 | 0.5 | YOUNG_SERIES | 1 |
 | KXNBA2HSPREAD | 0.165 | 0.5 | YOUNG_SERIES | 1 |
 | KXNBA2HSPREAD | 0.35 | 0.5 | YOUNG_SERIES | 1 |
 | KXNBA2HSPREAD | 0.145 | 0.5 | YOUNG_SERIES | 1 |
 | KXNBA2HSPREAD | 0.105 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBA2HSPREAD | 0.5 | 0.655 | YOUNG_SERIES | 1 |
-| KXNBA2QSPREAD | 0.63 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBA2QSPREAD | 0.635 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBA2QTOTAL | 0.925 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBA2QTOTAL | 0.05 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBA3QSPREAD | 0.225 | 0.5 | YOUNG_SERIES | 1 |
 | KXNBA3QTOTAL | 0.505 | 0.94 | YOUNG_SERIES | 1 |
 | KXNBA3QTOTAL | 0.5 | 0.825 | YOUNG_SERIES | 1 |
-| KXNBA4QSPREAD | 0.5 | 0.665 | YOUNG_SERIES | 1 |
-| KXNBA4QSPREAD | 0.5 | 0.64 | YOUNG_SERIES | 1 |
 | KXNBA1HSPREAD | 0.0 | 0.17 | OPEN_BOOK_ARTIFACT | 1 |
 | KXNBA1HTOTAL | 0.0 | 0.225 | OPEN_BOOK_ARTIFACT | 1 |
 | KXNBA1QSPREAD | 0.0 | 0.225 | OPEN_BOOK_ARTIFACT | 1 |
@@ -929,13 +903,7 @@ Grouped by series + from/to price + class, so a thousand identical listing artif
 | KXNBA4QTOTAL | 0.0 | 0.31 | OPEN_BOOK_ARTIFACT | 1 |
 | KXNBA4QTOTAL | 0.0 | 0.475 | OPEN_BOOK_ARTIFACT | 1 |
 | KXNBA4QTOTAL | 0.0 | 0.105 | OPEN_BOOK_ARTIFACT | 1 |
-| KXNBAPRA | 0.5 | 0.72 | YOUNG_SERIES | 1 |
 | KXNBAPTS | 0.0 | 0.285 | OPEN_BOOK_ARTIFACT | 1 |
-| KXNBAREB | 0.5 | 0.75 | YOUNG_SERIES | 1 |
-| KXNBAREB | 0.145 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBAREB | 0.06 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBAREB | 0.72 | 0.5 | YOUNG_SERIES | 1 |
-| KXNBAREB | 0.75 | 0.5 | YOUNG_SERIES | 1 |
 | KXNBAREB | 0.0 | 0.435 | OPEN_BOOK_ARTIFACT | 1 |
 | KXISLTOTAL | 0.0 | 0.41 | OPEN_BOOK_ARTIFACT | 1 |
 | KXNBA1HTEAMTOTAL | 0.0 | 0.2 | OPEN_BOOK_ARTIFACT | 1 |
@@ -949,6 +917,7 @@ Grouped by series + from/to price + class, so a thousand identical listing artif
 ### Genuine >= $0.10 moves with news attribution
 | ID | Ticker | From $ | To $ | Move $ | News status |
 |---|---|---|---|---|---|
+| 652 | KXDEMOFUTHOURLY-26DEC26H02-UP | 0.695 | 0.86 | 0.165 | NO_NEWS_FOUND |
 | 777 | KXNBAGAME-26DEC28GSWPHX-GSW | 0.435 | 0.55 | 0.115 | NO_NEWS_FOUND |
 | 784 | KXNBAGAME-26DEC30WASTOR-WAS | 0.31 | 0.41 | 0.1 | NO_NEWS_FOUND |
 | 882 | KXNFLGAME-26DEC25LARSEA-LAR | 0.345 | 0.505 | 0.16 | LINKED |
@@ -967,6 +936,7 @@ Grouped by series + from/to price + class, so a thousand identical listing artif
 | 896 | KXNFLRSHYDS-26DEC25LARSEA-SEAJMIXON28-30 | 0.385 | 0.275 | -0.11 | NO_NEWS_FOUND |
 | 897 | KXNFLRSHYDS-26DEC25LARSEA-SEAJMIXON28-40 | 0.28 | 0.175 | -0.105 | NO_NEWS_FOUND |
 | 898 | KXNFLRSHYDSPROT-26DEC25LARSEA-SEAJMIXON28-10 | 0.505 | 0.79 | 0.285 | NO_NEWS_FOUND |
+| 899 | KXNFLRSHYDSPROT-26DEC25LARSEA-SEAJMIXON28-100 | 0.505 | 0.33 | -0.175 | NO_NEWS_FOUND |
 | 900 | KXNFLRSHYDSPROT-26DEC25LARSEA-SEAJMIXON28-15 | 0.505 | 0.665 | 0.16 | NO_NEWS_FOUND |
 | 901 | KXNFLRSHYDSPROT-26DEC25LARSEA-SEAJMIXON28-40 | 0.505 | 0.175 | -0.33 | NO_NEWS_FOUND |
 | 902 | KXNFLRSHYDSPROT-26DEC25LARSEA-SEAJMIXON28-50 | 0.505 | 0.305 | -0.2 | NO_NEWS_FOUND |
@@ -1007,6 +977,7 @@ Grouped by series + from/to price + class, so a thousand identical listing artif
 | 1112 | KXNBA2D-26DEC25DENGSW-GSWBWILLIAMS10 | 0.02 | 0.5 | 0.48 | NO_NEWS_FOUND |
 | 1137 | KXNBABLK-26DEC25DENGSW-DENCBRAUN0-2 | 0.06 | 0.505 | 0.445 | NO_NEWS_FOUND |
 | 1202 | KXNBAREB-26DEC25DENGSW-GSWCBASSEY28-6 | 0.31 | 0.5 | 0.19 | NO_NEWS_FOUND |
+| 1219 | KXNBASTOCK-26DEC25DENGSW-DENKDUNN8-2 | 0.5 | 0.78 | 0.28 | NO_NEWS_FOUND |
 | 1221 | KXNBASTOCK-26DEC25DENGSW-DENNJOKIC15-4 | 0.125 | 0.505 | 0.38 | NO_NEWS_FOUND |
 | 1375 | KXNFLREC-26DEC25LARSEA-SEAJMIXON28-2 | 0.32 | 0.51 | 0.19 | NEWS_FETCH_FAILED: HTTP Error 503: Service Unavailable |
 | 1376 | KXNFLREC-26DEC25LARSEA-SEAJMIXON28-5 | 0.05 | 0.225 | 0.175 | NEWS_FETCH_FAILED: HTTP Error 503: Service Unavailable |
@@ -1527,22 +1498,45 @@ Grouped by series + from/to price + class, so a thousand identical listing artif
 | 3051 | KXNBA3PT-26DEC26PORWAS-PORSHENDERSON00-4 | 0.085 | 0.5 | 0.415 | NEWS_FETCH_FAILED: HTTP Error 503: Service Unavailable |
 | 3052 | KXNBA3PT-26DEC26PORWAS-WASADYBANTSA4-4 | 0.04 | 0.5 | 0.46 | NEWS_FETCH_FAILED: HTTP Error 503: Service Unavailable |
 | 3060 | KXESOCCERGAME-26DEC260222NINJELMA-TIE | 0.385 | 0.5 | 0.115 | NO_NEWS_FOUND |
+| 3061 | KXNBA1HSPREAD-26DEC26PORWAS-POR11 | 0.5 | 0.15 | -0.35 | NO_NEWS_FOUND |
+| 3062 | KXNBA1HSPREAD-26DEC26PORWAS-POR7 | 0.5 | 0.215 | -0.285 | NO_NEWS_FOUND |
+| 3063 | KXNBA1HTOTAL-26DEC26PORWAS-100 | 0.935 | 0.5 | -0.435 | NO_NEWS_FOUND |
+| 3064 | KXNBA1HTOTAL-26DEC26PORWAS-102 | 0.92 | 0.5 | -0.42 | NO_NEWS_FOUND |
+| 3065 | KXNBA1HTOTAL-26DEC26PORWAS-104 | 0.895 | 0.5 | -0.395 | NO_NEWS_FOUND |
+| 3066 | KXNBA1HTOTAL-26DEC26PORWAS-106 | 0.87 | 0.5 | -0.37 | NO_NEWS_FOUND |
+| 3067 | KXNBA1HTOTAL-26DEC26PORWAS-110 | 0.815 | 0.5 | -0.315 | NO_NEWS_FOUND |
+| 3068 | KXNBA1HTOTAL-26DEC26PORWAS-114 | 0.745 | 0.5 | -0.245 | NO_NEWS_FOUND |
+| 3069 | KXNBA1HTOTAL-26DEC26PORWAS-116 | 0.71 | 0.5 | -0.21 | NO_NEWS_FOUND |
+| 3070 | KXNBA1HTOTAL-26DEC26PORWAS-118 | 0.5 | 0.68 | 0.18 | NO_NEWS_FOUND |
+| 3071 | KXNBA1HTOTAL-26DEC26PORWAS-124 | 0.135 | 0.5 | 0.365 | NO_NEWS_FOUND |
 | 3072 | KXNBA1HTOTAL-26DEC26PORWAS-126 | 0.11 | 0.5 | 0.39 | NO_NEWS_FOUND |
+| 3073 | KXNBA1HTOTAL-26DEC26PORWAS-128 | 0.09 | 0.5 | 0.41 | NO_NEWS_FOUND |
 | 3074 | KXNBA1HTOTAL-26DEC26PORWAS-130 | 0.1 | 0.5 | 0.4 | NO_NEWS_FOUND |
 | 3075 | KXNBA1HTOTAL-26DEC26PORWAS-134 | 0.045 | 0.495 | 0.45 | NO_NEWS_FOUND |
+| 3076 | KXNBA1HTOTAL-26DEC26PORWAS-98 | 0.95 | 0.5 | -0.45 | NO_NEWS_FOUND |
+| 3077 | KXNBA1QSPREAD-26DEC26PORWAS-POR4 | 0.68 | 0.5 | -0.18 | NO_NEWS_FOUND |
 | 3078 | KXNBA1QTOTAL-26DEC26PORWAS-46 | 0.95 | 0.5 | -0.45 | NO_NEWS_FOUND |
 | 3079 | KXNBA1QTOTAL-26DEC26PORWAS-50 | 0.49 | 0.865 | 0.375 | NO_NEWS_FOUND |
+| 3080 | KXNBA1QTOTAL-26DEC26PORWAS-52 | 0.5 | 0.865 | 0.365 | NO_NEWS_FOUND |
 | 3081 | KXNBA2D-26DEC26PORWAS-PORTCAMARA33 | 0.04 | 0.5 | 0.46 | NO_NEWS_FOUND |
+| 3087 | KXNBA2HSPREAD-26DEC26PORWAS-WAS2 | 0.5 | 0.655 | 0.155 | NO_NEWS_FOUND |
 | 3088 | KXNBA2HTOTAL-26DEC26PORWAS-109 | 0.715 | 0.275 | -0.44 | NO_NEWS_FOUND |
 | 3089 | KXNBA2HTOTAL-26DEC26PORWAS-113 | 0.37 | 0.64 | 0.27 | NO_NEWS_FOUND |
 | 3090 | KXNBA2HTOTAL-26DEC26PORWAS-95 | 0.5 | 0.885 | 0.385 | NO_NEWS_FOUND |
 | 3091 | KXNBA2HTOTAL-26DEC26PORWAS-99 | 0.5 | 0.865 | 0.365 | NO_NEWS_FOUND |
+| 3092 | KXNBA2QSPREAD-26DEC26PORWAS-POR6 | 0.63 | 0.5 | -0.13 | NO_NEWS_FOUND |
 | 3093 | KXNBA2QSPREAD-26DEC26PORWAS-WAS2 | 0.66 | 0.5 | -0.16 | NO_NEWS_FOUND |
+| 3094 | KXNBA2QSPREAD-26DEC26PORWAS-WAS3 | 0.635 | 0.5 | -0.135 | NO_NEWS_FOUND |
+| 3095 | KXNBA2QTOTAL-26DEC26PORWAS-48 | 0.925 | 0.5 | -0.425 | NO_NEWS_FOUND |
 | 3096 | KXNBA2QTOTAL-26DEC26PORWAS-56 | 0.295 | 0.56 | 0.265 | NO_NEWS_FOUND |
 | 3097 | KXNBA2QTOTAL-26DEC26PORWAS-68 | 0.5 | 0.07 | -0.43 | NO_NEWS_FOUND |
+| 3098 | KXNBA2QTOTAL-26DEC26PORWAS-70 | 0.05 | 0.5 | 0.45 | NO_NEWS_FOUND |
 | 3099 | KXNBA3PT-26DEC26PORWAS-WASASARR20-3 | 0.09 | 0.5 | 0.41 | NO_NEWS_FOUND |
 | 3100 | KXNBA3QSPREAD-26DEC26PORWAS-POR10 | 0.5 | 0.11 | -0.39 | NO_NEWS_FOUND |
+| 3101 | KXNBA3QSPREAD-26DEC26PORWAS-POR4 | 0.225 | 0.5 | 0.275 | NO_NEWS_FOUND |
 | 3102 | KXNBA3QSPREAD-26DEC26PORWAS-POR6 | 0.5 | 0.18 | -0.32 | NO_NEWS_FOUND |
+| 3105 | KXNBA4QSPREAD-26DEC26PORWAS-WAS2 | 0.5 | 0.665 | 0.165 | NO_NEWS_FOUND |
+| 3106 | KXNBA4QSPREAD-26DEC26PORWAS-WAS3 | 0.5 | 0.64 | 0.14 | NO_NEWS_FOUND |
 | 3107 | KXNBA4QTOTAL-26DEC26PORWAS-42 | 0.945 | 0.5 | -0.445 | NO_NEWS_FOUND |
 | 3108 | KXNBA4QTOTAL-26DEC26PORWAS-46 | 0.895 | 0.5 | -0.395 | NO_NEWS_FOUND |
 | 3109 | KXNBA4QTOTAL-26DEC26PORWAS-52 | 0.29 | 0.55 | 0.26 | NO_NEWS_FOUND |
@@ -1751,6 +1745,12 @@ Grouped by series + from/to price + class, so a thousand identical listing artif
 | 4139 | KXNBA4QTOTAL-26DEC26PORWAS-52 | 0.5 | 0.31 | -0.19 | NO_NEWS_FOUND |
 | 4140 | KXNBA4QTOTAL-26DEC26PORWAS-56 | 0.38 | 0.215 | -0.165 | NO_NEWS_FOUND |
 | 4141 | KXNBAAST-26DEC26CHAATL-CHARKALKBRENNER11-2 | 0.5 | 0.755 | 0.255 | NO_NEWS_FOUND |
+| 4142 | KXNBAPRA-26DEC26INDUTA-UTABSENSABAUGH28-20 | 0.5 | 0.72 | 0.22 | NO_NEWS_FOUND |
+| 4144 | KXNBAREB-26DEC26INDUTA-INDKOUBRE10-4 | 0.5 | 0.75 | 0.25 | NO_NEWS_FOUND |
+| 4145 | KXNBAREB-26DEC26INDUTA-INDKOUBRE10-6 | 0.145 | 0.5 | 0.355 | NO_NEWS_FOUND |
+| 4146 | KXNBAREB-26DEC26INDUTA-INDKOUBRE10-8 | 0.06 | 0.5 | 0.44 | NO_NEWS_FOUND |
+| 4147 | KXNBAREB-26DEC26INDUTA-INDPSIAKAM43-6 | 0.72 | 0.5 | -0.22 | NO_NEWS_FOUND |
+| 4148 | KXNBAREB-26DEC26INDUTA-UTAKGEORGE3-4 | 0.75 | 0.5 | -0.25 | NO_NEWS_FOUND |
 | 4150 | KXALEAGUETOTAL-26DEC26WESNUJ-7 | 0.065 | 0.5 | 0.435 | NO_NEWS_FOUND |
 | 4151 | KXEBASKETBALLGAME-26DEC260604DONODAVI-DAVI | 0.505 | 0.255 | -0.25 | NO_NEWS_FOUND |
 | 4152 | KXEBASKETBALLGAME-26DEC260604DONODAVI-DONO | 0.505 | 0.26 | -0.245 | NO_NEWS_FOUND |
@@ -1825,54 +1825,54 @@ Grouped by series + from/to price + class, so a thousand identical listing artif
 ### Tick-store book-quality audit (the deeper root cause)
 | Metric | Ticks | Share |
 |---|---|---|
-| Total ticks stored | 36774 | 100.0% |
-| Live two-sided book (0 < bid <= ask < 1) | 6503 | 17.7% |
-| Empty book reported as bid 0 / ask 0 | 20702 | 56.3% |
-| Empty book reported as bid 0 / ask 100 | 6161 | 16.8% |
-| Stored with no mid (post-fix behaviour) | 0 | 0.0% |
+| Total ticks stored | 40507 | 100.0% |
+| Live two-sided book (0 < bid <= ask < 1) | 10236 | 25.3% |
+| Empty book reported as bid 0 / ask 0 | 20702 | 51.1% |
+| Empty book reported as bid 0 / ask 100 | 6161 | 15.2% |
+| Stored with no mid (post-fix behaviour) | 30271 | 74.7% |
 
-30271 of 36774 ticks (82.3%) came from a book with no real quote. Averaging an empty book produced $0.00 and $0.50 prices that never traded. Two changes land with this report: (1) `record_tick` now stores a mid only when 0 < bid <= ask < 1, and (2) the collector ticks only markets with a live book, counting the rest as a liquidity statistic instead of writing them as prices. Historical ticks are preserved; every analysis below ignores dead-book rows.
+30271 of 40507 ticks (74.7%) came from a book with no real quote. Averaging an empty book produced $0.00 and $0.50 prices that never traded. Two changes land with this report: (1) `record_tick` now stores a mid only when 0 < bid <= ask < 1, and (2) the collector ticks only markets with a live book, counting the rest as a liquidity statistic instead of writing them as prices. Historical ticks are preserved; every analysis below ignores dead-book rows.
 
 ## Time-to-close volatility (the price-vs-time question)
 Per-hour absolute mid-price movement, bucketed by hours remaining before contract close. Empty-book ticks (mid exactly $0.00, i.e. no bid and no ask) are counted, never averaged in as prices.
 | Bucket | Hours to close (lo–hi) | Obs | Mean |Δmid|/h | Median |Δmid|/h | Mean tick gap (h) |
 |---|---|---|---|---|---|
-| 1 | -5.2–61.5 | 907 | 0.1235 | 0.0168 | 1.2 |
-| 2 | 61.5–65.6 | 907 | 0.0125 | 0.0072 | 0.92 |
-| 3 | 65.6–84.6 | 907 | 0.0124 | 0.0072 | 1.3 |
-| 4 | 84.6–202.8 | 907 | 0.0171 | 0.0088 | 2.5 |
-| 5 | 202.8–404.8 | 910 | 0.0058 | 0.0 | 3.33 |
+| 1 | -25.2–50.1 | 1654 | 0.0512 | 0.0 | 1.99 |
+| 2 | 50.1–66.0 | 1654 | 0.0242 | 0.0064 | 1.65 |
+| 3 | 66.0–165.6 | 1654 | 0.0151 | 0.0086 | 1.91 |
+| 4 | 165.6–187.6 | 1654 | 0.0004 | 0.0 | 0.94 |
+| 5 | 187.6–404.8 | 1655 | 0.0032 | 0.0 | 5.06 |
 
-Ticks examined: 36774; of those with a zero-empty book: 30271. A monotone rise in |Δmid|/h as hours-to-close fall supports the convergence hypothesis; flat or falling volatility near expiry supports the opposite (prices already resolved, or illiquid noise). One collect sample is not enough to conclude — the table is regenerated every run so the slope becomes testable.
+Ticks examined: 40507; of those with a zero-empty book: 30271. A monotone rise in |Δmid|/h as hours-to-close fall supports the convergence hypothesis; flat or falling volatility near expiry supports the opposite (prices already resolved, or illiquid noise). One collect sample is not enough to conclude — the table is regenerated every run so the slope becomes testable.
 
 ## Per-contract time-price summaries (sample)
 | Ticker | Ticks | First $ | Last $ | Range $ |
 |---|---|---|---|---|
-| KXAAAGASCDAK-26DEC26-LD | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAK-26DEC26-LI | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAK-26DEC26-MC | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAK-26DEC26-SD | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAK-26DEC26-SI | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAL-26DEC26-LD | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAL-26DEC26-LI | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAL-26DEC26-MC | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAL-26DEC26-SD | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAL-26DEC26-SI | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAR-26DEC26-LD | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAR-26DEC26-LI | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAR-26DEC26-MC | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAR-26DEC26-SD | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAR-26DEC26-SI | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAZ-26DEC26-LD | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAZ-26DEC26-LI | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAZ-26DEC26-MC | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAZ-26DEC26-SD | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDAZ-26DEC26-SI | 1 | 0.5 | 0.5 | 0.0 |
+| KXAAAGASCDAK-26DEC26-LD | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAK-26DEC26-LI | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAK-26DEC26-MC | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAK-26DEC26-SD | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAK-26DEC26-SI | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAL-26DEC26-LD | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAL-26DEC26-LI | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAL-26DEC26-MC | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAL-26DEC26-SD | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAL-26DEC26-SI | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAR-26DEC26-LD | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAR-26DEC26-LI | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAR-26DEC26-MC | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAR-26DEC26-SD | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAR-26DEC26-SI | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAZ-26DEC26-LD | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAZ-26DEC26-LI | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAZ-26DEC26-MC | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAZ-26DEC26-SD | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDAZ-26DEC26-SI | 1 | 0.0 | 0.0 | 0.0 |
 | KXAAAGASCDCA-26DEC26-LD | 1 | 0.0 | 0.0 | 0.0 |
 | KXAAAGASCDCA-26DEC26-LI | 1 | 0.0 | 0.0 | 0.0 |
 | KXAAAGASCDCA-26DEC26-MC | 1 | 0.0 | 0.0 | 0.0 |
-| KXAAAGASCDCA-26DEC26-SD | 1 | 0.5 | 0.5 | 0.0 |
-| KXAAAGASCDCA-26DEC26-SI | 1 | 0.5 | 0.5 | 0.0 |
+| KXAAAGASCDCA-26DEC26-SD | 1 | 0.0 | 0.0 | 0.0 |
+| KXAAAGASCDCA-26DEC26-SI | 1 | 0.0 | 0.0 | 0.0 |
 | KXAAAGASCDCO-26DEC26-LD | 1 | 0.0 | 0.0 | 0.0 |
 | KXAAAGASCDCO-26DEC26-LI | 1 | 0.0 | 0.0 | 0.0 |
 | KXAAAGASCDCO-26DEC26-MC | 1 | 0.0 | 0.0 | 0.0 |
@@ -1880,7 +1880,7 @@ Ticks examined: 36774; of those with a zero-empty book: 30271. A monotone rise i
 | KXAAAGASCDCO-26DEC26-SI | 1 | 0.0 | 0.0 | 0.0 |
 | KXAAAGASCDCT-26DEC26-LD | 1 | 0.0 | 0.0 | 0.0 |
 | KXAAAGASCDCT-26DEC26-LI | 1 | 0.0 | 0.0 | 0.0 |
-| KXAAAGASCDCT-26DEC26-MC | 1 | 0.475 | 0.475 | 0.0 |
+| KXAAAGASCDCT-26DEC26-MC | 1 | 0.0 | 0.0 | 0.0 |
 | KXAAAGASCDCT-26DEC26-SD | 1 | 0.0 | 0.0 | 0.0 |
 | KXAAAGASCDCT-26DEC26-SI | 1 | 0.0 | 0.0 | 0.0 |
 | KXAAAGASCDDE-26DEC26-LD | 1 | 0.0 | 0.0 | 0.0 |

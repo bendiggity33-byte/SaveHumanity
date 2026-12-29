@@ -1,6 +1,6 @@
 # PRICE MOVE AUDIT — how many '>=$0.10 moves' are real?
 
-Generated: 2026-12-29T02:54:00Z · UID h3f7a2c95d1 · session arena/00b08ac8
+Generated: 2026-12-29T03:14:07Z · UID h3f7a2c95d1 · session arena/00b08ac8
 
 ## Headline
 
@@ -85,13 +85,13 @@ Generated: 2026-12-29T02:54:00Z · UID h3f7a2c95d1 · session arena/00b08ac8
 
 | bucket | hours to close | n obs | mean \|Δ\|/h | median \|Δ\|/h |
 |---|---|---|---|---|
-| 1 | -24.5 – 50.8 | 1546 | 0.0547 | 0.0000 |
-| 2 | 50.8 – 65.8 | 1546 | 0.0258 | 0.0072 |
-| 3 | 65.8 – 145.1 | 1546 | 0.0147 | 0.0086 |
-| 4 | 145.3 – 187.6 | 1546 | 0.0019 | 0.0000 |
-| 5 | 187.6 – 404.8 | 1546 | 0.0034 | 0.0000 |
+| 1 | -25.2 – 50.1 | 1654 | 0.0512 | 0.0000 |
+| 2 | 50.1 – 66.0 | 1654 | 0.0242 | 0.0064 |
+| 3 | 66.0 – 165.6 | 1654 | 0.0151 | 0.0086 |
+| 4 | 165.6 – 187.6 | 1654 | 0.0004 | 0.0000 |
+| 5 | 187.6 – 404.8 | 1655 | 0.0032 | 0.0000 |
 
-Closest-to-close bucket moves 0.0547 per hour vs 0.0034 far from close (x16.1). Empty-book ticks skipped: 30271 of 39966.
+Closest-to-close bucket moves 0.0512 per hour vs 0.0032 far from close (x16.0). Empty-book ticks skipped: 30271 of 40507.
 
 ## Method
 

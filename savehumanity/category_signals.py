@@ -244,7 +244,13 @@ def evaluate_rain_month(conn, cfg, *, mode: str = "collect", kalshi_client=None,
         conn.commit()
         summary["weather_rain_month_signals"] += 1
     summary["weather_rain_month_considered"] = considered
-    return summary
+    # Return a SEPARATE dict: the pipeline stores this under
+    # summary["category_weather"], and handing back the shared summary would make
+    # the run summary self-referential (json.dump -> "Circular reference
+    # detected", which broke the CI seed smoke run on 2026-12-29).
+    return {k: summary[k] for k in
+            ("weather_rain_month_considered", "weather_rain_month_evaluated",
+             "weather_rain_month_signals", "weather_rain_month_skipped")}
 
 
 def _duplicate_signal(conn, ticker, strategy_id, side, p_model, price) -> bool:
