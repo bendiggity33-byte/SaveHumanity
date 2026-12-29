@@ -21,22 +21,22 @@ jobs:
           set +e
           python -m pytest tests/ -q -rA > /tmp/pytest.log 2>&1
           status=$?
-          if [ "$status" -ne 0 ]; then
-            python3 - <<'PY'
-            from pathlib import Path
-            lines = Path('/tmp/pytest.log').read_text(errors='replace').splitlines()
-            failures = [line for line in lines if line.startswith(('FAILED ', 'ERROR '))]
-            if not failures:
-                print('::error::pytest failed without a FAILED/ERROR summary; inspect /tmp/pytest.log tail')
-                print('\n'.join(lines[-80:]))
-            for line in failures:
-                # GitHub workflow commands interpret %, CR and LF in messages.
-                message = line[:1500].replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
-                print('::error::' + message)
-            PY
-          else
-            tail -20 /tmp/pytest.log
-          fi
+          STATUS="$status" python3 - <<'PY'
+          import os
+          from pathlib import Path
+          lines = Path('/tmp/pytest.log').read_text(errors='replace').splitlines()
+          if os.environ['STATUS'] == '0':
+              print('\n'.join(lines[-20:]))
+          else:
+              failures = [line for line in lines if line.startswith(('FAILED ', 'ERROR '))]
+              if not failures:
+                  print('::error::pytest failed without a FAILED/ERROR summary; inspect /tmp/pytest.log tail')
+                  print('\n'.join(lines[-80:]))
+              for line in failures:
+                  # GitHub workflow commands interpret %, CR and LF in messages.
+                  message = line[:1500].replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+                  print('::error::' + message)
+          PY
           exit "$status"
       - name: Offline seed pipeline smoke run
         run: |
