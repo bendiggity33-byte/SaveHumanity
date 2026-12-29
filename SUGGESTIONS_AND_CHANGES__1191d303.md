@@ -9,7 +9,7 @@
   redirect/host refusal, and fail-soft per-source errors.
 - Added an exact-match-only exploratory Monte Carlo baseline and a report that
   separates it from registered strategies and realized ROI.
-- Added dispatch-only Actions automation restricted to this session branch,
+- Added dispatch/push Actions automation restricted to this session branch,
   with artifact backup and loud persistence failure.
 
 ## Proposed next experiments (not implemented or promoted here)

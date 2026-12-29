@@ -30,8 +30,8 @@ the concurrent work in issues #294–#299.
 - `tests/test_kalshi40_1191d303.py` — 15 offline tests covering safety,
   pagination, provenance, parsers, durable artifacts, deterministic simulation,
   CLI reporting, and the absence of production/order paths.
-- `.github/workflows/kalshi40-1191d303-capture.yml` — dispatch-only, current
-  session-branch-only writer, public sources, artifact backup, loud total-
+- `.github/workflows/kalshi40-1191d303-capture.yml` — dispatch/push-triggered,
+  current session-branch-only writer, public sources, artifact backup, loud total-
   outage failure, and fresh-origin retry overlay.
 
 ## Verification completed locally
@@ -50,8 +50,10 @@ the concurrent work in issues #294–#299.
 
 ## Live checkpoint / resume
 
-1. Push this branch and dispatch `.github/workflows/kalshi40-1191d303-capture.yml`
-   with `--ref arena/1191d303-savehumanity` (or the GitHub Actions UI).
+1. Push this branch. The workflow's push trigger is restricted to
+   `arena/1191d303-savehumanity` and its three capture-pack files, so it runs
+   without requiring the file to land on `main`; manual dispatch is also
+   available after GitHub registers the workflow.
 2. Inspect the run's manifest validation and uploaded backup. Do not infer live
    success from a workflow conclusion alone; check the resulting commit and
    `data/kalshi40_1191d303/latest_manifest.json`.

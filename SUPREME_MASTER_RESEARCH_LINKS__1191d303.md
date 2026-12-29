@@ -8,7 +8,7 @@
 | Claim / coordination | https://github.com/bendiggity33-byte/SaveHumanity/issues/313 |
 | Capture and analysis module | https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/1191d303-savehumanity/savehumanity/kalshi40_1191d303.py |
 | Offline regression tests | https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/1191d303-savehumanity/tests/test_kalshi40_1191d303.py |
-| Dispatch workflow | https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/1191d303-savehumanity/.github/workflows/kalshi40-1191d303-capture.yml |
+| Dispatch/push workflow | https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/1191d303-savehumanity/.github/workflows/kalshi40-1191d303-capture.yml |
 | Durable capture directory | https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/1191d303-savehumanity/data/kalshi40_1191d303 |
 | Latest manifest | https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/1191d303-savehumanity/data/kalshi40_1191d303/latest_manifest.json |
 | Machine-readable analysis | https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/1191d303-savehumanity/data/kalshi40_1191d303/analysis.json |

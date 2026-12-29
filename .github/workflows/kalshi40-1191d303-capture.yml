@@ -1,8 +1,8 @@
 name: Kalshi 4.0 isolated public-GET capture (1191d303)
 # Session arena/1191d303-savehumanity / issue #313.
-# Dispatch only: no schedule and no credentials are needed.  The workflow is
-# deliberately restricted to the current session branch so it cannot become a
-# second writer to main or to another agent's branch.  It reads public Kalshi
+# Dispatch/push only: no schedule and no credentials are needed.  The workflow
+# is deliberately restricted to the current session branch so it cannot become
+# a second writer to main or to another agent's branch.  It reads public Kalshi
 # DEMO read markets, ESPN scoreboards, and NWS forecasts; it has no order path.
 on:
   workflow_dispatch:
@@ -17,6 +17,13 @@ on:
         required: false
         default: false
         type: boolean
+  push:
+    branches:
+      - arena/1191d303-savehumanity
+    paths:
+      - .github/workflows/kalshi40-1191d303-capture.yml
+      - savehumanity/kalshi40_1191d303.py
+      - tests/test_kalshi40_1191d303.py
 
 permissions:
   contents: write

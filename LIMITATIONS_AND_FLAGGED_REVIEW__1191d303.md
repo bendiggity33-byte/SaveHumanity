@@ -24,7 +24,7 @@
    hints are used only for `Other` and are marked `title_heuristic_unverified`.
    Market titles are not independent news verification for culture, politics,
    elections, or mentions.
-7. **Workflow persistence:** the dispatch workflow writes only its session
+7. **Workflow persistence:** the dispatch/push workflow writes only its session
    paths on `arena/1191d303-savehumanity`, but a push race can still lose a bot
    commit if all retries fail. It uploads a backup and exits nonzero rather
    than silently claiming durable persistence. Canonical fleet consolidation
