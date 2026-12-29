@@ -1,0 +1,85 @@
+{
+  "prereg_id": "PREREG_cf88b81b_category_calibration",
+  "session": "arena/cf88b81b-savehumanity",
+  "issue": "https://github.com/bendiggity33-byte/SaveHumanity/issues/302",
+  "frozen_at_utc": "2026-12-29T02:43:31Z",
+  "status": "FROZEN BEFORE ANY CATEGORY-LEVEL ANALYSIS RUN. Do not edit thresholds, categories, hypotheses, the eligibility rule, or the data source after the first run. New hypotheses go in a new prereg file (PREREG_cf88b81b_*_v2.json).",
+  "purpose": "Category-specific calibration and tradability check for NON-SPORTS Kalshi categories (weather, culture, elections, politics, mentions, economics, crypto, finance, commodities, companies, tech/science). Sports are out of scope here (covered by the existing sports pipeline and #280).",
+  "data_sources": {
+    "stored_db": {
+      "path": "data/savehumanity.db",
+      "access": "read-only (sqlite URI mode=ro); never written",
+      "tables": ["markets", "price_ticks", "price_moves", "market_resolutions"],
+      "use": "coverage, two-sided book share, spread, mid volatility, >=$0.10 move counts and news-link status per category"
+    },
+    "settled_entries": {
+      "origin": "branch arena/04453c81-savehumanity (issue #280), files data/settled_history/entries__sh04453c81.jsonl.gz and settled_markets__sh04453c81.jsonl.gz",
+      "access": "read-only copy supplied to the analysis by path; the analysis records the git blob SHA of each input",
+      "use": "executable YES/NO quotes at fixed horizons before close (15m, 60m, 1440m) joined to the exchange-verified result"
+    }
+  },
+  "universe_and_eligibility": {
+    "documented_runner_block": ["Sports", "Elections", "Politics", "Culture", "Tech and Science", "Mentions"],
+    "documented_source": "reports/LIMITATIONS.md rows 62-64 and issue #110: Kalshi 403 'Trading is not currently allowed in Washington' for these categories on the Actions runner",
+    "rule": "A category is ELIGIBLE_FOR_STRATEGY_TEST only if ALL hold: (a) it is NOT in documented_runner_block; (b) it has n_ok_60m >= MIN_N; (c) its two-sided share at entry >= MIN_TWO_SIDED_SHARE. Otherwise it is RESEARCH_ONLY with the failing reason recorded.",
+    "categories_in_scope_labels": ["Climate and Weather", "Economics", "Financials", "Commodities", "Crypto", "Companies", "Science and Technology", "Politics", "Entertainment", "Elections", "Mentions"]
+  },
+  "constants": {
+    "MIN_N": 100,
+    "MIN_TWO_SIDED_SHARE": 0.25,
+    "horizons_minutes": [15, 60, 1440],
+    "primary_horizon_minutes": 60,
+    "reliability_bins": 10,
+    "ci_level": 0.95,
+    "wilson_z": 1.959964,
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20261229,
+    "naive_forecast": 0.5
+  },
+  "entry_rule": "Only status == 'ok' rows (executable two-sided quote at entry: 0 < yes_bid <= yes_ask < 1 at the last candle ending at or before close - horizon). mid = (yes_bid + yes_ask) / 2. Rows excluded for not_two_sided_at_entry or no_candle_before_horizon are counted, never imputed.",
+  "outcome_rule": "result == 'yes' -> y = 1; result == 'no' -> y = 0. Markets without a verified yes/no result are excluded and counted.",
+  "hypotheses": [
+    {
+      "id": "H-C1",
+      "statement": "Entry mid carries information about the outcome: Brier(mid, y) < Brier(0.5, y) for each eligible category.",
+      "test": "Brier scores on the primary horizon; pass if the difference is negative AND its bootstrap 95% CI excludes 0.",
+      "falsified_if": "difference >= 0 or CI includes 0, at n >= MIN_N."
+    },
+    {
+      "id": "H-C2",
+      "statement": "Entry mids are calibrated: |mean(mid) - mean(y)| <= 0.05 in each category at n >= MIN_N, and each reliability bin's Wilson 95% CI contains the bin's mean mid.",
+      "test": "Compute calibration gap and per-bin Wilson CI on the primary horizon.",
+      "falsified_if": "gap > 0.05 OR any populated bin (n_bin >= 10) whose Wilson CI excludes its mean mid."
+    },
+    {
+      "id": "H-C3",
+      "statement": "Information accrues toward the close: Brier(15m) < Brier(60m) < Brier(1440m) for each category with n >= MIN_N at all three horizons.",
+      "test": "Compare Brier at the three horizons on the same market set (markets present at all three horizons only).",
+      "falsified_if": "the ordering fails on the common set."
+    },
+    {
+      "id": "H-C4",
+      "statement": "Tradability is not the binding constraint for non-sports categories: at least 25% of non-sports entries have a two-sided book at entry.",
+      "test": "two_sided_share = n_ok / (n_ok + n_not_two_sided) per category at the primary horizon.",
+      "falsified_if": "share < 0.25 in a category (recorded as a finding; the category is then RESEARCH_ONLY)."
+    },
+    {
+      "id": "H-C5",
+      "statement": "Longshot bias: in each eligible category, outcomes at entry mids in [0.03, 0.15] occur less often than the mid implies (yes-rate < mean mid), i.e. buying NO on longshots is not systematically negative.",
+      "test": "Bin-level yes-rate minus mean mid for mids in [0.03, 0.15]; require n_bin >= 30.",
+      "falsified_if": "the CI of the yes-rate minus mean mid includes 0 or is positive, at n_bin >= 30."
+    }
+  ],
+  "decision_rules": {
+    "insufficient_n": "A category with n_ok_60m < MIN_N reports every hypothesis as INSUFFICIENT_N with the additional n needed for a +/-0.05 proportion CI at p=0.5 (385 for a 95% CI). No conclusion is drawn.",
+    "no_post_hoc_rescue": "A failed hypothesis is recorded as FALSIFIED. It is not re-tested on a different horizon, bin width, or subset. Any follow-up needs a new prereg file.",
+    "gross_of_fees": "All returns and PnL are gross of fees. The Kalshi fee schedule is not verified here; break-even fee is reported where a return is computed."
+  },
+  "known_limitations": [
+    "DEMO venue: demo prices may not reflect production price formation.",
+    "Non-sports settled entries are sparse. The DB price_ticks table holds almost no quotes for resolved tickers (9 ticks for 600 resolutions), so the analysis uses the #280 entries file for calibration and the DB only for coverage and movement.",
+    "Elections and Mentions labels do not appear in the #280 settled sample under their own category name; they are reported as NO_DATA rather than merged into another category.",
+    "Settled-market sample is a convenience sample of what the public listing returns; survivorship is unknown.",
+    "Results describe a 2026-12-26..2026-12-29 window only; no generalization to other periods is claimed."
+  ]
+}

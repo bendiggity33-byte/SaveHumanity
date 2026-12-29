@@ -1,0 +1,94 @@
+name: Non-sports settled + quote collector (read-only, no secrets)
+
+# Issue #302, session arena/cf88b81b. Series-scoped PUBLIC GET collection of
+# settled outcomes and pre-close quotes for non-sports categories (politics,
+# elections, mentions, entertainment, science and technology, companies), then
+# the pre-registered v2 calibration (strategies_prereg/PREREG_cf88b81b_category_calibration_v2_series_frame.json).
+# It needs NO secrets, sends NO signed request, and never calls an order endpoint.
+# DEMO read host only (external-api-read.demo.kalshi.co; the legacy host returns 410).
+# Manual dispatch, plus a branch-scoped push trigger so the run can start from this
+# session branch before the workflow is on the default branch. The result commit
+# carries [skip ci] so it cannot re-trigger itself.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["arena/cf88b81b-savehumanity"]
+    paths:
+      - ".github/workflows/nonsports-settled__cf88b81b.yml"
+      - "savehumanity/nonsports_settled__cf88b81b.py"
+      - "savehumanity/category_research__cf88b81b.py"
+      - "tests/test_nonsports_settled__cf88b81b.py"
+      - "tests/test_category_research__cf88b81b.py"
+      - "strategies_prereg/PREREG_cf88b81b_category_calibration_v2_series_frame.json"
+
+permissions:
+  contents: write  # commits only data/category_research/ and the v2 category report
+
+concurrency:
+  group: nonsports-settled-cf88b81b
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest
+
+      - name: Offline self-tests (no network)
+        run: python -m pytest tests/test_nonsports_settled__cf88b81b.py tests/test_category_research__cf88b81b.py -q
+
+      - name: Series-scoped public collection (GET only, demo read host, no credentials)
+        run: python -m savehumanity.nonsports_settled__cf88b81b --candle-cap 800 --max-market-pages 20
+
+      - name: Pre-registered v2 calibration (read-only DB + collected entries)
+        run: |
+          python -m savehumanity.category_research__cf88b81b \
+            --db data/savehumanity.db \
+            --settled-dir data/category_research \
+            --entries-name nonsports_entries__cf88b81b.jsonl.gz \
+            --markets-name nonsports_markets__cf88b81b.jsonl.gz \
+            --settled-source-commit "${GITHUB_SHA}@actions-run-${GITHUB_RUN_ID}" \
+            --frame-label v2_series_frame \
+            --out-json data/category_research/category_research_v2__cf88b81b.json \
+            --out-md reports/CATEGORY_RESEARCH_V2__cf88b81b.md
+
+      - name: Commit results to this branch (always, including failures)
+        if: always()
+        run: |
+          git config user.name "arena-nonsports-collector"
+          git config user.email "arena-nonsports-collector@users.noreply.github.com"
+          git add data/category_research reports/CATEGORY_RESEARCH_V2__cf88b81b.md
+          if git diff --cached --quiet; then
+            echo "No change to commit."
+            exit 0
+          fi
+          git commit -m "chore(#302): non-sports settled collection run ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            sleep $((i * 3))
+          done
+          echo "::error::push failed after retries"
+          exit 1
+
+      - name: Job summary
+        if: always()
+        run: |
+          if [ -f data/category_research/nonsports_run_log__cf88b81b.jsonl ]; then
+            tail -n 1 data/category_research/nonsports_run_log__cf88b81b.jsonl | python3 -c "import json,sys; s=json.loads(sys.stdin.read())['summary']; print({k:v for k,v in s.items() if k!='series'})" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No collection summary written." >> "$GITHUB_STEP_SUMMARY"
+          fi
