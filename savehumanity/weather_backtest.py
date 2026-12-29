@@ -35,6 +35,12 @@ from pathlib import Path
 
 MIN_HELDOUT_YEARS = 3
 DEFAULT_CUTOFF = 2022
+# A pair is degenerate when the held-out outcome never varies, or the model's
+# probability never varies. Saturation makes Brier look perfect (predict 1.0,
+# observe 1.0) while carrying zero information: the first real-data run scored
+# Brier 3.8e-07 purely because every city-months row said "it will rain" and it
+# did. Such pairs are reported but excluded from the skill aggregate.
+DEGENERATE_P_EPS = 0.99
 
 
 def _load_rows(conn) -> list[dict]:
@@ -48,6 +54,14 @@ def _load_rows(conn) -> list[dict]:
 
 def _p_window(p_day: float, n_days: int) -> float:
     return 1.0 - (1.0 - p_day) ** n_days
+
+
+def _train_outcome_rate(train: dict) -> float:
+    """Fraction of training years in which the month had >= 1 rain day."""
+    years = list(train.values())
+    if not years:
+        return 0.5
+    return sum(1 for v in years if v["wet"] > 0) / len(years)
 
 
 def backtest(conn, *, cutoff: int = DEFAULT_CUTOFF) -> dict:
@@ -76,6 +90,17 @@ def backtest(conn, *, cutoff: int = DEFAULT_CUTOFF) -> dict:
             continue
         brier = sum((o["p"] - o["outcome"]) ** 2 for o in obs) / len(obs)
         base = sum((0.5 - o["outcome"]) ** 2 for o in obs) / len(obs)
+        # Reference that a saturated model cannot beat: the TRAIN-window outcome
+        # rate applied to every held-out year. Brier Skill Score against it is
+        # the honest "does the model add information" number.
+        train_rate = _train_outcome_rate(train)
+        ref = sum((train_rate - o["outcome"]) ** 2 for o in obs) / len(obs)
+        outcome_varies = len({o["outcome"] for o in obs}) > 1
+        p_varies = any(o["p"] < DEGENERATE_P_EPS for o in obs) and \
+            any(o["p"] > 1 - DEGENERATE_P_EPS for o in obs)
+        saturated = all(o["p"] >= DEGENERATE_P_EPS or o["p"] <= 1 - DEGENERATE_P_EPS
+                        for o in obs)
+        degenerate = (not outcome_varies) or saturated or (not p_varies)
         ll = -sum(o["outcome"] * math.log(max(o["p"], 1e-9))
                   + (1 - o["outcome"]) * math.log(max(1 - o["p"], 1e-9))
                   for o in obs) / len(obs)
@@ -88,16 +113,22 @@ def backtest(conn, *, cutoff: int = DEFAULT_CUTOFF) -> dict:
                 pers.append((float(prev) - o["outcome"]) ** 2)
             prev = o["outcome"]
         rec = {"city": r["city"], "month": r["month"], "train_years": len(train),
+               "train_outcome_rate": _train_outcome_rate(train),
                "heldout_years": len(obs), "p_pred": obs[0]["p"],
                "observed_rate": sum(o["outcome"] for o in obs) / len(obs),
                "brier": brier, "brier_equal_odds": base,
                "log_loss": ll,
                "brier_persistence": (sum(pers) / len(pers)) if pers else None,
+               "brier_base_rate": ref,
+               "brier_skill_score": (1 - brier / ref) if ref > 0 else None,
+               "outcome_varies": outcome_varies,
+               "degenerate": degenerate,
                "per_year": obs,
-               "usable": len(obs) >= MIN_HELDOUT_YEARS}
+               "usable": len(obs) >= MIN_HELDOUT_YEARS and not degenerate}
         out["pairs"].append(rec)
         if rec["usable"]:
             scored.append(rec)
+    out["degenerate_pairs"] = sum(1 for p in out["pairs"] if p["degenerate"])
     if scored:
         n = sum(p["heldout_years"] for p in scored)
         out["aggregate"] = {
@@ -114,6 +145,12 @@ def backtest(conn, *, cutoff: int = DEFAULT_CUTOFF) -> dict:
             if any(p["brier_persistence"] is not None for p in scored) else None,
             "calibration_gap": (
                 sum((p["p_pred"] - p["observed_rate"]) * p["heldout_years"] for p in scored) / n),
+            "brier_base_rate": (
+                sum(p["brier_base_rate"] * p["heldout_years"] for p in scored) / n),
+            "brier_skill_score": (
+                1 - (sum(p["brier"] * p["heldout_years"] for p in scored) / n)
+                / (sum(p["brier_base_rate"] * p["heldout_years"] for p in scored) / n)
+                if sum(p["brier_base_rate"] * p["heldout_years"] for p in scored) > 0 else None),
         }
     return out
 
@@ -139,18 +176,36 @@ def write_backtest_report(conn, reports_dir, *, cutoff: int = DEFAULT_CUTOFF) ->
             "| metric | value | reference |", "|---|---|---|",
             f"| held-out observations | {agg['heldout_observations']} | across {agg['pairs']} (city, month) pairs |",
             f"| Brier score | **{agg['brier']:.4f}** | equal odds {agg['brier_equal_odds']:.4f} |",
+            f"| Brier Skill Score vs base rate | **{agg.get('brier_skill_score', float('nan')):+.4f}** "
+            f"| 0 = no information, <0 = worse than always predicting the base rate |",
             f"| log loss | {agg['log_loss']:.4f} | — |",
             f"| Brier vs persistence | {agg['brier_persistence']:.4f} | lower is better |"
             if agg.get("brier_persistence") is not None else "| Brier vs persistence | n/a | |",
             f"| calibration gap (mean p - observed rate) | {agg['calibration_gap']:+.4f} | "
             ">0 means over-predicting rain |", "",
         ]
-        better = agg["brier"] < agg["brier_equal_odds"]
-        lines += [f"**Verdict:** the model {'beats' if better else 'does NOT beat'} the "
-                  "no-information baseline on Brier score. "
-                  + ("A model that cannot beat 0.5 on its own climatology has no business "
-                     "producing a trading signal." if not better else
-                     "Skill is positive but small; effect sizes are reported, not rounded up."), ""]
+        bss = agg.get("brier_skill_score")
+        lines += [f"**Verdict:** Brier Skill Score vs the base rate = "
+                  f"{bss:+.4f} on {agg['heldout_observations']} held-out observations. "
+                  + ("A positive BSS means the per-day-rate model adds information beyond "
+                     "'how often did this month have rain'. " if (bss or 0) > 0 else
+                     "A non-positive BSS means the model adds NOTHING beyond the base rate; "
+                     "it must not be promoted to a trading signal on this evidence. "), ""]
+        if res.get("degenerate_pairs"):
+            lines += [f"**{res['degenerate_pairs']} of {len(res['pairs'])} pairs are "
+                      "degenerate** (outcome never varies, or every prediction saturates "
+                      "at 0/1) and are excluded from this aggregate. Saturation is the "
+                      "default for `P(any rain day)` in a wet month: 1-(1-0.43)^31 = 1.0. "
+                      "That is why the monthly pass refuses saturated windows and argues "
+                      "the monthly contract must be an amount/threshold contract whose "
+                      "threshold comes from `rules_primary`.", ""]
+    elif res["pairs"]:
+        deg = sum(1 for q in res["pairs"] if q["degenerate"])
+        lines += [f"No (city, month) pair produced usable held-out evidence: {deg} of "
+                  f"{len(res['pairs'])} pairs are degenerate (constant outcome or "
+                  "saturated 0/1 predictions) and the rest have too few held-out years. "
+                  "Empty aggregate is the correct result here — it is the difference "
+                  "between 'we cannot tell' and 'the model works'.", ""]
     else:
         lines += ["No (city, month) pair has held-out years yet. Collect normals first "
                   "(`scripts/h6a1f0d93c4__collect_weather_normals.py`).", ""]
@@ -162,7 +217,7 @@ def write_backtest_report(conn, reports_dir, *, cutoff: int = DEFAULT_CUTOFF) ->
         lines.append(f"| {p['city']} | {p['month']:02d} | {p['train_years']} | "
                      f"{p['heldout_years']} | {p['p_pred']:.3f} | {p['observed_rate']:.2f} | "
                      f"{p['brier']:.4f} | {p['brier_equal_odds']:.4f} | "
-                     f"{'yes' if p['usable'] else 'no'} |")
+                     f"{'yes' if p['usable'] else ('degenerate' if p['degenerate'] else 'no')} |")
     lines += ["", "## Failures and limits (kept visible)", "",
               f"- Pairs with fewer than {MIN_HELDOUT_YEARS} held-out years are shown but excluded "
               "from the aggregate: a single January is not evidence.",

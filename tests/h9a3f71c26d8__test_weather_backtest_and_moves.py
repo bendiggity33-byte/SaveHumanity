@@ -25,7 +25,10 @@ def _seed(conn, city, month, base, seed):
 
 def test_backtest_scores_only_heldout_years(tmp_path):
     conn = dbmod.connect(tmp_path / "t.db")
-    _seed(conn, "Tampa", 1, 0.12, 1)
+    # Dry, marginal January (p_rain_day ~0.025 -> P(any rain day) ~0.55): the
+    # outcome actually varies across held-out years, which is the only regime in
+    # which a climatology prediction can be scored at all.
+    _seed(conn, "Tampa", 1, 0.025, 1)
     res = backtest(conn, cutoff=2022)
     pair = res["pairs"][0]
     assert pair["train_years"] == 7 and pair["heldout_years"] == 3
@@ -51,9 +54,25 @@ def test_backtest_marks_small_holdout_unusable(tmp_path):
     assert res["aggregate"] == {}, "a single held-out year must not enter the aggregate"
 
 
+def test_saturated_model_is_flagged_degenerate_not_skilful(tmp_path):
+    """Real-data finding (2026-12-29): every wet-city January predicted 1.000 and
+    observed 1.00, so Brier was 4e-07 — perfect-looking and worthless. The
+    backtest must call that degenerate and keep it out of the skill aggregate."""
+    conn = dbmod.connect(tmp_path / "t.db")
+    _seed(conn, "Seattle", 1, 0.55, 11)      # rains on most days every January
+    res = backtest(conn, cutoff=2022)
+    pair = res["pairs"][0]
+    assert pair["p_pred"] > 0.99
+    assert pair["degenerate"] is True and pair["usable"] is False
+    assert res["aggregate"] == {}
+    assert res["degenerate_pairs"] == 1
+    md = write_backtest_report(conn, tmp_path / "reports") and         (tmp_path / "reports" / "WEATHER_MODEL_BACKTEST.md").read_text()
+    assert "degenerate" in md and "Empty aggregate is the correct result" in md
+
+
 def test_backtest_report_written(tmp_path):
     conn = dbmod.connect(tmp_path / "t.db")
-    _seed(conn, "Seattle", 1, 0.5, 7)
+    _seed(conn, "Tampa", 1, 0.025, 5)
     out = tmp_path / "reports"
     stats = write_backtest_report(conn, out)
     md = (out / "WEATHER_MODEL_BACKTEST.md").read_text()

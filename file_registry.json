@@ -626,11 +626,11 @@
       "unique_id": "sh-35d3b128cc390a4b"
     },
     {
-      "bytes": 51294,
+      "bytes": 52184,
       "logical_name": "LIMITATIONS_AND_FLAGGED_REVIEW.md",
       "path": "LIMITATIONS_AND_FLAGGED_REVIEW.md",
-      "sha256": "64e11e59e6149bf7ffeaa06d47f6f5785dc6327f6075083fd8c7e3a40c014e0b",
-      "unique_id": "sh-64e11e59e6149bf7"
+      "sha256": "fcd1d76253f9c19b8c21d4355fc7adf7a7d8e8776805064518d192fea4cf5a84",
+      "unique_id": "sh-fcd1d76253f9c19b"
     },
     {
       "bytes": 6684,
@@ -878,11 +878,11 @@
       "unique_id": "sh-c09c8406551560cc"
     },
     {
-      "bytes": 19071,
+      "bytes": 20045,
       "logical_name": "SUGGESTIONS_AND_CHANGES.md",
       "path": "SUGGESTIONS_AND_CHANGES.md",
-      "sha256": "331cda511845de326b3e81bc28cee0d5244d05d2944fb0127edc415b9b329888",
-      "unique_id": "sh-331cda511845de32"
+      "sha256": "ac9b1d8a08cd1eb4a0b9ad79af390b206a1c84effa050919aa1f6c56a8ee0c50",
+      "unique_id": "sh-ac9b1d8a08cd1eb4"
     },
     {
       "bytes": 15375,
@@ -8382,18 +8382,18 @@
       "unique_id": "sh-5ef79c7b09c84fb0"
     },
     {
-      "bytes": 14548,
+      "bytes": 20871,
       "logical_name": "data/weather_normals__sh4c8a1f2e.jsonl",
       "path": "data/weather_normals__sh4c8a1f2e.jsonl",
-      "sha256": "21747279c6efa2af170e6f08496d04d462c634e567dbde80c6f1f00f99fdc7a1",
-      "unique_id": "sh-21747279c6efa2af"
+      "sha256": "91a2fcba6b202396533479c37a50ad2077021c7e47f03f396132899dc1e7d76f",
+      "unique_id": "sh-91a2fcba6b202396"
     },
     {
-      "bytes": 15218,
+      "bytes": 8493,
       "logical_name": "data/weather_normals_collection__sh4c8a1f2e.json",
       "path": "data/weather_normals_collection__sh4c8a1f2e.json",
-      "sha256": "51ee3aefe282dd28441f10f5396c459945ee597f6b1f46d7d7234481b10f3e7a",
-      "unique_id": "sh-51ee3aefe282dd28"
+      "sha256": "1396832bd7e3660a2b515f89d57bca3f7f916ceea4787e11da295666958d9575",
+      "unique_id": "sh-1396832bd7e3660a"
     },
     {
       "bytes": 0,
@@ -9257,11 +9257,11 @@
       "unique_id": "sh-9e6aa8a99aef5786"
     },
     {
-      "bytes": 6477,
+      "bytes": 8113,
       "logical_name": "reports/SESSION_2026-12-29__sh00b08ac8__WEATHER_CATEGORY.md",
       "path": "reports/SESSION_2026-12-29__sh00b08ac8__WEATHER_CATEGORY.md",
-      "sha256": "2f7f45b035298bd08a8ce6b34bdc514d3e6f879a12dd3b81beb4fac4a5a23b8c",
-      "unique_id": "sh-2f7f45b035298bd0"
+      "sha256": "3087134a8b36de934d70e3d56604ae488fe878278a328ff061c6bc6b7230ad0d",
+      "unique_id": "sh-3087134a8b36de93"
     },
     {
       "bytes": 8755,
@@ -9362,11 +9362,11 @@
       "unique_id": "sh-0e96e7f8121b988b"
     },
     {
-      "bytes": 7534,
+      "bytes": 1238,
       "logical_name": "reports/WEATHER_NORMALS_COLLECTION.md",
       "path": "reports/WEATHER_NORMALS_COLLECTION.md",
-      "sha256": "4d504dfe9f93386ca748c38a04fa6936394f57951691c0344fc1a596e53d6b17",
-      "unique_id": "sh-4d504dfe9f93386c"
+      "sha256": "bb8e56127714a171ef1a163b76e4cc8566ae88122ffe6dd77b917d02160301ff",
+      "unique_id": "sh-bb8e56127714a171"
     },
     {
       "bytes": 2057,
@@ -12008,11 +12008,11 @@
       "unique_id": "sh-9388ecf85c3dc841"
     },
     {
-      "bytes": 9282,
+      "bytes": 12948,
       "logical_name": "savehumanity/weather_backtest.py",
       "path": "savehumanity/weather_backtest.py",
-      "sha256": "72d2187b6ae538b59f0ae4cf9ad3169412f06c3ab9fdceac4a709f803aaee59d",
-      "unique_id": "sh-72d2187b6ae538b5"
+      "sha256": "2c2e2ad0882d25593a2c6334adbb5ec60948f9b8e607bd3ada64cd3f6f3ba08e",
+      "unique_id": "sh-2c2e2ad0882d2559"
     },
     {
       "bytes": 4624,
@@ -15872,11 +15872,11 @@
       "unique_id": "sh-5b39939331ac7d15"
     },
     {
-      "bytes": 4189,
+      "bytes": 5299,
       "logical_name": "tests/h9a3f71c26d8__test_weather_backtest_and_moves.py",
       "path": "tests/h9a3f71c26d8__test_weather_backtest_and_moves.py",
-      "sha256": "93f195288110bded8690b6ed889361a14eed9317f05df6d68c67cafe3d72e7df",
-      "unique_id": "sh-93f195288110bded"
+      "sha256": "2c232c519f1560b9369a60a4723e5c3d4f1c52efbcab192d3733d6f7135e4d15",
+      "unique_id": "sh-2c232c519f1560b9"
     },
     {
       "bytes": 7552,

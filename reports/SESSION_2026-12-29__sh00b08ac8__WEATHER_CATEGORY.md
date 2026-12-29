@@ -106,3 +106,30 @@ own gates must not be given a demo bankroll to "see what happens".
 4. Keep pushing on the real blocker: 0 settlements. Nothing in this repo can
    report realized ROI until resolved tickers intersect open trades or official
    finals verify.
+
+## 5. Addendum — what the first REAL ERA5 data changed (03:50Z)
+
+The collector landed 20 (city, month) climatologies over 11 cities (Jan + Dec,
+9 years each). Two results, both negative and both important:
+
+**5.1 The any-rain monthly model is mathematically saturated.**
+Atlanta January: `p_rain_day = 0.4301`, so `1-(1-0.4301)**31 = 1.0000`. Every wet
+city returns "certain". The monthly pass therefore refuses to price a saturated
+window, and refuses entirely when `rules_primary` is absent or names an amount
+threshold it cannot model (`monthly_rule_interpretation`). Consequence: monthly
+rain contracts need an **amount** model (e.g. total precipitation vs threshold),
+and the threshold must come from the contract's rule text. That is the next build,
+and it is blocked on rule capture (W1), not on statistics.
+
+**5.2 The first backtest looked perfect and meant nothing.**
+With all predictions at 1.000 and all outcomes at 1.00, Brier was `3.8e-07` and
+"beats equal odds" by a mile. That is a degenerate model. The backtest now
+reports **Brier Skill Score against the training base rate** and flags pairs as
+`degenerate` when the outcome never varies or predictions saturate; such pairs are
+excluded from the aggregate, and the report says an empty aggregate is the correct
+result. Re-run on the same data: 20/20 pairs degenerate, aggregate empty.
+
+Real-data state at 03:50Z: 35 daily rain contracts are live with volume, and the
+daily pass correctly refuses all 35 — 33 for missing settlement rules, 2 for an
+ambiguous city. Nothing is being bet, and every refusal names its cause in the
+signal reason and in the run summary.
