@@ -155,8 +155,15 @@ arithmetic (hand-worked m=4 example), `q ≥ p`, `None` handling and verdict pre
    the new resolutions and the new snapshot.
 2. Re-check `edge_vs_market` at n≥100 before any threshold is touched. Its −20.4 pt edge is
    a hypothesis, not a licence to edit a frozen pre-registration.
-3. Non-sports coverage: §13.0 shows settled markets in weather (40), economics (373),
-   crypto (137) and culture, with **zero** signalled markets. That is where a category
-   expansion would actually get data.
+3. Non-sports coverage — **and its prerequisite, now measured.** §13.0 shows settled markets
+   in economics (373), crypto (137), weather (40) and culture with zero signalled markets.
+   §13.2 then asks the harder question: of 4,160 settled markets only 71 have a usable
+   two-sided quote, and the best single category has 30. Every one of those 30 is pre-close,
+   so NBA is the only category where a naive-baseline study is even possible, and every other
+   category is at **zero**. A price captured after the result is lookahead, not a backtest.
+   **Conclusion: category expansion is blocked on price capture, not on modelling** — the
+   recommendation `price_history_prerequisite` states this in the report. An earlier idea for
+   this session (a per-category "buy YES at the last quote" baseline) was dropped for exactly
+   this reason rather than shipped with a lookahead defect.
 4. Consider a paired-test version of the BET-vs-REJECT comparison (the current comparison is
    unpaired and therefore indicative only).

@@ -109,6 +109,116 @@
       "signals": 0
     }
   ],
+  "category_readiness": [
+    {
+      "category": "NCAA Women's Basketball",
+      "research_ready": "needs price history",
+      "settled_markets": 620,
+      "usable_quote_pct": 0.0,
+      "with_market_row": 34,
+      "with_pre_close_quote": 0,
+      "with_usable_quote": 0
+    },
+    {
+      "category": "NFL",
+      "research_ready": "needs price history",
+      "settled_markets": 616,
+      "usable_quote_pct": 3.6,
+      "with_market_row": 26,
+      "with_pre_close_quote": 22,
+      "with_usable_quote": 22
+    },
+    {
+      "category": "NBA",
+      "research_ready": "marginal (n<100)",
+      "settled_markets": 612,
+      "usable_quote_pct": 4.9,
+      "with_market_row": 46,
+      "with_pre_close_quote": 30,
+      "with_usable_quote": 30
+    },
+    {
+      "category": "NCAA Men's Basketball",
+      "research_ready": "needs price history",
+      "settled_markets": 606,
+      "usable_quote_pct": 0.5,
+      "with_market_row": 32,
+      "with_pre_close_quote": 3,
+      "with_usable_quote": 3
+    },
+    {
+      "category": "NCAA Football",
+      "research_ready": "needs price history",
+      "settled_markets": 565,
+      "usable_quote_pct": 1.8,
+      "with_market_row": 14,
+      "with_pre_close_quote": 10,
+      "with_usable_quote": 10
+    },
+    {
+      "category": "Other",
+      "research_ready": "needs price history",
+      "settled_markets": 474,
+      "usable_quote_pct": 0.4,
+      "with_market_row": 17,
+      "with_pre_close_quote": 2,
+      "with_usable_quote": 2
+    },
+    {
+      "category": "Economics",
+      "research_ready": "needs price history",
+      "settled_markets": 373,
+      "usable_quote_pct": 0.0,
+      "with_market_row": 0,
+      "with_pre_close_quote": 0,
+      "with_usable_quote": 0
+    },
+    {
+      "category": "Crypto",
+      "research_ready": "needs price history",
+      "settled_markets": 137,
+      "usable_quote_pct": 0.0,
+      "with_market_row": 0,
+      "with_pre_close_quote": 0,
+      "with_usable_quote": 0
+    },
+    {
+      "category": "Esports",
+      "research_ready": "needs price history",
+      "settled_markets": 85,
+      "usable_quote_pct": 0.0,
+      "with_market_row": 58,
+      "with_pre_close_quote": 0,
+      "with_usable_quote": 0
+    },
+    {
+      "category": "Weather",
+      "research_ready": "needs price history",
+      "settled_markets": 40,
+      "usable_quote_pct": 0.0,
+      "with_market_row": 0,
+      "with_pre_close_quote": 0,
+      "with_usable_quote": 0
+    },
+    {
+      "category": "NHL",
+      "research_ready": "needs price history",
+      "settled_markets": 26,
+      "usable_quote_pct": 0.0,
+      "with_market_row": 0,
+      "with_pre_close_quote": 0,
+      "with_usable_quote": 0
+    },
+    {
+      "category": "Perps/Futures",
+      "research_ready": "needs price history",
+      "settled_markets": 6,
+      "usable_quote_pct": 0.0,
+      "with_market_row": 1,
+      "with_pre_close_quote": 0,
+      "with_usable_quote": 0
+    }
+  ],
   "db": {
     "counts": {
       "market_resolutions": 4160,
@@ -117,7 +227,7 @@
     },
     "opened": "read-only (mode=ro)",
     "path": "/home/user/SaveHumanity/data/savehumanity.db",
-    "sha256": "55acff1aadf747b3784119da86c746f3a48196e5bed929fbf7360bbb875c647b"
+    "sha256": "3750d27bb5aa96f51230282495fb937af1191f3c5ac98ec5ce23743dde4135b3"
   },
   "exclusions": {
     "synthetic fixture ticker (-SEED-); never settles": 120
@@ -595,7 +705,7 @@
       "roi_edge_when_passed": null
     }
   ],
-  "generated_at": "2026-12-29T06:20:11Z",
+  "generated_at": "2026-12-29T06:22:19Z",
   "headline": "Across 51 signals with a verified outcome, one contract each held to settlement lost **$1.33** on **$26.33** staked \u2014 ROI **-5.1%** (win rate 49.0%, p=0.690335). No strategy has both \u226530 settled signals and a positive, statistically significant ROI \u2014 so there is no defensible \"best strategy\" yet, only directional hints ranked below. 126 more signal(s) are pending settlement and will enter this ranking automatically.",
   "method": {
     "metric": "1 contract at the recorded signal price, held to verified settlement, net of the published Kalshi taker fee",
@@ -2927,6 +3037,13 @@
       "finding": "`sample_mc` passed on every resolved signal, so its ROI contribution is unmeasured.",
       "proposal": "Log the gate's raw value alongside its pass/fail so a future run can test the threshold, rather than assuming it protects anything.",
       "rule": "untested_gate",
+      "status": "PROPOSED (nothing changed)"
+    },
+    {
+      "evidence_strength": "structural",
+      "finding": "No category has 100+ settled markets with a pre-close quote; the best is `NBA` with 30 of 612 settled markets (4.9% usable).",
+      "proposal": "Before adding signals to weather/economics/crypto/culture, fix the prerequisite: snapshot a two-sided quote at a fixed horizon before close for those series and store it with its timestamp. Without that, any category ROI number is lookahead.",
+      "rule": "price_history_prerequisite",
       "status": "PROPOSED (nothing changed)"
     },
     {

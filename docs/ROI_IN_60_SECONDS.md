@@ -143,9 +143,13 @@ fingerprint, so an unchanged result never duplicates and the trend survives rest
    120 are synthetic fixtures. Pending signals are a queue, never a zero.
 3. **One contract ≠ bankroll.** Answers "is there edge", not "what would the account have
    done". See `reports/STRATEGY_LEADERBOARD.md` for the ladder-weighted view.
-4. **Category coverage is narrow.** Signals exist for NBA/NFL/NCAA only; weather, crypto,
-   economics, politics and culture have settled markets in the DB but no signalled markets
-   yet. §13.0 of the report quantifies that gap per category.
+4. **Category coverage is narrow, and expanding it has a prerequisite.** Signals exist for
+   NBA/NFL/NCAA only, and §13.2 shows why a category ROI study cannot simply be bolted on:
+   of 4,160 settled markets, only 71 have a usable two-sided quote and at most 30 sit in a
+   single category — and a quote captured *after* the result is lookahead, not a backtest.
+   Weather, economics, crypto and culture currently have **zero** pre-close quotes, so any
+   ROI claimed for them would be an artefact. Fix the price capture first; then the same
+   engine ranks them with no new math.
 5. **§16 proposals are not decisions.** They are rules over the current sample, written to
    `SUGGESTIONS_AND_CHANGES.md` for review; no frozen pre-registration, threshold or staking
    rule is edited by this module. An `untested_gate` row means the sample never made that

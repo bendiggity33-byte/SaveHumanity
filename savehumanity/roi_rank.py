@@ -274,6 +274,53 @@ def stats(rows: list[dict]) -> dict:
     }
 
 
+def category_readiness(conn) -> list[dict]:
+    """Can a category even be researched yet? Count what the DB can support.
+
+    A category-level ROI study needs, per settled market: the verified result
+    **and** a usable quote captured **before** the result existed. Without the
+    second half you are not backtesting, you are reading the answer off the
+    price. This function counts both halves honestly so the "expand to weather /
+    economics / crypto / culture" question is answered with evidence.
+    """
+    rows = conn.execute(
+        "SELECT r.category AS category, r.ticker AS ticker, r.result AS result, "
+        "r.settlement_ts AS settlement_ts, m.yes_bid AS yes_bid, m.yes_ask AS yes_ask, "
+        "m.retrieved_at AS retrieved_at "
+        "FROM market_resolutions r LEFT JOIN markets m ON m.ticker = r.ticker").fetchall()
+    out: dict[str, dict] = {}
+    for r in rows:
+        cat = r["category"] or "Other"
+        c = out.setdefault(cat, {"category": cat, "settled_markets": 0,
+                                 "with_market_row": 0, "with_usable_quote": 0,
+                                 "with_pre_close_quote": 0})
+        c["settled_markets"] += 1
+        if r["yes_ask"] is None and r["yes_bid"] is None:
+            continue
+        c["with_market_row"] += 1
+        bid, ask = r["yes_bid"], r["yes_ask"]
+        usable = (bid is not None and ask is not None
+                  and 0.0 < float(bid) < float(ask) < 1.0)
+        if usable:
+            c["with_usable_quote"] += 1
+            settle = to_epoch(r["settlement_ts"])
+            retrieved = r["retrieved_at"]
+            if settle is not None and retrieved is not None and float(retrieved) < settle:
+                c["with_pre_close_quote"] += 1
+    for c in out.values():
+        n = c["settled_markets"]
+        c["usable_quote_pct"] = round(100.0 * c["with_usable_quote"] / n, 1) if n else 0.0
+        if c["with_pre_close_quote"] >= 100:
+            c["research_ready"] = "yes"
+        elif c["with_pre_close_quote"] >= 30:
+            c["research_ready"] = "marginal (n<100)"
+        elif c["with_usable_quote"] >= 30:
+            c["research_ready"] = "quotes exist but not pre-close"
+        else:
+            c["research_ready"] = "needs price history"
+    return sorted(out.values(), key=lambda c: (-c["settled_markets"], c["category"]))
+
+
 def calibration(rows: list[dict]) -> dict:
     """Did the model beat the price? Model vs market vs what actually happened.
 
@@ -543,6 +590,7 @@ def build(db_path: str | Path = DEFAULT_DB,
                 "SELECT COUNT(*) FROM market_resolutions").fetchone()[0],
             "price_ticks": conn.execute("SELECT COUNT(*) FROM price_ticks").fetchone()[0],
         }
+        readiness = category_readiness(conn)
         resolutions_by_category = {
             (r["category"] or "Other"): r["n"] for r in conn.execute(
                 "SELECT category, COUNT(*) n FROM market_resolutions GROUP BY category")}
@@ -725,6 +773,7 @@ def build(db_path: str | Path = DEFAULT_DB,
         },
         "gate_diagnostics": gate_diagnostics(resolved),
         "category_coverage": category_coverage,
+        "category_readiness": readiness,
         "pending_queue": queue,
         "pending_reasons": pending_reasons,
         "exclusions": exclusion_breakdown,
@@ -851,6 +900,20 @@ def recommendations(payload: dict) -> list[dict]:
                 "Log the gate's raw value alongside its pass/fail so a future run can test "
                 "the threshold, rather than assuming it protects anything.",
                 "structural")
+
+    readiness = payload.get("category_readiness") or []
+    ready = [c for c in readiness if c["with_pre_close_quote"] >= 100]
+    if readiness and not ready:
+        best = max(readiness, key=lambda c: c["with_pre_close_quote"])
+        add("price_history_prerequisite",
+            f"No category has 100+ settled markets with a pre-close quote; the best is "
+            f"`{best['category']}` with {best['with_pre_close_quote']} of "
+            f"{best['settled_markets']} settled markets "
+            f"({best['usable_quote_pct']:.1f}% usable).",
+            "Before adding signals to weather/economics/crypto/culture, fix the prerequisite: "
+            "snapshot a two-sided quote at a fixed horizon before close for those series and "
+            "store it with its timestamp. Without that, any category ROI number is lookahead.",
+            "structural")
 
     bet = next((r for r in payload["rankings"]["by_decision"] if r["group"] == "BET"), None)
     rej = next((r for r in payload["rankings"]["by_decision"] if r["group"] == "REJECT"), None)
@@ -1084,6 +1147,22 @@ def render_markdown(payload: dict, trend: dict | None = None) -> str:
         [[f"`{c['category']}`", c["settled_markets_in_db"], c["signals"], c["resolved"],
           c["pending"], c["excluded"], c["coverage_gap"]]
          for c in payload["category_coverage"]])
+    lines += [
+        "### 13.2 Can another category be researched *yet*?",
+        "",
+        "_A category ROI study needs two things per settled market: the verified result **and** "
+        "a usable quote captured **before** that result existed. Without the second half you "
+        "are reading the answer off the price, not backtesting. `Pre-close quotes` counts "
+        "markets where both halves are present — that is the real research threshold._",
+        "",
+    ]
+    lines += _table(
+        ["Category", "Settled markets", "With a market row", "Usable quote",
+         "Pre-close quote", "Usable %", "Research ready?"],
+        [[f"`{c['category']}`", c["settled_markets"], c["with_market_row"],
+          c["with_usable_quote"], c["with_pre_close_quote"],
+          f"{c['usable_quote_pct']:.1f}%", c["research_ready"]]
+         for c in payload["category_readiness"]])
 
     if trend:
         lines += [

@@ -401,3 +401,38 @@ def test_cli_writes_csv_next_to_the_payload(tmp_path):
                     "--md", str(tmp_path / "p.md"),
                     "--history", str(tmp_path / "h.jsonl")]) == 0
     assert (tmp_path / "p.csv").exists()
+
+
+def test_category_readiness_demands_a_pre_close_quote(tmp_path):
+    """A quote captured after settlement is lookahead, so it must not count as ready."""
+    path = _mk_db(tmp_path, [{"id": 1, "ticker": "KX-A", "strategy_id": "S"}],
+                  resolutions={"KX-A": "yes"})
+    conn = sqlite3.connect(path)
+    settle = rr.to_epoch(conn.execute(
+        "SELECT settlement_ts FROM market_resolutions").fetchone()[0])
+    # market row fetched AFTER settlement -> lookahead, must not count
+    conn.execute("UPDATE markets SET retrieved_at=?, yes_bid=0.4, yes_ask=0.45",
+                 (settle + 10_000,))
+    conn.commit()
+    conn.close()
+    payload = rr.build(path, finals_db_path=None, sources=("resolutions",))
+    row = payload["category_readiness"][0]
+    assert row["settled_markets"] == 1
+    assert row["with_usable_quote"] == 1
+    assert row["with_pre_close_quote"] == 0
+    assert row["research_ready"] == "needs price history"
+
+
+def test_category_readiness_counts_a_genuine_pre_close_quote(tmp_path):
+    path = _mk_db(tmp_path, [{"id": 1, "ticker": "KX-A", "strategy_id": "S"}],
+                  resolutions={"KX-A": "yes"})
+    conn = sqlite3.connect(path)
+    settle = rr.to_epoch(conn.execute(
+        "SELECT settlement_ts FROM market_resolutions").fetchone()[0])
+    conn.execute("UPDATE markets SET retrieved_at=?, yes_bid=0.4, yes_ask=0.45",
+                 (settle - 10_000,))
+    conn.commit()
+    conn.close()
+    payload = rr.build(path, finals_db_path=None, sources=("resolutions",))
+    row = payload["category_readiness"][0]
+    assert row["with_pre_close_quote"] == 1
