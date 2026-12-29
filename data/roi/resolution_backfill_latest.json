@@ -1,16 +1,16 @@
 {
   "already_settled_exchange_but_no_result": 0,
   "apply": true,
-  "candidates": 50,
+  "candidates": 46,
   "db": "/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db",
   "dry_run": false,
   "errors": [],
-  "finished_at": "2026-12-29T06:40:26Z",
+  "finished_at": "2026-12-29T06:51:55Z",
   "mode": "kalshi_demo_read_only",
-  "queried": 50,
-  "resolved": 4,
-  "signals_covered": 126,
-  "signals_newly_scoreable": 12,
+  "queried": 46,
+  "resolved": 0,
+  "signals_covered": 160,
+  "signals_newly_scoreable": 0,
   "skipped": [
     {
       "ticker": "KXNBAGAME-27JAN03MEMORL-MEM",
@@ -197,28 +197,7 @@
       "why": "active"
     }
   ],
-  "started_at": "2026-12-29T06:40:16Z",
+  "started_at": "2026-12-29T06:51:45Z",
   "still_open": 46,
-  "written": [
-    {
-      "n_signals": 3,
-      "result": "yes",
-      "ticker": "KXNBAGAME-26DEC28CLEBOS-BOS"
-    },
-    {
-      "n_signals": 3,
-      "result": "no",
-      "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE"
-    },
-    {
-      "n_signals": 3,
-      "result": "no",
-      "ticker": "KXNBAGAME-26DEC28MINDEN-DEN"
-    },
-    {
-      "n_signals": 3,
-      "result": "yes",
-      "ticker": "KXNBAGAME-26DEC28MINDEN-MIN"
-    }
-  ]
+  "written": []
 }
