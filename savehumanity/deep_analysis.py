@@ -266,7 +266,7 @@ def time_price(conn) -> dict:
             delta = abs(mid - prev_mid)
             b["pairs"] += 1
             b["abs_delta_sum"] += delta
-            if delta >= 0.10:
+            if delta >= 0.10 - 1e-9:  # float-edge epsilon (F6; cf. price_tracker/gate_sweep)
                 b["jumps_ge_10c"] += 1
         prev_ticker, prev_mid = ticker, mid
     bucket_rows = []

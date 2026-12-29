@@ -53,6 +53,22 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Reset to the freshest branch tip
+        run: |
+          git fetch origin "${GITHUB_REF_NAME}"
+          git reset --hard "origin/${GITHUB_REF_NAME}"
+
+      - name: Did the last commit drop settlement rows?
+        # data/savehumanity.db is one mutable binary file committed by several
+        # automation jobs, so an overlapping push can carry a DB without another
+        # job's rows. Append-only tables must never shrink. Non-blocking: we want
+        # this loud in the summary, not to stop the ranking from being published.
+        continue-on-error: true
+        run: |
+          python scripts/h1d5c3e8a96__db_continuity.py check \
+            --against "HEAD~1:data/savehumanity.db" --db data/savehumanity.db \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Read-only demo auth check (never trades)
         run: python scripts/ha7435206100__auth_check.py
         continue-on-error: true
@@ -137,6 +153,23 @@ jobs:
 
       - name: Regenerate the ROI ranking
         run: python scripts/h8c1d4f7a92b__roi_rank.py
+
+      - name: Refuse to publish a ranking that lost settled signals
+        run: |
+          python - <<'PY'
+          import json, subprocess, sys
+          new = json.load(open("data/roi/signal_roi_latest.json"))["totals"]
+          try:
+              old = json.loads(subprocess.check_output(
+                  ["git", "show", "HEAD:data/roi/signal_roi_latest.json"]))["totals"]
+          except Exception:
+              old = {"resolved": 0}
+          print(f"resolved: last published={old['resolved']} recomputed={new['resolved']}")
+          if new["resolved"] < old["resolved"]:
+              sys.exit(f"DB REGRESSION: {old['resolved']} settled signals became "
+                       f"{new['resolved']} — the canonical DB lost settlement rows. "
+                       "See LIMITATIONS R10 and scripts/h1d5c3e8a96__db_continuity.py")
+          PY
 
       - name: Reproduce the published numbers (fails the build on drift)
         run: python scripts/h8c1d4f7a92b__roi_rank.py --verify

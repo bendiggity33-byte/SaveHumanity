@@ -225,7 +225,10 @@ def detect_moves(conn, *, threshold_usd: float = 0.10, lookback_s: float = 3600.
                 diag["open_book"] += 1
             continue
         delta = float(latest) - float(ref_price)
-        if abs(delta) < threshold_usd:
+        # Float-edge epsilon (F6, session sh5b82e809 fix; cf. gate_sweep):
+        # 0.60-0.50 = 0.09999999999999998 < 0.10 in binary, which silently
+        # dropped exact-$0.10 moves from the >= $0.10 alert feed.
+        if abs(delta) < threshold_usd - 1e-9:
             if diag is not None:
                 diag["below_threshold"] += 1
             continue

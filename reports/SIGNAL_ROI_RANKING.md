@@ -1,8 +1,8 @@
 # SIGNAL ROI RANKING — the simple version
 
-**Bottom line.** Across 63 signals with a verified outcome, one contract each held to settlement lost **$1.65** on **$32.65** staked — ROI **-5.1%** (win rate 49.2%, p=0.653766). No strategy has both ≥30 settled signals and a positive, statistically significant ROI — so there is no defensible "best strategy" yet, only directional hints ranked below. 114 more signal(s) are pending settlement and will enter this ranking automatically.
+**Bottom line.** Across 63 signals with a verified outcome, one contract each held to settlement lost **$1.65** on **$32.65** staked — ROI **-5.1%** (win rate 49.2%, p=0.653766). No strategy has both ≥30 settled signals and a positive, statistically significant ROI — so there is no defensible "best strategy" yet, only directional hints ranked below. 160 more signal(s) are pending settlement and will enter this ranking automatically.
 
-_Generated 2026-12-29T06:42:51Z by `savehumanity/signal_roi.py` (signal-roi-v1). Inputs: `/home/user/SaveHumanity/data/savehumanity.db` SHA-256 `84b26153e5334d59…`, opened **read-only (mode=ro)**. Result fingerprint `21c2dc8ea498d416…`._
+_Generated 2026-12-29T06:47:58Z by `savehumanity/signal_roi.py` (signal-roi-v1). Inputs: `/home/user/SaveHumanity/data/savehumanity.db` SHA-256 `fd04a9b16bcf736c…`, opened **read-only (mode=ro)**. Result fingerprint `21c2dc8ea498d416…`._
 
 ## 1. How to read this in 60 seconds
 
@@ -24,7 +24,7 @@ One-line intuition: **a win pays `1 − price`, a loss costs `price`, and the fe
 |---|---|---|---|---|---|---|---|---|
 | 63 | 31/32 | 49.2% | $-1.65 | $32.65 | -5.1% | 0.654 | $2.24 | RANKED (not significant) |
 
-Universe: **297 stored signals** → **63 resolved** (scored), **114 pending** (waiting on events), **120 excluded as synthetic fixtures**, **0 excluded for lookahead**, **0 excluded for bad data**.
+Universe: **351 stored signals** → **63 resolved** (scored), **160 pending** (waiting on events), **128 excluded as synthetic fixtures**, **0 excluded for lookahead**, **0 excluded for bad data**.
 
 ### 2.1 Did the model beat the price?
 
@@ -165,15 +165,15 @@ _These will enter the ranking automatically once their events resolve. Nothing h
 
 | Category | Pending signals | Next close (UTC) |
 |---|---|---|
-| `NBA` | 114 | 2027-01-01T00:00:00Z |
+| `NBA` | 160 | 2027-01-01T00:00:00Z |
 
-Pending reasons: `unresolved_no_evidence` × 114
+Pending reasons: `unresolved_no_evidence` × 160
 
 ## 13. What is excluded, and why
 
 | Exclusion reason | Signals |
 |---|---|
-| `synthetic fixture ticker (-SEED-); never settles` | 120 |
+| `synthetic fixture ticker (-SEED-); never settles` | 128 |
 
 ### 13.0 Where signalled markets exist vs where settled markets exist
 
@@ -181,18 +181,18 @@ _`Settled markets in DB` counts exchange resolutions the system has ingested, wh
 
 | Category | Settled markets in DB | Stored signals | Resolved | Pending | Excluded | State |
 |---|---|---|---|---|---|---|
-| `NCAA Women's Basketball` | 620 | 0 | 0 | 0 | 0 | no signals |
-| `NBA` | 616 | 267 | 63 | 114 | 90 | scored |
-| `NFL` | 616 | 15 | 0 | 0 | 15 | excluded only |
-| `NCAA Men's Basketball` | 606 | 15 | 0 | 0 | 15 | excluded only |
+| `Economics` | 868 | 0 | 0 | 0 | 0 | no signals |
+| `NBA` | 649 | 319 | 63 | 160 | 96 | scored |
+| `NFL` | 635 | 16 | 0 | 0 | 16 | excluded only |
+| `NCAA Women's Basketball` | 634 | 0 | 0 | 0 | 0 | no signals |
+| `NCAA Men's Basketball` | 622 | 16 | 0 | 0 | 16 | excluded only |
 | `NCAA Football` | 565 | 0 | 0 | 0 | 0 | no signals |
-| `Other` | 474 | 0 | 0 | 0 | 0 | no signals |
-| `Economics` | 373 | 0 | 0 | 0 | 0 | no signals |
+| `Other` | 494 | 0 | 0 | 0 | 0 | no signals |
 | `Crypto` | 137 | 0 | 0 | 0 | 0 | no signals |
-| `Esports` | 85 | 0 | 0 | 0 | 0 | no signals |
+| `Esports` | 89 | 0 | 0 | 0 | 0 | no signals |
 | `Weather` | 40 | 0 | 0 | 0 | 0 | no signals |
-| `NHL` | 26 | 0 | 0 | 0 | 0 | no signals |
-| `Perps/Futures` | 6 | 0 | 0 | 0 | 0 | no signals |
+| `NHL` | 35 | 0 | 0 | 0 | 0 | no signals |
+| `Perps/Futures` | 9 | 0 | 0 | 0 | 0 | no signals |
 
 ### 13.2 Can another category be researched *yet*?
 
@@ -200,29 +200,29 @@ _A category ROI study needs two things per settled market: the verified result *
 
 | Category | Settled markets | With a market row | Usable quote | Pre-close quote | Usable % | Research ready? |
 |---|---|---|---|---|---|---|
-| `NCAA Women's Basketball` | 620 | 34 | 0 | 0 | 0.0% | needs price history |
-| `NBA` | 616 | 50 | 30 | 30 | 4.9% | marginal (n<100) |
-| `NFL` | 616 | 26 | 22 | 22 | 3.6% | needs price history |
-| `NCAA Men's Basketball` | 606 | 32 | 3 | 3 | 0.5% | needs price history |
+| `Economics` | 868 | 345 | 1 | 1 | 0.1% | needs price history |
+| `NBA` | 649 | 83 | 30 | 30 | 4.6% | marginal (n<100) |
+| `NFL` | 635 | 45 | 22 | 22 | 3.5% | needs price history |
+| `NCAA Women's Basketball` | 634 | 48 | 0 | 0 | 0.0% | needs price history |
+| `NCAA Men's Basketball` | 622 | 48 | 3 | 3 | 0.5% | needs price history |
 | `NCAA Football` | 565 | 14 | 10 | 10 | 1.8% | needs price history |
-| `Other` | 474 | 17 | 2 | 2 | 0.4% | needs price history |
-| `Economics` | 373 | 0 | 0 | 0 | 0.0% | needs price history |
+| `Other` | 494 | 21 | 6 | 6 | 1.2% | needs price history |
 | `Crypto` | 137 | 0 | 0 | 0 | 0.0% | needs price history |
-| `Esports` | 85 | 58 | 0 | 0 | 0.0% | needs price history |
+| `Esports` | 89 | 62 | 0 | 0 | 0.0% | needs price history |
 | `Weather` | 40 | 0 | 0 | 0 | 0.0% | needs price history |
-| `NHL` | 26 | 0 | 0 | 0 | 0.0% | needs price history |
-| `Perps/Futures` | 6 | 1 | 0 | 0 | 0.0% | needs price history |
+| `NHL` | 35 | 4 | 0 | 0 | 0.0% | needs price history |
+| `Perps/Futures` | 9 | 3 | 0 | 0 | 0.0% | needs price history |
 
 ## 13.1 Change since the previous snapshot
 
-_Previous snapshot 2026-12-29T06:17:57Z._
+_Previous snapshot 2026-12-29T06:47:00Z._
 
 | Metric | Previous | Now | Change |
 |---|---|---|---|
-| Resolved signals | 51 | 63 | +12 |
-| Net P&L | $-1.33 | $-1.65 | $-0.32 |
-| ROI | -5.1% | -5.1% | -0.0% |
-| Win rate | 49.0% | 49.2% | — |
+| Resolved signals | 57 | 63 | +6 |
+| Net P&L | $-1.45 | $-1.65 | $-0.20 |
+| ROI | -4.9% | -5.1% | -0.1% |
+| Win rate | 49.1% | 49.2% | — |
 
 ## 14. Reproduce these exact numbers
 
@@ -234,9 +234,9 @@ python3 -m savehumanity.signal_roi --explain <ID>   # trace one row's arithmetic
 
 Every number below can be re-derived by hand from `data/roi/signal_roi_latest.csv` with the formula in §1 and the fee table.
 
-- Input fingerprint: `7715567e8118f82472a74c12471a9ecbcb9ac0dd5c8fa0f2e0e0ccc7f340d3b9`
+- Input fingerprint: `935eb82c83516a5ab3fcc7d8593bbb61e4c6c122312524d348cb9793394af2ba`
 - Result fingerprint: `21c2dc8ea498d416dfcd902448f0b2422dfc35a0aa18f81f4335a601de9d920d`
-- DB SHA-256: `84b26153e5334d59d8bdd68d8d3d016c43d05551987a9c8d900a80446f2fc02b`
+- DB SHA-256: `fd04a9b16bcf736ca80b8a50aa2eb538ce3f183e5acb8d4572c3638b9a744e7b`
 - Resolution sources in force: `resolutions, finals`
 - The analysis opens the DB **read-only**, uses no network, and has no random component, so the same signals always yield the same fingerprints.
 - `--verify` compares the two **fingerprints** (pass/fail). The DB file hash is reported too but is informational: the canonical DB gains price ticks and ledger rows between runs, so its bytes change while the ranked signals do not.
@@ -255,7 +255,7 @@ _Each row states the numbers it read and is **PROPOSED only**: no frozen pre-reg
 
 | # | Rule | What the data says | Proposed next step | Evidence |
 |---|---|---|---|---|
-| 1 | `sample_is_the_constraint` | 114 signals are pending versus 63 resolved; coverage is 35.59% of the scoreable universe. | Run the resolution backfill on a schedule (it is read-only) and do not tune thresholds until resolved n at least doubles — tuning at this n is overfitting. | structural |
+| 1 | `sample_is_the_constraint` | 160 signals are pending versus 63 resolved; coverage is 28.25% of the scoreable universe. | Run the resolution backfill on a schedule (it is read-only) and do not tune thresholds until resolved n at least doubles — tuning at this n is overfitting. | structural |
 | 2 | `edge_eaten_by_cost` | The model beats the market on Brier (0.2069 vs 0.2121) and log-loss (0.6041 vs 0.6089), yet net ROI is -5.1%. | Test an entry rule that pays no more than the model's fair value (limit below the ask) instead of crossing the spread; measure with the same 1-contract metric before changing any pre-registration. | strong |
 | 3 | `effective_gate` | `risk_limits` shows a +44.2 pt ROI edge across 12 passes / 51 fails. | Keep `risk_limits` as a hard requirement and re-measure at n>=100; if the edge survives, tighten its threshold under a new strategy id. | directional |
 | 4 | `effective_gate` | `edge_ev` shows a +34.3 pt ROI edge across 21 passes / 42 fails. | Keep `edge_ev` as a hard requirement and re-measure at n>=100; if the edge survives, tighten its threshold under a new strategy id. | directional |
@@ -264,6 +264,6 @@ _Each row states the numbers it read and is **PROPOSED only**: no frozen pre-reg
 | 7 | `untested_gate` | `event_integrity` passed on every resolved signal, so its ROI contribution is unmeasured. | Log the gate's raw value alongside its pass/fail so a future run can test the threshold, rather than assuming it protects anything. | structural |
 | 8 | `untested_gate` | `freshness` passed on every resolved signal, so its ROI contribution is unmeasured. | Log the gate's raw value alongside its pass/fail so a future run can test the threshold, rather than assuming it protects anything. | structural |
 | 9 | `untested_gate` | `provenance` passed on every resolved signal, so its ROI contribution is unmeasured. | Log the gate's raw value alongside its pass/fail so a future run can test the threshold, rather than assuming it protects anything. | structural |
-| 10 | `price_history_prerequisite` | No category has 100+ settled markets with a pre-close quote; the best is `NBA` with 30 of 616 settled markets (4.9% usable). | Before adding signals to weather/economics/crypto/culture, fix the prerequisite: snapshot a two-sided quote at a fixed horizon before close for those series and store it with its timestamp. Without that, any category ROI number is lookahead. | structural |
+| 10 | `price_history_prerequisite` | No category has 100+ settled markets with a pre-close quote; the best is `NBA` with 30 of 649 settled markets (4.6% usable). | Before adding signals to weather/economics/crypto/culture, fix the prerequisite: snapshot a two-sided quote at a fixed horizon before close for those series and store it with its timestamp. Without that, any category ROI number is lookahead. | structural |
 | 11 | `filter_adds_value` | BET ROI +34.1% (n=12) versus REJECT -10.1% (n=51) — a +44.2 pt gap. | Keep the current gate floor; the filter is separating outcomes. Re-run a paired test (same events, both arms) before claiming significance. | directional |
 | 12 | `price_floor_candidate` | Entries in `b. $0.10-0.30` returned ROI -63.6% over n=10. | Pre-register a minimum entry price (e.g. $0.10) as a separate strategy variant and compare on the same events; do not edit the live spec. | directional |

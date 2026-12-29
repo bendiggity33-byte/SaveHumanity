@@ -211,3 +211,30 @@ moved the *shape* of the hints: `BET` n=12 +34.1%, `REJECT` n=51 −10.1%, `6/10
 +6.9%, and the `$0.50–0.70` band that used to read +17.3% (n=16) now reads **−1.0% (n=19)**.
 A 12-signal increase flipped a "promising" band to zero. That is the entire argument for the
 30-signal ranking bar in one table.
+
+## 3f. A later bot commit silently deleted six settled bets (2026-12-29)
+
+While resolving the `main` merge I noticed my rebuild said 57 resolved where an hour
+earlier it said 63. The DB had *more* rows than before (4,164 → 4,775 resolutions), so the
+"data only grows" instinct said nothing was wrong. It was wrong twice: `price_ticks`
+41,107 → 44,099 while still missing 797 rows the older copy had, and the four official
+`kalshi_demo` settlements my own backfill job had fetched for `MINDEN-{MIN,DEN}` were gone.
+
+Signals 108/109/158/159/202/203 (six bets, all `KXNBAGAME-26DEC28MINDEN-*`) had quietly
+moved from "resolved" to "no resolution row", i.e. back into the pending queue. No alarm
+anywhere: their absence looks exactly like "not settled yet".
+
+`scripts/h1d5c3e8a96__db_continuity.py` now does two things: `check` fails when an
+append-only table shrinks (wired into the workflow after the checkout reset), and `union`
+re-inserts missing rows from a donor snapshot, insert-only, keyed by natural key. Running
+it restored 2 settlements + 797 ticks, and the ranking came back to **63 resolved with the
+byte-identical result fingerprint** `21c2dc8ea498d416…` — proof that the repair was exact
+and not a re-derivation of something similar.
+
+The rank job also refuses to publish a ranking whose resolved count fell below the last
+published one. That is a tripwire, not a cure: the underlying cause is one mutable binary
+DB committed by concurrent writers (LIMITATIONS R10), and the durable fix — single writer,
+or append-only JSONL unioned on read — belongs in its own session.
+
+Post-repair sample: 63 resolved / 160 pending / 128 synthetic excluded of 351 signals →
+**−$1.65 on $32.65 staked, ROI −5.1%**, win 49.2%, p=0.654, no FDR-significant row.

@@ -293,6 +293,11 @@ def run_probe(client: KalshiClient, now_s: float | None = None) -> dict:
     summary["requests_made"] = len(guard.calls)
     summary["request_paths_sample"] = guard.calls[:3]
     summary["base_url"] = client.base_url
+    # Session sh36463c76: since the read/trade host split, GETs are routed
+    # by _base_for_method — record the EFFECTIVE read host actually used,
+    # not just the configured anchor (which may be the trading family).
+    summary["read_base_url"] = getattr(client, "read_base_url", client.base_url)
+    summary["trade_base_url"] = getattr(client, "trade_base_url", client.base_url)
     return summary
 
 

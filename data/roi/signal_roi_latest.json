@@ -1,40 +1,49 @@
 {
   "category_coverage": [
     {
-      "category": "NCAA Women's Basketball",
+      "category": "Economics",
       "coverage_gap": "no signals",
       "excluded": 0,
       "pending": 0,
       "resolved": 0,
-      "settled_markets_in_db": 620,
+      "settled_markets_in_db": 868,
       "signals": 0
     },
     {
       "category": "NBA",
       "coverage_gap": "scored",
-      "excluded": 90,
-      "pending": 114,
+      "excluded": 96,
+      "pending": 160,
       "resolved": 63,
-      "settled_markets_in_db": 616,
-      "signals": 267
+      "settled_markets_in_db": 649,
+      "signals": 319
     },
     {
       "category": "NFL",
       "coverage_gap": "excluded only",
-      "excluded": 15,
+      "excluded": 16,
       "pending": 0,
       "resolved": 0,
-      "settled_markets_in_db": 616,
-      "signals": 15
+      "settled_markets_in_db": 635,
+      "signals": 16
+    },
+    {
+      "category": "NCAA Women's Basketball",
+      "coverage_gap": "no signals",
+      "excluded": 0,
+      "pending": 0,
+      "resolved": 0,
+      "settled_markets_in_db": 634,
+      "signals": 0
     },
     {
       "category": "NCAA Men's Basketball",
       "coverage_gap": "excluded only",
-      "excluded": 15,
+      "excluded": 16,
       "pending": 0,
       "resolved": 0,
-      "settled_markets_in_db": 606,
-      "signals": 15
+      "settled_markets_in_db": 622,
+      "signals": 16
     },
     {
       "category": "NCAA Football",
@@ -51,16 +60,7 @@
       "excluded": 0,
       "pending": 0,
       "resolved": 0,
-      "settled_markets_in_db": 474,
-      "signals": 0
-    },
-    {
-      "category": "Economics",
-      "coverage_gap": "no signals",
-      "excluded": 0,
-      "pending": 0,
-      "resolved": 0,
-      "settled_markets_in_db": 373,
+      "settled_markets_in_db": 494,
       "signals": 0
     },
     {
@@ -78,7 +78,7 @@
       "excluded": 0,
       "pending": 0,
       "resolved": 0,
-      "settled_markets_in_db": 85,
+      "settled_markets_in_db": 89,
       "signals": 0
     },
     {
@@ -96,7 +96,7 @@
       "excluded": 0,
       "pending": 0,
       "resolved": 0,
-      "settled_markets_in_db": 26,
+      "settled_markets_in_db": 35,
       "signals": 0
     },
     {
@@ -105,44 +105,53 @@
       "excluded": 0,
       "pending": 0,
       "resolved": 0,
-      "settled_markets_in_db": 6,
+      "settled_markets_in_db": 9,
       "signals": 0
     }
   ],
   "category_readiness": [
     {
-      "category": "NCAA Women's Basketball",
+      "category": "Economics",
       "research_ready": "needs price history",
-      "settled_markets": 620,
-      "usable_quote_pct": 0.0,
-      "with_market_row": 34,
-      "with_pre_close_quote": 0,
-      "with_usable_quote": 0
+      "settled_markets": 868,
+      "usable_quote_pct": 0.1,
+      "with_market_row": 345,
+      "with_pre_close_quote": 1,
+      "with_usable_quote": 1
     },
     {
       "category": "NBA",
       "research_ready": "marginal (n<100)",
-      "settled_markets": 616,
-      "usable_quote_pct": 4.9,
-      "with_market_row": 50,
+      "settled_markets": 649,
+      "usable_quote_pct": 4.6,
+      "with_market_row": 83,
       "with_pre_close_quote": 30,
       "with_usable_quote": 30
     },
     {
       "category": "NFL",
       "research_ready": "needs price history",
-      "settled_markets": 616,
-      "usable_quote_pct": 3.6,
-      "with_market_row": 26,
+      "settled_markets": 635,
+      "usable_quote_pct": 3.5,
+      "with_market_row": 45,
       "with_pre_close_quote": 22,
       "with_usable_quote": 22
     },
     {
+      "category": "NCAA Women's Basketball",
+      "research_ready": "needs price history",
+      "settled_markets": 634,
+      "usable_quote_pct": 0.0,
+      "with_market_row": 48,
+      "with_pre_close_quote": 0,
+      "with_usable_quote": 0
+    },
+    {
       "category": "NCAA Men's Basketball",
       "research_ready": "needs price history",
-      "settled_markets": 606,
+      "settled_markets": 622,
       "usable_quote_pct": 0.5,
-      "with_market_row": 32,
+      "with_market_row": 48,
       "with_pre_close_quote": 3,
       "with_usable_quote": 3
     },
@@ -158,20 +167,11 @@
     {
       "category": "Other",
       "research_ready": "needs price history",
-      "settled_markets": 474,
-      "usable_quote_pct": 0.4,
-      "with_market_row": 17,
-      "with_pre_close_quote": 2,
-      "with_usable_quote": 2
-    },
-    {
-      "category": "Economics",
-      "research_ready": "needs price history",
-      "settled_markets": 373,
-      "usable_quote_pct": 0.0,
-      "with_market_row": 0,
-      "with_pre_close_quote": 0,
-      "with_usable_quote": 0
+      "settled_markets": 494,
+      "usable_quote_pct": 1.2,
+      "with_market_row": 21,
+      "with_pre_close_quote": 6,
+      "with_usable_quote": 6
     },
     {
       "category": "Crypto",
@@ -185,9 +185,9 @@
     {
       "category": "Esports",
       "research_ready": "needs price history",
-      "settled_markets": 85,
+      "settled_markets": 89,
       "usable_quote_pct": 0.0,
-      "with_market_row": 58,
+      "with_market_row": 62,
       "with_pre_close_quote": 0,
       "with_usable_quote": 0
     },
@@ -203,34 +203,34 @@
     {
       "category": "NHL",
       "research_ready": "needs price history",
-      "settled_markets": 26,
+      "settled_markets": 35,
       "usable_quote_pct": 0.0,
-      "with_market_row": 0,
+      "with_market_row": 4,
       "with_pre_close_quote": 0,
       "with_usable_quote": 0
     },
     {
       "category": "Perps/Futures",
       "research_ready": "needs price history",
-      "settled_markets": 6,
+      "settled_markets": 9,
       "usable_quote_pct": 0.0,
-      "with_market_row": 1,
+      "with_market_row": 3,
       "with_pre_close_quote": 0,
       "with_usable_quote": 0
     }
   ],
   "db": {
     "counts": {
-      "market_resolutions": 4164,
-      "markets": 46065,
-      "price_ticks": 44107
+      "market_resolutions": 4777,
+      "markets": 46078,
+      "price_ticks": 44896
     },
     "opened": "read-only (mode=ro)",
     "path": "/home/user/SaveHumanity/data/savehumanity.db",
-    "sha256": "84b26153e5334d59d8bdd68d8d3d016c43d05551987a9c8d900a80446f2fc02b"
+    "sha256": "fd04a9b16bcf736ca80b8a50aa2eb538ce3f183e5acb8d4572c3638b9a744e7b"
   },
   "exclusions": {
-    "synthetic fixture ticker (-SEED-); never settles": 120
+    "synthetic fixture ticker (-SEED-); never settles": 128
   },
   "finals_db_used": "/home/user/SaveHumanity/data/savehumanity.sqlite3",
   "gate_diagnostics": [
@@ -705,8 +705,8 @@
       "roi_edge_when_passed": null
     }
   ],
-  "generated_at": "2026-12-29T06:42:51Z",
-  "headline": "Across 63 signals with a verified outcome, one contract each held to settlement lost **$1.65** on **$32.65** staked \u2014 ROI **-5.1%** (win rate 49.2%, p=0.653766). No strategy has both \u226530 settled signals and a positive, statistically significant ROI \u2014 so there is no defensible \"best strategy\" yet, only directional hints ranked below. 114 more signal(s) are pending settlement and will enter this ranking automatically.",
+  "generated_at": "2026-12-29T06:47:58Z",
+  "headline": "Across 63 signals with a verified outcome, one contract each held to settlement lost **$1.65** on **$32.65** staked \u2014 ROI **-5.1%** (win rate 49.2%, p=0.653766). No strategy has both \u226530 settled signals and a positive, statistically significant ROI \u2014 so there is no defensible \"best strategy\" yet, only directional hints ranked below. 160 more signal(s) are pending settlement and will enter this ranking automatically.",
   "method": {
     "metric": "1 contract at the recorded signal price, held to verified settlement, net of the published Kalshi taker fee",
     "min_n_directional": 10,
@@ -721,12 +721,12 @@
     {
       "earliest_signal_ts": 1798245921.901341,
       "group": "NBA",
-      "n": 114,
+      "n": 160,
       "next_close_time": "2027-01-01T00:00:00Z"
     }
   ],
   "pending_reasons": {
-    "unresolved_no_evidence": 114
+    "unresolved_no_evidence": 160
   },
   "rankings": {
     "by_category": [
@@ -3323,7 +3323,7 @@
   "recommendations": [
     {
       "evidence_strength": "structural",
-      "finding": "114 signals are pending versus 63 resolved; coverage is 35.59% of the scoreable universe.",
+      "finding": "160 signals are pending versus 63 resolved; coverage is 28.25% of the scoreable universe.",
       "proposal": "Run the resolution backfill on a schedule (it is read-only) and do not tune thresholds until resolved n at least doubles \u2014 tuning at this n is overfitting.",
       "rule": "sample_is_the_constraint",
       "status": "PROPOSED (nothing changed)"
@@ -3386,7 +3386,7 @@
     },
     {
       "evidence_strength": "structural",
-      "finding": "No category has 100+ settled markets with a pre-close quote; the best is `NBA` with 30 of 616 settled markets (4.9% usable).",
+      "finding": "No category has 100+ settled markets with a pre-close quote; the best is `NBA` with 30 of 649 settled markets (4.6% usable).",
       "proposal": "Before adding signals to weather/economics/crypto/culture, fix the prerequisite: snapshot a two-sided quote at a fixed horizon before close for those series and store it with its timestamp. Without that, any category ROI number is lookahead.",
       "rule": "price_history_prerequisite",
       "status": "PROPOSED (nothing changed)"
@@ -3408,7 +3408,7 @@
   ],
   "reproduce": {
     "command": "python3 -m savehumanity.signal_roi --verify",
-    "input_fingerprint": "7715567e8118f82472a74c12471a9ecbcb9ac0dd5c8fa0f2e0e0ccc7f340d3b9",
+    "input_fingerprint": "935eb82c83516a5ab3fcc7d8593bbb61e4c6c122312524d348cb9793394af2ba",
     "result_fingerprint": "21c2dc8ea498d416dfcd902448f0b2422dfc35a0aa18f81f4335a601de9d920d"
   },
   "resolution_sources": [
@@ -3431,40 +3431,49 @@
     },
     "category_coverage": [
       {
-        "category": "NCAA Women's Basketball",
+        "category": "Economics",
         "coverage_gap": "no signals",
         "excluded": 0,
         "pending": 0,
         "resolved": 0,
-        "settled_markets_in_db": 620,
+        "settled_markets_in_db": 868,
         "signals": 0
       },
       {
         "category": "NBA",
         "coverage_gap": "scored",
-        "excluded": 90,
-        "pending": 114,
+        "excluded": 96,
+        "pending": 160,
         "resolved": 63,
-        "settled_markets_in_db": 616,
-        "signals": 267
+        "settled_markets_in_db": 649,
+        "signals": 319
       },
       {
         "category": "NFL",
         "coverage_gap": "excluded only",
-        "excluded": 15,
+        "excluded": 16,
         "pending": 0,
         "resolved": 0,
-        "settled_markets_in_db": 616,
-        "signals": 15
+        "settled_markets_in_db": 635,
+        "signals": 16
+      },
+      {
+        "category": "NCAA Women's Basketball",
+        "coverage_gap": "no signals",
+        "excluded": 0,
+        "pending": 0,
+        "resolved": 0,
+        "settled_markets_in_db": 634,
+        "signals": 0
       },
       {
         "category": "NCAA Men's Basketball",
         "coverage_gap": "excluded only",
-        "excluded": 15,
+        "excluded": 16,
         "pending": 0,
         "resolved": 0,
-        "settled_markets_in_db": 606,
-        "signals": 15
+        "settled_markets_in_db": 622,
+        "signals": 16
       },
       {
         "category": "NCAA Football",
@@ -3481,16 +3490,7 @@
         "excluded": 0,
         "pending": 0,
         "resolved": 0,
-        "settled_markets_in_db": 474,
-        "signals": 0
-      },
-      {
-        "category": "Economics",
-        "coverage_gap": "no signals",
-        "excluded": 0,
-        "pending": 0,
-        "resolved": 0,
-        "settled_markets_in_db": 373,
+        "settled_markets_in_db": 494,
         "signals": 0
       },
       {
@@ -3508,7 +3508,7 @@
         "excluded": 0,
         "pending": 0,
         "resolved": 0,
-        "settled_markets_in_db": 85,
+        "settled_markets_in_db": 89,
         "signals": 0
       },
       {
@@ -3526,7 +3526,7 @@
         "excluded": 0,
         "pending": 0,
         "resolved": 0,
-        "settled_markets_in_db": 26,
+        "settled_markets_in_db": 35,
         "signals": 0
       },
       {
@@ -3535,25 +3535,25 @@
         "excluded": 0,
         "pending": 0,
         "resolved": 0,
-        "settled_markets_in_db": 6,
+        "settled_markets_in_db": 9,
         "signals": 0
       }
     ],
     "ev_per_contract": -0.026229,
     "excluded_bad_data": 0,
     "excluded_lookahead": 0,
-    "excluded_synthetic": 120,
+    "excluded_synthetic": 128,
     "losses": 32,
     "max_drawdown_usd": 2.2414,
     "n": 63,
     "p_value": 0.653766,
-    "pending": 114,
+    "pending": 160,
     "pnl_usd": -1.6524,
     "profit_factor": 0.884,
     "resolved": 63,
-    "resolved_pct_of_eligible": 35.59,
+    "resolved_pct_of_eligible": 28.25,
     "roi": -0.0506,
-    "signals_total": 297,
+    "signals_total": 351,
     "staked_usd": 32.6524,
     "t_stat": -0.449,
     "verdict": "RANKED (not significant)",

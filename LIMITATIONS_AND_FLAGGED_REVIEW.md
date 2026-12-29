@@ -214,7 +214,7 @@ PR #153 conflicted with main's SH-STRAT-006 merge (session 0a49a1c5): two indepe
 | F3 | Sweep methodology limit: dedupe-to-latest-per-key makes RISK_LIMITS (dup/used_today/execution_ready stored detail) the binding gate (16 signals ≥8/10 → 4 both-hard; thresholds 5–8 select identically). First-signal-per-key universe queued as sweep v2 (S27). | Report §1/§6 funnel | OPEN (methodology) |
 | F4 | Stored gate evaluations predate the $0.10 entry floor / $0.20 gap cap (a0e84508): frozen-selected set includes $0.02 LAL — EV-layer ROI there is penny-price inflation. No configuration promoted from SWEEP-v1; promotion rule (≥30 OOS settled under new prereg) unchanged. | Report §6 | OPEN — sweep v2 (S27) |
 | F5 | Committed DB price_ticks cannot measure near-close dynamics: 7,583/7,600 counted moves are >24h to close; [0,60) bucket empty. WS tick file addendum is likewise sparse near close (19 real moves in [300,900)). Near-close jump study needs sustained live tracking (Actions), not snapshots. | Report §5/§5b | OPEN (data coverage) |
-| F6 | Float-edge in ≥$0.10 jump detection: 0.60−0.50 = 0.09999… in binary failed the threshold in sweep tests; fixed with 1e-9 epsilon in sweep module only (cf. S16 liquidity epsilon). Twin float comparisons in live price_tracker/alert paths were not audited this session. | tests/test_gate_sweep__shf7b3867f.py::test_time_price_excludes_series_init | FIXED in sweep module; live-path audit flagged for price_tracker owner |
+| F6 | Float-edge in ≥$0.10 jump detection: 0.60−0.50 = 0.09999… in binary failed the threshold in sweep tests; fixed with 1e-9 epsilon in sweep module only (cf. S16 liquidity epsilon). Twin float comparisons in live price_tracker/alert paths were not audited this session. | tests/test_gate_sweep__shf7b3867f.py::test_time_price_excludes_series_init | **FIXED (sh36463c76)**: live `price_tracker.detect_moves` + `deep_analysis` jump counts now use the same `-1e-9` epsilon; regression test `test_exact_ten_cent_move_not_dropped_by_float_edge`. Research-only snapshot consumers intentionally untouched. |
 | F7 | Replay spec `SH-5B82E809-SETTLEMENT-REPLAY-v2` freezes DB sha `50cfeb…`, but `data/savehumanity.db` is now `dd56cf…`. `settlement_replay` refuses to run without `--allow-different-db`. Reproduced numbers match with the override. | `python -m savehumanity.settlement_replay__sh5b82e809 --db data/savehumanity.db` (2026-12-29) | WORKAROUND: committed hashed snapshot `data/roi_dataset/` + `roi_rank --check`. Owner decision: re-freeze spec or keep snapshot as the reproducibility artifact. |
 | F8 | Only one strategy has settled, non-seed outcomes (`SH-STRAT-005-…-v1`, n=51). Strategies 001/002 are seed-only (0 real outcomes). The v2 strategies have 88 signals, all unresolved. | `reports/ROI_RANKING.md` coverage table | OPEN (data coverage). Re-rank as v2 settles. |
 | F9 | Sandbox egress is restricted to GitHub and package registries. Kalshi, ESPN, NBA and weather hosts cannot be reached from agent sessions, so no new market or sports data was collected in session arena/2d33ae93. Collection depends on Actions collectors and repo secrets. | Environment allowlist | OPEN (environment). Directive expansion (weather, culture, elections, mentions, player stats, live demo execution) is queued behind the collectors and needs owner-provided secrets. |
@@ -276,3 +276,36 @@ regenerated from a DB without the resolutions the resolutions job had just commi
 before the build, pinned by a test. **Any other workflow in this repo that (a) has a job that
 commits data and (b) a later job that reads that data has the same latent bug** — the 30-minute
 cycle workflows have not been audited for it.
+
+### R10 — the canonical DB is one mutable binary file written by several jobs (OPEN, half-mitigated)
+
+`data/savehumanity.db` is committed to git and every automation job does
+`git pull --rebase --autostash` + `git push` around it. When two jobs overlap, the later
+push replaces the earlier job's rows wholesale — SQLite rows are not merged by git.
+
+Measured on 2026-12-29: the ROI resolution backfill fetched four official `kalshi_demo`
+settlements for `KXNBAGAME-26DEC28MINDEN-{MIN,DEN}` (retrieved_at 1798526416). A later
+bot commit carried a DB **without** them, while the total resolution count *grew*
+4,164 → 4,775. The published ranking fell from **63 resolved signals to 57** and nothing
+raised a flag: every step was green, `--verify` passed, the page just quietly lost six
+settled bets. Eight `price_ticks` rows were lost the same way (41,107 → 44,099 with 797
+older ticks missing).
+
+What exists now (mitigation, not a fix):
+* `scripts/h1d5c3e8a96__db_continuity.py check --against REV:path` — exits 1 when an
+  append-only table (`market_resolutions`, `price_ticks`, `signals`, `markets`, `ledger`)
+  shrank. Wired into the ROI workflow after the checkout reset, non-blocking, printed to
+  the run summary.
+* `... union --from DONOR --into TARGET` — insert-only repair keyed by natural key
+  (`market_resolutions.ticker`; `price_ticks.(ticker, ts)`, never the AUTOINCREMENT id).
+  It restored the 2 settlements + 797 ticks; the ranking returned to 63 resolved with the
+  identical result fingerprint `21c2dc8ea498d416…`.
+* The rank job refuses to publish a ranking whose resolved count dropped below the
+  previously published one.
+
+What is still open: nothing prevents the next overlapping push from doing it again, and
+the other 30-minute workflows have not been audited. The real fix is to stop committing a
+mutable binary blob from concurrent writers — either a single serialized writer job that
+owns the DB, or append-only per-run JSONL (resolutions, ticks) that readers union on load.
+That is an architecture decision for a dedicated session; until then, any "the numbers went
+down" report should be checked with the continuity script before believing it.

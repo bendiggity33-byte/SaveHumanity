@@ -506,3 +506,76 @@ def test_workflow_rank_job_refreshes_before_ranking():
     regenerate = text.find("Regenerate the ROI ranking")
     assert refresh != -1, "rank job must reset to origin/<branch> after checkout"
     assert refresh < regenerate, "the reset must happen before the ranking is built"
+
+
+# --- DB continuity (the rows a concurrent bot commit can silently drop) -------
+
+def _continuity():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "db_continuity", "scripts/h1d5c3e8a96__db_continuity.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _toy_db(path, resolutions, ticks):
+    import sqlite3
+    conn = sqlite3.connect(path)
+    conn.execute("""create table market_resolutions (
+        ticker text primary key, series_ticker text, category text, title text,
+        result text not null, close_time text, settlement_ts text,
+        source text default 'kalshi_demo', retrieved_at real)""")
+    conn.execute("""create table price_ticks (
+        id integer primary key autoincrement, ticker text not null, ts real not null,
+        seconds_to_close real, yes_bid real, yes_ask real, yes_mid real,
+        last_price real, source text)""")
+    conn.execute("create table signals (id integer primary key, ticker text)")
+    conn.executemany("insert into market_resolutions (ticker,result,source) values (?,?,?)",
+                     resolutions)
+    conn.executemany("insert into price_ticks (ticker,ts,yes_mid) values (?,?,?)", ticks)
+    conn.commit()
+    conn.close()
+
+
+def test_continuity_check_flags_a_shrinking_table(tmp_path):
+    """A later commit that carries fewer settlement rows must not pass silently."""
+    mod = _continuity()
+    old = tmp_path / "old.db"
+    new = tmp_path / "new.db"
+    _toy_db(old, [("A", "yes", "kalshi_demo"), ("B", "no", "kalshi_demo")],
+            [("A", 1.0, 0.5), ("A", 2.0, 0.6)])
+    _toy_db(new, [("A", "yes", "kalshi_demo")], [("A", 1.0, 0.5)])
+    rep = mod.check(str(old), str(new))
+    assert rep["ok"] is False
+    assert "market_resolutions" in rep["lost_tables"]
+    assert "price_ticks" in rep["lost_tables"]
+    grown = mod.check(str(new), str(old))
+    assert grown["ok"] is True
+
+
+def test_continuity_union_restores_only_missing_rows(tmp_path):
+    """Insert-only: a missing verdict comes back, an existing one is never rewritten."""
+    mod = _continuity()
+    donor = tmp_path / "donor.db"
+    target = tmp_path / "target.db"
+    _toy_db(donor, [("A", "yes", "kalshi_demo"), ("B", "no", "kalshi_demo")],
+            [("A", 1.0, 0.5)])
+    _toy_db(target, [("A", "no", "kalshi_demo")], [])       # A differs on purpose
+
+    dry = mod.union(str(donor), str(target), apply=False)
+    assert dry["inserted"] == 0
+    assert dry["by_table"] == {"market_resolutions": 1, "price_ticks": 1}, dry["by_table"]
+
+    rep = mod.union(str(donor), str(target), apply=True)
+    assert rep["inserted"] == 2
+    import sqlite3
+    conn = sqlite3.connect(target)
+    rows = dict(conn.execute("select ticker, result from market_resolutions"))
+    assert rows["A"] == "no", "an existing verdict must never be overwritten"
+    assert rows["B"] == "no"
+    assert conn.execute("select count(*) from market_resolutions").fetchone()[0] == 2
+    # price_ticks.id is AUTOINCREMENT: the donor id must not be copied
+    assert conn.execute("select id from price_ticks").fetchone()[0] == 1
+    conn.close()
+    assert mod.union(str(donor), str(target), apply=True)["inserted"] == 0  # idempotent
