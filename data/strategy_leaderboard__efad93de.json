@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T02:53:47Z",
+  "generated_at": "2026-12-29T03:14:01Z",
   "n_signals": 243,
   "settled_trades": 0,
   "emitting": {
@@ -21,8 +21,8 @@
     "model_implied_roi_pct": 28.01,
     "mean_ev_per_contract": 0.0606,
     "mtm_n": 8,
-    "mtm_pnl_usd": -1.08,
-    "mtm_roi_pct": -2.32,
+    "mtm_pnl_usd": 1.53,
+    "mtm_roi_pct": 3.28,
     "worst_bet_model_pnl_usd": 0.21,
     "halves": [
       {
@@ -56,8 +56,8 @@
       "model_implied_roi_pct": 123.5,
       "mean_ev_per_contract": 0.0869,
       "mtm_n": 10,
-      "mtm_pnl_usd": 5.46,
-      "mtm_roi_pct": 19.01,
+      "mtm_pnl_usd": 5.92,
+      "mtm_roi_pct": 20.63,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -91,8 +91,8 @@
       "model_implied_roi_pct": 123.5,
       "mean_ev_per_contract": 0.0869,
       "mtm_n": 10,
-      "mtm_pnl_usd": 5.46,
-      "mtm_roi_pct": 19.01,
+      "mtm_pnl_usd": 5.92,
+      "mtm_roi_pct": 20.63,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -126,8 +126,8 @@
       "model_implied_roi_pct": 123.5,
       "mean_ev_per_contract": 0.0869,
       "mtm_n": 10,
-      "mtm_pnl_usd": 5.46,
-      "mtm_roi_pct": 19.01,
+      "mtm_pnl_usd": 5.92,
+      "mtm_roi_pct": 20.63,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -158,8 +158,8 @@
       "model_implied_roi_pct": 123.5,
       "mean_ev_per_contract": 0.0869,
       "mtm_n": 10,
-      "mtm_pnl_usd": 5.46,
-      "mtm_roi_pct": 19.01,
+      "mtm_pnl_usd": 5.92,
+      "mtm_roi_pct": 20.63,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -190,8 +190,8 @@
       "model_implied_roi_pct": 123.5,
       "mean_ev_per_contract": 0.0869,
       "mtm_n": 10,
-      "mtm_pnl_usd": 5.46,
-      "mtm_roi_pct": 19.01,
+      "mtm_pnl_usd": 5.92,
+      "mtm_roi_pct": 20.63,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -222,8 +222,8 @@
       "model_implied_roi_pct": 123.5,
       "mean_ev_per_contract": 0.0869,
       "mtm_n": 10,
-      "mtm_pnl_usd": 5.46,
-      "mtm_roi_pct": 19.01,
+      "mtm_pnl_usd": 5.92,
+      "mtm_roi_pct": 20.63,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -257,8 +257,8 @@
       "model_implied_roi_pct": 107.61,
       "mean_ev_per_contract": 0.1108,
       "mtm_n": 12,
-      "mtm_pnl_usd": 5.22,
-      "mtm_roi_pct": 12.04,
+      "mtm_pnl_usd": 7.72,
+      "mtm_roi_pct": 17.8,
       "worst_bet_model_pnl_usd": 0.34,
       "halves": [
         {
@@ -292,8 +292,8 @@
       "model_implied_roi_pct": 107.61,
       "mean_ev_per_contract": 0.1108,
       "mtm_n": 12,
-      "mtm_pnl_usd": 5.22,
-      "mtm_roi_pct": 12.04,
+      "mtm_pnl_usd": 7.72,
+      "mtm_roi_pct": 17.8,
       "worst_bet_model_pnl_usd": 0.34,
       "halves": [
         {
@@ -327,8 +327,8 @@
       "model_implied_roi_pct": 107.61,
       "mean_ev_per_contract": 0.1108,
       "mtm_n": 12,
-      "mtm_pnl_usd": 5.22,
-      "mtm_roi_pct": 12.04,
+      "mtm_pnl_usd": 7.72,
+      "mtm_roi_pct": 17.8,
       "worst_bet_model_pnl_usd": 0.34,
       "halves": [
         {
@@ -362,8 +362,8 @@
       "model_implied_roi_pct": 107.61,
       "mean_ev_per_contract": 0.1108,
       "mtm_n": 12,
-      "mtm_pnl_usd": 5.22,
-      "mtm_roi_pct": 12.04,
+      "mtm_pnl_usd": 7.72,
+      "mtm_roi_pct": 17.8,
       "worst_bet_model_pnl_usd": 0.34,
       "halves": [
         {
@@ -397,8 +397,8 @@
       "model_implied_roi_pct": 69.14,
       "mean_ev_per_contract": 0.0847,
       "mtm_n": 19,
-      "mtm_pnl_usd": 2.2,
-      "mtm_roi_pct": 3.04,
+      "mtm_pnl_usd": 5.51,
+      "mtm_roi_pct": 7.61,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -432,8 +432,8 @@
       "model_implied_roi_pct": 69.14,
       "mean_ev_per_contract": 0.0847,
       "mtm_n": 19,
-      "mtm_pnl_usd": 2.2,
-      "mtm_roi_pct": 3.04,
+      "mtm_pnl_usd": 5.51,
+      "mtm_roi_pct": 7.61,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -467,8 +467,8 @@
       "model_implied_roi_pct": 69.14,
       "mean_ev_per_contract": 0.0847,
       "mtm_n": 19,
-      "mtm_pnl_usd": 2.2,
-      "mtm_roi_pct": 3.04,
+      "mtm_pnl_usd": 5.51,
+      "mtm_roi_pct": 7.61,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -502,8 +502,8 @@
       "model_implied_roi_pct": 69.14,
       "mean_ev_per_contract": 0.0847,
       "mtm_n": 19,
-      "mtm_pnl_usd": 2.2,
-      "mtm_roi_pct": 3.04,
+      "mtm_pnl_usd": 5.51,
+      "mtm_roi_pct": 7.61,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -537,8 +537,8 @@
       "model_implied_roi_pct": 69.14,
       "mean_ev_per_contract": 0.0847,
       "mtm_n": 19,
-      "mtm_pnl_usd": 2.2,
-      "mtm_roi_pct": 3.04,
+      "mtm_pnl_usd": 5.51,
+      "mtm_roi_pct": 7.61,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -572,8 +572,8 @@
       "model_implied_roi_pct": 69.14,
       "mean_ev_per_contract": 0.0847,
       "mtm_n": 19,
-      "mtm_pnl_usd": 2.2,
-      "mtm_roi_pct": 3.04,
+      "mtm_pnl_usd": 5.51,
+      "mtm_roi_pct": 7.61,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -607,8 +607,8 @@
       "model_implied_roi_pct": 69.14,
       "mean_ev_per_contract": 0.0847,
       "mtm_n": 19,
-      "mtm_pnl_usd": 2.2,
-      "mtm_roi_pct": 3.04,
+      "mtm_pnl_usd": 5.51,
+      "mtm_roi_pct": 7.61,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -642,8 +642,8 @@
       "model_implied_roi_pct": 69.14,
       "mean_ev_per_contract": 0.0847,
       "mtm_n": 19,
-      "mtm_pnl_usd": 2.2,
-      "mtm_roi_pct": 3.04,
+      "mtm_pnl_usd": 5.51,
+      "mtm_roi_pct": 7.61,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -677,8 +677,8 @@
       "model_implied_roi_pct": 69.14,
       "mean_ev_per_contract": 0.0847,
       "mtm_n": 19,
-      "mtm_pnl_usd": 2.2,
-      "mtm_roi_pct": 3.04,
+      "mtm_pnl_usd": 5.51,
+      "mtm_roi_pct": 7.61,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -712,8 +712,8 @@
       "model_implied_roi_pct": 69.14,
       "mean_ev_per_contract": 0.0847,
       "mtm_n": 19,
-      "mtm_pnl_usd": 2.2,
-      "mtm_roi_pct": 3.04,
+      "mtm_pnl_usd": 5.51,
+      "mtm_roi_pct": 7.61,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -747,8 +747,8 @@
       "model_implied_roi_pct": 69.14,
       "mean_ev_per_contract": 0.0847,
       "mtm_n": 19,
-      "mtm_pnl_usd": 2.2,
-      "mtm_roi_pct": 3.04,
+      "mtm_pnl_usd": 5.51,
+      "mtm_roi_pct": 7.61,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -782,8 +782,8 @@
       "model_implied_roi_pct": 69.14,
       "mean_ev_per_contract": 0.0847,
       "mtm_n": 19,
-      "mtm_pnl_usd": 2.2,
-      "mtm_roi_pct": 3.04,
+      "mtm_pnl_usd": 5.51,
+      "mtm_roi_pct": 7.61,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -814,8 +814,8 @@
       "model_implied_roi_pct": 59.06,
       "mean_ev_per_contract": 0.1257,
       "mtm_n": 43,
-      "mtm_pnl_usd": 9.39,
-      "mtm_roi_pct": 8.28,
+      "mtm_pnl_usd": 12.95,
+      "mtm_roi_pct": 11.41,
       "worst_bet_model_pnl_usd": 0.25,
       "halves": [
         {
@@ -846,8 +846,8 @@
       "model_implied_roi_pct": 52.26,
       "mean_ev_per_contract": 0.1289,
       "mtm_n": 58,
-      "mtm_pnl_usd": 7.09,
-      "mtm_roi_pct": 4.87,
+      "mtm_pnl_usd": 10.64,
+      "mtm_roi_pct": 7.3,
       "worst_bet_model_pnl_usd": 0.25,
       "halves": [
         {
@@ -878,8 +878,8 @@
       "model_implied_roi_pct": 49.75,
       "mean_ev_per_contract": 0.1239,
       "mtm_n": 62,
-      "mtm_pnl_usd": 7.09,
-      "mtm_roi_pct": 4.57,
+      "mtm_pnl_usd": 10.64,
+      "mtm_roi_pct": 6.86,
       "worst_bet_model_pnl_usd": 0.25,
       "halves": [
         {
@@ -910,8 +910,8 @@
       "model_implied_roi_pct": 49.75,
       "mean_ev_per_contract": 0.1239,
       "mtm_n": 62,
-      "mtm_pnl_usd": 7.09,
-      "mtm_roi_pct": 4.57,
+      "mtm_pnl_usd": 10.64,
+      "mtm_roi_pct": 6.86,
       "worst_bet_model_pnl_usd": 0.25,
       "halves": [
         {
@@ -942,8 +942,8 @@
       "model_implied_roi_pct": 49.42,
       "mean_ev_per_contract": 0.1137,
       "mtm_n": 50,
-      "mtm_pnl_usd": 6.37,
-      "mtm_roi_pct": 4.47,
+      "mtm_pnl_usd": 10.74,
+      "mtm_roi_pct": 7.53,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -974,8 +974,8 @@
       "model_implied_roi_pct": 49.42,
       "mean_ev_per_contract": 0.1137,
       "mtm_n": 50,
-      "mtm_pnl_usd": 6.37,
-      "mtm_roi_pct": 4.47,
+      "mtm_pnl_usd": 10.74,
+      "mtm_roi_pct": 7.53,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -1006,8 +1006,8 @@
       "model_implied_roi_pct": 49.42,
       "mean_ev_per_contract": 0.1137,
       "mtm_n": 50,
-      "mtm_pnl_usd": 6.37,
-      "mtm_roi_pct": 4.47,
+      "mtm_pnl_usd": 10.74,
+      "mtm_roi_pct": 7.53,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -1038,8 +1038,8 @@
       "model_implied_roi_pct": 45.09,
       "mean_ev_per_contract": 0.1182,
       "mtm_n": 66,
-      "mtm_pnl_usd": 4.02,
-      "mtm_roi_pct": 2.27,
+      "mtm_pnl_usd": 8.39,
+      "mtm_roi_pct": 4.74,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -1070,8 +1070,8 @@
       "model_implied_roi_pct": 44.16,
       "mean_ev_per_contract": 0.1155,
       "mtm_n": 68,
-      "mtm_pnl_usd": 3.53,
-      "mtm_roi_pct": 1.95,
+      "mtm_pnl_usd": 8.26,
+      "mtm_roi_pct": 4.55,
       "worst_bet_model_pnl_usd": 0.1,
       "halves": [
         {
@@ -1102,8 +1102,8 @@
       "model_implied_roi_pct": 43.36,
       "mean_ev_per_contract": 0.1144,
       "mtm_n": 70,
-      "mtm_pnl_usd": 4.02,
-      "mtm_roi_pct": 2.16,
+      "mtm_pnl_usd": 8.39,
+      "mtm_roi_pct": 4.5,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -1134,8 +1134,8 @@
       "model_implied_roi_pct": 43.36,
       "mean_ev_per_contract": 0.1144,
       "mtm_n": 70,
-      "mtm_pnl_usd": 4.02,
-      "mtm_roi_pct": 2.16,
+      "mtm_pnl_usd": 8.39,
+      "mtm_roi_pct": 4.5,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -1169,8 +1169,8 @@
       "model_implied_roi_pct": 40.96,
       "mean_ev_per_contract": 0.0991,
       "mtm_n": 11,
-      "mtm_pnl_usd": 6.47,
-      "mtm_roi_pct": 15.83,
+      "mtm_pnl_usd": 8.97,
+      "mtm_roi_pct": 21.95,
       "worst_bet_model_pnl_usd": 0.34,
       "halves": [
         {
@@ -1204,8 +1204,8 @@
       "model_implied_roi_pct": 40.96,
       "mean_ev_per_contract": 0.0991,
       "mtm_n": 11,
-      "mtm_pnl_usd": 6.47,
-      "mtm_roi_pct": 15.83,
+      "mtm_pnl_usd": 8.97,
+      "mtm_roi_pct": 21.95,
       "worst_bet_model_pnl_usd": 0.34,
       "halves": [
         {
@@ -1239,8 +1239,8 @@
       "model_implied_roi_pct": 40.96,
       "mean_ev_per_contract": 0.0991,
       "mtm_n": 11,
-      "mtm_pnl_usd": 6.47,
-      "mtm_roi_pct": 15.83,
+      "mtm_pnl_usd": 8.97,
+      "mtm_roi_pct": 21.95,
       "worst_bet_model_pnl_usd": 0.34,
       "halves": [
         {
@@ -1274,8 +1274,8 @@
       "model_implied_roi_pct": 40.96,
       "mean_ev_per_contract": 0.0991,
       "mtm_n": 11,
-      "mtm_pnl_usd": 6.47,
-      "mtm_roi_pct": 15.83,
+      "mtm_pnl_usd": 8.97,
+      "mtm_roi_pct": 21.95,
       "worst_bet_model_pnl_usd": 0.34,
       "halves": [
         {
@@ -1306,8 +1306,8 @@
       "model_implied_roi_pct": 40.73,
       "mean_ev_per_contract": 0.1095,
       "mtm_n": 74,
-      "mtm_pnl_usd": 3.15,
-      "mtm_roi_pct": 1.57,
+      "mtm_pnl_usd": 8.21,
+      "mtm_roi_pct": 4.09,
       "worst_bet_model_pnl_usd": 0.1,
       "halves": [
         {
@@ -1338,8 +1338,8 @@
       "model_implied_roi_pct": 40.73,
       "mean_ev_per_contract": 0.1095,
       "mtm_n": 74,
-      "mtm_pnl_usd": 3.15,
-      "mtm_roi_pct": 1.57,
+      "mtm_pnl_usd": 8.21,
+      "mtm_roi_pct": 4.09,
       "worst_bet_model_pnl_usd": 0.1,
       "halves": [
         {
@@ -1370,8 +1370,8 @@
       "model_implied_roi_pct": 40.57,
       "mean_ev_per_contract": 0.1037,
       "mtm_n": 76,
-      "mtm_pnl_usd": 3.49,
-      "mtm_roi_pct": 1.77,
+      "mtm_pnl_usd": 8.22,
+      "mtm_roi_pct": 4.15,
       "worst_bet_model_pnl_usd": 0.01,
       "halves": [
         {
@@ -1402,8 +1402,8 @@
       "model_implied_roi_pct": 39.9,
       "mean_ev_per_contract": 0.1668,
       "mtm_n": 21,
-      "mtm_pnl_usd": -0.5,
-      "mtm_roi_pct": -0.81,
+      "mtm_pnl_usd": 2.0,
+      "mtm_roi_pct": 3.25,
       "worst_bet_model_pnl_usd": 0.41,
       "halves": [
         {
@@ -1434,8 +1434,8 @@
       "model_implied_roi_pct": 39.9,
       "mean_ev_per_contract": 0.1668,
       "mtm_n": 21,
-      "mtm_pnl_usd": -0.5,
-      "mtm_roi_pct": -0.81,
+      "mtm_pnl_usd": 2.0,
+      "mtm_roi_pct": 3.25,
       "worst_bet_model_pnl_usd": 0.41,
       "halves": [
         {
@@ -1466,8 +1466,8 @@
       "model_implied_roi_pct": 38.57,
       "mean_ev_per_contract": 0.1698,
       "mtm_n": 31,
-      "mtm_pnl_usd": -0.5,
-      "mtm_roi_pct": -0.61,
+      "mtm_pnl_usd": 2.0,
+      "mtm_roi_pct": 2.44,
       "worst_bet_model_pnl_usd": 0.41,
       "halves": [
         {
@@ -1498,8 +1498,8 @@
       "model_implied_roi_pct": 38.57,
       "mean_ev_per_contract": 0.1698,
       "mtm_n": 31,
-      "mtm_pnl_usd": -0.5,
-      "mtm_roi_pct": -0.61,
+      "mtm_pnl_usd": 2.0,
+      "mtm_roi_pct": 2.44,
       "worst_bet_model_pnl_usd": 0.41,
       "halves": [
         {
@@ -1530,8 +1530,8 @@
       "model_implied_roi_pct": 38.57,
       "mean_ev_per_contract": 0.1698,
       "mtm_n": 31,
-      "mtm_pnl_usd": -0.5,
-      "mtm_roi_pct": -0.61,
+      "mtm_pnl_usd": 2.0,
+      "mtm_roi_pct": 2.44,
       "worst_bet_model_pnl_usd": 0.41,
       "halves": [
         {
@@ -1562,8 +1562,8 @@
       "model_implied_roi_pct": 38.57,
       "mean_ev_per_contract": 0.1698,
       "mtm_n": 31,
-      "mtm_pnl_usd": -0.5,
-      "mtm_roi_pct": -0.61,
+      "mtm_pnl_usd": 2.0,
+      "mtm_roi_pct": 2.44,
       "worst_bet_model_pnl_usd": 0.41,
       "halves": [
         {
@@ -1594,8 +1594,8 @@
       "model_implied_roi_pct": 38.57,
       "mean_ev_per_contract": 0.1698,
       "mtm_n": 31,
-      "mtm_pnl_usd": -0.5,
-      "mtm_roi_pct": -0.61,
+      "mtm_pnl_usd": 2.0,
+      "mtm_roi_pct": 2.44,
       "worst_bet_model_pnl_usd": 0.41,
       "halves": [
         {
@@ -1626,8 +1626,8 @@
       "model_implied_roi_pct": 38.57,
       "mean_ev_per_contract": 0.1698,
       "mtm_n": 31,
-      "mtm_pnl_usd": -0.5,
-      "mtm_roi_pct": -0.61,
+      "mtm_pnl_usd": 2.0,
+      "mtm_roi_pct": 2.44,
       "worst_bet_model_pnl_usd": 0.41,
       "halves": [
         {
@@ -1658,8 +1658,8 @@
       "model_implied_roi_pct": 34.77,
       "mean_ev_per_contract": 0.0898,
       "mtm_n": 91,
-      "mtm_pnl_usd": 2.68,
-      "mtm_roi_pct": 1.14,
+      "mtm_pnl_usd": 7.44,
+      "mtm_roi_pct": 3.16,
       "worst_bet_model_pnl_usd": 0.01,
       "halves": [
         {
@@ -1690,8 +1690,8 @@
       "model_implied_roi_pct": 33.59,
       "mean_ev_per_contract": 0.0863,
       "mtm_n": 95,
-      "mtm_pnl_usd": 2.55,
-      "mtm_roi_pct": 1.04,
+      "mtm_pnl_usd": 6.82,
+      "mtm_roi_pct": 2.79,
       "worst_bet_model_pnl_usd": 0.01,
       "halves": [
         {
@@ -1722,8 +1722,8 @@
       "model_implied_roi_pct": 33.44,
       "mean_ev_per_contract": 0.1229,
       "mtm_n": 42,
-      "mtm_pnl_usd": 10.64,
-      "mtm_roi_pct": 9.59,
+      "mtm_pnl_usd": 14.2,
+      "mtm_roi_pct": 12.79,
       "worst_bet_model_pnl_usd": 0.25,
       "halves": [
         {
@@ -1754,8 +1754,8 @@
       "model_implied_roi_pct": 32.29,
       "mean_ev_per_contract": 0.127,
       "mtm_n": 57,
-      "mtm_pnl_usd": 8.34,
-      "mtm_roi_pct": 5.82,
+      "mtm_pnl_usd": 11.89,
+      "mtm_roi_pct": 8.3,
       "worst_bet_model_pnl_usd": 0.25,
       "halves": [
         {
@@ -1786,8 +1786,8 @@
       "model_implied_roi_pct": 31.86,
       "mean_ev_per_contract": 0.1486,
       "mtm_n": 37,
-      "mtm_pnl_usd": -1.18,
-      "mtm_roi_pct": -1.09,
+      "mtm_pnl_usd": 2.13,
+      "mtm_roi_pct": 1.96,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -1818,8 +1818,8 @@
       "model_implied_roi_pct": 31.86,
       "mean_ev_per_contract": 0.1486,
       "mtm_n": 37,
-      "mtm_pnl_usd": -1.18,
-      "mtm_roi_pct": -1.09,
+      "mtm_pnl_usd": 2.13,
+      "mtm_roi_pct": 1.96,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -1850,8 +1850,8 @@
       "model_implied_roi_pct": 31.86,
       "mean_ev_per_contract": 0.1486,
       "mtm_n": 37,
-      "mtm_pnl_usd": -1.18,
-      "mtm_roi_pct": -1.09,
+      "mtm_pnl_usd": 2.13,
+      "mtm_roi_pct": 1.96,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -1882,8 +1882,8 @@
       "model_implied_roi_pct": 31.86,
       "mean_ev_per_contract": 0.1486,
       "mtm_n": 37,
-      "mtm_pnl_usd": -1.18,
-      "mtm_roi_pct": -1.09,
+      "mtm_pnl_usd": 2.13,
+      "mtm_roi_pct": 1.96,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -1914,8 +1914,8 @@
       "model_implied_roi_pct": 31.86,
       "mean_ev_per_contract": 0.1486,
       "mtm_n": 37,
-      "mtm_pnl_usd": -1.18,
-      "mtm_roi_pct": -1.09,
+      "mtm_pnl_usd": 2.13,
+      "mtm_roi_pct": 1.96,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -1946,8 +1946,8 @@
       "model_implied_roi_pct": 31.86,
       "mean_ev_per_contract": 0.1486,
       "mtm_n": 37,
-      "mtm_pnl_usd": -1.18,
-      "mtm_roi_pct": -1.09,
+      "mtm_pnl_usd": 2.13,
+      "mtm_roi_pct": 1.96,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -1978,8 +1978,8 @@
       "model_implied_roi_pct": 31.23,
       "mean_ev_per_contract": 0.1383,
       "mtm_n": 27,
-      "mtm_pnl_usd": -1.18,
-      "mtm_roi_pct": -1.34,
+      "mtm_pnl_usd": 2.13,
+      "mtm_roi_pct": 2.42,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2010,8 +2010,8 @@
       "model_implied_roi_pct": 31.23,
       "mean_ev_per_contract": 0.1383,
       "mtm_n": 27,
-      "mtm_pnl_usd": -1.18,
-      "mtm_roi_pct": -1.34,
+      "mtm_pnl_usd": 2.13,
+      "mtm_roi_pct": 2.42,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2042,8 +2042,8 @@
       "model_implied_roi_pct": 31.23,
       "mean_ev_per_contract": 0.1383,
       "mtm_n": 27,
-      "mtm_pnl_usd": -1.18,
-      "mtm_roi_pct": -1.34,
+      "mtm_pnl_usd": 2.13,
+      "mtm_roi_pct": 2.42,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2074,8 +2074,8 @@
       "model_implied_roi_pct": 31.23,
       "mean_ev_per_contract": 0.1383,
       "mtm_n": 27,
-      "mtm_pnl_usd": -1.18,
-      "mtm_roi_pct": -1.34,
+      "mtm_pnl_usd": 2.13,
+      "mtm_roi_pct": 2.42,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2106,8 +2106,8 @@
       "model_implied_roi_pct": 31.23,
       "mean_ev_per_contract": 0.1383,
       "mtm_n": 27,
-      "mtm_pnl_usd": -1.18,
-      "mtm_roi_pct": -1.34,
+      "mtm_pnl_usd": 2.13,
+      "mtm_roi_pct": 2.42,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2138,8 +2138,8 @@
       "model_implied_roi_pct": 31.23,
       "mean_ev_per_contract": 0.1383,
       "mtm_n": 27,
-      "mtm_pnl_usd": -1.18,
-      "mtm_roi_pct": -1.34,
+      "mtm_pnl_usd": 2.13,
+      "mtm_roi_pct": 2.42,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2170,8 +2170,8 @@
       "model_implied_roi_pct": 30.97,
       "mean_ev_per_contract": 0.122,
       "mtm_n": 61,
-      "mtm_pnl_usd": 8.34,
-      "mtm_roi_pct": 5.47,
+      "mtm_pnl_usd": 11.89,
+      "mtm_roi_pct": 7.79,
       "worst_bet_model_pnl_usd": 0.25,
       "halves": [
         {
@@ -2202,8 +2202,8 @@
       "model_implied_roi_pct": 30.97,
       "mean_ev_per_contract": 0.122,
       "mtm_n": 61,
-      "mtm_pnl_usd": 8.34,
-      "mtm_roi_pct": 5.47,
+      "mtm_pnl_usd": 11.89,
+      "mtm_roi_pct": 7.79,
       "worst_bet_model_pnl_usd": 0.25,
       "halves": [
         {
@@ -2234,8 +2234,8 @@
       "model_implied_roi_pct": 30.89,
       "mean_ev_per_contract": 0.1422,
       "mtm_n": 39,
-      "mtm_pnl_usd": -1.67,
-      "mtm_roi_pct": -1.48,
+      "mtm_pnl_usd": 2.0,
+      "mtm_roi_pct": 1.77,
       "worst_bet_model_pnl_usd": 0.1,
       "halves": [
         {
@@ -2266,8 +2266,8 @@
       "model_implied_roi_pct": 30.89,
       "mean_ev_per_contract": 0.1422,
       "mtm_n": 39,
-      "mtm_pnl_usd": -1.67,
-      "mtm_roi_pct": -1.48,
+      "mtm_pnl_usd": 2.0,
+      "mtm_roi_pct": 1.77,
       "worst_bet_model_pnl_usd": 0.1,
       "halves": [
         {
@@ -2298,8 +2298,8 @@
       "model_implied_roi_pct": 28.93,
       "mean_ev_per_contract": 0.1111,
       "mtm_n": 49,
-      "mtm_pnl_usd": 7.62,
-      "mtm_roi_pct": 5.44,
+      "mtm_pnl_usd": 11.99,
+      "mtm_roi_pct": 8.56,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2330,8 +2330,8 @@
       "model_implied_roi_pct": 28.93,
       "mean_ev_per_contract": 0.1111,
       "mtm_n": 49,
-      "mtm_pnl_usd": 7.62,
-      "mtm_roi_pct": 5.44,
+      "mtm_pnl_usd": 11.99,
+      "mtm_roi_pct": 8.56,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2362,8 +2362,8 @@
       "model_implied_roi_pct": 28.93,
       "mean_ev_per_contract": 0.1111,
       "mtm_n": 49,
-      "mtm_pnl_usd": 7.62,
-      "mtm_roi_pct": 5.44,
+      "mtm_pnl_usd": 11.99,
+      "mtm_roi_pct": 8.56,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2394,8 +2394,8 @@
       "model_implied_roi_pct": 28.88,
       "mean_ev_per_contract": 0.1366,
       "mtm_n": 41,
-      "mtm_pnl_usd": -2.05,
-      "mtm_roi_pct": -1.67,
+      "mtm_pnl_usd": 1.96,
+      "mtm_roi_pct": 1.59,
       "worst_bet_model_pnl_usd": 0.1,
       "halves": [
         {
@@ -2426,8 +2426,8 @@
       "model_implied_roi_pct": 28.88,
       "mean_ev_per_contract": 0.1366,
       "mtm_n": 41,
-      "mtm_pnl_usd": -2.05,
-      "mtm_roi_pct": -1.67,
+      "mtm_pnl_usd": 1.96,
+      "mtm_roi_pct": 1.59,
       "worst_bet_model_pnl_usd": 0.1,
       "halves": [
         {
@@ -2458,8 +2458,8 @@
       "model_implied_roi_pct": 28.88,
       "mean_ev_per_contract": 0.1366,
       "mtm_n": 41,
-      "mtm_pnl_usd": -2.05,
-      "mtm_roi_pct": -1.67,
+      "mtm_pnl_usd": 1.96,
+      "mtm_roi_pct": 1.59,
       "worst_bet_model_pnl_usd": 0.1,
       "halves": [
         {
@@ -2490,8 +2490,8 @@
       "model_implied_roi_pct": 28.88,
       "mean_ev_per_contract": 0.1366,
       "mtm_n": 41,
-      "mtm_pnl_usd": -2.05,
-      "mtm_roi_pct": -1.67,
+      "mtm_pnl_usd": 1.96,
+      "mtm_roi_pct": 1.59,
       "worst_bet_model_pnl_usd": 0.1,
       "halves": [
         {
@@ -2525,8 +2525,8 @@
       "model_implied_roi_pct": 28.81,
       "mean_ev_per_contract": 0.0761,
       "mtm_n": 18,
-      "mtm_pnl_usd": 3.45,
-      "mtm_roi_pct": 4.93,
+      "mtm_pnl_usd": 6.76,
+      "mtm_roi_pct": 9.67,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2560,8 +2560,8 @@
       "model_implied_roi_pct": 28.81,
       "mean_ev_per_contract": 0.0761,
       "mtm_n": 18,
-      "mtm_pnl_usd": 3.45,
-      "mtm_roi_pct": 4.93,
+      "mtm_pnl_usd": 6.76,
+      "mtm_roi_pct": 9.67,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2595,8 +2595,8 @@
       "model_implied_roi_pct": 28.81,
       "mean_ev_per_contract": 0.0761,
       "mtm_n": 18,
-      "mtm_pnl_usd": 3.45,
-      "mtm_roi_pct": 4.93,
+      "mtm_pnl_usd": 6.76,
+      "mtm_roi_pct": 9.67,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2630,8 +2630,8 @@
       "model_implied_roi_pct": 28.81,
       "mean_ev_per_contract": 0.0761,
       "mtm_n": 18,
-      "mtm_pnl_usd": 3.45,
-      "mtm_roi_pct": 4.93,
+      "mtm_pnl_usd": 6.76,
+      "mtm_roi_pct": 9.67,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2665,8 +2665,8 @@
       "model_implied_roi_pct": 28.81,
       "mean_ev_per_contract": 0.0761,
       "mtm_n": 18,
-      "mtm_pnl_usd": 3.45,
-      "mtm_roi_pct": 4.93,
+      "mtm_pnl_usd": 6.76,
+      "mtm_roi_pct": 9.67,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2700,8 +2700,8 @@
       "model_implied_roi_pct": 28.81,
       "mean_ev_per_contract": 0.0761,
       "mtm_n": 18,
-      "mtm_pnl_usd": 3.45,
-      "mtm_roi_pct": 4.93,
+      "mtm_pnl_usd": 6.76,
+      "mtm_roi_pct": 9.67,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2735,8 +2735,8 @@
       "model_implied_roi_pct": 28.81,
       "mean_ev_per_contract": 0.0761,
       "mtm_n": 18,
-      "mtm_pnl_usd": 3.45,
-      "mtm_roi_pct": 4.93,
+      "mtm_pnl_usd": 6.76,
+      "mtm_roi_pct": 9.67,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2770,8 +2770,8 @@
       "model_implied_roi_pct": 28.81,
       "mean_ev_per_contract": 0.0761,
       "mtm_n": 18,
-      "mtm_pnl_usd": 3.45,
-      "mtm_roi_pct": 4.93,
+      "mtm_pnl_usd": 6.76,
+      "mtm_roi_pct": 9.67,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2805,8 +2805,8 @@
       "model_implied_roi_pct": 28.81,
       "mean_ev_per_contract": 0.0761,
       "mtm_n": 18,
-      "mtm_pnl_usd": 3.45,
-      "mtm_roi_pct": 4.93,
+      "mtm_pnl_usd": 6.76,
+      "mtm_roi_pct": 9.67,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2840,8 +2840,8 @@
       "model_implied_roi_pct": 28.81,
       "mean_ev_per_contract": 0.0761,
       "mtm_n": 18,
-      "mtm_pnl_usd": 3.45,
-      "mtm_roi_pct": 4.93,
+      "mtm_pnl_usd": 6.76,
+      "mtm_roi_pct": 9.67,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2875,8 +2875,8 @@
       "model_implied_roi_pct": 28.81,
       "mean_ev_per_contract": 0.0761,
       "mtm_n": 18,
-      "mtm_pnl_usd": 3.45,
-      "mtm_roi_pct": 4.93,
+      "mtm_pnl_usd": 6.76,
+      "mtm_roi_pct": 9.67,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2910,8 +2910,8 @@
       "model_implied_roi_pct": 28.81,
       "mean_ev_per_contract": 0.0761,
       "mtm_n": 18,
-      "mtm_pnl_usd": 3.45,
-      "mtm_roi_pct": 4.93,
+      "mtm_pnl_usd": 6.76,
+      "mtm_roi_pct": 9.67,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2942,8 +2942,8 @@
       "model_implied_roi_pct": 28.59,
       "mean_ev_per_contract": 0.1163,
       "mtm_n": 65,
-      "mtm_pnl_usd": 5.27,
-      "mtm_roi_pct": 3.02,
+      "mtm_pnl_usd": 9.64,
+      "mtm_roi_pct": 5.52,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -2974,8 +2974,8 @@
       "model_implied_roi_pct": 28.06,
       "mean_ev_per_contract": 0.1136,
       "mtm_n": 67,
-      "mtm_pnl_usd": 4.78,
-      "mtm_roi_pct": 2.67,
+      "mtm_pnl_usd": 9.51,
+      "mtm_roi_pct": 5.31,
       "worst_bet_model_pnl_usd": 0.1,
       "halves": [
         {
@@ -3006,8 +3006,8 @@
       "model_implied_roi_pct": 27.68,
       "mean_ev_per_contract": 0.1125,
       "mtm_n": 69,
-      "mtm_pnl_usd": 5.27,
-      "mtm_roi_pct": 2.87,
+      "mtm_pnl_usd": 9.64,
+      "mtm_roi_pct": 5.24,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -3038,8 +3038,8 @@
       "model_implied_roi_pct": 27.68,
       "mean_ev_per_contract": 0.1125,
       "mtm_n": 69,
-      "mtm_pnl_usd": 5.27,
-      "mtm_roi_pct": 2.87,
+      "mtm_pnl_usd": 9.64,
+      "mtm_roi_pct": 5.24,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -3070,8 +3070,8 @@
       "model_implied_roi_pct": 27.08,
       "mean_ev_per_contract": 0.1187,
       "mtm_n": 47,
-      "mtm_pnl_usd": -1.71,
-      "mtm_roi_pct": -1.32,
+      "mtm_pnl_usd": 1.96,
+      "mtm_roi_pct": 1.51,
       "worst_bet_model_pnl_usd": 0.01,
       "halves": [
         {
@@ -3102,8 +3102,8 @@
       "model_implied_roi_pct": 27.08,
       "mean_ev_per_contract": 0.1187,
       "mtm_n": 47,
-      "mtm_pnl_usd": -1.71,
-      "mtm_roi_pct": -1.32,
+      "mtm_pnl_usd": 1.96,
+      "mtm_roi_pct": 1.51,
       "worst_bet_model_pnl_usd": 0.01,
       "halves": [
         {
@@ -3134,8 +3134,8 @@
       "model_implied_roi_pct": 26.13,
       "mean_ev_per_contract": 0.1078,
       "mtm_n": 73,
-      "mtm_pnl_usd": 4.4,
-      "mtm_roi_pct": 2.22,
+      "mtm_pnl_usd": 9.46,
+      "mtm_roi_pct": 4.78,
       "worst_bet_model_pnl_usd": 0.1,
       "halves": [
         {
@@ -3166,8 +3166,8 @@
       "model_implied_roi_pct": 26.13,
       "mean_ev_per_contract": 0.1078,
       "mtm_n": 73,
-      "mtm_pnl_usd": 4.4,
-      "mtm_roi_pct": 2.22,
+      "mtm_pnl_usd": 9.46,
+      "mtm_roi_pct": 4.78,
       "worst_bet_model_pnl_usd": 0.1,
       "halves": [
         {
@@ -3198,8 +3198,8 @@
       "model_implied_roi_pct": 25.93,
       "mean_ev_per_contract": 0.0593,
       "mtm_n": 10,
-      "mtm_pnl_usd": -1.47,
-      "mtm_roi_pct": -2.51,
+      "mtm_pnl_usd": 2.18,
+      "mtm_roi_pct": 3.71,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -3230,8 +3230,8 @@
       "model_implied_roi_pct": 25.93,
       "mean_ev_per_contract": 0.0593,
       "mtm_n": 10,
-      "mtm_pnl_usd": -1.47,
-      "mtm_roi_pct": -2.51,
+      "mtm_pnl_usd": 2.18,
+      "mtm_roi_pct": 3.71,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -3262,8 +3262,8 @@
       "model_implied_roi_pct": 25.93,
       "mean_ev_per_contract": 0.0593,
       "mtm_n": 10,
-      "mtm_pnl_usd": -1.47,
-      "mtm_roi_pct": -2.51,
+      "mtm_pnl_usd": 2.18,
+      "mtm_roi_pct": 3.71,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -3294,8 +3294,8 @@
       "model_implied_roi_pct": 25.93,
       "mean_ev_per_contract": 0.0593,
       "mtm_n": 10,
-      "mtm_pnl_usd": -1.47,
-      "mtm_roi_pct": -2.51,
+      "mtm_pnl_usd": 2.18,
+      "mtm_roi_pct": 3.71,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -3326,8 +3326,8 @@
       "model_implied_roi_pct": 25.77,
       "mean_ev_per_contract": 0.1019,
       "mtm_n": 75,
-      "mtm_pnl_usd": 4.74,
-      "mtm_roi_pct": 2.43,
+      "mtm_pnl_usd": 9.47,
+      "mtm_roi_pct": 4.85,
       "worst_bet_model_pnl_usd": 0.01,
       "halves": [
         {
@@ -3358,8 +3358,8 @@
       "model_implied_roi_pct": 22.67,
       "mean_ev_per_contract": 0.0357,
       "mtm_n": 16,
-      "mtm_pnl_usd": -1.13,
-      "mtm_roi_pct": -1.73,
+      "mtm_pnl_usd": 2.18,
+      "mtm_roi_pct": 3.34,
       "worst_bet_model_pnl_usd": 0.01,
       "halves": [
         {
@@ -3390,8 +3390,8 @@
       "model_implied_roi_pct": 22.67,
       "mean_ev_per_contract": 0.0357,
       "mtm_n": 16,
-      "mtm_pnl_usd": -1.13,
-      "mtm_roi_pct": -1.73,
+      "mtm_pnl_usd": 2.18,
+      "mtm_roi_pct": 3.34,
       "worst_bet_model_pnl_usd": 0.01,
       "halves": [
         {
@@ -3422,8 +3422,8 @@
       "model_implied_roi_pct": 22.62,
       "mean_ev_per_contract": 0.0977,
       "mtm_n": 58,
-      "mtm_pnl_usd": -2.52,
-      "mtm_roi_pct": -1.6,
+      "mtm_pnl_usd": 1.19,
+      "mtm_roi_pct": 0.75,
       "worst_bet_model_pnl_usd": 0.01,
       "halves": [
         {
@@ -3454,8 +3454,8 @@
       "model_implied_roi_pct": 22.62,
       "mean_ev_per_contract": 0.0977,
       "mtm_n": 58,
-      "mtm_pnl_usd": -2.52,
-      "mtm_roi_pct": -1.6,
+      "mtm_pnl_usd": 1.19,
+      "mtm_roi_pct": 0.75,
       "worst_bet_model_pnl_usd": 0.01,
       "halves": [
         {
@@ -3486,8 +3486,8 @@
       "model_implied_roi_pct": 22.31,
       "mean_ev_per_contract": 0.0882,
       "mtm_n": 90,
-      "mtm_pnl_usd": 3.93,
-      "mtm_roi_pct": 1.69,
+      "mtm_pnl_usd": 8.69,
+      "mtm_roi_pct": 3.73,
       "worst_bet_model_pnl_usd": 0.01,
       "halves": [
         {
@@ -3518,8 +3518,8 @@
       "model_implied_roi_pct": 21.58,
       "mean_ev_per_contract": 0.0847,
       "mtm_n": 94,
-      "mtm_pnl_usd": 3.8,
-      "mtm_roi_pct": 1.57,
+      "mtm_pnl_usd": 8.07,
+      "mtm_roi_pct": 3.33,
       "worst_bet_model_pnl_usd": 0.01,
       "halves": [
         {
@@ -3550,8 +3550,8 @@
       "model_implied_roi_pct": 21.54,
       "mean_ev_per_contract": 0.0918,
       "mtm_n": 62,
-      "mtm_pnl_usd": -2.66,
-      "mtm_roi_pct": -1.59,
+      "mtm_pnl_usd": 0.56,
+      "mtm_roi_pct": 0.34,
       "worst_bet_model_pnl_usd": 0.01,
       "halves": [
         {
@@ -3582,8 +3582,8 @@
       "model_implied_roi_pct": 21.54,
       "mean_ev_per_contract": 0.0918,
       "mtm_n": 62,
-      "mtm_pnl_usd": -2.66,
-      "mtm_roi_pct": -1.59,
+      "mtm_pnl_usd": 0.56,
+      "mtm_roi_pct": 0.34,
       "worst_bet_model_pnl_usd": 0.01,
       "halves": [
         {
@@ -3614,8 +3614,8 @@
       "model_implied_roi_pct": 17.25,
       "mean_ev_per_contract": 0.026,
       "mtm_n": 25,
-      "mtm_pnl_usd": -1.76,
-      "mtm_roi_pct": -1.97,
+      "mtm_pnl_usd": 1.39,
+      "mtm_roi_pct": 1.55,
       "worst_bet_model_pnl_usd": 0.01,
       "halves": [
         {
@@ -3646,8 +3646,8 @@
       "model_implied_roi_pct": 17.25,
       "mean_ev_per_contract": 0.026,
       "mtm_n": 25,
-      "mtm_pnl_usd": -1.76,
-      "mtm_roi_pct": -1.97,
+      "mtm_pnl_usd": 1.39,
+      "mtm_roi_pct": 1.55,
       "worst_bet_model_pnl_usd": 0.01,
       "halves": [
         {
@@ -3678,8 +3678,8 @@
       "model_implied_roi_pct": 15.91,
       "mean_ev_per_contract": 0.0234,
       "mtm_n": 29,
-      "mtm_pnl_usd": -1.9,
-      "mtm_roi_pct": -1.93,
+      "mtm_pnl_usd": 0.76,
+      "mtm_roi_pct": 0.77,
       "worst_bet_model_pnl_usd": 0.01,
       "halves": [
         {
@@ -3710,8 +3710,8 @@
       "model_implied_roi_pct": 15.91,
       "mean_ev_per_contract": 0.0234,
       "mtm_n": 29,
-      "mtm_pnl_usd": -1.9,
-      "mtm_roi_pct": -1.93,
+      "mtm_pnl_usd": 0.76,
+      "mtm_roi_pct": 0.77,
       "worst_bet_model_pnl_usd": 0.01,
       "halves": [
         {
@@ -3745,8 +3745,8 @@
       "model_implied_roi_pct": 206.14,
       "mean_ev_per_contract": 0.108,
       "mtm_n": 7,
-      "mtm_pnl_usd": 5.67,
-      "mtm_roi_pct": 34.04,
+      "mtm_pnl_usd": 6.05,
+      "mtm_roi_pct": 36.36,
       "worst_bet_model_pnl_usd": 0.34,
       "halves": [
         {
@@ -3777,8 +3777,8 @@
       "model_implied_roi_pct": 206.14,
       "mean_ev_per_contract": 0.108,
       "mtm_n": 7,
-      "mtm_pnl_usd": 5.67,
-      "mtm_roi_pct": 34.04,
+      "mtm_pnl_usd": 6.05,
+      "mtm_roi_pct": 36.36,
       "worst_bet_model_pnl_usd": 0.34,
       "halves": [
         {
@@ -3812,8 +3812,8 @@
       "model_implied_roi_pct": 30.97,
       "mean_ev_per_contract": 0.0861,
       "mtm_n": 6,
-      "mtm_pnl_usd": 6.91,
-      "mtm_roi_pct": 48.9,
+      "mtm_pnl_usd": 7.3,
+      "mtm_roi_pct": 51.63,
       "worst_bet_model_pnl_usd": 0.34,
       "halves": [
         {
@@ -3844,8 +3844,8 @@
       "model_implied_roi_pct": 30.97,
       "mean_ev_per_contract": 0.0861,
       "mtm_n": 6,
-      "mtm_pnl_usd": 6.91,
-      "mtm_roi_pct": 48.9,
+      "mtm_pnl_usd": 7.3,
+      "mtm_roi_pct": 51.63,
       "worst_bet_model_pnl_usd": 0.34,
       "halves": [
         {
@@ -3876,8 +3876,8 @@
       "model_implied_roi_pct": 30.0,
       "mean_ev_per_contract": 0.0677,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.09,
-      "mtm_roi_pct": -2.23,
+      "mtm_pnl_usd": 2.22,
+      "mtm_roi_pct": 4.53,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -3908,8 +3908,8 @@
       "model_implied_roi_pct": 30.0,
       "mean_ev_per_contract": 0.0677,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.09,
-      "mtm_roi_pct": -2.23,
+      "mtm_pnl_usd": 2.22,
+      "mtm_roi_pct": 4.53,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -3940,8 +3940,8 @@
       "model_implied_roi_pct": 30.0,
       "mean_ev_per_contract": 0.0677,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.09,
-      "mtm_roi_pct": -2.23,
+      "mtm_pnl_usd": 2.22,
+      "mtm_roi_pct": 4.53,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -3972,8 +3972,8 @@
       "model_implied_roi_pct": 30.0,
       "mean_ev_per_contract": 0.0677,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.09,
-      "mtm_roi_pct": -2.23,
+      "mtm_pnl_usd": 2.22,
+      "mtm_roi_pct": 4.53,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4004,8 +4004,8 @@
       "model_implied_roi_pct": 30.0,
       "mean_ev_per_contract": 0.0677,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.09,
-      "mtm_roi_pct": -2.23,
+      "mtm_pnl_usd": 2.22,
+      "mtm_roi_pct": 4.53,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4036,8 +4036,8 @@
       "model_implied_roi_pct": 30.0,
       "mean_ev_per_contract": 0.0677,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.09,
-      "mtm_roi_pct": -2.23,
+      "mtm_pnl_usd": 2.22,
+      "mtm_roi_pct": 4.53,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4068,8 +4068,8 @@
       "model_implied_roi_pct": 30.0,
       "mean_ev_per_contract": 0.0677,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.09,
-      "mtm_roi_pct": -2.23,
+      "mtm_pnl_usd": 2.22,
+      "mtm_roi_pct": 4.53,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4100,8 +4100,8 @@
       "model_implied_roi_pct": 30.0,
       "mean_ev_per_contract": 0.0677,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.09,
-      "mtm_roi_pct": -2.23,
+      "mtm_pnl_usd": 2.22,
+      "mtm_roi_pct": 4.53,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4132,8 +4132,8 @@
       "model_implied_roi_pct": 30.0,
       "mean_ev_per_contract": 0.0677,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.09,
-      "mtm_roi_pct": -2.23,
+      "mtm_pnl_usd": 2.22,
+      "mtm_roi_pct": 4.53,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4164,8 +4164,8 @@
       "model_implied_roi_pct": 30.0,
       "mean_ev_per_contract": 0.0677,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.09,
-      "mtm_roi_pct": -2.23,
+      "mtm_pnl_usd": 2.22,
+      "mtm_roi_pct": 4.53,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4196,8 +4196,8 @@
       "model_implied_roi_pct": 30.0,
       "mean_ev_per_contract": 0.0677,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.09,
-      "mtm_roi_pct": -2.23,
+      "mtm_pnl_usd": 2.22,
+      "mtm_roi_pct": 4.53,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4228,8 +4228,8 @@
       "model_implied_roi_pct": 30.0,
       "mean_ev_per_contract": 0.0677,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.09,
-      "mtm_roi_pct": -2.23,
+      "mtm_pnl_usd": 2.22,
+      "mtm_roi_pct": 4.53,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4260,8 +4260,8 @@
       "model_implied_roi_pct": 30.0,
       "mean_ev_per_contract": 0.0677,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.09,
-      "mtm_roi_pct": -2.23,
+      "mtm_pnl_usd": 2.22,
+      "mtm_roi_pct": 4.53,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4292,8 +4292,8 @@
       "model_implied_roi_pct": 30.0,
       "mean_ev_per_contract": 0.0677,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.09,
-      "mtm_roi_pct": -2.23,
+      "mtm_pnl_usd": 2.22,
+      "mtm_roi_pct": 4.53,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4327,8 +4327,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4362,8 +4362,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4397,8 +4397,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4432,8 +4432,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4467,8 +4467,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4502,8 +4502,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4537,8 +4537,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4572,8 +4572,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4607,8 +4607,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4642,8 +4642,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4677,8 +4677,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4712,8 +4712,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4747,8 +4747,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4782,8 +4782,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4817,8 +4817,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4852,8 +4852,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4887,8 +4887,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4922,8 +4922,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4957,8 +4957,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -4992,8 +4992,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5027,8 +5027,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5062,8 +5062,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5097,8 +5097,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5132,8 +5132,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5168,8 +5168,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5204,8 +5204,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5240,8 +5240,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5276,8 +5276,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5312,8 +5312,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5348,8 +5348,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5384,8 +5384,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5420,8 +5420,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5456,8 +5456,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5492,8 +5492,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5528,8 +5528,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5564,8 +5564,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5600,8 +5600,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5636,8 +5636,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5672,8 +5672,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5708,8 +5708,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5744,8 +5744,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5780,8 +5780,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5816,8 +5816,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5852,8 +5852,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5888,8 +5888,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5924,8 +5924,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5960,8 +5960,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -5996,8 +5996,8 @@
       "model_implied_roi_pct": 29.1,
       "mean_ev_per_contract": 0.0642,
       "mtm_n": 7,
-      "mtm_pnl_usd": -0.99,
-      "mtm_roi_pct": -2.24,
+      "mtm_pnl_usd": 1.62,
+      "mtm_roi_pct": 3.67,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [
         {
@@ -6031,8 +6031,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6066,8 +6066,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6101,8 +6101,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6136,8 +6136,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6171,8 +6171,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6206,8 +6206,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6241,8 +6241,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6276,8 +6276,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6311,8 +6311,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6346,8 +6346,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6381,8 +6381,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6416,8 +6416,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6451,8 +6451,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6486,8 +6486,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6521,8 +6521,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6556,8 +6556,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6591,8 +6591,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6626,8 +6626,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6661,8 +6661,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6696,8 +6696,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6731,8 +6731,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6766,8 +6766,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6801,8 +6801,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6836,8 +6836,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6872,8 +6872,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6908,8 +6908,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6944,8 +6944,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -6980,8 +6980,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7016,8 +7016,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7052,8 +7052,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7088,8 +7088,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7124,8 +7124,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7160,8 +7160,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7196,8 +7196,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7232,8 +7232,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7268,8 +7268,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7304,8 +7304,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7340,8 +7340,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7376,8 +7376,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7412,8 +7412,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7448,8 +7448,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7484,8 +7484,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7520,8 +7520,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7556,8 +7556,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7592,8 +7592,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7628,8 +7628,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7664,8 +7664,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7700,8 +7700,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7736,8 +7736,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7772,8 +7772,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7808,8 +7808,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7844,8 +7844,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7880,8 +7880,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7916,8 +7916,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7952,8 +7952,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -7988,8 +7988,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8024,8 +8024,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8060,8 +8060,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8096,8 +8096,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8132,8 +8132,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8168,8 +8168,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8204,8 +8204,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8240,8 +8240,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8276,8 +8276,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8312,8 +8312,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8348,8 +8348,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8384,8 +8384,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8420,8 +8420,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8456,8 +8456,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8492,8 +8492,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8528,8 +8528,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8564,8 +8564,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8599,8 +8599,8 @@
       "model_implied_roi_pct": 21.08,
       "mean_ev_per_contract": 0.0699,
       "mtm_n": 9,
-      "mtm_pnl_usd": 6.7,
-      "mtm_roi_pct": 25.59,
+      "mtm_pnl_usd": 7.17,
+      "mtm_roi_pct": 27.37,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8634,8 +8634,8 @@
       "model_implied_roi_pct": 21.08,
       "mean_ev_per_contract": 0.0699,
       "mtm_n": 9,
-      "mtm_pnl_usd": 6.7,
-      "mtm_roi_pct": 25.59,
+      "mtm_pnl_usd": 7.17,
+      "mtm_roi_pct": 27.37,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8669,8 +8669,8 @@
       "model_implied_roi_pct": 21.08,
       "mean_ev_per_contract": 0.0699,
       "mtm_n": 9,
-      "mtm_pnl_usd": 6.7,
-      "mtm_roi_pct": 25.59,
+      "mtm_pnl_usd": 7.17,
+      "mtm_roi_pct": 27.37,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8701,8 +8701,8 @@
       "model_implied_roi_pct": 21.08,
       "mean_ev_per_contract": 0.0699,
       "mtm_n": 9,
-      "mtm_pnl_usd": 6.7,
-      "mtm_roi_pct": 25.59,
+      "mtm_pnl_usd": 7.17,
+      "mtm_roi_pct": 27.37,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8733,8 +8733,8 @@
       "model_implied_roi_pct": 21.08,
       "mean_ev_per_contract": 0.0699,
       "mtm_n": 9,
-      "mtm_pnl_usd": 6.7,
-      "mtm_roi_pct": 25.59,
+      "mtm_pnl_usd": 7.17,
+      "mtm_roi_pct": 27.37,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8765,8 +8765,8 @@
       "model_implied_roi_pct": 21.08,
       "mean_ev_per_contract": 0.0699,
       "mtm_n": 9,
-      "mtm_pnl_usd": 6.7,
-      "mtm_roi_pct": 25.59,
+      "mtm_pnl_usd": 7.17,
+      "mtm_roi_pct": 27.37,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -8800,8 +8800,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -8826,8 +8826,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -8852,8 +8852,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -8878,8 +8878,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -8904,8 +8904,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -8930,8 +8930,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -8956,8 +8956,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -8982,8 +8982,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9008,8 +9008,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9034,8 +9034,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9060,8 +9060,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9086,8 +9086,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9112,8 +9112,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9138,8 +9138,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9164,8 +9164,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9190,8 +9190,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9217,8 +9217,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9244,8 +9244,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9271,8 +9271,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9298,8 +9298,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9325,8 +9325,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9352,8 +9352,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9379,8 +9379,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9406,8 +9406,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9433,8 +9433,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9460,8 +9460,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9487,8 +9487,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9514,8 +9514,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9541,8 +9541,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9568,8 +9568,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9595,8 +9595,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9622,8 +9622,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9649,8 +9649,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9676,8 +9676,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9703,8 +9703,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9730,8 +9730,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9757,8 +9757,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9784,8 +9784,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9811,8 +9811,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9838,8 +9838,8 @@
       "model_implied_roi_pct": 50.38,
       "mean_ev_per_contract": 0.126,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.4,
-      "mtm_roi_pct": -2.0,
+      "mtm_pnl_usd": 1.4,
+      "mtm_roi_pct": 7.0,
       "worst_bet_model_pnl_usd": 3.19,
       "halves": [],
       "stable": false,
@@ -9861,8 +9861,8 @@
       "model_implied_roi_pct": 48.04,
       "mean_ev_per_contract": 0.1146,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.5,
-      "mtm_roi_pct": -2.02,
+      "mtm_pnl_usd": 2.0,
+      "mtm_roi_pct": 8.06,
       "worst_bet_model_pnl_usd": 1.84,
       "halves": [],
       "stable": false,
@@ -9884,8 +9884,8 @@
       "model_implied_roi_pct": 48.04,
       "mean_ev_per_contract": 0.1146,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.5,
-      "mtm_roi_pct": -2.02,
+      "mtm_pnl_usd": 2.0,
+      "mtm_roi_pct": 8.06,
       "worst_bet_model_pnl_usd": 1.84,
       "halves": [],
       "stable": false,
@@ -9907,8 +9907,8 @@
       "model_implied_roi_pct": 48.04,
       "mean_ev_per_contract": 0.1146,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.5,
-      "mtm_roi_pct": -2.02,
+      "mtm_pnl_usd": 2.0,
+      "mtm_roi_pct": 8.06,
       "worst_bet_model_pnl_usd": 1.84,
       "halves": [],
       "stable": false,
@@ -9930,8 +9930,8 @@
       "model_implied_roi_pct": 48.04,
       "mean_ev_per_contract": 0.1146,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.5,
-      "mtm_roi_pct": -2.02,
+      "mtm_pnl_usd": 2.0,
+      "mtm_roi_pct": 8.06,
       "worst_bet_model_pnl_usd": 1.84,
       "halves": [],
       "stable": false,
@@ -9953,8 +9953,8 @@
       "model_implied_roi_pct": 48.04,
       "mean_ev_per_contract": 0.1146,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.5,
-      "mtm_roi_pct": -2.02,
+      "mtm_pnl_usd": 2.0,
+      "mtm_roi_pct": 8.06,
       "worst_bet_model_pnl_usd": 1.84,
       "halves": [],
       "stable": false,
@@ -9976,8 +9976,8 @@
       "model_implied_roi_pct": 48.04,
       "mean_ev_per_contract": 0.1146,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.5,
-      "mtm_roi_pct": -2.02,
+      "mtm_pnl_usd": 2.0,
+      "mtm_roi_pct": 8.06,
       "worst_bet_model_pnl_usd": 1.84,
       "halves": [],
       "stable": false,
@@ -9999,8 +9999,8 @@
       "model_implied_roi_pct": 48.04,
       "mean_ev_per_contract": 0.1146,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.5,
-      "mtm_roi_pct": -2.02,
+      "mtm_pnl_usd": 2.0,
+      "mtm_roi_pct": 8.06,
       "worst_bet_model_pnl_usd": 1.84,
       "halves": [],
       "stable": false,
@@ -10022,8 +10022,8 @@
       "model_implied_roi_pct": 48.04,
       "mean_ev_per_contract": 0.1146,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.5,
-      "mtm_roi_pct": -2.02,
+      "mtm_pnl_usd": 2.0,
+      "mtm_roi_pct": 8.06,
       "worst_bet_model_pnl_usd": 1.84,
       "halves": [],
       "stable": false,
@@ -10048,8 +10048,8 @@
       "model_implied_roi_pct": 9.71,
       "mean_ev_per_contract": 0.0388,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.12,
-      "mtm_roi_pct": -1.25,
+      "mtm_pnl_usd": -0.04,
+      "mtm_roi_pct": -0.42,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [],
       "stable": false,
@@ -10074,8 +10074,8 @@
       "model_implied_roi_pct": 9.71,
       "mean_ev_per_contract": 0.0388,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.12,
-      "mtm_roi_pct": -1.25,
+      "mtm_pnl_usd": -0.04,
+      "mtm_roi_pct": -0.42,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [],
       "stable": false,
@@ -10100,8 +10100,8 @@
       "model_implied_roi_pct": 9.71,
       "mean_ev_per_contract": 0.0388,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.12,
-      "mtm_roi_pct": -1.25,
+      "mtm_pnl_usd": -0.04,
+      "mtm_roi_pct": -0.42,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [],
       "stable": false,
@@ -10126,8 +10126,8 @@
       "model_implied_roi_pct": 9.71,
       "mean_ev_per_contract": 0.0388,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.12,
-      "mtm_roi_pct": -1.25,
+      "mtm_pnl_usd": -0.04,
+      "mtm_roi_pct": -0.42,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [],
       "stable": false,
@@ -10152,8 +10152,8 @@
       "model_implied_roi_pct": 9.71,
       "mean_ev_per_contract": 0.0388,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.12,
-      "mtm_roi_pct": -1.25,
+      "mtm_pnl_usd": -0.04,
+      "mtm_roi_pct": -0.42,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [],
       "stable": false,
@@ -10178,8 +10178,8 @@
       "model_implied_roi_pct": 9.71,
       "mean_ev_per_contract": 0.0388,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.12,
-      "mtm_roi_pct": -1.25,
+      "mtm_pnl_usd": -0.04,
+      "mtm_roi_pct": -0.42,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [],
       "stable": false,
@@ -10205,8 +10205,8 @@
       "model_implied_roi_pct": 9.71,
       "mean_ev_per_contract": 0.0388,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.12,
-      "mtm_roi_pct": -1.25,
+      "mtm_pnl_usd": -0.04,
+      "mtm_roi_pct": -0.42,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [],
       "stable": false,
@@ -10232,8 +10232,8 @@
       "model_implied_roi_pct": 9.71,
       "mean_ev_per_contract": 0.0388,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.12,
-      "mtm_roi_pct": -1.25,
+      "mtm_pnl_usd": -0.04,
+      "mtm_roi_pct": -0.42,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [],
       "stable": false,
@@ -10259,8 +10259,8 @@
       "model_implied_roi_pct": 9.71,
       "mean_ev_per_contract": 0.0388,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.12,
-      "mtm_roi_pct": -1.25,
+      "mtm_pnl_usd": -0.04,
+      "mtm_roi_pct": -0.42,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [],
       "stable": false,
@@ -10286,8 +10286,8 @@
       "model_implied_roi_pct": 9.71,
       "mean_ev_per_contract": 0.0388,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.12,
-      "mtm_roi_pct": -1.25,
+      "mtm_pnl_usd": -0.04,
+      "mtm_roi_pct": -0.42,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [],
       "stable": false,
@@ -10313,8 +10313,8 @@
       "model_implied_roi_pct": 9.71,
       "mean_ev_per_contract": 0.0388,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.12,
-      "mtm_roi_pct": -1.25,
+      "mtm_pnl_usd": -0.04,
+      "mtm_roi_pct": -0.42,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [],
       "stable": false,
@@ -10340,8 +10340,8 @@
       "model_implied_roi_pct": 9.71,
       "mean_ev_per_contract": 0.0388,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.12,
-      "mtm_roi_pct": -1.25,
+      "mtm_pnl_usd": -0.04,
+      "mtm_roi_pct": -0.42,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [],
       "stable": false,
@@ -10363,8 +10363,8 @@
       "model_implied_roi_pct": 9.71,
       "mean_ev_per_contract": 0.0388,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.12,
-      "mtm_roi_pct": -1.25,
+      "mtm_pnl_usd": -0.04,
+      "mtm_roi_pct": -0.42,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [],
       "stable": false,
@@ -10386,8 +10386,8 @@
       "model_implied_roi_pct": 9.71,
       "mean_ev_per_contract": 0.0388,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.12,
-      "mtm_roi_pct": -1.25,
+      "mtm_pnl_usd": -0.04,
+      "mtm_roi_pct": -0.42,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [],
       "stable": false,
@@ -10409,8 +10409,8 @@
       "model_implied_roi_pct": 9.71,
       "mean_ev_per_contract": 0.0388,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.12,
-      "mtm_roi_pct": -1.25,
+      "mtm_pnl_usd": -0.04,
+      "mtm_roi_pct": -0.42,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [],
       "stable": false,
@@ -10432,8 +10432,8 @@
       "model_implied_roi_pct": 9.71,
       "mean_ev_per_contract": 0.0388,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.12,
-      "mtm_roi_pct": -1.25,
+      "mtm_pnl_usd": -0.04,
+      "mtm_roi_pct": -0.42,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [],
       "stable": false,
@@ -10455,8 +10455,8 @@
       "model_implied_roi_pct": 9.71,
       "mean_ev_per_contract": 0.0388,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.12,
-      "mtm_roi_pct": -1.25,
+      "mtm_pnl_usd": -0.04,
+      "mtm_roi_pct": -0.42,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [],
       "stable": false,
@@ -10478,8 +10478,8 @@
       "model_implied_roi_pct": 9.71,
       "mean_ev_per_contract": 0.0388,
       "mtm_n": 2,
-      "mtm_pnl_usd": -0.12,
-      "mtm_roi_pct": -1.25,
+      "mtm_pnl_usd": -0.04,
+      "mtm_roi_pct": -0.42,
       "worst_bet_model_pnl_usd": 0.39,
       "halves": [],
       "stable": false,
@@ -10504,8 +10504,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -10530,8 +10530,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -10556,8 +10556,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -10582,8 +10582,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -10608,8 +10608,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -10634,8 +10634,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -10661,8 +10661,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -10688,8 +10688,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -10715,8 +10715,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -10742,8 +10742,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -10769,8 +10769,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -10796,8 +10796,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -10823,8 +10823,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -10850,8 +10850,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -10877,8 +10877,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -10904,8 +10904,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -10931,8 +10931,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -10958,8 +10958,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -10981,8 +10981,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -11004,8 +11004,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -11027,8 +11027,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -11050,8 +11050,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -11073,8 +11073,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -11096,8 +11096,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false,
@@ -13308,8 +13308,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -13344,8 +13344,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -13380,8 +13380,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -13416,8 +13416,8 @@
       "model_implied_roi_pct": 28.01,
       "mean_ev_per_contract": 0.0606,
       "mtm_n": 8,
-      "mtm_pnl_usd": -1.08,
-      "mtm_roi_pct": -2.32,
+      "mtm_pnl_usd": 1.53,
+      "mtm_roi_pct": 3.28,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [
         {
@@ -13452,8 +13452,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false
@@ -13479,8 +13479,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false
@@ -13506,8 +13506,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false
@@ -13533,8 +13533,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false
@@ -13560,8 +13560,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false
@@ -13587,8 +13587,8 @@
       "model_implied_roi_pct": 9.48,
       "mean_ev_per_contract": 0.0377,
       "mtm_n": 3,
-      "mtm_pnl_usd": -0.21,
-      "mtm_roi_pct": -1.74,
+      "mtm_pnl_usd": -0.13,
+      "mtm_roi_pct": -1.08,
       "worst_bet_model_pnl_usd": 0.21,
       "halves": [],
       "stable": false

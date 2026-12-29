@@ -1,6 +1,6 @@
 # STRATEGY LEADERBOARD — gate-configuration tournament
 
-_Generated 2026-12-29T02:53:47Z UTC from 243 stored signals (settled demo trades: 0)._
+_Generated 2026-12-29T03:14:01Z UTC from 243 stored signals (settled demo trades: 0)._
 
 > **How to read ROI here:** with settled_n=0, counterfactual ROI is 
 > **model-implied expected ROI** at frozen model probabilities (plus a
@@ -22,31 +22,31 @@ _Generated 2026-12-29T02:53:47Z UTC from 243 stored signals (settled demo trades
 
 | Config | Bets | Stake | Model ROI | Model PnL | Mean EV/ct | MTM ROI (n) | WF |
 |---|---:|---:|---:|---:|---:|---:|:---:|
-| k9|prov+risk|ev0.0|disNone|px0.0 | 10 | $28.70 | 123.5% | $35.45 | $0.087 | 19.0% (10) | STABLE |
-| k9|prov+risk|ev0.02|disNone|px0.0 | 10 | $28.70 | 123.5% | $35.45 | $0.087 | 19.0% (10) | STABLE |
-| k9|prov+risk|ev0.03|disNone|px0.0 | 10 | $28.70 | 123.5% | $35.45 | $0.087 | 19.0% (10) | STABLE |
-| k9|none-research|ev0.0|disNone|px0.0 | 10 | $28.70 | 123.5% | $35.45 | $0.087 | 19.0% (10) | STABLE |
-| k9|none-research|ev0.02|disNone|px0.0 | 10 | $28.70 | 123.5% | $35.45 | $0.087 | 19.0% (10) | STABLE |
-| k9|none-research|ev0.03|disNone|px0.0 | 10 | $28.70 | 123.5% | $35.45 | $0.087 | 19.0% (10) | STABLE |
-| k5|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | 12.0% (12) | STABLE |
-| k6|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | 12.0% (12) | STABLE |
-| k7|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | 12.0% (12) | STABLE |
-| k8|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | 12.0% (12) | STABLE |
-| k5|prov+risk|ev0.0|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 3.0% (19) | STABLE |
-| k5|prov+risk|ev0.02|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 3.0% (19) | STABLE |
-| k5|prov+risk|ev0.03|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 3.0% (19) | STABLE |
-| k6|prov+risk|ev0.0|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 3.0% (19) | STABLE |
-| k6|prov+risk|ev0.02|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 3.0% (19) | STABLE |
-| k6|prov+risk|ev0.03|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 3.0% (19) | STABLE |
-| k7|prov+risk|ev0.0|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 3.0% (19) | STABLE |
-| k7|prov+risk|ev0.02|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 3.0% (19) | STABLE |
-| k7|prov+risk|ev0.03|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 3.0% (19) | STABLE |
-| k8|prov+risk|ev0.0|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 3.0% (19) | STABLE |
-| k8|prov+risk|ev0.02|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 3.0% (19) | STABLE |
-| k8|prov+risk|ev0.03|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 3.0% (19) | STABLE |
-| k8|none-research|ev0.05|disNone|px0.0 | 43 | $113.50 | 59.1% | $67.04 | $0.126 | 8.3% (43) | STABLE |
-| k7|none-research|ev0.05|disNone|px0.0 | 58 | $145.78 | 52.3% | $76.19 | $0.129 | 4.9% (58) | STABLE |
-| k5|none-research|ev0.05|disNone|px0.0 | 62 | $155.18 | 49.8% | $77.20 | $0.124 | 4.6% (62) | STABLE |
+| k9|prov+risk|ev0.0|disNone|px0.0 | 10 | $28.70 | 123.5% | $35.45 | $0.087 | 20.6% (10) | STABLE |
+| k9|prov+risk|ev0.02|disNone|px0.0 | 10 | $28.70 | 123.5% | $35.45 | $0.087 | 20.6% (10) | STABLE |
+| k9|prov+risk|ev0.03|disNone|px0.0 | 10 | $28.70 | 123.5% | $35.45 | $0.087 | 20.6% (10) | STABLE |
+| k9|none-research|ev0.0|disNone|px0.0 | 10 | $28.70 | 123.5% | $35.45 | $0.087 | 20.6% (10) | STABLE |
+| k9|none-research|ev0.02|disNone|px0.0 | 10 | $28.70 | 123.5% | $35.45 | $0.087 | 20.6% (10) | STABLE |
+| k9|none-research|ev0.03|disNone|px0.0 | 10 | $28.70 | 123.5% | $35.45 | $0.087 | 20.6% (10) | STABLE |
+| k5|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | 17.8% (12) | STABLE |
+| k6|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | 17.8% (12) | STABLE |
+| k7|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | 17.8% (12) | STABLE |
+| k8|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | 17.8% (12) | STABLE |
+| k5|prov+risk|ev0.0|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 7.6% (19) | STABLE |
+| k5|prov+risk|ev0.02|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 7.6% (19) | STABLE |
+| k5|prov+risk|ev0.03|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 7.6% (19) | STABLE |
+| k6|prov+risk|ev0.0|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 7.6% (19) | STABLE |
+| k6|prov+risk|ev0.02|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 7.6% (19) | STABLE |
+| k6|prov+risk|ev0.03|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 7.6% (19) | STABLE |
+| k7|prov+risk|ev0.0|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 7.6% (19) | STABLE |
+| k7|prov+risk|ev0.02|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 7.6% (19) | STABLE |
+| k7|prov+risk|ev0.03|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 7.6% (19) | STABLE |
+| k8|prov+risk|ev0.0|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 7.6% (19) | STABLE |
+| k8|prov+risk|ev0.02|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 7.6% (19) | STABLE |
+| k8|prov+risk|ev0.03|disNone|px0.0 | 19 | $72.41 | 69.1% | $50.06 | $0.085 | 7.6% (19) | STABLE |
+| k8|none-research|ev0.05|disNone|px0.0 | 43 | $113.50 | 59.1% | $67.04 | $0.126 | 11.4% (43) | STABLE |
+| k7|none-research|ev0.05|disNone|px0.0 | 58 | $145.78 | 52.3% | $76.19 | $0.129 | 7.3% (58) | STABLE |
+| k5|none-research|ev0.05|disNone|px0.0 | 62 | $155.18 | 49.8% | $77.20 | $0.124 | 6.9% (62) | STABLE |
 
 ## Gate funnel (stored pass rates)
 
