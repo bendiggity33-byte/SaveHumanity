@@ -1,0 +1,230 @@
+{
+  "db": "data/savehumanity.db",
+  "families": [
+    {
+      "demo_or_test": false,
+      "family": "fx_opening_rate",
+      "independent_groups": 191,
+      "n": 398,
+      "top_series": [
+        [
+          "KXUSDCNHAH",
+          20
+        ],
+        [
+          "KXUSDCNYAH",
+          20
+        ],
+        [
+          "KXUSDHKDAH",
+          20
+        ],
+        [
+          "KXUSDKRWAH",
+          20
+        ],
+        [
+          "KXUSDMYRAH",
+          20
+        ]
+      ],
+      "wilson95": [
+        0.4164,
+        0.5139
+      ],
+      "with_pre_close_price": 0,
+      "yes": 185,
+      "yes_rate": 0.4648
+    },
+    {
+      "demo_or_test": true,
+      "family": "demo_soccer_placeholder",
+      "independent_groups": 1,
+      "n": 54,
+      "top_series": [
+        [
+          "KXESOCCERGAME",
+          54
+        ]
+      ],
+      "wilson95": [
+        0.2224,
+        0.4664
+      ],
+      "with_pre_close_price": 0,
+      "yes": 18,
+      "yes_rate": 0.3333
+    },
+    {
+      "demo_or_test": false,
+      "family": "crypto",
+      "independent_groups": 6,
+      "n": 46,
+      "top_series": [
+        [
+          "KXBTCMAXH",
+          8
+        ],
+        [
+          "KXETHMAXH",
+          8
+        ],
+        [
+          "KXSOLMAXH",
+          8
+        ],
+        [
+          "KXSOLMINH",
+          8
+        ],
+        [
+          "KXBTCMINH",
+          7
+        ]
+      ],
+      "wilson95": [
+        0.0,
+        0.0771
+      ],
+      "with_pre_close_price": 0,
+      "yes": 0,
+      "yes_rate": 0.0
+    },
+    {
+      "demo_or_test": false,
+      "family": "weather",
+      "independent_groups": 4,
+      "n": 40,
+      "top_series": [
+        [
+          "KXTEMPCHIHS",
+          10
+        ],
+        [
+          "KXTEMPLAXHS",
+          10
+        ],
+        [
+          "KXTEMPMIAH",
+          10
+        ],
+        [
+          "KXTEMPNYCHS",
+          10
+        ]
+      ],
+      "wilson95": [
+        0.3294,
+        0.625
+      ],
+      "with_pre_close_price": 0,
+      "yes": 19,
+      "yes_rate": 0.475
+    },
+    {
+      "demo_or_test": false,
+      "family": "sports",
+      "independent_groups": 15,
+      "n": 31,
+      "top_series": [
+        [
+          "KXNBA3PT",
+          5
+        ],
+        [
+          "KXNBAPTS",
+          4
+        ],
+        [
+          "KXNFLTD",
+          3
+        ],
+        [
+          "KXNBAREB",
+          2
+        ],
+        [
+          "KXNFL2HSPREAD",
+          2
+        ]
+      ],
+      "wilson95": [
+        0.0179,
+        0.2072
+      ],
+      "with_pre_close_price": 0,
+      "yes": 2,
+      "yes_rate": 0.0645
+    },
+    {
+      "demo_or_test": true,
+      "family": "demo_fixture",
+      "independent_groups": 11,
+      "n": 19,
+      "top_series": [
+        [
+          "KXQUICKSETTLE",
+          16
+        ],
+        [
+          "KXDEMOFUTHOURLY",
+          3
+        ]
+      ],
+      "wilson95": [
+        0.2733,
+        0.6829
+      ],
+      "with_pre_close_price": 2,
+      "yes": 9,
+      "yes_rate": 0.4737
+    },
+    {
+      "demo_or_test": true,
+      "family": "demo_placeholder_game",
+      "independent_groups": 3,
+      "n": 12,
+      "top_series": [
+        [
+          "KXEFOOTBALLGAME",
+          8
+        ],
+        [
+          "KXEBASKETBALLGAME",
+          4
+        ]
+      ],
+      "wilson95": [
+        0.2538,
+        0.7462
+      ],
+      "with_pre_close_price": 0,
+      "yes": 6,
+      "yes_rate": 0.5
+    }
+  ],
+  "ladder_check": {
+    "ladders_checked": 21,
+    "pairs_checked": 2387,
+    "violation_samples": [],
+    "violations": 0
+  },
+  "read_only": true,
+  "session": "sh0683412f",
+  "timing_check": {
+    "samples": [],
+    "settlement_before_close": 0
+  },
+  "totals": {
+    "demo_or_test": 85,
+    "non_demo_or_test": 515,
+    "non_demo_with_pre_close_price": 0,
+    "resolutions": 600,
+    "result_values": {
+      "no": 361,
+      "yes": 239
+    },
+    "tickers_with_any_tick": 2,
+    "with_pre_close_price": 2
+  }
+}
