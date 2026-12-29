@@ -201,3 +201,18 @@ SAME no-data brief blob (`b6574ce3` — written there by the same pytest-clobber
 foot-gun in main's own automation), so add/add resolved clean to main's content;
 the merge stages `b6574ce3` and my branch's diff vs main on that path is zero.
 The defect lives upstream now; fix ownership sits with main's ROI pack session.
+
+## Addendum 5 — input-hash rotation by main's `settlement run 2026-12-29` (162871d3)
+
+While PR #339 was still open, main landed a settlement run (`162871d3`, plus
+`283936c7` PR #348 and `7a477f71` "regenerate ROI artefacts (continuity OK, 63
+resolved intact)"). The merged DB is now sha256 `4b7af8fb267386815e5ee79bcf5641e279f523a840eb087037923bab372e0de5`.
+Resolutions are byte-identical in outcome (63 settled / 16 games / 31 wins;
+R3 +$8.57 on $30.91; R4 +$7.34 on $61.73; grid 0 STABLE / 120 net-positive /
+0 Bonferroni; `signal_roi_history` continuity intact) — only the DB input hash
+moved, so the payload fingerprint is now `4dca033fc2919a28d5df22883606e05a1a83ff4ec0f6f363e7bbaf4720a45c45`.
+Pinned invariants unchanged (351/63/128; 16/31/31; stored-BET $8.57/$30.91).
+
+Note: `gh pr merge 339 --auto --merge` is refused repo-wide ("Auto merge is not
+allowed for this repository"), so the local-merge + immediate manual merge loop
+remains the only path to landing PR #339 while main keeps advancing.

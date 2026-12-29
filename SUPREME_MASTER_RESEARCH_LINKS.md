@@ -2696,7 +2696,7 @@ signals ranked by realized ROI. Demo-only; no live orders; no credentials.
 | [SESSION_LOG__sh6cae3694.md](./SESSION_LOG__sh6cae3694.md) | Session log (baseline verification, deviations incl. DB hash drift vs frozen replay, next steps). |
 | `reports/ROI_RANKING.md` + `savehumanity/roi_rank.py` + `data/roi_dataset/` (main, PR #333, sh2d33ae93) | **Parallel implementation, kept additive by repo convention.** Flat-stake export/rank design with walk-forward + Bonferroni; complements this pack's ladder-stake report. See also [PROJECT_BOARD.md](./PROJECT_BOARD.md). |
 
-Current fingerprint `180c8b1f1577a3f644d6e8663b728708000f3bd5475bc415cf4b03de8d140b77`
+Current fingerprint `4dca033fc2919a28d5df22883606e05a1a83ff4ec0f6f363e7bbaf4720a45c45`
 reproduces exactly from the committed databases (`--check` exit 0). Headline: 63
 settled signals / 16 games / 31 wins; stored-BET ladder +$8.57 on $30.91 (+27.7%,
 not significant); grid 0 STABLE / 0 Bonferroni-significant — **no

@@ -129,7 +129,7 @@ a hypothesis to test out of sample.
   drift (new workflow `.github/workflows/roi-reproduce__sh6cae3694.yml`;
   bash wrapper `scripts/reproduce_roi.sh`). The payload is content-addressed
   (`payload_sha256`, wall-clock excluded → identical fingerprint on rerun).
-  Current fingerprint `180c8b1f…` reproduces exactly: 63 settled / 16 games;
+  Current fingerprint `4dca033f…` reproduces exactly: 63 settled / 16 games;
   stored-BET +$8.57 on $30.91 (+27.7%); 144-config grid 0 STABLE / 0
   Bonferroni-significant.
 - **Honest verdict (unchanged, now easier to see)**: nothing is promotable at

@@ -1481,7 +1481,7 @@ def append_history(payload: dict, path: Path | None = None) -> bool:
 def write_outputs(payload: dict, json_path: str | Path = OUT_JSON,
                   md_path: str | Path = OUT_MD,
                   history_path: str | Path | None = None,
-                  brief_path: str | Path | None = OUT_BRIEF) -> dict:
+                  brief_path: str | Path | None = None) -> dict:
     json_path, md_path = Path(json_path), Path(md_path)
     # History lives next to the payload unless told otherwise. This keeps a test
     # or a dry run that writes to a temp directory from appending to the repo's
@@ -1493,6 +1493,9 @@ def write_outputs(payload: dict, json_path: str | Path = OUT_JSON,
     trend = trend_vs_previous(payload, history)
     json_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     md_path.write_text(render_markdown(payload, trend), encoding="utf-8")
+    # brief_path defaults to None on purpose: a caller that passes only json/md
+    # (tests, the pipeline) must never have fixture numbers written into
+    # reports/ROI_BOTTOM_LINE.md in the repo. Same trap as history_path.
     brief = None
     if brief_path is not None:
         bp = Path(brief_path)
@@ -1558,8 +1561,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--md", default=str(OUT_MD), help="markdown report output path")
     ap.add_argument("--history", default=None,
                     help="snapshot log path (default: alongside --json)")
-    ap.add_argument("--brief", default=str(OUT_BRIEF),
-                    help="20-line bottom-line page ('' to skip)")
+    ap.add_argument("--brief", default=None,
+                    help="20-line bottom-line page (default: next to --md; "
+                         "'' to skip)")
     ap.add_argument("--top", type=int, default=15, help="individual signals per table")
     ap.add_argument("--no-finals", action="store_true",
                     help="recompute with exchange resolutions only (S1)")
@@ -1592,8 +1596,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.print_md:
         print(render_markdown(payload, trend_vs_previous(payload)))
         return 0
-    written = write_outputs(payload, args.json, args.md, args.history,
-                            args.brief or None)
+    # The brief must follow whichever directory the report went to: a caller who
+    # redirects --md into a temp dir (tests, experiments) must not have the
+    # published page in the repo rewritten with their numbers.
+    if args.brief is None:
+        brief_path = Path(args.md).parent / "ROI_BOTTOM_LINE.md"
+    else:
+        brief_path = Path(args.brief) if args.brief else None
+    written = write_outputs(payload, args.json, args.md, args.history, brief_path)
     # The spreadsheet view ships by default next to the payload: same rows, same
     # fingerprints, openable without a Python install.
     csv_path = args.csv if args.csv else str(Path(args.json).with_suffix(".csv"))

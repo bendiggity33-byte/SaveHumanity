@@ -282,6 +282,7 @@ def test_cli_print_and_verify_exit_codes(tmp_path, capsys):
                     "--md", str(tmp_path / "p.md"),
                     "--history", str(tmp_path / "h.jsonl")]) == 0
     assert rr.main(["--db", str(path), "--no-finals", "--json", str(out),
+                    "--md", str(tmp_path / "p.md"), "--brief", "",
                     "--verify"]) == 0
     capsys.readouterr()
 
@@ -579,3 +580,27 @@ def test_continuity_union_restores_only_missing_rows(tmp_path):
     assert conn.execute("select id from price_ticks").fetchone()[0] == 1
     conn.close()
     assert mod.union(str(donor), str(target), apply=True)["inserted"] == 0  # idempotent
+
+
+def test_write_outputs_never_touches_repo_paths_by_default(tmp_path, monkeypatch):
+    """A caller passing only json/md must not write the repo's brief/history.
+
+    This exact bug shipped: `write_outputs` defaulted `brief_path` to
+    reports/ROI_BOTTOM_LINE.md, so the CI test run (which calls it with tmp paths
+    only) overwrote the published page with 3-signal fixture data and said
+    "No stored signal has a verified outcome yet" on `main`. Same trap the
+    history path had. Defaults must be inert.
+    """
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "reports").mkdir()
+    guard = tmp_path / "reports" / "ROI_BOTTOM_LINE.md"
+    guard.write_text("PUBLISHED CONTENT — must not change\n")
+
+    signals = [{"id": i, "ticker": f"KX-{i}", "strategy_id": "S"} for i in (1, 2)]
+    db = _mk_db(tmp_path, signals, resolutions={"KX-1": "yes", "KX-2": "no"})
+    payload = rr.build(db, finals_db_path=None, sources=("resolutions",))
+
+    out = rr.write_outputs(payload, tmp_path / "p.json", tmp_path / "p.md")
+    assert out["brief"] is None
+    assert guard.read_text() == "PUBLISHED CONTENT — must not change\n"
+    assert not (tmp_path / "data" / "roi" / "signal_roi_history.jsonl").exists()
