@@ -1,0 +1,47 @@
+name: ROI front door — reproduce check (shbd8d5c86)
+# Gate for the tables at the top of README.md and reports/ROI_SIMPLE.md:
+# fails if the front-door page, the README block, or any of the three
+# underlying ROI systems (signal_roi, roi_rank__sh6cae3694 ladder replay,
+# roi_rank flat-stake snapshot) drifts from the committed data.
+# Read-only; no Kalshi credentials required, no network beyond checkout.
+on:
+  push:
+    paths:
+      - "savehumanity/roi_simple__shbd8d5c86.py"
+      - "savehumanity/signal_roi.py"
+      - "savehumanity/roi_rank.py"
+      - "savehumanity/roi_rank__sh6cae3694.py"
+      - "reports/ROI_SIMPLE.md"
+      - "reports/ROI_ANALYSIS.md"
+      - "reports/ROI_RANKING.md"
+      - "reports/SIGNAL_ROI_RANKING.md"
+      - "data/roi_simple__shbd8d5c86.json"
+      - "data/roi/signal_roi_latest.json"
+      - "data/roi_rankings__sh6cae3694.json"
+      - "data/roi_dataset/**"
+      - "README.md"
+      - "tests/test_roi_simple__shbd8d5c86.py"
+      - ".github/workflows/roi-simple__shbd8d5c86.yml"
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  roi-front-door:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Reproduce front door (page + README block + all 3 ROI systems)
+        run: python -m savehumanity.roi_simple__shbd8d5c86 --check
+      - name: ROI test suites
+        run: |
+          python -m pytest \
+            tests/test_roi_simple__shbd8d5c86.py \
+            tests/test_roi_rank__sh214a4f89.py \
+            tests/test_roi_rank__sh6cae3694.py \
+            tests/test_roi_rank.py -q

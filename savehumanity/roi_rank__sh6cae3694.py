@@ -70,8 +70,26 @@ DEFAULT_MD = ROOT / "reports" / "ROI_ANALYSIS.md"
 DEFAULT_CSV = ROOT / "data" / "signal_roi_rankings__sh6cae3694.csv"
 DEFAULT_JSON = ROOT / "data" / "roi_rankings__sh6cae3694.json"
 
-# Fields excluded from the content-addressed payload hash (wall-clock only).
-VOLATILE_KEYS = ("ran_at_epoch", "ran_at_iso")
+# Fields excluded from the content-addressed payload hash.
+# Wall-clock fields obviously vary per run. The input-file hashes and paths
+# were added in session shbd8d5c86 after ``--check`` was found failing on a
+# repository whose ROI *numbers* were bit-identical: the committed DBs gain
+# price ticks / ledger rows between runs (scheduled collectors commit them
+# many times a day), so hashing whole-file bytes made the fingerprint a
+# freshness clock instead of a reproducibility check. The fingerprint now
+# covers the computed numbers only — the DB hashes are still published in
+# the payload and the report, just not hashed into the result. (This is the
+# same design as signal_roi.py's input/result fingerprint pair: the result
+# fingerprint verifies the numbers; file freshness is reported separately.)
+VOLATILE_KEYS = (
+    "ran_at_epoch",
+    "ran_at_iso",
+    "db_sha256",
+    "finals_sha256",
+    "db_path",
+    "finals_path",
+    "payload_sha256",
+)
 
 FEE_RATE = 0.07  # ASSUMED (project frozen assumption); labeled in outputs
 
@@ -846,9 +864,17 @@ def main(argv: list[str] | None = None) -> int:
     payload = compute(args.db, args.finals)
     _write_all(payload, args.out_md, args.out_csv, args.out_json)
     counts = payload["counts"]
-    print(f"wrote {args.out_md.relative_to(ROOT) if args.out_md.is_absolute() else args.out_md}")
-    print(f"wrote {args.out_csv.relative_to(ROOT) if args.out_csv.is_absolute() else args.out_csv}")
-    print(f"wrote {args.out_json.relative_to(ROOT) if args.out_json.is_absolute() else args.out_json}")
+    # Display helper must not crash when an output path lives outside ROOT
+    # (e.g. a /tmp probe during development) — found in session shbd8d5c86.
+    def _display(p: Path) -> Path:
+        try:
+            return p.relative_to(ROOT)
+        except ValueError:
+            return p
+
+    print(f"wrote {_display(args.out_md)}")
+    print(f"wrote {_display(args.out_csv)}")
+    print(f"wrote {_display(args.out_json)}")
     print(f"settled={counts.get('settled', 0)} "
           f"games={payload['distinct_settled_games']} "
           f"payload_sha256={payload['payload_sha256']}")
