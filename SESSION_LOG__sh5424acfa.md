@@ -24,7 +24,7 @@
 - [#294](https://github.com/bendiggity33-byte/SaveHumanity/issues/294) owns canonical HTTP 410 routing, historical collector compatibility, and read-only authentication. The isolated public probe reached the new demo read origin without keys; it is not an authentication test. No change to account authentication or WebSockets on this branch. An accepted exit order still needs separate fill reconciliation before its P/L is trustworthy.
 - The scheduled research workflow will only run after it reaches the default branch; the session branch ran via an explicit push trigger. This branch's SQLite source is a snapshot, not an independently refreshed production feed. Research has no prospectively scored events yet. Legacy sports and non-sports coverage, official final and player-data gaps, trade reconciliation, and durable long-run data retention remain separate work.
 - GitHub Projects GraphQL listed no existing repository/user project. Creating Projects v2 returned `FORBIDDEN` / `Resource not accessible by integration`. [Issue #295](https://github.com/bendiggity33-byte/SaveHumanity/issues/295) is the coordination fallback (owner, dependencies, files and run links). No additional connector credentials requested.
-- The hosted run log download endpoint was not reachable from this sandbox; conclusions and artifact contents were verified from the run metadata and branch commit instead.
+- The hosted run log download endpoint was not reachable from this sandbox. CI now reports failed test IDs in check annotations; this exposed a pre-existing seed-fallback test that contacted real ESPN from Actions. The test now stubs the independent ESPN, injury and weather calls explicitly.
 
 ## Resume
 

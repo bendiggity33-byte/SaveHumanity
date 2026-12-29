@@ -146,7 +146,9 @@ def test_espn_fallback_when_stats_nba_unreachable(tmp_path, monkeypatch):
 
 def test_pipeline_seed_fallback_skipped_when_real_rows_exist(tmp_path, monkeypatch):
     """Seed fiction must not shadow real fallback rows in _live_ingest."""
+    import savehumanity.collectors as collectors
     import savehumanity.pipeline as pl
+    import savehumanity.weather as weather
     from savehumanity.config import Config
 
     conn = connect(tmp_path / "t.db")
@@ -155,7 +157,20 @@ def test_pipeline_seed_fallback_skipped_when_real_rows_exist(tmp_path, monkeypat
     conn.commit()
     monkeypatch.setattr(sd, "fetch_official_nba", lambda c: {"ok": False, "errors": ["down"]})
     monkeypatch.setattr(sd, "link_markets_to_games", lambda c: 0)
-    monkeypatch.setattr(sd, "fetch_bytes", lambda url: (_ for _ in ()).throw(TimeoutError("down")))
+    def offline(*args, **kwargs):
+        return None, {"error": "offline fixture"}
+
+    def injury_source_down(*args, **kwargs):
+        raise TimeoutError("offline fixture")
+
+    # These adapters use independent HTTP clients, not sports_data.fetch_bytes.
+    # Hosted runners reach ESPN; an offline test must not add real standings.
+    monkeypatch.setattr(collectors, "espn_standings", offline)
+    monkeypatch.setattr(collectors, "espn_scoreboard", offline)
+    monkeypatch.setattr(sd, "fetch_latest_injury_pdf", injury_source_down)
+    monkeypatch.setattr(weather, "refresh_live_weather", lambda c: {"errors": []})
+    monkeypatch.delenv("KALSHI_KEY_ID", raising=False)
+    monkeypatch.delenv("KALSHI_PRIVATE_KEY", raising=False)
     summary = {"errors": []}
     ok = pl._live_ingest(conn, Config(), None, summary)
     assert ok is False
