@@ -2,7 +2,7 @@
 
 **Bottom line.** Across 51 signals with a verified outcome, one contract each held to settlement lost **$1.33** on **$26.33** staked — ROI **-5.1%** (win rate 49.0%, p=0.690335). No strategy has both ≥30 settled signals and a positive, statistically significant ROI — so there is no defensible "best strategy" yet, only directional hints ranked below. 126 more signal(s) are pending settlement and will enter this ranking automatically.
 
-_Generated 2026-12-29T06:17:57Z by `savehumanity/roi_rank.py` (roi-rank-v1). Inputs: `/home/user/SaveHumanity/data/savehumanity.db` SHA-256 `181708b2f6832b9d…`, opened **read-only (mode=ro)**. Result fingerprint `4e11426accbd6b23…`._
+_Generated 2026-12-29T06:20:11Z by `savehumanity/roi_rank.py` (roi-rank-v1). Inputs: `/home/user/SaveHumanity/data/savehumanity.db` SHA-256 `55acff1aadf747b3…`, opened **read-only (mode=ro)**. Result fingerprint `4e11426accbd6b23…`._
 
 ## 1. How to read this in 60 seconds
 
@@ -191,27 +191,19 @@ _`Settled markets in DB` counts exchange resolutions the system has ingested, wh
 | `NHL` | 26 | 0 | 0 | 0 | 0 | no signals |
 | `Perps/Futures` | 6 | 0 | 0 | 0 | 0 | no signals |
 
-## 13.1 Change since the previous snapshot
-
-_Previous snapshot 2026-12-29T06:16:35Z._
-
-| Metric | Previous | Now | Change |
-|---|---|---|---|
-| Resolved signals | 51 | 51 | +0 |
-| Net P&L | $-1.33 | $-1.33 | $+0.00 |
-| ROI | -5.1% | -5.1% | +0.0% |
-| Win rate | 49.0% | 49.0% | — |
-
 ## 14. Reproduce these exact numbers
 
 ```bash
-python3 -m savehumanity.roi_rank --verify   # recompute and diff fingerprints
-python3 -m savehumanity.roi_rank            # rewrite report + JSON
+python3 -m savehumanity.roi_rank --verify         # recompute and diff fingerprints
+python3 -m savehumanity.roi_rank                  # rewrite report + JSON + CSV
+python3 -m savehumanity.roi_rank --explain <ID>   # trace one row's arithmetic
 ```
+
+Every number below can be re-derived by hand from `data/roi/signal_roi_latest.csv` with the formula in §1 and the fee table.
 
 - Input fingerprint: `cad6094857f5468ba568b23eb6ce8cbfdd743e928b4ebe28c35042a653d1119d`
 - Result fingerprint: `4e11426accbd6b23c198c0e4adebdad826e15f552dc5b2b0feff2385f8a7ab1c`
-- DB SHA-256: `181708b2f6832b9d5c452851ba9824f1ce9ce28f30d6512b3659bf68978b032b`
+- DB SHA-256: `55acff1aadf747b3784119da86c746f3a48196e5bed929fbf7360bbb875c647b`
 - Resolution sources in force: `resolutions, finals`
 - The analysis opens the DB **read-only**, uses no network, and has no random component, so the same signals always yield the same fingerprints.
 - `--verify` compares the two **fingerprints** (pass/fail). The DB file hash is reported too but is informational: the canonical DB gains price ticks and ledger rows between runs, so its bytes change while the ranked signals do not.

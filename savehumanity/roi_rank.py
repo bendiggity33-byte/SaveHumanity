@@ -721,6 +721,7 @@ def build(db_path: str | Path = DEFAULT_DB,
             "by_strategy_and_gate_count": by_strategy_gate,
             "signals": signal_rows[:top_signals],
             "signals_worst": signal_rows[-top_signals:][::-1] if signal_rows else [],
+            "signals_all": signal_rows,
         },
         "gate_diagnostics": gate_diagnostics(resolved),
         "category_coverage": category_coverage,
@@ -1110,9 +1111,13 @@ def render_markdown(payload: dict, trend: dict | None = None) -> str:
         "## 14. Reproduce these exact numbers",
         "",
         "```bash",
-        "python3 -m savehumanity.roi_rank --verify   # recompute and diff fingerprints",
-        "python3 -m savehumanity.roi_rank            # rewrite report + JSON",
+        "python3 -m savehumanity.roi_rank --verify         # recompute and diff fingerprints",
+        "python3 -m savehumanity.roi_rank                  # rewrite report + JSON + CSV",
+        "python3 -m savehumanity.roi_rank --explain <ID>   # trace one row's arithmetic",
         "```",
+        "",
+        "Every number below can be re-derived by hand from `data/roi/"
+        "signal_roi_latest.csv` with the formula in §1 and the fee table.",
         "",
         f"- Input fingerprint: `{payload['reproduce']['input_fingerprint']}`",
         f"- Result fingerprint: `{payload['reproduce']['result_fingerprint']}`",
@@ -1149,6 +1154,116 @@ def render_markdown(payload: dict, trend: dict | None = None) -> str:
     lines += _table(["#", "Rule", "What the data says", "Proposed next step", "Evidence"],
                     rec_rows)
     return "\n".join(lines)
+
+
+def explain(payload: dict, signal_id: int) -> str:
+    """Trace one signal end to end — every number on the page, by hand.
+
+    This is the "simple to understand" contract taken to a single row: given the
+    signal id printed in the report, the reader gets the price paid, the fee, the
+    stake, the outcome and its resolver evidence, the gate results, and the
+    aggregate line the row feeds into.
+    """
+    rows = payload["rankings"].get("signals_all") or []
+    row = next((r for r in rows if r["signal_id"] == signal_id), None)
+    if row is None:
+        buckets = {}
+        return (f"Signal #{signal_id} has no verified outcome in this run, so it has no ROI.\n"
+                f"Universe: {payload['totals']['signals_total']} signals, "
+                f"{payload['totals']['resolved']} resolved, "
+                f"{payload['totals']['pending']} pending, "
+                f"{payload['totals']['excluded_synthetic']} synthetic, "
+                f"{payload['totals']['excluded_lookahead']} lookahead, "
+                f"{payload['totals']['excluded_bad_data']} bad data.\n"
+                "Pending signals enter the ranking automatically once they settle.")
+    gates = row.get("gates_passed"), row.get("gates_total")
+    price, fee, stake = row["price_usd"], row["fee_usd"], row["stake_usd"]
+    lines = [
+        f"# Signal #{signal_id} — {row['ticker']}",
+        "",
+        f"_{payload['module']} · resolution source `{row.get('resolution_source')}` · "
+        f"evidence {time_stamp(row['evidence_ts']) if row.get('evidence_ts') else 'n/a'} · "
+        f"signal {time_stamp(row['signal_ts']) if row.get('signal_ts') else 'n/a'}_",
+        "",
+        "## The arithmetic",
+        "",
+        "| Step | Value |",
+        "|---|---|",
+        f"| Side held | `{row['side']}` |",
+        f"| Price paid per contract | ${price:.4f} |",
+        f"| Taker fee per contract | ${fee:.6f} |",
+        f"| Stake (price + fee) | ${stake:.6f} |",
+        f"| Outcome | {'WIN' if row['won'] else 'LOSS'} |",
+        f"| Net P&L per contract | ${row['pnl_usd']:+.6f} |",
+        f"| ROI on stake | {row['roi'] * 100:+.2f}% |",
+        f"| Calculation | {'(1 - ' + format(price, '.4f') + ') - ' + format(fee, '.6f') if row['won'] else '-(' + format(price, '.4f') + ') - ' + format(fee, '.6f')} |",
+        "",
+        "## The signal",
+        "",
+        "| Field | Value |",
+        "|---|---|",
+        f"| Strategy | `{row['strategy_id']}` |",
+        f"| Category | `{row['category']}` |",
+        f"| Decision at the time | `{row['decision']}` |",
+        f"| Gates passed | {gates[0]}/{gates[1] or 10} |",
+        f"| Model probability | {row['model_prob'] if row['model_prob'] is not None else '—'} |",
+        f"| Market probability | {row['market_prob'] if row['market_prob'] is not None else '—'} |",
+        "",
+        "## The aggregates this row feeds",
+        "",
+        "| Table | Row | n | ROI | q (FDR) | Verdict |",
+        "|---|---|---|---|---|---|",
+    ]
+    band = _price_band(float(price))
+    membership = [
+        ("strategies", row["strategy_id"]),
+        ("by_gate_count", f"{gates[0]}/{gates[1] or 10}"),
+        ("by_decision", row["decision"]),
+        ("by_category", row["category"]),
+        ("by_price_band", band),
+        ("by_side", (row["side"] or "yes").lower()),
+    ]
+    for table, key in membership:
+        for agg in payload["rankings"].get(table, []):
+            if agg["group"] == key:
+                lines.append(f"| `{table}` | `{key}` | {agg['n']} | {_pct(agg['roi'])} | "
+                             f"{_num(agg.get('q_value'))} | {agg['verdict']} |")
+                break
+    lines += [
+        "",
+        "## Reproduce",
+        "",
+        "```bash",
+        f"python3 -m savehumanity.roi_rank --explain {signal_id}",
+        "python3 -m savehumanity.roi_rank --verify",
+        "```",
+        "",
+        f"Input fingerprint `{payload['reproduce']['input_fingerprint']}` · "
+        f"result fingerprint `{payload['reproduce']['result_fingerprint']}`",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+CSV_COLUMNS = ("signal_id", "ticker", "strategy_id", "category", "side", "decision",
+               "gates_passed", "gates_total", "model_prob", "market_prob", "price_usd",
+               "fee_usd", "stake_usd", "won", "pnl_usd", "roi", "resolution_source",
+               "evidence_ts", "signal_ts")
+
+
+def write_csv(payload: dict, path: str | Path) -> dict:
+    """Every resolved signal as CSV — the same numbers, openable in a spreadsheet."""
+    import csv as _csv
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rows = payload["rankings"].get("signals_all") or []
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = _csv.DictWriter(fh, fieldnames=list(CSV_COLUMNS), extrasaction="ignore")
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: r.get(k) for k in CSV_COLUMNS})
+    return {"csv": str(path), "rows": len(rows),
+            "result_fingerprint": payload["reproduce"]["result_fingerprint"]}
 
 
 # ---------------------------------------------------------------------------
@@ -1276,6 +1391,11 @@ def main(argv: list[str] | None = None) -> int:
                     help="recompute and compare against the published payload")
     ap.add_argument("--print", dest="print_md", action="store_true",
                     help="print the markdown instead of writing files")
+    ap.add_argument("--explain", type=int, metavar="SIGNAL_ID", default=None,
+                    help="trace one signal's arithmetic, gates and aggregates")
+    ap.add_argument("--csv", default=None,
+                    help="CSV path for the resolved-signal table "
+                         "(default: alongside --json)")
     args = ap.parse_args(argv)
 
     if args.verify:
@@ -1290,10 +1410,17 @@ def main(argv: list[str] | None = None) -> int:
     payload = build(args.db, None if args.no_finals else args.finals_db,
                     sources=("resolutions",) if args.no_finals else DEFAULT_SOURCES,
                     top_signals=args.top)
+    if args.explain is not None:
+        print(explain(payload, args.explain))
+        return 0
     if args.print_md:
         print(render_markdown(payload, trend_vs_previous(payload)))
         return 0
     written = write_outputs(payload, args.json, args.md, args.history)
+    # The spreadsheet view ships by default next to the payload: same rows, same
+    # fingerprints, openable without a Python install.
+    csv_path = args.csv if args.csv else str(Path(args.json).with_suffix(".csv"))
+    written.update(write_csv(payload, csv_path))
     t = payload["totals"]
     print(f"{payload['headline']}")
     print(f"resolved={t['resolved']} pending={t['pending']} "

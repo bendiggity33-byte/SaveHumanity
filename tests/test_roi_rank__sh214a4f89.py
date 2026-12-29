@@ -356,3 +356,48 @@ def test_ranked_tables_carry_fdr_fields(tmp_path):
                   "by_price_band"):
         for row in payload["rankings"][table]:
             assert "q_value" in row and "significant_fdr" in row
+
+
+# ---------------------------------------------------------------------------
+# per-row trace + spreadsheet export
+# ---------------------------------------------------------------------------
+def test_explain_reproduces_the_row_arithmetic(tmp_path):
+    """The trace must state the exact formula and the exact numbers for one signal."""
+    path = _mk_db(tmp_path, [{"id": 7, "ticker": "KX-7", "strategy_id": "S",
+                              "price_usd": 0.40}],
+                  resolutions={"KX-7": "yes"})
+    payload = rr.build(path, finals_db_path=None, sources=("resolutions",))
+    text = rr.explain(payload, 7)
+    assert "Signal #7" in text
+    assert "Calculation | (1 - 0.4000) - 0.016800" in text
+    assert "$+0.583200" in text  # (1 - 0.40) - 0.0168
+    assert "`strategies`" in text and "`by_price_band`" in text
+
+
+def test_explain_is_honest_about_unresolved_signals(tmp_path):
+    path = _mk_db(tmp_path, [{"id": 9, "ticker": "KX-9", "strategy_id": "S"}])
+    payload = rr.build(path, finals_db_path=None, sources=("resolutions",))
+    text = rr.explain(payload, 9)
+    assert "no verified outcome" in text
+    assert "pending" in text
+
+
+def test_csv_export_has_one_row_per_resolved_signal(tmp_path):
+    signals = [{"id": i, "ticker": f"KX-{i}", "strategy_id": "S"} for i in (1, 2, 3)]
+    path = _mk_db(tmp_path, signals, resolutions={"KX-1": "yes", "KX-2": "no"})
+    payload = rr.build(path, finals_db_path=None, sources=("resolutions",))
+    out = rr.write_csv(payload, tmp_path / "rows.csv")
+    assert out["rows"] == 2
+    body = (tmp_path / "rows.csv").read_text().strip().splitlines()
+    assert body[0].split(",")[0] == "signal_id"
+    assert len(body) == 3
+
+
+def test_cli_writes_csv_next_to_the_payload(tmp_path):
+    path = _mk_db(tmp_path, [{"id": 1, "ticker": "KX-1", "strategy_id": "S"}],
+                  resolutions={"KX-1": "yes"})
+    out = tmp_path / "p.json"
+    assert rr.main(["--db", str(path), "--no-finals", "--json", str(out),
+                    "--md", str(tmp_path / "p.md"),
+                    "--history", str(tmp_path / "h.jsonl")]) == 0
+    assert (tmp_path / "p.csv").exists()

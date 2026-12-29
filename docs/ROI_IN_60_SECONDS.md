@@ -102,10 +102,17 @@ failure of the page.
 ## 5. How to reproduce (three commands)
 
 ```bash
-python3 -m savehumanity.roi_rank --verify     # recompute & compare with the published JSON
-python3 -m savehumanity.roi_rank              # rewrite report + JSON + history snapshot
-python3 -m savehumanity.roi_rank --print      # markdown to stdout, write nothing
+python3 -m savehumanity.roi_rank --verify          # recompute & compare with the published JSON
+python3 -m savehumanity.roi_rank                   # rewrite report + JSON + CSV + snapshot
+python3 -m savehumanity.roi_rank --explain 82      # trace one signal end to end
+python3 -m savehumanity.roi_rank --print           # markdown to stdout, write nothing
 ```
+
+`--explain <signal id>` is the answer to *"why does this row say that?"*: it prints the price
+paid, the fee, the stake, the P&L and the literal formula, the gate results, the resolver
+source with its evidence timestamp, and the aggregate line the row feeds in each table.
+`data/roi/signal_roi_latest.csv` is the same table as a spreadsheet, if you would rather
+recompute the arithmetic yourself.
 
 Reproducibility is enforced, not asserted:
 
@@ -155,6 +162,7 @@ fingerprint, so an unchanged result never duplicates and the trend survives rest
 |---|---|
 | `reports/SIGNAL_ROI_RANKING.md` | The page this document explains |
 | `data/roi/signal_roi_latest.json` | Machine-readable payload incl. both fingerprints |
+| `data/roi/signal_roi_latest.csv` | Every resolved signal as a spreadsheet row |
 | `data/roi/signal_roi_history.jsonl` | Append-only snapshot log |
 | `docs/roi.html` | Dashboard version of the same payload |
 | `savehumanity/roi_rank.py` | The engine (pure functions + CLI) |

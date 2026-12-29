@@ -26,6 +26,9 @@ best signals by ROI. Three new artefacts do exactly that (nothing existing was r
   fingerprint (the rows consumed) and a *result* fingerprint (the numbers produced) are
   published in the payload and in `data/roi/signal_roi_latest.json`; the DB is opened
   `mode=ro` and a test hashes it before/after to prove the analysis never writes.
+- **`--explain <signal id>`** traces any single row end to end (price, fee, formula, gates,
+  resolver evidence, and the aggregate line it feeds), and `data/roi/signal_roi_latest.csv`
+  is the same table as a spreadsheet — so a reader can redo the arithmetic without Python.
 - **`scripts/h9b7e2d5c481__backfill_signal_resolutions.py`** — the resolved sample is the
   only thing limiting the ranking, so this asks the **demo** API about the *exact tickers the
   model signalled* (`GET /markets/{ticker}`, read-only, no order path) instead of waiting for
