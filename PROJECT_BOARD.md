@@ -36,6 +36,50 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Files: `savehumanity/{ids,pipeline,sports_data,kalshi_markets,db}.py`, `sh_arena8804f45e/kalshi_client.py` (log-env only), `tests/{conftest,test_market_linking__sh3b07645c,test_pipeline_seed,test_collect_scoreboard,test_exits_tiers_official_ingest__sh3210d634,h9c4e2a7b803__test_data_integrity}.py`, `reports/snapshots/*` (9 deletions), `file_registry.json`, session report + logs.
 - Status: needs-review on PR. Live confirmation (linked slate counts, first gated demo trade) pending post-merge Actions run — sandbox egress blocked, secrets list 403.
 
+## Session arena/214a4f89-savehumanity (2026-12-29) — "Kalshi github 4.0"
+
+| Field | Value |
+|---|---|
+| Scope | Make ROI analysis simple, reproducible, and ranked by signal ROI |
+| Branch | `arena/214a4f89-savehumanity` |
+| Status | implemented + tested locally, needs-review on push |
+
+**Task list**
+
+- [x] One-page ROI ranking generated from the canonical DB
+      (`reports/SIGNAL_ROI_RANKING.md`, `data/roi/signal_roi_latest.json`)
+- [x] Single comparable metric: 1 contract at recorded price, held to verified
+      settlement, net of the published taker fee
+- [x] Rank by strategy, gate count, BET/REJECT, category, price band, side,
+      resolver source, individual signal; per-gate discrimination diagnostics
+- [x] Calibration block (model vs market vs realized: Brier, log-loss, edge)
+- [x] Pending queue + synthetic/lookahead/bad-data exclusions, never scored as zero
+- [x] Reproducibility contract: input + result SHA-256 fingerprints, `--verify`,
+      read-only DB, determinism test, verify-fails-on-change test
+- [x] Resolution backfill for the exact signalled tickers (read-only demo API)
+- [x] Wire into `run_pipeline` (step 8, after ledger seal, before registry) and the
+      dashboard (`docs/roi.html`, nav entry)
+- [x] Scheduled workflow `h2f9a7c3d15__roi_ranking.yml`: backfill → regenerate →
+      verify (build fails on drift)
+- [x] 16 tests: hand-computed fee/PnL, Wilson CI, universe rules, determinism,
+      read-only proof, history dedupe, empty-DB behaviour, CLI exit codes
+- [ ] **Next lever:** resolved-sample growth — 126 signals pending, 120 synthetic.
+      Run the backfill in Actions with secrets; each settled ticker raises the
+      ranking's n without any threshold change
+- [ ] **Next lever:** first non-sports signals (weather/crypto/economics/politics/
+      culture) — §13.0 of the report shows settled markets in those categories with
+      zero signalled markets
+- [ ] **Open question:** `edge_vs_market` shows a −20.4 pt ROI edge (passing it
+      predicts *worse* ROI). Not actionable at n=51; re-check at n≥100
+
+**Files touched:** `savehumanity/signal_roi.py` (new), `savehumanity/pipeline.py`,
+`savehumanity/dashboard.py`, `scripts/h8c1d4f7a92b__roi_rank.py` (new),
+`scripts/h9b7e2d5c481__backfill_signal_resolutions.py` (new),
+`.github/workflows/h2f9a7c3d15__roi_ranking.yml` (new),
+`tests/test_roi_rank__sh214a4f89.py` (new), `reports/SIGNAL_ROI_RANKING.md` (new),
+`data/roi/*` (new), `docs/ROI_IN_60_SECONDS.md` (new), `docs/roi.html` (new),
+`README.md`, `file_registry.json`.
+
 ## Session arena/98297a21 (2026-12-25)
 | Issue | Session | Scope | Status |
 |---|---|---|---|
