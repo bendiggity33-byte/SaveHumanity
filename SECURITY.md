@@ -40,7 +40,8 @@ under `tests/test_kalshi_read_routing__*.py`.
   - a boolean presence flag (`has_key_id`, `has_private_key`), and
   - the PEM framing line via `signing.pem_header()` (e.g. `-----BEGIN PRIVATE KEY-----`).
   See `savehumanity/auth_check.py` for the reference pattern.
-- Nothing secret is tracked in git. `.gitignore` excludes `.env`, `.env.*`,
+- Nothing secret is tracked in git. `.gitignore` excludes `.env`, `.env.*`
+  (with a `!.env.example` carve-out for the placeholder-only template),
   `*.pem`, `*.key`, `kalshi_private_key*`, `kalshi-private-key*`, and
   `kalshi-private-key*`. `git ls-files` contains no key/credential files.
 - Signing (`savehumanity/signing.py`) supports Ed25519 and RSA-PSS/SHA-256 and
@@ -70,3 +71,19 @@ reports within a few business days.
 - This is research software. Model outputs, ROI figures, and gate decisions are
   not financial advice and carry no correctness guarantee.
 - The published dashboards/reports contain only demo and paper-trading data.
+
+## 6. Local template & automated guards (added 2026-12-29, arena/99fbdecd)
+
+- `.env.example` is the placeholder-only local template (no values). It is
+  carved out of the `.env.*` ignore via `!.env.example` in `.gitignore` —
+  without the negation the template itself could never be committed, which
+  historically pushed people toward ad-hoc secret files. Copy it to a
+  git-ignored `.env` locally; in CI, values come from Actions secrets only.
+- `tests/test_repo_security_hygiene.py` runs in CI and fails if: any
+  `.pem`/`.key`/`.env` file appears in the tree, a hard-coded
+  `KALSHI_PRIVATE_KEY` value appears in canonical code or workflows, or
+  `ALLOW_REAL_MONEY` stops being `False`. It complements
+  `tests/test_no_secrets.py` (repo-wide token-pattern scan).
+- Dependency hygiene: `requirements.txt` carries upper bounds so a surprise
+  major release cannot silently change signing/HTTP behaviour; Dependabot
+  (`.github/dependabot.yml`) proposes bumps gated by the full test suite.

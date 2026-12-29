@@ -31,8 +31,6 @@ and the cycle still completes steps 3-7 from the committed DB state.
 from __future__ import annotations
 
 import json
-import math
-import sqlite3
 import time
 from datetime import datetime, timezone
 from pathlib import Path

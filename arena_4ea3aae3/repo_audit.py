@@ -47,6 +47,10 @@ END_RE = re.compile(r"-----END [^-]*PRIVATE KEY-----")
 B64_RE = re.compile(r"^[A-Za-z0-9+/=]{20,}$")
 # Tracked on purpose (see .gitignore note): ledger + price-time series DB.
 SIZE_ALLOWLIST = {"data/savehumanity.db"}
+# Placeholder-only env template (values verified empty by
+# tests/test_repo_security_hygiene.py); name matches SECRET_NAME_RE's .env.
+# branch, so exempt precisely this file rather than weakening the pattern.
+SECRET_NAME_EXEMPT = {".env.example"}
 TEXT_SUFFIXES = {".py", ".md", ".yml", ".yaml", ".json", ".txt", ".html", ".toml", ".ini", ".cfg"}
 
 
@@ -157,7 +161,10 @@ def audit(root: Path, large_mb: float = 5.0) -> dict:
             f for f in files
             if f.endswith(".py") and "test_" in Path(f).name and not f.startswith("tests/")
         ),
-        "secret_named_tracked_files": [f for f in files if SECRET_NAME_RE.search(Path(f).name)],
+        "secret_named_tracked_files": [
+            f for f in files
+            if Path(f).name not in SECRET_NAME_EXEMPT and SECRET_NAME_RE.search(Path(f).name)
+        ],
         "complete_pem_blocks": pem_hits,
     }
 

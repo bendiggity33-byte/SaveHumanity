@@ -6,13 +6,11 @@ import argparse
 import json
 import sys
 import time
-from pathlib import Path
 
 from .config import REPO_ROOT, Settings
 from .engine import evaluate_matchup, record_paper_trade, settle_from_finals
-from .feeds import (espn_scoreboard, parse_espn_events, FeedError,
-                    compute_rest_travel, load_arena_table)
-from .kalshi_client import KalshiDemoClient, KalshiError
+from .feeds import (espn_scoreboard, parse_espn_events, load_arena_table)
+from .kalshi_client import KalshiDemoClient
 from .naming import build_manifest
 from .preregistration import preregister, STRATEGIES
 from .reports import build_dashboard, build_master_links, build_report

@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # Python deps are capped in requirements*.txt; bump within the caps and
+  # let CI (full pytest suite) be the gate. Security updates bypass the cap.
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+  # Actions are referenced by major-version tag (@v4/@v5) across ~88
+  # workflows; Dependabot keeps those tags current. Pinning by SHA is the
+  # stronger end-state once the per-session workflows are consolidated
+  # (see REPO_MAP.md) — rolling that out file-by-file is follow-up work.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3

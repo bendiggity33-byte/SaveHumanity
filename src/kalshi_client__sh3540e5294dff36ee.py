@@ -32,6 +32,8 @@ def _sign_openssl(message_bytes, pem_text):
     """Sign with openssl CLI (works for Ed25519 and RSA-PSS). Returns base64 sig."""
     with tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False) as f:
         f.write(pem_text); key_path = f.name
+    try: os.chmod(key_path, 0o600)  # key file: owner-only regardless of platform defaults
+    except OSError: pass
     try:
         # Detect key type
         is_ed = "ED25519" in pem_text.upper() or subprocess.run(
