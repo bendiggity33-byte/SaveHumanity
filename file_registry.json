@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2543,
+  "count": 2548,
   "files": [
     {
       "bytes": 359,
@@ -855,6 +855,13 @@
       "path": "SESSION_LOG__sh76c8e7e5.md",
       "sha256": "aac1d575108508570146484779a3191134794e9bdf4f336c2e2a89ccb31a7fad",
       "unique_id": "sh-aac1d57510850857"
+    },
+    {
+      "bytes": 3284,
+      "logical_name": "SESSION_LOG__sh8ad98666.md",
+      "path": "SESSION_LOG__sh8ad98666.md",
+      "sha256": "1d7928a7585f7ef199c97675934fc0f257596a191c9868bdea6e67e6174e6dcf",
+      "unique_id": "sh-1d7928a7585f7ef1"
     },
     {
       "bytes": 6607,
@@ -7185,6 +7192,13 @@
       "unique_id": "sh-398374847aceb1de"
     },
     {
+      "bytes": 70590,
+      "logical_name": "data/league_coverage/league_coverage__sh8ad98666.json",
+      "path": "data/league_coverage/league_coverage__sh8ad98666.json",
+      "sha256": "dc1554766585a303756e4b7e38640e6a74596e3353e0d1cc0e10e7a7556afc12",
+      "unique_id": "sh-dc1554766585a303"
+    },
+    {
       "bytes": 17857,
       "logical_name": "data/league_identity_audit__sh24f09b77.json",
       "path": "data/league_identity_audit__sh24f09b77.json",
@@ -9948,6 +9962,13 @@
       "path": "reports/KALSHI-PAYLOAD-FEE-SERIES-AUDIT__sh2a16c81d.md",
       "sha256": "280a7ba6a4d42c1edacb47667b0a16790208af5517a74455df200b1af74ea01e",
       "unique_id": "sh-280a7ba6a4d42c1e"
+    },
+    {
+      "bytes": 11977,
+      "logical_name": "reports/LEAGUE_COVERAGE__sh8ad98666.md",
+      "path": "reports/LEAGUE_COVERAGE__sh8ad98666.md",
+      "sha256": "162c50c10230622717f5cab827f5978eaf48205f674d4389d38a1ef1f9507809",
+      "unique_id": "sh-162c50c102306227"
     },
     {
       "bytes": 100559,
@@ -12755,6 +12776,13 @@
       "path": "savehumanity/leaderboard.py",
       "sha256": "0743c3c3c8e4c1c4bb262679597293b0e47c2cefa4187b4e6002399f1ed6f046",
       "unique_id": "sh-0743c3c3c8e4c1c4"
+    },
+    {
+      "bytes": 26373,
+      "logical_name": "savehumanity/league_coverage__sh8ad98666.py",
+      "path": "savehumanity/league_coverage__sh8ad98666.py",
+      "sha256": "e7239a48642a80335a82cc6c9d0df560d27a3b7fb7d4390e321d19565ffdfe77",
+      "unique_id": "sh-e7239a48642a8033"
     },
     {
       "bytes": 5044,
@@ -17326,6 +17354,13 @@
       "path": "tests/test_leaderboard__sh_e2ac4cdc.py",
       "sha256": "7030232b971a65c09b95c15f1e695e3b76e63da9312b12e3e4894012b6ea9cc4",
       "unique_id": "sh-7030232b971a65c0"
+    },
+    {
+      "bytes": 11652,
+      "logical_name": "tests/test_league_coverage__sh8ad98666.py",
+      "path": "tests/test_league_coverage__sh8ad98666.py",
+      "sha256": "c26c65579f928b83fdb824fd15eea1e85b08587a8d30f4df8f530889852b76fb",
+      "unique_id": "sh-c26c65579f928b83"
     },
     {
       "bytes": 21238,
