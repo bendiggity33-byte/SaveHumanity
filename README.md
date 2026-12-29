@@ -9,6 +9,20 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## Start here for ROI: one canonical ranking
+
+**[`reports/ROI_RANKING.md`](reports/ROI_RANKING.md)** — best signals and gate
+configs ranked by *realized* ROI, recomputed from the canonical DB in one
+command (`python -m savehumanity.roi_ranking`; `--check` verifies the stored
+numbers byte-for-byte, bootstrap seed fixed). It separates the three numbers
+that were previously easy to confuse — model-implied Expected EV (a
+prediction), Realized ROI (settled ground truth), and Recorded demo-trade
+ROI (booked exits) — and merges the frozen 144-config grid into its distinct
+bet books before ranking. Current verdict: **no config is proven profitable
+yet** (51 settled signals / 14 games; 0 Bonferroni-significant, 0 stable).
+Machine-readable: `data/roi_ranking.json`, `data/roi_signals.csv`,
+`data/roi_configs.csv`. Tests: `tests/test_roi_ranking.py`.
+
 ## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay
 
 - **P0: every Kalshi GET was HTTP 410 `read_endpoint_moved`** (Kalshi split demo

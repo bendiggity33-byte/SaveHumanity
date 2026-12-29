@@ -1,0 +1,6 @@
+distinct_book_rank,config,n_configs_merged,n_bets,signal_ids,win_rate,total_gross_pnl_usd,total_fee_usd,total_net_pnl_usd,total_cost_usd,roi_on_cost_net_pct,max_drawdown_usd,t_stat,p_value,stable,significant_bonferroni,tier
+1,k5|prov+risk|ev0.0|disNone|px0.1,16,9,82;84;87;88;101;103;105;106;140,0.4444,5.8,0.99,4.81,21.2,22.67,7.4497,0.4643,0.654806,False,False,PROVISIONAL - do not promote
+2,k9|prov+risk|ev0.0|disNone|px0.1,4,6,82;87;88;101;103;140,0.5,4.71,0.66,4.05,14.29,28.36,5.1929,0.507,0.633717,False,False,PROVISIONAL - do not promote
+3,k5|prov+risk|ev0.0|disNone|px0.0,16,10,81;82;84;87;88;101;103;105;106;140,0.4,3.3,1.17,2.13,23.7,9.01,7.4497,0.2261,0.826175,False,False,PROVISIONAL - do not promote
+4,k9|prov+risk|ev0.0|disNone|px0.0,4,7,81;82;87;88;101;103;140,0.4286,2.21,0.83,1.38,16.79,8.23,5.1929,0.2025,0.846218,False,False,PROVISIONAL - do not promote
+5,k5|prov+risk|ev0.0|dis0.15|px0.0,104,1,140,0.0,-2.46,0.1,-2.56,2.46,-104.13,0.0,,,False,False,PROVISIONAL - do not promote
