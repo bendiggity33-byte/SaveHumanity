@@ -217,3 +217,4 @@ Unverified items carried (unchanged this session): arena coordinates rounding;
 FALLBACK_HOME_WIN_RATE priors; ≥75%⇔8/10 gate semantics; Kalshi order payload
 fields under the current API revision (re-verify in live run output); ESPN Tier-B
 vs pre-registered Tier-A provenance policy (Issue #97 — no unilateral change made).
+| L-5b6 | **ci.yml seed-smoke broke after the live cycle**: seed mode ran against the committed DB, but the live cycle had marked all 4 synthetic seed games `final` (and seed mode skips the market slate), so the smoke produced 0 signals and its `signals>0` assert failed — CI red on data state, not code. | ci.yml run 52441616529 (test suite ✓, smoke ✗); local repro `signals 0` | **FIXED**: smoke now runs `--mode seed --db /tmp/ci_seed_smoke.db --artifact-root /tmp/ci_seed_artifacts` (fresh DB → 8 signals, 0 bets, no errors — verified locally). Committed-DB seed runs are no longer a supported CI pattern. | **FIXED (this session)** |

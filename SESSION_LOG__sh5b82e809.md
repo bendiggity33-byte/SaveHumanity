@@ -182,3 +182,14 @@ materially and honestly downward:
 Conclusion unchanged but firmer: **no gate configuration is promotable; keep
 collecting settlements** (target ≥30 distinct games; scheduled */15 collect +
 daily live will get there). The emitting ≥8/10 + hard-gate config stays frozen.
+
+## Addendum 2 — planner guard + CI seed-smoke fix
+
+- `resolution_settlement._plan_rows`: ISO `settlement_ts` is now parsed (epoch
+  or ISO) and evidence predating `placed_at` is skipped as `SKIP_PREDATES_ORDER`
+  (same latent-crash class as the replay's `_to_epoch`, plus a lookahead guard).
+  Missing evidence keeps prior behavior. Regression test added.
+- ci.yml seed-smoke: after the live cycle marked the synthetic seed games final,
+  seed mode against the committed DB yields 0 signals (seed skips the slate) and
+  CI's `signals>0` assert failed. Smoke now uses a fresh temp DB + artifact root
+  (8 signals / 0 bets locally). See LIMITATIONS L-5b6.
