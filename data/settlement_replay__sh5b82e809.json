@@ -17,7 +17,7 @@
  },
  "distinct_settled_games": 14,
  "distinct_settled_tickers": 27,
- "ran_at_epoch": 1798514847.018,
+ "ran_at_epoch": 1798515422.077,
  "fee_rate_assumed": 0.07,
  "counts": {
   "signals_total": 297,

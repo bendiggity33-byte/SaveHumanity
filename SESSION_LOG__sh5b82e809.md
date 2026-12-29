@@ -193,3 +193,22 @@ daily live will get there). The emitting ≥8/10 + hard-gate config stays frozen
   seed mode against the committed DB yields 0 signals (seed skips the slate) and
   CI's `signals>0` assert failed. Smoke now uses a fresh temp DB + artifact root
   (8 signals / 0 bets locally). See LIMITATIONS L-5b6.
+
+## Addendum 3 — merge with main (origin/main advanced during PR)
+
+While PR #330 was open, main advanced (same-day cycles incl. #266/#279 work).
+Merged origin/main into the branch and resolved 5 conflicts by union:
+
+- `savehumanity/kalshi_markets.py`: main had independently added targeted
+  resolution lookups (`series_tickers`/`tracked_tickers`/`include_db_open`,
+  `ingest_research_markets`, `_upsert_resolution_row`). Unified
+  `ingest_resolutions`: global sweep + per-series sweeps (explicit list, or
+  session default = 5 full-game sports series when omitted) + targeted
+  lookups. Both test files pass (mine + #266's).
+- `LIMITATIONS_AND_FLAGGED_REVIEW.md` / `PROJECT_BOARD.md`: appended sections
+  kept from BOTH sides (L35–L39/#266 and L-5b1..L-5b6/T-5b*).
+- `data/savehumanity.db`: kept the branch DB (live-ingested 3,560 resolutions
+  run 52439434475; main's DB is a parallel-cycle snapshot — the replay re-run
+  on it reproduces settled=51). Bookkeeping commits on main are not in this
+  branch's history; their artifacts remain on main.
+- `file_registry.json` / `SUPREME_MASTER_RESEARCH_LINKS.md`: regenerated.
