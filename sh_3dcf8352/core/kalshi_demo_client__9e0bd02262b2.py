@@ -52,6 +52,10 @@ ALLOWED_DEMO_HOSTS = {
     "user-ws.demo.kalshi.co",
     "demo-api.kalshi.co",
 }
+# A shared demo host can serve both roles.  The dedicated trade host must not
+# be used for GETs, and the dedicated read host must never receive mutations.
+DEMO_REST_READ_HOSTS = {"external-api-read.demo.kalshi.co", "demo-api.kalshi.co"}
+DEMO_REST_TRADE_HOSTS = {"external-api.demo.kalshi.co", "demo-api.kalshi.co"}
 
 MAX_CLOCK_SKEW_SECONDS = 30
 WS_SIGN_PATH = "/trade-api/ws/v2"
@@ -79,6 +83,28 @@ def assert_demo_url(url: str) -> str:
             f"Allowed demo hosts: {sorted(ALLOWED_DEMO_HOSTS)}"
         )
     return url
+
+
+def assert_demo_rest_base(url: str, role: str) -> str:
+    """Validate a REST base for its actual request role.
+
+    ``role`` is either ``read`` (GET) or ``trade`` (all mutations).  The
+    generic demo allowlist above also includes WebSocket hosts, so role
+    validation must check the scheme, API base path, and host independently.
+    """
+    if role not in {"read", "trade"}:
+        raise ValueError("REST role must be 'read' or 'trade'")
+    value = assert_demo_url(url).rstrip("/")
+    parsed = urllib.parse.urlparse(value)
+    allowed = DEMO_REST_READ_HOSTS if role == "read" else DEMO_REST_TRADE_HOSTS
+    if (parsed.scheme != "https" or parsed.hostname not in allowed
+            or parsed.path.rstrip("/") not in {"", "/trade-api/v2"}
+            or parsed.username is not None or parsed.password is not None
+            or parsed.query or parsed.fragment or parsed.port not in (None, 443)):
+        raise ProductionHostForbiddenError(
+            f"Refusing a non-{role} Kalshi demo REST base URL: {url}"
+        )
+    return value
 
 
 def normalize_pem_bytes(pem_text_or_bytes: str | bytes) -> bytes:
@@ -247,8 +273,8 @@ class KalshiDemoClient:
         ws_url: str = DEMO_WS_PRIMARY,
         timeout: int = 15,
     ) -> None:
-        self.rest_base_url = assert_demo_url(rest_base_url).rstrip("/")
-        self.rest_read_base_url = assert_demo_url(rest_read_base_url).rstrip("/")
+        self.rest_base_url = assert_demo_rest_base(rest_base_url, "trade")
+        self.rest_read_base_url = assert_demo_rest_base(rest_read_base_url, "read")
         self.ws_url = assert_demo_url(ws_url)
         self.timeout = timeout
         self.key_id = key_id
@@ -336,11 +362,19 @@ def run_readonly_auth_check() -> int:
     """CLI entrypoint used by GitHub Actions read-only Kalshi demo auth check."""
     key_id = os.environ.get("KALSHI_KEY_ID", "").strip()
     pem = os.environ.get("KALSHI_PRIVATE_KEY", "").strip()
-    base = os.environ.get("KALSHI_DEMO_BASE_URL", DEMO_REST_PRIMARY).strip()
+    # Keep the legacy base variable as the mutation/shared anchor.  Reads have
+    # their own setting and never inherit a trading-only host from it.
+    read_base = os.environ.get("KALSHI_DEMO_READ_BASE_URL", DEMO_REST_READ_PRIMARY).strip()
+    write_base = os.environ.get(
+        "KALSHI_DEMO_BASE_URL",
+        os.environ.get("KALSHI_DEMO_TRADE_BASE_URL", DEMO_REST_PRIMARY),
+    ).strip()
 
     result: dict[str, Any] = {
         "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "demo_base_url": base,
+        "demo_base_url": read_base,
+        "read_base_url": read_base,
+        "write_base_url": write_base,
         "credentials_present": bool(key_id and pem),
         "mode": "read_only",
         "key_type": None,
@@ -356,7 +390,12 @@ def run_readonly_auth_check() -> int:
         print(json.dumps(result, indent=2))
         return 2
 
-    client = KalshiDemoClient(key_id=key_id, private_key_pem=pem, rest_base_url=base)
+    client = KalshiDemoClient(
+        key_id=key_id,
+        private_key_pem=pem,
+        rest_base_url=write_base,
+        rest_read_base_url=read_base,
+    )
     result["key_type"] = key_type_label(client.private_key)  # type: ignore[arg-type]
 
     # Public read-only exchange status check

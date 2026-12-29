@@ -28,14 +28,19 @@ def auth_check() -> int:
         return 2
     last_err = None
     for base in C.KALSHI_DEMO_BASES:
+        candidate = None
         try:
-            client = KAL.KalshiDemoClient(base)
-            res = client.auth_check()
-            print(f"RESULT: AUTHENTICATED via {base}: {json.dumps(res, default=str)[:800]}")
+            candidate = KAL.KalshiDemoClient(base)
+            res = candidate.auth_check()
+            # ``base`` is only the legacy write anchor used to construct the
+            # client; GET authentication actually uses ``candidate.read_base``.
+            print(f"RESULT: AUTHENTICATED via {candidate.read_base} "
+                  f"(mutation host {candidate.base}): {json.dumps(res, default=str)[:800]}")
             return 0
         except Exception as ex:
             last_err = ex
-            print(f"  {base}: FAILED {ex}")
+            destination = getattr(candidate, "read_base", base)
+            print(f"  {destination}: FAILED {ex}")
     print(f"RESULT: FAILED on all demo bases: {last_err}")
     return 2
 

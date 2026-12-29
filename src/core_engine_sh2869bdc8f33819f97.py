@@ -124,14 +124,19 @@ class Engine:
     def collect_kalshi(self):
         markets, client = [], None
         for base in C.KALSHI_DEMO_BASES:
+            candidate = None
             try:
-                client = KAL.KalshiDemoClient(base)
-                resp = client.list_markets(status="open", limit=100)
+                candidate = KAL.KalshiDemoClient(base)
+                client = candidate
+                resp = candidate.list_markets(status="open", limit=100)
                 markets = resp.get("markets", [])
                 if markets:
                     break
             except Exception as ex:
-                self.note(f"Kalshi demo markets via {base} failed: {ex}")
+                # The constructor's base is the mutation anchor; list_markets
+                # uses candidate.read_base for its actual GET destination.
+                destination = getattr(candidate, "read_base", base)
+                self.note(f"Kalshi demo markets via {destination} failed: {ex}")
         tick_dir = os.path.join(DATA, "ticks")
         for m in markets[: self.max_markets]:
             t = m.get("ticker")
@@ -621,7 +626,8 @@ class Engine:
         self.state["ledger_verified"] = bool(ok)
         self.state["ledger_verify_msg"] = msg
         self.state["provenance"] = {"sports_sources": self.state.get("sources"),
-                                    "kalshi_demo_base": (client.base if client else None),
+                                    "kalshi_demo_base": (client.read_base if client else None),
+                                    "kalshi_demo_write_base": (client.base if client else None),
                                     "kalshi_reachable": self.state.get("kalshi_reachable"),
                                     "notes": self.notes}
         report = REPORT.build_report(self.state)

@@ -246,6 +246,11 @@ def test_kalshi_v2_read_host_split_and_limit_order_builder() -> None:
     client = kdc.KalshiDemoClient()
     assert "external-api-read.demo.kalshi.co" in client._base_for_method("GET")
     assert "external-api.demo.kalshi.co" in client._base_for_method("POST")
+    # Role checks are enforced at construction, not just by callers.
+    with pytest.raises(kdc.ProductionHostForbiddenError):
+        kdc.KalshiDemoClient(rest_read_base_url=kdc.DEMO_REST_PRIMARY)
+    with pytest.raises(kdc.ProductionHostForbiddenError):
+        kdc.KalshiDemoClient(rest_base_url=kdc.DEMO_REST_READ_PRIMARY)
     payload = kdc.KalshiDemoClient.build_v2_limit_order_payload(
         ticker="kxnbagame-26dec25-den-gsw",
         side="bid",
@@ -261,6 +266,17 @@ def test_kalshi_v2_read_host_split_and_limit_order_builder() -> None:
         kdc.KalshiDemoClient.build_v2_limit_order_payload(
             ticker="X", side="yes", price_dollars="0.50", count=1, client_order_id="bad"
         )
+
+
+def test_readonly_auth_cli_keeps_read_and_write_bases_separate(monkeypatch, capsys) -> None:
+    monkeypatch.setenv("KALSHI_KEY_ID", "")
+    monkeypatch.setenv("KALSHI_PRIVATE_KEY", "")
+    monkeypatch.setenv("KALSHI_DEMO_READ_BASE_URL", kdc.DEMO_REST_READ_PRIMARY)
+    monkeypatch.setenv("KALSHI_DEMO_BASE_URL", kdc.DEMO_REST_PRIMARY)
+    assert kdc.run_readonly_auth_check() == 2
+    result = json.loads(capsys.readouterr().out)
+    assert result["read_base_url"] == kdc.DEMO_REST_READ_PRIMARY
+    assert result["write_base_url"] == kdc.DEMO_REST_PRIMARY
 
 
 def test_portfolio_metrics_and_injury_flow_simulator() -> None:

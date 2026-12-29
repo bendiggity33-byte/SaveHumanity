@@ -563,11 +563,11 @@
       "unique_id": "sh-816b706144f3c35a"
     },
     {
-      "bytes": 2130,
+      "bytes": 2167,
       "logical_name": ".github/workflows/sh_3dcf8352_kalshi_demo_readonly_auth.yml",
       "path": ".github/workflows/sh_3dcf8352_kalshi_demo_readonly_auth.yml",
-      "sha256": "150fa1fe5ef8b34caa1cff2855784e9fa8c19e2b1de83e6e4a550232014cb765",
-      "unique_id": "sh-150fa1fe5ef8b34c"
+      "sha256": "bec3acb0eee61a7420462d14c3fa3d337397d095f747e80a42e57a88f1cc9564",
+      "unique_id": "sh-bec3acb0eee61a74"
     },
     {
       "bytes": 3125,
@@ -12610,11 +12610,11 @@
       "unique_id": "sh-692f92ade02160aa"
     },
     {
-      "bytes": 19061,
+      "bytes": 19118,
       "logical_name": "savehumanity/category_probe__sh41d75d7f.py",
       "path": "savehumanity/category_probe__sh41d75d7f.py",
-      "sha256": "b74a21fbab0362ab2f129db4a96a8abe11245301d2ef685d1dd810082f278326",
-      "unique_id": "sh-b74a21fbab0362ab"
+      "sha256": "49cbe96ac1feb86fcbb234c11a862923ca62aa3e0e1f08c7c992cf9776fa417a",
+      "unique_id": "sh-49cbe96ac1feb86f"
     },
     {
       "bytes": 54359,
@@ -13261,11 +13261,11 @@
       "unique_id": "sh-e8335bfa2219e871"
     },
     {
-      "bytes": 2214,
+      "bytes": 2527,
       "logical_name": "scripts/ha7435206100__auth_check.py",
       "path": "scripts/ha7435206100__auth_check.py",
-      "sha256": "1b7abf7432b809ac3d3542544cf75f8876280c3006a281de09ab205bfa2ff69d",
-      "unique_id": "sh-1b7abf7432b809ac"
+      "sha256": "70ea94f6d50ee93aa8be617b224c7e8b60ee9113f593f9e278f8f849bd0c3b2c",
+      "unique_id": "sh-70ea94f6d50ee93a"
     },
     {
       "bytes": 9528,
@@ -13275,11 +13275,11 @@
       "unique_id": "sh-b8f98fe51bd73f34"
     },
     {
-      "bytes": 8673,
+      "bytes": 8840,
       "logical_name": "scripts/hcd93882162b__probe_sources.py",
       "path": "scripts/hcd93882162b__probe_sources.py",
-      "sha256": "d754725a62bd4b56f3dee652234c9cb0b2d8d5792e6e24fd7042b42d7abb536e",
-      "unique_id": "sh-d754725a62bd4b56"
+      "sha256": "4a2f3ad1ff93e4b700a11e101bffad1c1ba18fee37e250f343357b04e0e6f3d5",
+      "unique_id": "sh-4a2f3ad1ff93e4b7"
     },
     {
       "bytes": 1049,
@@ -14269,11 +14269,11 @@
       "unique_id": "sh-a92f1160eb7bd711"
     },
     {
-      "bytes": 15843,
+      "bytes": 17682,
       "logical_name": "sh_3dcf8352/core/kalshi_demo_client__9e0bd02262b2.py",
       "path": "sh_3dcf8352/core/kalshi_demo_client__9e0bd02262b2.py",
-      "sha256": "f8fa13b9d39ad1e5f9329bb08966f863808b48919cefa952dfa078e959cfe2d1",
-      "unique_id": "sh-f8fa13b9d39ad1e5"
+      "sha256": "8d7c1599217ea0a7ba62447dfa14983b12f5872ae38e2735cc3207754c8bd693",
+      "unique_id": "sh-8d7c1599217ea0a7"
     },
     {
       "bytes": 5054,
@@ -14479,11 +14479,11 @@
       "unique_id": "sh-4ee15960bdc20689"
     },
     {
-      "bytes": 13718,
+      "bytes": 14604,
       "logical_name": "sh_3dcf8352/tests/test_suite__5e96af9401b1.py",
       "path": "sh_3dcf8352/tests/test_suite__5e96af9401b1.py",
-      "sha256": "105548ce9384d775b0251f1cfab35409ed61100e926e4bc6060c109cd93c3db9",
-      "unique_id": "sh-105548ce9384d775"
+      "sha256": "9492648200693ec0df231293a0884abdc58bf0ee3092b55856ecad70cf105bed",
+      "unique_id": "sh-9492648200693ec0"
     },
     {
       "bytes": 4987,
@@ -16117,11 +16117,11 @@
       "unique_id": "sh-2cb5e6cc91879e71"
     },
     {
-      "bytes": 35184,
+      "bytes": 35584,
       "logical_name": "src/core_engine_sh2869bdc8f33819f97.py",
       "path": "src/core_engine_sh2869bdc8f33819f97.py",
-      "sha256": "3616f7413037e32a50e04bef90b0bf36469bfe3c932f4284de78cb9d2c2bd99c",
-      "unique_id": "sh-3616f7413037e32a"
+      "sha256": "93d26abf01f9a972d43171c3f868b1460ef3bb9a2c21cda72dfd357fb869170e",
+      "unique_id": "sh-93d26abf01f9a972"
     },
     {
       "bytes": 4933,
@@ -16271,11 +16271,11 @@
       "unique_id": "sh-57dfd818a3580059"
     },
     {
-      "bytes": 10891,
+      "bytes": 11069,
       "logical_name": "src/h7ca9eb795a8__market_slate.py",
       "path": "src/h7ca9eb795a8__market_slate.py",
-      "sha256": "a8af59c4b8be549d5c3c3c2547ede0d870b5f3359fede8fe4c6a2bdc4c0f5a49",
-      "unique_id": "sh-a8af59c4b8be549d"
+      "sha256": "9b71f535ac35f7d9fdad1eafa1fccfc9824c127838242455a9010010c145d1fd",
+      "unique_id": "sh-9b71f535ac35f7d9"
     },
     {
       "bytes": 2171,
@@ -16390,11 +16390,11 @@
       "unique_id": "sh-3c22bd9fad97cc05"
     },
     {
-      "bytes": 2842,
+      "bytes": 3171,
       "logical_name": "src/run_pipeline_sh2e0bb46dd28ff7bf0.py",
       "path": "src/run_pipeline_sh2e0bb46dd28ff7bf0.py",
-      "sha256": "bf69f4cb2e6392bf8b0871f616e5045ba096d7ec630f3c341c3ee091854c769c",
-      "unique_id": "sh-bf69f4cb2e6392bf"
+      "sha256": "e7cbbd8bb2e5d306313684dd2a1c9638fd31996e4327f5f868bf54e580cb8029",
+      "unique_id": "sh-e7cbbd8bb2e5d306"
     },
     {
       "bytes": 95,

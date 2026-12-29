@@ -61,7 +61,10 @@ def _probe_kalshi() -> dict:
         return {"error": f"{type(exc).__name__}: {exc}"}
     info: dict = {
         "simulated": client.simulated,
-        "base_url": client.base_url,
+        # GET and mutation destinations are distinct after the demo host split.
+        "base_url": client.read_base_url,
+        "read_base": client.read_base_url,
+        "write_base": client.base_url,
         "key_material": describe_key_material(client.private_key_pem),
     }
     if client.simulated:

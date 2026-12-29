@@ -260,7 +260,9 @@ def build_live_slate(
         "generated_at": started,
         "retrieved_at": time.time(),
         "source": "kalshi_demo+espn",
-        "source_url": f"{client.base_url}/markets",
+        # The requests above are GETs and use the client's effective read
+        # host.  Keep the legacy write anchor out of read provenance.
+        "source_url": f"{getattr(client, 'read_base_url', client.base_url)}/markets",
         "kind": "market_slate",
         "official": True,          # both Kalshi demo and ESPN are allowlisted
         "seed_fallback": False,

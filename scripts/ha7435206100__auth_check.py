@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from h3ddd1ed648b__config import KALSHI_DEMO_REST_BASE, data_path  # noqa: E402
+from h3ddd1ed648b__config import KALSHI_DEMO_READ_REST_BASE, data_path  # noqa: E402
 from h265218fff19__kalshi_client import KalshiDemoClient  # noqa: E402
 
 
@@ -23,14 +23,19 @@ def main() -> int:
     key_id = os.environ.get("KALSHI_KEY_ID", "")
     pem = os.environ.get("KALSHI_PRIVATE_KEY", "")
     report = {
-        "base_url": KALSHI_DEMO_REST_BASE,
+        # This script is GET-only.  Report the read destination rather than
+        # the legacy mutation anchor; no key identifier or material is logged.
+        "base_url": KALSHI_DEMO_READ_REST_BASE,
+        "read_base": KALSHI_DEMO_READ_REST_BASE,
         "demo_only": True,
-        "key_id_present": bool(key_id),
-        "private_key_present": bool(pem),
-        "key_id_suffix": key_id[-4:] if key_id else None,
+        "credentials_present": bool(key_id and pem),
+        "key_material_logged": False,
     }
     try:
         client = KalshiDemoClient()
+        report["base_url"] = client.read_base_url
+        report["read_base"] = client.read_base_url
+        report["write_base"] = client.base_url
     except Exception as exc:  # malformed key, non-demo host, etc.
         report.update({"authenticated": False, "simulated": True, "error": str(exc)})
         print(json.dumps(report, indent=2))
