@@ -1,12 +1,12 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — prospective moneyline replay
 
-Observed at **2026-12-29T02:38:49+00:00 UTC** · frozen protocol SHA-256 `39177e424f5edf23813224bb1e83bc3661cec24403706694419556e65a229a3a`.
+Observed at **2026-12-29T02:39:47+00:00 UTC** · frozen protocol SHA-256 `39177e424f5edf23813224bb1e83bc3661cec24403706694419556e65a229a3a`.
 
 No orders or fills. This tracks hypothetical one-contract taker entries; the fee is modeled. No statistical or performance claim is supported by an empty or incomplete cohort.
 
 Capture counts this run: `{}`.  
-Public resolution probe this run: `{}`.  
-Verified targeted binary outcomes (including diagnostics): **0**.  
+Public resolution probe this run: `{"ok": 11}`.  
+Verified targeted binary outcomes (including diagnostics): **11**.  
 Additional open outcome lookups tracked: **0**.
 
 ## Development

@@ -1,6 +1,117 @@
 {
   "attempts": {},
-  "outcomes": {},
+  "outcomes": {
+    "KXNBAGAME-26DEC25OKCMIN-MIN": {
+      "close_epoch": 1798258664.0,
+      "payload_sha256": "8a92f29c1b80a21d1e26a07f0dda0feaaae57f08b229fb935e9512bb49f55e4a",
+      "result": "no",
+      "retrieved_at": 1798511985.951021,
+      "settled_at": 1798258864.062419,
+      "source_url": "https://external-api-read.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC25OKCMIN-MIN",
+      "ticker": "KXNBAGAME-26DEC25OKCMIN-MIN",
+      "verification": "demo_exchange_binary_final"
+    },
+    "KXNBAGAME-26DEC25OKCMIN-OKC": {
+      "close_epoch": 1798258664.0,
+      "payload_sha256": "b373e1ceeaaf58276c5e9e385983415572d1369f1f31436ca0d0f24d2d3f57bb",
+      "result": "yes",
+      "retrieved_at": 1798511986.088196,
+      "settled_at": 1798258864.062419,
+      "source_url": "https://external-api-read.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC25OKCMIN-OKC",
+      "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+      "verification": "demo_exchange_binary_final"
+    },
+    "KXNBAGAME-26DEC25PHILAL-LAL": {
+      "close_epoch": 1798247925.0,
+      "payload_sha256": "c885739fe67e71ccb5d9614bfbfff775b980a23cfec86490820f9a0c3d84599d",
+      "result": "no",
+      "retrieved_at": 1798511985.8137496,
+      "settled_at": 1798248139.069028,
+      "source_url": "https://external-api-read.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC25PHILAL-LAL",
+      "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+      "verification": "demo_exchange_binary_final"
+    },
+    "KXNBAGAME-26DEC26CHAATL-ATL": {
+      "close_epoch": 1798327135.0,
+      "payload_sha256": "d407266ac8b2acce0804543f67c5fb05a505984dd68082da907769e718491862",
+      "result": "no",
+      "retrieved_at": 1798511986.2253735,
+      "settled_at": 1798327332.17654,
+      "source_url": "https://external-api-read.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC26CHAATL-ATL",
+      "ticker": "KXNBAGAME-26DEC26CHAATL-ATL",
+      "verification": "demo_exchange_binary_final"
+    },
+    "KXNBAGAME-26DEC26CHAATL-CHA": {
+      "close_epoch": 1798327135.0,
+      "payload_sha256": "6d1b37c82fd69ddbd7e44eb754728adfc10bd15930ca6abb52d0077d22444331",
+      "result": "yes",
+      "retrieved_at": 1798511985.5413156,
+      "settled_at": 1798327332.17654,
+      "source_url": "https://external-api-read.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC26CHAATL-CHA",
+      "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+      "verification": "demo_exchange_binary_final"
+    },
+    "KXNBAGAME-26DEC26DETCHI-CHI": {
+      "close_epoch": 1798344996.0,
+      "payload_sha256": "8a7cdb4740921da52541a59d3910d20e213868f8a7523d609406113395235752",
+      "result": "no",
+      "retrieved_at": 1798511986.6357307,
+      "settled_at": 1798345212.210225,
+      "source_url": "https://external-api-read.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC26DETCHI-CHI",
+      "ticker": "KXNBAGAME-26DEC26DETCHI-CHI",
+      "verification": "demo_exchange_binary_final"
+    },
+    "KXNBAGAME-26DEC26DETCHI-DET": {
+      "close_epoch": 1798344996.0,
+      "payload_sha256": "bad79cdd2a756360553bbba0177221824296797728f3123462ba1b2377adff9f",
+      "result": "yes",
+      "retrieved_at": 1798511986.77376,
+      "settled_at": 1798345212.210225,
+      "source_url": "https://external-api-read.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC26DETCHI-DET",
+      "ticker": "KXNBAGAME-26DEC26DETCHI-DET",
+      "verification": "demo_exchange_binary_final"
+    },
+    "KXNBAGAME-26DEC26PHXDAL-DAL": {
+      "close_epoch": 1798344996.0,
+      "payload_sha256": "59ef6c1a5672f3b1bccfdf40b226d7edc43c9292f496f30eb24b9e17f54c8d83",
+      "result": "yes",
+      "retrieved_at": 1798511986.9115593,
+      "settled_at": 1798345212.209269,
+      "source_url": "https://external-api-read.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC26PHXDAL-DAL",
+      "ticker": "KXNBAGAME-26DEC26PHXDAL-DAL",
+      "verification": "demo_exchange_binary_final"
+    },
+    "KXNBAGAME-26DEC26PHXDAL-PHX": {
+      "close_epoch": 1798344996.0,
+      "payload_sha256": "1c0d265bdb18c1c949f7afbb28131f22ac639413da6ee12273c8e63ac4395dd6",
+      "result": "no",
+      "retrieved_at": 1798511985.6769967,
+      "settled_at": 1798345212.209269,
+      "source_url": "https://external-api-read.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC26PHXDAL-PHX",
+      "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+      "verification": "demo_exchange_binary_final"
+    },
+    "KXNBAGAME-26DEC26TORORL-ORL": {
+      "close_epoch": 1798341438.0,
+      "payload_sha256": "24446cf0476ee4c21b9c53817e22cb89ba3691e8312404a974a191681af42b52",
+      "result": "yes",
+      "retrieved_at": 1798511986.3617997,
+      "settled_at": 1798341647.177868,
+      "source_url": "https://external-api-read.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC26TORORL-ORL",
+      "ticker": "KXNBAGAME-26DEC26TORORL-ORL",
+      "verification": "demo_exchange_binary_final"
+    },
+    "KXNBAGAME-26DEC26TORORL-TOR": {
+      "close_epoch": 1798341438.0,
+      "payload_sha256": "4cd3609c27f39a554b468f4d849610160881ffd7657c0da65219693cd8f1c0ae",
+      "result": "no",
+      "retrieved_at": 1798511986.4988008,
+      "settled_at": 1798341647.177868,
+      "source_url": "https://external-api-read.demo.kalshi.co/trade-api/v2/markets/KXNBAGAME-26DEC26TORORL-TOR",
+      "ticker": "KXNBAGAME-26DEC26TORORL-TOR",
+      "verification": "demo_exchange_binary_final"
+    }
+  },
   "predictions": {},
   "spec_sha256": "39177e424f5edf23813224bb1e83bc3661cec24403706694419556e65a229a3a"
 }
