@@ -12,8 +12,9 @@ only a sanitized JSON result to the issue and Actions artifact. It never records
 key IDs, private keys, signatures, raw response bodies, balances, or portfolio values.
 
 `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY` are read from GitHub Actions secrets.
-The probe accepts PKCS#8 PEM, escaped-newline PEM, quoted PEM, and base64-of-PEM;
-it accepts only an Ed25519 private key. A parse failure or authentication failure
+The probe accepts PKCS#8 PEM, single/double-escaped PEM, quoted PEM, base64-of-PEM,
+base64 PKCS#8 DER, exact 32-byte base64/hex Ed25519 seeds, and verified 64-byte
+`seed||pub` values. It accepts only an Ed25519 private key. A parse failure or authentication failure
 is fail-closed and produces a nonzero final step. No market collection or execution
 is attempted until a subsequent run reports `authenticated: true`.
 

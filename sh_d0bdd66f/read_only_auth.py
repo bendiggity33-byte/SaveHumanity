@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hmac
 import json
 import os
 import re
@@ -46,13 +47,29 @@ def assert_demo_url(url: str) -> str:
     return url
 
 
+def _normalize_secret_text(value: str | bytes) -> str:
+    """Normalize secret framing only; never return or log key material."""
+    if isinstance(value, bytes):
+        value = value.decode("ascii")
+    if not isinstance(value, str):
+        raise TypeError("private key secret must be text")
+    text = value.strip()
+    if len(text) >= 2 and text[0] == text[-1] and text[0] in ("'", '"'):
+        text = text[1:-1].strip()
+    # Handle both a single and a double escaped backslash before each letter.
+    # Constants avoid ambiguous source-level backslash escaping.
+    double_n = "\\" * 2 + "n"
+    single_n = "\\" + "n"
+    double_rn = "\\" * 2 + "r" + "\\" * 2 + "n"
+    single_rn = "\\" + "r" + "\\" + "n"
+    for escaped in (double_rn, single_rn, double_n, single_n):
+        text = text.replace(escaped, "\n")
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
 def _pem_from_text(text: str) -> tuple[bytes, str]:
     """Return normalized PKCS#8 PEM and a non-sensitive format label."""
-    text = text.strip().strip('"').strip("'")
-    # GitHub secrets may contain literal backslash-n sequences as well as real
-    # newlines.  Normalize both forms without ever logging the secret value.
-    text = text.replace("\\r\\n", "\n").replace("\\n", "\n")
-    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    text = _normalize_secret_text(text)
     match = re.search(r"-----BEGIN ([A-Z0-9 ]+)-----(.*?)-----END \1-----", text, re.S)
     if match:
         label = match.group(1)
@@ -82,15 +99,9 @@ def _pem_from_text(text: str) -> tuple[bytes, str]:
 
 
 def key_secret_format(value: str | bytes) -> str:
-    """Classify a secret without returning or logging any key material."""
+    """Classify a supported secret without returning or logging key material."""
     try:
-        text = value.decode("ascii") if isinstance(value, bytes) else value
-        _pem_from_text(text)
-        # Re-run only the inexpensive outer classification for a precise label.
-        normalized = text.strip().strip('"').strip("'")
-        normalized = normalized.replace("\\r\\n", "\n").replace("\\n", "\n")
-        normalized = normalized.replace("\r\n", "\n").replace("\r", "\n")
-        return "pem" if "-----BEGIN" in normalized else "base64_pem"
+        return _load_key_with_format(value)[1]
     except (ValueError, TypeError, UnicodeDecodeError):
         return "unrecognized"
 
@@ -102,11 +113,102 @@ def normalize_pem(value: str | bytes) -> bytes:
     return normalized
 
 
-def load_ed25519_private_key(value: str | bytes) -> Ed25519PrivateKey:
-    key = serialization.load_pem_private_key(normalize_pem(value), password=None)
+def _ensure_ed25519(key: Any) -> Ed25519PrivateKey:
     if not isinstance(key, Ed25519PrivateKey):
         raise TypeError("expected an Ed25519 private key")
     return key
+
+
+def _key_from_raw(raw: bytes) -> Ed25519PrivateKey:
+    """Parse DER, an exact 32-byte seed, or verified 64-byte seed||pub."""
+    try:
+        key = serialization.load_der_private_key(raw, password=None)
+    except Exception as der_error:
+        if len(raw) == 32:
+            return Ed25519PrivateKey.from_private_bytes(raw)
+        if len(raw) == 64:
+            key = Ed25519PrivateKey.from_private_bytes(raw[:32])
+            public = key.public_key().public_bytes(
+                serialization.Encoding.Raw, serialization.PublicFormat.Raw
+            )
+            if not hmac.compare_digest(public, raw[32:]):
+                raise ValueError("seed and public key do not match") from der_error
+            return key
+        raise ValueError("unrecognized decoded private key format") from der_error
+    return _ensure_ed25519(key)
+
+
+def _load_pem_key(pem: bytes) -> Ed25519PrivateKey:
+    try:
+        key = serialization.load_pem_private_key(pem, password=None)
+    except Exception:
+        # Some secret managers preserve a valid base64 body but alter PEM
+        # framing.  Parse the body as DER only after strict PEM normalization.
+        match = re.search(
+            rb"-----BEGIN [A-Z0-9 ]+-----(.*?)-----END [A-Z0-9 ]+-----",
+            pem,
+            re.S,
+        )
+        if not match:
+            raise
+        body = re.sub(rb"\s+", b"", match.group(1))
+        key = serialization.load_der_private_key(
+            base64.b64decode(body, validate=True), password=None
+        )
+    return _ensure_ed25519(key)
+
+
+def _decode_base64_text(text: str) -> bytes:
+    compact = re.sub(r"\s+", "", text)
+    if not compact:
+        raise ValueError("empty private key secret")
+    try:
+        return base64.b64decode(compact + "=" * (-len(compact) % 4), validate=True)
+    except (ValueError, TypeError) as exc:
+        raise ValueError("private key is not valid base64") from exc
+
+
+def _load_key_with_format(value: str | bytes) -> tuple[Ed25519PrivateKey, str]:
+    """Load only explicitly supported Ed25519 representations."""
+    text = _normalize_secret_text(value)
+    if "-----BEGIN" in text or "-----END" in text:
+        pem, _ = _pem_from_text(text)
+        return _load_pem_key(pem), "pem"
+
+    compact = re.sub(r"\s+", "", text)
+    hex_text = compact[2:] if compact.startswith(("0x", "0X")) else compact
+    if hex_text and len(hex_text) % 2 == 0 and re.fullmatch(r"[0-9a-fA-F]+", hex_text):
+        return _key_from_raw(bytes.fromhex(hex_text)), "hex"
+
+    decoded = _decode_base64_text(compact)
+    if b"-----BEGIN" in decoded or b"-----END" in decoded:
+        decoded_text = decoded.decode("ascii")
+        pem, _ = _pem_from_text(decoded_text)
+        return _load_pem_key(pem), "base64_pem"
+
+    # Also accept base64-of-hex only when the decoded text is unambiguously hex.
+    try:
+        decoded_text = decoded.decode("ascii")
+    except UnicodeDecodeError:
+        decoded_text = ""
+    decoded_hex = decoded_text.strip()
+    if decoded_hex.startswith(("0x", "0X")):
+        decoded_hex = decoded_hex[2:]
+    if decoded_hex and len(decoded_hex) % 2 == 0 and re.fullmatch(r"[0-9a-fA-F]+", decoded_hex):
+        return _key_from_raw(bytes.fromhex(decoded_hex)), "base64_hex"
+
+    key = _key_from_raw(decoded)
+    if len(decoded) == 32:
+        label = "base64_seed"
+    elif len(decoded) == 64:
+        label = "base64_seed_pub"
+    else:
+        label = "base64_der"
+    return key, label
+
+
+def load_ed25519_private_key(value: str | bytes) -> Ed25519PrivateKey:
+    return _load_key_with_format(value)[0]
 
 
 def build_auth_headers(
@@ -218,9 +320,8 @@ def run_auth(output: Path) -> int:
         print(json.dumps(result, indent=2, sort_keys=True))
         return 2
 
-    result["key_secret_format"] = key_secret_format(pem)
     try:
-        private_key = load_ed25519_private_key(pem)
+        private_key, result["key_secret_format"] = _load_key_with_format(pem)
         result["key_type"] = "ed25519"
     except Exception as exc:
         # Do not include exception text: it may contain key material or request data.

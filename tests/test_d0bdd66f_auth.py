@@ -57,6 +57,7 @@ def test_supported_secret_encodings_normalize_to_same_ed25519_key():
     encoded_variants = (
         text,
         text.replace("\n", "\\n"),
+        text.replace("\n", "\\\\n"),
         '"' + text.replace("\n", "\\n") + '"',
         encoded,
         wrapped,
@@ -75,8 +76,41 @@ def test_supported_secret_encodings_normalize_to_same_ed25519_key():
         )
     assert key_secret_format(text) == "pem"
     assert key_secret_format(text.replace("\n", "\\n")) == "pem"
+    assert key_secret_format(text.replace("\n", "\\\\n")) == "pem"
     assert key_secret_format(base64.b64encode(pem).decode("ascii")) == "base64_pem"
     assert key_secret_format("not-a-key") == "unrecognized"
+
+    der = key.private_bytes(
+        serialization.Encoding.DER,
+        serialization.PrivateFormat.PKCS8,
+        serialization.NoEncryption(),
+    )
+    seed = key.private_bytes(
+        serialization.Encoding.Raw,
+        serialization.PrivateFormat.Raw,
+        serialization.NoEncryption(),
+    )
+    public = key.public_key().public_bytes(
+        serialization.Encoding.Raw, serialization.PublicFormat.Raw
+    )
+    expected_public = key.public_key().public_bytes(
+        serialization.Encoding.Raw, serialization.PublicFormat.Raw
+    )
+    raw_variants = (
+        (base64.b64encode(der).decode("ascii"), "base64_der"),
+        (base64.b64encode(seed).decode("ascii"), "base64_seed"),
+        (base64.b64encode(seed + public).decode("ascii"), "base64_seed_pub"),
+        (seed.hex(), "hex"),
+        (base64.b64encode(seed.hex().encode("ascii")).decode("ascii"), "base64_hex"),
+    )
+    for variant, label in raw_variants:
+        loaded = load_ed25519_private_key(variant)
+        assert loaded.public_key().public_bytes(
+            serialization.Encoding.Raw, serialization.PublicFormat.Raw
+        ) == expected_public
+        assert key_secret_format(variant) == label
+    with pytest.raises(ValueError):
+        load_ed25519_private_key(base64.b64encode(seed + bytes(32)).decode("ascii"))
 
 
 def test_http_200_is_safe_auth_evidence_without_returning_balance_values(monkeypatch):
@@ -129,6 +163,11 @@ def test_missing_secrets_fail_closed_without_writing_credentials(tmp_path, monke
 def test_key_parse_failure_does_not_echo_secret_material(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("KALSHI_KEY_ID", "offline-test-key-id")
     monkeypatch.setenv("KALSHI_PRIVATE_KEY", "offline-test-private-material")
+
+    def no_network(*args, **kwargs):
+        raise AssertionError("network must not be attempted after key parse failure")
+
+    monkeypatch.setattr("sh_d0bdd66f.read_only_auth.urllib.request.urlopen", no_network)
     output = tmp_path / "auth.json"
     assert run_auth(output) == 2
     text = output.read_text(encoding="utf-8")
