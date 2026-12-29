@@ -39,3 +39,22 @@ track-summary.json
 ledger-verify.json
 .arena-venv/
 venv/
+# --- session arena/4ea3aae3-savehumanity additions (repo-health review) ---
+# generic local-tooling junk that has repeatedly shown up as untracked noise
+.mypy_cache/
+.ruff_cache/
+coverage/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.py,cover
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.tmp
+*_review/
+.venv-review/
+venv_review/

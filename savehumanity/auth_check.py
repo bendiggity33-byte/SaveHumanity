@@ -22,6 +22,15 @@ import sys
 
 
 def main() -> int:
+    # Best-effort secret scrubbing: strip any accidentally-logged credential
+    # before it can reach cycle.log / dashboard_data.json. Guarded so auth
+    # check still runs if this module is absent. (session arena/59406df1)
+    try:
+        from .credentials__59406df1 import install_redaction
+        install_redaction()
+    except Exception:
+        pass
+
     from .config import KALSHI_DEMO_READ_BASE_URLS, KALSHI_DEMO_TRADE_BASE_URLS
     key_id = os.environ.get("KALSHI_KEY_ID", "")
     pem = os.environ.get("KALSHI_PRIVATE_KEY", "")
