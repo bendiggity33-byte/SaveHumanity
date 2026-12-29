@@ -27,3 +27,10 @@ jobs:
           git add data/prices data/processed reports dashboard data/finals data/injuries || true
           git diff --cached --quiet || git commit -m "collect: price-time snapshot $(date -u +%FT%TZ) [skip ci]"
           git push || true
+
+# --- added by scripts/add_workflow_concurrency__sh3d8c3258.py ---
+# This workflow can push (permissions: contents: write) and had no
+# concurrency group, so two runs could race on main. Serialize them.
+concurrency:
+  group: collect_price_time__shf9888800952450f9-write
+  cancel-in-progress: false

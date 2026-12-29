@@ -40,3 +40,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: daily-run-summary, path: run-summary.json }
+
+# --- added by scripts/add_workflow_concurrency__sh3d8c3258.py ---
+# This workflow can push (permissions: contents: write) and had no
+# concurrency group, so two runs could race on main. Serialize them.
+concurrency:
+  group: sh8b3f2a9c_97594786_daily-research-write
+  cancel-in-progress: false

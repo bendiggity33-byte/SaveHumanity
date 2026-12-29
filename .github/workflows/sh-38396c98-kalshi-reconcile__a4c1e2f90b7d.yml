@@ -62,3 +62,10 @@ jobs:
               git push
             fi
           fi
+
+# --- added by scripts/add_workflow_concurrency__sh3d8c3258.py ---
+# This workflow can push (permissions: contents: write) and had no
+# concurrency group, so two runs could race on main. Serialize them.
+concurrency:
+  group: sh-38396c98-kalshi-reconcile__a4c1e2f90b7d-write
+  cancel-in-progress: false

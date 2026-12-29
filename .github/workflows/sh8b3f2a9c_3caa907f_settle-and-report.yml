@@ -30,3 +30,10 @@ jobs:
           git add data docs dashboard registry || true
           git commit -m "settlement run $(date -u +%F)" || echo "no changes"
           git push || echo "push skipped"
+
+# --- added by scripts/add_workflow_concurrency__sh3d8c3258.py ---
+# This workflow can push (permissions: contents: write) and had no
+# concurrency group, so two runs could race on main. Serialize them.
+concurrency:
+  group: sh8b3f2a9c_3caa907f_settle-and-report-write
+  cancel-in-progress: false

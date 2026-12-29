@@ -23,3 +23,10 @@ jobs:
           git add data/processed reports dashboard || true
           git diff --cached --quiet || git commit -m "self-improve: weekly gate/ROI review [skip ci]"
           git push || true
+
+# --- added by scripts/add_workflow_concurrency__sh3d8c3258.py ---
+# This workflow can push (permissions: contents: write) and had no
+# concurrency group, so two runs could race on main. Serialize them.
+concurrency:
+  group: self_improve_weekly__shac34367ccdffc2cb-write
+  cancel-in-progress: false
