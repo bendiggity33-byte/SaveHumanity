@@ -42,6 +42,28 @@ class PureHelpers(unittest.TestCase):
         self.assertEqual(roi_rank.payload_fingerprint(base),
                          roi_rank.payload_fingerprint(other))
 
+    def test_fingerprint_ignores_db_hashes(self):
+        # Session arena/23ebf985: the live DB gains ticks between runs, so its
+        # SHA-256 changes while every number stays identical. The fingerprint
+        # is over the numbers; DB hashes are informational provenance.
+        base = {"a": 1, "db_sha256": "a" * 64, "finals_sha256": "b" * 64,
+                "ran_at_epoch": 1.0, "ran_at_iso": "2026-01-01T00:00:00Z"}
+        other = copy.deepcopy(base)
+        other["db_sha256"] = "c" * 64
+        other["finals_sha256"] = "d" * 64
+        self.assertEqual(roi_rank.payload_fingerprint(base),
+                         roi_rank.payload_fingerprint(other))
+        # ...but the hashes remain present in the payload as provenance.
+        self.assertIn("db_sha256", base)
+
+    def test_normalize_md_scrubs_run_at_and_db_hash(self):
+        text = ("_Generated · run at 2026-12-29T07:09:48Z · "
+                "DB sha256 `4b7af8fb26738681…` · payload sha256 `4dca03…`_")
+        out = roi_rank._normalize_md(text)
+        self.assertIn("run at <VOLATILE> ·", out)
+        self.assertIn("DB sha256 `<VOLATILE>`", out)
+        self.assertIn("payload sha256 `4dca03…`", out)  # numbers hash stays
+
     def test_fingerprint_sensitive_to_numbers(self):
         a = {"a": 1, "ran_at_epoch": 1.0}
         b = {"a": 2, "ran_at_epoch": 1.0}

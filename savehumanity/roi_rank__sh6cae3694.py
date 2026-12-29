@@ -70,8 +70,20 @@ DEFAULT_MD = ROOT / "reports" / "ROI_ANALYSIS.md"
 DEFAULT_CSV = ROOT / "data" / "signal_roi_rankings__sh6cae3694.csv"
 DEFAULT_JSON = ROOT / "data" / "roi_rankings__sh6cae3694.json"
 
-# Fields excluded from the content-addressed payload hash (wall-clock only).
-VOLATILE_KEYS = ("ran_at_epoch", "ran_at_iso")
+# Fields excluded from the content-addressed payload hash. Wall-clock fields
+# obviously vary per run. The DB SHA-256 values also vary per run *without any
+# number changing*: the live collector appends price ticks / ledger rows to
+# data/savehumanity.db between runs, so its bytes (and the finals DB's) change
+# constantly while the signalled/settled rows do not. Including them made
+# ``--check`` fail spuriously on every tick commit even though every recomputed
+# number was identical (verified 2026-12-29 session arena/23ebf985: counts,
+# headline, by-strategy and gate grid all matched; only db_sha256 differed).
+# The hashes stay in the payload as informational provenance — exactly the
+# contract ``savehumanity/signal_roi.py`` uses ("informational: the DB gains
+# ticks/ledger rows between runs; the fingerprints are the pass/fail
+# contract"). If a DB change actually altered the numbers, the fingerprint
+# over the numbers would change with it.
+VOLATILE_KEYS = ("ran_at_epoch", "ran_at_iso", "db_sha256", "finals_sha256")
 
 FEE_RATE = 0.07  # ASSUMED (project frozen assumption); labeled in outputs
 
@@ -752,7 +764,7 @@ def render_markdown(payload: dict) -> str:
     A(f"- counts: `{json.dumps(counts, sort_keys=True)}`")
     A(f"- distinct settled games={payload['distinct_settled_games']}, tickers={payload['distinct_settled_tickers']}, wins={payload['wins']}/{counts.get('settled', 0)}")
     A(f"- grid: {g['n_configs']} configs, {g['n_stable']} STABLE, {g['n_net_positive']} net-positive, {g['n_bonferroni_significant']} Bonferroni-significant (α={g['bonferroni_alpha']:.6f})")
-    A(f"- payload sha256 (numbers only, wall-clock excluded): `{payload['payload_sha256']}`")
+    A(f"- payload sha256 (numbers only; wall-clock and DB-file hashes excluded as volatile): `{payload['payload_sha256']}`")
     A("- related frozen artifacts: `reports/SETTLEMENT_REPLAY__sh5b82e809.md`, "
       "`data/settlement_replay__sh5b82e809.json`, `strategies_prereg/SH-5B82E809-SETTLEMENT-REPLAY-v2.json`(+`.sha256`), "
       "`reports/STRATEGY_LEADERBOARD__sh4b843912.md`, `reports/RANKINGS.md`")
@@ -773,7 +785,11 @@ def render_markdown(payload: dict) -> str:
 
 def _normalize_md(text: str) -> str:
     import re
-    return re.sub(r"run at [^ ·]+ ·", "run at <VOLATILE> ·", text)
+    text = re.sub(r"run at [^ ·]+ ·", "run at <VOLATILE> ·", text)
+    # The header also prints the (volatile, see VOLATILE_KEYS) DB hash prefix;
+    # scrub it so a tick-only DB change cannot fail the markdown comparison.
+    text = re.sub(r"DB sha256 `[^`]*`", "DB sha256 `<VOLATILE>`", text)
+    return text
 
 
 def _write_all(payload: dict, md_path: Path, csv_path: Path, json_path: Path) -> None:

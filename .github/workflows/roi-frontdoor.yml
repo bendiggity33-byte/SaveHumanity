@@ -1,0 +1,72 @@
+name: ROI front door — reproduce check
+
+# Session arena/23ebf985-savehumanity ("Kalshi github 4.0").
+#
+# Gate for ROI.md + the README-top ROI block: fails the build if the page
+# drifts from the published payloads (--check) or if any published payload
+# drifts from the committed databases (--reproduce runs all three ROI
+# engines' own verifiers). Read-only; no Kalshi credentials, no network
+# beyond pip. Complements (does not replace) roi-ranking-check.yml and
+# roi-reproduce__sh6cae3694.yml, which gate the individual engines.
+on:
+  push:
+    paths:
+      - "savehumanity/roi_frontdoor.py"
+      - "savehumanity/signal_roi.py"
+      - "savehumanity/roi_rank.py"
+      - "savehumanity/roi_rank__sh6cae3694.py"
+      - "ROI.md"
+      - "README.md"
+      - "data/roi/**"
+      - "data/roi_dataset/**"
+      - "data/roi_rankings__sh6cae3694.json"
+      - "data/signal_roi_rankings__sh6cae3694.csv"
+      - "data/savehumanity.db"
+      - "data/savehumanity.sqlite3"
+      - "reports/SIGNAL_ROI_RANKING.md"
+      - "reports/ROI_ANALYSIS.md"
+      - "reports/ROI_RANKING.md"
+      - "tests/test_roi_frontdoor.py"
+      - ".github/workflows/roi-frontdoor.yml"
+  pull_request:
+    paths:
+      - "savehumanity/roi_frontdoor.py"
+      - "savehumanity/signal_roi.py"
+      - "savehumanity/roi_rank.py"
+      - "savehumanity/roi_rank__sh6cae3694.py"
+      - "ROI.md"
+      - "README.md"
+      - "data/roi/**"
+      - "data/roi_dataset/**"
+      - "data/roi_rankings__sh6cae3694.json"
+      - "data/signal_roi_rankings__sh6cae3694.csv"
+      - "data/savehumanity.db"
+      - "data/savehumanity.sqlite3"
+      - "reports/SIGNAL_ROI_RANKING.md"
+      - "reports/ROI_ANALYSIS.md"
+      - "reports/ROI_RANKING.md"
+      - "tests/test_roi_frontdoor.py"
+      - ".github/workflows/roi-frontdoor.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  roi-frontdoor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Front-door unit tests
+        run: python -m pytest tests/test_roi_frontdoor.py -q
+      - name: Page matches published payloads
+        run: python -m savehumanity.roi_frontdoor --check
+      - name: Payloads match the databases (all three engines)
+        run: python -m savehumanity.roi_frontdoor --reproduce
