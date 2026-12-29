@@ -344,3 +344,29 @@ Three fixes:
 Lesson recorded because it will recur: **any new default path in this project must point at
 nothing**, and artefact mutation is now enforced by the suite, not by asking people to check
 `git status`.
+
+## Session sh24deb74c (2026-12-29) — Kalshi 4.0 front page: limitations & flags
+
+- **L-4.0-1 (fixed): stale ladder report.** `roi_rank__sh6cae3694 --check` failed
+  on arrival because its payload fingerprint hashes the DB *files*, which drift
+  whenever scheduled bots append ticks (numbers were identical). Regenerated
+  (`4dca033f…`→`373940f5…`); the new front page deliberately fingerprints
+  consumed rows/numbers only. Flag for the ladder module owner: consider the
+  same contract so `--check` stops crying wolf on harmless appends.
+- **L-4.0-2 (fixed): broken link.** `reports/ROI_RANKING.md` was linked from
+  README + workflow paths but missing from the tree. Regenerated from the frozen
+  snapshot via `roi_rank rank`; `rank --check` still passes.
+- **L-4.0-3 (open): sample size still binds.** 63 resolved / 16 distinct games;
+  every gate/strategy verdict beyond the canonical overall is DIRECTIONAL or
+  NO EVIDENCE. The k=1..10 sweep and gate diagnostics are published as measured
+  nulls/hints, not as tuning guidance.
+- **L-4.0-4 (open): non-NBA ROI does not exist yet.** Weather/economics/crypto/
+  politics/elections/mentions have settled markets but zero scored signals
+  (leaderboard §5). Any ROI claim for them would be fabrication; they are
+  labelled `INSUFFICIENT_DATA`.
+- **L-4.0-5 (open): sandbox cannot verify live demo behaviour** (no Kalshi
+  egress/secrets here). Backfill + live legs remain Actions-proven only, per
+  repo convention. No orders were placed in this session.
+- **L-4.0-6 (open, cosmetic): `docs/roi.html`** renders the older signal_roi
+  layout and trails the new front page by one regeneration. Follow-up queued in
+  `CHECKPOINT__sh24deb74c.md`.

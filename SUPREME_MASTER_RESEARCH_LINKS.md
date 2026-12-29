@@ -8,6 +8,14 @@ _Single entry point to every resource in this project. Each file carries a uniqu
 - Actions: [https://github.com/bendiggity33-byte/SaveHumanity/actions](https://github.com/bendiggity33-byte/SaveHumanity/actions)
 - Dashboard (Pages, when enabled): https://bendiggity33-byte.github.io/SaveHumanity/
 
+## Kalshi 4.0 — ROI front page (session sh24deb74c, start here for ROI)
+
+- **Canonical ROI leaderboard (ranked tables, reproduce in one command):** [reports/ROI_LEADERBOARD.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/24deb74c-savehumanity/reports/ROI_LEADERBOARD.md) — also the generated block at the top of [README.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/24deb74c-savehumanity/README.md)
+- Generator/verifier: [savehumanity/roi_frontpage.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/24deb74c-savehumanity/savehumanity/roi_frontpage.py) (`python3 -m savehumanity.roi_frontpage --check` → `REPRODUCTION MATCH`)
+- Spreadsheet export: [data/roi/roi_frontpage_latest.csv](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/24deb74c-savehumanity/data/roi/roi_frontpage_latest.csv) · payload: [data/roi/roi_frontpage_latest.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/24deb74c-savehumanity/data/roi/roi_frontpage_latest.json)
+- Tests: [tests/test_roi_frontpage__sh24deb74c.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/24deb74c-savehumanity/tests/test_roi_frontpage__sh24deb74c.py) · CI: [.github/workflows/roi-frontpage-check__sh24deb74c.yml](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/24deb74c-savehumanity/.github/workflows/roi-frontpage-check__sh24deb74c.yml)
+- Session log: [SESSION_LOG__sh24deb74c.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/24deb74c-savehumanity/SESSION_LOG__sh24deb74c.md)
+
 ## Every file (click through)
 
 - `SH-8f639b9faacbb05561b37289` [.gitattributes](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d6aa0ec7-savehumanity/.gitattributes)

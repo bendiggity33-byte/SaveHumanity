@@ -175,3 +175,20 @@ fingerprint, so an unchanged result never duplicates and the trend survives rest
 | `scripts/h9b7e2d5c481__backfill_signal_resolutions.py` | Grows the resolved sample by asking the demo API about the exact signalled tickers (read-only) |
 | `.github/workflows/h2f9a7c3d15__roi_ranking.yml` | Scheduled: backfill → regenerate → `--verify` (build fails on drift) |
 | `tests/test_roi_rank__sh214a4f89.py` | Arithmetic, universe rules, determinism, verify-fails-on-change |
+
+---
+
+## 8. Kalshi 4.0 front page (session sh24deb74c, 2026-12-29)
+
+The single canonical entry point is now **`reports/ROI_LEADERBOARD.md`** (also the
+generated block at the top of `README.md`), produced by
+`savehumanity/roi_frontpage.py`. It recomputes the canonical (`signal_roi`) and
+ladder (`roi_rank__sh6cae3694`) engines live from the committed DBs, cross-checks
+them against each other and against the frozen `roi_rank` snapshot, and presents
+every ROI view (R1–R6) in one reconciliation table with strategies, gate counts,
+the k=1..10 minimum-gates sweep, gate diagnostics, price bands, category coverage
+(everything except NBA is still `INSUFFICIENT_DATA`) and best/worst signals.
+
+Verify in one command (offline, read-only): `python3 -m savehumanity.roi_frontpage --check`
+→ `REPRODUCTION MATCH`. This page remains the method explanation behind it; nothing
+here is superseded except the entry point.
