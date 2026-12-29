@@ -92,6 +92,18 @@ def row_from_market(m: dict, cfg: Config, retrieved_at: float | None = None) -> 
         # Tick grid (#111): raw price_ranges JSON so order entry can snap
         # to the market's own bands instead of assuming 1-cent ticks.
         "price_ranges": json.dumps(m.get("price_ranges")) if m.get("price_ranges") is not None else None,
+        # Settlement semantics, verbatim from the exchange payload (added
+        # 2026-12-29). A frozen strategy's settlement rule must be checkable
+        # against the contract that actually settled; paraphrasing the rules
+        # would silently license an invented payout convention.
+        "rules_primary": m.get("rules_primary"),
+        "rules_secondary": m.get("rules_secondary"),
+        "market_status": m.get("status"),
+        "result": m.get("result"),
+        "expiration_value": (None if m.get("expiration_value") is None
+                             else str(m.get("expiration_value"))),
+        "settlement_sources": (json.dumps(m.get("settlement_sources"))
+                               if m.get("settlement_sources") is not None else None),
         "source": "kalshi_demo",
         "retrieved_at": retrieved_at or time.time(),
     }
@@ -222,8 +234,9 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
         conn.execute(
             "INSERT INTO markets(ticker,event_ticker,series_ticker,title,category,league,"
             "yes_bid,yes_ask,yes_mid,last_price,open_interest,volume,close_time,game_id,market_kind,"
-            "side_team,line,source,retrieved_at,price_ranges) "
-            "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+            "side_team,line,source,retrieved_at,price_ranges,rules_primary,rules_secondary,"
+            "market_status,result,expiration_value,settlement_sources) "
+            "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
             "ON CONFLICT(ticker) DO UPDATE SET "
             "event_ticker=excluded.event_ticker, series_ticker=excluded.series_ticker, "
             "title=excluded.title, category=excluded.category, "
@@ -234,7 +247,13 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
             "game_id=excluded.game_id, market_kind=excluded.market_kind, "
             "side_team=excluded.side_team, line=excluded.line, "
             "source=excluded.source, retrieved_at=excluded.retrieved_at, "
-            "price_ranges=COALESCE(excluded.price_ranges, markets.price_ranges)",
+            "price_ranges=COALESCE(excluded.price_ranges, markets.price_ranges), "
+            "rules_primary=COALESCE(excluded.rules_primary, markets.rules_primary), "
+            "rules_secondary=COALESCE(excluded.rules_secondary, markets.rules_secondary), "
+            "market_status=COALESCE(excluded.market_status, markets.market_status), "
+            "result=COALESCE(excluded.result, markets.result), "
+            "expiration_value=COALESCE(excluded.expiration_value, markets.expiration_value), "
+            "settlement_sources=COALESCE(excluded.settlement_sources, markets.settlement_sources)",
             (r["ticker"], r["event_ticker"], r["series_ticker"], r["title"], r["category"],
              existing["league"] if preserve and existing["league"] else r["league"],
              r["yes_bid"], r["yes_ask"], r["yes_mid"], r["last_price"], r["open_interest"], r["volume"],
@@ -242,7 +261,9 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
              existing["market_kind"] if preserve else None,
              existing["side_team"] if preserve else None,
              existing["line"] if preserve else None, r["source"], r["retrieved_at"],
-             r.get("price_ranges")))
+             r.get("price_ranges"), r.get("rules_primary"), r.get("rules_secondary"),
+             r.get("market_status"), r.get("result"), r.get("expiration_value"),
+             r.get("settlement_sources")))
         n += 1
     conn.commit()
     summary["kalshi_markets_fetched"] = n

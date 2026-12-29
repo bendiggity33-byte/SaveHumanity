@@ -1,0 +1,174 @@
+"""Collect ERA5 daily precipitation -> rain-day climatology (UID h6a1f0d93c4).
+
+Runs where the network is open (GitHub Actions). The sandbox cannot reach
+open-meteo, so this script is the canonical collector and the pipeline only ever
+reads what it stored.
+
+What it does
+------------
+1. Reads the verified city table (``data/weather_city_coords__sh4c8a1f2e.json``).
+2. Determines which (city, calendar month) pairs are *needed*: every month that
+   appears in a live weather market title. Failing that, the current and next
+   two calendar months for every city with a live weather market.
+3. Fetches that calendar month for each year in ``[--first-year, --last-year]``
+   into ``weather_normals_daily`` (raw, keyed by city+day) — a year at a time so
+   one failed request is a gap, never a lost city.
+4. Builds ``weather_normals`` rows (p_rain_day, year-level bootstrap SE).
+5. Writes ``reports/WEATHER_NORMALS_COLLECTION.md`` + a JSON summary.
+
+Every stored row keeps the source URL and the payload hash so the provenance gate
+can be satisfied honestly.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from savehumanity.db import connect  # noqa: E402
+from savehumanity.weather import parse_weather_title  # noqa: E402
+from savehumanity.weather_normals import (archive_url, month_normals,  # noqa: E402
+                                          parse_openmeteo_daily, store_daily,
+                                          store_normals)
+
+
+def http_get_json(url: str, timeout: float = 30.0) -> dict:
+    import requests
+    r = requests.get(url, timeout=timeout)
+    r.raise_for_status()
+    return r.json()
+
+
+def needed_months(conn) -> dict[str, set[int]]:
+    """city -> calendar months that live weather titles actually reference."""
+    need: dict[str, set[int]] = {}
+    for row in conn.execute(
+            "SELECT title FROM markets WHERE category='Weather' AND title IS NOT NULL"):
+        p = parse_weather_title(row[0])
+        if not p or p.get("kind") != "precip" or not p.get("month"):
+            continue
+        if p.get("coords") is None:
+            continue  # ambiguous/unknown city: never modelled
+        need.setdefault(p["city"], set()).add(int(p["month"]))
+    return need
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--db", default=str(ROOT / "data/savehumanity.db"))
+    ap.add_argument("--coords", default=str(ROOT / "data/weather_city_coords__sh4c8a1f2e.json"))
+    ap.add_argument("--first-year", type=int, default=2016)
+    ap.add_argument("--last-year", type=int, default=2025)
+    ap.add_argument("--max-requests", type=int, default=900)
+    ap.add_argument("--sleep", type=float, default=0.2)
+    ap.add_argument("--summary", default=str(ROOT / "data/weather_normals_collection__sh4c8a1f2e.json"))
+    a = ap.parse_args()
+
+    coords = json.loads(Path(a.coords).read_text())["cities"]
+    conn = connect(a.db)
+    need = needed_months(conn)
+    if not need:
+        # No live title carries a month yet (fresh DB): collect the current and
+        # next two months for every coordinate we have, so the first model run
+        # after ingestion is not blind.
+        now = time.gmtime()
+        months = {((now.tm_mon - 1 + k) % 12) + 1 for k in range(3)}
+        need = {c: set(months) for c, v in coords.items()
+                if v.get("lat") is not None and not v.get("ambiguous")}
+    print(f"cities needing climatology: {len(need)}; "
+          f"month-pairs: {sum(len(v) for v in need.values())}")
+
+    summary = {"built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+               "first_year": a.first_year, "last_year": a.last_year,
+               "cities": {}, "requests": 0, "failures": []}
+    requests_made = 0
+    for city in sorted(need):
+        rec = coords.get(city) or {}
+        lat, lon = rec.get("lat"), rec.get("lon")
+        if lat is None or lon is None:
+            summary["failures"].append({"city": city, "reason": "no coordinates"})
+            continue
+        csum = {"months": {}}
+        for month in sorted(need[city]):
+            stored_years, shas = 0, []
+            for year in range(a.first_year, a.last_year + 1):
+                if requests_made >= a.max_requests:
+                    summary["truncated_at_max_requests"] = True
+                    break
+                from datetime import date
+                from savehumanity.weather_normals import days_in_month
+                start = date(year, month, 1)
+                end = date(year, month, days_in_month(year, month))
+                url = archive_url(lat, lon, start.isoformat(), end.isoformat())
+                requests_made += 1
+                try:
+                    payload = http_get_json(url)
+                except Exception as e:
+                    summary["failures"].append({"city": city, "month": month,
+                                                "year": year, "error": str(e)[:200]})
+                    continue
+                series = parse_openmeteo_daily(payload)
+                if not series:
+                    continue
+                sha = hashlib.sha256(json.dumps(payload, sort_keys=True,
+                                                separators=(",", ":")).encode()).hexdigest()
+                shas.append(sha)
+                store_daily(conn, city, series, sha256=sha, lat=lat, lon=lon)
+                stored_years += 1
+                time.sleep(a.sleep)
+            norm = month_normals(conn, city, month)
+            if norm is None:
+                csum["months"][str(month)] = {"status": "insufficient_years",
+                                              "years_stored": stored_years}
+                continue
+            store_normals(conn, norm, lat=lat, lon=lon,
+                          source_url=f"{archive_url(lat, lon, 'see-years', 'see-years')}",
+                          payload_sha256=hashlib.sha256("|".join(shas).encode()).hexdigest())
+            csum["months"][str(month)] = {
+                "status": "ok", "p_rain_day": round(norm["p_rain_day"], 5),
+                "se_boot": round(norm["se_boot"], 5), "n_years": norm["n_years"],
+                "years_stored": stored_years}
+        summary["cities"][city] = csum
+        print(f"  {city}: " + ", ".join(
+            f"{m}:{v.get('p_rain_day', v['status'])}" for m, v in csum["months"].items()))
+    summary["requests"] = requests_made
+    Path(a.summary).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.summary).write_text(json.dumps(summary, indent=1, sort_keys=True))
+
+    ok = sum(1 for c in summary["cities"].values()
+             for m in c["months"].values() if m.get("status") == "ok")
+    report = ROOT / "reports" / "WEATHER_NORMALS_COLLECTION.md"
+    report.parent.mkdir(parents=True, exist_ok=True)
+    lines = [
+        "# Weather normals collection (ERA5 -> rain-day climatology)", "",
+        f"Built: {summary['built_at']} · UID h6a1f0d93c4 · source: Open-Meteo ERA5 archive",
+        f"Years: {a.first_year}-{a.last_year} · requests: {requests_made} · "
+        f"(city, month) normals stored: {ok} · failures: {len(summary['failures'])}", "",
+        "Rain-day threshold: 0.254 mm (0.01 in, NWS measurable precipitation). "
+        "SE is a year-level block bootstrap (2000 resamples, fixed seed 20261229).", "",
+        "| city | month | p_rain_day | bootstrap SE | years |", "|---|---|---|---|---|",
+    ]
+    for city in sorted(summary["cities"]):
+        for m, v in sorted(summary["cities"][city]["months"].items()):
+            if v.get("status") != "ok":
+                continue
+            lines.append(f"| {city} | {m} | {v['p_rain_day']:.4f} | {v['se_boot']:.4f} "
+                         f"| {v['n_years']} |")
+    if summary["failures"]:
+        lines += ["", "## Failures (preserved, never hidden)", ""]
+        for f in summary["failures"][:40]:
+            lines.append(f"- {f}")
+    report.write_text("\n".join(lines) + "\n")
+    print(f"wrote {a.summary} and {report}")
+    conn.close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

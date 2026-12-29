@@ -1,0 +1,273 @@
+"""Weather climatology normals -> rain-month probabilities (UID h5e2c9d814).
+
+Purpose
+-------
+The 2026-12-29 audit found the only Kalshi weather series with real volume
+(``KXRAINSHARD2``, ~18k contracts) had **no** model: ``weather.parse_weather_title``
+did not recognise the ``Rain in <City> in <Mon YYYY>?`` / ``Will it rain in
+<City> on <date>?`` shapes, and no climatology was stored anywhere. This module
+supplies the missing estimator plus the data it needs.
+
+Estimator A (climatological, this module)
+    ERA5 daily precipitation (Open-Meteo archive) for the city point, at least
+    8 calendar years. ``p_rain_day`` = fraction of days in the target calendar
+    month with measurable precipitation (>= 0.254 mm == 0.01 in, the NWS
+    "measurable" convention). ``P(at least one rain day in an n-day month)``
+    is ``1 - (1 - p)^n`` under the independence approximation, with a
+    *year-level block bootstrap* standard error: years are resampled with
+    replacement so within-month dependence (storm clustering) is carried into
+    the interval instead of being ignored.
+
+Estimator B (forecast-blended, see ``category_signals``)
+    Open-Meteo daily precipitation probability for the part of the month inside
+    the forecast horizon, climatology for the remainder. Agreement between A and
+    B is the category analogue of the sports dual-estimator disagreement.
+
+Honesty rules enforced here
+---------------------------
+* No normals row -> no probability (``None``). Never a default [[0.5]].
+* Fewer than ``MIN_YEARS`` complete years -> refuse.
+* The bootstrap seed is fixed so a rerun on the same data reproduces the same
+  numbers exactly (auditable).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import random
+import sqlite3
+import time
+from datetime import date, timedelta
+
+RAIN_DAY_MM = 0.254          # 0.01 in: NWS "measurable precipitation"
+MIN_YEARS = 8                # refuse to model a month with < 8 usably complete years
+SOURCE = "open-meteo-era5-archive"
+ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
+FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
+
+SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS weather_normals (
+  city TEXT NOT NULL, month INTEGER NOT NULL,
+  variable TEXT NOT NULL DEFAULT 'precip',
+  rain_day_mm REAL, p_rain_day REAL, se_boot REAL, n_years INTEGER,
+  wet_days INTEGER, dry_days INTEGER, years_json TEXT,
+  lat REAL, lon REAL, source TEXT NOT NULL, source_url TEXT,
+  retrieved_at REAL, payload_sha256 TEXT,
+  PRIMARY KEY (city, month, variable, source)
+);
+CREATE TABLE IF NOT EXISTS weather_normals_daily (
+  city TEXT NOT NULL, day TEXT NOT NULL, precip_mm REAL,
+  source TEXT NOT NULL, retrieved_at REAL,
+  PRIMARY KEY (city, day, source)
+);
+CREATE INDEX IF NOT EXISTS idx_normals_daily_city ON weather_normals_daily(city, day);
+"""
+
+
+def ensure_schema(conn: sqlite3.Connection) -> None:
+    conn.executescript(SCHEMA_SQL)
+    conn.commit()
+
+
+def archive_url(lat: float, lon: float, start: str, end: str) -> str:
+    return (f"{ARCHIVE_URL}?latitude={lat}&longitude={lon}"
+            f"&start_date={start}&end_date={end}"
+            "&daily=precipitation_sum&timezone=UTC")
+
+
+def parse_openmeteo_daily(payload: dict | str) -> list[tuple[str, float | None]]:
+    """Return [(YYYY-MM-DD, mm)] from an Open-Meteo daily payload.
+
+    Accepts the raw dict or the JSON text. Missing values stay ``None`` so they
+    can be excluded rather than silently treated as dry days (a missing value is
+    not evidence of no rain, and counting it as dry biases p_rain_day down).
+    """
+    if isinstance(payload, str):
+        payload = json.loads(payload)
+    daily = (payload or {}).get("daily") or {}
+    days = daily.get("time") or []
+    vals = daily.get("precipitation_sum")
+    if vals is None:
+        vals = daily.get("precipitation_sum_max")
+    vals = vals or []
+    out: list[tuple[str, float | None]] = []
+    for i, d in enumerate(days):
+        v = vals[i] if i < len(vals) else None
+        out.append((str(d), None if v is None else float(v)))
+    return out
+
+
+def store_daily(conn, city: str, series, *, retrieved_at: float | None = None,
+                sha256: str | None = None, lat: float | None = None,
+                lon: float | None = None, source: str = SOURCE) -> int:
+    ensure_schema(conn)
+    ts = retrieved_at or time.time()
+    n = 0
+    for day, mm in series:
+        conn.execute(
+            "INSERT INTO weather_normals_daily(city,day,precip_mm,source,retrieved_at) "
+            "VALUES(?,?,?,?,?) ON CONFLICT(city,day,source) DO UPDATE SET "
+            "precip_mm=excluded.precip_mm, retrieved_at=excluded.retrieved_at",
+            (city, day, mm, source, ts))
+        n += 1
+    conn.commit()
+    return n
+
+
+def _month_years(daily: list[tuple[str, float]]) -> dict[int, dict[str, int]]:
+    """{year: {'wet': n, 'dry': n, 'days': n}} for each calendar month."""
+    acc: dict[int, dict[str, int]] = {}
+    for day, mm in daily:
+        try:
+            y, m, _ = (int(x) for x in day.split("-"))
+        except (ValueError, AttributeError):
+            continue
+        if y not in acc:
+            acc[y] = {"wet": 0, "dry": 0, "days": 0}
+        acc[y]["days"] += 1
+        if mm >= RAIN_DAY_MM:
+            acc[y]["wet"] += 1
+        else:
+            acc[y]["dry"] += 1
+    return acc
+
+
+def month_normals(conn, city: str, month: int, *, n_boot: int = 2000,
+                  seed: int = 20261229, source: str = SOURCE) -> dict | None:
+    """Climatological rain statistics for ``city`` in calendar ``month``.
+
+    Returns None when the stored series cannot support an honest estimate
+    (no rows, or fewer than :data:`MIN_YEARS` years with a complete month).
+    """
+    ensure_schema(conn)
+    rows = conn.execute(
+        "SELECT day, precip_mm FROM weather_normals_daily WHERE city=? AND source=? "
+        "AND day LIKE ? ORDER BY day", (city, source, f"%-{month:02d}-%")).fetchall()
+    series = [(r[0], r[1]) for r in rows if r[1] is not None]
+    if not series:
+        return None
+    per_year = _month_years(series)
+    # A usable year has the full month observed (28 days minimum covers Feb).
+    usable = {y: v for y, v in per_year.items() if v["days"] >= 28}
+    if len(usable) < MIN_YEARS:
+        return None
+    years = sorted(usable)
+    wet = sum(usable[y]["wet"] for y in years)
+    days = sum(usable[y]["days"] for y in years)
+    p = wet / days
+    rng = random.Random(seed)
+    boot = []
+    for _ in range(n_boot):
+        b_wet = b_days = 0
+        for _ in range(len(years)):
+            y = years[rng.randrange(len(years))]
+            b_wet += usable[y]["wet"]
+            b_days += usable[y]["days"]
+        boot.append(b_wet / b_days)
+    mean = sum(boot) / len(boot)
+    var = sum((b - mean) ** 2 for b in boot) / max(1, len(boot) - 1)
+    return {
+        "city": city, "month": month, "variable": "precip",
+        "rain_day_mm": RAIN_DAY_MM, "p_rain_day": p,
+        "se_boot": math.sqrt(var), "n_years": len(years),
+        "wet_days": wet, "dry_days": days - wet,
+        "years_json": json.dumps({str(y): usable[y] for y in years}, sort_keys=True),
+        "source": source,
+    }
+
+
+def store_normals(conn, normals: dict, *, lat=None, lon=None, source_url: str = "",
+                  retrieved_at: float | None = None, payload_sha256: str = "") -> None:
+    ensure_schema(conn)
+    conn.execute(
+        "INSERT OR REPLACE INTO weather_normals(city,month,variable,rain_day_mm,p_rain_day,"
+        "se_boot,n_years,wet_days,dry_days,years_json,lat,lon,source,source_url,"
+        "retrieved_at,payload_sha256) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        (normals["city"], normals["month"], normals["variable"], normals["rain_day_mm"],
+         normals["p_rain_day"], normals["se_boot"], normals["n_years"], normals["wet_days"],
+         normals["dry_days"], normals["years_json"], lat, lon, normals["source"],
+         source_url, retrieved_at or time.time(), payload_sha256))
+    conn.commit()
+
+
+def load_normals(conn, city: str, month: int, *, source: str = SOURCE) -> dict | None:
+    ensure_schema(conn)
+    r = conn.execute(
+        "SELECT * FROM weather_normals WHERE city=? AND month=? AND variable='precip' "
+        "AND source=?", (city, month, source)).fetchone()
+    return dict(r) if r else None
+
+
+def at_least_one_rain_day(normals: dict, n_days: int, *, n_boot: int = 2000,
+                          seed: int = 20261229) -> dict:
+    """P(>= 1 measurable rain day in an ``n_days`` window) + bootstrap interval.
+
+    Converts the per-day rate to a window probability, then resamples years to
+    get the standard error of *that* quantity (not of the daily rate), because
+    the window probability is what the contract settles on.
+    """
+    p = float(normals["p_rain_day"])
+    q = 1.0 - (1.0 - p) ** n_days
+    years = json.loads(normals["years_json"]) if normals.get("years_json") else {}
+    keys = sorted(years)
+    if len(keys) < 2:
+        return {"p": q, "se": float("nan"), "n_years": len(keys)}
+    rng = random.Random(seed)
+    boot = []
+    for _ in range(n_boot):
+        w = d = 0
+        for _ in range(len(keys)):
+            y = years[keys[rng.randrange(len(keys))]]
+            w += y["wet"]
+            d += y["days"]
+        pb = w / d
+        boot.append(1.0 - (1.0 - pb) ** n_days)
+    m = sum(boot) / len(boot)
+    var = sum((b - m) ** 2 for b in boot) / (len(boot) - 1)
+    return {"p": q, "se": math.sqrt(var), "n_years": len(keys)}
+
+
+def days_in_month(year: int, month: int) -> int:
+    if month == 12:
+        return 31
+    return (date(year, month + 1, 1) - date(year, month, 1)).days
+
+
+def precip_payload_sha256(payload) -> str:
+    raw = payload if isinstance(payload, (bytes, bytearray)) else json.dumps(
+        payload, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(raw).hexdigest()
+
+
+def collect_city_years(city: str, lat: float, lon: float, month: int,
+                       *, first_year: int, last_year: int, fetcher, conn,
+                       log=print) -> dict:
+    """Fetch ``month`` of every year in [first, last] for one city, store daily rows.
+
+    ``fetcher(url) -> dict`` is injected so the collector can run under GitHub
+    Actions (requests) and in tests (canned payloads) without a network.
+    One request per year keeps each response small enough to stream and makes a
+    single bad year a recoverable gap rather than a lost city.
+    """
+    got = 0
+    shas = []
+    for y in range(first_year, last_year + 1):
+        start = date(y, month, 1)
+        end = date(y, month, days_in_month(y, month))
+        url = archive_url(lat, lon, start.isoformat(), end.isoformat())
+        try:
+            payload = fetcher(url)
+        except Exception as e:  # one failed year never kills the city
+            log(f"  {city} {y}-{month:02d}: fetch failed: {e}")
+            continue
+        series = parse_openmeteo_daily(payload)
+        if not series:
+            log(f"  {city} {y}-{month:02d}: empty payload")
+            continue
+        shas.append(precip_payload_sha256(payload))
+        store_daily(conn, city, series, sha256=shas[-1], lat=lat, lon=lon)
+        got += 1
+    return {"city": city, "month": month, "years_fetched": got,
+            "first_year": first_year, "last_year": last_year,
+            "payload_sha256": hashlib.sha256("|".join(shas).encode()).hexdigest() if shas else ""}

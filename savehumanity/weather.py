@@ -171,7 +171,38 @@ def event_study_all(conn, window_s: float = 900.0) -> list[dict]:
 import hashlib as _hashlib
 import re as _re
 
-CITY_COORDS = {  # city (as titled) -> (lat, lon, unit)
+def load_city_coords(path=None) -> dict:
+    """City -> {"lat","lon","unit","ambiguous"} from the built coordinate table.
+
+    Falls back to the hand-compiled dict below when the built artifact is not
+    present (unit tests, fresh checkout), so nothing silently loses coverage.
+    Built by scripts/h4d19c7a2b__build_weather_city_coords.py.
+    """
+    import json as _json
+    from pathlib import Path as _Path
+    p = _Path(path) if path else _Path(__file__).resolve().parent.parent / \
+        "data" / "weather_city_coords__sh4c8a1f2e.json"
+    out = {}
+    try:
+        raw = _json.loads(p.read_text())
+    except (OSError, ValueError):
+        raw = None
+    if raw:
+        for city, rec in raw.get("cities", {}).items():
+            if rec.get("lat") is None or rec.get("lon") is None:
+                out[city] = {"lat": None, "lon": None, "unit": rec.get("unit", "imperial"),
+                             "ambiguous": True, "note": rec.get("note")}
+            else:
+                out[city] = {"lat": rec["lat"], "lon": rec["lon"],
+                             "unit": rec.get("unit", "imperial"),
+                             "ambiguous": bool(rec.get("ambiguous")),
+                             "state": rec.get("state")}
+    for city, (la, lo, unit) in (CITY_COORDS_LEGACY).items():
+        out.setdefault(city, {"lat": la, "lon": lo, "unit": unit, "ambiguous": False})
+    return out
+
+
+CITY_COORDS_LEGACY = {  # city (as titled) -> (lat, lon, unit)
     "Tokyo": (35.68, 139.69, "C"), "Seoul": (37.57, 126.98, "C"),
     "Hong Kong": (22.32, 114.17, "C"), "Amsterdam": (52.37, 4.90, "C"),
     "Berlin": (52.52, 13.40, "C"), "Brussels": (50.85, 4.35, "C"),
@@ -191,7 +222,12 @@ _BETWEEN_RE = _re.compile(
     r"be between (-?[\d.]+)° and (-?[\d.]+)°")
 _HOURLY_RE = _re.compile(
     r"temp in (.+?) be above (-?[\d.]+)° on ([A-Z][a-z]{2} \d{1,2}, \d{4})")
-_RAIN_RE = _re.compile(r"Rain in (.+?) in ([A-Z][a-z]{2} \d{4})")
+_RAIN_RE = _re.compile(r"Rain in (.+?) in ([A-Z][a-z]{2}) (\d{4})")
+_RAIN_DAY_RE = _re.compile(
+    r"(?:Will it rain|Rain) in (.+?) on ([A-Z][a-z]{2} \d{1,2}, \d{4})", _re.I)
+_MONTHS = {m: i + 1 for i, m in enumerate(
+    ("Jan", "Feb", "Mar", "Apr", "May", "Jun",
+     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"))}
 
 
 def parse_weather_title(title: str | None) -> dict | None:
@@ -222,10 +258,39 @@ def parse_weather_title(title: str | None) -> dict | None:
                 "event_date_iso": _iso_date(m.group(3)), "unit": None}
     m = _RAIN_RE.search(t)
     if m:
-        return {"city": m.group(1).strip(), "kind": "precip", "direction": None,
-                "threshold": None, "threshold_hi": None,
+        city = _resolve_city(m.group(1).strip())
+        month = _MONTHS.get(m.group(2))
+        return {"city": city["city"], "kind": "precip", "interval": "month",
+                "month": month, "year": int(m.group(3)),
+                "ambiguous": city["ambiguous"], "coords": city["coords"],
+                "direction": None, "threshold": None, "threshold_hi": None,
                 "event_date_iso": None, "unit": None}
+    m = _RAIN_DAY_RE.search(t)
+    if m:
+        city = _resolve_city(m.group(1).strip())
+        iso = _iso_date(m.group(2))
+        return {"city": city["city"], "kind": "precip", "interval": "day",
+                "month": int(iso[5:7]) if iso else None,
+                "year": int(iso[:4]) if iso else None,
+                "ambiguous": city["ambiguous"], "coords": city["coords"],
+                "direction": None, "threshold": None, "threshold_hi": None,
+                "event_date_iso": iso, "unit": None}
     return None
+
+
+def _resolve_city(name: str) -> dict:
+    """City string from a title -> {city, coords, ambiguous}. Never guesses:
+    an unknown or ambiguous city returns coords=None and ambiguous=True."""
+    coords = load_city_coords()
+    rec = coords.get(name)
+    if rec is None:
+        return {"city": name, "coords": None, "ambiguous": True,
+                "note": "no coordinate row for this title city"}
+    if rec.get("lat") is None or rec.get("lon") is None:
+        return {"city": name, "coords": None, "ambiguous": True,
+                "note": rec.get("note") or "no coordinates"}
+    return {"city": name, "coords": (rec["lat"], rec["lon"], rec.get("unit", "imperial")),
+            "ambiguous": bool(rec.get("ambiguous"))}
 
 
 def _iso_date(s: str | None) -> str | None:
@@ -319,7 +384,12 @@ def refresh_live_weather(conn, *, forecast_fetcher=None, max_tickers: int = 60,
         seen += 1
         summary["tickers_seen"] += 1
         ticker, city = r["ticker"], parsed["city"]
-        coords = CITY_COORDS.get(city)
+        coords = parsed.get("coords")
+        if coords is None:
+            legacy = CITY_COORDS_LEGACY.get(city)
+            coords = tuple(legacy) if isinstance(legacy, tuple) else None
+        if isinstance(coords, tuple) and len(coords) != 3:
+            coords = None
         exists = conn.execute("SELECT 1 FROM weather_events WHERE ticker=? LIMIT 1",
                               (ticker,)).fetchone()
         if not exists:

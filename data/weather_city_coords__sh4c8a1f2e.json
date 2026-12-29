@@ -1,0 +1,924 @@
+{
+ "_meta": {
+  "ambiguity_policy": "ambiguous cities are present with lat/lon=None so downstream code fails closed instead of silently picking a metro",
+  "builder": "scripts/h4d19c7a2b__build_weather_city_coords.py",
+  "built_at": "2026-12-29T02:45:37Z",
+  "purpose": "Point coordinates for Kalshi weather titles -> forecast/climatology queries. One row per city string printed by the exchange, never a guessed city.",
+  "source_csv_rows": 29880,
+  "source_csv_sha256": "5d048592002dc4d6f4f6d3c4b8130251a00b25d2c49426bb095e3862dc5bdf55",
+  "source_license": "MIT (see repo LICENSE); coordinates are US Census derived",
+  "source_repo": "https://github.com/kelvins/US-Cities-Database"
+ },
+ "cities": {
+  "Albuquerque": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Bernalillo"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 35.0936,
+   "lon": -106.6423,
+   "other_candidates": [
+    "NM"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "NM",
+   "unit": "imperial"
+  },
+  "Amsterdam": {
+   "ambiguous": false,
+   "lat": 52.37,
+   "lon": 4.9,
+   "other_candidates": [],
+   "selection": "curated: pre-existing weather.py value",
+   "state": null,
+   "unit": "imperial"
+  },
+  "Atlanta": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Dekalb",
+    "Fulton"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 33.7531,
+   "lon": -84.3543,
+   "other_candidates": [
+    "GA",
+    "ID",
+    "IL",
+    "IN",
+    "KS",
+    "LA",
+    "MI",
+    "MO",
+    "NE",
+    "NY",
+    "TX"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 2,
+   "state": "GA",
+   "unit": "imperial"
+  },
+  "Austin": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Hays"
+   ],
+   "dropped_outlier_rows": 2,
+   "lat": 30.2107,
+   "lon": -97.9427,
+   "other_candidates": [
+    "AR",
+    "CO",
+    "IN",
+    "KY",
+    "MN",
+    "NV",
+    "PA",
+    "TX"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 3,
+   "state": "TX",
+   "unit": "imperial"
+  },
+  "Berlin": {
+   "ambiguous": false,
+   "lat": 52.52,
+   "lon": 13.4,
+   "other_candidates": [],
+   "selection": "curated: pre-existing weather.py value",
+   "state": null,
+   "unit": "imperial"
+  },
+  "Boston": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Suffolk"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 42.3576,
+   "lon": -71.0684,
+   "other_candidates": [
+    "GA",
+    "IN",
+    "KY",
+    "MA",
+    "NY",
+    "VA"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "MA",
+   "unit": "imperial"
+  },
+  "Brussels": {
+   "ambiguous": false,
+   "lat": 50.85,
+   "lon": 4.35,
+   "other_candidates": [],
+   "selection": "curated: pre-existing weather.py value",
+   "state": null,
+   "unit": "imperial"
+  },
+  "Charlotte": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Mecklenburg"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 35.2269,
+   "lon": -80.8433,
+   "other_candidates": [
+    "AR",
+    "IA",
+    "MI",
+    "NC",
+    "TN",
+    "TX",
+    "VT"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "NC",
+   "unit": "imperial"
+  },
+  "Chicago": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Cook"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 41.8858,
+   "lon": -87.6181,
+   "other_candidates": [
+    "IL"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "IL",
+   "unit": "imperial"
+  },
+  "Chicago Metro Area": {
+   "ambiguous": false,
+   "lat": 41.88,
+   "lon": -87.63,
+   "other_candidates": [],
+   "selection": "curated: pre-existing weather.py value",
+   "state": null,
+   "unit": "imperial"
+  },
+  "Coastal Los Angeles": {
+   "ambiguous": false,
+   "lat": 33.99,
+   "lon": -118.45,
+   "other_candidates": [],
+   "selection": "curated: pre-existing weather.py value",
+   "state": null,
+   "unit": "imperial"
+  },
+  "College Station": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Brazos"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 30.6045,
+   "lon": -96.3123,
+   "other_candidates": [
+    "AR",
+    "TX"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "TX",
+   "unit": "imperial"
+  },
+  "Columbus": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Delaware",
+    "Franklin"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 40.1248,
+   "lon": -82.9945,
+   "other_candidates": [
+    "AR",
+    "GA",
+    "IN",
+    "KS",
+    "KY",
+    "MI",
+    "MS",
+    "MT",
+    "NC",
+    "ND",
+    "NE",
+    "NJ",
+    "NM",
+    "OH",
+    "PA",
+    "TX",
+    "WI"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 2,
+   "state": "OH",
+   "unit": "imperial"
+  },
+  "Dallas": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Dallas"
+   ],
+   "dropped_outlier_rows": 1,
+   "lat": 32.7904,
+   "lon": -96.8044,
+   "other_candidates": [
+    "GA",
+    "IA",
+    "NC",
+    "OR",
+    "PA",
+    "SD",
+    "TX",
+    "WI",
+    "WV"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 2,
+   "state": "TX",
+   "unit": "imperial"
+  },
+  "Denver": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Adams",
+    "Denver",
+    "Jefferson"
+   ],
+   "dropped_outlier_rows": 1,
+   "lat": 39.7794,
+   "lon": -105.0197,
+   "other_candidates": [
+    "CO",
+    "IA",
+    "IN",
+    "MO",
+    "NC",
+    "NY",
+    "PA"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 4,
+   "state": "CO",
+   "unit": "imperial"
+  },
+  "Detroit": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Wayne"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 42.3474,
+   "lon": -83.0604,
+   "other_candidates": [
+    "AL",
+    "ME",
+    "MI",
+    "OR",
+    "TX"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "MI",
+   "unit": "imperial"
+  },
+  "Geneva": {
+   "ambiguous": false,
+   "lat": 46.2,
+   "lon": 6.14,
+   "other_candidates": [],
+   "selection": "curated: pre-existing weather.py value",
+   "state": null,
+   "unit": "imperial"
+  },
+  "Hong Kong": {
+   "ambiguous": false,
+   "lat": 22.32,
+   "lon": 114.17,
+   "other_candidates": [],
+   "selection": "curated: pre-existing weather.py value",
+   "state": null,
+   "unit": "imperial"
+  },
+  "Houston": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Fort Bend"
+   ],
+   "dropped_outlier_rows": 1,
+   "lat": 29.5962,
+   "lon": -95.4587,
+   "other_candidates": [
+    "AK",
+    "AL",
+    "AR",
+    "DE",
+    "MN",
+    "MO",
+    "MS",
+    "OH",
+    "PA",
+    "TX"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 2,
+   "state": "TX",
+   "unit": "imperial"
+  },
+  "Indianapolis": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Hamilton"
+   ],
+   "dropped_outlier_rows": 1,
+   "lat": 39.9384,
+   "lon": -86.1389,
+   "other_candidates": [
+    "IN"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 2,
+   "state": "IN",
+   "unit": "imperial"
+  },
+  "Istanbul": {
+   "ambiguous": false,
+   "lat": 41.01,
+   "lon": 28.98,
+   "other_candidates": [],
+   "selection": "curated: pre-existing weather.py value",
+   "state": null,
+   "unit": "imperial"
+  },
+  "Kansas City": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Clay",
+    "Jackson",
+    "Platte"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 39.159,
+   "lon": -94.6016,
+   "other_candidates": [
+    "KS",
+    "MO"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 3,
+   "state": "MO",
+   "unit": "imperial"
+  },
+  "Las Vegas": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Clark"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 36.1721,
+   "lon": -115.1224,
+   "other_candidates": [
+    "NM",
+    "NV"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "NV",
+   "unit": "imperial"
+  },
+  "Lexington": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Fayette"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 38.0174,
+   "lon": -84.4854,
+   "other_candidates": [
+    "AL",
+    "GA",
+    "IL",
+    "IN",
+    "KY",
+    "MA",
+    "MI",
+    "MO",
+    "MS",
+    "NC",
+    "NE",
+    "NY",
+    "OK",
+    "OR",
+    "SC",
+    "TN",
+    "TX",
+    "VA"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "KY",
+   "unit": "imperial"
+  },
+  "London": {
+   "ambiguous": false,
+   "lat": 51.51,
+   "lon": -0.13,
+   "other_candidates": [],
+   "selection": "curated: pre-existing weather.py value",
+   "state": null,
+   "unit": "imperial"
+  },
+  "Los Angeles": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Los Angeles"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 33.9731,
+   "lon": -118.2479,
+   "other_candidates": [
+    "CA"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "CA",
+   "unit": "imperial"
+  },
+  "Miami": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Miami-dade"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 25.779,
+   "lon": -80.1982,
+   "other_candidates": [
+    "AZ",
+    "FL",
+    "IN",
+    "MO",
+    "NM",
+    "OK",
+    "TX",
+    "WV"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "FL",
+   "unit": "imperial"
+  },
+  "Milwaukee": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Milwaukee"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 43.0343,
+   "lon": -87.9151,
+   "other_candidates": [
+    "NC",
+    "WI"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "WI",
+   "unit": "imperial"
+  },
+  "Minneapolis": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Anoka",
+    "Hennepin"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 45.0165,
+   "lon": -93.2572,
+   "other_candidates": [
+    "KS",
+    "MN",
+    "NC"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 2,
+   "state": "MN",
+   "unit": "imperial"
+  },
+  "NYC": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "New York"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 40.7484,
+   "lon": -73.9967,
+   "other_candidates": [
+    "NY"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "NY",
+   "unit": "imperial"
+  },
+  "Napa": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Napa"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 38.3281,
+   "lon": -122.3055,
+   "other_candidates": [
+    "CA"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "CA",
+   "unit": "imperial"
+  },
+  "New Orleans": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Jefferson",
+    "Orleans"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 29.9618,
+   "lon": -90.1181,
+   "other_candidates": [
+    "LA"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 2,
+   "state": "LA",
+   "unit": "imperial"
+  },
+  "New York City": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "New York"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 40.7484,
+   "lon": -73.9967,
+   "other_candidates": [
+    "NY"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "NY",
+   "unit": "imperial"
+  },
+  "Newark": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Essex"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 40.7308,
+   "lon": -74.1744,
+   "other_candidates": [
+    "AR",
+    "CA",
+    "DE",
+    "IL",
+    "MD",
+    "MO",
+    "NJ",
+    "NY",
+    "OH",
+    "TX"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "NJ",
+   "unit": "imperial"
+  },
+  "Oklahoma City": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Cleveland"
+   ],
+   "dropped_outlier_rows": 1,
+   "lat": 35.3337,
+   "lon": -97.4922,
+   "other_candidates": [
+    "OK"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 2,
+   "state": "OK",
+   "unit": "imperial"
+  },
+  "Orlando": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Brevard"
+   ],
+   "dropped_outlier_rows": 1,
+   "lat": 28.4988,
+   "lon": -80.5825,
+   "other_candidates": [
+    "FL",
+    "KY",
+    "OK",
+    "WV"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 2,
+   "state": "FL",
+   "unit": "imperial"
+  },
+  "Philadelphia": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Philadelphia"
+   ],
+   "dropped_outlier_rows": 1,
+   "lat": 40.1162,
+   "lon": -75.0141,
+   "other_candidates": [
+    "MO",
+    "MS",
+    "NY",
+    "PA",
+    "TN"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 2,
+   "state": "PA",
+   "unit": "imperial"
+  },
+  "Phoenix": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Maricopa"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 33.451,
+   "lon": -112.0685,
+   "other_candidates": [
+    "AZ",
+    "MD",
+    "NY",
+    "OR"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "AZ",
+   "unit": "imperial"
+  },
+  "Pittsburgh": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Allegheny"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 40.4745,
+   "lon": -79.9525,
+   "other_candidates": [
+    "PA"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "PA",
+   "unit": "imperial"
+  },
+  "Providence": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Providence"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 41.8255,
+   "lon": -71.4114,
+   "other_candidates": [
+    "KY",
+    "NC",
+    "RI",
+    "UT"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "RI",
+   "unit": "imperial"
+  },
+  "Salt Lake City": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Salt Lake"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 40.7559,
+   "lon": -111.8967,
+   "other_candidates": [
+    "UT"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "UT",
+   "unit": "imperial"
+  },
+  "San Antonio": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Bexar"
+   ],
+   "dropped_outlier_rows": 1,
+   "lat": 29.4685,
+   "lon": -98.5264,
+   "other_candidates": [
+    "FL",
+    "NM",
+    "PR",
+    "TX"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 2,
+   "state": "TX",
+   "unit": "imperial"
+  },
+  "San Francisco": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "San Francisco"
+   ],
+   "dropped_outlier_rows": 1,
+   "lat": 37.775,
+   "lon": -122.4183,
+   "other_candidates": [
+    "CA"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 2,
+   "state": "CA",
+   "unit": "imperial"
+  },
+  "Seattle": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "King"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 47.6114,
+   "lon": -122.3305,
+   "other_candidates": [
+    "WA"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "WA",
+   "unit": "imperial"
+  },
+  "Seoul": {
+   "ambiguous": false,
+   "lat": 37.57,
+   "lon": 126.98,
+   "other_candidates": [],
+   "selection": "curated: pre-existing weather.py value",
+   "state": null,
+   "unit": "imperial"
+  },
+  "Springfield": {
+   "ambiguous": true,
+   "lat": null,
+   "lon": null,
+   "note": "multiple distinct metros share this name; the model layer must refuse to trade it",
+   "other_candidates": [
+    "AR",
+    "CO",
+    "GA",
+    "ID",
+    "IL",
+    "KY",
+    "LA",
+    "MA",
+    "ME",
+    "MN",
+    "MO",
+    "NE",
+    "NH",
+    "NJ",
+    "OH",
+    "OR",
+    "PA",
+    "SC",
+    "SD",
+    "TN",
+    "VA",
+    "VT",
+    "WI",
+    "WV"
+   ],
+   "selection": "refused",
+   "state": null
+  },
+  "S\u00e3o Paulo": {
+   "ambiguous": false,
+   "lat": -23.55,
+   "lon": -46.63,
+   "other_candidates": [],
+   "selection": "curated: pre-existing weather.py value",
+   "state": null,
+   "unit": "imperial"
+  },
+  "Tampa": {
+   "ambiguous": false,
+   "cluster_counties": [
+    ""
+   ],
+   "dropped_outlier_rows": 1,
+   "lat": 28.0879,
+   "lon": -82.4593,
+   "other_candidates": [
+    "FL",
+    "KS"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 2,
+   "state": "FL",
+   "unit": "imperial"
+  },
+  "Tokyo": {
+   "ambiguous": false,
+   "lat": 35.68,
+   "lon": 139.69,
+   "other_candidates": [],
+   "selection": "curated: pre-existing weather.py value",
+   "state": null,
+   "unit": "imperial"
+  },
+  "Trenton": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "",
+    "Mercer"
+   ],
+   "dropped_outlier_rows": 1,
+   "lat": 40.2169,
+   "lon": -74.7433,
+   "other_candidates": [
+    "AL",
+    "FL",
+    "GA",
+    "IL",
+    "KY",
+    "MI",
+    "MO",
+    "NC",
+    "ND",
+    "NE",
+    "NJ",
+    "OH",
+    "SC",
+    "TN",
+    "TX",
+    "UT"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 3,
+   "state": "NJ",
+   "unit": "imperial"
+  },
+  "Washington DC": {
+   "ambiguous": false,
+   "lat": 38.9072,
+   "lon": -77.0369,
+   "other_candidates": [],
+   "selection": "curated:district centroid",
+   "state": null,
+   "unit": "imperial"
+  },
+  "West Palm Beach": {
+   "ambiguous": false,
+   "cluster_counties": [
+    "Palm Beach"
+   ],
+   "dropped_outlier_rows": 0,
+   "lat": 26.714,
+   "lon": -80.0659,
+   "other_candidates": [
+    "FL"
+   ],
+   "selection": "largest 0.1-deg cluster of county rows",
+   "source_rows": 1,
+   "state": "FL",
+   "unit": "imperial"
+  }
+ }
+}

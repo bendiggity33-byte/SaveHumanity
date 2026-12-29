@@ -54,7 +54,9 @@ CREATE TABLE IF NOT EXISTS markets (
   yes_bid REAL, yes_ask REAL, yes_mid REAL, last_price REAL,
   open_interest INTEGER, volume INTEGER, close_time TEXT,
   game_id TEXT, market_kind TEXT, side_team TEXT, line REAL,
-  source TEXT, retrieved_at REAL);
+  source TEXT, retrieved_at REAL,
+  rules_primary TEXT, rules_secondary TEXT, market_status TEXT,
+  result TEXT, expiration_value TEXT, settlement_sources TEXT);
 CREATE TABLE IF NOT EXISTS price_ticks (
   id INTEGER PRIMARY KEY AUTOINCREMENT, ticker TEXT NOT NULL, ts REAL NOT NULL,
   seconds_to_close REAL, yes_bid REAL, yes_ask REAL, yes_mid REAL, last_price REAL,
@@ -152,6 +154,16 @@ def _migrate(conn) -> None:
     cols = {r[1] for r in conn.execute("PRAGMA table_info(markets)")}
     if cols and "price_ranges" not in cols:
         conn.execute("ALTER TABLE markets ADD COLUMN price_ranges TEXT")
+    # 2026-12-29 (session arena/00b08ac8): settlement-rule capture. The demo
+    # Get Markets payload carries rules_primary/rules_secondary/status/result/
+    # expiration_value; without them the DB could not verify a contract's
+    # settlement semantics, so every non-sports model would have rested on an
+    # assumption. Stored verbatim, never paraphrased.
+    for col, decl in (("rules_primary", "TEXT"), ("rules_secondary", "TEXT"),
+                      ("market_status", "TEXT"), ("result", "TEXT"),
+                      ("expiration_value", "TEXT"), ("settlement_sources", "TEXT")):
+        if cols and col not in cols:
+            conn.execute(f"ALTER TABLE markets ADD COLUMN {col} {decl}")
     sim_cols = {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}
     if sim_cols and "estimator_c_home_win" not in sim_cols:
         conn.execute("ALTER TABLE simulations ADD COLUMN estimator_c_home_win REAL")

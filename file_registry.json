@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2392,
+  "count": 2399,
   "files": [
     {
       "bytes": 359,
@@ -141,6 +141,13 @@
       "path": ".github/workflows/h4f5a488e23a__daily_pipeline.yml",
       "sha256": "d13ca25bfbefb54f3590c4f70e06181d16943c6d63934ba93dd5d4adaa397a76",
       "unique_id": "sh-d13ca25bfbefb54f"
+    },
+    {
+      "bytes": 3262,
+      "logical_name": ".github/workflows/h6a1f0d93c4__weather_normals_collect__sh4c8a1f2e.yml",
+      "path": ".github/workflows/h6a1f0d93c4__weather_normals_collect__sh4c8a1f2e.yml",
+      "sha256": "5a692df0f5dacbe24b25df2e8478ab1b8cb4aaa4adcae9e968bd7df4be8707ab",
+      "unique_id": "sh-5a692df0f5dacbe2"
     },
     {
       "bytes": 1624,
@@ -8361,6 +8368,13 @@
       "unique_id": "sh-bb5172df0ed17f96"
     },
     {
+      "bytes": 17494,
+      "logical_name": "data/weather_city_coords__sh4c8a1f2e.json",
+      "path": "data/weather_city_coords__sh4c8a1f2e.json",
+      "sha256": "322675791e3fb5e28a3657323b45f6d9fa70a41ecce81d4af8b62b4fae0d9a40",
+      "unique_id": "sh-322675791e3fb5e2"
+    },
+    {
       "bytes": 5152,
       "logical_name": "data/weather_last_forecast_sh29a796d5f4b0778d3.json",
       "path": "data/weather_last_forecast_sh29a796d5f4b0778d3.json",
@@ -8921,11 +8935,11 @@
       "unique_id": "sh-9d9b642539311f29"
     },
     {
-      "bytes": 0,
+      "bytes": 2324,
       "logical_name": "pipeline_summary.json",
       "path": "pipeline_summary.json",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "unique_id": "sh-e3b0c44298fc1c14"
+      "sha256": "09548a924e7a8212059fea09d5e7dccce8f4d1f58e1c97fa7b21abde8c1a997b",
+      "unique_id": "sh-09548a924e7a8212"
     },
     {
       "bytes": 2425,
@@ -11854,6 +11868,13 @@
       "unique_id": "sh-0ec09758bbd8769a"
     },
     {
+      "bytes": 14101,
+      "logical_name": "savehumanity/category_signals.py",
+      "path": "savehumanity/category_signals.py",
+      "sha256": "6d6346b77009523a751b2482f5e5c493f218e307d68f021fc61f3121cabc0cfa",
+      "unique_id": "sh-6d6346b77009523a"
+    },
+    {
       "bytes": 27370,
       "logical_name": "savehumanity/collectors.py",
       "path": "savehumanity/collectors.py",
@@ -11882,11 +11903,11 @@
       "unique_id": "sh-f09b859dc0da36f6"
     },
     {
-      "bytes": 9555,
+      "bytes": 10386,
       "logical_name": "savehumanity/db.py",
       "path": "savehumanity/db.py",
-      "sha256": "1724863af9a735a6482ddb98325363e666ecdb0bc4ac3f8dd36275c685cdedc9",
-      "unique_id": "sh-1724863af9a735a6"
+      "sha256": "a25b59e1ca21ef53c1272f1f8864a61b9c0d1fef879afcc1a2f4c0fa11691aa9",
+      "unique_id": "sh-a25b59e1ca21ef53"
     },
     {
       "bytes": 31500,
@@ -11980,11 +12001,11 @@
       "unique_id": "sh-1ce84eabf263bd1e"
     },
     {
-      "bytes": 14898,
+      "bytes": 16482,
       "logical_name": "savehumanity/kalshi_markets.py",
       "path": "savehumanity/kalshi_markets.py",
-      "sha256": "2d8a1f65fd9900b6b1938b87da6b6a8d0bbc38da6d46d375b109f46c8dde778a",
-      "unique_id": "sh-2d8a1f65fd9900b6"
+      "sha256": "98ec0a6af4353be6cf4d834b659c713d25bbf8b8f00c90bea226e7088e96e8ae",
+      "unique_id": "sh-98ec0a6af4353be6"
     },
     {
       "bytes": 3123,
@@ -12029,11 +12050,11 @@
       "unique_id": "sh-82fb7b32c98711a2"
     },
     {
-      "bytes": 58703,
+      "bytes": 59966,
       "logical_name": "savehumanity/pipeline.py",
       "path": "savehumanity/pipeline.py",
-      "sha256": "9ffa1957bd84dc00af15e3696691d7d8999726439785189f975325fcc8a6e5e8",
-      "unique_id": "sh-9ffa1957bd84dc00"
+      "sha256": "c8efcd5bded8d092d697672b0929983e26d9326ba9628f71f9262a21523c16a3",
+      "unique_id": "sh-c8efcd5bded8d092"
     },
     {
       "bytes": 20770,
@@ -12169,11 +12190,18 @@
       "unique_id": "sh-8c01e72cc1fdd8b8"
     },
     {
-      "bytes": 17233,
+      "bytes": 20607,
       "logical_name": "savehumanity/weather.py",
       "path": "savehumanity/weather.py",
-      "sha256": "4b1b050fa175d21a30acb0009744d1b63dea48746ba454ebf77715106a9c7157",
-      "unique_id": "sh-4b1b050fa175d21a"
+      "sha256": "9388ecf85c3dc841de71cc60afa006d9860f0ed210c80da15ce204938f0a8f56",
+      "unique_id": "sh-9388ecf85c3dc841"
+    },
+    {
+      "bytes": 11381,
+      "logical_name": "savehumanity/weather_normals.py",
+      "path": "savehumanity/weather_normals.py",
+      "sha256": "ebf5ed82c6e3d8163a17052e010cbc85d499983ec918b12657d83fc6561e887d",
+      "unique_id": "sh-ebf5ed82c6e3d816"
     },
     {
       "bytes": 425,
@@ -12412,6 +12440,20 @@
       "path": "scripts/h385f96db__price_integrity_probe.py",
       "sha256": "1d08796aeb88ce12b3c7f0cfc303d78e04d05a46e179be42c99bfdb71060741f",
       "unique_id": "sh-1d08796aeb88ce12"
+    },
+    {
+      "bytes": 9079,
+      "logical_name": "scripts/h4d19c7a2b__build_weather_city_coords.py",
+      "path": "scripts/h4d19c7a2b__build_weather_city_coords.py",
+      "sha256": "8d454f851820f2dbd0d89e580100cd7abe21b3327974df3aa14ee2d79eac23ba",
+      "unique_id": "sh-8d454f851820f2db"
+    },
+    {
+      "bytes": 8173,
+      "logical_name": "scripts/h6a1f0d93c4__collect_weather_normals.py",
+      "path": "scripts/h6a1f0d93c4__collect_weather_normals.py",
+      "sha256": "80b210ffe067a5bf15a1ca069937112e1f3b08502da01105b6a6e3ca704e1342",
+      "unique_id": "sh-80b210ffe067a5bf"
     },
     {
       "bytes": 9142,
@@ -15977,6 +16019,13 @@
       "unique_id": "sh-c881a5caf8d5f9ce"
     },
     {
+      "bytes": 9401,
+      "logical_name": "tests/h5d2e9b17a4__test_weather_normals.py",
+      "path": "tests/h5d2e9b17a4__test_weather_normals.py",
+      "sha256": "2702a117b803862b7593b25e4a5c346c54d13f1eaf62175f486371fa1eb96cab",
+      "unique_id": "sh-2702a117b803862b"
+    },
+    {
       "bytes": 1334,
       "logical_name": "tests/h6401e958518__test_staking.py",
       "path": "tests/h6401e958518__test_staking.py",
@@ -16855,13 +16904,6 @@
     },
     {
       "paths": [
-        "docs/.nojekyll",
-        "pipeline_summary.json"
-      ],
-      "unique_id": "sh-e3b0c44298fc1c14"
-    },
-    {
-      "paths": [
         "reports/DAILY_SLATE.md",
         "reports/snapshots/DAILY_SLATE__sh-8d44e8f52e2d8bd5.md"
       ],
@@ -17051,7 +17093,7 @@
     },
     {
       "paths": [
-        "pipeline_summary.json",
+        "docs/.nojekyll",
         "tools/__init__.py"
       ],
       "unique_id": "sh-e3b0c44298fc1c14"

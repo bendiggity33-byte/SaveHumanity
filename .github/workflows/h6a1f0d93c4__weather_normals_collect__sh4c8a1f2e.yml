@@ -1,0 +1,81 @@
+name: Weather normals collection (ERA5 climatology)
+# UID: h6a1f0d93c4__weather_normals_collect__sh4c8a1f2e
+# Session arena/00b08ac8-savehumanity, 2026-12-29.
+#
+# Why a separate workflow: the sandbox has no egress to open-meteo, and the
+# canonical 15-minute cycle must stay short (25 min timeout). Climatology is a
+# slow-moving input (a 10-year ERA5 window), so it is collected on its own
+# schedule into the SAME canonical DB the pipeline reads.
+#
+# Data written (durable, committed back):
+#   weather_normals_daily  raw daily precipitation per city/day (audit trail)
+#   weather_normals        p_rain_day + year-level bootstrap SE per (city, month)
+#   reports/WEATHER_NORMALS_COLLECTION.md, data/weather_normals_collection__*.json
+on:
+  schedule:
+    - cron: "23 6 * * 1"        # Mondays 06:23 UTC
+  workflow_dispatch:
+    inputs:
+      first_year:
+        description: "First ERA5 year"
+        default: "2016"
+      last_year:
+        description: "Last ERA5 year"
+        default: "2025"
+      max_requests:
+        description: "Hard cap on HTTP requests this run"
+        default: "900"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: savehumanity-write      # same group as the canonical cycle: never race a DB push
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install requests
+      - name: Collect ERA5 climatology
+        run: |
+          python scripts/h6a1f0d93c4__collect_weather_normals.py \
+            --first-year "${{ inputs.first_year || '2016' }}" \
+            --last-year "${{ inputs.last_year || '2025' }}" \
+            --max-requests "${{ inputs.max_requests || '900' }}"
+      - name: Commit artifacts (DB + report), retry with rebase
+        run: |
+          BR="${GITHUB_REF_NAME}"
+          git config user.name "savehumanity-bot"
+          git config user.email "bot@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$BR" || true
+            git rebase --autostash "origin/$BR" || {
+              git rebase --abort || true
+              sleep $((attempt * 5)); continue; }
+            git add data/savehumanity.db data/weather_normals_collection__sh4c8a1f2e.json \
+                    reports/WEATHER_NORMALS_COLLECTION.md file_registry.json 2>/dev/null || true
+            if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+            git commit -q -m "data: ERA5 weather normals $(date -u +%Y-%m-%dT%H:%M:%SZ) [collect] [skip ci]" || true
+            if git push origin "HEAD:$BR"; then echo pushed; exit 0; fi
+            sleep $((attempt * 5))
+          done
+          echo "::warning::weather normals push failed after 5 attempts; artifacts kept as workflow artifact"
+      - name: Upload summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weather-normals-summary
+          path: |
+            data/weather_normals_collection__sh4c8a1f2e.json
+            reports/WEATHER_NORMALS_COLLECTION.md
+          if-no-files-found: ignore

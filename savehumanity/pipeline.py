@@ -267,6 +267,27 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
                        "open trades remain open; official-final path unaffected",
                        "see traceback in run summary", status="open")
 
+    # 5c) Non-sports category models (session arena/00b08ac8, 2026-12-29).
+    # Weather rain contracts are priced from stored ERA5 climatology + (when
+    # available) forecast POPs, then judged by the SAME ten-gate market_slate
+    # roster. Evidence substitution per slot is documented in
+    # savehumanity/category_signals.py; absence of climatology or of an
+    # independent second estimator fails closed, so no BET can be manufactured
+    # by a missing input.
+    try:
+        from .category_signals import evaluate_rain_month
+        summary["category_weather"] = evaluate_rain_month(
+            conn, cfg, mode=mode, kalshi_client=kalshi_client, summary=summary)
+        summary["signals"] += summary["category_weather"].get("weather_rain_month_signals", 0)
+    except Exception as e:
+        summary["errors"].append(f"category weather pass: {e}")
+        log_limitation(conn, "category_models",
+                       f"weather rain-month pass failed: {e}",
+                       "no weather-category signals this run; sports path unaffected",
+                       "inspect category_signals.evaluate_rain_month", status="open")
+    if summary.get("errors") and any("category weather pass" in e for e in summary["errors"]):
+        conn.commit()
+
     # 6) suggestions from OOS performance
     suggest_strategy_changes(conn, eval_state)
 
