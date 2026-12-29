@@ -1,0 +1,32 @@
+{
+ "credentials_present": true,
+ "errors": [
+  "open listing failed: KalshiError: HTTP 410 GET /markets?limit=200&status=open&mve_filter=exclude: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with th",
+  "settled listing failed: KalshiError: HTTP 410 GET /markets?limit=200&status=settled&mve_filter=exclude: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co w",
+  "series KXRAINSHARD2: KalshiError",
+  "series KXRAINPHILM: KalshiError",
+  "series KXRAINWPBM: KalshiError",
+  "series KXRAINTTNM: KalshiError",
+  "series KXRAINTPAM: KalshiError",
+  "series KXRAINSTLM: KalshiError",
+  "series KXRAINSLCM: KalshiError",
+  "series KXRAINSGFM: KalshiError",
+  "series KXRAINSFOM: KalshiError",
+  "series KXRAINSEAM: KalshiError",
+  "series KXTEMPNYCHS: KalshiError",
+  "series KXTEMPMIAH: KalshiError",
+  "series KXTEMPLAXHS: KalshiError",
+  "series KXTEMPCHIHS: KalshiError",
+  "series KXNBAGAME: KalshiError",
+  "series KXNFLGAME: KalshiError",
+  "series KXNCAAFGAME: KalshiError",
+  "series KXNCAAMBGAME: KalshiError",
+  "series KXNCAAWBGAME: KalshiError"
+ ],
+ "fetched": 0,
+ "finished_at": "2026-12-29T04:20:48Z",
+ "series": {},
+ "started_at": "2026-12-29T04:20:45Z",
+ "with_rules": 0,
+ "written": 0
+}
