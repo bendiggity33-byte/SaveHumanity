@@ -1322,8 +1322,8 @@
       "bytes": 1834,
       "logical_name": "auth_check_summary.json",
       "path": "auth_check_summary.json",
-      "sha256": "cefb4392f286d29466765768eec0643c20681e6ef78a90e90366cd6ed151b46b",
-      "unique_id": "sh-cefb4392f286d294"
+      "sha256": "92f0d2077115f5e3f4f1dff9b5ed3bedbe3f2a219ac5be54fd7384bd2b9aa98f",
+      "unique_id": "sh-92f0d2077115f5e3"
     },
     {
       "bytes": 739,
@@ -7748,8 +7748,8 @@
       "bytes": 249,
       "logical_name": "data/live_tracker_status.json",
       "path": "data/live_tracker_status.json",
-      "sha256": "3a4397aa82f69685293b00d020485df514be64f30f0faf50b405ed0afe5b8188",
-      "unique_id": "sh-3a4397aa82f69685"
+      "sha256": "db809f7bee5d1e9683dcec0935e2bd10a2fb99df7e8e5aa0e7afba277486a60f",
+      "unique_id": "sh-db809f7bee5d1e96"
     },
     {
       "bytes": 6203,
@@ -9278,11 +9278,11 @@
       "unique_id": "sh-5184f41f14e11519"
     },
     {
-      "bytes": 31244288,
+      "bytes": 31510528,
       "logical_name": "data/savehumanity.db",
       "path": "data/savehumanity.db",
-      "sha256": "c1e63ab21c4e425d6c6b6e11748313eb03150bc1014e867d9c524d50f057b3bb",
-      "unique_id": "sh-c1e63ab21c4e425d"
+      "sha256": "509db33381a3577ae05211e29dc5b93b64ec519092ee24cc5d8a7bea3a1dec6d",
+      "unique_id": "sh-509db33381a3577a"
     },
     {
       "bytes": 1937408,
@@ -10356,11 +10356,11 @@
       "unique_id": "sh-9d9b642539311f29"
     },
     {
-      "bytes": 2409,
+      "bytes": 0,
       "logical_name": "pipeline_summary.json",
       "path": "pipeline_summary.json",
-      "sha256": "f400f85ce27cd636c03bc07a81e285e0c898759f216314fd5be2ae1522a780dd",
-      "unique_id": "sh-f400f85ce27cd636"
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unique_id": "sh-e3b0c44298fc1c14"
     },
     {
       "bytes": 2425,
@@ -18654,6 +18654,13 @@
     },
     {
       "paths": [
+        "docs/.nojekyll",
+        "pipeline_summary.json"
+      ],
+      "unique_id": "sh-e3b0c44298fc1c14"
+    },
+    {
+      "paths": [
         "reports/DAILY_SLATE.md",
         "reports/snapshots/DAILY_SLATE__sh-e009da1e2e70d9c3.md"
       ],
@@ -18829,7 +18836,7 @@
     },
     {
       "paths": [
-        "docs/.nojekyll",
+        "pipeline_summary.json",
         "tools/__init__.py"
       ],
       "unique_id": "sh-e3b0c44298fc1c14"
