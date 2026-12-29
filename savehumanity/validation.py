@@ -29,7 +29,7 @@ import math
 import re
 import time
 
-from .config import Config, KALSHI_DEMO_BASE_URLS
+from .config import Config, KALSHI_DEMO_ALL_BASE_URLS
 
 
 # ---------------------------------------------------------------------------
@@ -378,7 +378,10 @@ def decision_from_gates(gates: list[dict], cfg: Config, hard_gates=None, *,
 # ---------------------------------------------------------------------------
 NBA_STATS_SOURCE = "stats.nba.com"
 NBA_INJURY_URL_PREFIX = "https://official.nba.com/"
-DEMO_MARKET_URL_PREFIXES = tuple(url.rstrip("/") + "/" for url in KALSHI_DEMO_BASE_URLS)
+# Accept provenance from every exact demo REST host: reads now use the
+# dedicated read host, while older batches and explicit shared-host compatibility
+# runs may name the trading or shared host.
+DEMO_MARKET_URL_PREFIXES = tuple(url.rstrip("/") + "/" for url in KALSHI_DEMO_ALL_BASE_URLS)
 
 
 def _has_ingestion(conn, kind: str, *, sha256: str | None = None,

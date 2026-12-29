@@ -6,10 +6,28 @@ import os
 from dataclasses import dataclass, field
 
 # --- Kalshi (DEMO ONLY — real-money trading is hard-disabled) ---
-KALSHI_DEMO_BASE_URLS = [
+# Kalshi split REST reads and writes on 2026-12-24.  Since the demo trading
+# host stopped accepting GETs on 2026-12-28, a single ``base_url`` is no
+# longer sufficient: public *and authenticated* GETs use the dedicated read
+# host, while POST/PUT/DELETE use the trading host.  Keep the old constant as
+# a backwards-compatible alias for write/trading callers and provenance
+# legacy defaults; do not use it to route reads.
+KALSHI_DEMO_READ_BASE_URLS = [
+    "https://external-api-read.demo.kalshi.co/trade-api/v2",
+    # The shared host remains supported by Kalshi and is useful for explicit
+    # compatibility overrides.  It is not the default when no base URL is supplied.
+    "https://demo-api.kalshi.co/trade-api/v2",
+]
+KALSHI_DEMO_WRITE_BASE_URLS = [
     "https://external-api.demo.kalshi.co/trade-api/v2",
     "https://demo-api.kalshi.co/trade-api/v2",
 ]
+KALSHI_DEMO_BASE_URLS = KALSHI_DEMO_WRITE_BASE_URLS
+KALSHI_DEMO_READ_BASE_URL = KALSHI_DEMO_READ_BASE_URLS[0]
+KALSHI_DEMO_WRITE_BASE_URL = KALSHI_DEMO_WRITE_BASE_URLS[0]
+KALSHI_DEMO_ALL_BASE_URLS = list(dict.fromkeys(
+    KALSHI_DEMO_READ_BASE_URLS + KALSHI_DEMO_WRITE_BASE_URLS
+))
 KALSHI_DEMO_WS_URLS = [
     "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
     "wss://demo-api.kalshi.co/trade-api/ws/v2",

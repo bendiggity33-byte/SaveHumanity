@@ -233,8 +233,11 @@ def kalshi_demo_auth_check(root: Path) -> dict:
     key_id = os.environ.get("KALSHI_KEY_ID", "")
     priv = os.environ.get("KALSHI_PRIVATE_KEY", "")
     result["credentials_present"] = bool(key_id and priv)
-    # 1) unauthenticated public probe (proves egress + demo host reachability)
-    probe_url = "https://external-api.demo.kalshi.co/trade-api/v2/markets?limit=1"
+    # 1) unauthenticated public probe (proves egress + demo host reachability).
+    # Kalshi moved every REST GET to the dedicated read host on 2026-12-28;
+    # do not probe the trading host, which now returns 410 for GETs.
+    from .config import KALSHI_DEMO_READ_BASE_URLS
+    probe_url = KALSHI_DEMO_READ_BASE_URLS[0] + "/markets?limit=1"
     try:
         req = urllib.request.Request(probe_url, headers={"Accept": "application/json"})
         with urllib.request.urlopen(req, timeout=10) as resp:  # noqa: S310 (fixed demo host)
@@ -243,16 +246,20 @@ def kalshi_demo_auth_check(root: Path) -> dict:
                                       "body_preview": body[:300]}
     except Exception as exc:  # egress may be allowlisted to GitHub/PyPI in some sandboxes
         result["public_probe"] = {"url": probe_url, "error": f"{type(exc).__name__}: {exc}"}
-    # 2) signed read-only check via the canonical demo-only client
+    # 2) signed read-only check via the canonical demo-only client.  Use the
+    # sanitized probe so account figures and credentials cannot leak into the
+    # cycle log or its persisted summary.
     if result["credentials_present"]:
         try:
-            from .kalshi_client import KalshiDemoClient
-            from .signing import normalize_pem
-            client = KalshiDemoClient(key_id=key_id,
-                                      private_key_pem=normalize_pem(priv))
-            result["signed_check"] = client.auth_check()
+            from .auth_check import probe
+            check = probe(key_id=key_id, private_key_pem=priv)
+            result["signed_check"] = {"ok": bool(check.get("authenticated")), **check}
         except Exception as exc:
-            result["signed_check"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+            from .auth_check import _redact
+            result["signed_check"] = {
+                "ok": False,
+                "error": _redact(f"{type(exc).__name__}: {exc}", (key_id, priv)),
+            }
     else:
         result["signed_check"] = {"ok": False,
                                   "error": "KALSHI_KEY_ID/KALSHI_PRIVATE_KEY not set in this environment; "
@@ -279,12 +286,12 @@ def try_place_demo_order(*, ticker, side_yes: bool, price, contracts,
     priv = os.environ.get("KALSHI_PRIVATE_KEY", "")
     if key_id and priv and contracts >= 1:
         try:
-            from .kalshi_client import KalshiDemoClient
+            from .kalshi_client import KalshiClient
             from .signing import normalize_pem
-            client = KalshiDemoClient(key_id=key_id, private_key_pem=normalize_pem(priv))
+            client = KalshiClient(key_id=key_id, private_key_pem=normalize_pem(priv))
             resp = client.place_order(ticker=ticker, action="buy",
                                       side="yes" if side_yes else "no",
-                                      count=int(contracts), price_dollars=float(price),
+                                      count=int(contracts), yes_price_dollars=float(price),
                                       client_order_id=client_order_id)
             return {"status": "PLACED_DEMO", "client_order_id": client_order_id,
                     "response": resp}
@@ -1033,7 +1040,7 @@ def freeze_preregistration(root: Path, ledger: Ledger) -> Path:
                      "NCAA Women's Basketball", "Kalshi weather/culture/crypto/elections/politics/tech/science/",
                      "mentions/economics/commodities/finance/companies/perps/invest (price-time research universe)"],
         "settlement_rule": "Official final score / Kalshi finalized result only; settle once, from verified finals; YES pays $1.",
-        "venue": "Kalshi DEMO only (https://external-api.demo.kalshi.co/trade-api/v2). Real money hard-disabled.",
+        "venue": "Kalshi DEMO only (GET: https://external-api-read.demo.kalshi.co/trade-api/v2; writes: https://external-api.demo.kalshi.co/trade-api/v2). Real money hard-disabled.",
         "exit_rule": "Hold to settlement unless pre-registered exit triggers fire (see savehumanity/exits.py).",
     }
     blob = json.dumps(spec, indent=2, sort_keys=True)

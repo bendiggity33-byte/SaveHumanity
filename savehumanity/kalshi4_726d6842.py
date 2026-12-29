@@ -899,24 +899,48 @@ def collect_live(out_path: str, dates=("20261228",), leagues=("nba", "nfl", "men
                         "sha256": hashlib.sha256(raw).hexdigest(), "session": SESSION,
                         "payload": payload})
 
-    # --- Kalshi DEMO read-only (markets + settled sweep) ---
+    # --- Kalshi DEMO read-only (public reads + optional signed auth) ---
+    # Public GETs work without secrets and now belong on the dedicated read
+    # host.  Do not make the entire collection depend on account credentials:
+    # a missing/invalid signed key must not suppress public market collection.
+    from .auth_check import _payload_keys, _redact
+    from .kalshi_client import KalshiClient
+    key_id = os.environ.get("KALSHI_KEY_ID", "")
+    pem = os.environ.get("KALSHI_PRIVATE_KEY", "")
+
+    def kalshi_error(leg: str, exc: Exception) -> str:
+        return _redact(f"kalshi_demo {leg}: {type(exc).__name__}: {exc}", (key_id, pem))
+
     try:
-        from .kalshi_client import KalshiClient  # canonical demo-only client
-        key_id = os.environ.get("KALSHI_KEY_ID", "")
-        pem = os.environ.get("KALSHI_PRIVATE_KEY", "")
-        if key_id and pem:
-            client = KalshiClient(key_id=key_id, private_key_pem=pem)
-            emit("kalshi_demo_exchange_status", "GET /exchange/status", client.exchange_status())
-            mk = client.get_markets(status="open", limit=100)
-            emit("kalshi_demo_markets_open", "GET /markets?status=open&limit=100", mk)
-            bal = client.get_balance()
-            # balance payload may contain account figures; store only schema keys count
-            emit("kalshi_demo_balance_schema", "GET /portfolio/balance",
-                 {"keys": sorted(bal.keys()) if isinstance(bal, dict) else type(bal).__name__})
-        else:
-            errors.append("kalshi_demo: KALSHI_KEY_ID/KALSHI_PRIVATE_KEY not set in env; signed read-only collection skipped (unsigned demo GETs are not reliable)")
+        public_client = KalshiClient()
+        read_base = public_client.read_base_url
+        try:
+            emit("kalshi_demo_exchange_status", read_base + "/exchange/status",
+                 public_client.exchange_status())
+        except Exception as e:  # noqa: BLE001 - retain other public legs
+            errors.append(kalshi_error("public exchange status", e))
+        try:
+            mk = public_client.get_markets(status="open", limit=100)
+            emit("kalshi_demo_markets_open",
+                 read_base + "/markets?limit=100&status=open", mk)
+        except Exception as e:  # noqa: BLE001 - retain other public legs
+            errors.append(kalshi_error("public markets", e))
     except Exception as e:  # noqa: BLE001 - recorded, never hidden
-        errors.append(f"kalshi_demo: {type(e).__name__}: {e}")
+        errors.append(kalshi_error("public client", e))
+
+    if key_id and pem:
+        try:
+            auth_client = KalshiClient(key_id=key_id, private_key_pem=pem)
+            bal = auth_client.get_balance()
+            # The balance response can contain account figures.  Persist only
+            # non-sensitive schema keys, never the response values.
+            emit("kalshi_demo_balance_schema",
+                 auth_client.read_base_url + "/portfolio/balance",
+                 {"keys": _payload_keys(bal)})
+        except Exception as e:  # noqa: BLE001 - public data remains usable
+            errors.append(kalshi_error("signed balance", e))
+    else:
+        errors.append("kalshi_demo: signed balance check skipped because KALSHI_KEY_ID/KALSHI_PRIVATE_KEY are not set; public reads were still attempted")
 
     # --- ESPN scoreboards/finals (public, official league feeds) ---
     espn_path = {"nba": "basketball/nba", "nfl": "football/nfl",
@@ -962,12 +986,18 @@ def demo_auth_check() -> dict:
     if not os.environ.get("KALSHI_KEY_ID") or not os.environ.get("KALSHI_PRIVATE_KEY"):
         return {"authenticated": False, "reason": "KALSHI_KEY_ID/KALSHI_PRIVATE_KEY not set in this environment (secrets live in GitHub Actions; see workflow). No order attempted."}
     try:
-        from .kalshi_client import KalshiClient
-        client = KalshiClient(key_id=os.environ["KALSHI_KEY_ID"],
-                              private_key_pem=os.environ["KALSHI_PRIVATE_KEY"])
-        return {"authenticated": True, "auth_check": client.auth_check()}
+        from .auth_check import probe
+        key_id = os.environ["KALSHI_KEY_ID"]
+        pem = os.environ["KALSHI_PRIVATE_KEY"]
+        result = probe(key_id=key_id, private_key_pem=pem)
+        return {"authenticated": bool(result.get("authenticated")),
+                "auth_check": result}
     except Exception as e:  # noqa: BLE001
-        return {"authenticated": False, "reason": f"{type(e).__name__}: {e}"}
+        from .auth_check import _redact
+        return {"authenticated": False,
+                "reason": _redact(f"{type(e).__name__}: {e}",
+                                  (os.environ.get("KALSHI_KEY_ID") or "",
+                                   os.environ.get("KALSHI_PRIVATE_KEY") or ""))}
 
 
 def deterministic_client_order_id(strategy_id: str, ticker: str, signal_id) -> str:

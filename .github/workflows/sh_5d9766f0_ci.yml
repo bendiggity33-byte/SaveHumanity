@@ -81,8 +81,8 @@ jobs:
               'KALSHI-ACCESS-SIGNATURE': sig,
               'KALSHI-ACCESS-TIMESTAMP': ts,
           }
-          r = requests.get('https://external-api.demo.kalshi.co' + path, headers=headers, timeout=15)
-          st = requests.get('https://external-api.demo.kalshi.co/trade-api/v2/exchange/status', timeout=15)
+          r = requests.get('https://external-api-read.demo.kalshi.co' + path, headers=headers, timeout=15)
+          st = requests.get('https://external-api-read.demo.kalshi.co/trade-api/v2/exchange/status', timeout=15)
           print(json.dumps({
               'secrets_present': True,
               'balance_http_status': r.status_code,

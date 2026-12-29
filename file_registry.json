@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2392,
+  "count": 2394,
   "files": [
     {
       "bytes": 359,
@@ -514,11 +514,11 @@
       "unique_id": "sh-6460797721d46ee3"
     },
     {
-      "bytes": 1782,
+      "bytes": 1787,
       "logical_name": ".github/workflows/sh8b476043__daily_slate_gates_audit__9f2c41a7.yml",
       "path": ".github/workflows/sh8b476043__daily_slate_gates_audit__9f2c41a7.yml",
-      "sha256": "ce98ba3f988d84e3cfff4cbbd701d9d62141f700e1278b4a570b1d7b3dd4178c",
-      "unique_id": "sh-ce98ba3f988d84e3"
+      "sha256": "835041751200bdda39eedf95682f95196ccbb6fa320c6f3b5acc885740bb19a5",
+      "unique_id": "sh-835041751200bdda"
     },
     {
       "bytes": 1742,
@@ -535,11 +535,11 @@
       "unique_id": "sh-150fa1fe5ef8b34c"
     },
     {
-      "bytes": 3120,
+      "bytes": 3335,
       "logical_name": ".github/workflows/sh_3dcf8352_rolling_refresh_and_settle.yml",
       "path": ".github/workflows/sh_3dcf8352_rolling_refresh_and_settle.yml",
-      "sha256": "579ab3fe1673b3ec07a02fafce0461f05681e2da9e08d5e934c2ea54f309dd02",
-      "unique_id": "sh-579ab3fe1673b3ec"
+      "sha256": "ac8fb5b60414769973acaa8c46a3f867a64efe452eb5db29798099a122d80a7b",
+      "unique_id": "sh-ac8fb5b604147699"
     },
     {
       "bytes": 1318,
@@ -549,11 +549,11 @@
       "unique_id": "sh-fcb4782b82f6cabb"
     },
     {
-      "bytes": 3462,
+      "bytes": 3472,
       "logical_name": ".github/workflows/sh_5d9766f0_ci.yml",
       "path": ".github/workflows/sh_5d9766f0_ci.yml",
-      "sha256": "335c60d748dd7fe7b2bdb79b97a43724674392d4d53cce60a996ffc9c90b8eb5",
-      "unique_id": "sh-335c60d748dd7fe7"
+      "sha256": "efc7d51006f2e69815530e9fb26a086d20181052b1432a41a1c9d9795a346408",
+      "unique_id": "sh-efc7d51006f2e698"
     },
     {
       "bytes": 3284,
@@ -680,6 +680,13 @@
       "path": "SESSION_LOG__a386f1d1.md",
       "sha256": "db665a40463c3bcefdb57d577c19f8d919fd22d17721e4ba344de94cef3b049a",
       "unique_id": "sh-db665a40463c3bce"
+    },
+    {
+      "bytes": 3444,
+      "logical_name": "SESSION_LOG__arena455654d5.md",
+      "path": "SESSION_LOG__arena455654d5.md",
+      "sha256": "f8eec3b7fa142ec94ad0009ddcb1ad0bbfefd4567d1c73f541791bac9ab197b9",
+      "unique_id": "sh-f8eec3b7fa142ec9"
     },
     {
       "bytes": 1606,
@@ -11833,11 +11840,11 @@
       "unique_id": "sh-62bdb959c4b5ef4c"
     },
     {
-      "bytes": 1661,
+      "bytes": 5963,
       "logical_name": "savehumanity/auth_check.py",
       "path": "savehumanity/auth_check.py",
-      "sha256": "9dfc50d546d84e522029f77a9b9d1c7bed2e5b67b8cc6a7b16f7915af271c992",
-      "unique_id": "sh-9dfc50d546d84e52"
+      "sha256": "d2e38097d59cb6d1148263b66b55ed083bcf48a904a38cd2496bdab31c886b69",
+      "unique_id": "sh-d2e38097d59cb6d1"
     },
     {
       "bytes": 4305,
@@ -11847,11 +11854,11 @@
       "unique_id": "sh-a552390f790abb27"
     },
     {
-      "bytes": 18664,
+      "bytes": 18785,
       "logical_name": "savehumanity/category_probe__sh41d75d7f.py",
       "path": "savehumanity/category_probe__sh41d75d7f.py",
-      "sha256": "0ec09758bbd8769a12a282f35bda9140aabc5a2cc8c4d6f144e19d53d25424b2",
-      "unique_id": "sh-0ec09758bbd8769a"
+      "sha256": "ec745786e5e085bc54a18b10c319cc4c84515c5dd2ab11e517fc99e07414368b",
+      "unique_id": "sh-ec745786e5e085bc"
     },
     {
       "bytes": 27370,
@@ -11861,11 +11868,11 @@
       "unique_id": "sh-a765ac7faad78e18"
     },
     {
-      "bytes": 16548,
+      "bytes": 17562,
       "logical_name": "savehumanity/config.py",
       "path": "savehumanity/config.py",
-      "sha256": "fb9aea7e8b2621af868f9c0a9d541a6e25955ce0f08666582710b7ae9dd4ffdf",
-      "unique_id": "sh-fb9aea7e8b2621af"
+      "sha256": "edeef8cf4d7f4ffe84ee0f3015fa3edb7ffafdcd5f1c9290e9ba05f9856ac1b2",
+      "unique_id": "sh-edeef8cf4d7f4ffe"
     },
     {
       "bytes": 30667,
@@ -11959,18 +11966,18 @@
       "unique_id": "sh-78436c79eb0a0932"
     },
     {
-      "bytes": 66178,
+      "bytes": 67465,
       "logical_name": "savehumanity/kalshi4_726d6842.py",
       "path": "savehumanity/kalshi4_726d6842.py",
-      "sha256": "548d83e37db89a3df4990e1f3c4ab62deb7f54ff20b1ee4ab790340306e1ecab",
-      "unique_id": "sh-548d83e37db89a3d"
+      "sha256": "0ac8823b10346a35a90eb70373c1d316de60aaac4a4edc217bccfd4640dadb3b",
+      "unique_id": "sh-0ac8823b10346a35"
     },
     {
-      "bytes": 21160,
+      "bytes": 27059,
       "logical_name": "savehumanity/kalshi_client.py",
       "path": "savehumanity/kalshi_client.py",
-      "sha256": "e85a02436716b59c822931feb336d5e32cdde30aae0b67eb4a89ba2ccb7e9008",
-      "unique_id": "sh-e85a02436716b59c"
+      "sha256": "15c5d1dc139e04977ade837c2b44a0c90237fa9ed5972f6c4e3633ab5a082a4d",
+      "unique_id": "sh-15c5d1dc139e0497"
     },
     {
       "bytes": 5395,
@@ -11980,11 +11987,11 @@
       "unique_id": "sh-1ce84eabf263bd1e"
     },
     {
-      "bytes": 14898,
+      "bytes": 15302,
       "logical_name": "savehumanity/kalshi_markets.py",
       "path": "savehumanity/kalshi_markets.py",
-      "sha256": "2d8a1f65fd9900b6b1938b87da6b6a8d0bbc38da6d46d375b109f46c8dde778a",
-      "unique_id": "sh-2d8a1f65fd9900b6"
+      "sha256": "901bbc9bbc54c9cf5fb02f79ec6d07e05c78cd88bab70c771acff9b8d1a3f4aa",
+      "unique_id": "sh-901bbc9bbc54c9cf"
     },
     {
       "bytes": 3123,
@@ -12015,11 +12022,11 @@
       "unique_id": "sh-942b17c4d2679f9c"
     },
     {
-      "bytes": 70707,
+      "bytes": 71102,
       "logical_name": "savehumanity/maxexec_c57367ad.py",
       "path": "savehumanity/maxexec_c57367ad.py",
-      "sha256": "ae72131ca236f398d8ef2c5eb5a362408d77d3c14a6b191628f5eefb7251165b",
-      "unique_id": "sh-ae72131ca236f398"
+      "sha256": "12d9f3007224a60b25d66bed90354c589dca7fe0c0ccc284d1515e71ffdd2d47",
+      "unique_id": "sh-12d9f3007224a60b"
     },
     {
       "bytes": 15082,
@@ -12029,11 +12036,11 @@
       "unique_id": "sh-82fb7b32c98711a2"
     },
     {
-      "bytes": 58703,
+      "bytes": 59387,
       "logical_name": "savehumanity/pipeline.py",
       "path": "savehumanity/pipeline.py",
-      "sha256": "9ffa1957bd84dc00af15e3696691d7d8999726439785189f975325fcc8a6e5e8",
-      "unique_id": "sh-9ffa1957bd84dc00"
+      "sha256": "fbea9ab97867605a511491af9b96fd379b50f5107cf62ee63441665bbe3534ce",
+      "unique_id": "sh-fbea9ab97867605a"
     },
     {
       "bytes": 20770,
@@ -12085,11 +12092,11 @@
       "unique_id": "sh-cd4f5fef71002952"
     },
     {
-      "bytes": 20561,
+      "bytes": 21204,
       "logical_name": "savehumanity/settled_history__sh04453c81.py",
       "path": "savehumanity/settled_history__sh04453c81.py",
-      "sha256": "77511d3f07e9346261c742078fa21a851f308fe4cd30eeb5c0a18994263d36b8",
-      "unique_id": "sh-77511d3f07e93462"
+      "sha256": "d30f5ec5d60b4e4ac135e04a8e04735632cd2ef0dda8f1772e6242d083a8b293",
+      "unique_id": "sh-d30f5ec5d60b4e4a"
     },
     {
       "bytes": 8263,
@@ -12162,11 +12169,11 @@
       "unique_id": "sh-52223bcb125870bd"
     },
     {
-      "bytes": 41469,
+      "bytes": 41674,
       "logical_name": "savehumanity/validation.py",
       "path": "savehumanity/validation.py",
-      "sha256": "8c01e72cc1fdd8b8adf2bcd439c20f00020435a4a78b0f2623409a3876c03c63",
-      "unique_id": "sh-8c01e72cc1fdd8b8"
+      "sha256": "591ef9a256edfc54de1073557a628abf6bbecb83ecf686740e4f1900981c1fe1",
+      "unique_id": "sh-591ef9a256edfc54"
     },
     {
       "bytes": 17233,
@@ -16068,6 +16075,13 @@
       "unique_id": "sh-e2d7a7b37a052306"
     },
     {
+      "bytes": 12214,
+      "logical_name": "tests/test_canonical_read_routing.py",
+      "path": "tests/test_canonical_read_routing.py",
+      "sha256": "15b3387cc3ae8ac9758ca3cc14c30b1c8724e95d2e31073bec752be65b333ef6",
+      "unique_id": "sh-15b3387cc3ae8ac9"
+    },
+    {
       "bytes": 20073,
       "logical_name": "tests/test_canonical_safety_66858f31.py",
       "path": "tests/test_canonical_safety_66858f31.py",
@@ -16855,13 +16869,6 @@
     },
     {
       "paths": [
-        "docs/.nojekyll",
-        "pipeline_summary.json"
-      ],
-      "unique_id": "sh-e3b0c44298fc1c14"
-    },
-    {
-      "paths": [
         "reports/DAILY_SLATE.md",
         "reports/snapshots/DAILY_SLATE__sh-8d44e8f52e2d8bd5.md"
       ],
@@ -16922,13 +16929,6 @@
         "reports/snapshots/WEATHER_RESEARCH__sh-53f626d6a46c9a49.md"
       ],
       "unique_id": "sh-53f626d6a46c9a49"
-    },
-    {
-      "paths": [
-        "savehumanity/auth_check.py",
-        "savehumanity_534a81c9/auth_check.py"
-      ],
-      "unique_id": "sh-9dfc50d546d84e52"
     },
     {
       "paths": [
@@ -17051,7 +17051,7 @@
     },
     {
       "paths": [
-        "pipeline_summary.json",
+        "docs/.nojekyll",
         "tools/__init__.py"
       ],
       "unique_id": "sh-e3b0c44298fc1c14"

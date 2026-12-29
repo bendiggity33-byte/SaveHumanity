@@ -42,8 +42,8 @@ import urllib.request
 from datetime import datetime, timezone
 from urllib.parse import quote, urlencode
 
-from .config import KALSHI_DEMO_BASE_URLS
-from .kalshi_client import _assert_demo_base_url
+from .config import KALSHI_DEMO_READ_BASE_URLS
+from .kalshi_client import _assert_demo_base_url, is_read_endpoint_moved
 
 DATA_DIR = os.path.join("data", "settled_history")
 MARKETS_PATH = os.path.join(DATA_DIR, "settled_markets__sh04453c81.jsonl.gz")
@@ -95,7 +95,7 @@ def _guard_path(path: str) -> str:
 
 def _demo_base() -> str:
     last_error = None
-    for candidate in KALSHI_DEMO_BASE_URLS:
+    for candidate in KALSHI_DEMO_READ_BASE_URLS:
         if "/trade-api/v2" not in candidate or candidate.startswith("wss"):
             continue
         try:
@@ -133,10 +133,20 @@ class PublicTransport:
                     return resp.status, _loads(raw), raw
             except urllib.error.HTTPError as exc:
                 raw = exc.read() if hasattr(exc, "read") else b""
+                payload = _loads(raw)
+                # An explicitly supplied legacy/shared base may still return
+                # Kalshi's migration response.  This collector is GET-only, so
+                # one migration retry is safe and never risks a duplicate write.
+                fallback = KALSHI_DEMO_READ_BASE_URLS[0]
+                if (exc.code == 410 and self.base_url != fallback
+                        and is_read_endpoint_moved(exc.code, payload, str(exc))
+                        and attempt < len(RETRY_BACKOFF_S)):
+                    self.base_url = fallback
+                    continue
                 if exc.code in (429, 500, 502, 503, 504) and attempt < len(RETRY_BACKOFF_S):
                     time.sleep(RETRY_BACKOFF_S[attempt])
                     continue
-                return exc.code, _loads(raw), raw
+                return exc.code, payload, raw
             except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
                 if attempt < len(RETRY_BACKOFF_S):
                     time.sleep(RETRY_BACKOFF_S[attempt])

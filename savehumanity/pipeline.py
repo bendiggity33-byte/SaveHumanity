@@ -882,14 +882,29 @@ def _auth_check(conn, cfg, kalshi_client=None) -> dict:
         summary["errors"] = summary.get("errors", [])
         conn.close()
         return summary
+    import os
+    from .auth_check import _payload_keys, _redact
+    secrets = (os.environ.get("KALSHI_KEY_ID") or "",
+               os.environ.get("KALSHI_PRIVATE_KEY") or "")
     try:
-        st = client.exchange_status()
+        # Balance is the authentication proof.  Public exchange status is
+        # optional and must not turn a valid signed read into a false negative.
         bal = client.get_balance()
-        summary.update({"authenticated": True, "exchange_status": st, "balance": bal})
+        summary.update({
+            "authenticated": True,
+            "balance_payload_keys": _payload_keys(bal),
+        })
+        try:
+            st = client.exchange_status()
+            summary["exchange_status_payload_keys"] = _payload_keys(st)
+        except Exception as e:
+            summary["exchange_status_error"] = _redact(str(e), secrets)
+        # Never persist account figures in an auth artifact.
         append_entry(conn, "auth_check", {"ok": True})
     except Exception as e:
-        summary.update({"authenticated": False, "error": str(e)})
-        log_limitation(conn, "kalshi", f"auth check failed: {e}",
+        safe_error = _redact(str(e), secrets)
+        summary.update({"authenticated": False, "error": safe_error})
+        log_limitation(conn, "kalshi", f"auth check failed: {safe_error}",
                        "credentials or network unavailable; trading skipped, research continues",
                        "check secrets + demo host reachability from Actions", status="open")
     conn.close()
