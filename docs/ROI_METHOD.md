@@ -218,6 +218,12 @@ than about the strategies.
 
 ## 6. Reproducibility contract
 
+**CI.** `.github/workflows/roi-ci__sh_d59ba290.yml` runs on every pull request that touches the
+ROI files: the 49 unit tests, then `verify` (does the database still reproduce the frozen hash?)
+and `rank` + `diff` (are the committed reports still reproducible byte-for-byte, i.e. not
+hand-edited?). Scheduled and manual dispatch cannot run a workflow that exists only on a feature
+branch; `pull_request` can, because GitHub reads the definition from the PR's head branch.
+
 ```
 python -m savehumanity.roi build    # data/roi/roi_dataset_v1.json + .sha256
 python -m savehumanity.roi rank     # reports/ROI_SIMPLE.md, reports/roi/*.csv, dashboard
