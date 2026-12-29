@@ -40,6 +40,33 @@ from savehumanity.weather_normals import (archive_url, export_normals_jsonl,  # 
                                           store_forecast_days, store_normals)
 
 
+def _fetch_many(jobs, *, workers: int, failures: list, city: str, month: int):
+    """Fetch (year, url) pairs concurrently; return [(year, payload, error)].
+
+    The archive endpoint answers a 10-year January window in ~1-3 s per call, so
+    a serial sweep of 45 cities x 10 years cannot fit the job timeout (observed
+    2026-12-29: run still going at 24 min, 30-min cap). Failures are collected
+    per request and reported, never silently dropped.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(job):
+        year, url = job
+        try:
+            return (year, http_get_json(url), None)
+        except Exception as e:  # noqa: BLE001
+            return (year, None, str(e)[:200])
+
+    out = []
+    with ThreadPoolExecutor(max_workers=max(1, int(workers))) as ex:
+        for year, payload, err in ex.map(one, jobs):
+            if err is not None:
+                failures.append({"city": city, "month": month, "year": year,
+                                 "error": err})
+            out.append((year, payload, err))
+    return out
+
+
 def http_get_json(url: str, timeout: float = 30.0) -> dict:
     import requests
     r = requests.get(url, timeout=timeout)
@@ -65,10 +92,14 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=str(ROOT / "data/savehumanity.db"))
     ap.add_argument("--coords", default=str(ROOT / "data/weather_city_coords__sh4c8a1f2e.json"))
-    ap.add_argument("--first-year", type=int, default=2016)
+    ap.add_argument("--first-year", type=int, default=2017)
     ap.add_argument("--last-year", type=int, default=2025)
     ap.add_argument("--max-requests", type=int, default=900)
-    ap.add_argument("--sleep", type=float, default=0.2)
+    ap.add_argument("--sleep", type=float, default=0.0)
+    ap.add_argument("--workers", type=int, default=6,
+                    help="parallel HTTP workers; Open-Meteo archive is slow "
+                         "per request and the 30-min job timeout is the binding "
+                         "constraint (observed: one city x 10 years serialised)")
     ap.add_argument("--summary", default=str(ROOT / "data/weather_normals_collection__sh4c8a1f2e.json"))
     ap.add_argument("--jsonl", default=str(ROOT / "data/weather_normals__sh4c8a1f2e.jsonl"))
     ap.add_argument("--pops", action="store_true",
@@ -101,22 +132,23 @@ def main() -> int:
             continue
         csum = {"months": {}}
         for month in sorted(need[city]):
-            stored_years, shas = 0, []
+            from datetime import date
+            from savehumanity.weather_normals import days_in_month
+            jobs = []
             for year in range(a.first_year, a.last_year + 1):
                 if requests_made >= a.max_requests:
-                    summary["truncated_at_max_requests"] = True
+                    summary.setdefault("truncated_at_max_requests", True)
                     break
-                from datetime import date
-                from savehumanity.weather_normals import days_in_month
                 start = date(year, month, 1)
                 end = date(year, month, days_in_month(year, month))
-                url = archive_url(lat, lon, start.isoformat(), end.isoformat())
-                requests_made += 1
-                try:
-                    payload = http_get_json(url)
-                except Exception as e:
-                    summary["failures"].append({"city": city, "month": month,
-                                                "year": year, "error": str(e)[:200]})
+                jobs.append((year, archive_url(lat, lon, start.isoformat(), end.isoformat())))
+            fetched = _fetch_many(jobs, workers=a.workers,
+                                  failures=summary["failures"],
+                                  city=city, month=month)
+            requests_made += len(jobs)
+            stored_years, shas = 0, []
+            for year, payload, err in fetched:
+                if err is not None:
                     continue
                 series = parse_openmeteo_daily(payload)
                 if not series:
@@ -126,7 +158,8 @@ def main() -> int:
                 shas.append(sha)
                 store_daily(conn, city, series, sha256=sha, lat=lat, lon=lon)
                 stored_years += 1
-                time.sleep(a.sleep)
+                if a.sleep:
+                    time.sleep(a.sleep)
             norm = month_normals(conn, city, month)
             if norm is None:
                 csum["months"][str(month)] = {"status": "insufficient_years",

@@ -28,7 +28,7 @@ on:
     inputs:
       first_year:
         description: "First ERA5 year"
-        default: "2016"
+        default: "2017"
       last_year:
         description: "Last ERA5 year"
         default: "2025"
@@ -51,7 +51,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,9 +64,10 @@ jobs:
       - name: Collect ERA5 climatology
         run: |
           python scripts/h6a1f0d93c4__collect_weather_normals.py \
-            --first-year "${{ inputs.first_year || '2016' }}" \
+            --first-year "${{ inputs.first_year || '2017' }}" \
             --last-year "${{ inputs.last_year || '2025' }}" \
-            --max-requests "${{ inputs.max_requests || '900' }}" --pops
+            --max-requests "${{ inputs.max_requests || '900' }}" \
+            --workers 6 --pops
       - name: Commit artifacts (DB + report), retry with rebase
         run: |
           BR="${GITHUB_REF_NAME}"
