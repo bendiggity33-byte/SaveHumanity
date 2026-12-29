@@ -1,10 +1,11 @@
 {
- "built_at": "2026-12-29T04:05:59Z",
+ "built_at": "2026-12-29T04:18:12Z",
  "calibration": {
   "buckets": 0,
   "pairs": 0,
   "usable_buckets": 0
  },
+ "calibration_exported": 0,
  "cities": {
   "Albuquerque": {
    "months": {
@@ -70,11 +71,8 @@
      "years_stored": 9
     },
     "12": {
-     "n_years": 8,
-     "p_rain_day": 0.42339,
-     "se_boot": 0.02724,
-     "status": "ok",
-     "years_stored": 8
+     "status": "insufficient_years",
+     "years_stored": 6
     }
    }
   },
@@ -492,6 +490,18 @@
    "year": 2023
   },
   {
+   "city": "Boston",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2024
+  },
+  {
+   "city": "Boston",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2025
+  },
+  {
    "city": "Charlotte",
    "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
    "month": 1,
@@ -693,19 +703,13 @@
    "city": "Detroit",
    "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
    "month": 1,
-   "year": 2017
+   "year": 2018
   },
   {
    "city": "Detroit",
    "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
    "month": 1,
    "year": 2019
-  },
-  {
-   "city": "Detroit",
-   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
-   "month": 1,
-   "year": 2022
   },
   {
    "city": "Detroit",
@@ -718,6 +722,12 @@
    "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
    "month": 1,
    "year": 2024
+  },
+  {
+   "city": "Detroit",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2025
   },
   {
    "city": "Albuquerque",
@@ -748,6 +758,10 @@
    "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
   },
   {
+   "city": "Oklahoma City",
+   "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
+  },
+  {
    "city": "Orlando",
    "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
   },
@@ -773,10 +787,6 @@
   },
   {
    "city": "San Antonio",
-   "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
-  },
-  {
-   "city": "San Francisco",
    "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
   }
  ],
