@@ -3,6 +3,7 @@ price tick carries (ticker, timestamp, seconds_to_close) so the time-price
 relationship can be studied directly. Stdlib sqlite3 only."""
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
 import time
@@ -193,3 +194,66 @@ def rows(conn, sql: str, params=()) -> list[dict]:
 
 def dumps(obj) -> str:
     return json.dumps(obj, sort_keys=True, default=str)
+
+
+def connect_readonly(db_path: str | Path) -> sqlite3.Connection:
+    """Open the store STRICTLY read-only (``mode=ro``).
+
+    Research, audit and reporting passes must never mutate the tamper-evident
+    ledger or the price-time series, so they open the DB read-only. Centralising
+    the open here (a) guarantees the ``uri=True`` + ``?mode=ro`` spelling is
+    correct everywhere, (b) enforces a short ``busy_timeout`` so a concurrent
+    writer (e.g. an overlapping CI job, the documented push-race issue) makes
+    the read wait instead of raising ``SQLITE_BUSY`` instantly, and (c) raises a
+    clear error when the file is missing instead of silently creating an empty
+    database.
+
+    A read-only connection refuses INSERT/UPDATE/DELETE/DDL at the SQLite layer,
+    so even a bug in caller code cannot corrupt evidence. Prefer this over an
+    ad-hoc ``sqlite3.connect(f"file:{...}?mode=ro", uri=True)`` so the spelling,
+    busy_timeout and missing-file guard stay consistent.
+    """
+    path = Path(db_path)
+    if not path.exists():
+        raise FileNotFoundError(
+            f"read-only DB open refused: {path} does not exist "
+            f"(research passes must point at a real, committed DB)"
+        )
+    # ``as_uri()`` percent-encodes characters (spaces, ``?``, ``#``) that would
+    # otherwise corrupt the SQLite URI query string.
+    uri = f"{path.expanduser().resolve().as_uri()}?mode=ro"
+    conn = sqlite3.connect(uri, uri=True)
+    conn.row_factory = sqlite3.Row
+    try:
+        conn.execute("PRAGMA busy_timeout=5000")
+    except sqlite3.OperationalError:
+        # read-only handles reject PRAGMA writes on some builds; ignore.
+        pass
+    return conn
+
+
+def sha256_bytes(data: bytes) -> str:
+    """SHA-256 hex digest of raw bytes (e.g. file contents or serialised JSON)."""
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha256_file(path: str | Path) -> str:
+    """SHA-256 hex digest of a file, streamed in 1 MiB chunks (memory-safe).
+
+    Used for content-addressed artefact fingerprints so a large DB or report
+    hashes identically regardless of machine memory.
+    """
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def sha256_obj(obj) -> str:
+    """SHA-256 of a deterministic JSON serialisation of ``obj`` (see :func:`dumps`).
+
+    Convenience for content-addressing dict/row payloads: the same logical
+    object always hashes to the same digest across runs and machines.
+    """
+    return sha256_bytes(dumps(obj).encode("utf-8"))
