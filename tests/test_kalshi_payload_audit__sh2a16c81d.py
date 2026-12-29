@@ -11,8 +11,12 @@ already pinned by tests/test_canonical__sh98297a21.py; this file pins the
 parts that audit added: the official fee-schedule numbers, client_order_id
 spec compliance (docs: <=64 chars, letters/digits and ``_ - : + = /``),
 flat V2 response normalization, verified-live series categorization, and
-two known defects handed off to the kalshi_client/gates owner (#63, PR #77)
-as xfails so they turn green automatically once fixed.
+two known defects handed off to the kalshi_client/gates owner (#63, PR #77).
+
+Lifecycle: the lookalike-demo-host defect (#63) is FIXED, so its guard test is
+no longer an xfail — it now pins the hardened exact-match allowlist. The
+KXLOW=Lowes/weather series-collision (#81) remains a non-strict xfail until the
+config owner lands it.
 """
 import json
 import re
@@ -125,10 +129,34 @@ def test_lowes_kpi_not_miscategorized_as_weather():
     assert categorize_series("KXLOWE-26DEC31", Config()) == "Companies"
 
 
-@pytest.mark.xfail(strict=False, reason=(
-    "Known defect (see #63/PR #77): demo-host check is a substring test, so "
-    "lookalike hosts containing 'demo' pass. Handoff to kalshi_client owner."))
-def test_lookalike_non_demo_host_refused():
+# FIXED (was a non-strict xfail for #63 / PR #77): the demo-host guard is no
+# longer a substring test. ``kalshi_client._assert_demo_base_url`` now requires
+# an *exact* allowlisted URL — https scheme, an exact demo hostname, /trade-api/v2,
+# port None/443, no userinfo, no query/fragment — and re-validates that anchor at
+# client construction, on every request, on each retry attempt, and at the order
+# boundary. The old substring check let lookalike hosts through; this test now
+# pins the hardened behaviour so the defect cannot silently return.
+@pytest.mark.parametrize("lookalike", [
+    "https://external-api.demo.kalshi.co.evil.example/trade-api/v2",  # host suffix
+    "https://evil.demo-api.kalshi.co/trade-api/v2",                   # subdomain
+    "https://demo-api.kalshi.co@evil.example/trade-api/v2",           # userinfo
+    "http://demo-api.kalshi.co/trade-api/v2",                         # not https
+    "https://demo-api.kalshi.co:8443/trade-api/v2",                   # odd port
+    "https://demo-api.kalshi.co/trade-api/v2?x=1",                    # query string
+    "https://api.elections.kalshi.com/trade-api/v2",                  # production host
+    "https://demo-api.kalshi.co/other",                               # wrong path
+])
+def test_lookalike_non_demo_host_refused(lookalike):
     with pytest.raises(KalshiError):
-        KalshiClient(base_url="https://external-api.demo.kalshi.co.evil.example/trade-api/v2",
-                     transport=MockKalshiTransport())
+        KalshiClient(base_url=lookalike, transport=MockKalshiTransport())
+
+
+@pytest.mark.parametrize("demo_base", [
+    "https://external-api-read.demo.kalshi.co/trade-api/v2",
+    "https://external-api.demo.kalshi.co/trade-api/v2",
+    "https://demo-api.kalshi.co/trade-api/v2",
+])
+def test_exact_demo_hosts_still_accepted(demo_base):
+    # Guard must not be so strict it blocks the real demo read/trade/shared hosts.
+    client = KalshiClient(base_url=demo_base, transport=MockKalshiTransport())
+    assert client.base_url.rstrip("/") == demo_base.rstrip("/")

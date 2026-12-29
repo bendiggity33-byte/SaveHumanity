@@ -119,3 +119,28 @@ recorded here. Nothing enters the gate policy on vibes.
 | S34 | Regenerate `file_registry.json` — committed registry was stale (8 tracked files unregistered incl. injuries 20261229T053110Z + trade_analysis_report_20261229_sh23c06cc66c8c1.md) | test `test_registry_current_except_volatile_run_outputs` failed pre-session; clean after regen (2416 files, 0 collisions) | **Implemented & tested** |
 | S35 | Adopt `roi_rank --check` into the canonical daily workflow (path-scoped standalone workflow added this session) | `.github/workflows/roi-reproduce__sh6cae3694.yml` | **Queued — canonical workflow owner (avoid scope overlap)** |
 | S36 | DB drift vs frozen replay hash (`dd56cf…` at session start, `23fed693…` after merging main) vs frozen `58b8d3c2…`: frozen artifacts must not be rewritten; new report pins current hashes instead (regenerated post-merge) | `reports/ROI_ANALYSIS.md §9`; this session's flagged-limitations entry L-6c1 | **Documented; frozen spec untouched** |
+
+## Session arena/65d45e94-savehumanity (2026-12-29) — repo review & hardening pass
+
+Full-suite review (`python -m pytest tests`) plus a security read of the
+credential and demo-boundary code. Baseline was **1770 passed, 1 skipped,
+4 xfailed, 5 xpassed** once the stale ROI artifact (below) was refreshed.
+
+| ID | Suggestion | Evidence | Status |
+|----|-----------|----------|--------|
+| R-65d1 | ROI reproducibility firewall was RED on the branch tip: `data/roi_rankings__sh6cae3694.json` + `reports/ROI_ANALYSIS.md` were stale vs `data/savehumanity.db` (payload `4dca03…` committed vs `5e09d6…` recomputed; a recorded resting trade #27 had landed without regenerating artifacts) | `tests/test_roi_rank__sh6cae3694.py` (2 failures) → both pass after `python3 -m savehumanity.roi_rank__sh6cae3694` | **Fixed & tested** |
+| R-65d2 | The lookalike-demo-host guard test was still a non-strict `xfail` documenting a defect that is now FIXED — misleading ("substring check lets `demo…evil` through") and unenforced | `kalshi_client._assert_demo_base_url` is now exact-match (scheme + exact hostname + `/trade-api/v2` + port + no userinfo/query/fragment), re-validated at construction/request/retry/order. Test converted to a real parametrized regression guard (8 lookalike vectors refused) + positive test for the 3 real demo hosts | **Implemented & tested** |
+| R-65d3 | No root `SECURITY.md`; the demo-only guarantee and the "keys are env-only, never logged/committed" policy were spread across code and session logs | `SECURITY.md` consolidates: demo hard guard, exact-host allowlist, POST-never-retried, secret handling (`signing.pem_header`/`auth_check` framing-only diagnostics), rotation steps, disclosure | **Implemented** |
+| R-65d4 | `file_registry.json` staleness after code edits | regenerated via `write_registry(Path('.'))` (2617 files); both registry tests green | **Implemented & tested** |
+
+Credential audit (no code change needed): `git ls-files` tracks no key/`.env`/
+`.pem` files; secrets are read only from `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY`
+env vars; no code path prints key material (only presence booleans + PEM framing);
+`ALLOW_REAL_MONEY=False` and the demo-URL allowlist re-validate at four boundaries.
+Confirmed the operator's note that the API key and key are secure.
+
+Repo-size note (not changed here, would need history rewrite): ~350 MB of generated
+data is tracked (e.g. `data/sh8b3f2a9c_8753329b_time_price.jsonl` 74 MB,
+`state/price-series-…jsonl` 40 MB, duplicate 17 MB dashboard payloads). Forward-only
+mitigation belongs with the #71 workflow-consolidation owner; deleting tracked
+artifacts is out of scope for a review pass.
