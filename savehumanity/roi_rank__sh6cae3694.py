@@ -71,7 +71,11 @@ DEFAULT_CSV = ROOT / "data" / "signal_roi_rankings__sh6cae3694.csv"
 DEFAULT_JSON = ROOT / "data" / "roi_rankings__sh6cae3694.json"
 
 # Fields excluded from the content-addressed payload hash (wall-clock only).
-VOLATILE_KEYS = ("ran_at_epoch", "ran_at_iso")
+# File hashes of the LIVE databases are excluded from the content fingerprint on
+# purpose: the collector writes ticks/ledger rows every 15 min, so the raw file
+# hash changes while the signal inputs and every number do not. The content
+# fingerprint covers the consumed signal rows (input_sha256) and all results.
+VOLATILE_KEYS = ("ran_at_epoch", "ran_at_iso", "db_sha256", "finals_sha256")
 
 FEE_RATE = 0.07  # ASSUMED (project frozen assumption); labeled in outputs
 
@@ -86,6 +90,11 @@ def _sha256_file(path: Path) -> str:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def _content_hash(obj) -> str:
+    blob = json.dumps(obj, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
 def payload_fingerprint(payload: dict) -> str:
@@ -444,6 +453,8 @@ def compute(db_path: Path, finals_path: Path | None, base: Config | None = None)
         },
         "demo_trades": trades,
     }
+    payload["input_sha256"] = _content_hash({
+        "settled_signals": rows, "demo_trades": trades, "counts": counts})
     payload["payload_sha256"] = payload_fingerprint(payload)
     return payload
 
@@ -773,7 +784,9 @@ def render_markdown(payload: dict) -> str:
 
 def _normalize_md(text: str) -> str:
     import re
-    return re.sub(r"run at [^ ·]+ ·", "run at <VOLATILE> ·", text)
+    text = re.sub(r"run at [^ ·]+ ·", "run at <VOLATILE> ·", text)
+    # file hashes of the live DBs legitimately change between runs
+    return re.sub(r"\b[0-9a-f]{16,64}(?:…)?", "<HASH>", text)
 
 
 def _write_all(payload: dict, md_path: Path, csv_path: Path, json_path: Path) -> None:
@@ -815,6 +828,7 @@ def check(md_path: Path, csv_path: Path, json_path: Path,
 
     print(f"db sha256    : {payload['db_sha256']}")
     print(f"finals sha256: {payload['finals_sha256']}")
+    print(f"input sha256 : {payload['input_sha256']}")
     print(f"payload sha256 (numbers only): {payload['payload_sha256']}")
     if failures:
         print("REPRODUCE FAILED:")

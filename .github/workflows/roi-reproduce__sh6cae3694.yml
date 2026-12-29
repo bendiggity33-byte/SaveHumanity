@@ -11,6 +11,9 @@ on:
       - "savehumanity/staking.py"
       - "savehumanity/config.py"
       - "reports/ROI_ANALYSIS.md"
+      - "README.md"
+      - "savehumanity/roi_front_page.py"
+      - "tests/test_roi_front_page.py"
       - "data/signal_roi_rankings__sh6cae3694.csv"
       - "data/roi_rankings__sh6cae3694.json"
       - "data/savehumanity.db"
@@ -33,5 +36,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Recompute and compare committed ROI artifacts
         run: python -m savehumanity.roi_rank__sh6cae3694 --check
+      - name: README ROI tables match payload
+        run: python -m savehumanity.roi_front_page --check
       - name: ROI invariant tests
         run: python -m pytest tests/test_roi_rank__sh6cae3694.py -q
