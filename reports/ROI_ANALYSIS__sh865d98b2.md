@@ -1,6 +1,6 @@
 # ROI ANALYSIS — simple, reproducible, and ranked
 
-_Generated 2026-12-29T06:19:37Z by `python -m savehumanity.roi_ranking` from `data/savehumanity.db` (243 stored signals, sha256 `50cfeb7240e2…`, git `f3b6991`)._
+_Generated 2026-12-29T06:32:46Z by `python -m savehumanity.roi_ranking` from `data/savehumanity.db` (243 stored signals, sha256 `50cfeb7240e2…`, git `cbead47`)._
 
 ## How to read this (3 rules)
 
