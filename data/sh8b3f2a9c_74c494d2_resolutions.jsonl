@@ -782,3 +782,4 @@
 {"detected_at": "2026-12-29T07:59:59.648529+00:00", "price_usd": null, "resolved_yes_no": "yes", "result": "yes", "source": "kalshi_demo_poll", "status": "finalized", "ticker": "KXDOGE15M-26DEC290045-45", "title": "DOGE price up in next 15 mins?"}
 {"detected_at": "2026-12-29T08:00:00.553499+00:00", "price_usd": 1.0, "resolved_yes_no": "no", "result": "no", "source": "kalshi_demo_poll", "status": "finalized", "ticker": "KXNBAGAME-26DEC28MINDEN-DEN", "title": "Denver wins"}
 {"detected_at": "2026-12-29T08:00:00.699599+00:00", "price_usd": 1.0, "resolved_yes_no": "yes", "result": "yes", "source": "kalshi_demo_poll", "status": "finalized", "ticker": "KXNBAGAME-26DEC28MINDEN-MIN", "title": "Minnesota wins"}
+{"detected_at": "2026-12-29T08:50:18.874892+00:00", "price_usd": null, "resolved_yes_no": "no", "result": "no", "source": "kalshi_demo_poll", "status": "finalized", "ticker": "KXDOGE15M-26DEC290300-00", "title": "DOGE price up in next 15 mins?"}
