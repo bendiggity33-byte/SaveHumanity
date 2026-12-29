@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh_e7bad6cb deep-analysis cycle
 
-Generated 2026-12-28T22:53:52.635436+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': False, 'error': 'HTTPError: HTTP Error 410: Gone'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
+Generated 2026-12-29T02:00:46.572379+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': False, 'error': 'HTTPError: HTTP Error 410: Gone'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
 
 ## Coverage (honest denominators)
 | artifact | n |
@@ -8,14 +8,14 @@ Generated 2026-12-28T22:53:52.635436+00:00 · demo only · live-refresh probe: K
 | live_gate_evals | 6 |
 | sim_results | 6 |
 | backtest_evals | 26 |
-| ledger_records | 60 |
+| ledger_records | 61 |
 | live_trades | 22 |
-| live_settled | 16 |
+| live_settled | 17 |
 | backtest_trades | 12 |
-| finals_rows | 77 |
+| finals_rows | 79 |
 | jump_events | 468 |
 
-Ledger chain audit: {'ok': True, 'records': 60, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 617.89, 'realized_pnl_usd': -0.98, 'open_positions': 6, 'win_rate': 0.3125, 'order_mode': 'demo_api'}
+Ledger chain audit: {'ok': True, 'records': 61, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 607.99, 'realized_pnl_usd': -3.3, 'open_positions': 5, 'win_rate': 0.2941, 'order_mode': 'demo_api'}
 
 ## Best performing trades (settled, ranked)
 | rank | game | league | ticker | PnL $ | won | gates |
@@ -32,16 +32,17 @@ Ledger chain audit: {'ok': True, 'records': 60, 'linkage_breaks': [], 'method': 
 | 10 | ESPN-401874419 | NCAA_FOOTBALL | KXNCAAFGAME-26DEC26ILLUNC-UNC | -2.17 | False | 8 |
 | 11 | ESPN-401873150 | NFL | KXNFLGAME-26DEC27LACMIA-MIA | -2.27 | False | 9 |
 | 12 | ESPN-401874418 | NCAA_FOOTBALL | KXNCAAFGAME-26DEC26JMUPITT-PITT | -2.28 | False | 9 |
-| 13 | ESPN-401873145 | NFL | KXNFLGAME-26DEC26CININD-IND | -2.36 | False | 9 |
-| 14 | ESPN-401873149 | NFL | KXNFLGAME-26DEC27CLEBAL-CLE | -2.37 | False | 9 |
-| 15 | ESPN-401873142 | NFL | KXNFLGAME-26DEC25BUFDEN-DEN | -2.39 | False | 9 |
-| 16 | ESPN-401873144 | NFL | KXNFLGAME-26DEC27CARPIT-PIT | -2.43 | False | 9 |
+| 13 | ESPN-401874423 | NCAA_FOOTBALL | KXNCAAFGAME-26DEC28ARMYVT-VT | -2.32 | False | 8 |
+| 14 | ESPN-401873145 | NFL | KXNFLGAME-26DEC26CININD-IND | -2.36 | False | 9 |
+| 15 | ESPN-401873149 | NFL | KXNFLGAME-26DEC27CLEBAL-CLE | -2.37 | False | 9 |
+| 16 | ESPN-401873142 | NFL | KXNFLGAME-26DEC25BUFDEN-DEN | -2.39 | False | 9 |
+| 17 | ESPN-401873144 | NFL | KXNFLGAME-26DEC27CARPIT-PIT | -2.43 | False | 9 |
 
 ## ROI ranking by league × event type (live settled)
 | league | event_type | n | PnL $ | ROI/1u stake | maxDD $ | win% |
 |---|---|---|---|---|---|---|
 | NBA | sports_full_game | 5 | 18.3 | 0.366 | 2.17 | 0.6 |
-| NCAA_FOOTBALL | sports_full_game | 2 | -4.45 | -0.2225 | 4.45 | 0.0 |
+| NCAA_FOOTBALL | sports_full_game | 3 | -6.77 | -0.2257 | 6.77 | 0.0 |
 | NFL | sports_full_game | 9 | -14.83 | -0.1648 | 14.83 | 0.2222 |
 
 ## ROI ranking by league × event type (backtest replay — labelled, not live)
@@ -55,7 +56,7 @@ Coverage: {'settled_with_prob': 12, 'live': 0, 'replay': 12}
 - model: {'n': 12, 'brier': 0.2172, 'log_loss': 0.6254}
 - market: {'n': 12, 'brier': 0.2332, 'log_loss': 0.658}
 - disagreement on live slate: {'n': 6, 'mean': 0.0793, 'median': 0.0657, 'frac_over_0.10_gate': 0.3333, 'corr_disagreement_vs_abs_blend_minus_market': -0.8311}
-- estimator means: {'A': 0.6461, 'B': 0.5689, 'mc_se_mean': 0.006186}
+- estimator means: {'A': 0.6461, 'B': 0.5689, 'mc_se_mean': 0.006225}
 
 ## Gate ablation (10 gates; trade allowed at >=75% = 8/10)
 | gate | n | pass_rate | win%|pass | win%|fail | n_outcome_joined |
@@ -75,47 +76,47 @@ Live gate evaluations lack joined official outcomes for most events; win-rate co
 
 ## 1-unit confidence staking standardization
 {
-  "n_usable": 28,
+  "n_usable": 29,
   "unit_usd": 10.0,
   "flat_1unit": {
-    "n": 28,
-    "pnl_usd": 74.92,
-    "max_drawdown_usd": 80.0,
-    "win_rate": 0.5,
-    "roi_on_flat_stake": 0.2676
+    "n": 29,
+    "pnl_usd": 64.92,
+    "max_drawdown_usd": 90.0,
+    "win_rate": 0.4828,
+    "roi_on_flat_stake": 0.2239
   },
   "tiered_confidence": {
-    "n": 28,
-    "pnl_usd": 42.72,
-    "max_drawdown_usd": 20.0,
-    "win_rate": 0.5,
-    "roi_on_flat_stake": 0.1526
+    "n": 29,
+    "pnl_usd": 40.22,
+    "max_drawdown_usd": 22.5,
+    "win_rate": 0.4828,
+    "roi_on_flat_stake": 0.1387
   },
   "quarter_kelly_capped_1unit": {
-    "n": 28,
+    "n": 29,
     "pnl_usd": 5.24,
     "max_drawdown_usd": 2.31,
-    "win_rate": 0.25,
-    "roi_on_flat_stake": 0.0187
+    "win_rate": 0.2414,
+    "roi_on_flat_stake": 0.0181
   },
   "best_system": "flat_1unit",
-  "recommendation": "Standardized staking: 1 unit = $10 (1% bankroll), max 1.0 unit/event. On n=28 usable settled/replay trades, 'flat_1unit' has the highest PnL ($74.92, maxDD $80.0); tiered confidence placement (PnL $42.72, maxDD $20.0) halves drawdown. Adopt: flat-to-tiered 1-unit system \u2014 1.0u only when disagreement<=0.03 & EV>=0.05, 0.5u when <=0.08 & EV>=0.02, else 0.25u; Kelly fraction capped at 1 unit. Re-rank once live settled n>=100 (replay n is small; treat as provisional)."
+  "recommendation": "Standardized staking: 1 unit = $10 (1% bankroll), max 1.0 unit/event. On n=29 usable settled/replay trades, 'flat_1unit' has the highest PnL ($64.92, maxDD $90.0); tiered confidence placement (PnL $40.22, maxDD $22.5) halves drawdown. Adopt: flat-to-tiered 1-unit system \u2014 1.0u only when disagreement<=0.03 & EV>=0.05, 0.5u when <=0.08 & EV>=0.02, else 0.25u; Kelly fraction capped at 1 unit. Re-rank once live settled n>=100 (replay n is small; treat as provisional)."
 }
 
 ## Time ↔ price (REAL Kalshi demo ticks, Actions-collected)
-Rows scanned 222246 · tickers 3791 · mean corr(t,p) -0.0123 · mean |corr| 0.29
+Rows scanned 262517 · tickers 4032 · mean corr(t,p) -0.0211 · mean |corr| 0.3059
 | ticker | ticks | span_h | first | last | drift | corr(t,p) | stdev | jumps>=.10 |
 |---|---|---|---|---|---|---|---|---|
 | KXLIGAPORTUGALGAME-26DEC28CSMBRA-TIE | 55 | 0.98 | 0.28500000000000003 | 0.025 | -0.26 | -0.9991 | 0.1279 | 1 |
+| KXNCAAF1HSPREAD-26DEC28DUKEARIZ-ARIZ3 | 51 | 0.7 | 0.645 | 0.93 | 0.285 | 0.9972 | 0.1209 | 1 |
+| KXNCAAFTEAMTOTAL-26DEC28DUKEARIZ-ARIZ42 | 85 | 5.56 | 0.565 | 0.02 | -0.545 | -0.9875 | 0.1877 | 2 |
 | KXNCAAFTEAMTOTAL-26DEC28ARMYVT-ARMY46 | 73 | 1.3 | 0.505 | 0.02 | -0.485 | -0.9802 | 0.2153 | 2 |
 | KXSIXKINGSMATCH-26DEC28ZVEDJO-DJO | 76 | 2.29 | 0.315 | 0.9 | 0.585 | 0.9757 | 0.2058 | 2 |
-| KXBTCD-26DEC2817-T47999.99 | 154 | 7.81 | 0.78 | 0.995 | 0.215 | 0.955 | 0.0996 | 2 |
-| KXSIXKINGSMATCH-26DEC28ZVEDJO-ZVE | 82 | 2.28 | 0.68 | 0.09 | -0.59 | -0.9534 | 0.1964 | 4 |
-| KXNCAAFSPREAD-26DEC28ARMYVT-VT18 | 164 | 8.42 | 0.065 | 0.01 | -0.055 | -0.9412 | 0.0219 | 0 |
-| KXNCAAFTEAMTOTAL-26DEC28ARMYVT-VT20 | 81 | 2.59 | 0.5 | 0.030000000000000002 | -0.47 | -0.9377 | 0.2319 | 3 |
-| KXNCAAFTEAMTOTAL-26DEC28ARMYVT-VT21 | 74 | 2.59 | 0.5 | 0.05 | -0.45 | -0.9372 | 0.2098 | 1 |
-| KXBTCD-26DEC2817-T49249.99 | 202 | 7.81 | 0.31 | 0.02 | -0.29 | -0.9359 | 0.0783 | 1 |
-| KXNCAAFTEAMTOTAL-26DEC28ARMYVT-ARMY42 | 58 | 1.3 | 0.505 | 0.03 | -0.475 | -0.9357 | 0.1763 | 4 |
+| KXNCAAFTOTAL-26DEC28DUKEARIZ-32 | 89 | 2.0 | 0.9 | 0.345 | -0.555 | -0.9752 | 0.2399 | 2 |
+| KXNCAAFTOTAL-26DEC28DUKEARIZ-35 | 76 | 2.0 | 0.885 | 0.255 | -0.63 | -0.9727 | 0.2492 | 2 |
+| KXNCAAFTOTAL-26DEC28DUKEARIZ-38 | 90 | 2.0 | 0.83 | 0.195 | -0.635 | -0.9711 | 0.252 | 2 |
+| KXNCAAFTOTAL-26DEC28DUKEARIZ-41 | 89 | 2.0 | 0.76 | 0.135 | -0.625 | -0.9698 | 0.2538 | 2 |
+| KXNCAAFTEAMTOTAL-26DEC28DUKEARIZ-DUKE23 | 76 | 8.64 | 0.675 | 0.04 | -0.635 | -0.9636 | 0.1881 | 13 |
 
 Seed series (simulated_seed labelled): {'source': 'kalshi_demo_ws', 'note': 'Live demo WebSocket ticker snapshots (price vs time, seconds).', 'retrieved_at': 1798468004.2963488}
 
@@ -168,10 +169,10 @@ Jump events on file: 468 (see data/hca571eda900__jump_events.json)
 - Decision: 10/10 gates passed (100% vs required 75%); disagreement=0.001, EV=+0.067, luck_z=+1.13
 - Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
 
-### ESPN-401874423 · NCAA_FOOTBALL · KXNCAAFGAME-26DEC28ARMYVT-VT · price $0.58 · model None · gates 8/10 · Low · contracts 4 · outcome open · PnL None
+### ESPN-401874423 · NCAA_FOOTBALL · KXNCAAFGAME-26DEC28ARMYVT-VT · price $0.58 · model None · gates 8/10 · Low · contracts 4 · outcome no · PnL -2.32
 - Entry: Buy YES on VT at $0.58: model 0.547 (home 0.547) vs market 0.597 after fees (EV -0.050); estimators A=0.552 B=0.542, disagreement 0.011; luck_z +1.67; 0.25 unit (Low confidence); pick hash f924fa62b48375a9 published before tip.
 - Decision: 8/10 gates passed (80% vs required 75%); disagreement=0.011, EV=-0.050, luck_z=+1.67
-- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: 2026-12-28T23:08:45Z via espn · demo_simulated=False
 
 ### ESPN-401874427 · NCAA_FOOTBALL · KXNCAAFGAME-26DEC30LOUAUB-LOU · price $0.31 · model None · gates 9/10 · Low · contracts 7 · outcome open · PnL None
 - Entry: Buy YES on LOU at $0.31: model 0.496 (home 0.504) vs market 0.325 after fees (EV +0.171); estimators A=0.409 B=0.599, disagreement 0.190; luck_z +1.85; 0.25 unit (Low confidence); pick hash 722922f3285c290b published before tip.
