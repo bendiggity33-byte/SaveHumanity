@@ -211,3 +211,36 @@ def test_pipeline_summary_stays_json_serializable(tmp_path):
     res = evaluate_rain_month(conn, Config(), mode="live", summary=summary)
     summary["category_weather"] = res
     assert json.dumps(summary)  # must not raise
+
+
+def test_resolution_sweep_keeps_the_settlement_price(tmp_path):
+    """L30: the sweep must not throw the quote away with the outcome."""
+    from savehumanity.kalshi_markets import ingest_resolutions
+
+    class _Client:
+        base_url = "https://api.elections.kalshi.com/trade-api/v2"
+
+    import savehumanity.kalshi_markets as km
+    payload = [{
+        "ticker": "KXRAINSHARD2-26DEC27-TPA", "event_ticker": "KXRAINSHARD2-26DEC27",
+        "series_ticker": "KXRAINSHARD2", "title": "Will it rain in Tampa on Dec 27, 2026?",
+        "yes_bid_dollars": "0.9800", "yes_ask_dollars": "0.9900",
+        "last_price_dollars": "0.9900", "volume_fp": 500, "open_interest_fp": 120,
+        "close_time": "2026-12-28T05:00:00Z", "settlement_ts": "2026-12-28T05:05:00Z",
+        "result": "yes", "status": "settled", "expiration_value": "1",
+    }]
+    orig = km.fetch_open_markets
+    km.fetch_open_markets = lambda *a, **k: (payload, 1, False)
+    try:
+        conn = dbmod.connect(tmp_path / "t.db")
+        summary = {"errors": []}
+        n = ingest_resolutions(conn, _Client(), Config(), summary)
+        row = conn.execute("SELECT * FROM market_resolutions WHERE ticker=?",
+                           ("KXRAINSHARD2-26DEC27-TPA",)).fetchone()
+        assert n == 1 and row["result"] == "yes"
+        assert row["last_price"] == pytest.approx(0.99)
+        assert row["yes_bid"] == pytest.approx(0.98)
+        assert row["expiration_value"] == "1"
+        assert row["first_seen_ts"] is not None
+    finally:
+        km.fetch_open_markets = orig

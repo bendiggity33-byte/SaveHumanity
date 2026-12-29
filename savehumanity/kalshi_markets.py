@@ -274,6 +274,17 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
     return n
 
 
+def _ensure_resolution_price_columns(conn) -> None:
+    """Idempotent migration for the settled-price capture (session 00b08ac8)."""
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(market_resolutions)")}
+    for col, decl in (("last_price", "REAL"), ("yes_bid", "REAL"), ("yes_ask", "REAL"),
+                      ("volume", "REAL"), ("open_interest", "REAL"),
+                      ("expiration_value", "TEXT"), ("first_seen_ts", "REAL")):
+        if cols and col not in cols:
+            conn.execute(f"ALTER TABLE market_resolutions ADD COLUMN {col} {decl}")
+    conn.commit()
+
+
 def ingest_resolutions(conn, client, cfg: Config, summary: dict, max_pages: int = 3) -> int:
     """Track events until resolution: sweep DEMO markets with
     ``status=settled`` and store one row per ticker in
@@ -293,6 +304,13 @@ def ingest_resolutions(conn, client, cfg: Config, summary: dict, max_pages: int 
                        "retry next run; check demo host", status="open")
         return 0
     n = 0
+    # L30 fix (2026-12-29): the settled sweep used to store the outcome and
+    # throw the quote away, so price x time / calibration studies could not
+    # reach the settled universe (only 2 of 600 resolved tickers had a price).
+    # Capture the price observed at settlement time, plus the exchange's own
+    # expiration_value, and keep the FIRST observation of each ticker: that is
+    # the closest thing to a pre-settlement quote we get from the sweep.
+    _ensure_resolution_price_columns(conn)
     for m in raw:
         ticker = m.get("ticker")
         result = str(m.get("result") or "").strip().lower()
@@ -301,16 +319,29 @@ def ingest_resolutions(conn, client, cfg: Config, summary: dict, max_pages: int 
         r = row_from_market(m, cfg, ts)
         conn.execute(
             "INSERT INTO market_resolutions(ticker,series_ticker,category,title,result,"
-            "close_time,settlement_ts,source,retrieved_at) VALUES(?,?,?,?,?,?,?,?,?) "
+            "close_time,settlement_ts,source,retrieved_at,last_price,yes_bid,yes_ask,volume,"
+            "open_interest,expiration_value,first_seen_ts) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) "
             "ON CONFLICT(ticker) DO UPDATE SET series_ticker=excluded.series_ticker, "
             "category=excluded.category, title=excluded.title, result=excluded.result, "
             "close_time=excluded.close_time, settlement_ts=excluded.settlement_ts, "
-            "source=excluded.source, retrieved_at=excluded.retrieved_at",
+            "source=excluded.source, retrieved_at=excluded.retrieved_at, "
+            "last_price=COALESCE(market_resolutions.last_price, excluded.last_price), "
+            "yes_bid=COALESCE(market_resolutions.yes_bid, excluded.yes_bid), "
+            "yes_ask=COALESCE(market_resolutions.yes_ask, excluded.yes_ask), "
+            "volume=COALESCE(excluded.volume, market_resolutions.volume), "
+            "open_interest=COALESCE(excluded.open_interest, market_resolutions.open_interest), "
+            "expiration_value=COALESCE(excluded.expiration_value, market_resolutions.expiration_value), "
+            "first_seen_ts=COALESCE(market_resolutions.first_seen_ts, excluded.first_seen_ts)",
             (ticker, r["series_ticker"] if r else m.get("series_ticker"),
              r["category"] if r else "Other",
              r["title"] if r else m.get("title"),
              result, m.get("close_time"), m.get("settlement_ts"),
-             "kalshi_demo", ts))
+             "kalshi_demo", ts,
+             (r or {}).get("last_price"), (r or {}).get("yes_bid"), (r or {}).get("yes_ask"),
+             (r or {}).get("volume"), (r or {}).get("open_interest"),
+             None if m.get("expiration_value") is None else str(m.get("expiration_value")),
+             ts))
         n += 1
     conn.commit()
     summary["resolutions_recorded"] = n

@@ -59,11 +59,11 @@
       "unique_id": "sh-c0941ce4604a07c3"
     },
     {
-      "bytes": 970,
+      "bytes": 1945,
       "logical_name": ".github/workflows/ci.yml",
       "path": ".github/workflows/ci.yml",
-      "sha256": "ff2c83c48233a11e6ecf7284a9478eeae3e34b37a6b95a9973002ebfd0582464",
-      "unique_id": "sh-ff2c83c48233a11e"
+      "sha256": "afbf273a0cdce77d4549257d10bae9c98528e61f4cd134a9a909a460a50f062c",
+      "unique_id": "sh-afbf273a0cdce77d"
     },
     {
       "bytes": 4264,
@@ -11784,11 +11784,11 @@
       "unique_id": "sh-1ce84eabf263bd1e"
     },
     {
-      "bytes": 16482,
+      "bytes": 18595,
       "logical_name": "savehumanity/kalshi_markets.py",
       "path": "savehumanity/kalshi_markets.py",
-      "sha256": "98ec0a6af4353be6cf4d834b659c713d25bbf8b8f00c90bea226e7088e96e8ae",
-      "unique_id": "sh-98ec0a6af4353be6"
+      "sha256": "77a9bd0e9165ec38fa3a2c8099799473bd48e12a427a7bdbf1223b23e4cb93e6",
+      "unique_id": "sh-77a9bd0e9165ec38"
     },
     {
       "bytes": 3123,
@@ -15816,11 +15816,11 @@
       "unique_id": "sh-c881a5caf8d5f9ce"
     },
     {
-      "bytes": 9965,
+      "bytes": 11512,
       "logical_name": "tests/h5d2e9b17a4__test_weather_normals.py",
       "path": "tests/h5d2e9b17a4__test_weather_normals.py",
-      "sha256": "d77a3137661963b5c4535f1e98071344aea2bafcd6d4785dcdfabf94106c2872",
-      "unique_id": "sh-d77a3137661963b5"
+      "sha256": "74bd03e7c11e4cca3a85e15815860b7db681ba303fea5a1182ffa0210364c04f",
+      "unique_id": "sh-74bd03e7c11e4cca"
     },
     {
       "bytes": 1334,
