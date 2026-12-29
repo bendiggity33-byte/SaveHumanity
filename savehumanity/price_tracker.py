@@ -387,14 +387,47 @@ def time_price_decay(conn, *, buckets: int = 5) -> list[dict]:
     return out
 
 
-def google_news_rss(query: str, timeout_s: float = 15) -> list[str]:
+def _fetch_with_retry(url: str, *, timeout_s: float = 15, attempts: int = 3,
+                      backoff_s: float = 1.5, opener=None) -> bytes:
+    """GET with retry/backoff on transient failures (429/5xx/URLError).
+
+    Why: the 2026-12-29 audit found the news attribution feed failed on ~90% of
+    lookups (414 of 4,244 moves recorded 503/429), so the "sudden >= $0.10 move
+    + relevant news" study had almost no attributed events. A single attempt is
+    not an attribution result — it is a request that was rate-limited.
+    """
+    import random as _random
+    delays = [backoff_s * (2 ** i) * (0.75 + 0.5 * _random.random())
+              for i in range(max(0, attempts - 1))]
+    last = None
+    for attempt in range(max(1, attempts)):
+        try:
+            req = urllib.request.Request(
+                url, headers={"User-Agent": "SaveHumanityResearch/1.0"})
+            opener_ = opener or urllib.request.urlopen
+            with opener_(req, timeout=timeout_s) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code not in (429, 500, 502, 503, 504):
+                raise
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            last = e
+        if attempt < len(delays):
+            time.sleep(delays[attempt])
+    raise last if last is not None else RuntimeError("fetch failed with no exception")
+
+
+def google_news_rss(query: str, timeout_s: float = 15, attempts: int = 3) -> list[str]:
     """Best-effort news links via Google News RSS (no key required). Used in
-    Actions; fails soft offline and the move keeps a PENDING status."""
+    Actions; fails soft offline and the move keeps a PENDING status.
+
+    Retries transient errors before concluding "no news": an unattributed move
+    and an unasked question must not look the same in the research record.
+    """
     url = ("https://news.google.com/rss/search?q=" +
            urllib.parse.quote(query) + "&hl=en-US&gl=US&ceid=US:en")
-    req = urllib.request.Request(url, headers={"User-Agent": "SaveHumanityResearch/1.0"})
-    with urllib.request.urlopen(req, timeout=timeout_s) as r:
-        root = ET.fromstring(r.read())
+    root = ET.fromstring(_fetch_with_retry(url, timeout_s=timeout_s, attempts=attempts))
     links = []
     for item in root.iter("item"):
         link = item.findtext("link")
