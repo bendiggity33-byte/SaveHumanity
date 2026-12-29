@@ -152,6 +152,54 @@ WEATHER_RESEARCH_SERIES = (
 )
 NON_SPORTS_RESEARCH_SERIES = (
     "KXBTCD", "KXBTC", "KXETH", "KXINXU", "KXFED",
+    # Session arena/2f20767d (2026-12-29): every series below is already
+    # present in the stored demo DB with verified titles (counts from a
+    # 2026-12-29 audit of data/savehumanity.db): XRP/SOL/BNB/HYPE/DOGE
+    # crypto closes, Nasdaq-100 hourly levels (2,612 rows), WTI weekly,
+    # copper daily close ("Will the copper close price be above ...").
+    "KXETHD", "KXBNB", "KXHYPE", "KXDOGE", "KXXRP", "KXXRPD",
+    "KXSOL", "KXNASDAQ100U", "KXWTIW", "KXCOPPERD",
+)
+# Politics count/approval series with titles verified in the stored demo DB
+# (session arena/2f20767d audit): presidential actions, executive orders,
+# nominations, RCP/VoteHub approval averages, ActBlue top fundraiser,
+# Truth Social endorsements, Mamdani executive orders. These are weekly
+# count contracts — the Mentions/Politics count models price them.
+POLITICS_RESEARCH_SERIES = (
+    "KXTRUMPACT", "KXTRUMPACTD", "KXEOWEEK", "KXTRUMPNOMNUM",
+    "KXAPRPOTUS", "KXVHAPRPOTUS", "KXTRUMPAPPROVE", "KXTRUMPVH",
+    "KXACTBLUETOP", "KXTRUMPENDORSEMENTS", "KXMAMDANIEO",
+)
+MENTIONS_RESEARCH_SERIES = (
+    "KXTRUTHSOCIAL", "KXTRUTHSOCIALD", "KXTRUMPPHOTO",
+)
+CULTURE_RESEARCH_SERIES = (
+    "KXYTVIEWSHIGH", "KXYTVIEWSW", "KXARTISTSTREAMSY",
+    "KX1SONGMEXICO", "KX2SONGMEXICO",
+)
+# Kalshi's own /events `category` labels targeted by dynamic discovery
+# (labels verbatim from category_probe history, 2026-12-28: Elections
+# 19,959 and Entertainment 12,325 open markets were invisible to the
+# series-list ingest because the global newest-first listing crowds them
+# out). Discovery pulls series_tickers from the listing itself — no
+# ticker is ever guessed.
+DISCOVERY_CATEGORY_LABELS = (
+    "Elections", "Politics", "Mentions", "Entertainment", "Culture",
+    "Climate and Weather", "Economics", "Financials", "Commodities",
+    "Companies", "Science and Technology", "Crypto",
+)
+# Default per-series resolution sweeps (session arena/2f20767d): sports
+# full-game (frozen sh5b82e809 behaviour) PLUS the verified non-sports
+# research series, so weather/politics/mentions/culture/crypto settlement
+# outcomes are tracked with the same anti-crowding protection sports got.
+# Bounded subset of the weather city list to keep the hourly sweep sane.
+RESEARCH_RESOLUTION_SERIES = (
+    SPORTS_FULLGAME_SERIES
+    + WEATHER_RESEARCH_SERIES[:14]
+    + NON_SPORTS_RESEARCH_SERIES
+    + POLITICS_RESEARCH_SERIES
+    + MENTIONS_RESEARCH_SERIES
+    + CULTURE_RESEARCH_SERIES
 )
 SPORTS_PROP_SERIES = (
     "KXNBAPTS", "KXNBAREB", "KXNBAAST", "KXNBA3PT",
@@ -161,9 +209,46 @@ SPORTS_PROP_SERIES = (
 )
 
 
+def discover_category_series(client, *, categories=DISCOVERY_CATEGORY_LABELS,
+                             max_pages: int = 30, page_size: int = 1000) -> dict[str, str]:
+    """Discover open series_tickers per Kalshi /events category (public GET).
+
+    Returns {series_ticker: kalshi_category_label} for events whose own
+    ``category`` field matches ``categories`` (case-insensitive). This is
+    the category_probe pattern lifted into the collector: elections /
+    politics / mentions / entertainment series are found from the live
+    listing instead of being hard-coded (no invented tickers, ever).
+    Fail-soft: a client without ``get_events`` or a failed page returns
+    whatever was collected so far (possibly {}); callers log and continue.
+    """
+    wanted = {str(c).strip().lower() for c in categories}
+    found: dict[str, str] = {}
+    if not hasattr(client, "get_events"):
+        return found
+    cursor = None
+    for _ in range(max_pages):
+        try:
+            resp = client.get_events(status="open", limit=page_size, cursor=cursor) or {}
+        except Exception:
+            break
+        for ev in resp.get("events") or []:
+            cat = str(ev.get("category") or "").strip()
+            if cat.lower() not in wanted:
+                continue
+            series = ev.get("series_ticker")
+            if not series and ev.get("event_ticker"):
+                series = str(ev["event_ticker"]).split("-")[0]
+            if series:
+                found.setdefault(str(series), cat)
+        cursor = resp.get("cursor") or None
+        if not cursor:
+            break
+    return found
+
+
 def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: int = 20,
                           sports_series=SPORTS_FULLGAME_SERIES, series_max_pages: int = 10,
-                          extra_series: tuple[str, ...] = ()) -> int:
+                          extra_series: tuple[str, ...] = (), include_global: bool = True) -> int:
     """Fetch open DEMO markets and upsert them into `markets`. Returns row count.
 
     Passes, deduped by ticker: (1) the global paged listing (price-time
@@ -188,13 +273,19 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
         # pipeline clients always carry an exact validated demo base URL.
         base_url = KALSHI_DEMO_BASE_URLS[0]
     ts = time.time()
-    try:
-        raw, pages, truncated = fetch_open_markets(client, max_pages=max_pages)
-    except Exception as e:  # network/auth/schema: log, never crash the run
-        summary.setdefault("errors", []).append(f"Kalshi market fetch failed: {e}")
-        log_limitation(conn, "kalshi", f"market fetch failed: {e}",
-                       "no fresh Kalshi prices this run", "retry next run; check demo host", status="open")
-        return 0
+    if include_global:
+        try:
+            raw, pages, truncated = fetch_open_markets(client, max_pages=max_pages)
+        except Exception as e:  # network/auth/schema: log, never crash the run
+            summary.setdefault("errors", []).append(f"Kalshi market fetch failed: {e}")
+            log_limitation(conn, "kalshi", f"market fetch failed: {e}",
+                           "no fresh Kalshi prices this run", "retry next run; check demo host", status="open")
+            return 0
+    else:
+        # Discovery-only pass (session arena/2f20767d): per-series fetches
+        # below still run; the global listing is deliberately skipped so a
+        # second provenance batch does not masquerade as the global one.
+        raw, pages, truncated = [], 0, False
     merged: dict[str, dict] = {m["ticker"]: m for m in raw if m.get("ticker")}
     summary["kalshi_sports_series_fetched"] = {}
     for series in sports_series or ():
@@ -293,9 +384,40 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
 
 
 def ingest_research_markets(conn, client, cfg: Config, summary: dict, *, max_pages: int = 20,
-                            series_max_pages: int = 10) -> int:
-    """Ingest full-game sports + US weather + crypto/finance + player-prop series."""
-    extra = WEATHER_RESEARCH_SERIES + NON_SPORTS_RESEARCH_SERIES + SPORTS_PROP_SERIES
+                            series_max_pages: int = 10, discover: bool = True,
+                            discovery_max_series: int = 120,
+                            discovery_max_pages: int = 30) -> int:
+    """Ingest the full research universe in one provenance batch.
+
+    Sports full-game + props, US/weather, crypto/finance/econ/commodities,
+    politics, mentions and culture series (title-verified lists above),
+    PLUS dynamic discovery: open series_tickers listed under Kalshi's own
+    Elections/Politics/Mentions/Entertainment/Climate-and-Weather/etc.
+    categories (session arena/2f20767d). Discovery is fail-soft — a client
+    or network failure yields the static lists only, logged in `summary`.
+    Note (audit finding): before this session this function had NO
+    production caller — the pipeline ingested the global listing + sports
+    series only, which is exactly how Elections reached 0 stored markets
+    while 19,959 sat in the live listing (category_probe 2026-12-28).
+    """
+    from .db import log_limitation
+    extra = (WEATHER_RESEARCH_SERIES + NON_SPORTS_RESEARCH_SERIES
+             + SPORTS_PROP_SERIES + POLITICS_RESEARCH_SERIES
+             + MENTIONS_RESEARCH_SERIES + CULTURE_RESEARCH_SERIES)
+    if discover:
+        try:
+            found = discover_category_series(client, max_pages=discovery_max_pages)
+        except Exception as e:  # discover_category_series is fail-soft; belt & braces
+            found = {}
+            summary.setdefault("errors", []).append(f"category discovery failed: {e}")
+        summary["discovered_category_series"] = dict(list(found.items())[:discovery_max_series])
+        summary["discovered_category_series_total"] = len(found)
+        if not found:
+            log_limitation(conn, "kalshi",
+                           "category discovery returned no series (client/network/listing shape?)",
+                           "elections/politics/mentions/culture ingest falls back to static verified lists",
+                           "check GET /events reachability from Actions egress", status="open")
+        extra = extra + tuple(s for s in found if s not in extra)[:discovery_max_series]
     return ingest_kalshi_markets(
         conn, client, cfg, summary, max_pages=max_pages,
         sports_series=SPORTS_FULLGAME_SERIES, series_max_pages=series_max_pages,
@@ -353,7 +475,13 @@ def ingest_resolutions(conn, client, cfg: Config, summary: dict, max_pages: int 
     never raise. Returns rows stored."""
     from .db import log_limitation
     if series_tickers is None:
-        series_tickers = tuple(sports_series) if sports_series is not None else SPORTS_FULLGAME_SERIES
+        # Session arena/2f20767d: default now also sweeps the verified
+        # non-sports research series (weather subset, crypto/finance,
+        # politics, mentions, culture) with the same anti-crowding
+        # protection sports received in sh5b82e809. Passing
+        # ``sports_series`` explicitly keeps the old sports-only default.
+        series_tickers = (tuple(sports_series) if sports_series is not None
+                          else RESEARCH_RESOLUTION_SERIES)
     ts = time.time()
     seen_markets: dict[str, dict] = {}
     try:

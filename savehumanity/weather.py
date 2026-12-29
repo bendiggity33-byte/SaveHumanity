@@ -695,16 +695,27 @@ def refresh_live_weather(conn, *, forecast_fetcher=None, max_tickers: int = 60,
     now_ts = time.time() if now_ts is None else float(now_ts)
     summary = {"events_created": 0, "revisions_recorded": 0, "tickers_seen": 0,
                "skipped_unparsed_title": 0, "skipped_unknown_city": 0,
-               "skipped_precip_no_threshold": 0, "errors": []}
+               "skipped_precip_no_threshold": 0, "skipped_closed": 0, "errors": []}
+    from .price_tracker import parse_close_ts
     try:
+        # DEFECT FIX (session arena/2f20767d): the old query ordered by
+        # close_time ASC with LIMIT max_tickers*4, so it always returned
+        # the OLDEST markets — all already closed, all skipped below —
+        # and created ZERO live weather events in production (audit: the
+        # committed DB held only SEED_SYNTHETIC rows). Fetch a wide batch
+        # newest-first, drop closed contracts in Python (close_time mixes
+        # ISO strings), then process soonest-closing OPEN markets first.
         rows = conn.execute(
             "SELECT ticker, title, close_time FROM markets "
-            "WHERE category='Weather' ORDER BY close_time ASC LIMIT ?",
-            (int(max_tickers) * 4,)).fetchall()
+            "WHERE category='Weather' ORDER BY close_time DESC LIMIT ?",
+            (max(2000, int(max_tickers) * 40),)).fetchall()
+        def _close_key(r):
+            ts = parse_close_ts(r["close_time"]) if "close_time" in r.keys() else None
+            return ts if ts is not None and ts > now_ts else float("inf")
+        rows = sorted(rows, key=_close_key)
     except Exception as e:  # noqa: BLE001
         summary["errors"].append(f"market select failed: {e}")
         return summary
-    from .price_tracker import parse_close_ts
     fetcher = forecast_fetcher or fetch_openmeteo_forecast
     forecast_cache: dict = {}
     seen = 0
@@ -713,6 +724,7 @@ def refresh_live_weather(conn, *, forecast_fetcher=None, max_tickers: int = 60,
             break
         close_ts = parse_close_ts(r["close_time"]) if "close_time" in r.keys() else None
         if close_ts is not None and close_ts <= now_ts:
+            summary["skipped_closed"] += 1
             continue  # already closed/resolved: no forecast research value
         parsed = parse_weather_title(r["title"])
         if parsed is None:
