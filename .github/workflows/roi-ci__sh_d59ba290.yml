@@ -1,0 +1,45 @@
+# Pull-request gate for the ROI pipeline. Workflow-dispatch and schedule cannot run a
+# workflow that only exists on a feature branch, but `pull_request` can: GitHub reads the
+# definition from the PR's head branch. So this file gives every ROI pull request a real
+# check instead of "no checks reported".
+name: roi-ci__sh_d59ba290
+on:
+  pull_request:
+    paths:
+      - "savehumanity/roi.py"
+      - "savehumanity/roi_report.py"
+      - "savehumanity/settlement_replay__sh5b82e809.py"
+      - "savehumanity/ids.py"
+      - "tests/test_roi__sh_d59ba290.py"
+      - "docs/ROI_METHOD.md"
+      - "data/roi/**"
+      - ".github/workflows/roi-ci__sh_d59ba290.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: roi-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test runner
+        run: python -m pip install --quiet pytest
+      - name: ROI unit tests (arithmetic, guards, determinism)
+        run: python -m pytest tests/test_roi__sh_d59ba290.py -q
+      - name: Verify the committed dataset still reproduces from the DB
+        run: |
+          python -m savehumanity.roi verify
+        continue-on-error: false
+      - name: Reports match the committed dataset (no hand-edited numbers)
+        run: |
+          cp reports/ROI_SIMPLE.md /tmp/before.md
+          python -m savehumanity.roi rank
+          diff -u /tmp/before.md reports/ROI_SIMPLE.md \
+            && echo "reports reproduce byte-for-byte"
