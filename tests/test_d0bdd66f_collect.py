@@ -9,12 +9,15 @@ from sh_d0bdd66f.readonly_collect import (
     DemoReadClient,
     DemoRedirectError,
     Response,
+    compress_jsonl,
     dedup,
     new_result,
     paginate,
     quote_state,
+    read_jsonl,
     sanitize,
     validate_read_path,
+    write_jsonl,
 )
 
 
@@ -39,10 +42,11 @@ class FakeClient:
 def test_read_path_allowlist_rejects_mutations_and_nonlocal_urls():
     assert validate_read_path("/markets") == "/markets"
     assert validate_read_path("/markets/KXTEST-1") == "/markets/KXTEST-1"
+    assert validate_read_path("/events/KXTEST-1") == "/events/KXTEST-1"
     assert validate_read_path("/series/KXTEST/markets/KXTEST-1/candlesticks") == \
         "/series/KXTEST/markets/KXTEST-1/candlesticks"
     for path in (
-        "/portfolio/orders", "/portfolio/events/orders", "/markets/trades",
+        "/portfolio/orders", "/portfolio/events/orders", "/markets/trades", "/events/multivariate",
         "/markets/../balance", "https://external-api.demo.kalshi.co/trade-api/v2/markets",
         "/markets?status=open",
     ):
@@ -97,6 +101,36 @@ def test_paginate_writes_checkpoint_and_dedup_keeps_latest(tmp_path):
     assert duplicates == 1
     assert len(unique) == 1
     assert unique[0]["data"]["price"] == 2
+
+
+def test_partial_pagination_resumes_with_a_larger_page_cap(tmp_path):
+    result = new_result("offline-test")
+    first = FakeClient([
+        make_response("/markets", {"markets": [{"ticker": "A"}]}, cursor="next")
+    ])
+    paginate(first, result, tmp_path, stage="open_markets", path="/markets",
+             params={}, key="markets", id_field="ticker", max_pages=1, resume=False)
+    assert result["stages"]["open_markets"]["status"] == "complete_partial"
+    second = FakeClient([make_response("/markets", {"markets": [{"ticker": "B"}]})])
+    paginate(second, result, tmp_path, stage="open_markets", path="/markets",
+             params={}, key="markets", id_field="ticker", max_pages=2, resume=True)
+    assert len(second.calls) == 1
+    assert result["stages"]["open_markets"]["status"] == "complete"
+    assert result["stages"]["open_markets"]["rows"] == 2
+
+
+def test_gzip_evidence_roundtrip_and_deterministic_compression(tmp_path):
+    raw = tmp_path / "open_markets.jsonl"
+    rows = [{"id": "A", "data": {"ticker": "A", "value": "0.4000"}}]
+    write_jsonl(raw, rows)
+    compressed = compress_jsonl(tmp_path)
+    assert compressed == [tmp_path / "open_markets.jsonl.gz"]
+    assert not raw.exists()
+    assert read_jsonl(raw) == rows
+    first_bytes = compressed[0].read_bytes()
+    write_jsonl(raw, rows)
+    compress_jsonl(tmp_path)
+    assert compressed[0].read_bytes() == first_bytes
 
 
 def test_completed_pagination_does_not_make_another_request(tmp_path):

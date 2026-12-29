@@ -7,8 +7,11 @@
 2. **REST listings are not a real-time tick feed.** Kalshi documents short-lived
    response caching. Every collected row retains its response timestamp and the
    market's own `updated_time`; direct market/orderbook reads are separate evidence.
-3. **Pagination may be incomplete.** The workflow records page caps and cursors.
-   `complete_partial` or an error must not be reported as full universe coverage.
+3. **Pagination may be incomplete.** The first canary used 5 open-market pages, 5
+   event pages, 3 settled-market pages, and 2 historical-market pages. All four
+   listing stages reached their caps. Direct markets without a matching event in
+   the bounded event listing remain `unmapped`; no category is inferred from a
+   ticker prefix. `complete_partial` or an error is never full universe coverage.
 4. **Settlement is not independently verified.** Kalshi result/settlement/rules
    fields are preserved with provenance, but no external official final-score or
    weather source has yet been joined for these new records.

@@ -1382,5 +1382,6 @@
     }
   },
   "started_utc": "2026-12-29T02:54:19.894873Z",
+  "storage_format": "JSONL evidence is deterministic gzip (.jsonl.gz); raw JSONL is removed at finalize",
   "updated_utc": "2026-12-29T02:54:55.147581Z"
 }

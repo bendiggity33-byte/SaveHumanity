@@ -11,6 +11,21 @@ No orders were placed. No balance values, key IDs, private keys, signatures, or
 raw authentication payloads were persisted. The public `/exchange/status` request
 returned HTTP 410 (`read_endpoint_moved`), so it is not required for authentication.
 
+## First verified collection canary
+
+Actions run `52436648487` completed with authentication and zero orders. It collected
+9,355 unique open-market records (5,000 direct listing rows plus nested event rows),
+2,000 historical markets, 1,000 events, and 18,377 series. All 59 requests returned
+HTTP 200. The intentional small page caps truncated events, open markets, settled
+markets, and historical markets; these are partial snapshots, not complete-universe
+claims. The run directory is
+`runs/sh-d0bdd66f-20261229T025419Z-52436648487/`.
+
+The canary also identified 5,000 direct-market rows without an event in the bounded
+event listing. They remain explicitly `unmapped`; category assignment requires an
+event-detail or series join, never a ticker-prefix guess. JSONL evidence is stored
+as deterministic `.jsonl.gz` files to keep the repository durable but compact.
+
 ## Current work
 
 `sh_d0bdd66f/readonly_collect.py` is an isolated GET-only collector for live and

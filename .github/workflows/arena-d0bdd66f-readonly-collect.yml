@@ -92,6 +92,15 @@ jobs:
             --max-event-pages "$INPUT_EVENT_PAGES" \
             --max-historical-pages "$INPUT_HISTORICAL_PAGES" \
             "${RESUME_ARGS[@]}"
+      - name: Compress evidence JSONL for durable storage
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from sh_d0bdd66f.readonly_collect import compress_jsonl
+          for run in Path('research/arena-d0bdd66f/runs').glob('*/'):
+              compress_jsonl(run)
+          PY
       - name: Publish sanitized collection summary to issue 317
         if: always()
         env:
@@ -163,7 +172,9 @@ jobs:
           fi
           git config user.name 'arena-ai-coding-agent[bot]'
           git config user.email '298482267+arena-ai-coding-agent[bot]@users.noreply.github.com'
-          git add -- research/arena-d0bdd66f
+          # Never stage raw JSONL, even if the compression step failed.
+          find research/arena-d0bdd66f -type f \( -name '*.jsonl.gz' -o -name '*.json' -o -name '*.md' \) -print0 \
+            | xargs -0 -r git add --
           if git diff --cached --quiet; then
             echo 'No evidence changes to commit'
             exit 0

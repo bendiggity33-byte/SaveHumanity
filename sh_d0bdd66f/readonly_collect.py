@@ -9,10 +9,12 @@ from __future__ import annotations
 
 import argparse
 import base64
+import gzip
 import hashlib
 import json
 import os
 import re
+import shutil
 import sys
 import time
 import urllib.error
@@ -44,6 +46,7 @@ EXACT_READ_PATHS = {
     "/historical/markets",
 }
 DETAIL_PATH = re.compile(rf"^/markets/({TICKER})$")
+EVENT_PATH = re.compile(rf"^/events/({TICKER})$")
 ORDERBOOK_PATH = re.compile(rf"^/markets/({TICKER})/orderbook$")
 CANDLE_PATH = re.compile(
     rf"^/series/({TICKER})/markets/({TICKER})/candlesticks$"
@@ -98,10 +101,19 @@ def append_jsonl(path: Path, value: Any) -> None:
 
 
 def read_jsonl(path: Path) -> list[dict[str, Any]]:
+    if not path.exists() and path.suffix == ".jsonl":
+        compressed = path.with_name(path.name + ".gz")
+        if compressed.exists():
+            path = compressed
     if not path.exists():
         return []
     rows = []
-    with path.open(encoding="utf-8") as handle:
+    opener = gzip.open if path.suffix == ".gz" else Path.open
+    if path.suffix == ".gz":
+        handle = opener(path, "rt", encoding="utf-8")
+    else:
+        handle = opener(path, encoding="utf-8")
+    with handle:
         for line in handle:
             if line.strip():
                 rows.append(json.loads(line))
@@ -117,6 +129,19 @@ def write_jsonl(path: Path, rows: Iterable[dict[str, Any]]) -> None:
     os.replace(temporary, path)
 
 
+def compress_jsonl(output: Path) -> list[Path]:
+    """Deterministically gzip every JSONL evidence file and remove the raw copy."""
+    compressed_paths = []
+    for path in sorted(output.rglob("*.jsonl")):
+        compressed = path.with_name(path.name + ".gz")
+        with path.open("rb") as source, compressed.open("wb") as raw:
+            with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as target:
+                shutil.copyfileobj(source, target)
+        path.unlink()
+        compressed_paths.append(compressed)
+    return compressed_paths
+
+
 def validate_read_path(path: str) -> str:
     """Allow only documented read paths; never accept a mutation path."""
     parsed = urllib.parse.urlsplit(path)
@@ -124,11 +149,11 @@ def validate_read_path(path: str) -> str:
         raise PermissionError("read path must be a local path without query/fragment")
     if any(segment in {".", ".."} for segment in parsed.path.split("/")):
         raise PermissionError("dot path segments are refused")
-    if parsed.path == "/markets/trades":
-        raise PermissionError("the trades listing is outside this collector's allowlist")
+    if parsed.path in {"/markets/trades", "/events/multivariate"}:
+        raise PermissionError("this listing is outside the collector's allowlist")
     if parsed.path in EXACT_READ_PATHS:
         return parsed.path
-    if DETAIL_PATH.fullmatch(parsed.path) or ORDERBOOK_PATH.fullmatch(parsed.path):
+    if DETAIL_PATH.fullmatch(parsed.path) or EVENT_PATH.fullmatch(parsed.path) or ORDERBOOK_PATH.fullmatch(parsed.path):
         return parsed.path
     if CANDLE_PATH.fullmatch(parsed.path):
         return parsed.path
@@ -300,7 +325,7 @@ def paginate(client: DemoReadClient, result: dict[str, Any], output: Path, *,
     state = result["stages"].setdefault(stage, {
         "status": "pending", "next_page": 0, "cursor": "", "rows": 0,
     })
-    if state.get("status") in {"complete", "complete_partial"}:
+    if state.get("status") == "complete":
         return
     page = int(state.get("next_page", 0)) if resume else 0
     cursor = str(state.get("cursor", "")) if resume else ""
@@ -475,19 +500,28 @@ def category_for(event: dict[str, Any], series: dict[str, Any]) -> tuple[str, st
     return "unmapped", "unmapped"
 
 
+def event_map(output: Path) -> dict[str, dict[str, Any]]:
+    """Join listing events with explicitly fetched metadata-only event details."""
+    events: dict[str, dict[str, Any]] = {}
+    for filename in ("events.jsonl", "event_details.jsonl"):
+        for row in read_jsonl(output / filename):
+            data = row.get("data") or {}
+            event_ticker = str(data.get("event_ticker") or "")
+            if event_ticker:
+                events[event_ticker] = data
+    return events
+
+
 def normalized_markets(output: Path, *, historical: bool = False) -> tuple[list[dict[str, Any]], int]:
     stage = "historical_markets" if historical else "open_markets"
     rows = read_jsonl(output / f"{stage}.jsonl")
     event_rows = read_jsonl(output / "events.jsonl")
     series_rows = read_jsonl(output / "series.jsonl")
-    events: dict[str, dict[str, Any]] = {}
+    events = event_map(output)
     series: dict[str, dict[str, Any]] = {}
     nested: list[dict[str, Any]] = []
     for row in event_rows:
         data = row.get("data") or {}
-        event_ticker = str(data.get("event_ticker") or "")
-        if event_ticker:
-            events[event_ticker] = data
         for market in data.get("markets") or []:
             if isinstance(market, dict) and market.get("ticker"):
                 nested.append({"id": str(market["ticker"]), "received_utc": row.get("received_utc"),
@@ -665,7 +699,9 @@ def finalize(output: Path, result: dict[str, Any]) -> None:
     result["completed_utc"] = utc_now()
     result["updated_utc"] = result["completed_utc"]
     write_report(output, result)
+    result["storage_format"] = "JSONL evidence is deterministic gzip (.jsonl.gz); raw JSONL is removed at finalize"
     write_json(output / "run_summary.json", result)
+    compress_jsonl(output)
     files = []
     for path in sorted(output.rglob("*")):
         if path.is_file() and path.name not in {"manifest.json", "checkpoint.json"}:
@@ -778,8 +814,47 @@ def main(argv: list[str] | None = None) -> int:
         detail_state["status"] = "complete"
         save_checkpoint(output, result)
 
-    events = {str((row.get("data") or {}).get("event_ticker")): row.get("data") or {}
-              for row in read_jsonl(output / "events.jsonl")}
+    event_detail_state = result["stages"].setdefault(
+        "event_details", {"status": "pending", "rows": 0}
+    )
+    if event_detail_state.get("status") not in {"complete", "complete_partial"}:
+        event_detail_state["status"] = "running"
+        known_events = event_map(output)
+        had_error = False
+        for row in selected:
+            market = row.get("data") or {}
+            event_ticker = str(market.get("event_ticker") or "")
+            known = known_events.get(event_ticker, {})
+            if event_ticker in known_events and known.get("series_ticker") and known.get("category"):
+                continue
+            if not event_ticker or not re.fullmatch(TICKER, event_ticker):
+                result["limitations"].append(
+                    f"event metadata skipped for {market.get('ticker') or 'unknown'}: invalid event ticker"
+                )
+                continue
+            encoded_event = urllib.parse.quote(event_ticker, safe="")
+            response = call(client, result, output, f"/events/{encoded_event}",
+                            {"exclude_markets": "true"})
+            event = response.payload.get("event") if response.payload else None
+            if response.status == 200 and isinstance(event, dict):
+                clean_event = sanitize(event)
+                append_jsonl(output / "event_details.jsonl", {
+                    "id": event_ticker, "received_utc": response.received_utc,
+                    "data": clean_event,
+                })
+                known_events[event_ticker] = clean_event
+                event_detail_state["rows"] = int(event_detail_state.get("rows", 0)) + 1
+            else:
+                had_error = True
+                code = response.error_code or "missing_event"
+                result["errors"].append({
+                    "stage": "event_details", "event_ticker": event_ticker,
+                    "status": response.status, "error_code": code,
+                })
+        event_detail_state["status"] = "error" if had_error else "complete"
+        save_checkpoint(output, result)
+
+    events = event_map(output)
     candle_state = result["stages"].setdefault("candlesticks", {"status": "pending", "rows": 0})
     if candle_state.get("status") not in {"complete", "complete_partial"}:
         candle_state["status"] = "running"

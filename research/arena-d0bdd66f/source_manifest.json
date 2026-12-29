@@ -2,6 +2,8 @@
   "session_branch": "arena/d0bdd66f-savehumanity",
   "issue": 317,
   "auth_actions_run_id": 52436211364,
+  "collection_actions_run_id": 52436648487,
+  "collection_run_id": "sh-d0bdd66f-20261229T025419Z-52436648487",
   "official_documentation": [
     {
       "url": "https://docs.kalshi.com/getting_started/api_keys",
@@ -14,6 +16,10 @@
     {
       "url": "https://docs.kalshi.com/api-reference/market/get-series-list",
       "use": "GET /series category, metadata, and settlement-source fields"
+    },
+    {
+      "url": "https://docs.kalshi.com/api-reference/events/get-event",
+      "use": "Metadata-only GET /events/{event_ticker} category and series joins"
     },
     {
       "url": "https://docs.kalshi.com/getting_started/historical_data",

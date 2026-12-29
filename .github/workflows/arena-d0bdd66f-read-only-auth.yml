@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   read_only_auth:
-    if: github.ref == 'refs/heads/arena/d0bdd66f-savehumanity'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/arena/d0bdd66f-savehumanity'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
