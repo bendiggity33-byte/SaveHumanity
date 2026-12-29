@@ -192,6 +192,18 @@ def write_csvs(rankings: dict, dataset: dict, out_dir: Path) -> list[Path]:
     written.append(path)
 
     cats = [r for r in rankings["markets"] if r["strategy"] in ("BUY_YES_ALL", "BUY_NO_ALL")]
+    path = out_dir / "roi_power.csv"
+    prow = []
+    for scope, pdata in (rankings.get("power") or {}).items():
+        for row in (pdata or {}).get("required_n", []):
+            prow.append({"scope": scope, **row,
+                         "mde_roi_pct": pdata.get("mde_roi_pct"),
+                         "sd_usd": pdata.get("sd_usd"),
+                         "mean_cost_usd": pdata.get("mean_cost_usd")})
+    path.write_text(to_csv(prow, ("scope", "target_roi_pct", "required_n", "have", "short_by",
+                                  "mde_roi_pct", "sd_usd", "mean_cost_usd")), encoding="utf-8")
+    written.append(path)
+
     path = out_dir / "roi_walk_forward.csv"
     path.write_text(to_csv(rankings.get("walk_forward", []),
                            ("candidate", "early_n", "early_roi_pct", "late_n",
@@ -426,10 +438,41 @@ def render_markdown(rankings: dict, dataset: dict) -> str:
                    f"threshold we set before anyone is allowed to act on it.")
         out.append("")
 
+    # ---- power / how much data is needed ---------------------------------
+    power = (rankings.get("power") or {}).get("signal") or {}
+    if power.get("mde_roi_pct") is not None:
+        out.append("## How much more data do we need?")
+        out.append("")
+        out.append(f"Statistics has a size. At the volatility this data actually shows "
+                   f"(sd **${power['sd_usd']:.3f}** per bet, mean stake "
+                   f"**${power['mean_cost_usd']:.3f}**), {power['n']} settled signals can only "
+                   f"detect an edge of about **{power['mde_roi_pct']:.1f}%** or larger at 80% "
+                   f"power. Every group here is smaller than that, which is why the board is full "
+                   f"of 'indistinguishable from luck'.")
+        out.append("")
+        out.append("| Edge we want to certify | Settled bets needed | We have | Still short by |")
+        out.append("|---|---|---|---|")
+        for row in power["required_n"]:
+            out.append(f"| {row['target_roi_pct']:.0f}% | {row['required_n']:,} | {row['have']} | "
+                       f"{row['short_by']:,} |")
+        out.append("")
+        bet_power = (rankings.get("power") or {}).get("bet") or {}
+        if bet_power.get("mde_roi_pct") is not None:
+            out.append(f"The `BET` subset is worse: {bet_power['n']} accepted bets can only detect "
+                       f"**{bet_power['mde_roi_pct']:.0f}%**, and certifying a +20% edge would take "
+                       f"about {bet_power['required_n'][2]['required_n']:,} accepted bets. This is "
+                       f"the single most important number for planning: not 'is the edge real?' "
+                       f"but 'how many settlements until that question has an answer?'")
+        out.append("")
+        out.append("The honest reading of a null result at n=57 is therefore **not** 'the "
+                   "strategies are bad'. It is 'the dataset is too small to tell', and this table "
+                   "says exactly how small.")
+        out.append("")
+
     # ---- walk-forward / out-of-sample ------------------------------------
     wf = rankings.get("walk_forward") or []
     if wf:
-        out.append("### Does it still work later? (chronological holdout)")
+        out.append("## Does it still work later? (chronological holdout)")
         out.append("")
         out.append("Split the settled signals at the median timestamp. A good strategy earns in "
                    "**both** halves. One that only earns in the first half was fitted to the first "
@@ -814,6 +857,9 @@ def render_html(rankings: dict, dataset: dict) -> str:
         card("Survives a holdout", str(len([r for r in (rankings.get("walk_forward") or [])
                                            if r["flag"] == "CONSISTENT"])) + " candidates",
              "earned in BOTH halves of the timeline"),
+        card("Smallest detectable edge", pct(((rankings.get("power") or {}).get("signal") or {})
+                                            .get("mde_roi_pct")),
+             f"at n={((rankings.get('power') or {}).get('signal') or {}).get('n')}, 80% power"),
     ])
 
     ladder_rows = "".join(

@@ -399,6 +399,31 @@ def test_settled_signal_pnl_is_directionally_right(dataset):
     assert by_key["s2"]["won"] is False and by_key["s2"]["pnl"] < 0
 
 
+def test_power_requirements_scale_quadratically_with_the_target():
+    bets = [roi.make_bet(entry=0.50, won=(i % 2 == 0), ts=float(i), price_basis="ask",
+                         key=f"p{i}", label=f"T{i}", side="yes", strategy="S",
+                         category="NBA", decision="BET", model_prob=0.6,
+                         market_prob=0.5, ev_per_contract=0.05, gates_passed=9)
+            for i in range(40)]
+    data = roi.power_requirements(bets)
+    assert data["n"] == 40
+    assert data["sd_usd"] and data["sd_usd"] > 0
+    assert data["mde_roi_pct"] and data["mde_roi_pct"] > 0
+    by = {r["target_roi_pct"]: r["required_n"] for r in data["required_n"]}
+    # halving the edge quadruples the sample required
+    assert abs(by[5.0] / by[10.0] - 4.0) < 0.05
+    assert by[5.0] > by[10.0] > by[20.0] > by[30.0]
+    for row in data["required_n"]:
+        assert row["short_by"] == max(0, row["required_n"] - data["n"])
+
+
+def test_power_requirements_degenerate_inputs_do_not_crash():
+    assert roi.power_requirements([])["mde_roi_pct"] is None
+    assert roi.power_requirements([])["required_n"] == []
+    ignore = roi.power_requirements([{"pnl": 0.1, "cost": 0.0}] * 5)
+    assert ignore["mde_roi_pct"] is None
+
+
 def _wf_signal(idx, ts, decision="BET", won=True, entry=0.50, gates=9, ev=0.06):
     return {
         "signal_id": f"wf{idx}", "ts": ts, "ticker": f"T{idx}", "side": "yes",

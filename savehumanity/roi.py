@@ -65,7 +65,7 @@ from typing import Any, Callable, Iterable, Sequence
 # --------------------------------------------------------------------------
 # Frozen constants. Changing any of these changes the spec → bump ROI_SPEC_VERSION.
 # --------------------------------------------------------------------------
-ROI_SPEC_VERSION = "roi-v1.3"
+ROI_SPEC_VERSION = "roi-v1.4"
 FEE_RATE = 0.07                  # repo standard Kalshi fee model, per contract
 MIN_RANKED_N = 30                # settled bets required before a row is RANKED
 MIN_PROVISIONAL_N = 10           # below this a row is INSUFFICIENT
@@ -1137,6 +1137,10 @@ def compute_rankings(dataset: dict, *, with_permutation: bool = True) -> dict:
         "calibration": calibration_table(signals),
         "gate_ablation": gate_ablation_table(signals),
         "walk_forward": walk_forward_table(signals),
+        "power": {
+            "signal": power_requirements(signal_bets(signals)),
+            "bet": power_requirements(signal_bets(signals, where=lambda r: r["decision"] == "BET")),
+        },
         "category_panel": category_panel(markets),
         "pricing_autopsy": pricing_autopsy(markets),
         "counts": dataset["counts"],
@@ -1240,6 +1244,51 @@ def walk_forward_table(signals: Sequence[dict]) -> list[dict]:
         })
     out.sort(key=lambda r: -(r["late_roi_pct"] if r["late_roi_pct"] is not None else -999))
     return out
+
+
+Z_ONE_SIDED_05 = 1.6449     # 95% confidence, one-sided
+Z_POWER_80 = 0.8416         # 80% power
+POWER_TARGETS = (0.05, 0.10, 0.20, 0.30)
+
+
+def power_requirements(bets: Sequence[dict], targets: Sequence[float] = POWER_TARGETS) -> dict:
+    """How many settled bets are needed before an edge of size X is detectable?
+
+    Uses the textbook one-sample test on per-bet PnL (dollars): an edge of ``roi``
+    is the mean PnL ``roi × cost``. Required n = ((z_α + z_power) · sd ÷ mean PnL)².
+    This is a planning number, not a claim: it says how large the evidence base has
+    to be, given the volatility this dataset actually shows.
+    """
+    pnls = [b["pnl"] for b in bets]
+    costs = [b["cost"] for b in bets]
+    n = len(pnls)
+    if n < 3 or not any(costs):
+        return {"n": n, "sd_usd": None, "mean_cost_usd": None,
+                "mde_roi_pct": None, "required_n": []}
+    mean_pnl = sum(pnls) / n
+    var = sum((x - mean_pnl) ** 2 for x in pnls) / (n - 1)
+    sd = var ** 0.5
+    mean_cost = sum(costs) / n
+    mult = Z_ONE_SIDED_05 + Z_POWER_80
+    mde_usd = mult * sd / (n ** 0.5)
+    rows = []
+    for t in targets:
+        per_bet = t * mean_cost
+        need = ((mult * sd / per_bet) ** 2) if per_bet > 0 else None
+        rows.append({
+            "target_roi_pct": round(100 * t, 2),
+            "required_n": (int(-(-need // 1)) if need else None),
+            "have": n,
+            "short_by": (max(0, int(-(-need // 1)) - n) if need else None),
+        })
+    return {
+        "n": n,
+        "sd_usd": round(sd, 6),
+        "mean_cost_usd": round(mean_cost, 6),
+        "mde_roi_pct": round(100 * mde_usd / mean_cost, 2) if mean_cost else None,
+        "observed_roi_pct": round(100 * mean_pnl / mean_cost, 2) if mean_cost else None,
+        "required_n": rows,
+    }
 
 
 def gate_ablation_table(signals: Sequence[dict]) -> list[dict]:

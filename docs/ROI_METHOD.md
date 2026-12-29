@@ -182,6 +182,38 @@ is a statement about one period, not a repeatable edge. `EV_GE_0.05` and `GATES_
 two candidates that earned in both halves, and both are still far below `n ≥ 30`. This is the
 finding a leaderboard alone would have hidden.
 
+### 5.2 Power: how much evidence an edge needs
+
+A null result is only informative next to the sample size that produced it. The spec therefore
+publishes the sample a given edge size would need, using the textbook one-sample test on
+per-bet PnL with the volatility this data actually shows:
+
+```
+required_n(roi) = ceil( ((z_0.95 + z_0.80) · sd ÷ (roi · mean_cost))² )
+mde_roi         = (z_0.95 + z_0.80) · sd ÷ √n ÷ mean_cost
+```
+
+with `z_0.95 = 1.6449`, `z_0.80 = 0.8416` (one-sided 5%, 80% power), `sd` the sample standard
+deviation of per-bet PnL in dollars, and `cost` the stake. Inputs come from the frozen dataset, so
+the table moves only when the data does.
+
+**Current result (57 settled signals, sd `$0.447`, mean stake `$0.517`):**
+
+| Edge to certify | Settled bets needed | Have | Short by |
+|---|---|---|---|
+| 5% | 1,855 | 57 | 1,798 |
+| 10% | 464 | 57 | 407 |
+| 20% | 116 | 57 | 59 |
+| 30% | 52 | 57 | 0 |
+
+At n = 57 the smallest detectable edge is ≈ **28.5%**. The `BET` subset (n = 11) can only detect
+≈ **115%**, and certifying a +20% edge there would take ≈ 364 accepted-and-settled bets.
+
+Consequence for the roadmap: the binding constraint is settled volume, not strategy cleverness.
+Collecting ~400 more settled signals is worth more than any new rule tested on the current 57.
+This table is why "0 of 20 groups significant" is reported as a statement about the dataset rather
+than about the strategies.
+
 ---
 
 ## 6. Reproducibility contract
@@ -251,6 +283,7 @@ pricing autopsy, calibration, the demo tier and the `build`/`rank`/`verify` hash
 | Version | Date | Change |
 |---|---|---|
 | `roi-v1` | 2026-12-29 | Initial frozen spec: single bet definition, three tiers, six market gates, LCB ranking, seeded bootstraps, de-duplication before BH, `build`/`rank`/`verify` CLI |
+| `roi-v1.4` | 2026-12-29 | Adds the **power analysis** (§5.2): required sample size per edge size and the minimum detectable edge at the current n. Planning diagnostic only; cannot change a rank. New `reports/roi/roi_power.csv`. |
 | `roi-v1.3` | 2026-12-29 | Adds the **walk-forward holdout** (§5.1): median-timestamp split, 11 frozen candidates, `MIN_WALK_FORWARD_N = 5` per half, four verdicts. Diagnostic only — it cannot change a rank, tier or q-value. New `reports/roi/roi_walk_forward.csv`; `roi_gate_ablation.csv` also written. Dataset hash unchanged. |
 | `roi-v1.2` | 2026-12-29 | Settlement delegated to the frozen pre-registered resolver (S1>S3>S2 hierarchy, SEED exclusion, lookahead guard, leg-identity guard). Excluded signals counted by resolver status. No number changed on current data. |
 | `roi-v1.1` | 2026-12-29 | Supplementary timestamped settlement captures merged under the canonical DB (DB wins, conflicts reported); `markets.close_time` fallback; category backfill from the markets table then `config.categorize_series`. Evidence base 51→57 signals and 155→243 markets. No measurement rule changed. |

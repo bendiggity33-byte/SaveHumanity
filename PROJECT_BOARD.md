@@ -173,6 +173,7 @@ project scope is available, coordination runs on **Issues** with these labels:
 | Settlement delegated to the frozen resolver, incl. lookahead + SEED guards (`roi-v1.2`) | sh_d59ba290 | `savehumanity/roi.py` | done — 57/57 S1, 0 lookahead |
 | Cross-check against the independent `roi_rank.py` on main | sh_d59ba290 | `docs/ROI_METHOD.md` §7.1 | done — same sign, magnitude and null result |
 | Walk-forward holdout: chronological median split, 11 frozen candidates, 5-per-half minimum (`roi-v1.3`) | sh_d59ba290 | `savehumanity/roi.py` | done — `EV_GE_0.05` + `GATES_GE_8` consistent; `BET` early-only |
+| Power analysis: required n per edge size, minimum detectable edge (`roi-v1.4`) | sh_d59ba290 | `savehumanity/roi.py` | done — MDE 28.5% at n=57; +10% edge needs 464 |
 | ROI board published to GitHub Pages | sh_d59ba290 | `docs/roi.html` | done — served after merge to `main` |
 | Category backfill (markets table → `config.categorize_series`) | sh_d59ba290 | `savehumanity/roi.py` | done |
 | Frozen method spec | sh_d59ba290 | `docs/ROI_METHOD.md` | done |

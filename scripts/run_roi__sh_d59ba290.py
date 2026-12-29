@@ -32,6 +32,7 @@ ARTIFACTS = (
     ROOT / "reports" / "roi" / "roi_gate_ladder.csv",
     ROOT / "reports" / "roi" / "roi_categories.csv",
     ROOT / "reports" / "roi" / "roi_walk_forward.csv",
+    ROOT / "reports" / "roi" / "roi_power.csv",
     ROOT / "reports" / "roi" / "roi_gate_ablation.csv",
 )
 
