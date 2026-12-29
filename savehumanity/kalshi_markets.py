@@ -56,6 +56,31 @@ def league_for(series_ticker: str | None, ticker: str) -> str | None:
     return None
 
 
+def _strike_to_line(m: dict) -> float | None:
+    """Markets.line from the API strike fields (session arena/6599e5d6,
+    S19). Monthly rain/snow thresholds live in floor_strike (rain titles
+    carry no number at all — verified live 2026-12-29 KXRAINPHILM).
+    Ticker-suffix fallback ('-26DEC-9') only when no strike field exists;
+    multi-part suffixes and non-numeric suffixes -> None, never guessed."""
+    import re as _re
+    for key in ("floor_strike", "cap_strike"):
+        v = m.get(key)
+        if v not in (None, ""):
+            try:
+                return float(v)
+            except (TypeError, ValueError):
+                pass
+    ticker = str(m.get("ticker") or "")
+    if "-" in ticker:
+        suffix = ticker.rsplit("-", 1)[-1].strip()
+        if _re.fullmatch(r"-?\d+(?:\.\d+)?", suffix):
+            try:
+                return float(suffix)
+            except ValueError:
+                return None
+    return None
+
+
 def row_from_market(m: dict, cfg: Config, retrieved_at: float | None = None) -> dict | None:
     ticker = m.get("ticker")
     if not ticker:
@@ -89,6 +114,7 @@ def row_from_market(m: dict, cfg: Config, retrieved_at: float | None = None) -> 
         "volume": _num(m.get("volume_fp", m.get("volume"))),
         "close_time": m.get("close_time"),
         "status": m.get("status"),
+        "line": _strike_to_line(m),
         # Tick grid (#111): raw price_ranges JSON so order entry can snap
         # to the market's own bands instead of assuming 1-cent ticks.
         "price_ranges": json.dumps(m.get("price_ranges")) if m.get("price_ranges") is not None else None,
@@ -240,7 +266,7 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
             "last_price=excluded.last_price, open_interest=excluded.open_interest, "
             "volume=excluded.volume, close_time=excluded.close_time, "
             "game_id=excluded.game_id, market_kind=excluded.market_kind, "
-            "side_team=excluded.side_team, line=excluded.line, "
+            "side_team=excluded.side_team, line=COALESCE(excluded.line, markets.line), "
             "source=excluded.source, retrieved_at=excluded.retrieved_at, "
             "price_ranges=COALESCE(excluded.price_ranges, markets.price_ranges)",
             (r["ticker"], r["event_ticker"], r["series_ticker"], r["title"], r["category"],
@@ -249,7 +275,8 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
              r["close_time"], existing["game_id"] if preserve else None,
              existing["market_kind"] if preserve else None,
              existing["side_team"] if preserve else None,
-             existing["line"] if preserve else None, r["source"], r["retrieved_at"],
+             (existing["line"] if preserve and existing["line"] is not None
+              else r.get("line")), r["source"], r["retrieved_at"],
              r.get("price_ranges")))
         n += 1
     conn.commit()

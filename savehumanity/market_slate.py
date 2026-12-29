@@ -671,9 +671,10 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
               + ("" if closes is None else f"; closes in {max(0, int(closes - time.time()))}s"))
     cur = conn.execute(
         "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
-        "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        "ev_per_contract,units,disagreement,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         (time.time(), game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_final, p_market_opp,
-         ask, ev, units, dec["decision"], reason, time.time()))
+         ask, ev, units, float(disagreement) if disagreement is not None else None,
+         dec["decision"], reason, time.time()))
     sid = cur.lastrowid
     for g in gates:
         conn.execute("INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail) "

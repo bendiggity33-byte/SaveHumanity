@@ -20,6 +20,9 @@ _Single entry point to every resource in this project. Each file carries a uniqu
 | [savehumanity/kalshi_client.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/6599e5d6-savehumanity/savehumanity/kalshi_client.py) | Demo client with automatic read/trade host routing (2026-12-28 split) + GET 410 fallback. |
 | [tests/test_kalshi_read_host_routing__sh6599e5d6.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/6599e5d6-savehumanity/tests/test_kalshi_read_host_routing__sh6599e5d6.py) | Routing + fail-closed tests. |
 | [tests/test_category_models__sh6599e5d6.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/6599e5d6-savehumanity/tests/test_category_models__sh6599e5d6.py) | Estimator/gate/replay/cycle tests. |
+| [tests/test_monthly_precip_s19__sh6599e5d6.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/6599e5d6-savehumanity/tests/test_monthly_precip_s19__sh6599e5d6.py) | S19 monthly rain/snow: parsers, strike→line capture, month-total feeder wiring, estimator tests. |
+| savehumanity/db.py (signals.disagreement) | S18: estimator disagreement persisted at emission (3 insert sites) + `backfill_signal_disagreement`; capped sweep NBA k>=5..8 = 8 bets, model-implied +28.01%, MTM −2.32%. |
+| savehumanity/weather.py (monthly precip/snow) | S19: snow/rain month parsers, Open-Meteo month-total feeder (refuses beyond 16d horizon), 49 monthly-market cities, precip threshold backfill. Settlement sources verified live: rain=NWS CLI, snow=Weather Company. |
 | [.github/workflows/savehumanity-v4-cycle__sh4b843912.yml](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/6599e5d6-savehumanity/.github/workflows/savehumanity-v4-cycle__sh4b843912.yml) | Canonical v4 cycle (auth-check → collect/live → tournament → categories → tests → commit-back). |
 
 ## Every file (click through)

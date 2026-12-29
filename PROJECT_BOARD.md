@@ -137,3 +137,4 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Baseline suite green; 9 new tests pass; fresh-seed reproducibility verified bitwise (20000 sims x 4 games).
 
 | [#1](https://github.com/bendiggity33-byte/SaveHumanity/issues/1) | arena/6599e5d6-savehumanity (Kalshi github 4.0) | Read-host routing fix; category models 007–011; settled replay + per-category leaderboard; per-series settlement sweeps | needs-review on push (see reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh6599e5d6.md) |
+| [#1](https://github.com/bendiggity33-byte/SaveHumanity/issues/1) | arena/6599e5d6-savehumanity (follow-up) | S18 disagreement column+backfill (243/243), capped gate sweep; S19 monthly rain/snow parser+estimator+strike capture (settlement sources verified live) | implemented & unit-tested; live precip forecasts + signed read-host checks pending first Actions run on merged branch |

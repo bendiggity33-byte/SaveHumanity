@@ -223,9 +223,11 @@ def load_signals(conn) -> list[dict]:
     disagreement (simulations join preferred, gate value fallback), and a
     mark-to-market held-side price from the latest usable market quote."""
     from .price_tracker import usable_yes_price
+    sig_cols = {r[1] for r in conn.execute("PRAGMA table_info(signals)")}
+    dis_col = ", disagreement" if "disagreement" in sig_cols else ""
     sigs = conn.execute(
         "SELECT id, ts, game_id, ticker, strategy_id, side, model_prob, "
-        "market_prob, price_usd, ev_per_contract, units, decision FROM signals "
+        f"market_prob, price_usd, ev_per_contract, units{dis_col}, decision FROM signals "
         "ORDER BY id").fetchall()
     markets = {r["ticker"]: r for r in conn.execute(
         "SELECT ticker, yes_bid, yes_ask, yes_mid, last_price FROM markets").fetchall()}
@@ -247,8 +249,11 @@ def load_signals(conn) -> list[dict]:
                 continue  # advisory in execution profiles; never counted
             gates[key] = bool(g["passed"])
             gate_values[key] = g["value"]
-        dis = None
-        cands = [r for r in sims.get(s["game_id"], []) if (r["ts"] or 0) <= (s["ts"] or 0)]
+        # Stored disagreement (S18, emission-time value) wins; simulations
+        # join and AGREEMENT gate value remain fallbacks for legacy rows.
+        dis = s["disagreement"] if "disagreement" in s.keys() else None
+        cands = [r for r in sims.get(s["game_id"], []) if (r["ts"] or 0) <= (s["ts"] or 0)] if dis is None else []
+        _ = cands
         if cands:
             dis = cands[-1]["disagreement"]
         if dis is None:

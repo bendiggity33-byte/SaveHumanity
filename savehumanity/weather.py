@@ -181,6 +181,33 @@ CITY_COORDS = {  # city (as titled) -> (lat, lon, unit)
     "Coastal Los Angeles": (33.99, -118.45, "F"),
     "Chicago Metro Area": (41.88, -87.63, "F"),
     "Philadelphia": (39.95, -75.16, "F"),
+    # Monthly rain/snow cities (session arena/6599e5d6, S19): standard
+    # city-centroid reference values from stored Kalshi titles; same VERIFY
+    # caveat as above (station representativeness). Settlement-grade data
+    # remains NWS (rain) / Weather Company (snow) station reports.
+    "Washington DC": (38.90, -77.04, "F"), "Boston": (42.36, -71.06, "F"),
+    "Detroit": (42.33, -83.05, "F"), "Newark": (40.74, -74.17, "F"),
+    "Indianapolis": (39.77, -86.16, "F"), "Pittsburgh": (40.44, -79.99, "F"),
+    "Providence": (41.82, -71.41, "F"), "Denver": (39.74, -104.99, "F"),
+    "Minneapolis": (44.98, -93.27, "F"), "Milwaukee": (43.04, -87.91, "F"),
+    "Seattle": (47.61, -122.33, "F"), "St. Louis": (38.63, -90.20, "F"),
+    "Salt Lake City": (40.76, -111.89, "F"), "Trenton": (40.22, -74.76, "F"),
+    "Albuquerque": (35.08, -106.65, "F"), "Atlanta": (33.75, -84.39, "F"),
+    "Austin": (30.27, -97.74, "F"), "Chicago": (41.88, -87.63, "F"),
+    "College Station": (30.63, -96.33, "F"), "Charlotte": (35.23, -80.84, "F"),
+    "Charlotte, NC": (35.23, -80.84, "F"), "Columbus": (39.96, -83.00, "F"),
+    "Columbus, OH": (39.96, -83.00, "F"), "Dallas": (32.78, -96.80, "F"),
+    "Houston": (29.76, -95.37, "F"), "Los Angeles": (34.05, -118.24, "F"),
+    "Lexington": (38.04, -84.50, "F"), "Las Vegas": (36.17, -115.14, "F"),
+    "Kansas City": (39.10, -94.58, "F"), "New Orleans": (29.95, -90.07, "F"),
+    "Oklahoma City": (35.47, -97.52, "F"), "Orlando": (28.54, -81.38, "F"),
+    "Phoenix": (33.45, -112.07, "F"), "San Antonio": (29.42, -98.49, "F"),
+    "San Francisco": (37.77, -122.42, "F"), "Springfield": (39.78, -89.65, "F"),
+    "Springfield, MO": (37.21, -93.29, "F"), "Tampa": (27.95, -82.46, "F"),
+    "West Palm Beach": (26.71, -80.05, "F"), "NYC": (40.71, -74.01, "F"),
+    "Baltimore": (39.29, -76.61, "F"), "Cleveland": (41.50, -81.69, "F"),
+    "Portland, ME": (43.66, -70.26, "F"), "Chicago (O'Hare)": (41.97, -87.91, "F"),
+    "Des Moines": (41.59, -93.62, "F"), "Madison": (43.07, -89.40, "F"),
 }
 
 _TEMP_RE = _re.compile(
@@ -191,7 +218,29 @@ _BETWEEN_RE = _re.compile(
     r"be between (-?[\d.]+)° and (-?[\d.]+)°")
 _HOURLY_RE = _re.compile(
     r"temp in (.+?) be above (-?[\d.]+)° on ([A-Z][a-z]{2} \d{1,2}, \d{4})")
-_RAIN_RE = _re.compile(r"Rain in (.+?) in ([A-Z][a-z]{2} \d{4})")
+_RAIN_RE = _re.compile(r"Rain in (.+?) in ([A-Z][a-z]{2,8} \d{4})")
+# Monthly snow (verified live 2026-12-29, KXBOSSNOWM): "Snow in Boston ·
+# January 2027 · Above 8 inches"; settlement = Weather Company station
+# snowfall totals, strictly greater than the strike.
+_SNOW_RE = _re.compile(
+    r"Snow in (.+?)\s*[·|\-]\s*([A-Z][a-z]+ \d{4})\s*[·|\-]\s*"
+    r"(Above|Below) (-?[\d.]+) inches", _re.I)
+
+
+def _month_bounds(label: str) -> tuple[str, str] | None:
+    """'January 2027'/'Dec 2026' -> (first_iso, last_iso) or None."""
+    import calendar as _cal
+    from datetime import datetime as _dt
+    for fmt in ("%B %Y", "%b %Y"):
+        try:
+            d = _dt.strptime(label.strip(), fmt)
+            break
+        except ValueError:
+            continue
+    else:
+        return None
+    last = _cal.monthrange(d.year, d.month)[1]
+    return (d.date().isoformat(), f"{d.year:04d}-{d.month:02d}-{last:02d}")
 
 
 def parse_weather_title(title: str | None) -> dict | None:
@@ -220,11 +269,25 @@ def parse_weather_title(title: str | None) -> dict | None:
         return {"city": m.group(1).strip(), "kind": "hourly", "direction": "above",
                 "threshold": float(m.group(2)), "threshold_hi": None,
                 "event_date_iso": _iso_date(m.group(3)), "unit": None}
+    m = _SNOW_RE.search(t)
+    if m:
+        bounds = _month_bounds(m.group(2))
+        return {"city": m.group(1).strip(), "kind": "snow",
+                "direction": m.group(3).lower(), "threshold": float(m.group(4)),
+                "threshold_hi": None,
+                "event_date_iso": bounds[1] if bounds else None,
+                "month_start_iso": bounds[0] if bounds else None,
+                "month_end_iso": bounds[1] if bounds else None,
+                "unit": "in"}
     m = _RAIN_RE.search(t)
     if m:
-        return {"city": m.group(1).strip(), "kind": "precip", "direction": None,
+        bounds = _month_bounds(m.group(2))
+        return {"city": m.group(1).strip(), "kind": "precip", "direction": "above",
                 "threshold": None, "threshold_hi": None,
-                "event_date_iso": None, "unit": None}
+                "event_date_iso": bounds[1] if bounds else None,
+                "month_start_iso": bounds[0] if bounds else None,
+                "month_end_iso": bounds[1] if bounds else None,
+                "unit": "in"}
     return None
 
 
@@ -279,8 +342,135 @@ def fetch_openmeteo_forecast(lat: float, lon: float, kind: str, unit: str,
             "sha256": _hashlib.sha256(raw).hexdigest(), "tier": "B"}
 
 
+def fetch_openmeteo_month_total(lat: float, lon: float, month_start_iso: str = "",
+                                month_end_iso: str = "", kind: str = "precip",
+                                now_ts: float | None = None,
+                                timeout_s: float = 20) -> dict:
+    """Predicted full-month accumulation (inches) for snow/precip contracts.
+
+    MTD from the Open-Meteo archive (ERA5 reanalysis, tier B) plus forecast
+    remaining from the forecast API (daily snowfall_sum / precipitation_sum).
+    Returns {"value": predicted_total_in|None, "mtd_in", "forecast_remaining_in",
+    "complete": forecast covers month-end, "source_url", "sha256", "tier": "B"}.
+    value is None when the month lies beyond the 16-day forecast horizon —
+    never a partial-month extrapolation presented as a total.
+    Settlement-grade sources remain NWS (rain) / Weather Company (snow);
+    this feed is a modelling input, not a settlement source.
+    """
+    from datetime import date, timedelta
+    now_ts = time.time() if now_ts is None else float(now_ts)
+    today = date.fromtimestamp(now_ts) if False else _date_from_ts(now_ts)
+    m_start = date.fromisoformat(month_start_iso)
+    m_end = date.fromisoformat(month_end_iso)
+    var = "snowfall_sum" if kind == "snow" else "precipitation_sum"
+    raw_parts: list[bytes] = []
+    urls: list[str] = []
+
+    def _fetch(url: str) -> dict:
+        req = urllib.request.Request(
+            url, headers={"User-Agent": "SaveHumanityResearch/1.0 (research)"})
+        with urllib.request.urlopen(req, timeout=timeout_s) as r:
+            raw = r.read()
+        raw_parts.append(raw)
+        urls.append(url)
+        return json.loads(raw.decode())
+
+    def _total_in(payload: dict, start: date, end: date) -> float:
+        daily = payload.get("daily") or {}
+        times = daily.get("time") or []
+        vals = daily.get(var) or []
+        units = ((payload.get("daily_units") or {}).get(var) or "").lower()
+        conv = 1 / 2.54 if units == "cm" else (1 / 25.4 if units == "mm" else 1.0)
+        tot = 0.0
+        for t, v in zip(times, vals):
+            if v is None:
+                continue
+            try:
+                d = date.fromisoformat(str(t)[:10])
+            except ValueError:
+                continue
+            if start <= d <= end:
+                tot += float(v) * conv
+        return tot
+
+    mtd = 0.0
+    if m_start <= today:
+        a_end = min(m_end, today - timedelta(days=1))
+        if a_end >= m_start:
+            url = ("https://archive-api.open-meteo.com/v1/archive?"
+                   f"latitude={lat}&longitude={lon}&start_date={m_start.isoformat()}"
+                   f"&end_date={a_end.isoformat()}&daily={var}&timezone=UTC")
+            mtd = _total_in(_fetch(url), m_start, a_end)
+    remaining = None
+    complete = False
+    if m_end >= today:
+        f_end = min(m_end, today + timedelta(days=15))
+        url = ("https://api.open-meteo.com/v1/forecast?"
+               f"latitude={lat}&longitude={lon}&daily={var}"
+               f"&forecast_days=16&timezone=UTC")
+        remaining = _total_in(_fetch(url), max(today, m_start), f_end)
+        complete = f_end >= m_end
+    value = (mtd + remaining) if (remaining is not None and complete) else None
+    if m_end < today:  # month already over: archive total is the prediction
+        value = mtd
+        complete = True
+    return {"value": value, "mtd_in": mtd, "forecast_remaining_in": remaining,
+            "complete": complete, "provider": "Open-Meteo",
+            "source_url": ";".join(urls),
+            "sha256": _hashlib.sha256(b"".join(raw_parts)).hexdigest(),
+            "tier": "B"}
+
+
+def _date_from_ts(ts: float):
+    from datetime import datetime, timezone
+    return datetime.fromtimestamp(float(ts), tz=timezone.utc).date()
+
+
+def backfill_precip_thresholds(conn) -> int:
+    """Fill weather_events.threshold_value for monthly precip/snow rows
+    whose strike was not captured at ingest (pre-S19 rows). Source order:
+    rain strike from markets.line (captured from API floor_strike at
+    ingest), then the title itself (snow 'Above N inches'). Never guesses;
+    returns number of rows updated."""
+    try:
+        rows = conn.execute(
+            "SELECT w.ticker, w.threshold_value, m.title, m.line "
+            "FROM weather_events w JOIN markets m ON m.ticker=w.ticker "
+            "WHERE w.threshold_value IS NULL").fetchall()
+    except Exception:  # noqa: BLE001 - table shape differences in odd schemas
+        return 0
+    n = 0
+    for r in rows:
+        thr = None
+        keys = r.keys() if hasattr(r, "keys") else []
+        try:
+            line = r["line"] if "line" in keys else None
+            title = r["title"] if "title" in keys else ""
+        except Exception:  # noqa: BLE001
+            continue
+        if line is not None:
+            try:
+                thr = float(line)
+            except (TypeError, ValueError):
+                thr = None
+        if thr is None:
+            m_snow = _SNOW_RE.search(title or "")
+            if m_snow:
+                thr = float(m_snow.group(4))
+        if thr is not None:
+            conn.execute("UPDATE weather_events SET threshold_value=? WHERE ticker=?",
+                         (thr, r["ticker"]))
+            n += 1
+    if n:
+        try:
+            conn.commit()
+        except Exception:  # noqa: BLE001
+            pass
+    return n
+
+
 def refresh_live_weather(conn, *, forecast_fetcher=None, max_tickers: int = 60,
-                         now_ts: float | None = None) -> dict:
+                         now_ts: float | None = None, month_fetcher=None) -> dict:
     """Create weather_events from ingested Kalshi Weather markets and record
     current provider forecasts as revisions (best-effort, never raises).
 
@@ -291,7 +481,12 @@ def refresh_live_weather(conn, *, forecast_fetcher=None, max_tickers: int = 60,
     that limitation is deliberate and documented, not hidden.
     """
     now_ts = time.time() if now_ts is None else float(now_ts)
+    try:
+        backfill_precip_thresholds(conn)
+    except Exception:  # noqa: BLE001 - best-effort, never blocks the refresh
+        pass
     summary = {"events_created": 0, "revisions_recorded": 0, "tickers_seen": 0,
+               "monthly_revisions_recorded": 0, "skipped_forecast_incomplete": 0,
                "skipped_unparsed_title": 0, "skipped_unknown_city": 0,
                "skipped_precip_no_threshold": 0, "errors": []}
     try:
@@ -300,7 +495,7 @@ def refresh_live_weather(conn, *, forecast_fetcher=None, max_tickers: int = 60,
         # out every live contract (session arena/6599e5d6 audit).
         future_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now_ts))
         rows = conn.execute(
-            "SELECT ticker, title, close_time FROM markets "
+            "SELECT ticker, title, close_time, line FROM markets "
             "WHERE category='Weather' AND close_time>? ORDER BY close_time ASC LIMIT ?",
             (future_iso, int(max_tickers) * 4)).fetchall()
     except Exception as e:  # noqa: BLE001
@@ -333,11 +528,62 @@ def refresh_live_weather(conn, *, forecast_fetcher=None, max_tickers: int = 60,
                 (ticker, city, parsed["event_date_iso"] or "", parsed["threshold"],
                  (coords[2] if coords else parsed["unit"]) or "", "kalshi_demo"))
             summary["events_created"] += 1
-        if parsed["kind"] == "precip" or parsed["threshold"] is None:
-            summary["skipped_precip_no_threshold"] += 1
-            continue
         if coords is None:
             summary["skipped_unknown_city"] += 1
+            continue
+        if parsed["kind"] in ("precip", "snow"):
+            # Monthly accumulation (S19): threshold from the title (snow) or
+            # the stored markets.line (rain strike, captured at ingest from
+            # the API floor_strike — titles carry no number). The revision
+            # value is the predicted FULL-MONTH total in inches, matching
+            # both settlement definitions (monthly accumulation strictly
+            # greater than the strike).
+            threshold = parsed["threshold"]
+            if threshold is None and "line" in r.keys() and r["line"] is not None:
+                threshold = float(r["line"])
+            if threshold is None:
+                summary["skipped_precip_no_threshold"] += 1
+                continue
+            if month_fetcher is not None:
+                fetcher_m = month_fetcher
+            elif forecast_fetcher is not None and forecast_fetcher is not fetch_openmeteo_forecast:
+                fetcher_m = forecast_fetcher
+            else:
+                fetcher_m = fetch_openmeteo_month_total
+            lat, lon, _unit = coords
+            m_start = parsed.get("month_start_iso") or (parsed["event_date_iso"] or "")[:8] + "01"
+            m_end = parsed.get("month_end_iso") or parsed["event_date_iso"] or ""
+            cache_key = (city, parsed["kind"], m_start, m_end)
+            try:
+                if cache_key not in forecast_cache:
+                    fc_m = fetcher_m(lat, lon, m_start, m_end,
+                                     "snow" if parsed["kind"] == "snow" else "precip",
+                                     now_ts=now_ts)
+                    forecast_cache[cache_key] = fc_m
+                fc_m = forecast_cache[cache_key]
+                mvalue = fc_m.get("value") if isinstance(fc_m, dict) else fc_m
+            except Exception as e:  # noqa: BLE001
+                summary["errors"].append(f"{ticker}: month fetch failed: {e}")
+                continue
+            if mvalue is None:
+                summary["skipped_forecast_incomplete"] += 1
+                continue
+            last = conn.execute(
+                "SELECT forecast_value FROM weather_revisions WHERE ticker=? ORDER BY ts DESC LIMIT 1",
+                (ticker,)).fetchone()
+            if last is not None and abs(float(last[0]) - float(mvalue)) < 1e-9 \
+                    and (now_ts - (conn.execute(
+                        "SELECT ts FROM weather_revisions WHERE ticker=? ORDER BY ts DESC LIMIT 1",
+                        (ticker,)).fetchone()[0] or 0)) < 1800:
+                continue
+            record_revision(conn, ticker, float(mvalue),
+                            f"{(fc_m.get('provider') if isinstance(fc_m, dict) else 'Open-Meteo')}"
+                            f"+month_total",
+                            ts=now_ts)
+            summary["monthly_revisions_recorded"] += 1
+            continue
+        if parsed["threshold"] is None:
+            summary["skipped_precip_no_threshold"] += 1
             continue
         lat, lon, unit = coords
         cache_key = (city, parsed["kind"], unit)

@@ -101,10 +101,16 @@ inputs; culture accumulates settlements via change #2.
 2. **Legacy trees** (`src/*`, `savehumanity/arena_d6aa/`, `sh_arena8804f45e/` has own handling)
    still contain trade-host GET patterns. They are non-canonical (canonical = `savehumanity/`);
    consolidation/deletion is an owner action — flagged, not performed unilaterally.
-3. **Signals table has no disagreement column** → per-category gate sweep runs with disagreement
-   caps off. Add column + backfill from simulations join (new migration, tests first).
-4. **Weather monthly rain/snow** (the bulk of future weather markets) has no parser/estimator;
-   settlement source for snow-month contracts must be verified before modelling.
+3. ~~Signals table has no disagreement column~~ **RESOLVED (S18, this session):** `signals.disagreement`
+   column + migration + backfill (243/243 on copy); all insert sites persist it. Capped sweep:
+   NBA k>=5..8 → 8 bets, model-implied +28.01%, mark-to-market −2.32% (vs uncapped +90.95%/19 bets).
+   k>=9 → 3 bets, unstable. NFL/NCAA-MBB still 0 bets at every k.
+4. ~~Weather monthly rain/snow has no parser/estimator~~ **RESOLVED (S19, this session):** settlement
+   sources verified live (rain = NWS CLI station monthly precip strictly > strike; snow = Weather
+   Company station snowfall). Parsers, `floor_strike`→`markets.line` capture, month-total feeder
+   (archive MTD + 16d forecast; refuses beyond horizon), 49-city coords, direction-aware Gaussian
+   estimator (`precip_sigma` = 25% of strike, VERIFY prior). Copy wiring test: 124 monthly revisions,
+   62 signals, 0 bets (dead books). Real forecasts land on first Actions categories run.
 5. **Poll / mention-count / spot-vol live feeders do not exist yet** — models are hook-driven and
    unit-tested; wiring a polls API / count scraper / spot feed is future work with its own
    provenance spec.
@@ -120,6 +126,20 @@ inputs; culture accumulates settlements via change #2.
 1. Merge branch → Actions: confirm auth-check on read host, then one `live` run; check
    `resolutions_recorded`, `resolution_series_fetched`, `category_cycle` in summaries.
 2. Re-run settled replay; watch Sports settled W/L grow beyond n=2 before drawing any ROI conclusion.
-3. Implement S18 (disagreement column) → re-run gate sweep with caps; implement S19 after verifying
-   snow settlement sources; wire poll/count feeders (S17 follow-up).
+3. ~~S18/S19~~ **DONE this session** (see §6 items 3–4 + SUGGESTIONS verdicts). Next: wire poll/count
+   feeders (S17 follow-up); re-measure sweep after live read-host ticks accumulate.
 4. Freeze discipline: any threshold change to 007–011 ships as a new strategy_id version.
+
+
+## 8. Addendum — S18/S19 completion record (same session)
+- **S18:** `signals.disagreement REAL` (SCHEMA + idempotent ALTER). `db.backfill_signal_disagreement`:
+  latest simulation same game at/before signal ts, else AGREEMENT-gate value; never overwrites.
+  Copy result: 243/243 signals backfilled. Gate sweep now reads stored values (cap 0.15 live config).
+- **S19:** `_SNOW_RE`/`_RAIN_RE` month bounds; `_strike_to_line` (floor_strike → ticker suffix);
+  `fetch_openmeteo_month_total` (ERA5 archive MTD + forecast remaining, cm/mm→in; `value=None` when
+  month-end beyond horizon); `backfill_precip_thresholds` for pre-S19 rows; estimator uses
+  `markets.line` strike for rain. Sigma prior flagged VERIFY (re-estimate from forecast-vs-settlement pairs).
+- **Not yet observed (honest gaps):** live Open-Meteo values (sandbox egress blocked — Actions only);
+  rain strikes in stored rows until next ingest or `backfill_precip_thresholds` via line (line itself
+  fills on next ingest); snow settlement uses Weather Company station data — our Open-Meteo grid is a
+  modelling input (tier B), not settlement-grade.

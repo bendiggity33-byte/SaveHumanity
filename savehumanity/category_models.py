@@ -583,48 +583,35 @@ def settled_replay(conn, *, cfg: Config | None = None, now_ts: float | None = No
 
 
 def gate_sweep_by_category(conn, cfg: Config | None = None) -> dict:
-    """Replay stored signals through gate counts 5..10 per research category
-    using the real 1-unit staking ladder (mirrors gate_tournament).
+    """Replay stored signals through gate counts 5..10 per DB category using
+    the real 1-unit staking ladder (mirrors gate_tournament, disagreement-aware
+    since S18: stored disagreement -> simulations join -> AGREEMENT value).
 
-    Signals need stored gate rows; settled ROI is reported ONLY where the
-    signal joins a verified settlement above. Ranking key is mean model
-    EV/contract (labelled model-implied, never realized)."""
-    from .gate_tournament import GateConfig, evaluate_config
+    Settled ROI is reported ONLY where the signal joins a verified settlement
+    (see settled_replay). Ranking key is mean model EV/contract (labelled
+    model-implied, never realized). Caps: disagreement <= cfg cap (the live
+    emitting constraint), EV floor 0 for the sweep axis isolation."""
+    from .gate_tournament import GateConfig, evaluate_config, load_signals
+    from .db import backfill_signal_disagreement
     cfg = cfg or Config()
+    try:
+        backfill_signal_disagreement(conn)
+    except Exception:
+        pass
+    all_signals = load_signals(conn)
+    cat_by_ticker = {r["ticker"]: (r["category"] or "Other") for r in conn.execute(
+        "SELECT ticker, category FROM markets")}
+    grouped: dict[str, list] = {}
+    for s in all_signals:
+        grouped.setdefault(cat_by_ticker.get(s.get("ticker"), "Other"), []).append(s)
     results: dict[str, dict] = {}
-    cats = conn.execute(
-        "SELECT DISTINCT COALESCE(m.category,'Other') c FROM signals s "
-        "LEFT JOIN markets m ON m.ticker=s.ticker").fetchall()
-    for row in cats:
-        db_cat = row["c"]
-        sig_rows = conn.execute(
-            "SELECT s.id, s.ts, s.ticker, s.strategy_id, s.model_prob, s.price_usd, "
-            "s.ev_per_contract FROM signals s LEFT JOIN markets m ON m.ticker=s.ticker "
-            "WHERE COALESCE(m.category,'Other')=? ORDER BY s.ts", (db_cat,)).fetchall()
-        signals = []
-        for s in sig_rows:
-            gates = {r["gate_name"]: bool(r["passed"]) for r in conn.execute(
-                "SELECT gate_name, passed FROM validation_gates WHERE signal_id=?", (s["id"],))}
-            # gate_tournament works on canonical keys; map legacy names.
-            from .validation import canonical_gate_key
-            keyed = {}
-            for name, passed in gates.items():
-                k = canonical_gate_key(name)
-                if k:
-                    keyed[k] = passed
-            signals.append({"id": s["id"], "ts": s["ts"], "ticker": s["ticker"],
-                            "strategy_id": s["strategy_id"],
-                            "model_prob": s["model_prob"], "price_usd": s["price_usd"],
-                            "ev_per_contract": s["ev_per_contract"],
-                            "disagreement": None, "mtm_held_price": None,
-                            "gates": keyed})
-        # disagreement is not stored on signals; configs with a disagreement
-        # cap therefore cannot qualify here — sweep uses cap=None honestly.
+    for db_cat, signals in sorted(grouped.items()):
         per_k = {}
         for k in (5, 6, 7, 8, 9, 10):
             cfgk = GateConfig(name=f"k{k}", required_passes=k,
                               hard_gates=("provenance", "risk_limits"),
-                              min_ev_usd=0.0, max_disagreement=None,
+                              min_ev_usd=0.0,
+                              max_disagreement=cfg.max_estimator_disagreement,
                               min_entry_price_usd=0.0)
             ev = evaluate_config(signals, cfgk, cfg)
             ev.pop("bets", None)
@@ -633,7 +620,9 @@ def gate_sweep_by_category(conn, cfg: Config | None = None) -> dict:
         # research_category is carried as a field for roll-ups.
         results[db_cat] = {
             "db_category": db_cat, "research_category": research_category(db_cat),
-            "n_signals": len(signals), "by_gate_count": per_k}
+            "n_signals": len(signals),
+            "n_with_disagreement": sum(1 for s in signals if s.get("disagreement") is not None),
+            "by_gate_count": per_k}
     return results
 
 
@@ -682,11 +671,38 @@ MIN_SAMPLE_BY_CATEGORY = {
 }
 
 
+def precip_sigma(threshold: float) -> float:
+    """Monthly-accumulation forecast-error sigma (inches) as a documented
+    calibration prior: 25% of the strike, min 0.5in. FLAGGED VERIFY —
+    re-estimate from stored month-total forecast-vs-settlement pairs."""
+    return max(0.5, 0.25 * abs(float(threshold)))
+
+
 def build_weather_estimate(conn, market, now_ts: float) -> ModelEstimate | None:
     """Weather model from stored provider revisions (refresh_live_weather
-    must have run). Returns None when the title does not parse."""
+    must have run). Returns None when the title does not parse.
+
+    Monthly precip/snow (S19): threshold from the title (snow) or the
+    stored markets.line strike (rain — titles carry no number); revision
+    values are predicted full-month totals, so the same threshold_prob
+    machinery applies with an accumulation sigma. Settlement is strictly
+    greater than the strike (NWS CLI rain / Weather Company snow); the
+    continuity correction is negligible at sigma scale and noted here."""
     parsed = parse_weather_title(market["title"])
-    if parsed is None or parsed.get("threshold") is None:
+    if parsed is None:
+        return None
+    threshold = parsed.get("threshold")
+    if threshold is None:
+        line = market["line"] if "line" in market.keys() else None
+        if line is not None:
+            threshold = float(line)
+        else:
+            ev = conn.execute(
+                "SELECT threshold_value FROM weather_events WHERE ticker=?",
+                (market["ticker"],)).fetchone()
+            if ev is not None and ev[0] is not None:
+                threshold = float(ev[0])
+    if threshold is None:
         return None
     from .price_tracker import parse_close_ts
     close_ts = parse_close_ts(market["close_time"])
@@ -695,10 +711,12 @@ def build_weather_estimate(conn, market, now_ts: float) -> ModelEstimate | None:
         "SELECT ts, forecast_value v, source FROM weather_revisions "
         "WHERE ticker=? ORDER BY ts", (market["ticker"],)).fetchall()
     forecasts = [{"ts": float(r["ts"]), "value": float(r["v"])} for r in revs]
-    probe = weather_model(forecasts=forecasts, threshold=float(parsed["threshold"]),
+    is_monthly = parsed.get("kind") in ("precip", "snow")
+    sig = precip_sigma(float(threshold)) if is_monthly else None
+    probe = weather_model(forecasts=forecasts, threshold=float(threshold),
                           direction=parsed.get("direction") or "above",
                           threshold_hi=parsed.get("threshold_hi"),
-                          days_to_event=days)
+                          sigma=sig, days_to_event=days)
     if forecasts:
         probe.inputs_age_h = (now_ts - forecasts[-1]["ts"]) / 3600.0
     ok, reasons = market_provenance(conn, market)
@@ -915,11 +933,13 @@ def run_category_cycle(conn, cfg: Config | None = None, *, summary: dict | None 
                       + "; ".join(est.notes))
             cur = conn.execute(
                 "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,"
-                "price_usd,ev_per_contract,units,decision,decision_reason,created_at) "
-                "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "price_usd,ev_per_contract,units,disagreement,decision,decision_reason,created_at) "
+                "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (now_ts, None, m["ticker"], strat, side, round(float(eff_p), 4),
                  round(float(est.market_mid), 4) if est.market_mid else None,
-                 eff_ask, round(float(ev), 4), units, dec["decision"], reason, now_ts))
+                 eff_ask, round(float(ev), 4), units,
+                 float(est.disagreement) if est.disagreement is not None else None,
+                 dec["decision"], reason, now_ts))
             sid = cur.lastrowid
             for gt in gates:
                 conn.execute(
@@ -980,9 +1000,9 @@ def write_category_reports(conn, cfg: Config | None = None, out_dir: str | Path 
     L += ["",
           "## Gate-count sweep (stored signals, model-implied — NOT realized ROI)",
           "",
-          "Each stored signal replayed at k>=5..10 of 10 with the real 1-unit ladder. "
-          "Disagreement caps are off here because disagreement is not stored per signal "
-          "(see FLAGGED FOR REVIEW). `model_roi` is at frozen model probabilities.",
+          "Each stored signal replayed at k>=5..10 of 10 with the real 1-unit ladder "
+          "and the live disagreement cap (<=0.15; stored since S18, backfilled from "
+          "simulations/AGREEMENT for legacy rows). `model_roi` is at frozen probabilities.",
           ""]
     if not sweep:
         L.append("_No stored signals with gate rows._")

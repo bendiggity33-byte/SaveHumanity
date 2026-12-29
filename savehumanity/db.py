@@ -72,7 +72,7 @@ CREATE TABLE IF NOT EXISTS simulations (
 CREATE TABLE IF NOT EXISTS signals (
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, game_id TEXT, ticker TEXT,
   strategy_id TEXT, side TEXT, model_prob REAL, market_prob REAL,
-  price_usd REAL, ev_per_contract REAL, units INTEGER,
+  price_usd REAL, ev_per_contract REAL, units INTEGER, disagreement REAL,
   decision TEXT NOT NULL, decision_reason TEXT, created_at REAL);
 CREATE TABLE IF NOT EXISTS validation_gates (
   id INTEGER PRIMARY KEY AUTOINCREMENT, signal_id INTEGER, gate_name TEXT,
@@ -155,6 +155,47 @@ def _migrate(conn) -> None:
     sim_cols = {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}
     if sim_cols and "estimator_c_home_win" not in sim_cols:
         conn.execute("ALTER TABLE simulations ADD COLUMN estimator_c_home_win REAL")
+    # S18 (session arena/6599e5d6): estimator disagreement persisted at
+    # emission time so gate sweeps/tournaments can apply disagreement caps
+    # without reconstructing it from simulations/gate-value joins.
+    sig_cols = {r[1] for r in conn.execute("PRAGMA table_info(signals)")}
+    if sig_cols and "disagreement" not in sig_cols:
+        conn.execute("ALTER TABLE signals ADD COLUMN disagreement REAL")
+
+
+def backfill_signal_disagreement(conn) -> int:
+    """Fill NULL signals.disagreement from (a) the latest simulation for the
+    same game at/before the signal ts, else (b) the signal's AGREEMENT gate
+    value. Idempotent; returns rows updated. Never overwrites a stored value."""
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(signals)")}
+    if "disagreement" not in cols:
+        return 0
+    updated = 0
+    rows = conn.execute(
+        "SELECT id, game_id, ts FROM signals WHERE disagreement IS NULL").fetchall()
+    for s in rows:
+        dis = None
+        if s["game_id"]:
+            r = conn.execute(
+                "SELECT disagreement FROM simulations WHERE game_id=? AND ts<=? "
+                "ORDER BY ts DESC LIMIT 1", (s["game_id"], s["ts"] or 0)).fetchone()
+            if r is not None:
+                dis = r["disagreement"]
+        if dis is None:
+            r = conn.execute(
+                "SELECT value FROM validation_gates WHERE signal_id=? AND gate_name='AGREEMENT'",
+                (s["id"],)).fetchone()
+            if r is not None:
+                try:
+                    dis = float(r["value"])
+                except (TypeError, ValueError):
+                    dis = None
+        if dis is not None:
+            conn.execute("UPDATE signals SET disagreement=? WHERE id=?", (float(dis), s["id"]))
+            updated += 1
+    if updated:
+        conn.commit()
+    return updated
 
 
 def connect(db_path: str | Path) -> sqlite3.Connection:

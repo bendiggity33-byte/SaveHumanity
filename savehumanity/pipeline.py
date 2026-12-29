@@ -141,6 +141,13 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
                        "pipeline halted bet placement this run", status="open")
         summary["errors"].append("ledger chain broken — bets halted")
 
+    # S18: persist/backfill estimator disagreement for gate sweeps.
+    try:
+        from .db import backfill_signal_disagreement
+        summary["disagreement_backfilled"] = backfill_signal_disagreement(conn)
+    except Exception as e:
+        summary["errors"].append(f"disagreement backfill: {e}")
+
     # 2) ingest
     if mode in ("seed", "mock"):
         seed = load_seed_slate(ROOT / "data" / "seed_slate.json")
@@ -316,7 +323,10 @@ def _categories_cycle(conn, cfg, kalshi_client, summary, artifact_root=None) -> 
     # best-effort weather refresh (never raises)
     try:
         from .weather import refresh_live_weather
-        summary["weather_refresh"] = refresh_live_weather(conn)
+        # 400 cap (S19): monthly precip/snow close at month-end and would
+        # crowd out under the 60 default ordered by close_time; fetches
+        # cache per (city, kind, month) so cost stays bounded.
+        summary["weather_refresh"] = refresh_live_weather(conn, max_tickers=400)
     except Exception as e:
         summary["errors"].append(f"weather refresh: {e}")
     from .category_models import run_category_cycle, write_category_reports
@@ -742,9 +752,10 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
               f"kelly={kelly_fraction(p_final, price):.3f}. " + extra_reason +
               (f" {stake['kelly_flag']}." if stake.get("kelly_flag") else ""))
     cur = conn.execute("INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
-                       "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       "ev_per_contract,units,disagreement,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                        (time.time(), game["game_id"], ticker, strategy_id, side, p_final, market_p,
-                        price, ev, units, dec["decision"], reason, time.time()))
+                        price, ev, units, float(disagreement) if disagreement is not None else None,
+                        dec["decision"], reason, time.time()))
     sid = cur.lastrowid
     for g in gates:
         conn.execute("INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail) VALUES(?,?,?,?,?)",
