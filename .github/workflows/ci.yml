@@ -8,16 +8,25 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
+          cache: pip
       - name: Install deps
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Lint canonical package (ruff, config in pyproject.toml)
+        run: python -m ruff check savehumanity/
       - name: Run test suite
         run: python -m pytest tests/ -q
       - name: Offline seed pipeline smoke run
+        if: matrix.python-version == '3.11'
         # Fresh throwaway DB (session sh5b82e809): seed mode against the
         # committed DB now yields 0 signals — the live cycle marked the 4
         # synthetic seed games final and seed mode skips the market slate —
@@ -27,6 +36,7 @@ jobs:
           python -m savehumanity.pipeline --mode seed --db /tmp/ci_seed_smoke.db --artifact-root /tmp/ci_seed_artifacts > /tmp/pipeline-summary.json
           python -c "import json; d=json.load(open('/tmp/pipeline-summary.json')); assert d['signals']>0 and d['bets']==0 and not d['errors'], d; print('seed pipeline OK:', d['signals'], 'signals, provenance correctly blocks bets')"
       - name: Upload dashboard preview artifact
+        if: matrix.python-version == '3.11'
         uses: actions/upload-artifact@v4
         with:
           name: dashboard-docs

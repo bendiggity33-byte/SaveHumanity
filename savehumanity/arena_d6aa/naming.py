@@ -17,7 +17,6 @@ would break imports/entrypoints); see docs in LIMITATIONS.
 from __future__ import annotations
 
 import hashlib
-import json
 import re
 from pathlib import Path
 

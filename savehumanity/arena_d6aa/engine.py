@@ -17,14 +17,13 @@ from __future__ import annotations
 import hashlib
 import json
 import time
-from pathlib import Path
 
 from .config import REPO_ROOT, Settings
 from .estimators import blend_with_market_prior, confidence_tier, units_for_bet, expected_value
 from .gates import evaluate_gates
-from .kalshi_client import KalshiDemoClient, KalshiError
+from .kalshi_client import KalshiDemoClient
 from .preregistration import preregister
-from .simulation import PROFILES, TeamInput, simulate_matchup
+from .simulation import TeamInput, simulate_matchup
 from .store import Store
 
 

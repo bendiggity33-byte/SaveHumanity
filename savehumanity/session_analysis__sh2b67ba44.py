@@ -481,7 +481,7 @@ def render(p: dict) -> str:
 
     L.append("## 10. Settlement integrity\n")
     L.append(f"- Verified finals by source (DB games): {p['games_final_by_source']} — both final games are SEED_SYNTHETIC, so DB-book settlement still awaits official finals linkage.")
-    L.append(f"- Ledger book carries settlement stamps (e.g. `settled_at` + `settlement_stamp` via espn) — see §2 ledger table. Kalshi `market_resolutions` rows in DB: see payload (0 at last Actions ingest) — demo-book settlement must reconcile with the ledger book before any PnL claim merges the two.")
+    L.append("- Ledger book carries settlement stamps (e.g. `settled_at` + `settlement_stamp` via espn) — see §2 ledger table. Kalshi `market_resolutions` rows in DB: see payload (0 at last Actions ingest) — demo-book settlement must reconcile with the ledger book before any PnL claim merges the two.")
     L.append("")
 
     L.append("## 11. Open questions — ranked by expected performance impact\n")

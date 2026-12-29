@@ -3,9 +3,12 @@ on:
   push:
     branches: ["main", "arena/**"]
   pull_request:
+permissions:
+  contents: read
 jobs:
   unit:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       matrix:
         python-version: ["3.11", "3.12"]

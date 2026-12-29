@@ -43,7 +43,6 @@ import csv
 import hashlib
 import io
 import json
-import math
 import sqlite3
 import statistics
 import time
@@ -747,7 +746,7 @@ def render_markdown(payload: dict) -> str:
 
     A("## 9. Reproduce-me appendix (audit trail)")
     A("")
-    A(f"- generator: `savehumanity/roi_rank__sh6cae3694.py` (this file's `payload_sha256` covers every number)")
+    A("- generator: `savehumanity/roi_rank__sh6cae3694.py` (this file's `payload_sha256` covers every number)")
     A(f"- input hashes: main DB `{payload['db_sha256']}`; finals DB `{payload['finals_sha256']}`")
     A(f"- counts: `{json.dumps(counts, sort_keys=True)}`")
     A(f"- distinct settled games={payload['distinct_settled_games']}, tickers={payload['distinct_settled_tickers']}, wins={payload['wins']}/{counts.get('settled', 0)}")

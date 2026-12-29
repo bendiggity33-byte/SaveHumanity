@@ -52,7 +52,7 @@ import math
 import os
 import sqlite3
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import datetime, timezone
 
 SESSION = "arena/f10f1aa9-savehumanity"

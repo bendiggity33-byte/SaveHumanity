@@ -223,7 +223,7 @@ def load_signer(private_key_pem: str):
             hashes.SHA256())).decode()
     if isinstance(key, ec.EllipticCurvePrivateKey):
         from cryptography.hazmat.primitives.asymmetric.utils import (
-            encode_dss_signature, decode_dss_signature)
+            decode_dss_signature)
         def _sign(msg):
             der = key.sign(msg, ec.ECDSA(hashes.SHA256()))
             r, s = decode_dss_signature(der)

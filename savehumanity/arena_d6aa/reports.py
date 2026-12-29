@@ -300,7 +300,7 @@ def build_master_links(repo_url="https://github.com/bendiggity33-byte/SaveHumani
          f"- Working branch: `{branch}` — [tree]({repo_url}/tree/{up.quote(branch)})",
          f"- Issues / coordination board: [{repo_url}/issues]({repo_url}/issues) (claim issue #1 + board issue)",
          f"- Actions: [{repo_url}/actions]({repo_url}/actions)",
-         f"- Dashboard (Pages, when enabled): https://bendiggity33-byte.github.io/SaveHumanity/",
+         "- Dashboard (Pages, when enabled): https://bendiggity33-byte.github.io/SaveHumanity/",
          "", "## Every file (click through)", ""]
     for rel in files:
         url = f"{repo_url}/blob/{up.quote(branch)}/{up.quote(rel)}"

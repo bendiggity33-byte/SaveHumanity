@@ -25,7 +25,6 @@ import argparse
 import json
 import sqlite3
 from collections import Counter
-from pathlib import Path
 
 from .config import Config, categorize_series
 from .price_tracker import live_book_mid
