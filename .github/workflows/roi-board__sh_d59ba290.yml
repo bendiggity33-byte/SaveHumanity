@@ -71,7 +71,7 @@ jobs:
       - name: Determinism check (two identical rank passes)
         run: |
           set -euo pipefail
-          md5sum reports/ROI_SIMPLE.md reports/roi_dashboard.html reports/roi/*.csv \
+          md5sum reports/ROI_SIMPLE.md reports/roi_dashboard.html docs/roi.html reports/roi/*.csv \
             > /tmp/roi-digests-1.txt
           python -m savehumanity.roi rank > /dev/null
           md5sum -c /tmp/roi-digests-1.txt
@@ -94,6 +94,7 @@ jobs:
           path: |
             reports/ROI_SIMPLE.md
             reports/roi_dashboard.html
+            docs/roi.html
             reports/roi/*.csv
             reports/roi/roi_manifest.json
             data/roi/roi_dataset_v1.json
@@ -106,7 +107,7 @@ jobs:
           git config user.name  "savehumanity-roi-bot"
           git config user.email "roi-bot@users.noreply.github.com"
           git add reports/ROI_SIMPLE.md reports/roi_dashboard.html reports/roi \
-                  data/roi
+                  data/roi docs/roi.html
           if git diff --cached --quiet; then
             echo "ROI board unchanged — nothing to commit."
             exit 0

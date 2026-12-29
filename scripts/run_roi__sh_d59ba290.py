@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ARTIFACTS = (
     ROOT / "reports" / "ROI_SIMPLE.md",
     ROOT / "reports" / "roi_dashboard.html",
+    ROOT / "docs" / "roi.html",
     ROOT / "reports" / "roi" / "roi_leaderboard.csv",
     ROOT / "reports" / "roi" / "roi_signals.csv",
     ROOT / "reports" / "roi" / "roi_gate_ladder.csv",

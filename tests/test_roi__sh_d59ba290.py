@@ -473,6 +473,17 @@ def test_html_dashboard_is_self_contained(dataset):
     assert "ROI at a glance" in html
 
 
+def test_render_all_publishes_to_docs_for_github_pages(tmp_path, monkeypatch, dataset):
+    rankings = roi.compute_rankings(dataset, with_permutation=False)
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    out = tmp_path / "reports" / "roi"
+    written = roi_report.render_all(rankings, dataset, out_dir=out)
+    names = {p.name for p in written}
+    assert {"ROI_SIMPLE.md", "roi_dashboard.html", "roi.html"} <= names
+    assert (docs / "roi.html").exists()
+
+
 def test_csv_round_trip_has_a_header_and_one_row_per_group(dataset):
     rankings = roi.compute_rankings(dataset, with_permutation=False)
     csv_text = roi.to_csv(rankings["signals"])

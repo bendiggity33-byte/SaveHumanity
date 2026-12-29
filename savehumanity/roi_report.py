@@ -796,6 +796,13 @@ def render_all(rankings: dict, dataset: dict, *, out_dir: Path) -> list[Path]:
     md_path.write_text(render_markdown(rankings, dataset), encoding="utf-8")
     written.append(md_path)
     html_path = out_dir.parent / "roi_dashboard.html"
-    html_path.write_text(render_html(rankings, dataset), encoding="utf-8")
+    html = render_html(rankings, dataset)
+    html_path.write_text(html, encoding="utf-8")
     written.append(html_path)
+    # Also publish to docs/, which is what GitHub Pages serves, so the same page is
+    # reachable in a browser without cloning the repo.
+    pages_path = out_dir.parent.parent / "docs" / "roi.html"
+    if pages_path.parent.is_dir():
+        pages_path.write_text(html, encoding="utf-8")
+        written.append(pages_path)
     return written
