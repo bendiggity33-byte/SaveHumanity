@@ -5,12 +5,16 @@ import base64
 import json
 
 import pytest
+from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from sh_d0bdd66f.read_only_auth import (
     assert_demo_url,
     build_auth_headers,
     get_json,
+    key_secret_format,
+    load_ed25519_private_key,
+    normalize_pem,
     run_auth,
 )
 
@@ -38,6 +42,41 @@ def test_ed25519_presign_text_and_headers_verify_offline():
     key.public_key().verify(signature, f"{timestamp}GET{path}".encode("utf-8"))
     assert headers["KALSHI-ACCESS-KEY"] == "offline-test-key"
     assert headers["KALSHI-ACCESS-TIMESTAMP"] == timestamp
+
+
+def test_supported_secret_encodings_normalize_to_same_ed25519_key():
+    key = Ed25519PrivateKey.generate()
+    pem = key.private_bytes(
+        serialization.Encoding.PEM,
+        serialization.PrivateFormat.PKCS8,
+        serialization.NoEncryption(),
+    )
+    text = pem.decode("ascii")
+    encoded = base64.b64encode(pem).decode("ascii")
+    wrapped = "\n".join(encoded[i:i + 64] for i in range(0, len(encoded), 64))
+    encoded_variants = (
+        text,
+        text.replace("\n", "\\n"),
+        '"' + text.replace("\n", "\\n") + '"',
+        encoded,
+        wrapped,
+    )
+    for variant in encoded_variants:
+        assert normalize_pem(variant) == pem
+        loaded = load_ed25519_private_key(variant)
+        assert loaded.private_bytes(
+            serialization.Encoding.Raw,
+            serialization.PrivateFormat.Raw,
+            serialization.NoEncryption(),
+        ) == key.private_bytes(
+            serialization.Encoding.Raw,
+            serialization.PrivateFormat.Raw,
+            serialization.NoEncryption(),
+        )
+    assert key_secret_format(text) == "pem"
+    assert key_secret_format(text.replace("\n", "\\n")) == "pem"
+    assert key_secret_format(base64.b64encode(pem).decode("ascii")) == "base64_pem"
+    assert key_secret_format("not-a-key") == "unrecognized"
 
 
 def test_http_200_is_safe_auth_evidence_without_returning_balance_values(monkeypatch):

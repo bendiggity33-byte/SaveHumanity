@@ -46,13 +46,60 @@ def assert_demo_url(url: str) -> str:
     return url
 
 
+def _pem_from_text(text: str) -> tuple[bytes, str]:
+    """Return normalized PKCS#8 PEM and a non-sensitive format label."""
+    text = text.strip().strip('"').strip("'")
+    # GitHub secrets may contain literal backslash-n sequences as well as real
+    # newlines.  Normalize both forms without ever logging the secret value.
+    text = text.replace("\\r\\n", "\n").replace("\\n", "\n")
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    match = re.search(r"-----BEGIN ([A-Z0-9 ]+)-----(.*?)-----END \1-----", text, re.S)
+    if match:
+        label = match.group(1)
+        body = re.sub(r"\s+", "", match.group(2))
+        try:
+            base64.b64decode(body, validate=True)
+        except (ValueError, TypeError) as exc:
+            raise ValueError("invalid PEM base64 body") from exc
+        lines = [body[i:i + 64] for i in range(0, len(body), 64)]
+        normalized = (
+            f"-----BEGIN {label}-----\n" + "\n".join(lines)
+            + f"\n-----END {label}-----\n"
+        )
+        return normalized.encode("ascii"), "pem"
+
+    # Some repositories store the PEM as one base64 string.  Decode only that
+    # explicit representation, then require a PEM marker before accepting it.
+    compact = re.sub(r"\s+", "", text)
+    try:
+        decoded = base64.b64decode(compact, validate=True).decode("ascii")
+    except (ValueError, TypeError, UnicodeDecodeError) as exc:
+        raise ValueError("unrecognized private key format") from exc
+    if "-----BEGIN" not in decoded or "-----END" not in decoded:
+        raise ValueError("base64 value is not a PEM private key")
+    normalized, _ = _pem_from_text(decoded)
+    return normalized, "base64_pem"
+
+
+def key_secret_format(value: str | bytes) -> str:
+    """Classify a secret without returning or logging any key material."""
+    try:
+        text = value.decode("ascii") if isinstance(value, bytes) else value
+        _pem_from_text(text)
+        # Re-run only the inexpensive outer classification for a precise label.
+        normalized = text.strip().strip('"').strip("'")
+        normalized = normalized.replace("\\r\\n", "\n").replace("\\n", "\n")
+        normalized = normalized.replace("\r\n", "\n").replace("\r", "\n")
+        return "pem" if "-----BEGIN" in normalized else "base64_pem"
+    except (ValueError, TypeError, UnicodeDecodeError):
+        return "unrecognized"
+
+
 def normalize_pem(value: str | bytes) -> bytes:
-    if isinstance(value, bytes):
-        return value
-    text = value.strip()
-    if "\\n" in text and "\n" not in text:
-        text = text.replace("\\n", "\n")
-    return text.encode("utf-8")
+    normalized, _ = _pem_from_text(
+        value.decode("ascii") if isinstance(value, bytes) else value
+    )
+    return normalized
 
 
 def load_ed25519_private_key(value: str | bytes) -> Ed25519PrivateKey:
@@ -152,6 +199,7 @@ def run_auth(output: Path) -> int:
         "orders_placed": 0,
         "credentials_present": False,
         "key_type": "unverified",
+        "key_secret_format": "unverified",
         "authenticated": False,
         "ok": False,
         "exchange_status_http": None,
@@ -170,6 +218,7 @@ def run_auth(output: Path) -> int:
         print(json.dumps(result, indent=2, sort_keys=True))
         return 2
 
+    result["key_secret_format"] = key_secret_format(pem)
     try:
         private_key = load_ed25519_private_key(pem)
         result["key_type"] = "ed25519"
