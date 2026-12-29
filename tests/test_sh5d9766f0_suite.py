@@ -99,8 +99,10 @@ def test_pdf_magic_and_next_data_resolver() -> None:
     assert parsed["urls"][0]["url"].endswith("Injury-Report_2026-12-26_12_45PM.pdf")
 
 
-@pytest.mark.xfail(reason="L29 (sh726d6842): REAL_PDF==0 archived-defect invariant legitimately broken — canonical run 6641a5b archived a real %PDF injury report (85,574B) after the #134 resolver fix. Owner should update expectation to >=1 real PDF. Non-strict.", strict=False)
 def test_injury_archived_defect_audit_real_repo() -> None:
+    # Was xfail (L29/sh726d6842): the old REAL_PDF==0 snapshot invariant was
+    # legitimately broken by healthy data growth after the #134 resolver
+    # fix; the body below pins the replacement invariant instead.
     audit = audit_archived_injury_files(REPO_ROOT)
     assert audit["archived_pdf_files_checked"] >= 40
     assert audit["magic_byte_breakdown"].get("HTML_DISGUISED_AS_PDF", 0) >= 40
