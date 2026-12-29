@@ -84,11 +84,15 @@ def _already_fresh(conn, city: str, month: int, *, max_age_days: float = 30.0) -
     from savehumanity.weather_normals import MIN_YEARS
     try:
         r = conn.execute(
-            "SELECT n_years, retrieved_at FROM weather_normals WHERE city=? AND month=? "
-            "AND variable='precip'", (city, month)).fetchone()
+            "SELECT n_years, retrieved_at, totals_json FROM weather_normals WHERE city=? "
+            "AND month=? AND variable='precip'", (city, month)).fetchone()
     except Exception:
         return False
     if not r or (r[0] or 0) < MIN_YEARS:
+        return False
+    if not r[2]:
+        # Rows built before the monthly-totals column existed must be rebuilt:
+        # the amount estimator (the model the real data actually needs) reads it.
         return False
     age_days = (time.time() - float(r[1] or 0)) / 86400.0
     return age_days <= max_age_days
