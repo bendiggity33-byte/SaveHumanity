@@ -1,0 +1,538 @@
+{
+  "db_path": "data/savehumanity.db",
+  "decisions_flipped_upper_bound": 0,
+  "exact_duplicate_groups_simulations": 4,
+  "flip_candidates_n_below_floor": [
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.6,
+      "fraction_now": 0.5,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 194,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.6,
+      "fraction_now": 0.5,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 195,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.8,
+      "fraction_now": 0.7,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 196,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.6,
+      "fraction_now": 0.5,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 197,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.8,
+      "fraction_now": 0.7,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 198,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.5,
+      "fraction_now": 0.4,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 199,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 200,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.6,
+      "fraction_now": 0.5,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 201,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "BET",
+      "fraction_if_sample_ok": 1.0,
+      "fraction_now": 0.9,
+      "hard_gates_ok": true,
+      "n_sims": 6000,
+      "signal_id": 202,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.8,
+      "fraction_now": 0.7,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 203,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.9,
+      "fraction_now": 0.8,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 204,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.8,
+      "fraction_now": 0.7,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 205,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 206,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.6,
+      "fraction_now": 0.5,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 207,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.6,
+      "fraction_now": 0.5,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 208,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.6,
+      "fraction_now": 0.5,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 209,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.6,
+      "fraction_now": 0.5,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 210,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 211,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "BET",
+      "fraction_if_sample_ok": 1.0,
+      "fraction_now": 0.9,
+      "hard_gates_ok": true,
+      "n_sims": 6000,
+      "signal_id": 212,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.8,
+      "fraction_now": 0.7,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 213,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.6,
+      "fraction_now": 0.5,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 214,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.6,
+      "fraction_now": 0.5,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 215,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.8,
+      "fraction_now": 0.7,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 216,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 217,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "BET",
+      "fraction_if_sample_ok": 0.9,
+      "fraction_now": 0.8,
+      "hard_gates_ok": true,
+      "n_sims": 6000,
+      "signal_id": 218,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 219,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "BET",
+      "fraction_if_sample_ok": 0.9,
+      "fraction_now": 0.8,
+      "hard_gates_ok": true,
+      "n_sims": 6000,
+      "signal_id": 220,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.6,
+      "fraction_now": 0.5,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 221,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.6,
+      "fraction_now": 0.5,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 222,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 223,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.6,
+      "fraction_now": 0.5,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 224,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 225,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 226,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 227,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 228,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 229,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "BET",
+      "fraction_if_sample_ok": 0.9,
+      "fraction_now": 0.8,
+      "hard_gates_ok": true,
+      "n_sims": 6000,
+      "signal_id": 230,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 231,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "BET",
+      "fraction_if_sample_ok": 0.9,
+      "fraction_now": 0.8,
+      "hard_gates_ok": true,
+      "n_sims": 6000,
+      "signal_id": 232,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 233,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 234,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 235,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "BET",
+      "fraction_if_sample_ok": 0.9,
+      "fraction_now": 0.8,
+      "hard_gates_ok": true,
+      "n_sims": 6000,
+      "signal_id": 236,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 237,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 238,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 239,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 240,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.6,
+      "fraction_now": 0.5,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 241,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 242,
+      "would_flip_upper_bound": false
+    },
+    {
+      "decision": "REJECT",
+      "fraction_if_sample_ok": 0.7,
+      "fraction_now": 0.6,
+      "hard_gates_ok": false,
+      "n_sims": 6000,
+      "signal_id": 243,
+      "would_flip_upper_bound": false
+    }
+  ],
+  "max_mc_stderr": 0.005,
+  "min_simulations": 10000,
+  "redundant_duplicate_rows_simulations": 48,
+  "sample_mc_by_n": [
+    {
+      "below_sample_floor": true,
+      "n_sims": 6000,
+      "pass_rate": 0.0,
+      "passed": 0,
+      "rows": 50
+    },
+    {
+      "below_sample_floor": false,
+      "n_sims": 20000,
+      "pass_rate": 1.0,
+      "passed": 193,
+      "rows": 193
+    }
+  ],
+  "signals_total": 243,
+  "simulation_rows": 56,
+  "simulations_by_n": [
+    {
+      "games": 4,
+      "n_sims": 6000,
+      "rows_": 4
+    },
+    {
+      "games": 4,
+      "n_sims": 20000,
+      "rows_": 52
+    }
+  ],
+  "stderr_feasibility": [
+    {
+      "meets_sample_floor": false,
+      "n_sims": 6000,
+      "p_passing_outside": [
+        0.1838,
+        0.8162
+      ]
+    },
+    {
+      "meets_sample_floor": true,
+      "n_sims": 10000,
+      "p_passing_outside": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "meets_sample_floor": true,
+      "n_sims": 20000,
+      "p_passing_outside": [
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "workflow_sim_settings": [
+    {
+      "file": "4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml",
+      "n_sims": 6000,
+      "pattern": "SH_N_SIMULATIONS:\\s*\"?(\\d+)\"?"
+    },
+    {
+      "file": "h4f5a488e23a__daily_pipeline.yml",
+      "n_sims": 6000,
+      "pattern": "SIMS=\"\\$\\{SIMS:-(\\d+)\\}\""
+    },
+    {
+      "file": "hb0fdf6eb0eb30b7d__savehumanity_live_cycle__sh3210d634.yml",
+      "n_sims": 6000,
+      "pattern": "SH_N_SIMULATIONS:\\s*\"?(\\d+)\"?"
+    },
+    {
+      "file": "sh-c1e62bc3_cycle__shc1e62bc3.yml",
+      "n_sims": 6000,
+      "pattern": "--n-sims\\s+(\\d+)"
+    }
+  ]
+}
