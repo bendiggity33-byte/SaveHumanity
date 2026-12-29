@@ -1,9 +1,9 @@
 {
  "session": "sh_e7bad6cb",
- "generated_at": "2026-12-29T05:59:30.090422+00:00",
+ "generated_at": "2026-12-29T07:32:51.952486+00:00",
  "demo_only": true,
  "live_refresh_attempt": {
-  "attempted_at": "2026-12-29T05:59:27.750577+00:00",
+  "attempted_at": "2026-12-29T07:32:49.725707+00:00",
   "kalshi_demo_public": {
    "ok": false,
    "error": "HTTPError: HTTP Error 410: Gone"
@@ -22,7 +22,7 @@
   "live_trades": 22,
   "live_settled": 18,
   "backtest_trades": 12,
-  "finals_rows": 92,
+  "finals_rows": 93,
   "jump_events": 468
  },
  "ledger_chain": {
@@ -32,7 +32,7 @@
   "method": "prev_hash continuity in file order (full re-hash in savehumanity.ledger)"
  },
  "portfolio_snapshot": {
-  "bankroll": 582.25,
+  "bankroll": 569.38,
   "realized_pnl_usd": -12.87,
   "open_positions": 4,
   "win_rate": 0.2778,
@@ -64,7 +64,7 @@
   "estimator_ab_means": {
    "A": 0.6461,
    "B": 0.5689,
-   "mc_se_mean": 0.006189
+   "mc_se_mean": 0.006203
   }
  },
  "gate_ablation": {
@@ -54132,9 +54132,9 @@
   "provenance": {
    "source": "kalshi_demo_ws",
    "note": "Live demo WebSocket ticker snapshots (price vs time, seconds).",
-   "retrieved_at": 1798468004.2963488
+   "retrieved_at": 1798513897.9457092
   },
-  "series": 623,
+  "series": 624,
   "rows": [
    {
     "ticker": "KXNBAGAME-26DEC25BOSNYK-BOS",
@@ -57488,6 +57488,12 @@
     "ticker": "KXUSDSGDAH-26DEC281500-1.3008",
     "n": 75,
     "corr_time_price": null,
+    "drift": 0.0
+   },
+   {
+    "ticker": "TEST-A",
+    "n": 25,
+    "corr_time_price": -0.0498,
     "drift": 0.0
    }
   ]
