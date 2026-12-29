@@ -3601,358 +3601,558 @@
   },
   "KXBTC-26DEC2818-B57050": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:21.010369+00:00",
+    "last_seen": "2026-12-29T00:04:26.920231+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:26.920231+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-B57150": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:21.148863+00:00",
+    "last_seen": "2026-12-29T00:04:26.937567+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:26.937567+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-B57250": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:21.311875+00:00",
+    "last_seen": "2026-12-29T00:04:26.952048+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:26.952048+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-B57350": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:21.475468+00:00",
+    "last_seen": "2026-12-29T00:04:26.964792+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:26.964792+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-B57450": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:21.634133+00:00",
+    "last_seen": "2026-12-29T00:04:26.980113+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:26.980113+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-B57550": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:21.793452+00:00",
+    "last_seen": "2026-12-29T00:04:26.993735+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:26.993735+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-B57650": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:21.956345+00:00",
+    "last_seen": "2026-12-29T00:04:27.006687+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:27.006687+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-B57750": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:22.096117+00:00",
+    "last_seen": "2026-12-29T00:04:27.018899+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:27.018899+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-B57850": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:22.259122+00:00",
+    "last_seen": "2026-12-29T00:04:27.033686+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:27.033686+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-B57950": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:22.422501+00:00",
+    "last_seen": "2026-12-29T00:04:27.048576+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:27.048576+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-B58050": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:22.565190+00:00",
+    "last_seen": "2026-12-29T00:04:27.063358+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:27.063358+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-B58150": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:22.723115+00:00",
+    "last_seen": "2026-12-29T00:04:27.077558+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:27.077558+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-B58250": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:22.860244+00:00",
+    "last_seen": "2026-12-29T00:04:27.090998+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:27.090998+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-B58350": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:22.999729+00:00",
+    "last_seen": "2026-12-29T00:04:27.103819+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:27.103819+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-B58450": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:23.138978+00:00",
+    "last_seen": "2026-12-29T00:04:27.116864+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:27.116864+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-B58550": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:23.274878+00:00",
+    "last_seen": "2026-12-29T00:04:27.131323+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:27.131323+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-B58650": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:23.441806+00:00",
+    "last_seen": "2026-12-29T00:04:27.146639+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:27.146639+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-B58750": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:23.601478+00:00",
+    "last_seen": "2026-12-29T00:04:27.158887+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:27.158887+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-T40200": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:23.742321+00:00",
+    "last_seen": "2026-12-29T00:04:27.175130+00:00",
     "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "closed",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:27.175130+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2818-T58799.99": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T23:29:23.904930+00:00",
+    "last_seen": "2026-12-29T00:04:27.187946+00:00",
+    "price_usd": null,
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:27.187946+00:00",
+    "result": "no",
+    "status": "finalized",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2819-B57050": {
+    "first_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:27.199799+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
     "status": "closed",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
-  "KXBTC-26DEC2819-B57050": {
-    "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "active",
-    "title": "Bitcoin price range on Dec 28, 2026?"
-  },
   "KXBTC-26DEC2819-B57150": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:27.213172+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
-    "status": "active",
+    "status": "closed",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2819-B57250": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:27.226544+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
-    "status": "active",
+    "status": "closed",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2819-B57350": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:27.239835+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
-    "status": "active",
+    "status": "closed",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2819-B57450": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:27.253838+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
-    "status": "active",
+    "status": "closed",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2819-B57550": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:27.267039+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
-    "status": "active",
+    "status": "closed",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2819-B57650": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:27.279828+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
-    "status": "active",
+    "status": "closed",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2819-B57750": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:27.292849+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
-    "status": "active",
+    "status": "closed",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2819-B57850": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:27.306080+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
-    "status": "active",
+    "status": "closed",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2819-B57950": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:27.320795+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
-    "status": "active",
+    "status": "closed",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2819-B58050": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:27.334989+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
-    "status": "active",
+    "status": "closed",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2819-B58150": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:28.360867+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
-    "status": "active",
+    "status": "closed",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2819-B58250": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:28.374718+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
-    "status": "active",
+    "status": "closed",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2819-B58350": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:28.388567+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
-    "status": "active",
+    "status": "closed",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2819-B58450": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:28.402206+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
-    "status": "active",
+    "status": "closed",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2819-B58550": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:28.414833+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
-    "status": "active",
+    "status": "closed",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2819-B58650": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:28.429658+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
-    "status": "active",
+    "status": "closed",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2819-B58750": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:28.443244+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
-    "status": "active",
+    "status": "closed",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
   "KXBTC-26DEC2819-T40200": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:28.456233+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "closed",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2819-T58799.99": {
+    "first_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:28.472551+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "closed",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-B57050": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
     "status": "active",
     "title": "Bitcoin price range on Dec 28, 2026?"
   },
-  "KXBTC-26DEC2819-T58799.99": {
-    "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+  "KXBTC-26DEC2820-B57150": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "active",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-B57250": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "active",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-B57350": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "active",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-B57450": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "active",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-B57550": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "active",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-B57650": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "active",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-B57750": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "active",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-B57850": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "active",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-B57950": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "active",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-B58050": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "active",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-B58150": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "active",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-B58250": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "active",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-B58350": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "active",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-B58450": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "active",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-B58550": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "active",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-B58650": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "active",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-B58750": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "active",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-T40200": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": null,
+    "resolved": false,
+    "result": "",
+    "status": "active",
+    "title": "Bitcoin price range on Dec 28, 2026?"
+  },
+  "KXBTC-26DEC2820-T58799.99": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -3961,7 +4161,7 @@
   },
   "KXBTC-26DEC2917-B38375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -3970,7 +4170,7 @@
   },
   "KXBTC-26DEC2917-B38625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -3979,7 +4179,7 @@
   },
   "KXBTC-26DEC2917-B38875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -3988,7 +4188,7 @@
   },
   "KXBTC-26DEC2917-B39125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -3997,7 +4197,7 @@
   },
   "KXBTC-26DEC2917-B39375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4006,7 +4206,7 @@
   },
   "KXBTC-26DEC2917-B39625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4015,7 +4215,7 @@
   },
   "KXBTC-26DEC2917-B39875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4024,7 +4224,7 @@
   },
   "KXBTC-26DEC2917-B40125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4033,7 +4233,7 @@
   },
   "KXBTC-26DEC2917-B40375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4042,7 +4242,7 @@
   },
   "KXBTC-26DEC2917-B40625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4051,7 +4251,7 @@
   },
   "KXBTC-26DEC2917-B40875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4060,7 +4260,7 @@
   },
   "KXBTC-26DEC2917-B41125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4069,7 +4269,7 @@
   },
   "KXBTC-26DEC2917-B41375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4078,7 +4278,7 @@
   },
   "KXBTC-26DEC2917-B41625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4087,7 +4287,7 @@
   },
   "KXBTC-26DEC2917-B41875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4096,7 +4296,7 @@
   },
   "KXBTC-26DEC2917-B42125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4105,7 +4305,7 @@
   },
   "KXBTC-26DEC2917-B42375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4114,7 +4314,7 @@
   },
   "KXBTC-26DEC2917-B42625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4123,7 +4323,7 @@
   },
   "KXBTC-26DEC2917-B42875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4132,7 +4332,7 @@
   },
   "KXBTC-26DEC2917-B43125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4141,7 +4341,7 @@
   },
   "KXBTC-26DEC2917-B43375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4150,7 +4350,7 @@
   },
   "KXBTC-26DEC2917-B43625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4159,7 +4359,7 @@
   },
   "KXBTC-26DEC2917-B43875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4168,7 +4368,7 @@
   },
   "KXBTC-26DEC2917-B44125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4177,7 +4377,7 @@
   },
   "KXBTC-26DEC2917-B44375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4186,7 +4386,7 @@
   },
   "KXBTC-26DEC2917-B44625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4195,7 +4395,7 @@
   },
   "KXBTC-26DEC2917-B44875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4204,7 +4404,7 @@
   },
   "KXBTC-26DEC2917-B45125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4213,7 +4413,7 @@
   },
   "KXBTC-26DEC2917-B45375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4222,7 +4422,7 @@
   },
   "KXBTC-26DEC2917-B45625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4231,7 +4431,7 @@
   },
   "KXBTC-26DEC2917-B45875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4240,7 +4440,7 @@
   },
   "KXBTC-26DEC2917-B46125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4249,7 +4449,7 @@
   },
   "KXBTC-26DEC2917-B46375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4258,7 +4458,7 @@
   },
   "KXBTC-26DEC2917-B46625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4267,7 +4467,7 @@
   },
   "KXBTC-26DEC2917-B46875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4276,7 +4476,7 @@
   },
   "KXBTC-26DEC2917-B47125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4285,7 +4485,7 @@
   },
   "KXBTC-26DEC2917-B47375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4294,7 +4494,7 @@
   },
   "KXBTC-26DEC2917-B47625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4303,7 +4503,7 @@
   },
   "KXBTC-26DEC2917-B47875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4312,7 +4512,7 @@
   },
   "KXBTC-26DEC2917-B48125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4321,7 +4521,7 @@
   },
   "KXBTC-26DEC2917-B48375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4330,7 +4530,7 @@
   },
   "KXBTC-26DEC2917-B48625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4339,7 +4539,7 @@
   },
   "KXBTC-26DEC2917-B48875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4348,7 +4548,7 @@
   },
   "KXBTC-26DEC2917-B49125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4357,7 +4557,7 @@
   },
   "KXBTC-26DEC2917-B49375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4366,7 +4566,7 @@
   },
   "KXBTC-26DEC2917-B49625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4375,7 +4575,7 @@
   },
   "KXBTC-26DEC2917-B49875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4384,7 +4584,7 @@
   },
   "KXBTC-26DEC2917-B50125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4393,7 +4593,7 @@
   },
   "KXBTC-26DEC2917-B50375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4402,7 +4602,7 @@
   },
   "KXBTC-26DEC2917-B50625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4411,7 +4611,7 @@
   },
   "KXBTC-26DEC2917-B50875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4420,7 +4620,7 @@
   },
   "KXBTC-26DEC2917-B51125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4429,7 +4629,7 @@
   },
   "KXBTC-26DEC2917-B51375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4438,7 +4638,7 @@
   },
   "KXBTC-26DEC2917-B51625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4447,7 +4647,7 @@
   },
   "KXBTC-26DEC2917-B51875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4456,7 +4656,7 @@
   },
   "KXBTC-26DEC2917-B52125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4465,7 +4665,7 @@
   },
   "KXBTC-26DEC2917-B52375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4474,7 +4674,7 @@
   },
   "KXBTC-26DEC2917-B52625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4483,7 +4683,7 @@
   },
   "KXBTC-26DEC2917-B52875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4492,7 +4692,7 @@
   },
   "KXBTC-26DEC2917-B53125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4501,7 +4701,7 @@
   },
   "KXBTC-26DEC2917-B53375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4510,7 +4710,7 @@
   },
   "KXBTC-26DEC2917-B53625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4519,7 +4719,7 @@
   },
   "KXBTC-26DEC2917-B53875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4528,7 +4728,7 @@
   },
   "KXBTC-26DEC2917-B54125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4537,7 +4737,7 @@
   },
   "KXBTC-26DEC2917-B54375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4546,7 +4746,7 @@
   },
   "KXBTC-26DEC2917-B54625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4555,7 +4755,7 @@
   },
   "KXBTC-26DEC2917-B54875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4564,7 +4764,7 @@
   },
   "KXBTC-26DEC2917-B55125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4573,7 +4773,7 @@
   },
   "KXBTC-26DEC2917-B55375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4582,7 +4782,7 @@
   },
   "KXBTC-26DEC2917-B55625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4591,7 +4791,7 @@
   },
   "KXBTC-26DEC2917-B55875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4600,7 +4800,7 @@
   },
   "KXBTC-26DEC2917-B56125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4609,7 +4809,7 @@
   },
   "KXBTC-26DEC2917-B56375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4618,7 +4818,7 @@
   },
   "KXBTC-26DEC2917-B56625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4627,7 +4827,7 @@
   },
   "KXBTC-26DEC2917-B56875": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4636,7 +4836,7 @@
   },
   "KXBTC-26DEC2917-B57125": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4645,7 +4845,7 @@
   },
   "KXBTC-26DEC2917-B57375": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4654,7 +4854,7 @@
   },
   "KXBTC-26DEC2917-B57625": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4663,7 +4863,7 @@
   },
   "KXBTC-26DEC2917-T38250": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4672,7 +4872,7 @@
   },
   "KXBTC-26DEC2917-T57749.99": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4681,7 +4881,7 @@
   },
   "KXBTC-27JAN0117-B53250": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:30.229219+00:00",
+    "last_seen": "2026-12-29T00:04:28.485443+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -4690,7 +4890,7 @@
   },
   "KXBTC-27JAN0117-B53750": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:30.400272+00:00",
+    "last_seen": "2026-12-29T00:04:28.501285+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -4699,7 +4899,7 @@
   },
   "KXBTC-27JAN0117-B54250": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:30.582394+00:00",
+    "last_seen": "2026-12-29T00:04:28.515061+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -4708,7 +4908,7 @@
   },
   "KXBTC-27JAN0117-B54750": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:30.762562+00:00",
+    "last_seen": "2026-12-29T00:04:28.527446+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4717,7 +4917,7 @@
   },
   "KXBTC-27JAN0117-B55250": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:30.946665+00:00",
+    "last_seen": "2026-12-29T00:04:28.541601+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4726,7 +4926,7 @@
   },
   "KXBTC-27JAN0117-B55750": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:31.119426+00:00",
+    "last_seen": "2026-12-29T00:04:28.554476+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -4735,7 +4935,7 @@
   },
   "KXBTC-27JAN0117-B56250": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:31.290509+00:00",
+    "last_seen": "2026-12-29T00:04:28.567688+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -4744,7 +4944,7 @@
   },
   "KXBTC-27JAN0117-B56750": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:31.463871+00:00",
+    "last_seen": "2026-12-29T00:04:28.581747+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -4753,7 +4953,7 @@
   },
   "KXBTC-27JAN0117-B57250": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:31.639212+00:00",
+    "last_seen": "2026-12-29T00:04:28.593726+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -4762,7 +4962,7 @@
   },
   "KXBTC-27JAN0117-B57750": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:31.812833+00:00",
+    "last_seen": "2026-12-29T00:04:28.606630+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -4771,7 +4971,7 @@
   },
   "KXBTC-27JAN0117-B58250": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:31.999630+00:00",
+    "last_seen": "2026-12-29T00:04:28.621874+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -4780,7 +4980,7 @@
   },
   "KXBTC-27JAN0117-B58750": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:32.177631+00:00",
+    "last_seen": "2026-12-29T00:04:28.635879+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -4789,7 +4989,7 @@
   },
   "KXBTC-27JAN0117-B59250": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:32.347890+00:00",
+    "last_seen": "2026-12-29T00:04:28.649008+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -4798,7 +4998,7 @@
   },
   "KXBTC-27JAN0117-B59750": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:32.522884+00:00",
+    "last_seen": "2026-12-29T00:04:28.662626+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -4807,7 +5007,7 @@
   },
   "KXBTC-27JAN0117-B60250": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:32.712060+00:00",
+    "last_seen": "2026-12-29T00:04:28.675081+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -4816,7 +5016,7 @@
   },
   "KXBTC-27JAN0117-B60750": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:32.899614+00:00",
+    "last_seen": "2026-12-29T00:04:28.689277+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -4825,7 +5025,7 @@
   },
   "KXBTC-27JAN0117-B61250": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:33.079183+00:00",
+    "last_seen": "2026-12-29T00:04:28.703793+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -4834,7 +5034,7 @@
   },
   "KXBTC-27JAN0117-B61750": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:33.265556+00:00",
+    "last_seen": "2026-12-29T00:04:28.717741+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -4843,7 +5043,7 @@
   },
   "KXBTC-27JAN0117-T38000": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:33.446542+00:00",
+    "last_seen": "2026-12-29T00:04:28.732271+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -4852,7 +5052,7 @@
   },
   "KXBTC-27JAN0117-T61999.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T22:47:33.617295+00:00",
+    "last_seen": "2026-12-29T00:04:28.747007+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5171,34 +5371,47 @@
   },
   "KXDOGE15M-26DEC281630-30": {
     "first_seen": "2026-12-28T21:28:09.953305+00:00",
-    "last_seen": "2026-12-28T21:28:09.953305+00:00",
+    "last_seen": "2026-12-29T00:04:28.761464+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:28.761464+00:00",
+    "result": "yes",
+    "status": "finalized",
     "title": "DOGE price up in next 15 mins?"
   },
   "KXDOGE15M-26DEC281715-15": {
     "first_seen": "2026-12-28T22:04:27.825510+00:00",
-    "last_seen": "2026-12-28T22:04:27.825510+00:00",
-    "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "last_seen": "2026-12-29T00:04:28.774319+00:00",
+    "price_usd": 1.0,
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:28.774319+00:00",
+    "result": "yes",
+    "status": "finalized",
     "title": "DOGE price up in next 15 mins?"
   },
   "KXDOGE15M-26DEC281800-00": {
     "first_seen": "2026-12-28T22:47:15.502738+00:00",
-    "last_seen": "2026-12-28T22:47:15.502738+00:00",
-    "price_usd": null,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "last_seen": "2026-12-29T00:04:28.788391+00:00",
+    "price_usd": 1.0,
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:28.788391+00:00",
+    "result": "yes",
+    "status": "finalized",
     "title": "DOGE price up in next 15 mins?"
   },
   "KXDOGE15M-26DEC281830-30": {
     "first_seen": "2026-12-28T23:29:08.244117+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:29.810437+00:00",
+    "price_usd": 1.0,
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:29.810437+00:00",
+    "result": "yes",
+    "status": "finalized",
+    "title": "DOGE price up in next 15 mins?"
+  },
+  "KXDOGE15M-26DEC281915-15": {
+    "first_seen": "2026-12-29T00:04:26.902076+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5207,7 +5420,7 @@
   },
   "KXDOGE15M-26MAY050000-00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5216,7 +5429,7 @@
   },
   "KXFED-27APR-T4.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.67,
     "resolved": false,
     "result": "",
@@ -5225,7 +5438,7 @@
   },
   "KXFED-27APR-T4.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5234,7 +5447,7 @@
   },
   "KXFED-27APR-T5.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5243,7 +5456,7 @@
   },
   "KXFED-27APR-T5.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5252,7 +5465,7 @@
   },
   "KXFED-27APR-T5.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5261,7 +5474,7 @@
   },
   "KXFED-27APR-T5.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5270,7 +5483,7 @@
   },
   "KXFED-27APR-T6.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5279,7 +5492,7 @@
   },
   "KXFED-27JAN-T4.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5288,7 +5501,7 @@
   },
   "KXFED-27JAN-T4.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5297,7 +5510,7 @@
   },
   "KXFED-27JAN-T5.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5306,7 +5519,7 @@
   },
   "KXFED-27JAN-T5.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5315,7 +5528,7 @@
   },
   "KXFED-27JAN-T5.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5324,7 +5537,7 @@
   },
   "KXFED-27JAN-T5.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5333,7 +5546,7 @@
   },
   "KXFED-27JAN-T6.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.99,
     "resolved": false,
     "result": "",
@@ -5342,7 +5555,7 @@
   },
   "KXFED-27JUL-T0.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5351,7 +5564,7 @@
   },
   "KXFED-27JUL-T0.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5360,7 +5573,7 @@
   },
   "KXFED-27JUL-T0.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5369,7 +5582,7 @@
   },
   "KXFED-27JUL-T0.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5378,7 +5591,7 @@
   },
   "KXFED-27JUL-T1.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5387,7 +5600,7 @@
   },
   "KXFED-27JUL-T1.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5396,7 +5609,7 @@
   },
   "KXFED-27JUL-T1.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5405,7 +5618,7 @@
   },
   "KXFED-27JUL-T1.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5414,7 +5627,7 @@
   },
   "KXFED-27JUL-T2.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5423,7 +5636,7 @@
   },
   "KXFED-27JUL-T2.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5432,7 +5645,7 @@
   },
   "KXFED-27JUL-T2.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5441,7 +5654,7 @@
   },
   "KXFED-27JUL-T2.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5450,7 +5663,7 @@
   },
   "KXFED-27JUL-T3.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5459,7 +5672,7 @@
   },
   "KXFED-27JUL-T3.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5468,7 +5681,7 @@
   },
   "KXFED-27JUL-T3.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5477,7 +5690,7 @@
   },
   "KXFED-27JUL-T3.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5486,7 +5699,7 @@
   },
   "KXFED-27JUL-T4.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5495,7 +5708,7 @@
   },
   "KXFED-27JUL-T4.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5504,7 +5717,7 @@
   },
   "KXFED-27JUL-T4.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5513,7 +5726,7 @@
   },
   "KXFED-27JUL-T4.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5522,7 +5735,7 @@
   },
   "KXFED-27JUL-T5.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5531,7 +5744,7 @@
   },
   "KXFED-27JUL-T5.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5540,7 +5753,7 @@
   },
   "KXFED-27JUL-T5.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5549,7 +5762,7 @@
   },
   "KXFED-27JUL-T5.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5558,7 +5771,7 @@
   },
   "KXFED-27JUL-T6.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5567,7 +5780,7 @@
   },
   "KXFED-27JUN-T0.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5576,7 +5789,7 @@
   },
   "KXFED-27JUN-T0.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5585,7 +5798,7 @@
   },
   "KXFED-27JUN-T0.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5594,7 +5807,7 @@
   },
   "KXFED-27JUN-T0.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5603,7 +5816,7 @@
   },
   "KXFED-27JUN-T1.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5612,7 +5825,7 @@
   },
   "KXFED-27JUN-T1.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5621,7 +5834,7 @@
   },
   "KXFED-27JUN-T1.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5630,7 +5843,7 @@
   },
   "KXFED-27JUN-T1.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5639,7 +5852,7 @@
   },
   "KXFED-27JUN-T2.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5648,7 +5861,7 @@
   },
   "KXFED-27JUN-T2.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5657,7 +5870,7 @@
   },
   "KXFED-27JUN-T2.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5666,7 +5879,7 @@
   },
   "KXFED-27JUN-T2.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5675,7 +5888,7 @@
   },
   "KXFED-27JUN-T3.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5684,7 +5897,7 @@
   },
   "KXFED-27JUN-T3.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5693,7 +5906,7 @@
   },
   "KXFED-27JUN-T3.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5702,7 +5915,7 @@
   },
   "KXFED-27JUN-T3.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5711,7 +5924,7 @@
   },
   "KXFED-27JUN-T4.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5720,7 +5933,7 @@
   },
   "KXFED-27JUN-T4.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5729,7 +5942,7 @@
   },
   "KXFED-27JUN-T4.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5738,7 +5951,7 @@
   },
   "KXFED-27JUN-T4.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5747,7 +5960,7 @@
   },
   "KXFED-27JUN-T5.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5756,7 +5969,7 @@
   },
   "KXFED-27JUN-T5.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5765,7 +5978,7 @@
   },
   "KXFED-27JUN-T5.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5774,7 +5987,7 @@
   },
   "KXFED-27JUN-T5.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5783,7 +5996,7 @@
   },
   "KXFED-27JUN-T6.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5792,7 +6005,7 @@
   },
   "KXFED-27MAR-T4.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5801,7 +6014,7 @@
   },
   "KXFED-27MAR-T4.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5810,7 +6023,7 @@
   },
   "KXFED-27MAR-T5.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5819,7 +6032,7 @@
   },
   "KXFED-27MAR-T5.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5828,7 +6041,7 @@
   },
   "KXFED-27MAR-T5.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5837,7 +6050,7 @@
   },
   "KXFED-27MAR-T5.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5846,7 +6059,7 @@
   },
   "KXFED-27MAR-T6.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -5855,7 +6068,7 @@
   },
   "KXFED-27OCT-T5.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5864,7 +6077,7 @@
   },
   "KXFED-27OCT-T5.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5873,7 +6086,7 @@
   },
   "KXFED-27OCT-T5.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5882,7 +6095,7 @@
   },
   "KXFED-27OCT-T6.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5891,7 +6104,7 @@
   },
   "KXFED-27SEP-T0.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5900,7 +6113,7 @@
   },
   "KXFED-27SEP-T0.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5909,7 +6122,7 @@
   },
   "KXFED-27SEP-T0.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5918,7 +6131,7 @@
   },
   "KXFED-27SEP-T0.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5927,7 +6140,7 @@
   },
   "KXFED-27SEP-T1.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5936,7 +6149,7 @@
   },
   "KXFED-27SEP-T1.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5945,7 +6158,7 @@
   },
   "KXFED-27SEP-T1.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5954,7 +6167,7 @@
   },
   "KXFED-27SEP-T1.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5963,7 +6176,7 @@
   },
   "KXFED-27SEP-T2.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5972,7 +6185,7 @@
   },
   "KXFED-27SEP-T2.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5981,7 +6194,7 @@
   },
   "KXFED-27SEP-T2.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5990,7 +6203,7 @@
   },
   "KXFED-27SEP-T2.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -5999,7 +6212,7 @@
   },
   "KXFED-27SEP-T3.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -6008,7 +6221,7 @@
   },
   "KXFED-27SEP-T3.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -6017,7 +6230,7 @@
   },
   "KXFED-27SEP-T3.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -6026,7 +6239,7 @@
   },
   "KXFED-27SEP-T3.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -6035,7 +6248,7 @@
   },
   "KXFED-27SEP-T4.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -6044,7 +6257,7 @@
   },
   "KXFED-27SEP-T4.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -6053,7 +6266,7 @@
   },
   "KXFED-27SEP-T4.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -6062,7 +6275,7 @@
   },
   "KXFED-27SEP-T4.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -6071,7 +6284,7 @@
   },
   "KXFED-27SEP-T5.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -6080,7 +6293,7 @@
   },
   "KXFED-27SEP-T5.25": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -6089,7 +6302,7 @@
   },
   "KXFED-27SEP-T5.50": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -6098,7 +6311,7 @@
   },
   "KXFED-27SEP-T5.75": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -6107,7 +6320,7 @@
   },
   "KXFED-27SEP-T6.00": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -6296,7 +6509,7 @@
   },
   "KXHIGHNY-26DEC28-B48.5": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.33,
     "resolved": false,
     "result": "",
@@ -6305,8 +6518,8 @@
   },
   "KXHIGHNY-26DEC28-B50.5": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.99,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 1.0,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -6314,7 +6527,7 @@
   },
   "KXHIGHNY-26DEC28-B52.5": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.93,
     "resolved": false,
     "result": "",
@@ -6323,7 +6536,7 @@
   },
   "KXHIGHNY-26DEC28-B54.5": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.93,
     "resolved": false,
     "result": "",
@@ -6332,7 +6545,7 @@
   },
   "KXHIGHNY-26DEC28-T48": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -6341,7 +6554,7 @@
   },
   "KXHIGHNY-26DEC28-T55": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.64,
     "resolved": false,
     "result": "",
@@ -6350,7 +6563,7 @@
   },
   "KXHIGHNY-26DEC29-B46.5": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.57,
     "resolved": false,
     "result": "",
@@ -6359,7 +6572,7 @@
   },
   "KXHIGHNY-26DEC29-B48.5": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -6368,7 +6581,7 @@
   },
   "KXHIGHNY-26DEC29-B50.5": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -6377,7 +6590,7 @@
   },
   "KXHIGHNY-26DEC29-B52.5": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.92,
     "resolved": false,
     "result": "",
@@ -6386,7 +6599,7 @@
   },
   "KXHIGHNY-26DEC29-T46": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.29,
     "resolved": false,
     "result": "",
@@ -6395,7 +6608,7 @@
   },
   "KXHIGHNY-26DEC29-T53": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -6594,106 +6807,117 @@
   },
   "KXINX-26DEC28H1600-B7562": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T20:46:57.855980+00:00",
-    "price_usd": 0.35,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "last_seen": "2026-12-29T00:04:29.823023+00:00",
+    "price_usd": 1.0,
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:29.823023+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Will the S&P 500 be between 7550 and 7574.9999 on Dec 28, 2026 at 4pm EST?"
   },
   "KXINX-26DEC28H1600-B7587": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T20:46:57.855980+00:00",
-    "price_usd": 0.35,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "last_seen": "2026-12-29T00:04:29.836499+00:00",
+    "price_usd": 1.0,
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:29.836499+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Will the S&P 500 be between 7575 and 7599.9999 on Dec 28, 2026 at 4pm EST?"
   },
   "KXINX-26DEC28H1600-B7612": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T20:46:57.855980+00:00",
-    "price_usd": 0.35,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "last_seen": "2026-12-29T00:04:29.852366+00:00",
+    "price_usd": 1.0,
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:29.852366+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Will the S&P 500 be between 7600 and 7624.9999 on Dec 28, 2026 at 4pm EST?"
   },
   "KXINX-26DEC28H1600-B7637": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T20:46:57.855980+00:00",
-    "price_usd": 0.35,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "last_seen": "2026-12-29T00:04:29.864414+00:00",
+    "price_usd": 1.0,
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:29.864414+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Will the S&P 500 be between 7625 and 7649.9999 on Dec 28, 2026 at 4pm EST?"
   },
   "KXINX-26DEC28H1600-B7662": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T20:46:57.855980+00:00",
-    "price_usd": 0.35,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "last_seen": "2026-12-29T00:04:29.878026+00:00",
+    "price_usd": 1.0,
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:29.878026+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Will the S&P 500 be between 7650 and 7674.9999 on Dec 28, 2026 at 4pm EST?"
   },
   "KXINX-26DEC28H1600-B7687": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T20:46:57.855980+00:00",
-    "price_usd": 0.35,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "last_seen": "2026-12-29T00:04:29.890278+00:00",
+    "price_usd": 1.0,
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:29.890278+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Will the S&P 500 be between 7675 and 7699.9999 on Dec 28, 2026 at 4pm EST?"
   },
   "KXINX-26DEC28H1600-B7712": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T20:46:57.855980+00:00",
-    "price_usd": 0.35,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "last_seen": "2026-12-29T00:04:29.906774+00:00",
+    "price_usd": 1.0,
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:29.906774+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Will the S&P 500 be between 7700 and 7724.9999 on Dec 28, 2026 at 4pm EST?"
   },
   "KXINX-26DEC28H1600-B7737": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T20:46:57.855980+00:00",
-    "price_usd": 0.35,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "last_seen": "2026-12-29T00:04:29.919729+00:00",
+    "price_usd": 1.0,
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:29.919729+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Will the S&P 500 be between 7725 and 7749.9999 on Dec 28, 2026 at 4pm EST?"
   },
   "KXINX-26DEC28H1600-B7762": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T20:46:57.855980+00:00",
-    "price_usd": 0.35,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "last_seen": "2026-12-29T00:04:29.933740+00:00",
+    "price_usd": 1.0,
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:29.933740+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Will the S&P 500 be between 7750 and 7774.9999 on Dec 28, 2026 at 4pm EST?"
   },
   "KXINX-26DEC28H1600-T7075": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T20:46:57.855980+00:00",
-    "price_usd": 0.35,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "last_seen": "2026-12-29T00:04:29.946259+00:00",
+    "price_usd": 1.0,
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:29.946259+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Will the S&P 500 be below 7075 on Dec 28, 2026 at 4pm EST?"
   },
   "KXINX-26DEC28H1600-T7774.9999": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T20:46:57.855980+00:00",
-    "price_usd": 0.35,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "last_seen": "2026-12-29T00:04:29.959620+00:00",
+    "price_usd": 1.0,
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:29.959620+00:00",
+    "result": "no",
+    "status": "finalized",
     "title": "Will the S&P 500 be above 7774.9999 on Dec 28, 2026 at 4pm EST?"
   },
   "KXINX-26DEC29H1600-B7087": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6702,7 +6926,7 @@
   },
   "KXINX-26DEC29H1600-B7112": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6711,7 +6935,7 @@
   },
   "KXINX-26DEC29H1600-B7137": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6720,7 +6944,7 @@
   },
   "KXINX-26DEC29H1600-B7162": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6729,7 +6953,7 @@
   },
   "KXINX-26DEC29H1600-B7187": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6738,7 +6962,7 @@
   },
   "KXINX-26DEC29H1600-B7212": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6747,7 +6971,7 @@
   },
   "KXINX-26DEC29H1600-B7237": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6756,7 +6980,7 @@
   },
   "KXINX-26DEC29H1600-B7262": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6765,7 +6989,7 @@
   },
   "KXINX-26DEC29H1600-B7287": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6774,7 +6998,7 @@
   },
   "KXINX-26DEC29H1600-B7312": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6783,7 +7007,7 @@
   },
   "KXINX-26DEC29H1600-B7337": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6792,7 +7016,7 @@
   },
   "KXINX-26DEC29H1600-B7362": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6801,7 +7025,7 @@
   },
   "KXINX-26DEC29H1600-B7387": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6810,7 +7034,7 @@
   },
   "KXINX-26DEC29H1600-B7412": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6819,7 +7043,7 @@
   },
   "KXINX-26DEC29H1600-B7437": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6828,7 +7052,7 @@
   },
   "KXINX-26DEC29H1600-B7462": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6837,7 +7061,7 @@
   },
   "KXINX-26DEC29H1600-B7487": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6846,7 +7070,7 @@
   },
   "KXINX-26DEC29H1600-B7512": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6855,7 +7079,7 @@
   },
   "KXINX-26DEC29H1600-B7537": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6864,7 +7088,7 @@
   },
   "KXINX-26DEC29H1600-B7562": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6873,7 +7097,7 @@
   },
   "KXINX-26DEC29H1600-B7587": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6882,7 +7106,7 @@
   },
   "KXINX-26DEC29H1600-B7612": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6891,7 +7115,7 @@
   },
   "KXINX-26DEC29H1600-B7637": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6900,7 +7124,7 @@
   },
   "KXINX-26DEC29H1600-B7662": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6909,7 +7133,7 @@
   },
   "KXINX-26DEC29H1600-B7687": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6918,7 +7142,7 @@
   },
   "KXINX-26DEC29H1600-B7712": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6927,7 +7151,7 @@
   },
   "KXINX-26DEC29H1600-B7737": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6936,7 +7160,7 @@
   },
   "KXINX-26DEC29H1600-B7762": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6945,7 +7169,7 @@
   },
   "KXINX-26DEC29H1600-T7075": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6954,7 +7178,7 @@
   },
   "KXINX-26DEC29H1600-T7774.9999": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -6963,7 +7187,7 @@
   },
   "KXNBA-27-ATL": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.01,
     "resolved": false,
     "result": "",
@@ -6972,7 +7196,7 @@
   },
   "KXNBA-27-BKN": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -6981,7 +7205,7 @@
   },
   "KXNBA-27-BOS": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.14,
     "resolved": false,
     "result": "",
@@ -6990,7 +7214,7 @@
   },
   "KXNBA-27-CHA": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -6999,7 +7223,7 @@
   },
   "KXNBA-27-CHI": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -7008,7 +7232,7 @@
   },
   "KXNBA-27-CLE": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.02,
     "resolved": false,
     "result": "",
@@ -7017,7 +7241,7 @@
   },
   "KXNBA-27-DAL": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.02,
     "resolved": false,
     "result": "",
@@ -7026,7 +7250,7 @@
   },
   "KXNBA-27-DEN": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.04,
     "resolved": false,
     "result": "",
@@ -7035,7 +7259,7 @@
   },
   "KXNBA-27-DET": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.04,
     "resolved": false,
     "result": "",
@@ -7044,7 +7268,7 @@
   },
   "KXNBA-27-GSW": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.02,
     "resolved": false,
     "result": "",
@@ -7053,7 +7277,7 @@
   },
   "KXNBA-27-HOU": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.07,
     "resolved": false,
     "result": "",
@@ -7062,7 +7286,7 @@
   },
   "KXNBA-27-IND": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -7071,7 +7295,7 @@
   },
   "KXNBA-27-LAC": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -7080,7 +7304,7 @@
   },
   "KXNBA-27-LAL": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.05,
     "resolved": false,
     "result": "",
@@ -7089,7 +7313,7 @@
   },
   "KXNBA-27-MEM": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -7098,8 +7322,8 @@
   },
   "KXNBA-27-MIA": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.04,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.05,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -7107,7 +7331,7 @@
   },
   "KXNBA-27-MIL": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -7116,7 +7340,7 @@
   },
   "KXNBA-27-MIN": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.08,
     "resolved": false,
     "result": "",
@@ -7125,7 +7349,7 @@
   },
   "KXNBA-27-NOP": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -7134,7 +7358,7 @@
   },
   "KXNBA-27-NYK": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.05,
     "resolved": false,
     "result": "",
@@ -7143,7 +7367,7 @@
   },
   "KXNBA-27-OKC": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.07,
     "resolved": false,
     "result": "",
@@ -7152,7 +7376,7 @@
   },
   "KXNBA-27-ORL": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -7161,7 +7385,7 @@
   },
   "KXNBA-27-PHI": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.09,
     "resolved": false,
     "result": "",
@@ -7170,7 +7394,7 @@
   },
   "KXNBA-27-PHX": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -7179,7 +7403,7 @@
   },
   "KXNBA-27-POR": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.02,
     "resolved": false,
     "result": "",
@@ -7188,7 +7412,7 @@
   },
   "KXNBA-27-SAC": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -7197,7 +7421,7 @@
   },
   "KXNBA-27-SAS": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.27,
     "resolved": false,
     "result": "",
@@ -7206,7 +7430,7 @@
   },
   "KXNBA-27-TOR": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.02,
     "resolved": false,
     "result": "",
@@ -7215,7 +7439,7 @@
   },
   "KXNBA-27-UTA": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -7224,7 +7448,7 @@
   },
   "KXNBA-27-WAS": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -7693,8 +7917,8 @@
   },
   "KXNBAGAME-26DEC28CLEBOS-BOS": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.78,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.77,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -7702,7 +7926,7 @@
   },
   "KXNBAGAME-26DEC28CLEBOS-CLE": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.24,
     "resolved": false,
     "result": "",
@@ -7711,7 +7935,7 @@
   },
   "KXNBAGAME-26DEC28GSWPHX-GSW": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.24,
     "resolved": false,
     "result": "",
@@ -7720,7 +7944,7 @@
   },
   "KXNBAGAME-26DEC28GSWPHX-PHX": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.77,
     "resolved": false,
     "result": "",
@@ -7729,7 +7953,7 @@
   },
   "KXNBAGAME-26DEC28MINDEN-DEN": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.69,
     "resolved": false,
     "result": "",
@@ -7738,7 +7962,7 @@
   },
   "KXNBAGAME-26DEC28MINDEN-MIN": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.32,
     "resolved": false,
     "result": "",
@@ -7747,7 +7971,7 @@
   },
   "KXNBAGAME-26DEC28NOPTOR-NOP": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.38,
     "resolved": false,
     "result": "",
@@ -7756,7 +7980,7 @@
   },
   "KXNBAGAME-26DEC28NOPTOR-TOR": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.63,
     "resolved": false,
     "result": "",
@@ -7765,8 +7989,8 @@
   },
   "KXNBAGAME-26DEC29BKNPOR-BKN": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.36,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.35,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -7774,7 +7998,7 @@
   },
   "KXNBAGAME-26DEC29BKNPOR-POR": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.66,
     "resolved": false,
     "result": "",
@@ -7783,7 +8007,7 @@
   },
   "KXNBAGAME-26DEC29CHIATL-ATL": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.64,
     "resolved": false,
     "result": "",
@@ -7792,8 +8016,8 @@
   },
   "KXNBAGAME-26DEC29CHIATL-CHI": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.37,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.38,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -7801,8 +8025,8 @@
   },
   "KXNBAGAME-26DEC29HOULAL-HOU": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.51,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.52,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -7810,8 +8034,8 @@
   },
   "KXNBAGAME-26DEC29HOULAL-LAL": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.52,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.5,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -7819,8 +8043,8 @@
   },
   "KXNBAGAME-26DEC29LACIND-IND": {
     "first_seen": "2026-12-26T01:59:52.821457+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.7,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.71,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -7828,7 +8052,7 @@
   },
   "KXNBAGAME-26DEC29LACIND-LAC": {
     "first_seen": "2026-12-26T01:59:52.821457+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.3,
     "resolved": false,
     "result": "",
@@ -7837,7 +8061,7 @@
   },
   "KXNBAGAME-26DEC29MIADAL-DAL": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.48,
     "resolved": false,
     "result": "",
@@ -7846,7 +8070,7 @@
   },
   "KXNBAGAME-26DEC29MIADAL-MIA": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.54,
     "resolved": false,
     "result": "",
@@ -7855,8 +8079,8 @@
   },
   "KXNBAGAME-26DEC29MILOKC-MIL": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.23,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.19,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -7864,8 +8088,8 @@
   },
   "KXNBAGAME-26DEC29MILOKC-OKC": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.79,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.83,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -7873,8 +8097,8 @@
   },
   "KXNBAGAME-26DEC29ORLCHA-CHA": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.52,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.5,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -7882,8 +8106,8 @@
   },
   "KXNBAGAME-26DEC29ORLCHA-ORL": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.52,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.51,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -7891,7 +8115,7 @@
   },
   "KXNBAGAME-26DEC29PHISAC-PHI": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.77,
     "resolved": false,
     "result": "",
@@ -7900,7 +8124,7 @@
   },
   "KXNBAGAME-26DEC29PHISAC-SAC": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.24,
     "resolved": false,
     "result": "",
@@ -7909,8 +8133,8 @@
   },
   "KXNBAGAME-26DEC29SASMEM-MEM": {
     "first_seen": "2026-12-26T01:59:52.821457+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.36,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.34,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -7918,8 +8142,8 @@
   },
   "KXNBAGAME-26DEC29SASMEM-SAS": {
     "first_seen": "2026-12-26T01:59:52.821457+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.66,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.69,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -7927,7 +8151,7 @@
   },
   "KXNBAGAME-26DEC30BOSCHI-BOS": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.79,
     "resolved": false,
     "result": "",
@@ -7936,7 +8160,7 @@
   },
   "KXNBAGAME-26DEC30BOSCHI-CHI": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.22,
     "resolved": false,
     "result": "",
@@ -7945,7 +8169,7 @@
   },
   "KXNBAGAME-26DEC30HOUGSW-GSW": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -7954,7 +8178,7 @@
   },
   "KXNBAGAME-26DEC30HOUGSW-HOU": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.67,
     "resolved": false,
     "result": "",
@@ -7963,7 +8187,7 @@
   },
   "KXNBAGAME-26DEC30NOPDET-DET": {
     "first_seen": "2026-12-26T01:59:52.821457+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.73,
     "resolved": false,
     "result": "",
@@ -7972,8 +8196,8 @@
   },
   "KXNBAGAME-26DEC30NOPDET-NOP": {
     "first_seen": "2026-12-26T01:59:52.821457+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.32,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.31,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -7981,8 +8205,8 @@
   },
   "KXNBAGAME-26DEC30NYKUTA-NYK": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.68,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.69,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -7990,7 +8214,7 @@
   },
   "KXNBAGAME-26DEC30NYKUTA-UTA": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.34,
     "resolved": false,
     "result": "",
@@ -7999,7 +8223,7 @@
   },
   "KXNBAGAME-26DEC30PHIPHX-PHI": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.43,
     "resolved": false,
     "result": "",
@@ -8008,8 +8232,8 @@
   },
   "KXNBAGAME-26DEC30PHIPHX-PHX": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.61,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.59,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -8017,7 +8241,7 @@
   },
   "KXNBAGAME-26DEC30WASTOR-TOR": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.66,
     "resolved": false,
     "result": "",
@@ -8026,8 +8250,8 @@
   },
   "KXNBAGAME-26DEC30WASTOR-WAS": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.37,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.38,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -8035,8 +8259,8 @@
   },
   "KXNBAGAME-26DEC31BKNSAC-BKN": {
     "first_seen": "2026-12-28T01:44:23.318881+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.64,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.62,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -8044,8 +8268,8 @@
   },
   "KXNBAGAME-26DEC31BKNSAC-SAC": {
     "first_seen": "2026-12-28T01:44:23.318881+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.4,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.43,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -8053,8 +8277,8 @@
   },
   "KXNBAGAME-26DEC31DENMIN-DEN": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.57,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.58,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -8062,8 +8286,8 @@
   },
   "KXNBAGAME-26DEC31DENMIN-MIN": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.46,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.47,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -8071,7 +8295,7 @@
   },
   "KXNBAGAME-26DEC31LACCLE-CLE": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.76,
     "resolved": false,
     "result": "",
@@ -8080,7 +8304,7 @@
   },
   "KXNBAGAME-26DEC31LACCLE-LAC": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.25,
     "resolved": false,
     "result": "",
@@ -8089,7 +8313,7 @@
   },
   "KXNBAGAME-26DEC31LALNOP-LAL": {
     "first_seen": "2026-12-28T01:44:23.318881+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.76,
     "resolved": false,
     "result": "",
@@ -8098,7 +8322,7 @@
   },
   "KXNBAGAME-26DEC31LALNOP-NOP": {
     "first_seen": "2026-12-28T01:44:23.318881+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.3,
     "resolved": false,
     "result": "",
@@ -8107,8 +8331,8 @@
   },
   "KXNBAGAME-26DEC31MIAOKC-MIA": {
     "first_seen": "2026-12-28T01:44:23.318881+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.52,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.51,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -8116,8 +8340,8 @@
   },
   "KXNBAGAME-26DEC31MIAOKC-OKC": {
     "first_seen": "2026-12-28T01:44:23.318881+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.5,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.52,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -8125,7 +8349,7 @@
   },
   "KXNBAGAME-26DEC31MILATL-ATL": {
     "first_seen": "2026-12-27T21:42:37.709540+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.76,
     "resolved": false,
     "result": "",
@@ -8134,7 +8358,7 @@
   },
   "KXNBAGAME-26DEC31MILATL-MIL": {
     "first_seen": "2026-12-27T21:42:37.709540+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.27,
     "resolved": false,
     "result": "",
@@ -8143,8 +8367,8 @@
   },
   "KXNBAGAME-26DEC31NYKPHX-NYK": {
     "first_seen": "2026-12-28T08:04:07.371959+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.57,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.56,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -8152,8 +8376,8 @@
   },
   "KXNBAGAME-26DEC31NYKPHX-PHX": {
     "first_seen": "2026-12-28T08:04:07.371959+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.46,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.47,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -8161,7 +8385,7 @@
   },
   "KXNBAGAME-26DEC31ORLIND-IND": {
     "first_seen": "2026-12-27T21:42:37.709540+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.52,
     "resolved": false,
     "result": "",
@@ -8170,7 +8394,7 @@
   },
   "KXNBAGAME-26DEC31ORLIND-ORL": {
     "first_seen": "2026-12-27T21:42:37.709540+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.5,
     "resolved": false,
     "result": "",
@@ -8179,7 +8403,7 @@
   },
   "KXNBAGAME-26DEC31SASCHA-CHA": {
     "first_seen": "2026-12-27T21:42:37.709540+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.29,
     "resolved": false,
     "result": "",
@@ -8188,7 +8412,7 @@
   },
   "KXNBAGAME-26DEC31SASCHA-SAS": {
     "first_seen": "2026-12-27T21:42:37.709540+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.74,
     "resolved": false,
     "result": "",
@@ -8197,7 +8421,7 @@
   },
   "KXNBAGAME-27JAN01DALHOU-DAL": {
     "first_seen": "2026-12-28T08:04:07.371959+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.4,
     "resolved": false,
     "result": "",
@@ -8206,8 +8430,8 @@
   },
   "KXNBAGAME-27JAN01DALHOU-HOU": {
     "first_seen": "2026-12-28T08:04:07.371959+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.67,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.7,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -8215,8 +8439,8 @@
   },
   "KXNBAGAME-27JAN01SASWAS-SAS": {
     "first_seen": "2026-12-28T22:47:15.502738+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.7,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.69,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -8224,8 +8448,8 @@
   },
   "KXNBAGAME-27JAN01SASWAS-WAS": {
     "first_seen": "2026-12-28T22:47:15.502738+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.35,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.36,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -8233,8 +8457,8 @@
   },
   "KXNBAGAME-27JAN02BOSPOR-BOS": {
     "first_seen": "2026-12-28T08:04:07.371959+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.58,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.59,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -8242,8 +8466,8 @@
   },
   "KXNBAGAME-27JAN02BOSPOR-POR": {
     "first_seen": "2026-12-28T08:04:07.371959+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.49,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.5,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -8251,7 +8475,7 @@
   },
   "KXNBAGAME-27JAN03MEMORL-MEM": {
     "first_seen": "2026-12-28T08:04:07.371959+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.57,
     "resolved": false,
     "result": "",
@@ -8260,8 +8484,8 @@
   },
   "KXNBAGAME-27JAN03MEMORL-ORL": {
     "first_seen": "2026-12-28T08:04:07.371959+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.54,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.55,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -8269,7 +8493,7 @@
   },
   "KXNFLGAME-25SEP04DALPHI-DKCOPY-DAL": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -8278,7 +8502,7 @@
   },
   "KXNFLGAME-25SEP04DALPHI-DKCOPY-PHI": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -8287,7 +8511,7 @@
   },
   "KXNFLGAME-25SEP07MIAIND-DKCOPY-IND": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -8296,7 +8520,7 @@
   },
   "KXNFLGAME-25SEP07MIAIND-DKCOPY-MIA": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -8305,7 +8529,7 @@
   },
   "KXNFLGAME-25SEP07PITNYJ-DKCOPY-NYJ": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -8314,7 +8538,7 @@
   },
   "KXNFLGAME-25SEP07PITNYJ-DKCOPY-PIT": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -8323,7 +8547,7 @@
   },
   "KXNFLGAME-25SEP07TBATL-DKCOPY-ATL": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -8332,7 +8556,7 @@
   },
   "KXNFLGAME-25SEP07TBATL-DKCOPY-TB": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -8601,7 +8825,7 @@
   },
   "KXNFLGAME-26DEC28NYGDET-DET": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.74,
     "resolved": false,
     "result": "",
@@ -8610,7 +8834,7 @@
   },
   "KXNFLGAME-26DEC28NYGDET-NYG": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.27,
     "resolved": false,
     "result": "",
@@ -8619,7 +8843,7 @@
   },
   "KXNFLGAME-26DEC31BALCIN-BAL": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.22,
     "resolved": false,
     "result": "",
@@ -8628,7 +8852,7 @@
   },
   "KXNFLGAME-26DEC31BALCIN-CIN": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.79,
     "resolved": false,
     "result": "",
@@ -8637,7 +8861,7 @@
   },
   "KXNFLGAME-27JAN02KCLAC-KC": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.77,
     "resolved": false,
     "result": "",
@@ -8646,7 +8870,7 @@
   },
   "KXNFLGAME-27JAN02KCLAC-LAC": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.25,
     "resolved": false,
     "result": "",
@@ -8655,7 +8879,7 @@
   },
   "KXNFLGAME-27JAN02WASJAC-JAC": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.75,
     "resolved": false,
     "result": "",
@@ -8664,7 +8888,7 @@
   },
   "KXNFLGAME-27JAN02WASJAC-WAS": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.27,
     "resolved": false,
     "result": "",
@@ -8673,7 +8897,7 @@
   },
   "KXNFLGAME-27JAN03BUFMIA-BUF": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.92,
     "resolved": false,
     "result": "",
@@ -8682,7 +8906,7 @@
   },
   "KXNFLGAME-27JAN03BUFMIA-MIA": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.1,
     "resolved": false,
     "result": "",
@@ -8691,7 +8915,7 @@
   },
   "KXNFLGAME-27JAN03DENNE-DEN": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.61,
     "resolved": false,
     "result": "",
@@ -8700,7 +8924,7 @@
   },
   "KXNFLGAME-27JAN03DENNE-NE": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.41,
     "resolved": false,
     "result": "",
@@ -8709,7 +8933,7 @@
   },
   "KXNFLGAME-27JAN03DETCHI-CHI": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.65,
     "resolved": false,
     "result": "",
@@ -8718,7 +8942,7 @@
   },
   "KXNFLGAME-27JAN03DETCHI-DET": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.37,
     "resolved": false,
     "result": "",
@@ -8727,7 +8951,7 @@
   },
   "KXNFLGAME-27JAN03INDCLE-CLE": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.69,
     "resolved": false,
     "result": "",
@@ -8736,7 +8960,7 @@
   },
   "KXNFLGAME-27JAN03INDCLE-IND": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.32,
     "resolved": false,
     "result": "",
@@ -8745,7 +8969,7 @@
   },
   "KXNFLGAME-27JAN03LARTB-LAR": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.66,
     "resolved": false,
     "result": "",
@@ -8754,7 +8978,7 @@
   },
   "KXNFLGAME-27JAN03LARTB-TB": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.36,
     "resolved": false,
     "result": "",
@@ -8763,7 +8987,7 @@
   },
   "KXNFLGAME-27JAN03LVARI-ARI": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.31,
     "resolved": false,
     "result": "",
@@ -8772,7 +8996,7 @@
   },
   "KXNFLGAME-27JAN03LVARI-LV": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.71,
     "resolved": false,
     "result": "",
@@ -8781,7 +9005,7 @@
   },
   "KXNFLGAME-27JAN03MINNYJ-MIN": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.67,
     "resolved": false,
     "result": "",
@@ -8790,7 +9014,7 @@
   },
   "KXNFLGAME-27JAN03MINNYJ-NYJ": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.35,
     "resolved": false,
     "result": "",
@@ -8799,7 +9023,7 @@
   },
   "KXNFLGAME-27JAN03NOATL-ATL": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.41,
     "resolved": false,
     "result": "",
@@ -8808,7 +9032,7 @@
   },
   "KXNFLGAME-27JAN03NOATL-NO": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.61,
     "resolved": false,
     "result": "",
@@ -8817,8 +9041,8 @@
   },
   "KXNFLGAME-27JAN03NYGDAL-DAL": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.58,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.59,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -8826,8 +9050,8 @@
   },
   "KXNFLGAME-27JAN03NYGDAL-NYG": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.44,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.43,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -8835,7 +9059,7 @@
   },
   "KXNFLGAME-27JAN03PHISF-PHI": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.09,
     "resolved": false,
     "result": "",
@@ -8844,7 +9068,7 @@
   },
   "KXNFLGAME-27JAN03PHISF-SF": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.92,
     "resolved": false,
     "result": "",
@@ -8853,7 +9077,7 @@
   },
   "KXNFLGAME-27JAN03PITTEN-PIT": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.55,
     "resolved": false,
     "result": "",
@@ -8862,7 +9086,7 @@
   },
   "KXNFLGAME-27JAN03PITTEN-TEN": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.46,
     "resolved": false,
     "result": "",
@@ -8871,7 +9095,7 @@
   },
   "KXNFLGAME-27JAN03SEACAR-CAR": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.39,
     "resolved": false,
     "result": "",
@@ -8880,7 +9104,7 @@
   },
   "KXNFLGAME-27JAN03SEACAR-SEA": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.63,
     "resolved": false,
     "result": "",
@@ -8889,7 +9113,7 @@
   },
   "KXNFLGAME-27JAN04HOUGB-GB": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.64,
     "resolved": false,
     "result": "",
@@ -8898,7 +9122,7 @@
   },
   "KXNFLGAME-27JAN04HOUGB-HOU": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.38,
     "resolved": false,
     "result": "",
@@ -10167,7 +10391,7 @@
   },
   "KXRAIN-26DEC28-ABQ": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10176,8 +10400,8 @@
   },
   "KXRAIN-26DEC28-ATL": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.01,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.02,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -10185,7 +10409,7 @@
   },
   "KXRAIN-26DEC28-AUS": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10194,7 +10418,7 @@
   },
   "KXRAIN-26DEC28-BOS": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10203,7 +10427,7 @@
   },
   "KXRAIN-26DEC28-CHI": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.01,
     "resolved": false,
     "result": "",
@@ -10212,7 +10436,7 @@
   },
   "KXRAIN-26DEC28-CLE": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.01,
     "resolved": false,
     "result": "",
@@ -10221,7 +10445,7 @@
   },
   "KXRAIN-26DEC28-CLL": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10230,7 +10454,7 @@
   },
   "KXRAIN-26DEC28-CLT": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.01,
     "resolved": false,
     "result": "",
@@ -10239,7 +10463,7 @@
   },
   "KXRAIN-26DEC28-CMH": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.01,
     "resolved": false,
     "result": "",
@@ -10248,7 +10472,7 @@
   },
   "KXRAIN-26DEC28-DAL": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10257,7 +10481,7 @@
   },
   "KXRAIN-26DEC28-DC": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10266,7 +10490,7 @@
   },
   "KXRAIN-26DEC28-DEN": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10275,7 +10499,7 @@
   },
   "KXRAIN-26DEC28-DTW": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10284,7 +10508,7 @@
   },
   "KXRAIN-26DEC28-EWR": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10293,7 +10517,7 @@
   },
   "KXRAIN-26DEC28-HOU": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10302,7 +10526,7 @@
   },
   "KXRAIN-26DEC28-IND": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10311,8 +10535,8 @@
   },
   "KXRAIN-26DEC28-LAX": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.65,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.63,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -10320,8 +10544,8 @@
   },
   "KXRAIN-26DEC28-LEX": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.01,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.02,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -10329,7 +10553,7 @@
   },
   "KXRAIN-26DEC28-LV": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10338,8 +10562,8 @@
   },
   "KXRAIN-26DEC28-MCI": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.87,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 1.0,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -10347,7 +10571,7 @@
   },
   "KXRAIN-26DEC28-MIA": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10356,7 +10580,7 @@
   },
   "KXRAIN-26DEC28-MIN": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10365,7 +10589,7 @@
   },
   "KXRAIN-26DEC28-MKE": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10374,7 +10598,7 @@
   },
   "KXRAIN-26DEC28-NAPA": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10383,7 +10607,7 @@
   },
   "KXRAIN-26DEC28-NOLA": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10392,7 +10616,7 @@
   },
   "KXRAIN-26DEC28-NYC": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10401,7 +10625,7 @@
   },
   "KXRAIN-26DEC28-OKC": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10410,7 +10634,7 @@
   },
   "KXRAIN-26DEC28-ORL": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10419,7 +10643,7 @@
   },
   "KXRAIN-26DEC28-PHIL": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10428,8 +10652,8 @@
   },
   "KXRAIN-26DEC28-PHX": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.01,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.02,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -10437,7 +10661,7 @@
   },
   "KXRAIN-26DEC28-PIT": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10446,7 +10670,7 @@
   },
   "KXRAIN-26DEC28-PVD": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10455,8 +10679,8 @@
   },
   "KXRAIN-26DEC28-SAN": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.35,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.22,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -10464,7 +10688,7 @@
   },
   "KXRAIN-26DEC28-SATX": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10473,7 +10697,7 @@
   },
   "KXRAIN-26DEC28-SDF": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.01,
     "resolved": false,
     "result": "",
@@ -10482,7 +10706,7 @@
   },
   "KXRAIN-26DEC28-SEA": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.99,
     "resolved": false,
     "result": "",
@@ -10491,7 +10715,7 @@
   },
   "KXRAIN-26DEC28-SFO": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10500,8 +10724,8 @@
   },
   "KXRAIN-26DEC28-SGF": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.04,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.02,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -10509,7 +10733,7 @@
   },
   "KXRAIN-26DEC28-SLC": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10518,7 +10742,7 @@
   },
   "KXRAIN-26DEC28-STL": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10527,7 +10751,7 @@
   },
   "KXRAIN-26DEC28-TPA": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10536,7 +10760,7 @@
   },
   "KXRAIN-26DEC28-TTN": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10545,7 +10769,7 @@
   },
   "KXRAIN-26DEC28-WPB": {
     "first_seen": "2026-12-27T15:43:11.586659+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10554,7 +10778,7 @@
   },
   "KXRAIN-26DEC29-ABQ": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10563,7 +10787,7 @@
   },
   "KXRAIN-26DEC29-ATL": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10572,7 +10796,7 @@
   },
   "KXRAIN-26DEC29-AUS": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10581,7 +10805,7 @@
   },
   "KXRAIN-26DEC29-BOS": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10590,7 +10814,7 @@
   },
   "KXRAIN-26DEC29-CHI": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10599,7 +10823,7 @@
   },
   "KXRAIN-26DEC29-CLE": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10608,7 +10832,7 @@
   },
   "KXRAIN-26DEC29-CLL": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10617,7 +10841,7 @@
   },
   "KXRAIN-26DEC29-CLT": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10626,7 +10850,7 @@
   },
   "KXRAIN-26DEC29-CMH": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10635,7 +10859,7 @@
   },
   "KXRAIN-26DEC29-DAL": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10644,7 +10868,7 @@
   },
   "KXRAIN-26DEC29-DC": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10653,7 +10877,7 @@
   },
   "KXRAIN-26DEC29-DEN": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10662,7 +10886,7 @@
   },
   "KXRAIN-26DEC29-DTW": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10671,7 +10895,7 @@
   },
   "KXRAIN-26DEC29-EWR": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10680,7 +10904,7 @@
   },
   "KXRAIN-26DEC29-HOU": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10689,7 +10913,7 @@
   },
   "KXRAIN-26DEC29-IND": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10698,7 +10922,7 @@
   },
   "KXRAIN-26DEC29-LAX": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.92,
     "resolved": false,
     "result": "",
@@ -10707,7 +10931,7 @@
   },
   "KXRAIN-26DEC29-LEX": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10716,7 +10940,7 @@
   },
   "KXRAIN-26DEC29-LV": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10725,7 +10949,7 @@
   },
   "KXRAIN-26DEC29-MCI": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10734,7 +10958,7 @@
   },
   "KXRAIN-26DEC29-MIA": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10743,7 +10967,7 @@
   },
   "KXRAIN-26DEC29-MIN": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10752,7 +10976,7 @@
   },
   "KXRAIN-26DEC29-MKE": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10761,7 +10985,7 @@
   },
   "KXRAIN-26DEC29-NAPA": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10770,7 +10994,7 @@
   },
   "KXRAIN-26DEC29-NOLA": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10779,8 +11003,8 @@
   },
   "KXRAIN-26DEC29-NYC": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
-    "price_usd": 0.7,
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
+    "price_usd": 0.71,
     "resolved": false,
     "result": "",
     "status": "active",
@@ -10788,7 +11012,7 @@
   },
   "KXRAIN-26DEC29-OKC": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10797,7 +11021,7 @@
   },
   "KXRAIN-26DEC29-ORL": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10806,7 +11030,7 @@
   },
   "KXRAIN-26DEC29-PHIL": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10815,7 +11039,7 @@
   },
   "KXRAIN-26DEC29-PHX": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10824,7 +11048,7 @@
   },
   "KXRAIN-26DEC29-PIT": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10833,7 +11057,7 @@
   },
   "KXRAIN-26DEC29-PVD": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -10842,7 +11066,7 @@
   },
   "KXRAIN-26DEC29-SAN": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10851,7 +11075,7 @@
   },
   "KXRAIN-26DEC29-SATX": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10860,7 +11084,7 @@
   },
   "KXRAIN-26DEC29-SDF": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10869,7 +11093,7 @@
   },
   "KXRAIN-26DEC29-SEA": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10878,7 +11102,7 @@
   },
   "KXRAIN-26DEC29-SFO": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10887,7 +11111,7 @@
   },
   "KXRAIN-26DEC29-SGF": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10896,7 +11120,7 @@
   },
   "KXRAIN-26DEC29-SLC": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10905,7 +11129,7 @@
   },
   "KXRAIN-26DEC29-STL": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10914,7 +11138,7 @@
   },
   "KXRAIN-26DEC29-TPA": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10923,7 +11147,7 @@
   },
   "KXRAIN-26DEC29-TTN": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10932,7 +11156,7 @@
   },
   "KXRAIN-26DEC29-WPB": {
     "first_seen": "2026-12-28T12:29:15.459098+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": null,
     "resolved": false,
     "result": "",
@@ -10941,227 +11165,252 @@
   },
   "KXWTI-26DEC2818-T73.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:29.975504+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:29.975504+00:00",
+    "result": "yes",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 73.49 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T73.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:29.988057+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:29.988057+00:00",
+    "result": "yes",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 73.99 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T74.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:30.001792+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:30.001792+00:00",
+    "result": "yes",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 74.49 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T74.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:30.015273+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:30.015273+00:00",
+    "result": "yes",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 74.99 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T75.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:30.030292+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:30.030292+00:00",
+    "result": "yes",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 75.49 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T75.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:30.043365+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:30.043365+00:00",
+    "result": "yes",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 75.99 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T76.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:30.057558+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:30.057558+00:00",
+    "result": "yes",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 76.49 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T76.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:30.072985+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:30.072985+00:00",
+    "result": "yes",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 76.99 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T77.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:30.087991+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:30.087991+00:00",
+    "result": "yes",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 77.49 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T77.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:30.102658+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:30.102658+00:00",
+    "result": "yes",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 77.99 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T78.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:30.115378+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:30.115378+00:00",
+    "result": "yes",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 78.49 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T78.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:30.129892+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:30.129892+00:00",
+    "result": "yes",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 78.99 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T79.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:30.142938+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:30.142938+00:00",
+    "result": "yes",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 79.49 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T79.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:30.160240+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:30.160240+00:00",
+    "result": "no",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 79.99 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T80.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:30.173666+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:30.173666+00:00",
+    "result": "no",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 80.49 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T80.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:30.186764+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:30.186764+00:00",
+    "result": "no",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 80.99 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T81.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:30.199090+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:30.199090+00:00",
+    "result": "no",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 81.49 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T81.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:31.225158+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:31.225158+00:00",
+    "result": "no",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 81.99 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T82.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:31.240116+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:31.240116+00:00",
+    "result": "no",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 82.49 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T82.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:31.252929+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:31.252929+00:00",
+    "result": "no",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 82.99 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T83.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:31.267823+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:31.267823+00:00",
+    "result": "no",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 83.49 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T83.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:31.282099+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:31.282099+00:00",
+    "result": "no",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 83.99 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T84.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:31.295293+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:31.295293+00:00",
+    "result": "no",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 84.49 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T84.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:31.309643+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:31.309643+00:00",
+    "result": "no",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 84.99 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T85.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:31.322966+00:00",
     "price_usd": 1.0,
-    "resolved": false,
-    "result": "",
-    "status": "active",
+    "resolved": true,
+    "resolved_at": "2026-12-29T00:04:31.322966+00:00",
+    "result": "no",
+    "status": "determined",
     "title": "Will the WTI crude oil settlement price be above 85.49 USD/Bbl on Dec 28, 2026?"
   },
   "KXWTI-26DEC2818-T85.99": {
@@ -11211,7 +11460,7 @@
   },
   "KXWTI-26DEC2918-T73.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -11220,7 +11469,7 @@
   },
   "KXWTI-26DEC2918-T73.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -11229,7 +11478,7 @@
   },
   "KXWTI-26DEC2918-T74.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -11238,7 +11487,7 @@
   },
   "KXWTI-26DEC2918-T74.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -11247,7 +11496,7 @@
   },
   "KXWTI-26DEC2918-T75.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -11256,7 +11505,7 @@
   },
   "KXWTI-26DEC2918-T75.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -11265,7 +11514,7 @@
   },
   "KXWTI-26DEC2918-T76.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -11274,7 +11523,7 @@
   },
   "KXWTI-26DEC2918-T76.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -11283,7 +11532,7 @@
   },
   "KXWTI-26DEC2918-T77.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -11292,7 +11541,7 @@
   },
   "KXWTI-26DEC2918-T77.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -11301,7 +11550,7 @@
   },
   "KXWTI-26DEC2918-T78.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -11310,7 +11559,7 @@
   },
   "KXWTI-26DEC2918-T78.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 1.0,
     "resolved": false,
     "result": "",
@@ -11319,7 +11568,7 @@
   },
   "KXWTI-26DEC2918-T79.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.94,
     "resolved": false,
     "result": "",
@@ -11328,7 +11577,7 @@
   },
   "KXWTI-26DEC2918-T79.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.94,
     "resolved": false,
     "result": "",
@@ -11337,7 +11586,7 @@
   },
   "KXWTI-26DEC2918-T80.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.94,
     "resolved": false,
     "result": "",
@@ -11346,7 +11595,7 @@
   },
   "KXWTI-26DEC2918-T80.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.94,
     "resolved": false,
     "result": "",
@@ -11355,7 +11604,7 @@
   },
   "KXWTI-26DEC2918-T81.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.94,
     "resolved": false,
     "result": "",
@@ -11364,7 +11613,7 @@
   },
   "KXWTI-26DEC2918-T81.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.94,
     "resolved": false,
     "result": "",
@@ -11373,7 +11622,7 @@
   },
   "KXWTI-26DEC2918-T82.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.84,
     "resolved": false,
     "result": "",
@@ -11382,7 +11631,7 @@
   },
   "KXWTI-26DEC2918-T82.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.76,
     "resolved": false,
     "result": "",
@@ -11391,7 +11640,7 @@
   },
   "KXWTI-26DEC2918-T83.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.98,
     "resolved": false,
     "result": "",
@@ -11400,7 +11649,7 @@
   },
   "KXWTI-26DEC2918-T83.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.98,
     "resolved": false,
     "result": "",
@@ -11409,7 +11658,7 @@
   },
   "KXWTI-26DEC2918-T84.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.98,
     "resolved": false,
     "result": "",
@@ -11418,7 +11667,7 @@
   },
   "KXWTI-26DEC2918-T84.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.98,
     "resolved": false,
     "result": "",
@@ -11427,7 +11676,7 @@
   },
   "KXWTI-26DEC2918-T85.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.98,
     "resolved": false,
     "result": "",
@@ -11436,7 +11685,7 @@
   },
   "KXWTI-26DEC2918-T85.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.98,
     "resolved": false,
     "result": "",
@@ -11445,7 +11694,7 @@
   },
   "KXWTI-26DEC2918-T86.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.98,
     "resolved": false,
     "result": "",
@@ -11454,7 +11703,7 @@
   },
   "KXWTI-26DEC2918-T86.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.98,
     "resolved": false,
     "result": "",
@@ -11463,7 +11712,7 @@
   },
   "KXWTI-26DEC2918-T87.49": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.98,
     "resolved": false,
     "result": "",
@@ -11472,7 +11721,7 @@
   },
   "KXWTI-26DEC2918-T87.99": {
     "first_seen": "2026-12-26T00:09:43.614281+00:00",
-    "last_seen": "2026-12-28T23:29:08.244117+00:00",
+    "last_seen": "2026-12-29T00:04:26.902076+00:00",
     "price_usd": 0.98,
     "resolved": false,
     "result": "",
