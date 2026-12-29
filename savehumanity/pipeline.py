@@ -23,7 +23,7 @@ import json
 import time
 from pathlib import Path
 
-from .config import Config, KALSHI_DEMO_BASE_URLS, categorize_series
+from .config import Config, categorize_series
 from .db import (OPEN_TRADE_STATUSES, connect, log_limitation, rows,
                    open_status_sql)
 from .estimators import (adjusted_player_minutes, estimator_a, estimator_c_winpct_logit,
@@ -865,7 +865,15 @@ def _client_from_env(summary, conn):
                        "set repo secrets; see auth-check workflow", status="open")
         return None
     try:
-        return KalshiClient(key_id=key_id, private_key_pem=pem)
+        # Optional endpoint overrides are validated by KalshiClient's exact
+        # demo allowlist.  Defaults route GETs to the dedicated read host and
+        # writes to the trading host; no credential material is logged.
+        return KalshiClient(
+            key_id=key_id, private_key_pem=pem,
+            base_url=os.environ.get("KALSHI_DEMO_BASE_URL")
+            or os.environ.get("KALSHI_DEMO_TRADE_BASE_URL"),
+            read_base_url=os.environ.get("KALSHI_DEMO_READ_BASE_URL"),
+        )
     except Exception as e:
         summary["errors"].append(f"Kalshi client init failed: {e}")
         log_limitation(conn, "kalshi", f"client init failed: {e}", "live mode disabled this run",
@@ -877,6 +885,10 @@ def _auth_check(conn, cfg, kalshi_client=None) -> dict:
     """READ-ONLY authentication check. Never places orders."""
     summary = {"mode": "auth-check", "ts": time.time(), "errors": []}
     client = kalshi_client or _client_from_env(summary, conn)
+    if client is not None:
+        # Publish only public endpoint metadata, never credentials or headers.
+        summary["kalshi_read_base_url"] = getattr(client, "read_base_url", None)
+        summary["kalshi_trade_base_url"] = getattr(client, "trade_base_url", None)
     if client is None:
         summary["authenticated"] = False
         summary["errors"] = summary.get("errors", [])

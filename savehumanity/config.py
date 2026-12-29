@@ -6,10 +6,26 @@ import os
 from dataclasses import dataclass, field
 
 # --- Kalshi (DEMO ONLY — real-money trading is hard-disabled) ---
-KALSHI_DEMO_BASE_URLS = [
+# Kalshi split REST reads from writes in December 2026.  The dedicated read
+# host serves public market data AND authenticated account reads; the trading
+# host is reserved for POST/PUT/DELETE.  Keep the paths unchanged: signatures
+# cover /trade-api/v2/... and the hostname is not part of the signed message.
+# Source: https://docs.kalshi.com/getting_started/api_environments
+KALSHI_DEMO_READ_BASE_URLS = [
+    "https://external-api-read.demo.kalshi.co/trade-api/v2",
+    # The shared demo host is also a supported read destination.  It remains
+    # second so the dedicated read host is the default everywhere.
+    "https://demo-api.kalshi.co/trade-api/v2",
+]
+KALSHI_DEMO_TRADE_BASE_URLS = [
     "https://external-api.demo.kalshi.co/trade-api/v2",
     "https://demo-api.kalshi.co/trade-api/v2",
 ]
+# Backwards-compatible union used by the URL guards and provenance checks.
+# Keep the trading host first: existing callers use [0] as their configured
+# base URL, while KalshiClient separately routes every GET to the read host.
+KALSHI_DEMO_BASE_URLS = list(dict.fromkeys(
+    KALSHI_DEMO_TRADE_BASE_URLS + KALSHI_DEMO_READ_BASE_URLS))
 KALSHI_DEMO_WS_URLS = [
     "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
     "wss://demo-api.kalshi.co/trade-api/ws/v2",

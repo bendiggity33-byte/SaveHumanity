@@ -1,0 +1,2305 @@
+{
+  "calibration": {
+    "n": 0,
+    "note": "No settled trades with linked model probabilities yet; bins/log-loss activate automatically once settlement from verified finals produces outcomes.",
+    "status": "INSUFFICIENT_DATA"
+  },
+  "category_coverage": {
+    "note": "Stored rows self-heal on the next ingest (upsert refreshes category); no historical rewrite is performed by this analysis.",
+    "remaining_other_prefixes_top": [
+      {
+        "markets": 72,
+        "series_prefix": "KXQUICKSETTLE"
+      },
+      {
+        "markets": 15,
+        "series_prefix": "KXISRNLGAME"
+      },
+      {
+        "markets": 6,
+        "series_prefix": "KXLPBCGAME"
+      },
+      {
+        "markets": 6,
+        "series_prefix": "KXWDBBLGAME"
+      },
+      {
+        "markets": 6,
+        "series_prefix": "KXSLBGAME"
+      },
+      {
+        "markets": 4,
+        "series_prefix": "KXKLSGAME"
+      },
+      {
+        "markets": 4,
+        "series_prefix": "KXDBBFGAME"
+      },
+      {
+        "markets": 4,
+        "series_prefix": "KXLATESTGAME"
+      },
+      {
+        "markets": 4,
+        "series_prefix": "KXBNXTGAME"
+      },
+      {
+        "markets": 4,
+        "series_prefix": "KXWNBLGAME"
+      },
+      {
+        "markets": 4,
+        "series_prefix": "KXINLGAME"
+      },
+      {
+        "markets": 4,
+        "series_prefix": "KXNCAAHGAME"
+      },
+      {
+        "markets": 3,
+        "series_prefix": "KXTRUMPENDORSEMENTS"
+      },
+      {
+        "markets": 3,
+        "series_prefix": "KXTLNA"
+      },
+      {
+        "markets": 3,
+        "series_prefix": "KXMYSLGAME"
+      },
+      {
+        "markets": 3,
+        "series_prefix": "KXHKPLGAME"
+      },
+      {
+        "markets": 2,
+        "series_prefix": "KXBIHD1GAME"
+      },
+      {
+        "markets": 2,
+        "series_prefix": "KXPREMMATCH"
+      },
+      {
+        "markets": 2,
+        "series_prefix": "KXWCBAGAME"
+      },
+      {
+        "markets": 2,
+        "series_prefix": "KXPBAGAME"
+      },
+      {
+        "markets": 2,
+        "series_prefix": "KXWODIMATCH"
+      },
+      {
+        "markets": 2,
+        "series_prefix": "KXEASLGAME"
+      },
+      {
+        "markets": 2,
+        "series_prefix": "KXNKLGAME"
+      },
+      {
+        "markets": 2,
+        "series_prefix": "KXSESBLGAME"
+      },
+      {
+        "markets": 2,
+        "series_prefix": "KXNORTHSTARSNOW"
+      }
+    ],
+    "remapped_categories": {
+      "Baseball": 133,
+      "Commodities": 330,
+      "Cricket": 54,
+      "Crypto": 3822,
+      "Culture": 336,
+      "Economics": 1070,
+      "Esports": 1593,
+      "Finance": 2792,
+      "Intl Basketball": 883,
+      "Intl Hockey": 96,
+      "Mentions": 29,
+      "Multivariate (MVE)": 1959,
+      "NBA": 13787,
+      "NCAA Football": 633,
+      "NCAA Men's Basketball": 663,
+      "NCAA Women's Basketball": 631,
+      "NFL": 5528,
+      "NHL": 775,
+      "Other": 171,
+      "Perps/Futures": 17,
+      "Politics": 47,
+      "Soccer": 1339,
+      "Tech/Science": 9,
+      "Tennis": 80,
+      "Weather": 687
+    },
+    "remapped_other": 171,
+    "remapped_other_pct": 0.46,
+    "stored_categories": {
+      "Baseball": 133,
+      "Commodities": 330,
+      "Cricket": 54,
+      "Crypto": 3822,
+      "Culture": 336,
+      "Economics": 1070,
+      "Esports": 1593,
+      "Finance": 2792,
+      "Intl Basketball": 883,
+      "Intl Hockey": 96,
+      "Mentions": 29,
+      "Multivariate (MVE)": 1959,
+      "NBA": 13787,
+      "NCAA Football": 633,
+      "NCAA Men's Basketball": 663,
+      "NCAA Women's Basketball": 631,
+      "NFL": 5528,
+      "NHL": 775,
+      "Other": 171,
+      "Perps/Futures": 17,
+      "Politics": 47,
+      "Soccer": 1339,
+      "Tech/Science": 9,
+      "Tennis": 80,
+      "Weather": 687
+    },
+    "stored_other": 171,
+    "stored_other_pct": 0.46,
+    "total_demo_markets": 37464
+  },
+  "db_path": "data/savehumanity.db",
+  "event_type_ranking_settled": [
+    {
+      "cost": 0.0,
+      "key": "NBA",
+      "n": 19,
+      "pnl": 0.0,
+      "reliable": "NO - small n, do not trust",
+      "roi_pct": null,
+      "settled": 0,
+      "win_rate": null,
+      "win_rate_ci95": [
+        0.0,
+        1.0
+      ],
+      "wins": 0
+    }
+  ],
+  "gate_profile": {
+    "attribution_notes": [
+      "RISK_LIMITS failed 191 time(s), of which 191 had units=0 planned (the 1-unit ladder prices no stake when EV is below its first tier, and the gate requires units_planned > 0). 43 of those still showed positive raw EV (sub-tier EVs, mostly repeated seed rows). The same root cause therefore often fails both EDGE_EV and the hard RISK_LIMITS gate: correct REJECT, double-counted reason. Any semantics change needs a new pre-registration (see Questions).",
+      "LIQUIDITY 'float threshold' failures are cent spreads computed as ask-bid floats (0.06000000000000005 > 0.06). Fixed 2026-12-26 with a 1e-9 epsilon in validation.evaluate_gates/evaluate_market_gates; historical rows keep the old verdicts as audit evidence."
+    ],
+    "gates": [
+      {
+        "evaluated": 243,
+        "fail_rate": 0.786,
+        "failed": 191,
+        "failed_float_threshold": 0,
+        "failed_positive_ev": 43,
+        "failed_zero_units": 191,
+        "gate": "RISK_LIMITS"
+      },
+      {
+        "evaluated": 243,
+        "fail_rate": 0.7119,
+        "failed": 173,
+        "failed_float_threshold": 0,
+        "failed_positive_ev": 25,
+        "failed_zero_units": 0,
+        "gate": "EDGE_EV"
+      },
+      {
+        "evaluated": 243,
+        "fail_rate": 0.5597,
+        "failed": 136,
+        "failed_float_threshold": 52,
+        "failed_positive_ev": 48,
+        "failed_zero_units": 0,
+        "gate": "LIQUIDITY"
+      },
+      {
+        "evaluated": 243,
+        "fail_rate": 0.4609,
+        "failed": 112,
+        "failed_float_threshold": 0,
+        "failed_positive_ev": 56,
+        "failed_zero_units": 0,
+        "gate": "PROVENANCE"
+      },
+      {
+        "evaluated": 243,
+        "fail_rate": 0.2675,
+        "failed": 65,
+        "failed_float_threshold": 0,
+        "failed_positive_ev": 33,
+        "failed_zero_units": 0,
+        "gate": "AGREEMENT"
+      },
+      {
+        "evaluated": 243,
+        "fail_rate": 0.2058,
+        "failed": 50,
+        "failed_float_threshold": 0,
+        "failed_positive_ev": 17,
+        "failed_zero_units": 0,
+        "gate": "SAMPLE_MC"
+      },
+      {
+        "evaluated": 131,
+        "fail_rate": 0.2519,
+        "failed": 33,
+        "failed_float_threshold": 0,
+        "failed_positive_ev": 7,
+        "failed_zero_units": 0,
+        "gate": "EDGE_VS_MARKET"
+      },
+      {
+        "evaluated": 243,
+        "fail_rate": 0.1276,
+        "failed": 31,
+        "failed_float_threshold": 0,
+        "failed_positive_ev": 18,
+        "failed_zero_units": 0,
+        "gate": "FRESHNESS"
+      },
+      {
+        "evaluated": 112,
+        "fail_rate": 0.0,
+        "failed": 0,
+        "failed_float_threshold": 0,
+        "failed_positive_ev": 0,
+        "failed_zero_units": 0,
+        "gate": "LUCK_BAND"
+      },
+      {
+        "evaluated": 112,
+        "fail_rate": 0.0,
+        "failed": 0,
+        "failed_float_threshold": 0,
+        "failed_positive_ev": 0,
+        "failed_zero_units": 0,
+        "gate": "INJURY_RISK"
+      },
+      {
+        "evaluated": 243,
+        "fail_rate": 0.0,
+        "failed": 0,
+        "failed_float_threshold": 0,
+        "failed_positive_ev": 0,
+        "failed_zero_units": 0,
+        "gate": "CONCENTRATION"
+      },
+      {
+        "evaluated": 131,
+        "fail_rate": 0.0,
+        "failed": 0,
+        "failed_float_threshold": 0,
+        "failed_positive_ev": 0,
+        "failed_zero_units": 0,
+        "gate": "EVENT_INTEGRITY"
+      }
+    ],
+    "near_miss": [
+      {
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.58,
+        "signal_id": 1,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-AUREMP-AUR"
+      },
+      {
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 3,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP002-PROP"
+      },
+      {
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 5,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP026-PROP"
+      },
+      {
+        "ev_per_contract": 0.050780028704037784,
+        "failed_gates": [
+          "AGREEMENT",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.47,
+        "signal_id": 7,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-HARLAK-HAR"
+      },
+      {
+        "ev_per_contract": 0.003729687043692531,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.66,
+        "signal_id": 8,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNCAAM-SEED-GLKPA"
+      },
+      {
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.58,
+        "signal_id": 9,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-AUREMP-AUR"
+      },
+      {
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 11,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP002-PROP"
+      },
+      {
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 13,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP026-PROP"
+      },
+      {
+        "ev_per_contract": 0.050780028704037784,
+        "failed_gates": [
+          "AGREEMENT",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.47,
+        "signal_id": 15,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-HARLAK-HAR"
+      },
+      {
+        "ev_per_contract": 0.003729687043692531,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.66,
+        "signal_id": 16,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNCAAM-SEED-GLKPA"
+      },
+      {
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.58,
+        "signal_id": 17,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-AUREMP-AUR"
+      },
+      {
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 19,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP002-PROP"
+      },
+      {
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 21,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP026-PROP"
+      },
+      {
+        "ev_per_contract": 0.050780028704037784,
+        "failed_gates": [
+          "AGREEMENT",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.47,
+        "signal_id": 23,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-HARLAK-HAR"
+      },
+      {
+        "ev_per_contract": 0.003729687043692531,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.66,
+        "signal_id": 24,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNCAAM-SEED-GLKPA"
+      },
+      {
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.58,
+        "signal_id": 25,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-AUREMP-AUR"
+      },
+      {
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 27,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP002-PROP"
+      },
+      {
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 29,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP026-PROP"
+      },
+      {
+        "ev_per_contract": 0.050780028704037784,
+        "failed_gates": [
+          "AGREEMENT",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.47,
+        "signal_id": 31,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-HARLAK-HAR"
+      },
+      {
+        "ev_per_contract": 0.003729687043692531,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.66,
+        "signal_id": 32,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNCAAM-SEED-GLKPA"
+      },
+      {
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.58,
+        "signal_id": 33,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-AUREMP-AUR"
+      },
+      {
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 35,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP002-PROP"
+      },
+      {
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 37,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP026-PROP"
+      },
+      {
+        "ev_per_contract": 0.050780028704037784,
+        "failed_gates": [
+          "AGREEMENT",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.47,
+        "signal_id": 39,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-HARLAK-HAR"
+      },
+      {
+        "ev_per_contract": 0.003729687043692531,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.66,
+        "signal_id": 40,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNCAAM-SEED-GLKPA"
+      },
+      {
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.58,
+        "signal_id": 41,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-AUREMP-AUR"
+      },
+      {
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 43,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP002-PROP"
+      },
+      {
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 45,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "ticker": "KXNRA-SEEDP026-PROP"
+      },
+      {
+        "ev_per_contract": 0.050780028704037784,
+        "failed_gates": [
+          "AGREEMENT",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.47,
+        "signal_id": 47,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNRA-SEED-HARLAK-HAR"
+      },
+      {
+        "ev_per_contract": 0.003729687043692531,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.66,
+        "signal_id": 48,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "ticker": "KXNCAAM-SEED-GLKPA"
+      },
+      {
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.58,
+        "signal_id": 49,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+        "ticker": "KXNRA-SEED-AUREMP-AUR"
+      },
+      {
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 51,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP002-PROP"
+      },
+      {
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 53,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP026-PROP"
+      },
+      {
+        "ev_per_contract": 0.050780028704037784,
+        "failed_gates": [
+          "AGREEMENT",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.47,
+        "signal_id": 55,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+        "ticker": "KXNRA-SEED-HARLAK-HAR"
+      },
+      {
+        "ev_per_contract": 0.003729687043692531,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.66,
+        "signal_id": 56,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+        "ticker": "KXNCAAM-SEED-GLKPA"
+      },
+      {
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.58,
+        "signal_id": 57,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+        "ticker": "KXNRA-SEED-AUREMP-AUR"
+      },
+      {
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 59,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP002-PROP"
+      },
+      {
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 61,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP026-PROP"
+      },
+      {
+        "ev_per_contract": 0.050780028704037784,
+        "failed_gates": [
+          "AGREEMENT",
+          "FRESHNESS",
+          "PROVENANCE"
+        ],
+        "passes": 7,
+        "price_usd": 0.47,
+        "signal_id": 63,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+        "ticker": "KXNRA-SEED-HARLAK-HAR"
+      },
+      {
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.58,
+        "signal_id": 65,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+        "ticker": "KXNRA-SEED-AUREMP-AUR"
+      },
+      {
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.51,
+        "signal_id": 67,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP002-PROP"
+      },
+      {
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.51,
+        "signal_id": 69,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP026-PROP"
+      },
+      {
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.58,
+        "signal_id": 73,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+        "ticker": "KXNRA-SEED-AUREMP-AUR"
+      },
+      {
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 75,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP002-PROP"
+      },
+      {
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 8,
+        "price_usd": 0.51,
+        "signal_id": 77,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP026-PROP"
+      },
+      {
+        "ev_per_contract": 0.050780028704037784,
+        "failed_gates": [
+          "AGREEMENT",
+          "FRESHNESS",
+          "PROVENANCE"
+        ],
+        "passes": 7,
+        "price_usd": 0.47,
+        "signal_id": 79,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+        "ticker": "KXNRA-SEED-HARLAK-HAR"
+      },
+      {
+        "ev_per_contract": -0.12704200000000004,
+        "failed_gates": [
+          "AGREEMENT",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.62,
+        "signal_id": 83,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC25OKCMIN-MIN"
+      },
+      {
+        "ev_per_contract": -0.20848700000000006,
+        "failed_gates": [
+          "AGREEMENT",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.78,
+        "signal_id": 86,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC26MEMLAC-MEM"
+      },
+      {
+        "ev_per_contract": -0.105828,
+        "failed_gates": [
+          "AGREEMENT",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.64,
+        "signal_id": 89,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC26CHAATL-ATL"
+      },
+      {
+        "ev_per_contract": 0.020093000000000003,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.43,
+        "signal_id": 90,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC26TORORL-TOR"
+      },
+      {
+        "ev_per_contract": -0.08515799999999987,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.59,
+        "signal_id": 91,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC26TORORL-ORL"
+      },
+      {
+        "ev_per_contract": -0.07377299999999999,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.44,
+        "signal_id": 93,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC26DETCHI-CHI"
+      },
+      {
+        "ev_per_contract": -0.04141700000000001,
+        "failed_gates": [
+          "EDGE_EV",
+          "EDGE_VS_MARKET",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.37,
+        "signal_id": 94,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC27INDDEN-IND"
+      },
+      {
+        "ev_per_contract": -0.035582999999999976,
+        "failed_gates": [
+          "EDGE_EV",
+          "EDGE_VS_MARKET",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.66,
+        "signal_id": 95,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC27INDDEN-DEN"
+      },
+      {
+        "ev_per_contract": -0.05255699999999999,
+        "failed_gates": [
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "passes": 8,
+        "price_usd": 0.43,
+        "signal_id": 98,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC27MEMLAL-MEM"
+      },
+      {
+        "ev_per_contract": -0.05651699999999998,
+        "failed_gates": [
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "passes": 8,
+        "price_usd": 0.62,
+        "signal_id": 99,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC27MEMLAL-LAL"
+      },
+      {
+        "ev_per_contract": -0.16652499999999998,
+        "failed_gates": [
+          "AGREEMENT",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.75,
+        "signal_id": 100,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC27PHILAC-PHI"
+      },
+      {
+        "ev_per_contract": -0.12577700000000006,
+        "failed_gates": [
+          "AGREEMENT",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.67,
+        "signal_id": 102,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC27CHAMIA-MIA"
+      },
+      {
+        "ev_per_contract": -0.03848699999999996,
+        "failed_gates": [
+          "EDGE_EV",
+          "EDGE_VS_MARKET",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.47,
+        "signal_id": 108,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC28MINDEN-MIN"
+      },
+      {
+        "ev_per_contract": -0.07195199999999996,
+        "failed_gates": [
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "passes": 8,
+        "price_usd": 0.58,
+        "signal_id": 109,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC28MINDEN-DEN"
+      },
+      {
+        "ev_per_contract": -0.1551730000000001,
+        "failed_gates": [
+          "AGREEMENT",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.81,
+        "signal_id": 111,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC28CLEBOS-BOS"
+      },
+      {
+        "ev_per_contract": -0.07012200000000003,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.77,
+        "signal_id": 112,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC29MILOKC-OKC"
+      },
+      {
+        "ev_per_contract": -0.132627,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.58,
+        "signal_id": 114,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC29HOULAL-LAL"
+      },
+      {
+        "ev_per_contract": -0.06771200000000002,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.53,
+        "signal_id": 115,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC29HOULAL-HOU"
+      },
+      {
+        "ev_per_contract": -0.07642700000000006,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.67,
+        "signal_id": 117,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC29CHIATL-ATL"
+      },
+      {
+        "ev_per_contract": -0.09841800000000003,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.51,
+        "signal_id": 119,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC29MIADAL-DAL"
+      },
+      {
+        "ev_per_contract": -0.05738699999999993,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.47,
+        "signal_id": 120,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC29ORLCHA-ORL"
+      },
+      {
+        "ev_per_contract": -0.06768299999999997,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.59,
+        "signal_id": 121,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC29ORLCHA-CHA"
+      },
+      {
+        "ev_per_contract": -0.07902499999999997,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.7,
+        "signal_id": 122,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC29BKNPOR-POR"
+      },
+      {
+        "ev_per_contract": -0.05361699999999996,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.38,
+        "signal_id": 124,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC29PHISAC-SAC"
+      },
+      {
+        "ev_per_contract": -0.09837499999999995,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.7,
+        "signal_id": 125,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC29PHISAC-PHI"
+      },
+      {
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "FRESHNESS",
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 7,
+        "price_usd": 0.51,
+        "signal_id": 128,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP002-PROP"
+      },
+      {
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "FRESHNESS",
+          "LIQUIDITY",
+          "PROVENANCE"
+        ],
+        "passes": 7,
+        "price_usd": 0.51,
+        "signal_id": 130,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP026-PROP"
+      },
+      {
+        "ev_per_contract": 0.050780028704037784,
+        "failed_gates": [
+          "AGREEMENT",
+          "FRESHNESS",
+          "PROVENANCE"
+        ],
+        "passes": 7,
+        "price_usd": 0.47,
+        "signal_id": 132,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+        "ticker": "KXNRA-SEED-HARLAK-HAR"
+      },
+      {
+        "ev_per_contract": 0.043268,
+        "failed_gates": [
+          "AGREEMENT",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.43,
+        "signal_id": 134,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX"
+      },
+      {
+        "ev_per_contract": -0.18924300000000005,
+        "failed_gates": [
+          "AGREEMENT",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.76,
+        "signal_id": 136,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC26MEMLAC-MEM"
+      },
+      {
+        "ev_per_contract": 0.148175,
+        "failed_gates": [
+          "AGREEMENT",
+          "RISK_LIMITS"
+        ],
+        "passes": 8,
+        "price_usd": 0.25,
+        "signal_id": 137,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC"
+      },
+      {
+        "ev_per_contract": 0.06760000000000002,
+        "failed_gates": [
+          "AGREEMENT",
+          "RISK_LIMITS"
+        ],
+        "passes": 8,
+        "price_usd": 0.35,
+        "signal_id": 138,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC26CHAATL-CHA"
+      },
+      {
+        "ev_per_contract": -0.11540800000000001,
+        "failed_gates": [
+          "AGREEMENT",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.66,
+        "signal_id": 139,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC26CHAATL-ATL"
+      },
+      {
+        "ev_per_contract": -0.08502499999999988,
+        "failed_gates": [
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "passes": 8,
+        "price_usd": 0.6,
+        "signal_id": 141,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC26TORORL-ORL"
+      },
+      {
+        "ev_per_contract": 0.004150000000000133,
+        "failed_gates": [
+          "EDGE_EV",
+          "EDGE_VS_MARKET",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.6,
+        "signal_id": 142,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC26DETCHI-DET"
+      },
+      {
+        "ev_per_contract": -0.05345799999999998,
+        "failed_gates": [
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "passes": 8,
+        "price_usd": 0.41,
+        "signal_id": 143,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC26DETCHI-CHI"
+      },
+      {
+        "ev_per_contract": -0.01057700000000004,
+        "failed_gates": [
+          "EDGE_EV",
+          "EDGE_VS_MARKET",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.33,
+        "signal_id": 144,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC27INDDEN-IND"
+      },
+      {
+        "ev_per_contract": -0.03510700000000009,
+        "failed_gates": [
+          "EDGE_EV",
+          "EDGE_VS_MARKET",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.68,
+        "signal_id": 145,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC27INDDEN-DEN"
+      },
+      {
+        "ev_per_contract": -0.052072999999999994,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.44,
+        "signal_id": 146,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC27PORDET-POR"
+      },
+      {
+        "ev_per_contract": -0.027200000000000023,
+        "failed_gates": [
+          "EDGE_EV",
+          "EDGE_VS_MARKET",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.4,
+        "signal_id": 148,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC27MEMLAL-MEM"
+      },
+      {
+        "ev_per_contract": -0.05134199999999997,
+        "failed_gates": [
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "passes": 8,
+        "price_usd": 0.63,
+        "signal_id": 149,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC27MEMLAL-LAL"
+      },
+      {
+        "ev_per_contract": -0.16652499999999998,
+        "failed_gates": [
+          "AGREEMENT",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.75,
+        "signal_id": 150,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC27PHILAC-PHI"
+      },
+      {
+        "ev_per_contract": 0.07763700000000003,
+        "failed_gates": [
+          "AGREEMENT",
+          "RISK_LIMITS"
+        ],
+        "passes": 8,
+        "price_usd": 0.29,
+        "signal_id": 151,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC27PHILAC-LAC"
+      },
+      {
+        "ev_per_contract": -0.13971299999999998,
+        "failed_gates": [
+          "AGREEMENT",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.71,
+        "signal_id": 152,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC27CHAMIA-MIA"
+      },
+      {
+        "ev_per_contract": 0.09432500000000003,
+        "failed_gates": [
+          "AGREEMENT",
+          "RISK_LIMITS"
+        ],
+        "passes": 8,
+        "price_usd": 0.3,
+        "signal_id": 153,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA"
+      },
+      {
+        "ev_per_contract": 0.05145299999999997,
+        "failed_gates": [
+          "AGREEMENT",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.27,
+        "signal_id": 155,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC27MILORL-MIL"
+      },
+      {
+        "ev_per_contract": 0.10942500000000004,
+        "failed_gates": [
+          "AGREEMENT",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.3,
+        "signal_id": 156,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC"
+      },
+      {
+        "ev_per_contract": -0.018298,
+        "failed_gates": [
+          "EDGE_EV",
+          "EDGE_VS_MARKET",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.44,
+        "signal_id": 158,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC28MINDEN-MIN"
+      },
+      {
+        "ev_per_contract": -0.07669999999999996,
+        "failed_gates": [
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "passes": 8,
+        "price_usd": 0.6,
+        "signal_id": 159,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC28MINDEN-DEN"
+      },
+      {
+        "ev_per_contract": 0.08044999999999997,
+        "failed_gates": [
+          "AGREEMENT",
+          "RISK_LIMITS"
+        ],
+        "passes": 8,
+        "price_usd": 0.25,
+        "signal_id": 160,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE"
+      },
+      {
+        "ev_per_contract": -0.13679700000000006,
+        "failed_gates": [
+          "AGREEMENT",
+          "EDGE_EV",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.77,
+        "signal_id": 161,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC28CLEBOS-BOS"
+      },
+      {
+        "ev_per_contract": -0.060122000000000016,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.77,
+        "signal_id": 162,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC29MILOKC-OKC"
+      },
+      {
+        "ev_per_contract": -0.057326999999999954,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.58,
+        "signal_id": 165,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC29HOULAL-HOU"
+      },
+      {
+        "ev_per_contract": -0.08592299999999996,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.69,
+        "signal_id": 167,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC29CHIATL-ATL"
+      },
+      {
+        "ev_per_contract": -0.08341800000000002,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.51,
+        "signal_id": 169,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC29MIADAL-DAL"
+      },
+      {
+        "ev_per_contract": -0.07742200000000006,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.52,
+        "signal_id": 170,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC29ORLCHA-ORL"
+      },
+      {
+        "ev_per_contract": -0.09843699999999998,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.72,
+        "signal_id": 172,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC29BKNPOR-POR"
+      },
+      {
+        "ev_per_contract": 0.029077999999999993,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.27,
+        "signal_id": 174,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC29PHISAC-SAC"
+      },
+      {
+        "ev_per_contract": -0.10144300000000006,
+        "failed_gates": [
+          "EDGE_EV",
+          "LIQUIDITY",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.76,
+        "signal_id": 175,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "ticker": "KXNBAGAME-26DEC29PHISAC-PHI"
+      },
+      {
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.58,
+        "signal_id": 178,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+        "ticker": "KXNRA-SEED-AUREMP-AUR"
+      },
+      {
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.51,
+        "signal_id": 180,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP002-PROP"
+      },
+      {
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.51,
+        "signal_id": 182,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP026-PROP"
+      },
+      {
+        "ev_per_contract": -0.023600082608065613,
+        "failed_gates": [
+          "EDGE_EV",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.58,
+        "signal_id": 186,
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+        "ticker": "KXNRA-SEED-AUREMP-AUR"
+      },
+      {
+        "ev_per_contract": 0.10355699999999998,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.51,
+        "signal_id": 188,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP002-PROP"
+      },
+      {
+        "ev_per_contract": 0.24725700000000003,
+        "failed_gates": [
+          "LIQUIDITY",
+          "PROVENANCE",
+          "RISK_LIMITS"
+        ],
+        "passes": 7,
+        "price_usd": 0.51,
+        "signal_id": 190,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP026-PROP"
+      },
+      {
+        "ev_per_contract": 0.1111736666666667,
+        "failed_gates": [
+          "FRESHNESS",
+          "PROVENANCE",
+          "SAMPLE_MC"
+        ],
+        "passes": 7,
+        "price_usd": 0.51,
+        "signal_id": 196,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP002-PROP"
+      },
+      {
+        "ev_per_contract": 0.2478403333333333,
+        "failed_gates": [
+          "FRESHNESS",
+          "PROVENANCE",
+          "SAMPLE_MC"
+        ],
+        "passes": 7,
+        "price_usd": 0.51,
+        "signal_id": 198,
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "ticker": "KXNRA-SEEDP026-PROP"
+      },
+      {
+        "ev_per_contract": -0.08648222480620155,
+        "failed_gates": [
+          "EDGE_EV",
+          "RISK_LIMITS",
+          "SAMPLE_MC"
+        ],
+        "passes": 7,
+        "price_usd": 0.66,
+        "signal_id": 203,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "ticker": "KXNBAGAME-26DEC28MINDEN-DEN"
+      },
+      {
+        "ev_per_contract": 0.09195971317829454,
+        "failed_gates": [
+          "RISK_LIMITS",
+          "SAMPLE_MC"
+        ],
+        "passes": 8,
+        "price_usd": 0.24,
+        "signal_id": 204,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE"
+      },
+      {
+        "ev_per_contract": -0.13237471317829463,
+        "failed_gates": [
+          "EDGE_EV",
+          "RISK_LIMITS",
+          "SAMPLE_MC"
+        ],
+        "passes": 7,
+        "price_usd": 0.77,
+        "signal_id": 205,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "ticker": "KXNBAGAME-26DEC28CLEBOS-BOS"
+      },
+      {
+        "ev_per_contract": -0.11854063565891478,
+        "failed_gates": [
+          "EDGE_EV",
+          "RISK_LIMITS",
+          "SAMPLE_MC"
+        ],
+        "passes": 7,
+        "price_usd": 0.56,
+        "signal_id": 213,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "ticker": "KXNBAGAME-26DEC29MIADAL-DAL"
+      },
+      {
+        "ev_per_contract": -0.053764922480620106,
+        "failed_gates": [
+          "EDGE_EV",
+          "RISK_LIMITS",
+          "SAMPLE_MC"
+        ],
+        "passes": 7,
+        "price_usd": 0.7,
+        "signal_id": 216,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "ticker": "KXNBAGAME-26DEC29BKNPOR-POR"
+      }
+    ],
+    "near_miss_count": 118,
+    "total_signals": 243
+  },
+  "generated_at_utc": "2026-12-29T02:52:12Z",
+  "open_questions": [
+    {
+      "how_to_test": "Pre-register a -v3 semantics change, replay the stored signals through both semantics, and compare decision-by-decision: outcomes must be identical on BET/REJECT, only reason attribution may differ. Requires owner/agents sign-off - never edit a frozen spec in place.",
+      "question": "RISK_LIMITS failed 191 time(s) solely because the 1-unit ladder planned 0 units (EV below the first priced tier). Should a 0-unit plan pass RISK_LIMITS (no risk taken) while EDGE_EV still rejects, changing pass fractions without changing any decision?"
+    },
+    {
+      "how_to_test": "Offline replay of validation_gates value strings is lossy; definitive check is the per-signal stored spread in gate value text plus decision_reason timestamps around the fix deploy.",
+      "question": "LIQUIDITY failed 52 time(s) on the 0.06000000000000005 float artifact (fixed 2026-12-26, 1e-9 epsilon). Did any live-mode signal lose a BET to this? Re-score stored signal contexts at the corrected threshold and diff decisions; expect moves only on seed rows (PROVENANCE still blocks those) - confirm, then close."
+    },
+    {
+      "how_to_test": "calibration() bins + per-strategy log-loss on newly settled trades only (never re-fit on betted data). Promote blend-weight changes only on held-out games.",
+      "question": "Calibration has n=0 settled outcomes. Once n>=30 per strategy, which estimator (A, B, blend, market) has the lowest log-loss - and does the market-anchored prior still earn its weight?"
+    },
+    {
+      "how_to_test": "Regress |model_p - outcome| on simulations.disagreement over settled games; if |r| is weak, re-weight the 1-unit staking ladder tiers instead of the gate limit.",
+      "question": "Does estimator disagreement predict calibration error (the headline-confidence hypothesis)?"
+    },
+    {
+      "how_to_test": "Settle the cohort counterfactually from verified finals (no orders placed); compare realised win rate and EV vs the BET cohort. A cohort that wins at model rate indicts the blocking gate, not the model.",
+      "question": "Near-miss cohort: do 7/10 positive-EV rejects (one soft gate short) win at their model rate? Current cohort size: 118."
+    },
+    {
+      "how_to_test": "jump_rate_ge_10c by TIME_BUCKETS above + join price_moves news_status: persistent news-backed jumps vs reverting noise jumps separate tradable drift (SH-STRAT-004 pattern) from illiquidity spikes.",
+      "question": "Do >=$0.10 jumps cluster near close (seconds_to_close->0) or around news/revision timestamps?"
+    },
+    {
+      "how_to_test": "Re-run category_coverage() after one live cycle: stored_other_pct should converge to remapped_other_pct; any gap = series prefixes still unmapped - extend config from title evidence only.",
+      "question": "Has the categorical 'Other' backlog cleared after the 2026-12-26 mapping extension on the next live ingest (stored Other was 0.46% of demo markets)?"
+    },
+    {
+      "how_to_test": "Trace each resting ticker: games linkage -> settlement.settle_ready_trades inputs. Log the exact missing link per ticker in LIMITATIONS; this blocks all calibration above.",
+      "question": "Resting demo trades (2026-12-26 snapshot: 9 resting, 1 closed, 0 settled): does settlement fire from verified official finals for market-slate tickers without a games row, or is a Kalshi resolution poll needed?"
+    }
+  ],
+  "session": "arena/f680f5ae-savehumanity",
+  "signal_strategies": [
+    {
+      "bet_rate": 0.0,
+      "bets": 0,
+      "mean_ev_per_contract": -0.0109,
+      "mean_model_p": 0.5858,
+      "mean_price_usd": 0.58,
+      "signals": 24,
+      "strategy_id": "SH-STRAT-001-fullgame-dual-estimator"
+    },
+    {
+      "bet_rate": 0.0,
+      "bets": 0,
+      "mean_ev_per_contract": -0.0109,
+      "mean_model_p": 0.5858,
+      "mean_price_usd": 0.58,
+      "signals": 32,
+      "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2"
+    },
+    {
+      "bet_rate": 0.1348,
+      "bets": 12,
+      "mean_ev_per_contract": -0.0364,
+      "mean_model_p": 0.4892,
+      "mean_price_usd": 0.5102,
+      "signals": 89,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1"
+    },
+    {
+      "bet_rate": 0.1667,
+      "bets": 7,
+      "mean_ev_per_contract": -0.0366,
+      "mean_model_p": 0.4929,
+      "mean_price_usd": 0.514,
+      "signals": 42,
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2"
+    },
+    {
+      "bet_rate": 0.0,
+      "bets": 0,
+      "mean_ev_per_contract": -0.1262,
+      "mean_model_p": 0.4013,
+      "mean_price_usd": 0.51,
+      "signals": 32,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2"
+    },
+    {
+      "bet_rate": 0.0,
+      "bets": 0,
+      "mean_ev_per_contract": -0.1265,
+      "mean_model_p": 0.401,
+      "mean_price_usd": 0.51,
+      "signals": 24,
+      "strategy_id": "SH-STRAT-002-player-prop-edge-z"
+    }
+  ],
+  "strategy_ranking_settled": [
+    {
+      "cost": 0.0,
+      "key": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "n": 10,
+      "pnl": 0.0,
+      "reliable": "NO - small n, do not trust",
+      "roi_pct": null,
+      "settled": 0,
+      "win_rate": null,
+      "win_rate_ci95": [
+        0.0,
+        1.0
+      ],
+      "wins": 0
+    },
+    {
+      "cost": 0.0,
+      "key": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "n": 7,
+      "pnl": 0.0,
+      "reliable": "NO - small n, do not trust",
+      "roi_pct": null,
+      "settled": 0,
+      "win_rate": null,
+      "win_rate_ci95": [
+        0.0,
+        1.0
+      ],
+      "wins": 0
+    },
+    {
+      "cost": 0.0,
+      "key": "SH-9531E0EA-integrated-cycle-v1",
+      "n": 2,
+      "pnl": 0.0,
+      "reliable": "NO - small n, do not trust",
+      "roi_pct": null,
+      "settled": 0,
+      "win_rate": null,
+      "win_rate_ci95": [
+        0.0,
+        1.0
+      ],
+      "wins": 0
+    }
+  ],
+  "time_price": {
+    "buckets": [
+      {
+        "bucket": "<1h",
+        "jump_rate_ge_10c": 0.0,
+        "jumps": 0,
+        "mean_abs_delta_usd": 0.0,
+        "mean_spread_usd": 0.4535,
+        "pairs": 24
+      },
+      {
+        "bucket": "1h-6h",
+        "jump_rate_ge_10c": 0.0,
+        "jumps": 0,
+        "mean_abs_delta_usd": 0.0,
+        "mean_spread_usd": 0.1717,
+        "pairs": 8
+      },
+      {
+        "bucket": "6h-24h",
+        "jump_rate_ge_10c": 0.0,
+        "jumps": 0,
+        "mean_abs_delta_usd": 0.0,
+        "mean_spread_usd": 0.2598,
+        "pairs": 601
+      },
+      {
+        "bucket": "1d-7d",
+        "jump_rate_ge_10c": 0.0331,
+        "jumps": 137,
+        "mean_abs_delta_usd": 0.0146,
+        "mean_spread_usd": 0.24,
+        "pairs": 4143
+      },
+      {
+        "bucket": ">7d",
+        "jump_rate_ge_10c": 0.002,
+        "jumps": 6,
+        "mean_abs_delta_usd": 0.0011,
+        "mean_spread_usd": 0.3619,
+        "pairs": 2954
+      },
+      {
+        "bucket": "unknown",
+        "jump_rate_ge_10c": null,
+        "jumps": 0,
+        "mean_abs_delta_usd": null,
+        "mean_spread_usd": null,
+        "pairs": 0
+      }
+    ],
+    "convergence": [
+      {
+        "abs_gap_first": 0.0065,
+        "abs_gap_last": 0.0065,
+        "model_p_yes": 0.5735,
+        "ticker": "KXNRA-SEED-AUREMP-AUR"
+      },
+      {
+        "abs_gap_first": 0.3132,
+        "abs_gap_last": 0.3132,
+        "model_p_yes": 0.1968,
+        "ticker": "KXNRA-SEEDP001-PROP"
+      },
+      {
+        "abs_gap_first": 0.121,
+        "abs_gap_last": 0.121,
+        "model_p_yes": 0.631,
+        "ticker": "KXNRA-SEEDP002-PROP"
+      },
+      {
+        "abs_gap_first": 0.5088,
+        "abs_gap_last": 0.5088,
+        "model_p_yes": 0.0012,
+        "ticker": "KXNRA-SEEDP025-PROP"
+      },
+      {
+        "abs_gap_first": 0.2648,
+        "abs_gap_last": 0.2648,
+        "model_p_yes": 0.7748,
+        "ticker": "KXNRA-SEEDP026-PROP"
+      },
+      {
+        "abs_gap_first": 0.058,
+        "abs_gap_last": 0.058,
+        "model_p_yes": 0.552,
+        "ticker": "KXNFL-SEED-MTNSUM-MTN"
+      },
+      {
+        "abs_gap_first": 0.0682,
+        "abs_gap_last": 0.0682,
+        "model_p_yes": 0.5382,
+        "ticker": "KXNRA-SEED-HARLAK-HAR"
+      },
+      {
+        "abs_gap_first": 0.0194,
+        "abs_gap_last": 0.0194,
+        "model_p_yes": 0.6794,
+        "ticker": "KXNCAAM-SEED-GLKPA"
+      },
+      {
+        "abs_gap_first": 0.1,
+        "abs_gap_last": 0.4699,
+        "model_p_yes": 0.485,
+        "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC"
+      },
+      {
+        "abs_gap_first": 0.1106,
+        "abs_gap_last": 0.4644,
+        "model_p_yes": 0.5094,
+        "ticker": "KXNBAGAME-26DEC25OKCMIN-MIN"
+      },
+      {
+        "abs_gap_first": 0.0904,
+        "abs_gap_last": 0.0454,
+        "model_p_yes": 0.4654,
+        "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX"
+      },
+      {
+        "abs_gap_first": 0.0954,
+        "abs_gap_last": 0.0504,
+        "model_p_yes": 0.5296,
+        "ticker": "KXNBAGAME-26DEC26PHXDAL-DAL"
+      },
+      {
+        "abs_gap_first": 0.2015,
+        "abs_gap_last": 0.1715,
+        "model_p_yes": 0.5835,
+        "ticker": "KXNBAGAME-26DEC26MEMLAC-MEM"
+      },
+      {
+        "abs_gap_first": 0.1763,
+        "abs_gap_last": 0.1663,
+        "model_p_yes": 0.4013,
+        "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC"
+      },
+      {
+        "abs_gap_first": 0.0935,
+        "abs_gap_last": 0.1085,
+        "model_p_yes": 0.4435,
+        "ticker": "KXNBAGAME-26DEC26CHAATL-CHA"
+      },
+      {
+        "abs_gap_first": 0.0997,
+        "abs_gap_last": 0.1147,
+        "model_p_yes": 0.5503,
+        "ticker": "KXNBAGAME-26DEC26CHAATL-ATL"
+      },
+      {
+        "abs_gap_first": 0.0523,
+        "abs_gap_last": 0.0722,
+        "model_p_yes": 0.4672,
+        "ticker": "KXNBAGAME-26DEC26TORORL-TOR"
+      },
+      {
+        "abs_gap_first": 0.0732,
+        "abs_gap_last": 0.0832,
+        "model_p_yes": 0.5218,
+        "ticker": "KXNBAGAME-26DEC26TORORL-ORL"
+      },
+      {
+        "abs_gap_first": 0.004,
+        "abs_gap_last": 0.016,
+        "model_p_yes": 0.6059,
+        "ticker": "KXNBAGAME-26DEC26DETCHI-DET"
+      },
+      {
+        "abs_gap_first": 0.0115,
+        "abs_gap_last": 0.0365,
+        "model_p_yes": 0.3835,
+        "ticker": "KXNBAGAME-26DEC26DETCHI-CHI"
+      },
+      {
+        "abs_gap_first": 0.0001,
+        "abs_gap_last": 0.2299,
+        "model_p_yes": 0.3449,
+        "ticker": "KXNBAGAME-26DEC27INDDEN-IND"
+      },
+      {
+        "abs_gap_first": 0.0099,
+        "abs_gap_last": 0.2449,
+        "model_p_yes": 0.6401,
+        "ticker": "KXNBAGAME-26DEC27INDDEN-DEN"
+      },
+      {
+        "abs_gap_first": 0.0198,
+        "abs_gap_last": 0.3852,
+        "model_p_yes": 0.4102,
+        "ticker": "KXNBAGAME-26DEC27PORDET-POR"
+      },
+      {
+        "abs_gap_first": 0.0089,
+        "abs_gap_last": 0.3961,
+        "model_p_yes": 0.5789,
+        "ticker": "KXNBAGAME-26DEC27PORDET-DET"
+      },
+      {
+        "abs_gap_first": 0.0204,
+        "abs_gap_last": 0.0804,
+        "model_p_yes": 0.3946,
+        "ticker": "KXNBAGAME-26DEC27MEMLAL-MEM"
+      },
+      {
+        "abs_gap_first": 0.04,
+        "abs_gap_last": 0.045,
+        "model_p_yes": 0.58,
+        "ticker": "KXNBAGAME-26DEC27MEMLAL-LAL"
+      },
+      {
+        "abs_gap_first": 0.1434,
+        "abs_gap_last": 0.2084,
+        "model_p_yes": 0.5966,
+        "ticker": "KXNBAGAME-26DEC27PHILAC-PHI"
+      },
+      {
+        "abs_gap_first": 0.107,
+        "abs_gap_last": 0.1971,
+        "model_p_yes": 0.3821,
+        "ticker": "KXNBAGAME-26DEC27PHILAC-LAC"
+      },
+      {
+        "abs_gap_first": 0.1353,
+        "abs_gap_last": 0.1653,
+        "model_p_yes": 0.5597,
+        "ticker": "KXNBAGAME-26DEC27CHAMIA-MIA"
+      },
+      {
+        "abs_gap_first": 0.124,
+        "abs_gap_last": 0.139,
+        "model_p_yes": 0.429,
+        "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA"
+      },
+      {
+        "abs_gap_first": 0.0955,
+        "abs_gap_last": 0.0855,
+        "model_p_yes": 0.6545,
+        "ticker": "KXNBAGAME-26DEC27MILORL-ORL"
+      },
+      {
+        "abs_gap_first": 0.0752,
+        "abs_gap_last": 0.0752,
+        "model_p_yes": 0.3302,
+        "ticker": "KXNBAGAME-26DEC27MILORL-MIL"
+      },
+      {
+        "abs_gap_first": 0.1341,
+        "abs_gap_last": 0.1191,
+        "model_p_yes": 0.4241,
+        "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC"
+      },
+      {
+        "abs_gap_first": 0.1344,
+        "abs_gap_last": 0.1344,
+        "model_p_yes": 0.5706,
+        "ticker": "KXNBAGAME-26DEC27OKCHOU-HOU"
+      },
+      {
+        "abs_gap_first": 0.001,
+        "abs_gap_last": 0.104,
+        "model_p_yes": 0.449,
+        "ticker": "KXNBAGAME-26DEC28MINDEN-MIN"
+      },
+      {
+        "abs_gap_first": 0.0299,
+        "abs_gap_last": 0.1299,
+        "model_p_yes": 0.5251,
+        "ticker": "KXNBAGAME-26DEC28MINDEN-DEN"
+      },
+      {
+        "abs_gap_first": 0.1186,
+        "abs_gap_last": 0.0886,
+        "model_p_yes": 0.3236,
+        "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE"
+      },
+      {
+        "abs_gap_first": 0.1344,
+        "abs_gap_last": 0.0994,
+        "model_p_yes": 0.6656,
+        "ticker": "KXNBAGAME-26DEC28CLEBOS-BOS"
+      },
+      {
+        "abs_gap_first": 0.0277,
+        "abs_gap_last": 0.0627,
+        "model_p_yes": 0.7123,
+        "ticker": "KXNBAGAME-26DEC29MILOKC-OKC"
+      },
+      {
+        "abs_gap_first": 0.0069,
+        "abs_gap_last": 0.0419,
+        "model_p_yes": 0.2669,
+        "ticker": "KXNBAGAME-26DEC29MILOKC-MIL"
+      },
+      {
+        "abs_gap_first": 0.0606,
+        "abs_gap_last": 0.0256,
+        "model_p_yes": 0.4644,
+        "ticker": "KXNBAGAME-26DEC29HOULAL-LAL"
+      },
+      {
+        "abs_gap_first": 0.0147,
+        "abs_gap_last": 0.0403,
+        "model_p_yes": 0.4797,
+        "ticker": "KXNBAGAME-26DEC29HOULAL-HOU"
+      },
+      {
+        "abs_gap_first": 0.0206,
+        "abs_gap_last": 0.0356,
+        "model_p_yes": 0.3706,
+        "ticker": "KXNBAGAME-26DEC29CHIATL-CHI"
+      },
+      {
+        "abs_gap_first": 0.046,
+        "abs_gap_last": 0.066,
+        "model_p_yes": 0.609,
+        "ticker": "KXNBAGAME-26DEC29CHIATL-ATL"
+      },
+      {
+        "abs_gap_first": 0.0252,
+        "abs_gap_last": 0.0752,
+        "model_p_yes": 0.5403,
+        "ticker": "KXNBAGAME-26DEC29MIADAL-MIA"
+      },
+      {
+        "abs_gap_first": 0.0559,
+        "abs_gap_last": 0.1259,
+        "model_p_yes": 0.4291,
+        "ticker": "KXNBAGAME-26DEC29MIADAL-DAL"
+      },
+      {
+        "abs_gap_first": 0.0099,
+        "abs_gap_last": 0.0149,
+        "model_p_yes": 0.4301,
+        "ticker": "KXNBAGAME-26DEC29ORLCHA-ORL"
+      },
+      {
+        "abs_gap_first": 0.0108,
+        "abs_gap_last": 0.0257,
+        "model_p_yes": 0.5393,
+        "ticker": "KXNBAGAME-26DEC29ORLCHA-CHA"
+      },
+      {
+        "abs_gap_first": 0.0343,
+        "abs_gap_last": 0.0593,
+        "model_p_yes": 0.6357,
+        "ticker": "KXNBAGAME-26DEC29BKNPOR-POR"
+      },
+      {
+        "abs_gap_first": 0.0184,
+        "abs_gap_last": 0.0284,
+        "model_p_yes": 0.3434,
+        "ticker": "KXNBAGAME-26DEC29BKNPOR-BKN"
+      }
+    ],
+    "convergence_summary": {
+      "mean_abs_gap_first": 0.0707,
+      "mean_abs_gap_last": 0.1046,
+      "n_tickers": 136
+    },
+    "tickers": 26836,
+    "ticks": 39966
+  }
+}

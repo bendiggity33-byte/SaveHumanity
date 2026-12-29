@@ -386,13 +386,14 @@ def open_questions(payload: dict) -> list[dict]:
     return qs
 
 
-def build_payload(db_path: str | Path, cfg: Config | None = None) -> dict:
+def build_payload(db_path: str | Path, cfg: Config | None = None,
+                  session: str = "arena/3907b619-savehumanity") -> dict:
     cfg = cfg or Config.from_env()
     conn = connect_ro(db_path)
     try:
         payload = {
             "generated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-            "session": "arena/3907b619-savehumanity",
+            "session": session,
             "db_path": Path(db_path).as_posix(),
             "gate_profile": gate_profile(conn),
             "event_type_ranking_settled": _ranked_buckets(conn, "category"),
@@ -527,8 +528,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--db", default=str(ROOT / "data" / "savehumanity.db"))
     ap.add_argument("--md-out", default=str(ROOT / "reports" / f"SESSION_2026-12-26__{SESSION_TAG}__DEEP_ANALYSIS.md"))
     ap.add_argument("--json-out", default=str(ROOT / "data" / f"deep_analysis__{SESSION_TAG}__payload.json"))
+    ap.add_argument("--session", default="arena/3907b619-savehumanity",
+                    help="audit label for this analysis run (defaults to the original session)")
     args = ap.parse_args(argv)
-    payload = build_payload(args.db)
+    payload = build_payload(args.db, session=args.session)
     Path(args.md_out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.json_out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.md_out).write_text(render_markdown(payload), encoding="utf-8")

@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import urlparse
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent  # subpackage: arena_d6aa -> savehumanity -> repo
 
@@ -11,7 +12,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent  # subpackage: arena_d
 DEMO_HTTP_BASES = (
     "https://demo-api.kalshi.co",
     "https://external-api.demo.kalshi.co",
+    "https://external-api-read.demo.kalshi.co",
 )
+DEMO_READ_HTTP_BASE = "https://external-api-read.demo.kalshi.co"
 DEMO_WS_URLS = (
     "wss://demo-api.kalshi.co/trade-api/ws/v2",
     "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
@@ -20,22 +23,56 @@ FORBIDDEN_HOSTS = ("api.elections.kalshi.com", "api.kalshi.com")
 
 
 def assert_demo_url(url: str) -> str:
-    low = url.lower()
-    for bad in FORBIDDEN_HOSTS:
-        if bad in low:
-            raise ValueError(f"REFUSING production Kalshi host (demo-only system): {url}")
-    if low.startswith("https://") and any(low.startswith(b) for b in DEMO_HTTP_BASES):
-        return url.rstrip("/")
-    if low.startswith("wss://") and any(low.startswith(b) for b in DEMO_WS_URLS):
-        return url.rstrip("/")
-    raise ValueError(f"URL is not an allowlisted Kalshi DEMO endpoint: {url}")
+    if not isinstance(url, str) or not url.strip():
+        raise ValueError("Kalshi DEMO URL is empty")
+    value = url.strip()
+    try:
+        parsed = urlparse(value)
+        port = parsed.port
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"invalid Kalshi DEMO URL: {url!r}") from exc
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme == "https":
+        valid = host in {"demo-api.kalshi.co", "external-api.demo.kalshi.co",
+                         "external-api-read.demo.kalshi.co"}
+        valid_path = (parsed.path.rstrip("/") in {"", "/trade-api/v2"}
+                      or parsed.path.startswith("/trade-api/v2/"))
+    elif parsed.scheme == "wss":
+        valid = host in {"demo-api.kalshi.co", "external-api-ws.demo.kalshi.co"}
+        valid_path = (parsed.path.rstrip("/") in {"", "/trade-api/ws/v2"}
+                      or parsed.path.startswith("/trade-api/ws/v2/"))
+    else:
+        valid = valid_path = False
+    if (not valid or not valid_path or parsed.username is not None
+            or parsed.password is not None or parsed.query or parsed.fragment
+            or port not in (None, 443)):
+        raise ValueError(f"URL is not an allowlisted Kalshi DEMO endpoint: {url}")
+    return value.rstrip("/")
+
+
+def _assert_role(url: str, hosts: set[str], role: str) -> str:
+    value = assert_demo_url(url)
+    parsed = urlparse(value)
+    if parsed.scheme != "https" or (parsed.hostname or "") not in hosts \
+            or parsed.path.rstrip("/") not in {"", "/trade-api/v2"}:
+        raise ValueError(f"refusing non-{role} Kalshi DEMO base URL: {url}")
+    return value
+
+
+def assert_demo_trade_url(url: str) -> str:
+    return _assert_role(url, {"demo-api.kalshi.co", "external-api.demo.kalshi.co"}, "trade")
+
+
+def assert_demo_read_url(url: str) -> str:
+    return _assert_role(url, {"demo-api.kalshi.co", "external-api-read.demo.kalshi.co"}, "read")
 
 
 @dataclass
 class Settings:
     kalshi_key_id: str = ""
     kalshi_private_key: str = ""
-    http_base: str = "https://demo-api.kalshi.co"
+    http_base: str = "https://demo-api.kalshi.co"  # configured mutation/shared host
+    read_http_base: str = DEMO_READ_HTTP_BASE       # all REST GETs
     ws_url: str = "wss://demo-api.kalshi.co/trade-api/ws/v2"
     bankroll_cents: int = 100000          # $1,000 demo bankroll for unit sizing
     unit_fraction: float = 0.01           # 1 unit = 1% of bankroll
@@ -54,7 +91,9 @@ class Settings:
             pk = pk.replace("\\n", "\n")
         s.kalshi_private_key = pk.strip()
         base = os.environ.get("KALSHI_DEMO_BASE", s.http_base)
-        s.http_base = assert_demo_url(base)
+        s.http_base = assert_demo_trade_url(base)
+        read_base = os.environ.get("KALSHI_DEMO_READ_BASE", s.read_http_base)
+        s.read_http_base = assert_demo_read_url(read_base)
         ws = os.environ.get("KALSHI_DEMO_WS", s.ws_url)
         s.ws_url = assert_demo_url(ws)
         if os.environ.get("KALSHI_BANKROLL_CENTS"):

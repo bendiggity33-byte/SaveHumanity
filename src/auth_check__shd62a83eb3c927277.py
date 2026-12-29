@@ -13,7 +13,9 @@ from kalshi_client__sh3540e5294dff36ee import KalshiDemoClient
 
 def main():
     log = {"check": "kalshi_demo_readonly_auth", "demo_only": True,
-           "base": os.environ.get("KALSHI_BASE", "(default demo)")}
+           "base": os.environ.get("KALSHI_BASE", "(default demo)"),
+           "read_base": os.environ.get("KALSHI_DEMO_READ_BASE_URL")
+           or os.environ.get("KALSHI_READ_BASE", "https://external-api-read.demo.kalshi.co/trade-api/v2")}
     if not os.environ.get("KALSHI_KEY_ID") or not os.environ.get("KALSHI_PRIVATE_KEY"):
         log.update({"status": "SKIPPED_MISSING_SECRETS",
                     "detail": "Set KALSHI_KEY_ID and KALSHI_PRIVATE_KEY as GitHub Actions secrets (demo account, Ed25519 or RSA key)."})

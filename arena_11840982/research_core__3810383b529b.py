@@ -22,7 +22,7 @@ GENESIS_HASH = "0" * 64
 MAX_VALIDATION_GATES = 10
 DEFAULT_REQUIRED_PASS_RATIO = 0.75
 ONE_UNIT = 1.0
-DEMO_REST_BASE = "https://external-api.demo.kalshi.co/trade-api/v2"
+DEMO_REST_BASE = "https://external-api-read.demo.kalshi.co/trade-api/v2"
 DEMO_WS_BASE = "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2"
 
 

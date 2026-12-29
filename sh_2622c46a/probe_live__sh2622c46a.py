@@ -21,7 +21,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "data__sh2622c46a" / "live_probe__sh2622c46a.json"
 UA = {"User-Agent": "SaveHumanityResearch/2622c46a (demo research; contact via GitHub issue #213)"}
-KALSHI_DEMO = "https://external-api.demo.kalshi.co/trade-api/v2"
+KALSHI_DEMO = "https://external-api-read.demo.kalshi.co/trade-api/v2"
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
 LEAGUES = {
     "NBA": "basketball/nba", "NFL": "football/nfl",

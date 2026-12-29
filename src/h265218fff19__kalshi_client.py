@@ -25,6 +25,7 @@ except ImportError:  # pragma: no cover
     requests = None  # type: ignore
 
 from h3ddd1ed648b__config import (
+    KALSHI_DEMO_READ_REST_BASE,
     KALSHI_DEMO_REST_BASE,
     KALSHI_DEMO_WS,
     KALSHI_KEY_ID_ENV,
@@ -32,7 +33,10 @@ from h3ddd1ed648b__config import (
     env,
 )
 
-DEMO_HOSTS = ("demo.kalshi.co", "external-api.demo.kalshi.co")
+DEMO_HOSTS = {
+    "external-api.demo.kalshi.co", "external-api-read.demo.kalshi.co",
+    "demo-api.kalshi.co", "external-api-ws.demo.kalshi.co",
+}
 
 
 def _normalise_pem(value: str) -> str:
@@ -106,7 +110,14 @@ def describe_key_material(key_material: str) -> dict:
 
 
 def _is_demo_url(url: str) -> bool:
-    return any(h in url for h in DEMO_HOSTS)
+    from urllib.parse import urlsplit
+    try:
+        parsed = urlsplit(url)
+        return (parsed.scheme in {"https", "wss"} and parsed.hostname in DEMO_HOSTS
+                and parsed.username is None and parsed.password is None
+                and not parsed.fragment and parsed.port in (None, 443))
+    except (TypeError, ValueError):
+        return False
 
 
 @dataclass
@@ -121,10 +132,19 @@ class KalshiDemoClient:
     _signer: Any = field(default=None, repr=False)
 
     force_simulated: bool = False
+    read_base_url: str = KALSHI_DEMO_READ_REST_BASE
 
     def __post_init__(self) -> None:
-        if not _is_demo_url(self.base_url) or not _is_demo_url(self.ws_url):
+        if not _is_demo_url(self.base_url) or not _is_demo_url(self.ws_url) \
+                or not _is_demo_url(self.read_base_url):
             raise ValueError("Refusing non-demo Kalshi host. Demo-only policy.")
+        from urllib.parse import urlsplit
+        trade_host = urlsplit(self.base_url).hostname
+        read_host = urlsplit(self.read_base_url).hostname
+        if trade_host not in {"external-api.demo.kalshi.co", "demo-api.kalshi.co"}:
+            raise ValueError("Refusing the read-only host for mutations.")
+        if read_host not in {"external-api-read.demo.kalshi.co", "demo-api.kalshi.co"}:
+            raise ValueError("Refusing a trading-only host for REST reads.")
         if self.force_simulated:
             self.simulated = True
             return
@@ -142,22 +162,18 @@ class KalshiDemoClient:
         signature = self._signer.sign(message.encode())
         return base64.b64encode(signature).decode()
 
-    def _signing_path(self, path: str) -> str:
-        """Kalshi signs the FULL request path, including the /trade-api/v2 prefix
-        and any query string. Signing the bare endpoint is the classic 401
-        INCORRECT_API_KEY_SIGNATURE cause.
-        """
+    def _signing_path(self, path: str, base_url: str | None = None) -> str:
+        """Sign the full API path, including /trade-api/v2 and excluding query."""
         from urllib.parse import urlsplit
+        parts = urlsplit((base_url or self.base_url) + path.split("?", 1)[0])
+        return parts.path
 
-        parts = urlsplit(self.base_url + path)
-        return parts.path + (f"?{parts.query}" if parts.query else "")
-
-    def _headers(self, method: str, path: str) -> dict:
+    def _headers(self, method: str, path: str, base_url: str | None = None) -> dict:
         ts = int(time.time() * 1000)
         return {
             "KALSHI-ACCESS-KEY": self.key_id,
             "KALSHI-ACCESS-TIMESTAMP": str(ts),
-            "KALSHI-ACCESS-SIGNATURE": self._sign(ts, method, self._signing_path(path)),
+            "KALSHI-ACCESS-SIGNATURE": self._sign(ts, method, self._signing_path(path, base_url)),
             "Content-Type": "application/json",
         }
 
@@ -167,15 +183,25 @@ class KalshiDemoClient:
             return {"simulated": True, "path": path, "payload": payload or {}}
         if requests is None:
             raise RuntimeError("requests library required for live demo calls")
-        url = self.base_url + path
+        is_get = method.upper() == "GET"
+        base = self.read_base_url if is_get else self.base_url
+        moved_fallback = False
         last_exc: Exception | None = None
         for attempt in range(4):
+            url = base + path
             resp = requests.request(
-                method, url, headers=self._headers(method, path),
+                method, url, headers=self._headers(method, path, base),
                 json=payload, timeout=30,
             )
+            if (is_get and resp.status_code == 410 and not moved_fallback
+                    and base != KALSHI_DEMO_READ_REST_BASE
+                    and "read_endpoint_moved" in (resp.text or "").lower()):
+                moved_fallback = True
+                base = KALSHI_DEMO_READ_REST_BASE
+                continue
             if resp.status_code in (429, 500, 502, 503, 504) and attempt < 3:
-                # The demo key is shared with parallel sessions; back off.
+                # Preserve the existing backoff policy; each attempt still
+                # uses the host selected for this HTTP method.
                 time.sleep(1.5 * (2 ** attempt))
                 last_exc = requests.HTTPError(f"{resp.status_code} retried", response=resp)
                 continue

@@ -129,7 +129,7 @@ def try_live_refresh(timeout=8):
     out = {"attempted_at": _now(), "kalshi_demo_public": None, "espn_nba_scoreboard": None}
     try:
         req = urllib.request.Request(
-            "https://external-api.demo.kalshi.co/trade-api/v2/markets?limit=1",
+            "https://external-api-read.demo.kalshi.co/trade-api/v2/markets?limit=1",
             headers={"Accept": "application/json"})
         with urllib.request.urlopen(req, timeout=timeout) as r:
             body = json.loads(r.read()[:200000])

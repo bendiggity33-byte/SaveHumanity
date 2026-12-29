@@ -26,7 +26,8 @@ import base64, hashlib, json, time, urllib.request, urllib.error
 from dataclasses import dataclass, field, asdict
 from datetime import datetime, timezone
 from pathlib import Path
-from .config import Settings, assert_demo_url, DEMO_READ_BASE
+from .config import (Settings, assert_demo_read_base, assert_demo_trade_base,
+                     DEMO_READ_BASE)
 
 # ---------------------------------------------------------------- Ed25519 ---
 # Pure-Python RFC 8032 Ed25519 (reference math, public-domain style).
@@ -154,8 +155,11 @@ class KalshiDemoClient:
             import os as _os
             log_path = _os.environ.get("SH_CONNECTION_LOG", "data/sh-arena8804f45e-connection-log.jsonl")
         self.s = settings
-        assert_demo_url(settings.demo_base_url)
-        self.base = settings.demo_base_url.rstrip("/")
+        self.base = assert_demo_trade_base(settings.demo_base_url)
+        # All REST GETs use the dedicated read host.  Writes remain on the
+        # configured trading/shared host (DEMO credentials only).
+        self.read_base = assert_demo_read_base(
+            getattr(settings, "read_base_url", DEMO_READ_BASE)).rstrip("/")
         self.log_path = Path(log_path)
         self._seed: bytes | None = None
         self._auth_checked = False
@@ -189,6 +193,10 @@ class KalshiDemoClient:
                 "KALSHI-ACCESS-SIGNATURE": sig,
                 "Content-Type": "application/json"}
 
+    def _base_for_method(self, method: str) -> str:
+        """Route REST reads to the dedicated host and mutations to trade."""
+        return self.read_base if method.upper() == "GET" else self.base
+
     # Read requests retry on 429/5xx with backoff; WRITE requests (POST/DELETE)
     # are never retried — an unacknowledged order must be looked up, not resent.
     RETRY_STATUSES = (429, 500, 502, 503, 504)
@@ -214,7 +222,7 @@ class KalshiDemoClient:
         n = attempts if attempts is not None else (3 if is_read else 1)
         for i in range(n):
             self._throttle()
-            url = self.base + path
+            url = self._base_for_method(method) + path
             data = json.dumps(body).encode() if body is not None else None
             req = urllib.request.Request(url, data=data, method=method,
                                          headers=self._headers(method, path))

@@ -31,7 +31,6 @@ READ_BASE = "https://external-api-read.demo.kalshi.co/trade-api/v2"
 # remains in force even when it is explicitly selected.
 DEMO_BASE_URLS = (
     READ_BASE,
-    "https://external-api.demo.kalshi.co/trade-api/v2",
     "https://demo-api.kalshi.co/trade-api/v2",
 )
 RETRY_STATUSES = {429, 500, 502, 503, 504}
@@ -78,7 +77,7 @@ def validate_base_url(value: str) -> str:
     if (
         parsed.scheme != "https"
         or parsed.hostname not in {
-            "external-api-read.demo.kalshi.co", "external-api.demo.kalshi.co", "demo-api.kalshi.co"
+            "external-api-read.demo.kalshi.co", "demo-api.kalshi.co"
         }
         or parsed.path.rstrip("/") != "/trade-api/v2"
         or parsed.query or parsed.fragment or parsed.username or parsed.password

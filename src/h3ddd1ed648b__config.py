@@ -18,6 +18,10 @@ CONFIG_DIR = PROJECT_ROOT / "config"
 # Kalshi DEMO ONLY. Real-money hosts are refused by the client module.
 # ---------------------------------------------------------------------------
 KALSHI_DEMO_REST_BASE = "https://external-api.demo.kalshi.co/trade-api/v2"
+KALSHI_DEMO_READ_REST_BASE = os.environ.get(
+    "KALSHI_DEMO_READ_BASE_URL",
+    os.environ.get("KALSHI_READ_BASE", "https://external-api-read.demo.kalshi.co/trade-api/v2"),
+)
 KALSHI_DEMO_REST_ALT = "https://demo-api.kalshi.co/trade-api/v2"
 KALSHI_DEMO_WS = "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2"
 KALSHI_DEMO_WS_ALT = "wss://demo-api.kalshi.co/trade-api/ws/v2"
@@ -88,6 +92,7 @@ OFFICIAL_SOURCES = {
     "nws_weather": "https://api.weather.gov",
     "noaa": "https://www.noaa.gov",
     "kalshi_demo": KALSHI_DEMO_REST_BASE,
+    "kalshi_demo_read": KALSHI_DEMO_READ_REST_BASE,
     "espn": "https://www.espn.com",
     "basketball_reference": "https://www.basketball-reference.com",
 }

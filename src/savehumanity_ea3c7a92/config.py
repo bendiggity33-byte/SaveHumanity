@@ -13,10 +13,14 @@ from __future__ import annotations
 import os
 
 DEMO_REST_BASE = os.environ.get("KALSHI_DEMO_BASE", "https://external-api.demo.kalshi.co/trade-api/v2")
+DEMO_READ_BASE = os.environ.get(
+    "KALSHI_DEMO_READ_BASE_URL",
+    os.environ.get("KALSHI_DEMO_READ_BASE", "https://external-api-read.demo.kalshi.co/trade-api/v2"),
+)
 DEMO_WS_URL = os.environ.get("KALSHI_DEMO_WS", "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2")
 # Hard guard: only demo hosts are ever allowed.
-ALLOWED_HOSTS = {"external-api.demo.kalshi.co", "demo-api.kalshi.co",
-                 "external-api-ws.demo.kalshi.co", "demo-api.kalshi.co"}
+ALLOWED_HOSTS = {"external-api.demo.kalshi.co", "external-api-read.demo.kalshi.co",
+                 "demo-api.kalshi.co", "external-api-ws.demo.kalshi.co"}
 
 GATE_PASS_FRACTION = float(os.environ.get("GATE_PASS_FRACTION", "0.75"))
 BANKROLL_USD = float(os.environ.get("BANKROLL_USD", "1000"))

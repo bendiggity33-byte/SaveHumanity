@@ -19,7 +19,8 @@ from .kalshi_client import KalshiDemoClient
 
 def main() -> int:
     cfg = KalshiConfig.from_env()
-    print(f"demo_rest_base={cfg.rest_base}")
+    print(f"demo_trade_base={cfg.rest_base}")
+    print(f"demo_read_base={cfg.read_rest_base}")
     print(f"demo_ws_url={cfg.ws_url}")
     print(f"live_demo_orders_enabled={cfg.live_demo}")
     if cfg.private_key_pem:

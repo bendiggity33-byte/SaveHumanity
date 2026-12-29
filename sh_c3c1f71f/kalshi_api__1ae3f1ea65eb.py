@@ -27,17 +27,31 @@ import os
 import time
 import uuid
 from typing import Any, Dict, List, Optional
+from urllib.parse import urlparse
 
 import requests
 
 from . import audit
 
 API_ROOT = "/trade-api/v2"
+DEMO_READ_BASE_URL = "https://external-api-read.demo.kalshi.co"
 DEMO_BASE_URLS = [
     "https://external-api.demo.kalshi.co",
     "https://demo-api.kalshi.co",
 ]
 PROD_HOST_MARKERS = ("api.elections.kalshi.com", "trading-api.kalshi.com")
+
+
+def _demo_origin(value: str, hosts: set[str], role: str) -> str:
+    parsed = urlparse(value)
+    path = parsed.path.rstrip("/")
+    if path.endswith("/trade-api/v2"):
+        path = path[:-len("/trade-api/v2")]
+    if (parsed.scheme != "https" or (parsed.hostname or "") not in hosts
+            or path or parsed.username is not None or parsed.password is not None
+            or parsed.query or parsed.fragment or parsed.port not in (None, 443)):
+        raise KalshiAuthError(f"refusing non-{role} Kalshi demo origin: {value!r}")
+    return f"https://{parsed.netloc}"
 CALL_GAP_S = 0.11  # rate-limit hygiene (official starter throttles to 100ms)
 
 
@@ -123,7 +137,7 @@ class KalshiClient:
 
     def __init__(self, key_id: str = "", private_key_pem: str = "",
                  base_url: Optional[str] = None, backend: str = "live",
-                 session_tag: str = "c3c1f71f"):
+                 session_tag: str = "c3c1f71f", read_base_url: Optional[str] = None):
         self.key_id = key_id or os.environ.get("KALSHI_KEY_ID", "")
         self.private_key = None
         self.backend = backend
@@ -134,6 +148,7 @@ class KalshiClient:
             from . import mock_market
             self.mock = mock_market.MockExchange()
             self.base_url = "mock://local"
+            self.read_base_url = "mock://local"
             return
         self.mock = None
         if private_key_pem:
@@ -143,7 +158,11 @@ class KalshiClient:
         base = base_url or os.environ.get("KALSHI_DEMO_BASE", DEMO_BASE_URLS[0])
         if any(marker in base for marker in PROD_HOST_MARKERS):
             raise KalshiAuthError("refusing to configure a production host: demo only")
-        self.base_url = base.rstrip("/")
+        self.base_url = _demo_origin(
+            base, {"external-api.demo.kalshi.co", "demo-api.kalshi.co"}, "trade")
+        self.read_base_url = _demo_origin(
+            read_base_url or os.environ.get("KALSHI_DEMO_READ_BASE_URL", DEMO_READ_BASE_URL),
+            {"external-api-read.demo.kalshi.co", "demo-api.kalshi.co"}, "read")
 
     # ---------------- auth / headers ----------------
     def signed_headers(self, method: str, path: str) -> Dict[str, str]:
@@ -174,25 +193,35 @@ class KalshiClient:
                 read_only: bool = False) -> Dict[str, Any]:
         if self.backend == "mock":
             return self.mock.handle(method, path, params=params, body=body)
-        self._throttle()
-        url = f"{self.base_url}{path}"
-        headers = self.signed_headers(method, path)
-        try:
-            resp = requests.request(method, url, headers=headers, params=params,
-                                    json=body, timeout=20)
-        except requests.RequestException as e:
-            audit.log_failure("kalshi_api", f"{method} {path} transport error: {e}")
-            raise
-        if resp.status_code >= 500:
-            audit.log_failure("kalshi_api", f"{method} {path} server {resp.status_code}")
-            resp.raise_for_status()
-        if resp.status_code >= 400:
-            # 4xx: surface detail (auth problems, schema rejections) to caller.
-            audit.log_failure("kalshi_api", f"{method} {path} client {resp.status_code}: {resp.text[:300]}")
-            resp.raise_for_status()
-        if not resp.content:
-            return {}
-        return resp.json()
+        is_get = method.upper() == "GET"
+        base = self.read_base_url if is_get else self.base_url
+        moved_fallback = False
+        while True:
+            self._throttle()
+            url = f"{base}{path}"
+            headers = self.signed_headers(method, path)
+            try:
+                resp = requests.request(method, url, headers=headers, params=params,
+                                        json=body, timeout=20)
+            except requests.RequestException as e:
+                audit.log_failure("kalshi_api", f"{method} {path} transport error: {e}")
+                raise
+            if (is_get and resp.status_code == 410 and not moved_fallback
+                    and base != DEMO_READ_BASE_URL
+                    and "read_endpoint_moved" in (resp.text or "").lower()):
+                moved_fallback = True
+                base = DEMO_READ_BASE_URL
+                continue
+            if resp.status_code >= 500:
+                audit.log_failure("kalshi_api", f"{method} {path} server {resp.status_code}")
+                resp.raise_for_status()
+            if resp.status_code >= 400:
+                # 4xx: surface detail (auth problems, schema rejections) to caller.
+                audit.log_failure("kalshi_api", f"{method} {path} client {resp.status_code}: {resp.text[:300]}")
+                resp.raise_for_status()
+            if not resp.content:
+                return {}
+            return resp.json()
 
     # ---------------- read-only endpoints ----------------
     def ping(self) -> Dict[str, Any]:
@@ -269,6 +298,7 @@ class KalshiClient:
     def auth_check(self) -> Dict[str, Any]:
         """Read-only authentication check: ping + balance. No orders."""
         out: Dict[str, Any] = {"backend": self.backend, "base_url": self.base_url,
+                               "read_base_url": self.read_base_url,
                                "key_id_present": bool(self.key_id),
                                "read_only": True}
         try:

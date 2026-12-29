@@ -19,7 +19,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from .config import Settings, assert_demo_url
+from .config import (DEMO_READ_HTTP_BASE, Settings, assert_demo_read_url,
+                     assert_demo_trade_url)
 from .signing import Signer, kalshi_message
 
 
@@ -33,7 +34,11 @@ class KalshiError(RuntimeError):
 class KalshiDemoClient:
     def __init__(self, settings: Settings, timeout: float = 20.0):
         self.settings = settings
-        self.base = assert_demo_url(settings.http_base)
+        self.base = assert_demo_trade_url(settings.http_base)
+        # Kalshi's December 2026 endpoint split: every GET, including private
+        # account reads, uses the dedicated read host; mutations use self.base.
+        self.read_base = assert_demo_read_url(
+            getattr(settings, "read_http_base", DEMO_READ_HTTP_BASE))
         self.timeout = timeout
         self._signer = None
         self._last_call = 0.0
@@ -64,12 +69,16 @@ class KalshiDemoClient:
         self._last_call = time.time()
 
     # -- transport --------------------------------------------------------
+    def _base_for_method(self, method: str) -> str:
+        """Return the read host for GET and the mutation host otherwise."""
+        return self.read_base if method.upper() == "GET" else self.base
+
     def request(self, method: str, path: str, params=None, body=None, signed=True):
         qs = ""
         if params:
             clean = {k: v for k, v in params.items() if v is not None}
             qs = "?" + urllib.parse.urlencode(clean)
-        url = self.base + path + qs
+        url = self._base_for_method(method) + path + qs
         data = json.dumps(body).encode() if body is not None else None
         headers = {"Accept": "application/json"}
         if signed:
@@ -91,7 +100,8 @@ class KalshiDemoClient:
         status = self.request("GET", "/trade-api/v2/exchange/status")
         balance = self.request("GET", "/trade-api/v2/portfolio/balance")
         return {"exchange_status": status, "balance": balance,
-                "key_type": self.signer.kind, "demo_base": self.base}
+                "key_type": self.signer.kind, "demo_base": self.base,
+                "read_base": self.read_base}
 
     def get_balance(self):
         return self.request("GET", "/trade-api/v2/portfolio/balance")
