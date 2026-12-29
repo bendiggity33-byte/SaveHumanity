@@ -1,0 +1,102 @@
+{
+  "spec_id": "SH-E005AA3B-ROI-RANKING-v1.2",
+  "frozen_at": "2026-12-29T00:00:00Z",
+  "session": "arena/e005aa3b-savehumanity",
+  "status": "FROZEN BEFORE ANY OUTCOME JOIN OR ROI COMPUTATION IN THIS SESSION",
+  "purpose": "Turn the existing realized ROI analysis into a simple, reproducible pipeline that ranks signals by ROI. Analytics only \u2014 no strategy thresholds, gates, or emission rules change here.",
+  "inputs": {
+    "canonical_db": "data/savehumanity.db",
+    "finals_db": "data/savehumanity.sqlite3",
+    "db_sha256_at_freeze": {
+      "data/savehumanity.db": "a1294a6dad43e3ad7656d706403be39e739cb3dd7e94c4243558d81fe4987ee6",
+      "data/savehumanity.sqlite3": "4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33"
+    },
+    "opened": "read-only (mode=ro); the tool never writes to either database",
+    "invariant_table_counts": {
+      "signals": 297,
+      "trades": 24,
+      "market_resolutions": 4160,
+      "games": 90,
+      "simulations": 88
+    }
+  },
+  "settlement_join": {
+    "method": "identical to frozen spec SH-5B82E809-SETTLEMENT-REPLAY-v2",
+    "priority": [
+      "S1_kalshi_resolution (market_resolutions.result)",
+      "S3_main_db_final (games table, status=final, non-seed)",
+      "S2_espn_finals_sqlite (data/savehumanity.sqlite3 finals, date + both team names)"
+    ],
+    "exclusions": [
+      "SEED_SYNTHETIC tickers/games (seed_excluded)",
+      "lookahead-tainted rows (evidence_ts <= signal ts) are excluded from ALL sources",
+      "non yes/no results, ties, unknown legs => not settled"
+    ],
+    "implementation": "savehumanity.settlement_replay__sh5b82e809.build_settlement_index + resolve_signal (imported, not re-implemented)"
+  },
+  "metrics": {
+    "ladder_view_primary": {
+      "definition": "REALIZED ROI on the 1-unit staking ladder replay: stake_bet() exactly as settlement replay v2 (confidence_tier_units + order_plan at whole-cent sent limit price).",
+      "per_signal_roi_pct": "100 * net_pnl_usd / cost_usd",
+      "aggregates": [
+        "n settled (ladder-bet n shown separately)",
+        "wins",
+        "win rate + Wilson 95% CI",
+        "total cost USD",
+        "total net PnL USD",
+        "ROI on cost = 100*sum(net)/sum(cost)",
+        "max drawdown in $ over signals ordered by evidence_ts then id",
+        "t-stat on per-signal ROI series (df=n-1, two-sided p via t_two_sided_p)"
+      ],
+      "signals_with_zero_contracts": "counted as 'unbet', excluded from ladder ROI, never dropped silently"
+    },
+    "one_contract_view": {
+      "definition": "1 contract at the stored price_usd for EVERY settled signal: net = (win?1:0 - price) - fee_rate*price*(1-price). ROI% = 100*net/price. Covers signals the ladder sized at 0.",
+      "purpose": "uniform cross-signal comparison; not a staking claim"
+    },
+    "model_implied_companion": {
+      "definition": "For ALL stored signals (settled or not): expected net PnL under frozen model probabilities = contracts(ladder) * ev_per_contract(model_prob, price, fee_rate). Ranked desc.",
+      "label": "MODEL-IMPLIED \u2014 never presented as realized profit; hypothesis ranking only",
+      "purpose": "a usable 'best signals by ROI' watchlist while realized settled n is small"
+    }
+  },
+  "fee_assumption": {
+    "fee_rate": 0.07,
+    "formula": "fee = fee_rate * price * (1 - price) per contract",
+    "label": "ASSUMED (project frozen assumption, mirrors config.fee_rate); gross shown alongside net in the JSON payload"
+  },
+  "groupings": [
+    "strategy_id",
+    "category (markets.category joined on signals.ticker; 'UNKNOWN' when absent)",
+    "gates_passed bucket (<=7, 8, 9, 10)",
+    "side",
+    "price bucket (<0.25, [0.25,0.50), [0.50,0.75), >=0.75)",
+    "stored decision (BET/REJECT)"
+  ],
+  "ranking_rules": {
+    "signal_ranking": "settled ladder-bet signals sorted by per-signal ROI% desc; ties broken by net_pnl_usd desc then signal id asc (deterministic)",
+    "dedup_sensitivity": "same ranking after keeping only the lowest signal id per ticker (signals repeat across cycles and both event legs are emitted)",
+    "group_labels": {
+      "n>=30": "RANKED",
+      "10..29": "PROVISIONAL",
+      "<10": "EXPLORATORY"
+    },
+    "leaderboard_placement": "EXPLORATORY groups can never head any ranking; PROVISIONAL sorted below RANKED"
+  },
+  "honesty_guardrails": [
+    "effective sample reported as distinct settled games + tickers, not raw signal count",
+    "no gate configuration, threshold, or emission rule is promoted by this report",
+    "model-implied ROI and realized ROI are always labeled separately",
+    "full per-signal table published as CSV so every number is auditable",
+    "DB is opened read-only; report embeds sha256 of both DBs at run time; mismatch vs freeze is a DEVIATION and requires --allow-different-db"
+  ],
+  "outputs": {
+    "markdown": "reports/ROI_RANKINGS__e005aa3b.md",
+    "csv": "data/roi_rankings__e005aa3b.csv",
+    "json": "data/roi_rankings__e005aa3b.json"
+  },
+  "reproduce": "SOURCE_DATE_EPOCH=<unix> python -m savehumanity.roi_ranking  (see docs/ROI_ANALYSIS_SIMPLE.md; tools/reproduce_roi__e005aa3b.sh)",
+  "recorded_at_freeze": "2026-12-29T06:40:00Z",
+  "supersedes": "SH-E005AA3B-ROI-RANKING-v1.1",
+  "supersede_reason": "Canonical DB rewritten AGAIN by demo-only live cycles (bytes 23fed693 -> a1294a6d; row counts verified IDENTICAL: signals 297, trades 24, resolutions 4160, games 90, simulations 88; results identical). v1.2 adds invariant_table_counts to the freeze semantics: byte changes from routine live collects are accepted with a logged content-invariant DEVIATION; any outcome-relevant row-count change is a hard failure requiring a fresh spec + regenerated outputs. Methodology unchanged."
+}

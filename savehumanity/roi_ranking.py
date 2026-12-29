@@ -77,7 +77,7 @@ from .settlement_replay__sh5b82e809 import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-SPEC_REL = "strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.1.json"
+SPEC_REL = "strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.2.json"
 SPEC_REL_V1 = "strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.json"
 SESSION_TAG = "e005aa3b"
 FEE_RATE = 0.07  # assumed; mirrors Config().fee_rate — frozen in spec
@@ -116,18 +116,63 @@ def load_frozen_spec(root: Path, spec_rel: str | None = None) -> tuple[dict, str
     return spec, hashlib.sha256(raw).hexdigest()
 
 
+def table_counts(db_path: Path, tables: list[str]) -> dict[str, int | None]:
+    """Row counts for invariant checks on the committed canonical DB (mode=ro)."""
+    if not db_path.exists():
+        return {t: None for t in tables}
+    out: dict[str, int | None] = {}
+    try:
+        conn = sqlite3.connect(f"file:{db_path.as_posix()}?mode=ro", uri=True)
+        try:
+            for t in tables:
+                try:
+                    out[t] = conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+                except sqlite3.Error:
+                    out[t] = None
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        out = {t: None for t in tables}
+    return out
+
+
 def check_db_freeze(spec: dict, root: Path, allow_different_db: bool) -> tuple[dict, list[str]]:
+    """Attest the DBs against the frozen spec.
+
+    Freeze semantics (v1.2+): a spec may freeze ``invariant_table_counts`` — row
+    counts of outcome-relevant tables. A live collect that rewrites DB bytes
+    without changing those counts is accepted with a logged DEVIATION (results
+    are expected identical). Any count mismatch is a hard failure (or requires
+    --allow-different-db), because it means new/changed evidence — regenerate
+    outputs and cut a new spec instead of reusing this one.
+
+    Specs WITHOUT ``invariant_table_counts`` (v1/v1.1) keep the strict
+    byte-pin behavior.
+    """
     deviations: list[str] = []
     shas: dict[str, str] = {}
     frozen = spec["inputs"]["db_sha256_at_freeze"]
+    invariant = (spec.get("inputs") or {}).get("invariant_table_counts")
+    counts: dict[str, int | None] = {}
+    counts_ok = False
+    if invariant:
+        counts = table_counts(root / "data/savehumanity.db", list(invariant))
+        counts_ok = bool(counts) and all(counts.get(t) == n for t, n in invariant.items())
     for rel in ("data/savehumanity.db", "data/savehumanity.sqlite3"):
         p = root / rel
         shas[rel] = sha256_file(p) if p.exists() else "MISSING"
         if frozen.get(rel) and shas[rel] != frozen[rel]:
             dev = f"{rel} sha256 at run {shas[rel]} != frozen {frozen[rel]}"
-            if not allow_different_db:
+            soft = (rel == "data/savehumanity.db" and bool(invariant) and counts_ok)
+            if soft:
+                deviations.append(
+                    f"DEVIATION (soft, content-invariant): {dev}; invariant table "
+                    f"counts match {invariant}; canonical DB rewritten by a live "
+                    f"collect — methodology unchanged, results expected identical")
+            elif not allow_different_db:
                 raise ValueError(dev + " (use --allow-different-db to proceed)")
-            deviations.append("DEVIATION: " + dev)
+            else:
+                deviations.append("DEVIATION: " + dev)
     return shas, deviations
 
 

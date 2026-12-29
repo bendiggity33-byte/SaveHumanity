@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-29T06:22:02Z",
+ "generated_at": "2026-12-29T06:33:39Z",
  "session": "arena/e005aa3b-savehumanity",
- "spec_id": "SH-E005AA3B-ROI-RANKING-v1.1",
- "spec_sha256": "9accc4fef551972f1da44fb3fc53cbe64c39e65fc1a4db8bf9728f1baddc8bff",
+ "spec_id": "SH-E005AA3B-ROI-RANKING-v1.2",
+ "spec_sha256": "10e99e2444eef6a8e56f9cea5cc0b0846434949b0b0ec648ee9da8ad05087b84",
  "db_sha256_at_run": {
-  "data/savehumanity.db": "23fed6931d32e4938c027bca290d436bcd95d5f8ba54adcc613fc59e962a3465",
+  "data/savehumanity.db": "a1294a6dad43e3ad7656d706403be39e739cb3dd7e94c4243558d81fe4987ee6",
   "data/savehumanity.sqlite3": "4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33"
  },
  "deviations": [],

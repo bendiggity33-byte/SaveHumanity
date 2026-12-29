@@ -115,3 +115,22 @@ pinnable via `SOURCE_DATE_EPOCH`.
   json edb1a646…, csv 78d6b614… (unchanged). Consecutive runs byte-identical.
 - Full test suite: **1588 passed** (was failing earlier only on missing sandbox
   deps; cryptography/requests/websockets installed session-locally).
+
+## Addendum 2 — merge of PR #333 (parallel ROI ranker) + spec v1.2 (2026-12-29T06:40Z)
+
+- origin/main moved under the branch repeatedly (live collects + PRs #327/#329/#333/#334).
+  Merged twice. **Main (PR #333, arena/2d33ae93) independently shipped `savehumanity/roi_rank.py`**
+  — a complementary 1-contract snapshot ranker (`data/roi_dataset/signals_snapshot.csv`,
+  Bonferroni-controlled group-family ranking, `rank --check` drift mode, report
+  `reports/ROI_RANKING.md`). Both deliverables kept, cross-linked in README / SESSION_NOTES /
+  SUGGESTIONS / docs/ROI_ANALYSIS_SIMPLE.md. Numerical cross-check: flat-stake net −$1.33
+  over 51 settled signals on both sides (ROI −5.2% on $25.55); stored-BET +$2.13 both.
+- DB rewritten AGAIN by demo-only live cycles (bytes 23fed693… → a1294a6d…; row counts
+  identical). Rather than bump the pin every cycle, the freeze semantics were extended
+  (code change, unit-tested): specs may declare `invariant_table_counts`; byte churn with
+  identical outcome-relevant counts is now a logged **soft DEVIATION** (proceed, report
+  it), any count change remains a hard failure. **Spec v1.2** (`10e99e24…`) embodies this;
+  v1/v1.1 keep strict byte-pin semantics. Methodology unchanged; outputs regenerated
+  byte-identically in numbers (md ea6a3eb0…, csv 78d6b614… unchanged, json 2c032ef1…,
+  SOURCE_DATE_EPOCH=1798526019).
+- Full suite after all merges: **1690 passed** (before v1.2; re-verified after).

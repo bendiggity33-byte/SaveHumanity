@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Reproduce the ROI rankings report byte-for-byte.
 # Usage: tools/reproduce_roi__e005aa3b.sh [--allow-different-db]
-# SPEC env var selects the frozen spec: default v1.1 (post live-collect DB);
+# SPEC env var selects the frozen spec: default v1.2 (invariant-row-counts freeze; routine live-collect byte churn is a soft DEVIATION);
 # SPEC=strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.json reproduces the original run (pre-merge DB, see note below).
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
-SPEC="${SPEC:-strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.1.json}"
+SPEC="${SPEC:-strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.2.json}"
 
 echo "== 1/4  frozen spec integrity ($SPEC) =="
 SPEC="$SPEC" python - <<'PY'

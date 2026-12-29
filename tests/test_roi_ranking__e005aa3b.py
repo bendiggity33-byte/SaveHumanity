@@ -133,21 +133,72 @@ class TestTstatP:
         assert t is not None and 0.0 <= p <= 1.0
 
 
+class TestFreezeSemantics:
+    def _spec(self, counts):
+        import hashlib, pathlib
+        finals = rr.ROOT / "data/savehumanity.sqlite3"
+        finals_sha = hashlib.sha256(finals.read_bytes()).hexdigest() if finals.exists() else None
+        frozen = {"data/savehumanity.db": "0" * 64}
+        if finals_sha:
+            frozen["data/savehumanity.sqlite3"] = finals_sha
+        return {"inputs": {"db_sha256_at_freeze": frozen,
+                           "invariant_table_counts": counts}}
+
+    def test_soft_deviation_when_counts_match(self, tmp_path):
+        import shutil
+        src = rr.ROOT / "data/savehumanity.db"
+        (tmp_path / "data").mkdir()
+        shutil.copy(src, tmp_path / "data" / "savehumanity.db")
+        shutil.copy(rr.ROOT / "data" / "savehumanity.sqlite3", tmp_path / "data" / "savehumanity.sqlite3")
+        spec = self._spec({"signals": 297, "games": 90})
+        shas, devs = rr.check_db_freeze(spec, tmp_path, allow_different_db=False)
+        assert any("content-invariant" in d for d in devs)
+
+    def test_hard_fail_when_counts_differ(self, tmp_path):
+        import shutil
+        src = rr.ROOT / "data/savehumanity.db"
+        (tmp_path / "data").mkdir()
+        shutil.copy(src, tmp_path / "data" / "savehumanity.db")
+        spec = self._spec({"signals": 999})  # wrong on purpose
+        try:
+            rr.check_db_freeze(spec, tmp_path, allow_different_db=False)
+            assert False, "expected hard failure"
+        except ValueError:
+            pass
+
+    def test_specs_without_invariants_keep_strict_behavior(self, tmp_path):
+        import shutil
+        src = rr.ROOT / "data/savehumanity.db"
+        (tmp_path / "data").mkdir()
+        shutil.copy(src, tmp_path / "data" / "savehumanity.db")
+        spec = {"inputs": {"db_sha256_at_freeze": {"data/savehumanity.db": "0" * 64}}}
+        try:
+            rr.check_db_freeze(spec, tmp_path, allow_different_db=False)
+            assert False, "expected hard failure"
+        except ValueError:
+            pass
+
+
 class TestSpecIntegrity:
     def test_committed_spec_sidecar_matches(self):
         spec, sha = rr.load_frozen_spec(rr.ROOT)
-        assert spec["spec_id"] == "SH-E005AA3B-ROI-RANKING-v1.1"
+        assert spec["spec_id"] == "SH-E005AA3B-ROI-RANKING-v1.2"
         assert len(sha) == 64
+        assert spec["inputs"]["invariant_table_counts"]["signals"] == 297
+
+    def test_table_counts_reads_committed_db(self):
+        counts = rr.table_counts(rr.ROOT / "data/savehumanity.db", ["signals", "games"])
+        assert counts["signals"] == 297 and counts["games"] == 90
 
     def test_v1_spec_still_valid_and_distinct(self):
         v1, sha1 = rr.load_frozen_spec(rr.ROOT, rr.SPEC_REL_V1)
         assert v1["spec_id"] == "SH-E005AA3B-ROI-RANKING-v1"
         assert sha1 != ""
-        # methodology (everything except freeze inputs/ids) is identical v1 vs v1.1
-        v11, _ = rr.load_frozen_spec(rr.ROOT)
+        # methodology (everything except freeze inputs/ids) is identical v1 == v1.2
+        v12, _ = rr.load_frozen_spec(rr.ROOT)
         for key in ("settlement_join", "metrics", "fee_assumption", "groupings",
                     "ranking_rules", "honesty_guardrails"):
-            assert v1[key] == v11[key], key
+            assert v1[key] == v12[key], key
 
 
 @pytest.mark.skipif(not (rr.ROOT / "data/savehumanity.db").exists(),

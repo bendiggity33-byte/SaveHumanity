@@ -13,10 +13,11 @@ decision, ROI by event type, correlations, lessons, and open questions.
 
 - **One simple command reproduces the ROI analysis and ranks signals by ROI:**
   `tools/reproduce_roi__e005aa3b.sh` (or `SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) python -m savehumanity.roi_ranking`).
-  Frozen spec `strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.1.json` (sha256 `9accc4fe…`,
-  sidecar-checked; v1 `fc421db5…` remains the pre-outcome-join record, re-pinned
-  after a demo-only live collect rewrote the DB bytes — row counts verified
-  identical, results identical). Both committed DBs are sha256-attested read-only;
+  Frozen spec `strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.2.json` (sha256 `10e99e24…`,
+  + sidecar; `invariant_table_counts` freeze: routine demo-only live-collect byte
+  churn is a logged content-invariant DEVIATION, any outcome-relevant row-count
+  change is a hard failure). v1 (`fc421db5…`) remains the pre-outcome-join record;
+  v1.1 (`9accc4fe…`) the first re-pin. Both committed DBs are sha256-attested read-only;
   outputs are byte-identical across machines (verified by consecutive-run diff).
   CI replay: `.github/workflows/roi-analysis__e005aa3b.yml`.
 - **Deliverables:** `reports/ROI_RANKINGS__e005aa3b.md` (plain-language: headline,

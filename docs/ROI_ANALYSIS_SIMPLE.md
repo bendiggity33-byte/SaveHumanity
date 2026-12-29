@@ -105,10 +105,11 @@ SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) python -m savehumanity.roi_ranking
 
 What gets verified, in order:
 
-1. **Frozen spec sidecar hash** — `strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.1.json`
-   vs `.sha256` (v1.1 pins the post-live-collect DB; identical methodology to v1,
-   which pinned the pre-merge DB and remains valid via `--spec …v1.json`).
-   Mismatch ⇒ the tool refuses to run.
+1. **Frozen spec sidecar hash** — `strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.2.json`
+   vs `.sha256` (v1.2 freezes methodology + `invariant_table_counts`: the canonical
+   DB is rewritten by demo-only live collects, so routine byte churn with identical
+   outcome-relevant row counts is a logged DEVIATION, not a failure; any count
+   change is a hard failure). v1/v1.1 remain valid via `--spec`.
 2. **DB hashes** — both committed DBs are hashed at run time and embedded in the
    report. Any change vs the freeze is a hard failure unless you pass
    `--allow-different-db`, which records a DEVIATION in the output. (v1 did exactly
@@ -116,9 +117,9 @@ What gets verified, in order:
    bytes; row counts were verified identical and v1 re-run produced identical
    results — hence v1.1, a byte-re-pin, not a methodology change.)
 3. **Determinism** — the only wall-clock field is `generated_at`; pin it with
-   `SOURCE_DATE_EPOCH` and the CSV/JSON are byte-identical across machines
-   (verified: two consecutive runs → identical sha256 for all three outputs;
-   CSV sha256 `78d6b614…` is stable across both v1 and v1.1 runs).
+   `SOURCE_DATE_EPOCH` and the outputs are byte-identical across machines
+   (verified on consecutive runs; CSV sha256 `78d6b614…` is stable across v1,
+   v1.1 and v1.2 runs).
 4. **CI replay** — `.github/workflows/roi-analysis__e005aa3b.yml` re-runs the frozen
    spec tests and the replay on every relevant push and uploads the three outputs
    as artifacts.
