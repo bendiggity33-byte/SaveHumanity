@@ -9,6 +9,126 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+<!-- BEGIN GENERATED ROI FRONT PAGE (savehumanity/roi_frontpage.py) -->
+
+## 📈 ROI at a glance — ranked by ROI, reproducible in 2 minutes
+
+> **Bottom line:** on the **same 63 settled signals** (16 distinct games), the system's own BET picks replayed through the staking ladder made **$+8.57 net (+27.7% ROI)**, while the independent 1-contract cross-check **net $-1.65 (-5.1% ROI, p=0.65)**. With this few settled games that sign flip means **no discovered edge yet** — see the verdict column. Kalshi **demo only**, never real money.
+
+### 1 · Headline ROI — which number means what
+
+| Row | What it means | n | Money in | Net $ | ROI | Verdict |
+|---|---|---:|---:|---:|---:|---|
+| **R1 Recorded demo trades** | Actual closed demo trades with a stored exit PnL — the only literal profit | 5 | $14.71 | $+5.95 | +40.5% | Too small to rank |
+| **R3 System BET picks (ladder)** | Settled signals the system emitted as BET, replayed at settlement with the 1-unit staking ladder | 12 | $30.91 | $+8.57 | +27.7% | DIRECTIONAL (small n) |
+| **R4 All settled signals (ladder)** | Every settled signal through the same ladder (diagnostic of the whole signal stream) | 63 (24 staked) | $61.73 | $+7.34 | +11.9% | Diagnostic only |
+| **1-contract cross-check** | Independent engine: 1 contract per settled signal at the recorded price, published taker-fee schedule | 63 | $32.65 | $-1.65 | -5.1% | RANKED (not significant) |
+
+_R1/R3 look positive on tiny samples; the equal-weighted 1-contract row is negative on the same settled set — the staking rule and entry-price mix move the sign at this sample size, so treat every row as a hypothesis until ≥30 distinct settled games accumulate. Ladder fees are ASSUMED 0.07×price×(1−price); the cross-check uses the published fee schedule._
+
+### 2 · Best signals by ROI — every settled BET signal, ranked (12 total)
+
+Realized ladder ROI (hold to verified settlement). Single-signal ROI% mostly reflects how cheap the winner was, so read the **$ columns** first. Full 63-signal ranking: `data/signal_roi_rankings__sh6cae3694.csv` · detail: `reports/ROI_ANALYSIS.md` §3.
+
+| # | Signal | Date | Game contract* | Gates | Entry $ | Model % | Result | Net $ | ROI |
+|---:|---:|---|---|---:|---:|---:|---|---:|---:|
+| 1 | 106 | 2026-12-26 | `26DEC27OKCHOU-OKC` | 8/10 | 0.29 | 42.4% | WIN | $+5.56 | +239.9% |
+| 2 | 202 | 2026-12-28 | `26DEC28MINDEN-MIN` | 9/10 | 0.35 | 40.5% | WIN | $+8.88 | +181.2% |
+| 3 | 103 | 2026-12-26 | `26DEC27CHAMIA-CHA` | 9/10 | 0.35 | 42.9% | WIN | $+4.44 | +181.2% |
+| 4 | 88 | 2026-12-26 | `26DEC26CHAATL-CHA` | 9/10 | 0.37 | 44.4% | WIN | $+3.68 | +165.9% |
+| 5 | 82 | 2026-12-26 | `26DEC25OKCMIN-OKC` | 9/10 | 0.39 | 48.5% | WIN | $+3.56 | +152.1% |
+| 6 | 140 | 2026-12-26 | `26DEC26TORORL-TOR` | 10/10 | 0.41 | 46.2% | loss | $-2.56 | -104.1% |
+| 7 | 84 | 2026-12-26 | `26DEC26PHXDAL-PHX` | 8/10 | 0.36 | 46.5% | loss | $-2.26 | -104.5% |
+| 8 | 101 | 2026-12-26 | `26DEC27PHILAC-LAC` | 9/10 | 0.29 | 38.2% | loss | $-2.44 | -105.0% |
+| 9 | 105 | 2026-12-26 | `26DEC27MILORL-MIL` | 8/10 | 0.27 | 33.0% | loss | $-2.55 | -105.1% |
+| 10 | 87 | 2026-12-26 | `26DEC26MEMLAC-LAC` | 9/10 | 0.25 | 40.1% | loss | $-2.63 | -105.2% |
+| 11 | 110 | 2026-12-26 | `26DEC28CLEBOS-CLE` | 9/10 | 0.21 | 32.4% | loss | $-2.44 | -105.5% |
+| 12 | 81 | 2026-12-26 | `26DEC25PHILAL-LAL` | 9/10 | 0.02 | 26.1% | loss | $-2.67 | -106.9% |
+
+\* `KXNBAGAME-` prefix omitted; full tickers in the CSV.
+
+### 3 · Strategies ranked by realized ROI (ladder replay)
+
+| # | Strategy | Settled n | Win % | Net $ | ROI | 1-contract verdict |
+|---:|---|---:|---:|---:|---:|---|
+| 1 | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 4 | 50.0% | $+3.82 | +39.4% | NO EVIDENCE |
+| 2 | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 59 | 49.1% | $+3.52 | +6.8% | RANKED (not significant) |
+
+_No strategy reaches 30 settled signals, so none has a defensible ROI rank yet — groups under 30 are labelled NO EVIDENCE / DIRECTIONAL by the cross-check engine and sorted below every real ranking._
+
+### 4 · Gate configurations — searched, none promotable
+
+| Gate grid (frozen before outcomes were joined) | Value |
+|---|---:|
+| Configurations tested | 144 |
+| STABLE (walk-forward) | 0 |
+| Bonferroni-significant (α=0.000347) | 0 |
+| Best config by net $ (not promotable) | `k5\|prov+risk\|ev0.0\|disNone\|px0.1` — +39.6% ROI, $+11.25 net, p=0.577868 |
+
+_The binding constraint is settled games (16 so far), not gate tuning — tuning thresholds on this sample would be overfitting. See `reports/ROI_ANALYSIS.md` §4._
+
+### 5 · Category coverage — settled evidence by category
+
+| Category | Signals | Resolved | Pending | Settled markets in DB | Status |
+|---|---:|---:|---:|---:|---|
+| NBA | 319 | 63 | 160 | 649 | scored |
+| NCAA Men's Basketball | 16 | 0 | 0 | 622 | excluded only |
+| NFL | 16 | 0 | 0 | 635 | excluded only |
+| Crypto | 0 | 0 | 0 | 137 | no signals |
+| Economics | 0 | 0 | 0 | 868 | no signals |
+| Esports | 0 | 0 | 0 | 89 | no signals |
+| NCAA Football | 0 | 0 | 0 | 565 | no signals |
+| NCAA Women's Basketball | 0 | 0 | 0 | 634 | no signals |
+| NHL | 0 | 0 | 0 | 35 | no signals |
+| Other | 0 | 0 | 0 | 494 | no signals |
+| Perps/Futures | 0 | 0 | 0 | 9 | no signals |
+| Weather | 0 | 0 | 0 | 40 | no signals |
+
+_Only NBA has scored signals so far; weather / politics / elections / mentions and the other categories have settled markets in the DB but no signals yet — that expansion is data collection work, not a ranking._
+
+### Reproduce it yourself (read-only on the DBs, no keys, no network)
+
+```bash
+pip install -r requirements.txt
+python3 -m savehumanity.roi_rank__sh6cae3694          # regenerate ladder ROI report + payloads
+python3 -m savehumanity.roi_rank__sh6cae3694 --check  # verify ladder numbers reproduce (CI gate)
+python3 -m savehumanity.signal_roi --verify           # independent 1-contract cross-check
+python3 -m savehumanity.roi_rank rank --check         # snapshot ranking check (no DB needed)
+python3 -m savehumanity.roi_frontpage --check         # verify THIS front-page block
+bash scripts/reproduce_roi.sh                         # all-in-one wrapper (bash)
+```
+
+_Fingerprints — ladder payload `373940f50e39044c…`, 1-contract result `21c2dc8ea498d416…` · settled 63 signals / 16 games / 31 tickers · pending 160 · synthetic seed excluded 128`._
+
+**Go deeper:** [`reports/ROI_ANALYSIS.md`](reports/ROI_ANALYSIS.md) (R1–R6 taxonomy, every settled signal) · [`reports/SIGNAL_ROI_RANKING.md`](reports/SIGNAL_ROI_RANKING.md) (1-contract rankings with p-values) · [`reports/ROI_BOTTOM_LINE.md`](reports/ROI_BOTTOM_LINE.md) (20-line brief) · [`data/signal_roi_rankings__sh6cae3694.csv`](data/signal_roi_rankings__sh6cae3694.csv) (spreadsheet of the full ranking).
+
+<!-- END GENERATED ROI FRONT PAGE -->
+
+## 2026-12-29 session arena/13ac1dde — **simple ROI tables at the front of the repo, generated not hand-copied**
+
+- **What was missing:** three working ROI engines existed, but a first-time
+  reader landing on this repo met prose session history first, and the
+  ladder engine's own `--check` had drifted (DB hashes only — the ROI
+  numbers were unchanged: 63 settled / 16 games).
+- **Fix:** `savehumanity/roi_frontpage.py` renders the tables above
+  (headline R1/R3/R4 + 1-contract cross-check, **every settled BET signal
+  ranked by realized ROI**, strategies ranked by ROI with their
+  1-contract verdicts, the frozen 144-config gate grid, and category
+  coverage) purely from the two committed payloads — no new math, no clock,
+  so `--check` is a stable CI gate (wired into
+  `.github/workflows/roi-reproduce__sh6cae3694.yml` and
+  `scripts/reproduce_roi.sh`). The block sits between HTML markers right
+  after the intro; regenerate with `python3 -m savehumanity.roi_frontpage`.
+- **Refreshed drifted artifacts:** `python3 -m savehumanity.roi_rank__sh6cae3694`
+  regenerated `reports/ROI_ANALYSIS.md` + payloads against the current DBs
+  (payload `373940f5…`); all three reproduce checks now pass
+  (`signal_roi --verify` → REPRODUCTION MATCH, `roi_rank rank --check` → OK).
+- **Honest read, unchanged:** top BET signal #106 (+239.9% ladder ROI) is a
+  single $0.29 longshot win; the equal-weighted 1-contract engine is
+  −5.1% (p=0.65) on the same 63 settled signals. Nothing is promotable at
+  16 distinct settled games. Tests: `tests/test_roi_frontpage.py` (10).
+  Log: `SESSION_LOG__sh13ac1dde.md`.
+
 ## 2026-12-29 session arena/214a4f89 — **ROI you can read in 60 seconds, and reproduce**
 
 The ask was to make the ROI analysis simple to understand, reproducible, and to rank the

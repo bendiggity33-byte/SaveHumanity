@@ -15,12 +15,18 @@ echo
 echo "== recompute + compare committed artifacts =="
 python3 -m savehumanity.roi_rank__sh6cae3694 --check
 echo
+echo "== verify README ROI front-page block =="
+python3 -m savehumanity.roi_frontpage --check
+echo
+echo "== independent 1-contract cross-check =="
+python3 -m savehumanity.signal_roi --verify
+echo
 echo "== unit + invariant tests =="
 if python3 -c "import pytest" 2>/dev/null; then
-  python3 -m pytest tests/test_roi_rank__sh6cae3694.py -q
+  python3 -m pytest tests/test_roi_rank__sh6cae3694.py tests/test_roi_frontpage.py -q
 else
   echo "(pytest not installed; falling back to stdlib unittest — same TestCase class)"
-  python3 -m unittest tests.test_roi_rank__sh6cae3694 -v
+  python3 -m unittest tests.test_roi_rank__sh6cae3694 tests.test_roi_frontpage -v
 fi
 echo
 echo "REPRODUCE OK — see reports/ROI_ANALYSIS.md"
