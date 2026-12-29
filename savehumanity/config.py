@@ -260,6 +260,46 @@ class Config:
         "KXTRUMPENDORSEMENTS": "Politics", "KXMAMDANIEO": "Politics",
         "KXTRUMPVH": "Politics", "KXCOPPERD": "Commodities",
         "KXNORTHSTARSNOW": "Weather", "KXISRNLGAME": "Soccer",
+        # Sixth wave (session arena/b03fa88e, 2026-12-29): multi-sport
+        # coverage expansion (requested: NHL, soccer, tennis, golf, MMA,
+        # cricket, boxing, rugby). Every prefix below verified against
+        # titles of rows already stored in data/savehumanity.db:
+        #   KXPREMMATCH      "Northampton Saints wins | Harlequin FC wins"
+        #                    (English Premiership RUGBY UNION, not soccer)
+        #   KXWODIMATCH      "Uttarakhand Women wins | Chhattisgarh Women
+        #                    wins" (women's one-day cricket)
+        #   KXSIXKINGSMATCH  "Alexander Zverev wins | Novak Djokovic wins"
+        #                    (Six Kings Slam tennis exhibition)
+        #   KXNBB/KXSLB/KXWDBBL/KXLPBC/KXKLS/KXBIHD1/KXSESBL/KXNKL/
+        #   KXLATEST/KXBNXT/KXWNBL/KXINL/KXDBBF/KXWCBA/KXEASL/KXPBA —
+        #   international basketball club series (titles: "EC Pinheiros SP
+        #   wins", "Surrey 89ers wins", "Stars Keltern wins", "Toros de
+        #   Sincelejo wins", "KK Tamis wins", "HKK Siroki wins", "KFUM
+        #   Umea wins", "BC Sakiu Vytis-VDU wins", "BC Parnu wins",
+        #   "Leuven Bears wins", "Tasmania Jewels wins", "Ironi Nahariya
+        #   wins", "Svendborg Rabbits wins", "Shanxi Zhuyeqing wins",
+        #   "Macau Hou Chon wins", "Tropang 5G wins")
+        #   KXMYSL           "Tie is the result" / "Will over 5.5 goals be
+        #                    scored?" (Malaysia Super League soccer)
+        #   KXABL            "Sydney Blue Sox wins | Brisbane Bandits wins"
+        #                    (Australian Baseball League; note KXABA exists
+        #                    but does not prefix-match KXABLGAME)
+        "KXPREMMATCH": "Rugby",
+        "KXWODIMATCH": "Cricket",
+        "KXSIXKINGSMATCH": "Tennis",
+
+        "KXNBB": "Intl Basketball", "KXSLB": "Intl Basketball",
+        "KXWDBBL": "Intl Basketball", "KXLPBC": "Intl Basketball",
+        "KXKLS": "Intl Basketball", "KXBIHD1": "Intl Basketball",
+        "KXSESBL": "Intl Basketball", "KXNKL": "Intl Basketball",
+        "KXLATEST": "Intl Basketball", "KXBNXT": "Intl Basketball",
+        "KXWNBL": "Intl Basketball", "KXINL": "Intl Basketball",
+        "KXDBBF": "Intl Basketball", "KXWCBA": "Intl Basketball",
+        "KXEASL": "Intl Basketball", "KXPBA": "Intl Basketball",
+        "KXMYSL": "Soccer",
+        "KXHKPL": "Soccer",  # Hong Kong Premier League: "Tie is the
+        #                      result | North District wins | Eastern wins"
+        "KXABL": "Baseball",
     })
 
     @classmethod
@@ -299,6 +339,20 @@ _TOKEN_CATEGORIES = (
     ({"EARNINGS", "IPO", "COMPANY", "STOCK", "STOCKS"}, "Companies"),
     ({"OSCARS", "GRAMMY", "GRAMMYS", "EMMY", "EMMYS", "MOVIE", "BOXOFFICE",
       "SUPERBOWL", "WORLDUP"}, "Culture"),
+    # Multi-sport forward-catch (session arena/b03fa88e, 2026-12-29): golf,
+    # MMA and boxing have ZERO series in the demo DB today, so no prefix
+    # evidence exists to map; these distinctive tokens let the first such
+    # markets classify on arrival instead of landing in "Other". Exact
+    # '-'-token matches only — substring safety is the point (KXLOWTATL's
+    # "WTA" substring is NOT a token; verified in tests). Appended last so
+    # every existing group keeps first-match priority (e.g. BOXOFFICE
+    # remains Culture via the group above).
+    ({"UFC", "MMA", "FIGHT"}, "MMA"),
+    ({"GOLF", "PGA", "LPGA"}, "Golf"),
+    ({"BOXING", "BOUT"}, "Boxing"),
+    ({"RUGBY"}, "Rugby"),
+    ({"TENNIS", "ATP", "WTA"}, "Tennis"),
+    ({"CRICKET"}, "Cricket"),
 )
 
 
