@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One-command entry point for the simple ROI ranking (session arena/214a4f89).
 
-Wraps :mod:`savehumanity.roi_rank` so the whole pipeline can be reproduced
+Wraps :mod:`savehumanity.signal_roi` so the whole pipeline can be reproduced
 without remembering module paths::
 
     python3 scripts/h8c1d4f7a92b__roi_rank.py              # write report + JSON
@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from savehumanity.roi_rank import main  # noqa: E402
+from savehumanity.signal_roi import main  # noqa: E402
 
 if __name__ == "__main__":
     try:

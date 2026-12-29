@@ -21,7 +21,7 @@ signal universe, with a reproducibility contract and a plain-English label on ev
 
 ## 2. What was built
 
-1. **`savehumanity/roi_rank.py`** (`roi-rank-v1`)
+1. **`savehumanity/signal_roi.py`** (`roi-rank-v1`)
    - Universe = every stored signal, bucketed `RESOLVED` / `PENDING` / `EXCLUDED_SYNTHETIC` /
      `EXCLUDED_LOOKAHEAD` / `EXCLUDED_BAD_DATA`. Nothing is silently dropped and nothing
      unresolved is scored as zero.
@@ -134,7 +134,7 @@ Before concluding "just wait", the pending set was audited:
 
 | Check | Result |
 |---|---|
-| `python3 -m savehumanity.roi_rank --verify` on the canonical DB | **REPRODUCTION MATCH** (db, input, result fingerprints all equal) |
+| `python3 -m savehumanity.signal_roi --verify` on the canonical DB | **REPRODUCTION MATCH** (db, input, result fingerprints all equal) |
 | `pytest tests/test_roi_rank__sh214a4f89.py` | 30 passed |
 | `pytest` (whole repo) | **1587 passed, 1 skipped, 4 xfailed, 5 xpassed** |
 | `pytest tests/test_pipeline.py tests/test_artifact_integrity_ordering__sh685652bf.py` | passed (pipeline step 8 writes artefacts before the registry is hashed) |

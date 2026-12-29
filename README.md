@@ -23,7 +23,7 @@ best signals by ROI. Three new artefacts do exactly that (nothing existing was r
   interval, a p-value and a plain-English verdict; groups under 30 resolved signals are
   labelled `NO EVIDENCE`/`DIRECTIONAL` and sorted below every real ranking, so a lucky
   longshot can never top the board.
-- **`python3 -m savehumanity.roi_rank --verify`** — recomputes from the DB and prints
+- **`python3 -m savehumanity.signal_roi --verify`** — recomputes from the DB and prints
   `REPRODUCTION MATCH` (exit 0) or the exact drifting field (exit 1). Both an *input*
   fingerprint (the rows consumed) and a *result* fingerprint (the numbers produced) are
   published in the payload and in `data/roi/signal_roi_latest.json`; the DB is opened

@@ -1,7 +1,28 @@
 """SIGNAL ROI RANKING — one page, one command, ranked by ROI.
 
-Session ``arena/214a4f89-savehumanity`` ("Kalshi github 4.0"). The standing
-directive asks for three things this module is built to answer:
+Session ``arena/214a4f89-savehumanity`` ("Kalshi github 4.0").
+
+**Relationship to ``savehumanity/signal_roi.py``** (landed on main by session
+sh2d33ae93 while this one was in review): that module is an *export → rank*
+pipeline over a frozen CSV snapshot with Bonferroni correction and a walk-forward
+check. This module is the *reader* end — one plain-English page, a 20-line brief,
+per-row tracing (``--explain``), a CSV of the same table, published input/result
+fingerprints with a ``--verify`` CI gate, a dashboard page and pipeline wiring.
+Both share the same resolver and the same 1-contract idea; where they differ, it
+is stated on the page:
+
+* fee — this module uses the published Kalshi schedule with cent-cent round-up
+  (``kalshi_fees__sh22b68fa5``); ``roi_rank`` uses ``Config.fee_rate * p * (1-p)``;
+* multiple comparisons — this module uses Benjamini-Hochberg q-values per table
+  with a 30-signal ranking bar; ``roi_rank`` uses Bonferroni with n>=10;
+* this module never writes a CSV snapshot that the ranking is then computed
+  from, so verification is a direct recompute from the DB.
+
+Neither module edits a frozen pre-registration. Keep them labelled rather than
+merged: a second opinion on the same data is only useful while it stays
+independent.
+
+The standing directive asks for three things this module is built to answer:
 
 1. **Simple to understand.** One markdown page whose first sentence answers
    "where did the money come from?" in plain English, followed by small
@@ -51,9 +72,9 @@ Honesty rules encoded here (they are the reason the page is trustworthy):
 
 CLI::
 
-    python3 -m savehumanity.roi_rank                    # write report + JSON
-    python3 -m savehumanity.roi_rank --verify           # reproduce & compare
-    python3 -m savehumanity.roi_rank --print            # markdown to stdout
+    python3 -m savehumanity.signal_roi                    # write report + JSON
+    python3 -m savehumanity.signal_roi --verify           # reproduce & compare
+    python3 -m savehumanity.signal_roi --print            # markdown to stdout
 """
 from __future__ import annotations
 
@@ -76,7 +97,7 @@ from .settlement_replay__sh5b82e809 import (
     resolve_signal,
 )
 
-MODULE_VERSION = "roi-rank-v1"
+MODULE_VERSION = "signal-roi-v1"
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "data" / "savehumanity.db"
 DEFAULT_FINALS_DB = ROOT / "data" / "savehumanity.sqlite3"
@@ -753,7 +774,7 @@ def build(db_path: str | Path = DEFAULT_DB,
                         "main-DB verified final > S2 ESPN finals DB, lookahead-guarded)",
         },
         "reproduce": {
-            "command": "python3 -m savehumanity.roi_rank --verify",
+            "command": "python3 -m savehumanity.signal_roi --verify",
             "input_fingerprint": input_fp,
             "result_fingerprint": result_fp,
         },
@@ -981,7 +1002,7 @@ def render_markdown(payload: dict, trend: dict | None = None) -> str:
         "",
         f"**Bottom line.** {payload['headline']}",
         "",
-        f"_Generated {payload['generated_at']} by `savehumanity/roi_rank.py` "
+        f"_Generated {payload['generated_at']} by `savehumanity/signal_roi.py` "
         f"({payload['module']}). Inputs: `{payload['db']['path']}` "
         f"SHA-256 `{(payload['db']['sha256'] or 'n/a')[:16]}…`, "
         f"opened **{payload['db']['opened']}**. "
@@ -1193,9 +1214,9 @@ def render_markdown(payload: dict, trend: dict | None = None) -> str:
         "## 14. Reproduce these exact numbers",
         "",
         "```bash",
-        "python3 -m savehumanity.roi_rank --verify         # recompute and diff fingerprints",
-        "python3 -m savehumanity.roi_rank                  # rewrite report + JSON + CSV",
-        "python3 -m savehumanity.roi_rank --explain <ID>   # trace one row's arithmetic",
+        "python3 -m savehumanity.signal_roi --verify         # recompute and diff fingerprints",
+        "python3 -m savehumanity.signal_roi                  # rewrite report + JSON + CSV",
+        "python3 -m savehumanity.signal_roi --explain <ID>   # trace one row's arithmetic",
         "```",
         "",
         "Every number below can be re-derived by hand from `data/roi/"
@@ -1316,8 +1337,8 @@ def explain(payload: dict, signal_id: int) -> str:
         "## Reproduce",
         "",
         "```bash",
-        f"python3 -m savehumanity.roi_rank --explain {signal_id}",
-        "python3 -m savehumanity.roi_rank --verify",
+        f"python3 -m savehumanity.signal_roi --explain {signal_id}",
+        "python3 -m savehumanity.signal_roi --verify",
         "```",
         "",
         f"Input fingerprint `{payload['reproduce']['input_fingerprint']}` · "
@@ -1399,8 +1420,8 @@ def render_brief(payload: dict) -> str:
         "## Verify it yourself",
         "",
         "```bash",
-        "python3 -m savehumanity.roi_rank --verify        # RECOMPUTES and compares",
-        "python3 -m savehumanity.roi_rank --explain <id>  # trace one row by hand",
+        "python3 -m savehumanity.signal_roi --verify        # RECOMPUTES and compares",
+        "python3 -m savehumanity.signal_roi --explain <id>  # trace one row by hand",
         "```",
         "",
         f"_Full method, every table and the exclusions: `reports/SIGNAL_ROI_RANKING.md`. "

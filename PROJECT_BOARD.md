@@ -72,7 +72,7 @@ project scope is available, coordination runs on **Issues** with these labels:
 - [ ] **Open question:** `edge_vs_market` shows a −20.4 pt ROI edge (passing it
       predicts *worse* ROI). Not actionable at n=51; re-check at n≥100
 
-**Files touched:** `savehumanity/roi_rank.py` (new), `savehumanity/pipeline.py`,
+**Files touched:** `savehumanity/signal_roi.py` (new), `savehumanity/pipeline.py`,
 `savehumanity/dashboard.py`, `scripts/h8c1d4f7a92b__roi_rank.py` (new),
 `scripts/h9b7e2d5c481__backfill_signal_resolutions.py` (new),
 `.github/workflows/h2f9a7c3d15__roi_ranking.yml` (new),

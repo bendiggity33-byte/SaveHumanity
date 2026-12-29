@@ -302,7 +302,7 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     #    registry is hashed so the new artefacts are registered. Read-only on
     #    the DB; a failure is logged and never breaks a cycle.
     try:
-        from .roi_rank import build as _roi_build, write_outputs as _roi_write
+        from .signal_roi import build as _roi_build, write_outputs as _roi_write
         _roi_payload = _roi_build(db_path, None, sources=("resolutions",))
         _roi_out = _roi_write(
             _roi_payload,
@@ -321,7 +321,7 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
         log_limitation(conn, "roi_ranking",
                        f"simple ROI ranking step failed: {e}",
                        "reports/SIGNAL_ROI_RANKING.md stale for this cycle",
-                       "run python3 -m savehumanity.roi_rank manually", status="open")
+                       "run python3 -m savehumanity.signal_roi manually", status="open")
         conn.commit()
 
     from .ids import write_registry

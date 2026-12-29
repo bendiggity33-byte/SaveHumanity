@@ -1,4 +1,4 @@
-"""Tests for savehumanity/roi_rank.py (session arena/214a4f89-savehumanity).
+"""Tests for savehumanity/signal_roi.py (session arena/214a4f89-savehumanity).
 
 The point of this suite is that the ROI page is *checkable by hand*:
 
@@ -20,7 +20,7 @@ from pathlib import Path
 
 import pytest
 
-from savehumanity import roi_rank as rr
+from savehumanity import signal_roi as rr
 from savehumanity.db import connect
 from savehumanity.kalshi_fees__sh22b68fa5 import taker_fee_usd
 
@@ -78,7 +78,7 @@ def _mk_db(tmp_path: Path, signals: list[dict], resolutions: dict[str, str] | No
 # arithmetic
 # ---------------------------------------------------------------------------
 def test_fee_matches_published_kalshi_schedule():
-    """roi_rank's fee helper must be the primary-source schedule, not a guess."""
+    """signal_roi's fee helper must be the primary-source schedule, not a guess."""
     for price in (0.02, 0.10, 0.25, 0.50, 0.73, 0.95):
         assert rr.fee_per_contract(price) == pytest.approx(float(taker_fee_usd(price, 1)))
 
@@ -218,7 +218,7 @@ def test_build_is_deterministic_and_read_only(tmp_path):
     before = _sha(path)
     one = rr.build(path, finals_db_path=None, sources=("resolutions",))
     two = rr.build(path, finals_db_path=None, sources=("resolutions",))
-    assert _sha(path) == before, "roi_rank must never write to the canonical DB"
+    assert _sha(path) == before, "signal_roi must never write to the canonical DB"
     assert one["reproduce"]["input_fingerprint"] == two["reproduce"]["input_fingerprint"]
     assert one["reproduce"]["result_fingerprint"] == two["reproduce"]["result_fingerprint"]
     # generated_at is the only clock-dependent field

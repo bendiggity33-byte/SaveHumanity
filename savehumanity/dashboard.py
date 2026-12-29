@@ -268,7 +268,7 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
     # reports/SIGNAL_ROI_RANKING.md can never tell different stories.
     roi_body = "<h1>Signal ROI — ranked by what actually settled</h1>"
     try:
-        from .roi_rank import build as _roi_build
+        from .signal_roi import build as _roi_build
         roi = _roi_build(conn=conn)
         t = roi["totals"]
         import re as _re
@@ -326,7 +326,7 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
         roi_body += ("<p class=note>Input fingerprint "
                      f"<code>{roi['reproduce']['input_fingerprint'][:16]}…</code>, result "
                      f"fingerprint <code>{roi['reproduce']['result_fingerprint'][:16]}…</code>. "
-                     "Reproduce with <code>python3 -m savehumanity.roi_rank --verify</code>.</p>")
+                     "Reproduce with <code>python3 -m savehumanity.signal_roi --verify</code>.</p>")
     except Exception as exc:  # never let a research page break the dashboard
         roi_body += f"<p>ROI ranking unavailable this cycle: {type(exc).__name__}: {exc}</p>"
     written["roi.html"] = _page("Signal ROI", roi_body, surface="projection")

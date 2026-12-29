@@ -14,7 +14,7 @@ myself?**_
 | Did we make money? | The **Bottom line** sentence at the top of `reports/SIGNAL_ROI_RANKING.md` |
 | Which signal/strategy was best? | §3 (strategies by ROI), §9 (best individual signals), §11 (which gates discriminate) in that report |
 | What should we test next? | §16 — auto-generated proposals, each citing the numbers that triggered it, all marked `PROPOSED` |
-| Can I check it? | `python3 -m savehumanity.roi_rank --verify` → prints `REPRODUCTION MATCH` or the exact field that drifted |
+| Can I check it? | `python3 -m savehumanity.signal_roi --verify` → prints `REPRODUCTION MATCH` or the exact field that drifted |
 
 Nothing else is required to use this analysis. Everything below is the reasoning.
 
@@ -54,7 +54,7 @@ resting fills.
 
 ## 3. Where outcomes come from
 
-Outcomes are **not** re-derived. `savehumanity/roi_rank.py` reuses the frozen resolver from
+Outcomes are **not** re-derived. `savehumanity/signal_roi.py` reuses the frozen resolver from
 `savehumanity/settlement_replay__sh5b82e809.py`:
 
 1. **S1 — Kalshi's own exchange resolution** for that ticker (the authority that pays demo
@@ -102,10 +102,10 @@ failure of the page.
 ## 5. How to reproduce (three commands)
 
 ```bash
-python3 -m savehumanity.roi_rank --verify          # recompute & compare with the published JSON
-python3 -m savehumanity.roi_rank                   # rewrite report + JSON + CSV + snapshot
-python3 -m savehumanity.roi_rank --explain 82      # trace one signal end to end
-python3 -m savehumanity.roi_rank --print           # markdown to stdout, write nothing
+python3 -m savehumanity.signal_roi --verify          # recompute & compare with the published JSON
+python3 -m savehumanity.signal_roi                   # rewrite report + JSON + CSV + snapshot
+python3 -m savehumanity.signal_roi --explain 82      # trace one signal end to end
+python3 -m savehumanity.signal_roi --print           # markdown to stdout, write nothing
 ```
 
 `--explain <signal id>` is the answer to *"why does this row say that?"*: it prints the price
@@ -170,7 +170,7 @@ fingerprint, so an unchanged result never duplicates and the trend survives rest
 | `data/roi/signal_roi_latest.csv` | Every resolved signal as a spreadsheet row |
 | `data/roi/signal_roi_history.jsonl` | Append-only snapshot log |
 | `docs/roi.html` | Dashboard version of the same payload |
-| `savehumanity/roi_rank.py` | The engine (pure functions + CLI) |
+| `savehumanity/signal_roi.py` | The engine (pure functions + CLI) |
 | `scripts/h8c1d4f7a92b__roi_rank.py` | One-command entry point |
 | `scripts/h9b7e2d5c481__backfill_signal_resolutions.py` | Grows the resolved sample by asking the demo API about the exact signalled tickers (read-only) |
 | `.github/workflows/h2f9a7c3d15__roi_ranking.yml` | Scheduled: backfill → regenerate → `--verify` (build fails on drift) |
