@@ -1,9 +1,9 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
-_Generated: 2026-12-28T12:11:18.436869+00:00_  
+_Generated: 2026-12-29T07:46:39.770802+00:00_  
 _SAMPLE mode: deterministic SYNTHETIC universe for end-to-end verification. NOT official data. No Kalshi order sent (dry-run default)._
 
-**Ledger verification:** `{'ok': True, 'entries': 6, 'tip_hash': 'ebde154753b8e30b050f3750901fafc8cc5ad366da88ec95e49fbad7c28641a0'}`
+**Ledger verification:** `{'ok': True, 'entries': 6, 'tip_hash': '4c078bf8ca3d4624db39c741426b2863efda7322abf6ad8c200d3dade70d45c4'}`
 
 ## Headline confidence rule
 Projections publish **estimator disagreement** as the headline; the blend is shown underneath only. Bet surface = gated trades only (≥75% of applicable gates + hard gates). Projection and bet surfaces are never mixed.
