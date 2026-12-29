@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2026-12-29T22:59:00.393399+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2026-12-29T23:31:13.359526+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
@@ -364,7 +364,7 @@ _Generated 2026-12-29T22:59:00.393399+00:00 by `savehumanity/cycle__sh9531e0ea.p
 - `KXNBAGAME-26DEC29BKNPOR-POR` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
 - `KXNBAGAME-26DEC29ORLCHA-CHA` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
 - `KXNBAGAME-26DEC29ORLCHA-ORL` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC29MIADAL-DAL` — 7/10 weighted gates (70%); complete; hard_ok=True; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc]; duplicate client_order_id
+- `KXNBAGAME-26DEC29MIADAL-DAL` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]; duplicate client_order_id
 - `KXNBAGAME-26DEC29MIADAL-MIA` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]; duplicate client_order_id
 - `KXNBAGAME-26DEC29CHIATL-ATL` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
 - `KXNBAGAME-26DEC29CHIATL-CHI` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
@@ -381,16 +381,16 @@ _Generated 2026-12-29T22:59:00.393399+00:00 by `savehumanity/cycle__sh9531e0ea.p
 
 | Ticker | Ticks | Span (s) | Price range $ |
 |---|---|---|---|
-| KXNBAGAME-26DEC29HOULAL-HOU | 44 | 337332 | 0.145 |
-| KXNBAGAME-26DEC29ORLCHA-ORL | 42 | 337324 | 0.13 |
+| KXNBAGAME-26DEC29HOULAL-HOU | 45 | 338801 | 0.145 |
+| KXNBAGAME-26DEC29ORLCHA-ORL | 43 | 338902 | 0.13 |
 | KXNBAGAME-26DEC29BKNPOR-POR | 40 | 337324 | 0.1 |
+| KXNFLGAME-27JAN03BUFMIA-MIA | 40 | 338794 | 0.02 |
+| KXNBAGAME-26DEC29HOULAL-LAL | 39 | 338801 | 0.13 |
 | KXNBAGAME-26DEC29ORLCHA-CHA | 39 | 333079 | 0.14 |
-| KXNFLGAME-27JAN03BUFMIA-MIA | 39 | 335238 | 0.02 |
-| KXNBAGAME-26DEC29HOULAL-LAL | 38 | 337332 | 0.13 |
-| KXNBAGAME-26DEC29SASMEM-MEM | 38 | 337323 | 0.16 |
-| KXNBAGAME-26DEC29SASMEM-SAS | 36 | 337323 | 0.145 |
+| KXNBAGAME-26DEC29SASMEM-MEM | 39 | 338792 | 0.16 |
+| KXNBAGAME-26DEC29SASMEM-SAS | 38 | 338902 | 0.145 |
+| KXNBAGAME-26DEC29CHIATL-CHI | 35 | 338904 | 0.04 |
 | KXNBAGAME-26DEC30WASTOR-TOR | 34 | 337324 | 0.175 |
-| KXNBAGAME-26DEC29CHIATL-CHI | 33 | 335238 | 0.04 |
 
 ## Jumps >= $0.10 this cycle (news links)
 
