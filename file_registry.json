@@ -1,6 +1,6 @@
 {
  "collisions": [],
- "count": 2123,
+ "count": 2126,
  "files": [
   {
    "bytes": 359,
@@ -57,6 +57,13 @@
    "path": ".github/workflows/category-probe__sh41d75d7f.yml",
    "sha256": "c0941ce4604a07c3648e3b4df7b731513bb4f64b8db93b90bcdbc7b83fe69964",
    "unique_id": "sh-c0941ce4604a07c3"
+  },
+  {
+   "path": ".github/workflows/category4_read_only_collection.yml",
+   "logical_name": ".github/workflows/category4_read_only_collection.yml",
+   "sha256": "2cffb34df1bb07240f85222ab0ea03d105c0f860544ebc54cf580bd0cb94bef9",
+   "unique_id": "sh-2cffb34df1bb0724",
+   "bytes": 2078
   },
   {
    "bytes": 970,
@@ -9894,6 +9901,13 @@
    "unique_id": "sh-9dfc50d546d84e52"
   },
   {
+   "path": "savehumanity/category4.py",
+   "logical_name": "savehumanity/category4.py",
+   "sha256": "7a3fee446680e8f6401e131c3d756869f83099112c545c2b019eb09745430804",
+   "unique_id": "sh-7a3fee446680e8f6",
+   "bytes": 20752
+  },
+  {
    "bytes": 18664,
    "logical_name": "savehumanity/category_probe__sh41d75d7f.py",
    "path": "savehumanity/category_probe__sh41d75d7f.py",
@@ -14267,6 +14281,13 @@
    "path": "tests/test_canonical_safety_66858f31.py",
    "sha256": "a8b5633be0bda8809ae65e6df97513744d7fe5eda9b336a5f478824f5b413a2e",
    "unique_id": "sh-a8b5633be0bda880"
+  },
+  {
+   "path": "tests/test_category4.py",
+   "logical_name": "tests/test_category4.py",
+   "sha256": "ccae2b8287858d8545a4d2b55b7d0f65bb8d94f9b556a264f1d6743e371380fb",
+   "unique_id": "sh-ccae2b8287858d85",
+   "bytes": 4751
   },
   {
    "bytes": 12325,

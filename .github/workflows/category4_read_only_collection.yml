@@ -1,0 +1,56 @@
+name: Category 4.0 read-only DEMO settlement collection
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Maximum archived resolution rows to inspect (prior verified rows are reused)
+        default: "400"
+        required: false
+      delay:
+        description: Seconds between unsigned DEMO market GETs
+        default: "0.05"
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: category4-read-only-collection
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # No KALSHI_KEY_ID/KALSHI_PRIVATE_KEY are read.  The collector uses the
+      # existing unsigned KalshiClient transport and a DEMO-only base URL.
+      - name: Collect finalized DEMO market evidence (read-only)
+        id: collect
+        continue-on-error: true
+        run: |
+          python -m savehumanity.category4 collect \
+            --limit "${{ inputs.limit || '400' }}" \
+            --delay "${{ inputs.delay || '0.05' }}"
+      - name: Upload compact category audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: category4-read-only-evidence
+          path: data/category4/**
+          if-no-files-found: warn
+      # Only compact JSON/JSONL evidence is committed.  No database, credentials,
+      # order output, or large position ledger is included.
+      - name: Commit compact category outputs (active branch only)
+        if: startsWith(github.ref, 'refs/heads/arena/')
+        run: |
+          git config user.name "category4-read-only-bot[bot]"
+          git config user.email "category4-read-only-bot@users.noreply.github.com"
+          git add data/category4
+          if git diff --cached --quiet; then
+            echo "No compact category changes"
+            exit 0
+          fi
+          git commit -m "Collect verified DEMO category settlements [skip ci]"
+          git push origin "${GITHUB_REF_NAME}"
