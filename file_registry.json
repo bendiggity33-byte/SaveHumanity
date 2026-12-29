@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2613,
+  "count": 2614,
   "files": [
     {
       "bytes": 359,
@@ -17984,6 +17984,13 @@
       "path": "tests/test_resolution_ingest__sh5b82e809.py",
       "sha256": "54a98edddcea9893bbe952fccf1fa2e677d39595608d07129433e27da609331b",
       "unique_id": "sh-54a98edddcea9893"
+    },
+    {
+      "bytes": 4742,
+      "logical_name": "tests/test_roi_at_a_glance__sh4e8a17c2.py",
+      "path": "tests/test_roi_at_a_glance__sh4e8a17c2.py",
+      "sha256": "ca7400ee6ace639ad6495ffa62f37bc946fb5e36ce5eb585197c3c5138ced079",
+      "unique_id": "sh-ca7400ee6ace639a"
     },
     {
       "bytes": 8973,
