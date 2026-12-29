@@ -119,3 +119,18 @@ recorded here. Nothing enters the gate policy on vibes.
 | S34 | Regenerate `file_registry.json` — committed registry was stale (8 tracked files unregistered incl. injuries 20261229T053110Z + trade_analysis_report_20261229_sh23c06cc66c8c1.md) | test `test_registry_current_except_volatile_run_outputs` failed pre-session; clean after regen (2416 files, 0 collisions) | **Implemented & tested** |
 | S35 | Adopt `roi_rank --check` into the canonical daily workflow (path-scoped standalone workflow added this session) | `.github/workflows/roi-reproduce__sh6cae3694.yml` | **Queued — canonical workflow owner (avoid scope overlap)** |
 | S36 | DB drift vs frozen replay hash (`dd56cf…` at session start, `23fed693…` after merging main) vs frozen `58b8d3c2…`: frozen artifacts must not be rewritten; new report pins current hashes instead (regenerated post-merge) | `reports/ROI_ANALYSIS.md §9`; this session's flagged-limitations entry L-6c1 | **Documented; frozen spec untouched** |
+
+### Session b6306190 (2026-12-29) — ROI front page
+
+| ID | Suggestion | Evidence | Status |
+|----|-----------|----------|--------|
+| S37 | Tables at the top of README, generated from committed artifacts only, with a `--check` that fails when they go stale | `savehumanity/roi_front_page.py`; `tests/test_roi_front_page__b6306190.py::CommittedArtifacts` | **Implemented & tested** (25 tests). |
+| S38 | Fingerprint contract: `input_fingerprint` (rows consumed) + `result_fingerprint` (numbers) + `payload_sha256`; raw DB file hashes informational only | Before: `--check` failed with no ROI change (raw bytes drifted). After: passes; `FingerprintContract` tests run on a temp copy of the DB | **Implemented & tested.** |
+| S39 | Append-only ROI history, one line per distinct result fingerprint, so the permanent leaderboard shows when a number moved | `data/roi_history__b6306190.jsonl`; `HistoryAppend` tests | **Implemented & tested.** |
+| S40 | Exact Student-t p-values for every group with n≥30; groups under 30 labelled DIRECTIONAL and sorted below ranked groups | `roi_front_page.t_two_sided_p`; known-value tests (t=2.228, df=10 → p=0.05) | **Implemented & tested.** |
+| S41 | One reproduce command for every ROI number at the top of README: recompute, independent cross-check, README freshness, tests; wired into CI | `scripts/reproduce_roi.sh` (verified on pytest and on system Python); `.github/workflows/roi-reproduce__sh6cae3694.yml` | **Implemented & verified.** |
+| S42 | Escape `|` in Markdown table cells (gate-config keys broke the table) | `roi_front_page.cell`; `roi_rank__sh6cae3694.py` grid rows | **Implemented.** |
+| S43 | Extend the model to emit signals for weather, economics, politics, elections, mentions and culture so each category gets a ROI (today: NBA only) | README §6 (generated coverage table) | **Proposed — needs model work + resolution backfill.** Blocked in this sandbox. |
+| S44 | Pick one canonical ROI convention (fee in or out of the denominator; exact t or normal p) for the headline, and keep the other as a cross-check | README §8; L-b63e | **Proposed — owner decision.** |
+| S45 | Consolidate the overlapping ROI front-door PRs (#349–#352 and others) into one canonical PR | L-b63i | **Proposed — owner decision.** |
+| S46 | Verify the fee formula against the live Kalshi fee schedule before sizing from R3/R4 | L-b63f | **Proposed — needs live API access.** |

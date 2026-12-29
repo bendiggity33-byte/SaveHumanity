@@ -9,6 +9,139 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+<!-- ROI-FRONT-PAGE:START -->
+## START HERE — ROI at a glance
+
+_Generated from committed artifacts (`data/roi_rankings__sh6cae3694.json`, `data/roi/signal_roi_latest.json`) by `python3 -m savehumanity.roi_front_page`. Data run: 2026-12-29T15:50:04Z (UTC). Kalshi **demo** only — no real money._
+
+**Bottom line.** Across **63 settled signals** (16 games, 31 tickers), one contract each made **-$1.65** on $31.70 of entry cost: ROI **-5.2%**, p=0.656. The 1-unit ladder replay gives **+11.9%** on 24 staked bets; BET: +27.7% on 12 staked bets (n=12); REJECT: -4.0% on 12 staked bets (n=51). Gate configurations: **0 of 144 STABLE**, **0 Bonferroni-significant**. Groups with n≥30 and p<0.05: **0**. **No ROI here is evidence of an edge yet** — every row is a hypothesis to test out of sample.
+
+**How to read the tables.** `n` = settled signals with a verified YES/NO outcome. `Staked` = bets the 1-unit confidence ladder would have funded. **ROI** = net P&L ÷ entry cost (contracts × entry price). The fee, an ASSUMED 7%×price×(1−price) per contract, is charged inside the P&L and not added to the denominator (`signal_roi` adds it to the denominator, which moves its one-contract ROI by a few tenths of a point; see §8). **DIRECTIONAL** = fewer than 30 settled signals: a hypothesis, never evidence. `p` = two-sided t-test that the average one-contract P&L is zero (shown for n≥30 only). Full method: `reports/ROI_ANALYSIS.md`.
+
+### 1. Headline — what happened vs what would have happened
+
+| Lens | What it measures | n | Wins | Cost | Net P&L | ROI | Read it as |
+|---|---|---:|---:|---:|---:|---:|---|
+| R1 | Recorded demo trades (closed, exit P&L stored) | 5 | — | $14.71 | +$5.95 | +40.5% | actual, tiny sample |
+| R2 | Same demo trades held to settlement (counterfactual) | 12 | 5 | $30.92 | +$8.52 | +27.6% | what they would have made |
+| R3 | Signals the system marked BET, replayed at settlement (1-unit ladder) | 12 | 5 | $30.91 | +$8.57 | +27.7% | the system's own picks |
+| R4 | Every settled signal, replayed through the same ladder | 63 | 31 | $61.73 | +$7.34 | +11.9% | all decisions |
+| R5 | Baseline: one contract per settled signal, no ladder | 63 | 31 | $31.70 | -$1.65 | -5.2% | p=0.656 (two-sided t) |
+
+R1 is literal demo profit; R2 re-prices the same trades at settlement; R3/R4 are what the staking ladder would have done; R5 is the unit-free baseline. Never mix them.
+
+### 2. Strategies ranked by ROI
+
+| Rank | Strategy | n | Staked | Win % | Net P&L | ROI | p | Verdict |
+|---:|---|---:|---:|---:|---:|---:|---:|---|
+| 1 | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 59 | 22 | 49.2% | +$3.52 | +6.8% | 0.660 | RANKED (n≥30) |
+| 2 | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 4 | 2 | 50.0% | +$3.82 | +39.4% | — | DIRECTIONAL (n<30) |
+
+### 3. Best signals ranked by ROI — top 10 of 63 settled
+
+| Rank | Signal | Date | Ticker | Decision | Gates | Entry | Exit (settle) | Contracts | Net P&L | ROI | Result |
+|---:|---|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| 1 | #106 | 2026-12-26 | `KXNBAGAME-26DEC27OKCHOU-OKC` | BET | 8/10 | $0.29 | $1.00 | 8 | +$5.56 | +239.9% | WIN |
+| 2 | #153 | 2026-12-26 | `KXNBAGAME-26DEC27CHAMIA-CHA` | REJECT | 8/10 | $0.30 | $1.00 | 8 | +$5.48 | +228.4% | WIN |
+| 3 | #156 | 2026-12-26 | `KXNBAGAME-26DEC27OKCHOU-OKC` | REJECT | 7/10 | $0.30 | $1.00 | 8 | +$5.48 | +228.4% | WIN |
+| 4 | #202 | 2026-12-28 | `KXNBAGAME-26DEC28MINDEN-MIN` | BET | 9/10 | $0.35 | $1.00 | 14 | +$8.88 | +181.2% | WIN |
+| 5 | #103 | 2026-12-26 | `KXNBAGAME-26DEC27CHAMIA-CHA` | BET | 9/10 | $0.35 | $1.00 | 7 | +$4.44 | +181.2% | WIN |
+| 6 | #138 | 2026-12-26 | `KXNBAGAME-26DEC26CHAATL-CHA` | REJECT | 8/10 | $0.35 | $1.00 | 7 | +$4.44 | +181.2% | WIN |
+| 7 | #88 | 2026-12-26 | `KXNBAGAME-26DEC26CHAATL-CHA` | BET | 9/10 | $0.37 | $1.00 | 6 | +$3.68 | +165.9% | WIN |
+| 8 | #82 | 2026-12-26 | `KXNBAGAME-26DEC25OKCMIN-OKC` | BET | 9/10 | $0.39 | $1.00 | 6 | +$3.56 | +152.1% | WIN |
+| 9 | #92 | 2026-12-26 | `KXNBAGAME-26DEC26DETCHI-DET` | REJECT | 6/10 | $0.58 | $1.00 | 4 | +$1.61 | +69.5% | WIN |
+| 10 | #142 | 2026-12-26 | `KXNBAGAME-26DEC26DETCHI-DET` | REJECT | 7/10 | $0.60 | $1.00 | 4 | +$1.53 | +63.9% | WIN |
+
+**Worst 5 staked signals** (so the losers are visible too):
+
+| Rank | Signal | Date | Ticker | Decision | Gates | Entry | Exit (settle) | Contracts | Net P&L | ROI | Result |
+|---:|---|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| 24 | #81 | 2026-12-26 | `KXNBAGAME-26DEC25PHILAL-LAL` | BET | 9/10 | $0.02 | $0.00 | 125 | -$2.67 | -106.9% | loss |
+| 23 | #110 | 2026-12-26 | `KXNBAGAME-26DEC28CLEBOS-CLE` | BET | 9/10 | $0.21 | $0.00 | 11 | -$2.44 | -105.5% | loss |
+| 22 | #204 | 2026-12-28 | `KXNBAGAME-26DEC28CLEBOS-CLE` | REJECT | 8/10 | $0.24 | $0.00 | 20 | -$5.06 | -105.3% | loss |
+| 19 | #87 | 2026-12-26 | `KXNBAGAME-26DEC26MEMLAC-LAC` | BET | 9/10 | $0.25 | $0.00 | 10 | -$2.63 | -105.2% | loss |
+| 20 | #137 | 2026-12-26 | `KXNBAGAME-26DEC26MEMLAC-LAC` | REJECT | 8/10 | $0.25 | $0.00 | 10 | -$2.63 | -105.2% | loss |
+
+Single signals with cheap contracts can show very large ROI %: read `Contracts` and `Net P&L` before believing a row. Entry and exit are per-contract prices; exit is the verified settlement value ($1.00 YES wins, $0.00 otherwise). The same ticker can appear more than once because the system re-emits a signal across cycles and each emission is scored separately. Keeping only the best row per ticker gives **13 bets, +36.5% ROI** (see `reports/ROI_ANALYSIS.md` §2).
+
+### 4. Performance by validation-gate count
+
+Gates passed out of the 10 validation gates each signal was checked against (`gates_passed`). `ROI rank` orders groups by ROI; the gate count itself is shown in order.
+
+| Gates passed | n | Staked | Win % | Net P&L | ROI | ROI rank | p | Verdict |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 10/10 | 1 | 1 | 0.0% | -$2.56 | -104.1% | 5 | — | DIRECTIONAL (n<30) |
+| 9/10 | 8 | 8 | 50.0% | +$10.38 | +48.2% | 2 | — | DIRECTIONAL (n<30) |
+| 8/10 | 16 | 9 | 37.5% | -$2.08 | -8.7% | 4 | — | DIRECTIONAL (n<30) |
+| 7/10 | 28 | 5 | 50.0% | -$0.01 | -0.1% | 3 | — | DIRECTIONAL (n<30) |
+| 6/10 | 10 | 1 | 70.0% | +$1.61 | +69.4% | 1 | — | DIRECTIONAL (n<30) |
+
+### 5. The system's own gate decision — BET vs REJECT
+
+| Decision | n | Staked | Win % | Net P&L | ROI | p | Verdict |
+|---|---:|---:|---:|---:|---:|---:|---|
+| REJECT | 51 | 12 | 51.0% | -$1.23 | -4.0% | 0.378 | RANKED (n≥30) |
+| BET | 12 | 12 | 41.7% | +$8.57 | +27.7% | — | DIRECTIONAL (n<30) |
+
+### 6. Category and sport coverage — where ROI exists and where it does not
+
+`settled markets in DB` is the historical market universe available to score; `signals` is what the model emitted for it. A category with signals but zero resolved rows has no ROI yet.
+
+| Category | Settled markets in DB | Signals | Resolved (scored) | Pending | Excluded | Status |
+|---|---:|---:|---:|---:|---:|---|
+| Economics | 868 | 0 | 0 | 0 | 0 | NO SIGNALS — no ROI yet |
+| NBA | 649 | 319 | 63 | 160 | 96 | ROI measured |
+| NFL | 635 | 16 | 0 | 0 | 16 | signals exist, all excluded (no valid price/outcome) |
+| NCAA Women's Basketball | 634 | 0 | 0 | 0 | 0 | NO SIGNALS — no ROI yet |
+| NCAA Men's Basketball | 622 | 16 | 0 | 0 | 16 | signals exist, all excluded (no valid price/outcome) |
+| NCAA Football | 565 | 0 | 0 | 0 | 0 | NO SIGNALS — no ROI yet |
+| Other | 494 | 0 | 0 | 0 | 0 | NO SIGNALS — no ROI yet |
+| Crypto | 137 | 0 | 0 | 0 | 0 | NO SIGNALS — no ROI yet |
+| Esports | 89 | 0 | 0 | 0 | 0 | NO SIGNALS — no ROI yet |
+| Weather | 40 | 0 | 0 | 0 | 0 | NO SIGNALS — no ROI yet |
+| NHL | 35 | 0 | 0 | 0 | 0 | NO SIGNALS — no ROI yet |
+| Perps/Futures | 9 | 0 | 0 | 0 | 0 | NO SIGNALS — no ROI yet |
+
+### 7. Gate configurations — top 5 of 144 frozen configs
+
+Frozen before outcomes were joined. **0 STABLE, 0 Bonferroni-significant** (α=0.000347). The config key reads: gate set | edge rule | edge threshold | disagreement limit | price band. The top rows are the same few games seen through several configs, so they are not independent evidence.
+
+| Rank | Config | Bets | Win % | Net P&L | ROI | Max drawdown | p | STABLE |
+|---:|---|---:|---:|---:|---:|---:|---:|---|
+| 1 | `k5\|prov+risk\|ev0.0\|disNone\|px0.1` | 11 | 45.5% | +$11.25 | +39.6% | $7.45 | 0.578 | no |
+| 2 | `k5\|prov+risk\|ev0.03\|disNone\|px0.1` | 11 | 45.5% | +$11.25 | +39.6% | $7.45 | 0.578 | no |
+| 3 | `k6\|prov+risk\|ev0.0\|disNone\|px0.1` | 11 | 45.5% | +$11.25 | +39.6% | $7.45 | 0.578 | no |
+| 4 | `k6\|prov+risk\|ev0.03\|disNone\|px0.1` | 11 | 45.5% | +$11.25 | +39.6% | $7.45 | 0.578 | no |
+| 5 | `k7\|prov+risk\|ev0.0\|disNone\|px0.1` | 11 | 45.5% | +$11.25 | +39.6% | $7.45 | 0.578 | no |
+
+### 8. Cross-check and reproduce it yourself
+
+Two independent code paths compute the same settled set. Both must agree:
+
+| Check | Primary (ROI analysis) | Cross-check (signal_roi) | Status | Note |
+|---|---:|---:|---|---|
+| settled signals | 63 | 63 | AGREE | same verified outcomes |
+| one-contract net P&L | -$1.65 | -$1.65 | AGREE | same rule: 1 contract, verified outcome, fee ASSUMED |
+| one-contract ROI | -5.2% | -5.1% | EXPLAINED | denominator: entry cost here vs entry cost + fee in signal_roi |
+| p-value (two-sided) | 0.656 | 0.654 | EXPLAINED | exact t (df=n−1) here vs normal approximation in signal_roi |
+
+```bash
+pip install -r requirements.txt
+bash scripts/reproduce_roi.sh                       # recompute everything + run the tests
+python3 -m savehumanity.roi_rank__sh6cae3694 --check   # ROI analysis: REPRODUCE OK / FAILED
+python3 -m savehumanity.signal_roi --verify            # cross-check: REPRODUCTION MATCH / FAILED
+python3 -m savehumanity.roi_front_page --check         # these tables match the artifacts
+python3 -m savehumanity.signal_roi --explain <id>      # trace one signal end to end
+```
+
+Fingerprints (pass/fail = `payload_sha256`): input `3f22c0c7f8ad4624…` (rows consumed) · result `bd6020b59530c6d8…` (numbers) · payload `a9b4f844dda880d4…`. Raw database byte hashes are informational only: the DB gains price ticks every cycle, and those do not change any ROI number.
+
+Full method, every table, the exclusions and the limits: `reports/ROI_ANALYSIS.md` · `reports/SIGNAL_ROI_RANKING.md` · `LIMITATIONS_AND_FLAGGED_REVIEW.md`.
+<!-- ROI-FRONT-PAGE:END -->
+
+_Everything below is dated session history. Older ROI numbers in those sections are superseded by the tables above, which are regenerated from the committed artifacts on every run._
+
+
 ## 2026-12-29 session arena/214a4f89 — **ROI you can read in 60 seconds, and reproduce**
 
 The ask was to make the ROI analysis simple to understand, reproducible, and to rank the

@@ -69,9 +69,25 @@ DEFAULT_FINALS = ROOT / "data" / "savehumanity.sqlite3"
 DEFAULT_MD = ROOT / "reports" / "ROI_ANALYSIS.md"
 DEFAULT_CSV = ROOT / "data" / "signal_roi_rankings__sh6cae3694.csv"
 DEFAULT_JSON = ROOT / "data" / "roi_rankings__sh6cae3694.json"
+DEFAULT_HISTORY = ROOT / "data" / "roi_history__b6306190.jsonl"
 
-# Fields excluded from the content-addressed payload hash (wall-clock only).
-VOLATILE_KEYS = ("ran_at_epoch", "ran_at_iso")
+# Fingerprint contract (same vocabulary as savehumanity/signal_roi.py):
+#   input_fingerprint  — the rows the analysis consumed (settled signals with
+#                        their resolution evidence, recorded demo trades, counts).
+#                        Changes only when consumed data changes.
+#   result_fingerprint — every number the analysis produced. Changes when the
+#                        data OR the code/assumptions change.
+#   payload_sha256     — hash of the two above; the single pass/fail value.
+# Raw file hashes and paths are RECORDED for audit but are NOT fingerprinted:
+# the live DB is rewritten by automation (new price ticks, ledger rows) and a
+# byte hash would fail although no ROI number moved (see FLAGGED-REVIEW).
+INPUT_KEYS = ("settled_signals", "demo_trades", "counts")
+INFORMATIONAL_KEYS = ("ran_at_epoch", "ran_at_iso", "db_path", "db_sha256",
+                      "finals_path", "finals_sha256")
+FINGERPRINT_KEYS = ("input_fingerprint", "result_fingerprint", "payload_sha256")
+FINGERPRINT_CONTRACT = ("input_fingerprint = rows consumed; result_fingerprint = numbers "
+                        "produced; payload_sha256 = hash of both (pass/fail). Raw DB/finals "
+                        "file hashes are informational and excluded.")
 
 FEE_RATE = 0.07  # ASSUMED (project frozen assumption); labeled in outputs
 
@@ -88,16 +104,45 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def payload_fingerprint(payload: dict) -> str:
-    """SHA-256 over the payload with wall-clock fields removed.
-
-    Two runs over the same committed databases must produce the same
-    fingerprint; that is what makes the report reproducible end-to-end.
-    """
-    scrubbed = {k: v for k, v in payload.items() if k not in VOLATILE_KEYS}
-    blob = json.dumps(scrubbed, sort_keys=True, separators=(",", ":"),
-                      default=str)
+def _canonical_sha(obj) -> str:
+    blob = json.dumps(obj, sort_keys=True, separators=(",", ":"), default=str)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def payload_fingerprints(payload: dict) -> dict:
+    """Input / result / combined fingerprints (see the contract above).
+
+    * ``input_fingerprint``  hashes ``INPUT_KEYS`` — what was consumed.
+    * ``result_fingerprint`` hashes every other non-informational key.
+    * ``payload_sha256``     hashes both.
+
+    Wall-clock fields and raw file hashes are excluded everywhere, so two runs
+    over the same consumed rows give identical fingerprints, and an unrelated
+    DB write (new price ticks, ledger rows) does not flip the check.
+    """
+    excluded = set(INFORMATIONAL_KEYS) | set(FINGERPRINT_KEYS)
+    inputs = {k: payload[k] for k in INPUT_KEYS if k in payload}
+    results = {k: v for k, v in payload.items()
+               if k not in excluded and k not in INPUT_KEYS}
+    input_fp = _canonical_sha(inputs)
+    result_fp = _canonical_sha(results)
+    return {"input_fingerprint": input_fp,
+            "result_fingerprint": result_fp,
+            "payload_sha256": _canonical_sha({"input": input_fp, "result": result_fp})}
+
+
+def payload_fingerprint(payload: dict) -> str:
+    """Single combined fingerprint (``payload_sha256``)."""
+    return payload_fingerprints(payload)["payload_sha256"]
+
+
+def _rel(path) -> str:
+    """Repo-relative path when inside the repo, else the path as given (never raises)."""
+    p = Path(path)
+    try:
+        return str(p.resolve().relative_to(ROOT))
+    except ValueError:
+        return str(p)
 
 
 def roi_pct(net_pnl: float, cost: float) -> float | None:
@@ -392,9 +437,9 @@ def compute(db_path: Path, finals_path: Path | None, base: Config | None = None)
         "ran_at_iso": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "fee_rate_assumed": FEE_RATE,
         "fee_label": "ASSUMED (price*(1-price) per contract); not verified vs live fee schedule",
-        "db_path": str(db_path.relative_to(ROOT)) if db_path.is_absolute() else str(db_path),
+        "db_path": _rel(db_path),
         "db_sha256": db_sha,
-        "finals_path": str(finals_path.relative_to(ROOT)) if finals_path and Path(finals_path).is_absolute() else (str(finals_path) if finals_path else None),
+        "finals_path": _rel(finals_path) if finals_path else None,
         "finals_sha256": finals_sha,
         "sources": list(sources),
         "counts": counts,
@@ -444,7 +489,8 @@ def compute(db_path: Path, finals_path: Path | None, base: Config | None = None)
         },
         "demo_trades": trades,
     }
-    payload["payload_sha256"] = payload_fingerprint(payload)
+    payload["fingerprint_contract"] = FINGERPRINT_CONTRACT
+    payload.update(payload_fingerprints(payload))
     return payload
 
 
@@ -645,7 +691,7 @@ def render_markdown(payload: dict) -> str:
     A("|---:|---|---:|---:|---:|---:|---:|---:|:--:|")
     for i, c in enumerate(g["top10"], 1):
         win = f"{100 * c['win_rate']:.1f}" if c["win_rate"] is not None else "n/a"
-        A(f"| {i} | `{c['config']}` | {c['n_bets']} | {win} | "
+        A(f"| {i} | `{str(c['config']).replace('|', chr(92) + '|')}` | {c['n_bets']} | {win} | "
           f"{c['net_pnl_usd']:+.2f} | {_fmt_pct(c['roi_pct'])} | "
           f"{c['max_drawdown_usd']:.2f} | {c['p_value'] if c['p_value'] is not None else 'n/a'} | "
           f"{'yes' if c['stable'] else 'no'} |")
@@ -714,10 +760,13 @@ def render_markdown(payload: dict) -> str:
     A("- Settlement linkage rules S1→S3→S2: frozen in `strategies_prereg/SH-5B82E809-SETTLEMENT-REPLAY-v2.json`")
     A("- Staking ladder: `savehumanity/staking.py` (confidence-tier units, whole-cent limit price)")
     A("")
-    A("Expected output of `--check`: `REPRODUCE OK: payload sha256 <same 64-hex>` and exit code 0. "
-      "Any change to the committed databases, the fee assumption, the staking ladder, or the "
-      "resolver flips the fingerprint and fails the check — that is deliberate. Regenerate "
-      "with the first command and commit the refreshed artifacts in the same PR.")
+    A("Expected output of `--check`: `REPRODUCE OK` and exit code 0. The check compares two "
+      "fingerprints: the **input fingerprint** (the signal, resolution and trade rows the analysis "
+      "consumed) and the **result fingerprint** (every number produced). A new price tick or ledger "
+      "row does NOT fail the check, because the raw DB bytes are informational only. A new settled "
+      "signal, a changed resolution, a fee/ladder/resolver change, or a code change DOES fail it, "
+      "and the failure message says which kind of drift it is. Regenerate with the first command "
+      "and commit the refreshed artifacts in the same PR.")
     A("")
     A("Determinism notes: the tables contain no wall-clock fields (run timestamp is excluded "
       "from `payload_sha256`); ranks are total orders with explicit tie-breakers; CSV uses "
@@ -752,7 +801,9 @@ def render_markdown(payload: dict) -> str:
     A(f"- counts: `{json.dumps(counts, sort_keys=True)}`")
     A(f"- distinct settled games={payload['distinct_settled_games']}, tickers={payload['distinct_settled_tickers']}, wins={payload['wins']}/{counts.get('settled', 0)}")
     A(f"- grid: {g['n_configs']} configs, {g['n_stable']} STABLE, {g['n_net_positive']} net-positive, {g['n_bonferroni_significant']} Bonferroni-significant (α={g['bonferroni_alpha']:.6f})")
-    A(f"- payload sha256 (numbers only, wall-clock excluded): `{payload['payload_sha256']}`")
+    A(f"- input fingerprint (rows consumed): `{payload['input_fingerprint']}`")
+    A(f"- result fingerprint (numbers produced): `{payload['result_fingerprint']}`")
+    A(f"- payload sha256 (pass/fail = hash of input + result; wall-clock and raw file hashes excluded): `{payload['payload_sha256']}`")
     A("- related frozen artifacts: `reports/SETTLEMENT_REPLAY__sh5b82e809.md`, "
       "`data/settlement_replay__sh5b82e809.json`, `strategies_prereg/SH-5B82E809-SETTLEMENT-REPLAY-v2.json`(+`.sha256`), "
       "`reports/STRATEGY_LEADERBOARD__sh4b843912.md`, `reports/RANKINGS.md`")
@@ -776,6 +827,17 @@ def _normalize_md(text: str) -> str:
     return re.sub(r"run at [^ ·]+ ·", "run at <VOLATILE> ·", text)
 
 
+def _mask_raw(text: str, raw_values) -> str:
+    """Blank the informational raw-file hashes (full and 16-char display form)
+    so a DB that gained unrelated rows does not fail the Markdown comparison.
+    Fingerprinted values (payload/input/result) are NOT masked."""
+    for v in raw_values:
+        if v:
+            text = text.replace(v, "<raw-file-sha256>")
+            text = text.replace(v[:16], "<raw-file-sha256>")
+    return _normalize_md(text)
+
+
 def _write_all(payload: dict, md_path: Path, csv_path: Path, json_path: Path) -> None:
     md_path.parent.mkdir(parents=True, exist_ok=True)
     csv_path.parent.mkdir(parents=True, exist_ok=True)
@@ -785,20 +847,65 @@ def _write_all(payload: dict, md_path: Path, csv_path: Path, json_path: Path) ->
     json_path.write_text(render_json(payload), encoding="utf-8", newline="\n")
 
 
+def history_entry(payload: dict) -> dict:
+    """Compact, comparable snapshot of one run (for the permanent leaderboard history)."""
+    h = payload["headline"]
+    return {
+        "ran_at_iso": payload["ran_at_iso"],
+        "input_fingerprint": payload["input_fingerprint"],
+        "result_fingerprint": payload["result_fingerprint"],
+        "settled": payload["counts"].get("settled", 0),
+        "games": payload["distinct_settled_games"],
+        "one_contract_net_usd": h["one_contract_net_total_usd"],
+        "stored_bet_roi_pct": h["stored_bet"]["roi_pct"],
+        "stored_bet_n": h["stored_bet"]["n"],
+        "all_settled_ladder_roi_pct": h["all_settled_ladder"]["roi_pct"],
+        "stable_configs": payload["gate_grid"]["n_stable"],
+        "bonferroni_significant_configs": payload["gate_grid"]["n_bonferroni_significant"],
+    }
+
+
+def append_history(payload: dict, path: Path = DEFAULT_HISTORY) -> bool:
+    """Append one line per DISTINCT result fingerprint (an unchanged run never duplicates).
+
+    The file is the audit trail for "did the ranking move, and when" — it is
+    append-only and never rewritten.
+    """
+    seen = set()
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                seen.add(json.loads(line).get("result_fingerprint"))
+    if payload["result_fingerprint"] in seen:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(history_entry(payload), sort_keys=True) + "\n")
+    return True
+
+
 def check(md_path: Path, csv_path: Path, json_path: Path,
           db_path: Path, finals_path: Path | None) -> int:
     """Recompute from the committed DBs and compare against committed artifacts."""
     failures: list[str] = []
     payload = compute(db_path, finals_path)
+    committed: dict = {}
 
     if not json_path.exists():
         failures.append(f"missing {json_path}")
     else:
         committed = json.loads(json_path.read_text(encoding="utf-8"))
-        if committed.get("payload_sha256") != payload["payload_sha256"]:
-            failures.append(
-                f"payload sha256 mismatch: committed {committed.get('payload_sha256')} "
-                f"!= recomputed {payload['payload_sha256']}")
+        # Name the drifted fingerprint so a reader knows what kind of change it is.
+        meaning = {
+            "input_fingerprint": "consumed rows changed (signals, resolutions, trades or counts)",
+            "result_fingerprint": "numbers changed with the same consumed rows (code or assumption drift)",
+            "payload_sha256": "combined fingerprint changed",
+        }
+        for name in FINGERPRINT_KEYS:
+            if committed.get(name) != payload[name]:
+                failures.append(
+                    f"{name} mismatch: committed {committed.get(name)} != "
+                    f"recomputed {payload[name]} — {meaning[name]}")
 
     if not csv_path.exists():
         failures.append(f"missing {csv_path}")
@@ -809,13 +916,17 @@ def check(md_path: Path, csv_path: Path, json_path: Path,
     if not md_path.exists():
         failures.append(f"missing {md_path}")
     else:
-        if _normalize_md(md_path.read_text(encoding="utf-8")) != \
-                _normalize_md(render_markdown(payload)):
+        committed_raw = [committed.get("db_sha256"), committed.get("finals_sha256")]
+        fresh_raw = [payload["db_sha256"], payload["finals_sha256"]]
+        if _mask_raw(md_path.read_text(encoding="utf-8"), committed_raw) != \
+                _mask_raw(render_markdown(payload), fresh_raw):
             failures.append(f"Markdown mismatch: {md_path}")
 
-    print(f"db sha256    : {payload['db_sha256']}")
-    print(f"finals sha256: {payload['finals_sha256']}")
-    print(f"payload sha256 (numbers only): {payload['payload_sha256']}")
+    print(f"input fingerprint : {payload['input_fingerprint']}")
+    print(f"result fingerprint: {payload['result_fingerprint']}")
+    print(f"payload sha256    : {payload['payload_sha256']}")
+    print(f"(informational) db sha256: {payload['db_sha256']}  "
+          f"finals sha256: {payload['finals_sha256']}")
     if failures:
         print("REPRODUCE FAILED:")
         for f in failures:
@@ -845,6 +956,8 @@ def main(argv: list[str] | None = None) -> int:
 
     payload = compute(args.db, args.finals)
     _write_all(payload, args.out_md, args.out_csv, args.out_json)
+    if append_history(payload, DEFAULT_HISTORY):
+        print(f"appended history: {_rel(DEFAULT_HISTORY)}")
     counts = payload["counts"]
     print(f"wrote {args.out_md.relative_to(ROOT) if args.out_md.is_absolute() else args.out_md}")
     print(f"wrote {args.out_csv.relative_to(ROOT) if args.out_csv.is_absolute() else args.out_csv}")
