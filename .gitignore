@@ -8,6 +8,7 @@ auth-check.log
 cycle.log
 daily.log
 .pytest_cache/
+.ruff_cache/
 *.egg-info/
 build/
 dist/

@@ -24,7 +24,19 @@ jobs:
       - name: Lint canonical package (ruff, config in pyproject.toml)
         run: python -m ruff check savehumanity/
       - name: Run test suite
-        run: python -m pytest tests/ -q
+        run: |
+          set -o pipefail
+          python -m pytest tests/ -q --tb=short -rf 2>&1 | tee /tmp/pytest.log
+      - name: Summarize test failures
+        if: failure()
+        run: |
+          {
+            echo "### Test failures (python ${{ matrix.python-version }})"
+            echo '```'
+            grep -E '^FAILED ' /tmp/pytest.log | head -n 40
+            grep -A 40 'short test summary' /tmp/pytest.log | tail -n 41
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Offline seed pipeline smoke run
         if: matrix.python-version == '3.11'
         # Fresh throwaway DB (session sh5b82e809): seed mode against the
