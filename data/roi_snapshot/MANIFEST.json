@@ -1,0 +1,38 @@
+{
+  "content_sha256": "bc4b44c64a2130de00f4d7170b16f9a269f826bc00ce5f932ea2fb22ed9b3222",
+  "exported_utc": "2026-12-29T06:11:22Z",
+  "file_sha256": "a3591a2d04a9911d13177a5796adedfdfd541558260189a87eed929b6989e5ab",
+  "integrity_note": "content_sha256 is the integrity anchor (row-level, portable). file_sha256 is informational and can differ across SQLite builds.",
+  "row_counts": {
+    "finals": 53,
+    "games": 90,
+    "market_resolutions": 27,
+    "markets": 85,
+    "signals": 297,
+    "simulations": 88,
+    "validation_gates": 2970
+  },
+  "selection": {
+    "finals": "all rows (table is tiny; resolver filters status/source itself)",
+    "full_tables": [
+      "signals",
+      "validation_gates",
+      "simulations",
+      "games"
+    ],
+    "ticker_filtered_tables": {
+      "market_resolutions": "rows whose ticker is a signals.ticker",
+      "markets": "rows whose ticker is a signals.ticker"
+    }
+  },
+  "snapshot_file": "data/roi_snapshot/roi_inputs.sqlite",
+  "source_db": {
+    "file_sha256": "dd56cf124df0bd120a28f2bedb849831054994aa1612ae94c5e2eb269fb3a24c",
+    "path": "data/savehumanity.db"
+  },
+  "source_finals": {
+    "file_sha256": "4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33",
+    "path": "data/savehumanity.sqlite3"
+  },
+  "spec_id": "SH-ROI-RANK-v1"
+}

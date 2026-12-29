@@ -1,0 +1,18 @@
+grouping,rank,group,n,wins,win_rate_pct,mean_entry_price,edge_pp,net_pnl_usd_1c,roi_pct,roi_ci95_lo,roi_ci95_hi,max_drawdown_usd_1c,p_value,bonferroni_significant,brier_model,brier_market,verdict
+signal_family,1,SH-STRAT-005-market-slate-neutral-fullgame-v1 / NBA moneyline,51,25,49.02,0.501,-1.08,-1.33,-5.19,-30.73,20.79,2.1165,0.594658,False,0.2048,0.2181,NOT_SIGNIFICANT
+strategy,1,SH-STRAT-005-market-slate-neutral-fullgame-v1,51,25,49.02,0.501,-1.08,-1.33,-5.19,-30.73,20.79,2.1165,0.594658,False,0.2048,0.2181,NOT_SIGNIFICANT
+validation_gates_passed,1,09 gates passed,6,3,50.0,0.2783,22.17,1.25,74.98,-44.08,165.73,0.3044,0.6397,False,0.2126,0.2708,INSUFFICIENT_N
+validation_gates_passed,2,08 gates passed,12,6,50.0,0.4,10.0,1.01,21.12,-39.91,84.02,1.0662,0.687723,False,0.2081,0.2146,NOT_SIGNIFICANT
+validation_gates_passed,3,06 gates passed,10,7,70.0,0.639,6.1,0.45,7.12,-41.76,49.86,1.4682,0.767468,False,0.2039,0.2212,NOT_SIGNIFICANT
+validation_gates_passed,4,07 gates passed,22,9,40.91,0.5582,-14.91,-3.62,-29.48,-63.12,2.16,3.4571,0.090104,False,0.2008,0.2093,NOT_SIGNIFICANT
+validation_gates_passed,5,10 gates passed,1,0,0.0,0.41,-41.0,-0.43,-104.13,-104.13,-104.13,0.0,,False,0.2137,0.16,INSUFFICIENT_N
+entry_price_band,1,b) 0.25-0.40,16,7,43.75,0.3144,12.31,1.73,34.41,-42.73,111.37,1.3406,0.498823,False,0.2203,0.2444,NOT_SIGNIFICANT
+entry_price_band,2,e) >=0.75,6,6,100.0,0.7583,24.17,1.37,30.18,28.53,31.3,0.0,0.0,True,0.1518,0.0732,INSUFFICIENT_N
+entry_price_band,3,d) 0.60-0.75,15,8,53.33,0.652,-11.87,-2.02,-20.62,-62.07,19.68,2.8781,0.420334,False,0.2401,0.2893,NOT_SIGNIFICANT
+entry_price_band,4,c) 0.40-0.60,13,4,30.77,0.4746,-16.69,-2.39,-38.77,-86.4,13.39,2.3378,0.045789,False,0.1798,0.1705,NOT_SIGNIFICANT
+entry_price_band,5,a) <0.25,1,0,0.0,0.02,-2.0,-0.02,-106.86,-106.86,-106.86,0.0,,False,0.068,,INSUFFICIENT_N
+decision,1,BET,10,4,40.0,0.3,10.0,0.86,28.7,-70.43,122.56,1.0662,0.826161,False,0.2147,0.2458,NOT_SIGNIFICANT
+decision,2,REJECT,41,21,51.22,0.55,-3.78,-2.19,-9.7,-34.52,15.16,2.3778,0.410571,False,0.2024,0.212,NOT_SIGNIFICANT
+settlement_source,1,S1_kalshi_resolution,51,25,49.02,0.501,-1.08,-1.33,-5.19,-30.73,20.79,2.1165,0.594658,False,0.2048,0.2181,NOT_SIGNIFICANT
+confidence_tier,1,Low (0.25u),20,9,45.0,0.34,11.0,1.91,28.03,-31.5,85.12,1.6974,0.590202,False,0.2167,0.2391,NOT_SIGNIFICANT
+confidence_tier,2,none (not staked),31,16,51.61,0.6048,-8.87,-3.23,-17.24,-42.93,8.7,3.5846,0.082786,False,0.1971,0.2052,NOT_SIGNIFICANT

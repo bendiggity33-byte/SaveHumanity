@@ -9,6 +9,27 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## ROI ranking — reproducible, ranked by signal (session f69e0ab2, spec SH-ROI-RANK-v1)
+
+**One command reproduces the ROI analysis and the leaderboard from a content-hashed snapshot:**
+
+```bash
+pip install -r requirements.txt
+bash scripts/reproduce_roi.sh        # verify snapshot -> settle -> rank -> byte-compare to committed outputs
+```
+
+- **Read first:** [`reports/ROI_RANKING.md`](reports/ROI_RANKING.md) — plain-English leaderboard of signal
+  families, gate counts, price bands, BET vs REJECT, strategies, sources, confidence tiers, with ROI, 95% CI,
+  drawdown, p-value and a verdict on every row. Rows with n below 10 are listed with **no ranking claim**.
+- **Why a snapshot:** the live `data/savehumanity.db` changes every Actions cycle, so the frozen v2 replay's
+  DB hash no longer matches and it refuses to run. `data/roi_snapshot/` freezes the exact rows the settlement
+  and staking logic reads; `MANIFEST.json` pins a row-level content sha256 that `verify` checks before any ranking.
+- **Code:** `savehumanity/roi_rank.py` (reuses the replay's own resolver, ladder and metrics, so numbers cannot
+  drift from the frozen analysis). Tests: `tests/test_roi_rank.py` (26 tests, incl. byte-for-byte reproduction).
+- **Current result (honest):** 51 settled signals (14 games, one league: NBA moneyline). All settled, 1 contract
+  each: ROI **−5.2%**, 95% CI **[−30.7%, +20.8%]**, not significant. Stored-BET ladder: +$2.13 on $23.70 (10 bets),
+  p = 0.83. No family clears the minimum sample; no signal is promotable.
+
 ## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay
 
 - **P0: every Kalshi GET was HTTP 410 `read_endpoint_moved`** (Kalshi split demo

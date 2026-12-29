@@ -1,0 +1,69 @@
+{
+  "spec_id": "SH-ROI-RANK-v1",
+  "session": "arena/f69e0ab2-savehumanity (Kalshi GitHub 4.0 ROI-ranking directive)",
+  "frozen_at_utc": "2026-12-29T00:00:00Z",
+  "status": "FROZEN before any ranking table was produced by roi_rank. This spec is never edited after freeze; changes are a new spec_id.",
+  "purpose": "Make the realized-ROI analysis reproducible from a pinned, content-hashed input snapshot and rank every signal family, gate count, price band and decision bucket by ROI with its uncertainty and sample size.",
+  "input": {
+    "snapshot_dir": "data/roi_snapshot",
+    "manifest": "data/roi_snapshot/MANIFEST.json",
+    "verification": "roi_rank refuses to run unless the recomputed canonical content sha256 of the snapshot equals MANIFEST.content_sha256.",
+    "why_snapshot": "data/savehumanity.db is a live, tracked file that changes every Actions cycle; the frozen v2 replay spec pins its file hash, so the original analysis could no longer be re-run against the live DB. The snapshot freezes exactly the rows the settlement and staking logic reads."
+  },
+  "population": {
+    "signals": "every row of signals (decision BET or REJECT) in the snapshot",
+    "seed_exclusion": "tickers containing -SEED- or games.source = SEED_SYNTHETIC are excluded (same rule as SH-5B82E809-SETTLEMENT-REPLAY-v2)",
+    "settlement_sources": "S1 market_resolutions.result, then S3 main-DB games final, then S2 ESPN finals (first match wins; lookahead-tainted evidence excludes the signal entirely). Same resolver as settlement_replay__sh5b82e809.resolve_signal.",
+    "unit": "1 contract per signal (signal-quality view, maximises n). A second view replays the stored BET ladder (confidence_tier_units + order_plan) for signals actually emitted as BET."
+  },
+  "return_definition": {
+    "payoff": "1.0 if the held side wins else 0.0",
+    "gross_per_contract": "payoff - entry_price_usd",
+    "fee_per_contract": "0.07 * price * (1 - price)  [ASSUMED Kalshi-style fee; labelled ASSUMED everywhere]",
+    "net_per_contract": "gross_per_contract - fee_per_contract",
+    "roi_pct": "100 * sum(net_per_contract) / sum(entry_price_usd) over the group (ROI on capital at risk)",
+    "win_rate": "wins / n",
+    "edge_pp": "100 * (win_rate - mean entry_price_usd)  — realized win rate minus the market-implied probability paid",
+    "max_drawdown_usd": "peak-to-trough drawdown of cumulative net PnL, signals ordered by evidence timestamp",
+    "t_stat_p_value": "one-sample t-test on per-signal net return (net_per_contract / entry_price), two-sided, df = n-1",
+    "roi_ci95": "percentile bootstrap 95% CI of roi_pct, resampling signals with replacement",
+    "brier": "mean squared error of model_prob vs outcome, and of market_prob vs outcome"
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20261229,
+    "method": "random.Random(seed); integer resample indices; ratio-of-sums ROI per resample"
+  },
+  "ranking_rules": {
+    "primary_ranking_key": "roi_pct descending, then n descending, then group label ascending",
+    "min_n_for_ranking_claim": 10,
+    "verdict_rules": [
+      "n < min_n_for_ranking_claim -> INSUFFICIENT_N (listed, never called profitable)",
+      "roi_ci95 lower bound > 0 -> POSITIVE_CI (still requires out-of-sample confirmation)",
+      "roi_ci95 upper bound < 0 -> NEGATIVE_CI",
+      "otherwise -> NOT_SIGNIFICANT"
+    ],
+    "bonferroni": "reported as an extra column: alpha = 0.05 / number_of_groups_in_that_table"
+  },
+  "groupings": [
+    "signal_family = strategy_id x league-market (e.g. KXNBAGAME = NBA moneyline)",
+    "strategy_id",
+    "validation_gates_passed (count of the 12 canonical gates that passed; 0-12)",
+    "entry_price_band: <0.25, 0.25-0.40, 0.40-0.60, 0.60-0.75, >=0.75",
+    "decision: BET vs REJECT (does the gate system add value over the raw model?)",
+    "settlement_source: S1 / S3 / S2",
+    "confidence_tier (1.0u / 0.5u / 0.25u / none) from staking.confidence_tier_units"
+  ],
+  "ladder_view": {
+    "population": "settled signals with decision = BET",
+    "staking": "staking.confidence_tier_units + staking.order_plan with base Config (unit_usd, max_units, max_contracts)",
+    "reported": "n_bets, win_rate, total_net_pnl_usd, cost, ROI on cost, max drawdown, p-value"
+  },
+  "outputs": [
+    "reports/ROI_RANKING.md (plain-language leaderboard, human readable)",
+    "data/roi_ranking.json (full machine payload incl. spec sha256 and snapshot content sha256)",
+    "data/roi_ranking.csv (one row per group per grouping)",
+    "data/roi_settled_signals.csv (per-signal audit ledger the ranking is computed from)"
+  ],
+  "deviation_policy": "Any deviation (missing source, hash mismatch, code change to a metric) is written into the report header, never silently applied."
+}
