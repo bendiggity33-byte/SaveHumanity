@@ -2,19 +2,22 @@
   "counts": {
     "demo_trades": 24,
     "markets_by_category": {
-      "NBA": 46,
+      "Crypto": 80,
+      "NBA": 52,
       "NCAA Football": 14,
       "NCAA Men's Basketball": 32,
       "NCAA Women's Basketball": 34,
-      "NFL": 26,
+      "NFL": 28,
       "Other": 2,
       "Perps/Futures": 1
     },
-    "markets_resolved_with_price": 155,
-    "signals_bet": 10,
-    "signals_settled": 51
+    "markets_resolved_with_price": 243,
+    "resolution_conflicts": 0,
+    "settlements_from_captures": 651,
+    "signals_bet": 11,
+    "signals_settled": 57
   },
-  "dataset_sha256": "054390b6e5148ebb5e36581687972265b18f423183795dbf45c1d8c1c86b8f6c",
+  "dataset_sha256": "4a4883189fe8f1487b8ef81074d31ee34c901bace5afec298764b832f9e99828",
   "fee_rate": 0.07,
   "market_gates": [
     {
@@ -50,16 +53,26 @@
   ],
   "min_provisional_n": 10,
   "min_ranked_n": 30,
-  "rankings_sha256": "57ab27f8e0f2a1725ef3ad208455570723301f1b6934729268327ab7cebfcb18",
+  "rankings_sha256": "b1fb81720677a4d2aa74585380c194450cce9c2f70ea8edddbf559b3bcafef50",
+  "resolution_provenance": {
+    "canonical_db_tickers": 4160,
+    "capture_records": {
+      "sh8b3f2a9c_74c494d2_resolutions.jsonl": 723
+    },
+    "conflicts": [],
+    "supplemental_capture_tickers": 651
+  },
   "rows_emitted": {
     "demo": 1,
     "markets": 57,
-    "signals": 25
+    "signals": 28
   },
   "skipped": {
-    "markets": {},
+    "markets": {
+      "no_close_time": 62
+    },
     "signals": {
-      "no_verified_settlement": 246
+      "no_verified_settlement": 240
     }
   },
   "sources": {
@@ -67,5 +80,5 @@
     "canonical_db": "data/savehumanity.db",
     "time_price_archive": "data/sh8b3f2a9c_8753329b_time_price.jsonl"
   },
-  "spec": "roi-v1"
+  "spec": "roi-v1.1"
 }

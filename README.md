@@ -12,7 +12,7 @@ decision, ROI by event type, correlations, lessons, and open questions.
 ## 2026-12-29 session sh_d59ba290 — ROI made simple, reproducible, and rankable
 
 - **One ROI pipeline replaces the pile of one-off numbers.** `savehumanity/roi.py`
-  (spec `roi-v1`, frozen in `docs/ROI_METHOD.md`) defines a bet exactly once —
+  (spec `roi-v1.1`, frozen in `docs/ROI_METHOD.md`) defines a bet exactly once —
   1 contract, entry at the executable ask (`1 − bid` for NO), 7% fee on
   `p × (1 − p)`, hold to settlement — and derives every figure from it.
   `build` freezes a hashed dataset, `rank` recomputes, `verify` fails loudly if
@@ -25,13 +25,17 @@ decision, ROI by event type, correlations, lessons, and open questions.
   bound**, not raw ROI; `RANKED` needs n ≥ 30; identical bet sets collapsed
   before Benjamini–Hochberg. A 3-bet fluke cannot top the board by construction.
 - **The autopsy that kills the old numbers:** buying YES on every resolved market
-  shows **+30.8%** if the backtest allows a `$0.00` entry and **−3.9%** at the
-  executable ask. 41 of 155 markets had a last price of exactly $0.00 — those
+  shows **+28.7%** if the backtest allows a `$0.00` entry and **−3.9%** at the
+  executable ask. 121 of 243 markets had a last price of exactly $0.00 — those
   "free contracts" were the edge. This is now a permanent diagnostic table.
-- **Current honest result:** 51 settled model signals, `BET` +27.4% (n=10) vs
-  `REJECT` −9.4% (n=41), whole-signal ROI −5.0% (90% CI −25% … +15%), Brier
-  0.2048. Nothing is promotable at this n; the constraint is settlements, not
-  gate tuning.
+- **Do-nothing baseline:** buying both sides of every resolved market at
+  executable prices loses **−3.2%** over 236 bets. Any strategy that does not
+  beat that is worse than nothing.
+- **Current honest result:** 57 settled model signals, `BET` +19.0% (n=11) vs
+  `REJECT` −8.0% (n=46), whole-signal ROI −4.9%, Brier 0.2048. 0 of 20 groups
+  with n ≥ 30 is both profitable and survives multiple-testing correction.
+  Nothing is promotable at this n; the constraint is settlements, not gate
+  tuning (240 of 297 signals are still unresolved).
 
 ## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay
 

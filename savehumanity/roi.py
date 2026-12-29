@@ -65,7 +65,7 @@ from typing import Any, Callable, Iterable, Sequence
 # --------------------------------------------------------------------------
 # Frozen constants. Changing any of these changes the spec → bump ROI_SPEC_VERSION.
 # --------------------------------------------------------------------------
-ROI_SPEC_VERSION = "roi-v1"
+ROI_SPEC_VERSION = "roi-v1.1"
 FEE_RATE = 0.07                  # repo standard Kalshi fee model, per contract
 MIN_RANKED_N = 30                # settled bets required before a row is RANKED
 MIN_PROVISIONAL_N = 10           # below this a row is INSUFFICIENT
@@ -77,6 +77,15 @@ SEED = 20261229                  # global deterministic seed
 ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT / "data" / "savehumanity.db"
 TIME_PRICE_ARCHIVE = ROOT / "data" / "sh8b3f2a9c_8753329b_time_price.jsonl"
+
+# Timestamped, self-contained settlement captures that live in the repo but were never
+# ingested into ``market_resolutions``. They are treated as a *supplementary* verified
+# source: the canonical DB always wins, a capture may only fill a gap, and any
+# disagreement is reported as a conflict rather than silently resolved. Without this the
+# engine silently ignored settled games whose resolutions only exist in these files.
+SUPPLEMENTARY_RESOLUTION_CAPTURES: tuple[Path, ...] = (
+    ROOT / "data" / "sh8b3f2a9c_74c494d2_resolutions.jsonl",
+)
 DATASET_PATH = ROOT / "data" / "roi" / "roi_dataset_v1.json"
 HISTORY_PATH = ROOT / "data" / "roi" / "roi_history.jsonl"
 OUT_DIR = ROOT / "reports" / "roi"
@@ -340,6 +349,55 @@ def _resolutions(conn: sqlite3.Connection) -> dict[str, dict]:
     return out
 
 
+def load_supplementary_resolutions(paths: Sequence[Path] | None = None
+                                   ) -> tuple[dict[str, dict], list[dict], dict]:
+    """Read timestamped ``finalized`` captures.
+
+    Returns ``(resolutions, conflicts, counts)``. The caller merges these *under* the
+    canonical DB — a capture can never override a stored settlement, only fill a hole.
+    """
+    paths = tuple(paths if paths is not None else SUPPLEMENTARY_RESOLUTION_CAPTURES)
+    found: dict[str, dict] = {}
+    conflicts: list[dict] = []
+    counts: dict[str, int] = {}
+    for path in paths:
+        if not path.exists():
+            continue
+        n = 0
+        with path.open("r", encoding="utf-8", errors="replace") as handle:
+            for line in handle:
+                line = line.strip()
+                if not line or "{" not in line:
+                    continue
+                try:
+                    rec = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                result = str(rec.get("result") or rec.get("resolved_yes_no") or "").strip().lower()
+                ticker = rec.get("ticker")
+                status = str(rec.get("status") or "finalized").strip().lower()
+                if not ticker or result not in ("yes", "no") or status != "finalized":
+                    continue
+                n += 1
+                if ticker in found and found[ticker]["result"] != result:
+                    conflicts.append({"ticker": ticker, "path": path.name,
+                                      "kept": found[ticker]["result"], "discarded": result,
+                                      "reason": "two captures disagree"})
+                    continue
+                found.setdefault(ticker, {
+                    "result": result,
+                    "close_ts": _close_ts(rec.get("close_time")),
+                    "close_time": rec.get("close_time"),
+                    "category": rec.get("category"),
+                    "series": ticker.split("-")[0],
+                    "title": rec.get("title"),
+                    "source": f"capture:{path.name}",
+                    "retrieved_at": _f(rec.get("detected_at")),
+                })
+        counts[path.name] = n
+    return found, conflicts, counts
+
+
 def load_signals(conn: sqlite3.Connection, res: dict[str, dict]) -> tuple[list[dict], dict]:
     """Model signals that meet a verified settlement. Only direct ticker matches."""
     gates: dict[int, dict[str, bool]] = defaultdict(dict)
@@ -391,9 +449,10 @@ def load_signals(conn: sqlite3.Connection, res: dict[str, dict]) -> tuple[list[d
             "gate_map": {k: int(v) for k, v in sorted(gate_map.items())},
             "result": resolution["result"],
             "close_ts": resolution["close_ts"],
-            "category": resolution["category"],
+            "category": resolution["category"] or "unknown",
             "series": resolution["series"],
-            "resolution_source": "direct",
+            "resolution_source": ("canonical_db" if str(resolution.get("source", "")).startswith("kalshi")
+                                  else str(resolution.get("source") or "canonical_db")),
         })
     return rows, dict(skipped)
 
@@ -450,11 +509,21 @@ def load_market_panel(conn: sqlite3.Connection, res: dict[str, dict],
                       archive_path: Path | None = None) -> tuple[list[dict], dict]:
     """Every resolved market with at least one observation before its close."""
     obs = _price_observations(conn, res, archive_path)
+    # A supplementary settlement capture may carry no close_time; the markets table
+    # does. Use it rather than dropping a market that has both a price and an outcome.
+    market_close: dict[str, float | None] = {}
+    try:
+        for row in conn.execute(
+                "SELECT ticker, close_time FROM markets WHERE close_time IS NOT NULL"):
+            if row["ticker"] in obs and row["ticker"] not in market_close:
+                market_close[row["ticker"]] = _close_ts(row["close_time"])
+    except sqlite3.OperationalError:   # very old DB without a markets table
+        market_close = {}
     rows: list[dict] = []
     skipped = defaultdict(int)
     for ticker, series in obs.items():
         resolution = res[ticker]
-        close_ts = resolution["close_ts"]
+        close_ts = resolution["close_ts"] or market_close.get(ticker)
         if close_ts is None:
             skipped["no_close_time"] += 1
             continue
@@ -472,7 +541,7 @@ def load_market_panel(conn: sqlite3.Connection, res: dict[str, dict],
             "event": "-".join(ticker.split("-")[:-1]),
             "team": ticker.split("-")[-1],
             "series": resolution["series"],
-            "category": resolution["category"],
+            "category": resolution["category"] or "unknown",
             "result": resolution["result"],
             "close_ts": close_ts,
             "n_ticks": len(pre),
@@ -524,15 +593,51 @@ def load_demo_trades(conn: sqlite3.Connection) -> list[dict]:
 # --------------------------------------------------------------------------
 # dataset build
 # --------------------------------------------------------------------------
+def _backfill_categories(conn: sqlite3.Connection, *groups: list[dict]) -> None:
+    """Fill a missing category from the markets table, then from the repo's verified
+    series→category map (``config.categorize_series``). Never invents a label: the
+    fallback maps a *series prefix* that already has a documented mapping, and anything
+    still unknown stays ``Other`` exactly as the ingest path would leave it.
+    """
+    try:
+        from .config import Config, categorize_series
+        cfg = Config()
+    except Exception:  # pragma: no cover - config is always importable in-tree
+        return
+    known: dict[str, str] = {}
+    for row in conn.execute("SELECT ticker, category FROM markets WHERE category IS NOT NULL"):
+        known.setdefault(row["ticker"], row["category"])
+    for group in groups:
+        for row in group:
+            category = row.get("category")
+            if category and category != "unknown":
+                continue
+            ticker = row.get("ticker") or ""
+            row["category"] = known.get(ticker) or categorize_series(ticker, cfg)
+
+
 def build_dataset(conn: sqlite3.Connection | None = None,
-                  archive_path: Path | None = None) -> dict:
+                  archive_path: Path | None = None,
+                  capture_paths: Sequence[Path] | None = None) -> dict:
     """Freeze the verified dataset. Deterministic: same inputs → same hash."""
     own = conn is None
     conn = conn or _connect()
     try:
         res = _resolutions(conn)
+        extra, conflicts, capture_counts = load_supplementary_resolutions(capture_paths)
+        from_db = len(res)
+        for ticker, record in extra.items():
+            if ticker in res:
+                if res[ticker]["result"] != record["result"]:
+                    conflicts.append({"ticker": ticker, "path": record["source"],
+                                      "kept": res[ticker]["result"],
+                                      "discarded": record["result"],
+                                      "reason": "capture disagrees with canonical DB"})
+                continue
+            res[ticker] = record
         signals, sig_skipped = load_signals(conn, res)
         markets, mkt_skipped = load_market_panel(conn, res, archive_path)
+        _backfill_categories(conn, signals, markets)
         trades = load_demo_trades(conn)
     finally:
         if own:
@@ -551,8 +656,10 @@ def build_dataset(conn: sqlite3.Connection | None = None,
             "markets_resolved_with_price": len(markets),
             "markets_by_category": dict(sorted(
                 {c: sum(1 for m in markets if m["category"] == c)
-                 for c in {m["category"] for m in markets}}.items())),
+                 for c in sorted({str(m["category"]) for m in markets})}.items())),
             "demo_trades": len(trades),
+            "settlements_from_captures": len(res) - from_db,
+            "resolution_conflicts": len(conflicts),
         },
         "skipped": {"signals": sig_skipped, "markets": mkt_skipped},
         "sources": {
@@ -561,6 +668,12 @@ def build_dataset(conn: sqlite3.Connection | None = None,
                                    if TIME_PRICE_ARCHIVE.exists() else None),
             "archive_sha256": (hashlib.sha256(TIME_PRICE_ARCHIVE.read_bytes()).hexdigest()
                                if TIME_PRICE_ARCHIVE.exists() else None),
+        },
+        "resolution_provenance": {
+            "canonical_db_tickers": from_db,
+            "supplemental_capture_tickers": len(res) - from_db,
+            "capture_records": capture_counts,
+            "conflicts": conflicts,
         },
         "dataset_sha256": canonical_hash(core),
         **core,

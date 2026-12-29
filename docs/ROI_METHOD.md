@@ -1,8 +1,14 @@
-# ROI METHOD — frozen specification `roi-v1`
+# ROI METHOD — frozen specification `roi-v1.1`
 
 **UID:** sh-d59ba290-roi-v1 · **Engine:** `savehumanity/roi.py` · **Renderer:** `savehumanity/roi_report.py`
-**Frozen:** 2026-12-29. Any change to a rule below requires a new spec version (`roi-v2`) and a
-new frozen dataset. Numbers produced under `roi-v1` must always be reproducible under `roi-v1`.
+**Frozen:** 2026-12-29. Any change to a rule below requires a new spec version and a new frozen
+dataset. Numbers produced under a spec version must always be reproducible under that version.
+
+* `roi-v1` — initial spec (canonical-DB settlements only).
+* `roi-v1.1` — **current.** Adds supplementary timestamped settlement captures (see §2.1) and a
+  `markets.close_time` fallback for markets whose settlement came from a capture. Raised the
+  evidence base from 51 to 57 settled signals and from 155 to 243 resolved markets without
+  changing a single measurement rule.
 
 ---
 
@@ -35,9 +41,24 @@ ranking key, and **one** reproducibility contract. Everything else is a view ove
 | PnL | `payout − entry − fee` | — |
 | ROI | `PnL ÷ (entry + fee)` | Capital actually at risk, fee included |
 
-**Settlement source.** Only `market_resolutions.result ∈ {yes, no}` counts. Derived or inferred
+**Settlement source.** Only a recorded `result ∈ {yes, no}` counts. Derived or inferred
 settlements are never used. A signal without a matching verified resolution is dropped and counted
 in `dataset.skipped`.
+
+**2.1 Supplementary settlement captures (`roi-v1.1`).**
+Some finalized resolutions exist in the repository's own timestamped capture files but were never
+ingested into `market_resolutions` — for example a full NBA game with 460 archived price ticks and
+no stored settlement. `SUPPLEMENTARY_RESOLUTION_CAPTURES` reads those files and merges them **under**
+the canonical DB:
+
+* a record is used only when `status == 'finalized'` and `result ∈ {yes, no}`;
+* the canonical DB **always wins** — a capture may only fill a gap, never overwrite;
+* any disagreement is written to `dataset.resolution_provenance.conflicts` and reported, never
+  silently resolved;
+* when a capture carries no `close_time`, the `markets.close_time` for that ticker is used instead
+  (a lookup, not an inference);
+* every signal and market row records `resolution_source`, so a reader can always tell where its
+  outcome came from.
 
 **No lookahead.** The entry observation must satisfy `ts ≤ close_time`. A test
 (`test_observations_after_close_never_enter_the_panel`) pins this.
@@ -48,8 +69,8 @@ in `dataset.skipped`.
 
 | Tier | Source | What it answers | Current n |
 |---|---|---|---|
-| `signal` | `signals` ⋈ `market_resolutions` | Did the model's own signals make money? | 51 settled |
-| `market` | resolved markets with a pre-close observation | Does an edge survive without the model? | 155 markets |
+| `signal` | `signals` ⋈ verified resolutions | Did the model's own signals make money? | 57 settled (11 BET) |
+| `market` | resolved markets with a pre-close observation | Does an edge survive without the model? | 243 markets |
 | `demo` | `trades` with `source='kalshi_demo'`, status closed/settled | What did the money we committed actually do? | 2 realised |
 
 Tier `market` exists specifically to be a **control**: if a "model edge" also shows up in a rule
@@ -132,11 +153,12 @@ python -m savehumanity.roi all      # build + rank
 
 ## 7. Known limitations (do not paper over these)
 
-1. **Sample size.** 51 settled signals and 155 resolved markets is not enough to certify any model
+1. **Sample size.** 57 settled signals and 243 resolved markets is not enough to certify any model
    group. The only `RANKED` groups are market-tier baselines, which exist to show what losing looks
    like.
-2. **Coverage.** 246 of 297 signals have no verified settlement yet. Five team-sport categories have
-   settlements; only NBA has settled model signals.
+2. **Coverage.** 240 of 297 signals have no verified settlement yet. Eight categories have resolved
+   markets with prices (NBA, NFL, NCAA Football, NCAA Men's/Women's Basketball, Crypto, Other,
+   Perps/Futures); only NBA has settled model signals.
 3. **Execution realism.** Queue position, partial fills, market impact and order latency are not
    modelled. Simulated ROI is an upper bound on live ROI.
 4. **Prices are observations, not fills.** A tick proves a quote existed, not that it was available
@@ -152,3 +174,4 @@ python -m savehumanity.roi all      # build + rank
 | Version | Date | Change |
 |---|---|---|
 | `roi-v1` | 2026-12-29 | Initial frozen spec: single bet definition, three tiers, six market gates, LCB ranking, seeded bootstraps, de-duplication before BH, `build`/`rank`/`verify` CLI |
+| `roi-v1.1` | 2026-12-29 | Supplementary timestamped settlement captures merged under the canonical DB (DB wins, conflicts reported); `markets.close_time` fallback; category backfill from the markets table then `config.categorize_series`. Evidence base 51→57 signals and 155→243 markets. No measurement rule changed. |

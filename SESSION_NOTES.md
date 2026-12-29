@@ -14,24 +14,29 @@ _Newest session first. `scripts/build_master_links.py` injects this file verbati
   definition, one fee model (`7% × p × (1−p)`), one settlement rule, three never-blended tiers
   (signals / market-control / demo). CLI: `build` · `rank` · `verify` · `all`.
 - **Reproducibility:** `data/roi/roi_dataset_v1.json` is frozen with
-  `dataset_sha256 = 054390b6e5148ebb5e36581687972265b18f423183795dbf45c1d8c1c86b8f6c`.
+  `dataset_sha256 = 4a4883189fe8f1487b8ef81074d31ee34c901bace5afec298764b832f9e99828`.
   `verify` re-derives it from the live DB and exits non-zero on drift. Two consecutive `rank`
   passes are byte-identical across all six artifacts (asserted in CI).
   One command: `python -m savehumanity.roi all` (or `scripts/run_roi__sh_d59ba290.py`).
 - **Plain-English output:** [`reports/ROI_SIMPLE.md`](./reports/ROI_SIMPLE.md) and
   [`reports/roi_dashboard.html`](./reports/roi_dashboard.html); machine-readable
   [`reports/roi/`](./reports/roi/).
-- **Autopsy result (the headline finding):** buy-YES on every resolved market returns **+30.8%**
-  if `$0.00` entries are allowed, **−3.2%** at mid with a positive price, **−3.9%** at the
-  executable ask. 41 of 155 markets had a last observed price of exactly $0.00 — a fake free
+- **Autopsy result (the headline finding):** buy-YES on every resolved market returns **+28.7%**
+  if `$0.00` entries are allowed, **−3.1%** at mid with a positive price, **−3.9%** at the
+  executable ask. 121 of 243 markets had a last observed price of exactly $0.00 — a fake free
   contract. The engine now refuses any entry outside `(0, 1)` and prices market tests off the
   executable side of the book.
 - **Ranking discipline:** sorted by the 5th-percentile bootstrap ROI lower bound (not raw ROI),
   `RANKED` at n ≥ 30, identical bet sets collapsed before Benjamini–Hochberg. Ranking by raw ROI
   is what let 2–3 bet groups top earlier boards.
-- **Current honest numbers:** 51 settled model signals → whole-signal ROI −5.0% (90% CI −25% …
-  +15%); `BET` +27.4% (n=10) vs `REJECT` −9.4% (n=41), spread +36.9%; Brier 0.2048 (better than a
-  coin flip); 0 of 17 groups with n ≥ 30 both profitable and q<0.10. Demo tier: 2 realised trades.
+- **Current honest numbers:** 57 settled model signals → whole-signal ROI −4.9%; `BET` +19.0%
+  (n=11) vs `REJECT` −8.0% (n=46), spread +27.0%; Brier 0.2048 (better than a coin flip); 0 of 20
+  groups with n ≥ 30 both profitable and q<0.10. Demo tier: 2 realised trades.
+- **Data-coverage fix (`roi-v1.1`):** the canonical DB was missing finalized resolutions that exist
+  in `data/sh8b3f2a9c_74c494d2_resolutions.jsonl` — including a full NBA game with 460 archived
+  price ticks and no stored settlement. The engine now merges such timestamped captures *under*
+  the DB (DB always wins, conflicts reported, `resolution_source` recorded on every row). Evidence
+  base: 51→57 settled signals, 155→243 resolved markets, 0 conflicts.
 - **Tests:** 35 new tests in [`tests/test_roi__sh_d59ba290.py`](./tests/test_roi__sh_d59ba290.py)
   pin the arithmetic, the no-impossible-fills rule, the no-lookahead rule, the de-duplication, the
   anti-fluke ranking guardrail and hash stability. Full suite green.

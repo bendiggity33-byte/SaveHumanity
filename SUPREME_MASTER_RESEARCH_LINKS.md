@@ -24,24 +24,29 @@ _Newest session first. `scripts/build_master_links.py` injects this file verbati
   definition, one fee model (`7% × p × (1−p)`), one settlement rule, three never-blended tiers
   (signals / market-control / demo). CLI: `build` · `rank` · `verify` · `all`.
 - **Reproducibility:** `data/roi/roi_dataset_v1.json` is frozen with
-  `dataset_sha256 = 054390b6e5148ebb5e36581687972265b18f423183795dbf45c1d8c1c86b8f6c`.
+  `dataset_sha256 = 4a4883189fe8f1487b8ef81074d31ee34c901bace5afec298764b832f9e99828`.
   `verify` re-derives it from the live DB and exits non-zero on drift. Two consecutive `rank`
   passes are byte-identical across all six artifacts (asserted in CI).
   One command: `python -m savehumanity.roi all` (or `scripts/run_roi__sh_d59ba290.py`).
 - **Plain-English output:** [`reports/ROI_SIMPLE.md`](./reports/ROI_SIMPLE.md) and
   [`reports/roi_dashboard.html`](./reports/roi_dashboard.html); machine-readable
   [`reports/roi/`](./reports/roi/).
-- **Autopsy result (the headline finding):** buy-YES on every resolved market returns **+30.8%**
-  if `$0.00` entries are allowed, **−3.2%** at mid with a positive price, **−3.9%** at the
-  executable ask. 41 of 155 markets had a last observed price of exactly $0.00 — a fake free
+- **Autopsy result (the headline finding):** buy-YES on every resolved market returns **+28.7%**
+  if `$0.00` entries are allowed, **−3.1%** at mid with a positive price, **−3.9%** at the
+  executable ask. 121 of 243 markets had a last observed price of exactly $0.00 — a fake free
   contract. The engine now refuses any entry outside `(0, 1)` and prices market tests off the
   executable side of the book.
 - **Ranking discipline:** sorted by the 5th-percentile bootstrap ROI lower bound (not raw ROI),
   `RANKED` at n ≥ 30, identical bet sets collapsed before Benjamini–Hochberg. Ranking by raw ROI
   is what let 2–3 bet groups top earlier boards.
-- **Current honest numbers:** 51 settled model signals → whole-signal ROI −5.0% (90% CI −25% …
-  +15%); `BET` +27.4% (n=10) vs `REJECT` −9.4% (n=41), spread +36.9%; Brier 0.2048 (better than a
-  coin flip); 0 of 17 groups with n ≥ 30 both profitable and q<0.10. Demo tier: 2 realised trades.
+- **Current honest numbers:** 57 settled model signals → whole-signal ROI −4.9%; `BET` +19.0%
+  (n=11) vs `REJECT` −8.0% (n=46), spread +27.0%; Brier 0.2048 (better than a coin flip); 0 of 20
+  groups with n ≥ 30 both profitable and q<0.10. Demo tier: 2 realised trades.
+- **Data-coverage fix (`roi-v1.1`):** the canonical DB was missing finalized resolutions that exist
+  in `data/sh8b3f2a9c_74c494d2_resolutions.jsonl` — including a full NBA game with 460 archived
+  price ticks and no stored settlement. The engine now merges such timestamped captures *under*
+  the DB (DB always wins, conflicts reported, `resolution_source` recorded on every row). Evidence
+  base: 51→57 settled signals, 155→243 resolved markets, 0 conflicts.
 - **Tests:** 35 new tests in [`tests/test_roi__sh_d59ba290.py`](./tests/test_roi__sh_d59ba290.py)
   pin the arithmetic, the no-impossible-fills rule, the no-lookahead rule, the de-duplication, the
   anti-fluke ranking guardrail and hash stability. Full suite green.
@@ -264,8 +269,8 @@ Stdlib-only parallel system (hashed filenames; blob links on branch
 | [LIMITATIONS_AND_FLAGGED_REVIEW.md](./LIMITATIONS_AND_FLAGGED_REVIEW.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/LIMITATIONS_AND_FLAGGED_REVIEW.md) | `e848413480ab` | `sh-e848413480ab1c6c` |
 | [LIMITATIONS_AND_FLAGGED_REVIEW__sh670aea0a.md](./LIMITATIONS_AND_FLAGGED_REVIEW__sh670aea0a.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/LIMITATIONS_AND_FLAGGED_REVIEW__sh670aea0a.md) | `61d30f4bf43a` | `sh-61d30f4bf43a4fc0` |
 | [MASTER_LINKS_sh_arena8804f45e.md](./MASTER_LINKS_sh_arena8804f45e.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/MASTER_LINKS_sh_arena8804f45e.md) | `9902085b4025` | `sh-9902085b4025db28` |
-| [PROJECT_BOARD.md](./PROJECT_BOARD.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/PROJECT_BOARD.md) | `25ca84ec68a2` | `sh-25ca84ec68a2be1d` |
-| [README.md](./README.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/README.md) | `2c227789d2b9` | `sh-2c227789d2b9d9a1` |
+| [PROJECT_BOARD.md](./PROJECT_BOARD.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/PROJECT_BOARD.md) | `505543c86438` | `sh-505543c86438c4ce` |
+| [README.md](./README.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/README.md) | `01ff99608653` | `sh-01ff9960865328a3` |
 | [README_sh_arena8804f45e.md](./README_sh_arena8804f45e.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/README_sh_arena8804f45e.md) | `5c6360574407` | `sh-5c63605744070233` |
 | [RESEARCH_LOG.md](./RESEARCH_LOG.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/RESEARCH_LOG.md) | `843f8bb9924e` | `sh-843f8bb9924e763d` |
 | [SCIENTIFIC_METHOD.md](./SCIENTIFIC_METHOD.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SCIENTIFIC_METHOD.md) | `08df5331404f` | `sh-08df5331404ffd0f` |
@@ -290,7 +295,7 @@ Stdlib-only parallel system (hashed filenames; blob links on branch
 | [SESSION_LOG__sh_5d218550.md](./SESSION_LOG__sh_5d218550.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SESSION_LOG__sh_5d218550.md) | `dfd3e3893bcb` | `sh-dfd3e3893bcb85a4` |
 | [SESSION_LOG__sh_c57367ad.md](./SESSION_LOG__sh_c57367ad.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SESSION_LOG__sh_c57367ad.md) | `c614312b8986` | `sh-c614312b8986c09d` |
 | [SESSION_LOG__sh_c7df4648.md](./SESSION_LOG__sh_c7df4648.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SESSION_LOG__sh_c7df4648.md) | `8ee522b2a91a` | `sh-8ee522b2a91aab7c` |
-| [SESSION_LOG__sh_d59ba290.md](./SESSION_LOG__sh_d59ba290.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SESSION_LOG__sh_d59ba290.md) | `e80b38f256c3` | `sh-e80b38f256c39edd` |
+| [SESSION_LOG__sh_d59ba290.md](./SESSION_LOG__sh_d59ba290.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SESSION_LOG__sh_d59ba290.md) | `682354e0219c` | `sh-682354e0219c63ac` |
 | [SESSION_LOG__sh_e2ac4cdc.md](./SESSION_LOG__sh_e2ac4cdc.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SESSION_LOG__sh_e2ac4cdc.md) | `ab142ca56f45` | `sh-ab142ca56f45b9d6` |
 | [SESSION_LOG__sh_f100c565.md](./SESSION_LOG__sh_f100c565.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SESSION_LOG__sh_f100c565.md) | `7a3f86b2acbb` | `sh-7a3f86b2acbb3bb1` |
 | [SESSION_LOG__shaff3a749.md](./SESSION_LOG__shaff3a749.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SESSION_LOG__shaff3a749.md) | `add3573b9c0a` | `sh-add3573b9c0a6e99` |
@@ -298,10 +303,10 @@ Stdlib-only parallel system (hashed filenames; blob links on branch
 | [SESSION_LOG__shc90b98dd.md](./SESSION_LOG__shc90b98dd.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SESSION_LOG__shc90b98dd.md) | `c80584f83820` | `sh-c80584f838209950` |
 | [SESSION_LOG__shcf882b50.md](./SESSION_LOG__shcf882b50.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SESSION_LOG__shcf882b50.md) | `e7bc80149b65` | `sh-e7bc80149b65a6ba` |
 | [SESSION_LOG__shf7b3867f.md](./SESSION_LOG__shf7b3867f.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SESSION_LOG__shf7b3867f.md) | `7d2fa8e791d7` | `sh-7d2fa8e791d79692` |
-| [SESSION_NOTES.md](./SESSION_NOTES.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SESSION_NOTES.md) | `901360080df8` | `sh-901360080df8f12d` |
-| [SUGGESTIONS_AND_CHANGES.md](./SUGGESTIONS_AND_CHANGES.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SUGGESTIONS_AND_CHANGES.md) | `14832cd23f13` | `sh-14832cd23f135408` |
+| [SESSION_NOTES.md](./SESSION_NOTES.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SESSION_NOTES.md) | `93e01b47575d` | `sh-93e01b47575de79d` |
+| [SUGGESTIONS_AND_CHANGES.md](./SUGGESTIONS_AND_CHANGES.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SUGGESTIONS_AND_CHANGES.md) | `571d979a4541` | `sh-571d979a45410936` |
 | [SUPREME-MASTER-RESEARCH-LINKS__sh-10cee315f8e1669c.md](./SUPREME-MASTER-RESEARCH-LINKS__sh-10cee315f8e1669c.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SUPREME-MASTER-RESEARCH-LINKS__sh-10cee315f8e1669c.md) | `a4d9036c7cb1` | `sh-a4d9036c7cb16cd8` |
-| [SUPREME_MASTER_RESEARCH_LINKS.md](./SUPREME_MASTER_RESEARCH_LINKS.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SUPREME_MASTER_RESEARCH_LINKS.md) | `4c4487ccc677` | `sh-4c4487ccc6770105` |
+| [SUPREME_MASTER_RESEARCH_LINKS.md](./SUPREME_MASTER_RESEARCH_LINKS.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SUPREME_MASTER_RESEARCH_LINKS.md) | `829c0f45d26d` | `sh-829c0f45d26dbb67` |
 | [SUPREME_MASTER_RESEARCH_LINKS_144e4a93.md](./SUPREME_MASTER_RESEARCH_LINKS_144e4a93.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SUPREME_MASTER_RESEARCH_LINKS_144e4a93.md) | `63f0e3465490` | `sh-63f0e3465490de5a` |
 | [SUPREME_MASTER_RESEARCH_LINKS_14e309be.md](./SUPREME_MASTER_RESEARCH_LINKS_14e309be.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SUPREME_MASTER_RESEARCH_LINKS_14e309be.md) | `a240069eb973` | `sh-a240069eb973bbca` |
 | [SUPREME_MASTER_RESEARCH_LINKS_38396c98.md](./SUPREME_MASTER_RESEARCH_LINKS_38396c98.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/SUPREME_MASTER_RESEARCH_LINKS_38396c98.md) | `fb000079c530` | `sh-fb000079c5306cd4` |
@@ -1316,8 +1321,8 @@ Stdlib-only parallel system (hashed filenames; blob links on branch
 | [data/processed/suggestions.json](./data/processed/suggestions.json) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/data/processed/suggestions.json) | `bc419e474eba` | `sh-bc419e474eba8d6c` |
 | [data/reconcile_demo__sh6e70c39b.json](./data/reconcile_demo__sh6e70c39b.json) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/data/reconcile_demo__sh6e70c39b.json) | `5f7952cfa485` | `sh-5f7952cfa485ff4c` |
 | [data/results_feed__sh-5897bb1cfd5ea92c.csv](./data/results_feed__sh-5897bb1cfd5ea92c.csv) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/data/results_feed__sh-5897bb1cfd5ea92c.csv) | `b92bef2ccacc` | `sh-b92bef2ccacc3ee0` |
-| [data/roi/roi_dataset_v1.json](./data/roi/roi_dataset_v1.json) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/data/roi/roi_dataset_v1.json) | `61c721ab8d7e` | `sh-61c721ab8d7e923d` |
-| [data/roi/roi_dataset_v1.sha256](./data/roi/roi_dataset_v1.sha256) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/data/roi/roi_dataset_v1.sha256) | `0cd8a3b3451f` | `sh-0cd8a3b3451f5458` |
+| [data/roi/roi_dataset_v1.json](./data/roi/roi_dataset_v1.json) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/data/roi/roi_dataset_v1.json) | `ba0d6ef4d056` | `sh-ba0d6ef4d0566cbe` |
+| [data/roi/roi_dataset_v1.sha256](./data/roi/roi_dataset_v1.sha256) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/data/roi/roi_dataset_v1.sha256) | `9e3a5852e576` | `sh-9e3a5852e576c1d8` |
 | [data/sample/markets-synthetic.json](./data/sample/markets-synthetic.json) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/data/sample/markets-synthetic.json) | `649ce3055e10` | `sh-649ce3055e10aee5` |
 | [data/sample/props-nba-synthetic.json](./data/sample/props-nba-synthetic.json) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/data/sample/props-nba-synthetic.json) | `3a7ee346f5d1` | `sh-3a7ee346f5d19829` |
 | [data/sample/schedule-nba-synthetic.json](./data/sample/schedule-nba-synthetic.json) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/data/sample/schedule-nba-synthetic.json) | `408a334bd319` | `sh-408a334bd3199c9c` |
@@ -1409,7 +1414,7 @@ Stdlib-only parallel system (hashed filenames; blob links on branch
 | [docs/13_flagged_for_review.md](./docs/13_flagged_for_review.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/docs/13_flagged_for_review.md) | `92655796270f` | `sh-92655796270f3be0` |
 | [docs/HOW_TO_USE_THIS_SYSTEM.md](./docs/HOW_TO_USE_THIS_SYSTEM.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/docs/HOW_TO_USE_THIS_SYSTEM.md) | `b541f454124c` | `sh-b541f454124c03f9` |
 | [docs/LIMITATIONS_AND_REVIEW_LOG.md](./docs/LIMITATIONS_AND_REVIEW_LOG.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/docs/LIMITATIONS_AND_REVIEW_LOG.md) | `7f9fbf99bfe2` | `sh-7f9fbf99bfe216b3` |
-| [docs/ROI_METHOD.md](./docs/ROI_METHOD.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/docs/ROI_METHOD.md) | `f0ad672dbbf5` | `sh-f0ad672dbbf5fbb2` |
+| [docs/ROI_METHOD.md](./docs/ROI_METHOD.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/docs/ROI_METHOD.md) | `5720810838bb` | `sh-5720810838bb07ff` |
 | [docs/STRATEGY_LEADERBOARD.md](./docs/STRATEGY_LEADERBOARD.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/docs/STRATEGY_LEADERBOARD.md) | `8e09dd4f271f` | `sh-8e09dd4f271f28a6` |
 | [docs/UNIT_BETTING_AND_GATES.md](./docs/UNIT_BETTING_AND_GATES.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/docs/UNIT_BETTING_AND_GATES.md) | `d7eb0b7b0dad` | `sh-d7eb0b7b0dad244e` |
 | [docs/USER_GUIDE_HYPOTHESIS_AND_SCIENTIFIC_METHOD.md](./docs/USER_GUIDE_HYPOTHESIS_AND_SCIENTIFIC_METHOD.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/docs/USER_GUIDE_HYPOTHESIS_AND_SCIENTIFIC_METHOD.md) | `055d7ee36f75` | `sh-055d7ee36f75b9c6` |
@@ -1512,7 +1517,7 @@ Stdlib-only parallel system (hashed filenames; blob links on branch
 | [reports/PRICE_TIME_RESEARCH.md](./reports/PRICE_TIME_RESEARCH.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/PRICE_TIME_RESEARCH.md) | `2802edc0da50` | `sh-2802edc0da504555` |
 | [reports/RANKINGS.md](./reports/RANKINGS.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/RANKINGS.md) | `3493d938b838` | `sh-3493d938b838dbcc` |
 | [reports/RESEARCH_MARKET_SLATE__sh685652bf.md](./reports/RESEARCH_MARKET_SLATE__sh685652bf.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/RESEARCH_MARKET_SLATE__sh685652bf.md) | `e33c86813807` | `sh-e33c86813807fc75` |
-| [reports/ROI_SIMPLE.md](./reports/ROI_SIMPLE.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/ROI_SIMPLE.md) | `e9ba8f1e388e` | `sh-e9ba8f1e388e9b24` |
+| [reports/ROI_SIMPLE.md](./reports/ROI_SIMPLE.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/ROI_SIMPLE.md) | `3ed485929885` | `sh-3ed4859298852c0b` |
 | [reports/SCIENTIFIC_METHOD.md](./reports/SCIENTIFIC_METHOD.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/SCIENTIFIC_METHOD.md) | `ebfe5ac81e56` | `sh-ebfe5ac81e560a69` |
 | [reports/SESSION_2026-12-25__sh3b07645c__REGISTRY_LINKER_INTEGRITY.md](./reports/SESSION_2026-12-25__sh3b07645c__REGISTRY_LINKER_INTEGRITY.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/SESSION_2026-12-25__sh3b07645c__REGISTRY_LINKER_INTEGRITY.md) | `27684c92df26` | `sh-27684c92df2673d1` |
 | [reports/SESSION_2026-12-25__sh685652bf__INTEGRITY_ORDERING.md](./reports/SESSION_2026-12-25__sh685652bf__INTEGRITY_ORDERING.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/SESSION_2026-12-25__sh685652bf__INTEGRITY_ORDERING.md) | `057ebc8220c4` | `sh-057ebc8220c4ce80` |
@@ -1561,12 +1566,12 @@ Stdlib-only parallel system (hashed filenames; blob links on branch
 | [reports/he1a4b08ed0a__suggestions_report.md](./reports/he1a4b08ed0a__suggestions_report.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/he1a4b08ed0a__suggestions_report.md) | `2a5b0396a1c6` | `sh-2a5b0396a1c6747b` |
 | [reports/he963a0e701c__limitations_report.md](./reports/he963a0e701c__limitations_report.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/he963a0e701c__limitations_report.md) | `5394e1271ce1` | `sh-5394e1271ce1e980` |
 | [reports/limitations-log__sh-673245992b17c949.md](./reports/limitations-log__sh-673245992b17c949.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/limitations-log__sh-673245992b17c949.md) | `d39002898d2d` | `sh-d39002898d2de8cd` |
-| [reports/roi/roi_categories.csv](./reports/roi/roi_categories.csv) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/roi/roi_categories.csv) | `5db46d07a6d8` | `sh-5db46d07a6d8a745` |
-| [reports/roi/roi_gate_ladder.csv](./reports/roi/roi_gate_ladder.csv) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/roi/roi_gate_ladder.csv) | `309415c2b0e0` | `sh-309415c2b0e087d7` |
-| [reports/roi/roi_leaderboard.csv](./reports/roi/roi_leaderboard.csv) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/roi/roi_leaderboard.csv) | `f47624f78699` | `sh-f47624f7869903bf` |
-| [reports/roi/roi_manifest.json](./reports/roi/roi_manifest.json) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/roi/roi_manifest.json) | `712a44207c5b` | `sh-712a44207c5b4cbf` |
-| [reports/roi/roi_signals.csv](./reports/roi/roi_signals.csv) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/roi/roi_signals.csv) | `fcf711a8a2fd` | `sh-fcf711a8a2fd42f5` |
-| [reports/roi_dashboard.html](./reports/roi_dashboard.html) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/roi_dashboard.html) | `e65518ce845b` | `sh-e65518ce845bd837` |
+| [reports/roi/roi_categories.csv](./reports/roi/roi_categories.csv) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/roi/roi_categories.csv) | `de920e695fad` | `sh-de920e695fad6b24` |
+| [reports/roi/roi_gate_ladder.csv](./reports/roi/roi_gate_ladder.csv) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/roi/roi_gate_ladder.csv) | `71172bf0d552` | `sh-71172bf0d552e9c4` |
+| [reports/roi/roi_leaderboard.csv](./reports/roi/roi_leaderboard.csv) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/roi/roi_leaderboard.csv) | `e93c679a954c` | `sh-e93c679a954c6a02` |
+| [reports/roi/roi_manifest.json](./reports/roi/roi_manifest.json) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/roi/roi_manifest.json) | `158c57c1b0cb` | `sh-158c57c1b0cb0993` |
+| [reports/roi/roi_signals.csv](./reports/roi/roi_signals.csv) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/roi/roi_signals.csv) | `e0e5147599bc` | `sh-e0e5147599bcc485` |
+| [reports/roi_dashboard.html](./reports/roi_dashboard.html) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/roi_dashboard.html) | `f8834a878af7` | `sh-f8834a878af7b11d` |
 | [reports/sh_5d218550__staking_standardization.md](./reports/sh_5d218550__staking_standardization.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/sh_5d218550__staking_standardization.md) | `462731bdb2c1` | `sh-462731bdb2c1afbc` |
 | [reports/sh_5d9766f0/INJURY_PDF_AUDIT_AND_TRANSITIONS__sh5d9766f0.md](./reports/sh_5d9766f0/INJURY_PDF_AUDIT_AND_TRANSITIONS__sh5d9766f0.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/sh_5d9766f0/INJURY_PDF_AUDIT_AND_TRANSITIONS__sh5d9766f0.md) | `607c97078282` | `sh-607c97078282e165` |
 | [reports/sh_5d9766f0/LIMITATIONS_AND_FLAGGED_REVIEW__sh5d9766f0.md](./reports/sh_5d9766f0/LIMITATIONS_AND_FLAGGED_REVIEW__sh5d9766f0.md) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/reports/sh_5d9766f0/LIMITATIONS_AND_FLAGGED_REVIEW__sh5d9766f0.md) | `756a177c153e` | `sh-756a177c153e295d` |
@@ -1908,8 +1913,8 @@ Stdlib-only parallel system (hashed filenames; blob links on branch
 | [savehumanity/reports.py](./savehumanity/reports.py) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/savehumanity/reports.py) | `2b66b25bb4f1` | `sh-2b66b25bb4f11105` |
 | [savehumanity/research_cycle__sh292edc48.py](./savehumanity/research_cycle__sh292edc48.py) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/savehumanity/research_cycle__sh292edc48.py) | `a8e52c0467aa` | `sh-a8e52c0467aa9289` |
 | [savehumanity/resolution_settlement.py](./savehumanity/resolution_settlement.py) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/savehumanity/resolution_settlement.py) | `064a04567dea` | `sh-064a04567dead21e` |
-| [savehumanity/roi.py](./savehumanity/roi.py) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/savehumanity/roi.py) | `c14314d2e814` | `sh-c14314d2e814c389` |
-| [savehumanity/roi_report.py](./savehumanity/roi_report.py) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/savehumanity/roi_report.py) | `b451f7b6231d` | `sh-b451f7b6231d8793` |
+| [savehumanity/roi.py](./savehumanity/roi.py) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/savehumanity/roi.py) | `c795d0fc8a30` | `sh-c795d0fc8a30ab68` |
+| [savehumanity/roi_report.py](./savehumanity/roi_report.py) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/savehumanity/roi_report.py) | `7877f7691e38` | `sh-7877f7691e389dbe` |
 | [savehumanity/sample_data.py](./savehumanity/sample_data.py) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/savehumanity/sample_data.py) | `e4606c4837b4` | `sh-e4606c4837b413a8` |
 | [savehumanity/session_analysis__sh2b67ba44.py](./savehumanity/session_analysis__sh2b67ba44.py) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/savehumanity/session_analysis__sh2b67ba44.py) | `a026cdb9a573` | `sh-a026cdb9a5735eaf` |
 | [savehumanity/settled_analysis__sh04453c81.py](./savehumanity/settled_analysis__sh04453c81.py) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/savehumanity/settled_analysis__sh04453c81.py) | `cd4f5fef7100` | `sh-cd4f5fef71002952` |
@@ -2555,7 +2560,7 @@ Stdlib-only parallel system (hashed filenames; blob links on branch
 | [tests/test_research_audit_a257281c__sh_a257281c_7d133643f66ae91d.py](./tests/test_research_audit_a257281c__sh_a257281c_7d133643f66ae91d.py) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/tests/test_research_audit_a257281c__sh_a257281c_7d133643f66ae91d.py) | `c06a77cff863` | `sh-c06a77cff86363d6` |
 | [tests/test_research_cycle__sh292edc48.py](./tests/test_research_cycle__sh292edc48.py) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/tests/test_research_cycle__sh292edc48.py) | `7fd0ca0f36e3` | `sh-7fd0ca0f36e35212` |
 | [tests/test_resolution_ingest__sh5b82e809.py](./tests/test_resolution_ingest__sh5b82e809.py) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/tests/test_resolution_ingest__sh5b82e809.py) | `7da7dae3eb2e` | `sh-7da7dae3eb2ea179` |
-| [tests/test_roi__sh_d59ba290.py](./tests/test_roi__sh_d59ba290.py) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/tests/test_roi__sh_d59ba290.py) | `bf849484db97` | `sh-bf849484db974fcb` |
+| [tests/test_roi__sh_d59ba290.py](./tests/test_roi__sh_d59ba290.py) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/tests/test_roi__sh_d59ba290.py) | `eb1df283c1f4` | `sh-eb1df283c1f43417` |
 | [tests/test_scope.py](./tests/test_scope.py) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/tests/test_scope.py) | `74493d95a0cf` | `sh-74493d95a0cf9778` |
 | [tests/test_session_analysis__sh2b67ba44.py](./tests/test_session_analysis__sh2b67ba44.py) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/tests/test_session_analysis__sh2b67ba44.py) | `524609786505` | `sh-5246097865050fc9` |
 | [tests/test_settled_analysis__sh04453c81.py](./tests/test_settled_analysis__sh04453c81.py) | [open](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d59ba290-savehumanity/tests/test_settled_analysis__sh04453c81.py) | `5d89203a3bbd` | `sh-5d89203a3bbd58ba` |

@@ -47,6 +47,12 @@ def _fixture_conn() -> sqlite3.Connection:
         CREATE TABLE validation_gates (
             id INTEGER PRIMARY KEY, signal_id INTEGER, gate_name TEXT, passed INTEGER,
             value TEXT, detail TEXT);
+        CREATE TABLE markets (
+            ticker TEXT, event_ticker TEXT, series_ticker TEXT, title TEXT, category TEXT,
+            league TEXT, yes_bid REAL, yes_ask REAL, yes_mid REAL, last_price REAL,
+            open_interest INTEGER, volume INTEGER, close_time TEXT, game_id TEXT,
+            market_kind TEXT, side_team TEXT, line REAL, source TEXT, retrieved_at REAL,
+            price_ranges TEXT);
         CREATE TABLE price_ticks (
             id INTEGER PRIMARY KEY, ticker TEXT, ts REAL, seconds_to_close REAL,
             yes_bid REAL, yes_ask REAL, yes_mid REAL, last_price REAL, source TEXT);
@@ -87,6 +93,11 @@ def _fixture_conn() -> sqlite3.Connection:
              (sid, "RISK_LIMITS", 1 if sid == 1 else 0, None, None),
              (sid, "FRESHNESS", 1, None, None)],
         )
+    conn.executemany(
+        "INSERT INTO markets (ticker, category, close_time, source) VALUES (?,?,?,?)",
+        [("KXNBAGAME-26DEC27AAABBB-AAA", "NBA", close, "kalshi_demo"),
+         ("KXNBAGAME-26DEC27AAABBB-BBB", "NBA", close, "kalshi_demo")],
+    )
     # Ticks: one well before close (used) and one AFTER close (must be ignored).
     conn.executemany(
         "INSERT INTO price_ticks (ticker, ts, yes_bid, yes_ask, yes_mid, last_price, source)"
@@ -111,7 +122,7 @@ def _fixture_conn() -> sqlite3.Connection:
 
 @pytest.fixture()
 def dataset() -> dict:
-    return roi.build_dataset(_fixture_conn(), archive_path=None)
+    return roi.build_dataset(_fixture_conn(), archive_path=None, capture_paths=())
 
 
 # --------------------------------------------------------------------------
@@ -177,7 +188,7 @@ def test_signal_with_a_zero_price_is_skipped():
     conn = _fixture_conn()
     conn.execute("UPDATE signals SET price_usd = 0.0 WHERE id = 1")
     conn.commit()
-    built = roi.build_dataset(conn, archive_path=None)
+    built = roi.build_dataset(conn, archive_path=None, capture_paths=())
     assert all(s["signal_id"] != 1 for s in built["signals"])
     assert built["skipped"]["signals"].get("bad_price") == 1
 
@@ -306,18 +317,18 @@ def test_dedupe_collapses_identical_bet_sets_and_keeps_aliases(dataset):
 # 6. dataset + reproducibility
 # --------------------------------------------------------------------------
 def test_dataset_hash_is_stable_across_rebuilds(dataset):
-    again = roi.build_dataset(_fixture_conn(), archive_path=None)
+    again = roi.build_dataset(_fixture_conn(), archive_path=None, capture_paths=())
     assert dataset["dataset_sha256"] == again["dataset_sha256"]
     assert len(dataset["dataset_sha256"]) == 64
 
 
 def test_dataset_hash_changes_when_a_settlement_changes():
-    base = roi.build_dataset(_fixture_conn(), archive_path=None)
+    base = roi.build_dataset(_fixture_conn(), archive_path=None, capture_paths=())
     conn = _fixture_conn()
     conn.execute("UPDATE market_resolutions SET result='no'"
                  " WHERE ticker='KXNBAGAME-26DEC27AAABBB-AAA'")
     conn.commit()
-    changed = roi.build_dataset(conn, archive_path=None)
+    changed = roi.build_dataset(conn, archive_path=None, capture_paths=())
     assert changed["dataset_sha256"] != base["dataset_sha256"]
 
 
@@ -325,7 +336,7 @@ def test_build_skips_signals_without_a_verified_settlement():
     conn = _fixture_conn()
     conn.execute("DELETE FROM market_resolutions WHERE ticker LIKE '%-BBB'")
     conn.commit()
-    built = roi.build_dataset(conn, archive_path=None)
+    built = roi.build_dataset(conn, archive_path=None, capture_paths=())
     assert built["skipped"]["signals"]["no_verified_settlement"] == 1
 
 
@@ -447,7 +458,7 @@ def test_cli_rejects_a_missing_dataset(tmp_path):
 
 def test_cli_build_then_verify_round_trip(tmp_path, monkeypatch, capsys):
     target = tmp_path / "ds.json"
-    ds = roi.build_dataset(_fixture_conn(), archive_path=None)
+    ds = roi.build_dataset(_fixture_conn(), archive_path=None, capture_paths=())
     roi.write_dataset(ds, target)
     assert target.exists()
     assert (tmp_path / "ds.sha256").exists()
@@ -458,3 +469,65 @@ def test_cli_build_then_verify_round_trip(tmp_path, monkeypatch, capsys):
     drifted = dict(ds, dataset_sha256="0" * 64)
     monkeypatch.setattr(roi, "build_dataset", lambda *a, **k: drifted)
     assert roi.main(["--out", str(target), "verify"]) == 1
+
+
+# --------------------------------------------------------------------------
+# 9. supplementary settlement captures (spec roi-v1.1)
+# --------------------------------------------------------------------------
+def _capture_file(tmp_path, records) -> Path:
+    path = tmp_path / "capture.jsonl"
+    path.write_text("\n".join(json.dumps(r) for r in records) + "\n", encoding="utf-8")
+    return path
+
+
+def test_capture_fills_a_settlement_the_db_is_missing(tmp_path):
+    conn = _fixture_conn()
+    conn.execute("DELETE FROM market_resolutions WHERE ticker LIKE '%-BBB'")
+    conn.commit()
+    assert len(roi.build_dataset(conn, archive_path=None, capture_paths=())["signals"]) == 1
+
+    assert conn.execute("SELECT COUNT(*) FROM market_resolutions").fetchone()[0] == 1
+    capture = _capture_file(tmp_path, [{
+        "ticker": "KXNBAGAME-26DEC27AAABBB-BBB", "result": "no", "status": "finalized",
+        "detected_at": "2026-12-28T04:00:00Z", "source": "kalshi_demo_poll"}])
+    built = roi.build_dataset(conn, archive_path=None, capture_paths=(capture,))
+    assert len(built["signals"]) == 2
+    assert built["counts"]["settlements_from_captures"] >= 1
+    assert built["resolution_provenance"]["conflicts"] == []
+
+
+def test_canonical_db_always_wins_over_a_capture(tmp_path):
+    capture = _capture_file(tmp_path, [{
+        "ticker": "KXNBAGAME-26DEC27AAABBB-AAA", "result": "no", "status": "finalized",
+        "detected_at": "2026-12-28T04:00:00Z"}])
+    built = roi.build_dataset(_fixture_conn(), archive_path=None, capture_paths=(capture,))
+    aaa = next(s for s in built["signals"] if s["ticker"].endswith("-AAA"))
+    assert aaa["result"] == "yes"                     # the DB value, untouched
+    conflicts = built["resolution_provenance"]["conflicts"]
+    assert len(conflicts) == 1
+    assert conflicts[0]["kept"] == "yes" and conflicts[0]["discarded"] == "no"
+
+
+def test_unfinalized_or_malformed_capture_records_are_ignored(tmp_path):
+    unresolved = "KXNBAGAME-26DEC27CCCDDD-CCC"
+    capture = _capture_file(tmp_path, [
+        {"ticker": unresolved, "result": "no", "status": "active"},
+        {"ticker": unresolved, "result": "maybe", "status": "finalized"},
+        {"ticker": None, "result": "no", "status": "finalized"},
+    ])
+    built = roi.build_dataset(_fixture_conn(), archive_path=None, capture_paths=(capture,))
+    assert all(s["ticker"] != unresolved for s in built["signals"])
+    # Only the `result: maybe` row survives as a *record*; it is rejected downstream
+    # because "maybe" is not a settlement, so no ticker is added.
+    assert built["counts"]["settlements_from_captures"] == 0
+
+
+def test_missing_capture_file_is_not_a_failure(tmp_path):
+    built = roi.build_dataset(_fixture_conn(), archive_path=None,
+                              capture_paths=(tmp_path / "does-not-exist.jsonl",))
+    assert built["counts"]["settlements_from_captures"] == 0
+
+
+def test_market_category_is_backfilled_never_left_unknown(dataset):
+    assert all(m["category"] for m in dataset["markets"])
+    assert "unknown" not in {m["category"] for m in dataset["markets"]}

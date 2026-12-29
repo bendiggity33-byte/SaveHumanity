@@ -169,7 +169,9 @@ project scope is available, coordination runs on **Issues** with these labels:
 | 35 tests pinning arithmetic, no-lookahead, no-free-contracts, guardrails, hash stability | sh_d59ba290 | `tests/test_roi__sh_d59ba290.py` | done |
 | One-command reproduction + determinism assertion | sh_d59ba290 | `scripts/run_roi__sh_d59ba290.py` | done |
 | 6-hourly CI: tests → build → verify → rank → determinism → commit | sh_d59ba290 | `.github/workflows/roi-board__sh_d59ba290.yml` | done |
+| Supplementary settlement captures merged under the DB (`roi-v1.1`) | sh_d59ba290 | `savehumanity/roi.py` | done — 51→57 signals, 155→243 markets |
+| Category backfill (markets table → `config.categorize_series`) | sh_d59ba290 | `savehumanity/roi.py` | done |
 | Frozen method spec | sh_d59ba290 | `docs/ROI_METHOD.md` | done |
-| **Raise settled-signal count (246 of 297 unresolved)** | next session | resolution ingest | **open — the binding constraint** |
+| **Raise settled-signal count (240 of 297 unresolved)** | next session | resolution ingest (+ S-d65 DB backfill) | **open — the binding constraint** |
 | Per-category ROI for weather/economics/crypto/elections | next session | `roi.category_panel()` (ready) | **open — needs settled signals** |
 | Promote `BET`/`REJECT` spread into staking | next session | `savehumanity/staking.py` | **queued — blocked on n ≥ 30** |

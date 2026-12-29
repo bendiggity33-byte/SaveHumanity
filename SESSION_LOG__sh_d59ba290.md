@@ -1,6 +1,6 @@
 # SESSION LOG — arena/d59ba290 — ROI engine, spec `roi-v1`
 
-**Session:** `arena/d59ba290-savehumanity` · **Date:** 2026-12-29 · **UID prefix:** `sh-d59ba290`
+**Session:** `arena/d59ba290-savehumanity` · **Date:** 2026-12-29 · **UID prefix:** `sh-d59ba290` · **Spec:** `roi-v1.1`
 **Objective (verbatim from the directive):** *"turn our ROI analysis and make it simple to
 understand and a way to reproduce the results and rank best signals by ROI."*
 
@@ -35,7 +35,7 @@ with any other. That is the defect this session fixes.
 | `scripts/run_roi__sh_d59ba290.py` | one-command reproduction + determinism guard |
 | `tests/test_roi__sh_d59ba290.py` | 35 tests pinning the guarantees |
 | `.github/workflows/roi-board__sh_d59ba290.yml` | 6-hourly build/verify/rank/commit |
-| `data/roi/roi_dataset_v1.json` (+`.sha256`) | frozen dataset, `054390b6e5148ebb…` |
+| `data/roi/roi_dataset_v1.json` (+`.sha256`) | frozen dataset, `4a4883189fe8f148…` |
 | `reports/ROI_SIMPLE.md`, `reports/roi_dashboard.html`, `reports/roi/*.csv` | outputs |
 
 ## 3. Design decisions and why
@@ -73,24 +73,30 @@ This is what caught the phantom +30.8%.
 
 ## 4. Findings (all reproducible from the frozen dataset)
 
-1. **The phantom edge is fully explained.** Buy-YES on every resolved market: +30.8% when `$0.00`
-   entries are allowed → −3.2% at mid with a positive price → −3.9% at the executable ask. The
-   entire "edge" was 41 free contracts plus the spread.
-2. **The do-nothing baseline loses −3.3%** on 221 bets (both sides, executable, all resolved
+1. **The phantom edge is fully explained.** Buy-YES on every resolved market: +28.7% when `$0.00`
+   entries are allowed → −3.1% at mid with a positive price → −3.9% at the executable ask. The
+   entire "edge" was 121 free contracts plus the spread.
+2. **The do-nothing baseline loses −3.2%** on 236 bets (both sides, executable, all resolved
    markets). That loss is the fee plus half-spread paid twice. Any strategy that does not beat
-   −3.3% is worse than nothing.
-3. **Gate ladder:** ROI moves from −3.9% (155 markets, no gates) to +32.6% (3 markets, all six
+   −3.2% is worse than nothing.
+3. **Gate ladder:** ROI moves from −3.9% (243 markets, no gates) to +32.6% (3 markets, all six
    gates). The positive number is noise at n=3 — the correct reading is "we cannot tell yet".
-4. **Signals:** whole-signal ROI −5.0% on n=51 (90% CI −25% … +15%). `BET` +27.4% (n=10) versus
-   `REJECT` −9.4% (n=41). Directionally right, statistically unproven.
-5. **Gate ablation:** `EDGE_EV` (+42.7pp spread) and `RISK_LIMITS` (+36.9pp) are the only two model
-   gates with measurable separation. `EDGE_VS_MARKET` is inverted (−20.4pp). `LIQUIDITY` and
-   `AGREEMENT` are flat. Five gates had no contrast at all at this n.
+4. **Signals:** whole-signal ROI −4.9% on n=57. `BET` +19.0% (n=11) versus `REJECT` −8.0% (n=46).
+   Directionally right, statistically unproven.
+5. **Gate ablation:** `RISK_LIMITS` (+27.0pp spread) and `EDGE_EV` (+23.2pp) are the only two model
+   gates with measurable separation. `EDGE_VS_MARKET` is inverted (−19.8pp). `LIQUIDITY`,
+   `AGREEMENT` and `SAMPLE_MC` are flat. Four gates had no contrast at all at this n.
 6. **Calibration:** Brier 0.2048 — better than a coin flip (0.25) but far from sharp. The
    0.00–0.40 predicted band won 0 of 11.
-7. **Categories:** five team-sport categories have settlements; only NBA has settled model
-   signals. Non-sports categories are collected but have no settled signals, so they cannot be
-   ranked — a data gap, not a result.
+7. **Categories:** eight categories now have resolved markets with prices (NBA, NFL, NCAA
+   Football, NCAA Men's/Women's Basketball, Crypto, Other, Perps/Futures); only NBA has settled
+   model signals. Non-sports categories cannot be ranked yet — a data gap, not a result.
+8. **Data-coverage defect found and fixed:** the canonical DB was missing finalized resolutions
+   that already existed in the repo's own timestamped capture
+   (`data/sh8b3f2a9c_74c494d2_resolutions.jsonl`) — including a complete NBA game with 460
+   archived ticks and no stored outcome. Merging captures *under* the DB raised the evidence base
+   from 51 to 57 settled signals and from 155 to 243 resolved markets with 0 conflicts. This is
+   the `roi-v1.1` amendment; no measurement rule changed.
 
 ## 5. Verification performed
 
@@ -106,15 +112,17 @@ This is what caught the phantom +30.8%.
 Resume with:
 
 ```bash
-python -m savehumanity.roi verify      # expect OK + 054390b6e5148ebb…
+python -m savehumanity.roi verify      # expect OK + 4a4883189fe8f148…
 python -m savehumanity.roi all         # rebuild every artifact
 python -m pytest tests/test_roi__sh_d59ba290.py -q
 ```
 
 Open items, in priority order:
 
-1. **Settlement volume is the binding constraint** — 246 of 297 signals unresolved. Nothing about
-   gate tuning or strategy design changes the conclusion until n grows.
+1. **Settlement volume is the binding constraint** — 240 of 297 signals unresolved. Nothing about
+   gate tuning or strategy design changes the conclusion until n grows. The ingest owner should
+   backfill `market_resolutions` from the capture files so the canonical DB stops lagging the
+   engine.
 2. Per-category ROI for weather / economics / crypto / elections is wired but empty; it will
    populate automatically once those categories carry settled signals.
 3. Promote `BET`-vs-`REJECT` into the staking ladder only after ≥30 settled accepted bets.

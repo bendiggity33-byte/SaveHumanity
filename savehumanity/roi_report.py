@@ -210,6 +210,7 @@ def write_csvs(rankings: dict, dataset: dict, out_dir: Path) -> list[Path]:
         "counts": dataset["counts"],
         "skipped": dataset.get("skipped", {}),
         "sources": dataset.get("sources", {}),
+        "resolution_provenance": dataset.get("resolution_provenance", {}),
         "rows_emitted": {k: len(rankings[k]) for k in ("signals", "markets", "demo")},
         "rankings_sha256": canonical_hash({
             k: [{kk: vv for kk, vv in r.items()} for r in rankings[k]]
@@ -282,6 +283,13 @@ def render_markdown(rankings: dict, dataset: dict) -> str:
     out.append(f"- Evidence base: **{counts['signals_settled']}** settled model signals · "
                f"**{counts['markets_resolved_with_price']}** resolved markets with a usable price · "
                f"**{counts['demo_trades']}** demo trades")
+    provenance = dataset.get("resolution_provenance") or {}
+    from_captures = counts.get("settlements_from_captures") or 0
+    conflicts = counts.get("resolution_conflicts") or 0
+    if from_captures or conflicts:
+        out.append(f"- Settlement provenance: {provenance.get('canonical_db_tickers', 0)} tickers from "
+                   f"the canonical DB · **{from_captures}** from timestamped captures that were never "
+                   f"ingested (the DB always wins; **{conflicts} conflict(s)**).")
     out.append("- Regenerate everything with: `python -m savehumanity.roi all`")
     out.append("")
 
@@ -320,6 +328,9 @@ def render_markdown(rankings: dict, dataset: dict) -> str:
                f"`RANKED` needs n ≥ {MIN_RANKED_N}; {MIN_PROVISIONAL_N}–{MIN_RANKED_N - 1} is "
                f"`PROVISIONAL`; below {MIN_PROVISIONAL_N} is `TOO FEW`.")
     out.append("")
+    out.append("Groups marked **_(+N same)_** contain exactly the same bets as N other groups and are "
+               "counted once, so the multiple-testing correction stays honest.")
+    out.append("")
 
     for tier, title, note in (
         ("signals", "A. Model-driven signals (the project's actual hypothesis)",
@@ -345,11 +356,11 @@ def render_markdown(rankings: dict, dataset: dict) -> str:
         out.append("|---|---|---|---|---|---|---|---|---|")
         for i, row in enumerate(rows, start=1):
             gates = f" @g{row['gates']}" if row.get("gates") not in (None, "") else ""
-            alias = f" _(same bets as {row['same_as']} other group(s))_" if row.get("same_as") else ""
+            alias = f" _(+{row['same_as']} same)_" if row.get("same_as") else ""
             out.append(
-                f"| {i} | `{row['strategy']}{gates}` | {row['n']} | {pct(row['win_rate'], 0, False)} | "
-                f"**{pct(row['roi_pct'])}** | {_range(row)} | {money(row['pnl_usd'])} | "
-                f"{BADGE[row['status']]} | {row['verdict']}{alias} |")
+                f"| {i} | `{row['strategy']}{gates}`{alias} | {row['n']} | "
+                f"{pct(row['win_rate'], 0, False)} | **{pct(row['roi_pct'])}** | {_range(row)} | "
+                f"{money(row['pnl_usd'])} | {BADGE[row['status']]} | {row['verdict']} |")
         out.append("")
         worst = worst_rows(rankings[tier], limit=3, min_n=3)
         if worst:
