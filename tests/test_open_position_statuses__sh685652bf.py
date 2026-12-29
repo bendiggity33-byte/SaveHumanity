@@ -94,16 +94,14 @@ def test_terminal_statuses_are_never_resurrected(conn, status):
     assert evaluate_open_exits(conn, Config(), client=None, mode="live") == []
 
 
-def test_exit_engine_acts_on_an_accepted_position(conn):
-    """Hard stop: held-side price <= 50% of entry must fire even when the
-    exchange only ever answered 'accepted'."""
+def test_exit_engine_audits_an_accepted_position_without_fake_closing(conn):
+    """An accepted order is evaluated, but missing auth cannot book P/L."""
     tid = _setup(conn, "accepted", gstatus="scheduled", verified=0, yes_ask=0.25)
-    out = evaluate_open_exits(conn, Config(), client=None, mode="live")
-    reasons = [o for o in out if o.get("trade_id") == tid]
-    assert reasons, f"accepted position skipped by the exiter: {out}"
-    row = conn.execute("SELECT status,exit_reason FROM trades WHERE id=?", (tid,)).fetchone()
-    assert row["status"] == "closed"
-    assert row["exit_reason"]
+    assert evaluate_open_exits(conn, Config(), client=None, mode="live") == []
+    row = conn.execute("SELECT status,exit_reason,pnl_usd FROM trades WHERE id=?", (tid,)).fetchone()
+    assert row["status"] == "accepted" and row["exit_reason"] is None and row["pnl_usd"] is None
+    audit = conn.execute("SELECT payload FROM ledger WHERE kind='exit_evaluation' ORDER BY seq DESC LIMIT 1").fetchone()
+    assert "NO_AUTHENTICATED_FRESH_BOOK" in audit[0]
 
 
 def test_reports_count_every_live_status(conn):

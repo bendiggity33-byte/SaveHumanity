@@ -150,6 +150,7 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
     series ahead of it in the global listing. Per-series failures are
     logged and never abort the run."""
     from .db import log_limitation
+    summary.pop("kalshi_market_batch_retrieved_at", None)
     base_url = getattr(client, "base_url", None)
     if base_url is not None:
         try:
@@ -164,7 +165,6 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
         # Offline fake clients in tests do not implement a transport.  Real
         # pipeline clients always carry an exact validated demo base URL.
         base_url = KALSHI_DEMO_BASE_URLS[0]
-    ts = time.time()
     try:
         raw, pages, truncated = fetch_open_markets(client, max_pages=max_pages)
     except Exception as e:  # network/auth/schema: log, never crash the run
@@ -193,6 +193,8 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
                            "that sports universe is incomplete this run",
                            "raise series_max_pages or narrow by event_ticker", status="open")
     raw = list(merged.values())
+    # One conservative observation time for the entire completed poll.
+    ts = time.time()
     # Record the exact combined raw batch after global and per-series fetches.
     # This preserves the branch's payload-hash provenance while retaining the
     # new per-series universe recovery and per-series failure isolation.
@@ -246,6 +248,8 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
         n += 1
     conn.commit()
     summary["kalshi_markets_fetched"] = n
+    if n:
+        summary["kalshi_market_batch_retrieved_at"] = ts
     summary["kalshi_market_pages"] = pages
     if truncated:
         log_limitation(conn, "kalshi", f"market listing truncated at {max_pages} pages",

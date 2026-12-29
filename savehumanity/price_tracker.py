@@ -30,7 +30,7 @@ def live_book_mid(yes_bid, yes_ask) -> float | None:
     if yes_bid is None or yes_ask is None:
         return None
     b, a = float(yes_bid), float(yes_ask)
-    if b <= 0.0 or a >= 1.0 or b > a:
+    if not (0.0 < b <= a < 1.0):
         return None
     return round((b + a) / 2.0, 4)
 
@@ -86,21 +86,21 @@ def record_tick(conn, ticker: str, *, yes_bid=None, yes_ask=None, last_price=Non
     time-price analysis works on change points. ``dedupe=False`` forces insert.
     """
     ts = time.time() if ts is None else ts
+    mid = live_book_mid(yes_bid, yes_ask)
+    last = float(last_price) if last_price is not None and float(last_price) > 0 else mid
     if dedupe:
         prev = conn.execute(
-            "SELECT yes_bid, yes_ask, last_price FROM price_ticks WHERE ticker=? ORDER BY ts DESC, id DESC LIMIT 1",
-            (ticker,)).fetchone()
+            "SELECT yes_bid, yes_ask, yes_mid, last_price FROM price_ticks WHERE ticker=? AND source=? AND ts<=? ORDER BY ts DESC, id DESC LIMIT 1",
+            (ticker, source, ts)).fetchone()
         if prev is not None:
             def _eq(a, b):
                 return (a is None and b is None) or (a is not None and b is not None and float(a) == float(b))
-            if _eq(prev["yes_bid"], yes_bid) and _eq(prev["yes_ask"], yes_ask) and _eq(prev["last_price"], last_price):
+            if _eq(prev["yes_bid"], yes_bid) and _eq(prev["yes_ask"], yes_ask) and _eq(prev["last_price"], last):
                 return {"ticker": ticker, "ts": ts, "seconds_to_close": None,
-                        "yes_mid": prev["yes_mid"] if "yes_mid" in prev.keys() else None,
-                        "last_price": last_price, "deduped": True}
+                        "yes_mid": prev["yes_mid"],
+                        "last_price": last, "deduped": True}
     # live_book_mid (main, session 33305c27): only a two-sided book yields a
     # usable mid; a 0/100 book must not masquerade as 0.50.
-    mid = live_book_mid(yes_bid, yes_ask)
-    last = float(last_price) if last_price is not None and float(last_price) > 0 else mid
     close_ts = parse_close_ts(close_time)
     secs = (close_ts - ts) if close_ts else None
     conn.execute(

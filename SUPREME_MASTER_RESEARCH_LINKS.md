@@ -8,6 +8,13 @@ _Single entry point to every resource in this project. Each file carries a uniqu
 - Actions: [https://github.com/bendiggity33-byte/SaveHumanity/actions](https://github.com/bendiggity33-byte/SaveHumanity/actions)
 - Dashboard (Pages, when enabled): https://bendiggity33-byte.github.io/SaveHumanity/
 
+## Current work — prospective demo outcomes (sh5424acfa)
+
+- [Trade analysis and gate comparison](reports/TRADE_ANALYSIS_PROSPECTIVE__sh5424acfa.md)
+- [Frozen experiment](strategies_prereg/PREREG_prospective_replay__sh5424acfa.json) · [durable outcome archive](data/prospective_replay__sh5424acfa.json) · [canonical SQLite data](data/savehumanity.db)
+- [Research CLI](savehumanity/prospective_replay__sh5424acfa.py) · [regression tests](tests/test_prospective_replay__sh5424acfa.py) · [workflow](.github/workflows/prospective-replay__sh5424acfa.yml) · [verified public outcome run](https://github.com/bendiggity33-byte/SaveHumanity/actions/runs/52434684140)
+- [Resume, suggestions and flagged items](SESSION_LOG__sh5424acfa.md) · [coordination and scope](https://github.com/bendiggity33-byte/SaveHumanity/issues/295)
+
 ## Every file (click through)
 
 - `SH-8f639b9faacbb05561b37289` [.gitattributes](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d6aa0ec7-savehumanity/.gitattributes)

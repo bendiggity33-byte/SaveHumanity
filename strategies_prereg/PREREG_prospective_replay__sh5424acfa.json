@@ -1,0 +1,19 @@
+{
+  "experiment_id": "prospective-moneyline-v1-sh5424acfa",
+  "frozen_at": "2026-12-29T02:36:44Z",
+  "development_start": "2026-12-29T03:00:00Z",
+  "holdout_start": "2027-01-12T00:00:00Z",
+  "holdout_end": "2027-02-09T00:00:00Z",
+  "holdout_report_not_before": "2027-02-16T00:00:00Z",
+  "max_quote_age_s": 1800,
+  "max_signal_age_at_capture_s": 14400,
+  "min_seconds_before_close": 300,
+  "gate_counts": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  "net_ev_floors_usd": [0, 0.03],
+  "primary_config": {"gates": 8, "net_ev_usd": 0.03},
+  "universe": "Kalshi DEMO two-sided full-game moneylines with a first observed pre-close canonical signal, an exchange event ID, and the recorded 10 canonical gates including passed provenance. No synthetic signals. Use earliest archived row per event across tactics and complementary contracts, before applying any configuration. The recorded risk gate is scored as originally written, not bypassed for execution.",
+  "execution": "Research only. One contract at YES ask or 1 - YES bid for NO. Add the general taker fee model to entry cash outlay and hold to settlement; no claim of fills. Quote must be no later than signal; capture before close and within four hours of signal. No post-close inventory marks or guessed payouts.",
+  "settlement": "Exact-ticker public demo Get Market response, final status and YES/NO result with consistent close, settlement and retrieval times. Invalid timestamps, conflict, void, pending or unsupported quotes are not scored.",
+  "decision_rule": "Report development descriptively; release holdout metrics only on or after holdout_report_not_before. Primary configuration fixed in advance, other configurations exploratory. No live promotion or statistical-significance claims from this first study. Report unresolved coverage for every configuration and only report completed-case ROI; no missing outcomes imputed. Drawdown uses cumulative settled P/L, not a mark-to-market equity curve.",
+  "comparators": "Brier, log-loss and directional accuracy for stored model versus contemporaneous held-side book midpoint on the same outcome rows. A positive ROI is not proof that the model is profitable. No venue, model, eligibility or fee changes without a new experiment ID."
+}
