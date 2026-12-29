@@ -1,6 +1,828 @@
 {
  "aggregate": {},
  "cutoff": 2022,
- "generated_at": 1798514047.2950578,
- "pairs": []
+ "degenerate_pairs": 20,
+ "generated_at": 1798516912.831951,
+ "pairs": [
+  {
+   "brier": 2.239420608547676e-08,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "Albuquerque",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 0.00014965813632950313,
+   "month": 1,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.9998503530618907,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9998503530618907,
+     "wet_days": 10,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9998503530618907,
+     "wet_days": 9,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9998503530618907,
+     "wet_days": 3,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 3.6685961931576303e-06,
+   "brier_base_rate": 0.027777777777777766,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": 0.9998679305370464,
+   "city": "Albuquerque",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 0.0019171946241111424,
+   "month": 12,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.9980846420195802,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9980846420195802,
+     "wet_days": 7,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9980846420195802,
+     "wet_days": 1,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9980846420195802,
+     "wet_days": 4,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 0.8333333333333334,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 4.079813682908569e-15,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "Atlanta",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 6.387342126033515e-08,
+   "month": 1,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.9999999361265808,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999361265808,
+     "wet_days": 18,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999361265808,
+     "wet_days": 14,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999361265808,
+     "wet_days": 11,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 3.6151192892926724e-17,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "Atlanta",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 6.012586224769578e-09,
+   "month": 12,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.9999999939874138,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999939874138,
+     "wet_days": 10,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999939874138,
+     "wet_days": 9,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999939874138,
+     "wet_days": 10,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 5.583183623136925e-13,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "Austin",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 7.472073202889475e-07,
+   "month": 1,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.9999992527929589,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999992527929589,
+     "wet_days": 11,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999992527929589,
+     "wet_days": 13,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999992527929589,
+     "wet_days": 10,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 3.8111931077259466e-14,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "Austin",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 1.9522279200333568e-07,
+   "month": 12,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.999999804777227,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.999999804777227,
+     "wet_days": 8,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.999999804777227,
+     "wet_days": 13,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.999999804777227,
+     "wet_days": 10,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 2.196417343199096e-14,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "Boston",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 1.4820316017936687e-07,
+   "month": 1,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.9999998517968508,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999998517968508,
+     "wet_days": 20,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999998517968508,
+     "wet_days": 15,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999998517968508,
+     "wet_days": 10,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 2.303935409692559e-15,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "Boston",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 4.7999328331549736e-08,
+   "month": 12,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.9999999520006728,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999520006728,
+     "wet_days": 13,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999520006728,
+     "wet_days": 14,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999520006728,
+     "wet_days": 13,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 2.2195477558013809e-16,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "Charlotte",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 1.4898146827268582e-08,
+   "month": 1,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.9999999851018533,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999851018533,
+     "wet_days": 13,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999851018533,
+     "wet_days": 13,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999851018533,
+     "wet_days": 9,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 1.219285439568952e-16,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "Chicago",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 1.1042125941287103e-08,
+   "month": 1,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.9999999889578741,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999889578741,
+     "wet_days": 17,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999889578741,
+     "wet_days": 19,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999889578741,
+     "wet_days": 10,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 1.9346071593697316e-13,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "Chicago",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 4.398417909079315e-07,
+   "month": 12,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.9999995601583058,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999995601583058,
+     "wet_days": 15,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999995601583058,
+     "wet_days": 13,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999995601583058,
+     "wet_days": 15,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 2.196417343199096e-14,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "College Station",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 1.4820316017936687e-07,
+   "month": 1,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.9999998517968508,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999998517968508,
+     "wet_days": 13,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999998517968508,
+     "wet_days": 14,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999998517968508,
+     "wet_days": 10,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 1.29417103590246e-15,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "College Station",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 3.597458939945989e-08,
+   "month": 12,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.9999999640254112,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999640254112,
+     "wet_days": 8,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999640254112,
+     "wet_days": 11,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999640254112,
+     "wet_days": 11,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 2.168404344971009e-19,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "Columbus",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 4.656612874161595e-10,
+   "month": 1,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.9999999995343387,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999995343387,
+     "wet_days": 20,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999995343387,
+     "wet_days": 21,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999995343387,
+     "wet_days": 15,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 1.219285439568952e-16,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "Columbus",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 1.1042125941287103e-08,
+   "month": 12,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.9999999889578741,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999889578741,
+     "wet_days": 16,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999889578741,
+     "wet_days": 19,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999889578741,
+     "wet_days": 15,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 1.9889243509678238e-11,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "Dallas",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 4.459745756297371e-06,
+   "month": 1,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.9999955402641884,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999955402641884,
+     "wet_days": 7,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999955402641884,
+     "wet_days": 11,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999955402641884,
+     "wet_days": 8,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 9.421261638914948e-13,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "Dallas",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 9.706323085236541e-07,
+   "month": 12,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.9999990293681625,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999990293681625,
+     "wet_days": 6,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999990293681625,
+     "wet_days": 13,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999990293681625,
+     "wet_days": 5,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 1.9724844904462732e-07,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "Denver",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 0.00044422526718938446,
+   "month": 1,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.999555873386246,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.999555873386246,
+     "wet_days": 13,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.999555873386246,
+     "wet_days": 7,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.999555873386246,
+     "wet_days": 7,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 3.6685961931576303e-06,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "Denver",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 0.0019171946241111424,
+   "month": 12,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.9980846420195802,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9980846420195802,
+     "wet_days": 7,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9980846420195802,
+     "wet_days": 5,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9980846420195802,
+     "wet_days": 6,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  },
+  {
+   "brier": 1.219285439568952e-16,
+   "brier_base_rate": 0.0,
+   "brier_equal_odds": 0.25,
+   "brier_persistence": 0.0,
+   "brier_skill_score": null,
+   "city": "Detroit",
+   "degenerate": true,
+   "heldout_years": 3,
+   "log_loss": 1.1042125941287103e-08,
+   "month": 1,
+   "observed_rate": 1.0,
+   "outcome_varies": false,
+   "p_pred": 0.9999999889578741,
+   "per_year": [
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999889578741,
+     "wet_days": 21,
+     "year": 2023
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999889578741,
+     "wet_days": 20,
+     "year": 2024
+    },
+    {
+     "days": 31,
+     "outcome": 1.0,
+     "p": 0.9999999889578741,
+     "wet_days": 14,
+     "year": 2025
+    }
+   ],
+   "train_outcome_rate": 1.0,
+   "train_years": 6,
+   "usable": false
+  }
+ ]
 }
