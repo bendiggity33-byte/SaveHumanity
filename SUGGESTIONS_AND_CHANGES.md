@@ -19,6 +19,22 @@ recorded here. Nothing enters the gate policy on vibes.
 | S12 | Always-on WS host (24/7) replacing 5-min polls | Platform limit L6; dispatch-mode WS implemented. | **Removed from Actions design**; revisit if a host is provided. |
 
 ## Change log
+- 2026-12-29 (e005aa3b) — ROI analysis made simple + reproducible: frozen spec
+  `SH-E005AA3B-ROI-RANKING-v1` (sha256 fc421db5…, frozen BEFORE any outcome
+  join), new read-only module `savehumanity/roi_ranking.py` (spec-hash check,
+  DB sha256 attestation, SOURCE_DATE_EPOCH pinning, byte-identical outputs
+  verified across consecutive runs), per-signal realized ROI ranking +
+  strategy/category/gates/side/price/decision group cut tables with
+  EXPLORATORY/PROVISIONAL/RANKED labels, model-implied companion watchlist
+  (labeled hypothesis) + seed-excluded §4b, CSV audit trail
+  (`data/roi_rankings__e005aa3b.csv`), simple explainer
+  `docs/ROI_ANALYSIS_SIMPLE.md`, one-command reproducer
+  `tools/reproduce_roi__e005aa3b.sh`, CI replay workflow
+  `roi-analysis__e005aa3b.yml`, 17 unit tests. Headline: 51 settled signals /
+  14 games replay to +$8.59 on $47.22 ladder cost (+18.19%, p=0.59 — not
+  significant); stored-BET book +$2.13 (+9.01%) matching the v2
+  SETTLEMENT_REPLAY baseline exactly. Nothing promoted; EXPLORATORY cells
+  dominate. The binding constraint remains distinct settled games (14 < 30).
 - 2026-12-25 — Initial end-to-end build (session claim: issue #1). Stdlib-only core:
   dual Ed25519/RSA-PSS signing, Kalshi demo REST+WS clients, ESPN/BRef/injury/NWS feed
   adapters with provenance, two-estimator simulation, 10-gate policy at 75% (8/10),
@@ -80,6 +96,8 @@ recorded here. Nothing enters the gate policy on vibes.
 | S34 | Wire multi-league Tier-B ESPN (standings+scoreboards, 5 leagues) + slate-final linker; fix CODE_FEED_SPORT NCAA keys | NFL/NCAA team_stats were seed-only; `NCAAB`/`NCAAW` matched no SPORT_MAP key | **Implemented & tested** (live landing awaits Actions cycle) |
 | S35 | Exchange-resolution settlement planner (dry-run) + owner flag; live weather via Open-Meteo for international universe | market_resolutions had no consumer; weather_events seed-only; NWS cannot cover Tokyo..Sao Paulo titles | **Implemented & tested**; flag decision -> owner |
 | S36 | Canonical v4 workflow consolidating auth/collect/live/tournament/tests/commit-back | 79 workflow files flagged since #71; v4 proposed replacement, nothing deleted | **Implemented** (owner consolidation pending) |
+| S37 | One simple, byte-reproducible command for realized ROI rankings (frozen spec → spec-hash check → read-only replay → CSV/JSON/Markdown) | 17 unit tests + 2 consecutive runs byte-identical (CSV sha256 78d6b614…; md sha256 a7b3ec3d…); stored-BET cut reproduces the v2 +$2.13/+9.01% exactly | **Implemented** (savehumanity/roi_ranking.py, reports/ROI_RANKINGS__e005aa3b.md, docs/ROI_ANALYSIS_SIMPLE.md, tools/reproduce_roi__e005aa3b.sh, CI workflow roi-analysis__e005aa3b.yml). Signal-level best-by-ROI table + group cut tables with EXPLORATORY/PROVISIONAL/RANKED labels; nothing promoted by it. |
+| S38 | Model-implied watchlist must exclude seed-synthetic tickers (seeds filled §4 of the frozen ranking with 18 clones of KXNRA-SEEDP026-PROP) | Seed-excluded companion table added, labeled ADDITIONAL (not in frozen spec); spec itself unchanged | **Implemented** (§4b of the report). A future v2 spec should freeze seed exclusion into the model-implied cut. |
 
 ## Session arena/5b82e809-savehumanity (2026-12-29) — implemented this session
 | ID | Suggestion | Evidence | Status |

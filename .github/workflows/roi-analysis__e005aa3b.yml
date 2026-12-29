@@ -1,0 +1,42 @@
+name: roi-analysis (read-only replay)
+# Replays the frozen ROI ranking on the committed DB and uploads the outputs.
+# No secrets, no Kalshi access, no writes to any database. On push to this
+# branch it verifies the frozen spec hash and runs the unit tests + replay.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/e005aa3b-savehumanity
+    paths:
+      - 'savehumanity/roi_ranking.py'
+      - 'strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.json*'
+      - 'tests/test_roi_ranking__e005aa3b.py'
+      - 'tools/reproduce_roi__e005aa3b.sh'
+      - '.github/workflows/roi-analysis__e005aa3b.yml'
+      - 'data/savehumanity.db'
+      - 'data/savehumanity.sqlite3'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Frozen-spec tests
+        run: python -m pytest tests/test_roi_ranking__e005aa3b.py -q
+      - name: Replay ROI rankings (byte-deterministic)
+        run: SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) python -m savehumanity.roi_ranking
+      - name: Upload outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: roi-rankings__e005aa3b
+          path: |
+            reports/ROI_RANKINGS__e005aa3b.md
+            data/roi_rankings__e005aa3b.csv
+            data/roi_rankings__e005aa3b.json
+          retention-days: 90

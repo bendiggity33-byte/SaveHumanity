@@ -9,6 +9,33 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## 2026-12-29 session e005aa3b — ROI analysis, simplified + reproducible; signals ranked by ROI
+
+- **One simple command reproduces the ROI analysis and ranks signals by ROI:**
+  `tools/reproduce_roi__e005aa3b.sh` (or `SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) python -m savehumanity.roi_ranking`).
+  Frozen spec `strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.json` (sha256 `fc421db5…`,
+  sidecar-checked, written **before** any outcome join); both committed DBs are
+  sha256-attested read-only; outputs are byte-identical across machines
+  (verified by consecutive-run diff). CI replay: `.github/workflows/roi-analysis__e005aa3b.yml`.
+- **Deliverables:** `reports/ROI_RANKINGS__e005aa3b.md` (plain-language: headline,
+  best signals by realized ROI with deterministic ordering ROI%→net$→id, per-ticker
+  dedup sensitivity, group cut tables by strategy/category/gates/side/price/decision
+  with EXPLORATORY/PROVISIONAL/RANKED labels, model-implied watchlist clearly
+  labeled hypothesis + §4b seed-excluded ADDITIONAL cut),
+  `data/roi_rankings__e005aa3b.csv` (per-signal audit trail) / `.json` (full payload),
+  `docs/ROI_ANALYSIS_SIMPLE.md` (explainer + reproduction runbook),
+  `savehumanity/roi_ranking.py`, 17 unit tests.
+- **Headline (honest):** 51 settled signals / 14 distinct games replay to **+$8.59 net
+  on $47.22 ladder cost = +18.19% ROI** (t=0.55, p=0.59 — **not significant**);
+  1-contract baseline net −$1.33; stored-BET book +$2.13 (+9.01% on $23.70), matching
+  the v2 SETTLEMENT_REPLAY stored-BET baseline exactly. +18.19% counts REJECT signals
+  the ladder would have sized on EV alone — it is a sizing counterfactual, not the
+  emitted book; quote the BET cut for like-for-like. Nothing is promoted; the binding
+  constraint remains ≥30 distinct settled games (currently 14).
+- **Full explainer:** [`docs/ROI_ANALYSIS_SIMPLE.md`](./docs/ROI_ANALYSIS_SIMPLE.md) ·
+  **report:** [`reports/ROI_RANKINGS__e005aa3b.md`](./reports/ROI_RANKINGS__e005aa3b.md) ·
+  session log: `SESSION_LOG__e005aa3b.md`.
+
 ## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay
 
 - **P0: every Kalshi GET was HTTP 410 `read_endpoint_moved`** (Kalshi split demo
