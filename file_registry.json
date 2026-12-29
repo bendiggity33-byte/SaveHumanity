@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2392,
+  "count": 2397,
   "files": [
     {
       "bytes": 359,
@@ -771,6 +771,13 @@
       "path": "SESSION_LOG__sh76c8e7e5.md",
       "sha256": "aac1d575108508570146484779a3191134794e9bdf4f336c2e2a89ccb31a7fad",
       "unique_id": "sh-aac1d57510850857"
+    },
+    {
+      "bytes": 3198,
+      "logical_name": "SESSION_LOG__sh8ad98666.md",
+      "path": "SESSION_LOG__sh8ad98666.md",
+      "sha256": "6ff2f1fc48a3131fea67884c099f421dec793a7cefdb990390bbe659cb3fdf03",
+      "unique_id": "sh-6ff2f1fc48a3131f"
     },
     {
       "bytes": 6607,
@@ -6583,6 +6590,13 @@
       "unique_id": "sh-475b3d7b54822d7f"
     },
     {
+      "bytes": 69346,
+      "logical_name": "data/league_coverage/league_coverage__sh8ad98666.json",
+      "path": "data/league_coverage/league_coverage__sh8ad98666.json",
+      "sha256": "2b9d8cb00408b50bab6dfab957c065b94efa1479257310c3dfe53bc75268acce",
+      "unique_id": "sh-2b9d8cb00408b50b"
+    },
+    {
       "bytes": 2955,
       "logical_name": "data/ledger/sealed_ledger.jsonl",
       "path": "data/ledger/sealed_ledger.jsonl",
@@ -8921,11 +8935,11 @@
       "unique_id": "sh-9d9b642539311f29"
     },
     {
-      "bytes": 0,
+      "bytes": 2324,
       "logical_name": "pipeline_summary.json",
       "path": "pipeline_summary.json",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "unique_id": "sh-e3b0c44298fc1c14"
+      "sha256": "09548a924e7a8212059fea09d5e7dccce8f4d1f58e1c97fa7b21abde8c1a997b",
+      "unique_id": "sh-09548a924e7a8212"
     },
     {
       "bytes": 2425,
@@ -9080,6 +9094,13 @@
       "path": "reports/KALSHI-PAYLOAD-FEE-SERIES-AUDIT__sh2a16c81d.md",
       "sha256": "280a7ba6a4d42c1edacb47667b0a16790208af5517a74455df200b1af74ea01e",
       "unique_id": "sh-280a7ba6a4d42c1e"
+    },
+    {
+      "bytes": 11458,
+      "logical_name": "reports/LEAGUE_COVERAGE__sh8ad98666.md",
+      "path": "reports/LEAGUE_COVERAGE__sh8ad98666.md",
+      "sha256": "d1113ded95e640a927430fadec526fa1b05681deb01847014646963da9d9fc4e",
+      "unique_id": "sh-d1113ded95e640a9"
     },
     {
       "bytes": 39864,
@@ -11999,6 +12020,13 @@
       "path": "savehumanity/leaderboard.py",
       "sha256": "0743c3c3c8e4c1c4bb262679597293b0e47c2cefa4187b4e6002399f1ed6f046",
       "unique_id": "sh-0743c3c3c8e4c1c4"
+    },
+    {
+      "bytes": 24609,
+      "logical_name": "savehumanity/league_coverage__sh8ad98666.py",
+      "path": "savehumanity/league_coverage__sh8ad98666.py",
+      "sha256": "02235723cd31e0067ff2f3ce493f79e9e2819a384209e0e2340d6796fc746fae",
+      "unique_id": "sh-02235723cd31e006"
     },
     {
       "bytes": 5044,
@@ -16341,6 +16369,13 @@
       "unique_id": "sh-7030232b971a65c0"
     },
     {
+      "bytes": 10836,
+      "logical_name": "tests/test_league_coverage__sh8ad98666.py",
+      "path": "tests/test_league_coverage__sh8ad98666.py",
+      "sha256": "210fa6537330a5db015fd165fccd152d5d025673e063b5eac00d2d7e85f866d9",
+      "unique_id": "sh-210fa6537330a5db"
+    },
+    {
       "bytes": 3344,
       "logical_name": "tests/test_ledger.py",
       "path": "tests/test_ledger.py",
@@ -16855,13 +16890,6 @@
     },
     {
       "paths": [
-        "docs/.nojekyll",
-        "pipeline_summary.json"
-      ],
-      "unique_id": "sh-e3b0c44298fc1c14"
-    },
-    {
-      "paths": [
         "reports/DAILY_SLATE.md",
         "reports/snapshots/DAILY_SLATE__sh-8d44e8f52e2d8bd5.md"
       ],
@@ -17051,7 +17079,7 @@
     },
     {
       "paths": [
-        "pipeline_summary.json",
+        "docs/.nojekyll",
         "tools/__init__.py"
       ],
       "unique_id": "sh-e3b0c44298fc1c14"
