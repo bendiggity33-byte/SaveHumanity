@@ -24,7 +24,7 @@ ROI**. Autonomous decision-making per standing directive; all choices documented
   now `4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33`).
   Settled outcomes were unchanged (51 signals / 14 games / 25 wins / +$2.13);
   market marks/ticks grew (46,063 markets). **ROI artifacts were regenerated on
-  the merged tree** (fingerprint `0f8a2e56274547f1…`, previously `a9caaddf…`),
+  the merged tree** (fingerprint `d4b7bf90339d79fe…`, previously `a9caaddf…`),
   as were `file_registry.json` (2418 files) and the doc references.
 - Full test suite green at start (1587 passed / 1 skipped / xfail-xpass as marked);
   3 collection errors for missing optional deps (`cryptography`, `requests`,
@@ -71,7 +71,7 @@ ROI**. Autonomous decision-making per standing directive; all choices documented
 
 ## Verification
 
-- `python3 -m savehumanity.roi_rank__sh6cae3694` → fingerprint `0f8a2e56274547f1…` (post-merge
+- `python3 -m savehumanity.roi_rank__sh6cae3694` → fingerprint `d4b7bf90339d79fe…` (post-merge
   regeneration; pre-merge `a9caaddf…` over DB `dd56cf…`)
 - `python3 -m savehumanity.roi_rank__sh6cae3694 --check` → `REPRODUCE OK` (exit 0), twice.
 - `bash scripts/reproduce_roi.sh` → `REPRODUCE OK`.
@@ -150,8 +150,18 @@ names") was applied:
   flat-stake + export/snapshot, this pack does staking-ladder + recorded-trade
   economics + slices + R1–R6 taxonomy.
 - Artifacts regenerated under the renamed module (fingerprint
-  `0f8a2e56274547f1…`, was `9e195e29…`/`a9caaddf…`). Settled numbers unchanged
+  `d4b7bf90339d79fe…`, was `9e195e29…`/`a9caaddf…`). Settled numbers unchanged
   throughout: 51/14/25 wins, stored-BET +$2.13 on $23.70.
 - git note: in the pending merge commit, main's two shared-name files were
   staged verbatim (`git checkout origin/main -- …`) after confirming git's
   ort merge had staged my side — their work must not be silently discarded.
+
+## Addendum 3 — third DB drift (resolution backfill), numbers stable
+
+Main advanced again during merge resolution (PR #338 + `0ad8898f` ROI resolution
+backfill; main DB sha256 now `6c7b0436e99681fea171aed4271c70af4e1953e6f4078447615d07d68f25328d`).
+Regenerated artifacts on the merged tree: fingerprint
+`d4b7bf90339d79fe16e87b0efa76d0d4726f452c90bac12088a6dd7e39104417`.
+Settled outcomes identical again (51/14/25 wins; stored-BET +$2.13 on $23.70;
+grid 0 STABLE/0 Bonferroni) — the drift only touches market marks/ticks and
+registry inputs. `--check` OK; frozen artifacts untouched.

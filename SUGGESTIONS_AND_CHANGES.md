@@ -19,6 +19,7 @@ recorded here. Nothing enters the gate policy on vibes.
 | S12 | Always-on WS host (24/7) replacing 5-min polls | Platform limit L6; dispatch-mode WS implemented. | **Removed from Actions design**; revisit if a host is provided. |
 
 ## Change log
+- 2026-12-29 — arena/2d33ae93: ROI ranking made reproducible and simple (S30, S31). Snapshot + manifests committed; report `reports/ROI_RANKING.md`; CI check added.
 - 2026-12-25 — Initial end-to-end build (session claim: issue #1). Stdlib-only core:
   dual Ed25519/RSA-PSS signing, Kalshi demo REST+WS clients, ESPN/BRef/injury/NWS feed
   adapters with provenance, two-estimator simulation, 10-gate policy at 75% (8/10),
@@ -67,6 +68,8 @@ recorded here. Nothing enters the gate policy on vibes.
 | S27 | Gate-count counterfactual ablation k=0..10 on identical frozen signals before any threshold change | CF n=35 settled of 89 live signals; k≥8 ROI net +32.0% (n=14, PB p=0.10), k≤7 ≈0–2%, k=10 n=1 −104%. Preregistered promotion rule (n≥30 + Wilson>breakeven) NOT met → canonical ≥8/10+hard unchanged | **Implemented & tested; no live threshold changed** |
 | S28 | Poisson-binomial breakeven test (per-trade p_i=(cost+fee)/contracts) instead of comparing trade-count Win% to contract-weighted breakeven | `summarise_pnl` PB test in payload; penny trade (125@2¢) no longer distorts significance | **Implemented & tested** |
 | S29 | Exclude placeholder books (bid=0/ask=1, spread≥0.5) from tick spread/activity/jump statistics | Tick-derived jumps: 11/14 aligned (p=0.029, small n); spread buckets recomputed on valid quotes only | **Implemented & tested** |
+| S30 | Freeze the ROI inputs as a checksummed snapshot CSV (not a 23 MB DB) so any reviewer can reproduce the ranking. Replay spec's DB hash had already drifted. | Export of the live DB reproduces 297/51/120/126 status counts; `rank --check` passes; tamper test rejects a changed row. | **Implemented** (`savehumanity/roi_rank.py`, `tests/test_roi_rank.py`). |
+| S31 | Rank signal groups by counterfactual flat-stake ROI with Bonferroni family correction, Wilson CI and a chronological walk-forward check; collapse identical signal sets into one test. | Hand-computed unit test; NBA-level net matches replay per-contract total (−$1.33). Result: 0 significant groups at n=51. | **Implemented**; re-run when v2 signals settle. |
 | S30 | Estimator A vs market restricted to home-side moneylines (prop yes_mid is not a game prob) | n=24 linked, mean \|A−market\|=0.174 — estimator A (single-hash ESPN Tier-B batch) disagrees with demo market materially; no ROI claimed | **Implemented; input provenance flagged (L26)** |
 ## Session arena/292edc48 (2026-12-28, claim #275) — Kalshi 4.0
 | S26 | Pipeline re-emission idempotency: skip identical simulations/signals inside the market SLA window instead of inserting duplicates every cycle | Canonical DB audit: 48 redundant sim rows/4 games, 98 redundant signals/10 keys (95 unique of 193); second seed run now adds 0 rows | **Implemented & tested** (`pipeline.py` guards + regression test) |
