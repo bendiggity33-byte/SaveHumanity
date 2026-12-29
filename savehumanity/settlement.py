@@ -166,3 +166,101 @@ def _side_won(trade, game, conn=None) -> bool | None:
     if t_side in ("no",):
         return not yes_won
     return yes_won
+
+
+def reconcile_resolved_markets(conn, *, settle_weather: bool = False,
+                               now_ts: float | None = None) -> dict:
+    """Reconcile trades and signals against ``market_resolutions`` + Tier-A
+    ``weather_actuals`` without loosening sports ``verified=1`` settlement.
+
+    - Reads all rows from ``market_resolutions`` (``result in ('yes','no')``).
+    - Computes exact resolution counterfactuals for open/resting/closed ``trades``
+      AND resolved calibration/PnL for ``signals`` (``BET`` vs ``REJECT``).
+    - Optionally (when ``settle_weather=True``) settles open weather trades ONLY
+      when ``market_resolutions.result`` and Tier-A ``weather.evaluate_actual``
+      both exist and agree on ``yes``/``no``."""
+    from .db import OPEN_TRADE_STATUSES
+    from .weather import evaluate_actual
+
+    now_ts = time.time() if now_ts is None else now_ts
+    res_map = {
+        r["ticker"]: dict(r)
+        for r in conn.execute("SELECT * FROM market_resolutions WHERE result IN ('yes','no')").fetchall()
+    }
+    trade_audits: list[dict] = []
+    weather_settled: list[dict] = []
+
+    for t in conn.execute("SELECT * FROM trades ORDER BY id").fetchall():
+        mr = res_map.get(t["ticker"])
+        if not mr:
+            continue
+        side = str(t["side"] or "yes").lower()
+        res = str(mr["result"]).lower()
+        won = (side == res)
+        contracts = int(t["contracts"] or 0)
+        price = float(t["price_usd"] or 0.0)
+        cf_pnl = round(((1.0 - price) * contracts) if won else (-price * contracts), 2)
+        wx_eval = None
+        is_wx = str(t["ticker"] or "").upper().startswith(("KXHIGH", "KXLOW", "KXRAIN"))
+        if is_wx:
+            wx_eval = evaluate_actual(conn, t["ticker"])
+        rec = {
+            "trade_id": t["id"], "ticker": t["ticker"], "db_status": t["status"],
+            "side": side, "contracts": contracts, "price_usd": price,
+            "market_result": res, "would_win": won,
+            "counterfactual_pnl_usd": cf_pnl, "db_pnl_usd": t["pnl_usd"],
+            "weather_actual": wx_eval,
+        }
+        trade_audits.append(rec)
+
+        if (settle_weather and is_wx and t["status"] in OPEN_TRADE_STATUSES
+                and was_order_sent(t) and wx_eval is not None):
+            wx_res = "yes" if wx_eval["outcome_yes"] else "no"
+            if wx_res == res:
+                outcome = "win" if won else "loss"
+                conn.execute(
+                    "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, exit_reason=? WHERE id=?",
+                    (now_ts, outcome, cf_pnl,
+                     f"settled from Kalshi resolution={res} + Tier-A weather actual={wx_eval['actual_value']} ({wx_eval['actual_source']})",
+                     t["id"]))
+                conn.execute(
+                    "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) VALUES(?,?,?,?,?,?)",
+                    (t["id"], None, now_ts, f"kalshi+{wx_eval['actual_source']}", outcome, cf_pnl))
+                append_entry(conn, "weather_settlement", {
+                    "trade_id": t["id"], "ticker": t["ticker"], "outcome": outcome,
+                    "pnl_usd": cf_pnl, "actual_value": wx_eval["actual_value"],
+                }, ts=now_ts)
+                weather_settled.append({"trade_id": t["id"], "ticker": t["ticker"],
+                                        "outcome": outcome, "pnl_usd": cf_pnl})
+
+    if weather_settled:
+        conn.commit()
+
+    signal_audits: list[dict] = []
+    for s in conn.execute("SELECT * FROM signals ORDER BY id").fetchall():
+        mr = res_map.get(s["ticker"])
+        if not mr:
+            continue
+        res = str(mr["result"]).lower()
+        y_yes = 1 if res == "yes" else 0
+        side = str(s["side"] or "yes").lower()
+        held_won = (side == res)
+        mp = s["model_prob"]
+        kp = s["market_prob"]
+        price = float(s["price_usd"] or (kp if kp is not None else 0.5))
+        signal_audits.append({
+            "signal_id": s["id"], "ticker": s["ticker"], "strategy_id": s["strategy_id"],
+            "decision": s["decision"], "side": side,
+            "model_prob": float(mp) if mp is not None else None,
+            "market_prob": float(kp) if kp is not None else None,
+            "price_usd": price, "market_result": res, "y_yes": y_yes,
+            "held_won": held_won,
+            "unit_pnl_usd": round((1.0 - price) if held_won else -price, 4),
+        })
+
+    return {
+        "n_resolutions": len(res_map),
+        "trade_audits": trade_audits,
+        "weather_settled": weather_settled,
+        "signal_audits": signal_audits,
+    }

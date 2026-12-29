@@ -10,6 +10,13 @@ secrets) and are never logged.
 Transport is injectable so the whole order path is unit-testable offline
 with a mock; live mode degrades gracefully (structured errors, no crash)
 when the demo hosts are unreachable.
+
+Host routing (session sh5b82e809): since Kalshi's 2026-12-24 split, GETs
+must use the dedicated demo READ host (external-api-read.demo.kalshi.co)
+and writes the demo TRADING host; the old single-host client received
+HTTP 410 read_endpoint_moved on every GET (demo cutoff 2026-12-28).
+`_base_for_method` routes automatically; the shared demo host
+(demo-api.kalshi.co) still accepts both.
 """
 from __future__ import annotations
 
@@ -21,7 +28,16 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlparse
 
-from .config import ALLOW_REAL_MONEY, KALSHI_DEMO_BASE_URLS
+from .config import (ALLOW_REAL_MONEY, KALSHI_DEMO_BASE_URLS,
+                     KALSHI_DEMO_READ_BASE_URLS, KALSHI_DEMO_TRADE_BASE_URLS)
+
+# Demo host families after Kalshi's 2026-12-24 read/trade split (demo GETs
+# on the trading host return HTTP 410 read_endpoint_moved since 2026-12-28;
+# see config.py). The production read host (external-api-read.kalshi.com)
+# is deliberately NOT allowlisted: this client is demo-only.
+_DEMO_READ_HOSTS = {"external-api-read.demo.kalshi.co"}
+_DEMO_TRADE_HOSTS = {"external-api.demo.kalshi.co"}
+_DEMO_SHARED_HOSTS = {"demo-api.kalshi.co"}
 
 
 def _assert_demo_base_url(base_url: str) -> str:
@@ -31,6 +47,7 @@ def _assert_demo_base_url(base_url: str) -> str:
     ``demo-api.kalshi.co.evil.invalid`` contain ``demo`` but are not Kalshi.
     Compare the complete normalized URL and validate its parsed components so
     userinfo, query strings, non-HTTPS schemes and lookalike hosts fail closed.
+    Accepts the read, trading, and shared demo bases (exact matches only).
     """
     if not isinstance(base_url, str) or not base_url.strip():
         raise KalshiError("Kalshi demo base URL is empty")
@@ -44,7 +61,7 @@ def _assert_demo_base_url(base_url: str) -> str:
     valid = (
         normalized in allowed
         and parsed.scheme == "https"
-        and parsed.hostname in {"external-api.demo.kalshi.co", "demo-api.kalshi.co"}
+        and parsed.hostname in (_DEMO_READ_HOSTS | _DEMO_TRADE_HOSTS | _DEMO_SHARED_HOSTS)
         and parsed.path.rstrip("/") == "/trade-api/v2"
         and not parsed.query and not parsed.fragment
         and parsed.username is None and parsed.password is None
@@ -53,6 +70,23 @@ def _assert_demo_base_url(base_url: str) -> str:
     if not valid:
         raise KalshiError("refusing non-allowlisted Kalshi URL; demo hosts only")
     return normalized
+
+
+def _demo_base_pair(base_url: str) -> tuple[str, str]:
+    """(read_base, trade_base) counterparts for an allowlisted demo base.
+
+    Shared host -> itself for both. Read host -> trading default for writes.
+    Trading host -> read default for reads. This preserves every existing
+    caller's explicit-URL semantics while routing each method to a host
+    Kalshi currently accepts (session sh5b82e809, 410 evidence at 0138910).
+    """
+    base = _assert_demo_base_url(base_url)
+    host = urlparse(base).hostname
+    if host in _DEMO_SHARED_HOSTS:
+        return base, base
+    if host in _DEMO_READ_HOSTS:
+        return base, KALSHI_DEMO_TRADE_BASE_URLS[0]
+    return KALSHI_DEMO_READ_BASE_URLS[0], base
 
 
 class KalshiError(Exception):
@@ -200,13 +234,31 @@ def load_signer(private_key_pem: str):
 
 class KalshiClient:
     def __init__(self, *, key_id=None, private_key_pem=None, base_url=None,
-                 timeout_s: float = 15.0, transport=None, allow_live_trading=False):
+                 timeout_s: float = 15.0, transport=None, allow_live_trading=False,
+                 read_base_url=None, trade_base_url=None):
         self.key_id = key_id
-        self.base_url = _assert_demo_base_url(base_url or KALSHI_DEMO_BASE_URLS[0])
+        # `base_url` keeps its historical meaning (the trading-family anchor
+        # by default); read/trade counterparts are derived from it so GETs
+        # route to the read host and writes to the trading host after
+        # Kalshi's 2026-12-24 split. Explicit read/trade overrides win.
+        self.base_url = _assert_demo_base_url(
+            base_url or KALSHI_DEMO_TRADE_BASE_URLS[0])
+        read_base, trade_base = _demo_base_pair(self.base_url)
+        self.read_base_url = _assert_demo_base_url(
+            read_base_url) if read_base_url else read_base
+        self.trade_base_url = _assert_demo_base_url(
+            trade_base_url) if trade_base_url else trade_base
         self.timeout_s = timeout_s
         self.transport = transport  # callable(method, url, headers, body_bytes)->(status, dict)
         self._signer = load_signer(private_key_pem) if private_key_pem else None
         self.allow_live_trading = allow_live_trading
+
+    def _base_for_method(self, method: str) -> str:
+        """Host for this request, revalidated on every call (mutation-safe):
+        GET -> read host, every other method -> trading host."""
+        _assert_demo_base_url(self.base_url)  # anchor must stay allowlisted
+        base = self.read_base_url if method.upper() == "GET" else self.trade_base_url
+        return _assert_demo_base_url(base)
 
     # -- low level -----------------------------------------------------
     def _sign_path(self, path: str) -> str:
@@ -258,8 +310,11 @@ class KalshiClient:
     def _request_once(self, method: str, path: str, body: dict | None = None, signed: bool = True) -> dict:
         # Keep the demo boundary on each individual attempt as well as on the
         # public request method, including direct private-helper callers.
-        self.base_url = _assert_demo_base_url(self.base_url)
-        url = f"{self.base_url}{path}"
+        # Route by method (2026-12-24 Kalshi split): GETs to the read host,
+        # writes to the trading host. Signing covers only the path, so the
+        # hostname switch cannot change signatures.
+        request_base = self._base_for_method(method)
+        url = f"{request_base}{path}"
         headers = self._headers(method, path) if signed else {"Accept": "application/json"}
         data = json.dumps(body).encode() if body is not None else None
         if self.transport is not None:
@@ -276,7 +331,7 @@ class KalshiClient:
                 # A custom transport/server must not be able to turn an allowed
                 # demo URL into a production/lookalike request through redirect.
                 final = urlparse(resp.geturl())
-                base = urlparse(self.base_url)
+                base = urlparse(request_base)
                 if (final.scheme, final.netloc) != (base.scheme, base.netloc):
                     raise KalshiError("refusing non-demo response origin")
                 raw = resp.read().decode()
@@ -389,6 +444,12 @@ class KalshiClient:
         """First step of every live run: prove credentials WITHOUT trading."""
         bal = self.get_balance()
         return {"authenticated": True, "balance": bal}
+
+
+# Legacy alias (session sh73ffd36c merge): older session modules
+# (maxexec_c57367ad, fills_fee_check) import KalshiDemoClient from this
+# module; the canonical client is KalshiClient with read/trade routing.
+KalshiDemoClient = KalshiClient
 
 
 class MockKalshiTransport:

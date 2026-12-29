@@ -6,9 +6,9 @@ Demo account only. No real-money trades.
 ## Summary
 
 - Trades recorded: 34 (live demo: 22, replay: 12)
-- Settled trades: 29
-- Total PnL (demo): $34.95
-- ROI (demo): 29.85%
+- Settled trades: 30
+- Total PnL (demo): $25.38
+- ROI (demo): 21.67%
 - Gate evaluations logged: 32
 - Sharp jumps (>= $0.10) detected: 468
 
@@ -32,7 +32,7 @@ Demo account only. No real-money trades.
 | Event type | Trades | PnL | ROI |
 |------------|--------|-----|-----|
 | sports_full_game_backtest | 12 | $38.25 | 67.4% |
-| sports_full_game | 22 | $-3.30 | -5.5% |
+| sports_full_game | 22 | $-12.87 | -21.3% |
 
 ## Every trade: reasoning
 
@@ -106,7 +106,7 @@ Demo account only. No real-money trades.
 - **Exit reasoning:** Hold to resolution; settle from official final score feed.
 - **Gates:** 10 passed — 10/10 gates passed (100% vs required 75%); disagreement=0.001, EV=+0.067, luck_z=+1.13
 - **Price / time:** $0.33 at 2026-12-25T23:14:18Z
-- **Outcome:** open | PnL: $0.00
+- **Outcome:** no | PnL: $-9.57 | final 24-14
 
 ### ESPN-401874423 — TRADE [LIVE DEMO]
 

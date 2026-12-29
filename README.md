@@ -9,6 +9,52 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## 2026-12-29 session arena/2f20767d — category expansion (weather/politics/mentions/culture/elections + models + gate tournament)
+
+- **Audit finding:** non-sports categories existed in `config.py` but had no
+  collector coverage (Elections 0 stored vs 19,959 live), no predictive models,
+  and `ingest_research_markets` had no production caller. Weather live refresh
+  had a closed-contract ordering defect (zero live events ever created).
+- **Built:** `category_models.py` (weather Normal σ-by-lead, GBM thresholds,
+  Poisson/NB counts, shrunk-poll elections, shrunk-trend culture),
+  `category_gates.py` (per-category 10-gate rosters, k=1..10 × 4 hard sets,
+  geo-block research-only), `category_sweep.py` (REAL coverage/calibration +
+  seeded synthetic tournament, 400 cells), dynamic `/events` category
+  discovery in `kalshi_markets.py` (no guessed tickers), research ingest wired
+  into the hourly live leg, resolution sweeps extended beyond sports, weather
+  ordering fix, daily Actions workflow. Frozen spec
+  `SH-CATEGORY-EXPANSION-v1` sha256 `11ebbfd3…` verified before evaluation.
+- **Results:** REAL non-sports model ROI = INSUFFICIENT_DATA (0 tick-joined
+  resolutions; inputs never persisted — now collectable). Synthetic tier is a
+  null result done right: best-of-40 maxima are winner's-curse noise
+  (max |t|=2.51/400 cells), corr(k,ROI)=+0.01, Elections loses −5.4% despite
+  90.7% win rate. **Nothing promoted.** Details:
+  `reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh2f20767d.md`,
+  `reports/CATEGORY_EXPANSION_AND_GATE_TOURNAMENT__sh2f20767d.md`,
+  `SESSION_LOG__sh2f20767d.md`. Demo-only; no orders placed.
+
+## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay
+
+- **P0: every Kalshi GET was HTTP 410 `read_endpoint_moved`** (Kalshi split demo
+  REST 2026-12-24; demo GET cutoff 2026-12-28). `kalshi_client` now routes GETs to
+  `external-api-read.demo.kalshi.co` and writes to the trading host (shared host
+  serves both; production hosts still refused; signing unchanged — host is never
+  signed). Live-verified via the v4 Actions cycle on this branch.
+- **Resolution-ingest crowding fixed**: the generic settled sweep captured 600
+  resolutions but zero traded KXNBAGAME moneylines (FX 15M/hourly crowding).
+  `ingest_resolutions` now also pulls settled markets per sports full-game series.
+- **First realized settlement replay on the canonical DB** (frozen specs
+  `SH-5B82E809-SETTLEMENT-REPLAY-v1/v2`, hashed before joining outcomes):
+  v1 (Kalshi resolutions only) settled **0/243** — the crowding bug above;
+  v2 (+ ESPN finals) initially settled 17 signals / 5 games. The live cycle then
+  ingested 3,560 resolutions (600 KXNBAGAME) with `kalshi_authenticated: true`,
+  and the frozen v2 re-run settles **51 signals / 14 games** (all S1): stored-BET
+  ladder +$2.13 net on $23.70 cost (p=0.83, **not significant** — the initial
+  +71% was 5-game fluke); 144-config grid: **0 STABLE, 0 Bonferroni-significant**.
+  No gate configuration is promotable at this n — the constraint is settlement
+  count, not gate tuning. Full detail:
+  `reports/SETTLEMENT_REPLAY__sh5b82e809.md`, log `SESSION_LOG__sh5b82e809.md`.
+
 ## 2026-12-28 max-execution session (arena/4b843912, sh_4b843912)
 
 - **P0 dead-book fix**: markets ingest stored fictitious mids ($0.00/$0.50)

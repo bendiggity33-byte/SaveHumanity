@@ -623,3 +623,143 @@ def fetch_news_rss(query: str, timeout_s: float = 15.0) -> tuple[list[dict], dic
                       "link": clean(link.group(1)) if link else None,
                       "published": clean(pub.group(1)) if pub else None})
     return items[:5], prov
+
+
+def parse_espn_scoreboard_games(payload: dict, sport: str) -> list[dict]:
+    """Parse ESPN `/scoreboard` JSON into normalized game + linescore rows
+    across NBA, NFL, NCAAF, NCAAMB, and NCAWB (labeled Tier B)."""
+    out: list[dict] = []
+    league_label = {
+        "NBA": "NBA", "NFL": "NFL", "NCAAF": "NCAA-FB",
+        "NCAAMB": "NCAA-MB", "NCAWB": "NCAA-WB",
+    }.get(sport.upper(), sport.upper())
+    for ev in (payload or {}).get("events") or []:
+        comp = (ev.get("competitions") or [{}])[0]
+        comps = comp.get("competitors") or []
+        if len(comps) < 2:
+            continue
+        home = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
+        away = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
+        st_type = ((comp.get("status") or {}).get("type")
+                   or (ev.get("status") or {}).get("type") or {})
+        completed = bool(st_type.get("completed"))
+        state = str(st_type.get("state") or "").lower()
+        status = "final" if completed else ("in_progress" if state == "in" else "scheduled")
+
+        def _num_score(c):
+            try:
+                v = c.get("score")
+                return int(float(v)) if v not in (None, "") else None
+            except (TypeError, ValueError):
+                return None
+
+        def _quarters(c):
+            qs = []
+            for ls in (c.get("linescores") or []):
+                try:
+                    qs.append(int(float(ls.get("value") if ls.get("value") is not None else ls.get("displayValue"))))
+                except (TypeError, ValueError):
+                    pass
+            return qs
+
+        hs, as_ = _num_score(home), _num_score(away)
+        qh, qa = _quarters(home), _quarters(away)
+        q4_h = qh[:4] if len(qh) >= 4 else [None, None, None, None]
+        q4_a = qa[:4] if len(qa) >= 4 else [None, None, None, None]
+        # Regulation/total consistency check against reported final
+        q_ok = (completed and hs is not None and as_ is not None
+                and len(qh) >= 4 and len(qa) >= 4
+                and sum(qh) == hs and sum(qa) == as_)
+        ht = home.get("team") or {}
+        at = away.get("team") or {}
+        out.append({
+            "event_id": str(ev.get("id") or ""),
+            "game_id": f"ESPN-{sport.upper()}-{ev.get('id')}",
+            "league": league_label,
+            "date": (ev.get("date") or "")[:10],
+            "tip_time": ev.get("date"),
+            "home_team": ht.get("displayName") or ht.get("shortDisplayName") or "",
+            "away_team": at.get("displayName") or at.get("shortDisplayName") or "",
+            "home_abbrev": ht.get("abbreviation") or "",
+            "away_abbrev": at.get("abbreviation") or "",
+            "home_score": hs,
+            "away_score": as_,
+            "q1_home": q4_h[0], "q2_home": q4_h[1], "q3_home": q4_h[2], "q4_home": q4_h[3],
+            "q1_away": q4_a[0], "q2_away": q4_a[1], "q3_away": q4_a[2], "q4_away": q4_a[3],
+            "status": status,
+            "quarter_consistent": q_ok,
+            "source": "site.api.espn.com (Tier B)",
+        })
+    return out
+
+
+def parse_espn_boxscore_logs(payload: dict, sport: str) -> list[dict]:
+    """Extract normalized per-player game stat logs from ESPN `/summary?event=...`
+    for basketball (PTS, REB, AST, 3PM, MIN) and football (PASS_YDS, RUSH_YDS,
+    REC_YDS, REC, TD)."""
+    comp = ((payload or {}).get("header") or {}).get("competitions", [{}])[0]
+    event_id = str(((payload or {}).get("header") or {}).get("id") or comp.get("id") or "")
+    game_date = (comp.get("date") or "")[:10]
+    league_label = {
+        "NBA": "NBA", "NFL": "NFL", "NCAAF": "NCAA-FB",
+        "NCAAMB": "NCAA-MB", "NCAWB": "NCAA-WB",
+    }.get(sport.upper(), sport.upper())
+    by_player: dict[tuple[str, str], dict] = {}
+    for team_block in (((payload or {}).get("boxscore") or {}).get("players") or []):
+        team_info = team_block.get("team") or {}
+        team_abbr = team_info.get("abbreviation") or team_info.get("displayName") or ""
+        for stat_block in team_block.get("statistics") or []:
+            cat_name = str(stat_block.get("name") or "").lower()
+            labels = [str(l).upper() for l in (stat_block.get("labels") or [])]
+            for ath in stat_block.get("athletes") or []:
+                info = ath.get("athlete") or {}
+                pid = str(info.get("id") or "")
+                pname = info.get("displayName")
+                if not pname:
+                    continue
+                vals = dict(zip(labels, ath.get("stats") or []))
+                rec = by_player.setdefault((team_abbr, pid or pname), {
+                    "game_id": f"ESPN-{sport.upper()}-{event_id}" if event_id else "",
+                    "date": game_date, "league": league_label,
+                    "team": team_abbr, "player_id": pid or pname, "name": pname,
+                    "MIN": None, "PTS": None, "REB": None, "AST": None, "3PM": None,
+                    "PASS_YDS": None, "RUSH_YDS": None, "REC_YDS": None, "REC": None, "TD": 0.0,
+                })
+
+                def _f(k):
+                    v = vals.get(k)
+                    if v in (None, "", "--"):
+                        return None
+                    try:
+                        return float(str(v).replace(",", ""))
+                    except ValueError:
+                        return None
+
+                if sport.upper() in ("NBA", "NCAAMB", "NCAWB"):
+                    if "MIN" in vals:
+                        rec["MIN"] = _parse_minutes(vals.get("MIN"))
+                    for k in ("PTS", "REB", "AST"):
+                        fv = _f(k)
+                        if fv is not None:
+                            rec[k] = fv
+                    tp = vals.get("3PT") or ""
+                    if "-" in str(tp):
+                        try:
+                            rec["3PM"] = float(str(tp).split("-", 1)[0])
+                        except ValueError:
+                            pass
+                else:
+                    yds = _f("YDS")
+                    td = _f("TD") or 0.0
+                    if cat_name == "passing" or "C/ATT" in vals:
+                        rec["PASS_YDS"] = yds if yds is not None else rec["PASS_YDS"]
+                    elif cat_name == "rushing" or "CAR" in vals:
+                        rec["RUSH_YDS"] = yds if yds is not None else rec["RUSH_YDS"]
+                        rec["TD"] = (rec["TD"] or 0.0) + td
+                    elif cat_name == "receiving" or "REC" in vals:
+                        rec["REC_YDS"] = yds if yds is not None else rec["REC_YDS"]
+                        r_cnt = _f("REC")
+                        if r_cnt is not None:
+                            rec["REC"] = r_cnt
+                        rec["TD"] = (rec["TD"] or 0.0) + td
+    return list(by_player.values())
