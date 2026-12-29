@@ -1,0 +1,54 @@
+{
+  "counts": {
+    "position_rows": 1552,
+    "rows": 680,
+    "sources": 2
+  },
+  "execution_policy": "PAPER_RESEARCH_ONLY_NO_ORDERS",
+  "generated_at": "2026-12-29T02:59:31.961810Z",
+  "hashes": {
+    "report_sha256": "cc5de23434577a5475599c5e0565ea8383e3ad362b6782a10efb8a07bc439b77",
+    "rows_sha256": "d49f7a19c57d0c313f6062678c4e41d8194405e472d1a40b2321e44a68e5a124",
+    "run_sha256": "c48473d71ab06bd4bf050591f75a89a7b230440561654dc93a6e9bf0647f9989"
+  },
+  "outputs": {
+    "report": "ROI_LEADERBOARD.md",
+    "report_snapshot": "reports/snapshots/ROI_LEADERBOARD__sh-cc5de23434577a54.md",
+    "rows": "data/roi/roi_leaderboard_rows__sh-d49f7a19c57d0c31.jsonl",
+    "run": "data/roi/roi_leaderboard__sh-c48473d71ab06bd4.json"
+  },
+  "positions": {
+    "dataset": "category4_expanded",
+    "path": "data/category4/replay/category4_position_audit__sh-29e52f3d041ce8ec.jsonl",
+    "rows": 1552,
+    "run_id": "ec038bc622af0c43",
+    "sha256": "29e52f3d041ce8ec69ee53d2133112a7c85e7c890463da7b428d53c83b00056d"
+  },
+  "schema": "roi.checkpoint.v1",
+  "sources": [
+    {
+      "archive_sha256": "7e86b98498dae546e1f9ec0b15567bf39d73f63e5fd59eb15d3df904793b5fce",
+      "dataset": "category4_expanded",
+      "development_markets": 260,
+      "generated_at": "2026-12-29T02:59:31.961810Z",
+      "holdout_markets": 112,
+      "path": "data/category4/replay/category4_replay__sh-41423375f664d163.json",
+      "resolutions_sha256": "089c355973921cc164bf084030325080b3ea7e900287f5825067527d1eb41ee8",
+      "resolved_markets": 372,
+      "run_id": "ec038bc622af0c43",
+      "sha256": "41423375f664d163d66a44a5baf0f1ff0f7221f91b920cfdb44e6ed0e7685286"
+    },
+    {
+      "archive_sha256": "7e86b98498dae546e1f9ec0b15567bf39d73f63e5fd59eb15d3df904793b5fce",
+      "dataset": "strategy_lab_v2_frozen",
+      "development_markets": 40,
+      "generated_at": "2026-12-28T21:12:24.531780Z",
+      "holdout_markets": 18,
+      "path": "data/strategy_lab_v2/strategy_lab_v2_run__sh-406dbd6da4fcf9da.json",
+      "resolutions_sha256": "f43b58a343e07deb94fe3de6a48e289324d571356f27afaf79e1ed9fbc02cf99",
+      "resolved_markets": 58,
+      "run_id": "0d7db9a19e44b34d",
+      "sha256": "89868fe7b1e417632330e805c9be0fa6306b8b33f0ee2605174667f05a460ae8"
+    }
+  ]
+}

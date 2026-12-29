@@ -4,6 +4,18 @@ _Generated 2026-12-26 21:49:28Z UTC. Source labels in DB: ['kalshi_demo_event_ti
 
 > **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **10 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).
 
+## ROI research suggestions — proposed, not promoted
+
+The [root ROI leaderboard](../ROI_LEADERBOARD.md) is the evidence source for these follow-ups. They are research proposals only: **no orders, parameter changes, or live trades are authorized by this section**.
+
+| ID | Proposed improvement | Evidence / falsification criterion | Status |
+|---|---|---|---|
+| ROI-1 | Collect a larger independent chronological holdout before selecting a gate configuration. | Current leading holdout rows have only 12–15 settled paper positions; require a new frozen run with enough independent events and report the sample size before promotion. | proposed |
+| ROI-2 | Investigate the gap between positive model EV and negative/unstable realized per-contract PnL, including drawdown and fee sensitivity. | Reproduce the normal/bootstrap intervals in the ROI JSON; reject any promotion that relies on model EV alone. | proposed |
+| ROI-3 | Expand verified coverage for categories with no holdout entries, especially Crypto, without reusing development outcomes for tuning. | Preserve a new independent split and verify each resolution; `n/a` must remain `n/a`, never be converted to zero ROI. | proposed |
+| ROI-4 | Retain matched-ticker and YES-only sensitivity checks as mandatory ablations. | Compare strategies on identical tickers, retain ticker-match hashes, and require the conclusion to survive the YES-only sensitivity where available. | proposed |
+| ROI-5 | Seek settled, independently verified DEMO evidence before making any live-execution claim. | The historical replay is not a live fill ledger; require a separate demo settlement audit with source timestamps and duplicate-order checks. | proposed |
+
 Implemented improvements are pre-registered per strategy; rejected ideas stay here with their experiment result so they are not re-tried blindly.
 | ID | Suggestion | Rationale | Status | Experiment result |
 |---|---|---|---|---|

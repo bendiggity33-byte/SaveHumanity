@@ -4,6 +4,13 @@ _Generated 2026-12-26 21:49:28Z UTC. Source labels in DB: ['kalshi_demo_event_ti
 
 > **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **10 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).
 
+## Reproducible ROI addendum
+
+- The permanent, reproducible ranking is **[ROI_LEADERBOARD.md](../ROI_LEADERBOARD.md)**. It separates the 372-resolution expanded replay from the 58-resolution frozen v2 benchmark and reports development versus chronological holdout results.
+- Its ROI is **historical paper PnL / settled paper cost**, not realized exchange ROI or live-demo ROI. The portfolio table below still reports zero settled trades in this DEMO report; no live settled ROI is inferred from the historical replay.
+- The expanded replay includes matched-ticker comparisons and an entry/exit ledger cross-check. Small samples, implied-NO complement assumptions, approximate fees, and missing independent physical/index verification remain **FLAGGED FOR REVIEW**.
+- Reproduce offline with `python -m savehumanity.roi_report`; source and output hashes are in [`data/roi/checkpoint.json`](../data/roi/checkpoint.json).
+
 ## Portfolio summary (Kalshi DEMO)
 | Metric | Value |
 |---|---|

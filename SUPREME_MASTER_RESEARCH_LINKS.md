@@ -5,9 +5,12 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 > Naming: content artifacts carry `<sha256-16>__<name>` Windows-safe unique names; code/entry-points keep tool-required stable names (see `savehumanity/unique_names.py`). Demo-only trading: no real-money orders are ever placed by this system.
 
 ## Strategy Lab research — arena/30057116-savehumanity
+- **[Reproducible ROI leaderboard](ROI_LEADERBOARD.md)** — root entry point for development/holdout rankings, risk and significance metrics, category/gate drill-downs, matched-event comparisons, and entry/exit evidence. Historical paper research only; no orders.
+- [ROI audit checkpoint and exact reproduction command](data/roi/checkpoint.json) · content-addressed JSON/JSONL outputs and source hashes
 - [V2 gate-count ablation research](reports/STRATEGY_LAB_V2_ABLATION.md) · run `0d7db9a19e44b34d` · read-only paper research
 - [V2 validation-gate and ROI leaderboard](reports/STRATEGY_LAB_V2_LEADERBOARD.md)
 - [Point-in-time Strategy Lab calibration](reports/STRATEGY_LAB_CALIBRATION.md)
+- [Dedicated trade analysis](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) · [suggestions and improvements](reports/SUGGESTIONS_AND_CHANGES.md)
 
 ## Session arena/bd51306d (2026-12-28) — test repair + tracker coverage
 - **PRs merged to `main`:** #198 (canonical-cycle unit tests: invariants instead of brittle counts; registry check scoped to code/config), #203 (tracker subscribes to the top open non-combo markets by 24h volume).

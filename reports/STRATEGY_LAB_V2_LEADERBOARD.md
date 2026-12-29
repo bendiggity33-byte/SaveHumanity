@@ -1,5 +1,7 @@
 # STRATEGY LAB — VALIDATION-GATE & ROI LEADERBOARD
 
+> **Canonical cross-run summary:** see [ROI_LEADERBOARD.md](../ROI_LEADERBOARD.md) for reproducible development/holdout, risk, category, matched-event, and entry/exit tables. This detailed frozen-v2 report remains the run-specific audit record.
+
 _Run 0d7db9a19e44b34d · generated 2026-12-28T21:12:24.531780Z · schema 1.0_
 _Analysis schema 2.1 · frozen strategy specs remain version 2.0.0_
 

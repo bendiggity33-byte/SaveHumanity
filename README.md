@@ -9,6 +9,14 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## Reproducible ROI results — start here
+
+- **[ROI_LEADERBOARD.md](ROI_LEADERBOARD.md)** — permanent root leaderboard with holdout/development sample sizes, cumulative paper PnL and ROI, win rate and Wilson intervals, EV/significance, drawdown/risk-reward, gate/category drill-downs, matched-ticker comparisons, entry/exit prices, timing, and price movements.
+- **Reproduce offline from the repository root:** `python -m savehumanity.roi_report` (the command auto-discovers the expanded replay and frozen v2 checkpoints). The full command and content-addressed JSON/JSONL outputs are linked from the report.
+- **Audit trail:** [`data/roi/checkpoint.json`](data/roi/checkpoint.json) records source hashes, output hashes, row counts, and the optional position-ledger hash. These are historical paper results, not realized exchange or live-demo ROI.
+- **Dedicated documents:** [trade analysis](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) · [suggestions and improvements](reports/SUGGESTIONS_AND_CHANGES.md) · [master research links](SUPREME_MASTER_RESEARCH_LINKS.md).
+- **Focused regression test:** `.venv/bin/python -m pytest -q tests/test_roi_report.py`.
+
 ## 2026-12-25 integration session (arena/3210d634, Issue #43) — v2
 
 - **Standardized 1-unit confidence staking** (`staking.confidence_tier_units`):

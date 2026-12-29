@@ -1,5 +1,7 @@
 # Category 4.0 read-only provenance, settlement & paper leaderboard
 
+> **Canonical cross-run summary:** see [ROI_LEADERBOARD.md](../../ROI_LEADERBOARD.md) for the reproducible development/holdout, matched-event, risk, and entry/exit tables. This report remains the Category 4 collection and replay audit record.
+
 - Generated: `2026-12-29T02:59:31.961810Z`
 - Run: `ec038bc622af0c43` · schema `2.1`
 - Execution: **PAPER_RESEARCH_ONLY_NO_ORDERS**
