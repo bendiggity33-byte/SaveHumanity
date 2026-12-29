@@ -1,5 +1,5 @@
 {
-  "generated_at": 1798536371.1621375,
+  "generated_at": 1798539810.1610425,
   "provenance": {
     "source": "kalshi_demo_ws",
     "note": "Live demo WebSocket ticker snapshots (price vs time, seconds).",
