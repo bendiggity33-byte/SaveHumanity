@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh_e7bad6cb deep-analysis cycle
 
-Generated 2026-12-29T09:07:12.194807+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': False, 'error': 'HTTPError: HTTP Error 410: Gone'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
+Generated 2026-12-29T13:10:45.972278+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': False, 'error': 'HTTPError: HTTP Error 410: Gone'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
 
 ## Coverage (honest denominators)
 | artifact | n |
@@ -15,7 +15,7 @@ Generated 2026-12-29T09:07:12.194807+00:00 · demo only · live-refresh probe: K
 | finals_rows | 93 |
 | jump_events | 468 |
 
-Ledger chain audit: {'ok': True, 'records': 62, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 556.51, 'realized_pnl_usd': -12.87, 'open_positions': 4, 'win_rate': 0.2778, 'order_mode': 'demo_api'}
+Ledger chain audit: {'ok': True, 'records': 62, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 505.03, 'realized_pnl_usd': -12.87, 'open_positions': 4, 'win_rate': 0.2778, 'order_mode': 'demo_api'}
 
 ## Best performing trades (settled, ranked)
 | rank | game | league | ticker | PnL $ | won | gates |

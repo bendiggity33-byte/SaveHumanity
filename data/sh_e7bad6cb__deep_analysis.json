@@ -1,9 +1,9 @@
 {
  "session": "sh_e7bad6cb",
- "generated_at": "2026-12-29T09:07:12.194807+00:00",
+ "generated_at": "2026-12-29T13:10:45.972278+00:00",
  "demo_only": true,
  "live_refresh_attempt": {
-  "attempted_at": "2026-12-29T09:07:10.529407+00:00",
+  "attempted_at": "2026-12-29T13:10:44.705471+00:00",
   "kalshi_demo_public": {
    "ok": false,
    "error": "HTTPError: HTTP Error 410: Gone"
@@ -32,7 +32,7 @@
   "method": "prev_hash continuity in file order (full re-hash in savehumanity.ledger)"
  },
  "portfolio_snapshot": {
-  "bankroll": 556.51,
+  "bankroll": 505.03,
   "realized_pnl_usd": -12.87,
   "open_positions": 4,
   "win_rate": 0.2778,
