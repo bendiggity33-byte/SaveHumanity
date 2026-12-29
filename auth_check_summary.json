@@ -1,6 +1,6 @@
 {
   "mode": "auth-check",
-  "ts": 1798562156.2600658,
+  "ts": 1798565269.9156263,
   "errors": [],
   "authenticated": true,
   "exchange_status": {
@@ -70,8 +70,8 @@
       }
     ],
     "balance_dollars": "30062.4906",
-    "portfolio_value": 347623,
-    "portfolio_value_dollars": "3476.2345",
-    "updated_ts": 1798562156
+    "portfolio_value": 356611,
+    "portfolio_value_dollars": "3566.1124",
+    "updated_ts": 1798565270
   }
 }
