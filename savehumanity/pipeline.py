@@ -172,6 +172,10 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     else:
         raise ValueError(f"unknown mode {mode!r}")
 
+    # Record the fresh observation before emitting signals so research can
+    # join to a point-in-time book rather than a later or cached quote.
+    _record_price_ticks(conn, summary)
+
     coords = {}
     coord_path = ROOT / "data" / "arena_coordinates.csv"
     if coord_path.exists():
@@ -216,7 +220,6 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
                            "check team_abbreviations capture and demo batch hashes", status="open")
 
     # 4) price ticks + sharp-move detection (news links best-effort)
-    _record_price_ticks(conn, kalshi_client, summary)
     from .price_tracker import detect_moves, google_news_rss
     try:
         move_diag: dict = {}
@@ -308,14 +311,13 @@ def _collect(conn, cfg, kalshi_client, summary, artifact_root=None) -> dict:
     """Lightweight poller: Kalshi DEMO markets -> price_ticks -> >=$0.10
     move detection with news links. No simulations, no orders. Designed for
     the */15 GitHub Actions schedule; the daily refresh does full modeling.
-    Auth is read-only first (balance); failures are logged and ticking
-    continues from last-known markets."""
+    Failed/partial polls never refresh cached quotes or write stale ticks."""
     client = kalshi_client or _client_from_env(summary, conn)
     fetched = 0
     if client is not None:
         from .kalshi_markets import ingest_kalshi_markets
         fetched = ingest_kalshi_markets(conn, client, cfg, summary)
-    _record_price_ticks(conn, client, summary)
+    _record_price_ticks(conn, summary)
     from .price_tracker import detect_moves, google_news_rss
     try:
         move_diag: dict = {}
@@ -811,29 +813,40 @@ def _seed_weather_demo(conn, seed):
     conn.commit()
 
 
-def _record_price_ticks(conn, kalshi_client, summary):
-    """Record one price tick per market that actually has a live quote.
+def _record_price_ticks(conn, summary):
+    """Write observed books only; stale cache rows are not observations."""
+    from .price_tracker import is_live_book, parse_close_ts, record_tick
 
-    Fixed 2026-12-25: this used to tick EVERY row in `markets`, including the
-    5,000+ contracts whose book is empty (bid 0 / ask 0 or bid 0 / ask 100).
-    Averaging those produced mid prices of $0.00 and $0.50 that never traded —
-    39,461 of 39,967 stored ticks were dead-book noise, which poisoned both the
-    time-price series and the >= $0.10 move feed. Dead-book contracts are now
-    counted (for a liquidity statistic) instead of written as prices.
-    """
-    from .price_tracker import is_live_book, record_tick
-    markets = rows(conn, "SELECT ticker,close_time,source,yes_bid,yes_ask,last_price,open_interest FROM markets")
-    recorded = skipped = 0
+    mode = summary["mode"]
+    batch_ts = summary.get("kalshi_market_batch_retrieved_at")
+    synthetic = mode in ("seed", "mock")
+    sql = "SELECT ticker,close_time,yes_bid,yes_ask,last_price FROM markets"
+    if synthetic:
+        markets = rows(conn, sql + " WHERE source='SEED_SYNTHETIC'")
+    elif batch_ts is not None:
+        markets = rows(conn, sql + " WHERE source='kalshi_demo' AND retrieved_at=?", (batch_ts,))
+    else:
+        markets = []
+    recorded = no_book = no_preclose = deduped = 0
     for m in markets:
         if not is_live_book(m["yes_bid"], m["yes_ask"]):
-            skipped += 1
+            no_book += 1
             continue
-        src = "seed_synthetic" if m["source"] == "SEED_SYNTHETIC" else "kalshi_demo"
-        record_tick(conn, m["ticker"], yes_bid=m["yes_bid"], yes_ask=m["yes_ask"],
-                    last_price=m["last_price"], close_time=m["close_time"], source=src)
-        recorded += 1
-    summary["price_ticks_recorded"] = recorded
-    summary["price_ticks_skipped_no_book"] = skipped
+        close_ts = parse_close_ts(m["close_time"])
+        if not synthetic and (close_ts is None or close_ts <= batch_ts):
+            no_preclose += 1
+            continue
+        result = record_tick(conn, m["ticker"], yes_bid=m["yes_bid"], yes_ask=m["yes_ask"],
+                             last_price=m["last_price"], close_time=m["close_time"],
+                             ts=None if synthetic else batch_ts,
+                             source="seed_synthetic" if synthetic else "kalshi_demo")
+        if result.get("deduped"):
+            deduped += 1
+        else:
+            recorded += 1
+    summary.update(price_ticks_recorded=recorded, price_ticks_batch_rows=len(markets),
+                   price_ticks_skipped_no_book=no_book, price_ticks_skipped_no_preclose=no_preclose,
+                   price_ticks_deduped=deduped)
 
 
 def _oos_evaluation(conn, cfg):

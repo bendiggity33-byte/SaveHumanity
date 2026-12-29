@@ -1,0 +1,48 @@
+name: Demo prospective replay (sh5424acfa, read-only exchange)
+
+on:
+  push:
+    branches: [arena/5424acfa-savehumanity]
+    paths:
+      - '.github/workflows/prospective-replay__sh5424acfa.yml'
+      - 'savehumanity/prospective_replay__sh5424acfa.py'
+      - 'tests/test_prospective_replay__sh5424acfa.py'
+  workflow_dispatch:
+  schedule:
+    - cron: '20,50 * * * *'
+
+permissions:
+  contents: write  # only the isolated research checkpoint and report are staged
+concurrency:
+  group: prospective-replay-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run replay and poll-integrity tests
+        run: python -m pytest tests/test_prospective_replay__sh5424acfa.py
+      - name: Capture study signals and check public demo outcomes (no secrets)
+        run: python -m savehumanity.prospective_replay__sh5424acfa --public-probe-limit 60
+      - name: Preserve study results
+        run: |
+          git config user.name "savehumanity-research-bot"
+          git config user.email "savehumanity-research-bot@users.noreply.github.com"
+          git add data/prospective_replay__sh5424acfa.json reports/TRADE_ANALYSIS_PROSPECTIVE__sh5424acfa.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "research: prospective demo replay ${GITHUB_RUN_ID} [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+          done
+          exit 1
