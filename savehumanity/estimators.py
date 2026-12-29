@@ -204,3 +204,60 @@ def estimator_b_expected_points(team_players: list[dict], base_team_ppg: float) 
         return roster_sum
     # rescale uncovered share at team-average rate
     return roster_sum + (1 - coverage) * base_team_ppg
+
+
+# ---------------------------------------------------------------------------
+# Estimator C (session sh_4b843912, 2026-12-28): Pythagorean win%-logit.
+# A third, deliberately different functional form: A is LINEAR in per-game
+# point differential; C maps the Pythagorean win% (PF/PA through the league
+# exponent — a sharply nonlinear transform) through a logit with home-court
+# pinned to the measured home-win rate, exactly as A's HCA is pinned. B is
+# the genuinely independent leg (player-level rotations); A and C share
+# PF/PA inputs, so A-vs-C agreement is weaker evidence than B-vs-either —
+# stated plainly so the three-way disagreement is never oversold.
+# WINPCT_LOGIT_SLOPE is a literature-scale prior (a 0.30 Pythagorean-win%
+# gap ≈ 0.9 logit ≈ 79% at a neutral site before HCA), flagged VERIFY in
+# LIMITATIONS; calibration harness (simulation.calibration_report) judges
+# it out-of-sample as verified finals accumulate. Emitting strategies are
+# unchanged: C is logged for research/calibration only.
+WINPCT_LOGIT_SLOPE = 3.0  # VERIFY: re-fit on verified finals when n allows
+
+
+def _pyth_win_pct(team: dict, league: str) -> float:
+    n = int(team.get("games_played") or 0)
+    if n > 0:
+        return min(max(pythagorean_expected_wins(team, league) / n, 0.01), 0.99)
+    w, l = float(team.get("wins") or 0), float(team.get("losses") or 0)
+    return min(max(w / (w + l), 0.01), 0.99) if (w + l) > 0 else 0.5
+
+
+def estimator_c_winpct_logit(home: dict, away: dict, league: str,
+                             home_win_rate: float) -> dict:
+    """Home-win probability from Pythagorean win%-logit (see block above)."""
+    p_h = min(max(home_win_rate, 0.01), 0.99)
+    hca_logit = math.log(p_h / (1.0 - p_h))
+    diff = _pyth_win_pct(home, league) - _pyth_win_pct(away, league)
+    logit = hca_logit + WINPCT_LOGIT_SLOPE * diff
+    prob = 1.0 / (1.0 + math.exp(-logit))
+    sd = MARGIN_SD.get(league, 12.0)
+    return {"home_win_prob": min(max(prob, 0.001), 0.999),
+            "pyth_win_pct_home": _pyth_win_pct(home, league),
+            "pyth_win_pct_away": _pyth_win_pct(away, league),
+            "hca_logit_pinned": hca_logit, "winpct_diff": diff,
+            "margin_equivalent_points": sd * norm_ppf(min(max(prob, 0.001), 0.999))}
+
+
+def three_way_disagreement(p_a: float, p_b: float, p_c: float | None) -> dict:
+    """Pairwise disagreement summary. max_pairwise is the headline: with
+    three estimators, confidence requires ALL pairs to agree, not just the
+    legacy A-B pair. Returns legacy_ab too for continuity."""
+    out = {"ab": round(abs(p_a - p_b), 4), "ac": None, "bc": None,
+           "max_pairwise": round(abs(p_a - p_b), 4), "mean": None}
+    vals = [p_a, p_b]
+    if p_c is not None:
+        out["ac"] = round(abs(p_a - p_c), 4)
+        out["bc"] = round(abs(p_b - p_c), 4)
+        vals.append(p_c)
+        out["max_pairwise"] = round(max(abs(x - y) for x in vals for y in vals), 4)
+    out["mean"] = round(sum(vals) / len(vals), 4)
+    return out

@@ -1,0 +1,7 @@
+{
+  "mode": "auth-check",
+  "ts": 1798511390.4393785,
+  "errors": [],
+  "authenticated": false,
+  "error": "HTTP 410 GET /exchange/status: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
+}

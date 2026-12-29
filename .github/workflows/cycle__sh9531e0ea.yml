@@ -1,0 +1,63 @@
+name: cycle__sh9531e0ea (integrated 10-gate demo cycle)
+
+# End-to-end: read-only auth check FIRST, then price-time collection,
+# 10-gate/75% evaluation, 1-unit sizing, demo orders only on BET,
+# exit evaluation, verified-final settlement, reports. DEMO ONLY.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (never place orders)"
+        type: boolean
+        default: false
+      limit:
+        description: "Max markets to fetch"
+        type: string
+        default: "100"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install --no-cache-dir cryptography requests websockets pytest
+      - name: Unit tests (cycle + canonical gates/staking/ledger)
+        run: python3 -m pytest tests/test_cycle__sh9531e0ea.py tests/test_gates.py tests/test_ledger.py tests/test_gates_staking_kalshi.py -q
+      - name: Read-only Kalshi demo auth check (never trades)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python3 -m savehumanity.auth_check || echo "auth check verdict logged; cycle continues DB-only"
+      - name: Integrated cycle
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then EXTRA="--dry-run"; else EXTRA=""; fi
+          python3 scripts/cycle__sh9531e0ea.py $EXTRA --limit "${{ inputs.limit || '100' }}"
+      - name: Commit cycle artifacts
+        run: |
+          git config user.name "sh9531e0ea-bot"
+          git config user.email "sh9531e0ea-bot@users.noreply.github.com"
+          git add data/savehumanity.db data/price_time__sh9531e0ea.jsonl reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh9531e0ea.md reports/DAILY_SLATE_PRICE_TIME__sh9531e0ea.md reports/DAILY_PARLAYS__sh9531e0ea.md || true
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "cycle__sh9531e0ea $(date -u +%FT%TZ) [demo-only]"
+          BR="${GITHUB_REF_NAME}"
+          for attempt in 1 2 3 4; do
+            if git pull --rebase --autostash origin "$BR" && git push origin "HEAD:$BR"; then break; fi
+            git rebase --abort || true; sleep $((attempt * 4))
+          done

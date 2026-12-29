@@ -104,6 +104,7 @@ project scope is available, coordination runs on **Issues** with these labels:
 | ID | Task | Status | Owner session | Files |
 |----|------|--------|---------------|-------|
 | T27 | Stale-test invariant repair (staking 27→artifact invariant, deep-analysis settled-set invariant, registry volatile paths) + read-only session trade-analysis generator/report + Kalshi-demo/ESPN fetch snapshot | needs review (PR) | arena/2b67ba44-savehumanity | `savehumanity/session_analysis__sh2b67ba44.py`, `reports/SESSION_2026-12-28__sh2b67ba44__TRADE_ANALYSIS.md`, `tests/test_session_analysis__sh2b67ba44.py` + 3 repaired test files |
+| T28 | P0 dead-book mid fix + DB repair; category backfill (Other 11,500->171); gate tournament + permanent leaderboard; Estimator C + calibration; multi-league Tier-B ESPN ingest + slate linker; CODE_FEED_SPORT NCAA fix; resolution-settlement planner (dry-run); live weather (Open-Meteo); canonical v4 workflow; reports/dashboard/registry refresh | needs review (PR) | arena/4b843912-savehumanity | `savehumanity/price_tracker.py`, `kalshi_markets.py`, `exits.py`, `category_audit.py`, `gate_tournament.py`, `resolution_settlement.py`, `estimators.py`, `sports_data.py`, `weather.py`, `pipeline.py`, `.github/workflows/savehumanity-v4-cycle__sh4b843912.yml`, `reports/SESSION_2026-12-28__sh4b843912__MAXEXEC.md`, `reports/STRATEGY_LEADERBOARD__sh4b843912.md` |
 - Claim: https://github.com/bendiggity33-byte/SaveHumanity/issues/201 (checked #195/#196/#197 first — dashboard dedup #188 and #182 reconciliation scopes untouched).
 - Key findings: DB/demo book realized -$0.59 on 2 closed trades (ROI -12.2%); ledger book +$3.46 on 12 settlements (separate book, never blended); **7 resting trades are past their game dates** (settlement sweep overdue — Q1/P0); **all 10 DB trades failed AGREEMENT** (disagreement 0.167–0.522) yet passed 8–9/10; RISK_LIMITS repair counterfactual = 56 signals, PROVENANCE = 30.
 - Live verification: Kalshi demo + ESPN read-only snapshots via fetch_page (bash egress TLS-blocked in sandbox, logged); demo book `updated_time` lags retrieval by ~5 days — flagged.
@@ -117,8 +118,25 @@ project scope is available, coordination runs on **Issues** with these labels:
 ## Session arena/48710919 (claim #253)
 - [#253](https://github.com/bendiggity33-byte/SaveHumanity/issues/253) Live injury-resolver probe for #134/#165: read-only script+workflow, run 52240000240 verdict RESOLVER_OK_REAL_PDF (evidence `data/probe_injury_resolver__sh48710919.json`). DB-ingestion confirmation awaits next landed consolidated cycle (#88). **Done on PR.**
 
+## Session arena/726d6842-savehumanity (2026-12-28, claim #282) — Kalshi 4.0
+| Field | Value |
+|---|---|
+| Issue | [#282](https://github.com/bendiggity33-byte/SaveHumanity/issues/282) [CLAIM] |
+| Scope | Dual-source settlement bridge for resting demo trades; gate-count (0–10) counterfactual ablation on 89 stored live signals; strategy leaderboard (ROI/EV/MaxDD/Wilson/Poisson-binomial/Brier); price×time (moves + tick-derived jumps, series-init artifacts excluded); weather resolutions; synthetic DGP gate operating characteristics; canonical MC injury-swing; live collectors + isolated Actions workflow. Frozen canonical specs/thresholds untouched; no orders placed by this session's module. |
+| Files | `savehumanity/kalshi4_726d6842.py`, `tests/test_kalshi4_726d6842.py`, `strategies/prereg_sh726d6842/prereg_kalshi4_726d6842__v1.json(+sha256)`, `.github/workflows/kalshi4-live-cycle__sh726d6842.yml`, `data/kalshi4_726d6842__payload.json`, `reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh726d6842.md`, `SESSION_LOG__sh726d6842.md`, `SUPREME_MASTER_RESEARCH_LINKS__sh726d6842.md` |
+| Headline | 7 executed trades settle dual-source ESPN×Kalshi (3W/4L, net +$3.77, ROI +23.0%, PB p=0.28 n.s.) on refreshed main DB (243 signals/131 live, 17 trades); CF ablation refreshed on merged main (n=51 settled): k≥8 +13.7% (n=19, PB p=0.18) vs k≤7 −7…−11% — promotion rule (n≥30 + Wilson>breakeven) still NOT met, canonical threshold unchanged; EDGE_EV discriminating (+18.8% vs −21.1%); BET-decision CF +8.8% vs REJECT −11.3%. Live canonical run 52244239988 success (auth ✓); PR CI auth ✓. |
+| Status | needs-review on PR; live evidence = Actions runs (canonical 52244239988 main dispatch + v4 branch workflow) |
+
+## Session arena/c90b98dd-savehumanity (2026-12-28, claim #276)
+| Issue | Session | Scope | Status |
+|---|---|---|---|
+| [#276](https://github.com/bendiggity33-byte/SaveHumanity/issues/276) | arena/c90b98dd-savehumanity | Isolated sim-coverage + live-slate opportunity audit (isolated sh_c90b98dd), read-only DB, no canonical edits, no orders | needs-review on PR |
+
+- Files: `savehumanity/sim_coverage__shc90b98dd.py`, `scripts/sim_coverage__shc90b98dd.py`, `tests/test_sim_coverage__shc90b98dd.py`, `reports/SESSION_2026-12-28__shc90b98dd__SIM_COVERAGE.md`, `data/sh_c90b98dd__sim_coverage_payload.json`, `file_registry.json` (regenerated), `SESSION_LOG__shc90b98dd.md`.
+- Defect filed: #277 (simulations table not idempotent + slate sims never persisted).
+- Baseline suite green; 9 new tests pass; fresh-seed reproducibility verified bitwise (20000 sims x 4 games).
+
 ## Session arena/05e83428-savehumanity (2026-12-28, claim #266)
 - [#266](https://github.com/bendiggity33-byte/SaveHumanity/issues/266) Non-overlapping canonical upgrades (`savehumanity/{kalshi_markets,weather,exits,settlement,price_tracker,collectors,sports_data}.py`; zero edits to `db.py`, `market_slate.py`, `pipeline.py`, `config.py`, `category_canary__sh8d9ce0e1.py`, or shared DB/ledger) + isolated read-only multi-source research & dashboard engine (`sh_05e83428/`, `scripts/sh_05e83428_*.py`, `.github/workflows/sh05e83428_live_research.yml`).
 - Live read-only Actions verification: run `52242977079` (`success`, 0 POST order calls verified by AST) captured `data/sh_05e83428/live_snapshot_20261228.json` (balance `+$31,907.68`, `6,791` markets / `1,612` two-sided live books, `1,000` live resolutions, `16/16` NWS station forecasts + METARs, `68` live weather signals incl. `KXHIGHMIA-26DEC28-B73.5` 10/10 `BET`, `91` ESPN 5-league games / `404` player boxscores, `8` live NBA injury PDFs / `14` rows, `29/30` news RSS backfill links, and `8/8` DB `resting` trades confirmed `executed` on Kalshi DEMO with `+$4.60` settled counterfactual vs `-$0.59` realized).
 - Deliverables: `reports/SH_05E83428_{MASTER_RESEARCH_REPORT,WEATHER_AND_NONSPORTS_REPORT,INCIDENT_182_AND_SETTLEMENT_AUDIT}.md`, `reports/SESSION_2026-12-28__sh05e83428__CANONICAL_AND_RESEARCH.md`, 7-file split dashboard `docs/sh_05e83428/`, `tests/test_sh05e83428_canonical_and_research.py`. **Ready for review on PR.**
-

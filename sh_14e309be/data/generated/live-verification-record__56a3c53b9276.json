@@ -1,6 +1,6 @@
 {
  "session": "arena-14e309be-savehumanity",
- "ran_at": "2026-12-25T23:07:07Z",
+ "ran_at": "2026-12-28T08:39:19Z",
  "environment": "github-actions",
  "espn_anchors": [
   {
@@ -105,7 +105,7 @@
    "id": "nba-team-by-id",
    "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/10",
    "responds": true,
-   "bytes": 20766,
+   "bytes": 20925,
    "error": null
   },
   {
@@ -121,7 +121,7 @@
    "id": "nba-team-stats-core",
    "url": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/teams/10/statistics?lang=en",
    "responds": true,
-   "bytes": 30309,
+   "bytes": 30342,
    "error": null
   },
   {

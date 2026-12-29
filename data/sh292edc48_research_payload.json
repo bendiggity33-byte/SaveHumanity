@@ -1,0 +1,2676 @@
+{
+ "session": "sh292edc48",
+ "issue": 275,
+ "branch": "arena/292edc48-savehumanity",
+ "db_path": "data/savehumanity.db",
+ "demo_only": true,
+ "allow_real_money": false,
+ "integrity": {
+  "markets_total": 37472,
+  "markets_quote_classes": {
+   "both_zero_dead": 28268,
+   "placeholder_0_1": 6107,
+   "normal_spread_lt_50c": 1526,
+   "wide_spread_ge_50c": 1571
+  },
+  "price_ticks_total": 36774,
+  "tickers_with_exactly_1_tick": 22901,
+  "tickers_with_ge_5_ticks": 760,
+  "price_moves_total": 4244,
+  "price_moves_news_status": {
+   "LINKED": 21,
+   "NEWS_FETCH_FAILED": 414,
+   "NO_NEWS_FOUND": 3806,
+   "PENDING_NEWS_LOOKUP": 3
+  },
+  "simulations_rows": 56,
+  "simulations_unique_games": 4,
+  "simulations_exact_duplicate_groups": 4,
+  "simulations_redundant_rows": 48,
+  "games_total": 41,
+  "games_verified": 0,
+  "games_final_synthetic_only": 2,
+  "settlements_rows": 0,
+  "market_resolutions_rows": 600,
+  "players_total": 60,
+  "players_synthetic": 60,
+  "players_real": 0,
+  "injuries_total": 20,
+  "injuries_synthetic": 20,
+  "injuries_unique_player_team": 2,
+  "team_stats_real_nba": 30,
+  "weather_events_rows": 6,
+  "weather_events_unique_tickers": 1,
+  "weather_revisions": 18,
+  "weather_actuals": 0,
+  "signals_total": 243,
+  "signals_bet": 19,
+  "bets_without_trade_row": [
+   140,
+   176
+  ],
+  "trades_total": 19
+ },
+ "signals_n": 243,
+ "gate_table": {
+  "AGREEMENT": {
+   "n": 243,
+   "pass_rate": 0.7325
+  },
+  "CONCENTRATION": {
+   "n": 243,
+   "pass_rate": 1.0
+  },
+  "EDGE_EV": {
+   "n": 243,
+   "pass_rate": 0.2881
+  },
+  "EDGE_VS_MARKET": {
+   "n": 131,
+   "pass_rate": 0.7481
+  },
+  "EVENT_INTEGRITY": {
+   "n": 131,
+   "pass_rate": 1.0
+  },
+  "FRESHNESS": {
+   "n": 243,
+   "pass_rate": 0.8724
+  },
+  "INJURY_RISK": {
+   "n": 112,
+   "pass_rate": 1.0
+  },
+  "LIQUIDITY": {
+   "n": 243,
+   "pass_rate": 0.4403
+  },
+  "LUCK_BAND": {
+   "n": 112,
+   "pass_rate": 1.0
+  },
+  "PROVENANCE": {
+   "n": 243,
+   "pass_rate": 0.5391
+  },
+  "RISK_LIMITS": {
+   "n": 243,
+   "pass_rate": 0.214
+  },
+  "SAMPLE_MC": {
+   "n": 243,
+   "pass_rate": 0.7942
+  }
+ },
+ "duplicates": {
+  "n_signals": 243,
+  "n_unique_keys": 144,
+  "n_duplicate_keys": 10,
+  "n_signals_in_duplicate_keys": 109,
+  "extra_emissions": 99,
+  "example_clusters": [
+   {
+    "ticker": "KXNRA-SEED-AUREMP-AUR",
+    "side": "yes",
+    "signal_ids": [
+     1,
+     9,
+     17,
+     25,
+     33,
+     41,
+     49,
+     57,
+     65,
+     73,
+     126,
+     178,
+     186
+    ]
+   },
+   {
+    "ticker": "KXNRA-SEEDP001-PROP",
+    "side": "yes",
+    "signal_ids": [
+     2,
+     10,
+     18,
+     26,
+     34,
+     42,
+     50,
+     58,
+     66,
+     74,
+     127,
+     179,
+     187
+    ]
+   },
+   {
+    "ticker": "KXNRA-SEEDP002-PROP",
+    "side": "yes",
+    "signal_ids": [
+     3,
+     11,
+     19,
+     27,
+     35,
+     43,
+     51,
+     59,
+     67,
+     75,
+     128,
+     180,
+     188
+    ]
+   },
+   {
+    "ticker": "KXNRA-SEEDP025-PROP",
+    "side": "yes",
+    "signal_ids": [
+     4,
+     12,
+     20,
+     28,
+     36,
+     44,
+     52,
+     60,
+     68,
+     76,
+     129,
+     181,
+     189
+    ]
+   },
+   {
+    "ticker": "KXNRA-SEEDP026-PROP",
+    "side": "yes",
+    "signal_ids": [
+     5,
+     13,
+     21,
+     29,
+     37,
+     45,
+     53,
+     61,
+     69,
+     77,
+     130,
+     182,
+     190
+    ]
+   },
+   {
+    "ticker": "KXNFL-SEED-MTNSUM-MTN",
+    "side": "yes",
+    "signal_ids": [
+     6,
+     14,
+     22,
+     30,
+     38,
+     46,
+     54,
+     62,
+     70,
+     78,
+     131,
+     183,
+     191,
+     199
+    ]
+   },
+   {
+    "ticker": "KXNRA-SEED-HARLAK-HAR",
+    "side": "yes",
+    "signal_ids": [
+     7,
+     15,
+     23,
+     31,
+     39,
+     47,
+     55,
+     63,
+     71,
+     79,
+     132,
+     184,
+     192
+    ]
+   },
+   {
+    "ticker": "KXNCAAM-SEED-GLKPA",
+    "side": "yes",
+    "signal_ids": [
+     8,
+     16,
+     24,
+     32,
+     40,
+     48,
+     56,
+     64,
+     72,
+     80,
+     133,
+     185,
+     193
+    ]
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC27PHILAC-PHI",
+    "side": "yes",
+    "signal_ids": [
+     100,
+     150
+    ]
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+    "side": "yes",
+    "signal_ids": [
+     101,
+     151
+    ]
+   }
+  ]
+ },
+ "leaderboard": {
+  "strategy_id": [
+   {
+    "name": "SH-STRAT-001-fullgame-dual-estimator",
+    "n_signals": 24,
+    "n_unique_signal_keys": 4,
+    "n_bets": 0,
+    "bet_rate": 0.0,
+    "mean_ev_all": -0.0109,
+    "mean_ev_bets": null,
+    "mean_edge_bets": null,
+    "units_bets": 0,
+    "tiers_bets": {},
+    "gate_pass_rates": {
+     "AGREEMENT": 0.5,
+     "CONCENTRATION": 1.0,
+     "EDGE_EV": 0.25,
+     "FRESHNESS": 1.0,
+     "INJURY_RISK": 1.0,
+     "LIQUIDITY": 1.0,
+     "LUCK_BAND": 1.0,
+     "PROVENANCE": 0.0,
+     "RISK_LIMITS": 0.25,
+     "SAMPLE_MC": 1.0
+    },
+    "bootstrap_ev_ci": {
+     "n": 24,
+     "mean": -0.010939,
+     "ci_low": -0.028898,
+     "ci_high": 0.006702
+    }
+   },
+   {
+    "name": "SH-STRAT-001-fullgame-dual-estimator-v2",
+    "n_signals": 32,
+    "n_unique_signal_keys": 7,
+    "n_bets": 0,
+    "bet_rate": 0.0,
+    "mean_ev_all": -0.0109,
+    "mean_ev_bets": null,
+    "mean_edge_bets": null,
+    "units_bets": 0,
+    "tiers_bets": {},
+    "gate_pass_rates": {
+     "AGREEMENT": 0.5,
+     "CONCENTRATION": 1.0,
+     "EDGE_EV": 0.25,
+     "FRESHNESS": 0.281,
+     "INJURY_RISK": 1.0,
+     "LIQUIDITY": 1.0,
+     "LUCK_BAND": 1.0,
+     "PROVENANCE": 0.0,
+     "RISK_LIMITS": 0.156,
+     "SAMPLE_MC": 0.875
+    },
+    "bootstrap_ev_ci": {
+     "n": 32,
+     "mean": -0.010942,
+     "ci_low": -0.026017,
+     "ci_high": 0.004965
+    }
+   },
+   {
+    "name": "SH-STRAT-002-player-prop-edge-z",
+    "n_signals": 24,
+    "n_unique_signal_keys": 4,
+    "n_bets": 0,
+    "bet_rate": 0.0,
+    "mean_ev_all": -0.1265,
+    "mean_ev_bets": null,
+    "mean_edge_bets": null,
+    "units_bets": 0,
+    "tiers_bets": {},
+    "gate_pass_rates": {
+     "AGREEMENT": 1.0,
+     "CONCENTRATION": 1.0,
+     "EDGE_EV": 0.5,
+     "FRESHNESS": 1.0,
+     "INJURY_RISK": 1.0,
+     "LIQUIDITY": 0.0,
+     "LUCK_BAND": 1.0,
+     "PROVENANCE": 0.0,
+     "RISK_LIMITS": 0.5,
+     "SAMPLE_MC": 1.0
+    },
+    "bootstrap_ev_ci": {
+     "n": 24,
+     "mean": -0.126531,
+     "ci_low": -0.253291,
+     "ci_high": 0.006347
+    }
+   },
+   {
+    "name": "SH-STRAT-002-player-prop-edge-z-v2",
+    "n_signals": 32,
+    "n_unique_signal_keys": 8,
+    "n_bets": 0,
+    "bet_rate": 0.0,
+    "mean_ev_all": -0.1262,
+    "mean_ev_bets": null,
+    "mean_edge_bets": null,
+    "units_bets": 0,
+    "tiers_bets": {},
+    "gate_pass_rates": {
+     "AGREEMENT": 1.0,
+     "CONCENTRATION": 1.0,
+     "EDGE_EV": 0.5,
+     "FRESHNESS": 0.75,
+     "INJURY_RISK": 1.0,
+     "LIQUIDITY": 0.125,
+     "LUCK_BAND": 1.0,
+     "PROVENANCE": 0.0,
+     "RISK_LIMITS": 0.312,
+     "SAMPLE_MC": 0.875
+    },
+    "bootstrap_ev_ci": {
+     "n": 32,
+     "mean": -0.126166,
+     "ci_low": -0.238106,
+     "ci_high": -0.016016
+    }
+   },
+   {
+    "name": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+    "n_signals": 89,
+    "n_unique_signal_keys": 87,
+    "n_bets": 12,
+    "bet_rate": 0.1348,
+    "mean_ev_all": -0.0364,
+    "mean_ev_bets": 0.0966,
+    "mean_edge_bets": 0.1104,
+    "units_bets": 3.0,
+    "tiers_bets": {
+     "0.25": 12
+    },
+    "gate_pass_rates": {
+     "AGREEMENT": 0.584,
+     "CONCENTRATION": 1.0,
+     "EDGE_EV": 0.225,
+     "EDGE_VS_MARKET": 0.753,
+     "EVENT_INTEGRITY": 1.0,
+     "FRESHNESS": 1.0,
+     "LIQUIDITY": 0.438,
+     "PROVENANCE": 1.0,
+     "RISK_LIMITS": 0.135,
+     "SAMPLE_MC": 1.0
+    },
+    "bootstrap_ev_ci": {
+     "n": 89,
+     "mean": -0.036361,
+     "ci_low": -0.054834,
+     "ci_high": -0.018771
+    }
+   },
+   {
+    "name": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+    "n_signals": 42,
+    "n_unique_signal_keys": 42,
+    "n_bets": 7,
+    "bet_rate": 0.1667,
+    "mean_ev_all": -0.0366,
+    "mean_ev_bets": 0.0642,
+    "mean_edge_bets": 0.0791,
+    "units_bets": 4.5,
+    "tiers_bets": {
+     "0.5": 5,
+     "1.0": 2
+    },
+    "gate_pass_rates": {
+     "AGREEMENT": 1.0,
+     "CONCENTRATION": 1.0,
+     "EDGE_EV": 0.19,
+     "EDGE_VS_MARKET": 0.738,
+     "EVENT_INTEGRITY": 1.0,
+     "FRESHNESS": 1.0,
+     "LIQUIDITY": 0.19,
+     "PROVENANCE": 1.0,
+     "RISK_LIMITS": 0.167,
+     "SAMPLE_MC": 0.0
+    },
+    "bootstrap_ev_ci": {
+     "n": 42,
+     "mean": -0.036605,
+     "ci_low": -0.058352,
+     "ci_high": -0.014412
+    }
+   }
+  ],
+  "family": [
+   {
+    "name": "SH-STRAT-001",
+    "n_signals": 56,
+    "n_unique_signal_keys": 7,
+    "n_bets": 0,
+    "bet_rate": 0.0,
+    "mean_ev_all": -0.0109,
+    "mean_ev_bets": null,
+    "mean_edge_bets": null,
+    "units_bets": 0,
+    "tiers_bets": {},
+    "gate_pass_rates": {
+     "AGREEMENT": 0.5,
+     "CONCENTRATION": 1.0,
+     "EDGE_EV": 0.25,
+     "FRESHNESS": 0.589,
+     "INJURY_RISK": 1.0,
+     "LIQUIDITY": 1.0,
+     "LUCK_BAND": 1.0,
+     "PROVENANCE": 0.0,
+     "RISK_LIMITS": 0.196,
+     "SAMPLE_MC": 0.929
+    },
+    "bootstrap_ev_ci": {
+     "n": 56,
+     "mean": -0.010941,
+     "ci_low": -0.022547,
+     "ci_high": 0.001314
+    }
+   },
+   {
+    "name": "SH-STRAT-002",
+    "n_signals": 56,
+    "n_unique_signal_keys": 8,
+    "n_bets": 0,
+    "bet_rate": 0.0,
+    "mean_ev_all": -0.1263,
+    "mean_ev_bets": null,
+    "mean_edge_bets": null,
+    "units_bets": 0,
+    "tiers_bets": {},
+    "gate_pass_rates": {
+     "AGREEMENT": 1.0,
+     "CONCENTRATION": 1.0,
+     "EDGE_EV": 0.5,
+     "FRESHNESS": 0.857,
+     "INJURY_RISK": 1.0,
+     "LIQUIDITY": 0.071,
+     "LUCK_BAND": 1.0,
+     "PROVENANCE": 0.0,
+     "RISK_LIMITS": 0.393,
+     "SAMPLE_MC": 0.929
+    },
+    "bootstrap_ev_ci": {
+     "n": 56,
+     "mean": -0.126322,
+     "ci_low": -0.207533,
+     "ci_high": -0.04747
+    }
+   },
+   {
+    "name": "SH-STRAT-005",
+    "n_signals": 131,
+    "n_unique_signal_keys": 129,
+    "n_bets": 19,
+    "bet_rate": 0.145,
+    "mean_ev_all": -0.0364,
+    "mean_ev_bets": 0.0847,
+    "mean_edge_bets": 0.0989,
+    "units_bets": 7.5,
+    "tiers_bets": {
+     "0.25": 12,
+     "0.5": 5,
+     "1.0": 2
+    },
+    "gate_pass_rates": {
+     "AGREEMENT": 0.718,
+     "CONCENTRATION": 1.0,
+     "EDGE_EV": 0.214,
+     "EDGE_VS_MARKET": 0.748,
+     "EVENT_INTEGRITY": 1.0,
+     "FRESHNESS": 1.0,
+     "LIQUIDITY": 0.359,
+     "PROVENANCE": 1.0,
+     "RISK_LIMITS": 0.145,
+     "SAMPLE_MC": 0.679
+    },
+    "bootstrap_ev_ci": {
+     "n": 131,
+     "mean": -0.036439,
+     "ci_low": -0.050755,
+     "ci_high": -0.022979
+    }
+   }
+  ]
+ },
+ "ablation": {
+  "canonical_hard": [
+   {
+    "config": "canonical-hard",
+    "min_passes": 0,
+    "n_accepted": 19,
+    "share_accepted": 0.0782,
+    "sum_ev_per_contract": 1.6086,
+    "mean_ev": 0.084665,
+    "ev_ci_low": 0.062329,
+    "ev_ci_high": 0.108992,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4078,
+    "mean_price": 0.3089,
+    "n_actual_bets_in_accepted": 19
+   },
+   {
+    "config": "canonical-hard",
+    "min_passes": 1,
+    "n_accepted": 19,
+    "share_accepted": 0.0782,
+    "sum_ev_per_contract": 1.6086,
+    "mean_ev": 0.084665,
+    "ev_ci_low": 0.062329,
+    "ev_ci_high": 0.108992,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4078,
+    "mean_price": 0.3089,
+    "n_actual_bets_in_accepted": 19
+   },
+   {
+    "config": "canonical-hard",
+    "min_passes": 2,
+    "n_accepted": 19,
+    "share_accepted": 0.0782,
+    "sum_ev_per_contract": 1.6086,
+    "mean_ev": 0.084665,
+    "ev_ci_low": 0.062329,
+    "ev_ci_high": 0.108992,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4078,
+    "mean_price": 0.3089,
+    "n_actual_bets_in_accepted": 19
+   },
+   {
+    "config": "canonical-hard",
+    "min_passes": 3,
+    "n_accepted": 19,
+    "share_accepted": 0.0782,
+    "sum_ev_per_contract": 1.6086,
+    "mean_ev": 0.084665,
+    "ev_ci_low": 0.062329,
+    "ev_ci_high": 0.108992,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4078,
+    "mean_price": 0.3089,
+    "n_actual_bets_in_accepted": 19
+   },
+   {
+    "config": "canonical-hard",
+    "min_passes": 4,
+    "n_accepted": 19,
+    "share_accepted": 0.0782,
+    "sum_ev_per_contract": 1.6086,
+    "mean_ev": 0.084665,
+    "ev_ci_low": 0.062329,
+    "ev_ci_high": 0.108992,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4078,
+    "mean_price": 0.3089,
+    "n_actual_bets_in_accepted": 19
+   },
+   {
+    "config": "canonical-hard",
+    "min_passes": 5,
+    "n_accepted": 19,
+    "share_accepted": 0.0782,
+    "sum_ev_per_contract": 1.6086,
+    "mean_ev": 0.084665,
+    "ev_ci_low": 0.062329,
+    "ev_ci_high": 0.108992,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4078,
+    "mean_price": 0.3089,
+    "n_actual_bets_in_accepted": 19
+   },
+   {
+    "config": "canonical-hard",
+    "min_passes": 6,
+    "n_accepted": 19,
+    "share_accepted": 0.0782,
+    "sum_ev_per_contract": 1.6086,
+    "mean_ev": 0.084665,
+    "ev_ci_low": 0.062329,
+    "ev_ci_high": 0.108992,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4078,
+    "mean_price": 0.3089,
+    "n_actual_bets_in_accepted": 19
+   },
+   {
+    "config": "canonical-hard",
+    "min_passes": 7,
+    "n_accepted": 19,
+    "share_accepted": 0.0782,
+    "sum_ev_per_contract": 1.6086,
+    "mean_ev": 0.084665,
+    "ev_ci_low": 0.062329,
+    "ev_ci_high": 0.108992,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4078,
+    "mean_price": 0.3089,
+    "n_actual_bets_in_accepted": 19
+   },
+   {
+    "config": "canonical-hard",
+    "min_passes": 8,
+    "n_accepted": 19,
+    "share_accepted": 0.0782,
+    "sum_ev_per_contract": 1.6086,
+    "mean_ev": 0.084665,
+    "ev_ci_low": 0.062329,
+    "ev_ci_high": 0.108992,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4078,
+    "mean_price": 0.3089,
+    "n_actual_bets_in_accepted": 19
+   },
+   {
+    "config": "canonical-hard",
+    "min_passes": 9,
+    "n_accepted": 10,
+    "share_accepted": 0.0412,
+    "sum_ev_per_contract": 0.8689,
+    "mean_ev": 0.086888,
+    "ev_ci_low": 0.056486,
+    "ev_ci_high": 0.127243,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4119,
+    "mean_price": 0.311,
+    "n_actual_bets_in_accepted": 10
+   },
+   {
+    "config": "canonical-hard",
+    "min_passes": 10,
+    "n_accepted": 1,
+    "share_accepted": 0.0041,
+    "sum_ev_per_contract": 0.0353,
+    "mean_ev": 0.035317,
+    "ev_ci_low": 0.035317,
+    "ev_ci_high": 0.035317,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4622,
+    "mean_price": 0.41,
+    "n_actual_bets_in_accepted": 1
+   }
+  ],
+  "slate_hard_union_market_only": [
+   {
+    "config": "slate-hard-union",
+    "min_passes": 0,
+    "n_accepted": 8,
+    "share_accepted": 0.0611,
+    "sum_ev_per_contract": 0.4849,
+    "mean_ev": 0.060615,
+    "ev_ci_low": 0.037964,
+    "ev_ci_high": 0.09409,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4195,
+    "mean_price": 0.3438,
+    "n_actual_bets_in_accepted": 8
+   },
+   {
+    "config": "slate-hard-union",
+    "min_passes": 1,
+    "n_accepted": 8,
+    "share_accepted": 0.0611,
+    "sum_ev_per_contract": 0.4849,
+    "mean_ev": 0.060615,
+    "ev_ci_low": 0.037964,
+    "ev_ci_high": 0.09409,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4195,
+    "mean_price": 0.3438,
+    "n_actual_bets_in_accepted": 8
+   },
+   {
+    "config": "slate-hard-union",
+    "min_passes": 2,
+    "n_accepted": 8,
+    "share_accepted": 0.0611,
+    "sum_ev_per_contract": 0.4849,
+    "mean_ev": 0.060615,
+    "ev_ci_low": 0.037964,
+    "ev_ci_high": 0.09409,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4195,
+    "mean_price": 0.3438,
+    "n_actual_bets_in_accepted": 8
+   },
+   {
+    "config": "slate-hard-union",
+    "min_passes": 3,
+    "n_accepted": 8,
+    "share_accepted": 0.0611,
+    "sum_ev_per_contract": 0.4849,
+    "mean_ev": 0.060615,
+    "ev_ci_low": 0.037964,
+    "ev_ci_high": 0.09409,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4195,
+    "mean_price": 0.3438,
+    "n_actual_bets_in_accepted": 8
+   },
+   {
+    "config": "slate-hard-union",
+    "min_passes": 4,
+    "n_accepted": 8,
+    "share_accepted": 0.0611,
+    "sum_ev_per_contract": 0.4849,
+    "mean_ev": 0.060615,
+    "ev_ci_low": 0.037964,
+    "ev_ci_high": 0.09409,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4195,
+    "mean_price": 0.3438,
+    "n_actual_bets_in_accepted": 8
+   },
+   {
+    "config": "slate-hard-union",
+    "min_passes": 5,
+    "n_accepted": 8,
+    "share_accepted": 0.0611,
+    "sum_ev_per_contract": 0.4849,
+    "mean_ev": 0.060615,
+    "ev_ci_low": 0.037964,
+    "ev_ci_high": 0.09409,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4195,
+    "mean_price": 0.3438,
+    "n_actual_bets_in_accepted": 8
+   },
+   {
+    "config": "slate-hard-union",
+    "min_passes": 6,
+    "n_accepted": 8,
+    "share_accepted": 0.0611,
+    "sum_ev_per_contract": 0.4849,
+    "mean_ev": 0.060615,
+    "ev_ci_low": 0.037964,
+    "ev_ci_high": 0.09409,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4195,
+    "mean_price": 0.3438,
+    "n_actual_bets_in_accepted": 8
+   },
+   {
+    "config": "slate-hard-union",
+    "min_passes": 7,
+    "n_accepted": 8,
+    "share_accepted": 0.0611,
+    "sum_ev_per_contract": 0.4849,
+    "mean_ev": 0.060615,
+    "ev_ci_low": 0.037964,
+    "ev_ci_high": 0.09409,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4195,
+    "mean_price": 0.3438,
+    "n_actual_bets_in_accepted": 8
+   },
+   {
+    "config": "slate-hard-union",
+    "min_passes": 8,
+    "n_accepted": 8,
+    "share_accepted": 0.0611,
+    "sum_ev_per_contract": 0.4849,
+    "mean_ev": 0.060615,
+    "ev_ci_low": 0.037964,
+    "ev_ci_high": 0.09409,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4195,
+    "mean_price": 0.3438,
+    "n_actual_bets_in_accepted": 8
+   },
+   {
+    "config": "slate-hard-union",
+    "min_passes": 9,
+    "n_accepted": 3,
+    "share_accepted": 0.0229,
+    "sum_ev_per_contract": 0.113,
+    "mean_ev": 0.037674,
+    "ev_ci_low": 0.035317,
+    "ev_ci_high": 0.038981,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4644,
+    "mean_price": 0.41,
+    "n_actual_bets_in_accepted": 3
+   },
+   {
+    "config": "slate-hard-union",
+    "min_passes": 10,
+    "n_accepted": 1,
+    "share_accepted": 0.0076,
+    "sum_ev_per_contract": 0.0353,
+    "mean_ev": 0.035317,
+    "ev_ci_low": 0.035317,
+    "ev_ci_high": 0.035317,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4622,
+    "mean_price": 0.41,
+    "n_actual_bets_in_accepted": 1
+   }
+  ],
+  "no_hard_gates": [
+   {
+    "config": "no-hard-gates",
+    "min_passes": 0,
+    "n_accepted": 243,
+    "share_accepted": 1.0,
+    "sum_ev_per_contract": -12.4603,
+    "mean_ev": -0.051277,
+    "ev_ci_low": -0.072903,
+    "ev_ci_high": -0.030906,
+    "frac_positive_ev": 0.3909,
+    "mean_model_prob": 0.4918,
+    "mean_price": 0.5269,
+    "n_actual_bets_in_accepted": 19
+   },
+   {
+    "config": "no-hard-gates",
+    "min_passes": 1,
+    "n_accepted": 243,
+    "share_accepted": 1.0,
+    "sum_ev_per_contract": -12.4603,
+    "mean_ev": -0.051277,
+    "ev_ci_low": -0.072903,
+    "ev_ci_high": -0.030906,
+    "frac_positive_ev": 0.3909,
+    "mean_model_prob": 0.4918,
+    "mean_price": 0.5269,
+    "n_actual_bets_in_accepted": 19
+   },
+   {
+    "config": "no-hard-gates",
+    "min_passes": 2,
+    "n_accepted": 243,
+    "share_accepted": 1.0,
+    "sum_ev_per_contract": -12.4603,
+    "mean_ev": -0.051277,
+    "ev_ci_low": -0.072903,
+    "ev_ci_high": -0.030906,
+    "frac_positive_ev": 0.3909,
+    "mean_model_prob": 0.4918,
+    "mean_price": 0.5269,
+    "n_actual_bets_in_accepted": 19
+   },
+   {
+    "config": "no-hard-gates",
+    "min_passes": 3,
+    "n_accepted": 243,
+    "share_accepted": 1.0,
+    "sum_ev_per_contract": -12.4603,
+    "mean_ev": -0.051277,
+    "ev_ci_low": -0.072903,
+    "ev_ci_high": -0.030906,
+    "frac_positive_ev": 0.3909,
+    "mean_model_prob": 0.4918,
+    "mean_price": 0.5269,
+    "n_actual_bets_in_accepted": 19
+   },
+   {
+    "config": "no-hard-gates",
+    "min_passes": 4,
+    "n_accepted": 243,
+    "share_accepted": 1.0,
+    "sum_ev_per_contract": -12.4603,
+    "mean_ev": -0.051277,
+    "ev_ci_low": -0.072903,
+    "ev_ci_high": -0.030906,
+    "frac_positive_ev": 0.3909,
+    "mean_model_prob": 0.4918,
+    "mean_price": 0.5269,
+    "n_actual_bets_in_accepted": 19
+   },
+   {
+    "config": "no-hard-gates",
+    "min_passes": 5,
+    "n_accepted": 242,
+    "share_accepted": 0.9959,
+    "sum_ev_per_contract": -12.3856,
+    "mean_ev": -0.05118,
+    "ev_ci_low": -0.071821,
+    "ev_ci_high": -0.029438,
+    "frac_positive_ev": 0.3926,
+    "mean_model_prob": 0.4916,
+    "mean_price": 0.5266,
+    "n_actual_bets_in_accepted": 19
+   },
+   {
+    "config": "no-hard-gates",
+    "min_passes": 6,
+    "n_accepted": 220,
+    "share_accepted": 0.9053,
+    "sum_ev_per_contract": -9.8384,
+    "mean_ev": -0.04472,
+    "ev_ci_low": -0.065734,
+    "ev_ci_high": -0.022104,
+    "frac_positive_ev": 0.4136,
+    "mean_model_prob": 0.498,
+    "mean_price": 0.5265,
+    "n_actual_bets_in_accepted": 19
+   },
+   {
+    "config": "no-hard-gates",
+    "min_passes": 7,
+    "n_accepted": 137,
+    "share_accepted": 0.5638,
+    "sum_ev_per_contract": 3.3382,
+    "mean_ev": 0.024366,
+    "ev_ci_low": 0.00506,
+    "ev_ci_high": 0.04371,
+    "frac_positive_ev": 0.5547,
+    "mean_model_prob": 0.5525,
+    "mean_price": 0.5121,
+    "n_actual_bets_in_accepted": 19
+   },
+   {
+    "config": "no-hard-gates",
+    "min_passes": 8,
+    "n_accepted": 57,
+    "share_accepted": 0.2346,
+    "sum_ev_per_contract": 5.234,
+    "mean_ev": 0.091825,
+    "ev_ci_low": 0.069224,
+    "ev_ci_high": 0.11723,
+    "frac_positive_ev": 0.8772,
+    "mean_model_prob": 0.5269,
+    "mean_price": 0.4191,
+    "n_actual_bets_in_accepted": 19
+   },
+   {
+    "config": "no-hard-gates",
+    "min_passes": 9,
+    "n_accepted": 10,
+    "share_accepted": 0.0412,
+    "sum_ev_per_contract": 0.8689,
+    "mean_ev": 0.086888,
+    "ev_ci_low": 0.056486,
+    "ev_ci_high": 0.127243,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4119,
+    "mean_price": 0.311,
+    "n_actual_bets_in_accepted": 10
+   },
+   {
+    "config": "no-hard-gates",
+    "min_passes": 10,
+    "n_accepted": 1,
+    "share_accepted": 0.0041,
+    "sum_ev_per_contract": 0.0353,
+    "mean_ev": 0.035317,
+    "ev_ci_low": 0.035317,
+    "ev_ci_high": 0.035317,
+    "frac_positive_ev": 1.0,
+    "mean_model_prob": 0.4622,
+    "mean_price": 0.41,
+    "n_actual_bets_in_accepted": 1
+   }
+  ],
+  "leave_one_gate_out_at_8": [
+   {
+    "dropped_gate": "AGREEMENT",
+    "n_accepted": 19,
+    "mean_ev": 0.0847,
+    "newly_accepted": 0,
+    "newly_mean_ev": null,
+    "newly_by_strategy": {}
+   },
+   {
+    "dropped_gate": "CONCENTRATION",
+    "n_accepted": 19,
+    "mean_ev": 0.0847,
+    "newly_accepted": 0,
+    "newly_mean_ev": null,
+    "newly_by_strategy": {}
+   },
+   {
+    "dropped_gate": "EDGE_EV",
+    "n_accepted": 19,
+    "mean_ev": 0.0847,
+    "newly_accepted": 0,
+    "newly_mean_ev": null,
+    "newly_by_strategy": {}
+   },
+   {
+    "dropped_gate": "EDGE_VS_MARKET",
+    "n_accepted": 19,
+    "mean_ev": 0.0847,
+    "newly_accepted": 0,
+    "newly_mean_ev": null,
+    "newly_by_strategy": {}
+   },
+   {
+    "dropped_gate": "EVENT_INTEGRITY",
+    "n_accepted": 19,
+    "mean_ev": 0.0847,
+    "newly_accepted": 0,
+    "newly_mean_ev": null,
+    "newly_by_strategy": {}
+   },
+   {
+    "dropped_gate": "FRESHNESS",
+    "n_accepted": 19,
+    "mean_ev": 0.0847,
+    "newly_accepted": 0,
+    "newly_mean_ev": null,
+    "newly_by_strategy": {}
+   },
+   {
+    "dropped_gate": "INJURY_RISK",
+    "n_accepted": 19,
+    "mean_ev": 0.0847,
+    "newly_accepted": 0,
+    "newly_mean_ev": null,
+    "newly_by_strategy": {}
+   },
+   {
+    "dropped_gate": "LIQUIDITY",
+    "n_accepted": 19,
+    "mean_ev": 0.0847,
+    "newly_accepted": 0,
+    "newly_mean_ev": null,
+    "newly_by_strategy": {}
+   },
+   {
+    "dropped_gate": "LUCK_BAND",
+    "n_accepted": 19,
+    "mean_ev": 0.0847,
+    "newly_accepted": 0,
+    "newly_mean_ev": null,
+    "newly_by_strategy": {}
+   },
+   {
+    "dropped_gate": "PROVENANCE",
+    "n_accepted": 51,
+    "mean_ev": 0.1173,
+    "newly_accepted": 32,
+    "newly_mean_ev": 0.1367,
+    "newly_by_strategy": {
+     "SH-STRAT-002-player-prop-edge-z": 12,
+     "SH-STRAT-001-fullgame-dual-estimator": 6,
+     "SH-STRAT-002-player-prop-edge-z-v2": 10,
+     "SH-STRAT-001-fullgame-dual-estimator-v2": 4
+    }
+   },
+   {
+    "dropped_gate": "RISK_LIMITS",
+    "n_accepted": 80,
+    "mean_ev": -0.0229,
+    "newly_accepted": 61,
+    "newly_mean_ev": -0.0564,
+    "newly_by_strategy": {
+     "SH-STRAT-005-market-slate-neutral-fullgame-v1": 56,
+     "SH-STRAT-005-market-slate-neutral-fullgame-v2": 5
+    }
+   },
+   {
+    "dropped_gate": "SAMPLE_MC",
+    "n_accepted": 19,
+    "mean_ev": 0.0847,
+    "newly_accepted": 0,
+    "newly_mean_ev": null,
+    "newly_by_strategy": {}
+   }
+  ]
+ },
+ "rejected_opportunities": {
+  "n_ev_gt_5c_rejects": 50,
+  "mean_ev": 0.127,
+  "sum_ev": 6.3513,
+  "by_pass_count": {
+   "6": 4,
+   "7": 15,
+   "8": 31
+  },
+  "first_failed_gate_counts": {
+   "PROVENANCE": 31,
+   "FRESHNESS": 11,
+   "AGREEMENT": 7,
+   "SAMPLE_MC": 1
+  }
+ },
+ "realized_roi": {
+  "closed_n": 2,
+  "closed_pnl_usd": -0.59,
+  "closed_stake_usd": 4.84,
+  "closed_roi": -0.1219,
+  "resting_n": 17,
+  "resting_mtm": [
+   {
+    "trade_id": 3,
+    "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+    "latest_yes_bid": 0.41,
+    "contracts": 6,
+    "entry_price": 0.36,
+    "cost_usd": 2.16,
+    "mtm_usd_at_bid": 0.3,
+    "quote_placeholder": false
+   },
+   {
+    "trade_id": 4,
+    "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+    "latest_yes_bid": 0.23,
+    "contracts": 10,
+    "entry_price": 0.25,
+    "cost_usd": 2.5,
+    "mtm_usd_at_bid": -0.2,
+    "quote_placeholder": false
+   },
+   {
+    "trade_id": 5,
+    "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+    "latest_yes_bid": 0.33,
+    "contracts": 6,
+    "entry_price": 0.37,
+    "cost_usd": 2.22,
+    "mtm_usd_at_bid": -0.24,
+    "quote_placeholder": false
+   },
+   {
+    "trade_id": 6,
+    "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+    "latest_yes_bid": 0.18,
+    "contracts": 8,
+    "entry_price": 0.29,
+    "cost_usd": 2.32,
+    "mtm_usd_at_bid": -0.88,
+    "quote_placeholder": false
+   },
+   {
+    "trade_id": 7,
+    "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+    "latest_yes_bid": 0.0,
+    "contracts": 7,
+    "entry_price": 0.35,
+    "cost_usd": 2.45,
+    "mtm_usd_at_bid": -2.45,
+    "quote_placeholder": true
+   },
+   {
+    "trade_id": 8,
+    "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+    "latest_yes_bid": 0.0,
+    "contracts": 9,
+    "entry_price": 0.27,
+    "cost_usd": 2.43,
+    "mtm_usd_at_bid": -2.43,
+    "quote_placeholder": true
+   },
+   {
+    "trade_id": 9,
+    "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+    "latest_yes_bid": 0.3,
+    "contracts": 8,
+    "entry_price": 0.29,
+    "cost_usd": 2.32,
+    "mtm_usd_at_bid": 0.08,
+    "quote_placeholder": false
+   },
+   {
+    "trade_id": 10,
+    "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+    "latest_yes_bid": 0.23,
+    "contracts": 11,
+    "entry_price": 0.21,
+    "cost_usd": 2.31,
+    "mtm_usd_at_bid": 0.22,
+    "quote_placeholder": false
+   },
+   {
+    "trade_id": 11,
+    "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+    "latest_yes_bid": 0.34,
+    "contracts": 14,
+    "entry_price": 0.35,
+    "cost_usd": 4.9,
+    "mtm_usd_at_bid": -0.14,
+    "quote_placeholder": false
+   },
+   {
+    "trade_id": 12,
+    "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+    "latest_yes_bid": 0.46,
+    "contracts": 10,
+    "entry_price": 0.47,
+    "cost_usd": 4.7,
+    "mtm_usd_at_bid": -0.1,
+    "quote_placeholder": false
+   },
+   {
+    "trade_id": 13,
+    "ticker": "KXNBAGAME-26DEC29PHISAC-SAC",
+    "latest_yes_bid": 0.23,
+    "contracts": 20,
+    "entry_price": 0.24,
+    "cost_usd": 4.8,
+    "mtm_usd_at_bid": -0.2,
+    "quote_placeholder": false
+   },
+   {
+    "trade_id": 14,
+    "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+    "latest_yes_bid": 0.24,
+    "contracts": 40,
+    "entry_price": 0.25,
+    "cost_usd": 10.0,
+    "mtm_usd_at_bid": -0.4,
+    "quote_placeholder": false
+   },
+   {
+    "trade_id": 15,
+    "ticker": "KXNBAGAME-26DEC31MILATL-MIL",
+    "latest_yes_bid": 0.26,
+    "contracts": 17,
+    "entry_price": 0.28,
+    "cost_usd": 4.76,
+    "mtm_usd_at_bid": -0.34,
+    "quote_placeholder": false
+   },
+   {
+    "trade_id": 16,
+    "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
+    "latest_yes_bid": 0.46,
+    "contracts": 10,
+    "entry_price": 0.5,
+    "cost_usd": 5.0,
+    "mtm_usd_at_bid": -0.4,
+    "quote_placeholder": false
+   },
+   {
+    "trade_id": 17,
+    "ticker": "KXNBAGAME-26DEC31LACCLE-LAC",
+    "latest_yes_bid": 0.24,
+    "contracts": 40,
+    "entry_price": 0.25,
+    "cost_usd": 10.0,
+    "mtm_usd_at_bid": -0.4,
+    "quote_placeholder": false
+   },
+   {
+    "trade_id": 18,
+    "ticker": "KXNBAGAME-26DEC29MIADAL-DAL",
+    "latest_yes_bid": 0.55,
+    "contracts": 5,
+    "entry_price": 0.45,
+    "cost_usd": 2.25,
+    "mtm_usd_at_bid": 0.5,
+    "quote_placeholder": false
+   },
+   {
+    "trade_id": 19,
+    "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+    "latest_yes_bid": 0.46,
+    "contracts": 5,
+    "entry_price": 0.47,
+    "cost_usd": 2.35,
+    "mtm_usd_at_bid": -0.05,
+    "quote_placeholder": false
+   }
+  ],
+  "resting_mtm_total_usd": -7.13,
+  "resting_placeholder_quotes": 2,
+  "all_bets_units": 7.5,
+  "tiers": {
+   "0.25": 12,
+   "0.5": 5,
+   "1.0": 2
+  }
+ },
+ "price_time": {
+  "usable_ticks": 10061,
+  "tickers_with_ge2_usable_ticks": 1725,
+  "consecutive_moves_analyzed": 5460,
+  "mean_abs_move_usd": 0.0365,
+  "median_abs_move_usd": 0.005,
+  "jump_ge_10c_rate": 0.0989,
+  "corr_seconds_to_close_vs_abs_move": -0.1644,
+  "by_hours_to_close": {
+   "<6h": {
+    "n_moves": 18,
+    "mean_abs_move_usd": 0.0794,
+    "jump_ge_10c_rate": 0.2778
+   },
+   "6-24h": {
+    "n_moves": 3,
+    "mean_abs_move_usd": 0.0033,
+    "jump_ge_10c_rate": 0.0
+   },
+   "24-72h": {
+    "n_moves": 3346,
+    "mean_abs_move_usd": 0.0522,
+    "jump_ge_10c_rate": 0.1455
+   },
+   ">72h": {
+    "n_moves": 2093,
+    "mean_abs_move_usd": 0.0113,
+    "jump_ge_10c_rate": 0.0229
+   }
+  },
+  "price_moves_by_series_top10": {
+   "KXESOCCERGAME": 498,
+   "KXNBATOTAL": 339,
+   "KXNBASPREAD": 317,
+   "KXNBATOTALPRECISE": 242,
+   "KXNBATEAMTOTAL": 186,
+   "KXNBAREB": 165,
+   "KXNBA3PT": 161,
+   "KXNBAPTS": 144,
+   "KXNBAAST": 143,
+   "KXEBASKETBALLGAME": 113
+  },
+  "note": "Dead (0/0) and placeholder (0/1) quotes excluded; most stored tickers have a single tick and cannot enter a time series."
+ },
+ "weather": {
+  "events_rows": 6,
+  "unique_event_tickers": 1,
+  "all_events_synthetic": true,
+  "revisions_n": 18,
+  "forecast_path": [
+   58.5,
+   58.5,
+   58.5,
+   61.0,
+   61.0,
+   61.0,
+   60.2,
+   60.2,
+   60.2,
+   58.5,
+   61.0,
+   60.2,
+   58.5,
+   58.5,
+   61.0,
+   61.0,
+   60.2,
+   60.2
+  ],
+  "revision_deltas": [
+   0.0,
+   0.0,
+   2.5,
+   0.0,
+   0.0,
+   -0.8,
+   0.0,
+   0.0,
+   -1.7,
+   2.5,
+   -0.8,
+   -1.7,
+   0.0,
+   2.5,
+   0.0,
+   -0.8,
+   0.0
+  ],
+  "max_abs_revision": 2.5,
+  "threshold_crossings_of_60F_seed_line": 12,
+  "actuals_n": 0,
+  "unique_forecast_values_in_order": [
+   58.5,
+   61.0,
+   60.2
+  ],
+  "note_cycles": "18 stored revision rows cycle through 3 unique forecast values (seed rerun duplication).",
+  "verdict": "Degenerate: one synthetic seed ticker duplicated across all event rows; no real storm/station series, no actuals. Revision-drift hypothesis is UNTESTABLE on stored data."
+ },
+ "slate_mc_rerun": [
+  {
+   "game_id": "MK-KXNBAGAME-26DEC25OKCMIN",
+   "league": "NBA",
+   "date": "2026-12-25",
+   "home": "Minnesota Timberwolves",
+   "away": "Oklahoma City Thunder",
+   "home_net_per_game": 3.354,
+   "away_net_per_game": 11.146,
+   "exp_margin_neutral": -3.896,
+   "p_a_neutral_analytic": 0.37271,
+   "p_a_mc": 0.374,
+   "mc_stderr": 0.00342,
+   "p_a_with_pinned_hca": 0.45621,
+   "p_a_sigma10": 0.3484,
+   "p_a_sigma14": 0.39039,
+   "p_b_v2_winrate_logistic": 0.412791,
+   "disagreement_v2": 0.04009,
+   "luck_z_home": -0.026,
+   "luck_z_away": -0.372,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC25OKCMIN-OKC": {
+     "yes_bid": 0.0,
+     "yes_ask": 1.0
+    },
+    "KXNBAGAME-26DEC25OKCMIN-MIN": {
+     "yes_bid": 0.99,
+     "yes_ask": 1.0
+    }
+   },
+   "stored_bet_signal_for_event": {
+    "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+    "model_prob": 0.48505,
+    "price_usd": 0.39,
+    "decision": "BET"
+   }
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC25PHILAL",
+   "league": "NBA",
+   "date": "2026-12-25",
+   "home": "Los Angeles Lakers",
+   "away": "Philadelphia 76ers",
+   "home_net_per_game": 1.768,
+   "away_net_per_game": -0.183,
+   "exp_margin_neutral": 0.976,
+   "p_a_neutral_analytic": 0.5324,
+   "p_a_mc": 0.5332,
+   "mc_stderr": 0.00353,
+   "p_a_with_pinned_hca": 0.61639,
+   "p_a_sigma10": 0.53886,
+   "p_a_sigma14": 0.52778,
+   "p_b_v2_winrate_logistic": 0.546512,
+   "disagreement_v2": 0.01411,
+   "luck_z_home": 1.699,
+   "luck_z_away": 0.983,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC25PHILAL-PHI": {
+     "yes_bid": 0.0,
+     "yes_ask": 1.0
+    },
+    "KXNBAGAME-26DEC25PHILAL-LAL": {
+     "yes_bid": 0.0,
+     "yes_ask": 1.0
+    }
+   },
+   "stored_bet_signal_for_event": {
+    "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+    "model_prob": 0.26075,
+    "price_usd": 0.02,
+    "decision": "BET"
+   }
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
+   "league": "NBA",
+   "date": "2026-12-26",
+   "home": "Atlanta Hawks",
+   "away": "Charlotte Hornets",
+   "home_net_per_game": 2.415,
+   "away_net_per_game": 4.829,
+   "exp_margin_neutral": -1.207,
+   "p_a_neutral_analytic": 0.45993,
+   "p_a_mc": 0.45785,
+   "mc_stderr": 0.00352,
+   "p_a_with_pinned_hca": 0.54542,
+   "p_a_sigma10": 0.45195,
+   "p_a_sigma14": 0.46564,
+   "p_b_v2_winrate_logistic": 0.511628,
+   "disagreement_v2": 0.0517,
+   "luck_z_home": -0.186,
+   "luck_z_away": -2.025,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC26CHAATL-CHA": {
+     "yes_bid": 0.33,
+     "yes_ask": 0.34
+    },
+    "KXNBAGAME-26DEC26CHAATL-ATL": {
+     "yes_bid": 0.66,
+     "yes_ask": 0.67
+    }
+   },
+   "stored_bet_signal_for_event": {
+    "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+    "model_prob": 0.443525,
+    "price_usd": 0.37,
+    "decision": "BET"
+   }
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC26DETCHI",
+   "league": "NBA",
+   "date": "2026-12-26",
+   "home": "Chicago Bulls",
+   "away": "Detroit Pistons",
+   "home_net_per_game": -5.207,
+   "away_net_per_game": 8.159,
+   "exp_margin_neutral": -6.683,
+   "p_a_neutral_analytic": 0.28879,
+   "p_a_mc": 0.2888,
+   "mc_stderr": 0.0032,
+   "p_a_with_pinned_hca": 0.3661,
+   "p_a_sigma10": 0.25197,
+   "p_a_sigma14": 0.31656,
+   "p_b_v2_winrate_logistic": 0.331395,
+   "disagreement_v2": 0.0426,
+   "luck_z_home": 0.489,
+   "luck_z_away": 0.019,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC26DETCHI-DET": {
+     "yes_bid": 0.58,
+     "yes_ask": 0.6
+    },
+    "KXNBAGAME-26DEC26DETCHI-CHI": {
+     "yes_bid": 0.41,
+     "yes_ask": 0.43
+    }
+   },
+   "stored_bet_signal_for_event": null
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
+   "league": "NBA",
+   "date": "2026-12-26",
+   "home": "LA Clippers",
+   "away": "Memphis Grizzlies",
+   "home_net_per_game": 1.134,
+   "away_net_per_game": -6.012,
+   "exp_margin_neutral": 3.573,
+   "p_a_neutral_analytic": 0.61706,
+   "p_a_mc": 0.61635,
+   "mc_stderr": 0.00344,
+   "p_a_with_pinned_hca": 0.69584,
+   "p_a_sigma10": 0.63957,
+   "p_a_sigma14": 0.60073,
+   "p_b_v2_winrate_logistic": 0.598837,
+   "disagreement_v2": 0.01822,
+   "luck_z_home": -0.41,
+   "luck_z_away": -0.473,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC26MEMLAC-MEM": {
+     "yes_bid": 0.75,
+     "yes_ask": 0.76
+    },
+    "KXNBAGAME-26DEC26MEMLAC-LAC": {
+     "yes_bid": 0.23,
+     "yes_ask": 0.24
+    }
+   },
+   "stored_bet_signal_for_event": {
+    "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+    "model_prob": 0.4013,
+    "price_usd": 0.25,
+    "decision": "BET"
+   }
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC26PHXDAL",
+   "league": "NBA",
+   "date": "2026-12-26",
+   "home": "Dallas Mavericks",
+   "away": "Phoenix Suns",
+   "home_net_per_game": -5.512,
+   "away_net_per_game": 1.463,
+   "exp_margin_neutral": -3.488,
+   "p_a_neutral_analytic": 0.38566,
+   "p_a_mc": 0.3895,
+   "mc_stderr": 0.00345,
+   "p_a_with_pinned_hca": 0.46973,
+   "p_a_sigma10": 0.36363,
+   "p_a_sigma14": 0.40163,
+   "p_b_v2_winrate_logistic": 0.389535,
+   "disagreement_v2": 0.00388,
+   "luck_z_home": -0.468,
+   "luck_z_away": 0.062,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC26PHXDAL-PHX": {
+     "yes_bid": 0.41,
+     "yes_ask": 0.43
+    },
+    "KXNBAGAME-26DEC26PHXDAL-DAL": {
+     "yes_bid": 0.57,
+     "yes_ask": 0.59
+    }
+   },
+   "stored_bet_signal_for_event": {
+    "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+    "model_prob": 0.465425,
+    "price_usd": 0.36,
+    "decision": "BET"
+   }
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC26TORORL",
+   "league": "NBA",
+   "date": "2026-12-26",
+   "home": "Orlando Magic",
+   "away": "Toronto Raptors",
+   "home_net_per_game": 0.634,
+   "away_net_per_game": 2.829,
+   "exp_margin_neutral": -1.098,
+   "p_a_neutral_analytic": 0.46356,
+   "p_a_mc": 0.4627,
+   "mc_stderr": 0.00353,
+   "p_a_with_pinned_hca": 0.54904,
+   "p_a_sigma10": 0.4563,
+   "p_a_sigma14": 0.46876,
+   "p_b_v2_winrate_logistic": 0.494186,
+   "disagreement_v2": 0.03062,
+   "luck_z_home": 0.538,
+   "luck_z_away": -0.461,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC26TORORL-TOR": {
+     "yes_bid": 0.39,
+     "yes_ask": 0.4
+    },
+    "KXNBAGAME-26DEC26TORORL-ORL": {
+     "yes_bid": 0.6,
+     "yes_ask": 0.61
+    }
+   },
+   "stored_bet_signal_for_event": {
+    "ticker": "KXNBAGAME-26DEC26TORORL-TOR",
+    "model_prob": 0.46225,
+    "price_usd": 0.41,
+    "decision": "BET"
+   }
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC27CHAMIA",
+   "league": "NBA",
+   "date": "2026-12-27",
+   "home": "Miami Heat",
+   "away": "Charlotte Hornets",
+   "home_net_per_game": 2.329,
+   "away_net_per_game": 4.829,
+   "exp_margin_neutral": -1.25,
+   "p_a_neutral_analytic": 0.45852,
+   "p_a_mc": 0.45825,
+   "mc_stderr": 0.00352,
+   "p_a_with_pinned_hca": 0.54401,
+   "p_a_sigma10": 0.45026,
+   "p_a_sigma14": 0.46443,
+   "p_b_v2_winrate_logistic": 0.494186,
+   "disagreement_v2": 0.03567,
+   "luck_z_home": -0.784,
+   "luck_z_away": -2.025,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC27CHAMIA-MIA": {
+     "yes_bid": 0.0,
+     "yes_ask": 0.35
+    },
+    "KXNBAGAME-26DEC27CHAMIA-CHA": {
+     "yes_bid": 0.0,
+     "yes_ask": 1.0
+    }
+   },
+   "stored_bet_signal_for_event": {
+    "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+    "model_prob": 0.429025,
+    "price_usd": 0.35,
+    "decision": "BET"
+   }
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC27INDDEN",
+   "league": "NBA",
+   "date": "2026-12-27",
+   "home": "Denver Nuggets",
+   "away": "Indiana Pacers",
+   "home_net_per_game": 5.159,
+   "away_net_per_game": -7.988,
+   "exp_margin_neutral": 6.573,
+   "p_a_neutral_analytic": 0.70807,
+   "p_a_mc": 0.70675,
+   "mc_stderr": 0.00322,
+   "p_a_with_pinned_hca": 0.77711,
+   "p_a_sigma10": 0.74451,
+   "p_a_sigma14": 0.68065,
+   "p_b_v2_winrate_logistic": 0.703488,
+   "disagreement_v2": 0.00459,
+   "luck_z_home": 0.241,
+   "luck_z_away": -0.934,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC27INDDEN-IND": {
+     "yes_bid": 0.11,
+     "yes_ask": 0.12
+    },
+    "KXNBAGAME-26DEC27INDDEN-DEN": {
+     "yes_bid": 0.88,
+     "yes_ask": 0.89
+    }
+   },
+   "stored_bet_signal_for_event": null
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
+   "league": "NBA",
+   "date": "2026-12-27",
+   "home": "Los Angeles Lakers",
+   "away": "Memphis Grizzlies",
+   "home_net_per_game": 1.768,
+   "away_net_per_game": -6.012,
+   "exp_margin_neutral": 3.89,
+   "p_a_neutral_analytic": 0.6271,
+   "p_a_mc": 0.62225,
+   "mc_stderr": 0.00343,
+   "p_a_with_pinned_hca": 0.70502,
+   "p_a_sigma10": 0.65137,
+   "p_a_sigma14": 0.60945,
+   "p_b_v2_winrate_logistic": 0.662791,
+   "disagreement_v2": 0.03569,
+   "luck_z_home": 1.699,
+   "luck_z_away": -0.473,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC27MEMLAL-MEM": {
+     "yes_bid": 0.47,
+     "yes_ask": 0.48
+    },
+    "KXNBAGAME-26DEC27MEMLAL-LAL": {
+     "yes_bid": 0.53,
+     "yes_ask": 0.54
+    }
+   },
+   "stored_bet_signal_for_event": null
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC27MILORL",
+   "league": "NBA",
+   "date": "2026-12-27",
+   "home": "Orlando Magic",
+   "away": "Milwaukee Bucks",
+   "home_net_per_game": 0.634,
+   "away_net_per_game": -6.207,
+   "exp_margin_neutral": 3.421,
+   "p_a_neutral_analytic": 0.6122,
+   "p_a_mc": 0.60975,
+   "mc_stderr": 0.00345,
+   "p_a_with_pinned_hca": 0.69138,
+   "p_a_sigma10": 0.63385,
+   "p_a_sigma14": 0.59652,
+   "p_b_v2_winrate_logistic": 0.575581,
+   "disagreement_v2": 0.03662,
+   "luck_z_home": 0.538,
+   "luck_z_away": 1.388,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC27MILORL-ORL": {
+     "yes_bid": 0.0,
+     "yes_ask": 1.0
+    },
+    "KXNBAGAME-26DEC27MILORL-MIL": {
+     "yes_bid": 0.0,
+     "yes_ask": 1.0
+    }
+   },
+   "stored_bet_signal_for_event": {
+    "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+    "model_prob": 0.33025,
+    "price_usd": 0.27,
+    "decision": "BET"
+   }
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC27OKCHOU",
+   "league": "NBA",
+   "date": "2026-12-27",
+   "home": "Houston Rockets",
+   "away": "Oklahoma City Thunder",
+   "home_net_per_game": 5.22,
+   "away_net_per_game": 11.146,
+   "exp_margin_neutral": -2.963,
+   "p_a_neutral_analytic": 0.40247,
+   "p_a_mc": 0.40825,
+   "mc_stderr": 0.00348,
+   "p_a_with_pinned_hca": 0.48714,
+   "p_a_sigma10": 0.38348,
+   "p_a_sigma14": 0.41618,
+   "p_b_v2_winrate_logistic": 0.430233,
+   "disagreement_v2": 0.02776,
+   "luck_z_home": -0.413,
+   "luck_z_away": -0.372,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC27OKCHOU-OKC": {
+     "yes_bid": 0.3,
+     "yes_ask": 0.31
+    },
+    "KXNBAGAME-26DEC27OKCHOU-HOU": {
+     "yes_bid": 0.7,
+     "yes_ask": 0.71
+    }
+   },
+   "stored_bet_signal_for_event": {
+    "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+    "model_prob": 0.42412500000000003,
+    "price_usd": 0.29,
+    "decision": "BET"
+   }
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC27PHILAC",
+   "league": "NBA",
+   "date": "2026-12-27",
+   "home": "LA Clippers",
+   "away": "Philadelphia 76ers",
+   "home_net_per_game": 1.134,
+   "away_net_per_game": -0.183,
+   "exp_margin_neutral": 0.659,
+   "p_a_neutral_analytic": 0.52188,
+   "p_a_mc": 0.5203,
+   "mc_stderr": 0.00353,
+   "p_a_with_pinned_hca": 0.60626,
+   "p_a_sigma10": 0.52625,
+   "p_a_sigma14": 0.51876,
+   "p_b_v2_winrate_logistic": 0.482558,
+   "disagreement_v2": 0.03932,
+   "luck_z_home": -0.41,
+   "luck_z_away": 0.983,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC27PHILAC-PHI": {
+     "yes_bid": 0.8,
+     "yes_ask": 0.81
+    },
+    "KXNBAGAME-26DEC27PHILAC-LAC": {
+     "yes_bid": 0.18,
+     "yes_ask": 0.19
+    }
+   },
+   "stored_bet_signal_for_event": {
+    "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+    "model_prob": 0.38205,
+    "price_usd": 0.29,
+    "decision": "BET"
+   }
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC27PORDET",
+   "league": "NBA",
+   "date": "2026-12-27",
+   "home": "Detroit Pistons",
+   "away": "Portland Trail Blazers",
+   "home_net_per_game": 8.159,
+   "away_net_per_game": -0.293,
+   "exp_margin_neutral": 4.226,
+   "p_a_neutral_analytic": 0.63763,
+   "p_a_mc": 0.63775,
+   "mc_stderr": 0.0034,
+   "p_a_with_pinned_hca": 0.71459,
+   "p_a_sigma10": 0.66369,
+   "p_a_sigma14": 0.61861,
+   "p_b_v2_winrate_logistic": 0.604651,
+   "disagreement_v2": 0.03298,
+   "luck_z_home": 0.019,
+   "luck_z_away": 0.38,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC27PORDET-POR": {
+     "yes_bid": 0.02,
+     "yes_ask": 0.03
+    },
+    "KXNBAGAME-26DEC27PORDET-DET": {
+     "yes_bid": 0.97,
+     "yes_ask": 0.98
+    }
+   },
+   "stored_bet_signal_for_event": null
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
+   "league": "NBA",
+   "date": "2026-12-28",
+   "home": "Boston Celtics",
+   "away": "Cleveland Cavaliers",
+   "home_net_per_game": 7.695,
+   "away_net_per_game": 4.098,
+   "exp_margin_neutral": 1.799,
+   "p_a_neutral_analytic": 0.55958,
+   "p_a_mc": 0.5658,
+   "mc_stderr": 0.0035,
+   "p_a_with_pinned_hca": 0.6423,
+   "p_a_sigma10": 0.57138,
+   "p_a_sigma14": 0.55112,
+   "p_b_v2_winrate_logistic": 0.523256,
+   "disagreement_v2": 0.03632,
+   "luck_z_home": -0.833,
+   "luck_z_away": 0.283,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC28CLEBOS-CLE": {
+     "yes_bid": 0.23,
+     "yes_ask": 0.24
+    },
+    "KXNBAGAME-26DEC28CLEBOS-BOS": {
+     "yes_bid": 0.76,
+     "yes_ask": 0.77
+    }
+   },
+   "stored_bet_signal_for_event": {
+    "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+    "model_prob": 0.32357499999999995,
+    "price_usd": 0.21,
+    "decision": "BET"
+   }
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC28MINDEN",
+   "league": "NBA",
+   "date": "2026-12-28",
+   "home": "Denver Nuggets",
+   "away": "Minnesota Timberwolves",
+   "home_net_per_game": 5.159,
+   "away_net_per_game": 3.354,
+   "exp_margin_neutral": 0.902,
+   "p_a_neutral_analytic": 0.52997,
+   "p_a_mc": 0.5311,
+   "mc_stderr": 0.00353,
+   "p_a_with_pinned_hca": 0.61406,
+   "p_a_sigma10": 0.53595,
+   "p_a_sigma14": 0.5257,
+   "p_b_v2_winrate_logistic": 0.52907,
+   "disagreement_v2": 0.0009,
+   "luck_z_home": 0.241,
+   "luck_z_away": -0.026,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC28MINDEN-MIN": {
+     "yes_bid": 0.34,
+     "yes_ask": 0.35
+    },
+    "KXNBAGAME-26DEC28MINDEN-DEN": {
+     "yes_bid": 0.65,
+     "yes_ask": 0.66
+    }
+   },
+   "stored_bet_signal_for_event": {
+    "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+    "model_prob": 0.4046492248062015,
+    "price_usd": 0.35,
+    "decision": "BET"
+   }
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC29BKNPOR",
+   "league": "NBA",
+   "date": "2026-12-29",
+   "home": "Portland Trail Blazers",
+   "away": "Brooklyn Nets",
+   "home_net_per_game": -0.293,
+   "away_net_per_game": -9.988,
+   "exp_margin_neutral": 4.848,
+   "p_a_neutral_analytic": 0.65688,
+   "p_a_mc": 0.6588,
+   "mc_stderr": 0.00335,
+   "p_a_with_pinned_hca": 0.73193,
+   "p_a_sigma10": 0.68608,
+   "p_a_sigma14": 0.63542,
+   "p_b_v2_winrate_logistic": 0.627907,
+   "disagreement_v2": 0.02897,
+   "luck_z_home": 0.38,
+   "luck_z_away": 0.475,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC29BKNPOR-POR": {
+     "yes_bid": 0.69,
+     "yes_ask": 0.7
+    },
+    "KXNBAGAME-26DEC29BKNPOR-BKN": {
+     "yes_bid": 0.31,
+     "yes_ask": 0.32
+    }
+   },
+   "stored_bet_signal_for_event": null
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC29CHIATL",
+   "league": "NBA",
+   "date": "2026-12-29",
+   "home": "Atlanta Hawks",
+   "away": "Chicago Bulls",
+   "home_net_per_game": 2.415,
+   "away_net_per_game": -5.207,
+   "exp_margin_neutral": 3.811,
+   "p_a_neutral_analytic": 0.6246,
+   "p_a_mc": 0.62485,
+   "mc_stderr": 0.00342,
+   "p_a_with_pinned_hca": 0.70273,
+   "p_a_sigma10": 0.64843,
+   "p_a_sigma14": 0.60727,
+   "p_b_v2_winrate_logistic": 0.587209,
+   "disagreement_v2": 0.03739,
+   "luck_z_home": -0.186,
+   "luck_z_away": 0.489,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC29CHIATL-CHI": {
+     "yes_bid": 0.33,
+     "yes_ask": 0.34
+    },
+    "KXNBAGAME-26DEC29CHIATL-ATL": {
+     "yes_bid": 0.67,
+     "yes_ask": 0.68
+    }
+   },
+   "stored_bet_signal_for_event": null
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC29HOULAL",
+   "league": "NBA",
+   "date": "2026-12-29",
+   "home": "Los Angeles Lakers",
+   "away": "Houston Rockets",
+   "home_net_per_game": 1.768,
+   "away_net_per_game": 5.22,
+   "exp_margin_neutral": -1.726,
+   "p_a_neutral_analytic": 0.44283,
+   "p_a_mc": 0.4493,
+   "mc_stderr": 0.00352,
+   "p_a_with_pinned_hca": 0.52826,
+   "p_a_sigma10": 0.4315,
+   "p_a_sigma14": 0.45095,
+   "p_b_v2_winrate_logistic": 0.505814,
+   "disagreement_v2": 0.06299,
+   "luck_z_home": 1.699,
+   "luck_z_away": -0.413,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC29HOULAL-LAL": {
+     "yes_bid": 0.48,
+     "yes_ask": 0.5
+    },
+    "KXNBAGAME-26DEC29HOULAL-HOU": {
+     "yes_bid": 0.51,
+     "yes_ask": 0.53
+    }
+   },
+   "stored_bet_signal_for_event": null
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC29LACIND",
+   "league": "NBA",
+   "date": "2026-12-29",
+   "home": "Indiana Pacers",
+   "away": "LA Clippers",
+   "home_net_per_game": -7.988,
+   "away_net_per_game": 1.134,
+   "exp_margin_neutral": -4.561,
+   "p_a_neutral_analytic": 0.35194,
+   "p_a_mc": 0.3511,
+   "mc_stderr": 0.00338,
+   "p_a_with_pinned_hca": 0.43432,
+   "p_a_sigma10": 0.32416,
+   "p_a_sigma14": 0.37229,
+   "p_b_v2_winrate_logistic": 0.366279,
+   "disagreement_v2": 0.01434,
+   "luck_z_home": -0.934,
+   "luck_z_away": -0.41,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC29LACIND-LAC": {
+     "yes_bid": 0.24,
+     "yes_ask": 0.25
+    },
+    "KXNBAGAME-26DEC29LACIND-IND": {
+     "yes_bid": 0.76,
+     "yes_ask": 0.77
+    }
+   },
+   "stored_bet_signal_for_event": {
+    "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+    "model_prob": 0.447625,
+    "price_usd": 0.32,
+    "decision": "BET"
+   }
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC29MIADAL",
+   "league": "NBA",
+   "date": "2026-12-29",
+   "home": "Dallas Mavericks",
+   "away": "Miami Heat",
+   "home_net_per_game": -5.512,
+   "away_net_per_game": 2.329,
+   "exp_margin_neutral": -3.921,
+   "p_a_neutral_analytic": 0.37194,
+   "p_a_mc": 0.37215,
+   "mc_stderr": 0.00342,
+   "p_a_with_pinned_hca": 0.4554,
+   "p_a_sigma10": 0.3475,
+   "p_a_sigma14": 0.38972,
+   "p_b_v2_winrate_logistic": 0.401163,
+   "disagreement_v2": 0.02923,
+   "luck_z_home": -0.468,
+   "luck_z_away": -0.784,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC29MIADAL-MIA": {
+     "yes_bid": 0.46,
+     "yes_ask": 0.47
+    },
+    "KXNBAGAME-26DEC29MIADAL-DAL": {
+     "yes_bid": 0.55,
+     "yes_ask": 0.56
+    }
+   },
+   "stored_bet_signal_for_event": {
+    "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+    "model_prob": 0.5264176356589148,
+    "price_usd": 0.47,
+    "decision": "BET"
+   }
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC29MILOKC",
+   "league": "NBA",
+   "date": "2026-12-29",
+   "home": "Oklahoma City Thunder",
+   "away": "Milwaukee Bucks",
+   "home_net_per_game": 11.146,
+   "away_net_per_game": -6.207,
+   "exp_margin_neutral": 8.677,
+   "p_a_neutral_analytic": 0.76518,
+   "p_a_mc": 0.76175,
+   "mc_stderr": 0.00301,
+   "p_a_with_pinned_hca": 0.82582,
+   "p_a_sigma10": 0.80722,
+   "p_a_sigma14": 0.7323,
+   "p_b_v2_winrate_logistic": 0.686047,
+   "disagreement_v2": 0.07913,
+   "luck_z_home": -0.372,
+   "luck_z_away": 1.388,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC29MILOKC-OKC": {
+     "yes_bid": 0.77,
+     "yes_ask": 0.78
+    },
+    "KXNBAGAME-26DEC29MILOKC-MIL": {
+     "yes_bid": 0.22,
+     "yes_ask": 0.23
+    }
+   },
+   "stored_bet_signal_for_event": null
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC29ORLCHA",
+   "league": "NBA",
+   "date": "2026-12-29",
+   "home": "Charlotte Hornets",
+   "away": "Orlando Magic",
+   "home_net_per_game": 4.829,
+   "away_net_per_game": 0.634,
+   "exp_margin_neutral": 2.098,
+   "p_a_neutral_analytic": 0.56938,
+   "p_a_mc": 0.5694,
+   "mc_stderr": 0.0035,
+   "p_a_with_pinned_hca": 0.65155,
+   "p_a_sigma10": 0.58307,
+   "p_a_sigma14": 0.55955,
+   "p_b_v2_winrate_logistic": 0.494186,
+   "disagreement_v2": 0.07519,
+   "luck_z_home": -2.025,
+   "luck_z_away": 0.538,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC29ORLCHA-ORL": {
+     "yes_bid": 0.44,
+     "yes_ask": 0.45
+    },
+    "KXNBAGAME-26DEC29ORLCHA-CHA": {
+     "yes_bid": 0.56,
+     "yes_ask": 0.57
+    }
+   },
+   "stored_bet_signal_for_event": null
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC29PHISAC",
+   "league": "NBA",
+   "date": "2026-12-29",
+   "home": "Sacramento Kings",
+   "away": "Philadelphia 76ers",
+   "home_net_per_game": -10.0,
+   "away_net_per_game": -0.183,
+   "exp_margin_neutral": -4.909,
+   "p_a_neutral_analytic": 0.34125,
+   "p_a_mc": 0.33865,
+   "mc_stderr": 0.00335,
+   "p_a_with_pinned_hca": 0.42295,
+   "p_a_sigma10": 0.31176,
+   "p_a_sigma14": 0.36294,
+   "p_b_v2_winrate_logistic": 0.366279,
+   "disagreement_v2": 0.02503,
+   "luck_z_home": 0.79,
+   "luck_z_away": 0.983,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC29PHISAC-SAC": {
+     "yes_bid": 0.23,
+     "yes_ask": 0.24
+    },
+    "KXNBAGAME-26DEC29PHISAC-PHI": {
+     "yes_bid": 0.76,
+     "yes_ask": 0.77
+    }
+   },
+   "stored_bet_signal_for_event": {
+    "ticker": "KXNBAGAME-26DEC29PHISAC-SAC",
+    "model_prob": 0.2919864341085271,
+    "price_usd": 0.24,
+    "decision": "BET"
+   }
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC30BOSCHI",
+   "league": "NBA",
+   "date": "2026-12-30",
+   "home": "Chicago Bulls",
+   "away": "Boston Celtics",
+   "home_net_per_game": -5.207,
+   "away_net_per_game": 7.695,
+   "exp_margin_neutral": -6.451,
+   "p_a_neutral_analytic": 0.29543,
+   "p_a_mc": 0.2966,
+   "mc_stderr": 0.00323,
+   "p_a_with_pinned_hca": 0.37339,
+   "p_a_sigma10": 0.25942,
+   "p_a_sigma14": 0.32247,
+   "p_b_v2_winrate_logistic": 0.354651,
+   "disagreement_v2": 0.05922,
+   "luck_z_home": 0.489,
+   "luck_z_away": -0.833,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC30BOSCHI-CHI": {
+     "yes_bid": 0.23,
+     "yes_ask": 0.24
+    },
+    "KXNBAGAME-26DEC30BOSCHI-BOS": {
+     "yes_bid": 0.76,
+     "yes_ask": 0.79
+    }
+   },
+   "stored_bet_signal_for_event": null
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC30PHIPHX",
+   "league": "NBA",
+   "date": "2026-12-30",
+   "home": "Phoenix Suns",
+   "away": "Philadelphia 76ers",
+   "home_net_per_game": 1.463,
+   "away_net_per_game": -0.183,
+   "exp_margin_neutral": 0.823,
+   "p_a_neutral_analytic": 0.52734,
+   "p_a_mc": 0.5226,
+   "mc_stderr": 0.00353,
+   "p_a_with_pinned_hca": 0.61153,
+   "p_a_sigma10": 0.5328,
+   "p_a_sigma14": 0.52344,
+   "p_b_v2_winrate_logistic": 0.5,
+   "disagreement_v2": 0.02734,
+   "luck_z_home": 0.062,
+   "luck_z_away": 0.983,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC30PHIPHX-PHX": {
+     "yes_bid": 0.45,
+     "yes_ask": 0.46
+    },
+    "KXNBAGAME-26DEC30PHIPHX-PHI": {
+     "yes_bid": 0.56,
+     "yes_ask": 0.57
+    }
+   },
+   "stored_bet_signal_for_event": null
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC31BKNSAC",
+   "league": "NBA",
+   "date": "2026-12-31",
+   "home": "Sacramento Kings",
+   "away": "Brooklyn Nets",
+   "home_net_per_game": -10.0,
+   "away_net_per_game": -9.988,
+   "exp_margin_neutral": -0.006,
+   "p_a_neutral_analytic": 0.4998,
+   "p_a_mc": 0.5029,
+   "mc_stderr": 0.00354,
+   "p_a_with_pinned_hca": 0.5848,
+   "p_a_sigma10": 0.49976,
+   "p_a_sigma14": 0.49983,
+   "p_b_v2_winrate_logistic": 0.511628,
+   "disagreement_v2": 0.01183,
+   "luck_z_home": 0.79,
+   "luck_z_away": 0.475,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC31BKNSAC-SAC": {
+     "yes_bid": 0.39,
+     "yes_ask": 0.49
+    },
+    "KXNBAGAME-26DEC31BKNSAC-BKN": {
+     "yes_bid": 0.51,
+     "yes_ask": 0.62
+    }
+   },
+   "stored_bet_signal_for_event": null
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC31DENMIN",
+   "league": "NBA",
+   "date": "2026-12-31",
+   "home": "Minnesota Timberwolves",
+   "away": "Denver Nuggets",
+   "home_net_per_game": 3.354,
+   "away_net_per_game": 5.159,
+   "exp_margin_neutral": -0.902,
+   "p_a_neutral_analytic": 0.47003,
+   "p_a_mc": 0.4668,
+   "mc_stderr": 0.00353,
+   "p_a_with_pinned_hca": 0.55547,
+   "p_a_sigma10": 0.46405,
+   "p_a_sigma14": 0.4743,
+   "p_b_v2_winrate_logistic": 0.47093,
+   "disagreement_v2": 0.0009,
+   "luck_z_home": -0.026,
+   "luck_z_away": 0.241,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC31DENMIN-MIN": {
+     "yes_bid": 0.48,
+     "yes_ask": 0.51
+    },
+    "KXNBAGAME-26DEC31DENMIN-DEN": {
+     "yes_bid": 0.5,
+     "yes_ask": 0.54
+    }
+   },
+   "stored_bet_signal_for_event": null
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC31LACCLE",
+   "league": "NBA",
+   "date": "2026-12-31",
+   "home": "Cleveland Cavaliers",
+   "away": "LA Clippers",
+   "home_net_per_game": 4.098,
+   "away_net_per_game": 1.134,
+   "exp_margin_neutral": 1.482,
+   "p_a_neutral_analytic": 0.54913,
+   "p_a_mc": 0.5468,
+   "mc_stderr": 0.00352,
+   "p_a_with_pinned_hca": 0.63239,
+   "p_a_sigma10": 0.5589,
+   "p_a_sigma14": 0.54214,
+   "p_b_v2_winrate_logistic": 0.55814,
+   "disagreement_v2": 0.00901,
+   "luck_z_home": 0.283,
+   "luck_z_away": -0.41,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC31LACCLE-LAC": {
+     "yes_bid": 0.24,
+     "yes_ask": 0.25
+    },
+    "KXNBAGAME-26DEC31LACCLE-CLE": {
+     "yes_bid": 0.75,
+     "yes_ask": 0.76
+    }
+   },
+   "stored_bet_signal_for_event": {
+    "ticker": "KXNBAGAME-26DEC31LACCLE-LAC",
+    "model_prob": 0.3427984496124031,
+    "price_usd": 0.25,
+    "decision": "BET"
+   }
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC31MIAOKC",
+   "league": "NBA",
+   "date": "2026-12-31",
+   "home": "Oklahoma City Thunder",
+   "away": "Miami Heat",
+   "home_net_per_game": 11.146,
+   "away_net_per_game": 2.329,
+   "exp_margin_neutral": 4.409,
+   "p_a_neutral_analytic": 0.64333,
+   "p_a_mc": 0.64125,
+   "mc_stderr": 0.00339,
+   "p_a_with_pinned_hca": 0.71974,
+   "p_a_sigma10": 0.67034,
+   "p_a_sigma14": 0.62358,
+   "p_b_v2_winrate_logistic": 0.622093,
+   "disagreement_v2": 0.02124,
+   "luck_z_home": -0.372,
+   "luck_z_away": -0.784,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC31MIAOKC-OKC": {
+     "yes_bid": 0.47,
+     "yes_ask": 0.51
+    },
+    "KXNBAGAME-26DEC31MIAOKC-MIA": {
+     "yes_bid": 0.48,
+     "yes_ask": 0.53
+    }
+   },
+   "stored_bet_signal_for_event": null
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC31MILATL",
+   "league": "NBA",
+   "date": "2026-12-31",
+   "home": "Atlanta Hawks",
+   "away": "Milwaukee Bucks",
+   "home_net_per_game": 2.415,
+   "away_net_per_game": -6.207,
+   "exp_margin_neutral": 4.311,
+   "p_a_neutral_analytic": 0.6403,
+   "p_a_mc": 0.64055,
+   "mc_stderr": 0.00339,
+   "p_a_with_pinned_hca": 0.717,
+   "p_a_sigma10": 0.6668,
+   "p_a_sigma14": 0.62093,
+   "p_b_v2_winrate_logistic": 0.581395,
+   "disagreement_v2": 0.0589,
+   "luck_z_home": -0.186,
+   "luck_z_away": 1.388,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC31MILATL-MIL": {
+     "yes_bid": 0.26,
+     "yes_ask": 0.28
+    },
+    "KXNBAGAME-26DEC31MILATL-ATL": {
+     "yes_bid": 0.72,
+     "yes_ask": 0.73
+    }
+   },
+   "stored_bet_signal_for_event": {
+    "ticker": "KXNBAGAME-26DEC31MILATL-MIL",
+    "model_prob": 0.329609496124031,
+    "price_usd": 0.28,
+    "decision": "BET"
+   }
+  },
+  {
+   "game_id": "MK-KXNBAGAME-26DEC31ORLIND",
+   "league": "NBA",
+   "date": "2026-12-31",
+   "home": "Indiana Pacers",
+   "away": "Orlando Magic",
+   "home_net_per_game": -7.988,
+   "away_net_per_game": 0.634,
+   "exp_margin_neutral": -4.311,
+   "p_a_neutral_analytic": 0.3597,
+   "p_a_mc": 0.35725,
+   "mc_stderr": 0.00339,
+   "p_a_with_pinned_hca": 0.44253,
+   "p_a_sigma10": 0.3332,
+   "p_a_sigma14": 0.37907,
+   "p_b_v2_winrate_logistic": 0.348837,
+   "disagreement_v2": 0.01087,
+   "luck_z_home": -0.934,
+   "luck_z_away": 0.538,
+   "market_legs_latest": {
+    "KXNBAGAME-26DEC31ORLIND-ORL": {
+     "yes_bid": 0.46,
+     "yes_ask": 0.5
+    },
+    "KXNBAGAME-26DEC31ORLIND-IND": {
+     "yes_bid": 0.5,
+     "yes_ask": 0.52
+    }
+   },
+   "stored_bet_signal_for_event": {
+    "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
+    "model_prob": 0.5627906976744186,
+    "price_usd": 0.5,
+    "decision": "BET"
+   }
+  },
+  {
+   "game_id": "MK-KXNBAGAME-27JAN01DALHOU",
+   "league": "NBA",
+   "date": "2027-01-01",
+   "home": "Houston Rockets",
+   "away": "Dallas Mavericks",
+   "home_net_per_game": 5.22,
+   "away_net_per_game": -5.512,
+   "exp_margin_neutral": 5.366,
+   "p_a_neutral_analytic": 0.67262,
+   "p_a_mc": 0.67495,
+   "mc_stderr": 0.00331,
+   "p_a_with_pinned_hca": 0.74597,
+   "p_a_sigma10": 0.70422,
+   "p_a_sigma14": 0.64924,
+   "p_b_v2_winrate_logistic": 0.651163,
+   "disagreement_v2": 0.02146,
+   "luck_z_home": -0.413,
+   "luck_z_away": -0.468,
+   "market_legs_latest": {
+    "KXNBAGAME-27JAN01DALHOU-HOU": {
+     "yes_bid": 0.63,
+     "yes_ask": 0.68
+    },
+    "KXNBAGAME-27JAN01DALHOU-DAL": {
+     "yes_bid": 0.31,
+     "yes_ask": 0.37
+    }
+   },
+   "stored_bet_signal_for_event": null
+  },
+  {
+   "game_id": "MK-KXNBAGAME-27JAN02BOSPOR",
+   "league": "NBA",
+   "date": "2027-01-02",
+   "home": "Portland Trail Blazers",
+   "away": "Boston Celtics",
+   "home_net_per_game": -0.293,
+   "away_net_per_game": 7.695,
+   "exp_margin_neutral": -3.994,
+   "p_a_neutral_analytic": 0.36963,
+   "p_a_mc": 0.3652,
+   "mc_stderr": 0.0034,
+   "p_a_with_pinned_hca": 0.45298,
+   "p_a_sigma10": 0.3448,
+   "p_a_sigma14": 0.38772,
+   "p_b_v2_winrate_logistic": 0.418605,
+   "disagreement_v2": 0.04897,
+   "luck_z_home": 0.38,
+   "luck_z_away": -0.833,
+   "market_legs_latest": {
+    "KXNBAGAME-27JAN02BOSPOR-POR": {
+     "yes_bid": 0.44,
+     "yes_ask": 0.48
+    },
+    "KXNBAGAME-27JAN02BOSPOR-BOS": {
+     "yes_bid": 0.52,
+     "yes_ask": 0.56
+    }
+   },
+   "stored_bet_signal_for_event": null
+  },
+  {
+   "game_id": "MK-KXNBAGAME-27JAN03MEMORL",
+   "league": "NBA",
+   "date": "2027-01-03",
+   "home": "Orlando Magic",
+   "away": "Memphis Grizzlies",
+   "home_net_per_game": 0.634,
+   "away_net_per_game": -6.012,
+   "exp_margin_neutral": 3.323,
+   "p_a_neutral_analytic": 0.60908,
+   "p_a_mc": 0.60365,
+   "mc_stderr": 0.00346,
+   "p_a_with_pinned_hca": 0.68851,
+   "p_a_sigma10": 0.63018,
+   "p_a_sigma14": 0.59381,
+   "p_b_v2_winrate_logistic": 0.616279,
+   "disagreement_v2": 0.0072,
+   "luck_z_home": 0.538,
+   "luck_z_away": -0.473,
+   "market_legs_latest": {
+    "KXNBAGAME-27JAN03MEMORL-ORL": {
+     "yes_bid": 0.46,
+     "yes_ask": 0.5
+    },
+    "KXNBAGAME-27JAN03MEMORL-MEM": {
+     "yes_bid": 0.46,
+     "yes_ask": 0.52
+    }
+   },
+   "stored_bet_signal_for_event": null
+  }
+ ],
+ "prop_parlay_demo": {
+  "available": true,
+  "data_class": "SEED_SYNTHETIC \u2014 engine demonstration only, NOT bettable",
+  "home_team": "Aurora Aces",
+  "away_team": "Bay City Mariners",
+  "legs_9of10": [
+   {
+    "player_id": "SEEDP001",
+    "line": 24.0,
+    "side": "over"
+   },
+   {
+    "player_id": "SEEDP002",
+    "line": 22.0,
+    "side": "over"
+   },
+   {
+    "player_id": "SEEDP008",
+    "line": 21.0,
+    "side": "over"
+   }
+  ],
+  "joint_prob_measured_rho": 0.1702,
+  "naive_prob_independence": 0.155816,
+  "estimator_b_home_win": 0.4838707791377168,
+  "note": "All 60 stored players are synthetic; the real player-prop universe in the canonical DB is empty (see integrity audit)."
+ },
+ "calibration": {
+  "verified_outcomes_n": 600,
+  "settlements_n": 0,
+  "market_resolutions_n": 600,
+  "games_verified_n": 0,
+  "logloss_model_vs_market": "UNAVAILABLE for trade settlement \u2014 settlements=0, market_resolutions=600 (market-level, not linked verified finals), games.verified=0. Resolutions exist but no trade has been settled from a verified final.",
+  "note": "Accuracy claims require post-freeze verified finals. Model-vs-market disagreement is reported instead; it is not accuracy."
+ },
+ "candidate_preregistration": {
+  "strategy_id": "SH-STRAT-007-gate-ablation-robust-v1",
+  "session": "arena/292edc48-savehumanity",
+  "issue": 275,
+  "status": "FROZEN-FOR-FUTURE-OOS (exploratory in-sample selection; not yet evaluated out-of-sample)",
+  "selection_rule": "max bootstrap-CI-low of mean model-implied EV among canonical-hard configs (n>=20 preferred, fallback n>=10 with fallback recorded); ties broken toward strictest config",
+  "selection_fallback_used": true,
+  "chosen_min_passes_of_10": 8,
+  "hard_gates": [
+   "PROVENANCE",
+   "RISK_LIMITS"
+  ],
+  "staking": "standardized 1-unit tiers (staking.confidence_tier_units); 1 unit = 1% bankroll; max 1 unit",
+  "settlement": "verified official final only; unresolved events logged, never guessed",
+  "account": "Kalshi DEMO only; ALLOW_REAL_MONEY=False",
+  "freeze_warning": "Selected on the same 193-signal sample it will be judged on. Promotion requires beating market log-loss on post-freeze data only.",
+  "payload_sha256": "0525feddf66f4cc470b4384e19ff487d80ee544b0b9b860fb3e250d5f6000bdc"
+ }
+}

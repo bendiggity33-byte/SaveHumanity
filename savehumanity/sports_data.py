@@ -1095,3 +1095,231 @@ def compute_last10_over_counts(player_logs: list[dict], *, stat_key: str = "PTS"
     for ln in lines:
         out[str(ln)] = sum(1 for v in last10 if v > float(ln))
     return out
+
+
+# ---------------------------------------------------------------------------
+# Multi-league Tier-B ingest (session sh_4b843912, 2026-12-28)
+#
+# The ESPN collectors (collectors.py) already covered all five project
+# leagues, but the live pipeline only ever called the NBA paths: NFL and
+# NCAA team_stats contained nothing but the synthetic seed (2 rows each),
+# so those universes could only ever produce seed projections. This wires
+# Tier-B standings + scoreboards for every league into _live_ingest.
+# HONESTY RULES (unchanged): ESPN is Tier-B — rows are stored with source
+# labeled ESPN + payload hash, games always verified=0, and the sports
+# PROVENANCE hard gate still fails (official league source required), so
+# Tier-B data drives projections/calibration only, never orders/settlement.
+# ---------------------------------------------------------------------------
+ESPN_TIERB_LEAGUES = {  # project league label -> collectors SPORT_MAP key
+    "NBA": "NBA", "NFL": "NFL", "NCAA Football": "NCAAF",
+    "NCAA Men's Basketball": "NCAAMB", "NCAA Women's Basketball": "NCAWB",
+}
+ESPN_TIERB_SOURCE = "site.api.espn.com (Tier B)"
+
+
+def _espn_wins_losses_by_name(standings: dict) -> dict:
+    from .collectors import _stat_value
+    out: dict[str, tuple] = {}
+    entries: list[dict] = []
+    for child in (standings or {}).get("children") or []:
+        entries += ((child.get("standings") or {}).get("entries") or [])
+    if not entries:
+        entries = (standings or {}).get("entries") or \
+            (((standings or {}).get("standings") or {}).get("entries") or [])
+    for e in entries:
+        team = e.get("team") or {}
+        nm = team.get("displayName") or team.get("shortDisplayName")
+        if nm:
+            st = e.get("stats") or []
+            out[nm] = (_stat_value(st, "wins"), _stat_value(st, "losses"),
+                       _stat_value(st, "ties"))
+    return out
+
+
+def parse_espn_scoreboard_games(payload: dict, league_label: str,
+                                sport_key: str, date_iso: str) -> list[dict]:
+    """ESPN scoreboard payload -> games rows (defensive; Tier-B).
+
+    Only PRE (scheduled, scoreless) and POST (final, both scores present)
+    events are stored; in-progress events are skipped so they can never be
+    simulated as upcoming or settled as final.
+    """
+    rows = []
+    for ev in (payload or {}).get("events") or []:
+        state = (((ev.get("status") or {}).get("type") or {}).get("state") or "")
+        if state not in ("pre", "post"):
+            continue
+        comps = ev.get("competitions") or []
+        competitors = (comps[0].get("competitors") if comps else []) or []
+        by_side = {}
+        for c in competitors:
+            team = c.get("team") or {}
+            name = team.get("displayName") or team.get("shortDisplayName")
+            side = c.get("homeAway")
+            if name and side in ("home", "away"):
+                by_side[side] = (name, c.get("score"))
+        if "home" not in by_side or "away" not in by_side:
+            continue
+
+        def _score(v):
+            try:
+                return int(float(str(v).replace(",", "")))
+            except (TypeError, ValueError):
+                return None
+
+        home_team, home_raw = by_side["home"]
+        away_team, away_raw = by_side["away"]
+        home_score, away_score = _score(home_raw), _score(away_raw)
+        status = "final" if (state == "post" and home_score is not None
+                             and away_score is not None) else "scheduled"
+        if status == "scheduled":
+            home_score = away_score = None
+        rows.append({
+            "game_id": f"ESPN-{sport_key}-{ev.get('id') or date_iso}",
+            "league": league_label, "date": (ev.get("date") or date_iso)[:10],
+            "home_team": home_team, "away_team": away_team, "status": status,
+            "home_score": home_score, "away_score": away_score,
+        })
+    return rows
+
+
+def upsert_espn_games(conn, rows: list[dict], retrieved_at: float) -> int:
+    """Store Tier-B ESPN games. verified is ALWAYS 0 here (Tier-B): these
+    rows feed projections, rest/travel schedules, calibration research and
+    slate-final linking — never settlement (which requires verified=1)."""
+    n = 0
+    for g in rows:
+        conn.execute(
+            "INSERT OR REPLACE INTO games(game_id,league,date,tip_time,away_team,home_team,status,"
+            "away_score,home_score,q1_away,q2_away,q3_away,q4_away,q1_home,q2_home,q3_home,q4_home,"
+            "source,verified,retrieved_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (g["game_id"], g["league"], g["date"], None, g["away_team"], g["home_team"],
+             g["status"], g["away_score"], g["home_score"],
+             *(None,) * 8, "espn_scoreboard_tierb", 0, retrieved_at))
+        n += 1
+    if n:
+        conn.commit()
+    return n
+
+
+def fetch_espn_league_tierb(conn, league_label: str, *, season_year: int,
+                            dates_iso: list[str], standings_fetcher=None,
+                            scoreboard_fetcher=None) -> dict:
+    """One league: Tier-B standings team_stats + scoreboard games.
+
+    Fetchers are injectable for offline tests (default: collectors ESPN).
+    Every failure is captured in the returned errors list — this function
+    never raises, mirroring the pipeline's best-effort live ingest.
+    """
+    from .collectors import espn_scoreboard as _sb, espn_standings as _st
+    sport_key = ESPN_TIERB_LEAGUES.get(league_label)
+    out = {"league": league_label, "sport_key": sport_key, "team_rows": 0,
+           "games_stored": 0, "finals": 0, "errors": []}
+    if not sport_key:
+        out["errors"].append(f"no ESPN Tier-B mapping for league {league_label!r}")
+        return out
+    ts = time.time()
+    # --- standings -> team_stats (measured pf/pa only; never invented) ---
+    try:
+        data, prov = (standings_fetcher or _st)(sport_key, season_year)
+        if not data:
+            out["errors"].append(f"standings: {(prov or {}).get('error') or 'no payload'}")
+        else:
+            from .collectors import parse_espn_team_lines
+            lines = parse_espn_team_lines(data, sport_key)
+            if not lines:
+                out["errors"].append("standings: no team lines parsed (pf/pa missing)")
+            else:
+                canonical = json.dumps(data, sort_keys=True, default=str).encode()
+                rec = record_ingestion(
+                    conn, "site.api.espn.com",
+                    (prov or {}).get("source_url", ""), canonical,
+                    "espn_standings_tierb", len(lines),
+                    f"Tier-B ESPN standings for {league_label} season={season_year}; "
+                    "provenance gate remains official-only (projections only)",
+                    retrieved_at=ts)
+                wl = _espn_wins_losses_by_name(data)
+                rows = []
+                for name, ln in lines.items():
+                    w, l, _ties = wl.get(name, (None, None, None))
+                    rows.append({
+                        "league": league_label, "team": name,
+                        "season": str(season_year), "games_played": ln["games"],
+                        "wins": w, "losses": l, "team_id": ln.get("team_id") or name,
+                        "points_for": ln["pf"] * ln["games"],
+                        "points_against": ln["pa"] * ln["games"],
+                        "opp_points_for": None, "opp_points_against": None,
+                        "pace": None, "off_rating": None, "def_rating": None,
+                        "net_rating": None})
+                out["team_rows"] = upsert_team_stats(
+                    conn, rows, ESPN_TIERB_SOURCE, rec["sha256"], ts)
+    except Exception as e:  # noqa: BLE001 - one league must not kill the cycle
+        out["errors"].append(f"standings: {e}")
+    # --- scoreboards -> games (today/yesterday by default from caller) ---
+    for date_iso in dates_iso or []:
+        try:
+            yyyymmdd = date_iso.replace("-", "")
+            data, prov = (scoreboard_fetcher or _sb)(sport_key, yyyymmdd)
+            if not data:
+                out["errors"].append(
+                    f"scoreboard {date_iso}: {(prov or {}).get('error') or 'no payload'}")
+                continue
+            canonical = json.dumps(data, sort_keys=True, default=str).encode()
+            record_ingestion(
+                conn, "site.api.espn.com", (prov or {}).get("source_url", ""),
+                canonical, "espn_scoreboard_tierb", 0,
+                f"Tier-B ESPN scoreboard {league_label} dates={yyyymmdd}",
+                retrieved_at=ts)
+            grows = parse_espn_scoreboard_games(data, league_label, sport_key, date_iso)
+            out["games_stored"] += upsert_espn_games(conn, grows, ts)
+            out["finals"] += sum(1 for g in grows if g["status"] == "final")
+        except Exception as e:  # noqa: BLE001
+            out["errors"].append(f"scoreboard {date_iso}: {e}")
+    return out
+
+
+def link_espn_finals_to_slate_games(conn, *, retrieved_at: float | None = None) -> int:
+    """Bridge Tier-B ESPN finals onto kalshi_demo_event_ticker slate games.
+
+    Slate games carry no official-final path (their source excludes them
+    from the sports pipeline), so resting slate trades could never settle
+    from finals and the exiter's SETTLEMENT_PENDING guard never engaged.
+    Match rule (conservative): exact date AND both team names equal
+    (case/space-insensitive, home/away order either way). Scores land on
+    the slate row with verified UNCHANGED (0): settlement still requires a
+    verified official final, but exits now evaluate at decided prices and
+    calibration gains a Tier-B final (labeled as such by source mix).
+    Returns the number of slate games updated. Idempotent.
+    """
+    ts = time.time() if retrieved_at is None else float(retrieved_at)
+
+    def norm(name) -> str:
+        return " ".join(str(name or "").split()).casefold()
+
+    espn_finals = conn.execute(
+        "SELECT * FROM games WHERE source='espn_scoreboard_tierb' AND status='final' "
+        "AND home_score IS NOT NULL AND away_score IS NOT NULL").fetchall()
+    by_key = {}
+    for g in espn_finals:
+        key = (g["date"], frozenset({norm(g["home_team"]), norm(g["away_team"])}))
+        by_key[key] = g
+    updated = 0
+    slate = conn.execute(
+        "SELECT * FROM games WHERE source='kalshi_demo_event_ticker' AND status='scheduled'").fetchall()
+    for g in slate:
+        key = (g["date"], frozenset({norm(g["home_team"]), norm(g["away_team"])}))
+        src = by_key.get(key)
+        if src is None:
+            continue
+        # Map scores onto the SLATE row's home/away orientation.
+        if norm(src["home_team"]) == norm(g["home_team"]):
+            hs, as_ = src["home_score"], src["away_score"]
+        else:
+            hs, as_ = src["away_score"], src["home_score"]
+        conn.execute(
+            "UPDATE games SET status='final', home_score=?, away_score=?, retrieved_at=? "
+            "WHERE game_id=?", (hs, as_, ts, g["game_id"]))
+        updated += 1
+    if updated:
+        conn.commit()
+    return updated

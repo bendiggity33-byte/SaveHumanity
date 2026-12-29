@@ -60,13 +60,14 @@ def _sparkline_svg(conn, ticker, width=140, height=36, max_points=60):
     numbers in the adjacent columns remain the decision record.
     """
     try:
-        ticks = rows(conn, "SELECT yes_mid, last_price FROM price_ticks WHERE ticker=? "
+        ticks = rows(conn, "SELECT yes_bid, yes_ask, yes_mid, last_price FROM price_ticks WHERE ticker=? "
                            "ORDER BY ts DESC LIMIT ?", (ticker, max_points))
     except Exception:
         return "—"
+    from .price_tracker import usable_yes_price as _uyp  # dead-book safe (sh_4b843912)
     pts = []
     for t in reversed(ticks):
-        v = t["yes_mid"] if t["yes_mid"] is not None else t["last_price"]
+        v, _src = _uyp(t["yes_bid"], t["yes_ask"], t["yes_mid"], t["last_price"])
         if v is not None:
             pts.append(float(v))
     if len(pts) < 2:

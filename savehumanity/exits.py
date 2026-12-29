@@ -347,17 +347,28 @@ def evaluate_open_exits(conn, cfg: Config, *, client=None, mode: str = "seed") -
                 holds.append({"trade_id": t["id"], "ticker": t["ticker"],
                               "rule": "SETTLEMENT_PENDING"})
                 continue
-        mkt = conn.execute("SELECT yes_mid, last_price FROM markets WHERE ticker=?",
-                           (t["ticker"],)).fetchone()
-        yes_price = None
+        # Price selection (session sh_4b843912): never trust a stored mid
+        # from a dead book (0/100 -> fictitious $0.50). usable_yes_price
+        # prefers a recomputed live-book mid, falls back to the last traded
+        # price on dead books (decided events), then scans recent ticks.
+        from .price_tracker import usable_yes_price
+        yes_price, price_source = None, "none"
+        mkt = conn.execute(
+            "SELECT yes_bid, yes_ask, yes_mid, last_price FROM markets WHERE ticker=?",
+            (t["ticker"],)).fetchone()
         if mkt:
-            yes_price = mkt["yes_mid"] if mkt["yes_mid"] is not None else mkt["last_price"]
+            yes_price, price_source = usable_yes_price(
+                mkt["yes_bid"], mkt["yes_ask"], mkt["yes_mid"], mkt["last_price"])
         if yes_price is None:
-            tick = conn.execute(
-                "SELECT yes_mid, last_price FROM price_ticks WHERE ticker=? ORDER BY ts DESC LIMIT 1",
-                (t["ticker"],)).fetchone()
-            if tick:
-                yes_price = tick["yes_mid"] if tick["yes_mid"] is not None else tick["last_price"]
+            for tick in conn.execute(
+                    "SELECT yes_bid, yes_ask, yes_mid, last_price FROM price_ticks "
+                    "WHERE ticker=? ORDER BY ts DESC, id DESC LIMIT 50",
+                    (t["ticker"],)).fetchall():
+                yes_price, price_source = usable_yes_price(
+                    tick["yes_bid"], tick["yes_ask"], tick["yes_mid"], tick["last_price"])
+                if yes_price is not None:
+                    price_source = "tick_" + price_source
+                    break
         held = held_side_price(t["side"] or "yes", yes_price)
         decision = evaluate_exit(entry_price=float(t["price_usd"] or 0),
                                  current_price=held,
@@ -366,9 +377,15 @@ def evaluate_open_exits(conn, cfg: Config, *, client=None, mode: str = "seed") -
             applied = apply_exit(conn, t, decision, current_held_price=held,
                                  client=client, mode=mode)
             if applied:
+                applied["price_source"] = price_source
                 outcomes.append(applied)
         else:
-            holds.append({"trade_id": t["id"], "ticker": t["ticker"], "rule": decision["rule"]})
+            holds.append({"trade_id": t["id"], "ticker": t["ticker"], "rule": decision["rule"],
+                          "price_source": price_source})
     append_entry(conn, "exit_evaluation",
-                 {"open_evaluated": len(open_trades), "holds": holds, "exits": outcomes})
+                 {"open_evaluated": len(open_trades), "holds": holds, "exits": outcomes,
+                  "price_sources": {src: sum(1 for h in holds if h.get("price_source") == src)
+                                    + sum(1 for o in outcomes if o.get("price_source") == src)
+                                    for src in {h.get("price_source") for h in holds}
+                                    | {o.get("price_source") for o in outcomes}}})
     return outcomes

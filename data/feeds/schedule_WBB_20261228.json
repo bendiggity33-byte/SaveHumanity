@@ -1,0 +1,147 @@
+{
+ "fetched_at": 1798464877.057507,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261228",
+ "sha256": "e78ddc4dc68728df85d8b9724623b8db6f85d9666707ea31ba695c1173247ebe",
+ "games": [
+  {
+   "game_id": "401916023",
+   "date": "2026-12-28",
+   "home": {
+    "team": "Virginia Tech Hokies",
+    "abbrev": "VT",
+    "score": 0,
+    "linescores": [],
+    "record": "14-0"
+   },
+   "away": {
+    "team": "Charleston Cougars",
+    "abbrev": "COFC",
+    "score": 0,
+    "linescores": [],
+    "record": "6-5"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Charleston Cougars at Virginia Tech Hokies"
+  },
+  {
+   "game_id": "401929061",
+   "date": "2026-12-28",
+   "home": {
+    "team": "Kentucky Wildcats",
+    "abbrev": "UK",
+    "score": 0,
+    "linescores": [],
+    "record": "13-0"
+   },
+   "away": {
+    "team": "Kent State Golden Flashes",
+    "abbrev": "KENT",
+    "score": 0,
+    "linescores": [],
+    "record": "2-10"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Kent State Golden Flashes at Kentucky Wildcats"
+  },
+  {
+   "game_id": "401911502",
+   "date": "2026-12-28",
+   "home": {
+    "team": "South Carolina Gamecocks",
+    "abbrev": "SC",
+    "score": 0,
+    "linescores": [],
+    "record": "15-0"
+   },
+   "away": {
+    "team": "Gardner-Webb Runnin' Bulldogs",
+    "abbrev": "GWEB",
+    "score": 0,
+    "linescores": [],
+    "record": "1-12"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Gardner-Webb Runnin' Bulldogs at South Carolina Gamecocks"
+  },
+  {
+   "game_id": "401918268",
+   "date": "2026-12-28",
+   "home": {
+    "team": "Duke Blue Devils",
+    "abbrev": "DUKE",
+    "score": 0,
+    "linescores": [],
+    "record": "7-5"
+   },
+   "away": {
+    "team": "Syracuse Orange",
+    "abbrev": "SYR",
+    "score": 0,
+    "linescores": [],
+    "record": "11-1"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Syracuse Orange at Duke Blue Devils"
+  },
+  {
+   "game_id": "401918269",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Pittsburgh Panthers",
+    "abbrev": "PITT",
+    "score": 0,
+    "linescores": [],
+    "record": "10-2"
+   },
+   "away": {
+    "team": "Notre Dame Fighting Irish",
+    "abbrev": "ND",
+    "score": 0,
+    "linescores": [],
+    "record": "11-2"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Notre Dame Fighting Irish at Pittsburgh Panthers"
+  },
+  {
+   "game_id": "401918839",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Vanderbilt Commodores",
+    "abbrev": "VAN",
+    "score": 0,
+    "linescores": [],
+    "record": "12-2"
+   },
+   "away": {
+    "team": "Little Rock Trojans",
+    "abbrev": "LR",
+    "score": 0,
+    "linescores": [],
+    "record": "4-9"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Little Rock Trojans at Vanderbilt Commodores"
+  },
+  {
+   "game_id": "401913926",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Texas Longhorns",
+    "abbrev": "TEX",
+    "score": 0,
+    "linescores": [],
+    "record": "15-0"
+   },
+   "away": {
+    "team": "Harvard Crimson",
+    "abbrev": "HARV",
+    "score": 0,
+    "linescores": [],
+    "record": "9-5"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Harvard Crimson at Texas Longhorns"
+  }
+ ]
+}

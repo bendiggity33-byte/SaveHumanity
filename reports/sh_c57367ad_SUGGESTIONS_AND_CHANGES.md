@@ -1,5 +1,5 @@
 # Suggestions & Changes — sh_c57367ad
-Generated 2026-12-28T01:38:20Z.
+Generated 2026-12-29T02:10:14Z.
 
 ## Implemented this run (tested, not just proposed)
 1. **`require_quote` backtest variant** — after run-1 ablation showed raw sharp-move PnL is dominated by $0.50 midquote-reset artifacts, entries now optionally require a two-sided quote with spread <= $0.10 (`sharp_*_quoted` strategies in the rankings).
@@ -8,8 +8,8 @@ Generated 2026-12-28T01:38:20Z.
 4. **Per-ticker replay cap (10)** — prevents a few hyperactive tickers from dominating rankings; keeps `data/sh_c57367ad_trades.jsonl` reviewable.
 
 ## Proposed (need data before implementation; pre-register before any change bends a live rule)
-1. Does the momentum sharp-move replay (n=15720, mean PnL/contract $-0.1660) survive out-of-sample on the NEXT 30 days of demo archive data, or is it an in-sample artifact of Dec 25-26?
-2. Does the reversion sharp-move replay (n=15720, mean PnL/contract $+0.1399) survive out-of-sample on the NEXT 30 days of demo archive data, or is it an in-sample artifact of Dec 25-26?
+1. Does the momentum sharp-move replay (n=5845, mean PnL/contract $-0.1784) survive out-of-sample on the NEXT 30 days of demo archive data, or is it an in-sample artifact of Dec 25-26?
+2. Does the reversion sharp-move replay (n=5845, mean PnL/contract $+0.1515) survive out-of-sample on the NEXT 30 days of demo archive data, or is it an in-sample artifact of Dec 25-26?
 3. What is the measured rho between same-game player-prop legs on official NBA/NCAA logs, and does the assumed pace rho=0.10 over/under-price 9-of-10 parlays vs the naive product?
 4. Do injury-report revisions (status changes between consecutive PDFs) precede >=$0.10 price moves in the linked Kalshi market within 60 minutes? (Needs the Actions injury-diff pipeline + joined timestamps.)
 5. How much of the estimator disagreement on scheduled games is driven by rest/travel vs roster strength — ablate Estimator B inputs one at a time on official schedules.

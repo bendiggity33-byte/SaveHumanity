@@ -1,17 +1,19 @@
 {
  "session": "arena-dcdc714b-savehumanity",
- "started_at": 1798420201.969,
+ "started_at": 1798509102.081,
  "url": "auto-rotate",
  "tickers": [],
  "attempts": 0,
  "connects": 0,
  "received": 0,
  "events": 0,
+ "raw_frames": 0,
+ "sequence_gaps": 0,
  "new_rows": 0,
  "failures": 0,
  "segments": [],
  "stopped_early": "no tickers configured \u2014 refusing to fabricate a stream; see runbook",
  "deduped": 0,
  "elapsed_s": 0.0,
- "finished_at": 1798420201.969
+ "finished_at": 1798509102.082
 }

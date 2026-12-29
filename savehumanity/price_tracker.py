@@ -39,6 +39,40 @@ def is_live_book(yes_bid, yes_ask) -> bool:
     return live_book_mid(yes_bid, yes_ask) is not None
 
 
+def usable_yes_price(yes_bid, yes_ask, yes_mid, last_price) -> tuple[float | None, str]:
+    """Best defensible YES price from one stored quote row, with its source.
+
+    Session sh_4b843912 (2026-12-28): markets-table ingest still averaged
+    dead books (bid 0/ask $1.00 -> stored mid $0.50; bid 0/ask 0 -> $0.00) on
+    91.7% of rows (audit: 24,593 + 6,091 of 33,472), and exit evaluation
+    consumed that stored mid directly — two resting demo trades were being
+    evaluated at a fictitious $0.50 while their last traded prices were
+    $0.99 / $0.01. Ticks were fixed 2026-12-25; the markets table and its
+    consumers were not. This helper is the single rule every consumer now
+    uses (exits, pipeline moneyline/prop pricing, weather event study,
+    dashboard sparklines):
+
+    * book present (bid/ask not None): live two-sided book -> recomputed
+      mid ("live_book_mid"); dead book -> last traded price when usable
+      ("last_price_dead_book"); else (None, "none"). The STORED mid is
+      never trusted when bid/ask are present to contradict it.
+    * book absent (both None, legacy/imported rows): stored mid
+      ("stored_mid_no_book"), else last price ("last_price_no_book").
+    """
+    if yes_bid is not None or yes_ask is not None:
+        mid = live_book_mid(yes_bid, yes_ask)
+        if mid is not None:
+            return mid, "live_book_mid"
+        if last_price is not None and 0.0 < float(last_price) <= 1.0:
+            return float(last_price), "last_price_dead_book"
+        return None, "none"
+    if yes_mid is not None and 0.0 < float(yes_mid) < 1.0:
+        return float(yes_mid), "stored_mid_no_book"
+    if last_price is not None and 0.0 < float(last_price) <= 1.0:
+        return float(last_price), "last_price_no_book"
+    return None, "none"
+
+
 def record_tick(conn, ticker: str, *, yes_bid=None, yes_ask=None, last_price=None,
                 close_time=None, source="kalshi_demo", ts: float | None = None,
                 dedupe: bool = True) -> dict:

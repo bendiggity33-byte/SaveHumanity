@@ -1,0 +1,1797 @@
+{
+  "session": "sh_c90b98dd",
+  "stamp": "2026-12-28T06:59:54Z",
+  "cfg_fingerprint": {
+    "n_simulations": 20000,
+    "min_gate_fraction": 0.75,
+    "min_ev_per_contract_usd": 0.03,
+    "tier_high_max_disagreement": 0.03,
+    "tier_med_max_disagreement": 0.08,
+    "tier_high_min_ev_usd": 0.05,
+    "tier_med_min_ev_usd": 0.02,
+    "fee_rate": 0.07,
+    "max_units_per_trade": 1.0,
+    "unit_fraction": 0.01
+  },
+  "coverage_audit": {
+    "total_sim_rows": 52,
+    "unique_games_with_sims": 4,
+    "duplicated_rows": 48,
+    "max_duplication_factor": 13,
+    "rows_per_game": {
+      "SEED-NBA-20261226-AUR-EMP": 13,
+      "SEED-NBA-20261227-HAR-LAK": 13,
+      "SEED-NCAA-20261228-GLK-PAC": 13,
+      "SEED-NFL-20261227-MTN-SUM": 13
+    },
+    "distinct_values_per_game": {
+      "SEED-NBA-20261226-AUR-EMP": 1,
+      "SEED-NBA-20261227-HAR-LAK": 1,
+      "SEED-NCAA-20261228-GLK-PAC": 1,
+      "SEED-NFL-20261227-MTN-SUM": 1
+    },
+    "identical_within_game": true,
+    "leagues": {
+      "NBA": 26,
+      "NCAA Men's Basketball": 13,
+      "NFL": 13
+    },
+    "seed_games": [
+      "SEED-NBA-20261226-AUR-EMP",
+      "SEED-NBA-20261227-HAR-LAK",
+      "SEED-NCAA-20261228-GLK-PAC",
+      "SEED-NFL-20261227-MTN-SUM"
+    ],
+    "slate_games_with_sims": [],
+    "sim_games_not_in_games_table": []
+  },
+  "market_linkage": {
+    "total_markets": 33472,
+    "linked_markets": 3364,
+    "unlinked_markets": 30108,
+    "linked_pct": 10.05,
+    "by_league": {
+      "NBA": {
+        "markets": 13107,
+        "linked": 3362
+      },
+      "null": {
+        "markets": 12908,
+        "linked": 0
+      },
+      "NFL": {
+        "markets": 5529,
+        "linked": 1
+      },
+      "NCAA-MB": {
+        "markets": 663,
+        "linked": 0
+      },
+      "NCAA-FB": {
+        "markets": 633,
+        "linked": 0
+      },
+      "NCAA-WB": {
+        "markets": 631,
+        "linked": 0
+      },
+      "NCAA Men's Basketball": {
+        "markets": 1,
+        "linked": 1
+      }
+    },
+    "games": [
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29MILOKC",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29HOULAL",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC28MINDEN",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29CHIATL",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29MIADAL",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27INDDEN",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 289
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27PORDET",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 289
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 289
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27PHILAC",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 289
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27CHAMIA",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 289
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26PHXDAL",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 444
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 110
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27MILORL",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 289
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27OKCHOU",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 27
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 498
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26TORORL",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 110
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26DETCHI",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 110
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC25PHILAL",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 214
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC25OKCMIN",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 89
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29ORLCHA",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29BKNPOR",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29PHISAC",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29LACIND",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "SEED-NBA-20261223-AUR-BAY",
+        "league": "NBA",
+        "status": "final",
+        "source": "SEED_SYNTHETIC",
+        "is_slate": false,
+        "n_markets": 0
+      },
+      {
+        "game_id": "SEED-NBA-20261224-CAP-DES",
+        "league": "NBA",
+        "status": "final",
+        "source": "SEED_SYNTHETIC",
+        "is_slate": false,
+        "n_markets": 0
+      },
+      {
+        "game_id": "SEED-NBA-20261226-AUR-EMP",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "SEED_SYNTHETIC",
+        "is_slate": false,
+        "n_markets": 5
+      },
+      {
+        "game_id": "SEED-NBA-20261227-HAR-LAK",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "SEED_SYNTHETIC",
+        "is_slate": false,
+        "n_markets": 1
+      },
+      {
+        "game_id": "SEED-NFL-20261227-MTN-SUM",
+        "league": "NFL",
+        "status": "scheduled",
+        "source": "SEED_SYNTHETIC",
+        "is_slate": false,
+        "n_markets": 1
+      },
+      {
+        "game_id": "SEED-NCAA-20261228-GLK-PAC",
+        "league": "NCAA Men's Basketball",
+        "status": "scheduled",
+        "source": "SEED_SYNTHETIC",
+        "is_slate": false,
+        "n_markets": 1
+      }
+    ],
+    "games_with_markets": 28,
+    "slate_games": [
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29MILOKC",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29HOULAL",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC28MINDEN",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29CHIATL",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29MIADAL",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27INDDEN",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 289
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27PORDET",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 289
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 289
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27PHILAC",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 289
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27CHAMIA",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 289
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26PHXDAL",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 444
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 110
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27MILORL",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 289
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27OKCHOU",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 27
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 498
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26TORORL",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 110
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26DETCHI",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 110
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC25PHILAL",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 214
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC25OKCMIN",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 89
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29ORLCHA",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29BKNPOR",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29PHISAC",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29LACIND",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "kalshi_demo_event_ticker",
+        "is_slate": true,
+        "n_markets": 2
+      }
+    ],
+    "seed_games": [
+      {
+        "game_id": "SEED-NBA-20261223-AUR-BAY",
+        "league": "NBA",
+        "status": "final",
+        "source": "SEED_SYNTHETIC",
+        "is_slate": false,
+        "n_markets": 0
+      },
+      {
+        "game_id": "SEED-NBA-20261224-CAP-DES",
+        "league": "NBA",
+        "status": "final",
+        "source": "SEED_SYNTHETIC",
+        "is_slate": false,
+        "n_markets": 0
+      },
+      {
+        "game_id": "SEED-NBA-20261226-AUR-EMP",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "SEED_SYNTHETIC",
+        "is_slate": false,
+        "n_markets": 5
+      },
+      {
+        "game_id": "SEED-NBA-20261227-HAR-LAK",
+        "league": "NBA",
+        "status": "scheduled",
+        "source": "SEED_SYNTHETIC",
+        "is_slate": false,
+        "n_markets": 1
+      },
+      {
+        "game_id": "SEED-NFL-20261227-MTN-SUM",
+        "league": "NFL",
+        "status": "scheduled",
+        "source": "SEED_SYNTHETIC",
+        "is_slate": false,
+        "n_markets": 1
+      },
+      {
+        "game_id": "SEED-NCAA-20261228-GLK-PAC",
+        "league": "NCAA Men's Basketball",
+        "status": "scheduled",
+        "source": "SEED_SYNTHETIC",
+        "is_slate": false,
+        "n_markets": 1
+      }
+    ],
+    "slate_games_with_sims": 0,
+    "seed_games_with_sims": 4
+  },
+  "slate_scan": {
+    "n_games": 24,
+    "n_legs_scored": 20,
+    "n_skipped": 14,
+    "skipped": [
+      {
+        "game_id": "MK-KXNBAGAME-26DEC25PHILAL",
+        "reason": "event date already past",
+        "legs_refused": true
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC25OKCMIN",
+        "reason": "KXNBAGAME-26DEC25OKCMIN-MIN yes_bid 0.99 >= 0.95 (decided on the book)",
+        "legs_refused": true
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26PHXDAL",
+        "reason": "event date already past",
+        "legs_refused": true
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
+        "reason": "event date already past",
+        "legs_refused": true
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
+        "reason": "event date already past",
+        "legs_refused": true
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26TORORL",
+        "reason": "event date already past",
+        "legs_refused": true
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC26DETCHI",
+        "reason": "event date already past",
+        "legs_refused": true
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27INDDEN",
+        "reason": "event date already past",
+        "legs_refused": true
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27PORDET",
+        "reason": "KXNBAGAME-26DEC27PORDET-POR yes_ask 0.03 <= 0.05 (decided on the book)",
+        "legs_refused": true
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
+        "reason": "event date already past",
+        "legs_refused": true
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27PHILAC",
+        "reason": "event date already past",
+        "legs_refused": true
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27CHAMIA",
+        "reason": "event date already past",
+        "legs_refused": true
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27MILORL",
+        "reason": "event date already past",
+        "legs_refused": true
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC27OKCHOU",
+        "reason": "event date already past",
+        "legs_refused": true
+      }
+    ],
+    "legs": [
+      {
+        "game_id": "MK-KXNBAGAME-26DEC28MINDEN",
+        "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+        "league": "NBA",
+        "team": "Minnesota Timberwolves",
+        "opp_team": "Denver Nuggets",
+        "ask": 0.37,
+        "ask_other_leg": 0.65,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.4689,
+        "p_estimator_b": 0.4709,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.4699,
+        "p_market_opp": 0.35,
+        "p_final": 0.41,
+        "edge_vs_ask": 0.04,
+        "disagreement": 0.002,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": 0.0236,
+        "tier": "Medium",
+        "tier_reason": "Medium tier: disagreement=0.0020 EV=$0.0236/contract edge_pct=0.108 -> 0.5 unit(s) (1 unit = $10.00); kelly_crosscheck=0.063",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0634,
+        "expected_home_margin": -0.9024,
+        "mc_stderr": 0.00353,
+        "n_sims": 20000,
+        "open_interest": 144,
+        "seconds_to_close": 246606.8,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC28MINDEN",
+        "ticker": "KXNBAGAME-26DEC28MINDEN-DEN",
+        "league": "NBA",
+        "team": "Denver Nuggets",
+        "opp_team": "Minnesota Timberwolves",
+        "ask": 0.65,
+        "ask_other_leg": 0.37,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.5287,
+        "p_estimator_b": 0.5291,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.5289,
+        "p_market_opp": 0.63,
+        "p_final": 0.5794,
+        "edge_vs_ask": -0.0706,
+        "disagreement": 0.0004,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": -0.0865,
+        "tier": "None",
+        "tier_reason": "EV=$-0.0865 <= 0 after fees; no stake",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0,
+        "expected_home_margin": 0.9024,
+        "mc_stderr": 0.00353,
+        "n_sims": 20000,
+        "open_interest": 604.17,
+        "seconds_to_close": 246606.8,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
+        "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+        "league": "NBA",
+        "team": "Cleveland Cavaliers",
+        "opp_team": "Boston Celtics",
+        "ask": 0.23,
+        "ask_other_leg": 0.78,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.4414,
+        "p_estimator_b": 0.4767,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.459,
+        "p_market_opp": 0.22,
+        "p_final": 0.3395,
+        "edge_vs_ask": 0.1095,
+        "disagreement": 0.0354,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": 0.0971,
+        "tier": "Medium",
+        "tier_reason": "Medium tier: disagreement=0.0354 EV=$0.0971/contract edge_pct=0.476 -> 0.5 unit(s) (1 unit = $10.00); kelly_crosscheck=0.142",
+        "units": 0.5,
+        "contracts": 21,
+        "kelly_fraction": 0.1422,
+        "expected_home_margin": -1.7988,
+        "mc_stderr": 0.00351,
+        "n_sims": 20000,
+        "open_interest": 1164.94,
+        "seconds_to_close": 237606.8,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
+        "ticker": "KXNBAGAME-26DEC28CLEBOS-BOS",
+        "league": "NBA",
+        "team": "Boston Celtics",
+        "opp_team": "Cleveland Cavaliers",
+        "ask": 0.78,
+        "ask_other_leg": 0.23,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.5587,
+        "p_estimator_b": 0.5233,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.541,
+        "p_market_opp": 0.77,
+        "p_final": 0.6555,
+        "edge_vs_ask": -0.1245,
+        "disagreement": 0.0354,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": -0.1365,
+        "tier": "None",
+        "tier_reason": "EV=$-0.1365 <= 0 after fees; no stake",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0,
+        "expected_home_margin": 1.7988,
+        "mc_stderr": 0.00351,
+        "n_sims": 20000,
+        "open_interest": 978.02,
+        "seconds_to_close": 237606.8,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29MILOKC",
+        "ticker": "KXNBAGAME-26DEC29MILOKC-OKC",
+        "league": "NBA",
+        "team": "Oklahoma City Thunder",
+        "opp_team": "Milwaukee Bucks",
+        "ask": 0.79,
+        "ask_other_leg": 0.23,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.7633,
+        "p_estimator_b": 0.686,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.7247,
+        "p_market_opp": 0.77,
+        "p_final": 0.7473,
+        "edge_vs_ask": -0.0427,
+        "disagreement": 0.0773,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": -0.0543,
+        "tier": "None",
+        "tier_reason": "EV=$-0.0543 <= 0 after fees; no stake",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0,
+        "expected_home_margin": 8.6768,
+        "mc_stderr": 0.00301,
+        "n_sims": 20000,
+        "open_interest": 47,
+        "seconds_to_close": 324006.8,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29MILOKC",
+        "ticker": "KXNBAGAME-26DEC29MILOKC-MIL",
+        "league": "NBA",
+        "team": "Milwaukee Bucks",
+        "opp_team": "Oklahoma City Thunder",
+        "ask": 0.23,
+        "ask_other_leg": 0.79,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.2373,
+        "p_estimator_b": 0.314,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.2756,
+        "p_market_opp": 0.21,
+        "p_final": 0.2428,
+        "edge_vs_ask": 0.0128,
+        "disagreement": 0.0767,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": 0.0004,
+        "tier": "Low",
+        "tier_reason": "Low tier: disagreement=0.0767 EV=$0.0004/contract edge_pct=0.056 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.017",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0166,
+        "expected_home_margin": -8.6768,
+        "mc_stderr": 0.00301,
+        "n_sims": 20000,
+        "open_interest": 45,
+        "seconds_to_close": 324006.8,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29HOULAL",
+        "ticker": "KXNBAGAME-26DEC29HOULAL-LAL",
+        "league": "NBA",
+        "team": "Los Angeles Lakers",
+        "opp_team": "Houston Rockets",
+        "ask": 0.49,
+        "ask_other_leg": 0.53,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.4432,
+        "p_estimator_b": 0.5058,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.4745,
+        "p_market_opp": 0.47,
+        "p_final": 0.4723,
+        "edge_vs_ask": -0.0177,
+        "disagreement": 0.0626,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": -0.0352,
+        "tier": "None",
+        "tier_reason": "EV=$-0.0352 <= 0 after fees; no stake",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0,
+        "expected_home_margin": -1.7256,
+        "mc_stderr": 0.00351,
+        "n_sims": 20000,
+        "open_interest": 47,
+        "seconds_to_close": 333006.8,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29HOULAL",
+        "ticker": "KXNBAGAME-26DEC29HOULAL-HOU",
+        "league": "NBA",
+        "team": "Houston Rockets",
+        "opp_team": "Los Angeles Lakers",
+        "ask": 0.53,
+        "ask_other_leg": 0.49,
+        "spread_usd": 0.020000000000000018,
+        "p_estimator_a": 0.5571,
+        "p_estimator_b": 0.4942,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.5256,
+        "p_market_opp": 0.51,
+        "p_final": 0.5178,
+        "edge_vs_ask": -0.0122,
+        "disagreement": 0.0629,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": -0.0296,
+        "tier": "None",
+        "tier_reason": "EV=$-0.0296 <= 0 after fees; no stake",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0,
+        "expected_home_margin": 1.7256,
+        "mc_stderr": 0.00351,
+        "n_sims": 20000,
+        "open_interest": 43,
+        "seconds_to_close": 333006.7,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29CHIATL",
+        "ticker": "KXNBAGAME-26DEC29CHIATL-CHI",
+        "league": "NBA",
+        "team": "Chicago Bulls",
+        "opp_team": "Atlanta Hawks",
+        "ask": 0.34,
+        "ask_other_leg": 0.68,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.3752,
+        "p_estimator_b": 0.4128,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.394,
+        "p_market_opp": 0.32,
+        "p_final": 0.357,
+        "edge_vs_ask": 0.017,
+        "disagreement": 0.0376,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": 0.0013,
+        "tier": "Low",
+        "tier_reason": "Low tier: disagreement=0.0376 EV=$0.0013/contract edge_pct=0.050 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.026",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0258,
+        "expected_home_margin": -3.811,
+        "mc_stderr": 0.00342,
+        "n_sims": 20000,
+        "open_interest": 616,
+        "seconds_to_close": 320406.7,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29CHIATL",
+        "ticker": "KXNBAGAME-26DEC29CHIATL-ATL",
+        "league": "NBA",
+        "team": "Atlanta Hawks",
+        "opp_team": "Chicago Bulls",
+        "ask": 0.68,
+        "ask_other_leg": 0.34,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.6243,
+        "p_estimator_b": 0.5872,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.6058,
+        "p_market_opp": 0.66,
+        "p_final": 0.6329,
+        "edge_vs_ask": -0.0471,
+        "disagreement": 0.0371,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": -0.0623,
+        "tier": "None",
+        "tier_reason": "EV=$-0.0623 <= 0 after fees; no stake",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0,
+        "expected_home_margin": 3.811,
+        "mc_stderr": 0.00342,
+        "n_sims": 20000,
+        "open_interest": 14,
+        "seconds_to_close": 320406.7,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29MIADAL",
+        "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+        "league": "NBA",
+        "team": "Miami Heat",
+        "opp_team": "Dallas Mavericks",
+        "ask": 0.47,
+        "ask_other_leg": 0.55,
+        "spread_usd": 0.009999999999999953,
+        "p_estimator_a": 0.6278,
+        "p_estimator_b": 0.5988,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.6133,
+        "p_market_opp": 0.45,
+        "p_final": 0.5317,
+        "edge_vs_ask": 0.0617,
+        "disagreement": 0.029,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": 0.0442,
+        "tier": "Medium",
+        "tier_reason": "Medium tier: disagreement=0.0290 EV=$0.0442/contract edge_pct=0.131 -> 0.5 unit(s) (1 unit = $10.00); kelly_crosscheck=0.116",
+        "units": 0.5,
+        "contracts": 10,
+        "kelly_fraction": 0.1163,
+        "expected_home_margin": 3.9207,
+        "mc_stderr": 0.00342,
+        "n_sims": 20000,
+        "open_interest": 82,
+        "seconds_to_close": 324006.7,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29MIADAL",
+        "ticker": "KXNBAGAME-26DEC29MIADAL-DAL",
+        "league": "NBA",
+        "team": "Dallas Mavericks",
+        "opp_team": "Miami Heat",
+        "ask": 0.55,
+        "ask_other_leg": 0.47,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.3718,
+        "p_estimator_b": 0.4012,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.3865,
+        "p_market_opp": 0.53,
+        "p_final": 0.4582,
+        "edge_vs_ask": -0.0918,
+        "disagreement": 0.0294,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": -0.1091,
+        "tier": "None",
+        "tier_reason": "EV=$-0.1091 <= 0 after fees; no stake",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0,
+        "expected_home_margin": -3.9207,
+        "mc_stderr": 0.00342,
+        "n_sims": 20000,
+        "open_interest": 412,
+        "seconds_to_close": 324006.7,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29ORLCHA",
+        "ticker": "KXNBAGAME-26DEC29ORLCHA-ORL",
+        "league": "NBA",
+        "team": "Orlando Magic",
+        "opp_team": "Charlotte Hornets",
+        "ask": 0.43,
+        "ask_other_leg": 0.6,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.4312,
+        "p_estimator_b": 0.5058,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.4685,
+        "p_market_opp": 0.4,
+        "p_final": 0.4343,
+        "edge_vs_ask": 0.0043,
+        "disagreement": 0.0746,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": -0.0129,
+        "tier": "None",
+        "tier_reason": "EV=$-0.0129 <= 0 after fees; no stake",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0075,
+        "expected_home_margin": -2.0976,
+        "mc_stderr": 0.0035,
+        "n_sims": 20000,
+        "open_interest": 59,
+        "seconds_to_close": 320406.7,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29ORLCHA",
+        "ticker": "KXNBAGAME-26DEC29ORLCHA-CHA",
+        "league": "NBA",
+        "team": "Charlotte Hornets",
+        "opp_team": "Orlando Magic",
+        "ask": 0.6,
+        "ask_other_leg": 0.43,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.5684,
+        "p_estimator_b": 0.4942,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.5313,
+        "p_market_opp": 0.57,
+        "p_final": 0.5506,
+        "edge_vs_ask": -0.0494,
+        "disagreement": 0.0742,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": -0.0662,
+        "tier": "None",
+        "tier_reason": "EV=$-0.0662 <= 0 after fees; no stake",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0,
+        "expected_home_margin": 2.0976,
+        "mc_stderr": 0.0035,
+        "n_sims": 20000,
+        "open_interest": 25,
+        "seconds_to_close": 320406.7,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29BKNPOR",
+        "ticker": "KXNBAGAME-26DEC29BKNPOR-POR",
+        "league": "NBA",
+        "team": "Portland Trail Blazers",
+        "opp_team": "Brooklyn Nets",
+        "ask": 0.69,
+        "ask_other_leg": 0.32,
+        "spread_usd": 0.009999999999999898,
+        "p_estimator_a": 0.6559,
+        "p_estimator_b": 0.6279,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.6419,
+        "p_market_opp": 0.68,
+        "p_final": 0.661,
+        "edge_vs_ask": -0.029,
+        "disagreement": 0.028,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": -0.044,
+        "tier": "None",
+        "tier_reason": "EV=$-0.0440 <= 0 after fees; no stake",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0,
+        "expected_home_margin": 4.8476,
+        "mc_stderr": 0.00336,
+        "n_sims": 20000,
+        "open_interest": 69,
+        "seconds_to_close": 331206.7,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29BKNPOR",
+        "ticker": "KXNBAGAME-26DEC29BKNPOR-BKN",
+        "league": "NBA",
+        "team": "Brooklyn Nets",
+        "opp_team": "Portland Trail Blazers",
+        "ask": 0.32,
+        "ask_other_leg": 0.69,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.3423,
+        "p_estimator_b": 0.3721,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.3572,
+        "p_market_opp": 0.31,
+        "p_final": 0.3336,
+        "edge_vs_ask": 0.0136,
+        "disagreement": 0.0298,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": -0.0016,
+        "tier": "None",
+        "tier_reason": "EV=$-0.0016 <= 0 after fees; no stake",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.02,
+        "expected_home_margin": -4.8476,
+        "mc_stderr": 0.00336,
+        "n_sims": 20000,
+        "open_interest": 278,
+        "seconds_to_close": 331206.7,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29PHISAC",
+        "ticker": "KXNBAGAME-26DEC29PHISAC-SAC",
+        "league": "NBA",
+        "team": "Sacramento Kings",
+        "opp_team": "Philadelphia 76ers",
+        "ask": 0.24,
+        "ask_other_leg": 0.77,
+        "spread_usd": 0.009999999999999981,
+        "p_estimator_a": 0.3402,
+        "p_estimator_b": 0.3663,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.3532,
+        "p_market_opp": 0.23,
+        "p_final": 0.2916,
+        "edge_vs_ask": 0.0516,
+        "disagreement": 0.0261,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": 0.0389,
+        "tier": "Medium",
+        "tier_reason": "Medium tier: disagreement=0.0261 EV=$0.0389/contract edge_pct=0.215 -> 0.5 unit(s) (1 unit = $10.00); kelly_crosscheck=0.068",
+        "units": 0.5,
+        "contracts": 20,
+        "kelly_fraction": 0.0679,
+        "expected_home_margin": -4.9085,
+        "mc_stderr": 0.00335,
+        "n_sims": 20000,
+        "open_interest": 49,
+        "seconds_to_close": 331206.6,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29PHISAC",
+        "ticker": "KXNBAGAME-26DEC29PHISAC-PHI",
+        "league": "NBA",
+        "team": "Philadelphia 76ers",
+        "opp_team": "Sacramento Kings",
+        "ask": 0.77,
+        "ask_other_leg": 0.24,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.6579,
+        "p_estimator_b": 0.6337,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.6458,
+        "p_market_opp": 0.76,
+        "p_final": 0.7029,
+        "edge_vs_ask": -0.0671,
+        "disagreement": 0.0241,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": -0.0795,
+        "tier": "None",
+        "tier_reason": "EV=$-0.0795 <= 0 after fees; no stake",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0,
+        "expected_home_margin": 4.9085,
+        "mc_stderr": 0.00335,
+        "n_sims": 20000,
+        "open_interest": 62,
+        "seconds_to_close": 331206.6,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29LACIND",
+        "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+        "league": "NBA",
+        "team": "LA Clippers",
+        "opp_team": "Indiana Pacers",
+        "ask": 0.27,
+        "ask_other_leg": 0.76,
+        "spread_usd": 0.020000000000000018,
+        "p_estimator_a": 0.6473,
+        "p_estimator_b": 0.6337,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.6405,
+        "p_market_opp": 0.24,
+        "p_final": 0.4403,
+        "edge_vs_ask": 0.1703,
+        "disagreement": 0.0136,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": 0.1565,
+        "tier": "High",
+        "tier_reason": "High tier: disagreement=0.0136 EV=$0.1565/contract edge_pct=0.631 -> 1.0 unit(s) (1 unit = $10.00); kelly_crosscheck=0.233",
+        "units": 1.0,
+        "contracts": 37,
+        "kelly_fraction": 0.2332,
+        "expected_home_margin": 4.561,
+        "mc_stderr": 0.00338,
+        "n_sims": 20000,
+        "open_interest": 42,
+        "seconds_to_close": 320406.6,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29LACIND",
+        "ticker": "KXNBAGAME-26DEC29LACIND-IND",
+        "league": "NBA",
+        "team": "Indiana Pacers",
+        "opp_team": "LA Clippers",
+        "ask": 0.76,
+        "ask_other_leg": 0.27,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.3523,
+        "p_estimator_b": 0.3663,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.3593,
+        "p_market_opp": 0.73,
+        "p_final": 0.5446,
+        "edge_vs_ask": -0.2154,
+        "disagreement": 0.014,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": -0.2281,
+        "tier": "None",
+        "tier_reason": "EV=$-0.2281 <= 0 after fees; no stake",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0,
+        "expected_home_margin": -4.561,
+        "mc_stderr": 0.00338,
+        "n_sims": 20000,
+        "open_interest": 5,
+        "seconds_to_close": 320406.6,
+        "ratings_age_hours": 47.02
+      }
+    ],
+    "top_by_ev": [
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29LACIND",
+        "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+        "league": "NBA",
+        "team": "LA Clippers",
+        "opp_team": "Indiana Pacers",
+        "ask": 0.27,
+        "ask_other_leg": 0.76,
+        "spread_usd": 0.020000000000000018,
+        "p_estimator_a": 0.6473,
+        "p_estimator_b": 0.6337,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.6405,
+        "p_market_opp": 0.24,
+        "p_final": 0.4403,
+        "edge_vs_ask": 0.1703,
+        "disagreement": 0.0136,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": 0.1565,
+        "tier": "High",
+        "tier_reason": "High tier: disagreement=0.0136 EV=$0.1565/contract edge_pct=0.631 -> 1.0 unit(s) (1 unit = $10.00); kelly_crosscheck=0.233",
+        "units": 1.0,
+        "contracts": 37,
+        "kelly_fraction": 0.2332,
+        "expected_home_margin": 4.561,
+        "mc_stderr": 0.00338,
+        "n_sims": 20000,
+        "open_interest": 42,
+        "seconds_to_close": 320406.6,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
+        "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+        "league": "NBA",
+        "team": "Cleveland Cavaliers",
+        "opp_team": "Boston Celtics",
+        "ask": 0.23,
+        "ask_other_leg": 0.78,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.4414,
+        "p_estimator_b": 0.4767,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.459,
+        "p_market_opp": 0.22,
+        "p_final": 0.3395,
+        "edge_vs_ask": 0.1095,
+        "disagreement": 0.0354,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": 0.0971,
+        "tier": "Medium",
+        "tier_reason": "Medium tier: disagreement=0.0354 EV=$0.0971/contract edge_pct=0.476 -> 0.5 unit(s) (1 unit = $10.00); kelly_crosscheck=0.142",
+        "units": 0.5,
+        "contracts": 21,
+        "kelly_fraction": 0.1422,
+        "expected_home_margin": -1.7988,
+        "mc_stderr": 0.00351,
+        "n_sims": 20000,
+        "open_interest": 1164.94,
+        "seconds_to_close": 237606.8,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29MIADAL",
+        "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+        "league": "NBA",
+        "team": "Miami Heat",
+        "opp_team": "Dallas Mavericks",
+        "ask": 0.47,
+        "ask_other_leg": 0.55,
+        "spread_usd": 0.009999999999999953,
+        "p_estimator_a": 0.6278,
+        "p_estimator_b": 0.5988,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.6133,
+        "p_market_opp": 0.45,
+        "p_final": 0.5317,
+        "edge_vs_ask": 0.0617,
+        "disagreement": 0.029,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": 0.0442,
+        "tier": "Medium",
+        "tier_reason": "Medium tier: disagreement=0.0290 EV=$0.0442/contract edge_pct=0.131 -> 0.5 unit(s) (1 unit = $10.00); kelly_crosscheck=0.116",
+        "units": 0.5,
+        "contracts": 10,
+        "kelly_fraction": 0.1163,
+        "expected_home_margin": 3.9207,
+        "mc_stderr": 0.00342,
+        "n_sims": 20000,
+        "open_interest": 82,
+        "seconds_to_close": 324006.7,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29PHISAC",
+        "ticker": "KXNBAGAME-26DEC29PHISAC-SAC",
+        "league": "NBA",
+        "team": "Sacramento Kings",
+        "opp_team": "Philadelphia 76ers",
+        "ask": 0.24,
+        "ask_other_leg": 0.77,
+        "spread_usd": 0.009999999999999981,
+        "p_estimator_a": 0.3402,
+        "p_estimator_b": 0.3663,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.3532,
+        "p_market_opp": 0.23,
+        "p_final": 0.2916,
+        "edge_vs_ask": 0.0516,
+        "disagreement": 0.0261,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": 0.0389,
+        "tier": "Medium",
+        "tier_reason": "Medium tier: disagreement=0.0261 EV=$0.0389/contract edge_pct=0.215 -> 0.5 unit(s) (1 unit = $10.00); kelly_crosscheck=0.068",
+        "units": 0.5,
+        "contracts": 20,
+        "kelly_fraction": 0.0679,
+        "expected_home_margin": -4.9085,
+        "mc_stderr": 0.00335,
+        "n_sims": 20000,
+        "open_interest": 49,
+        "seconds_to_close": 331206.6,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC28MINDEN",
+        "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+        "league": "NBA",
+        "team": "Minnesota Timberwolves",
+        "opp_team": "Denver Nuggets",
+        "ask": 0.37,
+        "ask_other_leg": 0.65,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.4689,
+        "p_estimator_b": 0.4709,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.4699,
+        "p_market_opp": 0.35,
+        "p_final": 0.41,
+        "edge_vs_ask": 0.04,
+        "disagreement": 0.002,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": 0.0236,
+        "tier": "Medium",
+        "tier_reason": "Medium tier: disagreement=0.0020 EV=$0.0236/contract edge_pct=0.108 -> 0.5 unit(s) (1 unit = $10.00); kelly_crosscheck=0.063",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0634,
+        "expected_home_margin": -0.9024,
+        "mc_stderr": 0.00353,
+        "n_sims": 20000,
+        "open_interest": 144,
+        "seconds_to_close": 246606.8,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29CHIATL",
+        "ticker": "KXNBAGAME-26DEC29CHIATL-CHI",
+        "league": "NBA",
+        "team": "Chicago Bulls",
+        "opp_team": "Atlanta Hawks",
+        "ask": 0.34,
+        "ask_other_leg": 0.68,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.3752,
+        "p_estimator_b": 0.4128,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.394,
+        "p_market_opp": 0.32,
+        "p_final": 0.357,
+        "edge_vs_ask": 0.017,
+        "disagreement": 0.0376,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": 0.0013,
+        "tier": "Low",
+        "tier_reason": "Low tier: disagreement=0.0376 EV=$0.0013/contract edge_pct=0.050 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.026",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0258,
+        "expected_home_margin": -3.811,
+        "mc_stderr": 0.00342,
+        "n_sims": 20000,
+        "open_interest": 616,
+        "seconds_to_close": 320406.7,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29MILOKC",
+        "ticker": "KXNBAGAME-26DEC29MILOKC-MIL",
+        "league": "NBA",
+        "team": "Milwaukee Bucks",
+        "opp_team": "Oklahoma City Thunder",
+        "ask": 0.23,
+        "ask_other_leg": 0.79,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.2373,
+        "p_estimator_b": 0.314,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.2756,
+        "p_market_opp": 0.21,
+        "p_final": 0.2428,
+        "edge_vs_ask": 0.0128,
+        "disagreement": 0.0767,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": 0.0004,
+        "tier": "Low",
+        "tier_reason": "Low tier: disagreement=0.0767 EV=$0.0004/contract edge_pct=0.056 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.017",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0166,
+        "expected_home_margin": -8.6768,
+        "mc_stderr": 0.00301,
+        "n_sims": 20000,
+        "open_interest": 45,
+        "seconds_to_close": 324006.8,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29BKNPOR",
+        "ticker": "KXNBAGAME-26DEC29BKNPOR-BKN",
+        "league": "NBA",
+        "team": "Brooklyn Nets",
+        "opp_team": "Portland Trail Blazers",
+        "ask": 0.32,
+        "ask_other_leg": 0.69,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.3423,
+        "p_estimator_b": 0.3721,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.3572,
+        "p_market_opp": 0.31,
+        "p_final": 0.3336,
+        "edge_vs_ask": 0.0136,
+        "disagreement": 0.0298,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": -0.0016,
+        "tier": "None",
+        "tier_reason": "EV=$-0.0016 <= 0 after fees; no stake",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.02,
+        "expected_home_margin": -4.8476,
+        "mc_stderr": 0.00336,
+        "n_sims": 20000,
+        "open_interest": 278,
+        "seconds_to_close": 331206.7,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29ORLCHA",
+        "ticker": "KXNBAGAME-26DEC29ORLCHA-ORL",
+        "league": "NBA",
+        "team": "Orlando Magic",
+        "opp_team": "Charlotte Hornets",
+        "ask": 0.43,
+        "ask_other_leg": 0.6,
+        "spread_usd": 0.010000000000000009,
+        "p_estimator_a": 0.4312,
+        "p_estimator_b": 0.5058,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.4685,
+        "p_market_opp": 0.4,
+        "p_final": 0.4343,
+        "edge_vs_ask": 0.0043,
+        "disagreement": 0.0746,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": -0.0129,
+        "tier": "None",
+        "tier_reason": "EV=$-0.0129 <= 0 after fees; no stake",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0075,
+        "expected_home_margin": -2.0976,
+        "mc_stderr": 0.0035,
+        "n_sims": 20000,
+        "open_interest": 59,
+        "seconds_to_close": 320406.7,
+        "ratings_age_hours": 47.02
+      },
+      {
+        "game_id": "MK-KXNBAGAME-26DEC29HOULAL",
+        "ticker": "KXNBAGAME-26DEC29HOULAL-HOU",
+        "league": "NBA",
+        "team": "Houston Rockets",
+        "opp_team": "Los Angeles Lakers",
+        "ask": 0.53,
+        "ask_other_leg": 0.49,
+        "spread_usd": 0.020000000000000018,
+        "p_estimator_a": 0.5571,
+        "p_estimator_b": 0.4942,
+        "estimator_b_method": "winpct_logistic_shrunk",
+        "p_model_raw": 0.5256,
+        "p_market_opp": 0.51,
+        "p_final": 0.5178,
+        "edge_vs_ask": -0.0122,
+        "disagreement": 0.0629,
+        "blend_weights": {
+          "model": 0.5,
+          "market": 0.5
+        },
+        "ev_per_contract": -0.0296,
+        "tier": "None",
+        "tier_reason": "EV=$-0.0296 <= 0 after fees; no stake",
+        "units": 0.0,
+        "contracts": 0,
+        "kelly_fraction": 0.0,
+        "expected_home_margin": 1.7256,
+        "mc_stderr": 0.00351,
+        "n_sims": 20000,
+        "open_interest": 43,
+        "seconds_to_close": 333006.7,
+        "ratings_age_hours": 47.02
+      }
+    ],
+    "n_bet_sized": 4,
+    "n_bet_low": 16,
+    "n_with_positive_ev": 7,
+    "note": "Market-slate sims are priced with 0.6/0.6 blend fallback \u2014 no out-of-sample calibration state is persisted for the slate path, so disagreement > tier thresholds must not be read as calibrated probabilities.",
+    "elapsed_s": 0.27,
+    "n_skipped_past_date": 12,
+    "n_skipped_decided": 2
+  },
+  "ledger_integrity": {
+    "chain_ok": true,
+    "entries": 704,
+    "first_bad_seq": null,
+    "reason": "",
+    "kinds": {
+      "preregistration": 350,
+      "pick": 193,
+      "parlay_candidate": 39,
+      "collect_run": 35,
+      "cycle_evaluation": 32,
+      "auth_check": 23,
+      "pipeline_run": 13,
+      "demo_order": 10,
+      "exit_evaluation": 7,
+      "exit": 2
+    }
+  },
+  "suggestions_census": {
+    "total": 13,
+    "by_status": {
+      "proposed": 13
+    },
+    "by_title": [
+      {
+        "title": "Collect more out-of-sample games before tuning thresholds",
+        "n": 13
+      }
+    ],
+    "distinct_titles": 1,
+    "identical_single_theme": true
+  },
+  "fresh_seed_reproducibility": {
+    "elapsed_s": 0.84,
+    "signals": 8,
+    "bets": 0,
+    "rejections": 8,
+    "chain_ok_fresh": true,
+    "errors": [],
+    "n_sim_rows_fresh": 4,
+    "per_game": {
+      "SEED-NBA-20261226-AUR-EMP": {
+        "fresh": {
+          "estimator_b_home_win": 0.5128105877927474,
+          "blended_home_win": 0.5669038347838689,
+          "disagreement": 0.108186493982243,
+          "n_sims": 20000
+        },
+        "live": {
+          "estimator_b_home_win": 0.5128105877927474,
+          "blended_home_win": 0.5669038347838689,
+          "disagreement": 0.108186493982243
+        },
+        "delta": {
+          "estimator_b_home_win": 0.0,
+          "blended_home_win": 0.0,
+          "disagreement": 0.0
+        }
+      },
+      "SEED-NFL-20261227-MTN-SUM": {
+        "fresh": {
+          "estimator_b_home_win": 0.3011411971652578,
+          "blended_home_win": 0.49397133148305433,
+          "disagreement": 0.3856602686355931,
+          "n_sims": 20000
+        },
+        "live": {
+          "estimator_b_home_win": 0.3011411971652578,
+          "blended_home_win": 0.49397133148305433,
+          "disagreement": 0.3856602686355931
+        },
+        "delta": {
+          "estimator_b_home_win": 0.0,
+          "blended_home_win": 0.0,
+          "disagreement": 0.0
+        }
+      },
+      "SEED-NBA-20261227-HAR-LAK": {
+        "fresh": {
+          "estimator_b_home_win": 0.6880984411249632,
+          "blended_home_win": 0.6064340574080757,
+          "disagreement": 0.1633287674337751,
+          "n_sims": 20000
+        },
+        "live": {
+          "estimator_b_home_win": 0.6880984411249632,
+          "blended_home_win": 0.6064340574080757,
+          "disagreement": 0.1633287674337751
+        },
+        "delta": {
+          "estimator_b_home_win": 0.0,
+          "blended_home_win": 0.0,
+          "disagreement": 0.0
+        }
+      },
+      "SEED-NCAA-20261228-GLK-PAC": {
+        "fresh": {
+          "estimator_b_home_win": 0.6599317705409,
+          "blended_home_win": 0.6988753740873851,
+          "disagreement": 0.07788720709297015,
+          "n_sims": 20000
+        },
+        "live": {
+          "estimator_b_home_win": 0.6599317705409,
+          "blended_home_win": 0.6988753740873851,
+          "disagreement": 0.07788720709297015
+        },
+        "delta": {
+          "estimator_b_home_win": 0.0,
+          "blended_home_win": 0.0,
+          "disagreement": 0.0
+        }
+      }
+    },
+    "max_delta": 0.0
+  }
+}
