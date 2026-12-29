@@ -6611,11 +6611,11 @@
       "unique_id": "sh-3a24bf157a7301bf"
     },
     {
-      "bytes": 2702365,
+      "bytes": 22897720,
       "logical_name": "data/kalshi40_1191d303/analysis.json",
       "path": "data/kalshi40_1191d303/analysis.json",
-      "sha256": "828c9b1557bd9fde83339b2aa8d99296e8e8ec24802e1f7ce03cf007ec6f8174",
-      "unique_id": "sh-828c9b1557bd9fde"
+      "sha256": "a34fa00cf2c2d5797d101f6952ebbb0092f974180a4f59ef9fa422e47637f61a",
+      "unique_id": "sh-a34fa00cf2c2d579"
     },
     {
       "bytes": 12936,
@@ -6632,25 +6632,25 @@
       "unique_id": "sh-a8b55c6769af9dd2"
     },
     {
-      "bytes": 12977,
-      "logical_name": "data/kalshi40_1191d303/events/events_20261229T025833Z-99a65d58fa.jsonl.gz",
-      "path": "data/kalshi40_1191d303/events/events_20261229T025833Z-99a65d58fa.jsonl.gz",
-      "sha256": "6a4ca0ab5c8fe5bf57881c07b72720fca931c6a53e6c58105f2d7226faac1dde",
-      "unique_id": "sh-6a4ca0ab5c8fe5bf"
+      "bytes": 12961,
+      "logical_name": "data/kalshi40_1191d303/events/events_20261229T030119Z-d2e1384d12.jsonl.gz",
+      "path": "data/kalshi40_1191d303/events/events_20261229T030119Z-d2e1384d12.jsonl.gz",
+      "sha256": "51d0535f1156b0fbddcd7139b7080a87a631d0d104562e1f4c36004f5372e62d",
+      "unique_id": "sh-51d0535f1156b0fb"
     },
     {
-      "bytes": 2242,
+      "bytes": 2246,
       "logical_name": "data/kalshi40_1191d303/index.json",
       "path": "data/kalshi40_1191d303/index.json",
-      "sha256": "b92217ae3e7f3e3d8492c01bc28c2257d6bfd6a88431af6bc5785131f0ba0cde",
-      "unique_id": "sh-b92217ae3e7f3e3d"
+      "sha256": "4314d9de1eca81dab9782d0be37174635e39edeebdf2081e59251a12e1a49800",
+      "unique_id": "sh-4314d9de1eca81da"
     },
     {
-      "bytes": 125926,
+      "bytes": 1150993,
       "logical_name": "data/kalshi40_1191d303/latest_manifest.json",
       "path": "data/kalshi40_1191d303/latest_manifest.json",
-      "sha256": "d6e2c84b72e199ed7f3d0e914eacaddfc41ac03b3957a65f013e958cd8377f03",
-      "unique_id": "sh-d6e2c84b72e199ed"
+      "sha256": "edf2c13acad499c3501222d4f3792edf4e52067bed49f24ecffebc6324459aea",
+      "unique_id": "sh-edf2c13acad499c3"
     },
     {
       "bytes": 34523,
@@ -6667,11 +6667,11 @@
       "unique_id": "sh-06e919304b1c5b1d"
     },
     {
-      "bytes": 125926,
-      "logical_name": "data/kalshi40_1191d303/manifests/manifest_20261229T025833Z-99a65d58fa.json",
-      "path": "data/kalshi40_1191d303/manifests/manifest_20261229T025833Z-99a65d58fa.json",
-      "sha256": "d6e2c84b72e199ed7f3d0e914eacaddfc41ac03b3957a65f013e958cd8377f03",
-      "unique_id": "sh-d6e2c84b72e199ed"
+      "bytes": 1150993,
+      "logical_name": "data/kalshi40_1191d303/manifests/manifest_20261229T030119Z-d2e1384d12.json",
+      "path": "data/kalshi40_1191d303/manifests/manifest_20261229T030119Z-d2e1384d12.json",
+      "sha256": "edf2c13acad499c3501222d4f3792edf4e52067bed49f24ecffebc6324459aea",
+      "unique_id": "sh-edf2c13acad499c3"
     },
     {
       "bytes": 200034,
@@ -6688,11 +6688,11 @@
       "unique_id": "sh-3fc401dbd5612489"
     },
     {
-      "bytes": 1022684,
-      "logical_name": "data/kalshi40_1191d303/markets/markets_20261229T025833Z-99a65d58fa.jsonl.gz",
-      "path": "data/kalshi40_1191d303/markets/markets_20261229T025833Z-99a65d58fa.jsonl.gz",
-      "sha256": "cbce7e339d02c6eec34607e5d69765a2cb9d7f5738a3bbb5166f56246d63d37b",
-      "unique_id": "sh-cbce7e339d02c6ee"
+      "bytes": 11463314,
+      "logical_name": "data/kalshi40_1191d303/markets/markets_20261229T030119Z-d2e1384d12.jsonl.gz",
+      "path": "data/kalshi40_1191d303/markets/markets_20261229T030119Z-d2e1384d12.jsonl.gz",
+      "sha256": "f941065f3d6ea26b0c04aea54b75995fbcd47438cf4441ebf44ee5a35b10b55d",
+      "unique_id": "sh-f941065f3d6ea26b"
     },
     {
       "bytes": 468601,
@@ -6709,11 +6709,11 @@
       "unique_id": "sh-652e191cfed24c04"
     },
     {
-      "bytes": 1732379,
-      "logical_name": "data/kalshi40_1191d303/raw/capture_20261229T025833Z-99a65d58fa.jsonl.gz",
-      "path": "data/kalshi40_1191d303/raw/capture_20261229T025833Z-99a65d58fa.jsonl.gz",
-      "sha256": "8c81c484b537a381024c20f483c0ec7f5d4dbe82657f0669e359e2a45ce15e74",
-      "unique_id": "sh-8c81c484b537a381"
+      "bytes": 15046561,
+      "logical_name": "data/kalshi40_1191d303/raw/capture_20261229T030119Z-d2e1384d12.jsonl.gz",
+      "path": "data/kalshi40_1191d303/raw/capture_20261229T030119Z-d2e1384d12.jsonl.gz",
+      "sha256": "4482b000a9274e74a68cca98eb68a716b3c0cfdd547cf142ef8a04c35ea9ddff",
+      "unique_id": "sh-4482b000a9274e74"
     },
     {
       "bytes": 3633,
@@ -6730,11 +6730,11 @@
       "unique_id": "sh-c3f89c2b4efdc9cb"
     },
     {
-      "bytes": 3628,
-      "logical_name": "data/kalshi40_1191d303/weather/weather_20261229T025833Z-99a65d58fa.jsonl.gz",
-      "path": "data/kalshi40_1191d303/weather/weather_20261229T025833Z-99a65d58fa.jsonl.gz",
-      "sha256": "6d37fe9202574d268a6332f4a1e76f7f9172654202587f4155ca27c8f962025a",
-      "unique_id": "sh-6d37fe9202574d26"
+      "bytes": 3636,
+      "logical_name": "data/kalshi40_1191d303/weather/weather_20261229T030119Z-d2e1384d12.jsonl.gz",
+      "path": "data/kalshi40_1191d303/weather/weather_20261229T030119Z-d2e1384d12.jsonl.gz",
+      "sha256": "37c3d49f735a2a89f28322365549bbc0cb91cd577b4ee08070d05305f0f8a008",
+      "unique_id": "sh-37c3d49f735a2a89"
     },
     {
       "bytes": 170440,
@@ -9250,11 +9250,11 @@
       "unique_id": "sh-280a7ba6a4d42c1e"
     },
     {
-      "bytes": 8105,
+      "bytes": 8459,
       "logical_name": "reports/KALSHI40_1191D303_TRADE_ANALYSIS.md",
       "path": "reports/KALSHI40_1191D303_TRADE_ANALYSIS.md",
-      "sha256": "00ace217a8692142681e676c8350f0d8d37a648f54e3679788471ad8bedd4fb5",
-      "unique_id": "sh-00ace217a8692142"
+      "sha256": "d75c27bde11b3a514c1b8b03e808b33bdfe291c71566c7b1c43829cf21e96223",
+      "unique_id": "sh-d75c27bde11b3a51"
     },
     {
       "bytes": 39864,
@@ -16954,9 +16954,9 @@
     {
       "paths": [
         "data/kalshi40_1191d303/latest_manifest.json",
-        "data/kalshi40_1191d303/manifests/manifest_20261229T025833Z-99a65d58fa.json"
+        "data/kalshi40_1191d303/manifests/manifest_20261229T030119Z-d2e1384d12.json"
       ],
-      "unique_id": "sh-d6e2c84b72e199ed"
+      "unique_id": "sh-edf2c13acad499c3"
     },
     {
       "paths": [
