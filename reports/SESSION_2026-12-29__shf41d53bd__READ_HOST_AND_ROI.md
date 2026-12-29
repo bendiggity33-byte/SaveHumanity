@@ -130,6 +130,15 @@ Post-push verification dispatched from this branch: canonical v4 workflow
 in the session log / PR, never invented from a green checkmark alone —
 workflow conclusion + committed sanitized result files are the evidence.
 
+**Executed 2026-12-29 (all read-only, 0 orders):**
+`demo-auth-check` 52434943077 success → committed result `status: ok`,
+`/portfolio/balance`, 2026-12-29T02:41:18Z. Canonical v4 `auth-check`
+52435037706 success. Canonical v4 `collect` 52435215737 success → committed
+`pipeline_summary.json` with `"errors": []`, 1,818 ticks, ledger ok.
+Push CI: `sh8b3f2a9c CI` + `tests` success; `ci.yml` failure is pre-existing
+on main (last 3 merges #286/#287/#290 also failed it; pristine-worktree full
+suite passes locally incl. 3 hash seeds; job logs EOF-blocked in sandbox).
+
 ## 6. Decisions & open questions
 
 - D1 (done): split routing over shared-host-only — matches Kalshi's own SDK

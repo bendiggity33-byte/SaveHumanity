@@ -56,6 +56,21 @@ canonical client sent GETs and POSTs to one configured host
 - **Demo orders placed: 0.** Live re-verification via read-only workflow
   dispatches from this branch (canonical v4 `auth-check` + `demo-auth-check`);
   sandbox egress to Kalshi is blocked, so no sandbox live claim is made.
+- **Live results (2026-12-29, from this branch):**
+  - `demo-auth-check` run 52434943077 **success**; sanitized result committed
+    by the workflow: `status: ok`, `/portfolio/balance`, checked
+    2026-12-29T02:41:18Z (signed GET authenticated through fixed routing).
+  - Canonical v4 `auth-check` run 52435037706 **success**.
+  - Canonical v4 `collect` run 52435215737 **success**; committed
+    `pipeline_summary.json` has `"errors": []` (was the 410 at HEAD),
+    1,818 price ticks recorded, ledger chain ok (1,937 entries).
+  - Push workflows: `sh8b3f2a9c CI` + `tests` **success**.
+    `ci.yml` **failure** — but identical failures on the last 3 main merges
+    (#286/#287/#290, runs 52388365724/52387515312/52386406247) precede this
+    branch; full suite passes 3× on a pristine worktree of this commit
+    (incl. PYTHONHASHSEED=1,2,3). Logs are EOF-unreachable from the sandbox,
+    so the Actions-only failure is flagged pre-existing/environmental, not
+    attributed to this change.
 
 ## Flags for integration / owner
 
