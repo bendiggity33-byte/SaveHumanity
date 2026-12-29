@@ -182,3 +182,32 @@ Before concluding "just wait", the pending set was audited:
    this reason rather than shipped with a lookahead defect.
 4. Consider a paired-test version of the BET-vs-REJECT comparison (the current comparison is
    unpaired and therefore indicative only).
+
+## 3e. The automation published a stale number for a day (fixed 2026-12-29)
+
+After #338 merged, the scheduled workflow became dispatchable and I ran it twice: a dry run
+(`apply=false`) and a real one (`apply=true --limit 80`). Both were green, all steps
+`success`. The backfill artefact said `resolved: 4, signals_newly_scoreable: 12`.
+
+The published ranking still said **51 resolved**. Rebuilding the same DB by hand said **63**.
+
+Cause: `actions/checkout@v4` pins the SHA that *triggered* the run. `needs: resolutions`
+orders the jobs but does not move the checkout, so the rank job built its report from a DB
+snapshot taken before the previous job's `chore(roi): resolution backfill` commit landed.
+Every step was green, `--verify` passed (the numbers *did* reproduce — from the stale DB), and
+the page was simply out of date. This is the worst class of defect in this project: not a
+crash, a confidently wrong artifact.
+
+Fix: the rank job now runs `git fetch origin $GITHUB_REF_NAME && git reset --hard origin/...`
+before building anything, and `test_workflow_rank_job_refreshes_before_ranking` pins the
+ordering so the reset step cannot be deleted without failing CI. The backfill also now writes
+its counts into the job summary, so "0 resolved because everything is still `active`" is
+visible in the UI instead of being inferred from a JSON artefact.
+
+What the correct sample says (63 resolved, 114 pending, 120 synthetic excluded):
+net **−$1.65** on **$32.65** staked, **ROI −5.1%**, win rate 49.2%, p=0.654, max DD $2.24 —
+still indistinguishable from zero, still no FDR-significant row anywhere. The extra 12 signals
+moved the *shape* of the hints: `BET` n=12 +34.1%, `REJECT` n=51 −10.1%, `6/10` gates n=10
++6.9%, and the `$0.50–0.70` band that used to read +17.3% (n=16) now reads **−1.0% (n=19)**.
+A 12-signal increase flipped a "promising" band to zero. That is the entire argument for the
+30-signal ranking bar in one table.

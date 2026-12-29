@@ -489,3 +489,20 @@ def test_brief_is_short_and_self_contained(tmp_path):
     out = rr.write_outputs(payload, tmp_path / "p.json", tmp_path / "p.md",
                           brief_path=tmp_path / "brief.md")
     assert out["brief"].endswith("brief.md")
+
+
+def test_workflow_rank_job_refreshes_before_ranking():
+    """`needs:` orders jobs but does not move the checkout.
+
+    On 2026-12-29 the rank job checked out the triggering SHA, so it re-ranked a
+    DB without the resolutions the previous job had just fetched and published 51
+    resolved signals when the true number was 63. The failure is invisible: every
+    step is green and the report simply is not current. Pin the reset.
+    """
+    from pathlib import Path
+    text = Path(".github/workflows/h2f9a7c3d15__roi_ranking.yml").read_text()
+    assert "needs: resolutions" in text
+    refresh = text.find("reset --hard")
+    regenerate = text.find("Regenerate the ROI ranking")
+    assert refresh != -1, "rank job must reset to origin/<branch> after checkout"
+    assert refresh < regenerate, "the reset must happen before the ranking is built"

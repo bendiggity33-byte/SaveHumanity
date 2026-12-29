@@ -266,3 +266,13 @@ vs pre-registered Tier-A provenance policy (Issue #97 — no unilateral change m
 | L-C4 | **Synthetic-tournament winner's curse**: best-of-40-per-category ROIs (up to +34%) have max \|t\|=2.51 across 400 cells ≈ null false-positive expectation; corr(k,ROI)=+0.01. Any future quoting of these numbers as edge would be a category error. | `reports/CATEGORY_EXPANSION_AND_GATE_TOURNAMENT__sh2f20767d.md` §5 | DOCUMENTED in report + sweep lessons; promotion rule in frozen spec forbids synthetic-only promotion |
 | L-C5 | Geo-block unchanged: Elections/Politics/Culture/Tech/Mentions/Sports remain DEMO-trading-blocked (403) on the account region; category gates encode research-only (`actionable=False`) and fail closed in trade mode. Owner account-region decision still open (extends L18). | `category_gates.GEO_BLOCKED_CATEGORIES`; category_probe documented 403 | OPEN — owner decision |
 | L-C6 | Elections synthetic model loses money despite 90.7% win rate (−5.4% ROI, t=−2.51): cheap-side payout asymmetry + fees dominate. Treat poll-shrinkage model as unproven until REAL poll inputs exist; do not widen election gates on synthetic evidence. | sweep payload `best_by_category` | OPEN — REAL poll collection prerequisite |
+
+### R9 — Generated-report staleness in CI (fixed, 2026-12-29)
+
+`actions/checkout` checks out the triggering SHA, so a downstream job that `needs:` an
+upstream job still starts from the pre-upstream-commit tree. The ROI rank job therefore
+regenerated from a DB without the resolutions the resolutions job had just committed
+(published 51 resolved; the truth was 63). Fixed with a `git reset --hard origin/$GITHUB_REF_NAME`
+before the build, pinned by a test. **Any other workflow in this repo that (a) has a job that
+commits data and (b) a later job that reads that data has the same latent bug** — the 30-minute
+cycle workflows have not been audited for it.
