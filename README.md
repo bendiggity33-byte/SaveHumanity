@@ -9,6 +9,115 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+<!-- BEGIN GENERATED ROI FRONT DOOR (roi_simple__shbd8d5c86) -->
+
+## ROI at a glance — start here
+
+**Bottom line.** Across 63 signals with a verified outcome, one contract each held to settlement lost **$1.65** on **$32.65** staked — ROI **-5.1%** (win rate 49.2%, p=0.653766). No strategy has both ≥30 settled signals and a positive, statistically significant ROI — so there is no defensible "best strategy" yet, only directional hints ranked below. 160 more signal(s) are pending settlement and will enter this ranking automatically.
+
+| Resolved signals | Pending | Excluded (synthetic) | Net P&L (1-contract) | Staked | ROI | p | Verdict |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| 63 | 160 | 128 | $-1.65 | $32.65 | -5.1% | 0.654 | RANKED (not significant) |
+
+Universe: **351 stored signals** → 63 resolved (across 16 distinct games / 31 tickers), 160 pending settlement, 128 synthetic fixtures excluded. First-signal-per-ticker de-duplication: n=31, net $-0.86 on $15.86 staked (ROI -5.4%) — the honest independent-evidence count.
+
+### Which "ROI" is which (they are never blended)
+
+| Label | n | Net $ | ROI | What it means |
+|---|---:|---:|---:|---|
+| Recorded demo trades (R1) | 5 | $+5.95 | +40.5% | Actual closed demo trades with stored exit PnL. Tiny n. |
+| Canonical 1-contract replay | 63 | $-1.65 | -5.1% | **The ranking rule below:** 1 contract at the recorded price, held to verified settlement, net of the published taker fee. |
+| Stored-BET ladder replay (R3) | 12 | $+8.57 | +27.7% | What the system's own BET picks would have returned under the 1-unit staking ladder. |
+| Model-implied (R6) | — | — | — | Frozen model probabilities × EV, **no outcomes. Not profit.** Hypothesis ranking only: `reports/STRATEGY_LEADERBOARD.md`. |
+
+### Strategies ranked by ROI (1 contract per signal)
+
+| # | Strategy | n | W/L | Win rate | 95% CI | Net | Staked | ROI | p | Verdict |
+|---:|---|---:|---|---:|---|---|---:|---:|---:|---|
+| 1 | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 59 | 29/30 | 49.1% | [37–62%] | $-1.58 | $30.58 | -5.1% | 0.657 | RANKED (not significant) |
+| 2 | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 4 | 2/2 | 50.0% | [15–85%] | $-0.08 | $2.08 | -3.7% | 0.946 | NO EVIDENCE |
+
+### Best individual signals by ROI
+
+_Highest return per dollar staked. Cheap winning longshots always top this table — read the Net column, not just the ROI column._
+
+| Signal | Ticker | Decision | Gates | Entry | Outcome | Net | ROI |
+|---:|---|:---:|---:|---:|---|---:|---:|
+| #106 | `KXNBAGAME-26DEC27OKCHOU-OKC` | BET | 8/10 | $0.29 | WIN | $+0.70 | +228.4% |
+| #153 | `KXNBAGAME-26DEC27CHAMIA-CHA` | REJECT | 8/10 | $0.30 | WIN | $+0.69 | +217.8% |
+| #156 | `KXNBAGAME-26DEC27OKCHOU-OKC` | REJECT | 7/10 | $0.30 | WIN | $+0.69 | +217.8% |
+| #103 | `KXNBAGAME-26DEC27CHAMIA-CHA` | BET | 9/10 | $0.35 | WIN | $+0.63 | +173.2% |
+| #138 | `KXNBAGAME-26DEC26CHAATL-CHA` | REJECT | 8/10 | $0.35 | WIN | $+0.63 | +173.2% |
+
+### Cross-check: three independent implementations agree?
+
+| Check | Values | Agree? |
+|---|---|:---:|
+| Settled-signal universe (A vs C vs B snapshot) | signal_roi=63; ladder_replay=63; flat_stake_snapshot=63 | YES |
+| One-contract net P&L (A vs C) | signal_roi_usd=-1.6524; ladder_replay_usd=-1.65 | YES |
+| Flat-stake ROI (A vs B) | signal_roi_pct=-5.06; roi_rank_pct=-5.2 | YES |
+
+**Reproduce everything above with one command** (read-only, no network, no keys):
+
+```bash
+python3 -m savehumanity.roi_simple__shbd8d5c86 --check   # this page + all 3 underlying systems
+python3 -m savehumanity.signal_roi --explain <signal id>  # trace any single row by hand
+```
+
+_Numbers fingerprint `073f6a44d4050af2…` (payload `data/roi_simple__shbd8d5c86.json`; standalone page `reports/ROI_SIMPLE.md`). Full tables, price-band and worst-signal detail: `reports/SIGNAL_ROI_RANKING.md`; ladder economics: `reports/ROI_ANALYSIS.md`; flat-stake snapshot ranking: `reports/ROI_RANKING.md`. Groups under 30 resolved signals are labelled NO EVIDENCE / DIRECTIONAL and never top a ranking — a lucky longshot cannot win this board._
+
+<!-- END GENERATED ROI FRONT DOOR -->
+
+## 2026-12-29 session arena/bd8d5c86 — ROI front door: clear tables first, one reproduce command
+
+The ROI analysis itself was already built three times over (below); what was
+missing was *findability and agreement*. Audit findings this session:
+
+- `reports/ROI_RANKING.md` was linked from the README and expected by CI but
+  **did not exist**; its snapshot was stale (51 settled / 297 stored vs the
+  canonical 63 / 351).
+- `savehumanity.roi_rank__sh6cae3694 --check` **failed on a clean checkout**
+  even though every ROI number was bit-identical: its payload fingerprint
+  hashed whole-database-file SHA-256s, and the DB gains price ticks many
+  times a day. The fingerprint now covers the computed numbers only (the DB
+  hashes are still published in the report); `--check` passes again and a
+  regression test pins the behaviour.
+- The README opened with session chronology, so the ROI answer was buried.
+
+Fixes (additive — no existing module, report or frozen spec replaced):
+
+- **Front door at the top of this README** (generated block above, between
+  `ROI-SIMPLE:BEGIN/END` markers) plus the standalone
+  `reports/ROI_SIMPLE.md`: bottom line, which-ROI table (recorded vs
+  1-contract vs ladder vs model-implied, never blended), strategies ranked
+  by ROI, best signals by ROI, gate/decision/category tables, and a
+  first-signal-per-ticker de-duplicated line (n=31 tickers, ROI −5.4%)
+  showing the independent-evidence count behind the n=63 headline.
+- **One reproduce command for everything:**
+  `python3 -m savehumanity.roi_simple__shbd8d5c86 --check` verifies the
+  front-door payload/page/README block *and* re-runs all three underlying
+  systems (`signal_roi --verify`, ladder `--check`, flat-stake `rank
+  --check`). Wrapper: `scripts/reproduce_roi_all__shbd8d5c86.sh`. CI:
+  `.github/workflows/roi-simple__shbd8d5c86.yml`.
+- **Cross-checks rendered, not asserted:** settled universe (63 = 63 = 63),
+  one-contract net (−$1.65 = −$1.65), flat-stake ROI (−5.1% vs −5.2%, the
+  documented fee-definition gap). If a future backfill changes one system
+  without the others, the front-door check fails and names the check.
+- B-system snapshot refreshed (`export` + `rank`): 351 stored / 63 settled /
+  160 pending / 128 seed-excluded; `reports/ROI_RANKING.md` regenerated.
+  C-system payload fingerprint definition changed (see above); all *numbers*
+  unchanged — verified by diff (only timestamps/hashes moved).
+- Tests: `tests/test_roi_simple__shbd8d5c86.py` (10 tests: hand-computed
+  de-duplication, agreement/disagreement detection, fingerprint stability,
+  injection idempotence, drift detection, committed-artifact reproduction).
+
+Honest status unchanged: at 63 settled signals across 16 games, no strategy
+is promotable (canonical ROI −5.1%, p=0.65). The binding constraint remains
+settled sample size — pending signals enter these tables automatically as
+the resolution backfill lands. Log: `SESSION_LOG__shbd8d5c86.md`.
+
+
+
 ## 2026-12-29 session arena/214a4f89 — **ROI you can read in 60 seconds, and reproduce**
 
 The ask was to make the ROI analysis simple to understand, reproducible, and to rank the

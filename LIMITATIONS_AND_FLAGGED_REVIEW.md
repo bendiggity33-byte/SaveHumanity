@@ -344,3 +344,26 @@ Three fixes:
 Lesson recorded because it will recur: **any new default path in this project must point at
 nothing**, and artefact mutation is now enforced by the suite, not by asking people to check
 `git status`.
+
+### L-bd1 — ROI reproducibility gates were gating on file freshness, not numbers (fixed, 2026-12-29, shbd8d5c86)
+
+`roi_rank__sh6cae3694 --check` failed on a clean checkout while every ROI
+number was bit-identical: its payload fingerprint included `db_sha256` /
+`finals_sha256`, and the committed DBs gain price ticks throughout the day.
+A second gate had the opposite hole: `roi_rank rank --check` verified
+snapshot→ranking but never snapshot freshness, so its committed snapshot
+sat at 51 settled signals while the canonical DB held 63 — and its report
+(`reports/ROI_RANKING.md`, linked from the README and expected by CI) did
+not exist in the tree at all.
+
+Fixes: (1) ladder payload fingerprint now covers computed numbers only
+(input hashes still published, not hashed-in), with a regression test
+(`test_ladder_fingerprint_ignores_db_file_hashes`); (2) B snapshot
+re-exported (351 rows / 63 settled) and `ROI_RANKING.md` regenerated;
+(3) the new front-door check
+(`python3 -m savehumanity.roi_simple__shbd8d5c86 --check`) cross-checks
+the three systems' universes/nets/ROIs against each other, so a stale
+snapshot or a one-sided backfill now fails loudly instead of passing
+silently. Still open: none of this stops scheduled bots committing the
+mutable DB blob (see existing R10 entry) — fingerprints must stay
+row/number-based, never file-byte-based.
