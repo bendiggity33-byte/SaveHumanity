@@ -16453,11 +16453,11 @@
       "unique_id": "sh-7949eda9db044cc2"
     },
     {
-      "bytes": 5940,
+      "bytes": 6005,
       "logical_name": "tests/test_open_position_statuses__sh685652bf.py",
       "path": "tests/test_open_position_statuses__sh685652bf.py",
-      "sha256": "5f9abc9befe822f33983d56b969a4becc7bd85ba10f56b5b400ada2e521ecef0",
-      "unique_id": "sh-5f9abc9befe822f3"
+      "sha256": "d0299b396d49c4e16816aefb45fc881f1cda2a40cc550bccffbf67b72d4405fe",
+      "unique_id": "sh-d0299b396d49c4e1"
     },
     {
       "bytes": 11089,
