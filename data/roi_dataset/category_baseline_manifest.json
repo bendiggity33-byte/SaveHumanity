@@ -1,0 +1,19 @@
+{
+  "db_path": "data/savehumanity.db",
+  "db_sha256": "663416896a0dd4106ca8868d257f0eb488cdbd98bab4babbe9ff758c531b6d96",
+  "entry_rule": "latest kalshi_demo tick with ts <= close - 3600s and a two-sided quote",
+  "export_funnel": {
+    "kept": 99,
+    "no_price_history": 4571,
+    "no_tick_before_entry_cutoff": 11,
+    "no_usable_quote": 96,
+    "non_binary": 0,
+    "resolutions": 4777
+  },
+  "fee_rate_assumed": 0.07,
+  "generated_at_utc": "2026-12-29T15:52:18Z",
+  "snapshot_file": "category_baseline_snapshot.csv",
+  "snapshot_rows": 99,
+  "snapshot_sha256": "231259f1e30a7aba31c7312911b7bbc4c2ab6cc5a3ac597a248221227fedbfd0",
+  "spec": "CATEGORY_ROI_v1"
+}

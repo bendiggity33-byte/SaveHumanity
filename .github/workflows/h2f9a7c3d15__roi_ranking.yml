@@ -174,11 +174,24 @@ jobs:
       - name: Reproduce the published numbers (fails the build on drift)
         run: python scripts/h8c1d4f7a92b__roi_rank.py --verify
 
+      - name: Refresh snapshot rankings, category baseline and README tables
+        # Session arena/98630eeb: the README front page, the snapshot-based group
+        # ranking and the category market-price baseline are regenerated from the
+        # same DB in one pass, then each is checked against its own manifest.
+        run: |
+          python -m savehumanity.roi_rank all --db data/savehumanity.db
+          python -m savehumanity.category_roi all --db data/savehumanity.db
+          python -m savehumanity.roi_rank__sh6cae3694
+          python -m savehumanity.readme_roi
+          python -m savehumanity.roi_rank rank --check
+          python -m savehumanity.category_roi rank --check
+          python -m savehumanity.readme_roi --check
+
       - name: Commit ranking + history snapshot
         run: |
           git config user.name "savehumanity-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -A data/roi reports/SIGNAL_ROI_RANKING.md
+          git add -A data/roi data/roi_dataset reports/SIGNAL_ROI_RANKING.md reports/ROI_RANKING.md reports/CATEGORY_ROI_BASELINE.md reports/ROI_ANALYSIS.md data/roi_rankings__sh6cae3694.json data/signal_roi_rankings__sh6cae3694.csv README.md
           if git diff --cached --quiet; then
             echo "no ranking change"
           else

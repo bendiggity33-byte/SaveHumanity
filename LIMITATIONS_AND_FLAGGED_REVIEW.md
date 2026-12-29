@@ -344,3 +344,23 @@ Three fixes:
 Lesson recorded because it will recur: **any new default path in this project must point at
 nothing**, and artefact mutation is now enforced by the suite, not by asking people to check
 `git status`.
+
+## R12 — ROI tables session arena/98630eeb (2026-12-29): what this session could and could not do
+
+**Sandbox could not reach Kalshi.** Outbound access in this session is limited to GitHub, npm and PyPI. The Kalshi demo REST/WebSocket hosts are unreachable from here, so this session did **not** collect new market data, run the demo auth check, or place any demo trade. The GitHub workflows (which hold the `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY` secrets) are the only path to new data. No real-money path was touched.
+
+**Category coverage is a data gap, not a result.** The DB holds 4,777 settled Kalshi markets across 12 categories, but only 6 categories have any price history (NBA, NCAA Football, NCAA M/W basketball, NFL, Other, Economics — the last two with almost no usable entries). Weather, politics, mentions, culture, crypto, esports, NHL, tech/science and perps have **settled outcomes but no price ticks**, so they cannot be scored by any price-based rule. The model itself only signals NBA games. Until a collector records pre-close prices for the other categories, "ROI by category" is not measurable for them and the report says so instead of showing zero.
+
+**The category baseline has known biases** (also printed on `reports/CATEGORY_ROI_BASELINE.md`):
+- *Selection*: 99 usable markets out of 4,777 settled; these are the markets the collector happened to track.
+- *One quote, no slippage*: entry uses a single bid/ask tick at least one hour before close. Displayed asks on thin books may not fill at size.
+- *Non-independence*: markets on the same game share an outcome, so the t-test overstates evidence.
+- *Assumed fee*: 0.07 × p × (1 − p), not read from the Kalshi fee schedule.
+
+**Two book ROIs are published on purpose.** `roi_rank` reports −5.2% on $31.70 and `signal_roi` reports −5.1% on $32.65 for the same 63 settled signals. The difference is fee treatment only (flat rule vs published rounded table). The front page shows both and says so. Neither number is statistically distinguishable from zero (p = 0.52 and 0.65).
+
+**Reproduction contract.** The snapshot path (`roi_rank rank --check`, `category_roi rank --check`) is byte-deterministic and does not depend on the live DB. `signal_roi --verify` uses input/result fingerprints so unrelated DB growth does not fail it. `roi_rank__sh6cae3694` still compares against the live DB and will fail whenever settled rows change; it was regenerated this session and must be regenerated again after each DB change (queued as S43).
+
+**Duplicate documents.** The repository holds many generations of the same reports (for example about 30 `SUPREME_MASTER_RESEARCH_LINKS*` files and several `ROI_*` / `RANKINGS` variants). This session added the front-page tables and did not delete or merge the old files, so history stays auditable. Consolidating them is a separate, reviewed change.
+
+**Walk-forward results are inconclusive.** The best group on the early half of the book (`combo_rule: gates_passed>=9 & ev>=0.05`) has n=0 on the late half, so it cannot be validated out of sample yet.

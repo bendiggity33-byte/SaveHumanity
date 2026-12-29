@@ -33,6 +33,7 @@ import csv
 import hashlib
 import json
 import math
+import re
 import sqlite3
 import statistics
 import subprocess
@@ -364,6 +365,7 @@ def summarize(rows: list[dict], family_size: int = 1, halves_split: float | None
         "max_dd": max_drawdown([r["net"] for r in rows]),
         "brier_model": brier_m, "brier_market": brier_k,
         "early": h.get("early_roi"), "late": h.get("late_roi"),
+        "early_roi": h.get("early_roi"), "late_roi": h.get("late_roi"),
         "early_n": h.get("early_n"), "late_n": h.get("late_n"),
     }
 
@@ -461,6 +463,14 @@ def dedupe_groups(groups):
     return out
 
 
+_SORT_PREFIX = re.compile(r"^[a-e]\) ")
+
+
+def _display(key: str) -> str:
+    """Band labels carry an internal sort prefix ('d) >=0.05'); show the bare band."""
+    return _SORT_PREFIX.sub("", key, count=1)
+
+
 def rank_groups(rows: list[dict]) -> dict:
     groups = dedupe_groups(build_groups(rows))
     family = sum(1 for g in groups if len(g[2]) >= MIN_N and g[3] is None)
@@ -471,7 +481,7 @@ def rank_groups(rows: list[dict]) -> dict:
     for dim, key, rs, dup_of in groups:
         s = summarize(rs, family_size=family, halves_split=split)
         ranked = len(rs) >= MIN_N and dup_of is None
-        s.update({"dimension": dim, "group": key, "ranked": ranked,
+        s.update({"dimension": dim, "group": _display(key), "ranked": ranked,
                   "aliases": f"duplicate of [{dup_of}]" if dup_of else ""})
         s["flags"] = _flags(s)
         table.append(s)
@@ -497,7 +507,7 @@ def rank_groups(rows: list[dict]) -> dict:
             cands.sort(key=lambda c: (-(c[0] if c[0] is not None else -9e9), -c[1], c[2], c[3]))
             best = cands[0]
             late = [r for r in best[4] if r["ts"] > split]
-            wf = {"selected_dimension": best[2], "selected_group": best[3],
+            wf = {"selected_dimension": best[2], "selected_group": _display(best[3]),
                   "early_roi": best[0], "early_n": best[1],
                   "late_roi": _roi(late), "late_n": len(late),
                   "early_rows_total": len(early_rows),

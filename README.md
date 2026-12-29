@@ -9,6 +9,76 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+<!-- ROI-TABLES:BEGIN -->
+## ROI at a glance
+
+> Auto-generated from committed data by `python -m savehumanity.readme_roi`. Edit the generator, not this block.
+
+### 1. The book — every settled model signal, one contract each
+
+The model's own signals, held to verified settlement at the price the model recorded, net of the assumed 7% × p × (1 − p) fee. Independent cross-check (`signal_roi`, published rounded fee table): **-5.1%** on $32.65 staked, p = 0.654. The two paths differ only in fee treatment.
+
+| Settled signals | Pending | Excluded (synthetic) | W / L | Win rate | Staked | Net P&L | **ROI** | p-value | Max drawdown | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 63 | 160 | 128 | 31 / 32 | 49.2% | $31.70 | −$1.65 | **-5.2%** | 0.524 | $2.61 | not significant |
+
+### 2. Strategies ranked by ROI
+
+Only groups with **n ≥ 10** settled signals are ranked. Anything smaller is `NO EVIDENCE`, and `p (Bonf.)` corrects for the number of groups tested.
+
+| Rank | Strategy | n | Win % | **ROI** | Early → late ROI | p | p (Bonf.) | Status |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 59 | 49.2% | -5.3% | -8.2% → -2.0% | 0.506 | 1.000 | RANKED |
+| — | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 4 | 50.0% | -3.8% | — → -3.8% | 0.995 | 1.000 | NO EVIDENCE |
+
+### 3. Top 10 signal groups by ROI (any dimension, n ≥ 10)
+
+Each group is a filter on the model's signals (price band, edge, EV, gates passed, league, decision). Groups overlap, so they are **not** independent bets.
+
+| Rank | Dimension | Group | n | Win % | **ROI** | Early → late ROI | p (Bonf.) | Flags |
+|---|---|---|---|---|---|---|---|---|
+| 1 | EV per contract | `>=0.05` | 17 | 41.2% | +41.6% | +53.4% → +28.3% | 1.000 | both_halves_positive, small_n |
+| 2 | Gates + EV rule | `gates_passed>=8 & ev>=0.05` | 15 | 40.0% | +37.7% | +53.4% → +14.0% | 1.000 | both_halves_positive, small_n |
+| 3 | Entry price band | `0.25-0.40` | 18 | 44.4% | +37.3% | +31.4% → +43.8% | 1.000 | both_halves_positive, small_n |
+| 4 | Model decision (BET / REJECT) | `BET` | 12 | 41.7% | +35.8% | +38.1% → +27.3% | 1.000 | both_halves_positive, small_n |
+| 5 | Gates + EV rule | `gates_passed>=8 & ev>=0.00` | 18 | 38.9% | +28.8% | +38.1% → +18.2% | 1.000 | both_halves_positive, small_n |
+| 6 | Model edge over market | `0-0.05` | 12 | 66.7% | +28.5% | +31.6% → +23.6% | 1.000 | both_halves_positive, small_n |
+| 7 | EV threshold | `ev_per_contract>=0.03` | 21 | 38.1% | +23.5% | +19.2% → +28.1% | 1.000 | both_halves_positive |
+| 8 | EV threshold | `ev_per_contract>=0.00` | 24 | 41.7% | +23.0% | +13.6% → +34.0% | 1.000 | both_halves_positive |
+| 9 | Edge threshold | `model_minus_market>=0.00` | 34 | 47.1% | +21.6% | +18.2% → +26.1% | 1.000 | both_halves_positive |
+| 10 | Edge threshold | `model_minus_market>=0.05` | 22 | 36.4% | +15.2% | +4.7% → +28.1% | 1.000 | both_halves_positive |
+
+### 4. Category baseline — market price, by Kalshi event category
+
+Not the model. For every settled Kalshi market with price history, one contract is bought at the market price one hour before close (`FAVORITE` = the side priced above 50¢, `LONGSHOT` = below, `YES_ALL` / `NO_ALL` = always one side). Coverage: **99** of **4777** settled markets had a usable entry quote. Weather, politics, mentions, culture and crypto have **no price history yet**, so they are not scored.
+
+| Rank | Strategy | Category | n | Win % | Avg entry | **ROI** | Early → late ROI | p (Bonf.) | Verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `FAVORITE` | NCAA Football | 10 | 80.0% | 68.6¢ | +14.5% | -4.1% → +41.8% | 1.000 | RANKED (not significant) |
+| 2 | `FAVORITE` | NBA | 57 | 86.0% | 74.2¢ | +14.2% | +5.7% → +18.8% | 0.283 | RANKED (gain, raw p<0.05 only) |
+| 3 | `FAVORITE` | NFL | 28 | 82.1% | 70.9¢ | +13.9% | +19.6% → -2.5% | 1.000 | RANKED (not significant) |
+| 4 | `FAVORITE` | ALL | 99 | 84.8% | 73.7¢ | +13.4% | +10.6% → +15.9% | 0.058 | RANKED (gain, raw p<0.05 only) |
+| 5 | `YES_ALL` | NFL | 28 | 53.6% | 51.8¢ | +0.8% | -4.1% → +16.8% | 1.000 | RANKED (not significant) |
+| 6 | `NO_ALL` | NBA | 57 | 54.4% | 54.3¢ | -2.0% | -4.1% → -0.8% | 1.000 | RANKED (not significant) |
+| 7 | `YES_ALL` | ALL | 99 | 48.5% | 48.9¢ | -3.5% | -4.2% → -2.6% | 0.610 | RANKED (loss, raw p<0.05 only) |
+| 8 | `YES_ALL` | NCAA Football | 10 | 50.0% | 50.6¢ | -4.1% | -4.3% → -3.9% | 1.000 | RANKED (not significant) |
+| 9 | `NO_ALL` | NCAA Football | 10 | 50.0% | 50.6¢ | -4.1% | -4.3% → -3.9% | 1.000 | RANKED (not significant) |
+| 10 | `NO_ALL` | ALL | 99 | 51.5% | 52.7¢ | -4.6% | -4.2% → -4.9% | 0.998 | RANKED (not significant) |
+
+### 5. Reproduce these tables
+
+Every table above is read from committed files. No database, network or API key is needed to check the numbers.
+
+```bash
+pip install -r requirements.txt
+bash scripts/reproduce_roi_tables.sh   # all of the below, exits non-zero on any drift
+```
+
+Or one at a time: `python -m savehumanity.roi_rank rank --check` (book + strategy/group ranking), `python -m savehumanity.category_roi rank --check` (category baseline), `python -m savehumanity.signal_roi --verify` (DB recompute, read-only), `python -m savehumanity.readme_roi --check` (this block matches the data).
+
+Snapshot `signals_snapshot.csv` sha256 `c0f4c1a12ddfbdce…` (exported 2026-12-29T15:53:48Z from DB `663416896a0dd410…`). Ranking family size 26, min n 10. Full method and every row: `reports/ROI_RANKING.md`, `reports/CATEGORY_ROI_BASELINE.md`, `reports/SIGNAL_ROI_RANKING.md`.
+<!-- ROI-TABLES:END -->
+
 ## 2026-12-29 session arena/214a4f89 — **ROI you can read in 60 seconds, and reproduce**
 
 The ask was to make the ROI analysis simple to understand, reproducible, and to rank the
