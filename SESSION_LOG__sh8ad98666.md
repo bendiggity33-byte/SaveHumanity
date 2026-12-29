@@ -24,8 +24,9 @@ Built and ran a read-only audit of the stored canonical sports universe
 - No order placement (sandbox egress blocked; Actions read-only verification is #294's scope).
 
 ## Verification
-- 13 offline tests (`tests/test_league_coverage__sh8ad98666.py`): pure-fixture classification, read-only DB semantics, audit build, provenance split, gates/bet aggregates, trades/resolutions/ticks, rendered report contains, fixture canonical-DB smoke (verify size unchanged, read-only).
+- 14 offline tests (`tests/test_league_coverage__sh8ad98666.py`): pure-fixture classification, read-only DB semantics, audit build, provenance split, gates/bet aggregates, trades/resolutions/ticks, rendered report contains, fixture canonical-DB smoke (verify size unchanged, read-only).
 - `python3 -m savehumanity.league_coverage__sh8ad98666` runs in ~0.35s; output JSON + MD written.
+- Full suite green at final commit: **1540 passed, 1 skipped, 4 xfailed, 5 xpassed**.
 
 ## Checkpoints for the next session
 - `data/league_coverage/league_coverage__sh8ad98666.json` is the durable artifact; re-run to regenerate.
