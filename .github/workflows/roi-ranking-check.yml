@@ -1,21 +1,29 @@
 name: ROI ranking — reproducibility check (no Kalshi/secrets needed)
 # Re-derives the ROI ranking from the COMMITTED snapshot in data/roi_dataset/ and
-# fails if the snapshot, ranking.csv or ranking.json drift from their manifests.
-# Needs no DB and no network beyond pip.
+# fails if the snapshot, ranking.csv, ranking.json or ROI.md drift from their
+# manifests. Needs no network beyond pip.
 on:
   push:
     paths:
       - "savehumanity/roi_rank.py"
+      - "savehumanity/roi.py"
       - "tests/test_roi_rank.py"
+      - "tests/test_roi_frontdoor.py"
       - "data/roi_dataset/**"
+      - "data/roi/frontdoor_manifest.json"
       - "reports/ROI_RANKING.md"
+      - "ROI.md"
       - ".github/workflows/roi-ranking-check.yml"
   pull_request:
     paths:
       - "savehumanity/roi_rank.py"
+      - "savehumanity/roi.py"
       - "tests/test_roi_rank.py"
+      - "tests/test_roi_frontdoor.py"
       - "data/roi_dataset/**"
+      - "data/roi/frontdoor_manifest.json"
       - "reports/ROI_RANKING.md"
+      - "ROI.md"
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,10 +37,12 @@ jobs:
           python-version: "3.11"
       - name: Install deps
         run: pip install -r requirements.txt
-      - name: Unit tests for the ROI ranker
-        run: python -m pytest tests/test_roi_rank.py -q
+      - name: Unit tests for the ROI ranker + front door
+        run: python -m pytest tests/test_roi_rank.py tests/test_roi_frontdoor.py -q
       - name: Verify committed ranking reproduces from committed snapshot
         run: python -m savehumanity.roi_rank rank --check
+      - name: Verify the ROI front door reproduces from the committed DB
+        run: python -m savehumanity.roi --check
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -40,3 +50,4 @@ jobs:
           path: |
             data/roi_dataset/
             reports/ROI_RANKING.md
+            ROI.md

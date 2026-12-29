@@ -1,0 +1,22 @@
+{
+  "cross_check": {
+    "agrees": true,
+    "delta_pp": -0.1423
+  },
+  "db_sha256": "663416896a0dd4106ca8868d257f0eb488cdbd98bab4babbe9ff758c531b6d96",
+  "generated_at": "2026-12-29T15:44:54Z",
+  "roi_md_body_sha256": "0608be81356e5be0e3b8a099deeae489c54b68a60714be86e83897475e4dc541",
+  "signal_roi_input_fingerprint": "935eb82c83516a5ab3fcc7d8593bbb61e4c6c122312524d348cb9793394af2ba",
+  "signal_roi_result_fingerprint": "21c2dc8ea498d416dfcd902448f0b2422dfc35a0aa18f81f4335a601de9d920d",
+  "snapshot_sha256": "c0f4c1a12ddfbdce9718946ea7145eaeb85d7b3812cd68ab8ede449bee1f26e8",
+  "spec": "ROI_FRONTDOOR_v1",
+  "totals": {
+    "cost": 31.700000000000003,
+    "n": 63,
+    "net": -1.6491300000000009,
+    "p": 0.5236042715149468,
+    "p_bonf": 1.0,
+    "roi": -0.052023028391167216,
+    "wins": 31
+  }
+}

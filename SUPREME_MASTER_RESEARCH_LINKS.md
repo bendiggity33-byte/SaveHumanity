@@ -6,6 +6,22 @@ _Single entry point to every resource in this project. Each file carries a uniqu
 - Working branch: `arena/d6aa0ec7-savehumanity` — [tree](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/d6aa0ec7-savehumanity)
 - Issues / coordination board: [https://github.com/bendiggity33-byte/SaveHumanity/issues](https://github.com/bendiggity33-byte/SaveHumanity/issues) (claim issue #1 + board issue)
 - Actions: [https://github.com/bendiggity33-byte/SaveHumanity/actions](https://github.com/bendiggity33-byte/SaveHumanity/actions)
+
+## ROI front door — `ROI.md` (2026-12-29, arena/35ff4340-savehumanity)
+
+One entry point for the ROI analysis: regenerate with `python -m savehumanity.roi`,
+verify with `python -m savehumanity.roi --check` (wired into `.github/workflows/roi-ranking-check.yml`). Every row in `ROI.md` is one contract at the recorded price, held to verified settlement, net of fee.
+
+- [`ROI.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/35ff4340-savehumanity/ROI.md) (start here — top-of-repo ROI tables)
+- [`savehumanity/roi.py`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/35ff4340-savehumanity/savehumanity/roi.py) (front-door generator/verifier)
+- [`reports/ROI_RANKING.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/35ff4340-savehumanity/reports/ROI_RANKING.md) (full ranked-group detail)
+- [`reports/SIGNAL_ROI_RANKING.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/35ff4340-savehumanity/reports/SIGNAL_ROI_RANKING.md) (reader page: calibration, gates, coverage)
+- [`reports/ROI_BOTTOM_LINE.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/35ff4340-savehumanity/reports/ROI_BOTTOM_LINE.md) (20-line brief)
+- [`reports/ROI_ANALYSIS.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/35ff4340-savehumanity/reports/ROI_ANALYSIS.md) (ladder-staked replay, regenerated)
+- [`data/roi/frontdoor_manifest.json`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/35ff4340-savehumanity/data/roi/frontdoor_manifest.json) (front-door content fingerprints)
+- [`data/roi_dataset/`](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/35ff4340-savehumanity/data/roi_dataset) (frozen snapshot + ranking.csv/json + manifests)
+- [`tests/test_roi_frontdoor.py`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/35ff4340-savehumanity/tests/test_roi_frontdoor.py) (front-door unit tests)
+
 - Dashboard (Pages, when enabled): https://bendiggity33-byte.github.io/SaveHumanity/
 
 ## Every file (click through)
