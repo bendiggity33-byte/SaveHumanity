@@ -3,7 +3,8 @@
   "endpoint": "/portfolio/balance",
   "detail": "",
   "base": "https://external-api.demo.kalshi.co/trade-api/v2",
+  "read_base": "https://external-api-read.demo.kalshi.co/trade-api/v2",
   "demo_only": true,
   "key_id_fingerprint": "36b9\u202636 chars",
-  "checked_at": "2026-12-28T06:33:02+00:00"
+  "checked_at": "2026-12-29T06:32:42+00:00"
 }
