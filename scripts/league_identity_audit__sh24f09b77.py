@@ -182,7 +182,11 @@ def audit(source: Path) -> tuple[dict, dict]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, default=ROOT / "data/latest_state_sh2state.json")
+    parser.add_argument(
+        "--input", type=Path,
+        default=ROOT / "data/league_identity_source_snapshot__sh24f09b77.json",
+        help="stored snapshot to audit (defaults to the preserved original; use --input for newer snapshots)",
+    )
     parser.add_argument("--output", type=Path, default=ROOT / "data/league_identity_audit__sh24f09b77.json")
     parser.add_argument("--corrected-output", type=Path,
                         default=ROOT / "data/league_identity_results__sh24f09b77.json")

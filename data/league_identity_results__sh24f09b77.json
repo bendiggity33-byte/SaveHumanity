@@ -1,6 +1,6 @@
 {
   "derivation_schema": "sh24f09b77-corrected-results-v1",
-  "derived_at": "2026-12-29T02:56:41.158029+00:00",
+  "derived_at": "2026-12-29T03:06:19.400311+00:00",
   "rejected_events": [],
   "results_feed": [
     {
@@ -1546,7 +1546,7 @@
       "status": "STATUS_FINAL"
     }
   ],
-  "source_path": "data/latest_state_sh2state.json",
+  "source_path": "data/league_identity_source_snapshot__sh24f09b77.json",
   "source_sha256": "475b3d7b54822d7f5388f3a4deb40854553796423935f7db5bcaab7243261ded",
   "source_sha256_verified_after": "475b3d7b54822d7f5388f3a4deb40854553796423935f7db5bcaab7243261ded",
   "warning": "Derived audit copy only; not a live feed and not independently re-fetched."

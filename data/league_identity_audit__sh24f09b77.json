@@ -530,7 +530,7 @@
       "original_rows": 1
     }
   ],
-  "derived_at": "2026-12-29T02:56:41.158029+00:00",
+  "derived_at": "2026-12-29T03:06:19.400311+00:00",
   "rejected_events": [],
   "summary": {
     "all_event_pair_collisions": {
@@ -680,7 +680,7 @@
       ]
     },
     "source_generated_at": "2026-12-29T00:57:25.497725+00:00",
-    "source_path": "data/latest_state_sh2state.json",
+    "source_path": "data/league_identity_source_snapshot__sh24f09b77.json",
     "source_sha256_after": "475b3d7b54822d7f5388f3a4deb40854553796423935f7db5bcaab7243261ded",
     "source_sha256_before": "475b3d7b54822d7f5388f3a4deb40854553796423935f7db5bcaab7243261ded",
     "source_unchanged": true,

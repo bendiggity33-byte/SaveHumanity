@@ -7,7 +7,7 @@ Status: **LOCAL VALIDATION GREEN; INTEGRATION AND LIVE READ-ONLY CHECK PENDING**
 | Priority | Owner | Suggestion | Evidence / acceptance test |
 |---|---|---|---|
 | P0 | Legacy execution/workflow owners (#309, #278, #297, incident #182 owners) | Keep legacy order placement disabled until endpoint/auth compatibility, read-only pre-trade reconciliation, exposure reconstruction, and concurrent-writer safety are demonstrated. Then run read-only auth first and a dry-run cycle before any separately reviewed demo execution. | Existing limitations L10/L21; legacy `_open_exposure_units()` currently returns 0; this session changed no workflow enablement and placed no orders. |
-| P0 | Integration owner for #312 | Review and land the narrow identity fix with its regression tests; regenerate content metadata; run read-only live verification without orders. | 41 focused tests, 1,567 full-suite pytest passes, and 136 unittest-discovery tests pass; fake-client ask/exact-settlement integration passes; all 48 derived rows match source event identity. Live verification remains pending. |
+| P0 | Integration owner for #312 / PR #327 | Review and land the narrow identity fix with its regression tests; regenerate content metadata; run read-only live verification without orders. | 41 session-focused tests, 1,577 merged-tree full-suite pytest passes, and 136 unittest-discovery tests pass; fake-client ask/exact-settlement integration passes; all 48 original derived rows match source event identity. Live verification remains pending. |
 | P0 | #293 migration owner | Make simulation dedup conflict-aware and archive every original row/notes payload on a DB copy. Do **not** automatically retain latest per game while numeric versions conflict. | `data/simulation_duplicate_audit__sh24f09b77.json`: every game has `[13,1]`; all singletons change `n_sims` 20,000→6,000; three also change model probabilities. Source DB unchanged. |
 | P1 | Canonical collector owner (#295/#305 coordination) | Classify dead (`0/0`), placeholder (`0/1`), one-sided, crossed, expired, and valid books at ingestion; preserve raw bid/ask/status/close/retrieval fields. Never derive a tradable mid from a dead book. | `data/market_book_audit__sh24f09b77.json`: 28,268 no-positive-ask and 7,399 ask≥1 among 37,472 rows; only 938 valid-shape/future-close at audit, with stale data and no status column. |
 | P1 | Sports/market-linking owners (#266/#298/#305 coordination) | Build sourced league-scoped club-code mappings and exact event links; retain unmatched rows as unmatched rather than fuzzy matching. | 854/924 full-game rows lack `game_id`; 19 snapshot abbreviations cross leagues; exact-code fail-closed tests in `tests/test_league_identity__sh24f09b77.py`. |
@@ -29,7 +29,7 @@ Status: **LOCAL VALIDATION GREEN; INTEGRATION AND LIVE READ-ONLY CHECK PENDING**
 
 ## Resumable next actions
 
-1. Final registry refresh, targeted tests, and diff/status review are complete: 57 passed, 2 xfailed; zero registry collisions.
-2. Commit and push only `arena/24f09b77-savehumanity`; open an isolated PR from that branch. Local validation is green.
-3. Comment exact read-only simulation findings on #277/#293 and market census on the appropriate coverage owner; do not edit their files.
-4. On an accessible Actions runner, perform read-only auth and dry-run verification only after integration review. Compare every result row's `(event_id, league)` to its source event and verify zero orders.
+1. Integration owner: review PR #327 and the remote CI result. The original remote test-job root cause remains unknown because Actions log blobs returned EOF; local merged-tree validation is green.
+2. Read-only simulation handoffs were posted on #277/#293 and the market census on #305; do not edit their files or scopes.
+3. On an accessible Actions runner, perform read-only auth and dry-run verification only after integration review. Compare every result row's `(event_id, league)` to its source event and verify zero orders.
+4. Keep real-money actions, demo orders, and manual workflow dispatch prohibited unless separately reviewed and authorized.

@@ -3,30 +3,45 @@
   "session": "arena/24f09b77-savehumanity",
   "branch": "arena/24f09b77-savehumanity",
   "base_commit": "013891099f5f35b22238417342eac4e5cc3d3cc1",
+  "original_session_commit": "eeb0b23b5d1084f9f4992b57b23a873636b8dd5d",
+  "integration_merge_base_commit": "2b4677abc4ea8f8068eba2e89a1af68149242f2c",
+  "latest_main_observed_commit": "8a6f049b3f721144f9ad93d7d0b90264809ff283",
+  "latest_main_observation": "Later main commit changed only the canonical DB and three unrelated live reports; it was not absorbed into the validated merge.",
   "claim_issue": 312,
-  "status": "local_validation_complete_ready_for_commit_integration_pending",
+  "pull_request": 327,
+  "status": "pr_open_local_validation_green_integration_pending",
   "scope": {
-    "edited_existing": [
+    "session_authored_existing_files": [
       "src/core_engine_sh2869bdc8f33819f97.py",
       "src/core_sports_data_sh2affa59498d889357.py"
     ],
-    "canonical_modules_edited": false,
-    "canonical_db_edited": false,
-    "shared_ledger_edited": false,
-    "workflows_edited_or_dispatched": false,
-    "network_auth_or_data_collection_performed": false,
-    "real_or_demo_orders_performed": false,
-    "offline_fake_client_test_only": true
+    "registry_refreshed": true,
+    "canonical_modules_edited_by_session": false,
+    "canonical_db_edited_by_session": false,
+    "shared_ledger_edited_by_session": false,
+    "workflows_edited_or_dispatched_by_session": false,
+    "network_auth_or_data_collection_performed_by_session": false,
+    "real_or_demo_orders_performed_by_session": false,
+    "offline_fake_client_test_only": true,
+    "scope_note": "Scope fields describe session-authored changes only. The integration merge incorporates existing origin/main commits without editing their content."
   },
   "verified_results": {
     "focused_tests_passed": 41,
+    "merged_tree_focused_including_main_research_tests_passed": 51,
     "original_prefix_expected_failures": 11,
     "hardening_prefix_expected_failures": 4,
+    "snapshot_path": "data/league_identity_source_snapshot__sh24f09b77.json",
     "snapshot_sha256": "475b3d7b54822d7f5388f3a4deb40854553796423935f7db5bcaab7243261ded",
     "snapshot_result_rows": 48,
     "snapshot_league_mismatches": 48,
     "actual_mislabeled_leagues": {"NCAAF": 29, "NFL": 15, "NCAAWB": 4},
+    "main_snapshot_at_merge_path": "data/league_identity_main_snapshot__sh24f09b77.json",
+    "main_snapshot_at_merge_sha256": "46ecee8b7556fb3b270695b4f149420df953aa9a24ae1cc179da9fd35be5d32d",
+    "main_snapshot_result_rows": 56,
+    "main_snapshot_league_mismatches": 55,
+    "main_snapshot_actual_leagues": {"NBA": 1, "NCAAF": 30, "NFL": 15, "NCAAMB": 4, "NCAAWB": 6},
     "shared_abbreviations": 19,
+    "canonical_db_sha256_at_audit": "50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa",
     "market_rows": 37472,
     "market_valid_book_shapes": 1805,
     "market_valid_shape_future_close_at_audit": 938,
@@ -42,8 +57,8 @@
     "simulation_games_with_numeric_conflicts": 4
   },
   "validation": {
-    "initial_full_suite": "completed with only two intentional registry-currency failures; no behavioral failure",
-    "final_full_pytest": {
+    "initial_full_suite": "Completed with only two intentional registry-currency failures; no behavioral failure.",
+    "premerge_full_pytest": {
       "exit_code": 0,
       "passed": 1567,
       "skipped": 1,
@@ -51,48 +66,72 @@
       "xpassed": 5,
       "seconds": 117.73
     },
-    "final_unittest_discovery": {
+    "merged_tree_full_pytest": {
+      "command": ".venv/bin/python -m pytest -o addopts='' -q tests/",
+      "exit_code": 0,
+      "passed": 1577,
+      "skipped": 1,
+      "xfailed": 4,
+      "xpassed": 5,
+      "seconds": 119.07
+    },
+    "merged_tree_unittest_discovery": {
+      "command": ".venv/bin/python -m unittest discover -s tests",
       "exit_code": 0,
       "ran": 136,
-      "seconds": 1.351,
-      "resource_warnings": "pre-existing warnings in other files; no failures"
+      "seconds": 1.273,
+      "resource_warnings": "Warnings in other files; no failures."
     },
-    "registry_at_full_suite": {"count": 2408, "collisions": 0},
-    "final_targeted_registry_secret_and_focused_tests": {
+    "premerge_targeted_registry_secret_and_focused_tests": {
       "exit_code": 0,
       "passed": 57,
       "xfailed": 2,
       "seconds": 4.17
     },
-    "actions_root_cause": "unknown; job log blob downloads failed with EOF",
-    "actions_jobs_checked": [162203298787, 162202239116],
-    "live_read_only_verification": "pending integration; not performed"
+    "registry": {"count": 2436, "collisions": 0},
+    "source_hashes_after_tests": "Canonical DB and both preserved snapshots unchanged; no test status delta.",
+    "actions_root_cause": "Unknown; Actions job log blob downloads failed with EOF and annotations reported only exit code 1.",
+    "actions_jobs_checked": [162203298787, 162202239116, 162213388471],
+    "live_read_only_verification": "Pending integration review; not performed."
   },
   "artifacts": [
+    "SESSION_LOG__sh24f09b77.md",
+    "SUPREME_MASTER_RESEARCH_LINKS__sh24f09b77.md",
     "reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh24f09b77.md",
     "reports/SUGGESTIONS_AND_IMPROVEMENTS__sh24f09b77.md",
     "reports/LIMITATIONS_AND_FLAGGED_FOR_REVIEW__sh24f09b77.md",
-    "SUPREME_MASTER_RESEARCH_LINKS__sh24f09b77.md",
-    "SESSION_LOG__sh24f09b77.md",
     "data/checkpoint__sh24f09b77.json",
+    "data/league_identity_source_snapshot__sh24f09b77.json",
     "data/league_identity_audit__sh24f09b77.json",
     "data/league_identity_results__sh24f09b77.json",
+    "data/league_identity_main_snapshot__sh24f09b77.json",
+    "data/league_identity_main_audit__sh24f09b77.json",
+    "data/league_identity_main_results__sh24f09b77.json",
     "data/market_book_audit__sh24f09b77.json",
-    "data/simulation_duplicate_audit__sh24f09b77.json"
+    "data/simulation_duplicate_audit__sh24f09b77.json",
+    "scripts/league_identity_audit__sh24f09b77.py",
+    "scripts/market_book_audit__sh24f09b77.py",
+    "scripts/simulation_duplicate_audit__sh24f09b77.py",
+    "src/core_identity_sh24f09b77.py",
+    "src/core_engine_sh2869bdc8f33819f97.py",
+    "src/core_sports_data_sh2affa59498d889357.py",
+    "tests/test_league_identity__sh24f09b77.py",
+    "tests/test_research_audits__sh24f09b77.py"
   ],
   "resume_commands": [
     ".venv/bin/python -m pytest -o addopts='' -q tests/test_league_identity__sh24f09b77.py tests/test_research_audits__sh24f09b77.py",
     ".venv/bin/python scripts/league_identity_audit__sh24f09b77.py",
+    ".venv/bin/python scripts/league_identity_audit__sh24f09b77.py --input data/league_identity_main_snapshot__sh24f09b77.json --output data/league_identity_main_audit__sh24f09b77.json --corrected-output data/league_identity_main_results__sh24f09b77.json",
     ".venv/bin/python scripts/market_book_audit__sh24f09b77.py",
     ".venv/bin/python scripts/simulation_duplicate_audit__sh24f09b77.py",
-    ".venv/bin/python -c \"from pathlib import Path; from savehumanity.ids import write_registry; write_registry(Path('.'))\"",
-    "SH_CONNECTION_LOG=/tmp/sh24f09b77-final-connection.jsonl .venv/bin/python -m pytest -o addopts='' -q tests/",
-    "SH_CONNECTION_LOG=/tmp/sh24f09b77-final-unittest-connection.jsonl .venv/bin/python -m unittest discover -s tests"
+    ".venv/bin/python -c \"import json; from pathlib import Path; from savehumanity.ids import build_registry; reg=build_registry(Path('.')); Path('file_registry.json').write_text(json.dumps(reg, indent=2)+'\\n', encoding='utf-8')\"",
+    ".venv/bin/python -m pytest tests/ -q",
+    ".venv/bin/python -m unittest discover -s tests"
   ],
   "next_steps": [
-    "Commit and push only arena/24f09b77-savehumanity; open an isolated PR.",
-    "Comment read-only handoffs on #277/#293 and relevant coverage owners; do not edit their scopes.",
-    "After integration review only, perform read-only auth and dry-run live verification with zero orders.",
-    "Keep all order placement and workflow dispatch prohibited during this audit."
+    "Integration owner: review PR #327 and the remote CI result; the original remote test-job root cause remains unknown.",
+    "Read-only handoffs were posted on #277, #293, and #305; do not edit their scopes.",
+    "After integration review only, perform read-only authentication and dry-run live verification with zero orders.",
+    "Keep order placement and manual workflow dispatch prohibited during this audit."
   ]
 }
