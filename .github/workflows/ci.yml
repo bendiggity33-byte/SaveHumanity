@@ -16,7 +16,25 @@ jobs:
       - name: Install deps
         run: pip install -r requirements.txt
       - name: Run test suite
-        run: python -m pytest tests/ -q
+        shell: bash
+        run: |
+          set -o pipefail
+          if python -m pytest tests/ -o addopts='' -q -rf | tee "$RUNNER_TEMP/pytest-summary.txt"; then
+            exit 0
+          fi
+          # Preserve failed node IDs in check annotations even when a client
+          # cannot reach Actions' separate log/artifact download origins.
+          python - "$RUNNER_TEMP/pytest-summary.txt" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+          text = Path(sys.argv[1]).read_text(errors="replace")
+          for line in text.splitlines():
+              match = re.match(r"(?:FAILED|ERROR) (tests/[A-Za-z0-9_/.:-]+)", line)
+              if match:
+                  print(f"::error::{match.group(1)}")
+          PY
+          exit 1
       - name: Offline seed pipeline smoke run
         run: |
           python -m savehumanity.pipeline --mode seed > /tmp/pipeline-summary.json

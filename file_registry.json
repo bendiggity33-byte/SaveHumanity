@@ -59,11 +59,11 @@
       "unique_id": "sh-c0941ce4604a07c3"
     },
     {
-      "bytes": 970,
+      "bytes": 1710,
       "logical_name": ".github/workflows/ci.yml",
       "path": ".github/workflows/ci.yml",
-      "sha256": "ff2c83c48233a11e6ecf7284a9478eeae3e34b37a6b95a9973002ebfd0582464",
-      "unique_id": "sh-ff2c83c48233a11e"
+      "sha256": "79f12d68f601fb85de6e71fd62897488a629e4db6e0c4629f075fbc5e0573732",
+      "unique_id": "sh-79f12d68f601fb85"
     },
     {
       "bytes": 4264,
