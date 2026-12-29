@@ -119,3 +119,12 @@ recorded here. Nothing enters the gate policy on vibes.
 | S34 | Regenerate `file_registry.json` — committed registry was stale (8 tracked files unregistered incl. injuries 20261229T053110Z + trade_analysis_report_20261229_sh23c06cc66c8c1.md) | test `test_registry_current_except_volatile_run_outputs` failed pre-session; clean after regen (2416 files, 0 collisions) | **Implemented & tested** |
 | S35 | Adopt `roi_rank --check` into the canonical daily workflow (path-scoped standalone workflow added this session) | `.github/workflows/roi-reproduce__sh6cae3694.yml` | **Queued — canonical workflow owner (avoid scope overlap)** |
 | S36 | DB drift vs frozen replay hash (`dd56cf…` at session start, `23fed693…` after merging main) vs frozen `58b8d3c2…`: frozen artifacts must not be rewritten; new report pins current hashes instead (regenerated post-merge) | `reports/ROI_ANALYSIS.md §9`; this session's flagged-limitations entry L-6c1 | **Documented; frozen spec untouched** |
+
+## Session arena/30c6f5bf-savehumanity (2026-12-29) — ROI front door
+| ID | Suggestion | Evidence | Status |
+|---|---|---|---|
+| S-F1 | One simple front page for ROI: bottom line, ranked tables, worked example, and a reconciliation of every other ROI number (−5.1/−5.2/+27.7/+11.9/+40.5) | `reports/ROI.md` §9; README top block (markers `ROI-FRONT-PAGE`) | **Implemented & tested** (10 tests) |
+| S-F2 | Front page must fail CI on drift, including underlying DB fingerprint drift | `savehumanity/roi_frontpage.py --check` re-runs `signal_roi.verify()`; `.github/workflows/roi-frontpage__sh30c6f5bf.yml` | **Implemented** |
+| S-F3 | 6-hourly ranking workflow should regenerate the front page in the same commit | `h2f9a7c3d15__roi_ranking.yml` rank job | **Implemented** |
+| S-F4 | One command reproduces ALL ROI systems | `scripts/reproduce_roi.sh` (canonical + cross-check + ladder + front page + 76 tests) | **Implemented & tested** |
+| S-F5 | Grow resolved n before any gate tuning; paired BET/REJECT test; per-game dedup view | 63 resolved / 160 pending / 16 games; canonical p=0.654 | **Queued — next session** (see CHECKPOINT__sh30c6f5bf.md) |

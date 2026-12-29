@@ -8,6 +8,19 @@ _Single entry point to every resource in this project. Each file carries a uniqu
 - Actions: [https://github.com/bendiggity33-byte/SaveHumanity/actions](https://github.com/bendiggity33-byte/SaveHumanity/actions)
 - Dashboard (Pages, when enabled): https://bendiggity33-byte.github.io/SaveHumanity/
 
+## ROI — start here (session arena/30c6f5bf-savehumanity, 2026-12-29)
+
+One canonical rule (1 contract, recorded price, held to verified settlement, net of the
+published taker fee), ranked tables, and a reconciliation of every other ROI number:
+[`reports/ROI.md`](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/30c6f5bf-savehumanity/reports/ROI.md) ·
+[README front block](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/30c6f5bf-savehumanity/README.md) ·
+[canonical ranking](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/30c6f5bf-savehumanity/reports/SIGNAL_ROI_RANKING.md) ·
+[cross-check](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/30c6f5bf-savehumanity/reports/ROI_RANKING.md) ·
+[ladder/recorded analysis](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/30c6f5bf-savehumanity/reports/ROI_ANALYSIS.md) ·
+[spreadsheet](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/30c6f5bf-savehumanity/data/roi/signal_roi_latest.csv) ·
+reproduce everything: `bash scripts/reproduce_roi.sh` (see guide below; the per-file
+index that follows this section predates this branch and is regenerated per session).
+
 ## Every file (click through)
 
 - `SH-8f639b9faacbb05561b37289` [.gitattributes](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d6aa0ec7-savehumanity/.gitattributes)

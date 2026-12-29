@@ -1,0 +1,53 @@
+name: ROI front page — simple tables reproduce (sh30c6f5bf)
+# Gate for reports/ROI.md + the README "ROI at a glance" block: both are
+# generated from the canonical signal_roi payload, which is itself
+# fingerprint-verified against the DB. Read-only; no secrets, no network
+# beyond pip. Fails if any published ROI table drifts from its inputs.
+on:
+  push:
+    paths:
+      - "savehumanity/roi_frontpage.py"
+      - "savehumanity/signal_roi.py"
+      - "savehumanity/roi_rank.py"
+      - "savehumanity/roi_rank__sh6cae3694.py"
+      - "reports/ROI.md"
+      - "reports/SIGNAL_ROI_RANKING.md"
+      - "reports/ROI_RANKING.md"
+      - "reports/ROI_ANALYSIS.md"
+      - "data/roi/**"
+      - "data/roi_dataset/**"
+      - "data/roi_rankings__sh6cae3694.json"
+      - "data/savehumanity.db"
+      - "data/savehumanity.sqlite3"
+      - "README.md"
+      - "tests/test_roi_rank__sh30c6f5bf.py"
+      - ".github/workflows/roi-frontpage__sh30c6f5bf.yml"
+      - ".github/workflows/h2f9a7c3d15__roi_ranking.yml"
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frontpage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install deps
+        run: pip install -r requirements.txt pytest
+      - name: Canonical ROI ranking reproduces from the DB
+        run: python -m savehumanity.signal_roi --verify
+      - name: Cross-check snapshot ranking reproduces
+        run: python -m savehumanity.roi_rank rank --check
+      - name: Ladder-replay ROI analysis reproduces
+        run: python -m savehumanity.roi_rank__sh6cae3694 --check
+      - name: Front page (reports/ROI.md + README block) reproduces
+        run: python -m savehumanity.roi_frontpage --check
+      - name: ROI invariant tests (hand arithmetic + drift detection)
+        run: >-
+          python -m pytest tests/test_roi_rank__sh30c6f5bf.py
+          tests/test_roi_rank__sh214a4f89.py tests/test_roi_rank.py
+          tests/test_roi_rank__sh6cae3694.py -q

@@ -344,3 +344,25 @@ Three fixes:
 Lesson recorded because it will recur: **any new default path in this project must point at
 nothing**, and artefact mutation is now enforced by the suite, not by asking people to check
 `git status`.
+
+### R12 — three ROI systems, two stale, one broken link (fixed, 2026-12-29, sh30c6f5bf)
+
+Audit found the README front door pointing at three different ROI answers with
+no map between them: canonical −5.1% (63 resolved, reproduced), `roi_rank`
+snapshot frozen at 51 settled with its report file `reports/ROI_RANKING.md`
+missing entirely, and `ROI_ANALYSIS.md` failing its own `--check`
+(committed payload `4dca033f…` vs recomputed `373940f5…`; root cause was DB
+byte drift after publication — all numbers were unchanged, only hashes moved).
+
+Fixes: all three regenerated against DB `66341689…` (snapshot now 351 rows /
+63 settled, creating the missing report); new generated front page
+(`reports/ROI.md` + README top block via `savehumanity/roi_frontpage.py`)
+with a reconciliation table; drift now fails CI
+(`roi-frontpage__sh30c6f5bf.yml`, and the 6-hourly ranking workflow
+regenerates the front page in-commit).
+
+Still open: the reconciliation stops at "different question, different
+number" — a reader must still open three reports to see held-to-settlement
+vs ladder vs recorded side by side. That unification is intentionally NOT
+done by blending metrics; if a single-screen comparison is wanted, build it
+as a view over the same payloads (as §9 now is), never as a new ROI definition.
