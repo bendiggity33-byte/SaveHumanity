@@ -76,7 +76,7 @@ jobs:
           BR="${GITHUB_REF_NAME}"
           git config user.name "savehumanity-bot"
           git config user.email "bot@users.noreply.github.com"
-          for attempt in 1 2 3 4 5; do
+          for attempt in 1 2 3 4 5 6 7 8; do
             git fetch origin "$BR" || true
             git rebase --autostash "origin/$BR" || {
               git rebase --abort || true
@@ -89,7 +89,12 @@ jobs:
             if git push origin "HEAD:$BR"; then echo pushed; exit 0; fi
             sleep $((attempt * 5))
           done
-          echo "::warning::weather normals push failed after 5 attempts; artifacts kept as workflow artifact"
+          # Fail loudly: the 03:55Z run reported success while its push lost a
+          # race with a concurrent commit and no data landed (verified: the
+          # committed JSONL was unchanged). A silent no-op is worse than a red
+          # run, because the pipeline then looks like it collected nothing.
+          echo "::error::weather normals push failed after 8 attempts; collected data is in the workflow artifact only"
+          exit 1
       - name: Upload summary
         if: always()
         uses: actions/upload-artifact@v4
