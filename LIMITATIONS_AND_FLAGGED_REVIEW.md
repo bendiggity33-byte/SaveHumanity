@@ -180,3 +180,18 @@ PR #153 conflicted with main's SH-STRAT-006 merge (session 0a49a1c5): two indepe
 | L23 | sh9531e0ea cycle: sandbox egress blocks Kalshi demo hosts (curl HTTP 000) and no KALSHI_* env in sandbox; live collection/orders run only in GitHub Actions with secrets. Local run correctly produced NO_CREDENTIALS verdict + DB-state reports with 0 orders; seed candidates all REJECT (stale + synthetic provenance + execution-not-ready hard gates fail). Secret presence cannot be listed with sandbox token (403) — verified by the workflow's read-only auth step instead. | reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh9531e0ea.md; .github/workflows/cycle__sh9531e0ea.yml | Open — verify AUTHENTICATED verdict + ticks on first Actions run of cycle__sh9531e0ea. |
 | L24 | sh9531e0ea: player props DB rows are 100% synthetic seed (60/60 sample provenance, player_game_stats empty) — 9-of-10 parlays are reported but never bet (PROVENANCE hard gate). Verified official player-log ingestion is the blocker, owned by sports-data collectors. | reports/DAILY_PARLAYS__sh9531e0ea.md | Open — flagged for review. |
 | L23 | #134 fix LIVE-VERIFIED at resolver level (sh48710919, claim #253): dispatch-only probe run 52240000240 from Actions egress resolved the real NBA landing page (207,060B HTML) → 6 ak-static URLs → latest PDF 2026-12-28_01_15AM (85,708B, %PDF magic, pypdf 3 pages, revision 2026-12-28T06:15:00Z). Closes L20's external-dependency gap. Still pending: DB-side ingestion confirmation on next landed consolidated live cycle (unit-tested; cycle owned by #88 — old canonical-cycle superseded by 4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml, recent schedule runs mostly failure at probe time). No canonical code changed this session. | data/probe_injury_resolver__sh48710919.json; SESSION_LOG__sh48710919.md | Resolver live-verified; DB-ingestion confirmation awaits landed cycle. |
+
+## Session arena/b5c12721 (2026-12-28) — category expansion
+| # | Item | Evidence | Status |
+|---|---|---|---|
+| CAT-1 | No settlement ROI: `settlements` and `market_resolutions` are empty, so all category P&L is mark-to-market from recorded ticks | DB row counts | Open — highest priority (S4) |
+| CAT-2 | Elections markets absent from the DB though the public probe sees ~19,959 open | `reports/CATEGORY_REACHABILITY__sh41d75d7f.md` | Open (S2) |
+| CAT-3 | Weather: 0 real jumps, 0 NWS actuals; the only weather revision/event rows are synthetic `KXHIGH-SEED-DEMO` | `weather_actuals=0`, `weather_events` seed rows | Open (S5); sandbox cannot reach api.weather.gov |
+| CAT-4 | Stored `markets.category` is stale (11,500 rows as `Other`) | `reports/CATEGORY_AUDIT_2026-12-28__shb5c12721.md` §2 | Open (S1); audit re-derives categories |
+| CAT-5 | Gate G5 (clean jump) passes 0/3,024; post-hoc exploratory variant waives it | audit JSON `post_hoc_variants` | Open (S3) |
+| CAT-6 | Out-of-sample decay: ungated FADE hit rate 67.9% (dev) → 53.8% (test); gate-4 edge ≈0 out of sample | audit `dev_test_split` | Open — treat gate stacking as unproven (S6, S7) |
+| CAT-7 | Spec hash changed once (3eb735fd → 5a71cb70) when the clustered-t guard was added; no threshold changed | report §3 | Documented |
+| CAT-8 | 414/4,242 jumps have NEWS_FETCH_FAILED (HTTP 429/503) | `price_moves.news_status` | Open; removed by G8, not random |
+| CAT-9 | Sandbox egress allowlist excludes Kalshi and NWS, so no live category data was fetched in this session | sandbox policy | Documented; collection must run on the scheduled runner |
+| CAT-10 | Sandbox clock reads 2026-12-29T02:44Z UTC while the session date is 2026-12-28 | audit `generated_at` | Documented; reconcile before publishing |
+

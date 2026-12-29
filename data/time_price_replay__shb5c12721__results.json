@@ -1,0 +1,139 @@
+{
+  "session_id": "sh_b5c12721",
+  "generated_at": "2026-12-28T06:57:46.174153+00:00",
+  "jump_replay": {
+    "tickers_with_ticks": 7879,
+    "total_valid_ticks": 15479,
+    "total_moves": 4242,
+    "matched_with_subsequent_tick": 3024,
+    "unmatched_no_subsequent_tick": 1218,
+    "next_tick": {
+      "fade": {
+        "n": 3024,
+        "wins": 1924,
+        "win_rate_pct": 63.62,
+        "wilson_95_ci": [
+          0.6189,
+          0.6532
+        ],
+        "mean_pnl": 0.03734,
+        "cum_pnl": 112.915,
+        "max_drawdown": 2.97
+      },
+      "follow": {
+        "n": 3024,
+        "wins": 740,
+        "win_rate_pct": 24.47,
+        "wilson_95_ci": [
+          0.2297,
+          0.2603
+        ],
+        "mean_pnl": -0.03734,
+        "cum_pnl": -112.915,
+        "max_drawdown": 113.075
+      }
+    },
+    "final_tick": {
+      "fade": {
+        "n": 3024,
+        "wins": 1840,
+        "win_rate_pct": 60.85,
+        "wilson_95_ci": [
+          0.5909,
+          0.6257
+        ],
+        "mean_pnl": 0.03892,
+        "cum_pnl": 117.7,
+        "max_drawdown": 2.375
+      },
+      "follow": {
+        "n": 3024,
+        "wins": 645,
+        "win_rate_pct": 21.33,
+        "wilson_95_ci": [
+          0.1991,
+          0.2283
+        ],
+        "mean_pnl": -0.03892,
+        "cum_pnl": -117.7,
+        "max_drawdown": 117.86
+      }
+    },
+    "fade_final_by_bucket": {
+      "0.10-0.24": {
+        "n": 539,
+        "wins": 292,
+        "win_rate_pct": 54.17,
+        "wilson_95_ci": [
+          0.4995,
+          0.5834
+        ],
+        "mean_pnl": 0.02205,
+        "cum_pnl": 11.885,
+        "max_drawdown": 3.66
+      },
+      "0.25-0.39": {
+        "n": 411,
+        "wins": 223,
+        "win_rate_pct": 54.26,
+        "wilson_95_ci": [
+          0.4942,
+          0.5901
+        ],
+        "mean_pnl": 0.08032,
+        "cum_pnl": 33.01,
+        "max_drawdown": 1.59
+      },
+      ">=0.40": {
+        "n": 2074,
+        "wins": 1325,
+        "win_rate_pct": 63.89,
+        "wilson_95_ci": [
+          0.618,
+          0.6593
+        ],
+        "mean_pnl": 0.0351,
+        "cum_pnl": 72.805,
+        "max_drawdown": 2.4
+      }
+    },
+    "fade_final_by_direction": {
+      "DOWN": {
+        "n": 396,
+        "wins": 261,
+        "win_rate_pct": 65.91,
+        "wilson_95_ci": [
+          0.6111,
+          0.7041
+        ],
+        "mean_pnl": 0.16105,
+        "cum_pnl": 63.775,
+        "max_drawdown": 1.71
+      },
+      "UP": {
+        "n": 2628,
+        "wins": 1579,
+        "win_rate_pct": 60.08,
+        "wilson_95_ci": [
+          0.582,
+          0.6194
+        ],
+        "mean_pnl": 0.02052,
+        "cum_pnl": 53.925,
+        "max_drawdown": 2.395
+      }
+    }
+  },
+  "simulations": {
+    "total_simulations": 52,
+    "mean_estimator_a": 0.6426,
+    "mean_estimator_b": 0.5405,
+    "mean_disagreement": 0.1838,
+    "std_disagreement": 0.1217,
+    "max_disagreement": 0.3857,
+    "corr_estimator_a_b": -0.3275,
+    "corr_blended_market": 0.1952,
+    "mean_abs_inj_swing": 0.0203,
+    "max_abs_inj_swing": 0.0812
+  }
+}

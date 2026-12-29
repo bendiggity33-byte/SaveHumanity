@@ -1,0 +1,504 @@
+{
+  "session_id": "sh_b5c12721",
+  "generated_at": "2026-12-28T06:56:22.116601+00:00",
+  "dataset_summary": {
+    "total_signals": 193,
+    "real_signals": 89,
+    "synthetic_signals": 104
+  },
+  "strategies": [
+    {
+      "strategy_id": "S06_edge_and_agreement",
+      "description": "EDGE_EV + AGREEMENT gates passed",
+      "accepted_total": 27,
+      "accepted_pct": 13.989637305699482,
+      "accepted_real": 1,
+      "mean_ev_usd": 0.17022,
+      "std_ev_usd": 0.07674,
+      "ev_sharpe_proxy": 2.2181,
+      "mean_abs_edge": 0.18806,
+      "cumulative_expected_ev_usd": 4.5959,
+      "original_execute_overlap": 0
+    },
+    {
+      "strategy_id": "S10_real_only_8of10",
+      "description": "Non-synthetic + >=8/10 + EV > $0.00",
+      "accepted_total": 17,
+      "accepted_pct": 8.808290155440414,
+      "accepted_real": 17,
+      "mean_ev_usd": 0.09572,
+      "std_ev_usd": 0.04791,
+      "ev_sharpe_proxy": 1.9978,
+      "mean_abs_edge": 0.12908,
+      "cumulative_expected_ev_usd": 1.6272,
+      "original_execute_overlap": 0
+    },
+    {
+      "strategy_id": "S09_fresh_edge_ev05",
+      "description": "FRESHNESS + EDGE_EV + EV >= $0.05",
+      "accepted_total": 48,
+      "accepted_pct": 24.870466321243523,
+      "accepted_real": 17,
+      "mean_ev_usd": 0.13066,
+      "std_ev_usd": 0.07504,
+      "ev_sharpe_proxy": 1.7412,
+      "mean_abs_edge": 0.15372,
+      "cumulative_expected_ev_usd": 6.2716,
+      "original_execute_overlap": 0
+    },
+    {
+      "strategy_id": "S05_edge_ev_pos",
+      "description": "EDGE_EV gate passed and EV > $0.00",
+      "accepted_total": 59,
+      "accepted_pct": 30.569948186528496,
+      "accepted_real": 20,
+      "mean_ev_usd": 0.11953,
+      "std_ev_usd": 0.07586,
+      "ev_sharpe_proxy": 1.5756,
+      "mean_abs_edge": 0.14265,
+      "cumulative_expected_ev_usd": 7.0521,
+      "original_execute_overlap": 0
+    },
+    {
+      "strategy_id": "S02_high_conv_9of10",
+      "description": ">=9/10 validation gates passed",
+      "accepted_total": 8,
+      "accepted_pct": 4.1450777202072535,
+      "accepted_real": 8,
+      "mean_ev_usd": 0.0989,
+      "std_ev_usd": 0.06461,
+      "ev_sharpe_proxy": 1.5307,
+      "mean_abs_edge": 0.13219,
+      "cumulative_expected_ev_usd": 0.7912,
+      "original_execute_overlap": 0
+    },
+    {
+      "strategy_id": "S08_liq_risk_ev04",
+      "description": "LIQUIDITY + RISK_LIMITS + EV >= $0.04",
+      "accepted_total": 17,
+      "accepted_pct": 8.808290155440414,
+      "accepted_real": 7,
+      "mean_ev_usd": 0.07433,
+      "std_ev_usd": 0.04878,
+      "ev_sharpe_proxy": 1.5238,
+      "mean_abs_edge": 0.09867,
+      "cumulative_expected_ev_usd": 1.2637,
+      "original_execute_overlap": 0
+    },
+    {
+      "strategy_id": "S03_standard_8of10",
+      "description": ">=8/10 validation gates passed",
+      "accepted_total": 49,
+      "accepted_pct": 25.38860103626943,
+      "accepted_real": 24,
+      "mean_ev_usd": 0.09576,
+      "std_ev_usd": 0.09549,
+      "ev_sharpe_proxy": 1.0029,
+      "mean_abs_edge": 0.12823,
+      "cumulative_expected_ev_usd": 4.6925,
+      "original_execute_overlap": 0
+    },
+    {
+      "strategy_id": "S07_provenance_8of10",
+      "description": "PROVENANCE + >=8/10 gates passed",
+      "accepted_total": 24,
+      "accepted_pct": 12.435233160621761,
+      "accepted_real": 24,
+      "mean_ev_usd": 0.04915,
+      "std_ev_usd": 0.0845,
+      "ev_sharpe_proxy": 0.5817,
+      "mean_abs_edge": 0.09723,
+      "cumulative_expected_ev_usd": 1.1797,
+      "original_execute_overlap": 0
+    },
+    {
+      "strategy_id": "S04_relaxed_7of10",
+      "description": ">=7/10 validation gates passed",
+      "accepted_total": 123,
+      "accepted_pct": 63.73056994818653,
+      "accepted_real": 68,
+      "mean_ev_usd": 0.023,
+      "std_ev_usd": 0.11213,
+      "ev_sharpe_proxy": 0.2051,
+      "mean_abs_edge": 0.08635,
+      "cumulative_expected_ev_usd": 2.8287,
+      "original_execute_overlap": 0
+    },
+    {
+      "strategy_id": "S01_all_10_gates",
+      "description": "All 10/10 validation gates passed",
+      "accepted_total": 1,
+      "accepted_pct": 0.5181347150259067,
+      "accepted_real": 1,
+      "mean_ev_usd": 0.03532,
+      "std_ev_usd": null,
+      "ev_sharpe_proxy": null,
+      "mean_abs_edge": 0.06225,
+      "cumulative_expected_ev_usd": 0.0353,
+      "original_execute_overlap": 0
+    }
+  ],
+  "gate_sweep": [
+    {
+      "min_gates": 1,
+      "count": 193,
+      "pct_of_signals": 100.0,
+      "mean_ev_usd": -0.05381,
+      "positive_ev_share": 40.41,
+      "original_executes": 0
+    },
+    {
+      "min_gates": 2,
+      "count": 193,
+      "pct_of_signals": 100.0,
+      "mean_ev_usd": -0.05381,
+      "positive_ev_share": 40.41,
+      "original_executes": 0
+    },
+    {
+      "min_gates": 3,
+      "count": 193,
+      "pct_of_signals": 100.0,
+      "mean_ev_usd": -0.05381,
+      "positive_ev_share": 40.41,
+      "original_executes": 0
+    },
+    {
+      "min_gates": 4,
+      "count": 193,
+      "pct_of_signals": 100.0,
+      "mean_ev_usd": -0.05381,
+      "positive_ev_share": 40.41,
+      "original_executes": 0
+    },
+    {
+      "min_gates": 5,
+      "count": 193,
+      "pct_of_signals": 100.0,
+      "mean_ev_usd": -0.05381,
+      "positive_ev_share": 40.41,
+      "original_executes": 0
+    },
+    {
+      "min_gates": 6,
+      "count": 185,
+      "pct_of_signals": 95.85,
+      "mean_ev_usd": -0.04908,
+      "positive_ev_share": 42.16,
+      "original_executes": 0
+    },
+    {
+      "min_gates": 7,
+      "count": 123,
+      "pct_of_signals": 63.73,
+      "mean_ev_usd": 0.023,
+      "positive_ev_share": 53.66,
+      "original_executes": 0
+    },
+    {
+      "min_gates": 8,
+      "count": 49,
+      "pct_of_signals": 25.39,
+      "mean_ev_usd": 0.09576,
+      "positive_ev_share": 85.71,
+      "original_executes": 0
+    },
+    {
+      "min_gates": 9,
+      "count": 8,
+      "pct_of_signals": 4.15,
+      "mean_ev_usd": 0.0989,
+      "positive_ev_share": 100.0,
+      "original_executes": 0
+    },
+    {
+      "min_gates": 10,
+      "count": 1,
+      "pct_of_signals": 0.52,
+      "mean_ev_usd": 0.03532,
+      "positive_ev_share": 100.0,
+      "original_executes": 0
+    }
+  ],
+  "gate_rates": [
+    {
+      "gate_name": "RISK_LIMITS",
+      "pass_count": 42,
+      "fail_count": 151,
+      "pass_rate_pct": 21.76,
+      "mean_ev_when_pass": 0.12321,
+      "mean_ev_when_fail": -0.10304
+    },
+    {
+      "gate_name": "EDGE_EV",
+      "pass_count": 59,
+      "fail_count": 134,
+      "pass_rate_pct": 30.57,
+      "mean_ev_when_pass": 0.11953,
+      "mean_ev_when_fail": -0.13012
+    },
+    {
+      "gate_name": "PROVENANCE",
+      "pass_count": 89,
+      "fail_count": 104,
+      "pass_rate_pct": 46.11,
+      "mean_ev_when_pass": -0.03636,
+      "mean_ev_when_fail": -0.06873
+    },
+    {
+      "gate_name": "LIQUIDITY",
+      "pass_count": 91,
+      "fail_count": 102,
+      "pass_rate_pct": 47.15,
+      "mean_ev_when_pass": -0.01754,
+      "mean_ev_when_fail": -0.08616
+    },
+    {
+      "gate_name": "AGREEMENT",
+      "pass_count": 130,
+      "fail_count": 63,
+      "pass_rate_pct": 67.36,
+      "mean_ev_when_pass": -0.07099,
+      "mean_ev_when_fail": -0.01835
+    },
+    {
+      "gate_name": "EDGE_VS_MARKET",
+      "pass_count": 67,
+      "fail_count": 22,
+      "pass_rate_pct": 75.28,
+      "mean_ev_when_pass": -0.04157,
+      "mean_ev_when_fail": -0.0205
+    },
+    {
+      "gate_name": "FRESHNESS",
+      "pass_count": 170,
+      "fail_count": 23,
+      "pass_rate_pct": 88.08,
+      "mean_ev_when_pass": -0.05726,
+      "mean_ev_when_fail": -0.02829
+    },
+    {
+      "gate_name": "CONCENTRATION",
+      "pass_count": 193,
+      "fail_count": 0,
+      "pass_rate_pct": 100.0,
+      "mean_ev_when_pass": -0.05381,
+      "mean_ev_when_fail": null
+    },
+    {
+      "gate_name": "EVENT_INTEGRITY",
+      "pass_count": 89,
+      "fail_count": 0,
+      "pass_rate_pct": 100.0,
+      "mean_ev_when_pass": -0.03636,
+      "mean_ev_when_fail": null
+    },
+    {
+      "gate_name": "INJURY_RISK",
+      "pass_count": 104,
+      "fail_count": 0,
+      "pass_rate_pct": 100.0,
+      "mean_ev_when_pass": -0.06873,
+      "mean_ev_when_fail": null
+    },
+    {
+      "gate_name": "LUCK_BAND",
+      "pass_count": 104,
+      "fail_count": 0,
+      "pass_rate_pct": 100.0,
+      "mean_ev_when_pass": -0.06873,
+      "mean_ev_when_fail": null
+    },
+    {
+      "gate_name": "SAMPLE_MC",
+      "pass_count": 193,
+      "fail_count": 0,
+      "pass_rate_pct": 100.0,
+      "mean_ev_when_pass": -0.05381,
+      "mean_ev_when_fail": null
+    }
+  ],
+  "markets": {
+    "total_markets": 33472,
+    "by_category": [
+      {
+        "category": "NBA",
+        "count": 13107,
+        "pct": 39.16,
+        "with_volume": 526,
+        "with_open_interest": 523,
+        "linked_to_game": 3362
+      },
+      {
+        "category": "Other",
+        "count": 11500,
+        "pct": 34.36,
+        "with_volume": 1705,
+        "with_open_interest": 1705,
+        "linked_to_game": 0
+      },
+      {
+        "category": "NFL",
+        "count": 5529,
+        "pct": 16.52,
+        "with_volume": 201,
+        "with_open_interest": 197,
+        "linked_to_game": 1
+      },
+      {
+        "category": "NCAA Men's Basketball",
+        "count": 664,
+        "pct": 1.98,
+        "with_volume": 13,
+        "with_open_interest": 13,
+        "linked_to_game": 1
+      },
+      {
+        "category": "NCAA Football",
+        "count": 633,
+        "pct": 1.89,
+        "with_volume": 39,
+        "with_open_interest": 39,
+        "linked_to_game": 0
+      },
+      {
+        "category": "NCAA Women's Basketball",
+        "count": 631,
+        "pct": 1.89,
+        "with_volume": 1,
+        "with_open_interest": 0,
+        "linked_to_game": 0
+      },
+      {
+        "category": "NHL",
+        "count": 422,
+        "pct": 1.26,
+        "with_volume": 0,
+        "with_open_interest": 0,
+        "linked_to_game": 0
+      },
+      {
+        "category": "Crypto",
+        "count": 355,
+        "pct": 1.06,
+        "with_volume": 0,
+        "with_open_interest": 0,
+        "linked_to_game": 0
+      },
+      {
+        "category": "Esports",
+        "count": 271,
+        "pct": 0.81,
+        "with_volume": 0,
+        "with_open_interest": 0,
+        "linked_to_game": 0
+      },
+      {
+        "category": "Weather",
+        "count": 120,
+        "pct": 0.36,
+        "with_volume": 0,
+        "with_open_interest": 0,
+        "linked_to_game": 0
+      },
+      {
+        "category": "Baseball",
+        "count": 63,
+        "pct": 0.19,
+        "with_volume": 0,
+        "with_open_interest": 0,
+        "linked_to_game": 0
+      },
+      {
+        "category": "Soccer",
+        "count": 51,
+        "pct": 0.15,
+        "with_volume": 0,
+        "with_open_interest": 0,
+        "linked_to_game": 0
+      },
+      {
+        "category": "Intl Hockey",
+        "count": 50,
+        "pct": 0.15,
+        "with_volume": 0,
+        "with_open_interest": 0,
+        "linked_to_game": 0
+      },
+      {
+        "category": "Intl Basketball",
+        "count": 45,
+        "pct": 0.13,
+        "with_volume": 0,
+        "with_open_interest": 0,
+        "linked_to_game": 0
+      },
+      {
+        "category": "Cricket",
+        "count": 18,
+        "pct": 0.05,
+        "with_volume": 0,
+        "with_open_interest": 0,
+        "linked_to_game": 0
+      },
+      {
+        "category": "Mentions",
+        "count": 8,
+        "pct": 0.02,
+        "with_volume": 0,
+        "with_open_interest": 0,
+        "linked_to_game": 0
+      },
+      {
+        "category": "Culture",
+        "count": 3,
+        "pct": 0.01,
+        "with_volume": 0,
+        "with_open_interest": 0,
+        "linked_to_game": 0
+      },
+      {
+        "category": "Perps/Futures",
+        "count": 2,
+        "pct": 0.01,
+        "with_volume": 2,
+        "with_open_interest": 2,
+        "linked_to_game": 0
+      }
+    ]
+  },
+  "price_moves": {
+    "total_moves": 4242,
+    "up_moves": 3682,
+    "down_moves": 560,
+    "up_share_pct": 86.8,
+    "ge_010_count": 4242,
+    "ge_025_count": 3545,
+    "ge_040_count": 3018,
+    "mean_abs_move_usd": 0.4403,
+    "max_abs_move_usd": 0.995,
+    "news_status_breakdown": {
+      "NO_NEWS_FOUND": 3804,
+      "NEWS_FETCH_FAILED: HTTP Error 503: Service Unavailable": 387,
+      "NEWS_FETCH_FAILED: HTTP Error 429: Too Many Requests": 27,
+      "LINKED": 21,
+      "PENDING_NEWS_LOOKUP": 3
+    }
+  },
+  "trades": {
+    "total_trades": 10,
+    "status_counts": {
+      "closed": 2,
+      "resting": 8
+    },
+    "closed_with_pnl": 2,
+    "wins": 1,
+    "win_rate_pct": 50.0,
+    "wilson_95_ci": [
+      0.0945,
+      0.9055
+    ],
+    "cumulative_pnl_usd": -0.59,
+    "max_drawdown_usd": 1.25
+  }
+}

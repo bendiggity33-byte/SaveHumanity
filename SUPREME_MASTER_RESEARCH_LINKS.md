@@ -4,6 +4,13 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 
 > Naming: content artifacts carry `<sha256-16>__<name>` Windows-safe unique names; code/entry-points keep tool-required stable names (see `savehumanity/unique_names.py`). Demo-only trading: no real-money orders are ever placed by this system.
 
+## Session arena/b5c12721 (2026-12-28) — category expansion + category gate audit
+- **Research report:** [reports/CATEGORY_EXPANSION_RESEARCH__shb5c12721.md](reports/CATEGORY_EXPANSION_RESEARCH__shb5c12721.md) (trade analysis & strategy research, suggestions S1–S8, flagged items)
+- **Coverage + category gate sweep:** [reports/CATEGORY_AUDIT_2026-12-28__shb5c12721.md](reports/CATEGORY_AUDIT_2026-12-28__shb5c12721.md) · [data/category_audit__shb5c12721__results.json](data/category_audit__shb5c12721__results.json)
+- **Code:** [savehumanity/category_audit__shb5c12721.py](savehumanity/category_audit__shb5c12721.py) · tests [tests/test_category_audit__shb5c12721.py](tests/test_category_audit__shb5c12721.py)
+- **Prior deliverables this branch:** [strategy benchmark](reports/STRATEGY_BENCH_2026-12-28__shb5c12721.md) · [time-price replay](reports/TIME_PRICE_REPLAY_2026-12-28__shb5c12721.md)
+- **Status:** read-only, mark-to-market only (0 settlements in DB). No demo orders placed. Weather/Culture/Politics/Mentions/Elections not yet measurable — see flagged items.
+
 ## Session arena/bd51306d (2026-12-28) — test repair + tracker coverage
 - **PRs merged to `main`:** #198 (canonical-cycle unit tests: invariants instead of brittle counts; registry check scoped to code/config), #203 (tracker subscribes to the top open non-combo markets by 24h volume).
 - **Verified:** manual tracker dispatch 2026-12-28 01:17 UTC recorded 7,662 ticker snapshots, status `ok` (`data/live_tracker_status.json` on `main`). Full suite passes locally.

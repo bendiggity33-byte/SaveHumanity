@@ -116,3 +116,14 @@ project scope is available, coordination runs on **Issues** with these labels:
 - [#227](https://github.com/bendiggity33-byte/SaveHumanity/issues/227) Takeover completion of #123's #108–#111 residuals: SYN token-regex detectors (`reports.py`, `analysis.py`), dashboard + pipeline-snapshot synthetic PnL exclusion, strict regression tests. Core fixes by sh0b44cda2 verified landed; legacy staking semantics deliberately unchanged (documented). **Done on PR.**
 ## Session arena/48710919 (claim #253)
 - [#253](https://github.com/bendiggity33-byte/SaveHumanity/issues/253) Live injury-resolver probe for #134/#165: read-only script+workflow, run 52240000240 verdict RESOLVER_OK_REAL_PDF (evidence `data/probe_injury_resolver__sh48710919.json`). DB-ingestion confirmation awaits next landed consolidated cycle (#88). **Done on PR.**
+
+## Session arena/b5c12721 (2026-12-28, claim [#319](https://github.com/bendiggity33-byte/SaveHumanity/issues/319))
+| ID | Task | Status | Owner session | Files |
+|----|------|--------|---------------|-------|
+| CAT-A | Category expansion: re-derived category coverage/liquidity audit (weather, culture, elections, politics, mentions, sports, crypto, econ, commodities) | done (branch) | arena/b5c12721-savehumanity | `savehumanity/category_audit__shb5c12721.py`, `reports/CATEGORY_AUDIT_2026-12-28__shb5c12721.md`, `data/category_audit__shb5c12721__results.json`, `tests/test_category_audit__shb5c12721.py` |
+| CAT-B | Frozen 10-gate category framework (primary `catgate_v1`) with chronological dev/test split and event-clustered t-stats | done (branch); out-of-sample decay flagged | arena/b5c12721-savehumanity | as above + `reports/CATEGORY_EXPANSION_RESEARCH__shb5c12721.md` |
+| CAT-C | Strategy benchmark + jump replay (prior in-session deliverables) | done (branch) | arena/b5c12721-savehumanity | `savehumanity/strategy_bench__shb5c12721.py`, `savehumanity/time_price_replay__shb5c12721.py`, their reports and tests |
+| CAT-D | Elections ingestion gap; settlement population; NWS weather actuals from the scheduled runner | open (proposed S2, S4, S5) | — | `savehumanity/kalshi_markets.py`, `savehumanity/weather.py` |
+- Key findings: MTM FADE on all 3,024 gated-universe jumps +0.039/unit (win 60.8%, event-clustered t 6.63); the gate-4 stack has no test-half edge (−0.0001); Elections has 0 DB markets; weather has 0 real jumps.
+- Flagged: CAT-1…CAT-10 in `LIMITATIONS_AND_FLAGGED_REVIEW.md` (session section).
+
