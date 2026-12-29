@@ -38,14 +38,17 @@ best signals by ROI. Three new artefacts do exactly that (nothing existing was r
   `.github/workflows/h2f9a7c3d15__roi_ranking.yml` (backfill → regenerate → verify, build
   fails on drift).
 
-First measured result on the canonical DB (2026-12-29): **51 resolved / 126 pending /
-120 synthetic-excluded** of 297 stored signals → **−$1.33 net on $26.33 staked, ROI −5.1%,
-p=0.69**, i.e. indistinguishable from zero. The honest read is the interesting part: the
-model *did* beat the price on calibration (Brier 0.2048 vs 0.2138, log-loss 0.6001 vs 0.6146,
-realized 49.0% vs market 48.0%), and the fees plus paying above the model's edge still turned
+First measured result on the canonical DB (2026-12-29): **63 resolved / 114 pending /
+120 synthetic-excluded** of 297 stored signals → **−$1.65 net on $32.65 staked, ROI −5.1%,
+p=0.65**, i.e. indistinguishable from zero. The honest read is the interesting part: the
+model *did* beat the price on calibration (Brier 0.2048 vs 0.2138, log-loss 0.6001 vs 0.6146
+on the 51-signal sample; realized 49.2% vs market), and the fees plus paying above the model's edge still turned
 the book negative. Gate diagnostics say `edge_ev` (+42.7 pts ROI edge) and `risk_limits`
 (+36.8) carry the signal while `edge_vs_market` (−20.4) is currently counter-productive —
-each labelled with how much sample stands behind it.
+each labelled with how much sample stands behind it. Growing the sample from 51 to 63 (the
+scheduled backfill) immediately deflated one of those hints: the `$0.50–0.70` band went from
++17.3% at n=16 to −1.0% at n=19, which is exactly why every band under 30 signals is labelled
+`DIRECTIONAL` and sorted below the real ranking.
 
 **Cross-check:** the independent module `savehumanity/roi_rank.py` (session sh2d33ae93,
 flat-stake with `Config.fee_rate`, Bonferroni) reports **−5.2%** on the same 51 signals while
