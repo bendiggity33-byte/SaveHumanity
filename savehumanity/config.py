@@ -6,6 +6,15 @@ import os
 from dataclasses import dataclass, field
 
 # --- Kalshi (DEMO ONLY — real-money trading is hard-disabled) ---
+# Kalshi split REST reads from writes on 2026-12-24 and stopped accepting
+# GETs on the dedicated Demo trading host on 2026-12-28.  Keep the two roles
+# explicit: every GET (public or authenticated) uses READ_URLS; POST/PUT/
+# DELETE use BASE_URLS.  The shared host remains a compatibility option for
+# both roles, but the dedicated read-only host must never receive a write.
+KALSHI_DEMO_READ_URLS = [
+    "https://external-api-read.demo.kalshi.co/trade-api/v2",
+    "https://demo-api.kalshi.co/trade-api/v2",
+]
 KALSHI_DEMO_BASE_URLS = [
     "https://external-api.demo.kalshi.co/trade-api/v2",
     "https://demo-api.kalshi.co/trade-api/v2",

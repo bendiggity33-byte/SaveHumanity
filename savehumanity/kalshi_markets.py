@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 import time
 
-from .config import Config, KALSHI_DEMO_BASE_URLS, categorize_series
+from .config import Config, KALSHI_DEMO_READ_URLS, categorize_series
 
 # Series-prefix -> league. Conservative: anything not listed stays None (unclassified).
 # TODO(verify): confirm each prefix against the official Kalshi series list before relying on it.
@@ -150,20 +150,32 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
     series ahead of it in the global listing. Per-series failures are
     logged and never abort the run."""
     from .db import log_limitation
-    base_url = getattr(client, "base_url", None)
-    if base_url is not None:
+    write_url = getattr(client, "base_url", None)
+    read_url = getattr(client, "read_base_url", None)
+    if read_url is not None or write_url is not None:
         try:
             from .kalshi_client import _assert_demo_base_url
-            base_url = _assert_demo_base_url(base_url)
+            # The ingest is a GET, so its provenance URL must be the validated
+            # READ destination.  Still validate the write role when present so
+            # a client with one poisoned role cannot pass the money path guard.
+            if read_url is not None:
+                base_url = _assert_demo_base_url(read_url, purpose="read")
+                if write_url is not None:
+                    _assert_demo_base_url(write_url, purpose="write")
+            else:
+                # Backwards-compatible offline fakes expose only base_url.
+                # Real KalshiClient instances always expose read_base_url.
+                base_url = _assert_demo_base_url(write_url, purpose="write")
         except Exception as e:
             summary.setdefault("errors", []).append(f"refused non-demo market client: {e}")
             log_limitation(conn, "kalshi", f"non-demo market client refused: {e}",
-                           "no market fetch or ingestion performed", "use an exact Kalshi demo base URL", status="open")
+                           "no market fetch or ingestion performed",
+                           "use exact separate Kalshi demo read and write base URLs", status="open")
             return 0
     else:
         # Offline fake clients in tests do not implement a transport.  Real
-        # pipeline clients always carry an exact validated demo base URL.
-        base_url = KALSHI_DEMO_BASE_URLS[0]
+        # pipeline clients always carry exact validated demo read/write URLs.
+        base_url = KALSHI_DEMO_READ_URLS[0]
     ts = time.time()
     try:
         raw, pages, truncated = fetch_open_markets(client, max_pages=max_pages)

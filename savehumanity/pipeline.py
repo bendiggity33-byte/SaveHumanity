@@ -682,7 +682,9 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
     if kalshi_client is not None and (mode == "live" or hasattr(kalshi_client, "base_url")):
         try:
             from .kalshi_client import _assert_demo_base_url
-            _assert_demo_base_url(getattr(kalshi_client, "base_url", None))
+            _assert_demo_base_url(getattr(kalshi_client, "base_url", None), purpose="write")
+            if hasattr(kalshi_client, "read_base_url"):
+                _assert_demo_base_url(kalshi_client.read_base_url, purpose="read")
         except Exception:
             execution_ready = False
     gates = evaluate_gates(
