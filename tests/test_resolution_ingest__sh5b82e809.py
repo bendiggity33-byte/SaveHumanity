@@ -48,9 +48,13 @@ def test_per_series_settled_pulls_store_game_resolutions(tmp_path):
             for r in conn.execute("SELECT * FROM market_resolutions")}
     assert rows["KXNBAGAME-26DEC26LALBOS-LAL"] == "yes"
     assert rows["KXUSDZAR15M-26DEC280200-30"] == "no"
-    # every sports full-game series got its own settled pull
+    # every sports full-game series got its own settled pull (session
+    # arena/2f20767d extended the DEFAULT sweep to the verified non-sports
+    # research series — RESEARCH_RESOLUTION_SERIES — so the assertion is
+    # now superset-based; sports coverage is unchanged)
     pulled = {c["series_ticker"] for c in client.calls if c["series_ticker"]}
-    assert pulled == set(SPORTS_FULLGAME_SERIES)
+    assert set(SPORTS_FULLGAME_SERIES) <= pulled
+    assert "KXTRUTHSOCIAL" in pulled and "KXTRUMPACT" in pulled
     assert all(c["status"] == "settled" for c in client.calls)
     assert summary["errors"] == []
     conn.close()

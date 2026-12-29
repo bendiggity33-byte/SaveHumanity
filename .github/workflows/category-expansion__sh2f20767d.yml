@@ -1,0 +1,90 @@
+name: Category expansion research cycle (weather/politics/mentions/culture/crypto/econ)
+# UID: category-expansion__sh2f20767d
+# Session arena/2f20767d-savehumanity ("Kalshi github 4.0" expansion).
+# Read-only research companion to the canonical cycle: verifies the frozen
+# category-expansion pre-registration, runs the per-category gate tournament
+# on the committed DB (mode=ro), and commits ONLY the text/JSON artifacts.
+# It never writes data/savehumanity.db (the canonical cycle owns the DB),
+# never places orders, and shares the `savehumanity-write` concurrency
+# group so artifact commits cannot race the canonical cycle.
+# DEMO ONLY: KALSHI_KEY_ID / KALSHI_PRIVATE_KEY are the demo keypair;
+# real-money hosts are hard-disabled in savehumanity/config.py.
+on:
+  schedule:
+    - cron: "30 5 * * *"  # daily 05:30 UTC, after the canonical hourly cycle settles
+  workflow_dispatch:
+    inputs:
+      synthetic_n:
+        description: "Synthetic-study candidates per category"
+        type: string
+        default: "400"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
+jobs:
+  category-sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Unit tests (offline, no secrets needed)
+        run: python -m pytest tests/test_category_expansion__sh2f20767d.py tests/test_gates.py tests/test_system.py -q
+      - name: Verify frozen pre-registration hash (abort on mismatch)
+        run: |
+          python3 - << 'PYEOF'
+          import hashlib, pathlib, sys
+          p = pathlib.Path("strategies_prereg/SH-CATEGORY-EXPANSION__sh2f20767d_v1.json")
+          side = p.with_suffix(".json.sha256").read_text().strip().split()[0]
+          digest = hashlib.sha256(p.read_bytes()).hexdigest()
+          print("prereg sha256:", digest, "sidecar_ok:", digest == side)
+          sys.exit(0 if digest == side else 1)
+          PYEOF
+      - name: Read-only Kalshi DEMO auth check FIRST (never trades; failure never aborts)
+        continue-on-error: true
+        run: |
+          python -m savehumanity.pipeline --mode auth-check > /tmp/auth.json 2>/tmp/auth.err || true
+          python3 -c "import json; d=json.load(open('/tmp/auth.json')); print('authenticated:', bool(d.get('authenticated')))"
+      - name: Category sweep (read-only DB; synthetic study is seeded and labelled)
+        run: |
+          N="${{ inputs.synthetic_n || '400' }}"
+          python -m savehumanity.category_sweep --synthetic-n "$N"
+      - name: Commit sweep artifacts (text/JSON only — never the DB) [skip ci]
+        if: always()
+        run: |
+          git config user.name "savehumanity-canonical[bot]"
+          git config user.email "savehumanity-canonical[bot]@users.noreply.github.com"
+          BR="${GITHUB_REF_NAME}"
+          mkdir -p /tmp/catart/reports /tmp/catart/data
+          cp -f reports/CATEGORY_EXPANSION_AND_GATE_TOURNAMENT__sh2f20767d.md /tmp/catart/reports/ 2>/dev/null || true
+          cp -f data/category_sweep__sh2f20767d.json /tmp/catart/data/ 2>/dev/null || true
+          cp -f data/category_sweep_history__sh2f20767d.jsonl /tmp/catart/data/ 2>/dev/null || true
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin "$BR" || { sleep $((attempt * 5)); continue; }
+            git reset --hard "origin/$BR" >/dev/null 2>&1 || true
+            cp -f /tmp/catart/reports/CATEGORY_EXPANSION_AND_GATE_TOURNAMENT__sh2f20767d.md reports/ 2>/dev/null || true
+            cp -f /tmp/catart/data/category_sweep__sh2f20767d.json data/ 2>/dev/null || true
+            cp -f /tmp/catart/data/category_sweep_history__sh2f20767d.jsonl data/ 2>/dev/null || true
+            git add reports/CATEGORY_EXPANSION_AND_GATE_TOURNAMENT__sh2f20767d.md data/category_sweep__sh2f20767d.json data/category_sweep_history__sh2f20767d.jsonl || true
+            if git diff --cached --quiet; then echo "No changes to commit."; exit 0; fi
+            git commit -q -m "chore: category sweep $(date -u +%Y-%m-%dT%H:%M:%SZ) [demo-only, sh2f20767d] [skip ci]" || true
+            if git push origin "HEAD:$BR"; then echo "pushed (attempt $attempt)"; exit 0; fi
+            echo "push raced on attempt $attempt; re-overlaying on latest origin"
+            sleep $((attempt * 5))
+          done
+          echo "::warning::category sweep artifact push failed after 6 attempts; artifacts retained in workflow logs"
