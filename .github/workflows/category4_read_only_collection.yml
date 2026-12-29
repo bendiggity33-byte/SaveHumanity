@@ -10,6 +10,15 @@ on:
         description: Seconds between unsigned DEMO market GETs
         default: "0.05"
         required: false
+  # GitHub dispatches workflows by name from the default branch.  This
+  # branch-scoped push trigger starts the collector from this arena branch;
+  # output commits touch only data/category4 and cannot retrigger it.
+  push:
+    branches: ["arena/30057116-savehumanity"]
+    paths:
+      - ".github/workflows/category4_read_only_collection.yml"
+      - "savehumanity/category4.py"
+      - "tests/test_category4.py"
 permissions:
   contents: write
 concurrency:
