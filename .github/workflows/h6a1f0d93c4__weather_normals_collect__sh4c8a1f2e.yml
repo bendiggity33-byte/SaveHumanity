@@ -12,6 +12,16 @@ name: Weather normals collection (ERA5 climatology)
 #   weather_normals        p_rain_day + year-level bootstrap SE per (city, month)
 #   reports/WEATHER_NORMALS_COLLECTION.md, data/weather_normals_collection__*.json
 on:
+  # workflow_dispatch needs the file to exist on the DEFAULT branch before the
+  # API will accept it, so this branch also triggers itself on push to the
+  # collector inputs. That keeps collection possible from a working branch
+  # without merging anything.
+  push:
+    branches: ["arena/00b08ac8-savehumanity"]
+    paths:
+      - "scripts/h6a1f0d93c4__collect_weather_normals.py"
+      - "data/weather_city_coords__sh4c8a1f2e.json"
+      - ".github/workflows/h6a1f0d93c4__weather_normals_collect__sh4c8a1f2e.yml"
   schedule:
     - cron: "23 6 * * 1"        # Mondays 06:23 UTC
   workflow_dispatch:
