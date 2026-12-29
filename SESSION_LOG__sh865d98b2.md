@@ -71,3 +71,39 @@ default + allowlist), `arena_11840982/research_core__3810383b529b.py` (default).
   by PROVENANCE and settled evidence — untouched).
 - Live end-to-end verification runs only in GitHub Actions (sandbox egress blocked to Kalshi);
   see LIMITATIONS.
+
+## Live verification addendum (2026-12-29)
+
+**Read-only demo auth check — LIVE GREEN on this branch.**
+Workflow `demo-auth-check (read-only)` (run #52436780913, branch
+arena/865d98b2-savehumanity): every step `success` — checkout, setup-python,
+crypto deps, `Read-only demo auth check`, sanitized publish, connection log
+upload. This is the read-only gate the canonical cycle runs before any
+execution; it now routes through the read host (`external-api-read.demo.kalshi.co`)
+and passes.
+
+**Canonical cycle (mode=collect) — NOT GREEN; flagged for review, not papered over.**
+Dispatched twice at 2026-12-29T03:00:36Z (run #52437533206) and
+2026-12-29T03:21:25Z (run #52440274647): both failed deterministically in the
+step `Unit tests (offline, no secrets needed)` (`python -m pytest tests/ -q`,
+66–88s into the job), with every later step skipped. The canonical workflow has
+also failed at this same step throughout today for OTHER branches and for
+`main` (runs #52435263369 [02:43 branch a4989387], #52434909422 [02:40 branch
+d76ebae8], #52434555873/#52417114318/#52408959858/#52402789947/#52395593182/
+#52387717903 — all `main`) — i.e. this is a systemic, pre-existing failure of
+the consolidated workflow, NOT caused by this session.
+
+Reproduction locally: `.venv/bin/python -m pytest tests/ -q` (and an identical
+fresh clone + fresh venv from PyPI, same requirements.txt, same Python 3.11)
+both pass with **1534 passed, 1 skipped, 4 xfailed, 5 xpassed** (~115s). The
+~66–88s in-CI failure and the absence of a downloadable CI log (results
+receiver EOF in this sandbox) prevent a root cause assignment. Repro does NOT
+verify: the DB/ledger write paths and the commit/artifact steps were never
+exercised in CI (they are `skip`ped when unit tests fail).
+
+**sh_c3c1f71f data-refresh run #52430758909 (main, 2026-12-29T02:08:55Z)** —
+failure with no step-level detail visible (logs unavailable). That workflow
+(official schedule/stats/injuries/weather) imports `sh_c3c1f71f/sportsdata__
+d678f485967f.py` (GET-only kalshi-demo URL at line 61 still on the trading
+host, out of this session's scope per user instruction). Flagged, not silently
+repaired.
