@@ -1,0 +1,39 @@
+{
+  "audit_rows": 372,
+  "credentials_used": false,
+  "execution_policy": "PAPER_RESEARCH_ONLY_NO_ORDERS_UNSIGNED_DEMO_GET",
+  "freshness_note": "retrieved_at is collection time; settlement_ts is the exchange settlement time; detected_at remains the replay cutoff",
+  "generated_at": "2026-12-29T02:49:21.298526Z",
+  "input": {
+    "path": "data/sh8b3f2a9c_74c494d2_resolutions.jsonl",
+    "sha256": "e4f6423b014d6bc3980523db1db9363360cd7bff27fb1987b6c4b7e110fddf80"
+  },
+  "input_rows": 372,
+  "orders_placed": 0,
+  "outputs": {
+    "audit": "data/category4/category4_audit__sh-089c355973921cc1.jsonl",
+    "verified": "data/category4/category4_verified_resolutions__sh-089c355973921cc1.jsonl"
+  },
+  "prior_verified": {
+    "path": "data/strategy_lab/verified_resolutions.jsonl",
+    "rows": 58
+  },
+  "requests_made": 314,
+  "schema": "category4.collection.v1",
+  "settlement_first_ts": 1798244103.985399,
+  "settlement_last_ts": 1798422304.663832,
+  "source_base_url": "https://demo-api.kalshi.co/trade-api/v2",
+  "unverified_reasons": {},
+  "verification_counts": {
+    "verified": 58,
+    "verified_exchange": 314
+  },
+  "verified_by_category": {
+    "Crypto": 218,
+    "NBA": 34,
+    "NFL": 24,
+    "Weather": 96
+  },
+  "verified_rows": 372,
+  "verified_sha256": "089c355973921cc164bf084030325080b3ea7e900287f5825067527d1eb41ee8"
+}
