@@ -1,6 +1,6 @@
 {
   "mode": "collect",
-  "ts": 1798570610.1987894,
+  "ts": 1798573194.5299244,
   "signals": 0,
   "bets": 0,
   "rejections": 0,
@@ -10,72 +10,72 @@
   "preregistrations": [
     {
       "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
-      "frozen_at": 1798570610.198922,
+      "frozen_at": 1798573194.5301154,
       "sha256": "0a1aa37f46fdd4c8053fb94a4c16badb54f01be61d728546dc2223fd3db0394a"
     },
     {
       "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
-      "frozen_at": 1798570610.2010877,
+      "frozen_at": 1798573194.5321672,
       "sha256": "80ed6c5810cff057f1e0932bc2ef49be141827fbbbba055c33015d63b7dc8756"
     },
     {
       "strategy_id": "SH-STRAT-003-parlay-rho-9of10-v2",
-      "frozen_at": 1798570610.2030604,
+      "frozen_at": 1798573194.5340645,
       "sha256": "cc37f0708458980c9d06446645c3d87fd5b79e42104c5fa2e3f38a259b631eb7"
     },
     {
       "strategy_id": "SH-STRAT-004-weather-revision-drift-v2",
-      "frozen_at": 1798570610.2054024,
+      "frozen_at": 1798573194.5361397,
       "sha256": "80f9ec7edeb0461fad0c17f4967cb1c639bd12d9a7dbc4d32126deeb9d561c97"
     },
     {
       "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
-      "frozen_at": 1798570610.2072716,
+      "frozen_at": 1798573194.5378866,
       "sha256": "85858273d8777057cd74415a14be2630a886a47ccfc5501cb6af527097787466"
     },
     {
       "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
-      "frozen_at": 1798570610.2097805,
+      "frozen_at": 1798573194.5398173,
       "sha256": "289a6e0bc6f362e25f79ad3826c72cfdc3ce7ec3dee1d9dec879fd8fc2a78a93"
     },
     {
       "strategy_id": "SH-STRAT-006-market-slate-neutral-fullgame-v2",
-      "frozen_at": 1798570610.211758,
+      "frozen_at": 1798573194.5436053,
       "sha256": "4fdc651e1a036bb013e27a7a50e62d1dd1b260d0733efe483d44805531a26937"
     }
   ],
   "ledger_verify": {
     "ok": true,
-    "entries": 3046,
+    "entries": 3116,
     "first_bad_seq": null,
     "reason": ""
   },
   "kalshi_sports_series_fetched": {
-    "KXNBAGAME": 68,
+    "KXNBAGAME": 70,
     "KXNFLGAME": 40,
     "KXNCAAFGAME": 36,
-    "KXNCAAMBGAME": 334,
-    "KXNCAAWBGAME": 330
+    "KXNCAAMBGAME": 374,
+    "KXNCAAWBGAME": 358
   },
-  "kalshi_market_payload_sha256": "d444f3c124cc2ff2e74c5cd4c0d0f0a424bfd9ce59f6160c78d9d21a091d1c2e",
-  "kalshi_markets_fetched": 4804,
+  "kalshi_market_payload_sha256": "3b49a4bc22b32c9135c7ec0786e003ea0a0fdc349edc42feaac85fd84e24d47d",
+  "kalshi_markets_fetched": 4806,
   "kalshi_market_pages": 20,
-  "price_ticks_recorded": 2000,
-  "price_ticks_skipped_no_book": 62624,
-  "price_moves_flagged": 6,
+  "price_ticks_recorded": 2039,
+  "price_ticks_skipped_no_book": 66496,
+  "price_moves_flagged": 5,
   "price_move_scan": {
-    "scanned": 27521,
-    "logged": 6,
+    "scanned": 27576,
+    "logged": 5,
     "warmup": 2,
-    "open_book": 179,
+    "open_book": 180,
     "young_series": 0,
-    "below_threshold": 1622,
-    "duplicate": 34,
+    "below_threshold": 1645,
+    "duplicate": 39,
     "no_price": 2649,
-    "thin_series": 23029
+    "thin_series": 23056
   },
   "db_compaction": {
     "ran": false,
-    "bytes_before": 32428032
+    "bytes_before": 33808384
   }
 }
