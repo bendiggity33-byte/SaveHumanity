@@ -1,0 +1,3177 @@
+{
+  "session": "a4989387",
+  "generated_at": "2026-12-29T02:45:47.424457+00:00",
+  "db_path": "data/savehumanity.db",
+  "audit": {
+    "table_counts": {
+      "games": 41,
+      "ingestions": 56,
+      "injuries": 20,
+      "injury_diffs": 0,
+      "ledger": 1922,
+      "limitations_log": 109,
+      "market_resolutions": 600,
+      "markets": 37472,
+      "meta": 1,
+      "player_game_stats": 0,
+      "players": 60,
+      "portfolio_snapshots": 14,
+      "preregistrations": 11,
+      "price_moves": 4244,
+      "price_ticks": 39966,
+      "research_log": 0,
+      "settlements": 0,
+      "signals": 243,
+      "simulations": 56,
+      "sqlite_sequence": 15,
+      "suggestions": 14,
+      "team_abbreviations": 30,
+      "team_stats": 42,
+      "trades": 19,
+      "validation_gates": 2430,
+      "weather_actuals": 0,
+      "weather_events": 6,
+      "weather_revisions": 18
+    },
+    "markets_total": 37472,
+    "markets_usable_price": 3400,
+    "markets_usable_share": 0.0907,
+    "markets_dead_book_rows": 34375,
+    "verified_games": 0,
+    "estimator_c_null_of_sims": "56/56",
+    "signals_x_resolutions_overlap": 0,
+    "tickers_by_tick_count_head": [
+      {
+        "c": 1,
+        "n_tickers": 1
+      },
+      {
+        "c": 1,
+        "n_tickers": 1
+      },
+      {
+        "c": 1,
+        "n_tickers": 1
+      },
+      {
+        "c": 1,
+        "n_tickers": 1
+      },
+      {
+        "c": 1,
+        "n_tickers": 1
+      },
+      {
+        "c": 2,
+        "n_tickers": 2
+      },
+      {
+        "c": 2,
+        "n_tickers": 2
+      },
+      {
+        "c": 2,
+        "n_tickers": 2
+      }
+    ],
+    "price_moves_with_news_url": 21,
+    "signals_by_decision": [
+      {
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "decision": "REJECT",
+        "n": 77
+      },
+      {
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "decision": "REJECT",
+        "n": 35
+      },
+      {
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
+        "decision": "REJECT",
+        "n": 32
+      },
+      {
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
+        "decision": "REJECT",
+        "n": 32
+      },
+      {
+        "strategy_id": "SH-STRAT-001-fullgame-dual-estimator",
+        "decision": "REJECT",
+        "n": 24
+      },
+      {
+        "strategy_id": "SH-STRAT-002-player-prop-edge-z",
+        "decision": "REJECT",
+        "n": 24
+      },
+      {
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "decision": "BET",
+        "n": 12
+      },
+      {
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "decision": "BET",
+        "n": 7
+      }
+    ],
+    "trades_by_status": [
+      {
+        "status": "closed",
+        "n": 2
+      },
+      {
+        "status": "executed",
+        "n": 15
+      },
+      {
+        "status": "resting",
+        "n": 2
+      }
+    ],
+    "markets_by_category": [
+      {
+        "category": "NBA",
+        "n": 13793
+      },
+      {
+        "category": "NFL",
+        "n": 5529
+      },
+      {
+        "category": "Crypto",
+        "n": 3822
+      },
+      {
+        "category": "Finance",
+        "n": 2792
+      },
+      {
+        "category": "Multivariate (MVE)",
+        "n": 1959
+      },
+      {
+        "category": "Esports",
+        "n": 1593
+      },
+      {
+        "category": "Soccer",
+        "n": 1339
+      },
+      {
+        "category": "Economics",
+        "n": 1070
+      },
+      {
+        "category": "Intl Basketball",
+        "n": 883
+      },
+      {
+        "category": "NHL",
+        "n": 775
+      },
+      {
+        "category": "Weather",
+        "n": 687
+      },
+      {
+        "category": "NCAA Men's Basketball",
+        "n": 664
+      },
+      {
+        "category": "NCAA Football",
+        "n": 633
+      },
+      {
+        "category": "NCAA Women's Basketball",
+        "n": 631
+      },
+      {
+        "category": "Culture",
+        "n": 336
+      }
+    ],
+    "team_stats_by_source": [
+      {
+        "league": "NBA",
+        "source": "SEED_SYNTHETIC",
+        "n": 8,
+        "min_gp": 30,
+        "max_gp": 30
+      },
+      {
+        "league": "NBA",
+        "source": "site.api.espn.com (Tier B fallback)",
+        "n": 30,
+        "min_gp": 82,
+        "max_gp": 82
+      },
+      {
+        "league": "NCAA Men's Basketball",
+        "source": "SEED_SYNTHETIC",
+        "n": 2,
+        "min_gp": 24,
+        "max_gp": 24
+      },
+      {
+        "league": "NFL",
+        "source": "SEED_SYNTHETIC",
+        "n": 2,
+        "min_gp": 14,
+        "max_gp": 14
+      }
+    ]
+  },
+  "estimator_c_backfill": {
+    "n_sims": 56,
+    "recomputed": 56,
+    "skipped_unmapped": 0,
+    "stored_c_nonnull": 0,
+    "mean_dis_ab": 0.1837,
+    "mean_dis_ac": 0.073,
+    "mean_dis_bc": 0.1776,
+    "mean_max_pairwise_3way": 0.2171,
+    "rows": [
+      {
+        "sim_id": 1,
+        "game_id": "SEED-NBA-20261226-AUR-EMP",
+        "home": "Aurora Aces",
+        "away": "Empire Statesmen",
+        "p_a": 0.621,
+        "p_b": 0.5128,
+        "p_c_recomputed": 0.5267,
+        "p_c_stored": null,
+        "dis_ab": 0.1082,
+        "dis_ac": 0.0943,
+        "dis_bc": 0.0139,
+        "max_pairwise_3way": 0.1082
+      },
+      {
+        "sim_id": 2,
+        "game_id": "SEED-NFL-20261227-MTN-SUM",
+        "home": "Mountain Lions",
+        "away": "Summit Peaks",
+        "p_a": 0.6868,
+        "p_b": 0.3011,
+        "p_c_recomputed": 0.6294,
+        "p_c_stored": null,
+        "dis_ab": 0.3857,
+        "dis_ac": 0.0575,
+        "dis_bc": 0.3282,
+        "max_pairwise_3way": 0.3857
+      },
+      {
+        "sim_id": 3,
+        "game_id": "SEED-NBA-20261227-HAR-LAK",
+        "home": "Harbor City Tides",
+        "away": "Lakeside Otters",
+        "p_a": 0.5248,
+        "p_b": 0.6881,
+        "p_c_recomputed": 0.3912,
+        "p_c_stored": null,
+        "dis_ab": 0.1633,
+        "dis_ac": 0.1336,
+        "dis_bc": 0.2969,
+        "max_pairwise_3way": 0.2969
+      },
+      {
+        "sim_id": 4,
+        "game_id": "SEED-NCAA-20261228-GLK-PAC",
+        "home": "Great Lakes Whitecaps",
+        "away": "Pacific Current",
+        "p_a": 0.7378,
+        "p_b": 0.6599,
+        "p_c_recomputed": 0.7312,
+        "p_c_stored": null,
+        "dis_ab": 0.0779,
+        "dis_ac": 0.0066,
+        "dis_bc": 0.0713,
+        "max_pairwise_3way": 0.0779
+      },
+      {
+        "sim_id": 5,
+        "game_id": "SEED-NBA-20261226-AUR-EMP",
+        "home": "Aurora Aces",
+        "away": "Empire Statesmen",
+        "p_a": 0.621,
+        "p_b": 0.5128,
+        "p_c_recomputed": 0.5267,
+        "p_c_stored": null,
+        "dis_ab": 0.1082,
+        "dis_ac": 0.0943,
+        "dis_bc": 0.0139,
+        "max_pairwise_3way": 0.1082
+      },
+      {
+        "sim_id": 6,
+        "game_id": "SEED-NFL-20261227-MTN-SUM",
+        "home": "Mountain Lions",
+        "away": "Summit Peaks",
+        "p_a": 0.6868,
+        "p_b": 0.3011,
+        "p_c_recomputed": 0.6294,
+        "p_c_stored": null,
+        "dis_ab": 0.3857,
+        "dis_ac": 0.0575,
+        "dis_bc": 0.3282,
+        "max_pairwise_3way": 0.3857
+      },
+      {
+        "sim_id": 7,
+        "game_id": "SEED-NBA-20261227-HAR-LAK",
+        "home": "Harbor City Tides",
+        "away": "Lakeside Otters",
+        "p_a": 0.5248,
+        "p_b": 0.6881,
+        "p_c_recomputed": 0.3912,
+        "p_c_stored": null,
+        "dis_ab": 0.1633,
+        "dis_ac": 0.1336,
+        "dis_bc": 0.2969,
+        "max_pairwise_3way": 0.2969
+      },
+      {
+        "sim_id": 8,
+        "game_id": "SEED-NCAA-20261228-GLK-PAC",
+        "home": "Great Lakes Whitecaps",
+        "away": "Pacific Current",
+        "p_a": 0.7378,
+        "p_b": 0.6599,
+        "p_c_recomputed": 0.7312,
+        "p_c_stored": null,
+        "dis_ab": 0.0779,
+        "dis_ac": 0.0066,
+        "dis_bc": 0.0713,
+        "max_pairwise_3way": 0.0779
+      },
+      {
+        "sim_id": 9,
+        "game_id": "SEED-NBA-20261226-AUR-EMP",
+        "home": "Aurora Aces",
+        "away": "Empire Statesmen",
+        "p_a": 0.621,
+        "p_b": 0.5128,
+        "p_c_recomputed": 0.5267,
+        "p_c_stored": null,
+        "dis_ab": 0.1082,
+        "dis_ac": 0.0943,
+        "dis_bc": 0.0139,
+        "max_pairwise_3way": 0.1082
+      },
+      {
+        "sim_id": 10,
+        "game_id": "SEED-NFL-20261227-MTN-SUM",
+        "home": "Mountain Lions",
+        "away": "Summit Peaks",
+        "p_a": 0.6868,
+        "p_b": 0.3011,
+        "p_c_recomputed": 0.6294,
+        "p_c_stored": null,
+        "dis_ab": 0.3857,
+        "dis_ac": 0.0575,
+        "dis_bc": 0.3282,
+        "max_pairwise_3way": 0.3857
+      },
+      {
+        "sim_id": 11,
+        "game_id": "SEED-NBA-20261227-HAR-LAK",
+        "home": "Harbor City Tides",
+        "away": "Lakeside Otters",
+        "p_a": 0.5248,
+        "p_b": 0.6881,
+        "p_c_recomputed": 0.3912,
+        "p_c_stored": null,
+        "dis_ab": 0.1633,
+        "dis_ac": 0.1336,
+        "dis_bc": 0.2969,
+        "max_pairwise_3way": 0.2969
+      },
+      {
+        "sim_id": 12,
+        "game_id": "SEED-NCAA-20261228-GLK-PAC",
+        "home": "Great Lakes Whitecaps",
+        "away": "Pacific Current",
+        "p_a": 0.7378,
+        "p_b": 0.6599,
+        "p_c_recomputed": 0.7312,
+        "p_c_stored": null,
+        "dis_ab": 0.0779,
+        "dis_ac": 0.0066,
+        "dis_bc": 0.0713,
+        "max_pairwise_3way": 0.0779
+      },
+      {
+        "sim_id": 13,
+        "game_id": "SEED-NBA-20261226-AUR-EMP",
+        "home": "Aurora Aces",
+        "away": "Empire Statesmen",
+        "p_a": 0.621,
+        "p_b": 0.5128,
+        "p_c_recomputed": 0.5267,
+        "p_c_stored": null,
+        "dis_ab": 0.1082,
+        "dis_ac": 0.0943,
+        "dis_bc": 0.0139,
+        "max_pairwise_3way": 0.1082
+      },
+      {
+        "sim_id": 14,
+        "game_id": "SEED-NFL-20261227-MTN-SUM",
+        "home": "Mountain Lions",
+        "away": "Summit Peaks",
+        "p_a": 0.6868,
+        "p_b": 0.3011,
+        "p_c_recomputed": 0.6294,
+        "p_c_stored": null,
+        "dis_ab": 0.3857,
+        "dis_ac": 0.0575,
+        "dis_bc": 0.3282,
+        "max_pairwise_3way": 0.3857
+      },
+      {
+        "sim_id": 15,
+        "game_id": "SEED-NBA-20261227-HAR-LAK",
+        "home": "Harbor City Tides",
+        "away": "Lakeside Otters",
+        "p_a": 0.5248,
+        "p_b": 0.6881,
+        "p_c_recomputed": 0.3912,
+        "p_c_stored": null,
+        "dis_ab": 0.1633,
+        "dis_ac": 0.1336,
+        "dis_bc": 0.2969,
+        "max_pairwise_3way": 0.2969
+      },
+      {
+        "sim_id": 16,
+        "game_id": "SEED-NCAA-20261228-GLK-PAC",
+        "home": "Great Lakes Whitecaps",
+        "away": "Pacific Current",
+        "p_a": 0.7378,
+        "p_b": 0.6599,
+        "p_c_recomputed": 0.7312,
+        "p_c_stored": null,
+        "dis_ab": 0.0779,
+        "dis_ac": 0.0066,
+        "dis_bc": 0.0713,
+        "max_pairwise_3way": 0.0779
+      },
+      {
+        "sim_id": 17,
+        "game_id": "SEED-NBA-20261226-AUR-EMP",
+        "home": "Aurora Aces",
+        "away": "Empire Statesmen",
+        "p_a": 0.621,
+        "p_b": 0.5128,
+        "p_c_recomputed": 0.5267,
+        "p_c_stored": null,
+        "dis_ab": 0.1082,
+        "dis_ac": 0.0943,
+        "dis_bc": 0.0139,
+        "max_pairwise_3way": 0.1082
+      },
+      {
+        "sim_id": 18,
+        "game_id": "SEED-NFL-20261227-MTN-SUM",
+        "home": "Mountain Lions",
+        "away": "Summit Peaks",
+        "p_a": 0.6868,
+        "p_b": 0.3011,
+        "p_c_recomputed": 0.6294,
+        "p_c_stored": null,
+        "dis_ab": 0.3857,
+        "dis_ac": 0.0575,
+        "dis_bc": 0.3282,
+        "max_pairwise_3way": 0.3857
+      },
+      {
+        "sim_id": 19,
+        "game_id": "SEED-NBA-20261227-HAR-LAK",
+        "home": "Harbor City Tides",
+        "away": "Lakeside Otters",
+        "p_a": 0.5248,
+        "p_b": 0.6881,
+        "p_c_recomputed": 0.3912,
+        "p_c_stored": null,
+        "dis_ab": 0.1633,
+        "dis_ac": 0.1336,
+        "dis_bc": 0.2969,
+        "max_pairwise_3way": 0.2969
+      },
+      {
+        "sim_id": 20,
+        "game_id": "SEED-NCAA-20261228-GLK-PAC",
+        "home": "Great Lakes Whitecaps",
+        "away": "Pacific Current",
+        "p_a": 0.7378,
+        "p_b": 0.6599,
+        "p_c_recomputed": 0.7312,
+        "p_c_stored": null,
+        "dis_ab": 0.0779,
+        "dis_ac": 0.0066,
+        "dis_bc": 0.0713,
+        "max_pairwise_3way": 0.0779
+      },
+      {
+        "sim_id": 21,
+        "game_id": "SEED-NBA-20261226-AUR-EMP",
+        "home": "Aurora Aces",
+        "away": "Empire Statesmen",
+        "p_a": 0.621,
+        "p_b": 0.5128,
+        "p_c_recomputed": 0.5267,
+        "p_c_stored": null,
+        "dis_ab": 0.1082,
+        "dis_ac": 0.0943,
+        "dis_bc": 0.0139,
+        "max_pairwise_3way": 0.1082
+      },
+      {
+        "sim_id": 22,
+        "game_id": "SEED-NFL-20261227-MTN-SUM",
+        "home": "Mountain Lions",
+        "away": "Summit Peaks",
+        "p_a": 0.6868,
+        "p_b": 0.3011,
+        "p_c_recomputed": 0.6294,
+        "p_c_stored": null,
+        "dis_ab": 0.3857,
+        "dis_ac": 0.0575,
+        "dis_bc": 0.3282,
+        "max_pairwise_3way": 0.3857
+      },
+      {
+        "sim_id": 23,
+        "game_id": "SEED-NBA-20261227-HAR-LAK",
+        "home": "Harbor City Tides",
+        "away": "Lakeside Otters",
+        "p_a": 0.5248,
+        "p_b": 0.6881,
+        "p_c_recomputed": 0.3912,
+        "p_c_stored": null,
+        "dis_ab": 0.1633,
+        "dis_ac": 0.1336,
+        "dis_bc": 0.2969,
+        "max_pairwise_3way": 0.2969
+      },
+      {
+        "sim_id": 24,
+        "game_id": "SEED-NCAA-20261228-GLK-PAC",
+        "home": "Great Lakes Whitecaps",
+        "away": "Pacific Current",
+        "p_a": 0.7378,
+        "p_b": 0.6599,
+        "p_c_recomputed": 0.7312,
+        "p_c_stored": null,
+        "dis_ab": 0.0779,
+        "dis_ac": 0.0066,
+        "dis_bc": 0.0713,
+        "max_pairwise_3way": 0.0779
+      },
+      {
+        "sim_id": 25,
+        "game_id": "SEED-NBA-20261226-AUR-EMP",
+        "home": "Aurora Aces",
+        "away": "Empire Statesmen",
+        "p_a": 0.621,
+        "p_b": 0.5128,
+        "p_c_recomputed": 0.5267,
+        "p_c_stored": null,
+        "dis_ab": 0.1082,
+        "dis_ac": 0.0943,
+        "dis_bc": 0.0139,
+        "max_pairwise_3way": 0.1082
+      },
+      {
+        "sim_id": 26,
+        "game_id": "SEED-NFL-20261227-MTN-SUM",
+        "home": "Mountain Lions",
+        "away": "Summit Peaks",
+        "p_a": 0.6868,
+        "p_b": 0.3011,
+        "p_c_recomputed": 0.6294,
+        "p_c_stored": null,
+        "dis_ab": 0.3857,
+        "dis_ac": 0.0575,
+        "dis_bc": 0.3282,
+        "max_pairwise_3way": 0.3857
+      },
+      {
+        "sim_id": 27,
+        "game_id": "SEED-NBA-20261227-HAR-LAK",
+        "home": "Harbor City Tides",
+        "away": "Lakeside Otters",
+        "p_a": 0.5248,
+        "p_b": 0.6881,
+        "p_c_recomputed": 0.3912,
+        "p_c_stored": null,
+        "dis_ab": 0.1633,
+        "dis_ac": 0.1336,
+        "dis_bc": 0.2969,
+        "max_pairwise_3way": 0.2969
+      },
+      {
+        "sim_id": 28,
+        "game_id": "SEED-NCAA-20261228-GLK-PAC",
+        "home": "Great Lakes Whitecaps",
+        "away": "Pacific Current",
+        "p_a": 0.7378,
+        "p_b": 0.6599,
+        "p_c_recomputed": 0.7312,
+        "p_c_stored": null,
+        "dis_ab": 0.0779,
+        "dis_ac": 0.0066,
+        "dis_bc": 0.0713,
+        "max_pairwise_3way": 0.0779
+      },
+      {
+        "sim_id": 29,
+        "game_id": "SEED-NBA-20261226-AUR-EMP",
+        "home": "Aurora Aces",
+        "away": "Empire Statesmen",
+        "p_a": 0.621,
+        "p_b": 0.5128,
+        "p_c_recomputed": 0.5267,
+        "p_c_stored": null,
+        "dis_ab": 0.1082,
+        "dis_ac": 0.0943,
+        "dis_bc": 0.0139,
+        "max_pairwise_3way": 0.1082
+      },
+      {
+        "sim_id": 30,
+        "game_id": "SEED-NFL-20261227-MTN-SUM",
+        "home": "Mountain Lions",
+        "away": "Summit Peaks",
+        "p_a": 0.6868,
+        "p_b": 0.3011,
+        "p_c_recomputed": 0.6294,
+        "p_c_stored": null,
+        "dis_ab": 0.3857,
+        "dis_ac": 0.0575,
+        "dis_bc": 0.3282,
+        "max_pairwise_3way": 0.3857
+      },
+      {
+        "sim_id": 31,
+        "game_id": "SEED-NBA-20261227-HAR-LAK",
+        "home": "Harbor City Tides",
+        "away": "Lakeside Otters",
+        "p_a": 0.5248,
+        "p_b": 0.6881,
+        "p_c_recomputed": 0.3912,
+        "p_c_stored": null,
+        "dis_ab": 0.1633,
+        "dis_ac": 0.1336,
+        "dis_bc": 0.2969,
+        "max_pairwise_3way": 0.2969
+      },
+      {
+        "sim_id": 32,
+        "game_id": "SEED-NCAA-20261228-GLK-PAC",
+        "home": "Great Lakes Whitecaps",
+        "away": "Pacific Current",
+        "p_a": 0.7378,
+        "p_b": 0.6599,
+        "p_c_recomputed": 0.7312,
+        "p_c_stored": null,
+        "dis_ab": 0.0779,
+        "dis_ac": 0.0066,
+        "dis_bc": 0.0713,
+        "max_pairwise_3way": 0.0779
+      },
+      {
+        "sim_id": 33,
+        "game_id": "SEED-NBA-20261226-AUR-EMP",
+        "home": "Aurora Aces",
+        "away": "Empire Statesmen",
+        "p_a": 0.621,
+        "p_b": 0.5128,
+        "p_c_recomputed": 0.5267,
+        "p_c_stored": null,
+        "dis_ab": 0.1082,
+        "dis_ac": 0.0943,
+        "dis_bc": 0.0139,
+        "max_pairwise_3way": 0.1082
+      },
+      {
+        "sim_id": 34,
+        "game_id": "SEED-NFL-20261227-MTN-SUM",
+        "home": "Mountain Lions",
+        "away": "Summit Peaks",
+        "p_a": 0.6868,
+        "p_b": 0.3011,
+        "p_c_recomputed": 0.6294,
+        "p_c_stored": null,
+        "dis_ab": 0.3857,
+        "dis_ac": 0.0575,
+        "dis_bc": 0.3282,
+        "max_pairwise_3way": 0.3857
+      },
+      {
+        "sim_id": 35,
+        "game_id": "SEED-NBA-20261227-HAR-LAK",
+        "home": "Harbor City Tides",
+        "away": "Lakeside Otters",
+        "p_a": 0.5248,
+        "p_b": 0.6881,
+        "p_c_recomputed": 0.3912,
+        "p_c_stored": null,
+        "dis_ab": 0.1633,
+        "dis_ac": 0.1336,
+        "dis_bc": 0.2969,
+        "max_pairwise_3way": 0.2969
+      },
+      {
+        "sim_id": 36,
+        "game_id": "SEED-NCAA-20261228-GLK-PAC",
+        "home": "Great Lakes Whitecaps",
+        "away": "Pacific Current",
+        "p_a": 0.7378,
+        "p_b": 0.6599,
+        "p_c_recomputed": 0.7312,
+        "p_c_stored": null,
+        "dis_ab": 0.0779,
+        "dis_ac": 0.0066,
+        "dis_bc": 0.0713,
+        "max_pairwise_3way": 0.0779
+      },
+      {
+        "sim_id": 37,
+        "game_id": "SEED-NBA-20261226-AUR-EMP",
+        "home": "Aurora Aces",
+        "away": "Empire Statesmen",
+        "p_a": 0.621,
+        "p_b": 0.5128,
+        "p_c_recomputed": 0.5267,
+        "p_c_stored": null,
+        "dis_ab": 0.1082,
+        "dis_ac": 0.0943,
+        "dis_bc": 0.0139,
+        "max_pairwise_3way": 0.1082
+      },
+      {
+        "sim_id": 38,
+        "game_id": "SEED-NFL-20261227-MTN-SUM",
+        "home": "Mountain Lions",
+        "away": "Summit Peaks",
+        "p_a": 0.6868,
+        "p_b": 0.3011,
+        "p_c_recomputed": 0.6294,
+        "p_c_stored": null,
+        "dis_ab": 0.3857,
+        "dis_ac": 0.0575,
+        "dis_bc": 0.3282,
+        "max_pairwise_3way": 0.3857
+      },
+      {
+        "sim_id": 39,
+        "game_id": "SEED-NBA-20261227-HAR-LAK",
+        "home": "Harbor City Tides",
+        "away": "Lakeside Otters",
+        "p_a": 0.5248,
+        "p_b": 0.6881,
+        "p_c_recomputed": 0.3912,
+        "p_c_stored": null,
+        "dis_ab": 0.1633,
+        "dis_ac": 0.1336,
+        "dis_bc": 0.2969,
+        "max_pairwise_3way": 0.2969
+      },
+      {
+        "sim_id": 40,
+        "game_id": "SEED-NCAA-20261228-GLK-PAC",
+        "home": "Great Lakes Whitecaps",
+        "away": "Pacific Current",
+        "p_a": 0.7378,
+        "p_b": 0.6599,
+        "p_c_recomputed": 0.7312,
+        "p_c_stored": null,
+        "dis_ab": 0.0779,
+        "dis_ac": 0.0066,
+        "dis_bc": 0.0713,
+        "max_pairwise_3way": 0.0779
+      },
+      {
+        "sim_id": 41,
+        "game_id": "SEED-NBA-20261226-AUR-EMP",
+        "home": "Aurora Aces",
+        "away": "Empire Statesmen",
+        "p_a": 0.621,
+        "p_b": 0.5128,
+        "p_c_recomputed": 0.5267,
+        "p_c_stored": null,
+        "dis_ab": 0.1082,
+        "dis_ac": 0.0943,
+        "dis_bc": 0.0139,
+        "max_pairwise_3way": 0.1082
+      },
+      {
+        "sim_id": 42,
+        "game_id": "SEED-NFL-20261227-MTN-SUM",
+        "home": "Mountain Lions",
+        "away": "Summit Peaks",
+        "p_a": 0.6868,
+        "p_b": 0.3011,
+        "p_c_recomputed": 0.6294,
+        "p_c_stored": null,
+        "dis_ab": 0.3857,
+        "dis_ac": 0.0575,
+        "dis_bc": 0.3282,
+        "max_pairwise_3way": 0.3857
+      },
+      {
+        "sim_id": 43,
+        "game_id": "SEED-NBA-20261227-HAR-LAK",
+        "home": "Harbor City Tides",
+        "away": "Lakeside Otters",
+        "p_a": 0.5248,
+        "p_b": 0.6881,
+        "p_c_recomputed": 0.3912,
+        "p_c_stored": null,
+        "dis_ab": 0.1633,
+        "dis_ac": 0.1336,
+        "dis_bc": 0.2969,
+        "max_pairwise_3way": 0.2969
+      },
+      {
+        "sim_id": 44,
+        "game_id": "SEED-NCAA-20261228-GLK-PAC",
+        "home": "Great Lakes Whitecaps",
+        "away": "Pacific Current",
+        "p_a": 0.7378,
+        "p_b": 0.6599,
+        "p_c_recomputed": 0.7312,
+        "p_c_stored": null,
+        "dis_ab": 0.0779,
+        "dis_ac": 0.0066,
+        "dis_bc": 0.0713,
+        "max_pairwise_3way": 0.0779
+      },
+      {
+        "sim_id": 45,
+        "game_id": "SEED-NBA-20261226-AUR-EMP",
+        "home": "Aurora Aces",
+        "away": "Empire Statesmen",
+        "p_a": 0.621,
+        "p_b": 0.5128,
+        "p_c_recomputed": 0.5267,
+        "p_c_stored": null,
+        "dis_ab": 0.1082,
+        "dis_ac": 0.0943,
+        "dis_bc": 0.0139,
+        "max_pairwise_3way": 0.1082
+      },
+      {
+        "sim_id": 46,
+        "game_id": "SEED-NFL-20261227-MTN-SUM",
+        "home": "Mountain Lions",
+        "away": "Summit Peaks",
+        "p_a": 0.6868,
+        "p_b": 0.3011,
+        "p_c_recomputed": 0.6294,
+        "p_c_stored": null,
+        "dis_ab": 0.3857,
+        "dis_ac": 0.0575,
+        "dis_bc": 0.3282,
+        "max_pairwise_3way": 0.3857
+      },
+      {
+        "sim_id": 47,
+        "game_id": "SEED-NBA-20261227-HAR-LAK",
+        "home": "Harbor City Tides",
+        "away": "Lakeside Otters",
+        "p_a": 0.5248,
+        "p_b": 0.6881,
+        "p_c_recomputed": 0.3912,
+        "p_c_stored": null,
+        "dis_ab": 0.1633,
+        "dis_ac": 0.1336,
+        "dis_bc": 0.2969,
+        "max_pairwise_3way": 0.2969
+      },
+      {
+        "sim_id": 48,
+        "game_id": "SEED-NCAA-20261228-GLK-PAC",
+        "home": "Great Lakes Whitecaps",
+        "away": "Pacific Current",
+        "p_a": 0.7378,
+        "p_b": 0.6599,
+        "p_c_recomputed": 0.7312,
+        "p_c_stored": null,
+        "dis_ab": 0.0779,
+        "dis_ac": 0.0066,
+        "dis_bc": 0.0713,
+        "max_pairwise_3way": 0.0779
+      },
+      {
+        "sim_id": 49,
+        "game_id": "SEED-NBA-20261226-AUR-EMP",
+        "home": "Aurora Aces",
+        "away": "Empire Statesmen",
+        "p_a": 0.621,
+        "p_b": 0.5128,
+        "p_c_recomputed": 0.5267,
+        "p_c_stored": null,
+        "dis_ab": 0.1082,
+        "dis_ac": 0.0943,
+        "dis_bc": 0.0139,
+        "max_pairwise_3way": 0.1082
+      },
+      {
+        "sim_id": 50,
+        "game_id": "SEED-NFL-20261227-MTN-SUM",
+        "home": "Mountain Lions",
+        "away": "Summit Peaks",
+        "p_a": 0.6868,
+        "p_b": 0.3011,
+        "p_c_recomputed": 0.6294,
+        "p_c_stored": null,
+        "dis_ab": 0.3857,
+        "dis_ac": 0.0575,
+        "dis_bc": 0.3282,
+        "max_pairwise_3way": 0.3857
+      },
+      {
+        "sim_id": 51,
+        "game_id": "SEED-NBA-20261227-HAR-LAK",
+        "home": "Harbor City Tides",
+        "away": "Lakeside Otters",
+        "p_a": 0.5248,
+        "p_b": 0.6881,
+        "p_c_recomputed": 0.3912,
+        "p_c_stored": null,
+        "dis_ab": 0.1633,
+        "dis_ac": 0.1336,
+        "dis_bc": 0.2969,
+        "max_pairwise_3way": 0.2969
+      },
+      {
+        "sim_id": 52,
+        "game_id": "SEED-NCAA-20261228-GLK-PAC",
+        "home": "Great Lakes Whitecaps",
+        "away": "Pacific Current",
+        "p_a": 0.7378,
+        "p_b": 0.6599,
+        "p_c_recomputed": 0.7312,
+        "p_c_stored": null,
+        "dis_ab": 0.0779,
+        "dis_ac": 0.0066,
+        "dis_bc": 0.0713,
+        "max_pairwise_3way": 0.0779
+      },
+      {
+        "sim_id": 53,
+        "game_id": "SEED-NBA-20261226-AUR-EMP",
+        "home": "Aurora Aces",
+        "away": "Empire Statesmen",
+        "p_a": 0.621,
+        "p_b": 0.513,
+        "p_c_recomputed": 0.5267,
+        "p_c_stored": null,
+        "dis_ab": 0.108,
+        "dis_ac": 0.0943,
+        "dis_bc": 0.0137,
+        "max_pairwise_3way": 0.108
+      },
+      {
+        "sim_id": 54,
+        "game_id": "SEED-NFL-20261227-MTN-SUM",
+        "home": "Mountain Lions",
+        "away": "Summit Peaks",
+        "p_a": 0.6868,
+        "p_b": 0.3011,
+        "p_c_recomputed": 0.6294,
+        "p_c_stored": null,
+        "dis_ab": 0.3857,
+        "dis_ac": 0.0575,
+        "dis_bc": 0.3282,
+        "max_pairwise_3way": 0.3857
+      },
+      {
+        "sim_id": 55,
+        "game_id": "SEED-NBA-20261227-HAR-LAK",
+        "home": "Harbor City Tides",
+        "away": "Lakeside Otters",
+        "p_a": 0.5248,
+        "p_b": 0.6873,
+        "p_c_recomputed": 0.3912,
+        "p_c_stored": null,
+        "dis_ab": 0.1625,
+        "dis_ac": 0.1336,
+        "dis_bc": 0.2961,
+        "max_pairwise_3way": 0.2961
+      },
+      {
+        "sim_id": 56,
+        "game_id": "SEED-NCAA-20261228-GLK-PAC",
+        "home": "Great Lakes Whitecaps",
+        "away": "Pacific Current",
+        "p_a": 0.7378,
+        "p_b": 0.6603,
+        "p_c_recomputed": 0.7312,
+        "p_c_stored": null,
+        "dis_ab": 0.0775,
+        "dis_ac": 0.0066,
+        "dis_bc": 0.0709,
+        "max_pairwise_3way": 0.0775
+      }
+    ],
+    "note": "C is recomputed read-only from seed team_stats with the league home-win rate pinned from the same snapshot; stored rows are not mutated and the emitting A/B blend is unchanged."
+  },
+  "simulation_sweep_summary": {
+    "teams": [
+      "Aurora Aces",
+      "Bay City Mariners",
+      "Capital Comets",
+      "Desert Vipers",
+      "Empire Statesmen",
+      "Harbor City Tides",
+      "Lakeside Otters",
+      "River City Racers"
+    ],
+    "n_pairs": 28,
+    "n_sims_per_run": 6000,
+    "seeds": [
+      20261229,
+      7
+    ],
+    "n_runs": 168,
+    "injury_swing_by_scenario": {
+      "home_star_out": {
+        "n": 56,
+        "mean": 0.1195,
+        "max": 0.1345,
+        "share_above_0.10_gate": 1.0
+      },
+      "away_star_out": {
+        "n": 56,
+        "mean": 0.1102,
+        "max": 0.1342,
+        "share_above_0.10_gate": 0.6071
+      }
+    },
+    "corr_star_share_vs_injury_swing": 0.7493,
+    "note": "Seed-synthetic slate (labelled); star-OUT is the max-ppg player set OUT with minutes redistributed at 0.85 replacement efficiency (estimators.REPLACEMENT_EFFICIENCY assumption)."
+  },
+  "mc_convergence": {
+    "rows": [
+      {
+        "matchup": "Aurora Aces vs Bay City Mariners",
+        "n_sims": 500,
+        "seeds": 8,
+        "mean_p_b_sim": 0.4858,
+        "empirical_sd": 0.0215,
+        "theory_sd": 0.02235,
+        "ratio_emp_over_theory": 0.962
+      },
+      {
+        "matchup": "Aurora Aces vs Bay City Mariners",
+        "n_sims": 2000,
+        "seeds": 8,
+        "mean_p_b_sim": 0.4919,
+        "empirical_sd": 0.00902,
+        "theory_sd": 0.01118,
+        "ratio_emp_over_theory": 0.807
+      },
+      {
+        "matchup": "Aurora Aces vs Bay City Mariners",
+        "n_sims": 8000,
+        "seeds": 6,
+        "mean_p_b_sim": 0.4886,
+        "empirical_sd": 0.00567,
+        "theory_sd": 0.00559,
+        "ratio_emp_over_theory": 1.015
+      },
+      {
+        "matchup": "Aurora Aces vs Bay City Mariners",
+        "n_sims": 20000,
+        "seeds": 4,
+        "mean_p_b_sim": 0.4848,
+        "empirical_sd": 0.0029,
+        "theory_sd": 0.00353,
+        "ratio_emp_over_theory": 0.82
+      },
+      {
+        "matchup": "River City Racers vs Aurora Aces",
+        "n_sims": 500,
+        "seeds": 8,
+        "mean_p_b_sim": 0.3952,
+        "empirical_sd": 0.014,
+        "theory_sd": 0.02186,
+        "ratio_emp_over_theory": 0.64
+      },
+      {
+        "matchup": "River City Racers vs Aurora Aces",
+        "n_sims": 2000,
+        "seeds": 8,
+        "mean_p_b_sim": 0.402,
+        "empirical_sd": 0.01008,
+        "theory_sd": 0.01096,
+        "ratio_emp_over_theory": 0.919
+      },
+      {
+        "matchup": "River City Racers vs Aurora Aces",
+        "n_sims": 8000,
+        "seeds": 6,
+        "mean_p_b_sim": 0.3967,
+        "empirical_sd": 0.00566,
+        "theory_sd": 0.00547,
+        "ratio_emp_over_theory": 1.034
+      },
+      {
+        "matchup": "River City Racers vs Aurora Aces",
+        "n_sims": 20000,
+        "seeds": 4,
+        "mean_p_b_sim": 0.3917,
+        "empirical_sd": 0.00191,
+        "theory_sd": 0.00345,
+        "ratio_emp_over_theory": 0.552
+      }
+    ],
+    "note": "estimator_b_sim is the pure simulated home-win frequency (not the 50/50 analytic blend), so theory sqrt(p(1-p)/n) applies directly."
+  },
+  "parlay_probe": {
+    "matchup": "Aurora Aces (home) vs Bay City Mariners",
+    "n_sims": 8000,
+    "legs": 12,
+    "marginal_probs": [
+      0.5038,
+      0.5012,
+      0.5014,
+      0.492,
+      0.4911,
+      0.5011,
+      0.498,
+      0.4983,
+      0.5019,
+      0.4989,
+      0.4971,
+      0.495
+    ],
+    "measured_joint": 0.000875,
+    "naive_product": 0.00023435276942392053,
+    "note": "Lines set at each player's season ppg (over) \u2014 method probe on seed data only."
+  },
+  "real_nba_slate": {
+    "n_games_stored": 35,
+    "n_with_stats": 35,
+    "missing_stats": 0,
+    "missing_usable_market_price": 0,
+    "hwr_pinned": 0.4483,
+    "hwr_source_n": 29,
+    "hwr_note": "HWR from 29 stored ESPN feed games (home wins/home games); small-n \u2014 pipeline prior fallback is 0.59 until \u22654 verified finals. Treating HWR as W/(W+L) from standings would pin HCA at exactly 0.",
+    "mean_abs_gap_a": 0.1926,
+    "mean_abs_gap_c": 0.1937,
+    "mean_gap_a": -0.1083,
+    "mean_gap_c": -0.1022,
+    "rows": [
+      {
+        "date": "2026-12-25",
+        "event": "KXNBAGAME-26DEC25OKCMIN",
+        "home": "Minnesota Timberwolves",
+        "away": "Oklahoma City Thunder",
+        "status": "scheduled",
+        "p_a": 0.3247,
+        "p_c": 0.3097,
+        "p_market_home": 0.99,
+        "market_src": "last_price_dead_book",
+        "gap_a_minus_mkt": -0.6653,
+        "gap_c_minus_mkt": -0.6803,
+        "luck_z_home": -0.026,
+        "luck_z_away": -0.372
+      },
+      {
+        "date": "2026-12-25",
+        "event": "KXNBAGAME-26DEC25PHILAL",
+        "home": "Los Angeles Lakers",
+        "away": "Philadelphia 76ers",
+        "status": "scheduled",
+        "p_a": 0.4806,
+        "p_c": 0.492,
+        "p_market_home": 0.01,
+        "market_src": "last_price_dead_book",
+        "gap_a_minus_mkt": 0.4706,
+        "gap_c_minus_mkt": 0.482,
+        "luck_z_home": 1.699,
+        "luck_z_away": 0.983
+      },
+      {
+        "date": "2026-12-26",
+        "event": "KXNBAGAME-26DEC26CHAATL",
+        "home": "Atlanta Hawks",
+        "away": "Charlotte Hornets",
+        "status": "scheduled",
+        "p_a": 0.4088,
+        "p_c": 0.3953,
+        "p_market_home": 0.665,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.2562,
+        "gap_c_minus_mkt": -0.2697,
+        "luck_z_home": -0.186,
+        "luck_z_away": -2.025
+      },
+      {
+        "date": "2026-12-26",
+        "event": "KXNBAGAME-26DEC26DETCHI",
+        "home": "Chicago Bulls",
+        "away": "Detroit Pistons",
+        "status": "scheduled",
+        "p_a": 0.2461,
+        "p_c": 0.207,
+        "p_market_home": 0.42,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.1739,
+        "gap_c_minus_mkt": -0.213,
+        "luck_z_home": 0.489,
+        "luck_z_away": 0.019
+      },
+      {
+        "date": "2026-12-26",
+        "event": "KXNBAGAME-26DEC26MEMLAC",
+        "home": "LA Clippers",
+        "away": "Memphis Grizzlies",
+        "status": "scheduled",
+        "p_a": 0.5666,
+        "p_c": 0.6007,
+        "p_market_home": 0.235,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": 0.3316,
+        "gap_c_minus_mkt": 0.3657,
+        "luck_z_home": -0.41,
+        "luck_z_away": -0.473
+      },
+      {
+        "date": "2026-12-26",
+        "event": "KXNBAGAME-26DEC26PHXDAL",
+        "home": "Dallas Mavericks",
+        "away": "Phoenix Suns",
+        "status": "scheduled",
+        "p_a": 0.337,
+        "p_c": 0.306,
+        "p_market_home": 0.58,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.243,
+        "gap_c_minus_mkt": -0.274,
+        "luck_z_home": -0.468,
+        "luck_z_away": 0.062
+      },
+      {
+        "date": "2026-12-26",
+        "event": "KXNBAGAME-26DEC26TORORL",
+        "home": "Orlando Magic",
+        "away": "Toronto Raptors",
+        "status": "scheduled",
+        "p_a": 0.4124,
+        "p_c": 0.3993,
+        "p_market_home": 0.605,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.1926,
+        "gap_c_minus_mkt": -0.2057,
+        "luck_z_home": 0.538,
+        "luck_z_away": -0.461
+      },
+      {
+        "date": "2026-12-27",
+        "event": "KXNBAGAME-26DEC27CHAMIA",
+        "home": "Miami Heat",
+        "away": "Charlotte Hornets",
+        "status": "scheduled",
+        "p_a": 0.4074,
+        "p_c": 0.3925,
+        "p_market_home": 0.35,
+        "market_src": "last_price_dead_book",
+        "gap_a_minus_mkt": 0.0574,
+        "gap_c_minus_mkt": 0.0425,
+        "luck_z_home": -0.784,
+        "luck_z_away": -2.025
+      },
+      {
+        "date": "2026-12-27",
+        "event": "KXNBAGAME-26DEC27INDDEN",
+        "home": "Denver Nuggets",
+        "away": "Indiana Pacers",
+        "status": "scheduled",
+        "p_a": 0.662,
+        "p_c": 0.7101,
+        "p_market_home": 0.885,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.223,
+        "gap_c_minus_mkt": -0.1749,
+        "luck_z_home": 0.241,
+        "luck_z_away": -0.934
+      },
+      {
+        "date": "2026-12-27",
+        "event": "KXNBAGAME-26DEC27MEMLAL",
+        "home": "Los Angeles Lakers",
+        "away": "Memphis Grizzlies",
+        "status": "scheduled",
+        "p_a": 0.577,
+        "p_c": 0.6138,
+        "p_market_home": 0.535,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": 0.042,
+        "gap_c_minus_mkt": 0.0788,
+        "luck_z_home": 1.699,
+        "luck_z_away": -0.473
+      },
+      {
+        "date": "2026-12-27",
+        "event": "KXNBAGAME-26DEC27MILORL",
+        "home": "Orlando Magic",
+        "away": "Milwaukee Bucks",
+        "status": "scheduled",
+        "p_a": 0.5616,
+        "p_c": 0.5971,
+        "p_market_home": 0.99,
+        "market_src": "last_price_dead_book",
+        "gap_a_minus_mkt": -0.4284,
+        "gap_c_minus_mkt": -0.3929,
+        "luck_z_home": 0.538,
+        "luck_z_away": 1.388
+      },
+      {
+        "date": "2026-12-27",
+        "event": "KXNBAGAME-26DEC27OKCHOU",
+        "home": "Houston Rockets",
+        "away": "Oklahoma City Thunder",
+        "status": "scheduled",
+        "p_a": 0.3531,
+        "p_c": 0.3473,
+        "p_market_home": 0.705,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.3519,
+        "gap_c_minus_mkt": -0.3577,
+        "luck_z_home": -0.413,
+        "luck_z_away": -0.372
+      },
+      {
+        "date": "2026-12-27",
+        "event": "KXNBAGAME-26DEC27PHILAC",
+        "home": "LA Clippers",
+        "away": "Philadelphia 76ers",
+        "status": "scheduled",
+        "p_a": 0.4701,
+        "p_c": 0.4783,
+        "p_market_home": 0.185,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": 0.2851,
+        "gap_c_minus_mkt": 0.2933,
+        "luck_z_home": -0.41,
+        "luck_z_away": 0.983
+      },
+      {
+        "date": "2026-12-27",
+        "event": "KXNBAGAME-26DEC27PORDET",
+        "home": "Detroit Pistons",
+        "away": "Portland Trail Blazers",
+        "status": "scheduled",
+        "p_a": 0.5879,
+        "p_c": 0.6251,
+        "p_market_home": 0.975,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.3871,
+        "gap_c_minus_mkt": -0.3499,
+        "luck_z_home": 0.019,
+        "luck_z_away": 0.38
+      },
+      {
+        "date": "2026-12-28",
+        "event": "KXNBAGAME-26DEC28CLEBOS",
+        "home": "Boston Celtics",
+        "away": "Cleveland Cavaliers",
+        "status": "scheduled",
+        "p_a": 0.508,
+        "p_c": 0.5269,
+        "p_market_home": 0.765,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.257,
+        "gap_c_minus_mkt": -0.2381,
+        "luck_z_home": -0.833,
+        "luck_z_away": 0.283
+      },
+      {
+        "date": "2026-12-28",
+        "event": "KXNBAGAME-26DEC28MINDEN",
+        "home": "Denver Nuggets",
+        "away": "Minnesota Timberwolves",
+        "status": "scheduled",
+        "p_a": 0.4782,
+        "p_c": 0.4833,
+        "p_market_home": 0.655,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.1768,
+        "gap_c_minus_mkt": -0.1717,
+        "luck_z_home": 0.241,
+        "luck_z_away": -0.026
+      },
+      {
+        "date": "2026-12-29",
+        "event": "KXNBAGAME-26DEC29BKNPOR",
+        "home": "Portland Trail Blazers",
+        "away": "Brooklyn Nets",
+        "status": "scheduled",
+        "p_a": 0.608,
+        "p_c": 0.6456,
+        "p_market_home": 0.695,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.087,
+        "gap_c_minus_mkt": -0.0494,
+        "luck_z_home": 0.38,
+        "luck_z_away": 0.475
+      },
+      {
+        "date": "2026-12-29",
+        "event": "KXNBAGAME-26DEC29CHIATL",
+        "home": "Atlanta Hawks",
+        "away": "Chicago Bulls",
+        "status": "scheduled",
+        "p_a": 0.5744,
+        "p_c": 0.6104,
+        "p_market_home": 0.675,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.1006,
+        "gap_c_minus_mkt": -0.0646,
+        "luck_z_home": -0.186,
+        "luck_z_away": 0.489
+      },
+      {
+        "date": "2026-12-29",
+        "event": "KXNBAGAME-26DEC29HOULAL",
+        "home": "Los Angeles Lakers",
+        "away": "Houston Rockets",
+        "status": "scheduled",
+        "p_a": 0.3921,
+        "p_c": 0.3738,
+        "p_market_home": 0.49,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.0979,
+        "gap_c_minus_mkt": -0.1162,
+        "luck_z_home": 1.699,
+        "luck_z_away": -0.413
+      },
+      {
+        "date": "2026-12-29",
+        "event": "KXNBAGAME-26DEC29LACIND",
+        "home": "Indiana Pacers",
+        "away": "LA Clippers",
+        "status": "scheduled",
+        "p_a": 0.305,
+        "p_c": 0.2733,
+        "p_market_home": 0.765,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.46,
+        "gap_c_minus_mkt": -0.4917,
+        "luck_z_home": -0.934,
+        "luck_z_away": -0.41
+      },
+      {
+        "date": "2026-12-29",
+        "event": "KXNBAGAME-26DEC29MIADAL",
+        "home": "Dallas Mavericks",
+        "away": "Miami Heat",
+        "status": "scheduled",
+        "p_a": 0.3239,
+        "p_c": 0.2922,
+        "p_market_home": 0.555,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.2311,
+        "gap_c_minus_mkt": -0.2628,
+        "luck_z_home": -0.468,
+        "luck_z_away": -0.784
+      },
+      {
+        "date": "2026-12-29",
+        "event": "KXNBAGAME-26DEC29MILOKC",
+        "home": "Oklahoma City Thunder",
+        "away": "Milwaukee Bucks",
+        "status": "scheduled",
+        "p_a": 0.7234,
+        "p_c": 0.7733,
+        "p_market_home": 0.775,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.0516,
+        "gap_c_minus_mkt": -0.0017,
+        "luck_z_home": -0.372,
+        "luck_z_away": 1.388
+      },
+      {
+        "date": "2026-12-29",
+        "event": "KXNBAGAME-26DEC29ORLCHA",
+        "home": "Charlotte Hornets",
+        "away": "Orlando Magic",
+        "status": "scheduled",
+        "p_a": 0.5179,
+        "p_c": 0.5415,
+        "p_market_home": 0.565,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.0471,
+        "gap_c_minus_mkt": -0.0235,
+        "luck_z_home": -2.025,
+        "luck_z_away": 0.538
+      },
+      {
+        "date": "2026-12-29",
+        "event": "KXNBAGAME-26DEC29PHISAC",
+        "home": "Sacramento Kings",
+        "away": "Philadelphia 76ers",
+        "status": "scheduled",
+        "p_a": 0.2949,
+        "p_c": 0.2696,
+        "p_market_home": 0.235,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": 0.0599,
+        "gap_c_minus_mkt": 0.0346,
+        "luck_z_home": 0.79,
+        "luck_z_away": 0.983
+      },
+      {
+        "date": "2026-12-30",
+        "event": "KXNBAGAME-26DEC30BOSCHI",
+        "home": "Chicago Bulls",
+        "away": "Boston Celtics",
+        "status": "scheduled",
+        "p_a": 0.2522,
+        "p_c": 0.2103,
+        "p_market_home": 0.235,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": 0.0172,
+        "gap_c_minus_mkt": -0.0247,
+        "luck_z_home": 0.489,
+        "luck_z_away": -0.833
+      },
+      {
+        "date": "2026-12-30",
+        "event": "KXNBAGAME-26DEC30PHIPHX",
+        "home": "Phoenix Suns",
+        "away": "Philadelphia 76ers",
+        "status": "scheduled",
+        "p_a": 0.4755,
+        "p_c": 0.4863,
+        "p_market_home": 0.455,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": 0.0205,
+        "gap_c_minus_mkt": 0.0313,
+        "luck_z_home": 0.062,
+        "luck_z_away": 0.983
+      },
+      {
+        "date": "2026-12-31",
+        "event": "KXNBAGAME-26DEC31BKNSAC",
+        "home": "Sacramento Kings",
+        "away": "Brooklyn Nets",
+        "status": "scheduled",
+        "p_a": 0.4481,
+        "p_c": 0.4553,
+        "p_market_home": 0.44,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": 0.0081,
+        "gap_c_minus_mkt": 0.0153,
+        "luck_z_home": 0.79,
+        "luck_z_away": 0.475
+      },
+      {
+        "date": "2026-12-31",
+        "event": "KXNBAGAME-26DEC31DENMIN",
+        "home": "Minnesota Timberwolves",
+        "away": "Denver Nuggets",
+        "status": "scheduled",
+        "p_a": 0.4187,
+        "p_c": 0.4138,
+        "p_market_home": 0.495,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.0763,
+        "gap_c_minus_mkt": -0.0812,
+        "luck_z_home": -0.026,
+        "luck_z_away": 0.241
+      },
+      {
+        "date": "2026-12-31",
+        "event": "KXNBAGAME-26DEC31LACCLE",
+        "home": "Cleveland Cavaliers",
+        "away": "LA Clippers",
+        "status": "scheduled",
+        "p_a": 0.4974,
+        "p_c": 0.5113,
+        "p_market_home": 0.755,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.2576,
+        "gap_c_minus_mkt": -0.2437,
+        "luck_z_home": 0.283,
+        "luck_z_away": -0.41
+      },
+      {
+        "date": "2026-12-31",
+        "event": "KXNBAGAME-26DEC31MIAOKC",
+        "home": "Oklahoma City Thunder",
+        "away": "Miami Heat",
+        "status": "scheduled",
+        "p_a": 0.5938,
+        "p_c": 0.6182,
+        "p_market_home": 0.49,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": 0.1038,
+        "gap_c_minus_mkt": 0.1282,
+        "luck_z_home": -0.372,
+        "luck_z_away": -0.784
+      },
+      {
+        "date": "2026-12-31",
+        "event": "KXNBAGAME-26DEC31MILATL",
+        "home": "Atlanta Hawks",
+        "away": "Milwaukee Bucks",
+        "status": "scheduled",
+        "p_a": 0.5907,
+        "p_c": 0.634,
+        "p_market_home": 0.725,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.1343,
+        "gap_c_minus_mkt": -0.091,
+        "luck_z_home": -0.186,
+        "luck_z_away": 1.388
+      },
+      {
+        "date": "2026-12-31",
+        "event": "KXNBAGAME-26DEC31ORLIND",
+        "home": "Indiana Pacers",
+        "away": "Orlando Magic",
+        "status": "scheduled",
+        "p_a": 0.3123,
+        "p_c": 0.2827,
+        "p_market_home": 0.51,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.1977,
+        "gap_c_minus_mkt": -0.2273,
+        "luck_z_home": -0.934,
+        "luck_z_away": 0.538
+      },
+      {
+        "date": "2027-01-01",
+        "event": "KXNBAGAME-27JAN01DALHOU",
+        "home": "Houston Rockets",
+        "away": "Dallas Mavericks",
+        "status": "scheduled",
+        "p_a": 0.6245,
+        "p_c": 0.6759,
+        "p_market_home": 0.655,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.0305,
+        "gap_c_minus_mkt": 0.0209,
+        "luck_z_home": -0.413,
+        "luck_z_away": -0.468
+      },
+      {
+        "date": "2027-01-02",
+        "event": "KXNBAGAME-27JAN02BOSPOR",
+        "home": "Portland Trail Blazers",
+        "away": "Boston Celtics",
+        "status": "scheduled",
+        "p_a": 0.3218,
+        "p_c": 0.2878,
+        "p_market_home": 0.46,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": -0.1382,
+        "gap_c_minus_mkt": -0.1722,
+        "luck_z_home": 0.38,
+        "luck_z_away": -0.833
+      },
+      {
+        "date": "2027-01-03",
+        "event": "KXNBAGAME-27JAN03MEMORL",
+        "home": "Orlando Magic",
+        "away": "Memphis Grizzlies",
+        "status": "scheduled",
+        "p_a": 0.5584,
+        "p_c": 0.5894,
+        "p_market_home": 0.48,
+        "market_src": "live_book_mid",
+        "gap_a_minus_mkt": 0.0784,
+        "gap_c_minus_mkt": 0.1094,
+        "luck_z_home": 0.538,
+        "luck_z_away": -0.473
+      }
+    ],
+    "freshness_warning": "ESPN team_stats snapshot is a completed 82-game season (games_played=82 for all 30 teams) \u2014 ratings prior, NOT in-season form; see LIMITATIONS L25 lineage."
+  },
+  "gate_pass_analysis": {
+    "by_gates_passed": [
+      {
+        "gates_passed": 4,
+        "n": 1,
+        "bets_stored": 0,
+        "mean_model_prob": 0.552,
+        "mean_price": 0.61,
+        "mean_ev_per_contract": -0.0747,
+        "mean_abs_gap_model_market": 0.058
+      },
+      {
+        "gates_passed": 5,
+        "n": 22,
+        "bets_stored": 0,
+        "mean_model_prob": 0.4274,
+        "mean_price": 0.5268,
+        "mean_ev_per_contract": -0.1158,
+        "mean_abs_gap_model_market": 0.1084
+      },
+      {
+        "gates_passed": 6,
+        "n": 83,
+        "bets_stored": 0,
+        "mean_model_prob": 0.408,
+        "mean_price": 0.5504,
+        "mean_ev_per_contract": -0.1588,
+        "mean_abs_gap_model_market": 0.1559
+      },
+      {
+        "gates_passed": 7,
+        "n": 80,
+        "bets_stored": 0,
+        "mean_model_prob": 0.5707,
+        "mean_price": 0.5784,
+        "mean_ev_per_contract": -0.0237,
+        "mean_abs_gap_model_market": 0.0735
+      },
+      {
+        "gates_passed": 8,
+        "n": 47,
+        "bets_stored": 9,
+        "mean_model_prob": 0.5514,
+        "mean_price": 0.4421,
+        "mean_ev_per_contract": 0.0929,
+        "mean_abs_gap_model_market": 0.1233
+      },
+      {
+        "gates_passed": 9,
+        "n": 9,
+        "bets_stored": 9,
+        "mean_model_prob": 0.4063,
+        "mean_price": 0.3,
+        "mean_ev_per_contract": 0.0926,
+        "mean_abs_gap_model_market": 0.1063
+      },
+      {
+        "gates_passed": 10,
+        "n": 1,
+        "bets_stored": 1,
+        "mean_model_prob": 0.4622,
+        "mean_price": 0.41,
+        "mean_ev_per_contract": 0.0353,
+        "mean_abs_gap_model_market": 0.0523
+      }
+    ],
+    "gate_funnel": [
+      {
+        "gate": "agreement",
+        "n": 243,
+        "passed": 178,
+        "pass_rate_pct": 73.3
+      },
+      {
+        "gate": "concentration",
+        "n": 243,
+        "passed": 243,
+        "pass_rate_pct": 100.0
+      },
+      {
+        "gate": "edge_ev",
+        "n": 243,
+        "passed": 70,
+        "pass_rate_pct": 28.8
+      },
+      {
+        "gate": "edge_vs_market",
+        "n": 131,
+        "passed": 98,
+        "pass_rate_pct": 74.8
+      },
+      {
+        "gate": "event_integrity",
+        "n": 131,
+        "passed": 131,
+        "pass_rate_pct": 100.0
+      },
+      {
+        "gate": "freshness",
+        "n": 243,
+        "passed": 212,
+        "pass_rate_pct": 87.2
+      },
+      {
+        "gate": "injury_risk",
+        "n": 112,
+        "passed": 112,
+        "pass_rate_pct": 100.0
+      },
+      {
+        "gate": "liquidity",
+        "n": 243,
+        "passed": 107,
+        "pass_rate_pct": 44.0
+      },
+      {
+        "gate": "luck_band",
+        "n": 112,
+        "passed": 112,
+        "pass_rate_pct": 100.0
+      },
+      {
+        "gate": "provenance",
+        "n": 243,
+        "passed": 131,
+        "pass_rate_pct": 53.9
+      },
+      {
+        "gate": "risk_limits",
+        "n": 243,
+        "passed": 52,
+        "pass_rate_pct": 21.4
+      },
+      {
+        "gate": "sample_mc",
+        "n": 243,
+        "passed": 193,
+        "pass_rate_pct": 79.4
+      }
+    ],
+    "cohorts": {
+      "v1": {
+        "n": 137,
+        "bets_stored": 12,
+        "mean_ev": -0.0477,
+        "mean_model_prob": 0.4906,
+        "mean_price": 0.5224
+      },
+      "v2": {
+        "n": 106,
+        "bets_stored": 7,
+        "mean_ev": -0.0559,
+        "mean_model_prob": 0.4933,
+        "mean_price": 0.5327
+      },
+      "market-slate-005": {
+        "n": 131,
+        "bets_stored": 19,
+        "mean_ev": -0.0364,
+        "mean_model_prob": 0.4904,
+        "mean_price": 0.5115
+      }
+    }
+  },
+  "extended_grid": {
+    "grid_size": 648,
+    "emitting_v4": {
+      "required_passes": 8,
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "min_ev": 0.03,
+      "max_disagreement": 0.15,
+      "min_entry_price": 0.1,
+      "max_model_market_gap": 0.2,
+      "n_bets": 8,
+      "stake_usd": 46.62,
+      "model_implied_pnl_usd": 13.06,
+      "model_implied_roi_pct": 28.01,
+      "mean_ev_per_contract": 0.0606,
+      "halves": [
+        {
+          "n": 4,
+          "mean_ev": 0.0381
+        },
+        {
+          "n": 4,
+          "mean_ev": 0.0832
+        }
+      ],
+      "stable": true,
+      "bet_signal_ids": [
+        140,
+        202,
+        212,
+        218,
+        220,
+        230,
+        232,
+        236
+      ]
+    },
+    "top10": [
+      {
+        "required_passes": 9,
+        "hard_gates": [
+          "provenance",
+          "risk_limits"
+        ],
+        "min_ev": 0.0,
+        "max_disagreement": null,
+        "min_entry_price": 0.0,
+        "max_model_market_gap": null,
+        "n_bets": 10,
+        "stake_usd": 28.7,
+        "model_implied_pnl_usd": 35.45,
+        "model_implied_roi_pct": 123.5,
+        "mean_ev_per_contract": 0.0869,
+        "halves": [
+          {
+            "n": 5,
+            "mean_ev": 0.1182
+          },
+          {
+            "n": 5,
+            "mean_ev": 0.0556
+          }
+        ],
+        "stable": true,
+        "bet_signal_ids": [
+          81,
+          82,
+          87,
+          88,
+          101,
+          103,
+          110,
+          140,
+          202,
+          212
+        ],
+        "hard_variant": "prov+risk",
+        "eligible": true,
+        "readmits_sub10c": true
+      },
+      {
+        "required_passes": 9,
+        "hard_gates": [
+          "provenance",
+          "risk_limits"
+        ],
+        "min_ev": 0.03,
+        "max_disagreement": null,
+        "min_entry_price": 0.0,
+        "max_model_market_gap": null,
+        "n_bets": 10,
+        "stake_usd": 28.7,
+        "model_implied_pnl_usd": 35.45,
+        "model_implied_roi_pct": 123.5,
+        "mean_ev_per_contract": 0.0869,
+        "halves": [
+          {
+            "n": 5,
+            "mean_ev": 0.1182
+          },
+          {
+            "n": 5,
+            "mean_ev": 0.0556
+          }
+        ],
+        "stable": true,
+        "bet_signal_ids": [
+          81,
+          82,
+          87,
+          88,
+          101,
+          103,
+          110,
+          140,
+          202,
+          212
+        ],
+        "hard_variant": "prov+risk",
+        "eligible": true,
+        "readmits_sub10c": true
+      },
+      {
+        "required_passes": 7,
+        "hard_gates": [
+          "provenance",
+          "risk_limits"
+        ],
+        "min_ev": 0.05,
+        "max_disagreement": null,
+        "min_entry_price": 0.0,
+        "max_model_market_gap": null,
+        "n_bets": 12,
+        "stake_usd": 43.36,
+        "model_implied_pnl_usd": 46.66,
+        "model_implied_roi_pct": 107.61,
+        "mean_ev_per_contract": 0.1108,
+        "halves": [
+          {
+            "n": 6,
+            "mean_ev": 0.1134
+          },
+          {
+            "n": 6,
+            "mean_ev": 0.1082
+          }
+        ],
+        "stable": true,
+        "bet_signal_ids": [
+          81,
+          82,
+          84,
+          87,
+          88,
+          101,
+          103,
+          106,
+          110,
+          176,
+          220,
+          236
+        ],
+        "hard_variant": "prov+risk",
+        "eligible": true,
+        "readmits_sub10c": true
+      },
+      {
+        "required_passes": 8,
+        "hard_gates": [
+          "provenance",
+          "risk_limits"
+        ],
+        "min_ev": 0.05,
+        "max_disagreement": null,
+        "min_entry_price": 0.0,
+        "max_model_market_gap": null,
+        "n_bets": 12,
+        "stake_usd": 43.36,
+        "model_implied_pnl_usd": 46.66,
+        "model_implied_roi_pct": 107.61,
+        "mean_ev_per_contract": 0.1108,
+        "halves": [
+          {
+            "n": 6,
+            "mean_ev": 0.1134
+          },
+          {
+            "n": 6,
+            "mean_ev": 0.1082
+          }
+        ],
+        "stable": true,
+        "bet_signal_ids": [
+          81,
+          82,
+          84,
+          87,
+          88,
+          101,
+          103,
+          106,
+          110,
+          176,
+          220,
+          236
+        ],
+        "hard_variant": "prov+risk",
+        "eligible": true,
+        "readmits_sub10c": true
+      },
+      {
+        "required_passes": 7,
+        "hard_gates": [
+          "provenance",
+          "risk_limits"
+        ],
+        "min_ev": 0.0,
+        "max_disagreement": null,
+        "min_entry_price": 0.0,
+        "max_model_market_gap": null,
+        "n_bets": 19,
+        "stake_usd": 72.41,
+        "model_implied_pnl_usd": 50.06,
+        "model_implied_roi_pct": 69.14,
+        "mean_ev_per_contract": 0.0847,
+        "halves": [
+          {
+            "n": 9,
+            "mean_ev": 0.101
+          },
+          {
+            "n": 10,
+            "mean_ev": 0.0699
+          }
+        ],
+        "stable": true,
+        "bet_signal_ids": [
+          81,
+          82,
+          84,
+          87,
+          88,
+          101,
+          103,
+          105,
+          106,
+          110,
+          140,
+          176,
+          202,
+          212,
+          218,
+          220,
+          230,
+          232,
+          236
+        ],
+        "hard_variant": "prov+risk",
+        "eligible": true,
+        "readmits_sub10c": true
+      },
+      {
+        "required_passes": 7,
+        "hard_gates": [
+          "provenance",
+          "risk_limits"
+        ],
+        "min_ev": 0.03,
+        "max_disagreement": null,
+        "min_entry_price": 0.0,
+        "max_model_market_gap": null,
+        "n_bets": 19,
+        "stake_usd": 72.41,
+        "model_implied_pnl_usd": 50.06,
+        "model_implied_roi_pct": 69.14,
+        "mean_ev_per_contract": 0.0847,
+        "halves": [
+          {
+            "n": 9,
+            "mean_ev": 0.101
+          },
+          {
+            "n": 10,
+            "mean_ev": 0.0699
+          }
+        ],
+        "stable": true,
+        "bet_signal_ids": [
+          81,
+          82,
+          84,
+          87,
+          88,
+          101,
+          103,
+          105,
+          106,
+          110,
+          140,
+          176,
+          202,
+          212,
+          218,
+          220,
+          230,
+          232,
+          236
+        ],
+        "hard_variant": "prov+risk",
+        "eligible": true,
+        "readmits_sub10c": true
+      },
+      {
+        "required_passes": 8,
+        "hard_gates": [
+          "provenance",
+          "risk_limits"
+        ],
+        "min_ev": 0.0,
+        "max_disagreement": null,
+        "min_entry_price": 0.0,
+        "max_model_market_gap": null,
+        "n_bets": 19,
+        "stake_usd": 72.41,
+        "model_implied_pnl_usd": 50.06,
+        "model_implied_roi_pct": 69.14,
+        "mean_ev_per_contract": 0.0847,
+        "halves": [
+          {
+            "n": 9,
+            "mean_ev": 0.101
+          },
+          {
+            "n": 10,
+            "mean_ev": 0.0699
+          }
+        ],
+        "stable": true,
+        "bet_signal_ids": [
+          81,
+          82,
+          84,
+          87,
+          88,
+          101,
+          103,
+          105,
+          106,
+          110,
+          140,
+          176,
+          202,
+          212,
+          218,
+          220,
+          230,
+          232,
+          236
+        ],
+        "hard_variant": "prov+risk",
+        "eligible": true,
+        "readmits_sub10c": true
+      },
+      {
+        "required_passes": 8,
+        "hard_gates": [
+          "provenance",
+          "risk_limits"
+        ],
+        "min_ev": 0.03,
+        "max_disagreement": null,
+        "min_entry_price": 0.0,
+        "max_model_market_gap": null,
+        "n_bets": 19,
+        "stake_usd": 72.41,
+        "model_implied_pnl_usd": 50.06,
+        "model_implied_roi_pct": 69.14,
+        "mean_ev_per_contract": 0.0847,
+        "halves": [
+          {
+            "n": 9,
+            "mean_ev": 0.101
+          },
+          {
+            "n": 10,
+            "mean_ev": 0.0699
+          }
+        ],
+        "stable": true,
+        "bet_signal_ids": [
+          81,
+          82,
+          84,
+          87,
+          88,
+          101,
+          103,
+          105,
+          106,
+          110,
+          140,
+          176,
+          202,
+          212,
+          218,
+          220,
+          230,
+          232,
+          236
+        ],
+        "hard_variant": "prov+risk",
+        "eligible": true,
+        "readmits_sub10c": true
+      },
+      {
+        "required_passes": 7,
+        "hard_gates": [
+          "provenance",
+          "risk_limits"
+        ],
+        "min_ev": 0.05,
+        "max_disagreement": null,
+        "min_entry_price": 0.0,
+        "max_model_market_gap": 0.2,
+        "n_bets": 11,
+        "stake_usd": 40.86,
+        "model_implied_pnl_usd": 16.74,
+        "model_implied_roi_pct": 40.96,
+        "mean_ev_per_contract": 0.0991,
+        "halves": [
+          {
+            "n": 5,
+            "mean_ev": 0.0881
+          },
+          {
+            "n": 6,
+            "mean_ev": 0.1082
+          }
+        ],
+        "stable": true,
+        "bet_signal_ids": [
+          82,
+          84,
+          87,
+          88,
+          101,
+          103,
+          106,
+          110,
+          176,
+          220,
+          236
+        ],
+        "hard_variant": "prov+risk",
+        "eligible": true,
+        "readmits_sub10c": true
+      },
+      {
+        "required_passes": 7,
+        "hard_gates": [
+          "provenance",
+          "risk_limits"
+        ],
+        "min_ev": 0.05,
+        "max_disagreement": null,
+        "min_entry_price": 0.1,
+        "max_model_market_gap": 0.2,
+        "n_bets": 11,
+        "stake_usd": 40.86,
+        "model_implied_pnl_usd": 16.74,
+        "model_implied_roi_pct": 40.96,
+        "mean_ev_per_contract": 0.0991,
+        "halves": [
+          {
+            "n": 5,
+            "mean_ev": 0.0881
+          },
+          {
+            "n": 6,
+            "mean_ev": 0.1082
+          }
+        ],
+        "stable": true,
+        "bet_signal_ids": [
+          82,
+          84,
+          87,
+          88,
+          101,
+          103,
+          106,
+          110,
+          176,
+          220,
+          236
+        ],
+        "hard_variant": "prov+risk",
+        "eligible": true,
+        "readmits_sub10c": false
+      }
+    ],
+    "guarded_top5": [
+      {
+        "required_passes": 7,
+        "hard_gates": [
+          "provenance",
+          "risk_limits"
+        ],
+        "min_ev": 0.05,
+        "max_disagreement": null,
+        "min_entry_price": 0.1,
+        "max_model_market_gap": 0.2,
+        "n_bets": 11,
+        "stake_usd": 40.86,
+        "model_implied_pnl_usd": 16.74,
+        "model_implied_roi_pct": 40.96,
+        "mean_ev_per_contract": 0.0991,
+        "halves": [
+          {
+            "n": 5,
+            "mean_ev": 0.0881
+          },
+          {
+            "n": 6,
+            "mean_ev": 0.1082
+          }
+        ],
+        "stable": true,
+        "bet_signal_ids": [
+          82,
+          84,
+          87,
+          88,
+          101,
+          103,
+          106,
+          110,
+          176,
+          220,
+          236
+        ],
+        "hard_variant": "prov+risk",
+        "eligible": true,
+        "readmits_sub10c": false
+      },
+      {
+        "required_passes": 7,
+        "hard_gates": [
+          "provenance",
+          "risk_limits"
+        ],
+        "min_ev": 0.05,
+        "max_disagreement": null,
+        "min_entry_price": 0.2,
+        "max_model_market_gap": 0.2,
+        "n_bets": 11,
+        "stake_usd": 40.86,
+        "model_implied_pnl_usd": 16.74,
+        "model_implied_roi_pct": 40.96,
+        "mean_ev_per_contract": 0.0991,
+        "halves": [
+          {
+            "n": 5,
+            "mean_ev": 0.0881
+          },
+          {
+            "n": 6,
+            "mean_ev": 0.1082
+          }
+        ],
+        "stable": true,
+        "bet_signal_ids": [
+          82,
+          84,
+          87,
+          88,
+          101,
+          103,
+          106,
+          110,
+          176,
+          220,
+          236
+        ],
+        "hard_variant": "prov+risk",
+        "eligible": true,
+        "readmits_sub10c": false
+      },
+      {
+        "required_passes": 8,
+        "hard_gates": [
+          "provenance",
+          "risk_limits"
+        ],
+        "min_ev": 0.05,
+        "max_disagreement": null,
+        "min_entry_price": 0.1,
+        "max_model_market_gap": 0.2,
+        "n_bets": 11,
+        "stake_usd": 40.86,
+        "model_implied_pnl_usd": 16.74,
+        "model_implied_roi_pct": 40.96,
+        "mean_ev_per_contract": 0.0991,
+        "halves": [
+          {
+            "n": 5,
+            "mean_ev": 0.0881
+          },
+          {
+            "n": 6,
+            "mean_ev": 0.1082
+          }
+        ],
+        "stable": true,
+        "bet_signal_ids": [
+          82,
+          84,
+          87,
+          88,
+          101,
+          103,
+          106,
+          110,
+          176,
+          220,
+          236
+        ],
+        "hard_variant": "prov+risk",
+        "eligible": true,
+        "readmits_sub10c": false
+      },
+      {
+        "required_passes": 8,
+        "hard_gates": [
+          "provenance",
+          "risk_limits"
+        ],
+        "min_ev": 0.05,
+        "max_disagreement": null,
+        "min_entry_price": 0.2,
+        "max_model_market_gap": 0.2,
+        "n_bets": 11,
+        "stake_usd": 40.86,
+        "model_implied_pnl_usd": 16.74,
+        "model_implied_roi_pct": 40.96,
+        "mean_ev_per_contract": 0.0991,
+        "halves": [
+          {
+            "n": 5,
+            "mean_ev": 0.0881
+          },
+          {
+            "n": 6,
+            "mean_ev": 0.1082
+          }
+        ],
+        "stable": true,
+        "bet_signal_ids": [
+          82,
+          84,
+          87,
+          88,
+          101,
+          103,
+          106,
+          110,
+          176,
+          220,
+          236
+        ],
+        "hard_variant": "prov+risk",
+        "eligible": true,
+        "readmits_sub10c": false
+      },
+      {
+        "required_passes": 7,
+        "hard_gates": [
+          "provenance",
+          "risk_limits"
+        ],
+        "min_ev": 0.0,
+        "max_disagreement": null,
+        "min_entry_price": 0.1,
+        "max_model_market_gap": 0.2,
+        "n_bets": 18,
+        "stake_usd": 69.91,
+        "model_implied_pnl_usd": 20.14,
+        "model_implied_roi_pct": 28.81,
+        "mean_ev_per_contract": 0.0761,
+        "halves": [
+          {
+            "n": 9,
+            "mean_ev": 0.0858
+          },
+          {
+            "n": 9,
+            "mean_ev": 0.0664
+          }
+        ],
+        "stable": true,
+        "bet_signal_ids": [
+          82,
+          84,
+          87,
+          88,
+          101,
+          103,
+          105,
+          106,
+          110,
+          140,
+          176,
+          202,
+          212,
+          218,
+          220,
+          230,
+          232,
+          236
+        ],
+        "hard_variant": "prov+risk",
+        "eligible": true,
+        "readmits_sub10c": false
+      }
+    ],
+    "n_eligible_guarded": 20,
+    "n_eligible": 50,
+    "n_stable": 261,
+    "n_with_bets": 513,
+    "note": "ROI here is MODEL-IMPLIED at frozen model probabilities (settled signal outcomes = 0; see audit). Ranking is hypothesis ordering only \u2014 do not promote on this."
+  },
+  "open_trades_mtm": {
+    "n_trades": 19,
+    "n_open": 17,
+    "open_stake_usd": 67.47,
+    "open_mtm_pnl_usd": 0.65,
+    "open_mtm_covered": 17,
+    "exit_replay_counts": {
+      "HOLD/HOLD": 13,
+      "EXIT/STOP_LOSS": 1,
+      "EXIT/THESIS_INVALIDATED": 2,
+      "EXIT/HARD_STOP": 1
+    },
+    "rows": [
+      {
+        "trade_id": 1,
+        "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+        "status": "closed",
+        "side": "yes",
+        "contracts": 125,
+        "entry": 0.02,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "stake_usd": 2.5,
+        "yes_px_now": 0.01,
+        "price_src": "last_price_dead_book",
+        "held_px_now": 0.01,
+        "mtm_pnl_usd": -1.25,
+        "stored_pnl_usd": -1.25,
+        "exit_replay_action": "HOLD",
+        "exit_replay_rule": "HOLD",
+        "exit_replay_reason": "HOLD: no exit rule triggered (entry=$0.02 now=$0.01 adverse=$0.01 gain=$-0.01 EV_now=$0.250); penny guard: price <=50% of entry but adverse $0.01 < $0.05 minimum \u2014 1-cent noise must not force an exit"
+      },
+      {
+        "trade_id": 2,
+        "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+        "status": "closed",
+        "side": "yes",
+        "contracts": 6,
+        "entry": 0.39,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "stake_usd": 2.34,
+        "yes_px_now": 0.95,
+        "price_src": "last_price_dead_book",
+        "held_px_now": 0.95,
+        "mtm_pnl_usd": 3.36,
+        "stored_pnl_usd": 0.66,
+        "exit_replay_action": "EXIT",
+        "exit_replay_rule": "THESIS_INVALIDATED",
+        "exit_replay_reason": "THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.39 now=$0.95 adverse=$-0.56 gain=$0.56 EV_now=$-0.468)"
+      },
+      {
+        "trade_id": 3,
+        "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+        "status": "executed",
+        "side": "yes",
+        "contracts": 6,
+        "entry": 0.36,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "stake_usd": 2.16,
+        "yes_px_now": 0.42,
+        "price_src": "live_book_mid",
+        "held_px_now": 0.42,
+        "mtm_pnl_usd": 0.36,
+        "stored_pnl_usd": null,
+        "exit_replay_action": "HOLD",
+        "exit_replay_rule": "HOLD",
+        "exit_replay_reason": "HOLD: no exit rule triggered (entry=$0.36 now=$0.42 adverse=$-0.06 gain=$0.06 EV_now=$0.028)"
+      },
+      {
+        "trade_id": 4,
+        "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+        "status": "executed",
+        "side": "yes",
+        "contracts": 10,
+        "entry": 0.25,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "stake_usd": 2.5,
+        "yes_px_now": 0.235,
+        "price_src": "live_book_mid",
+        "held_px_now": 0.235,
+        "mtm_pnl_usd": -0.15,
+        "stored_pnl_usd": null,
+        "exit_replay_action": "HOLD",
+        "exit_replay_rule": "HOLD",
+        "exit_replay_reason": "HOLD: no exit rule triggered (entry=$0.25 now=$0.23 adverse=$0.01 gain=$-0.01 EV_now=$0.154)"
+      },
+      {
+        "trade_id": 5,
+        "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+        "status": "executed",
+        "side": "yes",
+        "contracts": 6,
+        "entry": 0.37,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "stake_usd": 2.22,
+        "yes_px_now": 0.335,
+        "price_src": "live_book_mid",
+        "held_px_now": 0.335,
+        "mtm_pnl_usd": -0.21,
+        "stored_pnl_usd": null,
+        "exit_replay_action": "HOLD",
+        "exit_replay_rule": "HOLD",
+        "exit_replay_reason": "HOLD: no exit rule triggered (entry=$0.37 now=$0.34 adverse=$0.04 gain=$-0.04 EV_now=$0.093)"
+      },
+      {
+        "trade_id": 6,
+        "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+        "status": "executed",
+        "side": "yes",
+        "contracts": 8,
+        "entry": 0.29,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "stake_usd": 2.32,
+        "yes_px_now": 0.185,
+        "price_src": "live_book_mid",
+        "held_px_now": 0.185,
+        "mtm_pnl_usd": -0.84,
+        "stored_pnl_usd": null,
+        "exit_replay_action": "EXIT",
+        "exit_replay_rule": "STOP_LOSS",
+        "exit_replay_reason": "STOP_LOSS: adverse move >= $0.10 sharp-move threshold (entry=$0.29 now=$0.18 adverse=$0.10 gain=$-0.10 EV_now=$0.186)"
+      },
+      {
+        "trade_id": 7,
+        "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+        "status": "executed",
+        "side": "yes",
+        "contracts": 7,
+        "entry": 0.35,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "stake_usd": 2.45,
+        "yes_px_now": 0.99,
+        "price_src": "last_price_dead_book",
+        "held_px_now": 0.99,
+        "mtm_pnl_usd": 4.48,
+        "stored_pnl_usd": null,
+        "exit_replay_action": "EXIT",
+        "exit_replay_rule": "THESIS_INVALIDATED",
+        "exit_replay_reason": "THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.35 now=$0.99 adverse=$-0.64 gain=$0.64 EV_now=$-0.562)"
+      },
+      {
+        "trade_id": 8,
+        "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+        "status": "executed",
+        "side": "yes",
+        "contracts": 9,
+        "entry": 0.27,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "stake_usd": 2.43,
+        "yes_px_now": 0.01,
+        "price_src": "last_price_dead_book",
+        "held_px_now": 0.01,
+        "mtm_pnl_usd": -2.34,
+        "stored_pnl_usd": null,
+        "exit_replay_action": "EXIT",
+        "exit_replay_rule": "HARD_STOP",
+        "exit_replay_reason": "HARD_STOP: held-side price <= 50% of entry and adverse move >= $0.05 (penny-noise guard) (entry=$0.27 now=$0.01 adverse=$0.26 gain=$-0.26 EV_now=$0.320)"
+      },
+      {
+        "trade_id": 9,
+        "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+        "status": "executed",
+        "side": "yes",
+        "contracts": 8,
+        "entry": 0.29,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "stake_usd": 2.32,
+        "yes_px_now": 0.305,
+        "price_src": "live_book_mid",
+        "held_px_now": 0.305,
+        "mtm_pnl_usd": 0.12,
+        "stored_pnl_usd": null,
+        "exit_replay_action": "HOLD",
+        "exit_replay_rule": "HOLD",
+        "exit_replay_reason": "HOLD: no exit rule triggered (entry=$0.29 now=$0.30 adverse=$-0.01 gain=$0.01 EV_now=$0.104)"
+      },
+      {
+        "trade_id": 10,
+        "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+        "status": "executed",
+        "side": "yes",
+        "contracts": 11,
+        "entry": 0.21,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "category": "NBA",
+        "stake_usd": 2.31,
+        "yes_px_now": 0.235,
+        "price_src": "live_book_mid",
+        "held_px_now": 0.235,
+        "mtm_pnl_usd": 0.27,
+        "stored_pnl_usd": null,
+        "exit_replay_action": "HOLD",
+        "exit_replay_rule": "HOLD",
+        "exit_replay_reason": "HOLD: no exit rule triggered (entry=$0.21 now=$0.23 adverse=$-0.03 gain=$0.03 EV_now=$0.076)"
+      },
+      {
+        "trade_id": 11,
+        "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+        "status": "executed",
+        "side": "yes",
+        "contracts": 14,
+        "entry": 0.35,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "category": "NBA",
+        "stake_usd": 4.9,
+        "yes_px_now": 0.345,
+        "price_src": "live_book_mid",
+        "held_px_now": 0.345,
+        "mtm_pnl_usd": -0.07,
+        "stored_pnl_usd": null,
+        "exit_replay_action": "HOLD",
+        "exit_replay_rule": "HOLD",
+        "exit_replay_reason": "HOLD: no exit rule triggered (entry=$0.35 now=$0.34 adverse=$0.01 gain=$-0.01 EV_now=$0.044)"
+      },
+      {
+        "trade_id": 12,
+        "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+        "status": "executed",
+        "side": "yes",
+        "contracts": 10,
+        "entry": 0.47,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "category": "NBA",
+        "stake_usd": 4.7,
+        "yes_px_now": 0.465,
+        "price_src": "live_book_mid",
+        "held_px_now": 0.465,
+        "mtm_pnl_usd": -0.05,
+        "stored_pnl_usd": null,
+        "exit_replay_action": "HOLD",
+        "exit_replay_rule": "HOLD",
+        "exit_replay_reason": "HOLD: no exit rule triggered (entry=$0.47 now=$0.47 adverse=$0.01 gain=$-0.01 EV_now=$0.044)"
+      },
+      {
+        "trade_id": 13,
+        "ticker": "KXNBAGAME-26DEC29PHISAC-SAC",
+        "status": "executed",
+        "side": "yes",
+        "contracts": 20,
+        "entry": 0.24,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "category": "NBA",
+        "stake_usd": 4.8,
+        "yes_px_now": 0.235,
+        "price_src": "live_book_mid",
+        "held_px_now": 0.235,
+        "mtm_pnl_usd": -0.1,
+        "stored_pnl_usd": null,
+        "exit_replay_action": "HOLD",
+        "exit_replay_rule": "HOLD",
+        "exit_replay_reason": "HOLD: no exit rule triggered (entry=$0.24 now=$0.23 adverse=$0.01 gain=$-0.01 EV_now=$0.044)"
+      },
+      {
+        "trade_id": 14,
+        "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+        "status": "executed",
+        "side": "yes",
+        "contracts": 40,
+        "entry": 0.25,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "category": "NBA",
+        "stake_usd": 10.0,
+        "yes_px_now": 0.245,
+        "price_src": "live_book_mid",
+        "held_px_now": 0.245,
+        "mtm_pnl_usd": -0.2,
+        "stored_pnl_usd": null,
+        "exit_replay_action": "HOLD",
+        "exit_replay_rule": "HOLD",
+        "exit_replay_reason": "HOLD: no exit rule triggered (entry=$0.25 now=$0.24 adverse=$0.01 gain=$-0.01 EV_now=$0.177)"
+      },
+      {
+        "trade_id": 15,
+        "ticker": "KXNBAGAME-26DEC31MILATL-MIL",
+        "status": "executed",
+        "side": "yes",
+        "contracts": 17,
+        "entry": 0.28,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "category": "NBA",
+        "stake_usd": 4.76,
+        "yes_px_now": 0.27,
+        "price_src": "live_book_mid",
+        "held_px_now": 0.27,
+        "mtm_pnl_usd": -0.17,
+        "stored_pnl_usd": null,
+        "exit_replay_action": "HOLD",
+        "exit_replay_rule": "HOLD",
+        "exit_replay_reason": "HOLD: no exit rule triggered (entry=$0.28 now=$0.27 adverse=$0.01 gain=$-0.01 EV_now=$0.046)"
+      },
+      {
+        "trade_id": 16,
+        "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
+        "status": "executed",
+        "side": "yes",
+        "contracts": 10,
+        "entry": 0.5,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "category": "NBA",
+        "stake_usd": 5.0,
+        "yes_px_now": 0.48,
+        "price_src": "live_book_mid",
+        "held_px_now": 0.48,
+        "mtm_pnl_usd": -0.2,
+        "stored_pnl_usd": null,
+        "exit_replay_action": "HOLD",
+        "exit_replay_rule": "HOLD",
+        "exit_replay_reason": "HOLD: no exit rule triggered (entry=$0.50 now=$0.48 adverse=$0.02 gain=$-0.02 EV_now=$0.065)"
+      },
+      {
+        "trade_id": 17,
+        "ticker": "KXNBAGAME-26DEC31LACCLE-LAC",
+        "status": "executed",
+        "side": "yes",
+        "contracts": 40,
+        "entry": 0.25,
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "category": "NBA",
+        "stake_usd": 10.0,
+        "yes_px_now": 0.245,
+        "price_src": "live_book_mid",
+        "held_px_now": 0.245,
+        "mtm_pnl_usd": -0.2,
+        "stored_pnl_usd": null,
+        "exit_replay_action": "HOLD",
+        "exit_replay_rule": "HOLD",
+        "exit_replay_reason": "HOLD: no exit rule triggered (entry=$0.25 now=$0.24 adverse=$0.01 gain=$-0.01 EV_now=$0.085)"
+      },
+      {
+        "trade_id": 18,
+        "ticker": "KXNBAGAME-26DEC29MIADAL-DAL",
+        "status": "resting",
+        "side": "no",
+        "contracts": 5,
+        "entry": 0.45,
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "category": "NBA",
+        "stake_usd": 2.25,
+        "yes_px_now": 0.555,
+        "price_src": "live_book_mid",
+        "held_px_now": 0.445,
+        "mtm_pnl_usd": -0.03,
+        "stored_pnl_usd": null,
+        "exit_replay_action": "EXIT",
+        "exit_replay_rule": "THESIS_INVALIDATED",
+        "exit_replay_reason": "THESIS_INVALIDATED: model EV at current price is negative; simulation no longer supports the position (entry=$0.45 now=$0.44 adverse=$0.01 gain=$-0.01 EV_now=$-0.004)"
+      },
+      {
+        "trade_id": 19,
+        "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+        "status": "resting",
+        "side": "yes",
+        "contracts": 5,
+        "entry": 0.47,
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "category": "NBA",
+        "stake_usd": 2.35,
+        "yes_px_now": 0.465,
+        "price_src": "live_book_mid",
+        "held_px_now": 0.465,
+        "mtm_pnl_usd": -0.02,
+        "stored_pnl_usd": null,
+        "exit_replay_action": "HOLD",
+        "exit_replay_rule": "HOLD",
+        "exit_replay_reason": "HOLD: no exit rule triggered (entry=$0.47 now=$0.47 adverse=$0.01 gain=$-0.01 EV_now=$0.044)"
+      }
+    ],
+    "note": "MTM at latest usable price (never stored mid); exit replay uses the pure exits.evaluate_exit with the stored signal model_prob. Demo fill state for executed/resting rows is unverified (L18/L33 lineage) \u2014 MTM is exposure marking, not realized PnL."
+  },
+  "jump_study": {
+    "n_moves": 4244,
+    "mean_abs_move": 0.4402,
+    "share_from_penny_under_0.10": 0.7757,
+    "with_news_url": 21,
+    "by_category_top": {
+      "NBA": 2951,
+      "Esports": 634,
+      "NFL": 373,
+      "Intl Basketball": 113,
+      "NCAA Football": 76,
+      "Soccer": 50,
+      "Tennis": 18,
+      "Perps/Futures": 8,
+      "NCAA Men's Basketball": 7,
+      "Intl Hockey": 6,
+      "Mentions": 4,
+      "Politics": 2
+    },
+    "by_magnitude_bucket": {
+      ">=$0.35": 3190,
+      "$0.20-0.35": 580,
+      "$0.10-0.20": 474
+    },
+    "by_hour_utc": {
+      "0": 268,
+      "1": 340,
+      "2": 599,
+      "3": 580,
+      "4": 436,
+      "5": 229,
+      "6": 165,
+      "7": 97,
+      "8": 108,
+      "9": 621,
+      "10": 412,
+      "11": 82,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0,
+      "16": 0,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 0,
+      "21": 6,
+      "22": 0,
+      "23": 301
+    },
+    "resolved_subset": {
+      "n_moves_on_resolved_tickers": 0,
+      "jump_direction_matches_outcome": 0,
+      "match_rate": null,
+      "note": "tiny-n diagnostic only; moves are collector-detected from sparse ticks"
+    }
+  },
+  "resolution_coverage": {
+    "n_resolutions": 600,
+    "with_market_row": 76,
+    "with_usable_price": 3,
+    "usable_share_of_resolutions": 0.005,
+    "with_ticks": 2,
+    "yes_per_event_distribution": {
+      "0": 1,
+      "1": 36
+    },
+    "n_events_with_market_rows": 37,
+    "by_category": {
+      "Crypto": {
+        "n": 46,
+        "yes": 0,
+        "yes_rate": 0.0
+      },
+      "Esports": {
+        "n": 66,
+        "yes": 24,
+        "yes_rate": 0.3636
+      },
+      "NBA": {
+        "n": 12,
+        "yes": 2,
+        "yes_rate": 0.1667
+      },
+      "NFL": {
+        "n": 16,
+        "yes": 0,
+        "yes_rate": 0.0
+      },
+      "NHL": {
+        "n": 3,
+        "yes": 0,
+        "yes_rate": 0.0
+      },
+      "Other": {
+        "n": 454,
+        "yes": 212,
+        "yes_rate": 0.467
+      },
+      "Perps/Futures": {
+        "n": 3,
+        "yes": 1,
+        "yes_rate": 0.3333
+      }
+    },
+    "market_calibration_on_usable": {
+      "n": 3,
+      "brier": 0.23417,
+      "logloss": 0.66138,
+      "ece": 0.15,
+      "bins": [
+        {
+          "lo": 0.5,
+          "hi": 0.6,
+          "n": 3,
+          "mean_pred": 0.5167,
+          "obs_rate": 0.6667
+        }
+      ]
+    },
+    "note": "Collector gap quantified: the settlement sweep stores result+close_time but not the pre-close last price/tick path, so price-vs-outcome calibration on resolved markets has n=2. Fix belongs in the collector (persist last usable price at settlement sweep) \u2014 see session report recommendation R1."
+  },
+  "stored_bets_without_trades": {
+    "n_bets_without_trade": 2,
+    "rows": [
+      {
+        "id": 140,
+        "ticker": "KXNBAGAME-26DEC26TORORL-TOR",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "units": 0.25,
+        "price_usd": 0.41,
+        "model_prob": 0.46225,
+        "gates_passed": 10
+      },
+      {
+        "id": 176,
+        "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "units": 0.25,
+        "price_usd": 0.32,
+        "model_prob": 0.447625,
+        "gates_passed": 8
+      }
+    ],
+    "n_trades_with_signal": 19,
+    "note": "A stored BET with no trade row means the order path blocked/failed after decision (duplicate, refusal, or execution error) without recording why on the signal \u2014 downstream-block reason must be persisted (see report R6)."
+  },
+  "realized_demo": {
+    "by_strategy": {
+      "SH-9531E0EA-integrated-cycle-v1": {
+        "settled_or_closed_n": 0,
+        "pnl_usd": 0.0,
+        "open_n": 2
+      },
+      "SH-STRAT-005-market-slate-neutral-fullgame-v1": {
+        "settled_or_closed_n": 2,
+        "pnl_usd": -0.59,
+        "open_n": 8
+      },
+      "SH-STRAT-005-market-slate-neutral-fullgame-v2": {
+        "settled_or_closed_n": 0,
+        "pnl_usd": 0.0,
+        "open_n": 7
+      }
+    },
+    "total_closed_pnl_usd": -0.59
+  },
+  "live_probes": {
+    "kalshi_demo_markets": {
+      "url": "https://external-api.demo.kalshi.co/trade-api/v2/markets?limit=1",
+      "http": 0,
+      "error": "URLError",
+      "latency_s": 0.032
+    },
+    "espn_nba_scoreboard": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
+      "http": 0,
+      "error": "URLError",
+      "latency_s": 0.037
+    },
+    "nba_cdn_scoreboard": {
+      "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
+      "http": 0,
+      "error": "URLError",
+      "latency_s": 0.037
+    },
+    "weather_gov_alerts": {
+      "url": "https://api.weather.gov/alerts/active?limit=1",
+      "http": 0,
+      "error": "URLError",
+      "latency_s": 0.036
+    },
+    "github_api_repo": {
+      "url": "https://api.github.com/repos/bendiggity33-byte/SaveHumanity",
+      "http": 200,
+      "latency_s": 0.42
+    }
+  },
+  "honesty_labels": {
+    "model_implied_roi": "hypotheses at frozen model probs; settled signal outcomes = 0",
+    "seed_synthetic": "seed slate/players are synthetic fixtures, method demos only",
+    "espn_snapshot": "completed-season ratings prior, not in-season form",
+    "demo_only": "Kalshi DEMO only; no real-money orders anywhere in this cycle"
+  }
+}

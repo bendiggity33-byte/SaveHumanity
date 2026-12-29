@@ -1,0 +1,65 @@
+{
+  "checkpoint_id": "a4989387",
+  "created_at": "2026-12-29T02:50:00Z",
+  "branch": "arena/a4989387-savehumanity",
+  "base_commit": "013891099f5f35b22238417342eac4e5cc3d3cc1",
+  "issue": 300,
+  "demo_only": true,
+  "status": "session_complete_pending_merge",
+  "done": [
+    "Baseline: full pre-existing suite green (107 test files) before changes",
+    "Live probes recorded (sandbox egress: github 200, kalshi/espn/nba/weather HTTP 000)",
+    "Actions read-only auth-check run 52434890086 SUCCESS (v4 cycle, auth-check mode)",
+    "savehumanity/v4_maxexec.py: audit, Estimator-C backfill analysis, simulation sweep (168 runs @6000 sims), MC convergence, parlay probe, real-NBA A/C-vs-market (35 MK events), gate-pass analysis (243 signals), extended gate grid (648 configs + guarded subset), open-trade MTM/exit replay (17 open, +$0.65), jump study (4244 moves), resolution coverage (600/3 usable), stored-BET block audit (140/176)",
+    "Reports: TRADE_ANALYSIS_STRATEGY_RESEARCH__a4989387.md, STRATEGY_LEADERBOARD__a4989387.md, V4_MAXEXEC_SESSION__a4989387.md",
+    "Dashboard: docs/v4_dashboard__a4989387.html (+ reports copy)",
+    "Payloads: data/v4_maxexec__a4989387_payload.json (sha256 2e59aa55c840ebe0905afa3a2370aa1e7918804b039c1282f27192a1ac15684f), data/v4_maxexec__a4989387_sims.jsonl (168 rows)",
+    "Tests: tests/test_v4_maxexec__a4989387.py (12 tests)",
+    "Workflow: .github/workflows/kalshi4-maxexec-cycle__a4989387.yml (research-only, daily 13:00 UTC + dispatch, savehumanity-write group)",
+    "Preregistration H1-H5 frozen: strategies/prereg/prereg_v4_forward_2026-12-29__a4989387.json",
+    "Docs: README section, SUGGESTIONS R1-R6, LIMITATIONS L-V4-1..6, SUPREME_MASTER_RESEARCH_LINKS__a4989387.md"
+  ],
+  "key_numbers": {
+    "signals": 243,
+    "stored_bets": 19,
+    "signals_x_resolutions": 0,
+    "resolutions": 600,
+    "resolutions_usable_price": 3,
+    "verified_games": 0,
+    "estimator_c_stored": "0/56",
+    "closed_demo_pnl_usd": -0.59,
+    "open_trades": 17,
+    "open_mtm_usd": 0.65,
+    "open_stake_usd": 67.47,
+    "emitting_replay_bets": 8,
+    "emitting_model_implied_roi_pct": 28.01,
+    "grid_configs": 648,
+    "grid_eligible": 50,
+    "grid_eligible_guarded": 20,
+    "price_moves": 4244,
+    "moves_with_news": 21,
+    "share_moves_from_penny": 0.776,
+    "guarded_top1": {
+      "k": 7,
+      "min_ev": 0.05,
+      "n_bets": 11,
+      "model_implied_roi_pct": 40.96,
+      "stable": true,
+      "eligible": true
+    }
+  },
+  "next_actions_for_resuming_session": [
+    "Owner/integration: merge branch; resolve R1 (collector price persistence) BEFORE any calibration/promotion claim \u2014 see prereg H1",
+    "Pipeline: persist estimator_c at insert (R2); persist signal outcomes via resolutions (R3); persist downstream block reason (R6); refresh ESPN stats in-season (R4)",
+    "Re-run: python -m savehumanity.v4_maxexec --db data/savehumanity.db --sims 6000 (regenerates all a4989387 artifacts; ~15s)",
+    "Tests: python -m pytest tests/test_v4_maxexec__a4989387.py -q ; full suite python -m pytest tests/ -q",
+    "Watch: canonical auth run 52435263369 (auth-check on this branch) \u2014 confirm data/auth_checks/latest_auth_check.json refreshed after merge",
+    "Coordinate with parallel claims #298 (union resolutions/realized tournament) and #299 (settlement audit) to avoid duplicate R1/R3 implementations"
+  ],
+  "unchanged_by_design": [
+    "Emitting guards (min entry $0.10, gap<=0.20, hard provenance+risk, k>=8)",
+    "Canonical DB (module opens mode=ro; zero writes)",
+    "Pipeline/gates/estimators emitting paths",
+    "No orders sent by this session (research-only; Actions auth-check is read-only GET /portfolio/balance)"
+  ]
+}

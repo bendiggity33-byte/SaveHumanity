@@ -9,6 +9,29 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## 2026-12-29 Kalshi 4.0 max-exec session (arena/a4989387, issue #300)
+
+Read-only research cycle (`savehumanity/v4_maxexec.py`, tests
+`tests/test_v4_maxexec__a4989387.py`): DB audit, Estimator-C backfill
+analysis (stored C is NULL on 56/56 sims; recomputed read-only), seed-slate
+simulation sweep (168 runs: 28 unordered pairs x healthy/home-star-OUT/
+away-star-OUT x 2 seeds, plus MC-convergence and parlay-rho probes),
+real-NBA A/C-vs-market on 35 MK events, gate-pass analysis of all 243
+signals, extended gate grid (648 configs; entry-price + model-gap axes;
+guarded subset reported separately), open-trade MTM/exit replay (17 open,
++$0.65 MTM on $67.47 stake; 4 hypothetical exits), >=$0.10 jump study
+(4,244 moves, 77.6% penny-origin, news on 21), resolution coverage
+(600 stored, 3 usable prices => market calibration n=3 — collector gap R1).
+New audit: stored BETs 140 (only 10/10 signal) and 176 never became trades
+(R6). Forward hypotheses H1-H5 frozen in
+`strategies/prereg/prereg_v4_forward_2026-12-29__a4989387.json`.
+Reports: `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH__a4989387.md`,
+`reports/STRATEGY_LEADERBOARD__a4989387.md`; dashboard
+`docs/v4_dashboard__a4989387.html`; daily research workflow
+`.github/workflows/kalshi4-maxexec-cycle__a4989387.yml`. Demo auth-check
+run 52434890086 SUCCESS in Actions. **No promotion on model-implied ROI
+(settled signal outcomes = 0).**
+
 ## 2026-12-28 max-execution session (arena/4b843912, sh_4b843912)
 
 - **P0 dead-book fix**: markets ingest stored fictitious mids ($0.00/$0.50)
