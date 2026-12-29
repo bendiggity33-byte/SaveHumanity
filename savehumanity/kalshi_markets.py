@@ -139,16 +139,39 @@ def fetch_open_markets(client, *, max_pages: int = 20, page_size: int = 200, exc
 SPORTS_FULLGAME_SERIES = ("KXNBAGAME", "KXNFLGAME", "KXNCAAFGAME",
                           "KXNCAAMBGAME", "KXNCAAWBGAME")
 
+# Verified live US weather series + active non-sports research series
+# (category_probe__sh41d75d7f.json, 2026-12-28T00:57Z).
+WEATHER_RESEARCH_SERIES = (
+    "KXHIGHNY", "KXHIGHCHI", "KXHIGHMIA", "KXHIGHPHIL", "KXHIGHLAX",
+    "KXHIGHDEN", "KXHIGHAUS", "KXHIGHTHOU", "KXHIGHTSFO", "KXHIGHTATL",
+    "KXHIGHTBOS", "KXHIGHTDAL", "KXHIGHTDC", "KXHIGHTEWR", "KXHIGHTLV",
+    "KXHIGHTMIN", "KXHIGHTNOLA", "KXHIGHTOKC", "KXHIGHTORL", "KXHIGHTPHX",
+    "KXHIGHTSATX", "KXHIGHTSAN", "KXHIGHTSDF", "KXHIGHTSEA", "KXHIGHTTRN",
+    "KXLOWTNYC", "KXLOWTCHI", "KXLOWTMIA", "KXLOWTLAX", "KXLOWTDEN",
+    "KXLOWTAUS", "KXLOWTPHIL", "KXRAINNYC", "KXRAIN",
+)
+NON_SPORTS_RESEARCH_SERIES = (
+    "KXBTCD", "KXBTC", "KXETH", "KXINXU", "KXFED",
+)
+SPORTS_PROP_SERIES = (
+    "KXNBAPTS", "KXNBAREB", "KXNBAAST", "KXNBA3PT",
+    "KXNBASPREAD", "KXNBATOTAL",
+    "KXNFLPASSYDS", "KXNFLRSHYDS", "KXNFLRECYDS", "KXNFLREC",
+    "KXNFLTD", "KXNFLSPREAD", "KXNFLTOTAL",
+)
+
 
 def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: int = 20,
-                          sports_series=SPORTS_FULLGAME_SERIES, series_max_pages: int = 10) -> int:
+                          sports_series=SPORTS_FULLGAME_SERIES, series_max_pages: int = 10,
+                          extra_series: tuple[str, ...] = ()) -> int:
     """Fetch open DEMO markets and upsert them into `markets`. Returns row count.
 
-    Two passes, deduped by ticker: (1) the global paged listing (price-time
-    universe across all categories), then (2) one paged fetch per sports
+    Passes, deduped by ticker: (1) the global paged listing (price-time
+    universe across all categories), (2) one paged fetch per sports
     full-game series so the game universe cannot be crowded out by combo
-    series ahead of it in the global listing. Per-series failures are
-    logged and never abort the run."""
+    series ahead of it in the global listing, and (3) optional per-series
+    fetches for ``extra_series`` (e.g. US weather, crypto, finance/econ,
+    player props). Per-series failures are logged and never abort the run."""
     from .db import log_limitation
     base_url = getattr(client, "base_url", None)
     if base_url is not None:
@@ -192,6 +215,22 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
             log_limitation(conn, "kalshi", f"series {series} truncated at {series_max_pages} pages",
                            "that sports universe is incomplete this run",
                            "raise series_max_pages or narrow by event_ticker", status="open")
+    if extra_series:
+        summary["kalshi_extra_series_fetched"] = {}
+        sports_set = set(sports_series or ())
+        for series in extra_series:
+            if not series or series in sports_set:
+                continue
+            try:
+                srows, _sp, _str = fetch_open_markets(
+                    client, max_pages=min(4, series_max_pages), series_ticker=series)
+            except Exception as e:
+                summary.setdefault("errors", []).append(f"Kalshi extra series fetch failed ({series}): {e}")
+                continue
+            for m in srows:
+                if m.get("ticker"):
+                    merged[m["ticker"]] = m
+            summary["kalshi_extra_series_fetched"][series] = len(srows)
     raw = list(merged.values())
     # Record the exact combined raw batch after global and per-series fetches.
     # This preserves the branch's payload-hash provenance while retaining the
@@ -253,44 +292,117 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
     return n
 
 
-def ingest_resolutions(conn, client, cfg: Config, summary: dict, max_pages: int = 3) -> int:
-    """Track events until resolution: sweep DEMO markets with
-    ``status=settled`` and store one row per ticker in
-    ``market_resolutions`` (result yes/no as returned by Kalshi, plus
-    settlement_ts/close_time from the same payload — all verified fields
-    in the official Get Markets schema). A later provisional->final
-    update overwrites; rows without a result are skipped, never guessed.
-    Best-effort: failures are logged and return 0. Returns rows stored."""
+def ingest_research_markets(conn, client, cfg: Config, summary: dict, *, max_pages: int = 20,
+                            series_max_pages: int = 10) -> int:
+    """Ingest full-game sports + US weather + crypto/finance + player-prop series."""
+    extra = WEATHER_RESEARCH_SERIES + NON_SPORTS_RESEARCH_SERIES + SPORTS_PROP_SERIES
+    return ingest_kalshi_markets(
+        conn, client, cfg, summary, max_pages=max_pages,
+        sports_series=SPORTS_FULLGAME_SERIES, series_max_pages=series_max_pages,
+        extra_series=extra,
+    )
+
+
+def _upsert_resolution_row(conn, m: dict, cfg: Config, ts: float) -> bool:
+    ticker = m.get("ticker")
+    result = str(m.get("result") or "").strip().lower()
+    if not ticker or result not in ("yes", "no"):
+        return False
+    r = row_from_market(m, cfg, ts)
+    conn.execute(
+        "INSERT INTO market_resolutions(ticker,series_ticker,category,title,result,"
+        "close_time,settlement_ts,source,retrieved_at) VALUES(?,?,?,?,?,?,?,?,?) "
+        "ON CONFLICT(ticker) DO UPDATE SET series_ticker=excluded.series_ticker, "
+        "category=excluded.category, title=excluded.title, result=excluded.result, "
+        "close_time=excluded.close_time, settlement_ts=excluded.settlement_ts, "
+        "source=excluded.source, retrieved_at=excluded.retrieved_at",
+        (ticker, r["series_ticker"] if r else m.get("series_ticker"),
+         r["category"] if r else "Other",
+         r["title"] if r else m.get("title"),
+         result, m.get("close_time"), m.get("settlement_ts"),
+         "kalshi_demo", ts))
+    return True
+
+
+def ingest_resolutions(conn, client, cfg: Config, summary: dict, max_pages: int = 3, *,
+                       series_tickers: tuple[str, ...] = (),
+                       tracked_tickers: tuple[str, ...] = (),
+                       include_db_open: bool = False) -> int:
+    """Track events until resolution via targeted + global DEMO queries.
+
+    1. Global sweep with ``status=settled`` (up to ``max_pages``).
+    2. Optional per-series sweeps (``series_tickers``) so sports/weather/crypto
+       resolutions are not crowded out by global MVE combo pagination.
+    3. Optional targeted single-market lookups (``tracked_tickers``, plus DB
+       open/resting trades & active weather/signal tickers when
+       ``include_db_open=True``) via ``GET /markets/{ticker}``, capturing both
+       ``status='settled'`` and ``status='finalized'`` outcomes with ``yes``/``no``.
+
+    A later provisional->final update overwrites; rows without a result are
+    skipped, never guessed. Best-effort: failures are logged and never raise."""
     from .db import log_limitation
     ts = time.time()
+    seen_markets: dict[str, dict] = {}
     try:
         raw, _pages, _trunc = fetch_open_markets(client, max_pages=max_pages, status="settled")
+        for m in raw:
+            if m.get("ticker"):
+                seen_markets[m["ticker"]] = m
     except Exception as e:
         summary.setdefault("errors", []).append(f"Kalshi resolution sweep failed: {e}")
         log_limitation(conn, "kalshi", f"resolution sweep failed: {e}",
                        "event resolutions stale this run; live ticks continue",
                        "retry next run; check demo host", status="open")
-        return 0
+        if not series_tickers and not tracked_tickers and not include_db_open:
+            return 0
+
+    for series in series_tickers or ():
+        try:
+            srows, _sp, _st = fetch_open_markets(
+                client, max_pages=2, series_ticker=series, status="settled")
+            for m in srows:
+                if m.get("ticker"):
+                    seen_markets[m["ticker"]] = m
+        except Exception as e:
+            summary.setdefault("errors", []).append(f"Kalshi series resolution fetch failed ({series}): {e}")
+
+    targets: list[str] = list(dict.fromkeys(t for t in (tracked_tickers or ()) if t))
+    if include_db_open:
+        db_tickers = []
+        for q in (
+            "SELECT DISTINCT ticker FROM trades WHERE status IN ('resting','executed','placed','placed_local')",
+            "SELECT DISTINCT ticker FROM weather_events",
+            "SELECT DISTINCT ticker FROM signals WHERE decision IN ('BET','REJECT') ORDER BY id DESC LIMIT 80",
+        ):
+            try:
+                db_tickers.extend(r[0] for r in conn.execute(q).fetchall() if r[0])
+            except Exception:
+                pass
+        for t in db_tickers:
+            if t not in targets:
+                targets.append(t)
+
+    targeted_ok = 0
+    if targets and hasattr(client, "get_market"):
+        for t in targets:
+            if t in seen_markets and str(seen_markets[t].get("result") or "").lower() in ("yes", "no"):
+                continue
+            try:
+                resp = client.get_market(t) or {}
+                m = resp.get("market") if isinstance(resp, dict) and "market" in resp else resp
+                if isinstance(m, dict) and m.get("ticker"):
+                    seen_markets[m["ticker"]] = m
+                    if str(m.get("result") or "").lower() in ("yes", "no"):
+                        targeted_ok += 1
+            except Exception as e:
+                summary.setdefault("errors", []).append(f"Kalshi resolution get_market failed ({t}): {e}")
+
     n = 0
-    for m in raw:
-        ticker = m.get("ticker")
-        result = str(m.get("result") or "").strip().lower()
-        if not ticker or result not in ("yes", "no"):
-            continue
-        r = row_from_market(m, cfg, ts)
-        conn.execute(
-            "INSERT INTO market_resolutions(ticker,series_ticker,category,title,result,"
-            "close_time,settlement_ts,source,retrieved_at) VALUES(?,?,?,?,?,?,?,?,?) "
-            "ON CONFLICT(ticker) DO UPDATE SET series_ticker=excluded.series_ticker, "
-            "category=excluded.category, title=excluded.title, result=excluded.result, "
-            "close_time=excluded.close_time, settlement_ts=excluded.settlement_ts, "
-            "source=excluded.source, retrieved_at=excluded.retrieved_at",
-            (ticker, r["series_ticker"] if r else m.get("series_ticker"),
-             r["category"] if r else "Other",
-             r["title"] if r else m.get("title"),
-             result, m.get("close_time"), m.get("settlement_ts"),
-             "kalshi_demo", ts))
-        n += 1
+    for m in seen_markets.values():
+        if _upsert_resolution_row(conn, m, cfg, ts):
+            n += 1
     conn.commit()
     summary["resolutions_recorded"] = n
+    if targets:
+        summary["resolutions_targeted_resolved"] = targeted_ok
     return n

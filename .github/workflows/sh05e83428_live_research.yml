@@ -1,0 +1,103 @@
+name: SH-05E83428 Read-Only Live Research Capture (#266)
+
+# Strictly READ-ONLY on Kalshi DEMO (0 POST order calls) and zero schedule.
+# Runs via workflow_dispatch, or on branch-scoped push to arena/05e83428-savehumanity
+# touching only its own collector/workflow files (the evidence commit carries [skip ci]).
+on:
+  workflow_dispatch:
+  push:
+    branches: ["arena/05e83428-savehumanity"]
+    paths:
+      - ".github/workflows/sh05e83428_live_research.yml"
+      - "sh_05e83428/live_collector.py"
+      - "scripts/sh_05e83428_live_collect.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sh05e83428-live-research
+  cancel-in-progress: false
+
+jobs:
+  live-research-readonly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KALSHI_ENV: demo
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Safety check — verify zero POST/order calls via AST in sh_05e83428
+        run: |
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          files = list(Path("sh_05e83428").glob("*.py")) + list(Path("scripts").glob("sh_05e83428_*.py"))
+          for fp in files:
+              tree = ast.parse(fp.read_text(encoding="utf-8"), filename=str(fp))
+              for node in ast.walk(tree):
+                  if isinstance(node, ast.Call):
+                      fn = node.func
+                      name = fn.attr if isinstance(fn, ast.Attribute) else (fn.id if isinstance(fn, ast.Name) else "")
+                      if name in ("place_order", "apply_exit", "cancel_order"):
+                          raise SystemExit(f"Forbidden order-mutating call {name} in {fp}")
+                      if name == "request" and node.args and isinstance(node.args[0], ast.Constant):
+                          if str(node.args[0].value).upper() in ("POST", "PUT", "DELETE", "PATCH"):
+                              raise SystemExit(f"Forbidden HTTP write {node.args[0].value} in {fp}")
+          print("AST read-only safety boundary verified across", len(files), "files.")
+          PY
+      - name: Run read-only live collector (Kalshi DEMO + NWS + ESPN + NBA PDFs + News RSS)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          python scripts/sh_05e83428_live_collect.py
+      - name: Secret sanitization check on snapshot JSON
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          txt = Path("data/sh_05e83428/live_snapshot_20261228.json").read_text(encoding="utf-8")
+          for sec in (os.environ.get("KALSHI_KEY_ID"), os.environ.get("KALSHI_PRIVATE_KEY")):
+              if sec and len(sec) > 6 and sec in txt:
+                  raise SystemExit("Credential leak detected in snapshot")
+          print("Snapshot sanitized cleanly; bytes=", len(txt))
+          PY
+      - name: Generate research bundle, reports, and split HTML dashboard
+        run: |
+          python scripts/sh_05e83428_generate_deliverables.py
+      - name: Rebuild file_registry.json
+        run: |
+          python -c "from pathlib import Path; from savehumanity.ids import build_registry; import json; reg=build_registry(Path('.')); Path('file_registry.json').write_text(json.dumps(reg, indent=2)+'\n', encoding='utf-8')"
+      - name: Run targeted unit tests
+        run: |
+          python -m pytest tests/test_sh05e83428_canonical_and_research.py tests/test_integration_verification__sh4590afe6.py -q
+      - name: Commit and push captured live research artifacts to branch
+        run: |
+          git config user.name "SaveHumanity Research Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/sh_05e83428/ reports/SH_05E83428_*.md docs/sh_05e83428/ file_registry.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(sh_05e83428): capture live 2026-12-28 read-only research snapshot (#266) [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push origin "HEAD:${{ github.ref_name }}"; then
+              exit 0
+            fi
+            git pull --rebase origin "${{ github.ref_name }}" || true
+            sleep $((i * 3))
+          done
+          echo "::error::push failed after 5 attempts"
+          exit 1
