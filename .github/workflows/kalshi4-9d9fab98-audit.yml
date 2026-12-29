@@ -1,0 +1,48 @@
+name: Kalshi 4.0 sh9d9fab98 settlement/exposure audit
+# Read-only audit of the committed canonical DB (session 9d9fab98, issue #296).
+# Needs no Kalshi credentials and places no orders: it recomputes the
+# settlement-starvation / overdue-exposure / #277-coverage numbers from
+# data/savehumanity.db and commits the JSON+Markdown audit outputs.
+# NOTE: cron only fires from the DEFAULT branch (GitHub limitation) — this
+# takes effect on its schedule once the branch merges; workflow_dispatch
+# works on the branch immediately.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sh9d9fab98-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python3 -m pip install -r requirements.txt
+      - name: Session tests (audit + slate-sim persistence + slate signals)
+        run: >-
+          python3 -m pytest tests/test_kalshi4_9d9fab98.py
+          tests/test_market_slate_signals__sh685652bf.py -q
+      - name: Read-only settlement/exposure audit
+        run: python3 -m savehumanity.kalshi4_9d9fab98 --db data/savehumanity.db
+      - name: Commit audit outputs (report + JSON only, never the DB)
+        run: |
+          git config user.name "sh9d9fab98-audit[bot]"
+          git config user.email "sh9d9fab98-audit[bot]@users.noreply.github.com"
+          git add data/kalshi4_9d9fab98__settlement_audit.json \
+                  reports/KALSHI4_9d9fab98__SETTLEMENT_EXPOSURE_AUDIT.md
+          if git diff --cached --quiet; then echo "audit outputs unchanged"; exit 0; fi
+          git commit -m "Kalshi 4.0 sh9d9fab98 audit $(date -u +%FT%TZ) [demo-only, read-only]"
+          for attempt in 1 2 3 4 5; do
+            if git push; then break; fi
+            echo "push retry $attempt failed; pulling"
+            git pull --no-rebase --no-edit -X ours origin "${GITHUB_REF_NAME}" || true
+            sleep 10
+          done

@@ -576,6 +576,56 @@ def _title_team(title, names) -> str | None:
     return hits[0] if len(hits) == 1 else None
 
 
+def persist_slate_simulation(conn, summary: dict, *, game_id: str, ticker: str,
+                               p_a: float, p_b: float, p_model: float,
+                               p_market_team: float | None, p_final: float,
+                               disagreement: float, n_sims: int,
+                               est_b_method: str | None = None,
+                               expected_margin: float | None = None,
+                               mc_stderr: float | None = None) -> str:
+    """Persist one slate simulation, idempotently (Issue #277 remainder,
+    session 9d9fab98).
+
+    Until this change the market-slate path (SH-STRAT-005 — the strategy
+    behind every canonical demo trade) computed its Monte Carlo in memory
+    and threw it away, so the ``simulations`` table held only seed-game rows
+    while 25 of 30 ``games`` rows (the live slate) had none. That broke
+    every downstream coverage/power calculation that reads ``simulations``.
+
+    Dedupe semantics mirror the merged pipeline fix (#275): skip the insert
+    only when an existing row for this game matches n_sims and the A/B
+    probabilities, disagreement and final probability to <1e-12 (a
+    deterministic rerun of the same inputs). No strategy, threshold or gate
+    behaviour changes; the caller commits with its signal insert.
+
+    Scale note: the slate's "home" slot is the leg's team (neutral venue,
+    HCA=0), so estimator_a/b, market and final probabilities here are on
+    THAT team's win scale, recorded explicitly in ``notes``.
+    """
+    dup = conn.execute(
+        "SELECT 1 FROM simulations WHERE game_id=? AND n_sims=? "
+        "AND abs(estimator_a_home_win-?)<1e-12 AND abs(estimator_b_home_win-?)<1e-12 "
+        "AND abs(disagreement-?)<1e-12 AND abs(final_home_win-?)<1e-12 LIMIT 1",
+        (game_id, n_sims, p_a, p_b, disagreement, p_final)).fetchone()
+    if dup is not None:
+        summary["duplicate_simulations_skipped"] = summary.get("duplicate_simulations_skipped", 0) + 1
+        return "duplicate"
+    conn.execute(
+        "INSERT INTO simulations(game_id,ts,estimator_a_home_win,estimator_b_home_win,"
+        "estimator_c_home_win,disagreement,blended_home_win,market_home_win,final_home_win,"
+        "n_sims,inj_swing,notes) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+        (game_id, time.time(), p_a, p_b, None, disagreement, p_model,
+         p_market_team, p_final, n_sims, 0.0,
+         json.dumps({
+             "source": "market_slate", "strategy_id": STRATEGY_ID, "ticker": ticker,
+             "scale": "leg_team_win (neutral venue, slate home slot = leg team)",
+             "estimator_b_method": est_b_method,
+             "expected_margin": expected_margin, "mc_stderr": mc_stderr,
+             "session": "sh9d9fab98"})))
+    summary["slate_simulations_persisted"] = summary.get("slate_simulations_persisted", 0) + 1
+    return "inserted"
+
+
 def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_ok,
                 ratings_reasons, ratings_age, kalshi_client, mode, summary,
                 model_ll=None, market_ll=None) -> None:
@@ -624,6 +674,18 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
     else:
         blend = blend_with_market(p_model, p_market_opp, ll_model, ll_market)
         p_final = blend.get("final_prob", p_model) if isinstance(blend, dict) else p_model
+
+    # Persist the simulation BEFORE any gate/order outcome (Issue #277
+    # remainder): projections must be recorded whether or not they bet, so
+    # calibration research has the slate rows the sports profile already
+    # writes. Committed together with the signal insert below.
+    persist_slate_simulation(
+        conn, summary, game_id=game["game_id"], ticker=leg["ticker"],
+        p_a=p_a, p_b=p_b, p_model=p_model, p_market_team=p_market_opp,
+        p_final=p_final, disagreement=disagreement, n_sims=sim["n_sims"],
+        est_b_method=est_b.get("method"),
+        expected_margin=sim.get("expected_home_margin"),
+        mc_stderr=sim.get("mc_stderr"))
 
     ev = ev_per_contract(p_final, ask, cfg.fee_rate)
     stake = confidence_tier_units(p_final=p_final, price_usd=ask, disagreement=disagreement,

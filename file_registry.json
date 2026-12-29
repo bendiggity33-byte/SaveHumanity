@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2392,
+  "count": 2398,
   "files": [
     {
       "bytes": 359,
@@ -204,6 +204,13 @@
       "path": ".github/workflows/kalshi-demo-auth-check.yml",
       "sha256": "dc163b0c34f80f8144488e19652317386e123497b0b3632819431c4d385a25ce",
       "unique_id": "sh-dc163b0c34f80f81"
+    },
+    {
+      "bytes": 2117,
+      "logical_name": ".github/workflows/kalshi4-9d9fab98-audit.yml",
+      "path": ".github/workflows/kalshi4-9d9fab98-audit.yml",
+      "sha256": "419b36313372f4e7b3e5b3fedf12a322ed61456b4fbed7cec0bf7fc7ead61550",
+      "unique_id": "sh-419b36313372f4e7"
     },
     {
       "bytes": 2875,
@@ -619,11 +626,11 @@
       "unique_id": "sh-35d3b128cc390a4b"
     },
     {
-      "bytes": 47331,
+      "bytes": 49070,
       "logical_name": "LIMITATIONS_AND_FLAGGED_REVIEW.md",
       "path": "LIMITATIONS_AND_FLAGGED_REVIEW.md",
-      "sha256": "7404b9fb24b70208f78e46f1d0a7a12a7819a42f98007638f8a47c4cc5390ded",
-      "unique_id": "sh-7404b9fb24b70208"
+      "sha256": "1d632a06a53cd06f71ab89ac8149ca6e2f2bd1c043253128cc4e1cc7ec9f663f",
+      "unique_id": "sh-1d632a06a53cd06f"
     },
     {
       "bytes": 6684,
@@ -794,6 +801,13 @@
       "unique_id": "sh-4d641060748c9aa1"
     },
     {
+      "bytes": 5881,
+      "logical_name": "SESSION_LOG__sh9d9fab98.md",
+      "path": "SESSION_LOG__sh9d9fab98.md",
+      "sha256": "f13f1a4cdd7dafc708ae7908e68b1904429a21b538d975102684f7ba7b61cacd",
+      "unique_id": "sh-f13f1a4cdd7dafc7"
+    },
+    {
       "bytes": 4784,
       "logical_name": "SESSION_LOG__sh_5d218550.md",
       "path": "SESSION_LOG__sh_5d218550.md",
@@ -871,11 +885,11 @@
       "unique_id": "sh-c09c8406551560cc"
     },
     {
-      "bytes": 16325,
+      "bytes": 17963,
       "logical_name": "SUGGESTIONS_AND_CHANGES.md",
       "path": "SUGGESTIONS_AND_CHANGES.md",
-      "sha256": "96a6e3ba2112087e816c9624987d6812529650135e4832e27de42479b5db0dd7",
-      "unique_id": "sh-96a6e3ba2112087e"
+      "sha256": "9ad97bdd3e4e9a0164a0c0dd54f6b4b50ff68e5f6cbdc464657bda1062fcaa71",
+      "unique_id": "sh-9ad97bdd3e4e9a01"
     },
     {
       "bytes": 15375,
@@ -885,11 +899,11 @@
       "unique_id": "sh-a4d9036c7cb16cd8"
     },
     {
-      "bytes": 479282,
+      "bytes": 480183,
       "logical_name": "SUPREME_MASTER_RESEARCH_LINKS.md",
       "path": "SUPREME_MASTER_RESEARCH_LINKS.md",
-      "sha256": "2f78f0f1d7cb9173e15c9a38b99762ff5c0c4fe2dea4f5722070ea846a35212c",
-      "unique_id": "sh-2f78f0f1d7cb9173"
+      "sha256": "2c871e904795f490bdb0c7020b7a3485c33b1f3dcc7499927f4d3cc0cc194022",
+      "unique_id": "sh-2c871e904795f490"
     },
     {
       "bytes": 5332,
@@ -6576,6 +6590,13 @@
       "unique_id": "sh-9a8bba4b69c10ae4"
     },
     {
+      "bytes": 23154,
+      "logical_name": "data/kalshi4_9d9fab98__settlement_audit.json",
+      "path": "data/kalshi4_9d9fab98__settlement_audit.json",
+      "sha256": "8c00cb5d8bedba463fb3c6d42041c8bba13721064483f9f4f396c293733fd6a4",
+      "unique_id": "sh-8c00cb5d8bedba46"
+    },
+    {
       "bytes": 197997,
       "logical_name": "data/latest_state_sh2state.json",
       "path": "data/latest_state_sh2state.json",
@@ -8921,11 +8942,11 @@
       "unique_id": "sh-9d9b642539311f29"
     },
     {
-      "bytes": 0,
+      "bytes": 2324,
       "logical_name": "pipeline_summary.json",
       "path": "pipeline_summary.json",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "unique_id": "sh-e3b0c44298fc1c14"
+      "sha256": "09548a924e7a8212059fea09d5e7dccce8f4d1f58e1c97fa7b21abde8c1a997b",
+      "unique_id": "sh-09548a924e7a8212"
     },
     {
       "bytes": 2425,
@@ -9080,6 +9101,13 @@
       "path": "reports/KALSHI-PAYLOAD-FEE-SERIES-AUDIT__sh2a16c81d.md",
       "sha256": "280a7ba6a4d42c1edacb47667b0a16790208af5517a74455df200b1af74ea01e",
       "unique_id": "sh-280a7ba6a4d42c1e"
+    },
+    {
+      "bytes": 7145,
+      "logical_name": "reports/KALSHI4_9d9fab98__SETTLEMENT_EXPOSURE_AUDIT.md",
+      "path": "reports/KALSHI4_9d9fab98__SETTLEMENT_EXPOSURE_AUDIT.md",
+      "sha256": "afd32fe2cde484fedf1ad3c9f1d0105a3d621ad17c4bbeb7f50bc5351814f698",
+      "unique_id": "sh-afd32fe2cde484fe"
     },
     {
       "bytes": 39864,
@@ -11966,6 +11994,13 @@
       "unique_id": "sh-548d83e37db89a3d"
     },
     {
+      "bytes": 21897,
+      "logical_name": "savehumanity/kalshi4_9d9fab98.py",
+      "path": "savehumanity/kalshi4_9d9fab98.py",
+      "sha256": "9ab52d0227af434c7e140ff636efe6f07b5d1226e1852a6e6f7e081551037f1e",
+      "unique_id": "sh-9ab52d0227af434c"
+    },
+    {
       "bytes": 21160,
       "logical_name": "savehumanity/kalshi_client.py",
       "path": "savehumanity/kalshi_client.py",
@@ -12008,11 +12043,11 @@
       "unique_id": "sh-2f7fc37c4dd37812"
     },
     {
-      "bytes": 38915,
+      "bytes": 42459,
       "logical_name": "savehumanity/market_slate.py",
       "path": "savehumanity/market_slate.py",
-      "sha256": "942b17c4d2679f9c8f26d1d607916d693aac5cba7425273c47f990f202c37261",
-      "unique_id": "sh-942b17c4d2679f9c"
+      "sha256": "e4dbb01f0e58b43e6b376ced5b2967eb2672a2fea5b704a04a2523e0e4b9d765",
+      "unique_id": "sh-e4dbb01f0e58b43e"
     },
     {
       "bytes": 70707,
@@ -16299,6 +16334,13 @@
       "unique_id": "sh-33dc82bac7286766"
     },
     {
+      "bytes": 14205,
+      "logical_name": "tests/test_kalshi4_9d9fab98.py",
+      "path": "tests/test_kalshi4_9d9fab98.py",
+      "sha256": "c1e0d802189c6adb405bd439293e6c96655ef784c56cfc0d057a7f62825f1b55",
+      "unique_id": "sh-c1e0d802189c6adb"
+    },
+    {
       "bytes": 7214,
       "logical_name": "tests/test_kalshi_fees__sh22b68fa5.py",
       "path": "tests/test_kalshi_fees__sh22b68fa5.py",
@@ -16855,13 +16897,6 @@
     },
     {
       "paths": [
-        "docs/.nojekyll",
-        "pipeline_summary.json"
-      ],
-      "unique_id": "sh-e3b0c44298fc1c14"
-    },
-    {
-      "paths": [
         "reports/DAILY_SLATE.md",
         "reports/snapshots/DAILY_SLATE__sh-8d44e8f52e2d8bd5.md"
       ],
@@ -17051,7 +17086,7 @@
     },
     {
       "paths": [
-        "pipeline_summary.json",
+        "docs/.nojekyll",
         "tools/__init__.py"
       ],
       "unique_id": "sh-e3b0c44298fc1c14"
