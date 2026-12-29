@@ -9,6 +9,68 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## READ FIRST — ROI at a glance (simple, reproducible)
+
+> **The one rule:** every ROI below ranks *hypotheses*, not realized profit.
+> No trade has settled yet (settled trades = **0**), so the only realized
+> numbers are the demo ledger table at the bottom. Model-implied ROI = expected
+> PnL at frozen model probabilities ÷ the real stake you would have paid.
+> STABLE = positive mean model-EV in **both** walk-forward time halves + ≥10
+> bets — the anti-overfit guard. See [`reports/ROI_ANALYSIS__sh865d98b2.md`](reports/ROI_ANALYSIS__sh865d98b2.md)
+> for the full guide and the frozen method.
+
+**How to reproduce (offline, no keys):**
+```bash
+python -m savehumanity.roi_ranking --db data/savehumanity.db \
+    --out-md reports/ROI_ANALYSIS__sh865d98b2.md \
+    --out-json data/roi_analysis__sh865d98b2.json
+```
+The regenerated file stamps its generation time, DB sha256 and git commit — every
+number comes from the same DB + code and can be re-derived.
+
+### 1. Top signals by model-implied ROI (rank 1 = most optimistic)
+
+| Rank | Signal (ticker) | Strategy | Stake | Model ROI | Model PnL | Gates | Verdict |
+|---:|---|---|---:|---:|---:|---:|:---:|
+| 1 | `KXNBAGAME-26DEC25PHILAL-LAL` | `SH-STRAT-005-market-slate-neutral-full` | $2.50 | 1196.9% | $29.92 | 9/10 | blocked |
+| 2 | `KXNBAGAME-26DEC29LACIND-LAC` | `SH-STRAT-005-market-slate-neutral-full` | $10.00 | 68.9% | $6.89 | 8/10 | **EMITS TODAY** |
+| 3 | `KXNBAGAME-26DEC26MEMLAC-LAC` | `SH-STRAT-005-market-slate-neutral-full` | $2.50 | 59.3% | $1.48 | 8/10 | blocked |
+| 4 | `KXNBAGAME-26DEC26MEMLAC-LAC` | `SH-STRAT-005-market-slate-neutral-full` | $2.50 | 55.3% | $1.38 | 9/10 | blocked |
+| 5 | `KXNRA-SEEDP026-PROP` | `SH-STRAT-002-player-prop-edge-z-v2` | $2.04 | 48.6% | $0.99 | 7/10 | blocked |
+| 6 | `KXNBAGAME-26DEC28CLEBOS-CLE` | `SH-STRAT-005-market-slate-neutral-full` | $2.31 | 48.5% | $1.12 | 9/10 | blocked |
+| 7 | `KXNRA-SEEDP026-PROP` | `SH-STRAT-002-player-prop-edge-z` | $2.04 | 48.5% | $0.99 | 8/10 | blocked |
+| 8 | `KXNRA-SEEDP026-PROP` | `SH-STRAT-002-player-prop-edge-z` | $2.04 | 48.5% | $0.99 | 8/10 | blocked |
+| 9 | `KXNRA-SEEDP026-PROP` | `SH-STRAT-002-player-prop-edge-z` | $2.04 | 48.5% | $0.99 | 8/10 | blocked |
+| 10 | `KXNRA-SEEDP026-PROP` | `SH-STRAT-002-player-prop-edge-z` | $2.04 | 48.5% | $0.99 | 8/10 | blocked |
+
+_Rank #1 is tiny-stake noise (sub-$0.10 price, huge model-implied ROI). Read ranks
+with the stake, gates-passed and the EMITS flag: today only 8 of 95 staked signals
+would actually be emitted (emitting stake $46.62, model-implied ROI 28.0%). The
+config table below is the better business view._
+
+### 2. Top strategy configurations by model-implied ROI (STABLE, ≥10 bets)
+
+| Config | Bets | Stake | Model ROI | Model PnL | MTM ROI (n) |
+|---|---:|---:|---:|---:|---:|
+| `k9|prov+risk|ev0.0|disNone|px0.0` | 10 | $28.70 | **123.5%** | $35.45 | 19.0% (10) |
+| `k9|prov+risk|ev0.02|disNone|px0.0` | 10 | $28.70 | **123.5%** | $35.45 | 19.0% (10) |
+| `k9|prov+risk|ev0.03|disNone|px0.0` | 10 | $28.70 | **123.5%** | $35.45 | 19.0% (10) |
+| `k9|none-research|ev0.0|disNone|px0.0` | 10 | $28.70 | **123.5%** | $35.45 | 19.0% (10) |
+| `k9|none-research|ev0.02|disNone|px0.0` | 10 | $28.70 | **123.5%** | $35.45 | 19.0% (10) |
+| `k9|none-research|ev0.03|disNone|px0.0` | 10 | $28.70 | **123.5%** | $35.45 | 19.0% (10) |
+
+_Hard gates (provenance, risk_limits) are never dropped; ELIGIBLE = STABLE and ≥10
+bets. Full sweep + ablation: `reports/STRATEGY_LEADERBOARD__sh4b843912.md`._
+
+### 3. Realized demo ledger (ground truth — settled = 0)
+
+| Strategy | Settled | Closed | Resting/Exec | Paid $ | PnL $ | ROI |
+|---|---:|---:|---:|---:|---:|---:|
+| `SH-9531E0EA-integrated-cycle-v1` | 0 | 0 | 2 | 0.00 | 0.00 | n/a |
+| `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 0 | 0 | 7 | 0.00 | 0.00 | n/a |
+| `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 0 | 2 | 8 | 4.84 | -0.59 | -12.2% |
+
+
 ## 2026-12-28 max-execution session (arena/4b843912, sh_4b843912)
 
 - **P0 dead-book fix**: markets ingest stored fictitious mids ($0.00/$0.50)
@@ -66,10 +128,11 @@ decision, ROI by event type, correlations, lessons, and open questions.
   the Actions auth-check workflow with repo secrets — see Issue #37.
 
 ## Start here (new human or agent)
-1. [`SUPREME_MASTER_RESEARCH_LINKS.md`](SUPREME_MASTER_RESEARCH_LINKS.md) — every link, claim board, runbook.
-2. [`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — main report.
-3. [`reports/SCIENTIFIC_METHOD.md`](reports/SCIENTIFIC_METHOD.md) — hypothesis → falsification criteria.
-4. [`AGENT_COORDINATION.md`](AGENT_COORDINATION.md) — parallel-agent rules (Issues board).
+1. [`reports/ROI_ANALYSIS__sh865d98b2.md`](reports/ROI_ANALYSIS__sh865d98b2.md) — **roi ranking + reproduction** (also at the top of this README).
+2. [`SUPREME_MASTER_RESEARCH_LINKS.md`](SUPREME_MASTER_RESEARCH_LINKS.md) — every link, claim board, runbook.
+3. [`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — main report.
+4. [`reports/SCIENTIFIC_METHOD.md`](reports/SCIENTIFIC_METHOD.md) — hypothesis → falsification criteria.
+5. [`AGENT_COORDINATION.md`](AGENT_COORDINATION.md) — parallel-agent rules (Issues board).
 
 ## Quickstart (offline, no keys, no network)
 ```bash
