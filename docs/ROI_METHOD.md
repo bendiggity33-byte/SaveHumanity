@@ -221,8 +221,13 @@ than about the strategies.
 **CI.** `.github/workflows/roi-ci__sh_d59ba290.yml` runs on every pull request that touches the
 ROI files: the 49 unit tests, then `verify` (does the database still reproduce the frozen hash?)
 and `rank` + `diff` (are the committed reports still reproducible byte-for-byte, i.e. not
-hand-edited?). Scheduled and manual dispatch cannot run a workflow that exists only on a feature
-branch; `pull_request` can, because GitHub reads the definition from the PR's head branch.
+hand-edited?).
+
+Scope note, verified on PR #347: a workflow **first introduced on a feature branch does not run for
+that branch's own pull request** — `pull_request` events only execute workflows already present on
+the base branch (dispatch and schedule likewise 404 for branch-only files). So this gate activates
+on the next ROI pull request after merge. The PR that introduced it was instead covered by the
+repo's existing `tests`, `CI — tests` and `unit (3.11/3.12)` workflows, all green.
 
 ```
 python -m savehumanity.roi build    # data/roi/roi_dataset_v1.json + .sha256
