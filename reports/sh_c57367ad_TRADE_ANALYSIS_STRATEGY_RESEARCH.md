@@ -1,46 +1,47 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh_c57367ad
 
-Generated 2026-12-29T07:58:08Z · Venue: **Kalshi DEMO only** (real-money trading is hard-disabled in code) · Hypothesis (see SCIENTIFIC_METHOD.md): full-game simulation results can justify entering a position in any sports market when >=75% of ten validation gates pass (here: >=8/10, hard gates G02+G10 mandatory).
+Generated 2026-12-29T13:27:08Z · Venue: **Kalshi DEMO only** (real-money trading is hard-disabled in code) · Hypothesis (see SCIENTIFIC_METHOD.md): full-game simulation results can justify entering a position in any sports market when >=75% of ten validation gates pass (here: >=8/10, hard gates G02+G10 mandatory).
 
 ## Executive summary
 - Auth check: `PUBLIC_DEMO_OK_BUT_NO_SIGNED_CREDENTIALS -> paper mode for orders`
-- Price/time archive: 305548 rows, 8995 tickers, 11351 sharp moves (|Δ| >= $0.10).
-- Research-replay trades: 27584; sports simulation evaluations: 4 (0 passed session rule — seed provenance blocks live betting by design).
-- Ledger entries: 100, chain VERIFIED.
+- Price/time archive: 368677 rows, 11607 tickers, 13015 sharp moves (|Δ| >= $0.10).
+- Research-replay trades: 32030; sports simulation evaluations: 4 (0 passed session rule — seed provenance blocks live betting by design).
+- Ledger entries: 106, chain VERIFIED.
 
 ## Rankings by event type
 | Event type | n | Settled n | Win rate | PnL total | ROI on stake |
 |---|---|---|---|---|---|
-| Commodities | 336 | 0 | None | -2.902 | -0.0166 |
-| Cricket | 20 | 0 | None | -0.1436 | -0.0125 |
-| Crypto | 536 | 0 | None | -6.864 | -0.029 |
-| Elections/Politics | 536 | 0 | None | -4.9292 | -0.0354 |
+| Commodities | 364 | 0 | None | -3.1792 | -0.0168 |
+| Cricket | 68 | 0 | None | -0.7172 | -0.0191 |
+| Crypto | 864 | 0 | None | -10.6944 | -0.0282 |
+| Economics | 12 | 0 | None | -0.2 | -0.0329 |
+| Elections/Politics | 688 | 0 | None | -6.3096 | -0.0355 |
 | Esports | 4 | 0 | None | -0.0636 | -0.0245 |
-| Finance | 2090 | 0 | None | -29.4334 | -0.027 |
-| Intl Basketball | 164 | 0 | None | -2.3008 | -0.0286 |
+| Finance | 2346 | 0 | None | -32.5406 | -0.0261 |
+| Intl Basketball | 544 | 0 | None | -7.242 | -0.0293 |
 | Intl Hockey | 8 | 0 | None | -0.0252 | -0.0064 |
-| Multivariate (MVE) | 4 | 0 | None | -0.07 | -0.035 |
-| NBA | 10176 | 0 | None | -141.605 | -0.0311 |
-| NCAA Football | 5264 | 0 | None | -72.5388 | -0.0287 |
-| NCAA Men's Basketball | 2992 | 0 | None | -40.0496 | -0.0266 |
+| Multivariate (MVE) | 8 | 0 | None | -0.1276 | -0.0404 |
+| NBA | 10432 | 0 | None | -145.3762 | -0.0311 |
+| NCAA Football | 5424 | 0 | None | -74.4212 | -0.0289 |
+| NCAA Men's Basketball | 5208 | 0 | None | -70.4808 | -0.0278 |
 | NCAA Women's Basketball | 144 | 0 | None | -1.6632 | -0.0272 |
-| NFL | 3352 | 0 | None | -37.6724 | -0.0321 |
-| NHL | 712 | 0 | None | -7.2944 | -0.0392 |
-| Other | 856 | 0 | None | -9.8964 | -0.0277 |
-| Perps/Futures | 48 | 0 | None | -0.5368 | -0.0142 |
-| Soccer | 132 | 0 | None | -1.4644 | -0.024 |
-| Tennis | 8 | 0 | None | -0.14 | -0.035 |
-| Weather | 202 | 0 | None | -2.0382 | -0.0171 |
+| NFL | 3488 | 0 | None | -38.9132 | -0.0322 |
+| NHL | 876 | 0 | None | -9.8652 | -0.0367 |
+| Other | 1032 | 0 | None | -11.8684 | -0.0272 |
+| Perps/Futures | 52 | 0 | None | -0.596 | -0.0147 |
+| Soccer | 156 | 0 | None | -1.8108 | -0.0247 |
+| Tennis | 40 | 0 | None | -0.5416 | -0.0259 |
+| Weather | 272 | 0 | None | -2.7788 | -0.0194 |
 
 ## Rankings by strategy (best performing signals only)
 | Strategy | n | Settled n | Win rate | Mean PnL/contract | PnL total | ROI |
 |---|---|---|---|---|---|---|
-| sharp_momentum_h20 | 6875 | 0 | None | -0.1483 | -1019.8452 | -0.3319 |
-| sharp_momentum_h5 | 6875 | 0 | None | -0.1712 | -1176.7507 | -0.383 |
-| sharp_momentum_h5_quoted | 42 | 0 | None | -0.0095 | -0.3974 | -0.0193 |
-| sharp_reversion_h20 | 6875 | 0 | None | 0.1221 | 839.3771 | 0.2732 |
-| sharp_reversion_h5 | 6875 | 0 | None | 0.1449 | 996.2826 | 0.3243 |
-| sharp_reversion_h5_quoted | 42 | 0 | None | -0.0071 | -0.2974 | -0.0144 |
+| sharp_momentum_h20 | 7982 | 0 | None | -0.1511 | -1206.4382 | -0.3379 |
+| sharp_momentum_h5 | 7982 | 0 | None | -0.1768 | -1411.4302 | -0.3953 |
+| sharp_momentum_h5_quoted | 51 | 0 | None | 0.0046 | 0.2357 | 0.01 |
+| sharp_reversion_h20 | 7982 | 0 | None | 0.1249 | 997.1601 | 0.2792 |
+| sharp_reversion_h5 | 7982 | 0 | None | 0.1506 | 1202.1521 | 0.3367 |
+| sharp_reversion_h5_quoted | 51 | 0 | None | -0.0215 | -1.0943 | -0.0465 |
 
 ## Every sports-simulation evaluation (entry reasoning + gates)
 ### KXNRA-SEED-AUREMP-AUR — Empire Statesmen @ Aurora Aces (scheduled)
@@ -87,6 +88,8 @@ Walk-forward, no lookahead: enter at the post-jump observation, exit mark-to-mar
 | sharp_momentum_h5 | KXNFLMATCHUP-27SB-BUFDET | NO | $0.04 (4¢) | $0.04 (4¢) | $-0.0030 | Momentum entry after -0.46 jump to $0.04 (4¢); exit after 5 obs at $0.04 (4¢); PnL/contract $-0.0030 net of fee approx. |
 | sharp_momentum_h5 | KXNFLMATCHUP-27SB-BUFDET | YES | $0.50 (50¢) | $0.04 (4¢) | $-0.4775 | Momentum entry after +0.46 jump to $0.50 (50¢); exit after 5 obs at $0.04 (4¢); PnL/contract $-0.4775 net of fee approx. |
 | sharp_momentum_h5 | KXNFLMATCHUP-27SB-BUFDET | NO | $0.04 (4¢) | $0.04 (4¢) | $-0.0027 | Momentum entry after -0.46 jump to $0.04 (4¢); exit after 5 obs at $0.04 (4¢); PnL/contract $-0.0027 net of fee approx. |
+| sharp_momentum_h5 | KXNBA-27-CLE | YES | $0.50 (50¢) | $0.01 (2¢) | $-0.5025 | Momentum entry after +0.48 jump to $0.50 (50¢); exit after 5 obs at $0.01 (2¢); PnL/contract $-0.5025 net of fee approx. |
+| sharp_momentum_h5 | KXNBA-27-CLE | NO | $0.01 (2¢) | $0.02 (2¢) | $-0.0060 | Momentum entry after -0.48 jump to $0.01 (2¢); exit after 5 obs at $0.02 (2¢); PnL/contract $-0.0060 net of fee approx. |
 | sharp_momentum_h5 | KXPRESNOMD-28-EWAR | YES | $0.50 (50¢) | $0.01 (0¢) | $-0.5125 | Momentum entry after +0.49 jump to $0.50 (50¢); exit after 5 obs at $0.01 (0¢); PnL/contract $-0.5125 net of fee approx. |
 | sharp_momentum_h5 | KXPRESNOMD-28-EWAR | NO | $0.01 (0¢) | $0.01 (1¢) | $-0.0053 | Momentum entry after -0.49 jump to $0.01 (0¢); exit after 5 obs at $0.01 (1¢); PnL/contract $-0.0053 net of fee approx. |
 | sharp_momentum_h5 | KXPRESNOMD-28-EWAR | YES | $0.50 (50¢) | $0.01 (1¢) | $-0.5075 | Momentum entry after +0.49 jump to $0.50 (50¢); exit after 5 obs at $0.01 (1¢); PnL/contract $-0.5075 net of fee approx. |
@@ -106,54 +109,53 @@ Walk-forward, no lookahead: enter at the post-jump observation, exit mark-to-mar
 | sharp_momentum_h5 | KXNFLTD-26DEC28NYGDET-DETJGIBBS0-3 | YES | $0.27 (27¢) | $0.26 (26¢) | $-0.0238 | Momentum entry after +0.17 jump to $0.27 (27¢); exit after 5 obs at $0.26 (26¢); PnL/contract $-0.0238 net of fee approx. |
 | sharp_momentum_h5 | KXPRESNOMD-28-AOC | YES | $0.50 (50¢) | $0.01 (1¢) | $-0.5100 | Momentum entry after +0.49 jump to $0.50 (50¢); exit after 5 obs at $0.01 (1¢); PnL/contract $-0.5100 net of fee approx. |
 | sharp_momentum_h5 | KXPRESNOMD-28-AOC | NO | $0.01 (1¢) | $0.01 (1¢) | $-0.0010 | Momentum entry after -0.49 jump to $0.01 (1¢); exit after 5 obs at $0.01 (1¢); PnL/contract $-0.0010 net of fee approx. |
-| sharp_momentum_h5 | KXNFLSBOUTCOME-27-NEDET | YES | $0.50 (50¢) | $0.00 (0¢) | $-0.5145 | Momentum entry after +0.50 jump to $0.50 (50¢); exit after 5 obs at $0.00 (0¢); PnL/contract $-0.5145 net of fee approx. |
-| sharp_momentum_h5 | KXNFLSBOUTCOME-27-NEDET | NO | $0.00 (0¢) | $0.00 (0¢) | $-0.0001 | Momentum entry after -0.50 jump to $0.00 (0¢); exit after 5 obs at $0.00 (0¢); PnL/contract $-0.0001 net of fee approx. |
-| sharp_momentum_h5 | KXNFLSBOUTCOME-27-NEDET | YES | $0.50 (50¢) | $0.00 (0¢) | $-0.5160 | Momentum entry after +0.50 jump to $0.50 (50¢); exit after 5 obs at $0.00 (0¢); PnL/contract $-0.5160 net of fee approx. |
+| sharp_momentum_h5 | KXNFLCOTY-27-JOHAR | NO | $0.02 (2¢) | $0.03 (3¢) | $-0.0114 | Momentum entry after -0.15 jump to $0.02 (2¢); exit after 5 obs at $0.03 (3¢); PnL/contract $-0.0114 net of fee approx. |
 
-_…plus 27544 more replay trades in the machine-readable run summary (`data/sh_c57367ad_trades.jsonl`)._
+_…plus 31990 more replay trades in the machine-readable run summary (`data/sh_c57367ad_trades.jsonl`)._
 
 ## Gate ablation (settled sports paper bets)
 _No settled sports bets in this run; ablation appears once finals settle._
 
 ## Market calibration on resolved tickers (last price vs realized)
-Joined 95 of 761 resolutions to archive tickers.
+Joined 117 of 845 resolutions to archive tickers.
 | Last-price bucket | n | Mean last price | Empirical YES rate |
 |---|---|---|---|
 | 0.0-0.1 | 18 | 0.0236 | 0.0 |
-| 0.1-0.2 | 1 | 0.12 | 0.0 |
+| 0.1-0.2 | 2 | 0.145 | 0.0 |
 | 0.3-0.4 | 28 | 0.3496 | 0.0 |
 | 0.5-0.6 | 5 | 0.508 | 0.4 |
 | 0.6-0.7 | 1 | 0.625 | 1.0 |
 | 0.7-0.8 | 1 | 0.75 | 1.0 |
-| 0.8-0.9 | 1 | 0.88 | 1.0 |
-| 0.9-1.0 | 40 | 0.997 | 0.5 |
+| 0.8-0.9 | 2 | 0.85 | 1.0 |
+| 0.9-1.0 | 60 | 0.998 | 0.3333 |
 
 ## Time vs price relationships
 | Category | Tickers | Obs | Sharp moves | Mean |step| | Median gap (s) |
 |---|---|---|---|---|---|
-| Commodities | 308 | 1528 | 93 | 0.0208 | 0.0 |
-| Cricket | 6 | 236 | 5 | 0.01 | 1.0 |
-| Crypto | 484 | 19726 | 172 | 0.0195 | 1.0 |
-| Economics | 1977 | 53877 | 2 | 0.0005 | 1.0 |
-| Elections/Politics | 149 | 31814 | 134 | 0.0039 | 1.0 |
-| Esports | 232 | 4917 | 5 | 0.001 | 1.0 |
-| Finance | 560 | 2545 | 678 | 0.0846 | 10.2 |
-| Intl Basketball | 29 | 233 | 50 | 0.1066 | 4.0 |
+| Commodities | 354 | 2001 | 101 | 0.0226 | 1.0 |
+| Cricket | 18 | 513 | 21 | 0.0386 | 1.0 |
+| Crypto | 1301 | 24184 | 266 | 0.0095 | 0.0 |
+| Economics | 2570 | 71102 | 6 | 0.0005 | 1.0 |
+| Elections/Politics | 150 | 38220 | 172 | 0.004 | 1.0 |
+| Esports | 252 | 4942 | 5 | 0.0009 | 1.0 |
+| Finance | 648 | 2973 | 744 | 0.0818 | 12.0 |
+| Intl Basketball | 74 | 573 | 176 | 0.1627 | 5.2 |
 | Intl Hockey | 8 | 41 | 2 | 0.0056 | 0.0 |
 | Mentions | 2 | 5 | 0 | 0.0042 | 2.5 |
-| Multivariate (MVE) | 32 | 66 | 1 | 0.0481 | 1.0 |
-| NBA | 1335 | 22032 | 5242 | 0.0897 | 2.0 |
-| NCAA Football | 643 | 26538 | 1910 | 0.0592 | 1.0 |
-| NCAA Men's Basketball | 466 | 4335 | 1184 | 0.1118 | 2.0 |
-| NCAA Women's Basketball | 114 | 1035 | 44 | 0.0449 | 1.0 |
-| NFL | 1143 | 56058 | 1130 | 0.0366 | 1.0 |
-| NHL | 351 | 3857 | 238 | 0.0575 | 8.0 |
-| Other | 643 | 47138 | 317 | 0.024 | 1.0 |
-| Perps/Futures | 14 | 130 | 14 | 0.0323 | 1.2 |
+| Multivariate (MVE) | 46 | 93 | 5 | 0.0607 | 1.0 |
+| NBA | 1645 | 24573 | 5368 | 0.085 | 2.0 |
+| NCAA Football | 720 | 31096 | 1949 | 0.0536 | 1.0 |
+| NCAA Men's Basketball | 694 | 5966 | 2120 | 0.1445 | 1.0 |
+| NCAA Women's Basketball | 118 | 1040 | 44 | 0.0436 | 1.0 |
+| NFL | 1181 | 63458 | 1169 | 0.037 | 1.0 |
+| NHL | 391 | 4055 | 298 | 0.0601 | 6.0 |
+| Other | 777 | 59257 | 391 | 0.0242 | 1.0 |
+| Perps/Futures | 17 | 163 | 15 | 0.0287 | 1.5 |
 | Politics | 3 | 13 | 0 | 0.0015 | 0.0 |
-| Soccer | 153 | 1911 | 60 | 0.0677 | 1.0 |
-| Tennis | 26 | 302 | 7 | 0.0642 | 1.0 |
-| Weather | 317 | 21104 | 63 | 0.0198 | 1.0 |
+| Soccer | 221 | 2701 | 68 | 0.0505 | 0.5 |
+| Tech/Science | 1 | 2 | 1 | 0.325 | 1.0 |
+| Tennis | 52 | 582 | 18 | 0.049 | 1.0 |
+| Weather | 364 | 24039 | 76 | 0.0169 | 1.0 |
 
 Sharp moves >= $0.10 (top 25 by |Δ|; news-search links must be verified manually):
 | Ticker | Time (UTC) | Δ | Before → After | News search |
@@ -194,8 +196,8 @@ Sharp moves >= $0.10 (top 25 by |Δ|; news-search links must be verified manuall
 - Naive product = **0.0954** · Gaussian-copula (rho=0.1) = **0.1210** over 20000 draws. Copula prob uses shared pace factor rho=0.10 (assumption flagged for recalibration on official player logs; canonical simulation measures rho from shared pace directly).
 
 ## Open questions (answer these to materially increase performance)
-1. Does the momentum sharp-move replay (n=6875, mean PnL/contract $-0.1712) survive out-of-sample on the NEXT 30 days of demo archive data, or is it an in-sample artifact of Dec 25-26?
-2. Does the reversion sharp-move replay (n=6875, mean PnL/contract $+0.1449) survive out-of-sample on the NEXT 30 days of demo archive data, or is it an in-sample artifact of Dec 25-26?
+1. Does the momentum sharp-move replay (n=7982, mean PnL/contract $-0.1768) survive out-of-sample on the NEXT 30 days of demo archive data, or is it an in-sample artifact of Dec 25-26?
+2. Does the reversion sharp-move replay (n=7982, mean PnL/contract $+0.1506) survive out-of-sample on the NEXT 30 days of demo archive data, or is it an in-sample artifact of Dec 25-26?
 3. What is the measured rho between same-game player-prop legs on official NBA/NCAA logs, and does the assumed pace rho=0.10 over/under-price 9-of-10 parlays vs the naive product?
 4. Do injury-report revisions (status changes between consecutive PDFs) precede >=$0.10 price moves in the linked Kalshi market within 60 minutes? (Needs the Actions injury-diff pipeline + joined timestamps.)
 5. How much of the estimator disagreement on scheduled games is driven by rest/travel vs roster strength — ablate Estimator B inputs one at a time on official schedules.
