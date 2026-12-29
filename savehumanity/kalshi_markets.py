@@ -253,24 +253,57 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
     return n
 
 
-def ingest_resolutions(conn, client, cfg: Config, summary: dict, max_pages: int = 3) -> int:
+def ingest_resolutions(conn, client, cfg: Config, summary: dict, max_pages: int = 3,
+                       sports_series=SPORTS_FULLGAME_SERIES,
+                       series_max_pages: int = 3) -> int:
     """Track events until resolution: sweep DEMO markets with
     ``status=settled`` and store one row per ticker in
     ``market_resolutions`` (result yes/no as returned by Kalshi, plus
     settlement_ts/close_time from the same payload — all verified fields
     in the official Get Markets schema). A later provisional->final
     update overwrites; rows without a result are skipped, never guessed.
-    Best-effort: failures are logged and return 0. Returns rows stored."""
+    Best-effort: failures are logged and return 0. Returns rows stored.
+
+    Session sh5b82e809 evidence: the generic settled sweep alone captured
+    600 resolutions but ZERO KXNBAGAME moneyline markets — FX 15-minute /
+    hourly series settle continuously and crowd the newest-first generic
+    listing, while a game market settles once. The sweep is therefore
+    followed by one bounded settled pull PER sports full-game series
+    (same anti-crowding pattern ingest_kalshi_markets uses for open
+    markets), deduped by ticker at upsert. Without this, settlement
+    replay/trade settlement for the exact markets we trade can never
+    join (v1 replay: 0/243 settled)."""
     from .db import log_limitation
     ts = time.time()
+    raw: list[dict] = []
+    seen: set[str] = set()
     try:
-        raw, _pages, _trunc = fetch_open_markets(client, max_pages=max_pages, status="settled")
+        generic, _pages, _trunc = fetch_open_markets(client, max_pages=max_pages, status="settled")
+        for m in generic:
+            if m.get("ticker") and m["ticker"] not in seen:
+                seen.add(m["ticker"])
+                raw.append(m)
     except Exception as e:
         summary.setdefault("errors", []).append(f"Kalshi resolution sweep failed: {e}")
         log_limitation(conn, "kalshi", f"resolution sweep failed: {e}",
                        "event resolutions stale this run; live ticks continue",
                        "retry next run; check demo host", status="open")
-        return 0
+    for series in sports_series or ():
+        try:
+            rows, _p, _t = fetch_open_markets(
+                client, max_pages=series_max_pages, status="settled",
+                series_ticker=series)
+            for m in rows:
+                if m.get("ticker") and m["ticker"] not in seen:
+                    seen.add(m["ticker"])
+                    raw.append(m)
+        except Exception as e:  # one series must never kill the sweep
+            summary.setdefault("errors", []).append(
+                f"Kalshi settled pull failed for {series}: {e}")
+            log_limitation(conn, "kalshi", f"settled pull failed for {series}: {e}",
+                           "that series' resolutions stale this run",
+                           "retry next run; wrong series name returns zero rows, never wrong rows",
+                           status="open")
     n = 0
     for m in raw:
         ticker = m.get("ticker")
