@@ -1,0 +1,721 @@
+{
+ "built_at": "2026-12-29T03:38:52Z",
+ "cities": {
+  "Albuquerque": {
+   "months": {
+    "1": {
+     "n_years": 9,
+     "p_rain_day": 0.24373,
+     "se_boot": 0.03959,
+     "status": "ok",
+     "years_stored": 9
+    },
+    "12": {
+     "n_years": 9,
+     "p_rain_day": 0.16487,
+     "se_boot": 0.02916,
+     "status": "ok",
+     "years_stored": 9
+    }
+   }
+  },
+  "Atlanta": {
+   "months": {
+    "1": {
+     "n_years": 9,
+     "p_rain_day": 0.43011,
+     "se_boot": 0.0308,
+     "status": "ok",
+     "years_stored": 9
+    },
+    "12": {
+     "n_years": 9,
+     "p_rain_day": 0.4086,
+     "se_boot": 0.03653,
+     "status": "ok",
+     "years_stored": 9
+    }
+   }
+  },
+  "Austin": {
+   "months": {
+    "1": {
+     "n_years": 9,
+     "p_rain_day": 0.36559,
+     "se_boot": 0.02852,
+     "status": "ok",
+     "years_stored": 9
+    },
+    "12": {
+     "n_years": 9,
+     "p_rain_day": 0.37276,
+     "se_boot": 0.03427,
+     "status": "ok",
+     "years_stored": 9
+    }
+   }
+  },
+  "Boston": {
+   "months": {
+    "1": {
+     "n_years": 9,
+     "p_rain_day": 0.42652,
+     "se_boot": 0.03274,
+     "status": "ok",
+     "years_stored": 9
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 7
+    }
+   }
+  },
+  "Charlotte": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Chicago": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "College Station": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 3
+    },
+    "12": {
+     "n_years": 9,
+     "p_rain_day": 0.39068,
+     "se_boot": 0.03692,
+     "status": "ok",
+     "years_stored": 9
+    }
+   }
+  },
+  "Columbus": {
+   "months": {
+    "1": {
+     "n_years": 9,
+     "p_rain_day": 0.53405,
+     "se_boot": 0.03524,
+     "status": "ok",
+     "years_stored": 9
+    },
+    "12": {
+     "n_years": 8,
+     "p_rain_day": 0.47984,
+     "se_boot": 0.02372,
+     "status": "ok",
+     "years_stored": 8
+    }
+   }
+  },
+  "Dallas": {
+   "months": {
+    "1": {
+     "n_years": 9,
+     "p_rain_day": 0.31183,
+     "se_boot": 0.02199,
+     "status": "ok",
+     "years_stored": 9
+    },
+    "12": {
+     "n_years": 9,
+     "p_rain_day": 0.32616,
+     "se_boot": 0.03352,
+     "status": "ok",
+     "years_stored": 9
+    }
+   }
+  },
+  "Denver": {
+   "months": {
+    "1": {
+     "n_years": 9,
+     "p_rain_day": 0.24373,
+     "se_boot": 0.02761,
+     "status": "ok",
+     "years_stored": 9
+    },
+    "12": {
+     "n_years": 9,
+     "p_rain_day": 0.18638,
+     "se_boot": 0.01432,
+     "status": "ok",
+     "years_stored": 9
+    }
+   }
+  },
+  "Detroit": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 6
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Houston": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Indianapolis": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Kansas City": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Las Vegas": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Lexington": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Los Angeles": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Miami": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Milwaukee": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Minneapolis": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "NYC": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "New Orleans": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "New York City": {
+   "months": {
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Newark": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Oklahoma City": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Orlando": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Philadelphia": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Phoenix": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Pittsburgh": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Providence": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Salt Lake City": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "San Antonio": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "San Francisco": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Seattle": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Tampa": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Trenton": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "Washington DC": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  },
+  "West Palm Beach": {
+   "months": {
+    "1": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    },
+    "12": {
+     "status": "insufficient_years",
+     "years_stored": 0
+    }
+   }
+  }
+ },
+ "failures": [
+  {
+   "city": "Boston",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2023
+  },
+  {
+   "city": "Boston",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2024
+  },
+  {
+   "city": "Charlotte",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2017
+  },
+  {
+   "city": "Charlotte",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2018
+  },
+  {
+   "city": "Charlotte",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2019
+  },
+  {
+   "city": "Charlotte",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2020
+  },
+  {
+   "city": "Charlotte",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2021
+  },
+  {
+   "city": "Charlotte",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2022
+  },
+  {
+   "city": "Charlotte",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2023
+  },
+  {
+   "city": "Charlotte",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2024
+  },
+  {
+   "city": "Charlotte",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2025
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2017
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2018
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2019
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2020
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2021
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2022
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2023
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2024
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2025
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2017
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2018
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2019
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2020
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2021
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2022
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2023
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2024
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2025
+  },
+  {
+   "city": "College Station",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2017
+  },
+  {
+   "city": "College Station",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2018
+  },
+  {
+   "city": "College Station",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2019
+  },
+  {
+   "city": "College Station",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2020
+  },
+  {
+   "city": "College Station",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2021
+  },
+  {
+   "city": "College Station",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2022
+  },
+  {
+   "city": "Columbus",
+   "error": "429 Client Error: Too Many Requests for url: https://archive-api.open-meteo.com/v1/archive?latitude=40.1248&longitude=-82.9945&start_date=2021-12-01&end_date=2021-12-31&daily=precipitation_sum&timezon",
+   "month": 12,
+   "year": 2021
+  },
+  {
+   "city": "Detroit",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2018
+  },
+  {
+   "city": "Detroit",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2021
+  },
+  {
+   "city": "Detroit",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2024
+  }
+ ],
+ "first_year": 2017,
+ "forecast_pop_cities": 38,
+ "last_year": 2025,
+ "normals_exported": 14,
+ "requests": 180,
+ "truncated_at_max_requests": true
+}
