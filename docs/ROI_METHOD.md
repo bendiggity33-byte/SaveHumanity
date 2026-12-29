@@ -218,6 +218,11 @@ than about the strategies.
 
 ## 6. Reproducibility contract
 
+**Determinism.** The dataset file, the six CSVs, the markdown report and both HTML copies are
+byte-stable across rebuilds; `scripts/run_roi__sh_d59ba290.py` asserts this over 10 artifacts and
+exits 1 on drift. The dataset carries no wall-clock stamp — only `as_of_utc`, the latest observed
+evidence — so a rebuild of unchanged data produces no diff.
+
 **CI.** `.github/workflows/roi-ci__sh_d59ba290.yml` runs on every pull request that touches the
 ROI files: the 49 unit tests, then `verify` (does the database still reproduce the frozen hash?)
 and `rank` + `diff` (are the committed reports still reproducible byte-for-byte, i.e. not
@@ -294,6 +299,7 @@ pricing autopsy, calibration, the demo tier and the `build`/`rank`/`verify` hash
 | Version | Date | Change |
 |---|---|---|
 | `roi-v1` | 2026-12-29 | Initial frozen spec: single bet definition, three tiers, six market gates, LCB ranking, seeded bootstraps, de-duplication before BH, `build`/`rank`/`verify` CLI |
+| `roi-v1.5` | 2026-12-29 | The frozen dataset file is now a **pure function of the database**: the wall-clock `built_utc` stamp is gone, replaced by `as_of_utc` derived from the latest *observed* evidence (never a scheduled close). Two rebuilds are byte-identical, so a scheduled run produces no no-op commit and a diff answers "did the data change?". `dataset_sha256` and every published number are unchanged (`d83fe903…`). |
 | `roi-v1.4` | 2026-12-29 | Adds the **power analysis** (§5.2): required sample size per edge size and the minimum detectable edge at the current n. Planning diagnostic only; cannot change a rank. New `reports/roi/roi_power.csv`. |
 | `roi-v1.3` | 2026-12-29 | Adds the **walk-forward holdout** (§5.1): median-timestamp split, 11 frozen candidates, `MIN_WALK_FORWARD_N = 5` per half, four verdicts. Diagnostic only — it cannot change a rank, tier or q-value. New `reports/roi/roi_walk_forward.csv`; `roi_gate_ablation.csv` also written. Dataset hash unchanged. |
 | `roi-v1.2` | 2026-12-29 | Settlement delegated to the frozen pre-registered resolver (S1>S3>S2 hierarchy, SEED exclusion, lookahead guard, leg-identity guard). Excluded signals counted by resolver status. No number changed on current data. |

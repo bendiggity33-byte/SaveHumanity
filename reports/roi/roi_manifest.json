@@ -81,5 +81,5 @@
     "canonical_db": "data/savehumanity.db",
     "time_price_archive": "data/sh8b3f2a9c_8753329b_time_price.jsonl"
   },
-  "spec": "roi-v1.4"
+  "spec": "roi-v1.5"
 }

@@ -65,7 +65,7 @@ from typing import Any, Callable, Iterable, Sequence
 # --------------------------------------------------------------------------
 # Frozen constants. Changing any of these changes the spec → bump ROI_SPEC_VERSION.
 # --------------------------------------------------------------------------
-ROI_SPEC_VERSION = "roi-v1.4"
+ROI_SPEC_VERSION = "roi-v1.5"
 FEE_RATE = 0.07                  # repo standard Kalshi fee model, per contract
 MIN_RANKED_N = 30                # settled bets required before a row is RANKED
 MIN_PROVISIONAL_N = 10           # below this a row is INSUFFICIENT
@@ -720,11 +720,29 @@ def build_dataset(conn: sqlite3.Connection | None = None,
     return dataset
 
 
+def as_of_stamp(dataset: dict) -> str:
+    """Latest piece of evidence in the dataset, used as the file's provenance stamp.
+
+    Deliberately derived from the data instead of the wall clock: a wall-clock stamp made the
+    frozen file differ on every rebuild, which turns every scheduled run into a no-op commit and
+    makes "did the data change?" unanswerable from a diff. This stamp only moves when the evidence
+    does.
+    """
+    # Latest *observed* evidence, never a scheduled close: a market that closes in the future
+    # would otherwise make the stamp claim the dataset knows about the future.
+    stamps = [row.get("ts") for row in dataset.get("signals", [])]
+    stamps += [row.get("last_ts") or row.get("first_ts") for row in dataset.get("markets", [])]
+    stamps = [float(x) for x in stamps if x]
+    return _utc_stamp(max(stamps)) if stamps else "unknown"
+
+
 def write_dataset(dataset: dict, path: Path = DATASET_PATH) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {k: v for k, v in dataset.items()}
-    payload["built_utc"] = _utc_stamp(time.time())
-    # built_utc is deliberately excluded from the hash (dataset_sha256 above).
+    # Not part of the hash (see canonical_hash) but fully determined by the data, so the file is
+    # byte-identical across rebuilds of the same database.
+    payload["as_of_utc"] = as_of_stamp(dataset)
+    payload.pop("built_utc", None)
     path.write_text(json.dumps(payload, indent=1, sort_keys=True, default=str) + "\n",
                     encoding="utf-8")
     path.with_suffix(".sha256").write_text(

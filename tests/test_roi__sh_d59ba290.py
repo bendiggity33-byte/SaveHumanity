@@ -399,6 +399,31 @@ def test_settled_signal_pnl_is_directionally_right(dataset):
     assert by_key["s2"]["won"] is False and by_key["s2"]["pnl"] < 0
 
 
+def test_dataset_file_is_byte_identical_across_rebuilds(tmp_path):
+    """No wall clock in the frozen file: two writes of the same data must match exactly.
+
+    A wall-clock stamp made every scheduled rebuild a no-op commit and made "did the data
+    change?" unreadable from a diff.
+    """
+    dataset = {"signals": [{"ts": 1_700_000_000.0}],
+               "markets": [{"last_ts": 1_700_000_500.0}],
+               "dataset_sha256": "deadbeef", "counts": {}}
+    a, b = tmp_path / "a.json", tmp_path / "b.json"
+    roi.write_dataset(dataset, a)
+    roi.write_dataset(dataset, b)
+    assert a.read_bytes() == b.read_bytes()
+    text = a.read_text()
+    assert "built_utc" not in text
+    assert '"as_of_utc": "2023-11-14T22' in text
+
+
+def test_as_of_never_claims_the_future():
+    dataset = {"signals": [{"ts": 1_700_000_000.0}],
+               "markets": [{"last_ts": 1_700_000_500.0, "close_ts": 4_000_000_000.0}]}
+    assert roi.as_of_stamp(dataset).startswith("2023-11-14T22:2")
+    assert roi.as_of_stamp({"signals": [], "markets": []}) == "unknown"
+
+
 def test_power_requirements_scale_quadratically_with_the_target():
     bets = [roi.make_bet(entry=0.50, won=(i % 2 == 0), ts=float(i), price_basis="ask",
                          key=f"p{i}", label=f"T{i}", side="yes", strategy="S",
