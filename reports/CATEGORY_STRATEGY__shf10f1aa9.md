@@ -1,6 +1,6 @@
 # Non-sports category strategy & settlement research — session arena/f10f1aa9
 
-Generated 2026-12-29T03:00:07+0000Z · source DB data/savehumanity.db · source probe data/category_probe/category_probe__sh41d75d7f.json
+Generated 2026-12-29T03:02:26+0000Z · source DB data/savehumanity.db · source probe data/category_probe/category_probe__sh41d75d7f.json
 
 Read-only. No orders, no writes, no secrets. SEED_SYNTHETIC rows are reported separately and never feed calibration or ROI.
 
