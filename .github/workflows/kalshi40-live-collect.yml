@@ -1,0 +1,43 @@
+name: kalshi40-live-collect
+
+# S-40-02 growth engine: collect open-market quotes, resolutions and public
+# trades from the Kalshi DEMO/public API and commit them to the archive
+# files kalshi40 already loads (poll JSONL + resolution log). Public
+# unsigned GETs only — no credentials, no orders, ever.
+#
+# Why: 99 of 390 labelled markets have zero quotes in the committed archive,
+# capping the settlement study at 35 independent events. Quotes must be
+# archived BEFORE markets resolve; that only works from a runner with egress.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17,47 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Collect quotes / resolutions / trades (read-only)
+        run: python3 -m kalshi40.live_collect --pages 3 --limit 100
+      - name: Commit collected archive rows
+        run: |
+          git config user.name "kalshi40-live-collect[bot]"
+          git config user.email "kalshi40-live-collect@users.noreply.github.com"
+          git add data/price_time__sh9531e0ea.jsonl data/sh8b3f2a9c_74c494d2_resolutions.jsonl data/kalshi40_prints.jsonl
+          if git diff --cached --quiet; then
+            echo "no new rows collected; nothing to commit"
+          else
+            git commit -m "kalshi40 live collect $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
+            git push
+          fi

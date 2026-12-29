@@ -1,0 +1,47 @@
+name: kalshi40-demo-fee-probe
+
+# Read-only measurement of the demo account's actual fee record
+# (S-40-01 remainder): the kalshi40 reports assume a 0.00 maker fee, and
+# that assumption is only settleable against the account's own order/fill
+# history. Manual dispatch only. GET requests exclusively — this workflow
+# can never place an order. Publishes sanitized aggregates only
+# (research/kalshi40/demo_fee_probe.json); no balances, no raw payloads,
+# no credential material.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install crypto backend (Ed25519 signing)
+        run: pip install cryptography
+      - name: Read-only fee probe (auth check first, then orders/fills)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: |
+          python3 -m kalshi40.demo_probe auth
+          python3 -m kalshi40.demo_probe fees --out research/kalshi40/demo_fee_probe.json
+      - name: Commit sanitized probe summary
+        run: |
+          git config user.name "kalshi40-fee-probe[bot]"
+          git config user.email "kalshi40-fee-probe@users.noreply.github.com"
+          git add research/kalshi40/demo_fee_probe.json
+          if git diff --cached --quiet; then
+            echo "probe summary unchanged; nothing to commit"
+          else
+            git commit -m "kalshi40 demo fee probe $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
+            git push
+          fi

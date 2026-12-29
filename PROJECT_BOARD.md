@@ -116,3 +116,27 @@ project scope is available, coordination runs on **Issues** with these labels:
 - [#227](https://github.com/bendiggity33-byte/SaveHumanity/issues/227) Takeover completion of #123's #108–#111 residuals: SYN token-regex detectors (`reports.py`, `analysis.py`), dashboard + pipeline-snapshot synthetic PnL exclusion, strict regression tests. Core fixes by sh0b44cda2 verified landed; legacy staking semantics deliberately unchanged (documented). **Done on PR.**
 ## Session arena/48710919 (claim #253)
 - [#253](https://github.com/bendiggity33-byte/SaveHumanity/issues/253) Live injury-resolver probe for #134/#165: read-only script+workflow, run 52240000240 verdict RESOLVER_OK_REAL_PDF (evidence `data/probe_injury_resolver__sh48710919.json`). DB-ingestion confirmation awaits next landed consolidated cycle (#88). **Done on PR.**
+
+## Kalshi 4.0 build (session `arena/e666cf7e-savehumanity`)
+
+| Task | Status | Owner / session | Affected files |
+|---|---|---|---|
+| Unified archive loader across six committed sources | done | e666cf7e | `kalshi40/archive.py` |
+| Shared event universe (horizon + settlement) | done | e666cf7e | `kalshi40/events.py` |
+| Execution model: spread crossing, maker fills, fee amortisation | done | e666cf7e | `kalshi40/execution.py` |
+| Ten gates + four per-family ladders + bitmask fast path | done | e666cf7e | `kalshi40/gates.py` |
+| 23-strategy frozen roster incl. mirror pairs and null controls | done | e666cf7e | `kalshi40/strategies.py` |
+| Gate-ladder ablation, leave-one-out, walk-forward, null models | done | e666cf7e | `kalshi40/backtest.py` |
+| Threshold sweeps (spread / jump / horizon) | done | e666cf7e | `kalshi40/sweeps.py` |
+| Calibration study with cluster-aware intervals | done | e666cf7e | `kalshi40/calibration.py` |
+| Pre-registration + append-only leaderboard | done | e666cf7e | `kalshi40/prereg.py`, `kalshi40/leaderboard.py` |
+| Reports, audit, suggestions, limitations, checkpoint | done | e666cf7e | `research/kalshi40/*.md` |
+| 75 package tests | done | e666cf7e | `tests/test_kalshi40_*.py` |
+| **S-40-01** maker *exits* + maker-fee verification | **core done** (exits + stress matrix); read-only fee probe implemented (`kalshi40/demo_probe.py` + manual-dispatch workflow), awaiting first Actions run | e666cf7e S2–S3 | `kalshi40/execution.py`, `kalshi40/backtest.py` |
+| **S-40-02** grow the resolved-market sample | collector implemented (`kalshi40/live_collect.py` + scheduled `kalshi40-live-collect.yml`, unsigned GETs into existing loader files); awaiting first Actions runs. Diagnosis stands: 99/390 labelled markets have zero archive quotes | e666cf7e S3 diag | live cycle + `kalshi40/labels.py` |
+| **S-40-03** deflated Sharpe across the roster | **done** (event-level, N=366; 0 survivors primary, sensitivity in §4e) | e666cf7e S3 | `kalshi40/deflated.py` |
+| **S-40-04** queue-position fill model | **core done** (print-volume queue scenarios 25/100/400, execution x4); orderbook-depth probe mode implemented, awaiting Actions runs | e666cf7e S3 | `kalshi40/execution.py`, `kalshi40/backtest.py` |
+| Repository consolidation (`src/`, `savehumanity/`, session folders) | flagged for owner | — | root |
+
+No overlap with other sessions: this table touches only `kalshi40/`,
+`research/kalshi40/`, two new test files and documentation.
