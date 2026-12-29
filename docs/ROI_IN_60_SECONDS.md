@@ -1,5 +1,7 @@
 # ROI in 60 seconds — what the numbers mean and how to reproduce them
 
+> **4.0 front door:** the top of `README.md` and `ROI_AT_A_GLANCE.md` are the organized, table-first landing page for this analysis. This doc is the method deep-dive; the glance is the front door.
+
 _Session `arena/214a4f89-savehumanity` ("Kalshi github 4.0"). This page exists because the
 ROI analysis was spread across a dozen long reports and nobody could answer three simple
 questions in under a minute: **did we make money, which signal was best, and can I check it
