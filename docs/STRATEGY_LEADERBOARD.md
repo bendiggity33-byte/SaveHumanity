@@ -1,5 +1,12 @@
 # Strategy leaderboard (permanent, Kalshi DEMO book)
 
+> **Simple ROI view first:** for "which signals made money, ranked by ROI" use
+> [`reports/ROI_RANKING.md`](../reports/ROI_RANKING.md) (regenerate/verify with
+> `python -m savehumanity.roi_ranking [--check]`, session sh591b5e34). This page
+> documents the detailed `savehumanity/leaderboard.py` module below; the frozen
+> settlement replay (`reports/SETTLEMENT_REPLAY__sh5b82e809.md`) remains the
+> realized grid-of-configurations reference.
+
 Module: `savehumanity/leaderboard.py` · Tests: `tests/test_leaderboard__sh_e2ac4cdc.py`
 Session: `arena/e2ac4cdc-savehumanity` ("Kalshi github 4.0")
 

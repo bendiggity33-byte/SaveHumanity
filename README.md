@@ -9,6 +9,27 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## ROI ranking — the simple, reproducible view (2026-12-29, sh591b5e34)
+
+If you only want "which signals made money, ranked by ROI" — start here:
+
+- **Read:** [`reports/ROI_RANKING.md`](reports/ROI_RANKING.md) (30-second answer first,
+  then ranked group tables by decision / gates / price / EV / model prob / disagreement,
+  every settled signal ranked, and the actual demo trades). Static page:
+  [`docs/roi_ranking.html`](docs/roi_ranking.html).
+- **Reproduce (offline, deterministic, DB read-only):**
+  `python -m savehumanity.roi_ranking` — regenerates the report + JSON + CSV from
+  `data/savehumanity.db`. Verify the committed numbers reproduce exactly:
+  `python -m savehumanity.roi_ranking --check` (exit 0 = MATCH).
+- **Current headline** (51 settled signals = **14 games, all provisional**): all settled
+  signals at 1 contract each **-5.2%** ROI (-$1.33 on $25.55); signals marked **BET**
+  **+28.7%** on the same basis (+9.0% ladder-staked, cross-checked against the frozen
+  settlement replay); recorded demo exits **-12.2%** on 2 closed trades. Nothing is
+  RANKED until >=30 distinct settled games accumulate.
+- One ROI definition everywhere (`net after assumed fees / cost staked`); the three ROI
+  flavours (recorded / settled-signal 1-contract / model-implied) are labelled and
+  never blended — see the table at the top of the report.
+
 ## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay
 
 - **P0: every Kalshi GET was HTTP 410 `read_endpoint_moved`** (Kalshi split demo

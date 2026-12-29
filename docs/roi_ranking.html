@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>ROI ranking — best DEMO signals by ROI</title><style>
+body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:1000px;padding:0 1rem;line-height:1.5}
+table{border-collapse:collapse;margin:1rem 0;width:100%}th,td{border:1px solid #888;padding:.35rem .5rem;text-align:right}th:first-child,td:first-child{text-align:left}
+.pos{color:#137333}.neg{color:#b3261e}code{background:#8883;padding:.1rem .3rem;border-radius:.25rem}
+</style></head><body>
+<h1>ROI ranking — best Kalshi DEMO signals by ROI</h1>
+<p>Demo money only. One ROI definition everywhere: net after assumed fees ÷ cost staked. Full method and every number: <code>reports/ROI_RANKING.md</code>.</p><ul>
+<li>All settled signals, 1 contract each: -5.2% ROI ($-1.33 net on $25.55 staked, n=51 signals over 14 games, win rate 49.0%).</li>
+<li>Signals the system actually marked BET: +28.7% ROI on the same 1-contract basis (n=10, $+0.86 on $3.00). The REJECT-marked signals lost money (-9.7%), which is the gate doing its job — at this n.</li>
+<li>Real demo book (recorded exits only): -12.2% ($-0.59 on 2 closed trade(s)). Holding the 9 resolved trades to settlement would have been +22.1% ($+4.70 on $21.24) — the gap is what the exit rules gave back; neither number overwrites the other.</li>
+<li>Trust level: PROVISIONAL. 14 distinct settled games is far below the &gt;=30-game evidence bar used elsewhere in this project. Treat every rank below as a hypothesis to test out-of-sample, not a discovered edge.</li>
+</ul>
+<h2>Headline (1 contract per settled signal)</h2><table><tr><th>Group</th><th>Signals</th><th>Games</th><th>Win%</th><th>Net $</th><th>Cost $</th><th>ROI</th></tr>
+<tr><td>all_settled_signals</td><td>51</td><td>14</td><td>49.0%</td><td>$-1.33</td><td>$25.55</td><td class='neg'>-5.2%</td></tr>
+<tr><td>first_signal_per_ticker</td><td>27</td><td>14</td><td>48.1%</td><td>$-0.73</td><td>$13.32</td><td class='neg'>-5.5%</td></tr>
+<tr><td>stored_BET_decision</td><td>10</td><td>10</td><td>40.0%</td><td>$+0.86</td><td>$3.00</td><td class='pos'>+28.7%</td></tr>
+<tr><td>stored_REJECT_decision</td><td>41</td><td>13</td><td>51.2%</td><td>$-2.19</td><td>$22.55</td><td class='neg'>-9.7%</td></tr>
+</table>
+<h2>By stored decision (BET vs REJECT)</h2><table><tr><th>Group</th><th>Status</th><th>Signals</th><th>Games</th><th>Win%</th><th>Net $</th><th>ROI</th><th>Pure ROI rank</th></tr>
+<tr><td>BET</td><td>WATCH</td><td>10</td><td>10</td><td>40.0%</td><td>$+0.86</td><td class='pos'>+28.7%</td><td>1</td></tr>
+<tr><td>REJECT</td><td>WATCH</td><td>41</td><td>13</td><td>51.2%</td><td>$-2.19</td><td class='neg'>-9.7%</td><td>2</td></tr>
+</table>
+<h2>By validation gates passed</h2><table><tr><th>Group</th><th>Status</th><th>Signals</th><th>Games</th><th>Win%</th><th>Net $</th><th>ROI</th><th>Pure ROI rank</th></tr>
+<tr><td>8/10</td><td>WATCH</td><td>12</td><td>10</td><td>50.0%</td><td>$+1.01</td><td class='pos'>+21.1%</td><td>2</td></tr>
+<tr><td>7/10</td><td>WATCH</td><td>22</td><td>13</td><td>40.9%</td><td>$-3.62</td><td class='neg'>-29.5%</td><td>4</td></tr>
+<tr><td>9/10</td><td>PROVISIONAL</td><td>6</td><td>6</td><td>50.0%</td><td>$+1.25</td><td class='pos'>+75.0%</td><td>1</td></tr>
+<tr><td>6/10</td><td>PROVISIONAL</td><td>10</td><td>5</td><td>70.0%</td><td>$+0.45</td><td class='pos'>+7.1%</td><td>3</td></tr>
+<tr><td>10/10</td><td>PROVISIONAL</td><td>1</td><td>1</td><td>0.0%</td><td>$-0.43</td><td class='neg'>-104.1%</td><td>5</td></tr>
+</table>
+<h2>By entry price paid</h2><table><tr><th>Group</th><th>Status</th><th>Signals</th><th>Games</th><th>Win%</th><th>Net $</th><th>ROI</th><th>Pure ROI rank</th></tr>
+<tr><td>&gt;=$0.50</td><td>WATCH</td><td>25</td><td>13</td><td>72.0%</td><td>$+0.95</td><td class='pos'>+5.7%</td><td>1</td></tr>
+<tr><td>$0.30–$0.50</td><td>WATCH</td><td>18</td><td>10</td><td>33.3%</td><td>$-1.25</td><td class='neg'>-17.9%</td><td>2</td></tr>
+<tr><td>$0.10–$0.30</td><td>PROVISIONAL</td><td>7</td><td>4</td><td>14.3%</td><td>$-1.01</td><td class='neg'>-52.7%</td><td>3</td></tr>
+<tr><td>&lt;$0.10</td><td>PROVISIONAL</td><td>1</td><td>1</td><td>0.0%</td><td>$-0.02</td><td class='neg'>-106.9%</td><td>4</td></tr>
+</table>
+<h2>By stored model EV per contract</h2><table><tr><th>Group</th><th>Status</th><th>Signals</th><th>Games</th><th>Win%</th><th>Net $</th><th>ROI</th><th>Pure ROI rank</th></tr>
+<tr><td>EV &lt;$0.02/ct</td><td>WATCH</td><td>33</td><td>13</td><td>54.5%</td><td>$-2.45</td><td class='neg'>-12.3%</td><td>3</td></tr>
+<tr><td>EV &gt;=$0.10/ct</td><td>PROVISIONAL</td><td>5</td><td>3</td><td>40.0%</td><td>$+0.83</td><td class='pos'>+75.1%</td><td>1</td></tr>
+<tr><td>EV $0.05–$0.10/ct</td><td>PROVISIONAL</td><td>9</td><td>6</td><td>55.6%</td><td>$+1.89</td><td class='pos'>+63.7%</td><td>2</td></tr>
+<tr><td>EV $0.02–$0.05/ct</td><td>PROVISIONAL</td><td>4</td><td>3</td><td>0.0%</td><td>$-1.60</td><td class='neg'>-104.2%</td><td>4</td></tr>
+</table>
+<h2>Best individual settled signals</h2><table><tr><th>Rank</th><th>Ticker</th><th>Decision</th><th>Price</th><th>Outcome</th><th>Net/ct $</th><th>ROI</th></tr>
+<tr><td>1</td><td>KXNBAGAME-26DEC27OKCHOU-OKC</td><td>BET</td><td>$0.29</td><td class='pos'>WIN</td><td>$+0.70</td><td>+239.9%</td></tr>
+<tr><td>2</td><td>KXNBAGAME-26DEC27CHAMIA-CHA</td><td>REJECT</td><td>$0.30</td><td class='pos'>WIN</td><td>$+0.69</td><td>+228.4%</td></tr>
+<tr><td>3</td><td>KXNBAGAME-26DEC27OKCHOU-OKC</td><td>REJECT</td><td>$0.30</td><td class='pos'>WIN</td><td>$+0.69</td><td>+228.4%</td></tr>
+<tr><td>4</td><td>KXNBAGAME-26DEC27CHAMIA-CHA</td><td>BET</td><td>$0.35</td><td class='pos'>WIN</td><td>$+0.63</td><td>+181.2%</td></tr>
+<tr><td>5</td><td>KXNBAGAME-26DEC26CHAATL-CHA</td><td>REJECT</td><td>$0.35</td><td class='pos'>WIN</td><td>$+0.63</td><td>+181.2%</td></tr>
+<tr><td>6</td><td>KXNBAGAME-26DEC26CHAATL-CHA</td><td>BET</td><td>$0.37</td><td class='pos'>WIN</td><td>$+0.61</td><td>+165.9%</td></tr>
+<tr><td>7</td><td>KXNBAGAME-26DEC25OKCMIN-OKC</td><td>BET</td><td>$0.39</td><td class='pos'>WIN</td><td>$+0.59</td><td>+152.1%</td></tr>
+<tr><td>8</td><td>KXNBAGAME-26DEC26DETCHI-DET</td><td>REJECT</td><td>$0.58</td><td class='pos'>WIN</td><td>$+0.40</td><td>+69.5%</td></tr>
+<tr><td>9</td><td>KXNBAGAME-26DEC27PORDET-DET</td><td>REJECT</td><td>$0.58</td><td class='pos'>WIN</td><td>$+0.40</td><td>+69.5%</td></tr>
+<tr><td>10</td><td>KXNBAGAME-26DEC26TORORL-ORL</td><td>REJECT</td><td>$0.59</td><td class='pos'>WIN</td><td>$+0.39</td><td>+66.6%</td></tr>
+</table><p>Single outcomes cannot prove an edge — read the group tables and 14 distinct games as the honest sample size.</p>
+<p>Reproduce: <code>python -m savehumanity.roi_ranking</code> · Verify: <code>python -m savehumanity.roi_ranking --check</code></p></body></html>

@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2402,
+  "count": 2404,
   "files": [
     {
       "bytes": 359,
@@ -12029,6 +12029,13 @@
       "unique_id": "sh-064a04567dead21e"
     },
     {
+      "bytes": 45009,
+      "logical_name": "savehumanity/roi_ranking.py",
+      "path": "savehumanity/roi_ranking.py",
+      "sha256": "1676ed68f7a64c3b6af12210c75cdbbb8fa5b767ca52188ea64457af1195df9d",
+      "unique_id": "sh-1676ed68f7a64c3b"
+    },
+    {
       "bytes": 7015,
       "logical_name": "savehumanity/sample_data.py",
       "path": "savehumanity/sample_data.py",
@@ -16535,6 +16542,13 @@
       "path": "tests/test_resolution_ingest__sh5b82e809.py",
       "sha256": "7da7dae3eb2ea1792a5d76cf5e68f5c579d9fc208189229fd7dd11880172966f",
       "unique_id": "sh-7da7dae3eb2ea179"
+    },
+    {
+      "bytes": 12240,
+      "logical_name": "tests/test_roi_ranking__sh591b5e34.py",
+      "path": "tests/test_roi_ranking__sh591b5e34.py",
+      "sha256": "d801cf5785e517b1f4debaf3d4ea24909693dcdc92219e629bba73671a4ed561",
+      "unique_id": "sh-d801cf5785e517b1"
     },
     {
       "bytes": 2152,
