@@ -57,3 +57,7 @@ Tick snapshot study (`data/kalshi_db_analysis__sh73ffd36c.json`): 9,695 ticks wi
 - No NCAA dataset ingested (no odds-bearing NCAA source found on GitHub this session; prob-quality-only CBB data is a suggestion below).
 - No player-prop backtest (Pinnacle file has no props; SBR quarter scores enable a future 1H/2H market study — suggestion filed).
 - INJURY_RISK gate is N/A-pass in historical data (no injury feed); live path unchanged.
+
+## Merge addendum (2026-12-29, PR #329 merge into main)
+
+Parallel session sh5b82e809 fixed the same 410 migration and merged first via PR #330 (all GETs → read host, writes → derived trading host, shared-host pair; live-verified). On merging PR #329 this branch ADOPTED the sh5b82e809 `config.py`/`kalshi_client.py` verbatim (plus the `KalshiDemoClient` legacy alias), superseding this session's first-cut routing semantics. Routing tests were rewritten to pin the merged contract (`tests/test_kalshi_read_routing__sh73ffd36c.py`); doc conflicts were union-resolved (both sides kept); `live_tracker_status.json` took main's bot version; `file_registry.json` regenerated.

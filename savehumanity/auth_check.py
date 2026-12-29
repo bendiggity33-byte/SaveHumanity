@@ -22,10 +22,10 @@ import sys
 
 
 def main() -> int:
-    from .config import KALSHI_DEMO_BASE_URLS, KALSHI_DEMO_READ_BASE_URLS
+    from .config import KALSHI_DEMO_READ_BASE_URLS, KALSHI_DEMO_TRADE_BASE_URLS
     key_id = os.environ.get("KALSHI_KEY_ID", "")
     pem = os.environ.get("KALSHI_PRIVATE_KEY", "")
-    print(f"demo_trade_base={KALSHI_DEMO_BASE_URLS[0]}")
+    print(f"demo_trade_base={KALSHI_DEMO_TRADE_BASE_URLS[0]}")
     print(f"demo_read_base={KALSHI_DEMO_READ_BASE_URLS[0]}")
     print(f"has_key_id={bool(key_id)} has_private_key={bool(pem)}")
     if not key_id or not pem:

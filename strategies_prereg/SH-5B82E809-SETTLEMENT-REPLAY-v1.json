@@ -1,0 +1,74 @@
+{
+  "spec_id": "SH-5B82E809-SETTLEMENT-REPLAY-v1",
+  "session": "arena/5b82e809-savehumanity (sh5b82e809)",
+  "frozen_at_utc": "2026-12-29T02:40:25Z",
+  "status": "FROZEN before any signal was joined to its settlement outcome in this session",
+  "db_path": "data/savehumanity.db",
+  "db_sha256_at_freeze": "50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa",
+  "db_note": "Replay opens the DB read-only (mode=ro). If the file hash differs at run time the run aborts unless --allow-different-db is passed, in which case the deviation is printed in the report header.",
+  "purpose": "Settle every stored demo signal against Kalshi's own market_resolutions.result (600 rows already in the DB) and measure REALIZED PnL/ROI for (a) the signals actually emitted as BET, (b) a frozen grid of 144 gate configurations replayed with the real 1-unit staking ladder, and (c) model-vs-market calibration. Prior leaderboard work (gate_tournament) could only report model-implied EV because settlements were never joined; this replay closes that gap with data already on disk. No outcome was inspected before this freeze: at freeze time only schema and aggregate signal/decision counts had been read, never a joined outcome.",
+  "hypotheses": {
+    "H1_model_overstates_edge": "Realized net PnL of emitted BET signals is below model-implied PnL (model edge vs market does not survive settlement).",
+    "H2_stricter_gates_better": "Gate configurations requiring more passes and/or hard EDGE_EV+EDGE_VS_MARKET gates realize higher ROI-on-cost than the emitting 8/10 PROVENANCE+RISK_LIMITS configuration.",
+    "H3_calibration": "Stored model_prob is calibrated against realized outcomes at least as well as (lower Brier than) stored market_prob.",
+    "nulls": "Each hypothesis is tested against its null; negative results are findings and are reported, not suppressed."
+  },
+  "universe": {
+    "signals": "ALL rows in `signals` (243 at freeze), loaded via gate_tournament.load_signals (canonical gate keys, disagreement from simulations join with agreement-gate fallback — the tournament's frozen convention, reused verbatim).",
+    "settlement_join": "INNER JOIN market_resolutions ON ticker (exact match). Result must be 'yes' or 'no'.",
+    "exclusions_counted_and_reported": [
+      "no resolution row for ticker (unsettled / not yet ingested)",
+      "resolution.result not in {yes,no}",
+      "settlement_ts present and <= signal.ts (lookahead guard: a signal cannot be credited with an outcome already known when it was emitted)",
+      "price_usd missing or outside (0,1) exclusive bounds for staking; per-contract stats still computed when price in (0,1)"
+    ],
+    "duplicate_policy": "Every signal counts as its own bet in the primary replay (signals are the unit of the frozen strategies). A per-ticker best-signal sensitivity is reported separately so duplicate legs on one event cannot silently inflate n."
+  },
+  "outcome_and_pnl_definitions": {
+    "held_side": "signals.side is 'yes' for all 243 stored signals at freeze (verified by GROUP BY). Win = (side=='yes' and result=='yes') or (side=='no' and result=='no').",
+    "execution_price": "Whole-cent limit from staking.order_plan (floor to cent), identical to what the live paths send; sizing and PnL use this sent price, not the raw stored price.",
+    "payoff_per_contract_gross": "win: (1 - limit_price); loss: (-limit_price)",
+    "fee_assumption": "0.07 * limit_price * (1-limit_price) per contract (the project's frozen fee_rate in config.py / staking.ev_per_contract), subtracted for NET pnl. Gross pnl also reported. Fee assumption is labeled ASSUMED everywhere; it is not verified against fills in this replay.",
+    "stake_replay": "confidence_tier_units(p_final=model_prob, price, disagreement, ev) + order_plan(units, unit_usd=$10.00 [bankroll $1000 x 1%], price, max_units=1.0, max_contracts=500) — the exact functions the emitting paths use (gate_tournament._counterfactual_bet). Signals whose tier is None (EV<=0) stake 0 contracts and are skipped by ladder configs (counted as skipped_no_contracts).",
+    "roi_on_cost": "total_pnl / total_cost_usd where cost = contracts * limit_price (plus fees reported separately in net).",
+    "drawdown": "Max peak-to-trough decline of cumulative NET pnl ordered by settlement_ts (ties: signal id)."
+  },
+  "gate_config_grid_frozen": {
+    "required_passes_k": [5, 6, 7, 8, 9, 10],
+    "hard_gate_sets_canonical": {
+      "prov+risk": ["provenance", "risk_limits"],
+      "prov+risk+agr": ["provenance", "risk_limits", "agreement"],
+      "market-hard": ["provenance", "risk_limits", "edge_vs_market", "edge_ev"]
+    },
+    "min_ev_usd": [0.0, 0.03],
+    "max_disagreement": [0.15, null],
+    "min_entry_price_usd": [0.0, 0.10],
+    "total_configs": 144,
+    "qualification": "gate_tournament.signal_qualifies verbatim (complete 10-gate sets only; missing hard gate = fail).",
+    "baselines": [
+      "STORED-BET: signals with stored decision='BET', settled, stakes replayed by the same ladder (not stored units).",
+      "STORED-ALL-settled per-contract: every settled signal at 1 contract, gross and net."
+    ]
+  },
+  "metrics_per_config": [
+    "n_bets, win_rate, mean_net_pnl_per_contract, total_gross_pnl, total_net_pnl, total_cost, roi_on_cost_net_pct",
+    "t_stat on per-bet net returns-on-cost (mean/(sd/sqrt(n))), two-sided Student-t p-value (pure-python incomplete beta)",
+    "max_drawdown_usd (cumulative net pnl by settlement_ts)",
+    "walk_forward halves by signal-ts median split of the FULL settled universe (frozen split, not per-config): n, net pnl, roi per half",
+    "STABLE flag: n>=3 in BOTH halves AND net pnl > 0 in BOTH halves",
+    "SIGNIFICANT flag: Bonferroni-adjusted p < 0.05 over 144 configs (alpha = 0.05/144)"
+  ],
+  "ranking_rule_frozen": "Configs ranked by total NET pnl descending among STABLE configs first, then non-stable by net pnl. n=0 configs listed as NO-BETS, never ranked top. The report must show the full grid (all 144) so selection effects are visible; the top-10 table is a view, not the evidence.",
+  "calibration": {
+    "buckets": "deciles of model_prob [0,0.1)...[0.9,1.0]; mean model_prob vs realized win frequency and n per bucket",
+    "brier": "mean((p - outcome)^2) for model_prob and market_prob (stored held-side market prob), overall and per strategy_id; lower is better",
+    "by_strategy": "same table split by strategy_id"
+  },
+  "actual_trades_section": "Trades joined to resolutions by ticker (hold-to-settlement counterfactual at recorded price/contracts) reported separately from recorded exit pnl_usd, with status counts. Recorded exits are NOT overwritten; both numbers shown with labels.",
+  "outputs": [
+    "reports/SETTLEMENT_REPLAY__sh5b82e809.md (full grid + calibration + trades)",
+    "data/settlement_replay__sh5b82e809.json (machine-readable, spec hash embedded)",
+    "reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md gets a dated section appended (dedicated Trade Analysis report), and reports/STRATEGY_LEADERBOARD.md gets a realized-settlement pointer section — appends only, history preserved."
+  ],
+  "deviation_policy": "Any deviation from this spec discovered mid-run (missing columns, side values other than yes/no, duplicate resolution rows) is logged in reports/SETTLEMENT_REPLAY__sh5b82e809.md under DEVIATIONS and the affected statistic is labeled. The spec file itself is never edited after freeze; corrections are a v2 spec."
+}

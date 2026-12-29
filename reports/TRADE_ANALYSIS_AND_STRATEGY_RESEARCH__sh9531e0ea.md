@@ -1,18 +1,18 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2026-12-29T01:02:33.697398+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2026-12-29T05:05:34.432856+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
-- Auth verdict: `AUTH_FAILED` (KalshiError: HTTP 410 GET /portfolio/balance: {"error":{"code":"read_endpoint_moved","message":"Use https://external-api-read.demo.kalshi.co with the same request path."}})
-- Live markets fetched: 0; ticks recorded: 0; jumps >= $0.1: 0
-- Candidates evaluated: 50; BET decisions: 0; demo orders placed: 0; rejections logged: 50
-- Open trades exit-evaluated: 2; settled this cycle: 0
+- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3005741, 'balance_breakdown': [{'balance': '29920.1736', 'exchange_index')
+- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 0
+- Candidates evaluated: 57; BET decisions: 5; demo orders placed: 5; rejections logged: 52
+- Open trades exit-evaluated: 7; settled this cycle: 0
 
 ## Performance (settled demo trades)
 
 - Closed trades: 2; realized P&L: $-0.59; cost basis: $4.84; ROI: -12.19%
-- Signal decisions in DB: {'BET': 19, 'REJECT': 224}
+- Signal decisions in DB: {'BET': 21, 'REJECT': 276}
 
 ## Ranking — best performing trades (by realized P&L)
 
@@ -20,46 +20,51 @@ _Generated 2026-12-29T01:02:33.697398+00:00 by `savehumanity/cycle__sh9531e0ea.p
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 2 | KXNBAGAME-26DEC25OKCMIN-OKC | yes | 6 | 0.39 | 0.25 | closed | — | 0.66 | 28.2 |
 | 2 | 1 | KXNBAGAME-26DEC25PHILAL-LAL | yes | 125 | 0.02 | 0.25 | closed | — | -1.25 | -50.0 |
-| 3 | 19 | KXNBAGAME-26DEC29MIADAL-MIA | yes | 5 | 0.47 | 0.25 | resting | — | open | — |
-| 4 | 18 | KXNBAGAME-26DEC29MIADAL-DAL | no | 5 | 0.45 | 0.25 | resting | — | open | — |
-| 5 | 17 | KXNBAGAME-26DEC31LACCLE-LAC | yes | 40 | 0.25 | 1 | executed | — | open | — |
-| 6 | 16 | KXNBAGAME-26DEC31ORLIND-ORL | yes | 10 | 0.5 | 0.5 | executed | — | open | — |
-| 7 | 15 | KXNBAGAME-26DEC31MILATL-MIL | yes | 17 | 0.28 | 0.5 | executed | — | open | — |
-| 8 | 14 | KXNBAGAME-26DEC29LACIND-LAC | yes | 40 | 0.25 | 1 | executed | — | open | — |
-| 9 | 13 | KXNBAGAME-26DEC29PHISAC-SAC | yes | 20 | 0.24 | 0.5 | executed | — | open | — |
-| 10 | 12 | KXNBAGAME-26DEC29MIADAL-MIA | yes | 10 | 0.47 | 0.5 | executed | — | open | — |
-| 11 | 11 | KXNBAGAME-26DEC28MINDEN-MIN | yes | 14 | 0.35 | 0.5 | executed | — | open | — |
-| 12 | 10 | KXNBAGAME-26DEC28CLEBOS-CLE | yes | 11 | 0.21 | 0.25 | executed | — | open | — |
-| 13 | 9 | KXNBAGAME-26DEC27OKCHOU-OKC | yes | 8 | 0.29 | 0.25 | executed | — | open | — |
-| 14 | 8 | KXNBAGAME-26DEC27MILORL-MIL | yes | 9 | 0.27 | 0.25 | executed | — | open | — |
-| 15 | 7 | KXNBAGAME-26DEC27CHAMIA-CHA | yes | 7 | 0.35 | 0.25 | executed | — | open | — |
-| 16 | 6 | KXNBAGAME-26DEC27PHILAC-LAC | yes | 8 | 0.29 | 0.25 | executed | — | open | — |
-| 17 | 5 | KXNBAGAME-26DEC26CHAATL-CHA | yes | 6 | 0.37 | 0.25 | executed | — | open | — |
-| 18 | 4 | KXNBAGAME-26DEC26MEMLAC-LAC | yes | 10 | 0.25 | 0.25 | executed | — | open | — |
-| 19 | 3 | KXNBAGAME-26DEC26PHXDAL-PHX | yes | 6 | 0.36 | 0.25 | executed | — | open | — |
+| 3 | 24 | KXNBAGAME-26DEC28MINDEN-DEN | yes | 13 | 0.19 | 0.25 | resting | — | open | — |
+| 4 | 23 | KXNBAGAME-26DEC31MIAOKC-MIA | no | 4 | 0.52 | 0.25 | resting | — | open | — |
+| 5 | 22 | KXNBAGAME-26DEC31ORLIND-ORL | yes | 5 | 0.5 | 0.25 | resting | — | open | — |
+| 6 | 21 | KXNBAGAME-26DEC31ORLIND-IND | no | 5 | 0.5 | 0.25 | resting | — | open | — |
+| 7 | 20 | KXNBAGAME-27JAN03MEMORL-MEM | no | 4 | 0.55 | 0.25 | resting | — | open | — |
+| 8 | 19 | KXNBAGAME-26DEC29MIADAL-MIA | yes | 5 | 0.47 | 0.25 | resting | — | open | — |
+| 9 | 18 | KXNBAGAME-26DEC29MIADAL-DAL | no | 5 | 0.45 | 0.25 | resting | — | open | — |
+| 10 | 17 | KXNBAGAME-26DEC31LACCLE-LAC | yes | 40 | 0.25 | 1 | executed | — | open | — |
+| 11 | 16 | KXNBAGAME-26DEC31ORLIND-ORL | yes | 10 | 0.5 | 0.5 | executed | — | open | — |
+| 12 | 15 | KXNBAGAME-26DEC31MILATL-MIL | yes | 17 | 0.28 | 0.5 | executed | — | open | — |
+| 13 | 14 | KXNBAGAME-26DEC29LACIND-LAC | yes | 40 | 0.25 | 1 | executed | — | open | — |
+| 14 | 13 | KXNBAGAME-26DEC29PHISAC-SAC | yes | 20 | 0.24 | 0.5 | executed | — | open | — |
+| 15 | 12 | KXNBAGAME-26DEC29MIADAL-MIA | yes | 10 | 0.47 | 0.5 | executed | — | open | — |
+| 16 | 11 | KXNBAGAME-26DEC28MINDEN-MIN | yes | 14 | 0.35 | 0.5 | executed | — | open | — |
+| 17 | 10 | KXNBAGAME-26DEC28CLEBOS-CLE | yes | 11 | 0.21 | 0.25 | executed | — | open | — |
+| 18 | 9 | KXNBAGAME-26DEC27OKCHOU-OKC | yes | 8 | 0.29 | 0.25 | executed | — | open | — |
+| 19 | 8 | KXNBAGAME-26DEC27MILORL-MIL | yes | 9 | 0.27 | 0.25 | executed | — | open | — |
+| 20 | 7 | KXNBAGAME-26DEC27CHAMIA-CHA | yes | 7 | 0.35 | 0.25 | executed | — | open | — |
+| 21 | 6 | KXNBAGAME-26DEC27PHILAC-LAC | yes | 8 | 0.29 | 0.25 | executed | — | open | — |
+| 22 | 5 | KXNBAGAME-26DEC26CHAATL-CHA | yes | 6 | 0.37 | 0.25 | executed | — | open | — |
+| 23 | 4 | KXNBAGAME-26DEC26MEMLAC-LAC | yes | 10 | 0.25 | 0.25 | executed | — | open | — |
+| 24 | 3 | KXNBAGAME-26DEC26PHXDAL-PHX | yes | 6 | 0.36 | 0.25 | executed | — | open | — |
 
 ## Ranking — by event type / category
 
 | Category | Trades | Settled wins | Realized P&L $ |
 |---|---|---|---|
-| NBA | 19 | 1 | -0.59 |
+| NBA | 24 | 1 | -0.59 |
 
 ## Ranking — validation-gate pass rates (binding constraints first)
 
 | Gate | Pass | N | Pass % |
 |---|---|---|---|
-| RISK_LIMITS | 52 | 243 | 21.4% |
-| EDGE_EV | 70 | 243 | 28.8% |
-| LIQUIDITY | 107 | 243 | 44.0% |
-| PROVENANCE | 131 | 243 | 53.9% |
-| AGREEMENT | 178 | 243 | 73.3% |
-| EDGE_VS_MARKET | 98 | 131 | 74.8% |
-| SAMPLE_MC | 193 | 243 | 79.4% |
-| FRESHNESS | 212 | 243 | 87.2% |
-| CONCENTRATION | 243 | 243 | 100.0% |
-| EVENT_INTEGRITY | 131 | 131 | 100.0% |
-| INJURY_RISK | 112 | 112 | 100.0% |
-| LUCK_BAND | 112 | 112 | 100.0% |
+| RISK_LIMITS | 58 | 297 | 19.5% |
+| EDGE_EV | 80 | 297 | 26.9% |
+| LIQUIDITY | 127 | 297 | 42.8% |
+| PROVENANCE | 177 | 297 | 59.6% |
+| EDGE_VS_MARKET | 130 | 177 | 73.4% |
+| AGREEMENT | 229 | 297 | 77.1% |
+| SAMPLE_MC | 247 | 297 | 83.2% |
+| FRESHNESS | 258 | 297 | 86.9% |
+| CONCENTRATION | 297 | 297 | 100.0% |
+| EVENT_INTEGRITY | 177 | 177 | 100.0% |
+| INJURY_RISK | 120 | 120 | 100.0% |
+| LUCK_BAND | 120 | 120 | 100.0% |
 
 ## Every trade — entry & exit reasoning (audit trail)
 
@@ -80,6 +85,51 @@ _Generated 2026-12-29T01:02:33.697398+00:00 by `savehumanity/cycle__sh9531e0ea.p
 - Exit reasoning: HARD_STOP: held-side price <= 50% of entry (entry=$0.02 now=$0.01 adverse=$0.01 gain=$-0.01 EV_now=$0.250) [exit_coid=sh-8c1364ac6a9f33001ae618e5]
 - Outcome/P&L: unresolved / -1.25
 - Placed 2026-12-26T00:45:21.483585+00:00; settled 2026-12-26T00:45:30.736834+00:00
+
+### Trade 24 — KXNBAGAME-26DEC28MINDEN-DEN (resting)
+
+- Side/contracts/price/units: yes × 13 @ $0.19 (0.25 units, strategy SH-9531E0EA-integrated-cycle-v1)
+- Kalshi order id: `01a2c030-8130-71f9-8618-77f532bfb66d`; client_order_id: `sh-7041926436e438a9a68ad468`
+- Entry reasoning: gates 8/10; 8/10 weighted gates passed (80%) incl. hard gates; EV=$0.3885/contract; Low tier: disagreement=0.1500 EV=$0.3885/contract edge_pct=2.101 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.493; seconds_to_close=167066
+- Exit reasoning: still open / no exit rule fired
+- Outcome/P&L: unresolved / —
+- Placed 2026-12-29T05:05:34.432856+00:00; settled —
+
+### Trade 23 — KXNBAGAME-26DEC31MIAOKC-MIA (resting)
+
+- Side/contracts/price/units: no × 4 @ $0.52 (0.25 units, strategy SH-9531E0EA-integrated-cycle-v1)
+- Kalshi order id: `01a2c030-8130-704b-93d9-2b26983ddb44`; client_order_id: `sh-fe0083bd4b97d0b3b58bb375`
+- Entry reasoning: gates 8/10; 8/10 weighted gates passed (80%) incl. hard gates; EV=$0.0389/contract; Low tier: disagreement=0.1500 EV=$0.0389/contract edge_pct=0.108 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.118; seconds_to_close=417266
+- Exit reasoning: still open / no exit rule fired
+- Outcome/P&L: unresolved / —
+- Placed 2026-12-29T05:05:34.432856+00:00; settled —
+
+### Trade 22 — KXNBAGAME-26DEC31ORLIND-ORL (resting)
+
+- Side/contracts/price/units: yes × 5 @ $0.5 (0.25 units, strategy SH-9531E0EA-integrated-cycle-v1)
+- Kalshi order id: `01a2c030-8130-7f9e-92e2-1b8233503ecb`; client_order_id: `sh-4a691aaf9c396c820d0141b3`
+- Entry reasoning: gates 8/10; 8/10 weighted gates passed (80%) incl. hard gates; EV=$0.0454/contract; Low tier: disagreement=0.1500 EV=$0.0454/contract edge_pct=0.126 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.126; seconds_to_close=399266
+- Exit reasoning: still open / no exit rule fired
+- Outcome/P&L: unresolved / —
+- Placed 2026-12-29T05:05:34.432856+00:00; settled —
+
+### Trade 21 — KXNBAGAME-26DEC31ORLIND-IND (resting)
+
+- Side/contracts/price/units: no × 5 @ $0.5 (0.25 units, strategy SH-9531E0EA-integrated-cycle-v1)
+- Kalshi order id: `01a2c030-8130-7d22-bd74-f9781a9c9990`; client_order_id: `sh-19398f23b9c711ef2c1dfeb5`
+- Entry reasoning: gates 8/10; 8/10 weighted gates passed (80%) incl. hard gates; EV=$0.0555/contract; Low tier: disagreement=0.1500 EV=$0.0555/contract edge_pct=0.146 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.146; seconds_to_close=399266
+- Exit reasoning: still open / no exit rule fired
+- Outcome/P&L: unresolved / —
+- Placed 2026-12-29T05:05:34.432856+00:00; settled —
+
+### Trade 20 — KXNBAGAME-27JAN03MEMORL-MEM (resting)
+
+- Side/contracts/price/units: no × 4 @ $0.55 (0.25 units, strategy SH-9531E0EA-integrated-cycle-v1)
+- Kalshi order id: `01a2c030-8130-73b3-9b13-56287e1ccacc`; client_order_id: `sh-6e362e97ad6aa6392d1856bc`
+- Entry reasoning: gates 8/10; 8/10 weighted gates passed (80%) incl. hard gates; EV=$0.0391/contract; Low tier: disagreement=0.1500 EV=$0.0391/contract edge_pct=0.103 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.125; seconds_to_close=669266
+- Exit reasoning: still open / no exit rule fired
+- Outcome/P&L: unresolved / —
+- Placed 2026-12-29T05:05:34.432856+00:00; settled —
 
 ### Trade 19 — KXNBAGAME-26DEC29MIADAL-MIA (resting)
 
@@ -236,71 +286,71 @@ _Generated 2026-12-29T01:02:33.697398+00:00 by `savehumanity/cycle__sh9531e0ea.p
 
 ## Rejections this cycle (why no position was taken)
 
-- `KXNBAGAME-27JAN03MEMORL-MEM` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-27JAN03MEMORL-ORL` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-27JAN02BOSPOR-BOS` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-27JAN02BOSPOR-POR` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-27JAN01DALHOU-DAL` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-27JAN01DALHOU-HOU` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC31LACCLE-CLE` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC31LACCLE-LAC` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC31DENMIN-DEN` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC31DENMIN-MIN` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC31ORLIND-IND` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: FRESHNESS [freshness], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC31ORLIND-ORL` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: FRESHNESS [freshness], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC31MILATL-ATL` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC31MILATL-MIL` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC31BKNSAC-BKN` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC31BKNSAC-SAC` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC31MIAOKC-MIA` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: FRESHNESS [freshness], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC31MIAOKC-OKC` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC30BOSCHI-BOS` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC30BOSCHI-CHI` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC30PHIPHX-PHI` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC30PHIPHX-PHX` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC29LACIND-IND` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC29LACIND-LAC` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC29PHISAC-PHI` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC29PHISAC-SAC` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC29BKNPOR-BKN` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC29BKNPOR-POR` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC29ORLCHA-CHA` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC29ORLCHA-ORL` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC29MIADAL-DAL` — 7/10 weighted gates (70%); complete; hard_ok=False; failed: FRESHNESS [freshness], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]; duplicate client_order_id
-- `KXNBAGAME-26DEC29MIADAL-MIA` — 7/10 weighted gates (70%); complete; hard_ok=False; failed: FRESHNESS [freshness], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]; duplicate client_order_id
-- `KXNBAGAME-26DEC29CHIATL-ATL` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC29CHIATL-CHI` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC29HOULAL-HOU` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC29HOULAL-LAL` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC29MILOKC-MIL` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC29MILOKC-OKC` — 4/10 weighted gates (40%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC28CLEBOS-BOS` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC28CLEBOS-CLE` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC28MINDEN-DEN` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC28MINDEN-MIN` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
-- `KXNCAAM-SEED-GLKPA` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], RISK_LIMITS [risk_limits]
-- `KXNRA-SEED-HARLAK-HAR` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], AGREEMENT [agreement], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-27JAN03MEMORL-ORL` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-27JAN02LALCHI-CHI` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-27JAN02LALCHI-LAL` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-27JAN02BOSPOR-BOS` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-27JAN02BOSPOR-POR` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-27JAN01ORLDET-DET` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-27JAN01ORLDET-ORL` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-27JAN01LACTOR-LAC` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-27JAN01LACTOR-TOR` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-27JAN01PHIMIL-MIL` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-27JAN01PHIMIL-PHI` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-27JAN01DALHOU-DAL` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-27JAN01DALHOU-HOU` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC31LACCLE-CLE` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC31LACCLE-LAC` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC31DENMIN-DEN` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC31DENMIN-MIN` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC31MILATL-ATL` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC31MILATL-MIL` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC31BKNSAC-BKN` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC31BKNSAC-SAC` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC31MIAOKC-OKC` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC30BOSCHI-BOS` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC30BOSCHI-CHI` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC30PHIPHX-PHI` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC30PHIPHX-PHX` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC29LACIND-IND` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC29LACIND-LAC` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC29PHISAC-PHI` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC29PHISAC-SAC` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC29BKNPOR-BKN` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC29BKNPOR-POR` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC29ORLCHA-CHA` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC29ORLCHA-ORL` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC29MIADAL-DAL` — 8/10 weighted gates passed (80%) incl. hard gates; duplicate client_order_id
+- `KXNBAGAME-26DEC29MIADAL-MIA` — 8/10 weighted gates passed (80%) incl. hard gates; duplicate client_order_id
+- `KXNBAGAME-26DEC29CHIATL-ATL` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC29CHIATL-CHI` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC29HOULAL-HOU` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC29HOULAL-LAL` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], LIQUIDITY [liquidity], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC29MILOKC-MIL` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC29MILOKC-OKC` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
+- `KXNCAAM-SEED-GLKPA` — 8/10 weighted gates (80%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance]
+- `KXNRA-SEED-HARLAK-HAR` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], AGREEMENT [agreement], SAMPLE_MC [sample_mc]
 - `KXNFL-SEED-MTNSUM-MTN` — 3/10 weighted gates (30%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], AGREEMENT [agreement], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
-- `KXNRA-SEEDP026-PROP` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market], RISK_LIMITS [risk_limits]
-- `KXNRA-SEEDP025-PROP` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market], RISK_LIMITS [risk_limits]
-- `KXNRA-SEEDP002-PROP` — 7/10 weighted gates (70%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], RISK_LIMITS [risk_limits]
-- `KXNRA-SEEDP001-PROP` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market], RISK_LIMITS [risk_limits]
+- `KXNRA-SEEDP026-PROP` — 7/10 weighted gates (70%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market]
+- `KXNRA-SEEDP025-PROP` — 7/10 weighted gates (70%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market]
+- `KXNRA-SEEDP002-PROP` — 8/10 weighted gates (80%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance]
+- `KXNRA-SEEDP001-PROP` — 7/10 weighted gates (70%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market]
 - `KXNRA-SEED-AUREMP-AUR` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], RISK_LIMITS [risk_limits]
 
 ## Price–time leaders (most-ticked markets in DB)
 
 | Ticker | Ticks | Span (s) | Price range $ |
 |---|---|---|---|
-| KXNBAGAME-26DEC29HOULAL-HOU | 28 | 189520 | 0.145 |
-| KXNBAGAME-26DEC29ORLCHA-CHA | 28 | 194213 | 0.14 |
-| KXNBAGAME-26DEC29ORLCHA-ORL | 27 | 194213 | 0.13 |
-| KXNBAGAME-26DEC29BKNPOR-POR | 26 | 194213 | 0.035 |
-| KXNBAGAME-26DEC30WASTOR-TOR | 25 | 194213 | 0.07 |
-| KXNBAGAME-26DEC29HOULAL-LAL | 24 | 194221 | 0.13 |
-| KXNFLGAME-27JAN03BUFMIA-MIA | 24 | 194215 | 0.02 |
-| KXNBAGAME-26DEC30NYKUTA-UTA | 22 | 194213 | 0.11 |
-| KXNCAAFGAME-27JAN01BYUUGA-BYU | 22 | 194215 | 0.005 |
-| KXNFLGAME-26DEC27NENYJ-NYJ | 21 | 35322 | 0.01 |
+| KXNBAGAME-26DEC29HOULAL-HOU | 31 | 272200 | 0.145 |
+| KXNBAGAME-26DEC29ORLCHA-CHA | 31 | 272192 | 0.14 |
+| KXNBAGAME-26DEC29BKNPOR-POR | 29 | 272192 | 0.035 |
+| KXNBAGAME-26DEC29ORLCHA-ORL | 29 | 271080 | 0.13 |
+| KXNBAGAME-26DEC30WASTOR-TOR | 27 | 271080 | 0.07 |
+| KXNBAGAME-26DEC29HOULAL-LAL | 26 | 271088 | 0.13 |
+| KXNFLGAME-27JAN03BUFMIA-MIA | 26 | 272194 | 0.02 |
+| KXNBAGAME-26DEC30NYKUTA-UTA | 23 | 266990 | 0.11 |
+| KXNCAAFGAME-27JAN01BYUUGA-BYU | 23 | 272194 | 0.005 |
+| KXNBAGAME-26DEC29SASMEM-SAS | 22 | 272191 | 0.145 |
 
 ## Jumps >= $0.10 this cycle (news links)
 
