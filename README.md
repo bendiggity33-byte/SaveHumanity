@@ -88,6 +88,7 @@ decision, ROI by event type, correlations, lessons, and open questions.
   the Actions auth-check workflow with repo secrets — see Issue #37.
 
 ## Start here (new human or agent)
+0. [`reports/ROI_RANKINGS.md`](reports/ROI_RANKINGS.md) — **simple ROI rankings**: best signals/groups by ROI in plain English, reproducible with `python -m savehumanity.roi` (+ `--verify-only`). Start here for "what made money?".
 1. [`SUPREME_MASTER_RESEARCH_LINKS.md`](SUPREME_MASTER_RESEARCH_LINKS.md) — every link, claim board, runbook.
 2. [`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — main report.
 3. [`reports/SCIENTIFIC_METHOD.md`](reports/SCIENTIFIC_METHOD.md) — hypothesis → falsification criteria.
@@ -97,6 +98,8 @@ decision, ROI by event type, correlations, lessons, and open questions.
 ```bash
 pip install -r requirements.txt
 python -m pytest tests/ -q                      # full suite (142 tests)
+python -m savehumanity.roi                      # simple ROI rankings (MD/HTML/JSON/CSV), read-only
+python -m savehumanity.roi --verify-only        # recompute + compare payload SHA-256
 python -m savehumanity.pipeline --mode seed     # synthetic slate -> sims -> gates -> reports + dashboard
 python -m http.server 8000 --directory docs     # dashboard (or push and use GitHub Pages)
 ```

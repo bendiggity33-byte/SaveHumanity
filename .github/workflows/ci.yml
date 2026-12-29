@@ -17,6 +17,14 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run test suite
         run: python -m pytest tests/ -q
+      - name: Reproduce ROI rankings and verify payload hash
+        # Offline/read-only (session sh1beb199b): regenerates the simple ROI
+        # report from the committed DBs and proves the committed JSON hashes
+        # to the same payload. Fails CI if numbers drift without regeneration.
+        run: |
+          python -m savehumanity.roi --out-md /tmp/ROI_RANKINGS.md --out-html /tmp/ROI_RANKINGS.html --out-json /tmp/roi_rankings.json --out-csv /tmp/roi_signals.csv
+          python -m savehumanity.roi --verify-only
+          python -c "import json; a=json.load(open('data/roi_rankings.json')); b=json.load(open('/tmp/roi_rankings.json')); assert a['payload_sha256']==b['payload_sha256'], (a['payload_sha256'], b['payload_sha256']); print('ROI payload hash OK:', a['payload_sha256'][:16])"
       - name: Offline seed pipeline smoke run
         # Fresh throwaway DB (session sh5b82e809): seed mode against the
         # committed DB now yields 0 signals — the live cycle marked the 4

@@ -89,3 +89,8 @@ recorded here. Nothing enters the gate policy on vibes.
 | S-5b3 | Frozen-spec realized settlement replay (v1 S1-only → v2 multi-source) joining all stored signals to verified outcomes with ladder staking, 144-config grid, Bonferroni + walk-forward flags | Specs sha256 b0d26f05…/822066b5…; `reports/SETTLEMENT_REPLAY__sh5b82e809.md`; 17 settled = 5 games, stored-BET +$8.46 (p=0.37), 0 STABLE / 0 significant | **Implemented & tested** (20 tests); re-run as settlements accumulate (target ≥30 distinct games) |
 | S-5b4 | ISO-timestamp-safe settlement evidence handling (`_to_epoch`) for all resolution consumers | `market_resolutions.settlement_ts` is ISO text; v1 float() latent crash | **Implemented in replay module**; audit `resolution_settlement.py` queued |
 | S-5b5 | Effective-sample disclosure in replay report (distinct games/tickers alongside signal n) | 17 signals = 5 games; calibration buckets are paired-leg noise | **Implemented** in report rendering |
+
+## Session sh1beb199b (2026-12-29) — simple reproducible ROI rankings
+| ID | Suggestion | Evidence | Status |
+|---|---|---|---|
+| S37 | One simple ROI answer: reconcile recorded exits / BET-replay / all-settled / model-implied books, rank signals+groups by ROI (deduped, distinct-games RANKED rule), reproducible offline with payload-hash verify | `savehumanity/roi.py`; `reports/ROI_RANKINGS.md` (51 settled signals = 27 deduped / 14 games; Books A −12.2% n=2, B +9.0% p=0.83, C −5.5% p=0.65, D promised +$35.23 vs delivered +$4.07); 12 tests in `tests/test_roi_rankings.py`; CI verify step | **Implemented & tested**; no group RANKED until ≥30 distinct games — calibration gap is next modelling target |

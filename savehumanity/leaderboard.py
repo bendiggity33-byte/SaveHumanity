@@ -250,6 +250,12 @@ def render_markdown(board: dict, *, generated_at: str, trade_hash: str) -> str:
               "or an exit path closes them (see reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md).",
               "- Gate counts come from `validation_gates` rows per signal. A trade with no gate rows "
               "is shown as `0/10` and is a data-quality flag, not a 0-gate pass.",
+              "- **Simple ROI rankings live in `reports/ROI_RANKINGS.md`** "
+              "(`python -m savehumanity.roi`, reproducible + `--verify-only`): it "
+              "reconciles this recorded book (Book A) against hold-to-settlement "
+              "replay of BET signals (Book B) and every settled signal at "
+              "1 contract (Book C), and ranks groups/signals by ROI. "
+              "See also `reports/SETTLEMENT_REPLAY__sh5b82e809.md`.",
               ""]
     return "\n".join(lines)
 
