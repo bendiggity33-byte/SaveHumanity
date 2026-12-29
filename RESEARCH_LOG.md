@@ -67,3 +67,9 @@ unless the repo/file was actually fetched.
 - Market linker v2: Kalshi tickers encode date+club codes (`KXNBAGAME-26DEC29MILOKC-OKC`); v1 required both full names in title ("Oklahoma City wins") so 0/5,961 live markets linked. V2 parses event tickers against a sourced TEAM_ABBREVIATION map (new `team_abbreviations` table), refuses ambiguous splits/dates, sets moneyline `side_team`. Verified on a DB copy: 42 real markets linked.
 - Per-series sports fetch (KXNBAGAME etc.) after global listing; Kalshi auth failure no longer aborts sports ingest; away-YES moneyline can no longer be priced as P(home).
 - No demo trade placed this session (sandbox egress blocked; secrets list 403). Last live auth evidence: data/auth_checks/latest_auth_check.json 2026-12-25T21:32:34Z authenticated=true.
+
+## Session arena/29baa8b4-savehumanity (2026-12-29) — offline ROI evidence
+- Evidence source: committed `data/savehumanity.db` only, opened with SQLite `mode=ro`; DB SHA-256 `dd56cf124df0bd120a28f2bedb849831054994aa1612ae94c5e2eb269fb3a24c`. No new external source was fetched and no Kalshi authentication or order occurred.
+- Frozen method: `strategies_prereg/ROI-ANALYSIS-v1.json` SHA-256 `8115af9ef3e0bf9c330be732834c79445ed0dd4471da88f29daa85946ba450ba`; result SHA-256 `41725dc088bfa0c31ecf8705d06aecda15fd7ab380dae29fe867b5aace11a330`.
+- Reports and audit: [`reports/ROI_ANALYSIS.md`](./reports/ROI_ANALYSIS.md), [`reports/ROI_ANALYSIS_IMPROVEMENTS.md`](./reports/ROI_ANALYSIS_IMPROVEMENTS.md), [`data/roi_analysis.json`](./data/roi_analysis.json), [`data/roi_signal_ranking.csv`](./data/roi_signal_ranking.csv), [`data/roi_analysis_history.jsonl`](./data/roi_analysis_history.jsonl).
+- Verification: independent raw-SQL recomputation matched all 51 settled signal PnL rows and all 9 demo hold-to-settlement rows; 10 ROI tests and 169 focused regression tests passed; pinned outputs reproduced byte-for-byte.

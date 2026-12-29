@@ -2,6 +2,16 @@
 
 _Newest session first. `scripts/build_master_links.py` injects this file verbatim into SUPREME_MASTER_RESEARCH_LINKS.md, so session write-ups survive regeneration._
 
+## Session arena/29baa8b4-savehumanity — reproducible ROI analysis (2026-12-29)
+
+- **Deliverables:** [ROI report](./reports/ROI_ANALYSIS.md) · [improvements and flagged review](./reports/ROI_ANALYSIS_IMPROVEMENTS.md) · [machine-readable results](./data/roi_analysis.json) · [signal audit CSV](./data/roi_signal_ranking.csv) · [immutable run history](./data/roi_analysis_history.jsonl).
+- **Method:** frozen `strategies_prereg/ROI-ANALYSIS-v1.json` (SHA-256 `8115af9ef3e0bf9c…`) and read-only `savehumanity/roi_analysis.py`. The analysis uses the committed DB SHA-256 `dd56cf124df0bd120a28f2bedb849831054994aa1612ae94c5e2eb269fb3a24c`; result SHA-256 `41725dc088bfa0c3…`.
+- **Verified snapshot:** 297 signals; 51 settled across 14 games; 120 synthetic/seed excluded. Recorded DEMO closed trades: 2, net −$0.59, ROI −12.19%. Emitted-BET counterfactual ladder: 10 signals, net +$2.13, ROI 9.01%. All-settled normalized replay: net −$1.325887, ROI −5.19%. These are separate measures, not additive account balances.
+- **Ranking:** first eligible emission per ticker/side (27 ranked rows); all 297 rows retained in the CSV. Game-clustered significance diagnostics, strategy/category/market/timing breakdowns, all 144 frozen gate configurations, and output hashes are included.
+- **Verification:** 10 new ROI tests passed; 169 focused regression tests passed. Independent raw-SQL recomputation matched every signal and demo replay PnL row. A pinned rerun reproduced Markdown/JSON/CSV/history byte-for-byte without a duplicate history entry.
+- **Automation:** [`.github/workflows/roi-analysis.yml`](./.github/workflows/roi-analysis.yml) is a daily/dispatch, secrets-free, read-only snapshot workflow with artifact upload and durable commit-back. No Kalshi authentication, fresh market collection, or demo order occurred in this session.
+- **Open review:** only 14 distinct settled games; fee model remains assumed; 22 open/resting/executed DEMO positions need read-only reconciliation; more independent sports/category samples and a true out-of-sample set are required before promotion.
+
 ## Session arena/41d75d7f — Kalshi category universe probe + reachability analysis (2026-12-28)
 
 - Claim: [#206](https://github.com/bendiggity33-byte/SaveHumanity/issues/206) · PR (merged): [#218](https://github.com/bendiggity33-byte/SaveHumanity/pull/218) · fixes on branch `arena/41d75d7f-savehumanity`

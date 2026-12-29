@@ -89,3 +89,12 @@ recorded here. Nothing enters the gate policy on vibes.
 | S-5b3 | Frozen-spec realized settlement replay (v1 S1-only → v2 multi-source) joining all stored signals to verified outcomes with ladder staking, 144-config grid, Bonferroni + walk-forward flags | Specs sha256 b0d26f05…/822066b5…; `reports/SETTLEMENT_REPLAY__sh5b82e809.md`; 17 settled = 5 games, stored-BET +$8.46 (p=0.37), 0 STABLE / 0 significant | **Implemented & tested** (20 tests); re-run as settlements accumulate (target ≥30 distinct games) |
 | S-5b4 | ISO-timestamp-safe settlement evidence handling (`_to_epoch`) for all resolution consumers | `market_resolutions.settlement_ts` is ISO text; v1 float() latent crash | **Implemented in replay module**; audit `resolution_settlement.py` queued |
 | S-5b5 | Effective-sample disclosure in replay report (distinct games/tickers alongside signal n) | 17 signals = 5 games; calibration buckets are paired-leg noise | **Implemented** in report rendering |
+
+## Session arena/29baa8b4-savehumanity (2026-12-29) — reproducible ROI analysis
+| ID | Suggestion | Evidence | Status |
+|---|---|---|---|
+| S-ROI1 | Make ROI and signal ranking reproducible without mixing recorded PnL, counterfactual replay, and model-implied EV | `savehumanity/roi_analysis.py`; frozen `strategies_prereg/ROI-ANALYSIS-v1.json`; `reports/ROI_ANALYSIS.md`; input/method/result/output hashes | **Implemented & tested**; 10 ROI tests, 169 focused regression tests, independent SQL recomputation |
+| S-ROI2 | Rank distinct signals rather than letting repeated cycles dominate the leaderboard | First eligible emission per ticker/side; 27 ranked rows, all 297 retained in `data/roi_signal_ranking.csv` | **Implemented**; aggregate replay still retains all emissions for audit |
+| S-ROI3 | Prevent repeated signals from being treated as independent statistical evidence | Game-clustered cost-weighted ROI significance; distinct-game/row thresholds; common signal-time walk-forward diagnostics | **Implemented**; no configuration promoted at 14 games |
+| S-ROI4 | Preserve a durable, idempotent research history and automate the next snapshot | `data/roi_analysis_history.jsonl`; optional `--history`; `.github/workflows/roi-analysis.yml` with no secrets or order path | **Implemented locally; live Actions run pending** |
+| S-ROI5 | Verify fees, reconcile open DEMO positions, and expand independent sports/category/out-of-sample coverage before changing gates | `reports/ROI_ANALYSIS_IMPROVEMENTS.md` ROI-N1…N5 | **Queued — no threshold or strategy change made** |

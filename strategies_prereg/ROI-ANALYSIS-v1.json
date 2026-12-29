@@ -1,0 +1,75 @@
+{
+  "spec_id": "SH-ROI-ANALYSIS-v1",
+  "version": "1.0.0",
+  "frozen_at_utc": "2026-12-29T00:00:00Z",
+  "purpose": "Read-only, reproducible ROI analysis and signal ranking for the Kalshi DEMO database. This specification freezes analysis rules before joining outcomes; it does not authorize trades or change any trading strategy.",
+  "safety": {
+    "demo_only": true,
+    "database_mode": "read-only",
+    "network_required": false,
+    "orders_placed": false
+  },
+  "fee": {
+    "rate": 0.07,
+    "status": "ASSUMED project fee model; verify against actual demo receipts before claiming net account ROI",
+    "formula": "contracts * rate * entry_price * (1-entry_price)"
+  },
+  "settlement": {
+    "default_sources": ["resolutions"],
+    "optional_sources": ["resolutions", "finals"],
+    "source_priority": "Kalshi market_resolutions first; optional verified finals fallback only when explicitly enabled",
+    "require_evidence_timestamp": true,
+    "exclude_synthetic": true,
+    "exclude_lookahead": true,
+    "price_semantics": "signals.price_usd and trades.price_usd are prices paid for the selected YES/NO side",
+    "unresolved_policy": "retain in audit output with null ROI; never treat as a loss or zero-PnL trade"
+  },
+  "ranking": {
+    "signal_metric": "normalized_one_contract_net_roi_on_cost",
+    "group_metric": "cost_weighted_net_roi_on_cost",
+    "default_population": "all",
+    "allowed_populations": ["all", "bets", "rejected"],
+    "default_dedup": "ticker_side",
+    "dedup_rule": "keep the lowest-id emission per ticker and selected side in the best-signal table; retain all rows in audit and aggregate replay",
+    "allowed_dedup": ["none", "ticker", "ticker_side"],
+    "min_ranked_n": 30,
+    "ranked_sample_rule": "require at least min_ranked_n settled rows and, when game links exist, at least min_ranked_n distinct games; repeated signals do not inflate independence",
+    "sort": "RANKED groups before PROVISIONAL; net ROI descending; sample size and stable identifier tie-breakers",
+    "individual_signal_warning": "one signal is always provisional and is not evidence of a durable edge"
+  },
+  "ladder_replay": {
+    "source": "savehumanity.staking.confidence_tier_units + savehumanity.staking.order_plan",
+    "emitted_bet_summary_only": true,
+    "default_bankroll_usd": 1000.0,
+    "default_unit_fraction": 0.01,
+    "maximum_units_per_trade": 1.0
+  },
+  "gate_analysis": {
+    "required_pass_thresholds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "hard_gate_variant": ["provenance", "risk_limits"],
+    "bonferroni_alpha": 0.0022727272727272725,
+    "walk_forward": "one common signal-time median per comparison family; diagnostic only",
+    "configuration_grid": {
+      "enabled": true,
+      "source": "savehumanity.settlement_replay__sh5b82e809.frozen_grid",
+      "count": 144,
+      "bonferroni_alpha": 0.00034722222222222224,
+      "stable_rule": "at least 3 rows in each time half and positive net PnL in both halves"
+    }
+  },
+  "actual_trades": {
+    "source": "trades where source=kalshi_demo",
+    "recorded_statuses": ["closed", "settled"],
+    "pnl_source": "trades.pnl_usd",
+    "fee_recomputation": false,
+    "open_status_handling": "report exposure separately; never include open positions in recorded ROI",
+    "hold_to_settlement": "separate counterfactual view only"
+  },
+  "outputs": {
+    "markdown": "reports/ROI_ANALYSIS.md",
+    "json": "data/roi_analysis.json",
+    "csv": "data/roi_signal_ranking.csv",
+    "history": "data/roi_analysis_history.jsonl (opt-in with --history)",
+    "reproducibility": "input hashes + method spec hash + results hash excluding generated_at and output paths; optional history entries also hash each output file"
+  }
+}

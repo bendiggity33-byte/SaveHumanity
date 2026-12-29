@@ -90,19 +90,25 @@ decision, ROI by event type, correlations, lessons, and open questions.
 ## Start here (new human or agent)
 1. [`SUPREME_MASTER_RESEARCH_LINKS.md`](SUPREME_MASTER_RESEARCH_LINKS.md) — every link, claim board, runbook.
 2. [`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — main report.
-3. [`reports/SCIENTIFIC_METHOD.md`](reports/SCIENTIFIC_METHOD.md) — hypothesis → falsification criteria.
-4. [`AGENT_COORDINATION.md`](AGENT_COORDINATION.md) — parallel-agent rules (Issues board).
+3. [`reports/ROI_ANALYSIS.md`](reports/ROI_ANALYSIS.md) — reproducible ROI and best-signal ranking; [review/next steps](reports/ROI_ANALYSIS_IMPROVEMENTS.md).
+4. [`reports/SCIENTIFIC_METHOD.md`](reports/SCIENTIFIC_METHOD.md) — hypothesis → falsification criteria.
+5. [`AGENT_COORDINATION.md`](AGENT_COORDINATION.md) — parallel-agent rules (Issues board).
 
 ## Quickstart (offline, no keys, no network)
 ```bash
 pip install -r requirements.txt
-python -m pytest tests/ -q                      # full suite (142 tests)
+python -m pytest tests/ -q                      # full suite
 python -m savehumanity.pipeline --mode seed     # synthetic slate -> sims -> gates -> reports + dashboard
+python -m savehumanity.roi_analysis --db data/savehumanity.db  # read-only ROI report + rankings
 python -m http.server 8000 --directory docs     # dashboard (or push and use GitHub Pages)
 ```
 Seed mode uses **fictional** players/teams and is labeled SYNTHETIC everywhere;
 its PROVENANCE gate fails by design, so it produces projections and logged
 rejections — never bets. That is the anti-hallucination guard working.
+
+The daily/dispatch [ROI workflow](.github/workflows/roi-analysis.yml) is separate:
+it reads only the committed snapshot, needs no Kalshi secrets, uploads the ROI
+artifacts, and refreshes the durable registry/master links. It never places orders.
 
 ## Live DEMO (GitHub Actions, secrets required)
 Set repo secrets `KALSHI_KEY_ID` + `KALSHI_PRIVATE_KEY` (Ed25519 demo key;

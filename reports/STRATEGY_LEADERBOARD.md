@@ -54,3 +54,11 @@ replay on the canonical DB now exists: `reports/SETTLEMENT_REPLAY__sh5b82e809.md
 KXNBAGAME resolutions, the frozen v2 replay settles 51 signals / 14 games (all S1):
 stored-BET net +$2.13 on $23.70 (p=0.83), grid 0 STABLE / 0 significant. The
 17-signal figures above are superseded; see `reports/SETTLEMENT_REPLAY__sh5b82e809.md`.
+
+## Reproducible ROI addendum (2026-12-29)
+
+The newer read-only analysis in `reports/ROI_ANALYSIS.md` separates recorded closed-trade PnL,
+counterfactual signal/ladder replay, and hold-to-settlement replay; ranks first eligible
+signals by one-contract net ROI; and records game-clustered significance and output hashes.
+It is the current ROI research view, while the table above remains the original recorded-trade
+leaderboard snapshot. See `reports/ROI_ANALYSIS_IMPROVEMENTS.md` for open review items.
