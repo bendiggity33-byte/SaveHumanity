@@ -134,3 +134,16 @@ pinnable via `SOURCE_DATE_EPOCH`.
   byte-identically in numbers (md ea6a3eb0…, csv 78d6b614… unchanged, json 2c032ef1…,
   SOURCE_DATE_EPOCH=1798526019).
 - Full suite after all merges: **1690 passed** (before v1.2; re-verified after).
+
+## Addendum 3 — v1.2 soft-DEVIATION verified on a fresh live-collect rewrite (2026-12-29T06:45Z)
+
+- Another live collect rewrote the DB bytes again (→ c0039ddc…; row counts STILL identical
+  297/24/4160/90/88). Running the v1.2 tool on the merged tree proceeds automatically and
+  logs: "DEVIATION (soft, content-invariant): … invariant table counts match … methodology
+  unchanged, results expected identical". Results identical (51 settled / +$8.59 / +18.19%).
+- Committed outputs attest the current tree DB (md d9c1d909…, json b54ad26a…; csv 78d6b614…
+  unchanged across all runs and spec versions). The soft-deviation note in the committed
+  report is the tool working as designed, not an error.
+- Remaining PR conflict risk after merge: only generated files (file_registry.json). Resolution
+  is mechanical (`python -c "from savehumanity.ids import write_registry; write_registry('.')"`);
+  SUPREME_MASTER_RESEARCH_LINKS.md regenerates via scripts/build_master_links.py.

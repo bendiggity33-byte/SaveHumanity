@@ -1,7 +1,10 @@
 # ROI Rankings — simple, reproducible (session e005aa3b)
 
 _Generated 2026-12-29T06:33:39Z UTC · spec `SH-E005AA3B-ROI-RANKING-v1.2` sha256 `10e99e2444eef6a8e56f9cea5cc0b0846434949b0b0ec648ee9da8ad05087b84` · fee assumed 0.07·p·(1−p)/contract_
-_DB sha256 at run — main: `a1294a6dad43e3ad7656d706403be39e739cb3dd7e94c4243558d81fe4987ee6` · finals: `4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33`_
+_DB sha256 at run — main: `c0039ddcf452c35aa72a86c356f7797889b62712e46e7d3894fda74775a4a150` · finals: `4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33`_
+
+**Deviations:**
+- DEVIATION (soft, content-invariant): data/savehumanity.db sha256 at run c0039ddcf452c35aa72a86c356f7797889b62712e46e7d3894fda74775a4a150 != frozen a1294a6dad43e3ad7656d706403be39e739cb3dd7e94c4243558d81fe4987ee6; invariant table counts match {'signals': 297, 'trades': 24, 'market_resolutions': 4160, 'games': 90, 'simulations': 88}; canonical DB rewritten by a live collect — methodology unchanged, results expected identical
 
 > **TL;DR** — 51 settled signals (14 games) replay to $+8.59 net on $47.22 ladder cost (ROI +18.19%); the stored-BET book alone is $+2.13 (+9.01%) on $23.70. Win rate 49.0%. The full per-signal ranking is reproducible from the committed DB with one command; treat EXPLORATORY cells as noise and see docs/ROI_ANALYSIS_SIMPLE.md before quoting.
 

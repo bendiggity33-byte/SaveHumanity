@@ -1,0 +1,80 @@
+name: Non-sports category strategy pack (offline, no secrets)
+
+# Issue #316, session arena/f10f1aa9. Recomputes the non-sports category
+# strategy + settlement research pack from committed data/savehumanity.db and
+# the category-probe payload. OFFLINE: the analyst module imports no network
+# and reads no secrets; nothing in this workflow touches an order endpoint.
+# Manual dispatch only - no schedule added here (see reports/LIMITATIONS on
+# workflow consolidation, issue #71).
+
+on:
+  workflow_dispatch:
+  # Branch-scoped push trigger so the run can start from this session branch
+  # before the workflow is on the default branch (GitHub only dispatches by
+  # name from the default branch). Limited to this workflow's own files; the
+  # result commit carries [skip ci] so it cannot re-trigger itself.
+  push:
+    branches: ["arena/f10f1aa9-savehumanity"]
+    paths:
+      - ".github/workflows/category-strategy__shf10f1aa9.yml"
+      - "savehumanity/category_strategy__shf10f1aa9.py"
+      - "tests/test_category_strategy__shf10f1aa9.py"
+
+permissions:
+  contents: write  # commits only the payload, report, and session log
+
+concurrency:
+  group: category-strategy-shf10f1aa9
+  cancel-in-progress: false
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Offline self-tests (no network)
+        run: python -m pytest tests/test_category_strategy__shf10f1aa9.py -q
+
+      - name: Recompute payload + report from committed data
+        run: python -m savehumanity.category_strategy__shf10f1aa9
+
+      - name: Commit refreshed outputs to this branch (always, including failures)
+        if: always()
+        run: |
+          git config user.name "arena-category-strategy"
+          git config user.email "arena-category-strategy@users.noreply.github.com"
+          git add data/category_strategy__shf10f1aa9__payload.json reports/CATEGORY_STRATEGY__shf10f1aa9.md
+          if git diff --cached --quiet; then
+            echo "No change to commit."
+            exit 0
+          fi
+          git commit -m "chore(category-strategy#316): refresh run ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            sleep $((i * 3))
+          done
+          echo "::error::push failed after retries"
+          exit 1
+
+      - name: Job summary
+        if: always()
+        run: |
+          if [ -f data/category_strategy__shf10f1aa9__payload.json ]; then
+            python3 -c "import json;d=json.load(open('data/category_strategy__shf10f1aa9__payload.json'));print('session',d.get('session'),'total_n',d['final_mid_vs_settlement']['total']['n'],'settlement_yes',d['final_mid_vs_settlement']['settlement_outcomes_total']['yes'])" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No payload written." >> "$GITHUB_STEP_SUMMARY"
+          fi
