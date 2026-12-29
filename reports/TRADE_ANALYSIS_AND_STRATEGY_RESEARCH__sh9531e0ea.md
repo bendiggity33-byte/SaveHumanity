@@ -1,13 +1,13 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2026-12-29T19:25:39.580013+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2026-12-29T20:13:22.532939+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
-- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 2982270, 'balance_breakdown': [{'balance': '29702.5347', 'exchange_index')
+- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 2976077, 'balance_breakdown': [{'balance': '29643.8560', 'exchange_index')
 - Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 0
-- Candidates evaluated: 54; BET decisions: 0; demo orders placed: 0; rejections logged: 54
-- Open trades exit-evaluated: 5; settled this cycle: 0
+- Candidates evaluated: 54; BET decisions: 1; demo orders placed: 1; rejections logged: 53
+- Open trades exit-evaluated: 6; settled this cycle: 0
 
 ## Performance (settled demo trades)
 
@@ -23,34 +23,35 @@ _Generated 2026-12-29T19:25:39.580013+00:00 by `savehumanity/cycle__sh9531e0ea.p
 | 3 | 21 | KXNBAGAME-26DEC31ORLIND-IND | no | 5 | 0.5 | 0.25 | closed | — | -0.08 | -3.2 |
 | 4 | 1 | KXNBAGAME-26DEC25PHILAL-LAL | yes | 125 | 0.02 | 0.25 | closed | — | -1.25 | -50.0 |
 | 5 | 24 | KXNBAGAME-26DEC28MINDEN-DEN | yes | 13 | 0.19 | 0.25 | closed | — | -2.34 | -94.7 |
-| 6 | 27 | KXNBAGAME-26DEC30PHIPHX-PHI | no | 4 | 0.51 | 0.25 | resting | — | open | — |
-| 7 | 26 | KXNBAGAME-26DEC30BOSCHI-CHI | yes | 23 | 0.21 | 0.5 | executed | — | open | — |
-| 8 | 25 | KXNBAGAME-26DEC29MILOKC-MIL | yes | 31 | 0.16 | 0.5 | executed | — | open | — |
-| 9 | 23 | KXNBAGAME-26DEC31MIAOKC-MIA | no | 4 | 0.52 | 0.25 | resting | — | open | — |
-| 10 | 22 | KXNBAGAME-26DEC31ORLIND-ORL | yes | 5 | 0.5 | 0.25 | executed | — | open | — |
-| 11 | 20 | KXNBAGAME-27JAN03MEMORL-MEM | no | 4 | 0.55 | 0.25 | resting | — | open | — |
-| 12 | 19 | KXNBAGAME-26DEC29MIADAL-MIA | yes | 5 | 0.47 | 0.25 | resting | — | open | — |
-| 13 | 18 | KXNBAGAME-26DEC29MIADAL-DAL | no | 5 | 0.45 | 0.25 | resting | — | open | — |
-| 14 | 17 | KXNBAGAME-26DEC31LACCLE-LAC | yes | 40 | 0.25 | 1 | executed | — | open | — |
-| 15 | 16 | KXNBAGAME-26DEC31ORLIND-ORL | yes | 10 | 0.5 | 0.5 | executed | — | open | — |
-| 16 | 15 | KXNBAGAME-26DEC31MILATL-MIL | yes | 17 | 0.28 | 0.5 | executed | — | open | — |
-| 17 | 14 | KXNBAGAME-26DEC29LACIND-LAC | yes | 40 | 0.25 | 1 | executed | — | open | — |
-| 18 | 13 | KXNBAGAME-26DEC29PHISAC-SAC | yes | 20 | 0.24 | 0.5 | executed | — | open | — |
-| 19 | 12 | KXNBAGAME-26DEC29MIADAL-MIA | yes | 10 | 0.47 | 0.5 | executed | — | open | — |
-| 20 | 10 | KXNBAGAME-26DEC28CLEBOS-CLE | yes | 11 | 0.21 | 0.25 | executed | — | open | — |
-| 21 | 9 | KXNBAGAME-26DEC27OKCHOU-OKC | yes | 8 | 0.29 | 0.25 | executed | — | open | — |
-| 22 | 8 | KXNBAGAME-26DEC27MILORL-MIL | yes | 9 | 0.27 | 0.25 | executed | — | open | — |
-| 23 | 7 | KXNBAGAME-26DEC27CHAMIA-CHA | yes | 7 | 0.35 | 0.25 | executed | — | open | — |
-| 24 | 6 | KXNBAGAME-26DEC27PHILAC-LAC | yes | 8 | 0.29 | 0.25 | executed | — | open | — |
-| 25 | 5 | KXNBAGAME-26DEC26CHAATL-CHA | yes | 6 | 0.37 | 0.25 | executed | — | open | — |
-| 26 | 4 | KXNBAGAME-26DEC26MEMLAC-LAC | yes | 10 | 0.25 | 0.25 | executed | — | open | — |
-| 27 | 3 | KXNBAGAME-26DEC26PHXDAL-PHX | yes | 6 | 0.36 | 0.25 | executed | — | open | — |
+| 6 | 28 | KXNBAGAME-26DEC29HOULAL-HOU | yes | 4 | 0.51 | 0.25 | resting | — | open | — |
+| 7 | 27 | KXNBAGAME-26DEC30PHIPHX-PHI | no | 4 | 0.51 | 0.25 | resting | — | open | — |
+| 8 | 26 | KXNBAGAME-26DEC30BOSCHI-CHI | yes | 23 | 0.21 | 0.5 | executed | — | open | — |
+| 9 | 25 | KXNBAGAME-26DEC29MILOKC-MIL | yes | 31 | 0.16 | 0.5 | executed | — | open | — |
+| 10 | 23 | KXNBAGAME-26DEC31MIAOKC-MIA | no | 4 | 0.52 | 0.25 | resting | — | open | — |
+| 11 | 22 | KXNBAGAME-26DEC31ORLIND-ORL | yes | 5 | 0.5 | 0.25 | executed | — | open | — |
+| 12 | 20 | KXNBAGAME-27JAN03MEMORL-MEM | no | 4 | 0.55 | 0.25 | resting | — | open | — |
+| 13 | 19 | KXNBAGAME-26DEC29MIADAL-MIA | yes | 5 | 0.47 | 0.25 | resting | — | open | — |
+| 14 | 18 | KXNBAGAME-26DEC29MIADAL-DAL | no | 5 | 0.45 | 0.25 | resting | — | open | — |
+| 15 | 17 | KXNBAGAME-26DEC31LACCLE-LAC | yes | 40 | 0.25 | 1 | executed | — | open | — |
+| 16 | 16 | KXNBAGAME-26DEC31ORLIND-ORL | yes | 10 | 0.5 | 0.5 | executed | — | open | — |
+| 17 | 15 | KXNBAGAME-26DEC31MILATL-MIL | yes | 17 | 0.28 | 0.5 | executed | — | open | — |
+| 18 | 14 | KXNBAGAME-26DEC29LACIND-LAC | yes | 40 | 0.25 | 1 | executed | — | open | — |
+| 19 | 13 | KXNBAGAME-26DEC29PHISAC-SAC | yes | 20 | 0.24 | 0.5 | executed | — | open | — |
+| 20 | 12 | KXNBAGAME-26DEC29MIADAL-MIA | yes | 10 | 0.47 | 0.5 | executed | — | open | — |
+| 21 | 10 | KXNBAGAME-26DEC28CLEBOS-CLE | yes | 11 | 0.21 | 0.25 | executed | — | open | — |
+| 22 | 9 | KXNBAGAME-26DEC27OKCHOU-OKC | yes | 8 | 0.29 | 0.25 | executed | — | open | — |
+| 23 | 8 | KXNBAGAME-26DEC27MILORL-MIL | yes | 9 | 0.27 | 0.25 | executed | — | open | — |
+| 24 | 7 | KXNBAGAME-26DEC27CHAMIA-CHA | yes | 7 | 0.35 | 0.25 | executed | — | open | — |
+| 25 | 6 | KXNBAGAME-26DEC27PHILAC-LAC | yes | 8 | 0.29 | 0.25 | executed | — | open | — |
+| 26 | 5 | KXNBAGAME-26DEC26CHAATL-CHA | yes | 6 | 0.37 | 0.25 | executed | — | open | — |
+| 27 | 4 | KXNBAGAME-26DEC26MEMLAC-LAC | yes | 10 | 0.25 | 0.25 | executed | — | open | — |
+| 28 | 3 | KXNBAGAME-26DEC26PHXDAL-PHX | yes | 6 | 0.36 | 0.25 | executed | — | open | — |
 
 ## Ranking — by event type / category
 
 | Category | Trades | Settled wins | Realized P&L $ |
 |---|---|---|---|
-| NBA | 27 | 2 | 5.95 |
+| NBA | 28 | 2 | 5.95 |
 
 ## Ranking — validation-gate pass rates (binding constraints first)
 
@@ -115,6 +116,15 @@ _Generated 2026-12-29T19:25:39.580013+00:00 by `savehumanity/cycle__sh9531e0ea.p
 - Exit reasoning: HARD_STOP: held-side price <= 50% of entry and adverse move >= $0.05 (penny-noise guard) (entry=$0.19 now=$0.01 adverse=$0.18 gain=$-0.18 EV_now=$0.579) [exit_coid=sh-96d460ac1e5ddfe1fd5e2a25]
 - Outcome/P&L: unresolved / -2.34
 - Placed 2026-12-29T05:05:34.432856+00:00; settled 2026-12-29T06:27:43.000632+00:00
+
+### Trade 28 — KXNBAGAME-26DEC29HOULAL-HOU (resting)
+
+- Side/contracts/price/units: yes × 4 @ $0.51 (0.25 units, strategy SH-9531E0EA-integrated-cycle-v1)
+- Kalshi order id: `01a2c36f-aa88-71d0-923b-1bf7132699f9`; client_order_id: `sh-f4326eb3c6ea8a5777d6ffa1`
+- Entry reasoning: gates 8/10; 8/10 weighted gates passed (80%) incl. hard gates; EV=$0.0153/contract; Low tier: disagreement=0.1500 EV=$0.0153/contract edge_pct=0.064 -> 0.25 unit(s) (1 unit = $10.00); kelly_crosscheck=0.067; seconds_to_close=198997
+- Exit reasoning: still open / no exit rule fired
+- Outcome/P&L: unresolved / —
+- Placed 2026-12-29T20:13:22.532939+00:00; settled —
 
 ### Trade 27 — KXNBAGAME-26DEC30PHIPHX-PHI (resting)
 
@@ -358,29 +368,29 @@ _Generated 2026-12-29T19:25:39.580013+00:00 by `savehumanity/cycle__sh9531e0ea.p
 - `KXNBAGAME-26DEC29MIADAL-MIA` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]; duplicate client_order_id
 - `KXNBAGAME-26DEC29CHIATL-ATL` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
 - `KXNBAGAME-26DEC29CHIATL-CHI` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC29HOULAL-HOU` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
-- `KXNBAGAME-26DEC29HOULAL-LAL` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
+- `KXNBAGAME-26DEC29HOULAL-LAL` — 7/10 weighted gates (70%); complete; hard_ok=True; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc]
 - `KXNBAGAME-26DEC29MILOKC-MIL` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
 - `KXNBAGAME-26DEC29MILOKC-OKC` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
 - `KXNCAAM-SEED-GLKPA` — 8/10 weighted gates (80%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance]
 - `KXNRA-SEED-HARLAK-HAR` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], AGREEMENT [agreement], SAMPLE_MC [sample_mc]
 - `KXNFL-SEED-MTNSUM-MTN` — 3/10 weighted gates (30%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], AGREEMENT [agreement], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]
 - `KXNRA-SEEDP026-PROP` — 7/10 weighted gates (70%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market]
+- `KXNRA-SEEDP025-PROP` — 7/10 weighted gates (70%); complete; hard_ok=False; failed: FRESHNESS [freshness], PROVENANCE [provenance], EDGE_VS_MARKET [edge_vs_market]
 
 ## Price–time leaders (most-ticked markets in DB)
 
 | Ticker | Ticks | Span (s) | Price range $ |
 |---|---|---|---|
-| KXNBAGAME-26DEC29HOULAL-HOU | 39 | 322911 | 0.145 |
-| KXNBAGAME-26DEC29BKNPOR-POR | 37 | 322903 | 0.095 |
-| KXNBAGAME-26DEC29ORLCHA-CHA | 37 | 314448 | 0.14 |
-| KXNBAGAME-26DEC29ORLCHA-ORL | 37 | 322903 | 0.13 |
-| KXNFLGAME-27JAN03BUFMIA-MIA | 36 | 322905 | 0.02 |
-| KXNBAGAME-26DEC29HOULAL-LAL | 34 | 322911 | 0.13 |
-| KXNBAGAME-26DEC29SASMEM-MEM | 34 | 322902 | 0.16 |
-| KXNBAGAME-26DEC29SASMEM-SAS | 31 | 322902 | 0.145 |
+| KXNBAGAME-26DEC29HOULAL-HOU | 40 | 325497 | 0.145 |
+| KXNBAGAME-26DEC29BKNPOR-POR | 38 | 325489 | 0.1 |
+| KXNBAGAME-26DEC29ORLCHA-CHA | 38 | 325489 | 0.14 |
+| KXNBAGAME-26DEC29ORLCHA-ORL | 38 | 325489 | 0.13 |
+| KXNFLGAME-27JAN03BUFMIA-MIA | 37 | 325491 | 0.02 |
+| KXNBAGAME-26DEC29HOULAL-LAL | 35 | 325497 | 0.13 |
+| KXNBAGAME-26DEC29SASMEM-MEM | 35 | 325488 | 0.16 |
+| KXNBAGAME-26DEC29SASMEM-SAS | 32 | 325488 | 0.145 |
 | KXNBAGAME-26DEC30WASTOR-TOR | 31 | 322903 | 0.175 |
-| KXNBAGAME-26DEC29CHIATL-CHI | 29 | 319847 | 0.04 |
+| KXNBAGAME-26DEC29CHIATL-CHI | 30 | 325491 | 0.04 |
 
 ## Jumps >= $0.10 this cycle (news links)
 

@@ -2,12 +2,12 @@
   "report": "ROI_ANALYSIS",
   "generator": "savehumanity.roi_rank__sh6cae3694",
   "spec_note": "content-addressed; --check recomputes from the committed databases and compares payload_sha256",
-  "ran_at_epoch": 1798574487.4804616,
-  "ran_at_iso": "2026-12-29T20:01:27Z",
+  "ran_at_epoch": 1798575205.7579463,
+  "ran_at_iso": "2026-12-29T20:13:25Z",
   "fee_rate_assumed": 0.07,
   "fee_label": "ASSUMED (price*(1-price) per contract); not verified vs live fee schedule",
   "db_path": "data/savehumanity.db",
-  "db_sha256": "ef9c1e188e5e86831006c0e65179841c393ded63d9a52727a275fefe24751ac8",
+  "db_sha256": "43adfa321748f322fcc17a460843e4d66e416a89f1d10d49161538dc06df6f39",
   "finals_path": "data/savehumanity.sqlite3",
   "finals_sha256": "e7e507bdd56ac240d0bdb0178125495e3b6e2fbe8960b8ee03e2ff9bd353db49",
   "sources": [
@@ -2120,7 +2120,21 @@
       "placed_day": "2026-12-29",
       "hold_net_usd": null,
       "hold_status": "unresolved_no_evidence"
+    },
+    {
+      "trade_id": 28,
+      "ticker": "KXNBAGAME-26DEC29HOULAL-HOU",
+      "side": "yes",
+      "contracts": 4,
+      "price_usd": 0.51,
+      "status": "resting",
+      "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+      "recorded_pnl_usd": null,
+      "placed_at": 1798575202.5329392,
+      "placed_day": "2026-12-29",
+      "hold_net_usd": null,
+      "hold_status": "unresolved_no_evidence"
     }
   ],
-  "payload_sha256": "89dd2561a071c0e0a5695e61eadbdab26aee8333608f80e0e604fbd380680dbe"
+  "payload_sha256": "093a8cbf65d3c55b1686f6e876ab7e25fbda4e399908a0362b32edba4b4719ac"
 }
