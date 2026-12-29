@@ -8,6 +8,8 @@ from savehumanity.db import connect
 from savehumanity.kalshi_client import KalshiClient, MockKalshiTransport
 from savehumanity.pipeline import run_pipeline
 from savehumanity.price_tracker import record_tick
+from savehumanity.sports_data import record_ingestion
+from savehumanity.validation import MARKET_PROFILE_GATES
 from savehumanity.prospective_replay__sh5424acfa import (
     READ_URL, SPEC, capture, epoch, fetch_outcome, load_state, render, score, targets,
 )
@@ -49,8 +51,7 @@ def test_no_postclose_tick_and_no_cross_source_dedup(tmp_path):
         assert record_tick(conn, "KXOLD", yes_bid=.30, yes_ask=.40, source="kalshi_demo", ts=3)["deduped"]
 
 
-GATES = ["provenance", "risk_limits", "edge_ev", "freshness", "agreement", "sample_mc",
-         "liquidity", "injury_risk", "luck_band", "event_integrity"]
+GATES = MARKET_PROFILE_GATES
 
 
 def test_capture_and_counterfactual_fee_roi(tmp_path):
@@ -72,6 +73,10 @@ def test_capture_and_counterfactual_fee_roi(tmp_path):
         assert capture(conn, state, spec, t + 10) == {"missing_pre_signal_book": 2}
         record_tick(conn, "KXGAME-B", yes_bid=.40, yes_ask=.50, ts=t + 3)
         record_tick(conn, "KXGAME-A", yes_bid=.40, yes_ask=.50, ts=t + 3)
+        # Change-point timestamps without a matching poll receipt cannot be used.
+        assert capture(conn, state, spec, t + 10) == {"missing_pre_signal_book": 2}
+        record_ingestion(conn, "kalshi_demo", READ_URL, b"{}", "kalshi_demo_markets", 2,
+                         retrieved_at=t + 3)
         assert capture(conn, state, spec, t + 10) == {"captured": 1, "event_already_captured": 1}
         assert state["predictions"]["KXGAME"]["ticker"] == "KXGAME-B"
         assert targets(conn, state, t + 901)[0] == "KXGAME-B"
@@ -86,7 +91,9 @@ def test_capture_and_counterfactual_fee_roi(tmp_path):
     assert result["variants"][-1]["eligible"] == 0
     assert result["model"]["brier"] == pytest.approx(.04)
     assert result["market"]["brier"] == pytest.approx(.2025)
-    outcome["close_epoch"] += 1
+    outcome["close_epoch"] -= 200  # Earlier actual close than the listing is normal.
+    assert score(picks, state, spec, t + 1150)["scored"] == 1
+    outcome["close_epoch"] = t + 8  # Already closed at capture; cannot score.
     assert score(picks, state, spec, t + 1150)["scored"] == 0
     assert "Scoring withheld" in render(spec, state, "test", t + 1150, {}, {})
 
@@ -124,3 +131,35 @@ def test_frozen_protocol_change_refused(tmp_path):
     path.write_text(json.dumps({"spec_sha256": "other"}))
     with pytest.raises(ValueError, match="Frozen"):
         load_state(path, "current")
+
+
+def test_unchanged_snapshot_is_eligible_without_new_change_point(tmp_path):
+    from savehumanity.prospective_replay__sh5424acfa import point_in_time_book
+
+    with connect(tmp_path / "snapshot.db") as conn:
+        conn.execute("INSERT INTO markets(ticker,source,retrieved_at,yes_bid,yes_ask) VALUES(?,?,?,?,?)",
+                     ("KXGAME-B", "kalshi_demo", 50, .45, .46))
+        record_ingestion(conn, "kalshi_demo", READ_URL, b"{}", "kalshi_demo_markets", 1, retrieved_at=50)
+        assert conn.execute("SELECT COUNT(*) FROM price_ticks").fetchone()[0] == 0
+        assert point_in_time_book(conn, "KXGAME-B", 49, 30) is None
+        assert point_in_time_book(conn, "KXGAME-B", 85, 30) is None
+        obs = point_in_time_book(conn, "KXGAME-B", 55, 30)
+        assert obs["ts"] == 50 and obs["id"] is None and len(obs["payload_sha256"]) == 64
+
+
+def test_live_exit_never_closes_locally_or_sells_on_a_cached_quote(tmp_path):
+    from savehumanity.exits import apply_exit, evaluate_open_exits
+
+    future = (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()
+    transport = MockKalshiTransport()
+    client = KalshiClient(transport=transport)
+    with connect(tmp_path / "exit.db") as conn:
+        conn.execute("""INSERT INTO markets(ticker,source,retrieved_at,yes_bid,yes_ask,close_time)
+                      VALUES('KXEXIT','kalshi_demo',50,.21,.22,?)""", (future,))
+        trade_id = conn.execute("""INSERT INTO trades(ticker,status,side,contracts,price_usd,source)
+                                   VALUES('KXEXIT','executed','yes',2,.55,'kalshi_demo')""").lastrowid
+        assert apply_exit(conn, {"id": trade_id}, {"rule": "STOP_LOSS"},
+                          current_held_price=.21, mode="live") is None
+        assert evaluate_open_exits(conn, Config(), mode="live", client=client, market_batch_ts=60) == []
+        assert all(m != "POST" for m, *_ in transport.calls)
+        assert conn.execute("SELECT status,pnl_usd FROM trades").fetchone()[:] == ("executed", None)

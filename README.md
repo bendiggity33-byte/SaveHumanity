@@ -9,6 +9,10 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## 2026-12-29 — fresh quotes and prospective outcomes
+
+The REST poller no longer turns cached quotes into fresh ticks after failed or partial collection. A separate, read-only exchange study tracks exact-ticker demo finals and evaluates archived moneyline signals against executable-side book prices with modeled taker fees. See the [research report](reports/TRADE_ANALYSIS_PROSPECTIVE__sh5424acfa.md), [frozen protocol](strategies_prereg/PREREG_prospective_replay__sh5424acfa.json), and [session checkpoint](SESSION_LOG__sh5424acfa.md). Public outcome checks do not verify fills or demo P/L.
+
 ## 2026-12-28 max-execution session (arena/4b843912, sh_4b843912)
 
 - **P0 dead-book fix**: markets ingest stored fictitious mids ($0.00/$0.50)

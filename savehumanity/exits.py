@@ -117,6 +117,8 @@ def apply_exit(conn, trade, decision: dict, *, current_held_price: float,
     fresh = conn.execute("SELECT * FROM trades WHERE id=?", (trade["id"],)).fetchone()
     if fresh is None or fresh["status"] not in OPEN_TRADE_STATUSES:
         return None  # already closed/settled — never double-sell
+    if mode == "live" and client is None:
+        return None  # Never fall through to the local-only simulated close.
     # v3 unfilled-order guard (session sh20e0bddf): a 'resting' order is
     # accepted-but-unfilled on Kalshi — there are no contracts to sell yet.
     # Blindly SELLing it produced HTTP 403s against the demo account (see
@@ -211,7 +213,8 @@ def refresh_open_order_statuses(conn, *, client=None, mode: str = "seed") -> lis
     return changed
 
 
-def evaluate_open_exits(conn, cfg: Config, *, client=None, mode: str = "seed") -> list[dict]:
+def evaluate_open_exits(conn, cfg: Config, *, client=None, mode: str = "seed",
+                        market_batch_ts: float | None = None) -> list[dict]:
     """Evaluate the exit rules for every open position. HOLDs are summarized
     (one ledger entry per cycle with counts + per-trade rules), EXITs are
     executed immediately. Returns only the trades that exited (or failed)."""
@@ -241,8 +244,17 @@ def evaluate_open_exits(conn, cfg: Config, *, client=None, mode: str = "seed") -
         from .price_tracker import usable_yes_price
         yes_price, price_source = None, "none"
         mkt = conn.execute(
-            "SELECT yes_bid, yes_ask, yes_mid, last_price FROM markets WHERE ticker=?",
+            "SELECT yes_bid, yes_ask, yes_mid, last_price, source, retrieved_at, close_time FROM markets WHERE ticker=?",
             (t["ticker"],)).fetchone()
+        if mode == "live":
+            from .price_tracker import is_live_book, parse_close_ts
+            close = parse_close_ts(mkt["close_time"]) if mkt else None
+            if (client is None or market_batch_ts is None or not mkt or mkt["source"] != "kalshi_demo"
+                    or mkt["retrieved_at"] != market_batch_ts or close is None or close <= time.time()
+                    or not is_live_book(mkt["yes_bid"], mkt["yes_ask"])):
+                holds.append({"trade_id": t["id"], "ticker": t["ticker"],
+                              "rule": "NO_AUTHENTICATED_FRESH_BOOK"})
+                continue
         if mkt:
             yes_price, price_source = usable_yes_price(
                 mkt["yes_bid"], mkt["yes_ask"], mkt["yes_mid"], mkt["last_price"])

@@ -237,7 +237,9 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     # the exiter and resolved by settlement at expiry value instead.
     try:
         from .exits import evaluate_open_exits
-        exited = evaluate_open_exits(conn, cfg, client=kalshi_client, mode=mode)
+        exit_client = kalshi_client if mode != "live" or summary.get("kalshi_authenticated") else None
+        exited = evaluate_open_exits(conn, cfg, client=exit_client, mode=mode,
+                                     market_batch_ts=summary.get("kalshi_market_batch_retrieved_at"))
         summary["exits"] = len(exited)
         summary["exit_detail"] = exited
     except Exception as e:

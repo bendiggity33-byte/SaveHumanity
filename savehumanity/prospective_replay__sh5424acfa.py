@@ -19,7 +19,7 @@ import time
 
 from .kalshi_fees__sh22b68fa5 import taker_fee_usd
 from .price_tracker import is_live_book
-from .validation import canonical_gate_key
+from .validation import EXECUTION_PROFILE_GATES, canonical_gate_key
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "strategies_prereg/PREREG_prospective_replay__sh5424acfa.json"
@@ -27,6 +27,7 @@ ARCHIVE = ROOT / "data/prospective_replay__sh5424acfa.json"
 REPORT = ROOT / "reports/TRADE_ANALYSIS_PROSPECTIVE__sh5424acfa.md"
 READ_URL = "https://external-api-read.demo.kalshi.co/trade-api/v2/markets/"
 TICKER = re.compile(r"[A-Z0-9_-]{1,128}\Z")
+GATE_ROSTERS = {frozenset(keys) for keys in EXECUTION_PROFILE_GATES.values()}
 
 
 def epoch(value):
@@ -52,6 +53,24 @@ def load_state(path, spec_hash):
     if state["spec_sha256"] != spec_hash:
         raise ValueError("Frozen preregistration changed; use a new study and checkpoint")
     return state
+
+
+def point_in_time_book(conn, ticker, signal_ts, max_age):
+    """Only a poll-hashed observation. A still-current row may be unchanged
+    and legitimately absent from the change-point tick table."""
+    return conn.execute("""SELECT q.id,q.ts,q.yes_bid,q.yes_ask,i.source_url,i.payload_sha256
+                            FROM (
+                                SELECT id,ts,yes_bid,yes_ask FROM price_ticks
+                                WHERE ticker=? AND source='kalshi_demo' AND ts BETWEEN ? AND ?
+                                UNION ALL
+                                SELECT NULL,retrieved_at,yes_bid,yes_ask FROM markets
+                                WHERE ticker=? AND source='kalshi_demo' AND retrieved_at BETWEEN ? AND ?
+                            ) q JOIN ingestions i ON i.retrieved_at=q.ts
+                            WHERE i.source='kalshi_demo' AND i.kind='kalshi_demo_markets'
+                              AND length(i.payload_sha256)=64
+                            ORDER BY q.ts DESC,q.id DESC,i.id DESC LIMIT 1""",
+                        (ticker, signal_ts - max_age, signal_ts,
+                         ticker, signal_ts - max_age, signal_ts)).fetchone()
 
 
 def capture(conn, state, spec, as_of):
@@ -87,13 +106,10 @@ def capture(conn, state, spec, as_of):
             if key != "rest_travel":
                 # If two aliases disagree, record a failure, not a pass.
                 gates[key] = gates.get(key, True) and passed == 1
-        if len(gates) != 10 or not gates.get("provenance"):
+        if frozenset(gates) not in GATE_ROSTERS or not gates.get("provenance"):
             diag["incomplete_or_unverified_gates"] += 1
             continue
-        tick = conn.execute("""SELECT id,ts,yes_bid,yes_ask FROM price_ticks WHERE ticker=?
-                               AND source='kalshi_demo' AND ts BETWEEN ? AND ?
-                               ORDER BY ts DESC,id DESC LIMIT 1""",
-                            (s["ticker"], s["ts"] - spec["max_quote_age_s"], s["ts"])).fetchone()
+        tick = point_in_time_book(conn, s["ticker"], s["ts"], spec["max_quote_age_s"])
         if not tick or not is_live_book(tick["yes_bid"], tick["yes_ask"]):
             diag["missing_pre_signal_book"] += 1
             continue
@@ -131,7 +147,7 @@ def fetch_outcome(request_get, ticker, known_at=None):
     market = res.json().get("market")
     if not isinstance(market, dict) or market.get("ticker") != ticker:
         return "ticker_mismatch", None
-    if market.get("status") not in {"settled", "finalized"} or market.get("result") not in {"yes", "no"}:
+    if market.get("status") not in ("settled", "finalized") or market.get("result") not in ("yes", "no"):
         return "not_binary_final", None
     ts = time.time() if known_at is None else known_at
     close, settled = epoch(market.get("close_time")), epoch(market.get("settlement_ts"))
@@ -180,8 +196,8 @@ def score(rows, state, spec, as_of):
         outcome = state["outcomes"].get(r["ticker"])
         won, settled = None, None
         if (outcome and outcome["retrieved_at"] <= as_of
-                and r["close_epoch"] == outcome["close_epoch"]
-                and r["ts"] < outcome["settled_at"]):
+                and r["captured_at"] < outcome["close_epoch"]
+                and outcome["close_epoch"] - r["ts"] >= spec["min_seconds_before_close"]):
             won = (outcome["result"] == r["side"])
             settled = outcome["settled_at"]
         picks.append({"row": r, "cash": cash, "p": r["model_prob"],
@@ -219,22 +235,61 @@ def score(rows, state, spec, as_of):
                              "net_pnl_usd": float(pnl) if realized else None,
                              "net_roi_pct": float(100 * pnl / cash) if cash else None,
                              "win_rate": wins / len(realized) if realized else None,
-                             "drawdown_usd": float(drawdown) if realized else None})
+                             "drawdown_usd": float(drawdown) if realized else None,
+                             "mean_ev_usd": (sum(p["p"] - float(p["cash"]) for p in eligible)
+                                             / len(eligible)) if eligible else None})
     return {"archived": len(rows), "scored": len(complete), "model": calibration("p"),
             "market": calibration("market"), "variants": variants}
 
 
-def render(spec, state, sha, as_of, diag, collected):
+def baseline_coverage(conn, state, spec):
+    """Retrospective data-quality audit only; no ranking or payout inference."""
+    found = state["outcomes"]
+    counts = Counter({"legacy_signals": 0, "legacy_signals_with_final": 0,
+                      "legacy_signal_close_revised": 0, "legacy_signal_not_preclose": 0,
+                      "legacy_preclose_with_auditable_book": 0, "local_demo_orders": 0})
+    events = set()
+    sql = """SELECT s.ts,s.ticker,m.event_ticker,m.close_time FROM signals s
+              JOIN markets m USING(ticker) JOIN games g ON g.game_id=s.game_id
+              WHERE s.ts<? AND m.source='kalshi_demo' AND g.source!='SEED_SYNTHETIC'"""
+    for row in conn.execute(sql, (epoch(spec["development_start"]),)):
+        counts["legacy_signals"] += 1
+        outcome = found.get(row["ticker"])
+        if outcome is None:
+            continue
+        counts["legacy_signals_with_final"] += 1
+        if row["event_ticker"]:
+            events.add(row["event_ticker"])
+        if epoch(row["close_time"]) != outcome["close_epoch"]:
+            counts["legacy_signal_close_revised"] += 1
+        if row["ts"] >= outcome["close_epoch"]:
+            counts["legacy_signal_not_preclose"] += 1
+            continue
+        book = point_in_time_book(conn, row["ticker"], row["ts"], spec["max_quote_age_s"])
+        if book and is_live_book(book["yes_bid"], book["yes_ask"]):
+            counts["legacy_preclose_with_auditable_book"] += 1
+    counts["legacy_events_with_final"] = len(events)
+    for ticker, status in conn.execute("SELECT ticker,status FROM trades WHERE source='kalshi_demo'"):
+        counts["local_demo_orders"] += 1
+        if ticker in found:
+            counts[f"local_{status}_with_market_final"] += 1
+    return dict(sorted(counts.items()))
+
+
+def render(spec, state, sha, as_of, diag, collected, baseline=None):
     all_rows = list(state["predictions"].values())
     split = epoch(spec["holdout_start"])
     lines = ["# TRADE ANALYSIS & STRATEGY RESEARCH — prospective moneyline replay", "",
              f"Observed at **{iso(as_of)} UTC** · frozen protocol SHA-256 `{sha}`.", "",
              "No orders or fills. This tracks hypothetical one-contract taker entries; the fee is modeled. "
              "No statistical or performance claim is supported by an empty or incomplete cohort.", "",
-             f"Capture counts this run: `{json.dumps(diag, sort_keys=True)}`.  ",
-             f"Public resolution probe this run: `{json.dumps(collected, sort_keys=True)}`.  ",
-             f"Verified targeted binary outcomes (including diagnostics): **{len(state['outcomes'])}**.  ",
-             f"Additional open outcome lookups tracked: **{len(state['attempts'])}**.", ""]
+             f"Capture counts this run: `{json.dumps(diag, sort_keys=True)}`.",
+             f"Public resolution probe this run: `{json.dumps(collected, sort_keys=True)}`.",
+             f"Verified targeted binary outcomes (including diagnostics): **{len(state['outcomes'])}**.",
+             f"Additional open outcome lookups tracked: **{len(state['attempts'])}**.", "",
+             "## Retrospective coverage audit", "",
+             "Market finals do not verify account fills or realized P/L. Legacy rows are outside the frozen study.", "",
+             *[f"- {key.replace('_', ' ')}: **{value}**" for key, value in (baseline or {}).items()], ""]
     for label, cohort in (("Development", [r for r in all_rows if r["ts"] < split]),
                           ("Holdout", [r for r in all_rows if r["ts"] >= split])):
         lines.extend([f"## {label}", ""])
@@ -244,8 +299,8 @@ def render(spec, state, sha, as_of, diag, collected):
         d = score(cohort, state, spec, as_of)
         lines.extend([f"{d['scored']} matching outcomes / {d['archived']} archived events.", "",
                       f"Model calibration: `{json.dumps(d['model'])}`. Market midpoint calibration: `{json.dumps(d['market'])}`.", "",
-                      "| Gate passes ≥ | Net EV floor | Eligible | Scored | Unresolved | Net P/L | Net ROI % | Win rate % | Settled drawdown |",
-                      "|---:|---:|---:|---:|---:|---:|---:|---:|---:|"])
+                      "| Gate passes ≥ | Net EV floor | Eligible | Scored | Unresolved | Mean model EV | Net P/L | Net ROI % | Win rate % | Settled drawdown |",
+                      "|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"])
         for v in d["variants"]:
             def fmt(x):
                 return f"{x:.2f}" if x is not None else "—"
@@ -254,7 +309,17 @@ def render(spec, state, sha, as_of, diag, collected):
             k = f"**{v['gates']}**" if primary else v["gates"]
             wr = v["win_rate"]
             lines.append(f"| {k} | {v['net_ev_usd']:.2f} | {v['eligible']} | {v['scored']} | {v['unresolved']} | "
-                         f"{fmt(v['net_pnl_usd'])} | {fmt(v['net_roi_pct'])} | {fmt(100 * wr if wr is not None else None)} | {fmt(v['drawdown_usd'])} |")
+                         f"{fmt(v['mean_ev_usd'])} | {fmt(v['net_pnl_usd'])} | {fmt(v['net_roi_pct'])} | {fmt(100 * wr if wr is not None else None)} | {fmt(v['drawdown_usd'])} |")
+        if cohort:
+            lines.extend(["", "### Primary configuration by league", ""])
+            for league in sorted({r["league"] or "Unknown" for r in cohort}):
+                group = [r for r in cohort if (r["league"] or "Unknown") == league]
+                result = score(group, state, spec, as_of)
+                v = next(v for v in result["variants"] if all(v[k] == spec["primary_config"][k]
+                                                            for k in ("gates", "net_ev_usd")))
+                roi = v["net_roi_pct"]
+                lines.append(f"- {league}: {result['archived']} archived; {v['scored']}/{v['eligible']} "
+                             f"primary picks scored; net ROI {f'{roi:.2f}%' if roi is not None else 'not available'}.")
         lines.append("")
     return "\n".join(lines)
 
@@ -288,9 +353,16 @@ def main():
             with requests.Session() as session:
                 session.trust_env = False  # no .netrc credentials or implicit proxy
                 collected = collect(conn, state, session.get, args.public_probe_limit)
-    report = render(spec, state, sha, time.time(), diag, collected)
+        baseline = baseline_coverage(conn, state, spec)
+    report = render(spec, state, sha, time.time(), diag, collected, baseline)
     write_atomic(args.archive, json.dumps(state, sort_keys=True, indent=2, allow_nan=False) + "\n")
-    write_atomic(args.report, report)
+    def substantive_lines(text):
+        return [line for line in text.splitlines() if not line.startswith(
+            ("Observed at ", "Capture counts this run:", "Public resolution probe this run:"))]
+
+    # Keep history useful: do not commit a new report just to update its clock.
+    if not args.report.exists() or substantive_lines(report) != substantive_lines(args.report.read_text(encoding="utf-8")):
+        write_atomic(args.report, report)
     print(json.dumps({"capture": diag, "public_probe": collected, "verified_outcomes": len(state["outcomes"])}, sort_keys=True))
 
 
