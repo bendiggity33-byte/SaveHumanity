@@ -1,0 +1,3855 @@
+{
+ "session": "sh0c8e5cc2",
+ "generated_at": 1798512069.1932247,
+ "generated_at_iso": "2026-12-29T02:41:09.193228+00:00",
+ "demo_only": true,
+ "network_used": false,
+ "resolutions_union": {
+  "db_rows": 600,
+  "archive_rows": 686,
+  "union_rows": 1286,
+  "conflicts": [],
+  "by_category": {
+   "Other": 454,
+   "Perps/Futures": 3,
+   "Esports": 66,
+   "NFL": 42,
+   "Crypto": 461,
+   "NBA": 58,
+   "NHL": 3,
+   "Weather": 144,
+   "Finance": 30,
+   "Commodities": 25
+  },
+  "by_result": {
+   "yes": 339,
+   "no": 947
+  }
+ },
+ "espn_finals": {
+  "files": 20,
+  "n_finals": 50,
+  "linked_games": 14,
+  "link_kinds": {
+   "pair_pm2d_demo_shift": 9,
+   "exact_date_pair": 5
+  },
+  "kalshi_agreement": {
+   "checked": 14,
+   "agree": 14,
+   "disagree": 0,
+   "details": [
+    {
+     "game_id": "MK-KXNBAGAME-26DEC27INDDEN",
+     "link_kind": "pair_pm2d_demo_shift",
+     "espn_winner": "Denver Nuggets",
+     "kalshi_winner": "Denver Nuggets",
+     "agree": true
+    },
+    {
+     "game_id": "MK-KXNBAGAME-26DEC27PORDET",
+     "link_kind": "pair_pm2d_demo_shift",
+     "espn_winner": "Detroit Pistons",
+     "kalshi_winner": "Detroit Pistons",
+     "agree": true
+    },
+    {
+     "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
+     "link_kind": "pair_pm2d_demo_shift",
+     "espn_winner": "Los Angeles Lakers",
+     "kalshi_winner": "Los Angeles Lakers",
+     "agree": true
+    },
+    {
+     "game_id": "MK-KXNBAGAME-26DEC27PHILAC",
+     "link_kind": "pair_pm2d_demo_shift",
+     "espn_winner": "Philadelphia 76ers",
+     "kalshi_winner": "Philadelphia 76ers",
+     "agree": true
+    },
+    {
+     "game_id": "MK-KXNBAGAME-26DEC27CHAMIA",
+     "link_kind": "exact_date_pair",
+     "espn_winner": "Charlotte Hornets",
+     "kalshi_winner": "Charlotte Hornets",
+     "agree": true
+    },
+    {
+     "game_id": "MK-KXNBAGAME-26DEC26PHXDAL",
+     "link_kind": "pair_pm2d_demo_shift",
+     "espn_winner": "Dallas Mavericks",
+     "kalshi_winner": "Dallas Mavericks",
+     "agree": true
+    },
+    {
+     "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
+     "link_kind": "pair_pm2d_demo_shift",
+     "espn_winner": "Memphis Grizzlies",
+     "kalshi_winner": "Memphis Grizzlies",
+     "agree": true
+    },
+    {
+     "game_id": "MK-KXNBAGAME-26DEC27MILORL",
+     "link_kind": "exact_date_pair",
+     "espn_winner": "Orlando Magic",
+     "kalshi_winner": "Orlando Magic",
+     "agree": true
+    },
+    {
+     "game_id": "MK-KXNBAGAME-26DEC27OKCHOU",
+     "link_kind": "exact_date_pair",
+     "espn_winner": "Oklahoma City Thunder",
+     "kalshi_winner": "Oklahoma City Thunder",
+     "agree": true
+    },
+    {
+     "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
+     "link_kind": "exact_date_pair",
+     "espn_winner": "Charlotte Hornets",
+     "kalshi_winner": "Charlotte Hornets",
+     "agree": true
+    },
+    {
+     "game_id": "MK-KXNBAGAME-26DEC26TORORL",
+     "link_kind": "pair_pm2d_demo_shift",
+     "espn_winner": "Orlando Magic",
+     "kalshi_winner": "Orlando Magic",
+     "agree": true
+    },
+    {
+     "game_id": "MK-KXNBAGAME-26DEC26DETCHI",
+     "link_kind": "pair_pm2d_demo_shift",
+     "espn_winner": "Detroit Pistons",
+     "kalshi_winner": "Detroit Pistons",
+     "agree": true
+    },
+    {
+     "game_id": "MK-KXNBAGAME-26DEC25PHILAL",
+     "link_kind": "exact_date_pair",
+     "espn_winner": "Philadelphia 76ers",
+     "kalshi_winner": "Philadelphia 76ers",
+     "agree": true
+    },
+    {
+     "game_id": "MK-KXNBAGAME-26DEC25OKCMIN",
+     "link_kind": "pair_pm2d_demo_shift",
+     "espn_winner": "Oklahoma City Thunder",
+     "kalshi_winner": "Oklahoma City Thunder",
+     "agree": true
+    }
+   ]
+  },
+  "by_league": {
+   "NCAA Men's Basketball": 4,
+   "NBA": 25,
+   "NCAA Football": 5,
+   "NFL": 14,
+   "NCAA Women's Basketball": 2
+  }
+ },
+ "trades_settlement": {
+  "trades": [
+   {
+    "trade_id": 1,
+    "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+    "side": "yes",
+    "status": "closed",
+    "price": 0.02,
+    "contracts": 125,
+    "units": 0.25,
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+    "outcome": "no",
+    "provenance": "kalshi_resolution:kalshi_demo_poll",
+    "stored_pnl_usd": -1.25,
+    "won": false,
+    "hold_gross_usd": -2.5,
+    "hold_fees_usd": 0.1715,
+    "hold_net_usd": -2.6715,
+    "hold_roi_net": -1.0686,
+    "realized_class": "closed_exit (stored pnl)",
+    "realized_net_usd": -1.25,
+    "exit_price_parsed": 0.01,
+    "fees_est_usd": 0.2582,
+    "realized_net_fee_adj_usd": -1.5082
+   },
+   {
+    "trade_id": 2,
+    "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+    "side": "yes",
+    "status": "closed",
+    "price": 0.39,
+    "contracts": 6,
+    "units": 0.25,
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+    "outcome": "yes",
+    "provenance": "kalshi_resolution:kalshi_demo_poll",
+    "stored_pnl_usd": 0.66,
+    "won": true,
+    "hold_gross_usd": 3.66,
+    "hold_fees_usd": 0.1,
+    "hold_net_usd": 3.56,
+    "hold_roi_net": 1.5214,
+    "realized_class": "closed_exit (stored pnl)",
+    "realized_net_usd": 0.66,
+    "exit_price_parsed": 0.5,
+    "fees_est_usd": 0.205,
+    "realized_net_fee_adj_usd": 0.455
+   },
+   {
+    "trade_id": 3,
+    "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+    "side": "yes",
+    "status": "executed",
+    "price": 0.36,
+    "contracts": 6,
+    "units": 0.25,
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+    "outcome": "no",
+    "provenance": "kalshi_resolution:kalshi_demo_poll",
+    "stored_pnl_usd": null,
+    "won": false,
+    "hold_gross_usd": -2.16,
+    "hold_fees_usd": 0.0968,
+    "hold_net_usd": -2.2568,
+    "hold_roi_net": -1.0448,
+    "realized_class": "executed_held_to_settlement (verified outcome)",
+    "realized_net_usd": -2.2568
+   },
+   {
+    "trade_id": 4,
+    "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+    "side": "yes",
+    "status": "executed",
+    "price": 0.25,
+    "contracts": 10,
+    "units": 0.25,
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+    "outcome": "no",
+    "provenance": "kalshi_resolution:kalshi_demo_poll",
+    "stored_pnl_usd": null,
+    "won": false,
+    "hold_gross_usd": -2.5,
+    "hold_fees_usd": 0.1313,
+    "hold_net_usd": -2.6313,
+    "hold_roi_net": -1.0525,
+    "realized_class": "executed_held_to_settlement (verified outcome)",
+    "realized_net_usd": -2.6313
+   },
+   {
+    "trade_id": 5,
+    "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+    "side": "yes",
+    "status": "executed",
+    "price": 0.37,
+    "contracts": 6,
+    "units": 0.25,
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+    "outcome": "yes",
+    "provenance": "kalshi_resolution:kalshi_demo_poll",
+    "stored_pnl_usd": null,
+    "won": true,
+    "hold_gross_usd": 3.78,
+    "hold_fees_usd": 0.098,
+    "hold_net_usd": 3.682,
+    "hold_roi_net": 1.6586,
+    "realized_class": "executed_held_to_settlement (verified outcome)",
+    "realized_net_usd": 3.682
+   },
+   {
+    "trade_id": 6,
+    "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+    "side": "yes",
+    "status": "executed",
+    "price": 0.29,
+    "contracts": 8,
+    "units": 0.25,
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+    "outcome": "no",
+    "provenance": "kalshi_resolution:kalshi_demo_poll",
+    "stored_pnl_usd": null,
+    "won": false,
+    "hold_gross_usd": -2.32,
+    "hold_fees_usd": 0.1154,
+    "hold_net_usd": -2.4354,
+    "hold_roi_net": -1.0497,
+    "realized_class": "executed_held_to_settlement (verified outcome)",
+    "realized_net_usd": -2.4354
+   },
+   {
+    "trade_id": 7,
+    "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+    "side": "yes",
+    "status": "executed",
+    "price": 0.35,
+    "contracts": 7,
+    "units": 0.25,
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+    "outcome": "yes",
+    "provenance": "kalshi_resolution:kalshi_demo_poll",
+    "stored_pnl_usd": null,
+    "won": true,
+    "hold_gross_usd": 4.55,
+    "hold_fees_usd": 0.1115,
+    "hold_net_usd": 4.4385,
+    "hold_roi_net": 1.8116,
+    "realized_class": "executed_held_to_settlement (verified outcome)",
+    "realized_net_usd": 4.4385
+   },
+   {
+    "trade_id": 8,
+    "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+    "side": "yes",
+    "status": "executed",
+    "price": 0.27,
+    "contracts": 9,
+    "units": 0.25,
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+    "outcome": "no",
+    "provenance": "kalshi_resolution:kalshi_demo_poll",
+    "stored_pnl_usd": null,
+    "won": false,
+    "hold_gross_usd": -2.43,
+    "hold_fees_usd": 0.1242,
+    "hold_net_usd": -2.5542,
+    "hold_roi_net": -1.0511,
+    "realized_class": "executed_held_to_settlement (verified outcome)",
+    "realized_net_usd": -2.5542
+   },
+   {
+    "trade_id": 9,
+    "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+    "side": "yes",
+    "status": "executed",
+    "price": 0.29,
+    "contracts": 8,
+    "units": 0.25,
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+    "outcome": "yes",
+    "provenance": "kalshi_resolution:kalshi_demo_poll",
+    "stored_pnl_usd": null,
+    "won": true,
+    "hold_gross_usd": 5.68,
+    "hold_fees_usd": 0.1154,
+    "hold_net_usd": 5.5646,
+    "hold_roi_net": 2.3985,
+    "realized_class": "executed_held_to_settlement (verified outcome)",
+    "realized_net_usd": 5.5646
+   },
+   {
+    "trade_id": 10,
+    "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+    "side": "yes",
+    "status": "executed",
+    "price": 0.21,
+    "contracts": 11,
+    "units": 0.25,
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+    "outcome": null,
+    "provenance": null,
+    "stored_pnl_usd": null,
+    "realized_class": "unresolved"
+   },
+   {
+    "trade_id": 11,
+    "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+    "side": "yes",
+    "status": "executed",
+    "price": 0.35,
+    "contracts": 14,
+    "units": 0.5,
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+    "outcome": null,
+    "provenance": null,
+    "stored_pnl_usd": null,
+    "realized_class": "unresolved"
+   },
+   {
+    "trade_id": 12,
+    "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+    "side": "yes",
+    "status": "executed",
+    "price": 0.47,
+    "contracts": 10,
+    "units": 0.5,
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+    "outcome": null,
+    "provenance": null,
+    "stored_pnl_usd": null,
+    "realized_class": "unresolved"
+   },
+   {
+    "trade_id": 13,
+    "ticker": "KXNBAGAME-26DEC29PHISAC-SAC",
+    "side": "yes",
+    "status": "executed",
+    "price": 0.24,
+    "contracts": 20,
+    "units": 0.5,
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+    "outcome": null,
+    "provenance": null,
+    "stored_pnl_usd": null,
+    "realized_class": "unresolved"
+   },
+   {
+    "trade_id": 14,
+    "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+    "side": "yes",
+    "status": "executed",
+    "price": 0.25,
+    "contracts": 40,
+    "units": 1,
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+    "outcome": null,
+    "provenance": null,
+    "stored_pnl_usd": null,
+    "realized_class": "unresolved"
+   },
+   {
+    "trade_id": 15,
+    "ticker": "KXNBAGAME-26DEC31MILATL-MIL",
+    "side": "yes",
+    "status": "executed",
+    "price": 0.28,
+    "contracts": 17,
+    "units": 0.5,
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+    "outcome": null,
+    "provenance": null,
+    "stored_pnl_usd": null,
+    "realized_class": "unresolved"
+   },
+   {
+    "trade_id": 16,
+    "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
+    "side": "yes",
+    "status": "executed",
+    "price": 0.5,
+    "contracts": 10,
+    "units": 0.5,
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+    "outcome": null,
+    "provenance": null,
+    "stored_pnl_usd": null,
+    "realized_class": "unresolved"
+   },
+   {
+    "trade_id": 17,
+    "ticker": "KXNBAGAME-26DEC31LACCLE-LAC",
+    "side": "yes",
+    "status": "executed",
+    "price": 0.25,
+    "contracts": 40,
+    "units": 1,
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+    "outcome": null,
+    "provenance": null,
+    "stored_pnl_usd": null,
+    "realized_class": "unresolved"
+   },
+   {
+    "trade_id": 18,
+    "ticker": "KXNBAGAME-26DEC29MIADAL-DAL",
+    "side": "no",
+    "status": "resting",
+    "price": 0.45,
+    "contracts": 5,
+    "units": 0.25,
+    "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+    "outcome": null,
+    "provenance": null,
+    "stored_pnl_usd": null,
+    "realized_class": "unresolved"
+   },
+   {
+    "trade_id": 19,
+    "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+    "side": "yes",
+    "status": "resting",
+    "price": 0.47,
+    "contracts": 5,
+    "units": 0.25,
+    "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+    "outcome": null,
+    "provenance": null,
+    "stored_pnl_usd": null,
+    "realized_class": "unresolved"
+   }
+  ],
+  "n_realized": 9,
+  "realized_net_usd": 2.7542,
+  "realized_gross_usd": 4.01,
+  "realized_stake_usd": 21.24,
+  "realized_roi_net": 0.1297
+ },
+ "tournament_realized": {
+  "n_signals_total": 243,
+  "n_with_outcomes": 51,
+  "configs_tested": 864,
+  "emitting": {
+   "config": {
+    "name": "EMITTING (stored guards replica)",
+    "required_passes": 8,
+    "hard_gates": [
+     "provenance",
+     "risk_limits",
+     "agreement"
+    ],
+    "min_ev_usd": 0.03,
+    "max_disagreement": 0.15,
+    "min_entry_price_usd": 0.1
+   },
+   "n": 1,
+   "wins": 0,
+   "win_rate": 0.0,
+   "net_usd": -2.5616,
+   "stake_usd": 2.46,
+   "roi_net": -1.0413,
+   "mean_net_per_contract": -0.4269,
+   "max_drawdown_usd": 2.5616,
+   "signal_ids": [
+    140
+   ],
+   "train_n": 0,
+   "train_roi": null,
+   "test_n": 1,
+   "test_roi": -1.0413,
+   "test_net_usd": -2.5616,
+   "wf_stable": false,
+   "eligible": false,
+   "bootstrap": {
+    "ci_low": null,
+    "ci_high": null,
+    "p_roi_gt_0": null,
+    "n_boot": 0
+   }
+  },
+  "top_eligible": [],
+  "n_eligible": 0,
+  "top_by_test_half_ineligible_unless_stable": [],
+  "n_configs_test_half_positive_n5": 0,
+  "k_sweep_at_emitting_thresholds": {
+   "3": {
+    "n": 1,
+    "win_rate": 0.0,
+    "roi_net": -1.0413,
+    "net_usd": -2.5616,
+    "stake_usd": 2.46
+   },
+   "4": {
+    "n": 1,
+    "win_rate": 0.0,
+    "roi_net": -1.0413,
+    "net_usd": -2.5616,
+    "stake_usd": 2.46
+   },
+   "5": {
+    "n": 1,
+    "win_rate": 0.0,
+    "roi_net": -1.0413,
+    "net_usd": -2.5616,
+    "stake_usd": 2.46
+   },
+   "6": {
+    "n": 1,
+    "win_rate": 0.0,
+    "roi_net": -1.0413,
+    "net_usd": -2.5616,
+    "stake_usd": 2.46
+   },
+   "7": {
+    "n": 1,
+    "win_rate": 0.0,
+    "roi_net": -1.0413,
+    "net_usd": -2.5616,
+    "stake_usd": 2.46
+   },
+   "8": {
+    "n": 1,
+    "win_rate": 0.0,
+    "roi_net": -1.0413,
+    "net_usd": -2.5616,
+    "stake_usd": 2.46
+   },
+   "9": {
+    "n": 1,
+    "win_rate": 0.0,
+    "roi_net": -1.0413,
+    "net_usd": -2.5616,
+    "stake_usd": 2.46
+   },
+   "10": {
+    "n": 1,
+    "win_rate": 0.0,
+    "roi_net": -1.0413,
+    "net_usd": -2.5616,
+    "stake_usd": 2.46
+   }
+  },
+  "k_sweep_loose_thresholds": {
+   "3": {
+    "n": 9,
+    "win_rate": 0.4444,
+    "roi_net": 0.2267,
+    "net_usd": 4.8058,
+    "stake_usd": 21.2
+   },
+   "4": {
+    "n": 9,
+    "win_rate": 0.4444,
+    "roi_net": 0.2267,
+    "net_usd": 4.8058,
+    "stake_usd": 21.2
+   },
+   "5": {
+    "n": 9,
+    "win_rate": 0.4444,
+    "roi_net": 0.2267,
+    "net_usd": 4.8058,
+    "stake_usd": 21.2
+   },
+   "6": {
+    "n": 9,
+    "win_rate": 0.4444,
+    "roi_net": 0.2267,
+    "net_usd": 4.8058,
+    "stake_usd": 21.2
+   },
+   "7": {
+    "n": 9,
+    "win_rate": 0.4444,
+    "roi_net": 0.2267,
+    "net_usd": 4.8058,
+    "stake_usd": 21.2
+   },
+   "8": {
+    "n": 9,
+    "win_rate": 0.4444,
+    "roi_net": 0.2267,
+    "net_usd": 4.8058,
+    "stake_usd": 21.2
+   },
+   "9": {
+    "n": 6,
+    "win_rate": 0.5,
+    "roi_net": 0.2836,
+    "net_usd": 4.0522,
+    "stake_usd": 14.29
+   },
+   "10": {
+    "n": 1,
+    "win_rate": 0.0,
+    "roi_net": -1.0413,
+    "net_usd": -2.5616,
+    "stake_usd": 2.46
+   }
+  },
+  "by_strategy": [
+   {
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+    "n_outcome_signals": 51,
+    "n_stored_bets": 10,
+    "stored_bet_win_rate": 0.4,
+    "stored_bet_net_usd": 2.1343,
+    "stored_bet_roi_net": 0.0901,
+    "mean_model_prob": 0.4898,
+    "realized_yes_rate": 0.4902
+   }
+  ]
+ },
+ "signal_calibration": {
+  "model_prob": {
+   "n": 51,
+   "brier": 0.2048,
+   "logloss": 0.6001,
+   "ece": 0.1538,
+   "buckets": [
+    {
+     "bin": "0.0-0.1",
+     "n": 0,
+     "mean_p": null,
+     "freq": null
+    },
+    {
+     "bin": "0.1-0.2",
+     "n": 0,
+     "mean_p": null,
+     "freq": null
+    },
+    {
+     "bin": "0.2-0.3",
+     "n": 1,
+     "mean_p": 0.2607,
+     "freq": 0.0
+    },
+    {
+     "bin": "0.3-0.4",
+     "n": 10,
+     "mean_p": 0.3651,
+     "freq": 0.0
+    },
+    {
+     "bin": "0.4-0.5",
+     "n": 16,
+     "mean_p": 0.441,
+     "freq": 0.5
+    },
+    {
+     "bin": "0.5-0.6",
+     "n": 18,
+     "mean_p": 0.5654,
+     "freq": 0.6111
+    },
+    {
+     "bin": "0.6-0.7",
+     "n": 6,
+     "mean_p": 0.6394,
+     "freq": 1.0
+    },
+    {
+     "bin": "0.7-0.8",
+     "n": 0,
+     "mean_p": null,
+     "freq": null
+    },
+    {
+     "bin": "0.8-0.9",
+     "n": 0,
+     "mean_p": null,
+     "freq": null
+    },
+    {
+     "bin": "0.9-1.0",
+     "n": 0,
+     "mean_p": null,
+     "freq": null
+    }
+   ]
+  },
+  "market_prob": {
+   "n": 51,
+   "brier": 0.2138,
+   "logloss": 0.6145,
+   "ece": 0.1841,
+   "buckets": [
+    {
+     "bin": "0.0-0.1",
+     "n": 1,
+     "mean_p": 0.0,
+     "freq": 0.0
+    },
+    {
+     "bin": "0.1-0.2",
+     "n": 0,
+     "mean_p": null,
+     "freq": null
+    },
+    {
+     "bin": "0.2-0.3",
+     "n": 9,
+     "mean_p": 0.2556,
+     "freq": 0.3333
+    },
+    {
+     "bin": "0.3-0.4",
+     "n": 9,
+     "mean_p": 0.3522,
+     "freq": 0.4444
+    },
+    {
+     "bin": "0.4-0.5",
+     "n": 7,
+     "mean_p": 0.4086,
+     "freq": 0.0
+    },
+    {
+     "bin": "0.5-0.6",
+     "n": 8,
+     "mean_p": 0.5713,
+     "freq": 1.0
+    },
+    {
+     "bin": "0.6-0.7",
+     "n": 8,
+     "mean_p": 0.635,
+     "freq": 0.5
+    },
+    {
+     "bin": "0.7-0.8",
+     "n": 9,
+     "mean_p": 0.7211,
+     "freq": 0.6667
+    },
+    {
+     "bin": "0.8-0.9",
+     "n": 0,
+     "mean_p": null,
+     "freq": null
+    },
+    {
+     "bin": "0.9-1.0",
+     "n": 0,
+     "mean_p": null,
+     "freq": null
+    }
+   ]
+  },
+  "by_strategy": {
+   "SH-STRAT-005-market-slate-neutral-fullgame-v1": {
+    "n": 51,
+    "brier": 0.2048,
+    "logloss": 0.6001,
+    "ece": 0.1538,
+    "buckets": [
+     {
+      "bin": "0.0-0.1",
+      "n": 0,
+      "mean_p": null,
+      "freq": null
+     },
+     {
+      "bin": "0.1-0.2",
+      "n": 0,
+      "mean_p": null,
+      "freq": null
+     },
+     {
+      "bin": "0.2-0.3",
+      "n": 1,
+      "mean_p": 0.2607,
+      "freq": 0.0
+     },
+     {
+      "bin": "0.3-0.4",
+      "n": 10,
+      "mean_p": 0.3651,
+      "freq": 0.0
+     },
+     {
+      "bin": "0.4-0.5",
+      "n": 16,
+      "mean_p": 0.441,
+      "freq": 0.5
+     },
+     {
+      "bin": "0.5-0.6",
+      "n": 18,
+      "mean_p": 0.5654,
+      "freq": 0.6111
+     },
+     {
+      "bin": "0.6-0.7",
+      "n": 6,
+      "mean_p": 0.6394,
+      "freq": 1.0
+     },
+     {
+      "bin": "0.7-0.8",
+      "n": 0,
+      "mean_p": null,
+      "freq": null
+     },
+     {
+      "bin": "0.8-0.9",
+      "n": 0,
+      "mean_p": null,
+      "freq": null
+     },
+     {
+      "bin": "0.9-1.0",
+      "n": 0,
+      "mean_p": null,
+      "freq": null
+     }
+    ]
+   }
+  }
+ },
+ "estimator_replay_lookahead_flagged": {
+  "n_games": 25,
+  "lookahead_contaminated": true,
+  "note": "team_stats snapshot post-dates these finals (Tier-B full-season); replay measures estimator plumbing, NOT out-of-sample skill.",
+  "A": {
+   "n": 25,
+   "brier": 0.2221,
+   "logloss": 0.6297
+  },
+  "B": {
+   "n": 25,
+   "brier": 0.2185,
+   "logloss": 0.6277
+  },
+  "C": {
+   "n": 25,
+   "brier": 0.2204,
+   "logloss": 0.6239
+  },
+  "blend_AB": {
+   "n": 25,
+   "brier": 0.2185,
+   "logloss": 0.6255
+  },
+  "market_last": {
+   "n": 14,
+   "brier": 0.2028,
+   "logloss": 0.7256
+  },
+  "margin_mae_points_A": 10.9439
+ },
+ "price_time_study": {
+  "measurement_version": 4,
+  "preregistration": {
+   "path": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v4.json",
+   "sha256": "ef5cbc0c46583aa046d5c2ee55d176c400a58fc2b0039f9fabe0ca79b63b81e9",
+   "already_frozen": false
+  },
+  "preregistration_v1": "superseded (see v2 spec defects a-c); v1 payload preserved",
+  "n_resolved_tickers": 1286,
+  "n_with_ticks": 612,
+  "dataset_sizes": {
+   "T-24h": {
+    "n": 16,
+    "n_train": 8,
+    "n_test": 8
+   },
+   "T-6h": {
+    "n": 82,
+    "n_train": 41,
+    "n_test": 41
+   },
+   "T-1h": {
+    "n": 145,
+    "n_train": 72,
+    "n_test": 73
+   },
+   "T-15m": {
+    "n": 184,
+    "n_train": 92,
+    "n_test": 92
+   },
+   "momentum": {
+    "T-24h->T-6h": {
+     "n": 1
+    },
+    "T-6h->T-1h": {
+     "n": 54
+    }
+   }
+  },
+  "calibration_by_horizon": {
+   "T-24h": {
+    "n": 16,
+    "brier": 0.1789,
+    "logloss": 0.5452,
+    "ece": 0.2681,
+    "buckets": [
+     {
+      "bin": "0.0-0.1",
+      "n": 0,
+      "mean_p": null,
+      "freq": null
+     },
+     {
+      "bin": "0.1-0.2",
+      "n": 0,
+      "mean_p": null,
+      "freq": null
+     },
+     {
+      "bin": "0.2-0.3",
+      "n": 3,
+      "mean_p": 0.26,
+      "freq": 0.3333
+     },
+     {
+      "bin": "0.3-0.4",
+      "n": 4,
+      "mean_p": 0.3738,
+      "freq": 0.25
+     },
+     {
+      "bin": "0.4-0.5",
+      "n": 2,
+      "mean_p": 0.4225,
+      "freq": 0.0
+     },
+     {
+      "bin": "0.5-0.6",
+      "n": 3,
+      "mean_p": 0.555,
+      "freq": 1.0
+     },
+     {
+      "bin": "0.6-0.7",
+      "n": 3,
+      "mean_p": 0.6267,
+      "freq": 1.0
+     },
+     {
+      "bin": "0.7-0.8",
+      "n": 1,
+      "mean_p": 0.725,
+      "freq": 1.0
+     },
+     {
+      "bin": "0.8-0.9",
+      "n": 0,
+      "mean_p": null,
+      "freq": null
+     },
+     {
+      "bin": "0.9-1.0",
+      "n": 0,
+      "mean_p": null,
+      "freq": null
+     }
+    ]
+   },
+   "T-6h": {
+    "n": 82,
+    "brier": 0.2794,
+    "logloss": 0.9271,
+    "ece": 0.1955,
+    "buckets": [
+     {
+      "bin": "0.0-0.1",
+      "n": 11,
+      "mean_p": 0.0273,
+      "freq": 0.0909
+     },
+     {
+      "bin": "0.1-0.2",
+      "n": 1,
+      "mean_p": 0.185,
+      "freq": 0.0
+     },
+     {
+      "bin": "0.2-0.3",
+      "n": 12,
+      "mean_p": 0.2204,
+      "freq": 0.1667
+     },
+     {
+      "bin": "0.3-0.4",
+      "n": 7,
+      "mean_p": 0.3621,
+      "freq": 0.4286
+     },
+     {
+      "bin": "0.4-0.5",
+      "n": 11,
+      "mean_p": 0.4436,
+      "freq": 0.1818
+     },
+     {
+      "bin": "0.5-0.6",
+      "n": 14,
+      "mean_p": 0.5393,
+      "freq": 0.5714
+     },
+     {
+      "bin": "0.6-0.7",
+      "n": 6,
+      "mean_p": 0.64,
+      "freq": 0.6667
+     },
+     {
+      "bin": "0.7-0.8",
+      "n": 8,
+      "mean_p": 0.7738,
+      "freq": 0.75
+     },
+     {
+      "bin": "0.8-0.9",
+      "n": 2,
+      "mean_p": 0.84,
+      "freq": 0.5
+     },
+     {
+      "bin": "0.9-1.0",
+      "n": 10,
+      "mean_p": 0.968,
+      "freq": 0.0
+     }
+    ]
+   },
+   "T-1h": {
+    "n": 145,
+    "brier": 0.1781,
+    "logloss": 0.512,
+    "ece": 0.1373,
+    "buckets": [
+     {
+      "bin": "0.0-0.1",
+      "n": 30,
+      "mean_p": 0.0195,
+      "freq": 0.0
+     },
+     {
+      "bin": "0.1-0.2",
+      "n": 14,
+      "mean_p": 0.1329,
+      "freq": 0.0
+     },
+     {
+      "bin": "0.2-0.3",
+      "n": 13,
+      "mean_p": 0.2362,
+      "freq": 0.2308
+     },
+     {
+      "bin": "0.3-0.4",
+      "n": 15,
+      "mean_p": 0.3517,
+      "freq": 0.2667
+     },
+     {
+      "bin": "0.4-0.5",
+      "n": 15,
+      "mean_p": 0.4473,
+      "freq": 0.1333
+     },
+     {
+      "bin": "0.5-0.6",
+      "n": 15,
+      "mean_p": 0.5517,
+      "freq": 0.5333
+     },
+     {
+      "bin": "0.6-0.7",
+      "n": 21,
+      "mean_p": 0.6305,
+      "freq": 0.4286
+     },
+     {
+      "bin": "0.7-0.8",
+      "n": 13,
+      "mean_p": 0.7565,
+      "freq": 0.5385
+     },
+     {
+      "bin": "0.8-0.9",
+      "n": 7,
+      "mean_p": 0.8543,
+      "freq": 0.2857
+     },
+     {
+      "bin": "0.9-1.0",
+      "n": 2,
+      "mean_p": 0.96,
+      "freq": 1.0
+     }
+    ]
+   },
+   "T-15m": {
+    "n": 184,
+    "brier": 0.2458,
+    "logloss": 0.7637,
+    "ece": 0.206,
+    "buckets": [
+     {
+      "bin": "0.0-0.1",
+      "n": 20,
+      "mean_p": 0.0323,
+      "freq": 0.05
+     },
+     {
+      "bin": "0.1-0.2",
+      "n": 19,
+      "mean_p": 0.1408,
+      "freq": 0.0526
+     },
+     {
+      "bin": "0.2-0.3",
+      "n": 21,
+      "mean_p": 0.245,
+      "freq": 0.1905
+     },
+     {
+      "bin": "0.3-0.4",
+      "n": 18,
+      "mean_p": 0.3603,
+      "freq": 0.2222
+     },
+     {
+      "bin": "0.4-0.5",
+      "n": 14,
+      "mean_p": 0.45,
+      "freq": 0.0
+     },
+     {
+      "bin": "0.5-0.6",
+      "n": 30,
+      "mean_p": 0.5497,
+      "freq": 0.4333
+     },
+     {
+      "bin": "0.6-0.7",
+      "n": 14,
+      "mean_p": 0.64,
+      "freq": 0.5714
+     },
+     {
+      "bin": "0.7-0.8",
+      "n": 18,
+      "mean_p": 0.7419,
+      "freq": 0.5
+     },
+     {
+      "bin": "0.8-0.9",
+      "n": 12,
+      "mean_p": 0.8313,
+      "freq": 0.3333
+     },
+     {
+      "bin": "0.9-1.0",
+      "n": 18,
+      "mean_p": 0.9536,
+      "freq": 0.3333
+     }
+    ]
+   }
+  },
+  "calibration_T1h_by_category": {
+   "Crypto": {
+    "n": 34,
+    "brier": 0.3269,
+    "logloss": 0.8701
+   },
+   "NBA": {
+    "n": 36,
+    "brier": 0.2446,
+    "logloss": 0.6996
+   },
+   "NFL": {
+    "n": 24,
+    "brier": 0.191,
+    "logloss": 0.5675
+   },
+   "Weather": {
+    "n": 51,
+    "brier": 0.026,
+    "logloss": 0.1147
+   }
+  },
+  "results": {
+   "T-24h": {
+    "baseline": [
+     {
+      "label": "ALWAYS_YES",
+      "train": {
+       "n_bets": 7,
+       "win_rate": 0.4286,
+       "net_usd": -0.415,
+       "stake_usd": 3.31,
+       "roi_net": -0.1254,
+       "max_drawdown_usd": 0.8818
+      },
+      "test": {
+       "n_bets": 7,
+       "win_rate": 0.7143,
+       "net_usd": 1.6453,
+       "stake_usd": 3.24,
+       "roi_net": 0.5078,
+       "max_drawdown_usd": 0.7724
+      }
+     },
+     {
+      "label": "ALWAYS_NO",
+      "train": {
+       "n_bets": 6,
+       "win_rate": 0.5,
+       "net_usd": -0.0639,
+       "stake_usd": 2.97,
+       "roi_net": -0.0215,
+       "max_drawdown_usd": 0.7725
+      },
+      "test": {
+       "n_bets": 7,
+       "win_rate": 0.2857,
+       "net_usd": -1.9934,
+       "stake_usd": 3.88,
+       "roi_net": -0.5138,
+       "max_drawdown_usd": 2.6814
+      }
+     },
+     {
+      "label": "FAVORITE",
+      "train": {
+       "n_bets": 6,
+       "win_rate": 1.0,
+       "net_usd": 1.937,
+       "stake_usd": 3.97,
+       "roi_net": 0.4879,
+       "max_drawdown_usd": 0.0
+      },
+      "test": {
+       "n_bets": 7,
+       "win_rate": 0.7143,
+       "net_usd": 0.467,
+       "stake_usd": 4.42,
+       "roi_net": 0.1057,
+       "max_drawdown_usd": 0.7341
+      }
+     },
+     {
+      "label": "UNDERDOG",
+      "train": {
+       "n_bets": 7,
+       "win_rate": 0.0,
+       "net_usd": -2.4158,
+       "stake_usd": 2.31,
+       "roi_net": -1.0458,
+       "max_drawdown_usd": 2.4158
+      },
+      "test": {
+       "n_bets": 7,
+       "win_rate": 0.2857,
+       "net_usd": -0.8152,
+       "stake_usd": 2.7,
+       "roi_net": -0.3019,
+       "max_drawdown_usd": 1.4902
+      }
+     }
+    ],
+    "level": [
+     {
+      "label": "band[0.02, 0.2]",
+      "train": {
+       "n_bets": 0,
+       "win_rate": null,
+       "net_usd": 0.0,
+       "stake_usd": 0.0,
+       "roi_net": null,
+       "max_drawdown_usd": 0.0
+      },
+      "test": {
+       "n_bets": 0,
+       "win_rate": null,
+       "net_usd": 0.0,
+       "stake_usd": 0.0,
+       "roi_net": null,
+       "max_drawdown_usd": 0.0
+      }
+     },
+     {
+      "label": "band[0.2, 0.4]",
+      "train": {
+       "n_bets": 4,
+       "win_rate": 0.0,
+       "net_usd": -1.3492,
+       "stake_usd": 1.29,
+       "roi_net": -1.0459,
+       "max_drawdown_usd": 1.3492
+      },
+      "test": {
+       "n_bets": 3,
+       "win_rate": 0.6667,
+       "net_usd": 0.9127,
+       "stake_usd": 1.04,
+       "roi_net": 0.8776,
+       "max_drawdown_usd": 0.3455
+      }
+     },
+     {
+      "label": "band[0.4, 0.6]",
+      "train": {
+       "n_bets": 0,
+       "win_rate": null,
+       "net_usd": 0.0,
+       "stake_usd": 0.0,
+       "roi_net": null,
+       "max_drawdown_usd": 0.0
+      },
+      "test": {
+       "n_bets": 3,
+       "win_rate": 0.6667,
+       "net_usd": 0.3592,
+       "stake_usd": 1.59,
+       "roi_net": 0.2259,
+       "max_drawdown_usd": 0.4269
+      }
+     },
+     {
+      "label": "band[0.6, 0.8]",
+      "train": {
+       "n_bets": 3,
+       "win_rate": 1.0,
+       "net_usd": 0.9342,
+       "stake_usd": 2.02,
+       "roi_net": 0.4625,
+       "max_drawdown_usd": 0.0
+      },
+      "test": {
+       "n_bets": 1,
+       "win_rate": 1.0,
+       "net_usd": 0.3733,
+       "stake_usd": 0.61,
+       "roi_net": 0.612,
+       "max_drawdown_usd": 0.0
+      }
+     },
+     {
+      "label": "band[0.8, 0.98]",
+      "train": {
+       "n_bets": 0,
+       "win_rate": null,
+       "net_usd": 0.0,
+       "stake_usd": 0.0,
+       "roi_net": null,
+       "max_drawdown_usd": 0.0
+      },
+      "test": {
+       "n_bets": 0,
+       "win_rate": null,
+       "net_usd": 0.0,
+       "stake_usd": 0.0,
+       "roi_net": null,
+       "max_drawdown_usd": 0.0
+      }
+     },
+     {
+      "label": "band[0.02, 0.98]",
+      "train": {
+       "n_bets": 7,
+       "win_rate": 0.4286,
+       "net_usd": -0.415,
+       "stake_usd": 3.31,
+       "roi_net": -0.1254,
+       "max_drawdown_usd": 0.8818
+      },
+      "test": {
+       "n_bets": 7,
+       "win_rate": 0.7143,
+       "net_usd": 1.6453,
+       "stake_usd": 3.24,
+       "roi_net": 0.5078,
+       "max_drawdown_usd": 0.7724
+      }
+     }
+    ]
+   },
+   "T-6h": {
+    "baseline": [
+     {
+      "label": "ALWAYS_YES",
+      "train": {
+       "n_bets": 38,
+       "win_rate": 0.3421,
+       "net_usd": -0.852,
+       "stake_usd": 13.43,
+       "roi_net": -0.0634,
+       "max_drawdown_usd": 2.4804
+      },
+      "test": {
+       "n_bets": 32,
+       "win_rate": 0.375,
+       "net_usd": -8.3261,
+       "stake_usd": 19.97,
+       "roi_net": -0.4169,
+       "max_drawdown_usd": 10.7265
+      }
+     },
+     {
+      "label": "ALWAYS_NO",
+      "train": {
+       "n_bets": 33,
+       "win_rate": 0.6061,
+       "net_usd": -1.4357,
+       "stake_usd": 21.03,
+       "roi_net": -0.0683,
+       "max_drawdown_usd": 1.8287
+      },
+      "test": {
+       "n_bets": 24,
+       "win_rate": 0.5,
+       "net_usd": -0.5326,
+       "stake_usd": 12.19,
+       "roi_net": -0.0437,
+       "max_drawdown_usd": 1.5225
+      }
+     },
+     {
+      "label": "FAVORITE",
+      "train": {
+       "n_bets": 34,
+       "win_rate": 0.7353,
+       "net_usd": -0.4775,
+       "stake_usd": 25.07,
+       "roi_net": -0.019,
+       "max_drawdown_usd": 2.4471
+      },
+      "test": {
+       "n_bets": 32,
+       "win_rate": 0.625,
+       "net_usd": -4.7006,
+       "stake_usd": 24.35,
+       "roi_net": -0.193,
+       "max_drawdown_usd": 7.9557
+      }
+     },
+     {
+      "label": "UNDERDOG",
+      "train": {
+       "n_bets": 37,
+       "win_rate": 0.2162,
+       "net_usd": -1.8102,
+       "stake_usd": 9.39,
+       "roi_net": -0.1928,
+       "max_drawdown_usd": 3.9696
+      },
+      "test": {
+       "n_bets": 24,
+       "win_rate": 0.1667,
+       "net_usd": -4.1582,
+       "stake_usd": 7.81,
+       "roi_net": -0.5324,
+       "max_drawdown_usd": 4.8928
+      }
+     }
+    ],
+    "level": [
+     {
+      "label": "band[0.02, 0.2]",
+      "train": {
+       "n_bets": 4,
+       "win_rate": 0.25,
+       "net_usd": 0.7339,
+       "stake_usd": 0.25,
+       "roi_net": 2.9357,
+       "max_drawdown_usd": 0.1492
+      },
+      "test": {
+       "n_bets": 1,
+       "win_rate": 0.0,
+       "net_usd": -0.2008,
+       "stake_usd": 0.19,
+       "roi_net": -1.0567,
+       "max_drawdown_usd": 0.2008
+      }
+     },
+     {
+      "label": "band[0.2, 0.4]",
+      "train": {
+       "n_bets": 11,
+       "win_rate": 0.3636,
+       "net_usd": 0.594,
+       "stake_usd": 3.25,
+       "roi_net": 0.1828,
+       "max_drawdown_usd": 1.0927
+      },
+      "test": {
+       "n_bets": 7,
+       "win_rate": 0.1429,
+       "net_usd": -0.964,
+       "stake_usd": 1.87,
+       "roi_net": -0.5155,
+       "max_drawdown_usd": 1.7216
+      }
+     },
+     {
+      "label": "band[0.4, 0.6]",
+      "train": {
+       "n_bets": 9,
+       "win_rate": 0.5556,
+       "net_usd": 0.2354,
+       "stake_usd": 4.61,
+       "roi_net": 0.0511,
+       "max_drawdown_usd": 0.5753
+      },
+      "test": {
+       "n_bets": 8,
+       "win_rate": 0.5,
+       "net_usd": -0.1787,
+       "stake_usd": 4.04,
+       "roi_net": -0.0442,
+       "max_drawdown_usd": 1.5166
+      }
+     },
+     {
+      "label": "band[0.6, 0.8]",
+      "train": {
+       "n_bets": 6,
+       "win_rate": 0.5,
+       "net_usd": -1.3738,
+       "stake_usd": 4.29,
+       "roi_net": -0.3202,
+       "max_drawdown_usd": 1.5626
+      },
+      "test": {
+       "n_bets": 7,
+       "win_rate": 0.8571,
+       "net_usd": 0.6986,
+       "stake_usd": 5.21,
+       "roi_net": 0.1341,
+       "max_drawdown_usd": 0.792
+      }
+     },
+     {
+      "label": "band[0.8, 0.98]",
+      "train": {
+       "n_bets": 1,
+       "win_rate": 0.0,
+       "net_usd": -0.9346,
+       "stake_usd": 0.93,
+       "roi_net": -1.0049,
+       "max_drawdown_usd": 0.9346
+      },
+      "test": {
+       "n_bets": 1,
+       "win_rate": 1.0,
+       "net_usd": 0.1697,
+       "stake_usd": 0.82,
+       "roi_net": 0.2069,
+       "max_drawdown_usd": 0.0
+      }
+     },
+     {
+      "label": "band[0.02, 0.98]",
+      "train": {
+       "n_bets": 31,
+       "win_rate": 0.4194,
+       "net_usd": -0.7451,
+       "stake_usd": 13.33,
+       "roi_net": -0.0559,
+       "max_drawdown_usd": 2.3949
+      },
+      "test": {
+       "n_bets": 24,
+       "win_rate": 0.5,
+       "net_usd": -0.4751,
+       "stake_usd": 12.13,
+       "roi_net": -0.0392,
+       "max_drawdown_usd": 2.8756
+      }
+     }
+    ]
+   },
+   "T-1h": {
+    "baseline": [
+     {
+      "label": "ALWAYS_YES",
+      "train": {
+       "n_bets": 66,
+       "win_rate": 0.1061,
+       "net_usd": -19.9244,
+       "stake_usd": 26.2,
+       "roi_net": -0.7605,
+       "max_drawdown_usd": 20.7419
+      },
+      "test": {
+       "n_bets": 66,
+       "win_rate": 0.3636,
+       "net_usd": -1.4358,
+       "stake_usd": 24.68,
+       "roi_net": -0.0582,
+       "max_drawdown_usd": 3.1491
+      }
+     },
+     {
+      "label": "ALWAYS_NO",
+      "train": {
+       "n_bets": 14,
+       "win_rate": 0.5,
+       "net_usd": -1.0397,
+       "stake_usd": 7.88,
+       "roi_net": -0.1319,
+       "max_drawdown_usd": 1.4187
+      },
+      "test": {
+       "n_bets": 50,
+       "win_rate": 0.52,
+       "net_usd": -1.6901,
+       "stake_usd": 27.0,
+       "roi_net": -0.0626,
+       "max_drawdown_usd": 2.1305
+      }
+     },
+     {
+      "label": "FAVORITE",
+      "train": {
+       "n_bets": 35,
+       "win_rate": 0.2571,
+       "net_usd": -15.8604,
+       "stake_usd": 24.39,
+       "roi_net": -0.6503,
+       "max_drawdown_usd": 16.3616
+      },
+      "test": {
+       "n_bets": 50,
+       "win_rate": 0.84,
+       "net_usd": 6.1679,
+       "stake_usd": 35.15,
+       "roi_net": 0.1755,
+       "max_drawdown_usd": 2.514
+      }
+     },
+     {
+      "label": "UNDERDOG",
+      "train": {
+       "n_bets": 45,
+       "win_rate": 0.1111,
+       "net_usd": -5.1037,
+       "stake_usd": 9.69,
+       "roi_net": -0.5267,
+       "max_drawdown_usd": 5.7503
+      },
+      "test": {
+       "n_bets": 66,
+       "win_rate": 0.1212,
+       "net_usd": -9.2937,
+       "stake_usd": 16.53,
+       "roi_net": -0.5622,
+       "max_drawdown_usd": 9.938
+      }
+     }
+    ],
+    "level": [
+     {
+      "label": "band[0.02, 0.2]",
+      "train": {
+       "n_bets": 8,
+       "win_rate": 0.0,
+       "net_usd": -1.3187,
+       "stake_usd": 1.25,
+       "roi_net": -1.055,
+       "max_drawdown_usd": 1.3187
+      },
+      "test": {
+       "n_bets": 12,
+       "win_rate": 0.0,
+       "net_usd": -1.3484,
+       "stake_usd": 1.27,
+       "roi_net": -1.0617,
+       "max_drawdown_usd": 1.3484
+      }
+     },
+     {
+      "label": "band[0.2, 0.4]",
+      "train": {
+       "n_bets": 8,
+       "win_rate": 0.25,
+       "net_usd": -0.9894,
+       "stake_usd": 2.87,
+       "roi_net": -0.3447,
+       "max_drawdown_usd": 2.0868
+      },
+      "test": {
+       "n_bets": 17,
+       "win_rate": 0.2353,
+       "net_usd": -1.1492,
+       "stake_usd": 4.91,
+       "roi_net": -0.234,
+       "max_drawdown_usd": 1.7934
+      }
+     },
+     {
+      "label": "band[0.4, 0.6]",
+      "train": {
+       "n_bets": 15,
+       "win_rate": 0.1333,
+       "net_usd": -5.7195,
+       "stake_usd": 7.46,
+       "roi_net": -0.7667,
+       "max_drawdown_usd": 6.2421
+      },
+      "test": {
+       "n_bets": 13,
+       "win_rate": 0.5385,
+       "net_usd": 0.0668,
+       "stake_usd": 6.71,
+       "roi_net": 0.01,
+       "max_drawdown_usd": 1.0047
+      }
+     },
+     {
+      "label": "band[0.6, 0.8]",
+      "train": {
+       "n_bets": 16,
+       "win_rate": 0.0625,
+       "net_usd": -9.9927,
+       "stake_usd": 10.75,
+       "roi_net": -0.9296,
+       "max_drawdown_usd": 10.2489
+      },
+      "test": {
+       "n_bets": 13,
+       "win_rate": 0.8462,
+       "net_usd": 1.7237,
+       "stake_usd": 9.09,
+       "roi_net": 0.1896,
+       "max_drawdown_usd": 1.4874
+      }
+     },
+     {
+      "label": "band[0.8, 0.98]",
+      "train": {
+       "n_bets": 3,
+       "win_rate": 0.3333,
+       "net_usd": -1.6996,
+       "stake_usd": 2.68,
+       "roi_net": -0.6342,
+       "max_drawdown_usd": 1.7463
+      },
+      "test": {
+       "n_bets": 3,
+       "win_rate": 0.6667,
+       "net_usd": -0.6432,
+       "stake_usd": 2.62,
+       "roi_net": -0.2455,
+       "max_drawdown_usd": 0.8969
+      }
+     },
+     {
+      "label": "band[0.02, 0.98]",
+      "train": {
+       "n_bets": 50,
+       "win_rate": 0.12,
+       "net_usd": -19.7199,
+       "stake_usd": 25.01,
+       "roi_net": -0.7885,
+       "max_drawdown_usd": 20.5281
+      },
+      "test": {
+       "n_bets": 58,
+       "win_rate": 0.4138,
+       "net_usd": -1.3502,
+       "stake_usd": 24.6,
+       "roi_net": -0.0549,
+       "max_drawdown_usd": 3.0635
+      }
+     }
+    ]
+   },
+   "T-15m": {
+    "baseline": [
+     {
+      "label": "ALWAYS_YES",
+      "train": {
+       "n_bets": 85,
+       "win_rate": 0.2,
+       "net_usd": -29.2034,
+       "stake_usd": 45.13,
+       "roi_net": -0.6471,
+       "max_drawdown_usd": 29.2933
+      },
+      "test": {
+       "n_bets": 80,
+       "win_rate": 0.3375,
+       "net_usd": -7.8523,
+       "stake_usd": 34.06,
+       "roi_net": -0.2305,
+       "max_drawdown_usd": 9.2721
+      }
+     },
+     {
+      "label": "ALWAYS_NO",
+      "train": {
+       "n_bets": 38,
+       "win_rate": 0.5526,
+       "net_usd": -1.906,
+       "stake_usd": 22.49,
+       "roi_net": -0.0847,
+       "max_drawdown_usd": 3.2011
+      },
+      "test": {
+       "n_bets": 54,
+       "win_rate": 0.5185,
+       "net_usd": -3.8015,
+       "stake_usd": 31.12,
+       "roi_net": -0.1222,
+       "max_drawdown_usd": 4.1821
+      }
+     },
+     {
+      "label": "FAVORITE",
+      "train": {
+       "n_bets": 70,
+       "win_rate": 0.4429,
+       "net_usd": -21.9357,
+       "stake_usd": 52.1,
+       "roi_net": -0.421,
+       "max_drawdown_usd": 23.8618
+      },
+      "test": {
+       "n_bets": 64,
+       "win_rate": 0.7656,
+       "net_usd": -0.3059,
+       "stake_usd": 48.6,
+       "roi_net": -0.0063,
+       "max_drawdown_usd": 7.851
+      }
+     },
+     {
+      "label": "UNDERDOG",
+      "train": {
+       "n_bets": 53,
+       "win_rate": 0.1321,
+       "net_usd": -9.1737,
+       "stake_usd": 15.52,
+       "roi_net": -0.5911,
+       "max_drawdown_usd": 9.1737
+      },
+      "test": {
+       "n_bets": 70,
+       "win_rate": 0.0857,
+       "net_usd": -11.3479,
+       "stake_usd": 16.58,
+       "roi_net": -0.6844,
+       "max_drawdown_usd": 11.3479
+      }
+     }
+    ],
+    "level": [
+     {
+      "label": "band[0.02, 0.2]",
+      "train": {
+       "n_bets": 9,
+       "win_rate": 0.1111,
+       "net_usd": 0.0349,
+       "stake_usd": 0.91,
+       "roi_net": 0.0383,
+       "max_drawdown_usd": 0.6673
+      },
+      "test": {
+       "n_bets": 18,
+       "win_rate": 0.0556,
+       "net_usd": -1.2063,
+       "stake_usd": 2.08,
+       "roi_net": -0.58,
+       "max_drawdown_usd": 1.6015
+      }
+     },
+     {
+      "label": "band[0.2, 0.4]",
+      "train": {
+       "n_bets": 22,
+       "win_rate": 0.1818,
+       "net_usd": -3.6774,
+       "stake_usd": 7.35,
+       "roi_net": -0.5003,
+       "max_drawdown_usd": 4.1776
+      },
+      "test": {
+       "n_bets": 14,
+       "win_rate": 0.2143,
+       "net_usd": -1.2371,
+       "stake_usd": 4.04,
+       "roi_net": -0.3062,
+       "max_drawdown_usd": 1.3391
+      }
+     },
+     {
+      "label": "band[0.4, 0.6]",
+      "train": {
+       "n_bets": 22,
+       "win_rate": 0.1818,
+       "net_usd": -8.4142,
+       "stake_usd": 12.05,
+       "roi_net": -0.6983,
+       "max_drawdown_usd": 9.1214
+      },
+      "test": {
+       "n_bets": 15,
+       "win_rate": 0.6,
+       "net_usd": 0.8914,
+       "stake_usd": 7.85,
+       "roi_net": 0.1136,
+       "max_drawdown_usd": 1.4622
+      }
+     },
+     {
+      "label": "band[0.6, 0.8]",
+      "train": {
+       "n_bets": 13,
+       "win_rate": 0.1538,
+       "net_usd": -7.2601,
+       "stake_usd": 9.07,
+       "roi_net": -0.8005,
+       "max_drawdown_usd": 7.6138
+      },
+      "test": {
+       "n_bets": 12,
+       "win_rate": 0.8333,
+       "net_usd": 1.3112,
+       "stake_usd": 8.52,
+       "roi_net": 0.1539,
+       "max_drawdown_usd": 0.7535
+      }
+     },
+     {
+      "label": "band[0.8, 0.98]",
+      "train": {
+       "n_bets": 18,
+       "win_rate": 0.3333,
+       "net_usd": -9.8652,
+       "stake_usd": 15.73,
+       "roi_net": -0.6272,
+       "max_drawdown_usd": 9.8652
+      },
+      "test": {
+       "n_bets": 4,
+       "win_rate": 1.0,
+       "net_usd": 0.357,
+       "stake_usd": 3.62,
+       "roi_net": 0.0986,
+       "max_drawdown_usd": 0.0
+      }
+     },
+     {
+      "label": "band[0.02, 0.98]",
+      "train": {
+       "n_bets": 84,
+       "win_rate": 0.2024,
+       "net_usd": -29.182,
+       "stake_usd": 45.11,
+       "roi_net": -0.6469,
+       "max_drawdown_usd": 29.272
+      },
+      "test": {
+       "n_bets": 63,
+       "win_rate": 0.4286,
+       "net_usd": 0.1163,
+       "stake_usd": 26.11,
+       "roi_net": 0.0045,
+       "max_drawdown_usd": 3.0191
+      }
+     }
+    ]
+   },
+   "momentum": {
+    "T-24h->T-6h": {
+     "n": 1,
+     "n_train": 0,
+     "n_test": 1,
+     "strategies": [
+      {
+       "label": "['T-24h', 'T-6h'] follow@0.1",
+       "train": {
+        "n_bets": 0,
+        "win_rate": null,
+        "net_usd": 0.0,
+        "stake_usd": 0.0,
+        "roi_net": null,
+        "max_drawdown_usd": 0.0
+       },
+       "test": {
+        "n_bets": 1,
+        "win_rate": 0.0,
+        "net_usd": -0.9252,
+        "stake_usd": 0.92,
+        "roi_net": -1.0056,
+        "max_drawdown_usd": 0.9252
+       }
+      },
+      {
+       "label": "['T-24h', 'T-6h'] fade@0.1",
+       "train": {
+        "n_bets": 0,
+        "win_rate": null,
+        "net_usd": 0.0,
+        "stake_usd": 0.0,
+        "roi_net": null,
+        "max_drawdown_usd": 0.0
+       },
+       "test": {
+        "n_bets": 1,
+        "win_rate": 1.0,
+        "net_usd": 0.8831,
+        "stake_usd": 0.11,
+        "roi_net": 8.0286,
+        "max_drawdown_usd": 0.0
+       }
+      }
+     ]
+    },
+    "T-6h->T-1h": {
+     "n": 54,
+     "n_train": 27,
+     "n_test": 27,
+     "strategies": [
+      {
+       "label": "['T-6h', 'T-1h'] follow@0.1",
+       "train": {
+        "n_bets": 6,
+        "win_rate": 1.0,
+        "net_usd": 1.1198,
+        "stake_usd": 4.82,
+        "roi_net": 0.2323,
+        "max_drawdown_usd": 0.0
+       },
+       "test": {
+        "n_bets": 2,
+        "win_rate": 1.0,
+        "net_usd": 0.2726,
+        "stake_usd": 1.71,
+        "roi_net": 0.1594,
+        "max_drawdown_usd": 0.0
+       }
+      },
+      {
+       "label": "['T-6h', 'T-1h'] fade@0.1",
+       "train": {
+        "n_bets": 7,
+        "win_rate": 0.0,
+        "net_usd": -1.5953,
+        "stake_usd": 1.52,
+        "roi_net": -1.0495,
+        "max_drawdown_usd": 1.5953
+       },
+       "test": {
+        "n_bets": 2,
+        "win_rate": 0.0,
+        "net_usd": -0.3493,
+        "stake_usd": 0.33,
+        "roi_net": -1.0584,
+        "max_drawdown_usd": 0.3493
+       }
+      }
+     ]
+    }
+   }
+  },
+  "selections": {
+   "T-24h": {},
+   "T-6h": {
+    "level": {
+     "train_selected": "band[0.02, 0.98]",
+     "train_roi": -0.0559,
+     "test": {
+      "n_bets": 24,
+      "win_rate": 0.5,
+      "net_usd": -0.4751,
+      "stake_usd": 12.13,
+      "roi_net": -0.0392,
+      "max_drawdown_usd": 2.8756
+     }
+    }
+   },
+   "T-1h": {
+    "level": {
+     "train_selected": "band[0.02, 0.98]",
+     "train_roi": -0.7885,
+     "test": {
+      "n_bets": 58,
+      "win_rate": 0.4138,
+      "net_usd": -1.3502,
+      "stake_usd": 24.6,
+      "roi_net": -0.0549,
+      "max_drawdown_usd": 3.0635
+     }
+    }
+   },
+   "T-15m": {
+    "level": {
+     "train_selected": "band[0.2, 0.4]",
+     "train_roi": -0.5003,
+     "test": {
+      "n_bets": 14,
+      "win_rate": 0.2143,
+      "net_usd": -1.2371,
+      "stake_usd": 4.04,
+      "roi_net": -0.3062,
+      "max_drawdown_usd": 1.3391
+     }
+    }
+   },
+   "momentum": {}
+  },
+  "jump_continuation_T6h_T1h": {
+   "n_jumps_ge_10c": 10,
+   "continuation_rate": 0.9
+  },
+  "gz_rows_scanned": 478565,
+  "category_mix_T1h": {
+   "NBA": 36,
+   "NFL": 24,
+   "Weather": 51,
+   "Crypto": 34
+  }
+ },
+ "slate_rerun": {
+  "n_legs_evaluated": 42,
+  "rows": [
+   {
+    "event": "KXNBAGAME-26DEC29LACIND",
+    "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+    "team": "LA Clippers",
+    "opp": "Indiana Pacers",
+    "estA": 0.6477,
+    "estB": 0.6337,
+    "estC_neutral": 0.6836,
+    "p_model_3way": 0.655,
+    "disagreement_3way": 0.0499,
+    "ask": 0.25,
+    "bid": 0.24,
+    "usable_mid": 0.245,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-01T00:00:00Z",
+    "open_interest": 42,
+    "ev_per_contract_vs_ask": 0.3919,
+    "tier_units_now": 0.5,
+    "edge_vs_ask": 0.405
+   },
+   {
+    "event": "KXNBAGAME-26DEC28CLEBOS",
+    "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+    "team": "Cleveland Cavaliers",
+    "opp": "Boston Celtics",
+    "estA": 0.4422,
+    "estB": 0.4767,
+    "estC_neutral": 0.4219,
+    "p_model_3way": 0.4469,
+    "disagreement_3way": 0.0549,
+    "ask": 0.24,
+    "bid": 0.23,
+    "usable_mid": 0.235,
+    "price_source": "live_book_mid",
+    "close_time": "2026-12-31T01:00:00Z",
+    "open_interest": 1200.41,
+    "ev_per_contract_vs_ask": 0.1942,
+    "tier_units_now": 0.5,
+    "edge_vs_ask": 0.2069
+   },
+   {
+    "event": "KXNBAGAME-26DEC31LACCLE",
+    "ticker": "KXNBAGAME-26DEC31LACCLE-LAC",
+    "team": "LA Clippers",
+    "opp": "Cleveland Cavaliers",
+    "estA": 0.4493,
+    "estB": 0.4419,
+    "estC_neutral": 0.4372,
+    "p_model_3way": 0.4428,
+    "disagreement_3way": 0.0122,
+    "ask": 0.25,
+    "bid": 0.24,
+    "usable_mid": 0.245,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-02T20:00:00Z",
+    "open_interest": 30,
+    "ev_per_contract_vs_ask": 0.1797,
+    "tier_units_now": 1.0,
+    "edge_vs_ask": 0.1928
+   },
+   {
+    "event": "KXNBAGAME-26DEC29MIADAL",
+    "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+    "team": "Miami Heat",
+    "opp": "Dallas Mavericks",
+    "estA": 0.6268,
+    "estB": 0.5988,
+    "estC_neutral": 0.6631,
+    "p_model_3way": 0.6296,
+    "disagreement_3way": 0.0642,
+    "ask": 0.47,
+    "bid": 0.46,
+    "usable_mid": 0.465,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-01T01:00:00Z",
+    "open_interest": 82,
+    "ev_per_contract_vs_ask": 0.1421,
+    "tier_units_now": 0.5,
+    "edge_vs_ask": 0.1596
+   },
+   {
+    "event": "KXNBAGAME-26DEC31ORLIND",
+    "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
+    "team": "Orlando Magic",
+    "opp": "Indiana Pacers",
+    "estA": 0.64,
+    "estB": 0.6512,
+    "estC_neutral": 0.6734,
+    "p_model_3way": 0.6548,
+    "disagreement_3way": 0.0334,
+    "ask": 0.5,
+    "bid": 0.46,
+    "usable_mid": 0.48,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-02T20:00:00Z",
+    "open_interest": 7,
+    "ev_per_contract_vs_ask": 0.1373,
+    "tier_units_now": 0.5,
+    "edge_vs_ask": 0.1548
+   },
+   {
+    "event": "KXNBAGAME-26DEC31MIAOKC",
+    "ticker": "KXNBAGAME-26DEC31MIAOKC-OKC",
+    "team": "Oklahoma City Thunder",
+    "opp": "Miami Heat",
+    "estA": 0.6428,
+    "estB": 0.6221,
+    "estC_neutral": 0.6658,
+    "p_model_3way": 0.6436,
+    "disagreement_3way": 0.0437,
+    "ask": 0.51,
+    "bid": 0.47,
+    "usable_mid": 0.49,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-03T01:00:00Z",
+    "open_interest": 7,
+    "ev_per_contract_vs_ask": 0.1161,
+    "tier_units_now": 0.5,
+    "edge_vs_ask": 0.1336
+   },
+   {
+    "event": "KXNBAGAME-27JAN03MEMORL",
+    "ticker": "KXNBAGAME-27JAN03MEMORL-ORL",
+    "team": "Orlando Magic",
+    "opp": "Memphis Grizzlies",
+    "estA": 0.6067,
+    "estB": 0.6163,
+    "estC_neutral": 0.6385,
+    "p_model_3way": 0.6205,
+    "disagreement_3way": 0.0319,
+    "ask": 0.5,
+    "bid": 0.46,
+    "usable_mid": 0.48,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-05T23:00:00Z",
+    "open_interest": 0,
+    "ev_per_contract_vs_ask": 0.103,
+    "tier_units_now": 0.5,
+    "edge_vs_ask": 0.1205
+   },
+   {
+    "event": "KXNBAGAME-26DEC28MINDEN",
+    "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+    "team": "Minnesota Timberwolves",
+    "opp": "Denver Nuggets",
+    "estA": 0.4677,
+    "estB": 0.4709,
+    "estC_neutral": 0.4649,
+    "p_model_3way": 0.4678,
+    "disagreement_3way": 0.006,
+    "ask": 0.35,
+    "bid": 0.34,
+    "usable_mid": 0.345,
+    "price_source": "live_book_mid",
+    "close_time": "2026-12-31T03:30:00Z",
+    "open_interest": 144,
+    "ev_per_contract_vs_ask": 0.1019,
+    "tier_units_now": 1.0,
+    "edge_vs_ask": 0.1178
+   },
+   {
+    "event": "KXNBAGAME-26DEC29PHISAC",
+    "ticker": "KXNBAGAME-26DEC29PHISAC-SAC",
+    "team": "Sacramento Kings",
+    "opp": "Philadelphia 76ers",
+    "estA": 0.3417,
+    "estB": 0.3663,
+    "estC_neutral": 0.3124,
+    "p_model_3way": 0.3401,
+    "disagreement_3way": 0.0539,
+    "ask": 0.24,
+    "bid": 0.23,
+    "usable_mid": 0.235,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-01T03:00:00Z",
+    "open_interest": 49,
+    "ev_per_contract_vs_ask": 0.0873,
+    "tier_units_now": 0.5,
+    "edge_vs_ask": 0.1001
+   },
+   {
+    "event": "KXNBAGAME-26DEC31MILATL",
+    "ticker": "KXNBAGAME-26DEC31MILATL-MIL",
+    "team": "Milwaukee Bucks",
+    "opp": "Atlanta Hawks",
+    "estA": 0.3598,
+    "estB": 0.4186,
+    "estC_neutral": 0.3193,
+    "p_model_3way": 0.3659,
+    "disagreement_3way": 0.0993,
+    "ask": 0.28,
+    "bid": 0.26,
+    "usable_mid": 0.27,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-02T20:00:00Z",
+    "open_interest": 60,
+    "ev_per_contract_vs_ask": 0.0718,
+    "tier_units_now": 0.25,
+    "edge_vs_ask": 0.0859
+   },
+   {
+    "event": "KXNBAGAME-27JAN02BOSPOR",
+    "ticker": "KXNBAGAME-27JAN02BOSPOR-BOS",
+    "team": "Boston Celtics",
+    "opp": "Portland Trail Blazers",
+    "estA": 0.6298,
+    "estB": 0.5814,
+    "estC_neutral": 0.6679,
+    "p_model_3way": 0.6264,
+    "disagreement_3way": 0.0865,
+    "ask": 0.56,
+    "bid": 0.52,
+    "usable_mid": 0.54,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-05T03:00:00Z",
+    "open_interest": 4,
+    "ev_per_contract_vs_ask": 0.0491,
+    "tier_units_now": 0.25,
+    "edge_vs_ask": 0.0664
+   },
+   {
+    "event": "KXNBAGAME-26DEC30BOSCHI",
+    "ticker": "KXNBAGAME-26DEC30BOSCHI-CHI",
+    "team": "Chicago Bulls",
+    "opp": "Boston Celtics",
+    "estA": 0.2993,
+    "estB": 0.3547,
+    "estC_neutral": 0.2469,
+    "p_model_3way": 0.3003,
+    "disagreement_3way": 0.1078,
+    "ask": 0.24,
+    "bid": 0.23,
+    "usable_mid": 0.235,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-02T01:00:00Z",
+    "open_interest": 48,
+    "ev_per_contract_vs_ask": 0.0475,
+    "tier_units_now": 0.25,
+    "edge_vs_ask": 0.0603
+   },
+   {
+    "event": "KXNBAGAME-26DEC30PHIPHX",
+    "ticker": "KXNBAGAME-26DEC30PHIPHX-PHX",
+    "team": "Phoenix Suns",
+    "opp": "Philadelphia 76ers",
+    "estA": 0.5248,
+    "estB": 0.5,
+    "estC_neutral": 0.5381,
+    "p_model_3way": 0.521,
+    "disagreement_3way": 0.0381,
+    "ask": 0.46,
+    "bid": 0.45,
+    "usable_mid": 0.455,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-02T02:00:00Z",
+    "open_interest": 20,
+    "ev_per_contract_vs_ask": 0.0436,
+    "tier_units_now": 0.5,
+    "edge_vs_ask": 0.061
+   },
+   {
+    "event": "KXNBAGAME-26DEC29CHIATL",
+    "ticker": "KXNBAGAME-26DEC29CHIATL-CHI",
+    "team": "Chicago Bulls",
+    "opp": "Atlanta Hawks",
+    "estA": 0.3767,
+    "estB": 0.4128,
+    "estC_neutral": 0.3415,
+    "p_model_3way": 0.377,
+    "disagreement_3way": 0.0713,
+    "ask": 0.34,
+    "bid": 0.33,
+    "usable_mid": 0.335,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-01T00:00:00Z",
+    "open_interest": 616,
+    "ev_per_contract_vs_ask": 0.0213,
+    "tier_units_now": 0.5,
+    "edge_vs_ask": 0.037
+   },
+   {
+    "event": "KXNBAGAME-26DEC29MILOKC",
+    "ticker": "KXNBAGAME-26DEC29MILOKC-MIL",
+    "team": "Milwaukee Bucks",
+    "opp": "Oklahoma City Thunder",
+    "estA": 0.2417,
+    "estB": 0.314,
+    "estC_neutral": 0.1924,
+    "p_model_3way": 0.2493,
+    "disagreement_3way": 0.1216,
+    "ask": 0.23,
+    "bid": 0.22,
+    "usable_mid": 0.225,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-01T01:00:00Z",
+    "open_interest": 45,
+    "ev_per_contract_vs_ask": 0.0069,
+    "tier_units_now": 0.25,
+    "edge_vs_ask": 0.0193
+   },
+   {
+    "event": "KXNBAGAME-26DEC29BKNPOR",
+    "ticker": "KXNBAGAME-26DEC29BKNPOR-BKN",
+    "team": "Brooklyn Nets",
+    "opp": "Portland Trail Blazers",
+    "estA": 0.3438,
+    "estB": 0.3721,
+    "estC_neutral": 0.3085,
+    "p_model_3way": 0.3415,
+    "disagreement_3way": 0.0636,
+    "ask": 0.32,
+    "bid": 0.31,
+    "usable_mid": 0.315,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-01T03:00:00Z",
+    "open_interest": 278,
+    "ev_per_contract_vs_ask": 0.0062,
+    "tier_units_now": 0.25,
+    "edge_vs_ask": 0.0215
+   },
+   {
+    "event": "KXNBAGAME-26DEC31BKNSAC",
+    "ticker": "KXNBAGAME-26DEC31BKNSAC-SAC",
+    "team": "Sacramento Kings",
+    "opp": "Brooklyn Nets",
+    "estA": 0.4975,
+    "estB": 0.5116,
+    "estC_neutral": 0.507,
+    "p_model_3way": 0.5054,
+    "disagreement_3way": 0.0141,
+    "ask": 0.49,
+    "bid": 0.39,
+    "usable_mid": 0.44,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-02T23:00:00Z",
+    "open_interest": 1,
+    "ev_per_contract_vs_ask": -0.0021,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": 0.0154
+   },
+   {
+    "event": "KXNBAGAME-26DEC29HOULAL",
+    "ticker": "KXNBAGAME-26DEC29HOULAL-HOU",
+    "team": "Houston Rockets",
+    "opp": "Los Angeles Lakers",
+    "estA": 0.5555,
+    "estB": 0.4942,
+    "estC_neutral": 0.5765,
+    "p_model_3way": 0.5421,
+    "disagreement_3way": 0.0823,
+    "ask": 0.53,
+    "bid": 0.51,
+    "usable_mid": 0.52,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-01T03:30:00Z",
+    "open_interest": 43,
+    "ev_per_contract_vs_ask": -0.0054,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": 0.0121
+   },
+   {
+    "event": "KXNBAGAME-27JAN01DALHOU",
+    "ticker": "KXNBAGAME-27JAN01DALHOU-HOU",
+    "team": "Houston Rockets",
+    "opp": "Dallas Mavericks",
+    "estA": 0.6732,
+    "estB": 0.6512,
+    "estC_neutral": 0.7196,
+    "p_model_3way": 0.6813,
+    "disagreement_3way": 0.0685,
+    "ask": 0.68,
+    "bid": 0.63,
+    "usable_mid": 0.655,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-04T01:30:00Z",
+    "open_interest": 1,
+    "ev_per_contract_vs_ask": -0.0139,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": 0.0013
+   },
+   {
+    "event": "KXNBAGAME-26DEC29ORLCHA",
+    "ticker": "KXNBAGAME-26DEC29ORLCHA-ORL",
+    "team": "Orlando Magic",
+    "opp": "Charlotte Hornets",
+    "estA": 0.4327,
+    "estB": 0.5058,
+    "estC_neutral": 0.4076,
+    "p_model_3way": 0.4487,
+    "disagreement_3way": 0.0982,
+    "ask": 0.45,
+    "bid": 0.44,
+    "usable_mid": 0.445,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-01T00:00:00Z",
+    "open_interest": 60,
+    "ev_per_contract_vs_ask": -0.0186,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.0013
+   },
+   {
+    "event": "KXNBAGAME-26DEC31DENMIN",
+    "ticker": "KXNBAGAME-26DEC31DENMIN-DEN",
+    "team": "Denver Nuggets",
+    "opp": "Minnesota Timberwolves",
+    "estA": 0.5278,
+    "estB": 0.5291,
+    "estC_neutral": 0.5351,
+    "p_model_3way": 0.5307,
+    "disagreement_3way": 0.0072,
+    "ask": 0.54,
+    "bid": 0.5,
+    "usable_mid": 0.52,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-02T21:00:00Z",
+    "open_interest": 55,
+    "ev_per_contract_vs_ask": -0.0267,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.0093
+   },
+   {
+    "event": "KXNBAGAME-26DEC29ORLCHA",
+    "ticker": "KXNBAGAME-26DEC29ORLCHA-CHA",
+    "team": "Charlotte Hornets",
+    "opp": "Orlando Magic",
+    "estA": 0.568,
+    "estB": 0.4942,
+    "estC_neutral": 0.5924,
+    "p_model_3way": 0.5515,
+    "disagreement_3way": 0.0982,
+    "ask": 0.57,
+    "bid": 0.56,
+    "usable_mid": 0.565,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-01T00:00:00Z",
+    "open_interest": 24,
+    "ev_per_contract_vs_ask": -0.0356,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.0185
+   },
+   {
+    "event": "KXNBAGAME-26DEC29MILOKC",
+    "ticker": "KXNBAGAME-26DEC29MILOKC-OKC",
+    "team": "Oklahoma City Thunder",
+    "opp": "Milwaukee Bucks",
+    "estA": 0.7628,
+    "estB": 0.686,
+    "estC_neutral": 0.8076,
+    "p_model_3way": 0.7522,
+    "disagreement_3way": 0.1216,
+    "ask": 0.78,
+    "bid": 0.77,
+    "usable_mid": 0.775,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-01T01:00:00Z",
+    "open_interest": 46,
+    "ev_per_contract_vs_ask": -0.0398,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.0278
+   },
+   {
+    "event": "KXNBAGAME-26DEC29BKNPOR",
+    "ticker": "KXNBAGAME-26DEC29BKNPOR-POR",
+    "team": "Portland Trail Blazers",
+    "opp": "Brooklyn Nets",
+    "estA": 0.6558,
+    "estB": 0.6279,
+    "estC_neutral": 0.6915,
+    "p_model_3way": 0.6584,
+    "disagreement_3way": 0.0636,
+    "ask": 0.7,
+    "bid": 0.69,
+    "usable_mid": 0.695,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-01T03:00:00Z",
+    "open_interest": 69,
+    "ev_per_contract_vs_ask": -0.0563,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.0416
+   },
+   {
+    "event": "KXNBAGAME-26DEC31DENMIN",
+    "ticker": "KXNBAGAME-26DEC31DENMIN-MIN",
+    "team": "Minnesota Timberwolves",
+    "opp": "Denver Nuggets",
+    "estA": 0.4677,
+    "estB": 0.4709,
+    "estC_neutral": 0.4649,
+    "p_model_3way": 0.4678,
+    "disagreement_3way": 0.006,
+    "ask": 0.51,
+    "bid": 0.48,
+    "usable_mid": 0.495,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-02T21:00:00Z",
+    "open_interest": 22,
+    "ev_per_contract_vs_ask": -0.0597,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.0422
+   },
+   {
+    "event": "KXNBAGAME-26DEC29HOULAL",
+    "ticker": "KXNBAGAME-26DEC29HOULAL-LAL",
+    "team": "Los Angeles Lakers",
+    "opp": "Houston Rockets",
+    "estA": 0.4432,
+    "estB": 0.5058,
+    "estC_neutral": 0.4235,
+    "p_model_3way": 0.4575,
+    "disagreement_3way": 0.0823,
+    "ask": 0.5,
+    "bid": 0.48,
+    "usable_mid": 0.49,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-01T03:30:00Z",
+    "open_interest": 42,
+    "ev_per_contract_vs_ask": -0.06,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.0425
+   },
+   {
+    "event": "KXNBAGAME-27JAN01DALHOU",
+    "ticker": "KXNBAGAME-27JAN01DALHOU-DAL",
+    "team": "Dallas Mavericks",
+    "opp": "Houston Rockets",
+    "estA": 0.3295,
+    "estB": 0.3488,
+    "estC_neutral": 0.2804,
+    "p_model_3way": 0.3196,
+    "disagreement_3way": 0.0685,
+    "ask": 0.37,
+    "bid": 0.31,
+    "usable_mid": 0.34,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-04T01:30:00Z",
+    "open_interest": 0,
+    "ev_per_contract_vs_ask": -0.0668,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.0504
+   },
+   {
+    "event": "KXNBAGAME-26DEC29CHIATL",
+    "ticker": "KXNBAGAME-26DEC29CHIATL-ATL",
+    "team": "Atlanta Hawks",
+    "opp": "Chicago Bulls",
+    "estA": 0.624,
+    "estB": 0.5872,
+    "estC_neutral": 0.6585,
+    "p_model_3way": 0.6232,
+    "disagreement_3way": 0.0713,
+    "ask": 0.68,
+    "bid": 0.67,
+    "usable_mid": 0.675,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-01T00:00:00Z",
+    "open_interest": 14,
+    "ev_per_contract_vs_ask": -0.072,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.0568
+   },
+   {
+    "event": "KXNBAGAME-26DEC30BOSCHI",
+    "ticker": "KXNBAGAME-26DEC30BOSCHI-BOS",
+    "team": "Boston Celtics",
+    "opp": "Chicago Bulls",
+    "estA": 0.7057,
+    "estB": 0.6453,
+    "estC_neutral": 0.7531,
+    "p_model_3way": 0.7014,
+    "disagreement_3way": 0.1078,
+    "ask": 0.79,
+    "bid": 0.76,
+    "usable_mid": 0.775,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-02T01:00:00Z",
+    "open_interest": 122,
+    "ev_per_contract_vs_ask": -0.1002,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.0886
+   },
+   {
+    "event": "KXNBAGAME-26DEC30PHIPHX",
+    "ticker": "KXNBAGAME-26DEC30PHIPHX-PHI",
+    "team": "Philadelphia 76ers",
+    "opp": "Phoenix Suns",
+    "estA": 0.4713,
+    "estB": 0.5,
+    "estC_neutral": 0.4619,
+    "p_model_3way": 0.4778,
+    "disagreement_3way": 0.0381,
+    "ask": 0.57,
+    "bid": 0.56,
+    "usable_mid": 0.565,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-02T02:00:00Z",
+    "open_interest": 15,
+    "ev_per_contract_vs_ask": -0.1094,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.0922
+   },
+   {
+    "event": "KXNBAGAME-26DEC31MILATL",
+    "ticker": "KXNBAGAME-26DEC31MILATL-ATL",
+    "team": "Atlanta Hawks",
+    "opp": "Milwaukee Bucks",
+    "estA": 0.64,
+    "estB": 0.5814,
+    "estC_neutral": 0.6807,
+    "p_model_3way": 0.634,
+    "disagreement_3way": 0.0993,
+    "ask": 0.73,
+    "bid": 0.72,
+    "usable_mid": 0.725,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-02T20:00:00Z",
+    "open_interest": 16,
+    "ev_per_contract_vs_ask": -0.1098,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.096
+   },
+   {
+    "event": "KXNBAGAME-26DEC29PHISAC",
+    "ticker": "KXNBAGAME-26DEC29PHISAC-PHI",
+    "team": "Philadelphia 76ers",
+    "opp": "Sacramento Kings",
+    "estA": 0.6587,
+    "estB": 0.6337,
+    "estC_neutral": 0.6876,
+    "p_model_3way": 0.66,
+    "disagreement_3way": 0.0539,
+    "ask": 0.77,
+    "bid": 0.76,
+    "usable_mid": 0.765,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-01T03:00:00Z",
+    "open_interest": 62,
+    "ev_per_contract_vs_ask": -0.1224,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.11
+   },
+   {
+    "event": "KXNBAGAME-27JAN02BOSPOR",
+    "ticker": "KXNBAGAME-27JAN02BOSPOR-POR",
+    "team": "Portland Trail Blazers",
+    "opp": "Boston Celtics",
+    "estA": 0.371,
+    "estB": 0.4186,
+    "estC_neutral": 0.3321,
+    "p_model_3way": 0.3739,
+    "disagreement_3way": 0.0865,
+    "ask": 0.48,
+    "bid": 0.44,
+    "usable_mid": 0.46,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-05T03:00:00Z",
+    "open_interest": 23,
+    "ev_per_contract_vs_ask": -0.1236,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.1061
+   },
+   {
+    "event": "KXNBAGAME-26DEC31BKNSAC",
+    "ticker": "KXNBAGAME-26DEC31BKNSAC-BKN",
+    "team": "Brooklyn Nets",
+    "opp": "Sacramento Kings",
+    "estA": 0.4978,
+    "estB": 0.4884,
+    "estC_neutral": 0.493,
+    "p_model_3way": 0.4931,
+    "disagreement_3way": 0.0095,
+    "ask": 0.62,
+    "bid": 0.51,
+    "usable_mid": 0.565,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-02T23:00:00Z",
+    "open_interest": 6,
+    "ev_per_contract_vs_ask": -0.1434,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.1269
+   },
+   {
+    "event": "KXNBAGAME-26DEC28MINDEN",
+    "ticker": "KXNBAGAME-26DEC28MINDEN-DEN",
+    "team": "Denver Nuggets",
+    "opp": "Minnesota Timberwolves",
+    "estA": 0.5278,
+    "estB": 0.5291,
+    "estC_neutral": 0.5351,
+    "p_model_3way": 0.5307,
+    "disagreement_3way": 0.0072,
+    "ask": 0.66,
+    "bid": 0.65,
+    "usable_mid": 0.655,
+    "price_source": "live_book_mid",
+    "close_time": "2026-12-31T03:30:00Z",
+    "open_interest": 604.17,
+    "ev_per_contract_vs_ask": -0.145,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.1293
+   },
+   {
+    "event": "KXNBAGAME-27JAN03MEMORL",
+    "ticker": "KXNBAGAME-27JAN03MEMORL-MEM",
+    "team": "Memphis Grizzlies",
+    "opp": "Orlando Magic",
+    "estA": 0.3918,
+    "estB": 0.3837,
+    "estC_neutral": 0.3615,
+    "p_model_3way": 0.379,
+    "disagreement_3way": 0.0304,
+    "ask": 0.52,
+    "bid": 0.46,
+    "usable_mid": 0.49,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-05T23:00:00Z",
+    "open_interest": 0,
+    "ev_per_contract_vs_ask": -0.1585,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.141
+   },
+   {
+    "event": "KXNBAGAME-26DEC31MIAOKC",
+    "ticker": "KXNBAGAME-26DEC31MIAOKC-MIA",
+    "team": "Miami Heat",
+    "opp": "Oklahoma City Thunder",
+    "estA": 0.3568,
+    "estB": 0.3779,
+    "estC_neutral": 0.3342,
+    "p_model_3way": 0.3563,
+    "disagreement_3way": 0.0437,
+    "ask": 0.53,
+    "bid": 0.48,
+    "usable_mid": 0.505,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-03T01:00:00Z",
+    "open_interest": 9,
+    "ev_per_contract_vs_ask": -0.1911,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.1737
+   },
+   {
+    "event": "KXNBAGAME-26DEC31ORLIND",
+    "ticker": "KXNBAGAME-26DEC31ORLIND-IND",
+    "team": "Indiana Pacers",
+    "opp": "Orlando Magic",
+    "estA": 0.3598,
+    "estB": 0.3488,
+    "estC_neutral": 0.3266,
+    "p_model_3way": 0.3451,
+    "disagreement_3way": 0.0332,
+    "ask": 0.52,
+    "bid": 0.5,
+    "usable_mid": 0.51,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-02T20:00:00Z",
+    "open_interest": 17,
+    "ev_per_contract_vs_ask": -0.1924,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.1749
+   },
+   {
+    "event": "KXNBAGAME-26DEC29MIADAL",
+    "ticker": "KXNBAGAME-26DEC29MIADAL-DAL",
+    "team": "Dallas Mavericks",
+    "opp": "Miami Heat",
+    "estA": 0.3737,
+    "estB": 0.4012,
+    "estC_neutral": 0.3369,
+    "p_model_3way": 0.3706,
+    "disagreement_3way": 0.0642,
+    "ask": 0.56,
+    "bid": 0.55,
+    "usable_mid": 0.555,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-01T01:00:00Z",
+    "open_interest": 413,
+    "ev_per_contract_vs_ask": -0.2067,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.1894
+   },
+   {
+    "event": "KXNBAGAME-26DEC31LACCLE",
+    "ticker": "KXNBAGAME-26DEC31LACCLE-CLE",
+    "team": "Cleveland Cavaliers",
+    "opp": "LA Clippers",
+    "estA": 0.5465,
+    "estB": 0.5581,
+    "estC_neutral": 0.5628,
+    "p_model_3way": 0.5558,
+    "disagreement_3way": 0.0163,
+    "ask": 0.76,
+    "bid": 0.75,
+    "usable_mid": 0.755,
+    "price_source": "live_book_mid",
+    "close_time": "2027-01-02T20:00:00Z",
+    "open_interest": 6,
+    "ev_per_contract_vs_ask": -0.2169,
+    "tier_units_now": 0.0,
+    "edge_vs_ask": -0.2042
+   }
+  ],
+  "note": "Neutral-venue slate convention (HCA=0 / C at 0.5 home rate); ratings = latest team_stats snapshot (Tier-B full-season ESPN, games_played=82 semantics flagged L25); NO orders placed (offline)."
+ },
+ "duplicate_event_audit": {
+  "open_trades": 17,
+  "events_with_open": 15,
+  "multi_trade_events": {
+   "KXNBAGAME-26DEC29MIADAL": [
+    {
+     "id": 12,
+     "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+     "side": "yes",
+     "status": "executed",
+     "contracts": 10,
+     "price_usd": 0.47,
+     "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+     "event_ticker": "KXNBAGAME-26DEC29MIADAL"
+    },
+    {
+     "id": 18,
+     "ticker": "KXNBAGAME-26DEC29MIADAL-DAL",
+     "side": "no",
+     "status": "resting",
+     "contracts": 5,
+     "price_usd": 0.45,
+     "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+     "event_ticker": "KXNBAGAME-26DEC29MIADAL"
+    },
+    {
+     "id": 19,
+     "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+     "side": "yes",
+     "status": "resting",
+     "contracts": 5,
+     "price_usd": 0.47,
+     "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+     "event_ticker": "KXNBAGAME-26DEC29MIADAL"
+    }
+   ]
+  },
+  "same_ticker_duplicates": [
+   {
+    "id": 12,
+    "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+    "side": "yes",
+    "status": "executed",
+    "contracts": 10,
+    "price_usd": 0.47,
+    "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+    "event_ticker": "KXNBAGAME-26DEC29MIADAL"
+   },
+   {
+    "id": 19,
+    "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+    "side": "yes",
+    "status": "resting",
+    "contracts": 5,
+    "price_usd": 0.47,
+    "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+    "event_ticker": "KXNBAGAME-26DEC29MIADAL"
+   }
+  ]
+ },
+ "signals_with_outcomes": [
+  {
+   "id": 81,
+   "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "BET",
+   "side": "yes",
+   "model_prob": 0.26075,
+   "price_usd": 0.02,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.021372000000000002,
+   "cf_net_usd": -2.6715,
+   "cf_stake_usd": 2.5,
+   "gates_passed": 9,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 82,
+   "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "BET",
+   "side": "yes",
+   "model_prob": 0.48505,
+   "price_usd": 0.39,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.593347,
+   "cf_net_usd": 3.56,
+   "cf_stake_usd": 2.34,
+   "gates_passed": 9,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 83,
+   "ticker": "KXNBAGAME-26DEC25OKCMIN-MIN",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.50945,
+   "price_usd": 0.62,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.636492,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 84,
+   "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "BET",
+   "side": "yes",
+   "model_prob": 0.465425,
+   "price_usd": 0.36,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.37612799999999996,
+   "cf_net_usd": -2.2568,
+   "cf_stake_usd": 2.16,
+   "gates_passed": 8,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 85,
+   "ticker": "KXNBAGAME-26DEC26PHXDAL-DAL",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.5296000000000001,
+   "price_usd": 0.65,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.33407499999999996,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 6,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 86,
+   "ticker": "KXNBAGAME-26DEC26MEMLAC-MEM",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.583525,
+   "price_usd": 0.78,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.20798799999999998,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 87,
+   "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "BET",
+   "side": "yes",
+   "model_prob": 0.4013,
+   "price_usd": 0.25,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.263125,
+   "cf_net_usd": -2.6313,
+   "cf_stake_usd": 2.5,
+   "gates_passed": 9,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 88,
+   "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "BET",
+   "side": "yes",
+   "model_prob": 0.443525,
+   "price_usd": 0.37,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.613683,
+   "cf_net_usd": 3.682,
+   "cf_stake_usd": 2.22,
+   "gates_passed": 9,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 89,
+   "ticker": "KXNBAGAME-26DEC26CHAATL-ATL",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.5503,
+   "price_usd": 0.64,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.656128,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 90,
+   "ticker": "KXNBAGAME-26DEC26TORORL-TOR",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.46725,
+   "price_usd": 0.43,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.44715699999999997,
+   "cf_net_usd": -2.2358,
+   "cf_stake_usd": 2.15,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 91,
+   "ticker": "KXNBAGAME-26DEC26TORORL-ORL",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.5217750000000001,
+   "price_usd": 0.59,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.39306700000000006,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 92,
+   "ticker": "KXNBAGAME-26DEC26DETCHI-DET",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.60595,
+   "price_usd": 0.58,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.40294800000000003,
+   "cf_net_usd": 1.6117,
+   "cf_stake_usd": 2.32,
+   "gates_passed": 6,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 93,
+   "ticker": "KXNBAGAME-26DEC26DETCHI-CHI",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.383475,
+   "price_usd": 0.44,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.457248,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 94,
+   "ticker": "KXNBAGAME-26DEC27INDDEN-IND",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.3449,
+   "price_usd": 0.37,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.386317,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 95,
+   "ticker": "KXNBAGAME-26DEC27INDDEN-DEN",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.640125,
+   "price_usd": 0.66,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.32429199999999997,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 96,
+   "ticker": "KXNBAGAME-26DEC27PORDET-POR",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.410175,
+   "price_usd": 0.44,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.457248,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 6,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 97,
+   "ticker": "KXNBAGAME-26DEC27PORDET-DET",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.578925,
+   "price_usd": 0.58,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.40294800000000003,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 6,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 98,
+   "ticker": "KXNBAGAME-26DEC27MEMLAL-MEM",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.3946,
+   "price_usd": 0.43,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.44715699999999997,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 8,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 99,
+   "ticker": "KXNBAGAME-26DEC27MEMLAL-LAL",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.579975,
+   "price_usd": 0.62,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.363508,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 8,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 100,
+   "ticker": "KXNBAGAME-26DEC27PHILAC-PHI",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.5966,
+   "price_usd": 0.75,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.236875,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 101,
+   "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "BET",
+   "side": "yes",
+   "model_prob": 0.38205,
+   "price_usd": 0.29,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.304413,
+   "cf_net_usd": -2.4354,
+   "cf_stake_usd": 2.32,
+   "gates_passed": 9,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 102,
+   "ticker": "KXNBAGAME-26DEC27CHAMIA-MIA",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.5597,
+   "price_usd": 0.67,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.685477,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 103,
+   "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "BET",
+   "side": "yes",
+   "model_prob": 0.429025,
+   "price_usd": 0.35,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.634075,
+   "cf_net_usd": 4.4385,
+   "cf_stake_usd": 2.45,
+   "gates_passed": 9,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 104,
+   "ticker": "KXNBAGAME-26DEC27MILORL-ORL",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.654525,
+   "price_usd": 0.76,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.227232,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 6,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 105,
+   "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "BET",
+   "side": "yes",
+   "model_prob": 0.33025,
+   "price_usd": 0.27,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.283797,
+   "cf_net_usd": -2.5542,
+   "cf_stake_usd": 2.43,
+   "gates_passed": 8,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 106,
+   "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "BET",
+   "side": "yes",
+   "model_prob": 0.42412500000000003,
+   "price_usd": 0.29,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.695587,
+   "cf_net_usd": 5.5646,
+   "cf_stake_usd": 2.32,
+   "gates_passed": 8,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 107,
+   "ticker": "KXNBAGAME-26DEC27OKCHOU-HOU",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.5706249999999999,
+   "price_usd": 0.72,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.734112,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 6,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 134,
+   "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.490425,
+   "price_usd": 0.43,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.44715699999999997,
+   "cf_net_usd": -2.2358,
+   "cf_stake_usd": 2.15,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 135,
+   "ticker": "KXNBAGAME-26DEC26PHXDAL-DAL",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.49460000000000004,
+   "price_usd": 0.6,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.38320000000000004,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 6,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 136,
+   "ticker": "KXNBAGAME-26DEC26MEMLAC-MEM",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.583525,
+   "price_usd": 0.76,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.227232,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 137,
+   "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.4113,
+   "price_usd": 0.25,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.263125,
+   "cf_net_usd": -2.6313,
+   "cf_stake_usd": 2.5,
+   "gates_passed": 8,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 138,
+   "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.433525,
+   "price_usd": 0.35,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.634075,
+   "cf_net_usd": 4.4385,
+   "cf_stake_usd": 2.45,
+   "gates_passed": 8,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 139,
+   "ticker": "KXNBAGAME-26DEC26CHAATL-ATL",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.5603,
+   "price_usd": 0.66,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.675708,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 140,
+   "ticker": "KXNBAGAME-26DEC26TORORL-TOR",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "BET",
+   "side": "yes",
+   "model_prob": 0.46225,
+   "price_usd": 0.41,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.426933,
+   "cf_net_usd": -2.5616,
+   "cf_stake_usd": 2.46,
+   "gates_passed": 10,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 141,
+   "ticker": "KXNBAGAME-26DEC26TORORL-ORL",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.5317750000000001,
+   "price_usd": 0.6,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.38320000000000004,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 8,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 142,
+   "ticker": "KXNBAGAME-26DEC26DETCHI-DET",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.6209500000000001,
+   "price_usd": 0.6,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.38320000000000004,
+   "cf_net_usd": 1.5328,
+   "cf_stake_usd": 2.4,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 143,
+   "ticker": "KXNBAGAME-26DEC26DETCHI-CHI",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.373475,
+   "price_usd": 0.41,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.426933,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 8,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 144,
+   "ticker": "KXNBAGAME-26DEC27INDDEN-IND",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.3349,
+   "price_usd": 0.33,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.34547700000000003,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 145,
+   "ticker": "KXNBAGAME-26DEC27INDDEN-DEN",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.660125,
+   "price_usd": 0.68,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.30476799999999993,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 146,
+   "ticker": "KXNBAGAME-26DEC27PORDET-POR",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.405175,
+   "price_usd": 0.44,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.457248,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 147,
+   "ticker": "KXNBAGAME-26DEC27PORDET-DET",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.578925,
+   "price_usd": 0.59,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.39306700000000006,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 6,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 148,
+   "ticker": "KXNBAGAME-26DEC27MEMLAL-MEM",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.3896,
+   "price_usd": 0.4,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.4168,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 149,
+   "ticker": "KXNBAGAME-26DEC27MEMLAL-LAL",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.594975,
+   "price_usd": 0.63,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.35368299999999997,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 8,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 150,
+   "ticker": "KXNBAGAME-26DEC27PHILAC-PHI",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.5966,
+   "price_usd": 0.75,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.236875,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 151,
+   "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.38205,
+   "price_usd": 0.29,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.304413,
+   "cf_net_usd": -2.4354,
+   "cf_stake_usd": 2.32,
+   "gates_passed": 8,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 152,
+   "ticker": "KXNBAGAME-26DEC27CHAMIA-MIA",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.5847,
+   "price_usd": 0.71,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.724413,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 153,
+   "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.409025,
+   "price_usd": 0.3,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.6852999999999999,
+   "cf_net_usd": 5.4824,
+   "cf_stake_usd": 2.4,
+   "gates_passed": 8,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 154,
+   "ticker": "KXNBAGAME-26DEC27MILORL-ORL",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.654525,
+   "price_usd": 0.75,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.236875,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 6,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 155,
+   "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.33525,
+   "price_usd": 0.27,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.283797,
+   "cf_net_usd": -2.5542,
+   "cf_stake_usd": 2.43,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 156,
+   "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.42412500000000003,
+   "price_usd": 0.3,
+   "outcome": "yes",
+   "won": true,
+   "net_per_contract": 0.6852999999999999,
+   "cf_net_usd": 5.4824,
+   "cf_stake_usd": 2.4,
+   "gates_passed": 7,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  },
+  {
+   "id": 157,
+   "ticker": "KXNBAGAME-26DEC27OKCHOU-HOU",
+   "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "decision": "REJECT",
+   "side": "yes",
+   "model_prob": 0.565625,
+   "price_usd": 0.72,
+   "outcome": "no",
+   "won": false,
+   "net_per_contract": -0.734112,
+   "cf_net_usd": 0.0,
+   "cf_stake_usd": 0.0,
+   "gates_passed": 6,
+   "provenance": "kalshi_resolution:kalshi_demo_poll"
+  }
+ ]
+}

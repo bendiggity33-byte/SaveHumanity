@@ -172,6 +172,32 @@ def evaluate_candidate(cfg: Config, *, market: dict, model_prob: float,
             "gates": gates, "decision": decision, "order_plan": plan}
 
 
+
+def has_open_event_position(conn, ticker: str) -> bool:
+    """True if ANY open trade exists on this ticker or either leg of its
+    event (session sh0c8e5cc2 defect fix).
+
+    The integrated cycle previously passed duplicate_open_order=False
+    unconditionally and only deduped on its own deterministic
+    client_order_id -- so it placed trades #18 (DAL NO) and #19 (MIA YES)
+    on the SAME event already held via trade #12 (MIA YES, slate v1):
+    triple exposure to one game. market_slate.emit_signal already had the
+    event-level guard (_open_position_in_event); this helper gives the
+    cycle the same protection, keyed on ticker -> markets.event_ticker.
+    """
+    from .db import OPEN_TRADE_STATUSES, open_status_sql
+    if conn.execute("SELECT 1 FROM trades WHERE ticker=? AND "
+                    + open_status_sql("status") + " LIMIT 1",
+                    (ticker, *OPEN_TRADE_STATUSES)).fetchone():
+        return True
+    row = conn.execute("SELECT event_ticker FROM markets WHERE ticker=?",
+                       (ticker,)).fetchone()
+    if row and row[0]:
+        from .market_slate import _open_position_in_event
+        return _open_position_in_event(conn, row[0])
+    return False
+
+
 def _md_table(headers: list[str], rows: list[list]) -> str:
     out = ["| " + " | ".join(headers) + " |",
            "|" + "---|" * len(headers)]
@@ -462,6 +488,7 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
         m_age = max(0.0, (now_ts - float(c["retrieved_at"])) / 3600.0) if c.get("retrieved_at") else 999.0
         prov_ok = bool(c.get("market_source")) and "sample" not in str(c.get("market_source")).lower() \
             and "seed" not in str(c.get("market_source")).lower()
+        dup_event = has_open_event_position(conn, ticker)
         evd = evaluate_candidate(
             cfg, market=market, model_prob=float(c["model_prob"]),
             disagreement=float(c["disagreement"] or 0.15), n_sims=int(c["n_sims"] or 0),
@@ -469,11 +496,11 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
             provenance_ok=prov_ok,
             provenance_reasons=[] if prov_ok else ["market source missing/sample"],
             exposure_after_fraction=0.0, units_used_today=units_used,
-            duplicate_open_order=False, execution_ready=execution_ready,
+            duplicate_open_order=dup_event, execution_ready=execution_ready,
             event_integrity=(True, "stored two-leg market row"))
         dec = evd["decision"]
         coid = client_order_id(STRATEGY_ID, ticker)
-        dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", (coid,)).fetchone() is not None
+        dup = dup_event or conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", (coid,)).fetchone() is not None
         if dec["decision"] == "BET" and not dup:
             summary["bet_decisions"] += 1
             units_used += float(evd["sizing"]["units"])

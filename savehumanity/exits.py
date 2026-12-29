@@ -158,7 +158,20 @@ def apply_exit(conn, trade, decision: dict, *, current_held_price: float,
             return {"trade_id": fresh["id"], "action": "EXIT_FAILED", "rule": decision["rule"],
                     "reason": f"sell failed: {e}; trade left open for retry"}
     # Held-side convention: realized PnL = (exit - entry) * contracts either side.
+    # Fee annotation (session sh0c8e5cc2, following #274 fee audit): stored
+    # pnl_usd remains the gross mark-based figure for frozen-history
+    # compatibility, but every exit now also ledger-records estimated taker
+    # fees (entry+exit, primary-source schedule) and the fee-adjusted net,
+    # so no future audit has to re-derive "gross vs net" from exit text.
     realized = round((current_held_price - entry) * contracts, 2)
+    fees_est = None
+    try:
+        from .kalshi_fees__sh22b68fa5 import taker_fee_usd
+        if 0.0 < entry < 1.0 and 0.0 < float(current_held_price) < 1.0 and contracts > 0:
+            fees_est = round(float(taker_fee_usd(str(entry), contracts)
+                                   + taker_fee_usd(str(float(current_held_price)), contracts)), 4)
+    except Exception:  # noqa: BLE001 - annotation must never block an exit
+        fees_est = None
     now = time.time()
     conn.execute("UPDATE trades SET status='closed', exit_reason=?, pnl_usd=?, settled_at=? WHERE id=?",
                  (decision["reason"] + f" [exit_coid={exit_coid}]", realized, now, fresh["id"]))
@@ -167,9 +180,15 @@ def apply_exit(conn, trade, decision: dict, *, current_held_price: float,
                                 "rule": decision["rule"], "exit_price": round(current_held_price, 4),
                                 "entry_price": entry, "contracts": contracts,
                                 "realized_pnl_usd": realized, "client_order_id": exit_coid,
-                                "kalshi_order_id": kalshi_oid}, ts=now)
+                                "kalshi_order_id": kalshi_oid,
+                                "fees_est_usd": fees_est,
+                                "realized_net_fee_adj_usd": (round(realized - fees_est, 4)
+                                                             if fees_est is not None else None)}, ts=now)
     return {"trade_id": fresh["id"], "action": "EXIT", "rule": decision["rule"],
             "exit_price": round(current_held_price, 4), "realized_pnl_usd": realized,
+            "fees_est_usd": fees_est,
+            "realized_net_fee_adj_usd": (round(realized - fees_est, 4)
+                                         if fees_est is not None else None),
             "exit_client_order_id": exit_coid, "kalshi_order_id": kalshi_oid}
 
 

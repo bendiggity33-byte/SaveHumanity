@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2392,
+  "count": 2414,
   "files": [
     {
       "bytes": 359,
@@ -211,6 +211,13 @@
       "path": ".github/workflows/kalshi4-live-cycle__sh726d6842.yml",
       "sha256": "9d7d287efb463af39fd0625b192c4a04f207c07538c4b45126cc581da1364d80",
       "unique_id": "sh-9d7d287efb463af3"
+    },
+    {
+      "bytes": 2583,
+      "logical_name": ".github/workflows/kalshi40-cycle__sh0c8e5cc2.yml",
+      "path": ".github/workflows/kalshi40-cycle__sh0c8e5cc2.yml",
+      "sha256": "1af661aaf814ad27d9c0a76e51888ef6662da06e45dd8c2a24b5ca57417781ae",
+      "unique_id": "sh-1af661aaf814ad27"
     },
     {
       "bytes": 1047,
@@ -640,11 +647,11 @@
       "unique_id": "sh-9902085b4025db28"
     },
     {
-      "bytes": 16346,
+      "bytes": 17842,
       "logical_name": "PROJECT_BOARD.md",
       "path": "PROJECT_BOARD.md",
-      "sha256": "26b385457cdacb15444e73f8a9dbb1e29da09e04cd66d17da6e5136864f6eaf2",
-      "unique_id": "sh-26b385457cdacb15"
+      "sha256": "e40051ea773a35fa0d233c7e085e7629bc2dfd050239fadac2371d57906336dd",
+      "unique_id": "sh-e40051ea773a35fa"
     },
     {
       "bytes": 44540,
@@ -694,6 +701,13 @@
       "path": "SESSION_LOG__sh0672a977.md",
       "sha256": "3609b4efffc9ba6066332f30a720fabb0d33c3b201303444c2beb9fac954f29d",
       "unique_id": "sh-3609b4efffc9ba60"
+    },
+    {
+      "bytes": 7463,
+      "logical_name": "SESSION_LOG__sh0c8e5cc2.md",
+      "path": "SESSION_LOG__sh0c8e5cc2.md",
+      "sha256": "cd761d12ab765688159d91aea6bbb029f210163dc443baa3b7a3e83f349c81c4",
+      "unique_id": "sh-cd761d12ab765688"
     },
     {
       "bytes": 3069,
@@ -6569,6 +6583,34 @@
       "unique_id": "sh-f7f7117159b0556e"
     },
     {
+      "bytes": 90549,
+      "logical_name": "data/kalshi40_sh0c8e5cc2__payload.json",
+      "path": "data/kalshi40_sh0c8e5cc2__payload.json",
+      "sha256": "9b0a6639a1004ba589649564071cb6d07cb25f6cd54daed7055fa441fbf44529",
+      "unique_id": "sh-9b0a6639a1004ba5"
+    },
+    {
+      "bytes": 87497,
+      "logical_name": "data/kalshi40_sh0c8e5cc2__payload__v1-superseded.json",
+      "path": "data/kalshi40_sh0c8e5cc2__payload__v1-superseded.json",
+      "sha256": "9e6baa37abdab6e7d4402d918d67b462efe848a04fdf344c418ab25c3bc712bd",
+      "unique_id": "sh-9e6baa37abdab6e7"
+    },
+    {
+      "bytes": 90542,
+      "logical_name": "data/kalshi40_sh0c8e5cc2__payload__v3-superseded.json",
+      "path": "data/kalshi40_sh0c8e5cc2__payload__v3-superseded.json",
+      "sha256": "d3b5b28fe85a30fd68ba0e9566ddad181de029456a9052882c5ad43b1277ba02",
+      "unique_id": "sh-d3b5b28fe85a30fd"
+    },
+    {
+      "bytes": 90541,
+      "logical_name": "data/kalshi40_sh0c8e5cc2__payload__v4-superseded.json",
+      "path": "data/kalshi40_sh0c8e5cc2__payload__v4-superseded.json",
+      "sha256": "8728b9813271c5bef8c4cc047efec7b6bf0e2d294bf8b40b70942ee87e8f54aa",
+      "unique_id": "sh-8728b9813271c5be"
+    },
+    {
       "bytes": 170440,
       "logical_name": "data/kalshi4_726d6842__payload.json",
       "path": "data/kalshi4_726d6842__payload.json",
@@ -8697,6 +8739,13 @@
       "unique_id": "sh-ee931ad427163076"
     },
     {
+      "bytes": 7850,
+      "logical_name": "docs/sh0c8e5cc2__dashboard.html",
+      "path": "docs/sh0c8e5cc2__dashboard.html",
+      "sha256": "461cfaefcc703354646ac9de8a30174581bb52658d1fae9e7524cbaefac010e5",
+      "unique_id": "sh-461cfaefcc703354"
+    },
+    {
       "bytes": 4506,
       "logical_name": "docs/sh2_dashboard.html",
       "path": "docs/sh2_dashboard.html",
@@ -8921,11 +8970,11 @@
       "unique_id": "sh-9d9b642539311f29"
     },
     {
-      "bytes": 0,
+      "bytes": 2324,
       "logical_name": "pipeline_summary.json",
       "path": "pipeline_summary.json",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "unique_id": "sh-e3b0c44298fc1c14"
+      "sha256": "09548a924e7a8212059fea09d5e7dccce8f4d1f58e1c97fa7b21abde8c1a997b",
+      "unique_id": "sh-09548a924e7a8212"
     },
     {
       "bytes": 2425,
@@ -9250,6 +9299,13 @@
       "unique_id": "sh-62c717bd1af98d86"
     },
     {
+      "bytes": 1854,
+      "logical_name": "reports/STRATEGY_LEADERBOARD__sh0c8e5cc2.md",
+      "path": "reports/STRATEGY_LEADERBOARD__sh0c8e5cc2.md",
+      "sha256": "d150c26453f13f6cda3a905bbe6216f1b3ad89fa7cfc6c33271d5be2fbdac3eb",
+      "unique_id": "sh-d150c26453f13f6c"
+    },
+    {
       "bytes": 5800,
       "logical_name": "reports/STRATEGY_LEADERBOARD__sh4b843912.md",
       "path": "reports/STRATEGY_LEADERBOARD__sh4b843912.md",
@@ -9304,6 +9360,20 @@
       "path": "reports/TRADE_ANALYSIS_STRATEGY_RESEARCH__ea3c7a92.md",
       "sha256": "17d2c69682359abfe48bc2c60ead9ffda7fb4f2ea3783e012f380c5e068dd766",
       "unique_id": "sh-17d2c69682359abf"
+    },
+    {
+      "bytes": 14147,
+      "logical_name": "reports/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh0c8e5cc2.md",
+      "path": "reports/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh0c8e5cc2.md",
+      "sha256": "e962f91e6504d32c8e577b7f3702fe1169bf7b06919fe5cd661e556c98709bea",
+      "unique_id": "sh-e962f91e6504d32c"
+    },
+    {
+      "bytes": 13659,
+      "logical_name": "reports/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh0c8e5cc2__v1-superseded.md",
+      "path": "reports/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh0c8e5cc2__v1-superseded.md",
+      "sha256": "772c7345ab57c8b03481204320871c70a2c53fd4c629230ec0d3033984eacae7",
+      "unique_id": "sh-772c7345ab57c8b0"
     },
     {
       "bytes": 13724,
@@ -11868,11 +11938,11 @@
       "unique_id": "sh-fb9aea7e8b2621af"
     },
     {
-      "bytes": 30667,
+      "bytes": 31955,
       "logical_name": "savehumanity/cycle__sh9531e0ea.py",
       "path": "savehumanity/cycle__sh9531e0ea.py",
-      "sha256": "4e223f84393ea7f9343b84a8de4026e89717f85343db8687d5f2e70ae4c75e3b",
-      "unique_id": "sh-4e223f84393ea7f9"
+      "sha256": "896a8cde4ad685d99b2976437950867661b9b85b6c6bcb87b4dc060303412102",
+      "unique_id": "sh-896a8cde4ad685d9"
     },
     {
       "bytes": 17827,
@@ -11903,11 +11973,11 @@
       "unique_id": "sh-8f2d4343fc556f8e"
     },
     {
-      "bytes": 16147,
+      "bytes": 17397,
       "logical_name": "savehumanity/exits.py",
       "path": "savehumanity/exits.py",
-      "sha256": "2ace42ebac16315895bbf508fae6a5931fdec4eb80aa8213b7ee78379313f315",
-      "unique_id": "sh-2ace42ebac163158"
+      "sha256": "355df784aa598bd45ead3d82dfca52f76a5ed141f2a8c7f9d6d8200ba20fe278",
+      "unique_id": "sh-355df784aa598bd4"
     },
     {
       "bytes": 8249,
@@ -11957,6 +12027,13 @@
       "path": "savehumanity/ids.py",
       "sha256": "78436c79eb0a0932dc21f6f0381f3ba2551d1b1edd2c70ed95066ee197ba1c32",
       "unique_id": "sh-78436c79eb0a0932"
+    },
+    {
+      "bytes": 93688,
+      "logical_name": "savehumanity/kalshi40_0c8e5cc2.py",
+      "path": "savehumanity/kalshi40_0c8e5cc2.py",
+      "sha256": "7e585b0edda9b5e58e17c01627347610ceb4b648b5fb46b65af4afdcaf00cc4d",
+      "unique_id": "sh-7e585b0edda9b5e5"
     },
     {
       "bytes": 66178,
@@ -15697,6 +15774,76 @@
       "unique_id": "sh-859f352c8d7c3015"
     },
     {
+      "bytes": 1794,
+      "logical_name": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v1.json",
+      "path": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v1.json",
+      "sha256": "fe80a831ffa6917c5887f0fd17edb7130d0119a9bd3c4ec7d6cadb76bad7165f",
+      "unique_id": "sh-fe80a831ffa6917c"
+    },
+    {
+      "bytes": 102,
+      "logical_name": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v1.json.sha256",
+      "path": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v1.json.sha256",
+      "sha256": "5792d23df7bdb8932e029585a4a8aee6edeea126cb974f4effefc2970bf5f342",
+      "unique_id": "sh-5792d23df7bdb893"
+    },
+    {
+      "bytes": 2142,
+      "logical_name": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v2.json",
+      "path": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v2.json",
+      "sha256": "0468af98cd995a35228e8fe8c9f5854da14999dc3f30ff00bff07fb0e524c624",
+      "unique_id": "sh-0468af98cd995a35"
+    },
+    {
+      "bytes": 102,
+      "logical_name": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v2.json.sha256",
+      "path": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v2.json.sha256",
+      "sha256": "e64f334bdeebfe4607188801f4393531dd4ae4603426e2e4e643efbae00713b5",
+      "unique_id": "sh-e64f334bdeebfe46"
+    },
+    {
+      "bytes": 2610,
+      "logical_name": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v3.json",
+      "path": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v3.json",
+      "sha256": "4d0233ab16703a787c0023d32ce19adadee57246029c752c7a65d88cf3154761",
+      "unique_id": "sh-4d0233ab16703a78"
+    },
+    {
+      "bytes": 102,
+      "logical_name": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v3.json.sha256",
+      "path": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v3.json.sha256",
+      "sha256": "270a59614df43da8c2561cc81b4ab9f97dd306451519e06afe1c57596581e846",
+      "unique_id": "sh-270a59614df43da8"
+    },
+    {
+      "bytes": 2822,
+      "logical_name": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v4.json",
+      "path": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v4.json",
+      "sha256": "ef5cbc0c46583aa046d5c2ee55d176c400a58fc2b0039f9fabe0ca79b63b81e9",
+      "unique_id": "sh-ef5cbc0c46583aa0"
+    },
+    {
+      "bytes": 102,
+      "logical_name": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v4.json.sha256",
+      "path": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v4.json.sha256",
+      "sha256": "2cefd5b5a824567205a405f5810a6e434886e9a4d72a89760a7be1cab9d8fbda",
+      "unique_id": "sh-2cefd5b5a8245672"
+    },
+    {
+      "bytes": 3120,
+      "logical_name": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v5.json",
+      "path": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v5.json",
+      "sha256": "7f13404e8e156368caaa651361356ea908c59f21152fec50b6020aac462b30a0",
+      "unique_id": "sh-7f13404e8e156368"
+    },
+    {
+      "bytes": 102,
+      "logical_name": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v5.json.sha256",
+      "path": "strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v5.json.sha256",
+      "sha256": "b5922e557c823632ab49610a66de84826cae5d40070e1996b184338e5f478f46",
+      "unique_id": "sh-b5922e557c823632"
+    },
+    {
       "bytes": 2468,
       "logical_name": "strategies/prereg/STRAT-A_full_game_simulation_basketball__PREREG_v1.json",
       "path": "strategies/prereg/STRAT-A_full_game_simulation_basketball__PREREG_v1.json",
@@ -16292,6 +16439,13 @@
       "unique_id": "sh-a872b7ec93277600"
     },
     {
+      "bytes": 12190,
+      "logical_name": "tests/test_kalshi40_sh0c8e5cc2.py",
+      "path": "tests/test_kalshi40_sh0c8e5cc2.py",
+      "sha256": "fb9713d26df17317b57578edd8915536a61feccca77e4977f82cf0f9ded7086b",
+      "unique_id": "sh-fb9713d26df17317"
+    },
+    {
       "bytes": 11286,
       "logical_name": "tests/test_kalshi4_726d6842.py",
       "path": "tests/test_kalshi4_726d6842.py",
@@ -16855,13 +17009,6 @@
     },
     {
       "paths": [
-        "docs/.nojekyll",
-        "pipeline_summary.json"
-      ],
-      "unique_id": "sh-e3b0c44298fc1c14"
-    },
-    {
-      "paths": [
         "reports/DAILY_SLATE.md",
         "reports/snapshots/DAILY_SLATE__sh-8d44e8f52e2d8bd5.md"
       ],
@@ -17051,7 +17198,7 @@
     },
     {
       "paths": [
-        "pipeline_summary.json",
+        "docs/.nojekyll",
         "tools/__init__.py"
       ],
       "unique_id": "sh-e3b0c44298fc1c14"
