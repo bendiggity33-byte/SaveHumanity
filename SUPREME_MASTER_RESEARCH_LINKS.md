@@ -8,6 +8,20 @@ _Single entry point to every resource in this project. Each file carries a uniqu
 - Actions: [https://github.com/bendiggity33-byte/SaveHumanity/actions](https://github.com/bendiggity33-byte/SaveHumanity/actions)
 - Dashboard (Pages, when enabled): https://bendiggity33-byte.github.io/SaveHumanity/
 
+## Kalshi github 4.0 session (arena/6599e5d6-savehumanity, 2026-12-29) — latest
+
+| Resource | What it is |
+|----------|------------|
+| [reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh6599e5d6.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/6599e5d6-savehumanity/reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh6599e5d6.md) | Session trade analysis: read-host 410 fix, per-category coverage/realized ROI, gate sweep, suggestions, flagged-for-review, checkpoint. |
+| [reports/CATEGORY_LEADERBOARD__sh6599e5d6.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/6599e5d6-savehumanity/reports/CATEGORY_LEADERBOARD__sh6599e5d6.md) | Per-category markets/ticks/resolutions, settled W-L, realized PnL/ROI, market calibration, gate-count sweep. |
+| [data/category_leaderboard__sh6599e5d6.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/6599e5d6-savehumanity/data/category_leaderboard__sh6599e5d6.json) | Machine-readable replay + sweep payload. |
+| [data/readhost_probe__sh6599e5d6.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/6599e5d6-savehumanity/data/readhost_probe__sh6599e5d6.json) | Live read-host probe evidence (exchange status, open/settled samples). |
+| [savehumanity/category_models.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/6599e5d6-savehumanity/savehumanity/category_models.py) | Category estimators (weather/culture/polls/mentions/numeric), gate profiles, settled replay, `--mode categories` cycle. |
+| [savehumanity/kalshi_client.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/6599e5d6-savehumanity/savehumanity/kalshi_client.py) | Demo client with automatic read/trade host routing (2026-12-28 split) + GET 410 fallback. |
+| [tests/test_kalshi_read_host_routing__sh6599e5d6.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/6599e5d6-savehumanity/tests/test_kalshi_read_host_routing__sh6599e5d6.py) | Routing + fail-closed tests. |
+| [tests/test_category_models__sh6599e5d6.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/6599e5d6-savehumanity/tests/test_category_models__sh6599e5d6.py) | Estimator/gate/replay/cycle tests. |
+| [.github/workflows/savehumanity-v4-cycle__sh4b843912.yml](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/6599e5d6-savehumanity/.github/workflows/savehumanity-v4-cycle__sh4b843912.yml) | Canonical v4 cycle (auth-check → collect/live → tournament → categories → tests → commit-back). |
+
 ## Every file (click through)
 
 - `SH-8f639b9faacbb05561b37289` [.gitattributes](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d6aa0ec7-savehumanity/.gitattributes)

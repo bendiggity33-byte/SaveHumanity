@@ -6,9 +6,26 @@ import os
 from dataclasses import dataclass, field
 
 # --- Kalshi (DEMO ONLY — real-money trading is hard-disabled) ---
+# Read/write host split (Kalshi breaking change, 2026-12-28): the demo
+# TRADING host external-api.demo.kalshi.co stopped accepting REST GETs
+# (HTTP 410 read_endpoint_moved). Every GET — public market data AND
+# authenticated account reads (balance/positions/orders/fills) — now goes
+# to the dedicated READ host; POST/PUT/DELETE stay on the TRADING host.
+# The shared host demo-api.kalshi.co accepts both. Client routing is
+# automatic (mirrors Kalshi SDK >=3.42.0); see kalshi_client.KalshiClient.
+# Source: https://docs.kalshi.com/getting_started/api_environments (2026-12-28)
+KALSHI_DEMO_READ_BASE_URL = "https://external-api-read.demo.kalshi.co/trade-api/v2"
+KALSHI_DEMO_TRADE_BASE_URL = "https://external-api.demo.kalshi.co/trade-api/v2"
+KALSHI_DEMO_SHARED_BASE_URL = "https://demo-api.kalshi.co/trade-api/v2"
+KALSHI_DEMO_READ_BASE_URLS = [KALSHI_DEMO_READ_BASE_URL]
+KALSHI_DEMO_TRADE_BASE_URLS = [KALSHI_DEMO_TRADE_BASE_URL]
+# Backward-compatible allowlist: [0] remains the historical default
+# (trading) base so existing callers/tests are unchanged; the read host
+# is included so provenance/validation url checks accept read-host URLs.
 KALSHI_DEMO_BASE_URLS = [
-    "https://external-api.demo.kalshi.co/trade-api/v2",
-    "https://demo-api.kalshi.co/trade-api/v2",
+    KALSHI_DEMO_TRADE_BASE_URL,
+    KALSHI_DEMO_SHARED_BASE_URL,
+    KALSHI_DEMO_READ_BASE_URL,
 ]
 KALSHI_DEMO_WS_URLS = [
     "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",

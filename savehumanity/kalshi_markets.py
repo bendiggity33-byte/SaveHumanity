@@ -198,8 +198,16 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
     # new per-series universe recovery and per-series failure isolation.
     from .sports_data import record_ingestion
     raw_payload = json.dumps(raw, sort_keys=True, separators=(",", ":")).encode()
+    # GET /markets is served by the READ host since 2026-12-28; record the
+    # URL actually fetched when the client exposes its routing bases.
+    fetch_base = getattr(client, "read_base_url", None) or base_url
+    try:
+        from .kalshi_client import _assert_demo_base_url as _assert_fetch_base
+        fetch_base = _assert_fetch_base(fetch_base)
+    except Exception:
+        fetch_base = base_url
     ingestion = record_ingestion(
-        conn, "kalshi_demo", f"{base_url.rstrip('/')}/markets", raw_payload,
+        conn, "kalshi_demo", f"{fetch_base.rstrip('/')}/markets", raw_payload,
         "kalshi_demo_markets", len(raw), f"pages={pages};truncated={truncated}",
         retrieved_at=ts)
     summary["kalshi_market_payload_sha256"] = ingestion["sha256"]
@@ -253,7 +261,18 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
     return n
 
 
-def ingest_resolutions(conn, client, cfg: Config, summary: dict, max_pages: int = 3) -> int:
+PRIORITY_SETTLEMENT_SERIES = (
+    # Full-game sports series whose settlements actually settle our
+    # signals/trades. The global settled listing pages newest-first and is
+    # crowded out by 15-minute FX contracts (session arena/6599e5d6 audit:
+    # 600 stored resolutions, 0 matching any traded NBA ticker), so
+    # per-series sweeps are required for realized ROI to ever exist.
+    "KXNBAGAME", "KXNFLGAME", "KXNCAAFGAME", "KXNCAAMBGAME", "KXNCAAWBGAME",
+)
+
+
+def ingest_resolutions(conn, client, cfg: Config, summary: dict, max_pages: int = 3,
+                       series_tickers=None, series_max_pages: int = 2) -> int:
     """Track events until resolution: sweep DEMO markets with
     ``status=settled`` and store one row per ticker in
     ``market_resolutions`` (result yes/no as returned by Kalshi, plus
@@ -271,6 +290,25 @@ def ingest_resolutions(conn, client, cfg: Config, summary: dict, max_pages: int 
                        "event resolutions stale this run; live ticks continue",
                        "retry next run; check demo host", status="open")
         return 0
+    # Per-series settled sweeps: one bad series never aborts the others.
+    merged = {m.get("ticker"): m for m in raw if m.get("ticker")}
+    summary["resolution_series_fetched"] = {}
+    for series in (series_tickers or ()):
+        try:
+            srows, _sp, _st = fetch_open_markets(
+                client, max_pages=series_max_pages, status="settled", series_ticker=series)
+        except Exception as e:
+            summary.setdefault("errors", []).append(
+                f"Kalshi resolution sweep failed ({series}): {e}")
+            log_limitation(conn, "kalshi", f"resolution sweep failed ({series}): {e}",
+                           "that series' settlements stale this run",
+                           "verify series_ticker against official series list", status="open")
+            continue
+        for m in srows:
+            if m.get("ticker"):
+                merged[m["ticker"]] = m
+        summary["resolution_series_fetched"][series] = len(srows)
+    raw = list(merged.values())
     n = 0
     for m in raw:
         ticker = m.get("ticker")

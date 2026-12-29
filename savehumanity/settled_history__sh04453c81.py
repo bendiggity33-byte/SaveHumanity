@@ -94,8 +94,12 @@ def _guard_path(path: str) -> str:
 
 
 def _demo_base() -> str:
+    # GET-only collector: after Kalshi's 2026-12-28 read/write split the
+    # trading host returns HTTP 410 for GETs, so prefer the dedicated
+    # read host, then the shared host, then any other allowlisted base.
+    from .config import KALSHI_DEMO_READ_BASE_URL, KALSHI_DEMO_SHARED_BASE_URL
     last_error = None
-    for candidate in KALSHI_DEMO_BASE_URLS:
+    for candidate in [KALSHI_DEMO_READ_BASE_URL, KALSHI_DEMO_SHARED_BASE_URL, *KALSHI_DEMO_BASE_URLS]:
         if "/trade-api/v2" not in candidate or candidate.startswith("wss"):
             continue
         try:

@@ -156,6 +156,8 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
             kalshi_client = KalshiClient(transport=MockKalshiTransport(markets=seed_markets))
     elif mode == "auth-check":
         return _auth_check(conn, cfg, kalshi_client)
+    elif mode == "categories":
+        return _categories_cycle(conn, cfg, kalshi_client, summary, artifact_root=artifact_root)
     elif mode == "collect":
         return _collect(conn, cfg, kalshi_client, summary, artifact_root=artifact_root)
     elif mode == "live":
@@ -300,6 +302,48 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     reg = write_registry(artifact_root)
     summary["file_registry_count"] = reg["count"]
     summary["file_registry_collisions"] = reg["collisions"]
+    conn.close()
+    return summary
+
+
+def _categories_cycle(conn, cfg, kalshi_client, summary, artifact_root=None) -> dict:
+    """Category-models cycle (SH-STRAT-007..011, session arena/6599e5d6):
+    refresh live weather forecasts when a client/weather fetcher is
+    available, then evaluate stored non-sports markets with their category
+    models and the canonical 10-gate rule. Paper evaluation only — no
+    orders (execution_ready=False); demo execution stays in live mode."""
+    artifact_root = Path(artifact_root) if artifact_root else ROOT
+    # best-effort weather refresh (never raises)
+    try:
+        from .weather import refresh_live_weather
+        summary["weather_refresh"] = refresh_live_weather(conn)
+    except Exception as e:
+        summary["errors"].append(f"weather refresh: {e}")
+    from .category_models import run_category_cycle, write_category_reports
+    try:
+        result = run_category_cycle(conn, cfg, summary=summary, execution_ready=False)
+        summary["category_cycle"] = result
+    except Exception as e:
+        summary["errors"].append(f"category cycle: {e}")
+        log_limitation(conn, "categories", f"category cycle failed: {e}",
+                       "category signals skipped this run; sports pipeline unaffected",
+                       "inspect category_models traceback in Actions log", status="open")
+    try:
+        summary["category_reports"] = write_category_reports(
+            conn, cfg, out_dir=artifact_root / "reports", data_dir=artifact_root / "data")
+        summary["category_reports"] = {k: v for k, v in summary["category_reports"].items()
+                                       if k in ("payload", "report")}
+    except Exception as e:
+        summary["errors"].append(f"category reports: {e}")
+    append_entry(conn, "category_cycle", {"signals": summary.get("category_cycle", {}).get("signals"),
+                                          "bets_paper": summary.get("category_cycle", {}).get("bets_paper"),
+                                          "errors": summary["errors"]})
+    from .ids import write_registry
+    try:
+        reg = write_registry(artifact_root)
+        summary["file_registry_count"] = reg["count"]
+    except Exception as e:
+        summary["errors"].append(f"registry: {e}")
     conn.close()
     return summary
 
@@ -933,10 +977,12 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
             client = None
             summary["_live_client"] = None
     if client is not None:  # real DEMO markets + prices (public endpoint, paged)
-        from .kalshi_markets import ingest_kalshi_markets, ingest_resolutions
+        from .kalshi_markets import (PRIORITY_SETTLEMENT_SERIES,
+                                     ingest_kalshi_markets, ingest_resolutions)
         ingest_kalshi_markets(conn, client, cfg, summary)
         try:
-            ingest_resolutions(conn, client, cfg, summary)
+            ingest_resolutions(conn, client, cfg, summary,
+                               series_tickers=PRIORITY_SETTLEMENT_SERIES)
         except Exception as e:
             summary["errors"].append(f"resolution sweep: {e}")
     official_ok = False
@@ -1035,7 +1081,7 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
 
 def main():
     ap = argparse.ArgumentParser(description="SaveHumanity pipeline (Kalshi DEMO only)")
-    ap.add_argument("--mode", choices=["seed", "mock", "live", "auth-check", "collect"], default="seed")
+    ap.add_argument("--mode", choices=["seed", "mock", "live", "auth-check", "collect", "categories"], default="seed")
     ap.add_argument("--db", default=None)
     ap.add_argument("--artifact-root", default=None,
                     help="reports/docs/registry output root (default: repo root; tests use tmp)")

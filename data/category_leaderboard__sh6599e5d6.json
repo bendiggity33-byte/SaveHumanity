@@ -1,0 +1,751 @@
+{
+  "replay": {
+    "generated_at": "2026-12-29T02:49:28Z",
+    "categories": {
+      "Sports": {
+        "markets": 26203,
+        "ticks": 31903,
+        "resolutions": 97,
+        "model_signals": 243,
+        "model_settled": 0,
+        "market_calibration": {
+          "n": 0
+        },
+        "realized_pnl_usd": -0.59,
+        "realized_stake_usd": 4.84,
+        "realized_wins": 1,
+        "realized_losses": 1,
+        "realized_roi_pct": -12.19
+      },
+      "Weather": {
+        "markets": 687,
+        "ticks": 655,
+        "resolutions": 0,
+        "model_signals": 0,
+        "model_settled": 0,
+        "market_calibration": {
+          "n": 0
+        },
+        "realized_pnl_usd": 0.0,
+        "realized_stake_usd": 0.0,
+        "realized_wins": 0,
+        "realized_losses": 0,
+        "realized_roi_pct": null
+      },
+      "Culture": {
+        "markets": 336,
+        "ticks": 284,
+        "resolutions": 0,
+        "model_signals": 0,
+        "model_settled": 0,
+        "market_calibration": {
+          "n": 0
+        },
+        "realized_pnl_usd": 0.0,
+        "realized_stake_usd": 0.0,
+        "realized_wins": 0,
+        "realized_losses": 0,
+        "realized_roi_pct": null
+      },
+      "Elections/Politics": {
+        "markets": 47,
+        "ticks": 47,
+        "resolutions": 0,
+        "model_signals": 0,
+        "model_settled": 0,
+        "market_calibration": {
+          "n": 0
+        },
+        "realized_pnl_usd": 0.0,
+        "realized_stake_usd": 0.0,
+        "realized_wins": 0,
+        "realized_losses": 0,
+        "realized_roi_pct": null
+      },
+      "Mentions": {
+        "markets": 29,
+        "ticks": 41,
+        "resolutions": 0,
+        "model_signals": 0,
+        "model_settled": 0,
+        "market_calibration": {
+          "n": 0
+        },
+        "realized_pnl_usd": 0.0,
+        "realized_stake_usd": 0.0,
+        "realized_wins": 0,
+        "realized_losses": 0,
+        "realized_roi_pct": null
+      },
+      "Crypto": {
+        "markets": 3822,
+        "ticks": 3731,
+        "resolutions": 46,
+        "model_signals": 0,
+        "model_settled": 0,
+        "market_calibration": {
+          "n": 0
+        },
+        "realized_pnl_usd": 0.0,
+        "realized_stake_usd": 0.0,
+        "realized_wins": 0,
+        "realized_losses": 0,
+        "realized_roi_pct": null
+      },
+      "Economics": {
+        "markets": 1070,
+        "ticks": 120,
+        "resolutions": 0,
+        "model_signals": 0,
+        "model_settled": 0,
+        "market_calibration": {
+          "n": 0
+        },
+        "realized_pnl_usd": 0.0,
+        "realized_stake_usd": 0.0,
+        "realized_wins": 0,
+        "realized_losses": 0,
+        "realized_roi_pct": null
+      },
+      "Finance": {
+        "markets": 2792,
+        "ticks": 693,
+        "resolutions": 0,
+        "model_signals": 0,
+        "model_settled": 0,
+        "market_calibration": {
+          "n": 0
+        },
+        "realized_pnl_usd": 0.0,
+        "realized_stake_usd": 0.0,
+        "realized_wins": 0,
+        "realized_losses": 0,
+        "realized_roi_pct": null
+      },
+      "Commodities": {
+        "markets": 330,
+        "ticks": 342,
+        "resolutions": 0,
+        "model_signals": 0,
+        "model_settled": 0,
+        "market_calibration": {
+          "n": 0
+        },
+        "realized_pnl_usd": 0.0,
+        "realized_stake_usd": 0.0,
+        "realized_wins": 0,
+        "realized_losses": 0,
+        "realized_roi_pct": null
+      },
+      "Companies": {
+        "markets": 0,
+        "ticks": 0,
+        "resolutions": 0,
+        "model_signals": 0,
+        "model_settled": 0,
+        "market_calibration": {
+          "n": 0
+        },
+        "realized_pnl_usd": 0.0,
+        "realized_stake_usd": 0.0,
+        "realized_wins": 0,
+        "realized_losses": 0,
+        "realized_roi_pct": null
+      },
+      "Tech/Science": {
+        "markets": 9,
+        "ticks": 9,
+        "resolutions": 0,
+        "model_signals": 0,
+        "model_settled": 0,
+        "market_calibration": {
+          "n": 0
+        },
+        "realized_pnl_usd": 0.0,
+        "realized_stake_usd": 0.0,
+        "realized_wins": 0,
+        "realized_losses": 0,
+        "realized_roi_pct": null
+      },
+      "Perps/Futures": {
+        "markets": 17,
+        "ticks": 28,
+        "resolutions": 3,
+        "model_signals": 0,
+        "model_settled": 0,
+        "market_calibration": {
+          "n": 0
+        },
+        "realized_pnl_usd": 0.0,
+        "realized_stake_usd": 0.0,
+        "realized_wins": 0,
+        "realized_losses": 0,
+        "realized_roi_pct": null
+      },
+      "Other": {
+        "markets": 171,
+        "ticks": 148,
+        "resolutions": 454,
+        "model_signals": 0,
+        "model_settled": 0,
+        "market_calibration": {
+          "n": 2,
+          "brier": 0.25,
+          "logloss": 0.6931
+        },
+        "realized_pnl_usd": 0.0,
+        "realized_stake_usd": 0.0,
+        "realized_wins": 0,
+        "realized_losses": 0,
+        "realized_roi_pct": null
+      },
+      "Exclude (MVE)": {
+        "markets": 1959,
+        "ticks": 1959,
+        "resolutions": 0,
+        "model_signals": 0,
+        "model_settled": 0,
+        "market_calibration": {
+          "n": 0
+        },
+        "realized_pnl_usd": 0.0,
+        "realized_stake_usd": 0.0,
+        "realized_wins": 0,
+        "realized_losses": 0,
+        "realized_roi_pct": null
+      }
+    },
+    "note": "Realized ROI only from trades/signals joined to verified settlements on file. market_calibration is the market mid itself scored against settlements (NO_MODEL) \u2014 it measures the market, not a strategy."
+  },
+  "gate_sweep": {
+    "NBA": {
+      "db_category": "NBA",
+      "research_category": "Sports",
+      "n_signals": 215,
+      "by_gate_count": {
+        "k>=5": {
+          "config": "k5",
+          "description": "k>=5/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+          "required_passes": 5,
+          "hard_gates": [
+            "provenance",
+            "risk_limits"
+          ],
+          "min_ev_usd": 0.0,
+          "max_disagreement": null,
+          "min_entry_price_usd": 0.0,
+          "drop_gates": [],
+          "n_bets": 19,
+          "skipped_no_contracts": 0,
+          "total_stake_usd": 45.19,
+          "model_implied_pnl_usd": 41.1,
+          "model_implied_roi_pct": 90.95,
+          "mean_ev_per_contract": 0.0847,
+          "mtm_n": 0,
+          "mtm_pnl_usd": 0,
+          "mtm_roi_pct": null,
+          "worst_bet_model_pnl_usd": 0.19,
+          "halves": [
+            {
+              "n": 9,
+              "mean_ev": 0.101
+            },
+            {
+              "n": 10,
+              "mean_ev": 0.0699
+            }
+          ],
+          "stable": true
+        },
+        "k>=6": {
+          "config": "k6",
+          "description": "k>=6/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+          "required_passes": 6,
+          "hard_gates": [
+            "provenance",
+            "risk_limits"
+          ],
+          "min_ev_usd": 0.0,
+          "max_disagreement": null,
+          "min_entry_price_usd": 0.0,
+          "drop_gates": [],
+          "n_bets": 19,
+          "skipped_no_contracts": 0,
+          "total_stake_usd": 45.19,
+          "model_implied_pnl_usd": 41.1,
+          "model_implied_roi_pct": 90.95,
+          "mean_ev_per_contract": 0.0847,
+          "mtm_n": 0,
+          "mtm_pnl_usd": 0,
+          "mtm_roi_pct": null,
+          "worst_bet_model_pnl_usd": 0.19,
+          "halves": [
+            {
+              "n": 9,
+              "mean_ev": 0.101
+            },
+            {
+              "n": 10,
+              "mean_ev": 0.0699
+            }
+          ],
+          "stable": true
+        },
+        "k>=7": {
+          "config": "k7",
+          "description": "k>=7/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+          "required_passes": 7,
+          "hard_gates": [
+            "provenance",
+            "risk_limits"
+          ],
+          "min_ev_usd": 0.0,
+          "max_disagreement": null,
+          "min_entry_price_usd": 0.0,
+          "drop_gates": [],
+          "n_bets": 19,
+          "skipped_no_contracts": 0,
+          "total_stake_usd": 45.19,
+          "model_implied_pnl_usd": 41.1,
+          "model_implied_roi_pct": 90.95,
+          "mean_ev_per_contract": 0.0847,
+          "mtm_n": 0,
+          "mtm_pnl_usd": 0,
+          "mtm_roi_pct": null,
+          "worst_bet_model_pnl_usd": 0.19,
+          "halves": [
+            {
+              "n": 9,
+              "mean_ev": 0.101
+            },
+            {
+              "n": 10,
+              "mean_ev": 0.0699
+            }
+          ],
+          "stable": true
+        },
+        "k>=8": {
+          "config": "k8",
+          "description": "k>=8/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+          "required_passes": 8,
+          "hard_gates": [
+            "provenance",
+            "risk_limits"
+          ],
+          "min_ev_usd": 0.0,
+          "max_disagreement": null,
+          "min_entry_price_usd": 0.0,
+          "drop_gates": [],
+          "n_bets": 19,
+          "skipped_no_contracts": 0,
+          "total_stake_usd": 45.19,
+          "model_implied_pnl_usd": 41.1,
+          "model_implied_roi_pct": 90.95,
+          "mean_ev_per_contract": 0.0847,
+          "mtm_n": 0,
+          "mtm_pnl_usd": 0,
+          "mtm_roi_pct": null,
+          "worst_bet_model_pnl_usd": 0.19,
+          "halves": [
+            {
+              "n": 9,
+              "mean_ev": 0.101
+            },
+            {
+              "n": 10,
+              "mean_ev": 0.0699
+            }
+          ],
+          "stable": true
+        },
+        "k>=9": {
+          "config": "k9",
+          "description": "k>=9/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+          "required_passes": 9,
+          "hard_gates": [
+            "provenance",
+            "risk_limits"
+          ],
+          "min_ev_usd": 0.0,
+          "max_disagreement": null,
+          "min_entry_price_usd": 0.0,
+          "drop_gates": [],
+          "n_bets": 10,
+          "skipped_no_contracts": 0,
+          "total_stake_usd": 23.9,
+          "model_implied_pnl_usd": 34.98,
+          "model_implied_roi_pct": 146.36,
+          "mean_ev_per_contract": 0.0869,
+          "mtm_n": 0,
+          "mtm_pnl_usd": 0,
+          "mtm_roi_pct": null,
+          "worst_bet_model_pnl_usd": 0.19,
+          "halves": [
+            {
+              "n": 5,
+              "mean_ev": 0.1182
+            },
+            {
+              "n": 5,
+              "mean_ev": 0.0556
+            }
+          ],
+          "stable": true
+        },
+        "k>=10": {
+          "config": "k10",
+          "description": "k>=10/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+          "required_passes": 10,
+          "hard_gates": [
+            "provenance",
+            "risk_limits"
+          ],
+          "min_ev_usd": 0.0,
+          "max_disagreement": null,
+          "min_entry_price_usd": 0.0,
+          "drop_gates": [],
+          "n_bets": 1,
+          "skipped_no_contracts": 0,
+          "total_stake_usd": 2.46,
+          "model_implied_pnl_usd": 0.21,
+          "model_implied_roi_pct": 8.61,
+          "mean_ev_per_contract": 0.0353,
+          "mtm_n": 0,
+          "mtm_pnl_usd": 0,
+          "mtm_roi_pct": null,
+          "worst_bet_model_pnl_usd": 0.21,
+          "halves": [],
+          "stable": false
+        }
+      }
+    },
+    "NFL": {
+      "db_category": "NFL",
+      "research_category": "Sports",
+      "n_signals": 14,
+      "by_gate_count": {
+        "k>=5": {
+          "config": "k5",
+          "description": "k>=5/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+          "required_passes": 5,
+          "hard_gates": [
+            "provenance",
+            "risk_limits"
+          ],
+          "min_ev_usd": 0.0,
+          "max_disagreement": null,
+          "min_entry_price_usd": 0.0,
+          "drop_gates": [],
+          "n_bets": 0,
+          "skipped_no_contracts": 0,
+          "total_stake_usd": 0,
+          "model_implied_pnl_usd": 0,
+          "model_implied_roi_pct": 0.0,
+          "mean_ev_per_contract": null,
+          "mtm_n": 0,
+          "mtm_pnl_usd": 0,
+          "mtm_roi_pct": null,
+          "worst_bet_model_pnl_usd": 0.0,
+          "halves": [],
+          "stable": false
+        },
+        "k>=6": {
+          "config": "k6",
+          "description": "k>=6/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+          "required_passes": 6,
+          "hard_gates": [
+            "provenance",
+            "risk_limits"
+          ],
+          "min_ev_usd": 0.0,
+          "max_disagreement": null,
+          "min_entry_price_usd": 0.0,
+          "drop_gates": [],
+          "n_bets": 0,
+          "skipped_no_contracts": 0,
+          "total_stake_usd": 0,
+          "model_implied_pnl_usd": 0,
+          "model_implied_roi_pct": 0.0,
+          "mean_ev_per_contract": null,
+          "mtm_n": 0,
+          "mtm_pnl_usd": 0,
+          "mtm_roi_pct": null,
+          "worst_bet_model_pnl_usd": 0.0,
+          "halves": [],
+          "stable": false
+        },
+        "k>=7": {
+          "config": "k7",
+          "description": "k>=7/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+          "required_passes": 7,
+          "hard_gates": [
+            "provenance",
+            "risk_limits"
+          ],
+          "min_ev_usd": 0.0,
+          "max_disagreement": null,
+          "min_entry_price_usd": 0.0,
+          "drop_gates": [],
+          "n_bets": 0,
+          "skipped_no_contracts": 0,
+          "total_stake_usd": 0,
+          "model_implied_pnl_usd": 0,
+          "model_implied_roi_pct": 0.0,
+          "mean_ev_per_contract": null,
+          "mtm_n": 0,
+          "mtm_pnl_usd": 0,
+          "mtm_roi_pct": null,
+          "worst_bet_model_pnl_usd": 0.0,
+          "halves": [],
+          "stable": false
+        },
+        "k>=8": {
+          "config": "k8",
+          "description": "k>=8/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+          "required_passes": 8,
+          "hard_gates": [
+            "provenance",
+            "risk_limits"
+          ],
+          "min_ev_usd": 0.0,
+          "max_disagreement": null,
+          "min_entry_price_usd": 0.0,
+          "drop_gates": [],
+          "n_bets": 0,
+          "skipped_no_contracts": 0,
+          "total_stake_usd": 0,
+          "model_implied_pnl_usd": 0,
+          "model_implied_roi_pct": 0.0,
+          "mean_ev_per_contract": null,
+          "mtm_n": 0,
+          "mtm_pnl_usd": 0,
+          "mtm_roi_pct": null,
+          "worst_bet_model_pnl_usd": 0.0,
+          "halves": [],
+          "stable": false
+        },
+        "k>=9": {
+          "config": "k9",
+          "description": "k>=9/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+          "required_passes": 9,
+          "hard_gates": [
+            "provenance",
+            "risk_limits"
+          ],
+          "min_ev_usd": 0.0,
+          "max_disagreement": null,
+          "min_entry_price_usd": 0.0,
+          "drop_gates": [],
+          "n_bets": 0,
+          "skipped_no_contracts": 0,
+          "total_stake_usd": 0,
+          "model_implied_pnl_usd": 0,
+          "model_implied_roi_pct": 0.0,
+          "mean_ev_per_contract": null,
+          "mtm_n": 0,
+          "mtm_pnl_usd": 0,
+          "mtm_roi_pct": null,
+          "worst_bet_model_pnl_usd": 0.0,
+          "halves": [],
+          "stable": false
+        },
+        "k>=10": {
+          "config": "k10",
+          "description": "k>=10/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+          "required_passes": 10,
+          "hard_gates": [
+            "provenance",
+            "risk_limits"
+          ],
+          "min_ev_usd": 0.0,
+          "max_disagreement": null,
+          "min_entry_price_usd": 0.0,
+          "drop_gates": [],
+          "n_bets": 0,
+          "skipped_no_contracts": 0,
+          "total_stake_usd": 0,
+          "model_implied_pnl_usd": 0,
+          "model_implied_roi_pct": 0.0,
+          "mean_ev_per_contract": null,
+          "mtm_n": 0,
+          "mtm_pnl_usd": 0,
+          "mtm_roi_pct": null,
+          "worst_bet_model_pnl_usd": 0.0,
+          "halves": [],
+          "stable": false
+        }
+      }
+    },
+    "NCAA Men's Basketball": {
+      "db_category": "NCAA Men's Basketball",
+      "research_category": "Sports",
+      "n_signals": 14,
+      "by_gate_count": {
+        "k>=5": {
+          "config": "k5",
+          "description": "k>=5/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+          "required_passes": 5,
+          "hard_gates": [
+            "provenance",
+            "risk_limits"
+          ],
+          "min_ev_usd": 0.0,
+          "max_disagreement": null,
+          "min_entry_price_usd": 0.0,
+          "drop_gates": [],
+          "n_bets": 0,
+          "skipped_no_contracts": 0,
+          "total_stake_usd": 0,
+          "model_implied_pnl_usd": 0,
+          "model_implied_roi_pct": 0.0,
+          "mean_ev_per_contract": null,
+          "mtm_n": 0,
+          "mtm_pnl_usd": 0,
+          "mtm_roi_pct": null,
+          "worst_bet_model_pnl_usd": 0.0,
+          "halves": [],
+          "stable": false
+        },
+        "k>=6": {
+          "config": "k6",
+          "description": "k>=6/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+          "required_passes": 6,
+          "hard_gates": [
+            "provenance",
+            "risk_limits"
+          ],
+          "min_ev_usd": 0.0,
+          "max_disagreement": null,
+          "min_entry_price_usd": 0.0,
+          "drop_gates": [],
+          "n_bets": 0,
+          "skipped_no_contracts": 0,
+          "total_stake_usd": 0,
+          "model_implied_pnl_usd": 0,
+          "model_implied_roi_pct": 0.0,
+          "mean_ev_per_contract": null,
+          "mtm_n": 0,
+          "mtm_pnl_usd": 0,
+          "mtm_roi_pct": null,
+          "worst_bet_model_pnl_usd": 0.0,
+          "halves": [],
+          "stable": false
+        },
+        "k>=7": {
+          "config": "k7",
+          "description": "k>=7/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+          "required_passes": 7,
+          "hard_gates": [
+            "provenance",
+            "risk_limits"
+          ],
+          "min_ev_usd": 0.0,
+          "max_disagreement": null,
+          "min_entry_price_usd": 0.0,
+          "drop_gates": [],
+          "n_bets": 0,
+          "skipped_no_contracts": 0,
+          "total_stake_usd": 0,
+          "model_implied_pnl_usd": 0,
+          "model_implied_roi_pct": 0.0,
+          "mean_ev_per_contract": null,
+          "mtm_n": 0,
+          "mtm_pnl_usd": 0,
+          "mtm_roi_pct": null,
+          "worst_bet_model_pnl_usd": 0.0,
+          "halves": [],
+          "stable": false
+        },
+        "k>=8": {
+          "config": "k8",
+          "description": "k>=8/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+          "required_passes": 8,
+          "hard_gates": [
+            "provenance",
+            "risk_limits"
+          ],
+          "min_ev_usd": 0.0,
+          "max_disagreement": null,
+          "min_entry_price_usd": 0.0,
+          "drop_gates": [],
+          "n_bets": 0,
+          "skipped_no_contracts": 0,
+          "total_stake_usd": 0,
+          "model_implied_pnl_usd": 0,
+          "model_implied_roi_pct": 0.0,
+          "mean_ev_per_contract": null,
+          "mtm_n": 0,
+          "mtm_pnl_usd": 0,
+          "mtm_roi_pct": null,
+          "worst_bet_model_pnl_usd": 0.0,
+          "halves": [],
+          "stable": false
+        },
+        "k>=9": {
+          "config": "k9",
+          "description": "k>=9/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+          "required_passes": 9,
+          "hard_gates": [
+            "provenance",
+            "risk_limits"
+          ],
+          "min_ev_usd": 0.0,
+          "max_disagreement": null,
+          "min_entry_price_usd": 0.0,
+          "drop_gates": [],
+          "n_bets": 0,
+          "skipped_no_contracts": 0,
+          "total_stake_usd": 0,
+          "model_implied_pnl_usd": 0,
+          "model_implied_roi_pct": 0.0,
+          "mean_ev_per_contract": null,
+          "mtm_n": 0,
+          "mtm_pnl_usd": 0,
+          "mtm_roi_pct": null,
+          "worst_bet_model_pnl_usd": 0.0,
+          "halves": [],
+          "stable": false
+        },
+        "k>=10": {
+          "config": "k10",
+          "description": "k>=10/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+          "required_passes": 10,
+          "hard_gates": [
+            "provenance",
+            "risk_limits"
+          ],
+          "min_ev_usd": 0.0,
+          "max_disagreement": null,
+          "min_entry_price_usd": 0.0,
+          "drop_gates": [],
+          "n_bets": 0,
+          "skipped_no_contracts": 0,
+          "total_stake_usd": 0,
+          "model_implied_pnl_usd": 0,
+          "model_implied_roi_pct": 0.0,
+          "mean_ev_per_contract": null,
+          "mtm_n": 0,
+          "mtm_pnl_usd": 0,
+          "mtm_roi_pct": null,
+          "worst_bet_model_pnl_usd": 0.0,
+          "halves": [],
+          "stable": false
+        }
+      }
+    }
+  },
+  "min_sample_by_category": {
+    "Weather": 25.0,
+    "Culture": 10.0,
+    "Elections/Politics": 60.0,
+    "Mentions": 70.0,
+    "Crypto": 5.0,
+    "Finance": 5.0,
+    "Commodities": 5.0,
+    "Economics": 5.0,
+    "Companies": 5.0,
+    "Tech/Science": 5.0,
+    "Perps/Futures": 5.0
+  }
+}

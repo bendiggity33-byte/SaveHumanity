@@ -135,3 +135,5 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Files: `savehumanity/sim_coverage__shc90b98dd.py`, `scripts/sim_coverage__shc90b98dd.py`, `tests/test_sim_coverage__shc90b98dd.py`, `reports/SESSION_2026-12-28__shc90b98dd__SIM_COVERAGE.md`, `data/sh_c90b98dd__sim_coverage_payload.json`, `file_registry.json` (regenerated), `SESSION_LOG__shc90b98dd.md`.
 - Defect filed: #277 (simulations table not idempotent + slate sims never persisted).
 - Baseline suite green; 9 new tests pass; fresh-seed reproducibility verified bitwise (20000 sims x 4 games).
+
+| [#1](https://github.com/bendiggity33-byte/SaveHumanity/issues/1) | arena/6599e5d6-savehumanity (Kalshi github 4.0) | Read-host routing fix; category models 007–011; settled replay + per-category leaderboard; per-series settlement sweeps | needs-review on push (see reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh6599e5d6.md) |

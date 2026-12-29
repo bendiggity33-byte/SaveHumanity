@@ -295,10 +295,14 @@ def refresh_live_weather(conn, *, forecast_fetcher=None, max_tickers: int = 60,
                "skipped_unparsed_title": 0, "skipped_unknown_city": 0,
                "skipped_precip_no_threshold": 0, "errors": []}
     try:
+        # Future closes only (ISO comparison): without this filter the
+        # earliest-closing rows are expired temperature markets that crowd
+        # out every live contract (session arena/6599e5d6 audit).
+        future_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now_ts))
         rows = conn.execute(
             "SELECT ticker, title, close_time FROM markets "
-            "WHERE category='Weather' ORDER BY close_time ASC LIMIT ?",
-            (int(max_tickers) * 4,)).fetchall()
+            "WHERE category='Weather' AND close_time>? ORDER BY close_time ASC LIMIT ?",
+            (future_iso, int(max_tickers) * 4)).fetchall()
     except Exception as e:  # noqa: BLE001
         summary["errors"].append(f"market select failed: {e}")
         return summary

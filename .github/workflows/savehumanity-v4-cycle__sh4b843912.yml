@@ -66,6 +66,12 @@ jobs:
           python -m savehumanity.gate_tournament \
             --out-md reports/STRATEGY_LEADERBOARD__sh4b843912.md \
             --out-json data/strategy_leaderboard__sh4b843912.json
+      - name: Category models cycle (SH-STRAT-007..011, paper evaluation)
+        if: steps.mode.outputs.mode == 'live'
+        # Weather/culture/elections/mentions/numeric models on stored live
+        # markets; canonical 10-gate rule; NO orders (execution_ready=False
+        # inside --mode categories). Reports: reports/CATEGORY_LEADERBOARD__sh6599e5d6.md
+        run: python -m savehumanity.pipeline --mode categories | tee category_summary.json
       - name: Unit tests (daily gate before commit-back)
         if: steps.mode.outputs.mode == 'live'
         run: python -m pytest tests/ -q

@@ -218,6 +218,75 @@ def default_strategies(cfg: Config) -> list[dict]:
                        "slate_decided_price_usd": cfg.slate_decided_price_usd,
                        "slate_allow_past_event_dates": cfg.slate_allow_past_event_dates},
     })
+    # --- Category strategies (session arena/6599e5d6, Kalshi github 4.0) ---
+    # Frozen BEFORE any category signal is emitted. Models live in
+    # savehumanity/category_models.py; each spec freezes its estimators,
+    # sample floors, gate profile and settlement rule. Settlement for these
+    # categories is the exchange-verified result (market_resolutions.result
+    # = yes/no as settled by Kalshi, stored with retrieved_at), because no
+    # league-official final exists for weather/poll/mention/count contracts;
+    # weather additionally records provider actuals when available.
+    cat_base = {
+        "settlement": ("exchange-verified Kalshi settlement (market_resolutions.result yes/no, "
+                       "retrieved after close; weather also records provider actuals); "
+                       "unsettled positions are never back-filled from a guessed outcome"),
+        "staking": ("standardized 1-unit confidence tiers (same ladder as v2 sports): "
+                    "High 1.0u disagreement<=0.03 & EV>=$0.05; Medium 0.5u <=0.08 & EV>=$0.02; "
+                    "Low 0.25u EV>0; 1 unit = 1% of bankroll; Kelly cross-check only"),
+        "exits": "same pre-registered v3 exit ladder (exits.py) evaluated on live demo prices",
+        "gates": ("market-profile 10 gates (category_models.evaluate_category_gates): FRESHNESS, "
+                  "PROVENANCE*, EDGE_VS_MARKET*, EDGE_EV*, AGREEMENT, SAMPLE_MC, LIQUIDITY, "
+                  "EVENT_INTEGRITY, CONCENTRATION, RISK_LIMITS*; >=8/10 incl. all hard gates; "
+                  "SAMPLE_MC = estimation-sample adequacy (n_eff floor below, sampling SE<=0.10)"),
+        "account": "Kalshi DEMO only; category cycle is paper/evaluation-only until live execution is wired",
+    }
+    specs += [
+        {"strategy_id": "SH-STRAT-007-weather-threshold-v1",
+         "signal": ("A: latest provider forecast (Open-Meteo/NWS revision on file) -> Normal(forecast, "
+                    "weather_sigma(days)) threshold probability. B: previous revision (or stressed "
+                    "sigma x1.5). p_model = mean(A,B); traded side = positive-EV side vs its ask"),
+         "universe": ["Weather"], "market_kinds": ["weather_threshold"],
+         "thresholds": {"min_ev_usd": cfg.min_ev_per_contract_usd, "min_edge_prob": cfg.min_edge_prob,
+                        "max_disagreement": cfg.max_estimator_disagreement,
+                        "min_sample_revisions": 1, "forecast_se_cap": 0.10,
+                        "weather_sigma": "1.5 + 1.2*sqrt(days_to_event) degrees (VERIFY vs actuals)", **tiers},
+         **cat_base},
+        {"strategy_id": "SH-STRAT-008-culture-baserate-v1",
+         "signal": ("A: same-series Beta(1,1) posterior YES base rate from verified settlements. "
+                    "B: category base rate (fallback: series recent half). p_model = mean(A,B)"),
+         "universe": ["Culture"], "market_kinds": ["binary"],
+         "thresholds": {"min_ev_usd": cfg.min_ev_per_contract_usd, "min_edge_prob": cfg.min_edge_prob,
+                        "max_disagreement": cfg.max_estimator_disagreement,
+                        "min_series_settlements": 10, "forecast_se_cap": 0.10, **tiers},
+         **cat_base},
+        {"strategy_id": "SH-STRAT-009-elections-pollavg-v1",
+         "signal": ("A: recency-weighted (14d half-life, sqrt(n) weights) poll logit-mean. "
+                    "B: unweighted logit-mean shrunk to prior with 2 pseudo-polls. "
+                    "Requires supplied timestamped polls; no polls = no model = no signal"),
+         "universe": ["Elections/Politics"], "market_kinds": ["binary"],
+         "thresholds": {"min_ev_usd": cfg.min_ev_per_contract_usd, "min_edge_prob": cfg.min_edge_prob,
+                        "max_disagreement": cfg.max_estimator_disagreement,
+                        "min_polls": 3, "poll_half_life_days": 14, "forecast_se_cap": 0.10, **tiers},
+         **cat_base},
+        {"strategy_id": "SH-STRAT-010-mentions-poisson-v1",
+         "signal": ("A: Poisson(daily mean x horizon). B: negative binomial matched to sample "
+                    "mean/variance. Requires supplied daily mention counts; <7 days = no model"),
+         "universe": ["Mentions"], "market_kinds": ["binary_count"],
+         "thresholds": {"min_ev_usd": cfg.min_ev_per_contract_usd, "min_edge_prob": cfg.min_edge_prob,
+                        "max_disagreement": cfg.max_estimator_disagreement,
+                        "min_daily_counts": 7, "forecast_se_cap": 0.10, **tiers},
+         **cat_base},
+        {"strategy_id": "SH-STRAT-011-numeric-threshold-v1",
+         "signal": ("Driftless lognormal P(spot crosses strike by expiry) with supplied vol (A) "
+                    "vs historical/stressed vol (B). Requires supplied spot/strike/vol/expiry"),
+         "universe": ["Crypto", "Finance", "Commodities", "Economics", "Companies",
+                      "Tech/Science", "Perps/Futures"],
+         "market_kinds": ["binary_threshold"],
+         "thresholds": {"min_ev_usd": cfg.min_ev_per_contract_usd, "min_edge_prob": cfg.min_edge_prob,
+                        "max_disagreement": cfg.max_estimator_disagreement,
+                        "forecast_se_cap": 0.10, **tiers},
+         **cat_base},
+    ]
     return specs
 
 
