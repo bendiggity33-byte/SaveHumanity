@@ -6,6 +6,12 @@
   "collection_run_id": "sh-d0bdd66f-20261229T025419Z-52436648487",
   "larger_collection_actions_run_id": 52437116825,
   "larger_collection_run_id": "sh-d0bdd66f-20261229T025748Z-52437116825",
+  "resumed_collection_actions_run_id": 52437945797,
+  "resumed_evidence_commit": "7ab48996c9c5152961c8a04cda884acfc6b1531d",
+  "resumed_artifact_id": 18110255860,
+  "resumed_request_count": 218,
+  "resumed_event_detail_rows": 101,
+  "resumed_candlestick_rows": 25,
   "requested_series_labels_observed": 13,
   "official_documentation": [
     {

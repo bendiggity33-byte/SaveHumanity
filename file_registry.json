@@ -15223,9 +15223,9 @@
   {
    "path": "research/arena-d0bdd66f/README.md",
    "logical_name": "research/arena-d0bdd66f/README.md",
-   "sha256": "daacc6133529204930e913bc4f87e88672c32389d8e1a423b67c2a028fbc7372",
-   "unique_id": "sh-daacc61335292049",
-   "bytes": 3680
+   "sha256": "8efda4947fc9310176559949c5336afd4917ef6461d3fe8e9176e9940fecd31f",
+   "unique_id": "sh-8efda4947fc93101",
+   "bytes": 4257
   },
   {
    "path": "research/arena-d0bdd66f/auth_result.json",
@@ -15237,9 +15237,9 @@
   {
    "path": "research/arena-d0bdd66f/source_manifest.json",
    "logical_name": "research/arena-d0bdd66f/source_manifest.json",
-   "sha256": "9d9800dae77da2d0ca82de7fd3bd2a6495ae420ae72de246ec632e34e0bd1dda",
-   "unique_id": "sh-9d9800dae77da2d0",
-   "bytes": 1306
+   "sha256": "9812b72576c7af1a2889a3d6cae6fc54f59e4f325cf118ac6a42af2fac8eacb0",
+   "unique_id": "sh-9812b72576c7af1a",
+   "bytes": 1571
   },
   {
    "path": "sh_d0bdd66f/README.md",
