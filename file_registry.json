@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2636,
+  "count": 2637,
   "files": [
     {
       "bytes": 359,
@@ -1389,11 +1389,11 @@
       "unique_id": "sh-bf1355128ec687ac"
     },
     {
-      "bytes": 43156,
+      "bytes": 43133,
       "logical_name": "dashboard/index.html",
       "path": "dashboard/index.html",
-      "sha256": "6ca686636a25c2f885825d72f73e129c2556996eea7f5ed0944d5221dcbcc15f",
-      "unique_id": "sh-6ca686636a25c2f8"
+      "sha256": "90285db679560c428514dc46be5ce343576a98e6320524a00f070e96a8721521",
+      "unique_id": "sh-90285db679560c42"
     },
     {
       "bytes": 11680,
@@ -1403,11 +1403,11 @@
       "unique_id": "sh-534f1cbb8077695c"
     },
     {
-      "bytes": 43156,
+      "bytes": 43133,
       "logical_name": "dashboard/index__sh-d01de4e0b8d2fc81.html",
       "path": "dashboard/index__sh-d01de4e0b8d2fc81.html",
-      "sha256": "6ca686636a25c2f885825d72f73e129c2556996eea7f5ed0944d5221dcbcc15f",
-      "unique_id": "sh-6ca686636a25c2f8"
+      "sha256": "90285db679560c428514dc46be5ce343576a98e6320524a00f070e96a8721521",
+      "unique_id": "sh-90285db679560c42"
     },
     {
       "bytes": 125322,
@@ -8466,6 +8466,13 @@
       "unique_id": "sh-942716891fcfcb44"
     },
     {
+      "bytes": 128,
+      "logical_name": "data/official/price_ticks/ticks__20261229T180203Z.csv",
+      "path": "data/official/price_ticks/ticks__20261229T180203Z.csv",
+      "sha256": "942716891fcfcb44941994d4fdb871fc2bfb46083ba3e1efa6b21ce18b187580",
+      "unique_id": "sh-942716891fcfcb44"
+    },
+    {
       "bytes": 1098,
       "logical_name": "data/preregistrations/FULLGAME_V1__preregistered__sh26cf085fa203eed6.json",
       "path": "data/preregistrations/FULLGAME_V1__preregistered__sh26cf085fa203eed6.json",
@@ -10328,11 +10335,11 @@
       "unique_id": "sh-f875e66318011055"
     },
     {
-      "bytes": 715872,
+      "bytes": 720820,
       "logical_name": "manifest__sh-59c41c167c0283d3.json",
       "path": "manifest__sh-59c41c167c0283d3.json",
-      "sha256": "35c458890ccaa53e3416d7403bb6f0ed65b7bc6e7151a26da498cc5483c7f3af",
-      "unique_id": "sh-35c458890ccaa53e"
+      "sha256": "2b4f53cdc910c16f6f236b8ee0068ba0d7da246810eae064b05a5e1f9dcb74bb",
+      "unique_id": "sh-2b4f53cdc910c16f"
     },
     {
       "bytes": 1128,
@@ -11840,11 +11847,11 @@
       "unique_id": "sh-39b10e3d7e1fa026"
     },
     {
-      "bytes": 69892,
+      "bytes": 70599,
       "logical_name": "reports/trade-analysis__sh-fdbf453c83e9351d.md",
       "path": "reports/trade-analysis__sh-fdbf453c83e9351d.md",
-      "sha256": "1ea2bf028a2ac8bd96f013ccfca7358d784ed3bf5243abaab16ea219fa57893f",
-      "unique_id": "sh-1ea2bf028a2ac8bd"
+      "sha256": "0250dbc7c0afd079266c321f1b28f126acbd987bf449275374519c0d287b406b",
+      "unique_id": "sh-0250dbc7c0afd079"
     },
     {
       "bytes": 8150,
@@ -17153,11 +17160,11 @@
       "unique_id": "sh-5bc74d2047eec928"
     },
     {
-      "bytes": 3008910,
+      "bytes": 3028098,
       "logical_name": "state/evals__sh-d5ea40513a4d99b7.jsonl",
       "path": "state/evals__sh-d5ea40513a4d99b7.jsonl",
-      "sha256": "19d9adf6e5374834559d984fc840b30c8d6271c5c001ea978ca1a60364d0bd76",
-      "unique_id": "sh-19d9adf6e5374834"
+      "sha256": "a5cfcf0092bb84e5285b7b3960412978cd7d3f497b190a01848f2d959e0c3ca0",
+      "unique_id": "sh-a5cfcf0092bb84e5"
     },
     {
       "bytes": 6462,
@@ -18468,7 +18475,7 @@
         "dashboard/index.html",
         "dashboard/index__sh-d01de4e0b8d2fc81.html"
       ],
-      "unique_id": "sh-6ca686636a25c2f8"
+      "unique_id": "sh-90285db679560c42"
     },
     {
       "paths": [
@@ -18607,6 +18614,13 @@
       "paths": [
         "data/official/price_ticks/ticks__20261229T162706Z.csv",
         "data/official/price_ticks/ticks__20261229T171906Z.csv"
+      ],
+      "unique_id": "sh-942716891fcfcb44"
+    },
+    {
+      "paths": [
+        "data/official/price_ticks/ticks__20261229T171906Z.csv",
+        "data/official/price_ticks/ticks__20261229T180203Z.csv"
       ],
       "unique_id": "sh-942716891fcfcb44"
     },
