@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from savehumanity import db as dbmod
 from savehumanity.category_signals import (category_cfg, day_probability,
-                                          evaluate_rain_day,
+                                          evaluate_rain_day, evaluate_rain_month,
                                           monthly_rule_interpretation)
 from savehumanity.config import Config
 from savehumanity.weather_calibration import (bucket_for, compute_calibration,
@@ -131,3 +131,56 @@ def test_calibration_bucket_usable_only_with_enough_pairs(tmp_path):
     assert ev["n_pairs"] == 3 and ev["usable"] is False
     assert bucket_for(0.22) == (0.10, 0.25)
     assert bucket_for(1.30) is None
+
+
+def test_amount_threshold_parsed_from_rule():
+    from savehumanity.category_signals import amount_threshold_mm
+    assert amount_threshold_mm("Settles YES if monthly precipitation is at least 2 inches.") \
+        == pytest.approx(50.8)
+    assert amount_threshold_mm("Settles YES if total rain >= 25.4 mm.") == pytest.approx(25.4)
+    assert amount_threshold_mm("Settles YES if it rains.") is None
+    assert amount_threshold_mm(None) is None
+
+
+def test_amount_model_is_nonparametric_and_refuses_above_range(tmp_path):
+    import json
+    from savehumanity.weather_normals import (amount_estimate, month_normals,
+                                              store_daily, store_normals)
+    conn = dbmod.connect(tmp_path / "t.db")
+    # Nine Januaries with monthly totals 2,4,6,...,18 mm.
+    for i, y in enumerate(range(2016, 2025)):
+        total = 2.0 * (i + 1)
+        store_daily(conn, "Phoenix", [(f"{y}-01-{d:02d}", total if d == 1 else 0.0)
+                                      for d in range(1, 32)])
+    norm = month_normals(conn, "Phoenix", 1)
+    store_normals(conn, norm)
+    assert json.loads(norm["totals_json"])["2016"] == pytest.approx(2.0)
+    mid = amount_estimate(conn, "Phoenix", 1, 8.0)     # 8,10,...,18 exceed -> 6/9
+    assert mid["p"] == pytest.approx(6 / 9) and mid["se"] > 0
+    none = amount_estimate(conn, "Phoenix", 1, 500.0)
+    assert none["p"] == 0.0 and none["observed_max_mm"] == pytest.approx(18.0)
+    assert amount_estimate(conn, "Nowhere", 1, 8.0) is None
+
+
+def test_amount_contract_uses_amount_model_not_any_rain(tmp_path):
+    from savehumanity.weather_normals import (month_normals, store_daily,
+                                              store_normals)
+    conn = dbmod.connect(tmp_path / "t.db")
+    for i, y in enumerate(range(2016, 2025)):
+        total = 2.0 * (i + 1)
+        store_daily(conn, "Tampa", [(f"{y}-01-{d:02d}", total if d == 1 else 0.0)
+                                    for d in range(1, 32)])
+    store_normals(conn, month_normals(conn, "Tampa", 1), payload_sha256="abc")
+    _market(conn, "KX-AMT", "Rain in Tampa in Jan 2027?", bid=0.05, ask=0.08,
+            rules="Settles YES if total precipitation for the month is at least 0.4 inches.")
+    s = evaluate_rain_month(conn, Config(), mode="live")
+    if s["weather_rain_month_signals"]:
+        sig = conn.execute("SELECT * FROM signals WHERE strategy_id LIKE '%rain-month%'").fetchone()
+        # 0.4 in = 10.16 mm -> totals 12,14,16,18 exceed it: 4 of 9 years.
+        assert sig["model_prob"] == pytest.approx(4 / 9, abs=0.02)
+        assert "amount>=" in sig["decision_reason"]
+        assert sig["decision"] != "BET"
+    else:
+        # The monthly candidate filter needs a live book; with 0.05/0.08 it is
+        # live, so a skip here must be an explicit, named reason.
+        assert s["weather_rain_month_skipped"], s

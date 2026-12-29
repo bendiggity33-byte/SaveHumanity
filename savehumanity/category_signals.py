@@ -40,8 +40,24 @@ from __future__ import annotations
 import math
 import time
 
-from .weather_normals import (at_least_one_rain_day, days_in_month,
+from .weather_normals import (RAIN_DAY_MM, at_least_one_rain_day, days_in_month,
                               forecast_age_hours, load_normals, month_normals)
+
+
+def wanted_amount(threshold_mm: float) -> str:
+    return f"amount>= {threshold_mm:.2f}mm"
+
+
+def _normals_ts(conn, city: str, month: int):
+    r = conn.execute("SELECT retrieved_at FROM weather_normals WHERE city=? AND month=? "
+                     "AND variable='precip'", (city, month)).fetchone()
+    return r[0] if r else None
+
+
+def _normals_sha(conn, city: str, month: int) -> str:
+    r = conn.execute("SELECT payload_sha256 FROM weather_normals WHERE city=? AND month=? "
+                     "AND variable='precip'", (city, month)).fetchone()
+    return (r[0] or "") if r else ""
 
 STRATEGY_RAIN_MONTH = "SH-STRAT-006-weather-rain-month-climatology-v1"
 STRATEGY_RAIN_DAY = "SH-STRAT-007-weather-rain-day-forecast-blend-v1"
@@ -55,6 +71,28 @@ STRATEGY_RAIN_DAY = "SH-STRAT-007-weather-rain-day-forecast-blend-v1"
 # 2026-12-29. Until a rule is on file the monthly model refuses to price.
 MONTHLY_SATURATION = 0.99
 THRESHOLD_RULE_HINTS = ("at least", ">=", "greater than", "more than", "exceed")
+
+
+def amount_threshold_mm(rules_primary: str | None) -> float | None:
+    """Precipitation amount named by the contract rule, in mm, or None.
+
+    The monthly rain contracts are amount contracts (an any-rain read saturates),
+    so the threshold has to come from the rule text. Returns None rather than a
+    default when the rule names no amount: a default threshold would be an
+    invented contract.
+    """
+    import re as _re
+    low = (rules_primary or "").lower()
+    m = _re.search(r"(at least|>=|greater than|more than|exceed[s]?)\s*([\d.]+)\s*"
+                   r"(inch|inches|in\b|mm|cm)", low)
+    if not m:
+        return None
+    value, unit = float(m.group(2)), m.group(3)
+    if unit.startswith("in"):
+        return value * 25.4
+    if unit == "cm":
+        return value * 10.0
+    return value
 
 
 def monthly_rule_interpretation(rules_primary: str | None) -> dict:
@@ -245,12 +283,35 @@ def evaluate_rain_month(conn, cfg, *, mode: str = "collect", kalshi_client=None,
                 summary["weather_rain_month_skipped"].get(skip, 0) + 1
             continue
         rule = monthly_rule_interpretation(m.get("rules_primary"))
-        if not rule["usable"]:
+        threshold = amount_threshold_mm(m.get("rules_primary"))
+        # An amount contract is priced by the empirical exceedance estimator; an
+        # any-rain contract uses the day-rate model (and is refused when it
+        # saturates). If the rule names an amount the any-rain reading does not
+        # apply at all, so it must never be used as a fallback.
+        amount = None
+        if threshold is not None and threshold > RAIN_DAY_MM + 1e-9:
+            from .weather_normals import amount_estimate
+            amount = amount_estimate(conn, city, month, threshold)
+            if amount is None:
+                summary["weather_rain_month_skipped"]["no_amount_climatology"] = \
+                    summary["weather_rain_month_skipped"].get("no_amount_climatology", 0) + 1
+                continue
+        if amount is None and not rule["usable"]:
             summary["weather_rain_month_skipped"]["rule_uninterpretable"] = \
                 summary["weather_rain_month_skipped"].get("rule_uninterpretable", 0) + 1
             continue
-        clim = climatology_estimate(conn, city=city, year=year, month=month)
-        if clim is not None and clim["p"] >= MONTHLY_SATURATION:
+        if amount is not None:
+            clim = {"p": amount["p"], "se": amount["se"], "n_years": amount["n_years"],
+                    "n_boot": 2000, "p_rain_day": amount["p"] / 31.0,
+                    "p_rain_day_se": amount["se"], "n_days": days_in_month(year, month),
+                    "normals_retrieved_at": _normals_ts(conn, city, month),
+                    "source": amount["source"], "city": city, "month": month,
+                    "payload_sha256": _normals_sha(conn, city, month),
+                    "model": wanted_amount(threshold)}
+        else:
+            clim = climatology_estimate(conn, city=city, year=year, month=month)
+        if (amount is None and clim is not None
+                and clim["p"] >= MONTHLY_SATURATION):
             summary["weather_rain_month_skipped"]["saturated_any_rain"] = \
                 summary["weather_rain_month_skipped"].get("saturated_any_rain", 0) + 1
             continue
@@ -309,12 +370,14 @@ def evaluate_rain_month(conn, cfg, *, mode: str = "collect", kalshi_client=None,
             duplicate_open_order=dup, execution_ready=execution_ready,
             entry_price_usd=ask)
         dec = decision_from_gates(gates, cfg, profile="market_slate")
-        reason = (f"category=weather rain-month {city} {year}-{month:02d}; "
-                  f"climatology p={p_model:.4f} (p_rain_day={clim['p_rain_day']:.4f}, "
+        _model_label = (f"model={clim['model']}; real exceedances "
+                        if clim.get("model") else "model=any-rain-day; ")
+        reason = (f"category=weather rain-month {city} {year}-{month:02d}; {_model_label}"
+                  f"p={p_model:.4f} (per-day/rate={clim['p_rain_day']:.4f}, "
                   f"{clim['n_years']} yrs, se={clim['se']:.4f}); "
                   f"forecast-blend p={alt['p']:.4f}" if alt is not None else
-                  f"category=weather rain-month {city} {year}-{month:02d}; "
-                  f"climatology p={p_model:.4f} (p_rain_day={clim['p_rain_day']:.4f}, "
+                  f"category=weather rain-month {city} {year}-{month:02d}; {_model_label}"
+                  f"p={p_model:.4f} (per-day/rate={clim['p_rain_day']:.4f}, "
                   f"{clim['n_years']} yrs, se={clim['se']:.4f}); forecast-blend=unavailable")
         reason += (f"; ask={ask:.3f} edge={edge:+.4f} EV=${ev:.4f}; tier={stake['tier']}; "
                    f"gate-profile=market_slate (evidence substitution documented in "

@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS weather_normals (
   city TEXT NOT NULL, month INTEGER NOT NULL,
   variable TEXT NOT NULL DEFAULT 'precip',
   rain_day_mm REAL, p_rain_day REAL, se_boot REAL, n_years INTEGER,
-  wet_days INTEGER, dry_days INTEGER, years_json TEXT,
+  wet_days INTEGER, dry_days INTEGER, years_json TEXT, totals_json TEXT,
   lat REAL, lon REAL, source TEXT NOT NULL, source_url TEXT,
   retrieved_at REAL, payload_sha256 TEXT,
   PRIMARY KEY (city, month, variable, source)
@@ -78,6 +78,10 @@ CREATE TABLE IF NOT EXISTS weather_observed_days (
 
 def ensure_schema(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA_SQL)
+    # Idempotent column additions for DBs created by the earlier schema.
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(weather_normals)")}
+    if cols and "totals_json" not in cols:
+        conn.execute("ALTER TABLE weather_normals ADD COLUMN totals_json TEXT")
     conn.commit()
 
 
@@ -126,17 +130,18 @@ def store_daily(conn, city: str, series, *, retrieved_at: float | None = None,
     return n
 
 
-def _month_years(daily: list[tuple[str, float]]) -> dict[int, dict[str, int]]:
-    """{year: {'wet': n, 'dry': n, 'days': n}} for each calendar month."""
-    acc: dict[int, dict[str, int]] = {}
+def _month_years(daily: list[tuple[str, float]]) -> dict[int, dict[str, float]]:
+    """{year: {'wet': n, 'dry': n, 'days': n, 'total_mm': x}} per calendar month."""
+    acc: dict[int, dict[str, float]] = {}
     for day, mm in daily:
         try:
             y, m, _ = (int(x) for x in day.split("-"))
         except (ValueError, AttributeError):
             continue
         if y not in acc:
-            acc[y] = {"wet": 0, "dry": 0, "days": 0}
+            acc[y] = {"wet": 0, "dry": 0, "days": 0, "total_mm": 0.0}
         acc[y]["days"] += 1
+        acc[y]["total_mm"] += float(mm)
         if mm >= RAIN_DAY_MM:
             acc[y]["wet"] += 1
         else:
@@ -164,8 +169,8 @@ def month_normals(conn, city: str, month: int, *, n_boot: int = 2000,
     if len(usable) < MIN_YEARS:
         return None
     years = sorted(usable)
-    wet = sum(usable[y]["wet"] for y in years)
-    days = sum(usable[y]["days"] for y in years)
+    wet = int(sum(usable[y]["wet"] for y in years))
+    days = int(sum(usable[y]["days"] for y in years))
     p = wet / days
     rng = random.Random(seed)
     boot = []
@@ -184,6 +189,10 @@ def month_normals(conn, city: str, month: int, *, n_boot: int = 2000,
         "se_boot": math.sqrt(var), "n_years": len(years),
         "wet_days": wet, "dry_days": days - wet,
         "years_json": json.dumps({str(y): usable[y] for y in years}, sort_keys=True),
+        # Monthly totals per year: the input for the AMOUNT model that the real
+        # ERA5 run proved is needed (an any-rain read of a month saturates).
+        "totals_json": json.dumps({str(y): round(float(usable[y].get("total_mm", 0.0)), 2)
+                                   for y in years}, sort_keys=True),
         "source": source,
     }
 
@@ -194,11 +203,12 @@ def store_normals(conn, normals: dict, *, lat=None, lon=None, source_url: str = 
     conn.execute(
         "INSERT OR REPLACE INTO weather_normals(city,month,variable,rain_day_mm,p_rain_day,"
         "se_boot,n_years,wet_days,dry_days,years_json,lat,lon,source,source_url,"
-        "retrieved_at,payload_sha256) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        "retrieved_at,payload_sha256,totals_json) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         (normals["city"], normals["month"], normals["variable"], normals["rain_day_mm"],
          normals["p_rain_day"], normals["se_boot"], normals["n_years"], normals["wet_days"],
          normals["dry_days"], normals["years_json"], lat, lon, normals["source"],
-         source_url, retrieved_at or time.time(), payload_sha256))
+         source_url, retrieved_at or time.time(), payload_sha256,
+         normals.get("totals_json")))
     conn.commit()
 
 
@@ -237,6 +247,41 @@ def at_least_one_rain_day(normals: dict, n_days: int, *, n_boot: int = 2000,
     m = sum(boot) / len(boot)
     var = sum((b - m) ** 2 for b in boot) / (len(boot) - 1)
     return {"p": q, "se": math.sqrt(var), "n_years": len(keys)}
+
+
+def amount_estimate(conn, city: str, month: int, threshold_mm: float, *,
+                    n_boot: int = 2000, seed: int = 20261229,
+                    source: str = SOURCE) -> dict | None:
+    """P(monthly precipitation total >= threshold_mm) from per-year totals.
+
+    Nonparametric on purpose: with 8-10 years there is no honest way to fit and
+    validate a gamma/lognormal shape, so the estimate is the empirical exceedance
+    rate with a bootstrap interval. A threshold above every observed year returns
+    0.0 with a one-sided ``lower`` bound only — never a fake posterior.
+    """
+    ensure_schema(conn)
+    r = conn.execute(
+        "SELECT totals_json, n_years FROM weather_normals WHERE city=? AND month=? "
+        "AND variable='precip' AND source=?", (city, month, source)).fetchone()
+    if not r or not r[0]:
+        return None
+    totals = json.loads(r[0])
+    vals = sorted(float(v) for v in totals.values())
+    if len(vals) < MIN_YEARS:
+        return None
+    hits = [1.0 if v >= threshold_mm else 0.0 for v in vals]
+    p = sum(hits) / len(hits)
+    rng = random.Random(seed)
+    boot = []
+    for _ in range(n_boot):
+        s = sum(hits[rng.randrange(len(hits))] for _ in range(len(hits))) / len(hits)
+        boot.append(s)
+    m = sum(boot) / len(boot)
+    var = sum((b - m) ** 2 for b in boot) / (len(boot) - 1)
+    return {"p": p, "se": math.sqrt(var), "n_years": len(vals),
+            "threshold_mm": threshold_mm, "observed_max_mm": vals[-1],
+            "observed_min_mm": vals[0], "exceedances": int(sum(hits)),
+            "source": source}
 
 
 def days_in_month(year: int, month: int) -> int:
@@ -371,6 +416,7 @@ def import_normals_jsonl(conn, path) -> int:
                              "p_rain_day": r["p_rain_day"], "se_boot": r["se_boot"],
                              "n_years": r["n_years"], "wet_days": r["wet_days"],
                              "dry_days": r["dry_days"], "years_json": r["years_json"],
+                             "totals_json": r.get("totals_json"),
                              "source": r["source"]},
                       lat=r.get("lat"), lon=r.get("lon"),
                       source_url=r.get("source_url") or "",
