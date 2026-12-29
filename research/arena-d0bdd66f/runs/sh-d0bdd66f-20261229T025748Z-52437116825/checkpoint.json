@@ -1,0 +1,64 @@
+{
+  "run_id": "sh-d0bdd66f-20261229T025748Z-52437116825",
+  "stages": {
+    "candlesticks": {
+      "rows": 5,
+      "status": "complete"
+    },
+    "detail_markets": {
+      "rows": 20,
+      "status": "complete"
+    },
+    "event_details": {
+      "rows": 1,
+      "status": "complete"
+    },
+    "events": {
+      "cursor": "CgYI4I2G_QYSGktYU1RBVEVMRUdLUy0yOE5PVjA3S1NIMDI0",
+      "missing_ids": 0,
+      "next_page": 20,
+      "rows": 4000,
+      "status": "complete_partial",
+      "truncated": true
+    },
+    "historical_cutoff": {
+      "rows": 1,
+      "status": "complete"
+    },
+    "historical_markets": {
+      "cursor": "CgwIruuN2AYQ8OHj_QESKktYTkJBUFRTUFJPVC0yNk5PVjIyT0tDTUlBLU9LQ0JTVElSVFoxNC0yMA",
+      "missing_ids": 0,
+      "next_page": 5,
+      "rows": 5000,
+      "status": "complete_partial",
+      "truncated": true
+    },
+    "open_markets": {
+      "cursor": "CgwIv-rI2QYQwLmlhwMSHktYUExBVElOVU1ILTI2REVDMjkxMC1UMTM5MC40OQ",
+      "missing_ids": 0,
+      "next_page": 20,
+      "rows": 20000,
+      "status": "complete_partial",
+      "truncated": true
+    },
+    "series": {
+      "cursor": "",
+      "missing_ids": 0,
+      "next_page": 1,
+      "rows": 18377,
+      "status": "complete",
+      "truncated": false
+    },
+    "settled_markets": {
+      "cursor": "CgwIs-HK2QYQuNOtiwMSHUtYVVNEQ05IQUgtMjZERUMyODIwMDAtNi42ODYw",
+      "missing_ids": 0,
+      "next_page": 3,
+      "rows": 3000,
+      "status": "complete_partial",
+      "truncated": true
+    }
+  },
+  "status": "complete_with_limitations",
+  "updated_utc": "2026-12-29T02:59:04.125569Z",
+  "version": 1
+}

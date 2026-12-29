@@ -1,0 +1,1729 @@
+{
+  "aggregation": {
+    "boundary_quotes_preserved_not_midpointed": true,
+    "categories": [
+      {
+        "boundary_quotes": 22,
+        "category": "Climate and Weather",
+        "close_offsets_seconds_median": 189518459.11200738,
+        "crossed_quotes": 0,
+        "kalshi_settlement_fields_present": 0,
+        "missing_quotes": 0,
+        "open_markets": 22,
+        "quote_ages_seconds_median": 21165786.451924086,
+        "sample_tickers": [
+          {
+            "close_time": "2050-01-01T04:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXWARMING-50",
+            "title": "Will the world pass 2 degrees Celsius over pre-industrial levels before 2050?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.4800"
+          },
+          {
+            "close_time": "2050-01-01T04:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXERUPTSUPER-0-50JAN01",
+            "title": "When will a supervolcano next erupt?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2035-12-31T04:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXEARTHQUAKECALIFORNIA-35",
+            "title": "Will there be an at least 8.0 magnitude earthquake in California before 2035?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0400"
+          },
+          {
+            "close_time": "2032-12-31T15:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "EUCLIMATE-2030",
+            "title": "Will the EU meet its climate goals?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.2400"
+          },
+          {
+            "close_time": "2032-12-31T15:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "INDIACLIMATE-30",
+            "title": "Will India meet its climate goals?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          }
+        ],
+        "strict_two_sided": 0
+      },
+      {
+        "boundary_quotes": 42,
+        "category": "Companies",
+        "close_offsets_seconds_median": 94960799.11200738,
+        "crossed_quotes": 0,
+        "kalshi_settlement_fields_present": 4,
+        "missing_quotes": 0,
+        "open_markets": 42,
+        "quote_ages_seconds_median": 21160705.927109957,
+        "sample_tickers": [
+          {
+            "close_time": "2035-12-31T22:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXNEWROLEJP-35DEC-MLA",
+            "title": "Who will be the next CEO of JP Morgan Chase?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2035-12-31T22:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXNEWROLEJP-35DEC-MER",
+            "title": "Who will be the next CEO of JP Morgan Chase?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2035-12-31T22:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXNEWROLEJP-35DEC-TRO",
+            "title": "Who will be the next CEO of JP Morgan Chase?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2035-12-31T22:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXNEWROLEJP-35DEC-JBA",
+            "title": "Who will be the next CEO of JP Morgan Chase?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2035-12-31T22:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXNEWROLEJP-35DEC-JPI",
+            "title": "Who will be the next CEO of JP Morgan Chase?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          }
+        ],
+        "strict_two_sided": 0
+      },
+      {
+        "boundary_quotes": 376,
+        "category": "Crypto",
+        "close_offsets_seconds_median": 201747659.11200738,
+        "crossed_quotes": 0,
+        "kalshi_settlement_fields_present": 0,
+        "missing_quotes": 0,
+        "open_markets": 376,
+        "quote_ages_seconds_median": 19400280.282759905,
+        "sample_tickers": [
+          {
+            "close_time": "2033-05-21T04:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXBTCD-33MAY2100-T67099.99",
+            "title": "Bitcoin price  on May 21, 2033?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.1000"
+          },
+          {
+            "close_time": "2033-05-21T04:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXBTCD-33MAY2100-T67199.99",
+            "title": "Bitcoin price  on May 21, 2033?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2033-05-21T04:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXBTCD-33MAY2100-T67299.99",
+            "title": "Bitcoin price  on May 21, 2033?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2033-05-21T04:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXBTCD-33MAY2100-T67399.99",
+            "title": "Bitcoin price  on May 21, 2033?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2033-05-21T04:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXBTCD-33MAY2100-T67499.99",
+            "title": "Bitcoin price  on May 21, 2033?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          }
+        ],
+        "strict_two_sided": 0
+      },
+      {
+        "boundary_quotes": 819,
+        "category": "Economics",
+        "close_offsets_seconds_median": 192018599.11200738,
+        "crossed_quotes": 0,
+        "kalshi_settlement_fields_present": 0,
+        "missing_quotes": 0,
+        "open_markets": 822,
+        "quote_ages_seconds_median": 12455400.22708702,
+        "sample_tickers": [
+          {
+            "close_time": "2037-12-31T13:29:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXGDPYEAR-36-T0.1",
+            "title": "GDP growth in 2036?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2037-12-31T13:29:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXGDPYEAR-36-B0.3",
+            "title": "GDP growth in 2036?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2037-12-31T13:29:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXGDPYEAR-36-B0.8",
+            "title": "GDP growth in 2036?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2037-12-31T13:29:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXGDPYEAR-36-B1.3",
+            "title": "GDP growth in 2036?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2037-12-31T13:29:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXGDPYEAR-36-B1.8",
+            "title": "GDP growth in 2036?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          }
+        ],
+        "strict_two_sided": 3
+      },
+      {
+        "boundary_quotes": 7754,
+        "category": "Elections",
+        "close_offsets_seconds_median": 90244859.11200738,
+        "crossed_quotes": 0,
+        "kalshi_settlement_fields_present": 0,
+        "missing_quotes": 0,
+        "open_markets": 7757,
+        "quote_ages_seconds_median": 5107955.256860971,
+        "sample_tickers": [
+          {
+            "close_time": "2030-08-15T14:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXUKLABOURSEATS-29AUG15-AL375",
+            "title": "Will Labour win at least 375 seats in the next UK general election?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2030-08-15T14:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXUKLABOURSEATS-29AUG15-AL350",
+            "title": "Will Labour win at least 350 seats in the next UK general election?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2030-08-15T14:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXUKLABOURSEATS-29AUG15-AL326",
+            "title": "Will Labour win at least 326 seats in the next UK general election?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2030-08-15T14:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXUKLABOURSEATS-29AUG15-AL300",
+            "title": "Will Labour win at least 300 seats in the next UK general election?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2030-08-15T14:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXUKLABOURSEATS-29AUG15-AL275",
+            "title": "Will Labour win at least 275 seats in the next UK general election?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          }
+        ],
+        "strict_two_sided": 3
+      },
+      {
+        "boundary_quotes": 187,
+        "category": "Entertainment",
+        "close_offsets_seconds_median": 126532859.11200738,
+        "crossed_quotes": 0,
+        "kalshi_settlement_fields_present": 7,
+        "missing_quotes": 0,
+        "open_markets": 187,
+        "quote_ages_seconds_median": 22758980.78183484,
+        "sample_tickers": [
+          {
+            "close_time": "2028-01-01T04:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXGTA7RELEASEDATE-USA-28JAN01",
+            "title": "Will Grand Theft Auto VII by Rockstar Games be released in the USA before Jan 1, 2028?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2029-01-01T04:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXGTA7RELEASEDATE-USA-29JAN01",
+            "title": "Will Grand Theft Auto VII by Rockstar Games be released in the USA before Jan 1, 2029?",
+            "yes_ask_dollars": "0.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2030-01-01T04:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXGTA7RELEASEDATE-USA-30JAN01",
+            "title": "Will Grand Theft Auto VII by Rockstar Games be released in the USA before Jan 1, 2030?",
+            "yes_ask_dollars": "0.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2031-01-01T04:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXGTA7RELEASEDATE-USA-31JAN01",
+            "title": "Will Grand Theft Auto VII by Rockstar Games be released in the USA before Jan 1, 2031?",
+            "yes_ask_dollars": "0.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2032-01-01T04:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXGTA7RELEASEDATE-USA-32JAN01",
+            "title": "Will Grand Theft Auto VII by Rockstar Games be released in the USA before Jan 1, 2032?",
+            "yes_ask_dollars": "0.0000",
+            "yes_bid_dollars": "0.0000"
+          }
+        ],
+        "strict_two_sided": 0
+      },
+      {
+        "boundary_quotes": 37,
+        "category": "Financials",
+        "close_offsets_seconds_median": 126471659.11200738,
+        "crossed_quotes": 0,
+        "kalshi_settlement_fields_present": 0,
+        "missing_quotes": 0,
+        "open_markets": 37,
+        "quote_ages_seconds_median": 7872473.185883999,
+        "sample_tickers": [
+          {
+            "close_time": "2040-01-01T04:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXRAMPBREX-40-RAMP",
+            "title": "Will Ramp or Brex IPO first?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2040-01-01T04:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXRAMPBREX-40-BREX",
+            "title": "Will Ramp or Brex IPO first?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2040-01-01T04:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXDEELRIP-40-DEEL",
+            "title": "Will Deel or Rippling IPO first?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2040-01-01T04:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXDEELRIP-40-RIPP",
+            "title": "Will Deel or Rippling IPO first?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2035-12-31T22:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXNEWROLEGS-35DEC-JWA",
+            "title": "Who will be the next CEO of Goldman Sachs?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.8400"
+          }
+        ],
+        "strict_two_sided": 0
+      },
+      {
+        "boundary_quotes": 302,
+        "category": "Politics",
+        "close_offsets_seconds_median": 97639199.11200738,
+        "crossed_quotes": 0,
+        "kalshi_settlement_fields_present": 1,
+        "missing_quotes": 0,
+        "open_markets": 302,
+        "quote_ages_seconds_median": 4091017.7405769825,
+        "sample_tickers": [
+          {
+            "close_time": "2028-07-01T03:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXMINWAGE-30-28JUL01",
+            "title": "Will the federal minimum wage be raised before Jul 1, 2028?",
+            "yes_ask_dollars": "0.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2027-07-01T03:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXMINWAGE-30-27JUL01",
+            "title": "Will the federal minimum wage be raised before Jul 1, 2027?",
+            "yes_ask_dollars": "0.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2045-01-08T15:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXNEXTDNCCHAIR-45-BWIK",
+            "title": "Will Ben Wikler be the next Chair of the Democratic National Committee?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.5200"
+          },
+          {
+            "close_time": "2045-01-08T15:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXNEXTDNCCHAIR-45-JKLE",
+            "title": "Will Jane Kleeb be the next Chair of the Democratic National Committee?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2045-01-08T15:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXNEXTDNCCHAIR-45-MKEN",
+            "title": "Will Malcolm Kenyatta be the next Chair of the Democratic National Committee?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          }
+        ],
+        "strict_two_sided": 0
+      },
+      {
+        "boundary_quotes": 210,
+        "category": "Science and Technology",
+        "close_offsets_seconds_median": 94910399.11200738,
+        "crossed_quotes": 0,
+        "kalshi_settlement_fields_present": 2,
+        "missing_quotes": 0,
+        "open_markets": 210,
+        "quote_ages_seconds_median": 7463959.7469649315,
+        "sample_tickers": [
+          {
+            "close_time": "2030-01-01T04:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXSPCXAGI-SPACEX-01JAN30",
+            "title": "Will SpaceX announce AGI before Jan 1, 2030?",
+            "yes_ask_dollars": "0.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2029-01-01T04:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXSPCXAGI-SPACEX-01JAN29",
+            "title": "Will SpaceX announce AGI before Jan 1, 2029?",
+            "yes_ask_dollars": "0.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2028-01-01T04:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXSPCXAGI-SPACEX-01JAN28",
+            "title": "Will SpaceX announce AGI before Jan 1, 2028?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2030-01-01T04:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXANTAGI-ANTHROPIC-01JAN30",
+            "title": "Will Anthropic announce AGI before Jan 1, 2030?",
+            "yes_ask_dollars": "0.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2029-01-01T04:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXANTAGI-ANTHROPIC-01JAN29",
+            "title": "Will Anthropic announce AGI before Jan 1, 2029?",
+            "yes_ask_dollars": "0.0000",
+            "yes_bid_dollars": "0.0000"
+          }
+        ],
+        "strict_two_sided": 0
+      },
+      {
+        "boundary_quotes": 1,
+        "category": "Social",
+        "close_offsets_seconds_median": 315748859.1120074,
+        "crossed_quotes": 0,
+        "kalshi_settlement_fields_present": 0,
+        "missing_quotes": 0,
+        "open_markets": 1,
+        "quote_ages_seconds_median": 22759095.741703987,
+        "sample_tickers": [
+          {
+            "close_time": "2036-12-30T15:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXPOPCHANGESTATE10-35",
+            "title": "Will  experience a population decrease of at least 10% between 2025 and 2035?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          }
+        ],
+        "strict_two_sided": 0
+      },
+      {
+        "boundary_quotes": 613,
+        "category": "Sports",
+        "close_offsets_seconds_median": 111150059.11200738,
+        "crossed_quotes": 0,
+        "kalshi_settlement_fields_present": 21,
+        "missing_quotes": 0,
+        "open_markets": 647,
+        "quote_ages_seconds_median": 14010836.122828007,
+        "sample_tickers": [
+          {
+            "close_time": "2026-12-31T01:15:00Z",
+            "quote_state": "two_sided_strict",
+            "ticker": "KXNFLRECYDS-26DEC28NYGDET-DETASTBROWN14-90",
+            "title": "Amon-Ra St. Brown: 90+ receiving yards",
+            "yes_ask_dollars": "0.6000",
+            "yes_bid_dollars": "0.5900"
+          },
+          {
+            "close_time": "2026-12-31T01:15:00Z",
+            "quote_state": "two_sided_strict",
+            "ticker": "KXNFLRECYDS-26DEC28NYGDET-DETASTBROWN14-80",
+            "title": "Amon-Ra St. Brown: 80+ receiving yards",
+            "yes_ask_dollars": "0.7900",
+            "yes_bid_dollars": "0.7500"
+          },
+          {
+            "close_time": "2026-12-31T01:15:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXNFLRECYDS-26DEC28NYGDET-DETASTBROWN14-70",
+            "title": "Amon-Ra St. Brown: 70+ receiving yards",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.9900"
+          },
+          {
+            "close_time": "2026-12-31T01:15:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXNFLRECYDS-26DEC28NYGDET-DETASTBROWN14-60",
+            "title": "Amon-Ra St. Brown: 60+ receiving yards",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.9900"
+          },
+          {
+            "close_time": "2026-12-31T01:15:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXNFLRECYDS-26DEC28NYGDET-DETASTBROWN14-50",
+            "title": "Amon-Ra St. Brown: 50+ receiving yards",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.9800"
+          }
+        ],
+        "strict_two_sided": 34
+      },
+      {
+        "boundary_quotes": 1,
+        "category": "Test",
+        "close_offsets_seconds_median": 94960859.11200738,
+        "crossed_quotes": 0,
+        "kalshi_settlement_fields_present": 0,
+        "missing_quotes": 0,
+        "open_markets": 1,
+        "quote_ages_seconds_median": 7528488.415272951,
+        "sample_tickers": [
+          {
+            "close_time": "2030-01-01T05:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXDEMOFUTBOT-29DEC31-YES",
+            "title": "Demo futures bot test",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0100"
+          }
+        ],
+        "strict_two_sided": 0
+      },
+      {
+        "boundary_quotes": 2,
+        "category": "World",
+        "close_offsets_seconds_median": 2290730399.112007,
+        "crossed_quotes": 0,
+        "kalshi_settlement_fields_present": 0,
+        "missing_quotes": 0,
+        "open_markets": 2,
+        "quote_ages_seconds_median": 22759108.04144597,
+        "sample_tickers": [
+          {
+            "close_time": "2099-08-01T04:59:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXELONMARS-99",
+            "title": "Will Elon Musk visit Mars before Aug 1, 2099?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.1400"
+          },
+          {
+            "close_time": "2030-01-01T15:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "EUEXPANSION-30",
+            "title": "Will any country join the EU by 2030?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          }
+        ],
+        "strict_two_sided": 0
+      },
+      {
+        "boundary_quotes": 19010,
+        "category": "unmapped",
+        "close_offsets_seconds_median": 166559.11200737953,
+        "crossed_quotes": 0,
+        "kalshi_settlement_fields_present": 0,
+        "missing_quotes": 0,
+        "open_markets": 19910,
+        "quote_ages_seconds_median": 30097.285148859024,
+        "sample_tickers": [
+          {
+            "close_time": "2026-12-29T03:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXUSDZAR15M-26DEC282200-30",
+            "title": "Will USD/ZAR end at or above its opening rate at 2026-12-29T05:00:00+02:00 (Africa/Johannesburg)?",
+            "yes_ask_dollars": "1.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2026-12-29T03:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXUSDTWD15M-26DEC282200-30",
+            "title": "Will USD/TWD end at or above its opening rate at 2026-12-29T11:00:00+08:00 (Asia/Taipei)?",
+            "yes_ask_dollars": "0.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2026-12-29T03:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXUSDTRY15M-26DEC282200-30",
+            "title": "Will USD/TRY end at or above its opening rate at 2026-12-29T06:00:00+03:00 (Europe/Istanbul)?",
+            "yes_ask_dollars": "0.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2026-12-29T03:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXUSDTHB15M-26DEC282200-30",
+            "title": "Will USD/THB end at or above its opening rate at 2026-12-29T10:00:00+07:00 (Asia/Bangkok)?",
+            "yes_ask_dollars": "0.0000",
+            "yes_bid_dollars": "0.0000"
+          },
+          {
+            "close_time": "2026-12-29T03:00:00Z",
+            "quote_state": "boundary",
+            "ticker": "KXUSDSGD15M-26DEC282200-30",
+            "title": "Will USD/SGD end at or above its opening rate at 2026-12-29T11:00:00+08:00 (Asia/Singapore)?",
+            "yes_ask_dollars": "0.0000",
+            "yes_bid_dollars": "0.0000"
+          }
+        ],
+        "strict_two_sided": 900
+      }
+    ],
+    "event_duplicates_removed": 0,
+    "events_unique": 4000,
+    "historical_duplicates_removed": 0,
+    "historical_kalshi_settlement_fields_present": 5000,
+    "historical_markets_unique": 5000,
+    "open_market_duplicates_removed": 39,
+    "open_markets_unique": 30316,
+    "requested_universe_coverage": {
+      "commodities": {
+        "observed_categories": [],
+        "open_markets": 0,
+        "status": "not_observed_in_this_snapshot",
+        "strict_two_sided": 0
+      },
+      "companies": {
+        "observed_categories": [
+          "Companies"
+        ],
+        "open_markets": 42,
+        "status": "observed",
+        "strict_two_sided": 0
+      },
+      "crypto": {
+        "observed_categories": [
+          "Crypto"
+        ],
+        "open_markets": 376,
+        "status": "observed",
+        "strict_two_sided": 0
+      },
+      "culture": {
+        "observed_categories": [],
+        "open_markets": 0,
+        "status": "not_observed_in_this_snapshot",
+        "strict_two_sided": 0
+      },
+      "economics": {
+        "observed_categories": [
+          "Economics"
+        ],
+        "open_markets": 822,
+        "status": "observed",
+        "strict_two_sided": 3
+      },
+      "elections": {
+        "observed_categories": [
+          "Elections"
+        ],
+        "open_markets": 7757,
+        "status": "observed",
+        "strict_two_sided": 3
+      },
+      "finance": {
+        "observed_categories": [
+          "Financials"
+        ],
+        "open_markets": 37,
+        "status": "observed",
+        "strict_two_sided": 0
+      },
+      "mentions": {
+        "observed_categories": [],
+        "open_markets": 0,
+        "status": "not_observed_in_this_snapshot",
+        "strict_two_sided": 0
+      },
+      "politics": {
+        "observed_categories": [
+          "Politics"
+        ],
+        "open_markets": 302,
+        "status": "observed",
+        "strict_two_sided": 0
+      },
+      "science": {
+        "observed_categories": [
+          "Science and Technology"
+        ],
+        "open_markets": 210,
+        "status": "observed",
+        "strict_two_sided": 0
+      },
+      "sports": {
+        "observed_categories": [
+          "Sports"
+        ],
+        "open_markets": 647,
+        "status": "observed",
+        "strict_two_sided": 34
+      },
+      "technology": {
+        "observed_categories": [
+          "Science and Technology"
+        ],
+        "open_markets": 210,
+        "status": "observed",
+        "strict_two_sided": 0
+      },
+      "weather": {
+        "observed_categories": [
+          "Climate and Weather"
+        ],
+        "open_markets": 22,
+        "status": "observed",
+        "strict_two_sided": 0
+      }
+    },
+    "series_duplicates_removed": 0,
+    "series_unique": 18377,
+    "settlement_verification": "Kalshi fields only; not independently verified official outcomes"
+  },
+  "authenticated": true,
+  "balance_http": 200,
+  "balance_values_recorded": false,
+  "complete": false,
+  "completed_utc": "2026-12-29T02:59:01.231761Z",
+  "credentials_present": true,
+  "demo_base_url": "https://external-api-read.demo.kalshi.co/trade-api/v2",
+  "errors": [],
+  "key_secret_format": "base64_der",
+  "key_type": "ed25519",
+  "limitations": [
+    "events: page cap reached; truncation=True",
+    "open_markets: page cap reached; truncation=True",
+    "settled_markets: page cap reached; truncation=True",
+    "historical_markets: page cap reached; truncation=True"
+  ],
+  "mode": "read_only",
+  "ok": true,
+  "orders_placed": 0,
+  "read_only": true,
+  "requests": [
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/portfolio/balance",
+      "query": "",
+      "received_utc": "2026-12-29T02:57:48.828435Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/historical/cutoff",
+      "query": "",
+      "received_utc": "2026-12-29T02:57:49.033546Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/series",
+      "query": "include_product_metadata=true&include_volume=true",
+      "received_utc": "2026-12-29T02:57:50.323887Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true",
+      "received_utc": "2026-12-29T02:58:00.543278Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYIwOCqjgcSDktYNDVaRVhULTI2REVD",
+      "received_utc": "2026-12-29T02:58:01.462782Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdXWS0yOE5PVjA3V1lIMDUx",
+      "received_utc": "2026-12-29T02:58:02.192453Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdXSS0yOE5PVjA3V0lIMDgz",
+      "received_utc": "2026-12-29T02:58:02.813375Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYI4I2G_QYSG0tYU1RBVEVMRUdXQS0yOE5PVjA3V0FIMDAzMg",
+      "received_utc": "2026-12-29T02:58:03.462901Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdUWC0yOE5PVjA3VFhIMTMz",
+      "received_utc": "2026-12-29T02:58:04.085464Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdUTi0yOE5PVjA3VE5IMDQ4",
+      "received_utc": "2026-12-29T02:58:04.779762Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdTQy0yOE5PVjA3U0NIMDU3",
+      "received_utc": "2026-12-29T02:58:05.417881Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdQQS0yOE5PVjA3UEFIMTk3",
+      "received_utc": "2026-12-29T02:58:06.062034Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdPUi0yOE5PVjA3T1JTMDI3",
+      "received_utc": "2026-12-29T02:58:06.693746Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdPSC0yOE5PVjA3T0hTMDI2",
+      "received_utc": "2026-12-29T02:58:07.331664Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdOWS0yOE5PVjA3TllIMTI1",
+      "received_utc": "2026-12-29T02:58:07.986520Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdOTS0yOE5PVjA3Tk1TMDE5",
+      "received_utc": "2026-12-29T02:58:08.647855Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdOSC0yOE5PVjA3TkhIMjA5",
+      "received_utc": "2026-12-29T02:58:09.323197Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdOQy0yOE5PVjA3TkNIMDA4",
+      "received_utc": "2026-12-29T02:58:09.966350Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdNTy0yOE5PVjA3TU9IMTEz",
+      "received_utc": "2026-12-29T02:58:10.636759Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdNTi0yOE5PVjA3TU5IMjRB",
+      "received_utc": "2026-12-29T02:58:11.273436Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdNRS0yOE5PVjA3TUVIMTQz",
+      "received_utc": "2026-12-29T02:58:11.943814Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdNQS0yOE5PVjA3TUFIMTQx",
+      "received_utc": "2026-12-29T02:58:12.676464Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events",
+      "query": "status=open&limit=200&with_nested_markets=true&cursor=CgYI4I2G_QYSGktYU1RBVEVMRUdLWS0yOE5PVjA3S1lIMDU5",
+      "received_utc": "2026-12-29T02:58:13.363351Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude",
+      "received_utc": "2026-12-29T02:58:14.173531Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgwIlZDM2QYQ8POIxgESI0tYTkJBVE9UQUxQUkVDSVNFLTI2REVDMzBCT1NDSEktMjY3",
+      "received_utc": "2026-12-29T02:58:15.205569Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgwIiZDM2QYQiO7SuwESIktYQk9UT0xBR0FNRS0yN0pBTjAySVJUQ09ENjczRC1JUlQ",
+      "received_utc": "2026-12-29T02:58:16.450596Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgwIl_TL2QYQ4Iz8qgMSL0tYTkZMUlNIWURTUFJFQ0lTRS0yNkRFQzI4TllHREVULURFVEpHSUJCUzAtMjEx",
+      "received_utc": "2026-12-29T02:58:17.472724Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgsIkPTL2QYQ8M3CLBIjS1hOQkFUT1RBTFBSRUNJU0UtMjZERUMzME5PUERFVC0yNjg",
+      "received_utc": "2026-12-29T02:58:18.438976Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgwI99fL2QYQqLTa2AMSJEtYTkNBQU1CU1BSRUFELTI2REVDMjlTVE5IREFSVC1EQVJUOA",
+      "received_utc": "2026-12-29T02:58:19.418964Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgwI47vL2QYQ8PC6jAESIktYTkNBQU1CU1BSRUFELTI2REVDMjlTQU1BTEEtQUxBMjE",
+      "received_utc": "2026-12-29T02:58:20.444086Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgwI9p_L2QYQkIOBggISH0tYQ1JZUFRPTEVBRDE1TS0yNkRFQzI5MTk0NS1CVEM",
+      "received_utc": "2026-12-29T02:58:21.425886Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgwIz4PL2QYQ4Iui3AESIUtYTkNBQVdCVE9UQUwtMjZERUMyOUNBUktTVEVULTEzMA",
+      "received_utc": "2026-12-29T02:58:22.432351Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgsIwYPL2QYQ6JWRWhIiS1hORkxURUFNVE9UQUwtMjdKQU4wM01JTk5ZSi1OWUo0Mw",
+      "received_utc": "2026-12-29T02:58:23.451233Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgsIocvK2QYQ6KywWxIbS1hUQVZITE0tMjZERUMzMUFZVC1UOTY1MDAw",
+      "received_utc": "2026-12-29T02:58:24.528962Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgwI_vbJ2QYQqPnxpQESGUtYR0JQVVNEQVctMjZERUMzMS0xLjI3NTA",
+      "received_utc": "2026-12-29T02:58:25.496068Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgwI8drJ2QYQsLKGxAISGktYMTBZUlJBVEVILTI5REVDMjYxMS1UNTA1",
+      "received_utc": "2026-12-29T02:58:26.464392Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgwI3r7J2QYQ2Kf4pAMSJEtYTkhMR09BTC0yNkRFQzI4U0pXUEctV1BHQUxPV1JZMTctMg",
+      "received_utc": "2026-12-29T02:58:29.016875Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgwIrYbJ2QYQ6LfIrQMSKUtYTkJBQVNUUFJPVC0yNkRFQzI4TUlOREVOLURFTk5KT0tJQzE1LTEw",
+      "received_utc": "2026-12-29T02:58:30.023118Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgsIrIbJ2QYQuLqKWhIaS1hYUlAtMjZERUMyOTA1LUIwLjM0OTk1MDA",
+      "received_utc": "2026-12-29T02:58:31.029802Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgsIq4bJ2QYQ4M2aBxIeS1hQTEFUSU5VTUgtMjZERUMyOTA4LVQxMzgyLjk5",
+      "received_utc": "2026-12-29T02:58:31.995997Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgwIpobJ2QYQgJnAzgMSFktYQlRDLTI2REVDMjkxNy1CNTMxMjU",
+      "received_utc": "2026-12-29T02:58:33.038264Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgsIo4bJ2QYQ6PCfZxIWS1hMT1dUTFYtMjZERUMyOS1CMzQuNQ",
+      "received_utc": "2026-12-29T02:58:34.030136Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=open&limit=1000&mve_filter=exclude&cursor=CgwIxerI2QYQsLLn9wISI0tYTkJBM1BULTI2REVDMjhNSU5ERU4tREVOQ0JSQVVOMC0y",
+      "received_utc": "2026-12-29T02:58:35.219703Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=settled&limit=1000&mve_filter=exclude",
+      "received_utc": "2026-12-29T02:58:36.323758Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=settled&limit=1000&mve_filter=exclude&cursor=CgwIgdLL2QYQ8MKv9gESHUtYVVNEVFdEQUgtMjZERUMyOTAwMDAtMzMuMDkw",
+      "received_utc": "2026-12-29T02:58:37.351123Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets",
+      "query": "status=settled&limit=1000&mve_filter=exclude&cursor=CgwI_JTL2QYQuLiW7wESGktYVVNEUExOMTVNLTI2REVDMjgxNjAwLTMw",
+      "received_utc": "2026-12-29T02:58:38.523828Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/historical/markets",
+      "query": "limit=1000",
+      "received_utc": "2026-12-29T02:58:39.632889Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/historical/markets",
+      "query": "limit=1000&cursor=CgwIjuWR2AYQiN6WtQESJktYRVNPQ0NFUkdBTUUtMjZOT1YyMzE0MTVKVUxZUVVJTi1RVUlO",
+      "received_utc": "2026-12-29T02:58:40.609834Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/historical/markets",
+      "query": "limit=1000&cursor=CgwI1uaQ2AYQkKjj9gISJktYRVNPQ0NFUkdBTUUtMjZOT1YyMzA5MDhQRURSREVDTC1ERUNM",
+      "received_utc": "2026-12-29T02:58:41.641987Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/historical/markets",
+      "query": "limit=1000&cursor=CgwI8pOP2AYQ4MrnvgESJUtYRVNPQ0NFUkdBTUUtMjZOT1YyMzAyMDRCUkFEQ0FTVC1USUU",
+      "received_utc": "2026-12-29T02:58:42.719315Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/historical/markets",
+      "query": "limit=1000&cursor=CgsIs6KO2AYQ8KSZWhIaS1hBVURVU0QxNU0tMjZOT1YyMzA0MzAtMzA",
+      "received_utc": "2026-12-29T02:58:43.794904Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNEXTSPEAKER-31-APRE",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:46.316740Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNEXTSPEAKER-31-APRE/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:46.505245Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-60",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:46.678724Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-60/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:46.854327Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETJWILLIAMS1-110",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:47.034516Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETJWILLIAMS1-110/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:47.220694Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-30",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:47.391595Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-30/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:47.562024Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETJWILLIAMS1-140",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:47.739174Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETJWILLIAMS1-140/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:47.907373Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETJWILLIAMS1-120",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:48.076350Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETJWILLIAMS1-120/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:48.247692Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETJWILLIAMS1-150",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:48.434646Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETJWILLIAMS1-150/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:48.609163Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-80",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:48.780330Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-80/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:49.015503Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETJWILLIAMS1-130",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:49.204791Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETJWILLIAMS1-130/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:49.415036Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETJWILLIAMS1-100",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:49.634335Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETJWILLIAMS1-100/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:49.831745Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-40",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:50.029188Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-40/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:50.232768Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETJWILLIAMS1-70",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:50.408382Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETJWILLIAMS1-70/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:50.590001Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-90",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:50.761760Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-90/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:50.934110Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-50",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:51.110619Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-50/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:51.284640Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-120",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:51.456184Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-120/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:51.627641Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-NYGJHYATT81-50",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:51.797673Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-NYGJHYATT81-50/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:52.000585Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETJWILLIAMS1-80",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:52.194026Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETJWILLIAMS1-80/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:52.366589Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-45",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:52.540411Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-45/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:52.715348Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-20",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:52.890765Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-20/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:53.076809Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-25",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:53.253493Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-25/orderbook",
+      "query": "",
+      "received_utc": "2026-12-29T02:58:53.424477Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/events/KXNFLRECYDS-26DEC28NYGDET",
+      "query": "exclude_markets=true",
+      "received_utc": "2026-12-29T02:58:53.736672Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/series/KXNEXTSPEAKER/markets/KXNEXTSPEAKER-31-APRE/candlesticks",
+      "query": "start_ts=1798509533&end_ts=1798513133&period_interval=1&include_latest_before_start=true",
+      "received_utc": "2026-12-29T02:58:54.221044Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-60/candlesticks",
+      "query": "start_ts=1798509534&end_ts=1798513134&period_interval=1&include_latest_before_start=true",
+      "received_utc": "2026-12-29T02:58:54.447683Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC28NYGDET-DETJWILLIAMS1-110/candlesticks",
+      "query": "start_ts=1798509534&end_ts=1798513134&period_interval=1&include_latest_before_start=true",
+      "received_utc": "2026-12-29T02:58:54.683490Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC28NYGDET-DETSLAPORTA87-30/candlesticks",
+      "query": "start_ts=1798509534&end_ts=1798513134&period_interval=1&include_latest_before_start=true",
+      "received_utc": "2026-12-29T02:58:54.914309Z",
+      "status": 200
+    },
+    {
+      "attempts": 1,
+      "error_code": null,
+      "method": "GET",
+      "path": "/series/KXNFLRECYDS/markets/KXNFLRECYDS-26DEC28NYGDET-DETJWILLIAMS1-140/candlesticks",
+      "query": "start_ts=1798509534&end_ts=1798513134&period_interval=1&include_latest_before_start=true",
+      "received_utc": "2026-12-29T02:58:55.149974Z",
+      "status": 200
+    }
+  ],
+  "run_id": "sh-d0bdd66f-20261229T025748Z-52437116825",
+  "schema": "arena-d0bdd66f.readonly-collection.v1",
+  "stages": {
+    "candlesticks": {
+      "rows": 5,
+      "status": "complete"
+    },
+    "detail_markets": {
+      "rows": 20,
+      "status": "complete"
+    },
+    "event_details": {
+      "rows": 1,
+      "status": "complete"
+    },
+    "events": {
+      "cursor": "CgYI4I2G_QYSGktYU1RBVEVMRUdLUy0yOE5PVjA3S1NIMDI0",
+      "missing_ids": 0,
+      "next_page": 20,
+      "rows": 4000,
+      "status": "complete_partial",
+      "truncated": true
+    },
+    "historical_cutoff": {
+      "rows": 1,
+      "status": "complete"
+    },
+    "historical_markets": {
+      "cursor": "CgwIruuN2AYQ8OHj_QESKktYTkJBUFRTUFJPVC0yNk5PVjIyT0tDTUlBLU9LQ0JTVElSVFoxNC0yMA",
+      "missing_ids": 0,
+      "next_page": 5,
+      "rows": 5000,
+      "status": "complete_partial",
+      "truncated": true
+    },
+    "open_markets": {
+      "cursor": "CgwIv-rI2QYQwLmlhwMSHktYUExBVElOVU1ILTI2REVDMjkxMC1UMTM5MC40OQ",
+      "missing_ids": 0,
+      "next_page": 20,
+      "rows": 20000,
+      "status": "complete_partial",
+      "truncated": true
+    },
+    "series": {
+      "cursor": "",
+      "missing_ids": 0,
+      "next_page": 1,
+      "rows": 18377,
+      "status": "complete",
+      "truncated": false
+    },
+    "settled_markets": {
+      "cursor": "CgwIs-HK2QYQuNOtiwMSHUtYVVNEQ05IQUgtMjZERUMyODIwMDAtNi42ODYw",
+      "missing_ids": 0,
+      "next_page": 3,
+      "rows": 3000,
+      "status": "complete_partial",
+      "truncated": true
+    }
+  },
+  "started_utc": "2026-12-29T02:57:48.568152Z",
+  "storage_format": "JSONL evidence is deterministic gzip (.jsonl.gz); raw JSONL is removed at finalize",
+  "updated_utc": "2026-12-29T02:59:01.231761Z"
+}

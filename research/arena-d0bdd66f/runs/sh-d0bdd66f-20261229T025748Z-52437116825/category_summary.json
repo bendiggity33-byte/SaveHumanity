@@ -1,0 +1,656 @@
+[
+  {
+    "boundary_quotes": 22,
+    "category": "Climate and Weather",
+    "close_offsets_seconds_median": 189518459.11200738,
+    "crossed_quotes": 0,
+    "kalshi_settlement_fields_present": 0,
+    "missing_quotes": 0,
+    "open_markets": 22,
+    "quote_ages_seconds_median": 21165786.451924086,
+    "sample_tickers": [
+      {
+        "close_time": "2050-01-01T04:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXWARMING-50",
+        "title": "Will the world pass 2 degrees Celsius over pre-industrial levels before 2050?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.4800"
+      },
+      {
+        "close_time": "2050-01-01T04:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXERUPTSUPER-0-50JAN01",
+        "title": "When will a supervolcano next erupt?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2035-12-31T04:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXEARTHQUAKECALIFORNIA-35",
+        "title": "Will there be an at least 8.0 magnitude earthquake in California before 2035?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0400"
+      },
+      {
+        "close_time": "2032-12-31T15:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "EUCLIMATE-2030",
+        "title": "Will the EU meet its climate goals?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.2400"
+      },
+      {
+        "close_time": "2032-12-31T15:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "INDIACLIMATE-30",
+        "title": "Will India meet its climate goals?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      }
+    ],
+    "strict_two_sided": 0
+  },
+  {
+    "boundary_quotes": 42,
+    "category": "Companies",
+    "close_offsets_seconds_median": 94960799.11200738,
+    "crossed_quotes": 0,
+    "kalshi_settlement_fields_present": 4,
+    "missing_quotes": 0,
+    "open_markets": 42,
+    "quote_ages_seconds_median": 21160705.927109957,
+    "sample_tickers": [
+      {
+        "close_time": "2035-12-31T22:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXNEWROLEJP-35DEC-MLA",
+        "title": "Who will be the next CEO of JP Morgan Chase?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2035-12-31T22:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXNEWROLEJP-35DEC-MER",
+        "title": "Who will be the next CEO of JP Morgan Chase?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2035-12-31T22:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXNEWROLEJP-35DEC-TRO",
+        "title": "Who will be the next CEO of JP Morgan Chase?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2035-12-31T22:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXNEWROLEJP-35DEC-JBA",
+        "title": "Who will be the next CEO of JP Morgan Chase?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2035-12-31T22:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXNEWROLEJP-35DEC-JPI",
+        "title": "Who will be the next CEO of JP Morgan Chase?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      }
+    ],
+    "strict_two_sided": 0
+  },
+  {
+    "boundary_quotes": 376,
+    "category": "Crypto",
+    "close_offsets_seconds_median": 201747659.11200738,
+    "crossed_quotes": 0,
+    "kalshi_settlement_fields_present": 0,
+    "missing_quotes": 0,
+    "open_markets": 376,
+    "quote_ages_seconds_median": 19400280.282759905,
+    "sample_tickers": [
+      {
+        "close_time": "2033-05-21T04:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXBTCD-33MAY2100-T67099.99",
+        "title": "Bitcoin price  on May 21, 2033?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.1000"
+      },
+      {
+        "close_time": "2033-05-21T04:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXBTCD-33MAY2100-T67199.99",
+        "title": "Bitcoin price  on May 21, 2033?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2033-05-21T04:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXBTCD-33MAY2100-T67299.99",
+        "title": "Bitcoin price  on May 21, 2033?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2033-05-21T04:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXBTCD-33MAY2100-T67399.99",
+        "title": "Bitcoin price  on May 21, 2033?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2033-05-21T04:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXBTCD-33MAY2100-T67499.99",
+        "title": "Bitcoin price  on May 21, 2033?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      }
+    ],
+    "strict_two_sided": 0
+  },
+  {
+    "boundary_quotes": 819,
+    "category": "Economics",
+    "close_offsets_seconds_median": 192018599.11200738,
+    "crossed_quotes": 0,
+    "kalshi_settlement_fields_present": 0,
+    "missing_quotes": 0,
+    "open_markets": 822,
+    "quote_ages_seconds_median": 12455400.22708702,
+    "sample_tickers": [
+      {
+        "close_time": "2037-12-31T13:29:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXGDPYEAR-36-T0.1",
+        "title": "GDP growth in 2036?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2037-12-31T13:29:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXGDPYEAR-36-B0.3",
+        "title": "GDP growth in 2036?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2037-12-31T13:29:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXGDPYEAR-36-B0.8",
+        "title": "GDP growth in 2036?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2037-12-31T13:29:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXGDPYEAR-36-B1.3",
+        "title": "GDP growth in 2036?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2037-12-31T13:29:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXGDPYEAR-36-B1.8",
+        "title": "GDP growth in 2036?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      }
+    ],
+    "strict_two_sided": 3
+  },
+  {
+    "boundary_quotes": 7754,
+    "category": "Elections",
+    "close_offsets_seconds_median": 90244859.11200738,
+    "crossed_quotes": 0,
+    "kalshi_settlement_fields_present": 0,
+    "missing_quotes": 0,
+    "open_markets": 7757,
+    "quote_ages_seconds_median": 5107955.256860971,
+    "sample_tickers": [
+      {
+        "close_time": "2030-08-15T14:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXUKLABOURSEATS-29AUG15-AL375",
+        "title": "Will Labour win at least 375 seats in the next UK general election?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2030-08-15T14:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXUKLABOURSEATS-29AUG15-AL350",
+        "title": "Will Labour win at least 350 seats in the next UK general election?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2030-08-15T14:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXUKLABOURSEATS-29AUG15-AL326",
+        "title": "Will Labour win at least 326 seats in the next UK general election?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2030-08-15T14:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXUKLABOURSEATS-29AUG15-AL300",
+        "title": "Will Labour win at least 300 seats in the next UK general election?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2030-08-15T14:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXUKLABOURSEATS-29AUG15-AL275",
+        "title": "Will Labour win at least 275 seats in the next UK general election?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      }
+    ],
+    "strict_two_sided": 3
+  },
+  {
+    "boundary_quotes": 187,
+    "category": "Entertainment",
+    "close_offsets_seconds_median": 126532859.11200738,
+    "crossed_quotes": 0,
+    "kalshi_settlement_fields_present": 7,
+    "missing_quotes": 0,
+    "open_markets": 187,
+    "quote_ages_seconds_median": 22758980.78183484,
+    "sample_tickers": [
+      {
+        "close_time": "2028-01-01T04:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXGTA7RELEASEDATE-USA-28JAN01",
+        "title": "Will Grand Theft Auto VII by Rockstar Games be released in the USA before Jan 1, 2028?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2029-01-01T04:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXGTA7RELEASEDATE-USA-29JAN01",
+        "title": "Will Grand Theft Auto VII by Rockstar Games be released in the USA before Jan 1, 2029?",
+        "yes_ask_dollars": "0.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2030-01-01T04:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXGTA7RELEASEDATE-USA-30JAN01",
+        "title": "Will Grand Theft Auto VII by Rockstar Games be released in the USA before Jan 1, 2030?",
+        "yes_ask_dollars": "0.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2031-01-01T04:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXGTA7RELEASEDATE-USA-31JAN01",
+        "title": "Will Grand Theft Auto VII by Rockstar Games be released in the USA before Jan 1, 2031?",
+        "yes_ask_dollars": "0.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2032-01-01T04:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXGTA7RELEASEDATE-USA-32JAN01",
+        "title": "Will Grand Theft Auto VII by Rockstar Games be released in the USA before Jan 1, 2032?",
+        "yes_ask_dollars": "0.0000",
+        "yes_bid_dollars": "0.0000"
+      }
+    ],
+    "strict_two_sided": 0
+  },
+  {
+    "boundary_quotes": 37,
+    "category": "Financials",
+    "close_offsets_seconds_median": 126471659.11200738,
+    "crossed_quotes": 0,
+    "kalshi_settlement_fields_present": 0,
+    "missing_quotes": 0,
+    "open_markets": 37,
+    "quote_ages_seconds_median": 7872473.185883999,
+    "sample_tickers": [
+      {
+        "close_time": "2040-01-01T04:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXRAMPBREX-40-RAMP",
+        "title": "Will Ramp or Brex IPO first?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2040-01-01T04:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXRAMPBREX-40-BREX",
+        "title": "Will Ramp or Brex IPO first?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2040-01-01T04:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXDEELRIP-40-DEEL",
+        "title": "Will Deel or Rippling IPO first?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2040-01-01T04:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXDEELRIP-40-RIPP",
+        "title": "Will Deel or Rippling IPO first?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2035-12-31T22:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXNEWROLEGS-35DEC-JWA",
+        "title": "Who will be the next CEO of Goldman Sachs?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.8400"
+      }
+    ],
+    "strict_two_sided": 0
+  },
+  {
+    "boundary_quotes": 302,
+    "category": "Politics",
+    "close_offsets_seconds_median": 97639199.11200738,
+    "crossed_quotes": 0,
+    "kalshi_settlement_fields_present": 1,
+    "missing_quotes": 0,
+    "open_markets": 302,
+    "quote_ages_seconds_median": 4091017.7405769825,
+    "sample_tickers": [
+      {
+        "close_time": "2028-07-01T03:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXMINWAGE-30-28JUL01",
+        "title": "Will the federal minimum wage be raised before Jul 1, 2028?",
+        "yes_ask_dollars": "0.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2027-07-01T03:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXMINWAGE-30-27JUL01",
+        "title": "Will the federal minimum wage be raised before Jul 1, 2027?",
+        "yes_ask_dollars": "0.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2045-01-08T15:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXNEXTDNCCHAIR-45-BWIK",
+        "title": "Will Ben Wikler be the next Chair of the Democratic National Committee?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.5200"
+      },
+      {
+        "close_time": "2045-01-08T15:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXNEXTDNCCHAIR-45-JKLE",
+        "title": "Will Jane Kleeb be the next Chair of the Democratic National Committee?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2045-01-08T15:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXNEXTDNCCHAIR-45-MKEN",
+        "title": "Will Malcolm Kenyatta be the next Chair of the Democratic National Committee?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      }
+    ],
+    "strict_two_sided": 0
+  },
+  {
+    "boundary_quotes": 210,
+    "category": "Science and Technology",
+    "close_offsets_seconds_median": 94910399.11200738,
+    "crossed_quotes": 0,
+    "kalshi_settlement_fields_present": 2,
+    "missing_quotes": 0,
+    "open_markets": 210,
+    "quote_ages_seconds_median": 7463959.7469649315,
+    "sample_tickers": [
+      {
+        "close_time": "2030-01-01T04:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXSPCXAGI-SPACEX-01JAN30",
+        "title": "Will SpaceX announce AGI before Jan 1, 2030?",
+        "yes_ask_dollars": "0.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2029-01-01T04:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXSPCXAGI-SPACEX-01JAN29",
+        "title": "Will SpaceX announce AGI before Jan 1, 2029?",
+        "yes_ask_dollars": "0.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2028-01-01T04:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXSPCXAGI-SPACEX-01JAN28",
+        "title": "Will SpaceX announce AGI before Jan 1, 2028?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2030-01-01T04:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXANTAGI-ANTHROPIC-01JAN30",
+        "title": "Will Anthropic announce AGI before Jan 1, 2030?",
+        "yes_ask_dollars": "0.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2029-01-01T04:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXANTAGI-ANTHROPIC-01JAN29",
+        "title": "Will Anthropic announce AGI before Jan 1, 2029?",
+        "yes_ask_dollars": "0.0000",
+        "yes_bid_dollars": "0.0000"
+      }
+    ],
+    "strict_two_sided": 0
+  },
+  {
+    "boundary_quotes": 1,
+    "category": "Social",
+    "close_offsets_seconds_median": 315748859.1120074,
+    "crossed_quotes": 0,
+    "kalshi_settlement_fields_present": 0,
+    "missing_quotes": 0,
+    "open_markets": 1,
+    "quote_ages_seconds_median": 22759095.741703987,
+    "sample_tickers": [
+      {
+        "close_time": "2036-12-30T15:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXPOPCHANGESTATE10-35",
+        "title": "Will  experience a population decrease of at least 10% between 2025 and 2035?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      }
+    ],
+    "strict_two_sided": 0
+  },
+  {
+    "boundary_quotes": 613,
+    "category": "Sports",
+    "close_offsets_seconds_median": 111150059.11200738,
+    "crossed_quotes": 0,
+    "kalshi_settlement_fields_present": 21,
+    "missing_quotes": 0,
+    "open_markets": 647,
+    "quote_ages_seconds_median": 14010836.122828007,
+    "sample_tickers": [
+      {
+        "close_time": "2026-12-31T01:15:00Z",
+        "quote_state": "two_sided_strict",
+        "ticker": "KXNFLRECYDS-26DEC28NYGDET-DETASTBROWN14-90",
+        "title": "Amon-Ra St. Brown: 90+ receiving yards",
+        "yes_ask_dollars": "0.6000",
+        "yes_bid_dollars": "0.5900"
+      },
+      {
+        "close_time": "2026-12-31T01:15:00Z",
+        "quote_state": "two_sided_strict",
+        "ticker": "KXNFLRECYDS-26DEC28NYGDET-DETASTBROWN14-80",
+        "title": "Amon-Ra St. Brown: 80+ receiving yards",
+        "yes_ask_dollars": "0.7900",
+        "yes_bid_dollars": "0.7500"
+      },
+      {
+        "close_time": "2026-12-31T01:15:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXNFLRECYDS-26DEC28NYGDET-DETASTBROWN14-70",
+        "title": "Amon-Ra St. Brown: 70+ receiving yards",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.9900"
+      },
+      {
+        "close_time": "2026-12-31T01:15:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXNFLRECYDS-26DEC28NYGDET-DETASTBROWN14-60",
+        "title": "Amon-Ra St. Brown: 60+ receiving yards",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.9900"
+      },
+      {
+        "close_time": "2026-12-31T01:15:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXNFLRECYDS-26DEC28NYGDET-DETASTBROWN14-50",
+        "title": "Amon-Ra St. Brown: 50+ receiving yards",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.9800"
+      }
+    ],
+    "strict_two_sided": 34
+  },
+  {
+    "boundary_quotes": 1,
+    "category": "Test",
+    "close_offsets_seconds_median": 94960859.11200738,
+    "crossed_quotes": 0,
+    "kalshi_settlement_fields_present": 0,
+    "missing_quotes": 0,
+    "open_markets": 1,
+    "quote_ages_seconds_median": 7528488.415272951,
+    "sample_tickers": [
+      {
+        "close_time": "2030-01-01T05:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXDEMOFUTBOT-29DEC31-YES",
+        "title": "Demo futures bot test",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0100"
+      }
+    ],
+    "strict_two_sided": 0
+  },
+  {
+    "boundary_quotes": 2,
+    "category": "World",
+    "close_offsets_seconds_median": 2290730399.112007,
+    "crossed_quotes": 0,
+    "kalshi_settlement_fields_present": 0,
+    "missing_quotes": 0,
+    "open_markets": 2,
+    "quote_ages_seconds_median": 22759108.04144597,
+    "sample_tickers": [
+      {
+        "close_time": "2099-08-01T04:59:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXELONMARS-99",
+        "title": "Will Elon Musk visit Mars before Aug 1, 2099?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.1400"
+      },
+      {
+        "close_time": "2030-01-01T15:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "EUEXPANSION-30",
+        "title": "Will any country join the EU by 2030?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      }
+    ],
+    "strict_two_sided": 0
+  },
+  {
+    "boundary_quotes": 19010,
+    "category": "unmapped",
+    "close_offsets_seconds_median": 166559.11200737953,
+    "crossed_quotes": 0,
+    "kalshi_settlement_fields_present": 0,
+    "missing_quotes": 0,
+    "open_markets": 19910,
+    "quote_ages_seconds_median": 30097.285148859024,
+    "sample_tickers": [
+      {
+        "close_time": "2026-12-29T03:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXUSDZAR15M-26DEC282200-30",
+        "title": "Will USD/ZAR end at or above its opening rate at 2026-12-29T05:00:00+02:00 (Africa/Johannesburg)?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2026-12-29T03:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXUSDTWD15M-26DEC282200-30",
+        "title": "Will USD/TWD end at or above its opening rate at 2026-12-29T11:00:00+08:00 (Asia/Taipei)?",
+        "yes_ask_dollars": "0.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2026-12-29T03:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXUSDTRY15M-26DEC282200-30",
+        "title": "Will USD/TRY end at or above its opening rate at 2026-12-29T06:00:00+03:00 (Europe/Istanbul)?",
+        "yes_ask_dollars": "0.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2026-12-29T03:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXUSDTHB15M-26DEC282200-30",
+        "title": "Will USD/THB end at or above its opening rate at 2026-12-29T10:00:00+07:00 (Asia/Bangkok)?",
+        "yes_ask_dollars": "0.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2026-12-29T03:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXUSDSGD15M-26DEC282200-30",
+        "title": "Will USD/SGD end at or above its opening rate at 2026-12-29T11:00:00+08:00 (Asia/Singapore)?",
+        "yes_ask_dollars": "0.0000",
+        "yes_bid_dollars": "0.0000"
+      }
+    ],
+    "strict_two_sided": 900
+  }
+]
