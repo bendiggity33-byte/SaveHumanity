@@ -47,6 +47,12 @@ the concurrent work in issues #294–#299.
   The public read host, ESPN scoreboard, settled-market endpoint, and NWS point
   endpoint were independently reachable through the page-fetch tool; this is
   not represented as an authenticated demo-account check.
+- Actions run **52436246131** performed the offline tests, public capture,
+  manifest validation, registry rebuild, and artifact upload successfully. Its
+  commit step failed before pushing because a nested Python heredoc in the
+  workflow had YAML-added indentation. The commit sequence was reproduced
+  locally successfully; the workflow now uses a one-line Python registry call,
+  and all workflow run scripts pass `bash -n`.
 
 ## Live checkpoint / resume
 

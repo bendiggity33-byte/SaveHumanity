@@ -2,8 +2,10 @@
 
 1. **Sandbox egress:** direct TLS to Kalshi/ESPN/NWS is blocked in the coding
    sandbox. Public GET reachability was checked through the page-fetch tool;
-   the actual collector must be verified in GitHub Actions. No live success is
-   claimed from local mocks.
+   Actions run 52436246131 reached the capture and manifest-validation steps,
+   but its commit step failed on a workflow heredoc defect. A corrected run is
+   required before durable live artifacts can be claimed. Log/artifact downloads
+   from GitHub's results receiver also failed with external EOF errors.
 2. **No authenticated demo-account check in this pack:** public market GETs do
    not require or use `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY`. Balance, fills,
    positions, and order reconciliation remain the canonical owner's separate

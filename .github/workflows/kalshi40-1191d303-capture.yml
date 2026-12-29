@@ -119,11 +119,7 @@ jobs:
             cp /tmp/sh1191-registry.json file_registry.json
             # The registry was generated before the reset; regenerate it on the
             # fresh tree so it includes the restored artifacts and current files.
-            python - <<'PY'
-            from pathlib import Path
-            from savehumanity.ids import write_registry
-            write_registry(Path('.'))
-            PY
+            python -c 'from pathlib import Path; from savehumanity.ids import write_registry; write_registry(Path("."))'
             git add data/kalshi40_1191d303 reports/KALSHI40_1191D303_TRADE_ANALYSIS.md file_registry.json
             if git diff --cached --quiet; then
               echo 'No artifact changes to commit.'
