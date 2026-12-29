@@ -176,6 +176,48 @@ def _group_stats(rows: list[dict], key_fn) -> list[dict]:
     return out
 
 
+def category_coverage(db_path: str | Path, settled: list[dict]) -> list[dict]:
+    """Evidence frontier per market category: how much market/resolution
+    data exists vs how many signals/trades/settlements the strategies have
+    actually produced there. Categories with markets+resolutions but zero
+    signals are the expansion frontier (no model coverage yet, so no ROI
+    claim is possible there). Read-only."""
+    conn = sqlite3.connect(f"file:{Path(db_path)}?mode=ro", uri=True)
+    try:
+        def _counts(sql):
+            return {str(k): int(v) for k, v in conn.execute(sql)}
+        markets = _counts("SELECT COALESCE(category,'UNKNOWN'), COUNT(*) FROM markets GROUP BY 1")
+        resolutions = _counts(
+            "SELECT COALESCE(category,'UNKNOWN'), COUNT(*) FROM market_resolutions GROUP BY 1")
+        signals = _counts(
+            "SELECT COALESCE(m.category,'UNMATCHED'), COUNT(*) FROM signals s "
+            "LEFT JOIN markets m ON m.ticker = s.ticker "
+            "WHERE s.ticker NOT LIKE '%SEED%' GROUP BY 1")
+        pending = _counts(
+            "SELECT COALESCE(m.category,'UNMATCHED'), COUNT(DISTINCT s.ticker) "
+            "FROM signals s LEFT JOIN markets m ON m.ticker = s.ticker "
+            "LEFT JOIN market_resolutions r ON r.ticker = s.ticker "
+            "WHERE s.ticker NOT LIKE '%SEED%' AND r.ticker IS NULL GROUP BY 1")
+        trades = _counts(
+            "SELECT COALESCE(category,'UNKNOWN'), COUNT(*) FROM trades GROUP BY 1")
+    finally:
+        conn.close()
+    settled_by_cat: dict[str, int] = {}
+    for r in settled:
+        settled_by_cat[r["category"]] = settled_by_cat.get(r["category"], 0) + 1
+    cats = sorted(set(markets) | set(resolutions) | set(signals)
+                  | set(settled_by_cat) | set(trades))
+    return [{
+        "category": c,
+        "markets": markets.get(c, 0),
+        "resolutions": resolutions.get(c, 0),
+        "signals_nonseed": signals.get(c, 0),
+        "settled_signals": settled_by_cat.get(c, 0),
+        "pending_distinct_tickers": pending.get(c, 0),
+        "trades": trades.get(c, 0),
+    } for c in cats]
+
+
 # ---------------------------------------------------------------------------
 # core computation (DB-bound)
 # ---------------------------------------------------------------------------
@@ -445,6 +487,7 @@ def build_payload(db_path: str | Path, base: Config | None = None) -> dict:
         "stored_bet_baseline": stored,
         "recorded_demo_trades": recorded,
         "calibration": calibration,
+        "category_coverage": category_coverage(db_path, settled),
         "signal_ranking": sig["rows"],
         "config_books": cfg["books"],
         "n_configs_tested": cfg["n_configs_tested"],
@@ -578,6 +621,19 @@ def render_markdown(p: dict) -> str:
                      f"| {g['net_pnl_1contract_usd']:+.2f} | {_pct(g['roi_1contract_pct'])} "
                      f"| {g['mean_ev_pc']:+.4f} | {g['reliable']} |")
         L.append("")
+    L += ["### Category coverage — where ROI evidence exists, and where it doesn't yet", "",
+          "Markets/resolutions are what Kalshi demo data exists; signals/settled are "
+          "what our strategies have actually produced and settled there. ROI claims "
+          "are only possible where settled_signals > 0. Pending tickers are signals "
+          "awaiting a resolution/final (they enter this ranking automatically once "
+          "settled — re-run the command in §5).", "",
+          "| Category | Markets | Resolutions | Signals (non-seed) | Settled signals | Pending tickers | Trades |",
+          "|---|---:|---:|---:|---:|---:|---:|"]
+    for c in p["category_coverage"]:
+        L.append(f"| {c['category']} | {c['markets']} | {c['resolutions']} "
+                 f"| {c['signals_nonseed']} | {c['settled_signals']} "
+                 f"| {c['pending_distinct_tickers']} | {c['trades']} |")
+    L.append("")
     cal = p["calibration"]
     L += ["## 4. Calibration (settled signals)", "",
           f"- Brier score model={cal['brier_model']} vs market={cal['brier_market']} "

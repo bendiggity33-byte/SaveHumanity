@@ -1,6 +1,6 @@
 # ROI Ranking — best signals & gate configs, ranked by realized ROI
 
-_Generated 2026-12-29T06:11:03Z by `savehumanity/roi_ranking.py` (roi-ranking-v1) · DB `data/savehumanity.db` sha256 `dd56cf124df0bd12…` · fees ASSUMED (0.07 × price×(1−price)/contract). Demo money only._
+_Generated 2026-12-29T06:21:12Z by `savehumanity/roi_ranking.py` (roi-ranking-v1) · DB `data/savehumanity.db` sha256 `dd56cf124df0bd12…` · fees ASSUMED (0.07 × price×(1−price)/contract). Demo money only._
 
 ## Answer in 30 seconds
 
@@ -127,6 +127,38 @@ Every distinct settled signal, ranked by stake-free 1-contract ROI (net $/contra
 |---|---:|---:|---:|---|---:|---:|---:|---|
 | BET | 10 | 10 | 4 | 40.0% [0.17, 0.69] | +0.86 | +28.70% | +0.0945 | NO - small n, do not trust |
 | REJECT | 41 | 13 | 21 | 51.2% [0.36, 0.66] | -2.19 | -9.70% | -0.0559 | YES |
+
+### Category coverage — where ROI evidence exists, and where it doesn't yet
+
+Markets/resolutions are what Kalshi demo data exists; signals/settled are what our strategies have actually produced and settled there. ROI claims are only possible where settled_signals > 0. Pending tickers are signals awaiting a resolution/final (they enter this ranking automatically once settled — re-run the command in §5).
+
+| Category | Markets | Resolutions | Signals (non-seed) | Settled signals | Pending tickers | Trades |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseball | 133 | 0 | 0 | 0 | 0 | 0 |
+| Commodities | 330 | 0 | 0 | 0 | 0 | 0 |
+| Cricket | 56 | 0 | 0 | 0 | 0 | 0 |
+| Crypto | 3867 | 137 | 0 | 0 | 0 | 0 |
+| Culture | 342 | 0 | 0 | 0 | 0 | 0 |
+| Economics | 1720 | 373 | 0 | 0 | 0 | 0 |
+| Esports | 1877 | 85 | 0 | 0 | 0 | 0 |
+| Finance | 2792 | 0 | 0 | 0 | 0 | 0 |
+| Intl Basketball | 943 | 0 | 0 | 0 | 0 | 0 |
+| Intl Hockey | 96 | 0 | 0 | 0 | 0 | 0 |
+| Mentions | 37 | 0 | 0 | 0 | 0 | 0 |
+| Multivariate (MVE) | 1959 | 0 | 0 | 0 | 0 | 0 |
+| NBA | 15678 | 612 | 177 | 51 | 50 | 24 |
+| NCAA Football | 791 | 565 | 0 | 0 | 0 | 0 |
+| NCAA Men's Basketball | 1285 | 606 | 0 | 0 | 0 | 0 |
+| NCAA Women's Basketball | 884 | 620 | 0 | 0 | 0 | 0 |
+| NFL | 6694 | 616 | 0 | 0 | 0 | 0 |
+| NHL | 942 | 26 | 0 | 0 | 0 | 0 |
+| Other | 187 | 474 | 0 | 0 | 0 | 0 |
+| Perps/Futures | 19 | 6 | 0 | 0 | 0 | 0 |
+| Politics | 47 | 0 | 0 | 0 | 0 | 0 |
+| Soccer | 1350 | 0 | 0 | 0 | 0 | 0 |
+| Tech/Science | 9 | 0 | 0 | 0 | 0 | 0 |
+| Tennis | 80 | 0 | 0 | 0 | 0 | 0 |
+| Weather | 727 | 40 | 0 | 0 | 0 | 0 |
 
 ## 4. Calibration (settled signals)
 

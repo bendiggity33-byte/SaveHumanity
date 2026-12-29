@@ -60,3 +60,23 @@ reproduce the results and rank best signals by ROI."*
 3. Expand settled universe beyond NBA moneylines (other categories in the
    directive: weather/politics/crypto/mentions) via the same resolver rules.
 4. Optionally surface ROI_RANKING on the dashboard.
+
+## Continuation ("Go", same session)
+- **Workflow wired**: v4 canonical cycle now runs `roi_ranking` + `--check`
+  in live mode before commit-back (YAML validated).
+- **Category coverage added** to payload/report: NBA is the only category
+  with signals (177 non-seed, 51 settled, 50 pending distinct tickers,
+  24 trades). Frontier with resolutions but zero signals: NFL 616,
+  NCAA Football 565, NCAA MBB 606, NCAA WBB 620, Economics 373, Crypto 137,
+  Esports 85, Weather 40. No ROI claim is possible there until per-category
+  estimators + frozen preregistrations exist.
+- **Dashboard**: new `roi.html` page + `dashboard_data.json` roi block;
+  graceful fallback when payload missing. Dashboard tests pass.
+- **ESPN Dec-28 settlement attempt**: sandbox bash cannot reach
+  site.api.espn.com (SSL blocked); fetch_page works but returns chunked
+  JSON — manual transcription into the finals DB was rejected on
+  provenance grounds (sha256/source integrity). Finals DB's Dec-28 rows
+  are a different slate (no MIN@DEN or CLE@BOS). Proper path is the
+  Actions collectors; the resolver + ROI `--check` will pick the games
+  up automatically once ingested. No numbers changed this continuation:
+  settled=51, books=5, stored-BET +9.01% (recomputed + `--check` OK).

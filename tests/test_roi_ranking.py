@@ -164,6 +164,18 @@ def test_breakdowns_and_recorded_trades_separate(payload):
             assert g["win_rate_ci95"][0] is not None
 
 
+def test_category_coverage_frontier(payload):
+    cov = {c["category"]: c for c in payload["category_coverage"]}
+    assert "NBA" in cov
+    # settled signals partition the settled pool exactly
+    assert sum(c["settled_signals"] for c in cov.values()) == payload["n_settled_signals"]
+    assert cov["NBA"]["settled_signals"] == payload["n_settled_signals"]
+    # expansion frontier: big categories exist with zero signal coverage yet
+    assert cov["NFL"]["markets"] > 0 and cov["NFL"]["signals_nonseed"] == 0
+    assert cov["Crypto"]["markets"] > 0 and cov["Crypto"]["settled_signals"] == 0
+    assert cov["NBA"]["pending_distinct_tickers"] > 0  # awaiting finals/resolutions
+
+
 def test_build_payload_is_reproducible(payload):
     again = build_payload(DB)
     a, b = dict(payload), dict(again)

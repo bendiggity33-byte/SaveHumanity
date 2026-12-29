@@ -37,6 +37,7 @@ def _page(title, body, surface=None, extra_banner=""):
     nav = "".join(f'<a href="{p}">{n}</a>' for p, n in [
         ("index.html", "Headline"), ("projections.html", "Projections"),
         ("bets.html", "Bets (gated)"), ("trades.html", "Trade Analysis"),
+        ("roi.html", "ROI Ranking"),
         ("slate.html", "Daily Slate"), ("injuries.html", "Injuries"),
         ("weather.html", "Weather"), ("integrity.html", "Data Integrity"),
         ("limitations.html", "Limitations")])
@@ -271,11 +272,56 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
         [[l["area"], l["issue"], l["impact"], l["workaround"], l["status"]] for l in lims])
     written["limitations.html"] = _page("Limitations", body, surface="projection")
 
+    # ROI ranking page (session arena/e521ce73): realized-ROI results from
+    # data/roi_ranking.json (python -m savehumanity.roi_ranking). Historical
+    # results surface — NOT a bet recommendation surface.
+    roi_payload = None
+    roi_path = Path(__file__).resolve().parents[1] / "data" / "roi_ranking.json"
+    try:
+        if roi_path.exists():
+            roi_payload = json.loads(roi_path.read_text(encoding="utf-8"))
+    except Exception:
+        roi_payload = None
+    if roi_payload:
+        v = roi_payload.get("verdict", {})
+        sb = roi_payload.get("stored_bet_baseline", {})
+        body = "<h1>ROI Ranking — realized, reproducible</h1>"
+        body += (f"<p>{html.escape(str(v.get('one_line', '')))}</p>"
+                 f"<p>Settled signals: <strong>{roi_payload.get('n_settled_signals')}</strong> "
+                 f"across {roi_payload.get('n_distinct_games')} games · "
+                 f"stored-BET ROI: <strong>{sb.get('roi_on_cost_net_pct')}%</strong> "
+                 f"(n={sb.get('n_bets')}, net ${sb.get('total_net_pnl_usd')})</p>")
+        body += "<h2>Best gate books (distinct bet sets)</h2>" + _table(
+            ["#", "Config", "Bets", "Win%", "Net $", "ROI%", "p", "Stable?"], [
+                [b["distinct_book_rank"], b["config"], b["n_bets"],
+                 round(100 * b["win_rate"], 1) if b.get("win_rate") is not None else "—",
+                 b["total_net_pnl_usd"], b["roi_on_cost_net_pct"], b["p_value"],
+                 "YES" if b["stable"] else "no"]
+                for b in roi_payload.get("config_books", [])])
+        body += "<h2>Best & worst signals by realized ROI (1-contract)</h2>" + _table(
+            ["ROI rank", "Signal", "Ticker", "Entry $", "Outcome", "1-contract ROI%", "EV rank (ex-ante)"], [
+                [r["realized_roi_rank"], r["signal_id"], r["ticker"], r["price_usd"],
+                 r["outcome"], r["roi_1contract_pct"], r["ev_rank_exante"]]
+                for r in (roi_payload.get("signal_ranking", [])[:10]
+                          + roi_payload.get("signal_ranking", [])[-5:])])
+        body += ("<p>Full ranking, breakdowns and reproduction commands: "
+                 "<code>reports/ROI_RANKING.md</code> · regenerate with "
+                 "<code>python -m savehumanity.roi_ranking</code>.</p>")
+    else:
+        body = ("<h1>ROI Ranking</h1><p>No ROI payload yet — run "
+                "<code>python -m savehumanity.roi_ranking</code> to generate "
+                "<code>data/roi_ranking.json</code>.</p>")
+    written["roi.html"] = _page("ROI Ranking", body)
+
     for fname, text in written.items():
         (out_dir / fname).write_text(text, encoding="utf-8")
     (out_dir / "dashboard_data.json").write_text(json.dumps(
         {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
          "signals": signals_evaluated, "bets": len(bets), "trades": len(trades),
+         "roi": ({"n_settled_signals": roi_payload.get("n_settled_signals"),
+                  "stored_bet_roi_pct": (roi_payload.get("stored_bet_baseline") or {}).get("roi_on_cost_net_pct"),
+                  "proven_profitable": (roi_payload.get("verdict") or {}).get("proven_profitable")}
+                 if roi_payload else None),
          "latest_sims": [{k: s[k] for k in ("game_id", "estimator_a_home_win", "estimator_b_home_win", "disagreement", "final_home_win")} for s in sims[:10]]},
         indent=2), encoding="utf-8")
     return {k: (out_dir / k).as_posix() for k in written}

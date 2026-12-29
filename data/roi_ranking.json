@@ -275,6 +275,233 @@
   "brier_model": 0.2048,
   "n": 51
  },
+ "category_coverage": [
+  {
+   "category": "Baseball",
+   "markets": 133,
+   "pending_distinct_tickers": 0,
+   "resolutions": 0,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "Commodities",
+   "markets": 330,
+   "pending_distinct_tickers": 0,
+   "resolutions": 0,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "Cricket",
+   "markets": 56,
+   "pending_distinct_tickers": 0,
+   "resolutions": 0,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "Crypto",
+   "markets": 3867,
+   "pending_distinct_tickers": 0,
+   "resolutions": 137,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "Culture",
+   "markets": 342,
+   "pending_distinct_tickers": 0,
+   "resolutions": 0,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "Economics",
+   "markets": 1720,
+   "pending_distinct_tickers": 0,
+   "resolutions": 373,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "Esports",
+   "markets": 1877,
+   "pending_distinct_tickers": 0,
+   "resolutions": 85,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "Finance",
+   "markets": 2792,
+   "pending_distinct_tickers": 0,
+   "resolutions": 0,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "Intl Basketball",
+   "markets": 943,
+   "pending_distinct_tickers": 0,
+   "resolutions": 0,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "Intl Hockey",
+   "markets": 96,
+   "pending_distinct_tickers": 0,
+   "resolutions": 0,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "Mentions",
+   "markets": 37,
+   "pending_distinct_tickers": 0,
+   "resolutions": 0,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "Multivariate (MVE)",
+   "markets": 1959,
+   "pending_distinct_tickers": 0,
+   "resolutions": 0,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "NBA",
+   "markets": 15678,
+   "pending_distinct_tickers": 50,
+   "resolutions": 612,
+   "settled_signals": 51,
+   "signals_nonseed": 177,
+   "trades": 24
+  },
+  {
+   "category": "NCAA Football",
+   "markets": 791,
+   "pending_distinct_tickers": 0,
+   "resolutions": 565,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "NCAA Men's Basketball",
+   "markets": 1285,
+   "pending_distinct_tickers": 0,
+   "resolutions": 606,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "NCAA Women's Basketball",
+   "markets": 884,
+   "pending_distinct_tickers": 0,
+   "resolutions": 620,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "NFL",
+   "markets": 6694,
+   "pending_distinct_tickers": 0,
+   "resolutions": 616,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "NHL",
+   "markets": 942,
+   "pending_distinct_tickers": 0,
+   "resolutions": 26,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "Other",
+   "markets": 187,
+   "pending_distinct_tickers": 0,
+   "resolutions": 474,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "Perps/Futures",
+   "markets": 19,
+   "pending_distinct_tickers": 0,
+   "resolutions": 6,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "Politics",
+   "markets": 47,
+   "pending_distinct_tickers": 0,
+   "resolutions": 0,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "Soccer",
+   "markets": 1350,
+   "pending_distinct_tickers": 0,
+   "resolutions": 0,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "Tech/Science",
+   "markets": 9,
+   "pending_distinct_tickers": 0,
+   "resolutions": 0,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "Tennis",
+   "markets": 80,
+   "pending_distinct_tickers": 0,
+   "resolutions": 0,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  },
+  {
+   "category": "Weather",
+   "markets": 727,
+   "pending_distinct_tickers": 0,
+   "resolutions": 40,
+   "settled_signals": 0,
+   "signals_nonseed": 0,
+   "trades": 0
+  }
+ ],
  "config_books": [
   {
    "config": "k5|prov+risk|ev0.0|disNone|px0.1",
@@ -589,7 +816,7 @@
   "roi_pct": "100 * total_net_pnl_usd / total_cost_usd (after ASSUMED fees)"
  },
  "fee_rate_assumed": 0.07,
- "generated_at": "2026-12-29T06:11:03Z",
+ "generated_at": "2026-12-29T06:21:12Z",
  "n_configs_tested": 144,
  "n_distinct_books": 5,
  "n_distinct_games": 14,
