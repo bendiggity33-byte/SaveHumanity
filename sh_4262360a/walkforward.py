@@ -29,7 +29,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
-from .models import OFFICIAL_EVIDENCE, PAPER_EVIDENCE, Observation, StrategySpec
+from .models import (
+    DEMO_ARCHIVE_EVIDENCE, OFFICIAL_EVIDENCE, PAPER_EVIDENCE, PAPER_RECORD_CLASS,
+    Observation, StrategySpec,
+)
+from .research_metrics import (
+    gate_summary, grouped_trade_summary, prediction_summary, timing_summary, trade_summary,
+)
 
 GENESIS = "0" * 64
 _ND = statistics.NormalDist()
@@ -99,8 +105,11 @@ def log_loss(probability: float, outcome: int, epsilon: float = 1e-12) -> float:
 
 def ev_per_contract(probability: float, price_usd: float, fee_rate: float = 0.07) -> float:
     """Net EV per $1 contract, including the documented approximate fee."""
-    if not 0.0 < price_usd < 1.0:
+    if not 0.0 <= price_usd <= 1.0:
         return float("-inf")
+    # Zero/one prices remain finite for audit.  Sizing separately rejects
+    # boundary prices because they do not represent an executable interior
+    # contract under this frozen one-unit policy.
     return probability - price_usd - fee_rate * price_usd * (1 - price_usd)
 
 
@@ -195,29 +204,68 @@ def _margin_sd(spec: StrategySpec, league: str) -> float:
     return float(spec.thresholds.get("margin_sd", {}).get(league, 12.0))
 
 
+def _result_available_ts(obs: Observation) -> float | None:
+    """Return when the result could have been known, not merely when play ended.
+
+    Archive/official adapters always supply ``result_available_at`` explicitly
+    (usually the feed retrieval timestamp).  The final_at fallback preserves
+    legacy synthetic fixtures; an explicit null never falls back to final_at.
+    """
+    if "result_available_at" in obs.metadata:
+        return parse_ts(obs.metadata.get("result_available_at"))
+    return parse_ts(obs.final_at)
+
+
+def _settlement_chronology_ok(obs: Observation) -> bool:
+    """Whether a claimed final has a safe pre-game/result chronology.
+
+    ``final_at`` may be start-like in the archived adapter, so availability is
+    checked independently.  Retrieval must not precede the claimed final and
+    must be strictly after tip; an explicit missing availability timestamp
+    never falls back to a start-like final timestamp.
+    """
+    if not obs.verified_final or obs.home_score is None or obs.away_score is None:
+        return False
+    final_ts = parse_ts(obs.final_at)
+    available_ts = _result_available_ts(obs)
+    evaluated_ts = parse_ts(obs.evaluated_at)
+    tip_ts = parse_ts(obs.tip_time)
+    if None in (final_ts, available_ts, evaluated_ts, tip_ts):
+        return False
+    return (evaluated_ts < tip_ts and final_ts >= tip_ts and final_ts > evaluated_ts
+            and available_ts > tip_ts and available_ts >= final_ts)
+
+
 def _outcome_available(obs: Observation, cutoff: float | None) -> bool:
     """Whether an observation's final was available at ``cutoff``.
 
     A final without a timestamp is never used for fitting.  The pre-game
     evaluation must also precede tip; otherwise the row is not a valid pick.
     """
-    if cutoff is None or not obs.verified_final or obs.home_score is None or obs.away_score is None:
+    if cutoff is None or not _settlement_chronology_ok(obs):
         return False
-    final_ts = parse_ts(obs.final_at)
+    settlement_class = obs.metadata.get("settlement_evidence_class", obs.evidence_class)
+    if settlement_class not in (OFFICIAL_EVIDENCE, PAPER_EVIDENCE):
+        return False
+    available_ts = _result_available_ts(obs)
     evaluated_ts = parse_ts(obs.evaluated_at)
-    tip_ts = parse_ts(obs.tip_time)
-    return (final_ts is not None and final_ts <= cutoff
-            and evaluated_ts is not None and tip_ts is not None and evaluated_ts < tip_ts)
+    return available_ts is not None and available_ts <= cutoff and evaluated_ts is not None
 
 
 def _history_row_available(row: dict[str, Any], cutoff: float | None) -> bool:
     if cutoff is None:
         return False
+    if "result_available_at" in row:
+        available_ts = parse_ts(row.get("result_available_at"))
+    else:
+        available_ts = parse_ts(row.get("final_at"))
     final_ts = parse_ts(row.get("final_at"))
     evaluated_ts = parse_ts(row.get("evaluated_at"))
     tip_ts = parse_ts(row.get("tip_time"))
-    return (final_ts is not None and final_ts <= cutoff
-            and evaluated_ts is not None and tip_ts is not None and evaluated_ts < tip_ts)
+    if None in (available_ts, final_ts, evaluated_ts, tip_ts):
+        return False
+    return (evaluated_ts < tip_ts and final_ts >= tip_ts and final_ts > evaluated_ts
+            and available_ts > tip_ts and available_ts >= final_ts and available_ts <= cutoff)
 
 
 def _home_win_rate(prior: list[Observation], league: str, default: float,
@@ -371,6 +419,40 @@ def size_trade(*, probability: float, price_usd: float, disagreement: float,
                       f"1 unit=${unit_usd:.2f}; cap={thresholds['max_units_per_trade']} unit"}
 
 
+def _liquidity_ok(spread_usd: float | None, value: float | None,
+                  metric: str, thresholds: dict[str, Any]) -> bool:
+    """Check spread and the explicitly named liquidity field, fail closed."""
+    if spread_usd is None or not math.isfinite(float(spread_usd)) \
+            or not 0 <= float(spread_usd) <= float(thresholds["max_spread_usd"]):
+        return False
+    if value is None:
+        return False
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return False
+    if not math.isfinite(number):
+        return False
+    if metric == "open_interest":
+        return number >= int(thresholds["min_open_interest"])
+    if metric in ("volume_24h_fp", "volume_fp"):
+        # Positive volume is a transparent archive proxy.  It is not OI and
+        # the report carries the metric name on every gate row.
+        minimum = thresholds.get("min_volume_24h_fp", thresholds.get("min_volume_fp", 0.0))
+        return number >= float(minimum)
+    return False
+
+
+def _liquidity_detail(metric: str, thresholds: dict[str, Any]) -> str:
+    if metric == "open_interest":
+        return f"spread<=${thresholds['max_spread_usd']} and OI>={thresholds['min_open_interest']}"
+    if metric in ("volume_24h_fp", "volume_fp"):
+        minimum = thresholds.get("min_volume_24h_fp", thresholds.get("min_volume_fp", 0.0))
+        return (f"spread<=${thresholds['max_spread_usd']} and named {metric}>="
+                f"{minimum}; this is a volume proxy, not open interest")
+    return f"unknown liquidity metric {metric!r}; gate fails closed"
+
+
 def evaluate_gates(*, obs: Observation, spec: StrategySpec, mode: str,
                    freshness_hours: float | None, provenance_ok: bool,
                    ev_usd: float, disagreement: float, luck_z: float,
@@ -378,8 +460,17 @@ def evaluate_gates(*, obs: Observation, spec: StrategySpec, mode: str,
                    injury_swing: float, spread_usd: float | None,
                    open_interest: int | None, exposure_after_fraction: float,
                    units_planned: float, contracts: int, duplicate: bool,
-                   daily_units_after: float) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Evaluate exactly ten gates; missing evidence is a failure, not a pass."""
+                   daily_units_after: float, liquidity_metric: str = "open_interest",
+                   quote_age_hours: float | None = None,
+                   entry_price_usd: float | None = None,
+                   selected_side: str | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Evaluate exactly ten gates; missing evidence is a failure, not a pass.
+
+    ``liquidity_metric`` may be ``open_interest`` or the explicitly named
+    ``volume_24h_fp`` archive field.  The latter is a liquidity proxy, never
+    silently relabelled as open interest.  ``quote_age_hours`` is optional for
+    legacy observations; archive adapters always provide it.
+    """
     t = spec.thresholds
 
     def gate(name: str, passed: bool, value: Any, detail: str) -> dict[str, Any]:
@@ -390,26 +481,40 @@ def evaluate_gates(*, obs: Observation, spec: StrategySpec, mode: str,
     retrieved_ok = parse_ts(obs.retrieved_at) is not None
     tip_order_ok = (tip_ok and evaluated_ok
                     and parse_ts(obs.evaluated_at) < parse_ts(obs.tip_time))
-    final_ts = parse_ts(obs.final_at)
     final_timing_ok = True
     if obs.verified_final:
-        # A claimed final needs an auditable timestamp, after tip and after
-        # the pre-game evaluation.  Otherwise the input is contaminated or
-        # cannot support verified-final settlement.
-        final_timing_ok = (final_ts is not None and tip_ok
-                           and final_ts >= parse_ts(obs.tip_time)
-                           and (not evaluated_ok or final_ts > parse_ts(obs.evaluated_at)))
+        # A claimed final needs scores, an auditable final time, and an
+        # independent result-availability time that cannot predate tip/final.
+        final_timing_ok = _settlement_chronology_ok(obs)
+    quote_age_ok = True
+    if quote_age_hours is not None:
+        try:
+            quote_age_ok = (math.isfinite(float(quote_age_hours))
+                            and 0 <= float(quote_age_hours) <= float(t.get("max_quote_age_hours", t["max_data_age_hours"])))
+        except (TypeError, ValueError):
+            quote_age_ok = False
     fresh_ok = (tip_ok and evaluated_ok and retrieved_ok and tip_order_ok and final_timing_ok
                 and freshness_hours is not None
-                and 0 <= freshness_hours <= float(t["max_data_age_hours"]))
+                and 0 <= freshness_hours <= float(t["max_data_age_hours"])
+                and quote_age_ok)
+    entry_price_ok = True
+    if entry_price_usd is not None:
+        try:
+            entry_price_ok = (float(t.get("min_entry_price_usd", 0.0)) <= float(entry_price_usd)
+                              <= float(t.get("max_entry_price_usd", 1.0)))
+        except (TypeError, ValueError):
+            entry_price_ok = False
+    side_ok = selected_side is None or selected_side in t.get("allowed_sides", ("yes", "no"))
     gates = [
         gate("FRESHNESS", fresh_ok,
              {"age_hours": freshness_hours, "valid_tip": tip_ok, "valid_evaluated": evaluated_ok,
               "valid_retrieved": retrieved_ok, "strictly_before_tip": tip_order_ok,
-              "valid_final_timing": final_timing_ok},
+              "valid_final_timing": final_timing_ok, "quote_age_hours": quote_age_hours,
+              "quote_age_ok": quote_age_ok},
              f"valid retrieval/evaluation/tip timestamps required; evaluation strictly before tip; "
-             f"verified finals require final_at >= tip and > evaluation; "
-             f"age must be 0..{t['max_data_age_hours']}h"),
+             f"verified finals require scores, final_at >= tip and > evaluation, and result availability > tip and >= final_at; "
+             f"age must be 0..{t['max_data_age_hours']}h; quote age must be within "
+             f"{t.get('max_quote_age_hours', t['max_data_age_hours'])}h when supplied"),
         gate("PROVENANCE", provenance_ok, provenance_ok,
              "paper accepts labelled synthetic fixtures; live requires official_verified + source URL/hash; "
              "live calibration may use only live evidence"),
@@ -428,17 +533,22 @@ def evaluate_gates(*, obs: Observation, spec: StrategySpec, mode: str,
              {"injury_swing": round(injury_swing, 6), "status_known": obs.injury_status_known,
               "unpriced_out": obs.relied_player_out_unpriced},
              "injury status known, swing within band, and no unpriced relied-player OUT"),
-        gate("LIQUIDITY", spread_usd is not None and 0 <= spread_usd <= float(t["max_spread_usd"])
-             and open_interest is not None and open_interest >= int(t["min_open_interest"]),
-             {"spread_usd": spread_usd, "open_interest": open_interest},
-             f"spread<=${t['max_spread_usd']} and OI>={t['min_open_interest']}"),
+        gate("LIQUIDITY", _liquidity_ok(
+                 spread_usd, open_interest, liquidity_metric, t),
+             {"spread_usd": spread_usd, "liquidity_metric": liquidity_metric,
+              "liquidity_value": open_interest},
+             _liquidity_detail(liquidity_metric, t)),
         gate("CONCENTRATION", exposure_after_fraction <= float(t["max_event_exposure_fraction"]),
              round(exposure_after_fraction, 6), f"event exposure<={t['max_event_exposure_fraction']} of bankroll"),
         gate("RISK_LIMITS", units_planned > 0 and contracts > 0 and not duplicate
-             and daily_units_after <= float(t["max_daily_units"]) and mode in ("paper", "live"),
+             and daily_units_after <= float(t["max_daily_units"]) and mode in ("paper", "live")
+             and entry_price_ok and side_ok,
              {"units": units_planned, "contracts": contracts, "duplicate": duplicate,
-              "daily_units_after": daily_units_after, "mode": mode},
-             "positive capped stake, no duplicate, daily unit cap; harness never sends orders"),
+              "daily_units_after": daily_units_after, "mode": mode,
+              "entry_price_usd": entry_price_usd, "entry_price_ok": entry_price_ok,
+              "selected_side": selected_side, "side_ok": side_ok},
+             "positive capped stake, no duplicate, daily unit cap, frozen entry price/side bounds; "
+             "harness never sends orders"),
     ]
     passed = sum(g["passed"] for g in gates)
     fraction = passed / len(gates)
@@ -455,7 +565,7 @@ def evaluate_gates(*, obs: Observation, spec: StrategySpec, mode: str,
     return gates, decision
 
 
-def _performance(records: list[dict[str, Any]]) -> dict[str, Any]:
+def _performance(records: list[dict[str, Any]], bankroll_usd: float = 1000.0) -> dict[str, Any]:
     paper = [r for r in records if r["decision"] == "BET"]
     settled = [r for r in paper if r["outcome"] in ("win", "loss")]
     cost = sum(float(r["stake_usd"] or 0) for r in settled)
@@ -472,6 +582,35 @@ def _performance(records: list[dict[str, Any]]) -> dict[str, Any]:
     for row in by_type.values():
         row["roi_pct"] = row["pnl_usd"] / row["cost_usd"] * 100 if row["cost_usd"] else None
         row["reliable"] = row["n"] >= 5
+    by_evidence: dict[str, dict[str, Any]] = defaultdict(lambda: {
+        "evaluations": 0, "paper_trades": 0, "settled_paper_trades": 0,
+        "wins": 0, "cost_basis_usd": 0.0, "paper_pnl_usd": 0.0,
+    })
+    for record in records:
+        evidence_class = record["market_conditions"]["evidence_class"]
+        row = by_evidence[evidence_class]
+        row["evaluations"] += 1
+        if record["decision"] == "BET":
+            row["paper_trades"] += 1
+        if record["decision"] == "BET" and record["outcome"] in ("win", "loss"):
+            row["settled_paper_trades"] += 1
+            row["wins"] += int(record["outcome"] == "win")
+            row["cost_basis_usd"] += float(record["stake_usd"] or 0)
+            row["paper_pnl_usd"] += float(record["pnl_usd"] or 0)
+    for row in by_evidence.values():
+        row["paper_roi_pct"] = (row["paper_pnl_usd"] / row["cost_basis_usd"] * 100
+                                 if row["cost_basis_usd"] else None)
+    evidence_class_counts = {
+        "synthetic_fixture": sum(
+            r["market_conditions"]["evidence_class"] == PAPER_EVIDENCE for r in records),
+        "paper": sum(r.get("paper_record_class") == PAPER_RECORD_CLASS for r in records),
+        DEMO_ARCHIVE_EVIDENCE: sum(
+            r["market_conditions"]["evidence_class"] == DEMO_ARCHIVE_EVIDENCE for r in records),
+        OFFICIAL_EVIDENCE: sum(
+            r["market_conditions"].get("settlement_evidence_class") == OFFICIAL_EVIDENCE
+            for r in records),
+    }
+    detailed_trades = trade_summary(records, bankroll_usd=bankroll_usd)
     return {
         "evaluations": len(records), "paper_trades": len(paper),
         "verified_demo_trades": 0, "settled_paper_trades": len(settled),
@@ -481,8 +620,17 @@ def _performance(records: list[dict[str, Any]]) -> dict[str, Any]:
         "cost_basis_usd": cost, "paper_pnl_usd": pnl,
         "paper_roi_pct": pnl / cost * 100 if cost else None,
         "paper_win_rate": wins / len(settled) if settled else None,
+        "win_rate_ci95": detailed_trades["win_rate_ci95"],
+        "max_drawdown_usd": detailed_trades["max_drawdown_usd"],
+        "max_drawdown_pct_of_bankroll": detailed_trades["max_drawdown_pct_of_bankroll"],
+        "profit_factor": detailed_trades["profit_factor"],
+        "risk_reward_ratio": detailed_trades["risk_reward_ratio"],
+        "mean_ev_per_contract": detailed_trades["mean_ev_per_contract"],
+        "gate_summary": gate_summary(records),
         "by_event_type": by_type,
-        "evidence_note": "Paper/synthetic PnL is never included in verified-demo performance",
+        "by_evidence_class": dict(by_evidence),
+        "evidence_class_counts": evidence_class_counts,
+        "evidence_note": "Paper records, synthetic-fixture inputs, archived-demo quotes, and official finals are separate; no paper PnL is a verified-demo fill",
     }
 
 
@@ -520,7 +668,9 @@ def _suggestions(records: list[dict[str, Any]], performance: dict[str, Any]) -> 
 def run_walkforward(observations: Iterable[Observation | dict[str, Any]],
                     spec: StrategySpec | None = None, *, mode: str = "paper",
                     bankroll_usd: float = 1000.0, n_sims: int = 2000,
-                    seed: int = 20261225, out_dir: str | Path | None = None) -> dict[str, Any]:
+                    seed: int = 20261225, out_dir: str | Path | None = None,
+                    record_callback=None, resume_state: dict[str, Any] | None = None,
+                    state_callback=None) -> dict[str, Any]:
     """Run a chronological, no-lookahead research cycle.
 
     ``mode='paper'`` creates paper records only.  ``mode='live'`` performs the
@@ -545,8 +695,34 @@ def run_walkforward(observations: Iterable[Observation | dict[str, Any]],
     ordered = [o if isinstance(o, Observation) else Observation.from_dict(o) for o in observations]
     ordered.sort(key=lambda o: (_sort_timestamp(o.evaluated_at),
                                 _sort_timestamp(o.tip_time), o.date, o.game_id))
+    start_index = 0
+    if resume_state is not None:
+        expected = {
+            "strategy_id": spec.strategy_id,
+            "strategy_payload_sha256": preregistration["payload_sha256"],
+            "seed": seed,
+            "n_sims": n_sims,
+        }
+        for field_name, value in expected.items():
+            if field_name in resume_state and resume_state[field_name] != value:
+                raise ValueError(f"resume checkpoint {field_name} does not match this run")
+        start_index = int(resume_state.get("next_index", 0))
+        if not 0 <= start_index <= len(ordered):
+            raise ValueError("resume checkpoint next_index is outside the input")
+        records = list(resume_state.get("records", []))
+        if len(records) != start_index:
+            raise ValueError("resume checkpoint records/next_index mismatch")
+        prior_observations = [Observation.from_dict(row)
+                              for row in resume_state.get("prior_observations", [])]
+        prediction_history = list(resume_state.get("prediction_history", []))
+        seen_keys = set(resume_state.get("seen_keys", []))
+        seen_games = set(resume_state.get("seen_games", []))
+        daily_units = defaultdict(float, resume_state.get("daily_units", {}))
+        ledger.entries = list(resume_state.get("ledger_entries", []))
+        if not ledger.verify()["ok"]:
+            raise ValueError("resume checkpoint ledger failed verification")
 
-    for obs in ordered:
+    for offset, obs in enumerate(ordered[start_index:], start=start_index):
         if obs.game_id in seen_games:
             raise ValueError(f"duplicate game_id in walk-forward input: {obs.game_id}")
         seen_games.add(obs.game_id)
@@ -578,10 +754,11 @@ def run_walkforward(observations: Iterable[Observation | dict[str, Any]],
         # Synthetic fixtures may test the walk-forward mechanism but never
         # calibrate an official/live market anchor.  Official-input paper runs
         # and live runs may use only rows with the same evidence class.
+        calibration_class = obs.metadata.get("calibration_class", obs.evidence_class)
         eligible_history = [
             row for row in prediction_history
-            if obs.evidence_class == OFFICIAL_EVIDENCE
-            and row.get("evidence_class") == OFFICIAL_EVIDENCE
+            if calibration_class in (OFFICIAL_EVIDENCE, DEMO_ARCHIVE_EVIDENCE)
+            and row.get("calibration_class", row.get("evidence_class")) == calibration_class
             and _history_row_available(row, evaluated_ts)
         ]
         calibration = calibration_summary(
@@ -642,25 +819,44 @@ def run_walkforward(observations: Iterable[Observation | dict[str, Any]],
         new_exposure = contracts * price / bankroll_usd if contracts else 0.0
         exposure_after = existing_exposure + new_exposure
         daily_after = daily_units[obs.date] + units
-        provenance_ok = selected_price_verified and (
+        stats_complete = bool(obs.metadata.get("stats_complete", True))
+        quote_valid = bool(obs.metadata.get("quote_valid", True))
+        settlement_class = obs.metadata.get("settlement_evidence_class", obs.evidence_class)
+        provenance_ok = selected_price_verified and stats_complete and quote_valid and (
             (mode == "paper" and obs.evidence_class == PAPER_EVIDENCE
              and obs.source_url.startswith("seed-fixture://"))
             or (obs.evidence_class == OFFICIAL_EVIDENCE and bool(obs.source_url)
                 and bool(obs.metadata.get("payload_sha256")))
+            or (mode == "paper" and obs.evidence_class == DEMO_ARCHIVE_EVIDENCE
+                and obs.source_url.startswith("kalshi-demo-archive://")
+                and bool(obs.metadata.get("payload_sha256"))
+                and obs.metadata.get("market_source") == "kalshi_demo_archive"
+                and settlement_class == OFFICIAL_EVIDENCE
+                and bool(obs.metadata.get("settlement_source_url"))
+                and bool(obs.metadata.get("settlement_payload_sha256")))
         )
         gates, gate_decision = evaluate_gates(
             obs=obs, spec=spec, mode=mode, freshness_hours=freshness,
             provenance_ok=provenance_ok, ev_usd=ev, disagreement=disagreement,
             luck_z=luck_z, luck_available=luck_available, n_sims=n_sims,
             mc_stderr=b["mc_stderr"], injury_swing=injury_swing,
-            spread_usd=obs.spread_usd, open_interest=obs.open_interest,
+            spread_usd=obs.spread_usd,
+            open_interest=obs.metadata.get("liquidity_value", obs.open_interest),
             exposure_after_fraction=exposure_after, units_planned=units,
             contracts=contracts, duplicate=duplicate, daily_units_after=daily_after,
+            liquidity_metric=obs.metadata.get("liquidity_metric", "open_interest"),
+            quote_age_hours=obs.metadata.get("quote_age_hours"),
+            entry_price_usd=price, selected_side=side,
         )
         eligible = gate_decision["eligible"]
         if eligible and mode == "paper":
             decision = "BET"
-            execution_class = "paper_synthetic" if obs.evidence_class == PAPER_EVIDENCE else "paper_official_inputs"
+            if obs.evidence_class == PAPER_EVIDENCE:
+                execution_class = "paper_synthetic"
+            elif obs.evidence_class == DEMO_ARCHIVE_EVIDENCE:
+                execution_class = "paper_demo_archive_official_final"
+            else:
+                execution_class = "paper_official_inputs"
         elif eligible:
             decision = "ELIGIBLE_NOT_EXECUTED"
             execution_class = "not_executed"
@@ -685,8 +881,7 @@ def run_walkforward(observations: Iterable[Observation | dict[str, Any]],
             # row here always has a valid hash timestamp and remains at ten gates.
             published_before_tip = evaluated_ts < tip_ts
 
-        settled = bool(obs.verified_final and final_ts is not None
-                       and obs.home_score is not None and obs.away_score is not None)
+        settled = _settlement_chronology_ok(obs)
         home_won = (obs.home_score > obs.away_score) if settled else None
         counterfactual = None
         if settled:
@@ -703,12 +898,17 @@ def run_walkforward(observations: Iterable[Observation | dict[str, Any]],
                 stake = contracts * (price + fee)
                 pnl = contracts * ((1 - price) - fee) if outcome == "win" else -stake
                 roi = pnl / stake if stake else None
-                settlement_source = ("SYNTHETIC_FIXTURE_NOT_OFFICIAL" if obs.evidence_class == PAPER_EVIDENCE
-                                     else "OFFICIAL_INPUT_PAPER_SETTLEMENT")
+                if settlement_class == PAPER_EVIDENCE:
+                    settlement_source = "SYNTHETIC_FIXTURE_NOT_OFFICIAL"
+                elif obs.evidence_class == DEMO_ARCHIVE_EVIDENCE:
+                    settlement_source = "OFFICIAL_FINAL_PAPER_SETTLEMENT_DEMO_ARCHIVE_ENTRY"
+                else:
+                    settlement_source = "OFFICIAL_INPUT_PAPER_SETTLEMENT"
                 ledger.append("settlement", {
                     "game_id": obs.game_id, "pick_sha256": pick_hash,
                     "outcome": outcome, "pnl_usd": pnl,
-                    "source": settlement_source, "verified_official": obs.evidence_class == OFFICIAL_EVIDENCE,
+                    "source": settlement_source, "verified_official": settlement_class == OFFICIAL_EVIDENCE,
+                    "market_evidence_class": obs.evidence_class,
                 }, ts=ledger_ts)
             else:
                 outcome = "open"
@@ -748,8 +948,8 @@ def run_walkforward(observations: Iterable[Observation | dict[str, Any]],
             concerns.append("NO-side price is only a complement assumption; explicit away quote required")
         if decision == "BET":
             concerns.append("paper-only evidence; not a verified demo fill")
-        if obs.verified_final and final_ts is None:
-            concerns.append("verified-final claim has no valid final_at timestamp")
+        if obs.verified_final and not _settlement_chronology_ok(obs):
+            concerns.append("verified-final settlement chronology is invalid or incomplete")
         record = {
             "evaluation_id": len(records) + 1, "game_id": obs.game_id, "date": obs.date,
             "league": obs.league, "event_type": obs.metadata.get("event_type", "full_game_moneyline"),
@@ -760,14 +960,22 @@ def run_walkforward(observations: Iterable[Observation | dict[str, Any]],
             "estimator_b_home_win": p_b, "disagreement": disagreement,
             "ev_per_contract": ev, "units": units if decision == "BET" else 0.0,
             "planned_units": units, "contracts": contracts if decision == "BET" else 0,
+            "planned_contracts": contracts,
+            "planned_stake_usd": contracts * (price + fee_rate * price * (1 - price)),
             "stake_usd": contracts * (price + fee_rate * price * (1 - price)) if decision == "BET" else 0.0,
             "decision": decision, "execution_class": execution_class,
+            "paper_record_class": PAPER_RECORD_CLASS if mode == "paper" else "read_only_evaluation",
             "gates": gates, "gates_passed": gate_decision["passed"],
             "gates_total": gate_decision["total"], "gate_pass_fraction": gate_decision["fraction"],
             "hard_gates_passed": gate_decision["hard_ok"], "failed_gates": failed,
             "entry_reason": entry_reason, "exit_reason": exit_reason,
-            "market_conditions": {"spread_usd": obs.spread_usd, "open_interest": obs.open_interest,
-                                  "evidence_class": obs.evidence_class, "source_url": obs.source_url,
+            "market_conditions": {"spread_usd": obs.spread_usd,
+                                  "liquidity_metric": obs.metadata.get("liquidity_metric", "open_interest"),
+                                  "liquidity_value": obs.metadata.get("liquidity_value", obs.open_interest),
+                                  "open_interest": obs.open_interest,
+                                  "evidence_class": obs.evidence_class,
+                                  "settlement_evidence_class": settlement_class,
+                                  "source_url": obs.source_url,
                                   "home_price_usd": home_price, "away_price_usd": away_price,
                                   "selected_price_basis": away_price_basis if side == "no" else "explicit_home_price",
                                   "selected_price_verified": selected_price_verified},
@@ -778,19 +986,32 @@ def run_walkforward(observations: Iterable[Observation | dict[str, Any]],
             "pick_sha256": pick_hash, "published_before_tip": published_before_tip,
             "published_at": iso_utc(evaluated_ts), "event_start": iso_utc(tip_ts),
             "final_at": iso_utc(final_ts),
+            "final_timestamp_basis": obs.metadata.get("final_timestamp_basis", "final_at"),
+            "final_timestamp_verified": bool(obs.metadata.get("final_timestamp_verified", True)),
+            "result_available_at": iso_utc(_result_available_ts(obs)),
+            "result_availability_basis": obs.metadata.get(
+                "result_availability_basis", "legacy_final_at_fallback"),
             "seconds_to_close_at_evaluation": (tip_ts - evaluated_ts
                                                 if tip_ts is not None and evaluated_ts is not None else None),
             "calibration": calibration, "home_win_rate_source": hwr_source,
             "verified_demo_trade": False,
         }
         records.append(record)
+        if record_callback is not None:
+            record_callback(record)
         # The next event may use this row; the current event could not.
         if settled:
             prediction_history.append({
                 "game_id": obs.game_id, "p_model": blend, "p_market": home_price,
                 "y": int(bool(home_won)), "evidence_class": obs.evidence_class,
+                "calibration_class": calibration_class,
+                "p_estimator_a": p_a, "p_estimator_b": p_b,
+                "p_final": final_home, "decision": decision,
+                "paper_record_class": PAPER_RECORD_CLASS if mode == "paper" else "read_only_evaluation",
                 "evaluated_at": iso_utc(evaluated_ts), "tip_time": iso_utc(tip_ts),
                 "final_at": iso_utc(final_ts),
+                "result_available_at": (iso_utc(_result_available_ts(obs))
+                                         if _result_available_ts(obs) is not None else None),
             })
         prior_observations.append(obs)
         if decision != "BET":
@@ -800,10 +1021,27 @@ def run_walkforward(observations: Iterable[Observation | dict[str, Any]],
             }, ts=ledger_ts)
         elif decision == "BET" and not settled:
             ledger.append("trade_open", {"game_id": obs.game_id, "pick_sha256": pick_hash}, ts=ledger_ts)
+        if state_callback is not None:
+            state_callback({
+                "next_index": offset + 1,
+                "records": records,
+                "prior_observations": [row.to_dict() for row in prior_observations],
+                "prediction_history": prediction_history,
+                "seen_keys": sorted(seen_keys),
+                "seen_games": sorted(seen_games),
+                "daily_units": dict(daily_units),
+                "ledger_entries": ledger.entries,
+                "strategy_id": spec.strategy_id,
+                "strategy_payload_sha256": preregistration["payload_sha256"],
+                "seed": seed,
+                "n_sims": n_sims,
+            })
 
-    performance = _performance(records)
+    performance = _performance(records, bankroll_usd=bankroll_usd)
     official_history = [row for row in prediction_history
-                        if row.get("evidence_class") == OFFICIAL_EVIDENCE]
+                        if row.get("calibration_class", row.get("evidence_class")) == OFFICIAL_EVIDENCE]
+    demo_archive_history = [row for row in prediction_history
+                            if row.get("calibration_class", row.get("evidence_class")) == DEMO_ARCHIVE_EVIDENCE]
     synthetic_history = [row for row in prediction_history
                          if row.get("evidence_class") == PAPER_EVIDENCE]
     final_calibration = calibration_summary(
@@ -818,7 +1056,18 @@ def run_walkforward(observations: Iterable[Observation | dict[str, Any]],
         "ledger": ledger, "ledger_verify": ledger.verify(),
         "performance": performance, "calibration": final_calibration,
         "synthetic_calibration_diagnostic": synthetic_diagnostic,
+        "demo_archive_calibration_diagnostic": calibration_summary(
+            demo_archive_history, int(spec.thresholds["min_calibration_events"])),
         "prediction_history": prediction_history,
+        "prediction_diagnostics": prediction_summary(prediction_history),
+        "trade_metrics": trade_summary(records, bankroll_usd=bankroll_usd),
+        "league_trade_metrics": grouped_trade_summary(records, "league", bankroll_usd=bankroll_usd),
+        "event_type_trade_metrics": grouped_trade_summary(records, "event_type", bankroll_usd=bankroll_usd),
+        "execution_trade_metrics": grouped_trade_summary(records, "execution_class", bankroll_usd=bankroll_usd),
+        "evidence_trade_metrics": grouped_trade_summary(
+            records, "market_conditions.evidence_class", bankroll_usd=bankroll_usd),
+        "timing_metrics": timing_summary(records),
+        "gate_metrics": gate_summary(records),
         "suggestions": _suggestions(records, performance),
         "execution_policy": "PAPER_ONLY_NO_ORDERS" if mode == "paper" else "READ_ONLY_EVALUATION_NO_ORDERS",
         "generated_at": data_through if data_through is not None else 0.0,

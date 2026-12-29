@@ -1,0 +1,73 @@
+{
+  "payload": {
+    "account": "paper_only_no_orders",
+    "settlement_rule": "Official final scores settle paper records only; demo archive quotes are not fills; unknown injury status fails closed",
+    "signal": "Archived demo asks + retrieval-time-filtered official history; frozen base gates",
+    "strategy_id": "SH-REPLAY-DEMO-BASE-V1",
+    "thresholds": {
+      "allowed_sides": [
+        "yes",
+        "no"
+      ],
+      "default_home_win_rate": 0.59,
+      "fee_rate": 0.07,
+      "gate_pass_fraction": 0.75,
+      "hard_gates": [
+        "FRESHNESS",
+        "PROVENANCE",
+        "SAMPLE_MC",
+        "INJURY_RISK",
+        "LIQUIDITY",
+        "CONCENTRATION",
+        "RISK_LIMITS"
+      ],
+      "margin_sd": {
+        "NBA": 12.0,
+        "NCAA Football": 17.0,
+        "NCAA Men's Basketball": 11.0,
+        "NCAA Women's Basketball": 13.0,
+        "NFL": 13.5
+      },
+      "max_daily_units": 20.0,
+      "max_data_age_hours": 24.0,
+      "max_entry_price_usd": 0.99,
+      "max_estimator_disagreement": 0.15,
+      "max_event_exposure_fraction": 0.2,
+      "max_injury_swing": 0.1,
+      "max_luck_z": 3.0,
+      "max_mc_stderr": 0.03,
+      "max_quote_age_hours": 6.0,
+      "max_spread_usd": 0.06,
+      "max_units_per_trade": 1.0,
+      "min_calibration_events": 8,
+      "min_entry_price_usd": 0.01,
+      "min_ev_per_contract_usd": 0.01,
+      "min_open_interest": 50,
+      "min_simulations": 500,
+      "min_volume_24h_fp": 1.0,
+      "min_volume_fp": 1.0,
+      "pythagorean_exponent": {
+        "NBA": 13.91,
+        "NCAA Football": 2.36,
+        "NCAA Men's Basketball": 10.0,
+        "NCAA Women's Basketball": 10.0,
+        "NFL": 2.37
+      },
+      "tier_high_max_disagreement": 0.03,
+      "tier_high_min_ev_usd": 0.05,
+      "tier_high_units": 1.0,
+      "tier_low_units": 0.25,
+      "tier_medium_max_disagreement": 0.08,
+      "tier_medium_min_ev_usd": 0.02,
+      "tier_medium_units": 0.5,
+      "unit_fraction": 0.01
+    },
+    "universe": [
+      "NBA",
+      "NFL",
+      "NCAA Football"
+    ]
+  },
+  "payload_sha256": "197a5e7e12adeb4726a4081b8c1a6de854b178311344295462b4cb44b6667044",
+  "strategy_id": "SH-REPLAY-DEMO-BASE-V1"
+}

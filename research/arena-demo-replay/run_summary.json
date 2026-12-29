@@ -1,0 +1,971 @@
+{
+  "checkpoint": "research/arena-demo-replay/resume_checkpoint.json",
+  "engine_fingerprint": "1ca6ef60462c04244e3c4d2035057060b9dd5e0cd1a2dd16f32de3582c262bd0",
+  "evaluations": {
+    "SH-REPLAY-DEMO-BASE-V1": 34,
+    "SH-REPLAY-DEMO-CONSERVATIVE-V1": 34,
+    "SH-REPLAY-DEMO-STRICT-V1": 34
+  },
+  "execution_policy": "READ_ONLY_PAPER_ONLY_NO_ORDERS",
+  "input_fingerprint": "3a3902fe09d2bc5b56fd1b6574838fde5718d2f32a3872563c0984433940f55d",
+  "leaderboard": [
+    {
+      "average_gate_pass_fraction": 0.6852941176470587,
+      "calibration": {
+        "p_estimator_a": {
+          "accuracy": 0.5,
+          "accuracy_ci95": [
+            0.3406906262804899,
+            0.6593093737195102
+          ],
+          "brier": 0.2531050612433632,
+          "log_loss": 0.7005672103524765,
+          "n": 34
+        },
+        "p_estimator_b": {
+          "accuracy": 0.47058823529411764,
+          "accuracy_ci95": [
+            0.31451251633111366,
+            0.6326355957994516
+          ],
+          "brier": 0.2724735900735294,
+          "log_loss": 0.7429386618522008,
+          "n": 34
+        },
+        "p_final": {
+          "accuracy": 0.5882352941176471,
+          "accuracy_ci95": [
+            0.42221304146519273,
+            0.7363426221431113
+          ],
+          "brier": 0.23522392728051278,
+          "log_loss": 0.662012555851,
+          "n": 34
+        },
+        "p_market": {
+          "accuracy": 0.8235294117647058,
+          "accuracy_ci95": [
+            0.6648593225994784,
+            0.9165114439643031
+          ],
+          "brier": 0.19816470588235297,
+          "log_loss": 0.5977339883124155,
+          "n": 34
+        },
+        "p_model": {
+          "accuracy": 0.47058823529411764,
+          "accuracy_ci95": [
+            0.31451251633111366,
+            0.6326355957994516
+          ],
+          "brier": 0.2617912629435623,
+          "log_loss": 0.7188471050856531,
+          "n": 34
+        }
+      },
+      "calibration_basis": "post-run diagnostic; each record uses only outcomes available at its own evaluation",
+      "decision_counts": {
+        "REJECT": 34
+      },
+      "evaluations": 34,
+      "event_type_metrics": [
+        {
+          "average_loss_usd": null,
+          "average_win_usd": null,
+          "basis": "settled paper records only; rejected counterfactuals and malformed settled rows excluded",
+          "cost_basis_usd": 0.0,
+          "evaluated_records": 34,
+          "evaluations": 34,
+          "event_type": "full_game_moneyline",
+          "gross_loss_usd": 0.0,
+          "gross_win_usd": 0.0,
+          "has_settled_trades": false,
+          "invalid_settled_records": 0,
+          "losses": 0,
+          "max_drawdown_pct_of_bankroll": null,
+          "max_drawdown_usd": null,
+          "mean_entry_price_usd": null,
+          "mean_ev_per_contract": null,
+          "n": 0,
+          "pnl_usd": 0.0,
+          "profit_factor": null,
+          "reliable": false,
+          "risk_reward_ratio": null,
+          "roi_pct": null,
+          "win_rate": null,
+          "win_rate_ci95": [
+            null,
+            null
+          ],
+          "wins": 0
+        }
+      ],
+      "evidence_classes": [
+        "kalshi_demo_archive"
+      ],
+      "evidence_metrics": [
+        {
+          "average_loss_usd": null,
+          "average_win_usd": null,
+          "basis": "settled paper records only; rejected counterfactuals and malformed settled rows excluded",
+          "cost_basis_usd": 0.0,
+          "evaluated_records": 34,
+          "evaluations": 34,
+          "gross_loss_usd": 0.0,
+          "gross_win_usd": 0.0,
+          "has_settled_trades": false,
+          "invalid_settled_records": 0,
+          "losses": 0,
+          "market_conditions.evidence_class": "kalshi_demo_archive",
+          "max_drawdown_pct_of_bankroll": null,
+          "max_drawdown_usd": null,
+          "mean_entry_price_usd": null,
+          "mean_ev_per_contract": null,
+          "n": 0,
+          "pnl_usd": 0.0,
+          "profit_factor": null,
+          "reliable": false,
+          "risk_reward_ratio": null,
+          "roi_pct": null,
+          "win_rate": null,
+          "win_rate_ci95": [
+            null,
+            null
+          ],
+          "wins": 0
+        }
+      ],
+      "execution_class_counts": {
+        "rejected": 34
+      },
+      "execution_metrics": [
+        {
+          "average_loss_usd": null,
+          "average_win_usd": null,
+          "basis": "settled paper records only; rejected counterfactuals and malformed settled rows excluded",
+          "cost_basis_usd": 0.0,
+          "evaluated_records": 34,
+          "evaluations": 34,
+          "execution_class": "rejected",
+          "gross_loss_usd": 0.0,
+          "gross_win_usd": 0.0,
+          "has_settled_trades": false,
+          "invalid_settled_records": 0,
+          "losses": 0,
+          "max_drawdown_pct_of_bankroll": null,
+          "max_drawdown_usd": null,
+          "mean_entry_price_usd": null,
+          "mean_ev_per_contract": null,
+          "n": 0,
+          "pnl_usd": 0.0,
+          "profit_factor": null,
+          "reliable": false,
+          "risk_reward_ratio": null,
+          "roi_pct": null,
+          "win_rate": null,
+          "win_rate_ci95": [
+            null,
+            null
+          ],
+          "wins": 0
+        }
+      ],
+      "gate_pass_rates": {
+        "AGREEMENT": 1.0,
+        "CONCENTRATION": 1.0,
+        "EDGE_EV": 0.8235294117647058,
+        "FRESHNESS": 1.0,
+        "INJURY_RISK": 0.0,
+        "LIQUIDITY": 0.9705882352941176,
+        "LUCK_BAND": 0.0,
+        "PROVENANCE": 0.23529411764705882,
+        "RISK_LIMITS": 0.8235294117647058,
+        "SAMPLE_MC": 1.0
+      },
+      "invalid_settled_records": 0,
+      "league_metrics": [
+        {
+          "average_loss_usd": null,
+          "average_win_usd": null,
+          "basis": "settled paper records only; rejected counterfactuals and malformed settled rows excluded",
+          "cost_basis_usd": 0.0,
+          "evaluated_records": 22,
+          "evaluations": 22,
+          "gross_loss_usd": 0.0,
+          "gross_win_usd": 0.0,
+          "has_settled_trades": false,
+          "invalid_settled_records": 0,
+          "league": "NBA",
+          "losses": 0,
+          "max_drawdown_pct_of_bankroll": null,
+          "max_drawdown_usd": null,
+          "mean_entry_price_usd": null,
+          "mean_ev_per_contract": null,
+          "n": 0,
+          "pnl_usd": 0.0,
+          "profit_factor": null,
+          "reliable": false,
+          "risk_reward_ratio": null,
+          "roi_pct": null,
+          "win_rate": null,
+          "win_rate_ci95": [
+            null,
+            null
+          ],
+          "wins": 0
+        },
+        {
+          "average_loss_usd": null,
+          "average_win_usd": null,
+          "basis": "settled paper records only; rejected counterfactuals and malformed settled rows excluded",
+          "cost_basis_usd": 0.0,
+          "evaluated_records": 1,
+          "evaluations": 1,
+          "gross_loss_usd": 0.0,
+          "gross_win_usd": 0.0,
+          "has_settled_trades": false,
+          "invalid_settled_records": 0,
+          "league": "NCAA Football",
+          "losses": 0,
+          "max_drawdown_pct_of_bankroll": null,
+          "max_drawdown_usd": null,
+          "mean_entry_price_usd": null,
+          "mean_ev_per_contract": null,
+          "n": 0,
+          "pnl_usd": 0.0,
+          "profit_factor": null,
+          "reliable": false,
+          "risk_reward_ratio": null,
+          "roi_pct": null,
+          "win_rate": null,
+          "win_rate_ci95": [
+            null,
+            null
+          ],
+          "wins": 0
+        },
+        {
+          "average_loss_usd": null,
+          "average_win_usd": null,
+          "basis": "settled paper records only; rejected counterfactuals and malformed settled rows excluded",
+          "cost_basis_usd": 0.0,
+          "evaluated_records": 11,
+          "evaluations": 11,
+          "gross_loss_usd": 0.0,
+          "gross_win_usd": 0.0,
+          "has_settled_trades": false,
+          "invalid_settled_records": 0,
+          "league": "NFL",
+          "losses": 0,
+          "max_drawdown_pct_of_bankroll": null,
+          "max_drawdown_usd": null,
+          "mean_entry_price_usd": null,
+          "mean_ev_per_contract": null,
+          "n": 0,
+          "pnl_usd": 0.0,
+          "profit_factor": null,
+          "reliable": false,
+          "risk_reward_ratio": null,
+          "roi_pct": null,
+          "win_rate": null,
+          "win_rate_ci95": [
+            null,
+            null
+          ],
+          "wins": 0
+        }
+      ],
+      "ledger_verify": true,
+      "max_drawdown_pct_of_bankroll": null,
+      "max_drawdown_usd": null,
+      "mean_ev_per_contract": null,
+      "paper_pnl_usd": 0,
+      "paper_record_class": "paper",
+      "paper_roi_pct": null,
+      "paper_trades": 0,
+      "profit_factor": null,
+      "rank": 1,
+      "rejected": 34,
+      "risk_reward_ratio": null,
+      "settled_paper_trades": 0,
+      "settlement_evidence_classes": [
+        "official_verified"
+      ],
+      "small_sample": true,
+      "strategy_id": "SH-REPLAY-DEMO-BASE-V1",
+      "strategy_sha256": "197a5e7e12adeb4726a4081b8c1a6de854b178311344295462b4cb44b6667044",
+      "timing": {
+        "basis": "stored pre-event timestamps and FRESHNESS quote age; missing values are not imputed",
+        "evaluations": 34,
+        "median_quote_age_hours": 0.0008333333333333334,
+        "median_seconds_to_close": 3440.0,
+        "published_before_tip": 0,
+        "quote_age_hours": {
+          "max": 0.015,
+          "mean": 0.0015024525823156818,
+          "median": 0.0008333333333333334,
+          "min": 0.0,
+          "n": 34
+        },
+        "seconds_to_close": {
+          "max": 39887.0,
+          "mean": 9140.82646482131,
+          "median": 3440.0,
+          "min": 465.0,
+          "n": 34
+        },
+        "strictly_before_tip": 34,
+        "strictly_before_tip_with_published_flag": 0
+      },
+      "verified_demo_trade_flags": 0,
+      "verified_demo_trades": 0,
+      "win_rate": null,
+      "win_rate_ci95": [
+        null,
+        null
+      ]
+    },
+    {
+      "average_gate_pass_fraction": 0.6441176470588236,
+      "calibration": {
+        "p_estimator_a": {
+          "accuracy": 0.5,
+          "accuracy_ci95": [
+            0.3406906262804899,
+            0.6593093737195102
+          ],
+          "brier": 0.2531050612433632,
+          "log_loss": 0.7005672103524765,
+          "n": 34
+        },
+        "p_estimator_b": {
+          "accuracy": 0.47058823529411764,
+          "accuracy_ci95": [
+            0.31451251633111366,
+            0.6326355957994516
+          ],
+          "brier": 0.2724735900735294,
+          "log_loss": 0.7429386618522008,
+          "n": 34
+        },
+        "p_final": {
+          "accuracy": 0.47058823529411764,
+          "accuracy_ci95": [
+            0.31451251633111366,
+            0.6326355957994516
+          ],
+          "brier": 0.2617912629435623,
+          "log_loss": 0.7188471050856531,
+          "n": 34
+        },
+        "p_market": {
+          "accuracy": 0.8235294117647058,
+          "accuracy_ci95": [
+            0.6648593225994784,
+            0.9165114439643031
+          ],
+          "brier": 0.19816470588235297,
+          "log_loss": 0.5977339883124155,
+          "n": 34
+        },
+        "p_model": {
+          "accuracy": 0.47058823529411764,
+          "accuracy_ci95": [
+            0.31451251633111366,
+            0.6326355957994516
+          ],
+          "brier": 0.2617912629435623,
+          "log_loss": 0.7188471050856531,
+          "n": 34
+        }
+      },
+      "calibration_basis": "post-run diagnostic; each record uses only outcomes available at its own evaluation",
+      "decision_counts": {
+        "REJECT": 34
+      },
+      "evaluations": 34,
+      "event_type_metrics": [
+        {
+          "average_loss_usd": null,
+          "average_win_usd": null,
+          "basis": "settled paper records only; rejected counterfactuals and malformed settled rows excluded",
+          "cost_basis_usd": 0.0,
+          "evaluated_records": 34,
+          "evaluations": 34,
+          "event_type": "full_game_moneyline",
+          "gross_loss_usd": 0.0,
+          "gross_win_usd": 0.0,
+          "has_settled_trades": false,
+          "invalid_settled_records": 0,
+          "losses": 0,
+          "max_drawdown_pct_of_bankroll": null,
+          "max_drawdown_usd": null,
+          "mean_entry_price_usd": null,
+          "mean_ev_per_contract": null,
+          "n": 0,
+          "pnl_usd": 0.0,
+          "profit_factor": null,
+          "reliable": false,
+          "risk_reward_ratio": null,
+          "roi_pct": null,
+          "win_rate": null,
+          "win_rate_ci95": [
+            null,
+            null
+          ],
+          "wins": 0
+        }
+      ],
+      "evidence_classes": [
+        "kalshi_demo_archive"
+      ],
+      "evidence_metrics": [
+        {
+          "average_loss_usd": null,
+          "average_win_usd": null,
+          "basis": "settled paper records only; rejected counterfactuals and malformed settled rows excluded",
+          "cost_basis_usd": 0.0,
+          "evaluated_records": 34,
+          "evaluations": 34,
+          "gross_loss_usd": 0.0,
+          "gross_win_usd": 0.0,
+          "has_settled_trades": false,
+          "invalid_settled_records": 0,
+          "losses": 0,
+          "market_conditions.evidence_class": "kalshi_demo_archive",
+          "max_drawdown_pct_of_bankroll": null,
+          "max_drawdown_usd": null,
+          "mean_entry_price_usd": null,
+          "mean_ev_per_contract": null,
+          "n": 0,
+          "pnl_usd": 0.0,
+          "profit_factor": null,
+          "reliable": false,
+          "risk_reward_ratio": null,
+          "roi_pct": null,
+          "win_rate": null,
+          "win_rate_ci95": [
+            null,
+            null
+          ],
+          "wins": 0
+        }
+      ],
+      "execution_class_counts": {
+        "rejected": 34
+      },
+      "execution_metrics": [
+        {
+          "average_loss_usd": null,
+          "average_win_usd": null,
+          "basis": "settled paper records only; rejected counterfactuals and malformed settled rows excluded",
+          "cost_basis_usd": 0.0,
+          "evaluated_records": 34,
+          "evaluations": 34,
+          "execution_class": "rejected",
+          "gross_loss_usd": 0.0,
+          "gross_win_usd": 0.0,
+          "has_settled_trades": false,
+          "invalid_settled_records": 0,
+          "losses": 0,
+          "max_drawdown_pct_of_bankroll": null,
+          "max_drawdown_usd": null,
+          "mean_entry_price_usd": null,
+          "mean_ev_per_contract": null,
+          "n": 0,
+          "pnl_usd": 0.0,
+          "profit_factor": null,
+          "reliable": false,
+          "risk_reward_ratio": null,
+          "roi_pct": null,
+          "win_rate": null,
+          "win_rate_ci95": [
+            null,
+            null
+          ],
+          "wins": 0
+        }
+      ],
+      "gate_pass_rates": {
+        "AGREEMENT": 0.5882352941176471,
+        "CONCENTRATION": 1.0,
+        "EDGE_EV": 0.8235294117647058,
+        "FRESHNESS": 1.0,
+        "INJURY_RISK": 0.0,
+        "LIQUIDITY": 0.9705882352941176,
+        "LUCK_BAND": 0.0,
+        "PROVENANCE": 0.23529411764705882,
+        "RISK_LIMITS": 0.8235294117647058,
+        "SAMPLE_MC": 1.0
+      },
+      "invalid_settled_records": 0,
+      "league_metrics": [
+        {
+          "average_loss_usd": null,
+          "average_win_usd": null,
+          "basis": "settled paper records only; rejected counterfactuals and malformed settled rows excluded",
+          "cost_basis_usd": 0.0,
+          "evaluated_records": 22,
+          "evaluations": 22,
+          "gross_loss_usd": 0.0,
+          "gross_win_usd": 0.0,
+          "has_settled_trades": false,
+          "invalid_settled_records": 0,
+          "league": "NBA",
+          "losses": 0,
+          "max_drawdown_pct_of_bankroll": null,
+          "max_drawdown_usd": null,
+          "mean_entry_price_usd": null,
+          "mean_ev_per_contract": null,
+          "n": 0,
+          "pnl_usd": 0.0,
+          "profit_factor": null,
+          "reliable": false,
+          "risk_reward_ratio": null,
+          "roi_pct": null,
+          "win_rate": null,
+          "win_rate_ci95": [
+            null,
+            null
+          ],
+          "wins": 0
+        },
+        {
+          "average_loss_usd": null,
+          "average_win_usd": null,
+          "basis": "settled paper records only; rejected counterfactuals and malformed settled rows excluded",
+          "cost_basis_usd": 0.0,
+          "evaluated_records": 1,
+          "evaluations": 1,
+          "gross_loss_usd": 0.0,
+          "gross_win_usd": 0.0,
+          "has_settled_trades": false,
+          "invalid_settled_records": 0,
+          "league": "NCAA Football",
+          "losses": 0,
+          "max_drawdown_pct_of_bankroll": null,
+          "max_drawdown_usd": null,
+          "mean_entry_price_usd": null,
+          "mean_ev_per_contract": null,
+          "n": 0,
+          "pnl_usd": 0.0,
+          "profit_factor": null,
+          "reliable": false,
+          "risk_reward_ratio": null,
+          "roi_pct": null,
+          "win_rate": null,
+          "win_rate_ci95": [
+            null,
+            null
+          ],
+          "wins": 0
+        },
+        {
+          "average_loss_usd": null,
+          "average_win_usd": null,
+          "basis": "settled paper records only; rejected counterfactuals and malformed settled rows excluded",
+          "cost_basis_usd": 0.0,
+          "evaluated_records": 11,
+          "evaluations": 11,
+          "gross_loss_usd": 0.0,
+          "gross_win_usd": 0.0,
+          "has_settled_trades": false,
+          "invalid_settled_records": 0,
+          "league": "NFL",
+          "losses": 0,
+          "max_drawdown_pct_of_bankroll": null,
+          "max_drawdown_usd": null,
+          "mean_entry_price_usd": null,
+          "mean_ev_per_contract": null,
+          "n": 0,
+          "pnl_usd": 0.0,
+          "profit_factor": null,
+          "reliable": false,
+          "risk_reward_ratio": null,
+          "roi_pct": null,
+          "win_rate": null,
+          "win_rate_ci95": [
+            null,
+            null
+          ],
+          "wins": 0
+        }
+      ],
+      "ledger_verify": true,
+      "max_drawdown_pct_of_bankroll": null,
+      "max_drawdown_usd": null,
+      "mean_ev_per_contract": null,
+      "paper_pnl_usd": 0,
+      "paper_record_class": "paper",
+      "paper_roi_pct": null,
+      "paper_trades": 0,
+      "profit_factor": null,
+      "rank": 2,
+      "rejected": 34,
+      "risk_reward_ratio": null,
+      "settled_paper_trades": 0,
+      "settlement_evidence_classes": [
+        "official_verified"
+      ],
+      "small_sample": true,
+      "strategy_id": "SH-REPLAY-DEMO-CONSERVATIVE-V1",
+      "strategy_sha256": "b33a8806ca949204b737b5ffe70567e2ca39b7d1aba0c17755a6d1ba0b78fb3a",
+      "timing": {
+        "basis": "stored pre-event timestamps and FRESHNESS quote age; missing values are not imputed",
+        "evaluations": 34,
+        "median_quote_age_hours": 0.0008333333333333334,
+        "median_seconds_to_close": 3440.0,
+        "published_before_tip": 0,
+        "quote_age_hours": {
+          "max": 0.015,
+          "mean": 0.0015024525823156818,
+          "median": 0.0008333333333333334,
+          "min": 0.0,
+          "n": 34
+        },
+        "seconds_to_close": {
+          "max": 39887.0,
+          "mean": 9140.82646482131,
+          "median": 3440.0,
+          "min": 465.0,
+          "n": 34
+        },
+        "strictly_before_tip": 34,
+        "strictly_before_tip_with_published_flag": 0
+      },
+      "verified_demo_trade_flags": 0,
+      "verified_demo_trades": 0,
+      "win_rate": null,
+      "win_rate_ci95": [
+        null,
+        null
+      ]
+    },
+    {
+      "average_gate_pass_fraction": 0.6764705882352942,
+      "calibration": {
+        "p_estimator_a": {
+          "accuracy": 0.5,
+          "accuracy_ci95": [
+            0.3406906262804899,
+            0.6593093737195102
+          ],
+          "brier": 0.2531050612433632,
+          "log_loss": 0.7005672103524765,
+          "n": 34
+        },
+        "p_estimator_b": {
+          "accuracy": 0.47058823529411764,
+          "accuracy_ci95": [
+            0.31451251633111366,
+            0.6326355957994516
+          ],
+          "brier": 0.2724735900735294,
+          "log_loss": 0.7429386618522008,
+          "n": 34
+        },
+        "p_final": {
+          "accuracy": 0.47058823529411764,
+          "accuracy_ci95": [
+            0.31451251633111366,
+            0.6326355957994516
+          ],
+          "brier": 0.2617912629435623,
+          "log_loss": 0.7188471050856531,
+          "n": 34
+        },
+        "p_market": {
+          "accuracy": 0.8235294117647058,
+          "accuracy_ci95": [
+            0.6648593225994784,
+            0.9165114439643031
+          ],
+          "brier": 0.19816470588235297,
+          "log_loss": 0.5977339883124155,
+          "n": 34
+        },
+        "p_model": {
+          "accuracy": 0.47058823529411764,
+          "accuracy_ci95": [
+            0.31451251633111366,
+            0.6326355957994516
+          ],
+          "brier": 0.2617912629435623,
+          "log_loss": 0.7188471050856531,
+          "n": 34
+        }
+      },
+      "calibration_basis": "post-run diagnostic; each record uses only outcomes available at its own evaluation",
+      "decision_counts": {
+        "REJECT": 34
+      },
+      "evaluations": 34,
+      "event_type_metrics": [
+        {
+          "average_loss_usd": null,
+          "average_win_usd": null,
+          "basis": "settled paper records only; rejected counterfactuals and malformed settled rows excluded",
+          "cost_basis_usd": 0.0,
+          "evaluated_records": 34,
+          "evaluations": 34,
+          "event_type": "full_game_moneyline",
+          "gross_loss_usd": 0.0,
+          "gross_win_usd": 0.0,
+          "has_settled_trades": false,
+          "invalid_settled_records": 0,
+          "losses": 0,
+          "max_drawdown_pct_of_bankroll": null,
+          "max_drawdown_usd": null,
+          "mean_entry_price_usd": null,
+          "mean_ev_per_contract": null,
+          "n": 0,
+          "pnl_usd": 0.0,
+          "profit_factor": null,
+          "reliable": false,
+          "risk_reward_ratio": null,
+          "roi_pct": null,
+          "win_rate": null,
+          "win_rate_ci95": [
+            null,
+            null
+          ],
+          "wins": 0
+        }
+      ],
+      "evidence_classes": [
+        "kalshi_demo_archive"
+      ],
+      "evidence_metrics": [
+        {
+          "average_loss_usd": null,
+          "average_win_usd": null,
+          "basis": "settled paper records only; rejected counterfactuals and malformed settled rows excluded",
+          "cost_basis_usd": 0.0,
+          "evaluated_records": 34,
+          "evaluations": 34,
+          "gross_loss_usd": 0.0,
+          "gross_win_usd": 0.0,
+          "has_settled_trades": false,
+          "invalid_settled_records": 0,
+          "losses": 0,
+          "market_conditions.evidence_class": "kalshi_demo_archive",
+          "max_drawdown_pct_of_bankroll": null,
+          "max_drawdown_usd": null,
+          "mean_entry_price_usd": null,
+          "mean_ev_per_contract": null,
+          "n": 0,
+          "pnl_usd": 0.0,
+          "profit_factor": null,
+          "reliable": false,
+          "risk_reward_ratio": null,
+          "roi_pct": null,
+          "win_rate": null,
+          "win_rate_ci95": [
+            null,
+            null
+          ],
+          "wins": 0
+        }
+      ],
+      "execution_class_counts": {
+        "rejected": 34
+      },
+      "execution_metrics": [
+        {
+          "average_loss_usd": null,
+          "average_win_usd": null,
+          "basis": "settled paper records only; rejected counterfactuals and malformed settled rows excluded",
+          "cost_basis_usd": 0.0,
+          "evaluated_records": 34,
+          "evaluations": 34,
+          "execution_class": "rejected",
+          "gross_loss_usd": 0.0,
+          "gross_win_usd": 0.0,
+          "has_settled_trades": false,
+          "invalid_settled_records": 0,
+          "losses": 0,
+          "max_drawdown_pct_of_bankroll": null,
+          "max_drawdown_usd": null,
+          "mean_entry_price_usd": null,
+          "mean_ev_per_contract": null,
+          "n": 0,
+          "pnl_usd": 0.0,
+          "profit_factor": null,
+          "reliable": false,
+          "risk_reward_ratio": null,
+          "roi_pct": null,
+          "win_rate": null,
+          "win_rate_ci95": [
+            null,
+            null
+          ],
+          "wins": 0
+        }
+      ],
+      "gate_pass_rates": {
+        "AGREEMENT": 0.8529411764705882,
+        "CONCENTRATION": 1.0,
+        "EDGE_EV": 0.8529411764705882,
+        "FRESHNESS": 1.0,
+        "INJURY_RISK": 0.0,
+        "LIQUIDITY": 0.9705882352941176,
+        "LUCK_BAND": 0.0,
+        "PROVENANCE": 0.23529411764705882,
+        "RISK_LIMITS": 0.8529411764705882,
+        "SAMPLE_MC": 1.0
+      },
+      "invalid_settled_records": 0,
+      "league_metrics": [
+        {
+          "average_loss_usd": null,
+          "average_win_usd": null,
+          "basis": "settled paper records only; rejected counterfactuals and malformed settled rows excluded",
+          "cost_basis_usd": 0.0,
+          "evaluated_records": 22,
+          "evaluations": 22,
+          "gross_loss_usd": 0.0,
+          "gross_win_usd": 0.0,
+          "has_settled_trades": false,
+          "invalid_settled_records": 0,
+          "league": "NBA",
+          "losses": 0,
+          "max_drawdown_pct_of_bankroll": null,
+          "max_drawdown_usd": null,
+          "mean_entry_price_usd": null,
+          "mean_ev_per_contract": null,
+          "n": 0,
+          "pnl_usd": 0.0,
+          "profit_factor": null,
+          "reliable": false,
+          "risk_reward_ratio": null,
+          "roi_pct": null,
+          "win_rate": null,
+          "win_rate_ci95": [
+            null,
+            null
+          ],
+          "wins": 0
+        },
+        {
+          "average_loss_usd": null,
+          "average_win_usd": null,
+          "basis": "settled paper records only; rejected counterfactuals and malformed settled rows excluded",
+          "cost_basis_usd": 0.0,
+          "evaluated_records": 1,
+          "evaluations": 1,
+          "gross_loss_usd": 0.0,
+          "gross_win_usd": 0.0,
+          "has_settled_trades": false,
+          "invalid_settled_records": 0,
+          "league": "NCAA Football",
+          "losses": 0,
+          "max_drawdown_pct_of_bankroll": null,
+          "max_drawdown_usd": null,
+          "mean_entry_price_usd": null,
+          "mean_ev_per_contract": null,
+          "n": 0,
+          "pnl_usd": 0.0,
+          "profit_factor": null,
+          "reliable": false,
+          "risk_reward_ratio": null,
+          "roi_pct": null,
+          "win_rate": null,
+          "win_rate_ci95": [
+            null,
+            null
+          ],
+          "wins": 0
+        },
+        {
+          "average_loss_usd": null,
+          "average_win_usd": null,
+          "basis": "settled paper records only; rejected counterfactuals and malformed settled rows excluded",
+          "cost_basis_usd": 0.0,
+          "evaluated_records": 11,
+          "evaluations": 11,
+          "gross_loss_usd": 0.0,
+          "gross_win_usd": 0.0,
+          "has_settled_trades": false,
+          "invalid_settled_records": 0,
+          "league": "NFL",
+          "losses": 0,
+          "max_drawdown_pct_of_bankroll": null,
+          "max_drawdown_usd": null,
+          "mean_entry_price_usd": null,
+          "mean_ev_per_contract": null,
+          "n": 0,
+          "pnl_usd": 0.0,
+          "profit_factor": null,
+          "reliable": false,
+          "risk_reward_ratio": null,
+          "roi_pct": null,
+          "win_rate": null,
+          "win_rate_ci95": [
+            null,
+            null
+          ],
+          "wins": 0
+        }
+      ],
+      "ledger_verify": true,
+      "max_drawdown_pct_of_bankroll": null,
+      "max_drawdown_usd": null,
+      "mean_ev_per_contract": null,
+      "paper_pnl_usd": 0,
+      "paper_record_class": "paper",
+      "paper_roi_pct": null,
+      "paper_trades": 0,
+      "profit_factor": null,
+      "rank": 3,
+      "rejected": 34,
+      "risk_reward_ratio": null,
+      "settled_paper_trades": 0,
+      "settlement_evidence_classes": [
+        "official_verified"
+      ],
+      "small_sample": true,
+      "strategy_id": "SH-REPLAY-DEMO-STRICT-V1",
+      "strategy_sha256": "14e6802831001cb5e85c171b6523689ac943ae3344a2c8640ae03e5192ced367",
+      "timing": {
+        "basis": "stored pre-event timestamps and FRESHNESS quote age; missing values are not imputed",
+        "evaluations": 34,
+        "median_quote_age_hours": 0.0008333333333333334,
+        "median_seconds_to_close": 3440.0,
+        "published_before_tip": 0,
+        "quote_age_hours": {
+          "max": 0.015,
+          "mean": 0.0015024525823156818,
+          "median": 0.0008333333333333334,
+          "min": 0.0,
+          "n": 34
+        },
+        "seconds_to_close": {
+          "max": 39887.0,
+          "mean": 9140.82646482131,
+          "median": 3440.0,
+          "min": 465.0,
+          "n": 34
+        },
+        "strictly_before_tip": 34,
+        "strictly_before_tip_with_published_flag": 0
+      },
+      "verified_demo_trade_flags": 0,
+      "verified_demo_trades": 0,
+      "win_rate": null,
+      "win_rate_ci95": [
+        null,
+        null
+      ]
+    }
+  ],
+  "orders_placed": 0,
+  "report": "research/arena-demo-replay/replay_report.md",
+  "research_comparison": "research/arena-demo-replay/research_comparison.md",
+  "session_id": "arena/d0bdd66f-savehumanity",
+  "strategy_fingerprints": {
+    "SH-REPLAY-DEMO-BASE-V1": "197a5e7e12adeb4726a4081b8c1a6de854b178311344295462b4cb44b6667044",
+    "SH-REPLAY-DEMO-CONSERVATIVE-V1": "b33a8806ca949204b737b5ffe70567e2ca39b7d1aba0c17755a6d1ba0b78fb3a",
+    "SH-REPLAY-DEMO-STRICT-V1": "14e6802831001cb5e85c171b6523689ac943ae3344a2c8640ae03e5192ced367"
+  },
+  "verified_demo_trades": 0
+}

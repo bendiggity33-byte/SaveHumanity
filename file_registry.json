@@ -1,6 +1,6 @@
 {
  "collisions": [],
- "count": 2076,
+ "count": 2171,
  "files": [
   {
    "bytes": 359,
@@ -10006,11 +10006,11 @@
    "unique_id": "sh-ad9647e2825ffff7"
   },
   {
-   "bytes": 70707,
+   "bytes": 73858,
    "logical_name": "savehumanity/maxexec_c57367ad.py",
    "path": "savehumanity/maxexec_c57367ad.py",
-   "sha256": "ae72131ca236f398d8ef2c5eb5a362408d77d3c14a6b191628f5eefb7251165b",
-   "unique_id": "sh-ae72131ca236f398"
+   "sha256": "bf76dd33de8af864eb413efc8c4db7ef8e8f8b765071afe1b21c463a8fad01bc",
+   "unique_id": "sh-bf76dd33de8af864"
   },
   {
    "bytes": 15082,
@@ -11518,11 +11518,11 @@
    "unique_id": "sh-105548ce9384d775"
   },
   {
-   "bytes": 4987,
+   "bytes": 7519,
    "logical_name": "sh_4262360a/README.md",
    "path": "sh_4262360a/README.md",
-   "sha256": "2715efd68d59f80bf749501aef7c334c7b969e15d799b4389f904ac49d36f2dd",
-   "unique_id": "sh-2715efd68d59f80b"
+   "sha256": "f9d30beb1f075c2cd9f76d1d18fbdb0444ece356e540160aef8f2fa224ee7119",
+   "unique_id": "sh-f9d30beb1f075c2c"
   },
   {
    "bytes": 253,
@@ -11546,18 +11546,18 @@
    "unique_id": "sh-797803dbbb1a3757"
   },
   {
-   "bytes": 5434,
+   "bytes": 6313,
    "logical_name": "sh_4262360a/models.py",
    "path": "sh_4262360a/models.py",
-   "sha256": "eb70c5c22348b342e0b62966f45b27d2f860a8905333e969d85e28f49036b6db",
-   "unique_id": "sh-eb70c5c22348b342"
+   "sha256": "1642b2586979dc86d92818bf74edab0ec196ff7cc07d3052d56b2d40ce8688ab",
+   "unique_id": "sh-1642b2586979dc86"
   },
   {
-   "bytes": 24588,
+   "bytes": 27375,
    "logical_name": "sh_4262360a/reporting.py",
    "path": "sh_4262360a/reporting.py",
-   "sha256": "47e4d1772d555ea442e2b4beb5907ab2255526defc664050a49e3ec0ada6c27a",
-   "unique_id": "sh-47e4d1772d555ea4"
+   "sha256": "99b3b55cd93c530dc7b7dd6a90af68842ad5df56b951496dc0760682c3285418",
+   "unique_id": "sh-99b3b55cd93c530d"
   },
   {
    "bytes": 5095,
@@ -11567,11 +11567,11 @@
    "unique_id": "sh-4f7005d8d44f70d3"
   },
   {
-   "bytes": 44247,
+   "bytes": 58182,
    "logical_name": "sh_4262360a/walkforward.py",
    "path": "sh_4262360a/walkforward.py",
-   "sha256": "e881efca5078f1534b5011a849149202be09d72b127a1ae3317c201d9799e1c7",
-   "unique_id": "sh-e881efca5078f153"
+   "sha256": "a2f8966fc4801121cc2e3893c627754e4b75e18d41fbff7daa5a0eaf269b0d87",
+   "unique_id": "sh-a2f8966fc4801121"
   },
   {
    "bytes": 27789,
@@ -14533,6 +14533,671 @@
    "path": "track-prices__sh-c381cb03ea3d645f.py",
    "sha256": "45033bac447df41c51e2a9057953525a9540b35093bcf1f3621646f6e5e5d0b9",
    "unique_id": "sh-45033bac447df41c"
+  },
+  {
+   "bytes": 10313,
+   "logical_name": "research/arena-demo-replay/join_audit.json",
+   "path": "research/arena-demo-replay/join_audit.json",
+   "sha256": "c2603d58c7c57811ecc4aa699ef65ed499f29316aecd667938321df0e1ae1965",
+   "unique_id": "sh-c2603d58c7c57811"
+  },
+  {
+   "bytes": 27252,
+   "logical_name": "research/arena-demo-replay/leaderboard.json",
+   "path": "research/arena-demo-replay/leaderboard.json",
+   "sha256": "7af62bdd4de03359667c8cf1a9c75120e6f6a4b47aecdd861a86de83d7337529",
+   "unique_id": "sh-7af62bdd4de03359"
+  },
+  {
+   "bytes": 971,
+   "logical_name": "research/arena-demo-replay/leaderboard.md",
+   "path": "research/arena-demo-replay/leaderboard.md",
+   "sha256": "6b76f7f13639d5865a1a9aecc9aefb27816648a58a3b227540cf2e293914e788",
+   "unique_id": "sh-6b76f7f13639d586"
+  },
+  {
+   "bytes": 677,
+   "logical_name": "research/arena-demo-replay/quote_exclusions.json",
+   "path": "research/arena-demo-replay/quote_exclusions.json",
+   "sha256": "32d052db15e1329c61f1db6e2b2ce50221c2805134582704a76e5e8df3768fad",
+   "unique_id": "sh-32d052db15e1329c"
+  },
+  {
+   "bytes": 3357,
+   "logical_name": "research/arena-demo-replay/replay_report.md",
+   "path": "research/arena-demo-replay/replay_report.md",
+   "sha256": "287ae35849d53942fe4004ac698559829e560477e433598e202c22bc8f80e57a",
+   "unique_id": "sh-287ae35849d53942"
+  },
+  {
+   "bytes": 1526,
+   "logical_name": "research/arena-demo-replay/resolution_calibration.json",
+   "path": "research/arena-demo-replay/resolution_calibration.json",
+   "sha256": "09ef027764f5b60ca1d4be2d2ce3390dbd0bd4a92e9b02c923eaaf1488226083",
+   "unique_id": "sh-09ef027764f5b60c"
+  },
+  {
+   "bytes": 1536,
+   "logical_name": "research/arena-demo-replay/resume_checkpoint.json",
+   "path": "research/arena-demo-replay/resume_checkpoint.json",
+   "sha256": "669dba4deacff709edcf7273a92871277490077aab98b2321023c5bc3924738e",
+   "unique_id": "sh-669dba4deacff709"
+  },
+  {
+   "bytes": 30186,
+   "logical_name": "research/arena-demo-replay/run_summary.json",
+   "path": "research/arena-demo-replay/run_summary.json",
+   "sha256": "9c362a98a71075769b0e7fcc960f1a3b18707a7aca0bb423b2c2dafb9c09704c",
+   "unique_id": "sh-9c362a98a7107576"
+  },
+  {
+   "bytes": 1786,
+   "logical_name": "research/arena-demo-replay/source_manifest.json",
+   "path": "research/arena-demo-replay/source_manifest.json",
+   "sha256": "e09c580dfe05b054b47f6ecbd1419b0ec931535250e4202ff8b2a7cba4a72fed",
+   "unique_id": "sh-e09c580dfe05b054"
+  },
+  {
+   "bytes": 7067,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/DAILY_SLATE__sh-754df906319bad14.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/DAILY_SLATE__sh-754df906319bad14.md",
+   "sha256": "754df906319bad140a1a306c13a6afdd9d6ed964a674265c83bc61246bb5b556",
+   "unique_id": "sh-754df906319bad14"
+  },
+  {
+   "bytes": 7067,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/DAILY_SLATE__sh-b1ab6a337b20ee60.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/DAILY_SLATE__sh-b1ab6a337b20ee60.md",
+   "sha256": "b1ab6a337b20ee60383cab862646003198af707105d205c74adcb7e69b002566",
+   "unique_id": "sh-b1ab6a337b20ee60"
+  },
+  {
+   "bytes": 3107,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/LIMITATIONS__sh-8be525bf76aeecd5.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/LIMITATIONS__sh-8be525bf76aeecd5.md",
+   "sha256": "8be525bf76aeecd5736bac1ca121ade66fd4b660a3ac7558ead409788e7293b6",
+   "unique_id": "sh-8be525bf76aeecd5"
+  },
+  {
+   "bytes": 3012,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/LIMITATIONS__sh-f984b6e9cd588d88.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/LIMITATIONS__sh-f984b6e9cd588d88.md",
+   "sha256": "f984b6e9cd588d8837720f70004823defb33aff74a7e71c9570c4597b687b6ec",
+   "unique_id": "sh-f984b6e9cd588d88"
+  },
+  {
+   "bytes": 1862,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/OPEN_QUESTIONS__sh-0f543b8dced694da.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/OPEN_QUESTIONS__sh-0f543b8dced694da.md",
+   "sha256": "0f543b8dced694daa7b3ce438e265b2da7c038326b721b4357cdc9adc8076f01",
+   "unique_id": "sh-0f543b8dced694da"
+  },
+  {
+   "bytes": 1862,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/OPEN_QUESTIONS__sh-2d5599388f7d69b2.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/OPEN_QUESTIONS__sh-2d5599388f7d69b2.md",
+   "sha256": "2d5599388f7d69b222727a7298d8812b82afe99dc6f36e5649c38b2e0181fefe",
+   "unique_id": "sh-2d5599388f7d69b2"
+  },
+  {
+   "bytes": 1130,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/PRICE_TIME_RESEARCH__sh-92c64f951bac1d47.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/PRICE_TIME_RESEARCH__sh-92c64f951bac1d47.md",
+   "sha256": "92c64f951bac1d47cf853872ef84154cccbdcfa4b385705f506156fc3666348f",
+   "unique_id": "sh-92c64f951bac1d47"
+  },
+  {
+   "bytes": 1130,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/PRICE_TIME_RESEARCH__sh-cf25629cb5c18d83.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/PRICE_TIME_RESEARCH__sh-cf25629cb5c18d83.md",
+   "sha256": "cf25629cb5c18d8324f19f8477436706f1d13734ea672cd026e4545542a66d76",
+   "unique_id": "sh-cf25629cb5c18d83"
+  },
+  {
+   "bytes": 831,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/RANKINGS__sh-3767b1ecf79d8677.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/RANKINGS__sh-3767b1ecf79d8677.md",
+   "sha256": "3767b1ecf79d86771a3f0df4e3e645f2064a1b278fc7d4a441d42a8d7f7e89c8",
+   "unique_id": "sh-3767b1ecf79d8677"
+  },
+  {
+   "bytes": 831,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/RANKINGS__sh-4e14cf6d1373450d.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/RANKINGS__sh-4e14cf6d1373450d.md",
+   "sha256": "4e14cf6d1373450d745b3186c867bcd1d9f21fd08dc534ad92d19efb83ac3e97",
+   "unique_id": "sh-4e14cf6d1373450d"
+  },
+  {
+   "bytes": 2176,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/SH-REPLAY-DEMO-BASE-V1__sh-197a5e7e12adeb47.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/SH-REPLAY-DEMO-BASE-V1__sh-197a5e7e12adeb47.json",
+   "sha256": "1dcce7631951bbae1388fbf09662c4de160999d02a8c0d810ffa6fe40f1cf2d4",
+   "unique_id": "sh-1dcce7631951bbae"
+  },
+  {
+   "bytes": 1889,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/SUGGESTIONS_AND_CHANGES__sh-7bad39f2f63b098a.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/SUGGESTIONS_AND_CHANGES__sh-7bad39f2f63b098a.md",
+   "sha256": "7bad39f2f63b098a569fe8c9db18762bca5d75f809c06f720109d34869065a34",
+   "unique_id": "sh-7bad39f2f63b098a"
+  },
+  {
+   "bytes": 1889,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/SUGGESTIONS_AND_CHANGES__sh-e4800b020025f191.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/SUGGESTIONS_AND_CHANGES__sh-e4800b020025f191.md",
+   "sha256": "e4800b020025f19108b6d2a7b2facf863516bc50f3ff63ac63a9dd1c14f47f3e",
+   "unique_id": "sh-e4800b020025f191"
+  },
+  {
+   "bytes": 35236,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-391f9043f82d6f06.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-391f9043f82d6f06.md",
+   "sha256": "391f9043f82d6f06688fae055fdeb1829e2dda5cca0b3951406b8f5ffde34320",
+   "unique_id": "sh-391f9043f82d6f06"
+  },
+  {
+   "bytes": 35236,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-df8b00a856cb0d80.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-df8b00a856cb0d80.md",
+   "sha256": "df8b00a856cb0d805410c0b230368fe09f8eb58610e89ae226cb7b4c7a1be7c3",
+   "unique_id": "sh-df8b00a856cb0d80"
+  },
+  {
+   "bytes": 1312,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/WEATHER_RESEARCH__sh-cda1ec860d170778.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/WEATHER_RESEARCH__sh-cda1ec860d170778.md",
+   "sha256": "cda1ec860d1707785c1f4f863cc84256a4fe7efb183b1634aeb03941aa8724a8",
+   "unique_id": "sh-cda1ec860d170778"
+  },
+  {
+   "bytes": 1312,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/WEATHER_RESEARCH__sh-e858281620fea942.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/WEATHER_RESEARCH__sh-e858281620fea942.md",
+   "sha256": "e858281620fea942a3578fcdaf5b25857e0834dd738619978dc896887187071d",
+   "unique_id": "sh-e858281620fea942"
+  },
+  {
+   "bytes": 294237,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/result.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/result.json",
+   "sha256": "c0fe90395b4b2e5c4c279eeb4dde7307e00fe9efee4d775a71d518354e19ff74",
+   "unique_id": "sh-c0fe90395b4b2e5c"
+  },
+  {
+   "bytes": 265996,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/walkforward_results__sh-8d51d1d7b9bdf1e6.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/walkforward_results__sh-8d51d1d7b9bdf1e6.json",
+   "sha256": "8d51d1d7b9bdf1e61a8652d551c7d9ad0a860abfc4dd6826ad8f92e7ef3f1f8b",
+   "unique_id": "sh-8d51d1d7b9bdf1e6"
+  },
+  {
+   "bytes": 7226,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/DAILY_SLATE__sh-56c021da17606a0b.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/DAILY_SLATE__sh-56c021da17606a0b.md",
+   "sha256": "56c021da17606a0b8faa179a773c7dab20c1c1e44fcd0a0a8041f5ff68e5720b",
+   "unique_id": "sh-56c021da17606a0b"
+  },
+  {
+   "bytes": 7226,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/DAILY_SLATE__sh-b3a2c0d7eb37136f.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/DAILY_SLATE__sh-b3a2c0d7eb37136f.md",
+   "sha256": "b3a2c0d7eb37136f5f22cd0505fc111f1c3e6ea5484b7f473d8d0bac47ee2365",
+   "unique_id": "sh-b3a2c0d7eb37136f"
+  },
+  {
+   "bytes": 3115,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/LIMITATIONS__sh-787c392988f7a48c.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/LIMITATIONS__sh-787c392988f7a48c.md",
+   "sha256": "787c392988f7a48c65609c3b37746c1b0e5a02c9074feec4c6c5d1bee16a7d93",
+   "unique_id": "sh-787c392988f7a48c"
+  },
+  {
+   "bytes": 3020,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/LIMITATIONS__sh-9d9169512f73eb22.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/LIMITATIONS__sh-9d9169512f73eb22.md",
+   "sha256": "9d9169512f73eb22592c5a83f7e0fab8e222fece05359bd0fffb9151b3b943f2",
+   "unique_id": "sh-9d9169512f73eb22"
+  },
+  {
+   "bytes": 1870,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/OPEN_QUESTIONS__sh-1f7b02cdaf5abf85.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/OPEN_QUESTIONS__sh-1f7b02cdaf5abf85.md",
+   "sha256": "1f7b02cdaf5abf851d1f41ea7e296b0a81ea76f0019fd0e8d06418d6e35c14b1",
+   "unique_id": "sh-1f7b02cdaf5abf85"
+  },
+  {
+   "bytes": 1870,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/OPEN_QUESTIONS__sh-e48a70714881f7a5.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/OPEN_QUESTIONS__sh-e48a70714881f7a5.md",
+   "sha256": "e48a70714881f7a5cc9c6c0af6bfa3ff1acdbc653e7c92d2e66177cda820a43d",
+   "unique_id": "sh-e48a70714881f7a5"
+  },
+  {
+   "bytes": 1138,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/PRICE_TIME_RESEARCH__sh-37616f73f1a47e9a.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/PRICE_TIME_RESEARCH__sh-37616f73f1a47e9a.md",
+   "sha256": "37616f73f1a47e9a6596ab3e63dee90b80a354645c6e81750b51814313d8a30c",
+   "unique_id": "sh-37616f73f1a47e9a"
+  },
+  {
+   "bytes": 1138,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/PRICE_TIME_RESEARCH__sh-a205b5255dad4fd0.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/PRICE_TIME_RESEARCH__sh-a205b5255dad4fd0.md",
+   "sha256": "a205b5255dad4fd09210e3213b69723162637fff58939ea8f8d435113694197d",
+   "unique_id": "sh-a205b5255dad4fd0"
+  },
+  {
+   "bytes": 839,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/RANKINGS__sh-09044d13e1812756.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/RANKINGS__sh-09044d13e1812756.md",
+   "sha256": "09044d13e1812756b80cee4d8cc5e6ca3dd928757f4d9b4faab6cf4369668315",
+   "unique_id": "sh-09044d13e1812756"
+  },
+  {
+   "bytes": 839,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/RANKINGS__sh-ab5953206fa3b078.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/RANKINGS__sh-ab5953206fa3b078.md",
+   "sha256": "ab5953206fa3b078986ce78ac97467a0719a96c7c1f814542c5b565fa2db4a23",
+   "unique_id": "sh-ab5953206fa3b078"
+  },
+  {
+   "bytes": 2199,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/SH-REPLAY-DEMO-CONSERVATIVE-V1__sh-b33a8806ca949204.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/SH-REPLAY-DEMO-CONSERVATIVE-V1__sh-b33a8806ca949204.json",
+   "sha256": "3b3fbafcf58a8b7266f076723519aa2ae10f3f1d445225f7995ec70cedd6e98b",
+   "unique_id": "sh-3b3fbafcf58a8b72"
+  },
+  {
+   "bytes": 1897,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/SUGGESTIONS_AND_CHANGES__sh-124bc60679b67391.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/SUGGESTIONS_AND_CHANGES__sh-124bc60679b67391.md",
+   "sha256": "124bc60679b673918601ce54e10e562a9d7160f3c26ff2da7449f413a7d98241",
+   "unique_id": "sh-124bc60679b67391"
+  },
+  {
+   "bytes": 1897,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/SUGGESTIONS_AND_CHANGES__sh-ed2a93b7946a8ded.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/SUGGESTIONS_AND_CHANGES__sh-ed2a93b7946a8ded.md",
+   "sha256": "ed2a93b7946a8dedc85662ae9222f367c5a7c7a5bbfc3458e74bfa9467237c3d",
+   "unique_id": "sh-ed2a93b7946a8ded"
+  },
+  {
+   "bytes": 36173,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-49a8e752e48362c4.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-49a8e752e48362c4.md",
+   "sha256": "49a8e752e48362c4b270a6707acbd6e40bbbebb4cb3ac9bb1bf8c26ac0fe8d62",
+   "unique_id": "sh-49a8e752e48362c4"
+  },
+  {
+   "bytes": 36173,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-a9a19a669f6c86d7.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-a9a19a669f6c86d7.md",
+   "sha256": "a9a19a669f6c86d76c7f3774aab27cbb1034c81fd98c4433706044580671b98f",
+   "unique_id": "sh-a9a19a669f6c86d7"
+  },
+  {
+   "bytes": 1320,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/WEATHER_RESEARCH__sh-4bfc8df0b8c1e9fe.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/WEATHER_RESEARCH__sh-4bfc8df0b8c1e9fe.md",
+   "sha256": "4bfc8df0b8c1e9fecf1904274dbead966d4ccbba7e7ab85524a1df0065f953ff",
+   "unique_id": "sh-4bfc8df0b8c1e9fe"
+  },
+  {
+   "bytes": 1320,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/WEATHER_RESEARCH__sh-70c12dbdb5cc4448.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/WEATHER_RESEARCH__sh-70c12dbdb5cc4448.md",
+   "sha256": "70c12dbdb5cc4448ada355ea535d9a769552f361894f872449e6a42c2b275f83",
+   "unique_id": "sh-70c12dbdb5cc4448"
+  },
+  {
+   "bytes": 295925,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/result.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/result.json",
+   "sha256": "59e490adb0ed85f31ef47c6355154a01190b3dc8d0da7e75127a7e6719a28db3",
+   "unique_id": "sh-59e490adb0ed85f3"
+  },
+  {
+   "bytes": 267709,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/walkforward_results__sh-dc1136a545168378.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/walkforward_results__sh-dc1136a545168378.json",
+   "sha256": "dc1136a545168378027c27af9d78ab73174ff3f714e5d3a784f7ba6a8b5d7a03",
+   "unique_id": "sh-dc1136a545168378"
+  },
+  {
+   "bytes": 7099,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/DAILY_SLATE__sh-63611d36f9545fc9.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/DAILY_SLATE__sh-63611d36f9545fc9.md",
+   "sha256": "63611d36f9545fc9cf65cfe7f7b9d711fcda69e172364a35fff3bd16dbd818d7",
+   "unique_id": "sh-63611d36f9545fc9"
+  },
+  {
+   "bytes": 7099,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/DAILY_SLATE__sh-bf91aaf2aaded850.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/DAILY_SLATE__sh-bf91aaf2aaded850.md",
+   "sha256": "bf91aaf2aaded85058c9c09337fd1d60f16c0013a7e3195626afb95a770ea4e9",
+   "unique_id": "sh-bf91aaf2aaded850"
+  },
+  {
+   "bytes": 3109,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/LIMITATIONS__sh-efd5ecf3a253274f.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/LIMITATIONS__sh-efd5ecf3a253274f.md",
+   "sha256": "efd5ecf3a253274fde2933b6dfeb0cab4c562716f0377414ccea6d7bab1f9994",
+   "unique_id": "sh-efd5ecf3a253274f"
+  },
+  {
+   "bytes": 3014,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/LIMITATIONS__sh-f3a0e6debed7574c.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/LIMITATIONS__sh-f3a0e6debed7574c.md",
+   "sha256": "f3a0e6debed7574cef460ae57ab205d6b93826231c677c7832ed0e1b8b84a352",
+   "unique_id": "sh-f3a0e6debed7574c"
+  },
+  {
+   "bytes": 1864,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/OPEN_QUESTIONS__sh-8dc8c3a21fbb39d4.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/OPEN_QUESTIONS__sh-8dc8c3a21fbb39d4.md",
+   "sha256": "8dc8c3a21fbb39d42920e81681a83a39e10f4c8e7de9710720f5bd94b3b9be8b",
+   "unique_id": "sh-8dc8c3a21fbb39d4"
+  },
+  {
+   "bytes": 1864,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/OPEN_QUESTIONS__sh-d564788d037c19a5.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/OPEN_QUESTIONS__sh-d564788d037c19a5.md",
+   "sha256": "d564788d037c19a589a6c808938561b6b78ccec3617525f71cf289ec7a9c0006",
+   "unique_id": "sh-d564788d037c19a5"
+  },
+  {
+   "bytes": 1132,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/PRICE_TIME_RESEARCH__sh-0a025beddb58d6fe.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/PRICE_TIME_RESEARCH__sh-0a025beddb58d6fe.md",
+   "sha256": "0a025beddb58d6fe9d38bf2a686aff6fc109de3ffebfba548183bd967dd38bb9",
+   "unique_id": "sh-0a025beddb58d6fe"
+  },
+  {
+   "bytes": 1132,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/PRICE_TIME_RESEARCH__sh-7b482d7d0aa698bf.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/PRICE_TIME_RESEARCH__sh-7b482d7d0aa698bf.md",
+   "sha256": "7b482d7d0aa698bfb2d39b741a617044f3a09572bdb6235991d231ce25eadfd2",
+   "unique_id": "sh-7b482d7d0aa698bf"
+  },
+  {
+   "bytes": 833,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/RANKINGS__sh-352172d1310d3ca7.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/RANKINGS__sh-352172d1310d3ca7.md",
+   "sha256": "352172d1310d3ca779824dabe4ac7a8f0988b967087b6dd9b5d5077d905b9f09",
+   "unique_id": "sh-352172d1310d3ca7"
+  },
+  {
+   "bytes": 833,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/RANKINGS__sh-3eb960e014cb1ae3.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/RANKINGS__sh-3eb960e014cb1ae3.md",
+   "sha256": "3eb960e014cb1ae3b1da070bbcdffec532bf91ad2e205bd1595402a9c585f9ca",
+   "unique_id": "sh-3eb960e014cb1ae3"
+  },
+  {
+   "bytes": 2182,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/SH-REPLAY-DEMO-STRICT-V1__sh-14e6802831001cb5.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/SH-REPLAY-DEMO-STRICT-V1__sh-14e6802831001cb5.json",
+   "sha256": "092fec2b06fc19c37c3b1ba4c92ead04c6885ef9f92d2f82e968a7afb63f4006",
+   "unique_id": "sh-092fec2b06fc19c3"
+  },
+  {
+   "bytes": 1891,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/SUGGESTIONS_AND_CHANGES__sh-82d96a3f6745f270.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/SUGGESTIONS_AND_CHANGES__sh-82d96a3f6745f270.md",
+   "sha256": "82d96a3f6745f2708721230e473edc023900d42f7b54b2266bc5e5a881c55a40",
+   "unique_id": "sh-82d96a3f6745f270"
+  },
+  {
+   "bytes": 1891,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/SUGGESTIONS_AND_CHANGES__sh-e2d5cda7232140a2.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/SUGGESTIONS_AND_CHANGES__sh-e2d5cda7232140a2.md",
+   "sha256": "e2d5cda7232140a2806bf7fb45de2a27e6478665ca42acc1715b23164b035acd",
+   "unique_id": "sh-e2d5cda7232140a2"
+  },
+  {
+   "bytes": 35456,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-8d2b72b95a20bca7.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-8d2b72b95a20bca7.md",
+   "sha256": "8d2b72b95a20bca782ddb1c87b28feb14886c7757610b288983308a46b53568d",
+   "unique_id": "sh-8d2b72b95a20bca7"
+  },
+  {
+   "bytes": 35456,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-b62d7f719a8f8eb1.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-b62d7f719a8f8eb1.md",
+   "sha256": "b62d7f719a8f8eb14664f5f30e68b29620bb0bce41ac9f6eed917e34ab2615e5",
+   "unique_id": "sh-b62d7f719a8f8eb1"
+  },
+  {
+   "bytes": 1314,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/WEATHER_RESEARCH__sh-5dc8353257523e56.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/WEATHER_RESEARCH__sh-5dc8353257523e56.md",
+   "sha256": "5dc8353257523e56fc1856c6104571023b85f642517cabbea6c8bb348acb54ba",
+   "unique_id": "sh-5dc8353257523e56"
+  },
+  {
+   "bytes": 1314,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/WEATHER_RESEARCH__sh-e920915febdf469a.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/WEATHER_RESEARCH__sh-e920915febdf469a.md",
+   "sha256": "e920915febdf469a0f7a9398d7b16399f1ea0ba3216536c00c9af6ebefcde140",
+   "unique_id": "sh-e920915febdf469a"
+  },
+  {
+   "bytes": 294412,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/result.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/result.json",
+   "sha256": "e17771ecdf2ab1ab7eb3db69ff6e09270415e03d4b90585459e3b14c0804c91e",
+   "unique_id": "sh-e17771ecdf2ab1ab"
+  },
+  {
+   "bytes": 266227,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/walkforward_results__sh-5eb48db96013ca40.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/walkforward_results__sh-5eb48db96013ca40.json",
+   "sha256": "5eb48db96013ca40a9a17360abea38ed4e2ce1ad90150fae1f201d15287a86e7",
+   "unique_id": "sh-5eb48db96013ca40"
+  },
+  {
+   "bytes": 3798,
+   "logical_name": "savehumanity/archive_io.py",
+   "path": "savehumanity/archive_io.py",
+   "sha256": "d58744bbac8e23894bf98941873e4f33796b825fd46803e9414f507b0ad6bac8",
+   "unique_id": "sh-d58744bbac8e2389"
+  },
+  {
+   "bytes": 58091,
+   "logical_name": "sh_4262360a/demo_replay.py",
+   "path": "sh_4262360a/demo_replay.py",
+   "sha256": "466eda87a5cce2651915391c32c17ffae6f393d00f292a8f5b82cc664d5d24a1",
+   "unique_id": "sh-466eda87a5cce265"
+  },
+  {
+   "bytes": 12589,
+   "logical_name": "tests/test_demo_replay.py",
+   "path": "tests/test_demo_replay.py",
+   "sha256": "7a56b7af37deb0267629a9330d427acaec4391d9efcb302e1051853c30e6db5e",
+   "unique_id": "sh-7a56b7af37deb026"
+  },
+  {
+   "bytes": 44572,
+   "logical_name": "research/arena-demo-replay/research_comparison.json",
+   "path": "research/arena-demo-replay/research_comparison.json",
+   "sha256": "57bad3501783fba2e1ec7020e94d05c0510551fdeb2c83d7787eb6730fd877f2",
+   "unique_id": "sh-57bad3501783fba2"
+  },
+  {
+   "bytes": 3748,
+   "logical_name": "research/arena-demo-replay/research_comparison.md",
+   "path": "research/arena-demo-replay/research_comparison.md",
+   "sha256": "04a1b476126ebfd654b7faeb51ed4a49271533afe8a144fd8b764b056add3e20",
+   "unique_id": "sh-04a1b476126ebfd6"
+  },
+  {
+   "bytes": 3107,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/LIMITATIONS__sh-0b90236333a682f4.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/LIMITATIONS__sh-0b90236333a682f4.md",
+   "sha256": "0b90236333a682f40b7158d7ebdfedf522877e08a03fbf24157e372ae9b0291e",
+   "unique_id": "sh-0b90236333a682f4"
+  },
+  {
+   "bytes": 35478,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-662ec88dc944d9b9.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-662ec88dc944d9b9.md",
+   "sha256": "662ec88dc944d9b99f5e0546e28c6032bcf7b6f4310084633ac97eba7b81d712",
+   "unique_id": "sh-662ec88dc944d9b9"
+  },
+  {
+   "bytes": 35478,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-8b58fa5df3ef4846.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-8b58fa5df3ef4846.md",
+   "sha256": "8b58fa5df3ef4846326ac633812cd1724ecc27e1af2c3af7924019da15c4da6e",
+   "unique_id": "sh-8b58fa5df3ef4846"
+  },
+  {
+   "bytes": 278718,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/walkforward_results__sh-2e8d1b3cbbc0f872.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/walkforward_results__sh-2e8d1b3cbbc0f872.json",
+   "sha256": "2e8d1b3cbbc0f872e51c33e8214800621f9cb3e7540f32b57fc5688ab4057e2b",
+   "unique_id": "sh-2e8d1b3cbbc0f872"
+  },
+  {
+   "bytes": 278716,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/walkforward_results__sh-3f7f3e1e9161cdf5.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/walkforward_results__sh-3f7f3e1e9161cdf5.json",
+   "sha256": "3f7f3e1e9161cdf5a2d0802f233bd6fbf7dff71b31c1d4fdcf41f2c1ec5e52e2",
+   "unique_id": "sh-3f7f3e1e9161cdf5"
+  },
+  {
+   "bytes": 267432,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/walkforward_results__sh-47f167f82914f6b4.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/walkforward_results__sh-47f167f82914f6b4.json",
+   "sha256": "47f167f82914f6b45ad1d29de0de8931cfff253efdef5d6d86946b92b6273e22",
+   "unique_id": "sh-47f167f82914f6b4"
+  },
+  {
+   "bytes": 3115,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/LIMITATIONS__sh-ce721ec8eaf9c30f.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/LIMITATIONS__sh-ce721ec8eaf9c30f.md",
+   "sha256": "ce721ec8eaf9c30f9fe6bdfc46b86ca5e7682ca2b039efa7b47c4d7805a552df",
+   "unique_id": "sh-ce721ec8eaf9c30f"
+  },
+  {
+   "bytes": 36415,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-9095ee02a51c4e5a.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-9095ee02a51c4e5a.md",
+   "sha256": "9095ee02a51c4e5ac219967cf9d01167eeeaf88fb70b4f969ab5762a77721595",
+   "unique_id": "sh-9095ee02a51c4e5a"
+  },
+  {
+   "bytes": 36415,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-e3544166c7596f1e.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-e3544166c7596f1e.md",
+   "sha256": "e3544166c7596f1eb27d39afacf77841074e83afb8c60f919233f2a316ccd23c",
+   "unique_id": "sh-e3544166c7596f1e"
+  },
+  {
+   "bytes": 280372,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/walkforward_results__sh-353487865ce8dbbc.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/walkforward_results__sh-353487865ce8dbbc.json",
+   "sha256": "353487865ce8dbbc1c5367286f010f42defea902d3c0efda96115bcba32e84e4",
+   "unique_id": "sh-353487865ce8dbbc"
+  },
+  {
+   "bytes": 269145,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/walkforward_results__sh-b9eca87eaa33d153.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/walkforward_results__sh-b9eca87eaa33d153.json",
+   "sha256": "b9eca87eaa33d153895eead1f1d6c3fc8cc92b67dd0abaf05ac1e605e71c1ac1",
+   "unique_id": "sh-b9eca87eaa33d153"
+  },
+  {
+   "bytes": 280374,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/walkforward_results__sh-f14ed0b409000790.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/walkforward_results__sh-f14ed0b409000790.json",
+   "sha256": "f14ed0b40900079092937e4723d09ec19b87941d29564a13737b9f99d52ceaf8",
+   "unique_id": "sh-f14ed0b409000790"
+  },
+  {
+   "bytes": 3109,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/LIMITATIONS__sh-b8b402eddfe377e6.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/LIMITATIONS__sh-b8b402eddfe377e6.md",
+   "sha256": "b8b402eddfe377e62e6fd8233e743a27f77baa85b2fe53eeb87559522c86269d",
+   "unique_id": "sh-b8b402eddfe377e6"
+  },
+  {
+   "bytes": 35698,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-0423c835451029ae.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-0423c835451029ae.md",
+   "sha256": "0423c835451029ae48fff87e30b8ba760cd3feed3209ea23f8a267b5e33e9ab3",
+   "unique_id": "sh-0423c835451029ae"
+  },
+  {
+   "bytes": 35698,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-d00b2cbada5ed401.md",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-d00b2cbada5ed401.md",
+   "sha256": "d00b2cbada5ed4016e9516314d02f9d4982e15ea268f08f988c29c4592d3d16d",
+   "unique_id": "sh-d00b2cbada5ed401"
+  },
+  {
+   "bytes": 267663,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/walkforward_results__sh-0924ebb0327102a0.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/walkforward_results__sh-0924ebb0327102a0.json",
+   "sha256": "0924ebb0327102a0d7629bab406eefec75f7f2668b47ce61bb87e72cf68733cc",
+   "unique_id": "sh-0924ebb0327102a0"
+  },
+  {
+   "bytes": 278879,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/walkforward_results__sh-24bfe87f6d557406.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/walkforward_results__sh-24bfe87f6d557406.json",
+   "sha256": "24bfe87f6d5574068c0c433f26fa6066d975823dcd2857c36f04f577b21c3c36",
+   "unique_id": "sh-24bfe87f6d557406"
+  },
+  {
+   "bytes": 278877,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/walkforward_results__sh-6c75b41d7623ea6e.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/walkforward_results__sh-6c75b41d7623ea6e.json",
+   "sha256": "6c75b41d7623ea6ec460fbc44f8b9506a111617f5c46a4029794bb9db52e6cd6",
+   "unique_id": "sh-6c75b41d7623ea6e"
+  },
+  {
+   "bytes": 13553,
+   "logical_name": "sh_4262360a/research_metrics.py",
+   "path": "sh_4262360a/research_metrics.py",
+   "sha256": "1ed9d261c74a9363a1b9ca43e51043819efbe1d39322aae7005b85d8c3357704",
+   "unique_id": "sh-1ed9d261c74a9363"
+  },
+  {
+   "bytes": 5527,
+   "logical_name": "tests/test_research_metrics.py",
+   "path": "tests/test_research_metrics.py",
+   "sha256": "4dcaa591b02c1eb9a87ad6b4c04595cfdfde8041c399836ba1ea063297c75e73",
+   "unique_id": "sh-4dcaa591b02c1eb9"
+  },
+  {
+   "bytes": 2226,
+   "logical_name": "research/arena-demo-replay/README.md",
+   "path": "research/arena-demo-replay/README.md",
+   "sha256": "eee94f40338fadade2164314e6f41b0381ece99ab01393bda063c82b13f3aeb2",
+   "unique_id": "sh-eee94f40338fadad"
+  },
+  {
+   "bytes": 280588,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/walkforward_results__sh-084b35d5e693d0c0.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/walkforward_results__sh-084b35d5e693d0c0.json",
+   "sha256": "084b35d5e693d0c011d510128cf3d3c5c768f3ca80ea4e2b0320133378820bce",
+   "unique_id": "sh-084b35d5e693d0c0"
+  },
+  {
+   "bytes": 282244,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/walkforward_results__sh-ba047de1534ab155.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/walkforward_results__sh-ba047de1534ab155.json",
+   "sha256": "ba047de1534ab1555d4831b8deb8f43d308abd6c01c5f0570b36a27344b009a5",
+   "unique_id": "sh-ba047de1534ab155"
+  },
+  {
+   "bytes": 280749,
+   "logical_name": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/walkforward_results__sh-3e0bdfa6f30486bb.json",
+   "path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/walkforward_results__sh-3e0bdfa6f30486bb.json",
+   "sha256": "3e0bdfa6f30486bb5d8046b3eec63c54a41ff860884032d561bd98438049a5bd",
+   "unique_id": "sh-3e0bdfa6f30486bb"
   }
  ],
  "identical_content_duplicates": [

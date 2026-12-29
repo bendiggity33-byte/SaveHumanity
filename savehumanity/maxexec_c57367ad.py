@@ -299,46 +299,46 @@ def try_place_demo_order(*, ticker, side_yes: bool, price, contracts,
 # --------------------------------------------------------------------------- #
 # price/time archive: loading, sharp moves, time-price relationships
 # --------------------------------------------------------------------------- #
-def load_archive(path: Path):
-    """Stream the archive once. Returns {ticker: {series:[(ts,price,ask,bid)],
-    category, title, last_row}} plus row counters. Rows lacking a usable
-    yes-price are counted and skipped (never fabricated)."""
+def load_archive(path: Path, tickers: set[str] | None = None):
+    """Stream plain or gzip JSONL without loading it into memory.
+
+    Returns ``{ticker: {series:[(ts,price,ask,bid)], category, title,
+    last_row}}`` plus counters.  Missing prices/timestamps are skipped rather
+    than fabricated; WebSocket quote fields are accepted alongside poll fields.
+    ``tickers`` optionally restricts the second pass to a set of tickers.
+    """
+    from .archive_io import iter_archive_rows, parse_timestamp
     from .config import Config, categorize_series
     cfg = Config()
     series: dict[str, dict] = {}
-    counters = {"rows": 0, "bad_json": 0, "no_price": 0}
+    counters = {"rows": 0, "bad_json": 0, "no_price": 0, "non_object": 0}
     if not path.exists():
         return series, counters
-    with path.open() as fh:
-        for line in fh:
-            if not line.strip():
-                continue
-            counters["rows"] += 1
-            try:
-                r = json.loads(line)
-            except json.JSONDecodeError:
-                counters["bad_json"] += 1
-                continue
-            price = safe_float(r.get("price_usd"), safe_float(r.get("last_price_dollars")))
-            ts = safe_float(r.get("ts"))
-            ticker = r.get("ticker") or ""
-            if price is None or ts is None or not ticker:
-                counters["no_price"] += 1
-                continue
-            ask = safe_float(r.get("yes_ask_dollars"))
-            bid = safe_float(r.get("yes_bid_dollars"))
-            entry = series.get(ticker)
-            if entry is None:
-                entry = series[ticker] = {
-                    "series": [], "title": r.get("title", ""),
-                    "category": categorize_series(ticker, cfg),
-                    "series_ticker": ticker.split("-")[0],
-                    "source_urls": set(),
-                }
-            entry["series"].append((ts, price, ask, bid))
-            if r.get("source_url"):
-                entry["source_urls"].add(r["source_url"])
-            entry["last_row"] = r
+    for r in iter_archive_rows(path, counters):
+        if tickers is not None and r.get("ticker") not in tickers:
+            continue
+        price = safe_float(r.get("price_usd"), safe_float(r.get("last_price_dollars")))
+        ts = parse_timestamp(r.get("ts"))
+        if ts is None:
+            ts = parse_timestamp(r.get("retrieved_at"))
+        ticker = r.get("ticker") or ""
+        if price is None or ts is None or not ticker:
+            counters["no_price"] += 1
+            continue
+        ask = safe_float(r.get("yes_ask_dollars"), safe_float(r.get("yes_ask")))
+        bid = safe_float(r.get("yes_bid_dollars"), safe_float(r.get("yes_bid")))
+        entry = series.get(ticker)
+        if entry is None:
+            entry = series[ticker] = {
+                "series": [], "title": r.get("title", ""),
+                "category": categorize_series(ticker, cfg),
+                "series_ticker": ticker.split("-")[0],
+                "source_urls": set(),
+            }
+        entry["series"].append((ts, price, ask, bid))
+        if r.get("source_url"):
+            entry["source_urls"].add(r["source_url"])
+        entry["last_row"] = r
     for entry in series.values():
         entry["series"].sort(key=lambda t: t[0])
         entry["source_urls"] = sorted(entry["source_urls"])
@@ -453,20 +453,62 @@ def backtest_sharp_move(series_map, mode="momentum", hold=5, threshold=SHARP_MOV
     return trades
 
 
-def calibration_from_resolutions(series_map, resolutions):
-    """For resolved tickers: compare the last pre-resolution market price
-    (bucket) with the empirical YES frequency. Pure measurement — this is
-    how we learn whether demo prices mean what they claim."""
+def calibration_from_resolutions(series_map, resolutions, cutoff=None, tip_by_ticker=None):
+    """Compare only prices strictly before a recorded resolution cutoff.
+
+    ``cutoff`` is an optional global UTC/epoch ceiling.  Each resolution uses
+    its own settlement/resolved timestamp when present, then ``detected_at``
+    as an explicitly labelled detection-time proxy.  If neither exists, the
+    row is skipped: the final archive price is never used as a substitute.
+    The returned metadata distinguishes a real settlement timestamp from a
+    detection proxy so proxy-based diagnostics are not called verified OOS
+    calibration.  When ``tip_by_ticker`` is supplied, full-game sports rows
+    must also have a valid official-start cutoff and only pre-tip prices count.
+    """
+    from .archive_io import parse_timestamp
     res_by_ticker = {r.get("ticker"): r for r in resolutions if r.get("ticker")}
+    global_cutoff = parse_timestamp(cutoff)
     buckets = defaultdict(lambda: {"n": 0, "yes": 0, "sum_price": 0.0})
     joined = 0
+    skipped = {"no_series": 0, "no_cutoff": 0, "after_global_cutoff": 0,
+               "no_pre_cutoff_price": 0, "no_pre_tip_cutoff": 0}
+    cutoff_sources = {"settlement": 0, "detection_proxy": 0, "global_cutoff": 0}
     for ticker, r in res_by_ticker.items():
         entry = series_map.get(ticker)
         if not entry or not entry["series"]:
+            skipped["no_series"] += 1
             continue
-        last_price = entry["series"][-1][1]
+        tip_ts = parse_timestamp(tip_by_ticker.get(ticker)) if tip_by_ticker is not None else None
+        if tip_by_ticker is not None and tip_ts is None:
+            skipped["no_pre_tip_cutoff"] += 1
+            continue
+        settlement_ts = next((parse_timestamp(r.get(key)) for key in
+                              ("settlement_ts", "settled_at", "resolved_at")
+                              if parse_timestamp(r.get(key)) is not None), None)
+        detected_ts = parse_timestamp(r.get("detected_at"))
+        resolution_ts = settlement_ts or detected_ts or global_cutoff
+        if resolution_ts is None:
+            skipped["no_cutoff"] += 1
+            continue
+        if global_cutoff is not None and resolution_ts > global_cutoff:
+            skipped["after_global_cutoff"] += 1
+            continue
+        if tip_ts is not None and resolution_ts > tip_ts:
+            resolution_ts = tip_ts
+        if settlement_ts is not None:
+            cutoff_sources["settlement"] += 1
+        elif detected_ts is not None:
+            cutoff_sources["detection_proxy"] += 1
+        else:
+            cutoff_sources["global_cutoff"] += 1
+        pre_cutoff = [point for point in entry["series"]
+                      if point[0] < resolution_ts and (tip_ts is None or point[0] < tip_ts)]
+        if not pre_cutoff:
+            skipped["no_pre_cutoff_price"] += 1
+            continue
+        last_price = pre_cutoff[-1][1]
         y = 1 if str(r.get("result", "")).lower() == "yes" else 0
-        b = min(int(last_price * 10), 9)
+        b = min(max(int(last_price * 10), 0), 9)
         buckets[b]["n"] += 1
         buckets[b]["yes"] += y
         buckets[b]["sum_price"] += last_price
@@ -477,7 +519,16 @@ def calibration_from_resolutions(series_map, resolutions):
         table.append({"bucket": f"{b/10:.1f}-{(b+1)/10:.1f}", "n": d["n"],
                       "mean_last_price": round(d["sum_price"] / d["n"], 4),
                       "empirical_yes_rate": round(d["yes"] / d["n"], 4)})
-    return {"joined": joined, "resolutions_total": len(res_by_ticker), "buckets": table}
+    return {"joined": joined, "resolutions_total": len(res_by_ticker),
+            "buckets": table, "skipped": skipped,
+            "cutoff_sources": cutoff_sources,
+            "cutoff_basis": ("strictly_before_min(resolution_timestamp, official_start) for supplied tip_by_ticker; "
+                             "detected_at is a labelled proxy, not an official settlement timestamp"
+                             if tip_by_ticker is not None else
+                             "strictly_before_resolution_timestamp; detected_at is a labelled proxy, not an official settlement timestamp"),
+            "pre_tip_cutoff_required": tip_by_ticker is not None,
+            "verified_out_of_sample": (cutoff_sources["settlement"] == joined and joined > 0
+                                        and tip_by_ticker is None)}
 
 
 def summarise_trades(trades, group_key="strategy"):

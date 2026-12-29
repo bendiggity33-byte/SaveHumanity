@@ -30,12 +30,22 @@ maximum valid input `evaluated_at`, not wall-clock time.
 - `official_verified`: caller-supplied official input with a source URL and payload
   hash. Official paper settlement remains paper performance. Live mode is only a
   read-only evaluation and labels eligible rows `ELIGIBLE_NOT_EXECUTED`.
+- `kalshi_demo_archive`: persisted Kalshi **demo** quotes. They can be paired with
+  an official final for paper research, but are never verified fills or official
+  sports statistics.
+- `paper`: the paper execution/record class, separate from synthetic-fixture inputs;
+  it never implies an order or fill.
 
 A row claiming `verified_final=true` must include a valid `final_at` timestamp at or
 after tip and after the pre-game evaluation. Missing timestamps, preloaded finals,
 and late picks fail closed. The final result of the current row is used only for that
 row's later settlement; calibration and home-advantage fitting use outcomes available
-at the current row's own evaluation timestamp.
+at the current row's own evaluation timestamp. Archived/official adapters additionally
+set `result_available_at` explicitly (normally feed retrieval time), so a start-like
+`final_at` cannot make a result available early. Verified settlements require both
+scores, `final_at >= tip` and after evaluation, and result availability strictly after
+tip and no earlier than the claimed final. Invalid chronology fails the freshness gate
+and is excluded from settlement and calibration history.
 
 ## Input contract
 
@@ -43,7 +53,7 @@ at the current row's own evaluation timestamp.
 fields are:
 
 - `game_id`, `date`, `league`, `home`, `away`, `market_ticker`
-- `market_home_price` in USD (`0 < price < 1`)
+- `market_home_price` in USD (`0 <= price <= 1`; boundary quotes are retained for audit and sizing rejects them)
 - `market_away_price` in USD; a NO-side selection without this explicit quote is rejected
 - `home_stats` / `away_stats`, using `points_for_per_game` and
   `points_against_per_game`, or totals with `games_played`
@@ -85,12 +95,37 @@ The generated directory contains:
 - `SUGGESTIONS_AND_CHANGES`, `OPEN_QUESTIONS`, and `LIMITATIONS`
 - `walkforward_results`: JSON records, ledger entries, calibration, and evidence classes
 
+## Archived DEMO replay
+
+`python3 -m sh_4262360a.demo_replay --session-id arena/d0bdd66f-savehumanity \
+  --out-dir research/arena-demo-replay` performs a session-scoped, offline, read-only
+replay using the persisted full archive, official-final CSV, and
+demo-resolution JSONL. It writes frozen specs, chronological evaluations, a
+leaderboard, a multi-dimensional `research_comparison.json`/`.md`, source/join
+audits, standard reports, and `resume_checkpoint.json`. The comparison keeps
+separate ROI, win-rate, calibration, drawdown, risk/reward, gate-configuration,
+sport/category, timing, and execution-evidence views; missing samples are
+unranked rather than assigned zero performance. Calibration views are post-run
+diagnostics over pre-event predictions, not verified out-of-sample calibration.
+The adapter streams plain or gzip JSONL, uses explicit team-pair crosswalks, and
+never opens a database for writing. No network or order path is used.
+
+The official feed's `date` is start-like and `settled_stamp` is retrieval time;
+neither is a verified final timestamp. Entry quotes are strictly before tip and,
+when present, resolution detection. Historical statistics/calibration require
+retrieval time no later than evaluation. Unknown injury status fails the hard gate;
+post-game database open interest is not substituted for pre-game evidence.
+Checkpoints bind input/source hashes, strategy hashes, seed, simulation count,
+and the replay/engine source hashes. An input or engine mismatch fails closed;
+use `--no-resume` to start a fresh run instead of reusing stale metrics.
+
 ## Explicit limitations
 
-The included observations, prices, weather revisions, and actuals are synthetic
-fixtures. Official NFL/NCAA ingestion, official player game logs, injury-PDF revision
-chains, joint 9-of-10 parlay pricing with measured rho, and the other requested
-market categories are not implemented by this branch-local harness. No live demo
-authentication, order, fill, portfolio update, or verified trade was performed.
-Canonical import/registry problems and shared integration outputs remain with their
-owners; see `research/arena-4262360a/generated/LIMITATIONS__*.md` and Issue #89.
+The default included observations, prices, weather revisions, and actuals are synthetic
+fixtures. The optional replay uses the separate archived-demo/official evidence classes
+described above. Official NFL/NCAA ingestion beyond the persisted replay inputs, official
+player game logs, injury-PDF revision chains, joint 9-of-10 parlay pricing with measured
+rho, and the other requested market categories are not implemented by this branch-local
+harness. No live demo authentication, order, fill, portfolio update, or verified trade
+was performed. Canonical import/registry problems and shared integration outputs remain
+with their owners; see `research/arena-4262360a/generated/LIMITATIONS__*.md` and Issue #89.

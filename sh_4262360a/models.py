@@ -10,8 +10,21 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 
-PAPER_EVIDENCE = "synthetic_fixture"
+SYNTHETIC_FIXTURE_EVIDENCE = "synthetic_fixture"
+# Backward-compatible name used by the original fixture harness.  It denotes
+# fixture *inputs*, not the separate paper execution class below.
+PAPER_EVIDENCE = SYNTHETIC_FIXTURE_EVIDENCE
+PAPER_RECORD_CLASS = "paper"
 OFFICIAL_EVIDENCE = "official_verified"
+DEMO_ARCHIVE_EVIDENCE = "kalshi_demo_archive"
+"""Evidence and execution classes are intentionally separate.
+
+``PAPER_RECORD_CLASS`` identifies paper records without implying a fill.
+``SYNTHETIC_FIXTURE_EVIDENCE`` identifies mechanism-test inputs.
+``DEMO_ARCHIVE_EVIDENCE`` describes a persisted Kalshi **demo** quote.  It can
+be paired with an official final through ``metadata.settlement_evidence_class``
+for paper research, but it is never an official sports feed or a verified fill.
+"""
 
 
 def default_thresholds() -> dict[str, Any]:
@@ -137,10 +150,12 @@ class Observation:
     def __post_init__(self) -> None:
         if not self.game_id or not self.league or not self.home or not self.away:
             raise ValueError("game_id, league, home and away are required")
-        if not 0.0 < float(self.market_home_price) < 1.0:
-            raise ValueError("market_home_price must be strictly between 0 and 1")
-        if self.market_away_price is not None and not 0.0 < float(self.market_away_price) < 1.0:
-            raise ValueError("market_away_price must be strictly between 0 and 1 when supplied")
+        # Boundary prices are real archived quotes.  They are retained for
+        # audit and sizing rejects them; they are never replaced by a midpoint.
+        if not 0.0 <= float(self.market_home_price) <= 1.0:
+            raise ValueError("market_home_price must be between 0 and 1 inclusive")
+        if self.market_away_price is not None and not 0.0 <= float(self.market_away_price) <= 1.0:
+            raise ValueError("market_away_price must be between 0 and 1 inclusive when supplied")
 
     @classmethod
     def from_dict(cls, value: dict[str, Any]) -> "Observation":

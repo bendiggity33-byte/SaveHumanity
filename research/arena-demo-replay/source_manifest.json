@@ -1,0 +1,60 @@
+{
+  "archive": {
+    "counters": {
+      "bad_json": 0,
+      "full_game_rows": 10275,
+      "non_object": 0,
+      "rows": 478565
+    },
+    "path": "data/sh8b3f2a9c_8753329b_time_price__full_archive__50f58bf3d28d.jsonl.gz",
+    "sha256": "7e86b98498dae546e1f9ec0b15567bf39d73f63e5fd59eb15d3df904793b5fce"
+  },
+  "calibration_archive_scan": {
+    "bad_json": 0,
+    "no_price": 829,
+    "non_object": 0,
+    "rows": 478565
+  },
+  "evidence_class_roles": {
+    "kalshi_demo_archive": "persisted Kalshi demo quotes",
+    "official_verified": "official final outcomes and retrieval-time evidence",
+    "paper": "paper execution records; never verified fills",
+    "synthetic_fixture": "mechanism-test inputs only"
+  },
+  "evidence_classes": [
+    "synthetic_fixture",
+    "paper",
+    "kalshi_demo_archive",
+    "official_verified"
+  ],
+  "official_finals": {
+    "path": "data/finals/official_finals_feed.csv",
+    "rows": 74,
+    "sha256": "85822a062a5548079f7c304972f173c36cc9f8f09532e85d274cdba2ce250b82"
+  },
+  "quote_scan": {
+    "bad_json": 0,
+    "invalid_quote_rows": 2956,
+    "non_object": 0,
+    "rows": 478565,
+    "selected_rows": 6531,
+    "trade_only_rows": 2956
+  },
+  "resolutions": {
+    "counters": {
+      "bad_json": 0,
+      "duplicates": 0,
+      "non_object": 0,
+      "rows": 372
+    },
+    "path": "data/sh8b3f2a9c_74c494d2_resolutions.jsonl",
+    "sha256": "e4f6423b014d6bc3980523db1db9363360cd7bff27fb1987b6c4b7e110fddf80",
+    "unique_tickers": 372
+  },
+  "session_id": "arena/d0bdd66f-savehumanity",
+  "timestamp_cautions": {
+    "demo_resolution_detected_at": "detection proxy; not official settlement time",
+    "official_date": "start-like; not verified final_at",
+    "official_settled_stamp": "retrieval/availability time; not verified final_at"
+  }
+}

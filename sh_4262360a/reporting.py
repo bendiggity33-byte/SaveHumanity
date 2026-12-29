@@ -36,9 +36,9 @@ def _header(title: str, result: dict[str, Any]) -> str:
     return (
         f"# {title}\n\n"
         "> **PAPER-ONLY WALK-FORWARD RESEARCH — NO ORDERS PLACED.**\n"
-        "> Synthetic fixtures are mechanism tests, not official statistics, live quotes, "
-        "verified demo fills, or evidence of profitable betting. Verified-demo performance is "
-        "reported separately and is zero in this harness.\n\n"
+        "> Synthetic fixtures are mechanism tests only. Archived Kalshi DEMO quotes are not official "
+        "statistics or verified fills; official-final paper settlements are reported separately. "
+        "Verified-demo performance is zero in this harness because it places no orders.\n\n"
         f"Strategy: `{result['strategy']['strategy_id']}`\n"
         f"Pre-registration SHA-256: `{result['strategy']['payload_sha256']}`\n"
         f"Execution policy: **{result['execution_policy']}**\n"
@@ -48,19 +48,45 @@ def _header(title: str, result: dict[str, Any]) -> str:
 
 def _performance_table(result: dict[str, Any]) -> str:
     p = result["performance"]
-    return md_table(["Evidence class", "Metric", "Value"], [
-        ["Paper / synthetic", "Evaluations", p["evaluations"]],
-        ["Paper / synthetic", "Paper trades", p["paper_trades"]],
-        ["Paper / synthetic", "Settled paper trades", p["settled_paper_trades"]],
-        ["Paper / synthetic", "Cost basis (USD)", round(p["cost_basis_usd"], 4)],
-        ["Paper / synthetic", "Paper PnL (USD)", round(p["paper_pnl_usd"], 4)],
-        ["Paper / synthetic", "Paper ROI (%)", _rounded(p["paper_roi_pct"])],
-        ["Paper / synthetic", "Paper win rate", _rounded(p["paper_win_rate"])],
-        ["Paper / synthetic", "Open paper trades", p["open_paper_trades"]],
-        ["Paper / synthetic", "Rejected evaluations", p["rejected"]],
+    rows: list[list[Any]] = []
+    by_class = p.get("by_evidence_class", {})
+    counts = p.get("evidence_class_counts", {})
+    classes = sorted(by_class) or ["synthetic_fixture"]
+    for evidence_class in classes:
+        values = by_class.get(evidence_class, {})
+        label = ("Paper / Kalshi DEMO archive + official final"
+                 if evidence_class == "kalshi_demo_archive" else
+                 "Paper / synthetic fixture" if evidence_class == "synthetic_fixture" else
+                 f"Paper / {evidence_class}")
+        rows.extend([
+            [label, "Evaluations", values.get("evaluations", p["evaluations"] if len(classes) == 1 else 0)],
+            [label, "Paper trades", values.get("paper_trades", p["paper_trades"] if len(classes) == 1 else 0)],
+            [label, "Settled paper trades", values.get("settled_paper_trades", p["settled_paper_trades"] if len(classes) == 1 else 0)],
+            [label, "Cost basis (USD)", round(values.get("cost_basis_usd", p["cost_basis_usd"] if len(classes) == 1 else 0), 4)],
+            [label, "Paper PnL (USD)", round(values.get("paper_pnl_usd", p["paper_pnl_usd"] if len(classes) == 1 else 0), 4)],
+            [label, "Paper ROI (%)", _rounded(values.get("paper_roi_pct", p["paper_roi_pct"] if len(classes) == 1 else None))],
+        ])
+    official_rows = sum(
+        1 for r in result["records"]
+        if r["market_conditions"].get("settlement_evidence_class") == "official_verified")
+    rows.extend([
+        ["Evidence accounting", "Paper records (execution class)",
+         counts.get("paper", p["evaluations"] if result["mode"] == "paper" else 0)],
+        ["Evidence accounting", "Synthetic-fixture market rows",
+         counts.get("synthetic_fixture", p["evaluations"] if classes == ["synthetic_fixture"] else 0)],
+        ["Evidence accounting", "Archived-demo market rows",
+         counts.get("kalshi_demo_archive", p["evaluations"] if classes == ["kalshi_demo_archive"] else 0)],
+        ["Evidence accounting", "Official-final settlement rows",
+         counts.get("official_verified", official_rows)],
+        ["Paper / all classes", "Open paper trades", p["open_paper_trades"]],
+        ["Paper / all classes", "Rejected evaluations", p["rejected"]],
+        ["Official final feed", "Settled paper records using official outcomes",
+         sum(1 for r in result["records"] if r["decision"] == "BET" and r["outcome"] in ("win", "loss")
+             and r["market_conditions"].get("settlement_evidence_class") == "official_verified")],
         ["Verified Kalshi demo", "Verified demo trades", p["verified_demo_trades"]],
         ["Verified Kalshi demo", "Verified demo PnL / ROI", "N/A — no demo order or fill in this harness"],
     ])
+    return md_table(["Evidence class", "Metric", "Value"], rows)
 
 
 def _rounded(value: Any) -> Any:
@@ -296,10 +322,20 @@ def render_questions(result: dict[str, Any]) -> str:
 def render_limitations(result: dict[str, Any]) -> str:
     lines = [_header("LIMITATIONS & FLAGGED FOR MANUAL REVIEW", result)]
     lines.append("These items do not block offline research. They block any claim of verified live performance.\n\n")
+    evidence_classes = sorted({r["market_conditions"]["evidence_class"] for r in result["records"]})
+    if evidence_classes == ["kalshi_demo_archive"]:
+        provenance = "Archived Kalshi DEMO quotes are paired with official finals; they are not verified fills. Missing stats and unknown injuries fail closed."
+        provenance_next = "Supply verified pre-game stats/injury snapshots before any future paper comparison; never relabel demo quotes as fills."
+    elif evidence_classes == ["synthetic_fixture"]:
+        provenance = "All walk-forward observations are synthetic fixtures with seed-fixture URLs."
+        provenance_next = "Replace only with official, hashed, timestamped inputs; never relabel fixtures as official."
+    else:
+        provenance = "Mixed or unclassified evidence classes: " + ", ".join(evidence_classes or ["none"])
+        provenance_next = "Audit each evidence class independently before reuse."
     lines.append(md_table(["Area", "Limitation / irregularity", "Required review or next step"], [
-        ["Execution", "This session placed no Kalshi demo order and has no verified demo fill.", "Run the existing read-only auth workflow in Actions; canonical order claims remain with their owners."],
-        ["Provenance", "All walk-forward observations are synthetic fixtures with seed-fixture URLs.", "Replace only with official, hashed, timestamped inputs; never relabel fixtures as official."],
-        ["Authentication", "Sandbox cannot list GitHub Actions secrets and cannot reach Kalshi demo hosts.", "Inspect the sanitized Actions artifact and issue #37/#20; do not print or commit private keys."],
+        ["Execution", "This session placed no Kalshi demo order and has no verified demo fill; no authentication check was performed.", "Use a separately authorized read-only workflow if needed; this offline harness sends no orders."],
+        ["Provenance", provenance, provenance_next],
+        ["Authentication", "This offline replay performs no authentication or live collection.", "Do not print or commit private keys; keep any future authorized check separate."],
         ["Calibration", "Margin SDs, Pythagorean exponents, fatigue, injury replacement, and fee rate are assumptions.", "Re-estimate on official out-of-sample data before live use."],
         ["Coverage", "NBA/NFL/NCAA universes are declared, but this harness does not fetch official NFL/NCAA feeds. Crypto, elections, politics, tech/science, mentions, economics, commodities, finance, companies, perps, invest, and culture markets are not ingested here.", "Wire verified official feeds through the claimed data-ingestion scope; no probability or trade is claimed for uncovered categories."],
         ["Weather/news", "Fixture revisions and price moves have no verified news attribution.", "Join NWS actuals/forecast revisions and official news links before causal claims."],
@@ -340,6 +376,7 @@ def _result_dict(result: dict[str, Any]) -> dict[str, Any]:
         "calibration": result["calibration"],
         "calibration_basis": result.get("calibration_basis"),
         "synthetic_calibration_diagnostic": result.get("synthetic_calibration_diagnostic"),
+        "demo_archive_calibration_diagnostic": result.get("demo_archive_calibration_diagnostic"),
         "prediction_history": result["prediction_history"],
         "suggestions": result["suggestions"], "execution_policy": result["execution_policy"],
         "ledger_verify": result["ledger_verify"],

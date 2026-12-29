@@ -1,0 +1,405 @@
+{
+  "ambiguous_tickers": [],
+  "full_game_tickers": 186,
+  "join_eligible_tickers": 176,
+  "matched_games": 36,
+  "matched_tickers": 72,
+  "rejected_game_ids": [],
+  "rule": "unique explicit-alias team pair and side, bounded +/-2 day local-date window; ambiguous matches rejected",
+  "unmatched_official_games": [
+    {
+      "away": "PV",
+      "date": "2026-12-12T17:00Z",
+      "game_id": "401874421",
+      "home": "SCST",
+      "league": "NCAAF"
+    },
+    {
+      "away": "KENN",
+      "date": "2026-12-15T22:30Z",
+      "game_id": "401874403",
+      "home": "TLSA",
+      "league": "NCAAF"
+    },
+    {
+      "away": "BUFF",
+      "date": "2026-12-16T02:00Z",
+      "game_id": "401874404",
+      "home": "UNT",
+      "league": "NCAAF"
+    },
+    {
+      "away": "USA",
+      "date": "2026-12-17T00:30Z",
+      "game_id": "401932016",
+      "home": "FRES",
+      "league": "NCAAF"
+    },
+    {
+      "away": "CONN",
+      "date": "2026-12-18T16:00Z",
+      "game_id": "401874405",
+      "home": "FAU",
+      "league": "NCAAF"
+    },
+    {
+      "away": "CIN",
+      "date": "2026-12-18T19:30Z",
+      "game_id": "401874406",
+      "home": "ALA",
+      "league": "NCAAF"
+    },
+    {
+      "away": "IU",
+      "date": "2026-12-19T01:00Z",
+      "game_id": "401874295",
+      "home": "BYU",
+      "league": "NCAAF"
+    },
+    {
+      "away": "IOWA",
+      "date": "2026-12-19T17:00Z",
+      "game_id": "401874296",
+      "home": "TENN",
+      "league": "NCAAF"
+    },
+    {
+      "away": "BOIS",
+      "date": "2026-12-19T20:30Z",
+      "game_id": "401874297",
+      "home": "TEX",
+      "league": "NCAAF"
+    },
+    {
+      "away": "SDAK",
+      "date": "2026-12-19T21:00Z",
+      "game_id": "401935634",
+      "home": "SDST",
+      "league": "NCAAF"
+    },
+    {
+      "away": "TTU",
+      "date": "2026-12-20T00:30Z",
+      "game_id": "401874298",
+      "home": "MIA",
+      "league": "NCAAF"
+    },
+    {
+      "away": "SFA",
+      "date": "2026-12-20T01:00Z",
+      "game_id": "401935635",
+      "home": "MTST",
+      "league": "NCAAF"
+    },
+    {
+      "away": "APP",
+      "date": "2026-12-21T16:00Z",
+      "game_id": "401874407",
+      "home": "MTSU",
+      "league": "NCAAF"
+    },
+    {
+      "away": "WMU",
+      "date": "2026-12-21T19:30Z",
+      "game_id": "401874408",
+      "home": "TXST",
+      "league": "NCAAF"
+    },
+    {
+      "away": "DEL",
+      "date": "2026-12-22T18:30Z",
+      "game_id": "401874409",
+      "home": "M-OH",
+      "league": "NCAAF"
+    },
+    {
+      "away": "TOL",
+      "date": "2026-12-22T22:00Z",
+      "game_id": "401874410",
+      "home": "GASO",
+      "league": "NCAAF"
+    },
+    {
+      "away": "ASU",
+      "date": "2026-12-23T01:40Z",
+      "game_id": "401874411",
+      "home": "WASH",
+      "league": "NCAAF"
+    },
+    {
+      "away": "UL",
+      "date": "2026-12-23T19:00Z",
+      "game_id": "401874412",
+      "home": "JXST",
+      "league": "NCAAF"
+    },
+    {
+      "away": "UTSA",
+      "date": "2026-12-23T22:30Z",
+      "game_id": "401874413",
+      "home": "AFA",
+      "league": "NCAAF"
+    },
+    {
+      "away": "STAN",
+      "date": "2026-12-24T00:30Z",
+      "game_id": "401915245",
+      "home": "ORST",
+      "league": "NCAAF"
+    },
+    {
+      "away": "LIB",
+      "date": "2026-12-24T02:00Z",
+      "game_id": "401874414",
+      "home": "UNM",
+      "league": "NCAAF"
+    },
+    {
+      "away": "WYO",
+      "date": "2026-12-24T19:30Z",
+      "game_id": "401874415",
+      "home": "TULN",
+      "league": "NCAAF"
+    },
+    {
+      "away": "SDSU",
+      "date": "2026-12-25T00:00Z",
+      "game_id": "401874416",
+      "home": "UNLV",
+      "league": "NCAAF"
+    },
+    {
+      "away": "HOU",
+      "date": "2026-12-25T01:15Z",
+      "game_id": "401873140",
+      "home": "PHI",
+      "league": "NFL"
+    },
+    {
+      "away": "SA",
+      "date": "2026-12-25T17:00Z",
+      "game_id": "401909097",
+      "home": "NY",
+      "league": "NBA"
+    },
+    {
+      "away": "GB",
+      "date": "2026-12-25T18:00Z",
+      "game_id": "401873141",
+      "home": "CHI",
+      "league": "NFL"
+    },
+    {
+      "away": "MIA",
+      "date": "2026-12-25T19:30Z",
+      "game_id": "401909098",
+      "home": "BOS",
+      "league": "NBA"
+    },
+    {
+      "away": "UVA",
+      "date": "2026-12-26T17:00Z",
+      "game_id": "401874417",
+      "home": "NU",
+      "league": "NCAAF"
+    },
+    {
+      "away": "ILL",
+      "date": "2026-12-26T20:30Z",
+      "game_id": "401874419",
+      "home": "UNC",
+      "league": "NCAAF"
+    },
+    {
+      "away": "MRSH",
+      "date": "2026-12-26T22:30Z",
+      "game_id": "401874420",
+      "home": "CMU",
+      "league": "NCAAF"
+    },
+    {
+      "away": "MINN",
+      "date": "2026-12-27T00:30Z",
+      "game_id": "401874422",
+      "home": "UCF",
+      "league": "NCAAF"
+    },
+    {
+      "away": "WSH",
+      "date": "2026-12-27T01:00Z",
+      "game_id": "401873147",
+      "home": "MIN",
+      "league": "NFL"
+    },
+    {
+      "away": "CLRY",
+      "date": "2026-12-27T19:00Z",
+      "game_id": "401925784",
+      "home": "DUQ",
+      "league": "NCAAM"
+    },
+    {
+      "away": "MOBU",
+      "date": "2026-12-27T20:00Z",
+      "game_id": "401911260",
+      "home": "SLU",
+      "league": "NCAAM"
+    },
+    {
+      "away": "ALCN",
+      "date": "2026-12-27T20:00Z",
+      "game_id": "401912976",
+      "home": "LSU",
+      "league": "NCAAW"
+    },
+    {
+      "away": "MVSU",
+      "date": "2026-12-27T20:00Z",
+      "game_id": "401923422",
+      "home": "MISS",
+      "league": "NCAAW"
+    },
+    {
+      "away": "OLLU",
+      "date": "2026-12-27T20:30Z",
+      "game_id": "401928799",
+      "home": "SHSU",
+      "league": "NCAAM"
+    },
+    {
+      "away": "MCD",
+      "date": "2026-12-27T21:00Z",
+      "game_id": "401920083",
+      "home": "GMU",
+      "league": "NCAAM"
+    }
+  ],
+  "unmatched_tickers": [
+    "KXNBAGAME-26DEC28CLEBOS-BOS",
+    "KXNBAGAME-26DEC28CLEBOS-CLE",
+    "KXNBAGAME-26DEC28GSWPHX-GSW",
+    "KXNBAGAME-26DEC28GSWPHX-PHX",
+    "KXNBAGAME-26DEC28MINDEN-DEN",
+    "KXNBAGAME-26DEC28MINDEN-MIN",
+    "KXNBAGAME-26DEC28NOPTOR-NOP",
+    "KXNBAGAME-26DEC28NOPTOR-TOR",
+    "KXNBAGAME-26DEC29BKNPOR-BKN",
+    "KXNBAGAME-26DEC29BKNPOR-POR",
+    "KXNBAGAME-26DEC29CHIATL-ATL",
+    "KXNBAGAME-26DEC29CHIATL-CHI",
+    "KXNBAGAME-26DEC29HOULAL-HOU",
+    "KXNBAGAME-26DEC29HOULAL-LAL",
+    "KXNBAGAME-26DEC29LACIND-IND",
+    "KXNBAGAME-26DEC29LACIND-LAC",
+    "KXNBAGAME-26DEC29MIADAL-DAL",
+    "KXNBAGAME-26DEC29MIADAL-MIA",
+    "KXNBAGAME-26DEC29MILOKC-MIL",
+    "KXNBAGAME-26DEC29MILOKC-OKC",
+    "KXNBAGAME-26DEC29ORLCHA-CHA",
+    "KXNBAGAME-26DEC29ORLCHA-ORL",
+    "KXNBAGAME-26DEC29PHISAC-PHI",
+    "KXNBAGAME-26DEC29PHISAC-SAC",
+    "KXNBAGAME-26DEC29SASMEM-MEM",
+    "KXNBAGAME-26DEC29SASMEM-SAS",
+    "KXNBAGAME-26DEC30BOSCHI-BOS",
+    "KXNBAGAME-26DEC30BOSCHI-CHI",
+    "KXNBAGAME-26DEC30HOUGSW-GSW",
+    "KXNBAGAME-26DEC30HOUGSW-HOU",
+    "KXNBAGAME-26DEC30NOPDET-DET",
+    "KXNBAGAME-26DEC30NOPDET-NOP",
+    "KXNBAGAME-26DEC30NYKUTA-NYK",
+    "KXNBAGAME-26DEC30NYKUTA-UTA",
+    "KXNBAGAME-26DEC30PHIPHX-PHI",
+    "KXNBAGAME-26DEC30PHIPHX-PHX",
+    "KXNBAGAME-26DEC30WASTOR-TOR",
+    "KXNBAGAME-26DEC30WASTOR-WAS",
+    "KXNBAGAME-26DEC31BKNSAC-BKN",
+    "KXNBAGAME-26DEC31BKNSAC-SAC",
+    "KXNBAGAME-26DEC31DENMIN-DEN",
+    "KXNBAGAME-26DEC31DENMIN-MIN",
+    "KXNBAGAME-26DEC31LACCLE-CLE",
+    "KXNBAGAME-26DEC31LACCLE-LAC",
+    "KXNBAGAME-26DEC31LALNOP-LAL",
+    "KXNBAGAME-26DEC31LALNOP-NOP",
+    "KXNBAGAME-26DEC31MIAOKC-MIA",
+    "KXNBAGAME-26DEC31MIAOKC-OKC",
+    "KXNBAGAME-26DEC31MILATL-ATL",
+    "KXNBAGAME-26DEC31MILATL-MIL",
+    "KXNBAGAME-26DEC31ORLIND-IND",
+    "KXNBAGAME-26DEC31ORLIND-ORL",
+    "KXNBAGAME-26DEC31SASCHA-CHA",
+    "KXNBAGAME-26DEC31SASCHA-SAS",
+    "KXNCAAFGAME-26DEC26UVANW-NW",
+    "KXNCAAFGAME-26DEC26UVANW-UVA",
+    "KXNCAAFGAME-26DEC28ARMYVT-ARMY",
+    "KXNCAAFGAME-26DEC28ARMYVT-VT",
+    "KXNCAAFGAME-26DEC28DUKEARIZ-ARIZ",
+    "KXNCAAFGAME-26DEC28DUKEARIZ-DUKE",
+    "KXNCAAFGAME-26DEC30MIAUTAH-MIA",
+    "KXNCAAFGAME-26DEC30MIAUTAH-UTAH",
+    "KXNCAAFGAME-27JAN01BYUUGA-BYU",
+    "KXNCAAFGAME-27JAN01BYUUGA-UGA",
+    "KXNCAAFGAME-27JAN01IOWAND-IOWA",
+    "KXNCAAFGAME-27JAN01IOWAND-ND",
+    "KXNCAAFGAME-27JAN01TEXWAKE-TEX",
+    "KXNCAAFGAME-27JAN01TEXWAKE-WAKE",
+    "KXNCAAMBGAME-26DEC28CAMPMSST-CAMP",
+    "KXNCAAMBGAME-26DEC28CAMPMSST-MSST",
+    "KXNCAAMBGAME-26DEC28CORWASH-COR",
+    "KXNCAAMBGAME-26DEC28CORWASH-WASH",
+    "KXNCAAMBGAME-26DEC28FITFGCU-FGCU",
+    "KXNCAAMBGAME-26DEC28FITFGCU-FIT",
+    "KXNCAAMBGAME-26DEC28WSULSU-LSU",
+    "KXNCAAMBGAME-26DEC28WSULSU-WSU",
+    "KXNCAAMBGAME-26DEC30CVSTWIU-CVST",
+    "KXNCAAMBGAME-26DEC30CVSTWIU-WIU",
+    "KXNFLGAME-26DEC26WASMIN-MIN",
+    "KXNFLGAME-26DEC26WASMIN-WAS",
+    "KXNFLGAME-26DEC28NYGDET-DET",
+    "KXNFLGAME-26DEC28NYGDET-NYG",
+    "KXNFLGAME-26DEC31BALCIN-BAL",
+    "KXNFLGAME-26DEC31BALCIN-CIN",
+    "KXNFLGAME-27JAN02KCLAC-KC",
+    "KXNFLGAME-27JAN02KCLAC-LAC",
+    "KXNFLGAME-27JAN02WASJAC-JAC",
+    "KXNFLGAME-27JAN02WASJAC-WAS",
+    "KXNFLGAME-27JAN03BUFMIA-BUF",
+    "KXNFLGAME-27JAN03BUFMIA-MIA",
+    "KXNFLGAME-27JAN03DENNE-DEN",
+    "KXNFLGAME-27JAN03DENNE-NE",
+    "KXNFLGAME-27JAN03DETCHI-CHI",
+    "KXNFLGAME-27JAN03DETCHI-DET",
+    "KXNFLGAME-27JAN03INDCLE-CLE",
+    "KXNFLGAME-27JAN03INDCLE-IND",
+    "KXNFLGAME-27JAN03LARTB-LAR",
+    "KXNFLGAME-27JAN03LARTB-TB",
+    "KXNFLGAME-27JAN03LVARI-ARI",
+    "KXNFLGAME-27JAN03LVARI-LV",
+    "KXNFLGAME-27JAN03MINNYJ-MIN",
+    "KXNFLGAME-27JAN03MINNYJ-NYJ",
+    "KXNFLGAME-27JAN03NOATL-ATL",
+    "KXNFLGAME-27JAN03NOATL-NO",
+    "KXNFLGAME-27JAN03NYGDAL-DAL",
+    "KXNFLGAME-27JAN03NYGDAL-NYG",
+    "KXNFLGAME-27JAN03PHISF-PHI",
+    "KXNFLGAME-27JAN03PHISF-SF",
+    "KXNFLGAME-27JAN03PITTEN-PIT",
+    "KXNFLGAME-27JAN03PITTEN-TEN",
+    "KXNFLGAME-27JAN03SEACAR-CAR",
+    "KXNFLGAME-27JAN03SEACAR-SEA",
+    "KXNFLGAME-27JAN04HOUGB-GB",
+    "KXNFLGAME-27JAN04HOUGB-HOU"
+  ],
+  "unsupported_tickers": [
+    "KXNCAAMBGAME-26DEC28CAMPMSST-CAMP",
+    "KXNCAAMBGAME-26DEC28CAMPMSST-MSST",
+    "KXNCAAMBGAME-26DEC28CORWASH-COR",
+    "KXNCAAMBGAME-26DEC28CORWASH-WASH",
+    "KXNCAAMBGAME-26DEC28FITFGCU-FGCU",
+    "KXNCAAMBGAME-26DEC28FITFGCU-FIT",
+    "KXNCAAMBGAME-26DEC28WSULSU-LSU",
+    "KXNCAAMBGAME-26DEC28WSULSU-WSU",
+    "KXNCAAMBGAME-26DEC30CVSTWIU-CVST",
+    "KXNCAAMBGAME-26DEC30CVSTWIU-WIU"
+  ]
+}
