@@ -1,0 +1,52 @@
+name: ROI front page — reproducibility check (Kalshi 4.0, demo only)
+# The canonical ROI leaderboard (reports/ROI_LEADERBOARD.md + the README top
+# block) must reproduce exactly from the committed DBs, and all three ROI
+# engines must pass their own checks. No secrets, no network trading, no DB writes.
+on:
+  push:
+    paths:
+      - "savehumanity/roi_frontpage.py"
+      - "savehumanity/signal_roi.py"
+      - "savehumanity/roi_rank.py"
+      - "savehumanity/roi_rank__sh6cae3694.py"
+      - "tests/test_roi_frontpage__sh24deb74c.py"
+      - "data/savehumanity.db"
+      - "data/savehumanity.sqlite3"
+      - "data/roi/**"
+      - "data/roi_dataset/**"
+      - "data/roi_rankings__sh6cae3694.json"
+      - "data/signal_roi_rankings__sh6cae3694.csv"
+      - "reports/ROI_LEADERBOARD.md"
+      - "reports/ROI_ANALYSIS.md"
+      - "README.md"
+      - ".github/workflows/roi-frontpage-check__sh24deb74c.yml"
+  pull_request:
+    paths:
+      - "savehumanity/roi_frontpage.py"
+      - "tests/test_roi_frontpage__sh24deb74c.py"
+      - "data/roi/**"
+      - "reports/ROI_LEADERBOARD.md"
+      - "README.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  roi-frontpage-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Front-page tests (agreement, ranking rule, hand arithmetic, read-only DB)
+        run: python -m pytest tests/test_roi_frontpage__sh24deb74c.py -q
+      - name: Canonical engine reproduces (signal_roi)
+        run: python3 -m savehumanity.signal_roi --verify
+      - name: Ladder engine reproduces (roi_rank__sh6cae3694)
+        run: python3 -m savehumanity.roi_rank__sh6cae3694 --check
+      - name: Frozen snapshot engine reproduces (roi_rank)
+        run: python3 -m savehumanity.roi_rank rank --check
+      - name: Front page reproduces (leaderboard + README block + CSV)
+        run: python3 -m savehumanity.roi_frontpage --check
