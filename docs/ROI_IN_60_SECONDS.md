@@ -82,15 +82,20 @@ one of them would be a bug. Sharing the resolver makes that impossible by constr
 | `NO DATA` | n = 0 | nothing to see |
 | `NO EVIDENCE` | n < 10 | a number, not a finding |
 | `DIRECTIONAL` | 10 ≤ n < 30 | a hint worth writing down, never worth scaling |
-| `RANKED` | n ≥ 30 | eligible to be ranked; read the p-value too |
+| `RANKED` | n ≥ 30 | eligible to be ranked; read the q-value too |
 | `STRONG` | n ≥ 100 and p < 0.05 and ROI > 0 | the only label that justifies more capital |
 
 Ranked groups are always sorted **above** non-ranked ones, no matter how extreme their ROI,
 so a single lucky longshot can never top the board.
 
 `p` is a two-sided normal p-value on the per-signal net PnL. It answers *"could this be
-luck?"* It does **not** account for the number of groups examined — 30 rows means roughly
-one false positive at p<0.05 is expected. Treat it as a filter, not a verdict.
+luck?"* — but on its own it does **not** account for how many tables and rows the page shows
+(30 rows at p<0.05 implies roughly one false positive).
+
+So every table also carries **`q (FDR)`**, a Benjamini–Hochberg adjustment within that table,
+and the verdict uses `q`. On the current sample every q exceeds 0.05 — which is the honest
+summary: *nothing on this page is statistically significant yet*. That is the finding, not a
+failure of the page.
 
 ---
 

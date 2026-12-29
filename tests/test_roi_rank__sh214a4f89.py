@@ -318,3 +318,41 @@ def test_empty_universe_returns_the_no_data_recommendation(tmp_path):
     path = _mk_db(tmp_path, [])
     payload = rr.build(path, finals_db_path=None, sources=("resolutions",))
     assert [r["rule"] for r in payload["recommendations"]] == ["no_data"]
+
+
+# ---------------------------------------------------------------------------
+# multiple-comparison control
+# ---------------------------------------------------------------------------
+def test_bh_adjust_matches_hand_computation():
+    """BH over p=[.01,.04,.03,.20], m=4 (hand-worked in the docstring)."""
+    q = rr.bh_adjust([0.01, 0.04, 0.03, 0.20])
+    assert q[0] == pytest.approx(0.04)
+    assert q[1] == pytest.approx(0.053333, abs=1e-6)
+    assert q[2] == pytest.approx(0.053333, abs=1e-6)
+    assert q[3] == pytest.approx(0.20)
+
+
+def test_bh_adjust_never_increases_a_p_value_or_breaks_on_missing():
+    q = rr.bh_adjust([0.02, None, 0.5])
+    assert q[1] is None
+    assert q[0] >= 0.02 and q[2] >= 0.5
+    assert q[0] is not None and q[2] is not None
+    # q >= p is the defining inequality of an adjusted p-value
+    assert q[0] >= 0.02 and q[2] >= 0.5
+
+
+def test_verdict_prefers_the_adjusted_q_value():
+    # same numbers, but the FDR correction rescues it from a false "significant"
+    assert rr.verdict(40, 0.20, 0.01) == "RANKED (profitable, significant)"
+    assert rr.verdict(40, 0.20, 0.01, 0.20) == "RANKED (not significant)"
+
+
+def test_ranked_tables_carry_fdr_fields(tmp_path):
+    signals = [{"id": i, "ticker": f"KX-{i}", "strategy_id": f"S{i % 2}"} for i in range(1, 7)]
+    path = _mk_db(tmp_path, signals,
+                  resolutions={f"KX-{i}": ("yes" if i % 2 else "no") for i in range(1, 7)})
+    payload = rr.build(path, finals_db_path=None, sources=("resolutions",))
+    for table in ("strategies", "by_gate_count", "by_decision", "by_category",
+                  "by_price_band"):
+        for row in payload["rankings"][table]:
+            assert "q_value" in row and "significant_fdr" in row

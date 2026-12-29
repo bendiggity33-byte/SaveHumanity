@@ -161,6 +161,41 @@ def two_sided_p(t_stat: float | None) -> float | None:
     return round(math.erfc(abs(t_stat) / math.sqrt(2.0)), 6)
 
 
+def bh_adjust(pvalues: list[float | None]) -> list[float | None]:
+    """Benjamini-Hochberg adjusted p-values (q-values), order preserving.
+
+    The page shows ~10 tables. At p<0.05 across 30 rows you would expect roughly
+    one false positive by construction, so an unadjusted p-value cannot be the
+    significance claim. BH controls the expected proportion of false discoveries
+    among rows called significant, which is the right question here
+    ("of the rows we call real, how many are noise?"). Rows with no p-value
+    (n<2) are held out of ``m`` and stay ``None``.
+    """
+    idx = [i for i, p in enumerate(pvalues) if p is not None]
+    m = len(idx)
+    out: list[float | None] = [None] * len(pvalues)
+    if m == 0:
+        return out
+    ordered = sorted(idx, key=lambda i: (pvalues[i], i))
+    prev = 1.0
+    for rank in range(m, 0, -1):
+        i = ordered[rank - 1]
+        q = float(pvalues[i]) * m / rank
+        prev = min(prev, q, 1.0)
+        out[i] = round(prev, 6)
+    return out
+
+
+def _apply_fdr(rows: list[dict]) -> list[dict]:
+    """Attach q_value / significant_fdr and re-derive the verdict on q."""
+    qs = bh_adjust([r.get("p_value") for r in rows])
+    for r, q in zip(rows, qs):
+        r["q_value"] = q
+        r["significant_fdr"] = bool(q is not None and q < 0.05)
+        r["verdict"] = verdict(r["n"], r["roi"], r.get("p_value"), q)
+    return rows
+
+
 def max_drawdown(pnls_in_order: Iterable[float]) -> float:
     peak = cum = worst = 0.0
     for p in pnls_in_order:
@@ -170,13 +205,20 @@ def max_drawdown(pnls_in_order: Iterable[float]) -> float:
     return round(worst, 6)
 
 
-def verdict(n: int, roi: float | None, p: float | None) -> str:
-    """Plain-English confidence label. This is the column humans should read."""
+def verdict(n: int, roi: float | None, p: float | None,
+            q: float | None = None) -> str:
+    """Plain-English confidence label. This is the column humans should read.
+
+    When a BH-adjusted q-value is available it decides significance, otherwise the
+    raw p-value does. Multiple-comparison control matters here because the page
+    prints ~10 tables of the same underlying sample.
+    """
     if n == 0:
         return "NO DATA"
     if n < MIN_N_DIRECTIONAL:
         return "NO EVIDENCE"
-    significant = p is not None and p < 0.05
+    significant = (q if q is not None else p) is not None and \
+        (q if q is not None else p) < 0.05
     if n < MIN_N_RANKED:
         if significant and roi is not None and roi > 0:
             return "DIRECTIONAL (small n, positive)"
@@ -372,7 +414,7 @@ def _ranked(rows: list[dict]) -> list[dict]:
         tier = 0 if n >= MIN_N_RANKED else (1 if n >= MIN_N_DIRECTIONAL else 2)
         roi = r["roi"] if r["roi"] is not None else float("-inf")
         return (tier, -roi, -n, r["group"])
-    out = sorted(rows, key=sort_key)
+    out = _apply_fdr(sorted(rows, key=sort_key))
     for i, r in enumerate(out, 1):
         r["rank"] = i
         r["rankable"] = r["n"] >= MIN_N_RANKED
@@ -529,8 +571,9 @@ def build(db_path: str | Path = DEFAULT_DB,
         resolved, lambda r: f"{r['gates_passed']}/{r['gates_total'] or 10}"))
     by_decision = _ranked(_group(resolved, lambda r: r.get("decision") or "UNKNOWN"))
     by_category = _ranked(_group(resolved, lambda r: r.get("category") or "UNKNOWN"))
-    by_price_band = sorted(_group(resolved, lambda r: _price_band(float(r["price_usd"]))),
-                           key=lambda r: r["group"])
+    by_price_band = _apply_fdr(sorted(
+        _group(resolved, lambda r: _price_band(float(r["price_usd"]))),
+        key=lambda r: r["group"]))
     by_side = _ranked(_group(resolved, lambda r: (r.get("side") or "yes").lower()))
     by_source = _ranked(_group(resolved, lambda r: r.get("resolution_source") or "UNKNOWN"))
     by_strategy_gate = _ranked(_group(
@@ -632,6 +675,8 @@ def build(db_path: str | Path = DEFAULT_DB,
         "signals": [[r["signal_id"], r["pnl_usd"], r["price_usd"]] for r in signal_rows],
         "calibration": calib,
         "gate_edges": [[g["gate"], g["roi_edge_when_passed"]] for g in gate_diagnostics(resolved)],
+        "fdr": [[r["group"], r.get("q_value")] for r in
+                strategies + by_gate_count + by_decision + by_category],
     })
 
     payload = {
@@ -651,7 +696,8 @@ def build(db_path: str | Path = DEFAULT_DB,
                       "settlement, net of the published Kalshi taker fee",
             "stake_usd": "price + taker fee per contract",
             "roi": "total net PnL / total stake",
-            "significance": "two-sided normal p-value on the per-signal net PnL mean",
+            "significance": "two-sided normal p-value on the per-signal net PnL mean, "
+                            "plus Benjamini-Hochberg q-values within each table",
             "min_n_ranked": MIN_N_RANKED,
             "min_n_directional": MIN_N_DIRECTIONAL,
             "resolver": "settlement_replay sh5b82e809 (S1 Kalshi resolution > S3 "
@@ -729,12 +775,12 @@ def _group_table(rows: list[dict], label: str, show_rank: bool = True) -> list[s
             f"{r['win_rate'] * 100:.1f}%" if r["win_rate"] is not None else "—",
             f"[{lo * 100:.0f}–{hi * 100:.0f}%]" if lo is not None else "—",
             _money(r["pnl_usd"]), _usd(r["staked_usd"]), _pct(r["roi"]),
-            _num(r["p_value"]), r["verdict"],
+            _num(r["p_value"]), _num(r.get("q_value")), r["verdict"],
         ]
         data.append(row)
     headers = (["Rank"] if show_rank else []) + [
         label, "Signals", "W/L", "Win rate", "95% CI", "Net P&L",
-        "Staked", "ROI", "p", "Verdict"]
+        "Staked", "ROI", "p", "q (FDR)", "Verdict"]
     return _table(headers, data)
 
 
@@ -888,6 +934,9 @@ def render_markdown(payload: dict, trend: dict | None = None) -> str:
         "| **n** | Resolved signals in the row. `n` is never hidden and never guessed. |",
         "| **p** | Two-sided p-value. p<0.05 means the result is unlikely to be pure luck "
         "*if* the sample is the only evidence. |",
+        "| **q (FDR)** | The same p-value after Benjamini-Hochberg correction within its own "
+        "table. This is the one that survives the number of tables on the page, so it is what "
+        "the verdict uses. |",
         "| **Verdict** | Plain-English label. `NO EVIDENCE` = too few resolved signals to "
         "say anything. `DIRECTIONAL` = hint only. `RANKED` = ≥30 resolved signals. |",
         "| **PENDING** | The event has not settled yet. These are a queue, not a zero. |",

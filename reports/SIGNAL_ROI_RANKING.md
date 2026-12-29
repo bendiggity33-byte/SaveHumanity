@@ -2,7 +2,7 @@
 
 **Bottom line.** Across 51 signals with a verified outcome, one contract each held to settlement lost **$1.33** on **$26.33** staked — ROI **-5.1%** (win rate 49.0%, p=0.690335). No strategy has both ≥30 settled signals and a positive, statistically significant ROI — so there is no defensible "best strategy" yet, only directional hints ranked below. 126 more signal(s) are pending settlement and will enter this ranking automatically.
 
-_Generated 2026-12-29T06:16:41Z by `savehumanity/roi_rank.py` (roi-rank-v1). Inputs: `/home/user/SaveHumanity/data/savehumanity.db` SHA-256 `7458f3a3531762d8…`, opened **read-only (mode=ro)**. Result fingerprint `dc138860735b7b1e…`._
+_Generated 2026-12-29T06:17:57Z by `savehumanity/roi_rank.py` (roi-rank-v1). Inputs: `/home/user/SaveHumanity/data/savehumanity.db` SHA-256 `181708b2f6832b9d…`, opened **read-only (mode=ro)**. Result fingerprint `4e11426accbd6b23…`._
 
 ## 1. How to read this in 60 seconds
 
@@ -12,6 +12,7 @@ _Generated 2026-12-29T06:16:41Z by `savehumanity/roi_rank.py` (roi-rank-v1). Inp
 | **ROI** | Net P&L ÷ money staked, for **one contract at the recorded price, held to verified settlement, net of the published taker fee**. Same rule for every row, so rows are comparable. |
 | **n** | Resolved signals in the row. `n` is never hidden and never guessed. |
 | **p** | Two-sided p-value. p<0.05 means the result is unlikely to be pure luck *if* the sample is the only evidence. |
+| **q (FDR)** | The same p-value after Benjamini-Hochberg correction within its own table. This is the one that survives the number of tables on the page, so it is what the verdict uses. |
 | **Verdict** | Plain-English label. `NO EVIDENCE` = too few resolved signals to say anything. `DIRECTIONAL` = hint only. `RANKED` = ≥30 resolved signals. |
 | **PENDING** | The event has not settled yet. These are a queue, not a zero. |
 
@@ -37,48 +38,48 @@ _The model's probability and the market's probability, both scored against what 
 
 _Ranked rows first (n ≥ 30). Everything else is a hint, not a ranking._
 
-| Rank | Strategy | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | Verdict |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 51 | 25/26 | 49.0% | [36–62%] | $-1.33 | $26.33 | -5.1% | 0.69 | RANKED (not significant) |
+| Rank | Strategy | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | q (FDR) | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 51 | 25/26 | 49.0% | [36–62%] | $-1.33 | $26.33 | -5.1% | 0.69 | 0.69 | RANKED (not significant) |
 
 ## 4. Do the validation gates help? (ROI by gates passed)
 
 _If gates work, ROI should rise with the number passed. This table is the test._
 
-| Rank | Gates passed | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | Verdict |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `8/10` | 12 | 6/6 | 50.0% | [25–75%] | $+1.01 | $4.99 | +20.3% | 0.535 | DIRECTIONAL (small n) |
-| 2 | `6/10` | 10 | 7/3 | 70.0% | [40–89%] | $+0.45 | $6.55 | +6.9% | 0.767 | DIRECTIONAL (small n) |
-| 3 | `7/10` | 22 | 9/13 | 40.9% | [23–61%] | $-3.62 | $12.62 | -28.7% | 0.0846 | DIRECTIONAL (small n) |
-| 4 | `9/10` | 6 | 3/3 | 50.0% | [19–81%] | $+1.25 | $1.75 | +71.6% | 0.261 | NO EVIDENCE |
-| 5 | `10/10` | 1 | 0/1 | 0.0% | [0–79%] | $-0.43 | $0.43 | -100.0% | — | NO EVIDENCE |
+| Rank | Gates passed | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | q (FDR) | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `8/10` | 12 | 6/6 | 50.0% | [25–75%] | $+1.01 | $4.99 | +20.3% | 0.535 | 0.713 | DIRECTIONAL (small n) |
+| 2 | `6/10` | 10 | 7/3 | 70.0% | [40–89%] | $+0.45 | $6.55 | +6.9% | 0.767 | 0.767 | DIRECTIONAL (small n) |
+| 3 | `7/10` | 22 | 9/13 | 40.9% | [23–61%] | $-3.62 | $12.62 | -28.7% | 0.0846 | 0.338 | DIRECTIONAL (small n) |
+| 4 | `9/10` | 6 | 3/3 | 50.0% | [19–81%] | $+1.25 | $1.75 | +71.6% | 0.261 | 0.521 | NO EVIDENCE |
+| 5 | `10/10` | 1 | 0/1 | 0.0% | [0–79%] | $-0.43 | $0.43 | -100.0% | — | — | NO EVIDENCE |
 
 ## 5. Did the trade/no-trade filter make the right calls?
 
 _`BET` rows are signals the system acted on; `REJECT` rows are the ones it declined. Comparing their hypothetical ROI shows whether the filter added value._
 
-| Rank | Decision | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | Verdict |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `REJECT` | 41 | 21/20 | 51.2% | [36–66%] | $-2.19 | $23.19 | -9.4% | 0.462 | RANKED (not significant) |
-| 2 | `BET` | 10 | 4/6 | 40.0% | [17–69%] | $+0.86 | $3.14 | +27.4% | 0.574 | DIRECTIONAL (small n) |
+| Rank | Decision | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | q (FDR) | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `REJECT` | 41 | 21/20 | 51.2% | [36–66%] | $-2.19 | $23.19 | -9.4% | 0.462 | 0.574 | RANKED (not significant) |
+| 2 | `BET` | 10 | 4/6 | 40.0% | [17–69%] | $+0.86 | $3.14 | +27.4% | 0.574 | 0.574 | DIRECTIONAL (small n) |
 
 ## 6. By category
 
-| Rank | Category | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | Verdict |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `NBA` | 51 | 25/26 | 49.0% | [36–62%] | $-1.33 | $26.33 | -5.1% | 0.69 | RANKED (not significant) |
+| Rank | Category | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | q (FDR) | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `NBA` | 51 | 25/26 | 49.0% | [36–62%] | $-1.33 | $26.33 | -5.1% | 0.69 | 0.69 | RANKED (not significant) |
 
 ## 7. Where the edge lives: ROI by entry price
 
 _Cheap contracts are lottery tickets: a winner returns many multiples, a loser costs the whole stake. This splits ROI by what was paid._
 
-| Entry price band | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | Verdict |
-|---|---|---|---|---|---|---|---|---|---|
-| `a. <$0.10 (longshot)` | 1 | 0/1 | 0.0% | [0–79%] | $-0.02 | $0.02 | -100.0% | — | NO EVIDENCE |
-| `b. $0.10-0.30` | 7 | 1/6 | 14.3% | [3–51%] | $-1.01 | $2.01 | -50.2% | 0.304 | NO EVIDENCE |
-| `c. $0.30-0.50` | 18 | 6/12 | 33.3% | [16–56%] | $-1.25 | $7.25 | -17.2% | 0.57 | DIRECTIONAL (small n) |
-| `d. $0.50-0.70` | 16 | 12/4 | 75.0% | [50–90%] | $+1.77 | $10.23 | +17.3% | 0.339 | DIRECTIONAL (small n) |
-| `e. $0.70-0.90` | 9 | 6/3 | 66.7% | [35–88%] | $-0.82 | $6.82 | -12.0% | 0.569 | NO EVIDENCE |
+| Entry price band | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | q (FDR) | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `a. <$0.10 (longshot)` | 1 | 0/1 | 0.0% | [0–79%] | $-0.02 | $0.02 | -100.0% | — | — | NO EVIDENCE |
+| `b. $0.10-0.30` | 7 | 1/6 | 14.3% | [3–51%] | $-1.01 | $2.01 | -50.2% | 0.304 | 0.57 | NO EVIDENCE |
+| `c. $0.30-0.50` | 18 | 6/12 | 33.3% | [16–56%] | $-1.25 | $7.25 | -17.2% | 0.57 | 0.57 | DIRECTIONAL (small n) |
+| `d. $0.50-0.70` | 16 | 12/4 | 75.0% | [50–90%] | $+1.77 | $10.23 | +17.3% | 0.339 | 0.57 | DIRECTIONAL (small n) |
+| `e. $0.70-0.90` | 9 | 6/3 | 66.7% | [35–88%] | $-0.82 | $6.82 | -12.0% | 0.569 | 0.57 | NO EVIDENCE |
 
 ## 8. Side and resolution source
 
@@ -86,15 +87,15 @@ _Side sanity check, plus which resolver produced each outcome (S1 exchange resol
 
 ### 8a. Held side
 
-| Rank | Side | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | Verdict |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `yes` | 51 | 25/26 | 49.0% | [36–62%] | $-1.33 | $26.33 | -5.1% | 0.69 | RANKED (not significant) |
+| Rank | Side | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | q (FDR) | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `yes` | 51 | 25/26 | 49.0% | [36–62%] | $-1.33 | $26.33 | -5.1% | 0.69 | 0.69 | RANKED (not significant) |
 
 ### 8b. Resolution source
 
-| Rank | Source | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | Verdict |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `S1_kalshi_resolution` | 51 | 25/26 | 49.0% | [36–62%] | $-1.33 | $26.33 | -5.1% | 0.69 | RANKED (not significant) |
+| Rank | Source | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | q (FDR) | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `S1_kalshi_resolution` | 51 | 25/26 | 49.0% | [36–62%] | $-1.33 | $26.33 | -5.1% | 0.69 | 0.69 | RANKED (not significant) |
 
 ## 9. Best individual signals by ROI
 
@@ -190,6 +191,17 @@ _`Settled markets in DB` counts exchange resolutions the system has ingested, wh
 | `NHL` | 26 | 0 | 0 | 0 | 0 | no signals |
 | `Perps/Futures` | 6 | 0 | 0 | 0 | 0 | no signals |
 
+## 13.1 Change since the previous snapshot
+
+_Previous snapshot 2026-12-29T06:16:35Z._
+
+| Metric | Previous | Now | Change |
+|---|---|---|---|
+| Resolved signals | 51 | 51 | +0 |
+| Net P&L | $-1.33 | $-1.33 | $+0.00 |
+| ROI | -5.1% | -5.1% | +0.0% |
+| Win rate | 49.0% | 49.0% | — |
+
 ## 14. Reproduce these exact numbers
 
 ```bash
@@ -198,8 +210,8 @@ python3 -m savehumanity.roi_rank            # rewrite report + JSON
 ```
 
 - Input fingerprint: `cad6094857f5468ba568b23eb6ce8cbfdd743e928b4ebe28c35042a653d1119d`
-- Result fingerprint: `dc138860735b7b1eaf795a185bcdb28b37e03cd2dc5220b71a776299d0289b5b`
-- DB SHA-256: `7458f3a3531762d85c02af0343fd8e6b39ab7d7a6dc46449bcb96884988f566e`
+- Result fingerprint: `4e11426accbd6b23c198c0e4adebdad826e15f552dc5b2b0feff2385f8a7ab1c`
+- DB SHA-256: `181708b2f6832b9d5c452851ba9824f1ce9ce28f30d6512b3659bf68978b032b`
 - Resolution sources in force: `resolutions, finals`
 - The analysis opens the DB **read-only**, uses no network, and has no random component, so the same signals always yield the same fingerprints.
 - `--verify` compares the two **fingerprints** (pass/fail). The DB file hash is reported too but is informational: the canonical DB gains price ticks and ledger rows between runs, so its bytes change while the ranked signals do not.

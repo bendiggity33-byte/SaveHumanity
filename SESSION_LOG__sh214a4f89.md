@@ -100,12 +100,27 @@ Two defects found by the session's own tests, both fixed:
    a check that would have failed constantly and been ignored. Pass/fail is now the two
    fingerprints, with the DB hash reported as informational and explained in the output.
 
+## 3c. Multiple-comparison control added after the first read
+
+The first version printed a raw p-value per row across ~10 tables of the same 51 signals.
+That invites the classic error ("p=0.085 in the 7/10 row!"). Added:
+
+- `bh_adjust()` — Benjamini–Hochberg q-values, order preserving, `None`-safe;
+- `_apply_fdr()` — attaches `q_value` / `significant_fdr` to every ranking family and
+  re-derives the verdict on q;
+- a `q (FDR)` column in every group table and a glossary row explaining why verdicts use q.
+
+Effect on the current data: every q > 0.05, i.e. **nothing on the page is statistically
+significant yet**. That strengthens the headline's honesty rather than weakening it, and it
+prevents a future reader from promoting a row on an unadjusted p. Four tests pin the
+arithmetic (hand-worked m=4 example), `q ≥ p`, `None` handling and verdict precedence.
+
 ## 4. Verification performed
 
 | Check | Result |
 |---|---|
 | `python3 -m savehumanity.roi_rank --verify` on the canonical DB | **REPRODUCTION MATCH** (db, input, result fingerprints all equal) |
-| `pytest tests/test_roi_rank__sh214a4f89.py` | 19 passed |
+| `pytest tests/test_roi_rank__sh214a4f89.py` | 23 passed |
 | `pytest` (whole repo) | **1587 passed, 1 skipped, 4 xfailed, 5 xpassed** |
 | `pytest tests/test_pipeline.py tests/test_artifact_integrity_ordering__sh685652bf.py` | passed (pipeline step 8 writes artefacts before the registry is hashed) |
 | Seed-mode pipeline smoke run into a temp root | `roi_ranking` summary key present, `SIGNAL_ROI_RANKING.md` written, registry consistent (32 files, 0 collisions) |
