@@ -149,10 +149,14 @@ jobs:
           pip install -r requirements.txt
 
       - name: ROI ranking tests (arithmetic, universe rules, reproducibility)
-        run: python -m pytest tests/test_roi_rank__sh214a4f89.py -q
+        run: python -m pytest tests/test_roi_rank__sh214a4f89.py tests/test_roi_glance__kalshi4.py -q
 
       - name: Regenerate the ROI ranking
         run: python scripts/h8c1d4f7a92b__roi_rank.py
+
+      - name: Refresh the ROI tables at the top of the README
+        # The tables are generated from the payload above, never typed by hand.
+        run: python -m savehumanity.roi_glance__kalshi4 --write
 
       - name: Refuse to publish a ranking that lost settled signals
         run: |
@@ -172,13 +176,15 @@ jobs:
           PY
 
       - name: Reproduce the published numbers (fails the build on drift)
-        run: python scripts/h8c1d4f7a92b__roi_rank.py --verify
+        run: |
+          python scripts/h8c1d4f7a92b__roi_rank.py --verify
+          python -m savehumanity.roi_glance__kalshi4 --check
 
       - name: Commit ranking + history snapshot
         run: |
           git config user.name "savehumanity-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -A data/roi reports/SIGNAL_ROI_RANKING.md
+          git add -A data/roi reports/SIGNAL_ROI_RANKING.md reports/ROI_AT_A_GLANCE.md reports/ROI_BOTTOM_LINE.md README.md
           if git diff --cached --quiet; then
             echo "no ranking change"
           else
