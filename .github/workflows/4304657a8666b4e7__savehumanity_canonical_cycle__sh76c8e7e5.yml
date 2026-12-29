@@ -169,7 +169,10 @@ jobs:
           json.dump(rec, open("data/auth_checks/reconcile_latest.json", "w"), indent=2)
           PYEOF
       - name: "Commit regenerated research outputs [skip ci] (#182 fix: fresh commit on latest origin)"
-        if: always()
+        # Never publish a stale overlay after unit tests or another required
+        # step fail. The upload-artifact step below remains always() so the
+        # failure evidence is retained without committing generated outputs.
+        if: success()
         run: |
           git config user.name "savehumanity-canonical[bot]"
           git config user.email "savehumanity-canonical[bot]@users.noreply.github.com"
