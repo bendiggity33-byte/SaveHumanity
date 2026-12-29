@@ -2,6 +2,18 @@
 
 _Newest session first. `scripts/build_master_links.py` injects this file verbatim into SUPREME_MASTER_RESEARCH_LINKS.md, so session write-ups survive regeneration._
 
+## Session arena/e005aa3b — ROI analysis simplified + byte-reproducible; signals ranked by ROI (2026-12-29)
+
+- **Goal (directive "Kalshi github 4.0"):** make the ROI analysis simple to understand, trivially reproducible, and able to rank best signals by ROI.
+- **Start here:** [`docs/ROI_ANALYSIS_SIMPLE.md`](./docs/ROI_ANALYSIS_SIMPLE.md) · **Report:** [`reports/ROI_RANKINGS__e005aa3b.md`](./reports/ROI_RANKINGS__e005aa3b.md) · **Audit trail:** [`data/roi_rankings__e005aa3b.csv`](./data/roi_rankings__e005aa3b.csv) / [`.json`](./data/roi_rankings__e005aa3b.json)
+- **Frozen spec (BEFORE any outcome join):** [`strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.json`](./strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.json) (+ sidecar sha256 `fc421db5…`). Freezes settlement join (v2 rules), ladder replay, fee assumption 0.07·p·(1−p), ranking order (ROI%→net$→id), group labels (RANKED ≥30 / PROVISIONAL 10–29 / EXPLORATORY <10).
+- **Code:** [`savehumanity/roi_ranking.py`](./savehumanity/roi_ranking.py) — spec-hash check, read-only DBs hashed at run, `SOURCE_DATE_EPOCH` pinning; consecutive runs byte-identical (CSV sha256 `78d6b614…`). One-command reproducer: [`tools/reproduce_roi__e005aa3b.sh`](./tools/reproduce_roi__e005aa3b.sh). CI replay (read-only, no secrets): [`.github/workflows/roi-analysis__e005aa3b.yml`](./.github/workflows/roi-analysis__e005aa3b.yml). 17 unit tests pass.
+- **Headline (not significant):** 51 settled signals / 14 distinct games → **+$8.59 net on $47.22 ladder cost = +18.19% ROI** (p=0.59); stored-BET book (like-for-like with v2) +$2.13 on $23.70 = **+9.01%**, reproducing the v2 SETTLEMENT_REPLAY baseline exactly. Per-ticker dedup +$4.07 on $25.71. Win-rate-weighted read: longshot YES moneylines (0.29–0.39) won often enough at this n; treat as hypothesis, not edge.
+- **Rankings:** best realized ROI signals (top: signal 106 KXNBAGAME-26DEC27OKCHOU-OKC, +239.86%); group cut tables for strategy/category/gates/side/price bucket/decision with Wilson 95% intervals. REJECT book shows +$6.46/+27.45% vs BET book +$2.13/+9.01% — gates blocked winners, but evidence is 14-game scale; **no threshold or gate changes were made**.
+- **Model-implied watchlist** (labeled hypothesis; §4 frozen ALL-signals view is seed-polluted, §4b seed-excluded ADDITIONAL cut is the usable one): top hypothesis signal 81 (KXNBAGAME-26DEC25PHILAL-LAL, +$29.92 expected).
+- **Honesty guards:** nothing promoted/retired; DBs never written (mode=ro, hashes attested); spec tamper ⇒ hard stop; §4b and the BET-book line are ADDITIONAL, labeled as unfrozen; binding constraint for any ROI decision remains **≥30 distinct settled games** (currently 14).
+- Flags: E1–E7 in [`LIMITATIONS_AND_FLAGGED_REVIEW.md`](./LIMITATIONS_AND_FLAGGED_REVIEW.md) · Changes S37–S38 in [`SUGGESTIONS_AND_CHANGES.md`](./SUGGESTIONS_AND_CHANGES.md) · Session log [`SESSION_LOG__e005aa3b.md`](./SESSION_LOG__e005aa3b.md).
+
 ## Session arena/41d75d7f — Kalshi category universe probe + reachability analysis (2026-12-28)
 
 - Claim: [#206](https://github.com/bendiggity33-byte/SaveHumanity/issues/206) · PR (merged): [#218](https://github.com/bendiggity33-byte/SaveHumanity/pull/218) · fixes on branch `arena/41d75d7f-savehumanity`
