@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2208,
+  "count": 2212,
   "files": [
     {
       "bytes": 359,
@@ -654,18 +654,18 @@
       "unique_id": "sh-843f8bb9924e763d"
     },
     {
-      "bytes": 5594,
+      "bytes": 5944,
       "logical_name": "ROI_BOOTSTRAP.md",
       "path": "ROI_BOOTSTRAP.md",
-      "sha256": "bc078623d9529bd1f7442eb10660361d4d17953599008bee803ff963b39748f9",
-      "unique_id": "sh-bc078623d9529bd1"
+      "sha256": "9e08c3486ef057de7b70704e9533e49e56b5676c976af173404263b6d08ac013",
+      "unique_id": "sh-9e08c3486ef057de"
     },
     {
-      "bytes": 21909,
+      "bytes": 22494,
       "logical_name": "ROI_LEADERBOARD.md",
       "path": "ROI_LEADERBOARD.md",
-      "sha256": "c5eabc18f1c881b5d4e2d6582e72ce724a2a27a4dcfc143aaf29aa9d4a46cb7c",
-      "unique_id": "sh-c5eabc18f1c881b5"
+      "sha256": "c888d3ec9a70d02463e7adc3bf2cb0498c4185bd165267fa2e8b884c4d6285ae",
+      "unique_id": "sh-c888d3ec9a70d024"
     },
     {
       "bytes": 3168,
@@ -6677,8 +6677,8 @@
       "bytes": 2708,
       "logical_name": "data/roi/checkpoint.json",
       "path": "data/roi/checkpoint.json",
-      "sha256": "2ef8a0869b8692f450e3a83597baf2677fe925f4e89b2b37da533d1a0d395d6c",
-      "unique_id": "sh-2ef8a0869b8692f4"
+      "sha256": "80c2872f98de521030cc820a63f9c1ee41a810b63c568987c6986d34e14c6fe9",
+      "unique_id": "sh-80c2872f98de5210"
     },
     {
       "bytes": 2257,
@@ -6693,6 +6693,13 @@
       "path": "data/roi/roi_checkpoint__sh-2ef8a0869b8692f4.json",
       "sha256": "2ef8a0869b8692f450e3a83597baf2677fe925f4e89b2b37da533d1a0d395d6c",
       "unique_id": "sh-2ef8a0869b8692f4"
+    },
+    {
+      "bytes": 2708,
+      "logical_name": "data/roi/roi_checkpoint__sh-80c2872f98de5210.json",
+      "path": "data/roi/roi_checkpoint__sh-80c2872f98de5210.json",
+      "sha256": "80c2872f98de521030cc820a63f9c1ee41a810b63c568987c6986d34e14c6fe9",
+      "unique_id": "sh-80c2872f98de5210"
     },
     {
       "bytes": 2708,
@@ -6789,8 +6796,8 @@
       "bytes": 2473,
       "logical_name": "data/roi_bootstrap/checkpoint.json",
       "path": "data/roi_bootstrap/checkpoint.json",
-      "sha256": "f4f7aaf3029495eeeba41c6ca2338de8e43f3698ccc5bc6dcd28643053274148",
-      "unique_id": "sh-f4f7aaf3029495ee"
+      "sha256": "e854636a1ffe50efe4f764c2f7b37e0e838a55fdb878c7239b58fe5db0efac97",
+      "unique_id": "sh-e854636a1ffe50ef"
     },
     {
       "bytes": 816,
@@ -6826,6 +6833,13 @@
       "path": "data/roi_bootstrap/roi_bootstrap_checkpoint__sh-9ae98adfd5332e81.json",
       "sha256": "9ae98adfd5332e81882386c388dd0a3525a678aa6befe76d3e5186c81580fb40",
       "unique_id": "sh-9ae98adfd5332e81"
+    },
+    {
+      "bytes": 2473,
+      "logical_name": "data/roi_bootstrap/roi_bootstrap_checkpoint__sh-e854636a1ffe50ef.json",
+      "path": "data/roi_bootstrap/roi_bootstrap_checkpoint__sh-e854636a1ffe50ef.json",
+      "sha256": "e854636a1ffe50efe4f764c2f7b37e0e838a55fdb878c7239b58fe5db0efac97",
+      "unique_id": "sh-e854636a1ffe50ef"
     },
     {
       "bytes": 2473,
@@ -9040,6 +9054,13 @@
       "unique_id": "sh-9931ebfe6d7fc69e"
     },
     {
+      "bytes": 5944,
+      "logical_name": "reports/snapshots/ROI_BOOTSTRAP__sh-9e08c3486ef057de.md",
+      "path": "reports/snapshots/ROI_BOOTSTRAP__sh-9e08c3486ef057de.md",
+      "sha256": "9e08c3486ef057de7b70704e9533e49e56b5676c976af173404263b6d08ac013",
+      "unique_id": "sh-9e08c3486ef057de"
+    },
+    {
       "bytes": 5594,
       "logical_name": "reports/snapshots/ROI_BOOTSTRAP__sh-bc078623d9529bd1.md",
       "path": "reports/snapshots/ROI_BOOTSTRAP__sh-bc078623d9529bd1.md",
@@ -9073,6 +9094,13 @@
       "path": "reports/snapshots/ROI_LEADERBOARD__sh-c5eabc18f1c881b5.md",
       "sha256": "c5eabc18f1c881b5d4e2d6582e72ce724a2a27a4dcfc143aaf29aa9d4a46cb7c",
       "unique_id": "sh-c5eabc18f1c881b5"
+    },
+    {
+      "bytes": 22494,
+      "logical_name": "reports/snapshots/ROI_LEADERBOARD__sh-c888d3ec9a70d024.md",
+      "path": "reports/snapshots/ROI_LEADERBOARD__sh-c888d3ec9a70d024.md",
+      "sha256": "c888d3ec9a70d02463e7adc3bf2cb0498c4185bd165267fa2e8b884c4d6285ae",
+      "unique_id": "sh-c888d3ec9a70d024"
     },
     {
       "bytes": 20056,
@@ -10608,18 +10636,18 @@
       "unique_id": "sh-2b66b25bb4f11105"
     },
     {
-      "bytes": 22064,
+      "bytes": 22425,
       "logical_name": "savehumanity/roi_bootstrap.py",
       "path": "savehumanity/roi_bootstrap.py",
-      "sha256": "34eac5fea63a3fe05e3d67dc3805a61896e43519553aeedcb8b32ed1e6e83b85",
-      "unique_id": "sh-34eac5fea63a3fe0"
+      "sha256": "91dd64cff5e03e68dd6d31e40ac10ef0a0df5fa195444c01e099db42ef15cb65",
+      "unique_id": "sh-91dd64cff5e03e68"
     },
     {
-      "bytes": 49709,
+      "bytes": 50273,
       "logical_name": "savehumanity/roi_report.py",
       "path": "savehumanity/roi_report.py",
-      "sha256": "4da9e5413cedb4d8a7ed96dc5b4500b64d832ee0ec8d6e4085d0042fb5f1b4b4",
-      "unique_id": "sh-4da9e5413cedb4d8"
+      "sha256": "d2d246eff3a0abfc6eb88eb27a47937da021537c7a56c7bd063053bb06d11398",
+      "unique_id": "sh-d2d246eff3a0abfc"
     },
     {
       "bytes": 7015,
@@ -15512,16 +15540,16 @@
     {
       "paths": [
         "data/roi/checkpoint.json",
-        "data/roi/roi_checkpoint__sh-2ef8a0869b8692f4.json"
+        "data/roi/roi_checkpoint__sh-80c2872f98de5210.json"
       ],
-      "unique_id": "sh-2ef8a0869b8692f4"
+      "unique_id": "sh-80c2872f98de5210"
     },
     {
       "paths": [
         "data/roi_bootstrap/checkpoint.json",
-        "data/roi_bootstrap/roi_bootstrap_checkpoint__sh-f4f7aaf3029495ee.json"
+        "data/roi_bootstrap/roi_bootstrap_checkpoint__sh-e854636a1ffe50ef.json"
       ],
-      "unique_id": "sh-f4f7aaf3029495ee"
+      "unique_id": "sh-e854636a1ffe50ef"
     },
     {
       "paths": [
@@ -15589,16 +15617,16 @@
     {
       "paths": [
         "ROI_BOOTSTRAP.md",
-        "reports/snapshots/ROI_BOOTSTRAP__sh-bc078623d9529bd1.md"
+        "reports/snapshots/ROI_BOOTSTRAP__sh-9e08c3486ef057de.md"
       ],
-      "unique_id": "sh-bc078623d9529bd1"
+      "unique_id": "sh-9e08c3486ef057de"
     },
     {
       "paths": [
         "ROI_LEADERBOARD.md",
-        "reports/snapshots/ROI_LEADERBOARD__sh-c5eabc18f1c881b5.md"
+        "reports/snapshots/ROI_LEADERBOARD__sh-c888d3ec9a70d024.md"
       ],
-      "unique_id": "sh-c5eabc18f1c881b5"
+      "unique_id": "sh-c888d3ec9a70d024"
     },
     {
       "paths": [

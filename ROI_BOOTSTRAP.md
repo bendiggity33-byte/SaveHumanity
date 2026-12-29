@@ -57,5 +57,6 @@ python -m savehumanity.roi_bootstrap --run data/category4/replay/category4_repla
 ## Limitations / review
 
 - Bootstrap resampling measures uncertainty conditional on the archived paper ledger; it does not create an independent out-of-sample event.
+- The bootstrap ROI and PnL columns use total resampled PnL and total resampled cost. The frozen leaderboard's `mean_pnl_per_contract` is instead the unweighted mean of position-level `pnl_usd / contracts`. Positive total PnL and a negative frozen mean can coexist when contract counts vary; they are different estimands, not contradictory evidence.
 - Small groups remain provisional even when a percentile interval is computed; `degenerate_n_lt_2` intervals/probabilities are not significance evidence. NO-side complement assumptions and approximate fees remain unchanged.
 - The source ledger is not a live DEMO fill ledger. See [ROI_LEADERBOARD.md](ROI_LEADERBOARD.md) and [trade analysis](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md).

@@ -67,11 +67,13 @@ Ledger verification: **ok**; 386 linked metric rows, 0 mismatches; 5112 matched-
 
 ## EV and statistical significance — holdout
 
-Mean EV is the frozen model estimate at entry; mean PnL is realized paper PnL per contract. Normal intervals are descriptive approximations, and a bootstrap result is shown only when the source run actually retained one. Neither is proof of a tradable edge.
+Mean EV is the frozen model estimate at entry. The frozen `mean_pnl_per_contract` field is the **unweighted mean of each settled position's net PnL divided by that position's contract count**; it is not total PnL divided by total contracts. Normal intervals are descriptive approximations, and a bootstrap result is shown only when the source run actually retained one. Neither is proof of a tradable edge.
+
+**PnL weighting review:** positive total `pnl_usd` and a negative frozen mean PnL/contract can coexist when contract counts differ. The contract-weighted ratio is `sum(pnl_usd) / sum(contracts)`, whereas the frozen field averages `pnl_usd / contracts` across positions. This is a weighting distinction, not a hidden loss or evidence of a tradable edge.
 
 ### category4_expanded · `ec038bc622af0c43`
 
-| Strategy | n | Mean EV $/contract | Mean PnL $/contract | Normal 95% CI $/contract | NO complement n | YES-only n |
+| Strategy | n | Mean EV $/contract | Frozen mean position PnL $/contract | Normal 95% CI $/contract | NO complement n | YES-only n |
 |---|---|---|---|---|---|---|
 | SL2-REVERSION_SHORT-G4-T75-V1 | 15 | 0.0080 | -0.1987 | -0.3825 to -0.0149 | 7 | 8 |
 | SL2-REVERSION_SHORT-G5-T75-V1 | 15 | 0.0080 | -0.1987 | -0.3825 to -0.0149 | 7 | 8 |
@@ -91,7 +93,7 @@ Mean EV is the frozen model estimate at entry; mean PnL is realized paper PnL pe
 
 Bootstrap details (n/a means the source run did not retain a bootstrap estimate):
 
-| Strategy | Iterations | Bootstrap mean-PnL 95% CI $/contract | P(mean PnL > 0) |
+| Strategy | Iterations | Frozen bootstrap mean-position-PnL 95% CI $/contract | P(mean position PnL > 0) |
 |---|---|---|---|
 | SL2-REVERSION_SHORT-G4-T75-V1 | 1000 | -0.3525 to -0.0052 | 2.3% |
 | SL2-REVERSION_SHORT-G5-T75-V1 | 1000 | -0.3525 to -0.0052 | 2.3% |
@@ -111,7 +113,7 @@ Bootstrap details (n/a means the source run did not retain a bootstrap estimate)
 
 ### strategy_lab_v2_frozen · `0d7db9a19e44b34d`
 
-| Strategy | n | Mean EV $/contract | Mean PnL $/contract | Normal 95% CI $/contract | NO complement n | YES-only n |
+| Strategy | n | Mean EV $/contract | Frozen mean position PnL $/contract | Normal 95% CI $/contract | NO complement n | YES-only n |
 |---|---|---|---|---|---|---|
 | SL2-REVERSION_SHORT-G10-T75-V1 | 12 | 0.0089 | -0.1878 | -0.4066 to 0.0309 | 5 | 7 |
 | SL2-REVERSION_SHORT-G4-T75-V1 | 12 | 0.0089 | -0.1878 | -0.4066 to 0.0309 | 5 | 7 |
@@ -131,7 +133,7 @@ Bootstrap details (n/a means the source run did not retain a bootstrap estimate)
 
 Bootstrap details (n/a means the source run did not retain a bootstrap estimate):
 
-| Strategy | Iterations | Bootstrap mean-PnL 95% CI $/contract | P(mean PnL > 0) |
+| Strategy | Iterations | Frozen bootstrap mean-position-PnL 95% CI $/contract | P(mean position PnL > 0) |
 |---|---|---|---|
 | SL2-REVERSION_SHORT-G10-T75-V1 | 1000 | -0.3730 to 0.0540 | 5.2% |
 | SL2-REVERSION_SHORT-G4-T75-V1 | 1000 | -0.3730 to 0.0540 | 5.2% |

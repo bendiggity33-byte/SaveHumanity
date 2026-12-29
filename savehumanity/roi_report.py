@@ -592,7 +592,8 @@ def render_report(leaderboard: dict[str, Any], *, top_n: int = 15,
         lines.append("")
 
     lines += ["## EV and statistical significance — holdout", "",
-              "Mean EV is the frozen model estimate at entry; mean PnL is realized paper PnL per contract. Normal intervals are descriptive approximations, and a bootstrap result is shown only when the source run actually retained one. Neither is proof of a tradable edge.", ""]
+              "Mean EV is the frozen model estimate at entry. The frozen `mean_pnl_per_contract` field is the **unweighted mean of each settled position's net PnL divided by that position's contract count**; it is not total PnL divided by total contracts. Normal intervals are descriptive approximations, and a bootstrap result is shown only when the source run actually retained one. Neither is proof of a tradable edge.", "",
+              "**PnL weighting review:** positive total `pnl_usd` and a negative frozen mean PnL/contract can coexist when contract counts differ. The contract-weighted ratio is `sum(pnl_usd) / sum(contracts)`, whereas the frozen field averages `pnl_usd / contracts` across positions. This is a weighting distinction, not a hidden loss or evidence of a tradable edge.", ""]
     for source in sources:
         lines += [f"### {source['dataset']} · `{source['run_id']}`", ""]
         significance_rows = []
@@ -610,9 +611,9 @@ def render_report(leaderboard: dict[str, Any], *, top_n: int = 15,
                 _pct(bootstrap.get("positive_mean_probability")),
             ])
         if significance_rows:
-            lines += _table(["Strategy", "n", "Mean EV $/contract", "Mean PnL $/contract", "Normal 95% CI $/contract", "NO complement n", "YES-only n"], significance_rows)
+            lines += _table(["Strategy", "n", "Mean EV $/contract", "Frozen mean position PnL $/contract", "Normal 95% CI $/contract", "NO complement n", "YES-only n"], significance_rows)
             lines += ["", "Bootstrap details (n/a means the source run did not retain a bootstrap estimate):", ""]
-            lines += _table(["Strategy", "Iterations", "Bootstrap mean-PnL 95% CI $/contract", "P(mean PnL > 0)"], bootstrap_rows)
+            lines += _table(["Strategy", "Iterations", "Frozen bootstrap mean-position-PnL 95% CI $/contract", "P(mean position PnL > 0)"], bootstrap_rows)
         else:
             lines.append("No settled holdout observations; EV and significance are n/a.")
         lines.append("")

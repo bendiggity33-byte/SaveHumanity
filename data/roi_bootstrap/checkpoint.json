@@ -7,13 +7,13 @@
   "execution_policy": "PAPER_RESEARCH_ONLY_NO_ORDERS",
   "generated_at": "2026-12-29T02:59:31.961810Z",
   "hashes": {
-    "report_sha256": "bc078623d9529bd1f7442eb10660361d4d17953599008bee803ff963b39748f9",
+    "report_sha256": "9e08c3486ef057de7b70704e9533e49e56b5676c976af173404263b6d08ac013",
     "rows_sha256": "1fc1029d2144ca452054c4e789d9ab067981fa656625f85ac670b2a27ccd767a",
     "run_sha256": "f5ce1d0e0793d0400b05ef164d100b4cb22cabbc1d87021471d7ef9f1b399537"
   },
   "outputs": {
     "report": "ROI_BOOTSTRAP.md",
-    "report_snapshot": "reports/snapshots/ROI_BOOTSTRAP__sh-bc078623d9529bd1.md",
+    "report_snapshot": "reports/snapshots/ROI_BOOTSTRAP__sh-9e08c3486ef057de.md",
     "rows": "data/roi_bootstrap/roi_bootstrap_rows__sh-1fc1029d2144ca45.jsonl",
     "run": "data/roi_bootstrap/roi_bootstrap__sh-f5ce1d0e0793d040.json"
   },
