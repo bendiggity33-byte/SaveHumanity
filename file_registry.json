@@ -6590,11 +6590,11 @@
       "unique_id": "sh-475b3d7b54822d7f"
     },
     {
-      "bytes": 69346,
+      "bytes": 70590,
       "logical_name": "data/league_coverage/league_coverage__sh8ad98666.json",
       "path": "data/league_coverage/league_coverage__sh8ad98666.json",
-      "sha256": "2b9d8cb00408b50bab6dfab957c065b94efa1479257310c3dfe53bc75268acce",
-      "unique_id": "sh-2b9d8cb00408b50b"
+      "sha256": "dc1554766585a303756e4b7e38640e6a74596e3353e0d1cc0e10e7a7556afc12",
+      "unique_id": "sh-dc1554766585a303"
     },
     {
       "bytes": 2955,
@@ -9096,11 +9096,11 @@
       "unique_id": "sh-280a7ba6a4d42c1e"
     },
     {
-      "bytes": 11458,
+      "bytes": 11977,
       "logical_name": "reports/LEAGUE_COVERAGE__sh8ad98666.md",
       "path": "reports/LEAGUE_COVERAGE__sh8ad98666.md",
-      "sha256": "d1113ded95e640a927430fadec526fa1b05681deb01847014646963da9d9fc4e",
-      "unique_id": "sh-d1113ded95e640a9"
+      "sha256": "162c50c10230622717f5cab827f5978eaf48205f674d4389d38a1ef1f9507809",
+      "unique_id": "sh-162c50c102306227"
     },
     {
       "bytes": 39864,
@@ -12022,11 +12022,11 @@
       "unique_id": "sh-0743c3c3c8e4c1c4"
     },
     {
-      "bytes": 24609,
+      "bytes": 26373,
       "logical_name": "savehumanity/league_coverage__sh8ad98666.py",
       "path": "savehumanity/league_coverage__sh8ad98666.py",
-      "sha256": "02235723cd31e0067ff2f3ce493f79e9e2819a384209e0e2340d6796fc746fae",
-      "unique_id": "sh-02235723cd31e006"
+      "sha256": "e7239a48642a80335a82cc6c9d0df560d27a3b7fb7d4390e321d19565ffdfe77",
+      "unique_id": "sh-e7239a48642a8033"
     },
     {
       "bytes": 5044,
@@ -16369,11 +16369,11 @@
       "unique_id": "sh-7030232b971a65c0"
     },
     {
-      "bytes": 10836,
+      "bytes": 11652,
       "logical_name": "tests/test_league_coverage__sh8ad98666.py",
       "path": "tests/test_league_coverage__sh8ad98666.py",
-      "sha256": "210fa6537330a5db015fd165fccd152d5d025673e063b5eac00d2d7e85f866d9",
-      "unique_id": "sh-210fa6537330a5db"
+      "sha256": "c26c65579f928b83fdb824fd15eea1e85b08587a8d30f4df8f530889852b76fb",
+      "unique_id": "sh-c26c65579f928b83"
     },
     {
       "bytes": 3344,
