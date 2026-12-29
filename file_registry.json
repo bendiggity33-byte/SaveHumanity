@@ -895,8 +895,8 @@
       "bytes": 720755,
       "logical_name": "SUPREME_MASTER_RESEARCH_LINKS.md",
       "path": "SUPREME_MASTER_RESEARCH_LINKS.md",
-      "sha256": "cb4ebd623e6b7fd5d83dc50223ccd67ba730f27ad35f7964a7fcd2b4c18ac243",
-      "unique_id": "sh-cb4ebd623e6b7fd5"
+      "sha256": "439c5e179a2c8dbca2131031c9d20a598dadd73260047defa76342056b98f6e5",
+      "unique_id": "sh-439c5e179a2c8dbc"
     },
     {
       "bytes": 5332,
@@ -11875,11 +11875,11 @@
       "unique_id": "sh-5a9e6f4508aa2dd5"
     },
     {
-      "bytes": 40955,
+      "bytes": 40931,
       "logical_name": "savehumanity/settlement_replay__sh5b82e809.py",
       "path": "savehumanity/settlement_replay__sh5b82e809.py",
-      "sha256": "bb3effefecf4941e759c395f5f89ea0216f0ab624f1b72368548dbc94e3b94eb",
-      "unique_id": "sh-bb3effefecf4941e"
+      "sha256": "2969e6f2f2577988bd7965a1c115618e008497feb4e9043958fcefb4cb4f40ed",
+      "unique_id": "sh-2969e6f2f2577988"
     },
     {
       "bytes": 6367,

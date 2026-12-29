@@ -7,9 +7,9 @@ replayed through the real 1-unit staking ladder.
 
 Frozen spec (written and hashed BEFORE any signal was joined to its
 outcome in this session):
-``strategies_prereg/SH-5B82E809-SETTLEMENT-REPLAY-v1.json``
-(sha256 in the sibling .sha256 file; this module refuses to run against
-a different spec or, by default, a different DB file than frozen).
+``strategies_prereg/SH-5B82E809-SETTLEMENT-REPLAY-v1.json`` / ``-v2.json``
+(sha256 in sibling .sha256 files; refuses other specs and, by default,
+other DB files than frozen).
 
 Method in one line: qualification = gate_tournament.signal_qualifies,
 staking = staking.confidence_tier_units + staking.order_plan,
