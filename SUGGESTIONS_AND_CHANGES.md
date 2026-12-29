@@ -89,3 +89,14 @@ recorded here. Nothing enters the gate policy on vibes.
 | S-5b3 | Frozen-spec realized settlement replay (v1 S1-only → v2 multi-source) joining all stored signals to verified outcomes with ladder staking, 144-config grid, Bonferroni + walk-forward flags | Specs sha256 b0d26f05…/822066b5…; `reports/SETTLEMENT_REPLAY__sh5b82e809.md`; 17 settled = 5 games, stored-BET +$8.46 (p=0.37), 0 STABLE / 0 significant | **Implemented & tested** (20 tests); re-run as settlements accumulate (target ≥30 distinct games) |
 | S-5b4 | ISO-timestamp-safe settlement evidence handling (`_to_epoch`) for all resolution consumers | `market_resolutions.settlement_ts` is ISO text; v1 float() latent crash | **Implemented in replay module**; audit `resolution_settlement.py` queued |
 | S-5b5 | Effective-sample disclosure in replay report (distinct games/tickers alongside signal n) | 17 signals = 5 games; calibration buckets are paired-leg noise | **Implemented** in report rendering |
+
+## Session arena/bb4be05b (2026-12-29) — signal ROI ranking
+
+| ID | Suggestion | Evidence | Status |
+|---|---|---|---|
+| S-bb1 | One-command, plain-English ROI ranking with verdicts that need both the CI and the Holm test to agree | `savehumanity/signal_roi.py`; 20 tests in `tests/test_signal_roi__bb4be05b.py`; `--verify` returns match true | **Implemented & tested** |
+| S-bb2 | Read-only CI workflow that reruns the ROI tests and the committed-report check, with a job summary. Non-blocking for stale reports | `.github/workflows/signal-roi-verify__bb4be05b.yml` (no secrets) | **Implemented**; not yet run in Actions |
+| S-bb3 | Update `trades.status` to settled when a verified resolution exists for the trade's market (fixes L-bb1) | 7 trades in state `executed` with a verified result | Queued |
+| S-bb4 | Make the live cycle reject entries at or after `close_time`. The baseline engine already does this | `savehumanity/signal_roi.py` entry rules; live path not verified this session | Queued |
+| S-bb5 | Log exit fees on demo trades so net demo PnL is exact | Demo PnL in the report uses recorded PnL without a separate exit fee | Queued |
+| S-bb6 | Pre-register H1–H7 in the research notes before the next data pull, so the next result is a true test | `reports/SIGNAL_ROI_RESEARCH_NOTES__bb4be05b.md` §1 | Queued |

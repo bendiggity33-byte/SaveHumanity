@@ -1,0 +1,46 @@
+# Signal ROI ranking — reproducibility check (session arena/bb4be05b-savehumanity).
+# No secrets, no network beyond pip. Read-only: it recomputes the ranking from the
+# committed DB + tick CSVs and compares it with reports/signal_roi_ranking.json.
+# Non-blocking by design: a stale report (DB updated since the last regeneration) is
+# shown in the job summary and does not fail unrelated PRs.
+name: Signal ROI — reproducibility check
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Run ROI tests
+        run: python -m pytest tests/test_signal_roi__bb4be05b.py -q
+      - name: Recompute and verify committed ranking
+        id: verify
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m savehumanity.signal_roi --verify | tee /tmp/signal_roi_verify.json
+      - name: Job summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Signal ROI ranking — verification"
+            if [ "${{ steps.verify.outcome }}" = "success" ]; then
+              echo "Committed report matches the committed DB and tick CSVs."
+            else
+              echo "**Committed report is stale or inconsistent.** Regenerate with \`python -m savehumanity.signal_roi\` and commit reports/ + data/signal_roi_history.jsonl."
+            fi
+            echo '```json'
+            cat /tmp/signal_roi_verify.json 2>/dev/null || echo "(no output)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

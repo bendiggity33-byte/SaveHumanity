@@ -1,0 +1,3667 @@
+{
+  "boot_n": 1000,
+  "boot_seed": 20261229,
+  "csv_manifest": [
+    {
+      "file": "ticks__20261225T231618Z.csv",
+      "sha256": "79d6dd766a37847b9532bb1dea05c26e3e69ee0bfeae62698c6ec514c5714724"
+    },
+    {
+      "file": "ticks__20261225T235125Z.csv",
+      "sha256": "7fd2f68d1b935955a3242bbac62f7acf841e92ef26c91ae788276cfb629f22b5"
+    },
+    {
+      "file": "ticks__20261226T013634Z.csv",
+      "sha256": "2f99211c745ff611b809d86f5ece7df2446b1dad690c7ef2403f8e6e2a3f5210"
+    },
+    {
+      "file": "ticks__20261226T022328Z.csv",
+      "sha256": "efa5c37ed2c227a5d2f627462beeceb347d8e30acaa6a61fb36469cf4c27f224"
+    },
+    {
+      "file": "ticks__20261226T031139Z.csv",
+      "sha256": "2a6172450bb2e5a1169b9cb15465f84d7273478f28585d2a382969c79fdea4ae"
+    },
+    {
+      "file": "ticks__20261226T035748Z.csv",
+      "sha256": "400908f8a944d7cfa94a548650e6b1fff0abb4d0b7ed4f3997c78fb5dfb07f1c"
+    },
+    {
+      "file": "ticks__20261226T044428Z.csv",
+      "sha256": "8cdbba99fa8ca68ce1811c0437ee8f7bfd27a9e418a5f9db1e6dd397ce31907a"
+    },
+    {
+      "file": "ticks__20261226T060906Z.csv",
+      "sha256": "0ad107b08dc4111bda8a8c4970948a7c177cf48cf0e60b1e88b9e960af21cb56"
+    },
+    {
+      "file": "ticks__20261226T070532Z.csv",
+      "sha256": "7cbe72f2151562c20113877bd1579033a6d54b643aa58366c73c5b16d171f44d"
+    },
+    {
+      "file": "ticks__20261226T075759Z.csv",
+      "sha256": "27d6a7c3d6ba47c7c42fa4cb579131be2bac607c45889c0a507d8e5ff50421af"
+    },
+    {
+      "file": "ticks__20261226T084135Z.csv",
+      "sha256": "1a3fa8f172ecbea4f6907bcd60b7cfa2178a81358d6f2fcfb31dd6d9505b54dd"
+    },
+    {
+      "file": "ticks__20261226T091832Z.csv",
+      "sha256": "dfb0608a59150a47f25f75dfcd5485b72661236cd42f998e057d804cf4790b94"
+    },
+    {
+      "file": "ticks__20261226T095707Z.csv",
+      "sha256": "0837dc222e692f16fd586c64ef1b12c8e08211847c248190c5b823d23dd4da52"
+    },
+    {
+      "file": "ticks__20261226T113813Z.csv",
+      "sha256": "176e1f1e813d5743f94b81e056121e151e499781baac18cef19cb60d232608db"
+    },
+    {
+      "file": "ticks__20261226T121345Z.csv",
+      "sha256": "bc7d6eb2c5da0fb91a3bf955353ecb5416a20d78541c4d3c14a0c15c659207d0"
+    },
+    {
+      "file": "ticks__20261226T130604Z.csv",
+      "sha256": "d28aaad885aaa41087a554b8e600c1324242b33ec88623bd96d2f7d07c1b580a"
+    },
+    {
+      "file": "ticks__20261226T134809Z.csv",
+      "sha256": "3473c149dd6132169312bc92f6e6edeb822c61acaba38df7d15d2a13036f730b"
+    },
+    {
+      "file": "ticks__20261226T141905Z.csv",
+      "sha256": "085cc835a9e515c52de395caabc185869c86639f6295f346ad5e0ce9b8b0a97b"
+    },
+    {
+      "file": "ticks__20261226T145527Z.csv",
+      "sha256": "c1e30ef32abbdcf44ba50397fbc8ca29a30a3f8f823e210991a4bf2b745c905b"
+    },
+    {
+      "file": "ticks__20261226T160014Z.csv",
+      "sha256": "564779e7e9d8436dcdcc4d44d96bd6ea58bcde16dd1fa03c61fd56fc8e67c22e"
+    },
+    {
+      "file": "ticks__20261226T163642Z.csv",
+      "sha256": "47a2ac66aaa0f606a9747cfbbff9f0e64d93f64a01172880dc0f65ae97081e00"
+    },
+    {
+      "file": "ticks__20261226T171144Z.csv",
+      "sha256": "878c942a04d801030e7269d5fab2251f6db67571e371ce2f36a5b8d903332064"
+    },
+    {
+      "file": "ticks__20261226T174349Z.csv",
+      "sha256": "dfc32906c8487be9643bde259966a2a691930ab10a0d1f441975520636a6aaa7"
+    },
+    {
+      "file": "ticks__20261226T181417Z.csv",
+      "sha256": "0d188169b11ba5c1a5f55eb09b2e055a6d4d2dbad4860368f7b18507298c0687"
+    },
+    {
+      "file": "ticks__20261226T190038Z.csv",
+      "sha256": "4b891a8d59f8c8baa02abe1c4cf12f9468cc6384ec982db6e26b30773d4783a7"
+    },
+    {
+      "file": "ticks__20261226T193712Z.csv",
+      "sha256": "5275f97c43756187add058699cfda0d7dd0b3db6fc6f01d9d9188b215c8b9f7e"
+    },
+    {
+      "file": "ticks__20261226T200852Z.csv",
+      "sha256": "3a4da545b80f92f4520c7090bbc12cad883de4f9cf275fa81a3eddd4db1ccd0c"
+    },
+    {
+      "file": "ticks__20261226T204411Z.csv",
+      "sha256": "51b828642bc87ab5c18ff2342494f80d3e2087f2edc4b0e22e7c99c5bbe81409"
+    },
+    {
+      "file": "ticks__20261226T211625Z.csv",
+      "sha256": "2ca5a11038cd27d12a66a519a2b0aebc603761225ce787a18d06503a171e4bd0"
+    },
+    {
+      "file": "ticks__20261226T215305Z.csv",
+      "sha256": "19c7449a7ff25dfd641320fa4b40433d3f87e5ef84e8010574dadd32311d6c47"
+    },
+    {
+      "file": "ticks__20261226T222323Z.csv",
+      "sha256": "295c5a3a8e4438c23578f57060ee5ab1627cba418682792a9660ee82abf20e70"
+    },
+    {
+      "file": "ticks__20261226T225703Z.csv",
+      "sha256": "659a5da10eb9c1ac2cc5d5d2cb1cd44c89ac50ab8e3309c6d18abfb0cb2a842d"
+    },
+    {
+      "file": "ticks__20261226T232717Z.csv",
+      "sha256": "4bace3b2cbe235f0077d957d0c91a59f85700138a8f9e6429bfcd05f5d15bbe7"
+    },
+    {
+      "file": "ticks__20261226T235809Z.csv",
+      "sha256": "e03157f9183d00d42dcc508a64043538cb69cc86a52fd28583696e5b42a577e9"
+    },
+    {
+      "file": "ticks__20261227T005316Z.csv",
+      "sha256": "6ae4e300107fd00186afac9d8f12b76085e8b20f00a5cde2bd7af39a066c7c56"
+    },
+    {
+      "file": "ticks__20261227T014705Z.csv",
+      "sha256": "2b3a7bb1bc765055454c094b174136e79d2bb65f05b9794243579e6bd18f0b92"
+    },
+    {
+      "file": "ticks__20261227T023212Z.csv",
+      "sha256": "7ef8600b578e419f71b78af16304a468775b20c6f70114a93056f1066a03a1af"
+    },
+    {
+      "file": "ticks__20261227T032304Z.csv",
+      "sha256": "e12b81c76098e88f37df5e9aaaee76ebd978d5fa14d4fe5b71a3b2f340ffad77"
+    },
+    {
+      "file": "ticks__20261227T041746Z.csv",
+      "sha256": "0abb09b3843d8db42c309eda842ddd7645d59d66604f1c18ff586bf671683091"
+    },
+    {
+      "file": "ticks__20261227T050924Z.csv",
+      "sha256": "fa98863238421742bedbef72490ce41dfe4fa3e23b04414bef48cf07a66199a4"
+    },
+    {
+      "file": "ticks__20261227T055216Z.csv",
+      "sha256": "33a2a2562dd355870adbbdc8f00958c922d56a297fcc46420675e7118823e738"
+    },
+    {
+      "file": "ticks__20261227T063250Z.csv",
+      "sha256": "f263b37a970efe1a778ec623c60c48d51f7de864bdb5ac94124f3e46d7794e83"
+    },
+    {
+      "file": "ticks__20261227T073452Z.csv",
+      "sha256": "23e75e4ce58119ea17a414a0361c40287bb05d2522d72ebca5cadb01417e5352"
+    },
+    {
+      "file": "ticks__20261227T082100Z.csv",
+      "sha256": "2a95e2e684037cde320a3330a1403fab7f48b3ff0628321e829768bf6a775215"
+    },
+    {
+      "file": "ticks__20261227T094442Z.csv",
+      "sha256": "4d93b2ebe7adcecc4aa3f753be0acc7e50be175a708513bf72991acdcfe309bb"
+    },
+    {
+      "file": "ticks__20261227T102032Z.csv",
+      "sha256": "4d5926cce7df8462bd56dd7b373726ae917e066dc025e845c96f4b6372ad398d"
+    },
+    {
+      "file": "ticks__20261227T105531Z.csv",
+      "sha256": "b9f45f64d685521c14e3793bf6d6fdd04474d29c55eb257fedd4ebb74595529d"
+    },
+    {
+      "file": "ticks__20261227T113304Z.csv",
+      "sha256": "1e56379e48a4b53ea410868f326a28141b6e2b7d5f954fa06355e8c32579d201"
+    },
+    {
+      "file": "ticks__20261227T120926Z.csv",
+      "sha256": "7eb9eaf9f9bd7f0af455b0a8fb0b263f1f551fccb89f403b94554fa6c4323114"
+    },
+    {
+      "file": "ticks__20261227T125849Z.csv",
+      "sha256": "8b5568b4d4ec15c9d05f75a6ba67b67333f1fd14bd4e5b0e4bc05e383543c09c"
+    },
+    {
+      "file": "ticks__20261227T134500Z.csv",
+      "sha256": "119ae3a031c33c5f9acf721ae831d6bbd9544f2244b728290662cbc9dd053a51"
+    },
+    {
+      "file": "ticks__20261227T142010Z.csv",
+      "sha256": "173147fed033bc30a40fa6fdccb896ba575df8188a6a0874ecb6211940fe27f2"
+    },
+    {
+      "file": "ticks__20261227T145548Z.csv",
+      "sha256": "e2530ea12a1ad2fae6c9bc966b85736271a21d21a45430851400f55857f0fd3a"
+    },
+    {
+      "file": "ticks__20261227T152808Z.csv",
+      "sha256": "7e41283faf61129370c5c9e8c430c0375174dab598934cbff2ef8911eb338ebb"
+    },
+    {
+      "file": "ticks__20261227T160346Z.csv",
+      "sha256": "2769c50efb0ff3fa54f1690cb0d23732efc709ebb695cd678ba02676f786d906"
+    },
+    {
+      "file": "ticks__20261227T164034Z.csv",
+      "sha256": "59395360bb9efc73f11acf7c3c98745198446c22a2dc7ecea598520354d0b2d6"
+    },
+    {
+      "file": "ticks__20261227T171404Z.csv",
+      "sha256": "0647ab73f257eac15a18f4450fcf6b4d069629f003aedf2689cad930c857bbd1"
+    },
+    {
+      "file": "ticks__20261227T174753Z.csv",
+      "sha256": "3fe8e5cafa1104fa7cf988323a8487c75f1161932c35545518191d13a3e0dff7"
+    },
+    {
+      "file": "ticks__20261227T181819Z.csv",
+      "sha256": "24b1f67f4056e0b2af961bebeebb008219895d1c46d9f3d27a7c5fef39aa18ae"
+    },
+    {
+      "file": "ticks__20261227T190745Z.csv",
+      "sha256": "1c876fd4bc93be1c2608e44101a6351b89ed141fa06b0546a7f1f8b21bb09003"
+    },
+    {
+      "file": "ticks__20261227T194325Z.csv",
+      "sha256": "4a8b54b142d7becbf0d985ac7483ee7fe761b20a54a833669cb0e1a0d60b24cb"
+    },
+    {
+      "file": "ticks__20261227T205256Z.csv",
+      "sha256": "ee66b3a5a6ee771b75bc85cdcd8df8dfc767692658791725355c0f834e7f84e5"
+    },
+    {
+      "file": "ticks__20261227T212355Z.csv",
+      "sha256": "e42d3a4549d163ab2b8c5a5646909d9d4d07622b721263ab63218ef93cc41a6b"
+    },
+    {
+      "file": "ticks__20261227T223551Z.csv",
+      "sha256": "452c5ba8df78d7ee0830d2ca41ef55218d3c65ae60bbd3c8513ed796f975769a"
+    },
+    {
+      "file": "ticks__20261227T230943Z.csv",
+      "sha256": "95db8a149b590a79a3de02b45fecae97ce3a250c46454ed749b5061cd9076b58"
+    },
+    {
+      "file": "ticks__20261228T001624Z.csv",
+      "sha256": "fa2a493429b184c99def9c833bac01fd87d4958d0ae24b3824df87f75c2823cf"
+    },
+    {
+      "file": "ticks__20261228T013640Z.csv",
+      "sha256": "80e1b1cef4aa99abeab26d23e09ada2e182ad4197fa55a975540147f21aff4f2"
+    },
+    {
+      "file": "ticks__20261228T023046Z.csv",
+      "sha256": "f7dce4bc75b891c0c31e5035bb7af7009b2e0791d73a122ddbc0460af3c99701"
+    },
+    {
+      "file": "ticks__20261228T032434Z.csv",
+      "sha256": "5fd38f55a4c0e82488a78f82e36a97812b7d34b3264ca34df4c47cba86def0c2"
+    },
+    {
+      "file": "ticks__20261228T053919Z.csv",
+      "sha256": "90e5e365a5ea020329095ed839c62d44dd926c30e057e689e58b3f58ff05d70c"
+    },
+    {
+      "file": "ticks__20261228T080531Z.csv",
+      "sha256": "82a0ce03d49bd0716b6e8a519349a0fa8a0c3f474442a79c4dfddde6ad0be1d0"
+    },
+    {
+      "file": "ticks__20261228T090619Z.csv",
+      "sha256": "b4003e699355b030a72d9f68d0d802100610e5a696be8f011fb7792b86bcdb8a"
+    },
+    {
+      "file": "ticks__20261228T100530Z.csv",
+      "sha256": "932c13d257dbae2bd5c4c72fe97506fb82a955853ffc15e6841e805840883ecd"
+    },
+    {
+      "file": "ticks__20261228T105747Z.csv",
+      "sha256": "b0d54274026fa84325b75cb8ae43c44eedc7c631302aa00014eb265a355e5519"
+    },
+    {
+      "file": "ticks__20261228T123425Z.csv",
+      "sha256": "101872d195ead9ca5a5ed07ab55074a92ab30a1fa2425a6d823377b4efc2cc62"
+    },
+    {
+      "file": "ticks__20261228T134508Z.csv",
+      "sha256": "3cc617658dc7e9958846e01820a93563083a4f76ce96403e2ad88ee512ca86b7"
+    },
+    {
+      "file": "ticks__20261228T143742Z.csv",
+      "sha256": "eb106a63b44d6e3221161a56768f40c0dcde95ed029abc2b6561ebfb792e5075"
+    },
+    {
+      "file": "ticks__20261228T152724Z.csv",
+      "sha256": "942716891fcfcb44941994d4fdb871fc2bfb46083ba3e1efa6b21ce18b187580"
+    },
+    {
+      "file": "ticks__20261228T162023Z.csv",
+      "sha256": "942716891fcfcb44941994d4fdb871fc2bfb46083ba3e1efa6b21ce18b187580"
+    },
+    {
+      "file": "ticks__20261228T175859Z.csv",
+      "sha256": "942716891fcfcb44941994d4fdb871fc2bfb46083ba3e1efa6b21ce18b187580"
+    },
+    {
+      "file": "ticks__20261228T193411Z.csv",
+      "sha256": "942716891fcfcb44941994d4fdb871fc2bfb46083ba3e1efa6b21ce18b187580"
+    },
+    {
+      "file": "ticks__20261228T201600Z.csv",
+      "sha256": "942716891fcfcb44941994d4fdb871fc2bfb46083ba3e1efa6b21ce18b187580"
+    },
+    {
+      "file": "ticks__20261228T213825Z.csv",
+      "sha256": "942716891fcfcb44941994d4fdb871fc2bfb46083ba3e1efa6b21ce18b187580"
+    },
+    {
+      "file": "ticks__20261228T222058Z.csv",
+      "sha256": "942716891fcfcb44941994d4fdb871fc2bfb46083ba3e1efa6b21ce18b187580"
+    },
+    {
+      "file": "ticks__20261228T230105Z.csv",
+      "sha256": "942716891fcfcb44941994d4fdb871fc2bfb46083ba3e1efa6b21ce18b187580"
+    },
+    {
+      "file": "ticks__20261228T234123Z.csv",
+      "sha256": "942716891fcfcb44941994d4fdb871fc2bfb46083ba3e1efa6b21ce18b187580"
+    },
+    {
+      "file": "ticks__20261229T003110Z.csv",
+      "sha256": "942716891fcfcb44941994d4fdb871fc2bfb46083ba3e1efa6b21ce18b187580"
+    },
+    {
+      "file": "ticks__20261229T024845Z.csv",
+      "sha256": "942716891fcfcb44941994d4fdb871fc2bfb46083ba3e1efa6b21ce18b187580"
+    }
+  ],
+  "data_quality": {
+    "csv_price_snapshot_files": 88,
+    "duplicates_collapsed": 24,
+    "invalid_rows_skipped": 0,
+    "model_rows_total": 297,
+    "no_gate_rows": 0,
+    "price_ticks_after_close": 10,
+    "price_ticks_on_resolved_markets": 857,
+    "raw_resolved_rows": 51,
+    "resolved_markets": 4160,
+    "resolved_markets_with_kalshi_ticks": 154,
+    "resolved_markets_with_pre_close_tick": 154,
+    "trade_ids_status_not_updated": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "trades_open_unresolved": 15,
+    "trades_total": 24,
+    "trades_verified_but_status_not_updated": 7
+  },
+  "db_path": "data/savehumanity.db",
+  "db_sha256": "dd56cf124df0bd120a28f2bedb849831054994aa1612ae94c5e2eb269fb3a24c",
+  "demo_trade_reconciliation": [
+    {
+      "contracts": 125,
+      "entry_price": 0.02,
+      "exit_reason": "HARD_STOP",
+      "hold_to_settlement_pnl_usd": -2.5,
+      "recorded_pnl_usd": -1.25,
+      "side": "yes",
+      "status_recorded": "closed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+      "trade_id": 1,
+      "treatment": "RECORDED_REALIZED",
+      "verified_result": "no"
+    },
+    {
+      "contracts": 6,
+      "entry_price": 0.39,
+      "exit_reason": "THESIS_INVALIDATED",
+      "hold_to_settlement_pnl_usd": 3.66,
+      "recorded_pnl_usd": 0.66,
+      "side": "yes",
+      "status_recorded": "closed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+      "trade_id": 2,
+      "treatment": "RECORDED_REALIZED",
+      "verified_result": "yes"
+    },
+    {
+      "contracts": 6,
+      "entry_price": 0.36,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": -2.16,
+      "recorded_pnl_usd": null,
+      "side": "yes",
+      "status_recorded": "executed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+      "trade_id": 3,
+      "treatment": "VERIFIED_SETTLEMENT",
+      "verified_result": "no"
+    },
+    {
+      "contracts": 10,
+      "entry_price": 0.25,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": -2.5,
+      "recorded_pnl_usd": null,
+      "side": "yes",
+      "status_recorded": "executed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+      "trade_id": 4,
+      "treatment": "VERIFIED_SETTLEMENT",
+      "verified_result": "no"
+    },
+    {
+      "contracts": 6,
+      "entry_price": 0.37,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": 3.78,
+      "recorded_pnl_usd": null,
+      "side": "yes",
+      "status_recorded": "executed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+      "trade_id": 5,
+      "treatment": "VERIFIED_SETTLEMENT",
+      "verified_result": "yes"
+    },
+    {
+      "contracts": 8,
+      "entry_price": 0.29,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": -2.32,
+      "recorded_pnl_usd": null,
+      "side": "yes",
+      "status_recorded": "executed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+      "trade_id": 6,
+      "treatment": "VERIFIED_SETTLEMENT",
+      "verified_result": "no"
+    },
+    {
+      "contracts": 7,
+      "entry_price": 0.35,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": 4.55,
+      "recorded_pnl_usd": null,
+      "side": "yes",
+      "status_recorded": "executed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+      "trade_id": 7,
+      "treatment": "VERIFIED_SETTLEMENT",
+      "verified_result": "yes"
+    },
+    {
+      "contracts": 9,
+      "entry_price": 0.27,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": -2.43,
+      "recorded_pnl_usd": null,
+      "side": "yes",
+      "status_recorded": "executed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+      "trade_id": 8,
+      "treatment": "VERIFIED_SETTLEMENT",
+      "verified_result": "no"
+    },
+    {
+      "contracts": 8,
+      "entry_price": 0.29,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": 5.68,
+      "recorded_pnl_usd": null,
+      "side": "yes",
+      "status_recorded": "executed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+      "trade_id": 9,
+      "treatment": "VERIFIED_SETTLEMENT",
+      "verified_result": "yes"
+    },
+    {
+      "contracts": 11,
+      "entry_price": 0.21,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": null,
+      "recorded_pnl_usd": null,
+      "side": "yes",
+      "status_recorded": "executed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+      "trade_id": 10,
+      "treatment": "OPEN_EXPOSURE_UNRESOLVED",
+      "verified_result": null
+    },
+    {
+      "contracts": 14,
+      "entry_price": 0.35,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": null,
+      "recorded_pnl_usd": null,
+      "side": "yes",
+      "status_recorded": "executed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+      "trade_id": 11,
+      "treatment": "OPEN_EXPOSURE_UNRESOLVED",
+      "verified_result": null
+    },
+    {
+      "contracts": 10,
+      "entry_price": 0.47,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": null,
+      "recorded_pnl_usd": null,
+      "side": "yes",
+      "status_recorded": "executed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+      "trade_id": 12,
+      "treatment": "OPEN_EXPOSURE_UNRESOLVED",
+      "verified_result": null
+    },
+    {
+      "contracts": 20,
+      "entry_price": 0.24,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": null,
+      "recorded_pnl_usd": null,
+      "side": "yes",
+      "status_recorded": "executed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "ticker": "KXNBAGAME-26DEC29PHISAC-SAC",
+      "trade_id": 13,
+      "treatment": "OPEN_EXPOSURE_UNRESOLVED",
+      "verified_result": null
+    },
+    {
+      "contracts": 40,
+      "entry_price": 0.25,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": null,
+      "recorded_pnl_usd": null,
+      "side": "yes",
+      "status_recorded": "executed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+      "trade_id": 14,
+      "treatment": "OPEN_EXPOSURE_UNRESOLVED",
+      "verified_result": null
+    },
+    {
+      "contracts": 17,
+      "entry_price": 0.28,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": null,
+      "recorded_pnl_usd": null,
+      "side": "yes",
+      "status_recorded": "executed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "ticker": "KXNBAGAME-26DEC31MILATL-MIL",
+      "trade_id": 15,
+      "treatment": "OPEN_EXPOSURE_UNRESOLVED",
+      "verified_result": null
+    },
+    {
+      "contracts": 10,
+      "entry_price": 0.5,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": null,
+      "recorded_pnl_usd": null,
+      "side": "yes",
+      "status_recorded": "executed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
+      "trade_id": 16,
+      "treatment": "OPEN_EXPOSURE_UNRESOLVED",
+      "verified_result": null
+    },
+    {
+      "contracts": 40,
+      "entry_price": 0.25,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": null,
+      "recorded_pnl_usd": null,
+      "side": "yes",
+      "status_recorded": "executed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "ticker": "KXNBAGAME-26DEC31LACCLE-LAC",
+      "trade_id": 17,
+      "treatment": "OPEN_EXPOSURE_UNRESOLVED",
+      "verified_result": null
+    },
+    {
+      "contracts": 5,
+      "entry_price": 0.45,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": null,
+      "recorded_pnl_usd": null,
+      "side": "no",
+      "status_recorded": "resting",
+      "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+      "ticker": "KXNBAGAME-26DEC29MIADAL-DAL",
+      "trade_id": 18,
+      "treatment": "OPEN_EXPOSURE_UNRESOLVED",
+      "verified_result": null
+    },
+    {
+      "contracts": 5,
+      "entry_price": 0.47,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": null,
+      "recorded_pnl_usd": null,
+      "side": "yes",
+      "status_recorded": "resting",
+      "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+      "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+      "trade_id": 19,
+      "treatment": "OPEN_EXPOSURE_UNRESOLVED",
+      "verified_result": null
+    },
+    {
+      "contracts": 4,
+      "entry_price": 0.55,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": null,
+      "recorded_pnl_usd": null,
+      "side": "no",
+      "status_recorded": "resting",
+      "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+      "ticker": "KXNBAGAME-27JAN03MEMORL-MEM",
+      "trade_id": 20,
+      "treatment": "OPEN_EXPOSURE_UNRESOLVED",
+      "verified_result": null
+    },
+    {
+      "contracts": 5,
+      "entry_price": 0.5,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": null,
+      "recorded_pnl_usd": null,
+      "side": "no",
+      "status_recorded": "resting",
+      "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+      "ticker": "KXNBAGAME-26DEC31ORLIND-IND",
+      "trade_id": 21,
+      "treatment": "OPEN_EXPOSURE_UNRESOLVED",
+      "verified_result": null
+    },
+    {
+      "contracts": 5,
+      "entry_price": 0.5,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": null,
+      "recorded_pnl_usd": null,
+      "side": "yes",
+      "status_recorded": "resting",
+      "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+      "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
+      "trade_id": 22,
+      "treatment": "OPEN_EXPOSURE_UNRESOLVED",
+      "verified_result": null
+    },
+    {
+      "contracts": 4,
+      "entry_price": 0.52,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": null,
+      "recorded_pnl_usd": null,
+      "side": "no",
+      "status_recorded": "resting",
+      "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+      "ticker": "KXNBAGAME-26DEC31MIAOKC-MIA",
+      "trade_id": 23,
+      "treatment": "OPEN_EXPOSURE_UNRESOLVED",
+      "verified_result": null
+    },
+    {
+      "contracts": 13,
+      "entry_price": 0.19,
+      "exit_reason": null,
+      "hold_to_settlement_pnl_usd": null,
+      "recorded_pnl_usd": null,
+      "side": "yes",
+      "status_recorded": "resting",
+      "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+      "ticker": "KXNBAGAME-26DEC28MINDEN-DEN",
+      "trade_id": 24,
+      "treatment": "OPEN_EXPOSURE_UNRESOLVED",
+      "verified_result": null
+    }
+  ],
+  "generated_at": "2026-12-29T06:16:35Z",
+  "horizons_s": [
+    300,
+    1800,
+    3600,
+    21600,
+    86400
+  ],
+  "inputs_sha256": "9a83b4fbcea0cadadeafe4f54c64e51e2ceb05f6b39024d7406e68e8476c7670",
+  "min_ranked_n": 30,
+  "min_stale_tolerance_s": 1800,
+  "ranking": {
+    "by_category": {
+      "DEMO_TRADE \u00b7 SH-STRAT-005-market-slate-neutral-fullgame-v1 \u00b7 EXECUTED \u00b7 NBA": {
+        "avg_entry_price": 0.2878,
+        "cost_sum": 22.3041,
+        "ev_per_bet": 0.3273,
+        "event_pnl_sd": 3.3553,
+        "losses": 5,
+        "max_drawdown": 4.9896,
+        "n": 9,
+        "n_events": 9,
+        "n_raw": 9,
+        "net_pnl_per_contract_sum": 2.9459,
+        "risk_reward": 1.576,
+        "roi": 0.1321,
+        "roi_ci95_event_cluster": [
+          -0.6323,
+          1.0849
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": 0.293,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.4444,
+        "win_rate_ci95_bet_level": [
+          0.1888,
+          0.7333
+        ],
+        "wins": 4
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_NO@1d \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.5053,
+        "cost_sum": 19.7606,
+        "ev_per_bet": -0.02,
+        "event_pnl_sd": 0.0077,
+        "losses": 19,
+        "max_drawdown": 1.8406,
+        "n": 38,
+        "n_events": 19,
+        "n_raw": 38,
+        "net_pnl_per_contract_sum": -0.7606,
+        "risk_reward": 0.907,
+        "roi": -0.0385,
+        "roi_ci95_event_cluster": [
+          -0.0416,
+          -0.0354
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -22.777,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.3485,
+          0.6515
+        ],
+        "wins": 19
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_NO@1d \u00b7 BASELINE \u00b7 NCAA Football": {
+        "avg_entry_price": 0.4767,
+        "cost_sum": 2.9473,
+        "ev_per_bet": -0.1579,
+        "event_pnl_sd": 0.2077,
+        "losses": 4,
+        "max_drawdown": 1.1745,
+        "n": 6,
+        "n_events": 4,
+        "n_raw": 6,
+        "net_pnl_per_contract_sum": -0.9473,
+        "risk_reward": 0.676,
+        "roi": -0.3214,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -2.28,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.3333,
+        "win_rate_ci95_bet_level": [
+          0.0968,
+          0.7
+        ],
+        "wins": 2
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_NO@1d \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.5055,
+        "cost_sum": 11.4647,
+        "ev_per_bet": -0.0211,
+        "event_pnl_sd": 0.0085,
+        "losses": 11,
+        "max_drawdown": 1.6543,
+        "n": 22,
+        "n_events": 11,
+        "n_raw": 22,
+        "net_pnl_per_contract_sum": -0.4647,
+        "risk_reward": 0.903,
+        "roi": -0.0405,
+        "roi_ci95_event_cluster": [
+          -0.0449,
+          -0.036
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -16.457,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.3072,
+          0.6928
+        ],
+        "wins": 11
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_NO@1h \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.4897,
+        "cost_sum": 14.461,
+        "ev_per_bet": -0.0159,
+        "event_pnl_sd": 0.018,
+        "losses": 15,
+        "max_drawdown": 1.716,
+        "n": 29,
+        "n_events": 15,
+        "n_raw": 29,
+        "net_pnl_per_contract_sum": -0.461,
+        "risk_reward": 0.947,
+        "roi": -0.0319,
+        "roi_ci95_event_cluster": [
+          -0.0407,
+          -0.0236
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -6.596,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.4828,
+        "win_rate_ci95_bet_level": [
+          0.3139,
+          0.6557
+        ],
+        "wins": 14
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_NO@1h \u00b7 BASELINE \u00b7 NCAA Football": {
+        "avg_entry_price": 0.51,
+        "cost_sum": 1.0505,
+        "ev_per_bet": -0.0253,
+        "event_pnl_sd": null,
+        "losses": 1,
+        "max_drawdown": 0.3455,
+        "n": 2,
+        "n_events": 1,
+        "n_raw": 2,
+        "net_pnl_per_contract_sum": -0.0505,
+        "risk_reward": 0.854,
+        "roi": -0.0481,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": null,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.0945,
+          0.9055
+        ],
+        "wins": 1
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_NO@1h \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.505,
+        "cost_sum": 5.144,
+        "ev_per_bet": -0.0144,
+        "event_pnl_sd": 0.0124,
+        "losses": 5,
+        "max_drawdown": 0.5475,
+        "n": 10,
+        "n_events": 5,
+        "n_raw": 10,
+        "net_pnl_per_contract_sum": -0.144,
+        "risk_reward": 0.87,
+        "roi": -0.028,
+        "roi_ci95_event_cluster": [
+          -0.036,
+          -0.0186
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -5.199,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.2366,
+          0.7634
+        ],
+        "wins": 5
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_NO@30m \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.4433,
+        "cost_sum": 4.1033,
+        "ev_per_bet": 0.0996,
+        "event_pnl_sd": 0.4532,
+        "losses": 4,
+        "max_drawdown": 1.1177,
+        "n": 9,
+        "n_events": 5,
+        "n_raw": 9,
+        "net_pnl_per_contract_sum": 0.8967,
+        "risk_reward": 1.255,
+        "roi": 0.2185,
+        "roi_ci95_event_cluster": [
+          -0.0332,
+          1.3948
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": 0.885,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5556,
+        "win_rate_ci95_bet_level": [
+          0.2667,
+          0.8112
+        ],
+        "wins": 5
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_NO@30m \u00b7 BASELINE \u00b7 NCAA Football": {
+        "avg_entry_price": 0.01,
+        "cost_sum": 0.0214,
+        "ev_per_bet": -0.0107,
+        "event_pnl_sd": 0.0,
+        "losses": 2,
+        "max_drawdown": 0.0214,
+        "n": 2,
+        "n_events": 2,
+        "n_raw": 2,
+        "net_pnl_per_contract_sum": -0.0214,
+        "risk_reward": null,
+        "roi": -1.0,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": null,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.0,
+        "win_rate_ci95_bet_level": [
+          0.0,
+          0.6576
+        ],
+        "wins": 0
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_NO@30m \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.3433,
+        "cost_sum": 1.0636,
+        "ev_per_bet": -0.0212,
+        "event_pnl_sd": 0.0147,
+        "losses": 2,
+        "max_drawdown": 0.6874,
+        "n": 3,
+        "n_events": 2,
+        "n_raw": 3,
+        "net_pnl_per_contract_sum": -0.0636,
+        "risk_reward": 1.815,
+        "roi": -0.0598,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -3.058,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.3333,
+        "win_rate_ci95_bet_level": [
+          0.0615,
+          0.7923
+        ],
+        "wins": 1
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_NO@5m \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.01,
+        "cost_sum": 0.0642,
+        "ev_per_bet": -0.0107,
+        "event_pnl_sd": 0.0,
+        "losses": 6,
+        "max_drawdown": 0.0642,
+        "n": 6,
+        "n_events": 6,
+        "n_raw": 6,
+        "net_pnl_per_contract_sum": -0.0642,
+        "risk_reward": null,
+        "roi": -1.0,
+        "roi_ci95_event_cluster": [
+          -1.0,
+          -1.0
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": null,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.0,
+        "win_rate_ci95_bet_level": [
+          0.0,
+          0.3903
+        ],
+        "wins": 0
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_NO@5m \u00b7 BASELINE \u00b7 NCAA Football": {
+        "avg_entry_price": 0.01,
+        "cost_sum": 0.0107,
+        "ev_per_bet": -0.0107,
+        "event_pnl_sd": null,
+        "losses": 1,
+        "max_drawdown": 0.0107,
+        "n": 1,
+        "n_events": 1,
+        "n_raw": 1,
+        "net_pnl_per_contract_sum": -0.0107,
+        "risk_reward": null,
+        "roi": -1.0,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": null,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.0,
+        "win_rate_ci95_bet_level": [
+          0.0,
+          0.7935
+        ],
+        "wins": 0
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_NO@5m \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.2957,
+        "cost_sum": 2.1036,
+        "ev_per_bet": -0.0148,
+        "event_pnl_sd": 0.0112,
+        "losses": 5,
+        "max_drawdown": 0.7773,
+        "n": 7,
+        "n_events": 5,
+        "n_raw": 7,
+        "net_pnl_per_contract_sum": -0.1036,
+        "risk_reward": 2.184,
+        "roi": -0.0492,
+        "roi_ci95_event_cluster": [
+          -1.0,
+          -0.0291
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -4.127,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.2857,
+        "win_rate_ci95_bet_level": [
+          0.0822,
+          0.6411
+        ],
+        "wins": 2
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_NO@5m \u00b7 BASELINE \u00b7 Other": {
+        "avg_entry_price": 0.7,
+        "cost_sum": 1.4294,
+        "ev_per_bet": -0.2147,
+        "event_pnl_sd": null,
+        "losses": 1,
+        "max_drawdown": 0.7147,
+        "n": 2,
+        "n_events": 1,
+        "n_raw": 2,
+        "net_pnl_per_contract_sum": -0.4294,
+        "risk_reward": 0.399,
+        "roi": -0.3004,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": null,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.0945,
+          0.9055
+        ],
+        "wins": 1
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_NO@6h \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.5048,
+        "cost_sum": 21.8181,
+        "ev_per_bet": -0.0195,
+        "event_pnl_sd": 0.0079,
+        "losses": 21,
+        "max_drawdown": 1.8978,
+        "n": 42,
+        "n_events": 21,
+        "n_raw": 42,
+        "net_pnl_per_contract_sum": -0.8181,
+        "risk_reward": 0.914,
+        "roi": -0.0375,
+        "roi_ci95_event_cluster": [
+          -0.0404,
+          -0.0345
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -22.731,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.3553,
+          0.6447
+        ],
+        "wins": 21
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_NO@6h \u00b7 BASELINE \u00b7 NCAA Football": {
+        "avg_entry_price": 0.505,
+        "cost_sum": 3.1208,
+        "ev_per_bet": -0.0201,
+        "event_pnl_sd": 0.003,
+        "losses": 3,
+        "max_drawdown": 0.7535,
+        "n": 6,
+        "n_events": 3,
+        "n_raw": 6,
+        "net_pnl_per_contract_sum": -0.1208,
+        "risk_reward": 0.919,
+        "roi": -0.0387,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -23.641,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.1876,
+          0.8124
+        ],
+        "wins": 3
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_NO@6h \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.5071,
+        "cost_sum": 12.5453,
+        "ev_per_bet": -0.0227,
+        "event_pnl_sd": 0.0091,
+        "losses": 12,
+        "max_drawdown": 1.6634,
+        "n": 24,
+        "n_events": 12,
+        "n_raw": 24,
+        "net_pnl_per_contract_sum": -0.5453,
+        "risk_reward": 0.894,
+        "roi": -0.0435,
+        "roi_ci95_event_cluster": [
+          -0.0482,
+          -0.0391
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -17.209,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.3143,
+          0.6857
+        ],
+        "wins": 12
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_YES@1d \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.5071,
+        "cost_sum": 19.8303,
+        "ev_per_bet": -0.0219,
+        "event_pnl_sd": 0.0092,
+        "losses": 19,
+        "max_drawdown": 1.556,
+        "n": 38,
+        "n_events": 19,
+        "n_raw": 38,
+        "net_pnl_per_contract_sum": -0.8303,
+        "risk_reward": 0.9,
+        "roi": -0.0419,
+        "roi_ci95_event_cluster": [
+          -0.0453,
+          -0.0379
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -20.65,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.3485,
+          0.6515
+        ],
+        "wins": 19
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_YES@1d \u00b7 BASELINE \u00b7 NCAA Football": {
+        "avg_entry_price": 0.505,
+        "cost_sum": 1.036,
+        "ev_per_bet": -0.018,
+        "event_pnl_sd": null,
+        "losses": 1,
+        "max_drawdown": 0.2632,
+        "n": 2,
+        "n_events": 1,
+        "n_raw": 2,
+        "net_pnl_per_contract_sum": -0.036,
+        "risk_reward": 0.863,
+        "roi": -0.0347,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": null,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.0945,
+          0.9055
+        ],
+        "wins": 1
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_YES@1d \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.5064,
+        "cost_sum": 11.4844,
+        "ev_per_bet": -0.022,
+        "event_pnl_sd": 0.0093,
+        "losses": 11,
+        "max_drawdown": 1.0933,
+        "n": 22,
+        "n_events": 11,
+        "n_raw": 22,
+        "net_pnl_per_contract_sum": -0.4844,
+        "risk_reward": 0.899,
+        "roi": -0.0422,
+        "roi_ci95_event_cluster": [
+          -0.0472,
+          -0.0376
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -15.689,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.3072,
+          0.6928
+        ],
+        "wins": 11
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_YES@1h \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.4886,
+        "cost_sum": 14.4313,
+        "ev_per_bet": -0.0149,
+        "event_pnl_sd": 0.0129,
+        "losses": 15,
+        "max_drawdown": 1.0257,
+        "n": 29,
+        "n_events": 15,
+        "n_raw": 29,
+        "net_pnl_per_contract_sum": -0.4313,
+        "risk_reward": 0.955,
+        "roi": -0.0299,
+        "roi_ci95_event_cluster": [
+          -0.0358,
+          -0.0235
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -8.647,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.4828,
+        "win_rate_ci95_bet_level": [
+          0.3139,
+          0.6557
+        ],
+        "wins": 14
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_YES@1h \u00b7 BASELINE \u00b7 NCAA Football": {
+        "avg_entry_price": 0.5,
+        "cost_sum": 1.0306,
+        "ev_per_bet": -0.0153,
+        "event_pnl_sd": null,
+        "losses": 1,
+        "max_drawdown": 0.3353,
+        "n": 2,
+        "n_events": 1,
+        "n_raw": 2,
+        "net_pnl_per_contract_sum": -0.0306,
+        "risk_reward": 0.909,
+        "roi": -0.0297,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": null,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.0945,
+          0.9055
+        ],
+        "wins": 1
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_YES@1h \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.505,
+        "cost_sum": 5.144,
+        "ev_per_bet": -0.0144,
+        "event_pnl_sd": 0.0124,
+        "losses": 5,
+        "max_drawdown": 0.8641,
+        "n": 10,
+        "n_events": 5,
+        "n_raw": 10,
+        "net_pnl_per_contract_sum": -0.144,
+        "risk_reward": 0.87,
+        "roi": -0.028,
+        "roi_ci95_event_cluster": [
+          -0.036,
+          -0.0186
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -5.199,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.2366,
+          0.7634
+        ],
+        "wins": 5
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_YES@30m \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.5138,
+        "cost_sum": 4.2228,
+        "ev_per_bet": -0.0278,
+        "event_pnl_sd": 0.035,
+        "losses": 4,
+        "max_drawdown": 0.6464,
+        "n": 8,
+        "n_events": 4,
+        "n_raw": 8,
+        "net_pnl_per_contract_sum": -0.2228,
+        "risk_reward": 0.864,
+        "roi": -0.0528,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -3.187,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.2152,
+          0.7848
+        ],
+        "wins": 4
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_YES@30m \u00b7 BASELINE \u00b7 NCAA Football": {
+        "avg_entry_price": 0.02,
+        "cost_sum": 0.0428,
+        "ev_per_bet": -0.0214,
+        "event_pnl_sd": 0.0151,
+        "losses": 2,
+        "max_drawdown": 0.0428,
+        "n": 2,
+        "n_events": 2,
+        "n_raw": 2,
+        "net_pnl_per_contract_sum": -0.0428,
+        "risk_reward": null,
+        "roi": -1.0,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -2.0,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.0,
+        "win_rate_ci95_bet_level": [
+          0.0,
+          0.6576
+        ],
+        "wins": 0
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_YES@30m \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.3433,
+        "cost_sum": 1.0631,
+        "ev_per_bet": -0.021,
+        "event_pnl_sd": 0.0295,
+        "losses": 2,
+        "max_drawdown": 0.666,
+        "n": 3,
+        "n_events": 2,
+        "n_raw": 3,
+        "net_pnl_per_contract_sum": -0.0631,
+        "risk_reward": 1.814,
+        "roi": -0.0594,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -1.513,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.3333,
+        "win_rate_ci95_bet_level": [
+          0.0615,
+          0.7923
+        ],
+        "wins": 1
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_YES@5m \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.0133,
+        "cost_sum": 0.0856,
+        "ev_per_bet": -0.0143,
+        "event_pnl_sd": 0.0055,
+        "losses": 6,
+        "max_drawdown": 0.0856,
+        "n": 6,
+        "n_events": 6,
+        "n_raw": 6,
+        "net_pnl_per_contract_sum": -0.0856,
+        "risk_reward": null,
+        "roi": -1.0,
+        "roi_ci95_event_cluster": [
+          -1.0,
+          -1.0
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -6.325,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.0,
+        "win_rate_ci95_bet_level": [
+          0.0,
+          0.3903
+        ],
+        "wins": 0
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_YES@5m \u00b7 BASELINE \u00b7 NCAA Football": {
+        "avg_entry_price": 0.03,
+        "cost_sum": 0.0321,
+        "ev_per_bet": -0.0321,
+        "event_pnl_sd": null,
+        "losses": 1,
+        "max_drawdown": 0.0321,
+        "n": 1,
+        "n_events": 1,
+        "n_raw": 1,
+        "net_pnl_per_contract_sum": -0.0321,
+        "risk_reward": null,
+        "roi": -1.0,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": null,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.0,
+        "win_rate_ci95_bet_level": [
+          0.0,
+          0.7935
+        ],
+        "wins": 0
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_YES@5m \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.2914,
+        "cost_sum": 2.0729,
+        "ev_per_bet": -0.0104,
+        "event_pnl_sd": 0.0135,
+        "losses": 5,
+        "max_drawdown": 0.7652,
+        "n": 7,
+        "n_events": 5,
+        "n_raw": 7,
+        "net_pnl_per_contract_sum": -0.0729,
+        "risk_reward": 2.271,
+        "roi": -0.0352,
+        "roi_ci95_event_cluster": [
+          -1.0,
+          -0.0098
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -2.409,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.2857,
+        "win_rate_ci95_bet_level": [
+          0.0822,
+          0.6411
+        ],
+        "wins": 2
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_YES@5m \u00b7 BASELINE \u00b7 Other": {
+        "avg_entry_price": 0.7,
+        "cost_sum": 1.4294,
+        "ev_per_bet": -0.2147,
+        "event_pnl_sd": null,
+        "losses": 1,
+        "max_drawdown": 0.7147,
+        "n": 2,
+        "n_events": 1,
+        "n_raw": 2,
+        "net_pnl_per_contract_sum": -0.4294,
+        "risk_reward": 0.399,
+        "roi": -0.3004,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": null,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.0945,
+          0.9055
+        ],
+        "wins": 1
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_YES@6h \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.5064,
+        "cost_sum": 21.888,
+        "ev_per_bet": -0.0211,
+        "event_pnl_sd": 0.0092,
+        "losses": 21,
+        "max_drawdown": 1.6895,
+        "n": 42,
+        "n_events": 21,
+        "n_raw": 42,
+        "net_pnl_per_contract_sum": -0.888,
+        "risk_reward": 0.907,
+        "roi": -0.0406,
+        "roi_ci95_event_cluster": [
+          -0.044,
+          -0.0369
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -21.089,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.3553,
+          0.6447
+        ],
+        "wins": 21
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_YES@6h \u00b7 BASELINE \u00b7 NCAA Football": {
+        "avg_entry_price": 0.505,
+        "cost_sum": 3.1208,
+        "ev_per_bet": -0.0201,
+        "event_pnl_sd": 0.003,
+        "losses": 3,
+        "max_drawdown": 1.2005,
+        "n": 6,
+        "n_events": 3,
+        "n_raw": 6,
+        "net_pnl_per_contract_sum": -0.1208,
+        "risk_reward": 0.919,
+        "roi": -0.0387,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -23.641,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.1876,
+          0.8124
+        ],
+        "wins": 3
+      },
+      "MARKET_BASELINE \u00b7 MKT_BUY_YES@6h \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.505,
+        "cost_sum": 12.4949,
+        "ev_per_bet": -0.0206,
+        "event_pnl_sd": 0.0059,
+        "losses": 12,
+        "max_drawdown": 1.0843,
+        "n": 24,
+        "n_events": 12,
+        "n_raw": 24,
+        "net_pnl_per_contract_sum": -0.4949,
+        "risk_reward": 0.904,
+        "roi": -0.0396,
+        "roi_ci95_event_cluster": [
+          -0.0425,
+          -0.0368
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -24.049,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.3143,
+          0.6857
+        ],
+        "wins": 12
+      },
+      "MARKET_BASELINE \u00b7 MKT_FAVORITE@1d \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.6782,
+        "cost_sum": 26.3251,
+        "ev_per_bet": 0.0967,
+        "event_pnl_sd": 0.8917,
+        "losses": 8,
+        "max_drawdown": 2.9338,
+        "n": 38,
+        "n_events": 19,
+        "n_raw": 38,
+        "net_pnl_per_contract_sum": 3.6749,
+        "risk_reward": 0.436,
+        "roi": 0.1396,
+        "roi_ci95_event_cluster": [
+          -0.1396,
+          0.4074
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": 0.946,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.7895,
+        "win_rate_ci95_bet_level": [
+          0.6365,
+          0.8893
+        ],
+        "wins": 30
+      },
+      "MARKET_BASELINE \u00b7 MKT_FAVORITE@1d \u00b7 BASELINE \u00b7 NCAA Football": {
+        "avg_entry_price": 0.76,
+        "cost_sum": 1.5456,
+        "ev_per_bet": 0.2272,
+        "event_pnl_sd": null,
+        "losses": 0,
+        "max_drawdown": 0.0,
+        "n": 2,
+        "n_events": 1,
+        "n_raw": 2,
+        "net_pnl_per_contract_sum": 0.4544,
+        "risk_reward": null,
+        "roi": 0.294,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": null,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 1.0,
+        "win_rate_ci95_bet_level": [
+          0.3424,
+          1.0
+        ],
+        "wins": 2
+      },
+      "MARKET_BASELINE \u00b7 MKT_FAVORITE@1d \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.6541,
+        "cost_sum": 14.7318,
+        "ev_per_bet": 0.1486,
+        "event_pnl_sd": 0.8433,
+        "losses": 4,
+        "max_drawdown": 1.5456,
+        "n": 22,
+        "n_events": 11,
+        "n_raw": 22,
+        "net_pnl_per_contract_sum": 3.2682,
+        "risk_reward": 0.484,
+        "roi": 0.2218,
+        "roi_ci95_event_cluster": [
+          -0.1799,
+          0.5339
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": 1.169,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.8182,
+        "win_rate_ci95_bet_level": [
+          0.6148,
+          0.9269
+        ],
+        "wins": 18
+      },
+      "MARKET_BASELINE \u00b7 MKT_FAVORITE@1h \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.8186,
+        "cost_sum": 23.1725,
+        "ev_per_bet": -0.0419,
+        "event_pnl_sd": 0.7606,
+        "losses": 6,
+        "max_drawdown": 2.2387,
+        "n": 28,
+        "n_events": 14,
+        "n_raw": 28,
+        "net_pnl_per_contract_sum": -1.1725,
+        "risk_reward": 0.197,
+        "roi": -0.0506,
+        "roi_ci95_event_cluster": [
+          -0.2982,
+          0.1512
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -0.412,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.7857,
+        "win_rate_ci95_bet_level": [
+          0.6046,
+          0.8979
+        ],
+        "wins": 22
+      },
+      "MARKET_BASELINE \u00b7 MKT_FAVORITE@1h \u00b7 BASELINE \u00b7 NCAA Football": {
+        "avg_entry_price": 0.685,
+        "cost_sum": 1.4003,
+        "ev_per_bet": 0.2999,
+        "event_pnl_sd": null,
+        "losses": 0,
+        "max_drawdown": 0.0,
+        "n": 2,
+        "n_events": 1,
+        "n_raw": 2,
+        "net_pnl_per_contract_sum": 0.5997,
+        "risk_reward": null,
+        "roi": 0.4283,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": null,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 1.0,
+        "win_rate_ci95_bet_level": [
+          0.3424,
+          1.0
+        ],
+        "wins": 2
+      },
+      "MARKET_BASELINE \u00b7 MKT_FAVORITE@1h \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.808,
+        "cost_sum": 8.1718,
+        "ev_per_bet": -0.0172,
+        "event_pnl_sd": 0.6119,
+        "losses": 2,
+        "max_drawdown": 1.095,
+        "n": 10,
+        "n_events": 5,
+        "n_raw": 10,
+        "net_pnl_per_contract_sum": -0.1718,
+        "risk_reward": 0.211,
+        "roi": -0.021,
+        "roi_ci95_event_cluster": [
+          -0.4145,
+          0.202
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -0.126,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.8,
+        "win_rate_ci95_bet_level": [
+          0.4902,
+          0.9433
+        ],
+        "wins": 8
+      },
+      "MARKET_BASELINE \u00b7 MKT_FAVORITE@30m \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.6725,
+        "cost_sum": 5.4917,
+        "ev_per_bet": 0.0635,
+        "event_pnl_sd": 0.9658,
+        "losses": 2,
+        "max_drawdown": 1.2435,
+        "n": 8,
+        "n_events": 4,
+        "n_raw": 8,
+        "net_pnl_per_contract_sum": 0.5083,
+        "risk_reward": 0.47,
+        "roi": 0.0926,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": 0.263,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.75,
+        "win_rate_ci95_bet_level": [
+          0.4093,
+          0.9285
+        ],
+        "wins": 6
+      },
+      "MARKET_BASELINE \u00b7 MKT_FAVORITE@30m \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.65,
+        "cost_sum": 1.332,
+        "ev_per_bet": -0.666,
+        "event_pnl_sd": null,
+        "losses": 2,
+        "max_drawdown": 1.332,
+        "n": 2,
+        "n_events": 1,
+        "n_raw": 2,
+        "net_pnl_per_contract_sum": -1.332,
+        "risk_reward": null,
+        "roi": -1.0,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": null,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.0,
+        "win_rate_ci95_bet_level": [
+          0.0,
+          0.6576
+        ],
+        "wins": 0
+      },
+      "MARKET_BASELINE \u00b7 MKT_FAVORITE@5m \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.8575,
+        "cost_sum": 3.4597,
+        "ev_per_bet": -0.3649,
+        "event_pnl_sd": 1.0716,
+        "losses": 2,
+        "max_drawdown": 1.4876,
+        "n": 4,
+        "n_events": 2,
+        "n_raw": 4,
+        "net_pnl_per_contract_sum": -1.4597,
+        "risk_reward": 0.019,
+        "roi": -0.4219,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -0.963,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.15,
+          0.85
+        ],
+        "wins": 2
+      },
+      "MARKET_BASELINE \u00b7 MKT_FAVORITE@5m \u00b7 BASELINE \u00b7 Other": {
+        "avg_entry_price": 0.7,
+        "cost_sum": 1.4294,
+        "ev_per_bet": -0.2147,
+        "event_pnl_sd": null,
+        "losses": 1,
+        "max_drawdown": 0.7147,
+        "n": 2,
+        "n_events": 1,
+        "n_raw": 2,
+        "net_pnl_per_contract_sum": -0.4294,
+        "risk_reward": 0.399,
+        "roi": -0.3004,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": null,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.0945,
+          0.9055
+        ],
+        "wins": 1
+      },
+      "MARKET_BASELINE \u00b7 MKT_FAVORITE@6h \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.6721,
+        "cost_sum": 28.8427,
+        "ev_per_bet": 0.099,
+        "event_pnl_sd": 0.9041,
+        "losses": 9,
+        "max_drawdown": 3.0574,
+        "n": 42,
+        "n_events": 21,
+        "n_raw": 42,
+        "net_pnl_per_contract_sum": 4.1573,
+        "risk_reward": 0.441,
+        "roi": 0.1441,
+        "roi_ci95_event_cluster": [
+          -0.1293,
+          0.421
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": 1.003,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.7857,
+        "win_rate_ci95_bet_level": [
+          0.6406,
+          0.8829
+        ],
+        "wins": 33
+      },
+      "MARKET_BASELINE \u00b7 MKT_FAVORITE@6h \u00b7 BASELINE \u00b7 NCAA Football": {
+        "avg_entry_price": 0.6833,
+        "cost_sum": 4.19,
+        "ev_per_bet": -0.0317,
+        "event_pnl_sd": 1.2521,
+        "losses": 2,
+        "max_drawdown": 1.507,
+        "n": 6,
+        "n_events": 3,
+        "n_raw": 6,
+        "net_pnl_per_contract_sum": -0.19,
+        "risk_reward": 0.437,
+        "roi": -0.0453,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -0.088,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.6667,
+        "win_rate_ci95_bet_level": [
+          0.3,
+          0.9032
+        ],
+        "wins": 4
+      },
+      "MARKET_BASELINE \u00b7 MKT_FAVORITE@6h \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.6537,
+        "cost_sum": 16.0621,
+        "ev_per_bet": 0.1641,
+        "event_pnl_sd": 0.8115,
+        "losses": 4,
+        "max_drawdown": 1.5456,
+        "n": 24,
+        "n_events": 12,
+        "n_raw": 24,
+        "net_pnl_per_contract_sum": 3.9379,
+        "risk_reward": 0.485,
+        "roi": 0.2452,
+        "roi_ci95_event_cluster": [
+          -0.1311,
+          0.5453
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": 1.401,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.8333,
+        "win_rate_ci95_bet_level": [
+          0.6415,
+          0.9332
+        ],
+        "wins": 20
+      },
+      "MARKET_BASELINE \u00b7 MKT_LONGSHOT@1d \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.3342,
+        "cost_sum": 13.2658,
+        "ev_per_bet": -0.1386,
+        "event_pnl_sd": 0.8953,
+        "losses": 30,
+        "max_drawdown": 6.9714,
+        "n": 38,
+        "n_events": 19,
+        "n_raw": 38,
+        "net_pnl_per_contract_sum": -5.2658,
+        "risk_reward": 1.907,
+        "roi": -0.3969,
+        "roi_ci95_event_cluster": [
+          -0.8572,
+          0.2
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -1.349,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.2105,
+        "win_rate_ci95_bet_level": [
+          0.1107,
+          0.3635
+        ],
+        "wins": 8
+      },
+      "MARKET_BASELINE \u00b7 MKT_LONGSHOT@1d \u00b7 BASELINE \u00b7 NCAA Football": {
+        "avg_entry_price": 0.3917,
+        "cost_sum": 2.4377,
+        "ev_per_bet": -0.2396,
+        "event_pnl_sd": 0.194,
+        "losses": 5,
+        "max_drawdown": 1.4377,
+        "n": 6,
+        "n_events": 4,
+        "n_raw": 6,
+        "net_pnl_per_contract_sum": -1.4377,
+        "risk_reward": 0.756,
+        "roi": -0.5898,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -3.706,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.1667,
+        "win_rate_ci95_bet_level": [
+          0.0301,
+          0.5635
+        ],
+        "wins": 1
+      },
+      "MARKET_BASELINE \u00b7 MKT_LONGSHOT@1d \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.3577,
+        "cost_sum": 8.2173,
+        "ev_per_bet": -0.1917,
+        "event_pnl_sd": 0.8458,
+        "losses": 18,
+        "max_drawdown": 5.2267,
+        "n": 22,
+        "n_events": 11,
+        "n_raw": 22,
+        "net_pnl_per_contract_sum": -4.2173,
+        "risk_reward": 1.716,
+        "roi": -0.5132,
+        "roi_ci95_event_cluster": [
+          -1.0,
+          0.2033
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -1.503,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.1818,
+        "win_rate_ci95_bet_level": [
+          0.0731,
+          0.3852
+        ],
+        "wins": 4
+      },
+      "MARKET_BASELINE \u00b7 MKT_LONGSHOT@1h \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.1817,
+        "cost_sum": 5.7198,
+        "ev_per_bet": 0.0093,
+        "event_pnl_sd": 0.7276,
+        "losses": 24,
+        "max_drawdown": 1.6083,
+        "n": 30,
+        "n_events": 15,
+        "n_raw": 30,
+        "net_pnl_per_contract_sum": 0.2802,
+        "risk_reward": 4.304,
+        "roi": 0.049,
+        "roi_ci95_event_cluster": [
+          -1.0,
+          0.9901
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": 0.099,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.2,
+        "win_rate_ci95_bet_level": [
+          0.0951,
+          0.3731
+        ],
+        "wins": 6
+      },
+      "MARKET_BASELINE \u00b7 MKT_LONGSHOT@1h \u00b7 BASELINE \u00b7 NCAA Football": {
+        "avg_entry_price": 0.325,
+        "cost_sum": 0.6808,
+        "ev_per_bet": -0.3404,
+        "event_pnl_sd": null,
+        "losses": 2,
+        "max_drawdown": 0.6808,
+        "n": 2,
+        "n_events": 1,
+        "n_raw": 2,
+        "net_pnl_per_contract_sum": -0.6808,
+        "risk_reward": null,
+        "roi": -1.0,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": null,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.0,
+        "win_rate_ci95_bet_level": [
+          0.0,
+          0.6576
+        ],
+        "wins": 0
+      },
+      "MARKET_BASELINE \u00b7 MKT_LONGSHOT@1h \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.202,
+        "cost_sum": 2.1162,
+        "ev_per_bet": -0.0116,
+        "event_pnl_sd": 0.5988,
+        "losses": 8,
+        "max_drawdown": 1.1212,
+        "n": 10,
+        "n_events": 5,
+        "n_raw": 10,
+        "net_pnl_per_contract_sum": -0.1162,
+        "risk_reward": 3.585,
+        "roi": -0.0549,
+        "roi_ci95_event_cluster": [
+          -1.0,
+          0.7321
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -0.087,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.2,
+        "win_rate_ci95_bet_level": [
+          0.0567,
+          0.5098
+        ],
+        "wins": 2
+      },
+      "MARKET_BASELINE \u00b7 MKT_LONGSHOT@30m \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.3022,
+        "cost_sum": 2.8344,
+        "ev_per_bet": 0.0184,
+        "event_pnl_sd": 0.9895,
+        "losses": 6,
+        "max_drawdown": 1.9699,
+        "n": 9,
+        "n_events": 5,
+        "n_raw": 9,
+        "net_pnl_per_contract_sum": 0.1656,
+        "risk_reward": 2.168,
+        "roi": 0.0584,
+        "roi_ci95_event_cluster": [
+          -1.0,
+          2.1786
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": 0.075,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.3333,
+        "win_rate_ci95_bet_level": [
+          0.1206,
+          0.6458
+        ],
+        "wins": 3
+      },
+      "MARKET_BASELINE \u00b7 MKT_LONGSHOT@30m \u00b7 BASELINE \u00b7 NCAA Football": {
+        "avg_entry_price": 0.015,
+        "cost_sum": 0.0642,
+        "ev_per_bet": -0.016,
+        "event_pnl_sd": 0.0151,
+        "losses": 4,
+        "max_drawdown": 0.0642,
+        "n": 4,
+        "n_events": 2,
+        "n_raw": 4,
+        "net_pnl_per_contract_sum": -0.0642,
+        "risk_reward": null,
+        "roi": -1.0,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -3.0,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.0,
+        "win_rate_ci95_bet_level": [
+          0.0,
+          0.4899
+        ],
+        "wins": 0
+      },
+      "MARKET_BASELINE \u00b7 MKT_LONGSHOT@30m \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.19,
+        "cost_sum": 0.7947,
+        "ev_per_bet": 0.3013,
+        "event_pnl_sd": 0.8977,
+        "losses": 2,
+        "max_drawdown": 0.0321,
+        "n": 4,
+        "n_events": 2,
+        "n_raw": 4,
+        "net_pnl_per_contract_sum": 1.2053,
+        "risk_reward": 38.548,
+        "roi": 1.5167,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": 0.949,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.15,
+          0.85
+        ],
+        "wins": 2
+      },
+      "MARKET_BASELINE \u00b7 MKT_LONGSHOT@5m \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.0117,
+        "cost_sum": 0.1498,
+        "ev_per_bet": -0.0125,
+        "event_pnl_sd": 0.0055,
+        "losses": 12,
+        "max_drawdown": 0.1498,
+        "n": 12,
+        "n_events": 6,
+        "n_raw": 12,
+        "net_pnl_per_contract_sum": -0.1498,
+        "risk_reward": null,
+        "roi": -1.0,
+        "roi_ci95_event_cluster": [
+          -1.0,
+          -1.0
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -11.068,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.0,
+        "win_rate_ci95_bet_level": [
+          0.0,
+          0.2425
+        ],
+        "wins": 0
+      },
+      "MARKET_BASELINE \u00b7 MKT_LONGSHOT@5m \u00b7 BASELINE \u00b7 NCAA Football": {
+        "avg_entry_price": 0.02,
+        "cost_sum": 0.0428,
+        "ev_per_bet": -0.0214,
+        "event_pnl_sd": null,
+        "losses": 2,
+        "max_drawdown": 0.0428,
+        "n": 2,
+        "n_events": 1,
+        "n_raw": 2,
+        "net_pnl_per_contract_sum": -0.0428,
+        "risk_reward": null,
+        "roi": -1.0,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": null,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.0,
+        "win_rate_ci95_bet_level": [
+          0.0,
+          0.6576
+        ],
+        "wins": 0
+      },
+      "MARKET_BASELINE \u00b7 MKT_LONGSHOT@5m \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.068,
+        "cost_sum": 0.7168,
+        "ev_per_bet": 0.1283,
+        "event_pnl_sd": 0.6458,
+        "losses": 8,
+        "max_drawdown": 0.0749,
+        "n": 10,
+        "n_events": 5,
+        "n_raw": 10,
+        "net_pnl_per_contract_sum": 1.2832,
+        "risk_reward": 43.975,
+        "roi": 1.7902,
+        "roi_ci95_event_cluster": [
+          -1.0,
+          2.2991
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": 0.889,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.2,
+        "win_rate_ci95_bet_level": [
+          0.0567,
+          0.5098
+        ],
+        "wins": 2
+      },
+      "MARKET_BASELINE \u00b7 MKT_LONGSHOT@5m \u00b7 BASELINE \u00b7 Other": {
+        "avg_entry_price": 0.7,
+        "cost_sum": 1.4294,
+        "ev_per_bet": -0.2147,
+        "event_pnl_sd": null,
+        "losses": 1,
+        "max_drawdown": 0.7147,
+        "n": 2,
+        "n_events": 1,
+        "n_raw": 2,
+        "net_pnl_per_contract_sum": -0.4294,
+        "risk_reward": 0.399,
+        "roi": -0.3004,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": null,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.0945,
+          0.9055
+        ],
+        "wins": 1
+      },
+      "MARKET_BASELINE \u00b7 MKT_LONGSHOT@6h \u00b7 BASELINE \u00b7 NBA": {
+        "avg_entry_price": 0.339,
+        "cost_sum": 14.8634,
+        "ev_per_bet": -0.1396,
+        "event_pnl_sd": 0.9119,
+        "losses": 33,
+        "max_drawdown": 7.6678,
+        "n": 42,
+        "n_events": 21,
+        "n_raw": 42,
+        "net_pnl_per_contract_sum": -5.8634,
+        "risk_reward": 1.915,
+        "roi": -0.3945,
+        "roi_ci95_event_cluster": [
+          -0.8635,
+          0.1816
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -1.403,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.2143,
+        "win_rate_ci95_bet_level": [
+          0.1171,
+          0.3594
+        ],
+        "wins": 9
+      },
+      "MARKET_BASELINE \u00b7 MKT_LONGSHOT@6h \u00b7 BASELINE \u00b7 NCAA Football": {
+        "avg_entry_price": 0.3267,
+        "cost_sum": 2.0516,
+        "ev_per_bet": -0.0086,
+        "event_pnl_sd": 1.2574,
+        "losses": 4,
+        "max_drawdown": 1.484,
+        "n": 6,
+        "n_events": 3,
+        "n_raw": 6,
+        "net_pnl_per_contract_sum": -0.0516,
+        "risk_reward": 1.93,
+        "roi": -0.0252,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -0.024,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.3333,
+        "win_rate_ci95_bet_level": [
+          0.0968,
+          0.7
+        ],
+        "wins": 2
+      },
+      "MARKET_BASELINE \u00b7 MKT_LONGSHOT@6h \u00b7 BASELINE \u00b7 NFL": {
+        "avg_entry_price": 0.3583,
+        "cost_sum": 8.9781,
+        "ev_per_bet": -0.2074,
+        "event_pnl_sd": 0.8099,
+        "losses": 20,
+        "max_drawdown": 5.2763,
+        "n": 24,
+        "n_events": 12,
+        "n_raw": 24,
+        "net_pnl_per_contract_sum": -4.9781,
+        "risk_reward": 1.702,
+        "roi": -0.5545,
+        "roi_ci95_event_cluster": [
+          -1.0,
+          0.1164
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -1.774,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.1667,
+        "win_rate_ci95_bet_level": [
+          0.0668,
+          0.3585
+        ],
+        "wins": 4
+      },
+      "MODEL_SIGNAL \u00b7 SH-STRAT-005-market-slate-neutral-fullgame-v1 \u00b7 BET \u00b7 NBA": {
+        "avg_entry_price": 0.2878,
+        "cost_sum": 2.7127,
+        "ev_per_bet": 0.143,
+        "event_pnl_sd": 0.4763,
+        "losses": 5,
+        "max_drawdown": 0.6394,
+        "n": 9,
+        "n_events": 9,
+        "n_raw": 9,
+        "net_pnl_per_contract_sum": 1.2873,
+        "risk_reward": 2.538,
+        "roi": 0.4745,
+        "roi_ci95_event_cluster": [
+          -0.5505,
+          1.4247
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": 0.901,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.4444,
+        "win_rate_ci95_bet_level": [
+          0.1888,
+          0.7333
+        ],
+        "wins": 4
+      },
+      "MODEL_SIGNAL \u00b7 SH-STRAT-005-market-slate-neutral-fullgame-v1 \u00b7 REJECT \u00b7 NBA": {
+        "avg_entry_price": 0.5961,
+        "cost_sum": 11.0154,
+        "ev_per_bet": -0.112,
+        "event_pnl_sd": 0.3888,
+        "losses": 9,
+        "max_drawdown": 2.5092,
+        "n": 18,
+        "n_events": 13,
+        "n_raw": 18,
+        "net_pnl_per_contract_sum": -2.0154,
+        "risk_reward": 0.589,
+        "roi": -0.183,
+        "roi_ci95_event_cluster": [
+          -0.4286,
+          0.0391
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -1.438,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.2903,
+          0.7097
+        ],
+        "wins": 9
+      }
+    },
+    "by_decision": {
+      "BET": {
+        "avg_entry_price": 0.2878,
+        "cost_sum": 2.7127,
+        "ev_per_bet": 0.143,
+        "event_pnl_sd": 0.4763,
+        "losses": 5,
+        "max_drawdown": 0.6394,
+        "n": 9,
+        "n_events": 9,
+        "n_raw": 9,
+        "net_pnl_per_contract_sum": 1.2873,
+        "risk_reward": 2.538,
+        "roi": 0.4745,
+        "roi_ci95_event_cluster": [
+          -0.5505,
+          1.4247
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": 0.901,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.4444,
+        "win_rate_ci95_bet_level": [
+          0.1888,
+          0.7333
+        ],
+        "wins": 4
+      },
+      "REJECT": {
+        "avg_entry_price": 0.5961,
+        "cost_sum": 11.0154,
+        "ev_per_bet": -0.112,
+        "event_pnl_sd": 0.3888,
+        "losses": 9,
+        "max_drawdown": 2.5092,
+        "n": 18,
+        "n_events": 13,
+        "n_raw": 18,
+        "net_pnl_per_contract_sum": -2.0154,
+        "risk_reward": 0.589,
+        "roi": -0.183,
+        "roi_ci95_event_cluster": [
+          -0.4286,
+          0.0391
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -1.438,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.2903,
+          0.7097
+        ],
+        "wins": 9
+      }
+    },
+    "by_family": {
+      "DEMO_TRADE": {
+        "avg_entry_price": 0.2878,
+        "cost_sum": 22.3041,
+        "ev_per_bet": 0.3273,
+        "event_pnl_sd": 3.3553,
+        "losses": 5,
+        "max_drawdown": 4.9896,
+        "n": 9,
+        "n_events": 9,
+        "n_raw": 9,
+        "net_pnl_per_contract_sum": 2.9459,
+        "risk_reward": 1.576,
+        "roi": 0.1321,
+        "roi_ci95_event_cluster": [
+          -0.6323,
+          1.0849
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": 0.293,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.4444,
+        "win_rate_ci95_bet_level": [
+          0.1888,
+          0.7333
+        ],
+        "wins": 4
+      },
+      "MARKET_BASELINE": {
+        "avg_entry_price": 0.4727,
+        "cost_sum": 401.035,
+        "ev_per_bet": -0.0206,
+        "event_pnl_sd": 0.4444,
+        "losses": 442,
+        "max_drawdown": 19.0533,
+        "n": 826,
+        "n_events": 43,
+        "n_raw": 826,
+        "net_pnl_per_contract_sum": -17.035,
+        "risk_reward": 1.027,
+        "roi": -0.0425,
+        "roi_ci95_event_cluster": [
+          -0.0555,
+          -0.0274
+        ],
+        "status": "RANKED",
+        "t_stat_per_event": -5.845,
+        "verdict": "UNPROFITABLE (95% CI < 0)",
+        "win_rate": 0.4649,
+        "win_rate_ci95_bet_level": [
+          0.4311,
+          0.499
+        ],
+        "wins": 384
+      },
+      "MODEL_SIGNAL": {
+        "avg_entry_price": 0.4933,
+        "cost_sum": 13.7281,
+        "ev_per_bet": -0.027,
+        "event_pnl_sd": 0.0146,
+        "losses": 14,
+        "max_drawdown": 1.6635,
+        "n": 27,
+        "n_events": 14,
+        "n_raw": 27,
+        "net_pnl_per_contract_sum": -0.7281,
+        "risk_reward": 0.95,
+        "roi": -0.053,
+        "roi_ci95_event_cluster": [
+          -0.0603,
+          -0.0469
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -13.309,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.4815,
+        "win_rate_ci95_bet_level": [
+          0.3074,
+          0.6601
+        ],
+        "wins": 13
+      }
+    },
+    "by_gates": {
+      "BET \u00b7 8/10": {
+        "avg_entry_price": 0.3067,
+        "cost_sum": 0.9645,
+        "ev_per_bet": 0.0118,
+        "event_pnl_sd": 0.5939,
+        "losses": 2,
+        "max_drawdown": 0.3762,
+        "n": 3,
+        "n_events": 3,
+        "n_raw": 3,
+        "net_pnl_per_contract_sum": 0.0355,
+        "risk_reward": 2.108,
+        "roi": 0.0368,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": 0.035,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.3333,
+        "win_rate_ci95_bet_level": [
+          0.0615,
+          0.7923
+        ],
+        "wins": 1
+      },
+      "BET \u00b7 9/10": {
+        "avg_entry_price": 0.2783,
+        "cost_sum": 1.7482,
+        "ev_per_bet": 0.2086,
+        "event_pnl_sd": 0.4543,
+        "losses": 3,
+        "max_drawdown": 0.3045,
+        "n": 6,
+        "n_events": 6,
+        "n_raw": 6,
+        "net_pnl_per_contract_sum": 1.2518,
+        "risk_reward": 3.125,
+        "roi": 0.7161,
+        "roi_ci95_event_cluster": [
+          -0.3771,
+          1.5656
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": 1.125,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.1876,
+          0.8124
+        ],
+        "wins": 3
+      },
+      "REJECT \u00b7 6/10": {
+        "avg_entry_price": 0.6217,
+        "cost_sum": 3.8245,
+        "ev_per_bet": 0.0292,
+        "event_pnl_sd": 0.464,
+        "losses": 2,
+        "max_drawdown": 0.9643,
+        "n": 6,
+        "n_events": 5,
+        "n_raw": 6,
+        "net_pnl_per_contract_sum": 0.1755,
+        "risk_reward": 0.574,
+        "roi": 0.0459,
+        "roi_ci95_event_cluster": [
+          -0.4508,
+          0.5156
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": 0.169,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.6667,
+        "win_rate_ci95_bet_level": [
+          0.3,
+          0.9032
+        ],
+        "wins": 4
+      },
+      "REJECT \u00b7 7/10": {
+        "avg_entry_price": 0.595,
+        "cost_sum": 6.1072,
+        "ev_per_bet": -0.2107,
+        "event_pnl_sd": 0.3902,
+        "losses": 6,
+        "max_drawdown": 2.6682,
+        "n": 10,
+        "n_events": 8,
+        "n_raw": 10,
+        "net_pnl_per_contract_sum": -2.1072,
+        "risk_reward": 0.533,
+        "roi": -0.345,
+        "roi_ci95_event_cluster": [
+          -0.8057,
+          -0.0001
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -1.909,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.4,
+        "win_rate_ci95_bet_level": [
+          0.1682,
+          0.6873
+        ],
+        "wins": 4
+      },
+      "REJECT \u00b7 8/10": {
+        "avg_entry_price": 0.525,
+        "cost_sum": 1.0837,
+        "ev_per_bet": -0.0418,
+        "event_pnl_sd": null,
+        "losses": 1,
+        "max_drawdown": 0.4472,
+        "n": 2,
+        "n_events": 1,
+        "n_raw": 2,
+        "net_pnl_per_contract_sum": -0.0837,
+        "risk_reward": 0.813,
+        "roi": -0.0772,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": null,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.0945,
+          0.9055
+        ],
+        "wins": 1
+      }
+    },
+    "by_horizon": {
+      "1d": {
+        "avg_entry_price": 0.5047,
+        "cost_sum": 133.0466,
+        "ev_per_bet": -0.0275,
+        "event_pnl_sd": 0.1605,
+        "losses": 130,
+        "max_drawdown": 7.8073,
+        "n": 256,
+        "n_events": 34,
+        "n_raw": 256,
+        "net_pnl_per_contract_sum": -7.0466,
+        "risk_reward": 0.901,
+        "roi": -0.053,
+        "roi_ci95_event_cluster": [
+          -0.0736,
+          -0.0403
+        ],
+        "status": "RANKED",
+        "t_stat_per_event": -7.527,
+        "verdict": "UNPROFITABLE (95% CI < 0)",
+        "win_rate": 0.4922,
+        "win_rate_ci95_bet_level": [
+          0.4315,
+          0.5531
+        ],
+        "wins": 126
+      },
+      "1h": {
+        "avg_entry_price": 0.4938,
+        "cost_sum": 82.5228,
+        "ev_per_bet": -0.0154,
+        "event_pnl_sd": 0.0523,
+        "losses": 84,
+        "max_drawdown": 3.69,
+        "n": 164,
+        "n_events": 21,
+        "n_raw": 164,
+        "net_pnl_per_contract_sum": -2.5228,
+        "risk_reward": 0.928,
+        "roi": -0.0306,
+        "roi_ci95_event_cluster": [
+          -0.0357,
+          -0.0249
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -10.52,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.4878,
+        "win_rate_ci95_bet_level": [
+          0.4125,
+          0.5637
+        ],
+        "wins": 80
+      },
+      "30m": {
+        "avg_entry_price": 0.3785,
+        "cost_sum": 21.034,
+        "ev_per_bet": 0.0179,
+        "event_pnl_sd": 0.7042,
+        "losses": 32,
+        "max_drawdown": 1.9206,
+        "n": 54,
+        "n_events": 9,
+        "n_raw": 54,
+        "net_pnl_per_contract_sum": 0.966,
+        "risk_reward": 1.606,
+        "roi": 0.0459,
+        "roi_ci95_event_cluster": [
+          -0.0638,
+          0.4136
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": 0.457,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.4074,
+        "win_rate_ci95_bet_level": [
+          0.2868,
+          0.5403
+        ],
+        "wins": 22
+      },
+      "5m": {
+        "avg_entry_price": 0.2216,
+        "cost_sum": 14.4558,
+        "ev_per_bet": -0.0384,
+        "event_pnl_sd": 0.4603,
+        "losses": 52,
+        "max_drawdown": 3.0843,
+        "n": 64,
+        "n_events": 13,
+        "n_raw": 64,
+        "net_pnl_per_contract_sum": -2.4558,
+        "risk_reward": 2.69,
+        "roi": -0.1699,
+        "roi_ci95_event_cluster": [
+          -1.0,
+          -0.0484
+        ],
+        "status": "PROVISIONAL",
+        "t_stat_per_event": -1.48,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.1875,
+        "win_rate_ci95_bet_level": [
+          0.1106,
+          0.2997
+        ],
+        "wins": 12
+      },
+      "6h": {
+        "avg_entry_price": 0.5057,
+        "cost_sum": 149.9758,
+        "ev_per_bet": -0.0207,
+        "event_pnl_sd": 0.0258,
+        "losses": 144,
+        "max_drawdown": 6.6118,
+        "n": 288,
+        "n_events": 36,
+        "n_raw": 288,
+        "net_pnl_per_contract_sum": -5.9758,
+        "risk_reward": 0.908,
+        "roi": -0.0398,
+        "roi_ci95_event_cluster": [
+          -0.0418,
+          -0.0378
+        ],
+        "status": "RANKED",
+        "t_stat_per_event": -38.654,
+        "verdict": "UNPROFITABLE (95% CI < 0)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.4426,
+          0.5574
+        ],
+        "wins": 144
+      }
+    },
+    "min_ranked_n": 30,
+    "n_bets_total": 862,
+    "n_cells_tested": 23,
+    "signals": [
+      {
+        "avg_entry_price": 0.6723,
+        "cost_sum": 42.6025,
+        "decision": "BASELINE",
+        "ev_per_bet": 0.1193,
+        "event_pnl_sd": 0.8475,
+        "family": "MARKET_BASELINE",
+        "losses": 12,
+        "max_drawdown": 3.3912,
+        "n": 62,
+        "n_events": 31,
+        "n_raw": 62,
+        "net_pnl_per_contract_sum": 7.3975,
+        "p_holm_adjusted": 1.0,
+        "p_two_sided_normal_approx": 0.1169,
+        "rank": 1,
+        "risk_reward": 0.448,
+        "roi": 0.1736,
+        "roi_ci95_event_cluster": [
+          -0.0416,
+          0.3977
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_FAVORITE@1d \u00b7 BASELINE",
+        "status": "RANKED",
+        "strategy_id": "MKT_FAVORITE@1d",
+        "t_stat_per_event": 1.568,
+        "verdict": "INCONCLUSIVE (CI spans 0)",
+        "win_rate": 0.8065,
+        "win_rate_ci95_bet_level": [
+          0.6915,
+          0.8857
+        ],
+        "wins": 50
+      },
+      {
+        "avg_entry_price": 0.6669,
+        "cost_sum": 49.0948,
+        "decision": "BASELINE",
+        "ev_per_bet": 0.1098,
+        "event_pnl_sd": 0.8803,
+        "family": "MARKET_BASELINE",
+        "losses": 15,
+        "max_drawdown": 4.2783,
+        "n": 72,
+        "n_events": 36,
+        "n_raw": 72,
+        "net_pnl_per_contract_sum": 7.9052,
+        "p_holm_adjusted": 1.0,
+        "p_two_sided_normal_approx": 0.1344,
+        "rank": 2,
+        "risk_reward": 0.452,
+        "roi": 0.161,
+        "roi_ci95_event_cluster": [
+          -0.0465,
+          0.3614
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_FAVORITE@6h \u00b7 BASELINE",
+        "status": "RANKED",
+        "strategy_id": "MKT_FAVORITE@6h",
+        "t_stat_per_event": 1.497,
+        "verdict": "INCONCLUSIVE (CI spans 0)",
+        "win_rate": 0.7917,
+        "win_rate_ci95_bet_level": [
+          0.6843,
+          0.8695
+        ],
+        "wins": 57
+      },
+      {
+        "avg_entry_price": 0.5056,
+        "cost_sum": 37.4842,
+        "decision": "BASELINE",
+        "ev_per_bet": -0.0206,
+        "event_pnl_sd": 0.0084,
+        "family": "MARKET_BASELINE",
+        "losses": 36,
+        "max_drawdown": 2.4792,
+        "n": 72,
+        "n_events": 36,
+        "n_raw": 72,
+        "net_pnl_per_contract_sum": -1.4842,
+        "p_holm_adjusted": 0.0,
+        "p_two_sided_normal_approx": 0.0,
+        "rank": 3,
+        "risk_reward": 0.908,
+        "roi": -0.0396,
+        "roi_ci95_event_cluster": [
+          -0.0421,
+          -0.0371
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_BUY_NO@6h \u00b7 BASELINE",
+        "status": "RANKED",
+        "strategy_id": "MKT_BUY_NO@6h",
+        "t_stat_per_event": -29.295,
+        "verdict": "UNPROFITABLE (95% CI < 0)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.3875,
+          0.6125
+        ],
+        "wins": 36
+      },
+      {
+        "avg_entry_price": 0.5058,
+        "cost_sum": 37.5037,
+        "decision": "BASELINE",
+        "ev_per_bet": -0.0209,
+        "event_pnl_sd": 0.0078,
+        "family": "MARKET_BASELINE",
+        "losses": 36,
+        "max_drawdown": 2.3868,
+        "n": 72,
+        "n_events": 36,
+        "n_raw": 72,
+        "net_pnl_per_contract_sum": -1.5037,
+        "p_holm_adjusted": 0.0,
+        "p_two_sided_normal_approx": 0.0,
+        "rank": 4,
+        "risk_reward": 0.907,
+        "roi": -0.0401,
+        "roi_ci95_event_cluster": [
+          -0.0425,
+          -0.0378
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_BUY_YES@6h \u00b7 BASELINE",
+        "status": "RANKED",
+        "strategy_id": "MKT_BUY_YES@6h",
+        "t_stat_per_event": -32.279,
+        "verdict": "UNPROFITABLE (95% CI < 0)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.3875,
+          0.6125
+        ],
+        "wins": 36
+      },
+      {
+        "avg_entry_price": 0.5068,
+        "cost_sum": 32.3507,
+        "decision": "BASELINE",
+        "ev_per_bet": -0.0218,
+        "event_pnl_sd": 0.0091,
+        "family": "MARKET_BASELINE",
+        "losses": 31,
+        "max_drawdown": 1.9791,
+        "n": 62,
+        "n_events": 31,
+        "n_raw": 62,
+        "net_pnl_per_contract_sum": -1.3507,
+        "p_holm_adjusted": 0.0,
+        "p_two_sided_normal_approx": 0.0,
+        "rank": 5,
+        "risk_reward": 0.899,
+        "roi": -0.0418,
+        "roi_ci95_event_cluster": [
+          -0.0444,
+          -0.0389
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_BUY_YES@1d \u00b7 BASELINE",
+        "status": "RANKED",
+        "strategy_id": "MKT_BUY_YES@1d",
+        "t_stat_per_event": -26.799,
+        "verdict": "UNPROFITABLE (95% CI < 0)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.3792,
+          0.6208
+        ],
+        "wins": 31
+      },
+      {
+        "avg_entry_price": 0.5027,
+        "cost_sum": 34.1726,
+        "decision": "BASELINE",
+        "ev_per_bet": -0.0329,
+        "event_pnl_sd": 0.0899,
+        "family": "MARKET_BASELINE",
+        "losses": 34,
+        "max_drawdown": 3.174,
+        "n": 66,
+        "n_events": 34,
+        "n_raw": 66,
+        "net_pnl_per_contract_sum": -2.1726,
+        "p_holm_adjusted": 0.0006,
+        "p_two_sided_normal_approx": 0.0,
+        "rank": 6,
+        "risk_reward": 0.903,
+        "roi": -0.0636,
+        "roi_ci95_event_cluster": [
+          -0.1018,
+          -0.0393
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_BUY_NO@1d \u00b7 BASELINE",
+        "status": "RANKED",
+        "strategy_id": "MKT_BUY_NO@1d",
+        "t_stat_per_event": -4.144,
+        "verdict": "UNPROFITABLE (95% CI < 0)",
+        "win_rate": 0.4848,
+        "win_rate_ci95_bet_level": [
+          0.3685,
+          0.6029
+        ],
+        "wins": 32
+      },
+      {
+        "avg_entry_price": 0.3444,
+        "cost_sum": 25.8931,
+        "decision": "BASELINE",
+        "ev_per_bet": -0.1513,
+        "event_pnl_sd": 0.885,
+        "family": "MARKET_BASELINE",
+        "losses": 57,
+        "max_drawdown": 13.3979,
+        "n": 72,
+        "n_events": 36,
+        "n_raw": 72,
+        "net_pnl_per_contract_sum": -10.8931,
+        "p_holm_adjusted": 0.604,
+        "p_two_sided_normal_approx": 0.0403,
+        "rank": 7,
+        "risk_reward": 1.857,
+        "roi": -0.4207,
+        "roi_ci95_event_cluster": [
+          -0.7688,
+          -0.0224
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_LONGSHOT@6h \u00b7 BASELINE",
+        "status": "RANKED",
+        "strategy_id": "MKT_LONGSHOT@6h",
+        "t_stat_per_event": -2.051,
+        "verdict": "INCONCLUSIVE (CI < 0 but Holm p >= 0.05)",
+        "win_rate": 0.2083,
+        "win_rate_ci95_bet_level": [
+          0.1305,
+          0.3157
+        ],
+        "wins": 15
+      },
+      {
+        "avg_entry_price": 0.3473,
+        "cost_sum": 23.9208,
+        "decision": "BASELINE",
+        "ev_per_bet": -0.1655,
+        "event_pnl_sd": 0.8124,
+        "family": "MARKET_BASELINE",
+        "losses": 53,
+        "max_drawdown": 12.1278,
+        "n": 66,
+        "n_events": 34,
+        "n_raw": 66,
+        "net_pnl_per_contract_sum": -10.9208,
+        "p_holm_adjusted": 0.3387,
+        "p_two_sided_normal_approx": 0.0212,
+        "rank": 8,
+        "risk_reward": 1.761,
+        "roi": -0.4565,
+        "roi_ci95_event_cluster": [
+          -0.7835,
+          -0.0282
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_LONGSHOT@1d \u00b7 BASELINE",
+        "status": "RANKED",
+        "strategy_id": "MKT_LONGSHOT@1d",
+        "t_stat_per_event": -2.305,
+        "verdict": "INCONCLUSIVE (CI < 0 but Holm p >= 0.05)",
+        "win_rate": 0.197,
+        "win_rate_ci95_bet_level": [
+          0.1189,
+          0.3084
+        ],
+        "wins": 13
+      },
+      {
+        "avg_entry_price": 0.2878,
+        "cost_sum": 2.7127,
+        "decision": "BET",
+        "ev_per_bet": 0.143,
+        "event_pnl_sd": 0.4763,
+        "family": "MODEL_SIGNAL",
+        "losses": 5,
+        "max_drawdown": 0.6394,
+        "n": 9,
+        "n_events": 9,
+        "n_raw": 10,
+        "net_pnl_per_contract_sum": 1.2873,
+        "p_holm_adjusted": 1.0,
+        "p_two_sided_normal_approx": 0.3676,
+        "rank": 9,
+        "risk_reward": 2.538,
+        "roi": 0.4745,
+        "roi_ci95_event_cluster": [
+          -0.5505,
+          1.4247
+        ],
+        "signal": "MODEL_SIGNAL \u00b7 SH-STRAT-005-market-slate-neutral-fullgame-v1 \u00b7 BET",
+        "status": "PROVISIONAL",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "t_stat_per_event": 0.901,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.4444,
+        "win_rate_ci95_bet_level": [
+          0.1888,
+          0.7333
+        ],
+        "wins": 4
+      },
+      {
+        "avg_entry_price": 0.2082,
+        "cost_sum": 3.6933,
+        "decision": "BASELINE",
+        "ev_per_bet": 0.0769,
+        "event_pnl_sd": 0.8114,
+        "family": "MARKET_BASELINE",
+        "losses": 12,
+        "max_drawdown": 2.0127,
+        "n": 17,
+        "n_events": 9,
+        "n_raw": 17,
+        "net_pnl_per_contract_sum": 1.3067,
+        "p_holm_adjusted": 1.0,
+        "p_two_sided_normal_approx": 0.5913,
+        "rank": 10,
+        "risk_reward": 3.918,
+        "roi": 0.3538,
+        "roi_ci95_event_cluster": [
+          -0.7302,
+          1.8762
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_LONGSHOT@30m \u00b7 BASELINE",
+        "status": "PROVISIONAL",
+        "strategy_id": "MKT_LONGSHOT@30m",
+        "t_stat_per_event": 0.537,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.2941,
+        "win_rate_ci95_bet_level": [
+          0.1328,
+          0.5313
+        ],
+        "wins": 5
+      },
+      {
+        "avg_entry_price": 0.0869,
+        "cost_sum": 2.3388,
+        "decision": "BASELINE",
+        "ev_per_bet": 0.0254,
+        "event_pnl_sd": 0.4237,
+        "family": "MARKET_BASELINE",
+        "losses": 23,
+        "max_drawdown": 0.8645,
+        "n": 26,
+        "n_events": 13,
+        "n_raw": 26,
+        "net_pnl_per_contract_sum": 0.6612,
+        "p_holm_adjusted": 1.0,
+        "p_two_sided_normal_approx": 0.665,
+        "rank": 11,
+        "risk_reward": 12.561,
+        "roi": 0.2827,
+        "roi_ci95_event_cluster": [
+          -1.0,
+          1.8909
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_LONGSHOT@5m \u00b7 BASELINE",
+        "status": "PROVISIONAL",
+        "strategy_id": "MKT_LONGSHOT@5m",
+        "t_stat_per_event": 0.433,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.1154,
+        "win_rate_ci95_bet_level": [
+          0.04,
+          0.2898
+        ],
+        "wins": 3
+      },
+      {
+        "avg_entry_price": 0.36,
+        "cost_sum": 5.1883,
+        "decision": "BASELINE",
+        "ev_per_bet": 0.058,
+        "event_pnl_sd": 0.3376,
+        "family": "MARKET_BASELINE",
+        "losses": 8,
+        "max_drawdown": 1.1284,
+        "n": 14,
+        "n_events": 9,
+        "n_raw": 14,
+        "net_pnl_per_contract_sum": 0.8117,
+        "p_holm_adjusted": 1.0,
+        "p_two_sided_normal_approx": 0.4226,
+        "rank": 12,
+        "risk_reward": 1.807,
+        "roi": 0.1564,
+        "roi_ci95_event_cluster": [
+          -0.0515,
+          0.8993
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_BUY_NO@30m \u00b7 BASELINE",
+        "status": "PROVISIONAL",
+        "strategy_id": "MKT_BUY_NO@30m",
+        "t_stat_per_event": 0.802,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.4286,
+        "win_rate_ci95_bet_level": [
+          0.2138,
+          0.6741
+        ],
+        "wins": 6
+      },
+      {
+        "avg_entry_price": 0.2878,
+        "cost_sum": 22.3041,
+        "decision": "EXECUTED",
+        "ev_per_bet": 0.3273,
+        "event_pnl_sd": 3.3553,
+        "family": "DEMO_TRADE",
+        "losses": 5,
+        "max_drawdown": 4.9896,
+        "n": 9,
+        "n_events": 9,
+        "n_raw": 9,
+        "net_pnl_per_contract_sum": 2.9459,
+        "p_holm_adjusted": 1.0,
+        "p_two_sided_normal_approx": 0.7695,
+        "rank": 13,
+        "risk_reward": 1.576,
+        "roi": 0.1321,
+        "roi_ci95_event_cluster": [
+          -0.6323,
+          1.0849
+        ],
+        "signal": "DEMO_TRADE \u00b7 SH-STRAT-005-market-slate-neutral-fullgame-v1 \u00b7 EXECUTED",
+        "status": "PROVISIONAL",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "t_stat_per_event": 0.293,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.4444,
+        "win_rate_ci95_bet_level": [
+          0.1888,
+          0.7333
+        ],
+        "wins": 4
+      },
+      {
+        "avg_entry_price": 0.8093,
+        "cost_sum": 32.7446,
+        "decision": "BASELINE",
+        "ev_per_bet": -0.0186,
+        "event_pnl_sd": 0.7054,
+        "family": "MARKET_BASELINE",
+        "losses": 8,
+        "max_drawdown": 1.4388,
+        "n": 40,
+        "n_events": 20,
+        "n_raw": 40,
+        "net_pnl_per_contract_sum": -0.7446,
+        "p_holm_adjusted": 1.0,
+        "p_two_sided_normal_approx": 0.8134,
+        "rank": 14,
+        "risk_reward": 0.215,
+        "roi": -0.0227,
+        "roi_ci95_event_cluster": [
+          -0.2108,
+          0.1431
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_FAVORITE@1h \u00b7 BASELINE",
+        "status": "PROVISIONAL",
+        "strategy_id": "MKT_FAVORITE@1h",
+        "t_stat_per_event": -0.236,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.8,
+        "win_rate_ci95_bet_level": [
+          0.6524,
+          0.895
+        ],
+        "wins": 32
+      },
+      {
+        "avg_entry_price": 0.4932,
+        "cost_sum": 20.6059,
+        "decision": "BASELINE",
+        "ev_per_bet": -0.0148,
+        "event_pnl_sd": 0.0121,
+        "family": "MARKET_BASELINE",
+        "losses": 21,
+        "max_drawdown": 1.3269,
+        "n": 41,
+        "n_events": 21,
+        "n_raw": 41,
+        "net_pnl_per_contract_sum": -0.6059,
+        "p_holm_adjusted": 0.0,
+        "p_two_sided_normal_approx": 0.0,
+        "rank": 15,
+        "risk_reward": 0.932,
+        "roi": -0.0294,
+        "roi_ci95_event_cluster": [
+          -0.034,
+          -0.0245
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_BUY_YES@1h \u00b7 BASELINE",
+        "status": "PROVISIONAL",
+        "strategy_id": "MKT_BUY_YES@1h",
+        "t_stat_per_event": -10.907,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.4878,
+        "win_rate_ci95_bet_level": [
+          0.3425,
+          0.6352
+        ],
+        "wins": 20
+      },
+      {
+        "avg_entry_price": 0.4944,
+        "cost_sum": 20.6555,
+        "decision": "BASELINE",
+        "ev_per_bet": -0.016,
+        "event_pnl_sd": 0.0167,
+        "family": "MARKET_BASELINE",
+        "losses": 21,
+        "max_drawdown": 1.8655,
+        "n": 41,
+        "n_events": 21,
+        "n_raw": 41,
+        "net_pnl_per_contract_sum": -0.6555,
+        "p_holm_adjusted": 0.0,
+        "p_two_sided_normal_approx": 0.0,
+        "rank": 16,
+        "risk_reward": 0.923,
+        "roi": -0.0317,
+        "roi_ci95_event_cluster": [
+          -0.0383,
+          -0.0248
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_BUY_NO@1h \u00b7 BASELINE",
+        "status": "PROVISIONAL",
+        "strategy_id": "MKT_BUY_NO@1h",
+        "t_stat_per_event": -8.565,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.4878,
+        "win_rate_ci95_bet_level": [
+          0.3425,
+          0.6352
+        ],
+        "wins": 20
+      },
+      {
+        "avg_entry_price": 0.1933,
+        "cost_sum": 8.5168,
+        "decision": "BASELINE",
+        "ev_per_bet": -0.0123,
+        "event_pnl_sd": 0.6821,
+        "family": "MARKET_BASELINE",
+        "losses": 34,
+        "max_drawdown": 2.9656,
+        "n": 42,
+        "n_events": 21,
+        "n_raw": 42,
+        "net_pnl_per_contract_sum": -0.5168,
+        "p_holm_adjusted": 1.0,
+        "p_two_sided_normal_approx": 0.8689,
+        "rank": 17,
+        "risk_reward": 3.85,
+        "roi": -0.0607,
+        "roi_ci95_event_cluster": [
+          -0.7527,
+          0.6311
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_LONGSHOT@1h \u00b7 BASELINE",
+        "status": "PROVISIONAL",
+        "strategy_id": "MKT_LONGSHOT@1h",
+        "t_stat_per_event": -0.165,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.1905,
+        "win_rate_ci95_bet_level": [
+          0.0998,
+          0.333
+        ],
+        "wins": 8
+      },
+      {
+        "avg_entry_price": 0.3985,
+        "cost_sum": 5.3287,
+        "decision": "BASELINE",
+        "ev_per_bet": -0.0253,
+        "event_pnl_sd": 0.0306,
+        "family": "MARKET_BASELINE",
+        "losses": 8,
+        "max_drawdown": 1.3231,
+        "n": 13,
+        "n_events": 8,
+        "n_raw": 13,
+        "net_pnl_per_contract_sum": -0.3287,
+        "p_holm_adjusted": 0.0025,
+        "p_two_sided_normal_approx": 0.0001,
+        "rank": 18,
+        "risk_reward": 1.377,
+        "roi": -0.0617,
+        "roi_ci95_event_cluster": [
+          -0.1004,
+          -0.0407
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_BUY_YES@30m \u00b7 BASELINE",
+        "status": "PROVISIONAL",
+        "strategy_id": "MKT_BUY_YES@30m",
+        "t_stat_per_event": -3.792,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.3846,
+        "win_rate_ci95_bet_level": [
+          0.1771,
+          0.6448
+        ],
+        "wins": 5
+      },
+      {
+        "avg_entry_price": 0.668,
+        "cost_sum": 6.8237,
+        "decision": "BASELINE",
+        "ev_per_bet": -0.0824,
+        "event_pnl_sd": 1.0609,
+        "family": "MARKET_BASELINE",
+        "losses": 4,
+        "max_drawdown": 2.5755,
+        "n": 10,
+        "n_events": 5,
+        "n_raw": 10,
+        "net_pnl_per_contract_sum": -0.8237,
+        "p_holm_adjusted": 1.0,
+        "p_two_sided_normal_approx": 0.7286,
+        "rank": 19,
+        "risk_reward": 0.453,
+        "roi": -0.1207,
+        "roi_ci95_event_cluster": [
+          -0.7143,
+          0.5047
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_FAVORITE@30m \u00b7 BASELINE",
+        "status": "PROVISIONAL",
+        "strategy_id": "MKT_FAVORITE@30m",
+        "t_stat_per_event": -0.347,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.6,
+        "win_rate_ci95_bet_level": [
+          0.3127,
+          0.8318
+        ],
+        "wins": 6
+      },
+      {
+        "avg_entry_price": 0.2212,
+        "cost_sum": 3.6079,
+        "decision": "BASELINE",
+        "ev_per_bet": -0.038,
+        "event_pnl_sd": 0.1153,
+        "family": "MARKET_BASELINE",
+        "losses": 13,
+        "max_drawdown": 0.8932,
+        "n": 16,
+        "n_events": 13,
+        "n_raw": 16,
+        "net_pnl_per_contract_sum": -0.6079,
+        "p_holm_adjusted": 1.0,
+        "p_two_sided_normal_approx": 0.1435,
+        "rank": 20,
+        "risk_reward": 2.695,
+        "roi": -0.1685,
+        "roi_ci95_event_cluster": [
+          -1.0,
+          -0.0506
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_BUY_NO@5m \u00b7 BASELINE",
+        "status": "PROVISIONAL",
+        "strategy_id": "MKT_BUY_NO@5m",
+        "t_stat_per_event": -1.463,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.1875,
+        "win_rate_ci95_bet_level": [
+          0.0659,
+          0.4301
+        ],
+        "wins": 3
+      },
+      {
+        "avg_entry_price": 0.2219,
+        "cost_sum": 3.62,
+        "decision": "BASELINE",
+        "ev_per_bet": -0.0387,
+        "event_pnl_sd": 0.1151,
+        "family": "MARKET_BASELINE",
+        "losses": 13,
+        "max_drawdown": 1.2481,
+        "n": 16,
+        "n_events": 13,
+        "n_raw": 16,
+        "net_pnl_per_contract_sum": -0.62,
+        "p_holm_adjusted": 1.0,
+        "p_two_sided_normal_approx": 0.1352,
+        "rank": 21,
+        "risk_reward": 2.685,
+        "roi": -0.1713,
+        "roi_ci95_event_cluster": [
+          -1.0,
+          -0.0436
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_BUY_YES@5m \u00b7 BASELINE",
+        "status": "PROVISIONAL",
+        "strategy_id": "MKT_BUY_YES@5m",
+        "t_stat_per_event": -1.494,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.1875,
+        "win_rate_ci95_bet_level": [
+          0.0659,
+          0.4301
+        ],
+        "wins": 3
+      },
+      {
+        "avg_entry_price": 0.5961,
+        "cost_sum": 11.0154,
+        "decision": "REJECT",
+        "ev_per_bet": -0.112,
+        "event_pnl_sd": 0.3888,
+        "family": "MODEL_SIGNAL",
+        "losses": 9,
+        "max_drawdown": 2.5092,
+        "n": 18,
+        "n_events": 13,
+        "n_raw": 41,
+        "net_pnl_per_contract_sum": -2.0154,
+        "p_holm_adjusted": 1.0,
+        "p_two_sided_normal_approx": 0.1504,
+        "rank": 22,
+        "risk_reward": 0.589,
+        "roi": -0.183,
+        "roi_ci95_event_cluster": [
+          -0.4286,
+          0.0391
+        ],
+        "signal": "MODEL_SIGNAL \u00b7 SH-STRAT-005-market-slate-neutral-fullgame-v1 \u00b7 REJECT",
+        "status": "PROVISIONAL",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "t_stat_per_event": -1.438,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.2903,
+          0.7097
+        ],
+        "wins": 9
+      },
+      {
+        "avg_entry_price": 0.805,
+        "cost_sum": 4.8891,
+        "decision": "BASELINE",
+        "ev_per_bet": -0.3149,
+        "event_pnl_sd": 0.7774,
+        "family": "MARKET_BASELINE",
+        "losses": 3,
+        "max_drawdown": 1.917,
+        "n": 6,
+        "n_events": 3,
+        "n_raw": 6,
+        "net_pnl_per_contract_sum": -1.8891,
+        "p_holm_adjusted": 1.0,
+        "p_two_sided_normal_approx": 0.1606,
+        "rank": 23,
+        "risk_reward": 0.142,
+        "roi": -0.3864,
+        "roi_ci95_event_cluster": [
+          null,
+          null
+        ],
+        "signal": "MARKET_BASELINE \u00b7 MKT_FAVORITE@5m \u00b7 BASELINE",
+        "status": "PROVISIONAL",
+        "strategy_id": "MKT_FAVORITE@5m",
+        "t_stat_per_event": -1.403,
+        "verdict": "PROVISIONAL (<30 events)",
+        "win_rate": 0.5,
+        "win_rate_ci95_bet_level": [
+          0.1876,
+          0.8124
+        ],
+        "wins": 3
+      }
+    ]
+  },
+  "results_sha256": "4c23e911c7802674bef91766f1f7acb5a656b5aa25ecc6c4900a746869b0fd25"
+}

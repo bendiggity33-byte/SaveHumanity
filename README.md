@@ -9,6 +9,22 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## Signal ROI ranking — plain English, one command
+
+Which signals earn the best return on verified Kalshi **demo** settlements, and can we tell them apart from luck?
+
+```bash
+pip install -r requirements.txt
+python -m savehumanity.signal_roi            # writes reports/SIGNAL_ROI_RANKING.md + JSON
+python -m savehumanity.signal_roi --verify   # checks the committed report reproduces
+```
+
+- Report: [`reports/SIGNAL_ROI_RANKING.md`](reports/SIGNAL_ROI_RANKING.md) (start with "Read this first").
+- Full reproduction guide, frozen rules, data provenance and limits: [`docs/SIGNAL_ROI_REPRODUCE.md`](docs/SIGNAL_ROI_REPRODUCE.md).
+- Research notes and hypotheses: [`reports/SIGNAL_ROI_RESEARCH_NOTES__bb4be05b.md`](reports/SIGNAL_ROI_RESEARCH_NOTES__bb4be05b.md).
+
+Current answer: no signal is profitable and significant after multiple-comparison correction. Buying either side of every game at 1h–1d loses about 3–6% (the overround and fee). Validation-gate BETs look better than rejects, but there are only 9 BET events, so that is not yet established.
+
 ## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay
 
 - **P0: every Kalshi GET was HTTP 410 `read_endpoint_moved`** (Kalshi split demo
@@ -92,6 +108,7 @@ decision, ROI by event type, correlations, lessons, and open questions.
 2. [`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — main report.
 3. [`reports/SCIENTIFIC_METHOD.md`](reports/SCIENTIFIC_METHOD.md) — hypothesis → falsification criteria.
 4. [`AGENT_COORDINATION.md`](AGENT_COORDINATION.md) — parallel-agent rules (Issues board).
+5. [`docs/SIGNAL_ROI_REPRODUCE.md`](docs/SIGNAL_ROI_REPRODUCE.md) — reproduce the plain-English signal ROI ranking in one command.
 
 ## Quickstart (offline, no keys, no network)
 ```bash
