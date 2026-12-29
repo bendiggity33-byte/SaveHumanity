@@ -42,6 +42,12 @@ class PureHelpers(unittest.TestCase):
         self.assertEqual(roi_rank.payload_fingerprint(base),
                          roi_rank.payload_fingerprint(other))
 
+    def test_fingerprint_ignores_live_db_file_hashes(self):
+        # The live DB gains ticks every cycle; its file hash must not break reproduction.
+        a = {"a": 1, "db_sha256": "aa", "finals_sha256": "bb"}
+        b = {"a": 1, "db_sha256": "cc", "finals_sha256": "dd"}
+        self.assertEqual(roi_rank.payload_fingerprint(a), roi_rank.payload_fingerprint(b))
+
     def test_fingerprint_sensitive_to_numbers(self):
         a = {"a": 1, "ran_at_epoch": 1.0}
         b = {"a": 2, "ran_at_epoch": 1.0}

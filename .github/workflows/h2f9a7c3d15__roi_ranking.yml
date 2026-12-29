@@ -174,11 +174,17 @@ jobs:
       - name: Reproduce the published numbers (fails the build on drift)
         run: python scripts/h8c1d4f7a92b__roi_rank.py --verify
 
+      - name: Refresh README ROI tables from the payload
+        # The README's top section is generated from data/roi/signal_roi_latest.json.
+        run: |
+          python -m savehumanity.roi_tables
+          python -m savehumanity.roi_tables --check
+
       - name: Commit ranking + history snapshot
         run: |
           git config user.name "savehumanity-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -A data/roi reports/SIGNAL_ROI_RANKING.md
+          git add -A data/roi reports/SIGNAL_ROI_RANKING.md reports/ROI_TABLES.md README.md
           if git diff --cached --quiet; then
             echo "no ranking change"
           else

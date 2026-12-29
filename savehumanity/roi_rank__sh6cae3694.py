@@ -73,6 +73,13 @@ DEFAULT_JSON = ROOT / "data" / "roi_rankings__sh6cae3694.json"
 # Fields excluded from the content-addressed payload hash (wall-clock only).
 VOLATILE_KEYS = ("ran_at_epoch", "ran_at_iso")
 
+# File-level hashes of the *live* databases. The DBs gain price ticks and ledger
+# rows every cycle, so these change even when every reported number is identical.
+# They stay in the payload as informational provenance, but the content fingerprint
+# covers only the numbers (signal-level results, counts, tables) — see
+# ``signal_roi.py`` for the same split (row-level input fingerprint + result fingerprint).
+FILE_HASH_KEYS = ("db_sha256", "finals_sha256")
+
 FEE_RATE = 0.07  # ASSUMED (project frozen assumption); labeled in outputs
 
 
@@ -89,12 +96,13 @@ def _sha256_file(path: Path) -> str:
 
 
 def payload_fingerprint(payload: dict) -> str:
-    """SHA-256 over the payload with wall-clock fields removed.
+    """SHA-256 over the reported numbers (wall-clock and live-DB file hashes removed).
 
-    Two runs over the same committed databases must produce the same
-    fingerprint; that is what makes the report reproducible end-to-end.
+    Two runs that read the same signal rows must produce the same fingerprint, so the
+    report stays reproducible even while the live DB keeps growing.
     """
-    scrubbed = {k: v for k, v in payload.items() if k not in VOLATILE_KEYS}
+    scrubbed = {k: v for k, v in payload.items()
+                if k not in VOLATILE_KEYS and k not in FILE_HASH_KEYS}
     blob = json.dumps(scrubbed, sort_keys=True, separators=(",", ":"),
                       default=str)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
