@@ -42,14 +42,18 @@ def fetch_scoreboard(league, dates=None):
     sport, key = C.LEAGUES[league]
     url = f"{ESPN}/{sport}/{key}/scoreboard" + (f"?dates={dates}" if dates else "")
     data = _get(url)
+    prov = provenance(url)
     events = []
     for ev in data.get("events", []):
         comps = (ev.get("competitions") or [{}])[0]
         teams = {}
         for c in comps.get("competitors", []):
-            abbr = (c.get("team") or {}).get("abbreviation", "?")
+            team = c.get("team") or {}
+            abbr = team.get("abbreviation", "?")
             teams[c.get("homeAway", "?")] = {
-                "abbr": abbr, "score": c.get("score"),
+                "abbr": abbr, "id": team.get("id"),
+                "displayName": team.get("displayName"), "name": team.get("name"),
+                "score": c.get("score"),
                 "linescores": [ls.get("value") for ls in c.get("linescores", [])],
                 "winner": c.get("winner"),
             }
@@ -58,8 +62,11 @@ def fetch_scoreboard(league, dates=None):
             "home": teams.get("home", {}), "away": teams.get("away", {}),
             "status": ((ev.get("status") or {}).get("type") or {}).get("name"),
             "league": league,
+            # Row-level provenance prevents a mixed-league batch from being
+            # detached from the exact public feed and retrieval timestamp.
+            "source_url": url, "retrieved_at": prov["retrieved_at"],
         })
-    return events, provenance(url)
+    return events, prov
 
 
 def fetch_standings_diff(league):
@@ -87,24 +94,28 @@ def fetch_standings_diff(league):
 
 
 def fetch_results_feed(league, events):
-    """One row per FINAL game: date, teams, final score, quarter scores."""
-    rows = []
-    for ev in events:
-        if "FINAL" not in str(ev.get("status") or ""):
-            continue
-        rows.append({
-            "date": ev.get("date"), "league": league, "event_id": ev.get("event_id"),
-            "home": ev.get("home", {}).get("abbr"), "away": ev.get("away", {}).get("abbr"),
-            "home_score": ev.get("home", {}).get("score"), "away_score": ev.get("away", {}).get("score"),
-            "home_quarters": ev.get("home", {}).get("linescores", []),
-            "away_quarters": ev.get("away", {}).get("linescores", []),
-        })
-    return rows
+    """Build final rows with each event's own identity and provenance.
+
+    A single expected league may be supplied for a single-league batch.  A
+    mismatch is an error, never permission to relabel the event.  Detailed
+    numeric/linescore validation remains at the settlement boundary.
+    """
+    from core_identity_sh24f09b77 import build_results_feed
+    return build_results_feed(events, expected_league=league)
 
 
-def rest_features(schedule_events_sorted, team_abbr, game_date_iso):
-    """Rest days, back-to-back, 3-in-4 from the official schedule itself."""
+def rest_features(schedule_events_sorted, team_abbr, game_date_iso, league=None):
+    """Rest days, back-to-back, 3-in-4 from the same-league schedule only.
+
+    ``league`` is required for new callers.  The legacy positional form is
+    rejected rather than silently pooling cross-league games with the same
+    abbreviation.
+    """
+    if not str(league or "").strip():
+        raise ValueError("rest_features requires an explicit league")
     from datetime import date as _date
+    wanted = str(league).strip().upper()
+    team = str(team_abbr or "").strip().upper()
     def d(iso):
         try:
             return _date.fromisoformat(str(iso)[:10])
@@ -113,8 +124,12 @@ def rest_features(schedule_events_sorted, team_abbr, game_date_iso):
     gd = d(game_date_iso)
     prior = []
     for ev in schedule_events_sorted:
+        if str(ev.get("league") or "").strip().upper() != wanted:
+            continue
+        home = str((ev.get("home") or {}).get("abbr") or "").strip().upper()
+        away = str((ev.get("away") or {}).get("abbr") or "").strip().upper()
         if gd and d(ev.get("date")) and d(ev.get("date")) < gd:
-            if team_abbr in (ev.get("home", {}).get("abbr"), ev.get("away", {}).get("abbr")):
+            if team in (home, away):
                 prior.append(d(ev.get("date")))
     if gd is None or not prior:
         return {"rest_days": None, "back_to_back": None, "games_last_4_days": None,

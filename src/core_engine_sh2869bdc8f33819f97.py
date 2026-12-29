@@ -15,7 +15,6 @@ import collections
 import hashlib
 import json
 import os
-import re
 import statistics
 import time
 from datetime import datetime, timezone
@@ -24,6 +23,7 @@ import arena_coordinates_sh2c892a902e460f914 as ARENA
 import core_config_sh2f3f3f38fcdcc938f as C
 import core_estimators_sh28d43ee7635de7ef3 as EST
 import core_gates_sh286afb1a4ab1b64ae as GATES
+import core_identity_sh24f09b77 as IDENTITY
 import core_kalshi_client_sh23ae7446bbc5be1f4 as KAL
 import core_ledger_sh2faacd7174aac684f as LED
 import core_preregistration_sh2823b3fecd0a18bbe as PRE
@@ -71,8 +71,11 @@ class Engine:
 
     # ---------------- collection ----------------
     def collect_sports(self):
+        # Team statistics are keyed by (league, abbreviation), never by an
+        # abbreviation alone: the same code can denote different clubs.
         events, diffs, sources, live = [], {}, [], False
         for league in C.LEAGUES:
+            diffs[league] = {}
             try:
                 ev, prov = SPORTS.fetch_scoreboard(league)
                 events += ev
@@ -82,29 +85,40 @@ class Engine:
                 self.note(f"{league} scoreboard fetch failed: {ex}")
             try:
                 d, prov = SPORTS.fetch_standings_diff(league)
-                for k, v in d.items():
-                    diffs.setdefault(k, {**v, "league": league})
+                diffs[league] = {k: {**v, "league": league} for k, v in d.items()}
                 sources.append(prov)
             except Exception as ex:
                 self.note(f"{league} standings fetch failed: {ex}")
         if not live:
             events = [dict(e) for e in SPORTS.OFFLINE_FIXTURE_SLATE]
+            fixture_diffs = diffs.setdefault("NBA", {})
             for k, v in SPORTS.OFFLINE_FIXTURE_DIFFS.items():
-                diffs.setdefault(k, {**v, "league": "NBA"})
+                fixture_diffs.setdefault(k, {**v, "league": "NBA"})
             sources.append(SPORTS.FIXTURE_PROVENANCE)
             self.note("ALL live sports feeds unreachable: using labelled SYNTHETIC offline fixture "
                       "(G1 freshness will fail; no trades can result from fixture data).")
-        results = SPORTS.fetch_results_feed("NBA", events) if events else []
-        age_h = 999.0
-        if live:
-            age_h = 0.05
+        results = []
+        for event in events:
+            try:
+                # Validate one event at a time so a malformed final cannot
+                # discard valid rows from every other league.
+                results.extend(SPORTS.fetch_results_feed(None, [event]))
+            except (TypeError, ValueError) as ex:
+                self.state["rejections"] += 1
+                self.ledger.append("result_rejected", {
+                    "event_id": event.get("event_id"),
+                    "league": event.get("league"),
+                    "reason": str(ex),
+                })
+        age_h = 0.05 if live else 999.0
         self.state["sports_events"] = events
         self.state["results_feed"] = results
         self.state["team_diffs"] = diffs
-        self.state["data_age_hours"] = age_h if live else 999.0
+        self.state["data_age_hours"] = age_h
         self.state["sources"] = [s.get("source_url") for s in sources]
-        self.state["provenance_note"] = ("LIVE official ESPN feeds" if live else
-                                         "OFFLINE FIXTURE (synthetic) - live hosts unreachable from this environment")
+        self.state["provenance_note"] = (
+            "LIVE ESPN public feeds (Tier-B; not league-direct official sources)" if live else
+            "OFFLINE FIXTURE (synthetic) - live hosts unreachable from this environment")
         return events, diffs
 
     def collect_kalshi(self):
@@ -134,26 +148,39 @@ class Engine:
         return client, markets
 
     # ---------------- per-event evaluation ----------------
-    def match_market(self, home_abbr, away_abbr, markets):
-        for m in markets:
-            blob = f"{m.get('title','')} {m.get('subtitle','')} {m.get('yes_subtitle','')} {m.get('ticker','')}".upper()
-            if home_abbr.upper() in blob and away_abbr.upper() in blob:
-                return m
-        return None
+    def match_market(self, home_abbr, away_abbr, markets, event=None):
+        """Compatibility wrapper; legacy abbreviation-only matching is disabled."""
+        if event is None:
+            return None
+        event_home = str((event.get("home") or {}).get("abbr") or "").upper()
+        event_away = str((event.get("away") or {}).get("abbr") or "").upper()
+        if (str(home_abbr or "").upper(), str(away_abbr or "").upper()) != (event_home, event_away):
+            return None
+        return IDENTITY.find_home_market(event, markets).get("market")
 
     def evaluate_game(self, ev, diffs, markets, client):
-        league = ev.get("league", "NBA")
-        home = (ev.get("home") or {}).get("abbr", "?")
-        away = (ev.get("away") or {}).get("abbr", "?")
-        hd, ad = diffs.get(home, {}), diffs.get(away, {})
+        league = str(ev.get("league") or "").strip().upper()
+        event_id = str(ev.get("event_id") or "").strip()
+        home = str((ev.get("home") or {}).get("abbr") or "").strip().upper()
+        away = str((ev.get("away") or {}).get("abbr") or "").strip().upper()
+        if not event_id or league not in C.LEAGUES or not home or not away or home == away:
+            self.state["rejections"] += 1
+            self.ledger.append("consideration_rejected", {
+                "event_id": event_id or None, "league": league or None,
+                "reason": "incomplete event identity; nothing modeled",
+            })
+            return
+        league_diffs = diffs.get(league, {})
+        hd, ad = league_diffs.get(home, {}), league_diffs.get(away, {})
         if "diff_per_game" not in hd or "diff_per_game" not in ad:
             self.state["rejections"] += 1
             self.ledger.append("consideration_rejected", {"event": f"{away}@{home}", "league": league,
-                             "reason": "missing season differentials for a team; nothing modeled"})
+                             "event_id": event_id,
+                             "reason": "missing same-league season differentials for a team; nothing modeled"})
             return
-        # rest/travel from the official schedule
-        rest_h = SPORTS.rest_features(self.state["sports_events"], home, ev.get("date"))
-        rest_a = SPORTS.rest_features(self.state["sports_events"], away, ev.get("date"))
+        # Rest is calculated only from prior events in this event's league.
+        rest_h = SPORTS.rest_features(self.state["sports_events"], home, ev.get("date"), league=league)
+        rest_a = SPORTS.rest_features(self.state["sports_events"], away, ev.get("date"), league=league)
         travel = ARENA.travel_miles(home, away)
         severe = bool((rest_h.get("back_to_back") and travel and travel > 1500) or
                       (rest_a.get("back_to_back") and travel and travel > 1500))
@@ -166,20 +193,41 @@ class Engine:
             "rest_adjustment_away": -0.8 if rest_a.get("back_to_back") else 0.0,
             "injury_margin_adj_home": 0.0, "injury_margin_adj_away": 0.0,
         }
-        # measured home-win rate for this league from finished events so far
-        finished = [e for e in self.state["sports_events"] if "FINAL" in str(e.get("status") or "")]
-        if finished:
-            hw = sum(1 for e in finished if (e.get("home") or {}).get("winner"))
-            team_in["measured_home_win_rate"] = hw / len(finished)
-        market = self.match_market(home, away, markets)
-        mkt_price = KAL.price_usd(market, "yes") if market else None
-        spread = KAL.spread_usd(market) if market else None
+        # Measured home-win rate uses valid, decisive finals from this league.
+        measured_home_rate = IDENTITY.measured_home_win_rate(self.state["sports_events"], league)
+        if measured_home_rate is not None:
+            team_in["measured_home_win_rate"] = measured_home_rate
+        market_match = IDENTITY.find_home_market(ev, markets)
+        market = market_match.get("market")
+        self.state.setdefault("market_match_audit", []).append({
+            "event_id": event_id, "league": league,
+            "reason": market_match.get("reason"),
+            "market_ticker": (market or {}).get("ticker"),
+            "away_matches": market_match.get("away_matches"),
+            "rejections": market_match.get("rejections"),
+        })
+        if not market:
+            self.ledger.append("market_match_rejected", {
+                "event_id": event_id, "league": league,
+                "reason": market_match.get("reason"),
+                "candidates": market_match.get("candidates"),
+            })
+        book = IDENTITY.verify_yes_book(market) if market else None
+        mkt_price = book.get("price_usd") if book and book.get("ok") else None
+        spread = book.get("spread_usd") if book and book.get("ok") else None
+        if market and (not book or not book.get("ok")):
+            self.state["rejections"] += 1
+            self.ledger.append("market_book_rejected", {
+                "event_id": event_id, "league": league,
+                "market_ticker": market.get("ticker"),
+                "reason": (book or {}).get("reason", "missing_book"),
+            })
         est_a = EST.estimator_a(team_in)
         est_b = EST.estimator_b(team_in, mkt_price, oos=self._oos_stats())
         dis = EST.disagreement(est_a["p_home"], est_b["p_home"])
         total = SIM.expected_total(hd.get("pts_per_game"), ad.get("pts_per_game"), league)
         sim = SIM.simulate_game(est_a["expected_margin_home"], total, league)
-        luck_home = EST.luck_zscore(self._team_history(home))
+        luck_home = EST.luck_zscore(self._team_history(home, league))
         luck_lean = luck_home["z"]
         p_model = sim["p_home_win_sim"]
         edge = (p_model - mkt_price) if mkt_price is not None else None
@@ -223,21 +271,36 @@ class Engine:
             start_ts = datetime.fromisoformat(str(ev.get("date")).replace("Z", "+00:00")).timestamp()
         except Exception:
             start_ts = time.time() + 3600
-        seal = LED.seal_pick(str(ev.get("event_id")), {"home": home, "away": away, "p_home": p_model,
-                                                       "side": "yes_home"}, start_ts)
+        seal = LED.seal_pick(event_id, {
+            "home": home, "away": away, "league": league, "p_home": p_model,
+            "side": "yes_home", "market_ticker": (market or {}).get("ticker"),
+        }, start_ts)
         self.ledger.append("sealed_pick", seal)
-        trade = {"event": f"{away} @ {home}", "event_type": league, "client_order_id": cid,
-                 "entry_price_usd": mkt_price, "contracts": sizing.get("contracts", 0),
-                 "disagreement": dis, "gate_summary": gate_summary,
-                 "sizing": json.dumps(sizing, sort_keys=True),
-                 "market_conditions": f"price={mkt_price} spread={spread} rest_h={rest_h} rest_a={rest_a} travel_mi={travel}",
-                 "status": "blocked", "order_id": None, "ticker": (market or {}).get("ticker")}
+        trade = {
+            "event": f"{away} @ {home}", "event_type": league,
+            "event_id": event_id, "league": league, "event_date": ev.get("date"),
+            "home": home, "away": away, "side": "yes_home",
+            "strategy": "SH2-SIM-EDGE-001", "client_order_id": cid,
+            "entry_price_usd": mkt_price, "p_model": p_model, "p_market": mkt_price,
+            "contracts": sizing.get("contracts", 0), "disagreement": dis,
+            "gate_summary": gate_summary, "gates": [vars(g) for g in gates],
+            "sizing": json.dumps(sizing, sort_keys=True),
+            "market_conditions": f"price={mkt_price} spread={spread} rest_h={rest_h} rest_a={rest_a} travel_mi={travel}",
+            "market_event_ticker": (market or {}).get("event_ticker"),
+            "market_series_ticker": (market or {}).get("series_ticker"),
+            "status": "blocked", "order_id": None, "ticker": (market or {}).get("ticker"),
+        }
         if not decision["trade_allowed"]:
             trade["entry_reasoning"] = f"NOT TAKEN. {decision['reasoning']}. Gates: {gate_summary}"
             trade["exit_reasoning"] = "no position opened"
             self.state["rejections"] += 1
-            self.ledger.append("consideration_rejected", {"event": trade["event"], "decision": decision,
-                                                          "gates": [vars(g) for g in gates]})
+            self.ledger.append("consideration_rejected", {
+                "event": trade["event"], "event_id": event_id, "league": league,
+                "home": home, "away": away, "side": "yes_home",
+                "strategy": "SH2-SIM-EDGE-001", "client_order_id": cid,
+                "ticker": trade.get("ticker"), "decision": decision,
+                "gates": [vars(g) for g in gates],
+            })
         elif self.dry_run or not C.trading_enabled() or client is None or not market:
             why = ("no matched Kalshi demo market quote (cannot price an edge)" if not market else
                    "dry-run flag" if self.dry_run else
@@ -246,7 +309,13 @@ class Engine:
             trade["entry_reasoning"] = f"WOULD TRADE (gates passed: {decision['reasoning']}) but placement blocked: {why}. Sizing={sizing}"
             trade["exit_reasoning"] = "no order placed (blocked); logged for audit"
             self.state["rejections"] += 1
-            self.ledger.append("trade_blocked", {"event": trade["event"], "reason": why, "decision": decision})
+            self.ledger.append("trade_blocked", {
+                "event": trade["event"], "event_id": event_id, "league": league,
+                "home": home, "away": away, "side": "yes_home",
+                "strategy": "SH2-SIM-EDGE-001", "client_order_id": cid,
+                "ticker": trade.get("ticker"), "reason": why, "decision": decision,
+                "gates": [vars(g) for g in gates],
+            })
         else:
             try:
                 order = client.place_order(market["ticker"], "yes", "buy", sizing["contracts"],
@@ -260,30 +329,63 @@ class Engine:
                 self.ledger.append("trade", {**trade, "order": order})
             except Exception as ex:
                 trade["entry_reasoning"] = f"Placement attempted and FAILED ({ex}); recorded, cycle continues."
-                self.ledger.append("trade_failed", {"event": trade["event"], "error": str(ex), "cid": cid})
+                self.ledger.append("trade_failed", {**trade, "error": str(ex)})
         self.state["trades"].append(trade)
         return trade
 
-    def _team_history(self, abbr):
+    def _team_history(self, abbr, league):
+        """Valid decisive same-league history; ties/invalid rows are excluded."""
         out = []
-        for e in self.state.get("results_feed", []):
-            if e.get("home") == abbr:
-                out.append({"p_win_expected": 0.5, "won": bool((e.get("home_score") or 0) > (e.get("away_score") or 0))})
-            elif e.get("away") == abbr:
-                out.append({"p_win_expected": 0.5, "won": bool((e.get("away_score") or 0) > (e.get("home_score") or 0))})
+        wanted_team = str(abbr or "").strip().upper()
+        wanted_league = str(league or "").strip().upper()
+        if not wanted_team or not wanted_league:
+            raise ValueError("team history requires explicit team and league")
+        for result in self.state.get("results_feed", []):
+            if str(result.get("league") or "").strip().upper() != wanted_league:
+                continue
+            validation = IDENTITY.validate_final_result(result)
+            if not validation["ok"] or validation["winner"] not in ("home", "away"):
+                continue
+            home = str(result.get("home") or "").strip().upper()
+            away = str(result.get("away") or "").strip().upper()
+            if wanted_team not in (home, away):
+                continue
+            winner_team = home if validation["winner"] == "home" else away
+            out.append({
+                "event_id": validation["event_id"], "league": wanted_league,
+                "home": home, "away": away,
+                # Preserved legacy placeholder, not a verified pre-game forecast.
+                "p_win_expected": 0.5, "won": winner_team == wanted_team,
+            })
         return out
 
     def _open_exposure_units(self):
         return 0.0  # recomputed from ledger settlements in settle(); cap logic still enforced via G10 inputs
 
+    def _verified_settlements(self):
+        rows = []
+        for entry in self.ledger.entries("settlement"):
+            payload = entry.get("payload") or {}
+            if payload.get("settlement_schema") != IDENTITY.SETTLEMENT_SCHEMA:
+                continue
+            if not all(key in payload for key in ("p_model", "p_market", "outcome_yes", "event_id", "client_order_id")):
+                continue
+            rows.append(entry)
+        return rows
+
     def _oos_stats(self):
-        settled = [e for e in self.ledger.entries("settlement")]
+        # Legacy pair-matched settlements are not verified OOS observations.
+        settled = self._verified_settlements()
         if len(settled) < 20:
             return None
-        pm = [e["payload"]["p_model"] for e in settled if "p_model" in e["payload"]]
-        pk = [e["payload"]["p_market"] for e in settled if "p_market" in e["payload"]]
-        y = [e["payload"]["outcome_yes"] for e in settled if "outcome_yes" in e["payload"]]
-        if len(y) < 20:
+        try:
+            pm = [float(e["payload"]["p_model"]) for e in settled]
+            pk = [float(e["payload"]["p_market"]) for e in settled]
+        except (TypeError, ValueError, OverflowError):
+            return None
+        y = [e["payload"]["outcome_yes"] for e in settled]
+        if (not all(0.0 <= p <= 1.0 for p in pm + pk)
+                or any(type(v) is not int or v not in (0, 1) for v in y)):
             return None
         return {"n": len(y), "logloss_model": round(EST.log_loss(pm, y), 4),
                 "logloss_market": round(EST.log_loss(pk, y), 4)}
@@ -354,32 +456,127 @@ class Engine:
 
     # ---------------- settlement + self-improvement ----------------
     def settle(self):
+        """Settle exact event identities only; sequential reruns are idempotent.
+
+        Concurrent writer/locking policy is owned separately by the workflow
+        safety work.  This method never guesses a legacy team-pair match.
+        """
         results = self.state.get("results_feed", [])
-        by_pair = {}
-        for r in results:
-            by_pair[(r.get("away"), r.get("home"))] = r
-        for e in self.ledger.entries("trade"):
-            p = e.get("payload") or {}
-            key_ev = p.get("event", "")
-            m = re.match(r"(\w+) @ (\w+)", key_ev)
-            if not m:
+        all_settlements = self.ledger.entries("settlement")
+        settled_keys = {
+            (e.get("payload") or {}).get("settlement_key")
+            for e in all_settlements if (e.get("payload") or {}).get("settlement_key")
+        }
+        settled_cids = {
+            str((e.get("payload") or {}).get("client_order_id"))
+            for e in all_settlements if (e.get("payload") or {}).get("client_order_id")
+        }
+        skipped = self.ledger.entries("settlement_skipped")
+        skip_keys = {
+            (e.get("payload") or {}).get("skip_key")
+            for e in skipped if (e.get("payload") or {}).get("skip_key")
+        }
+
+        def record_skip(entry, payload, identity_key, reason):
+            material = {
+                "identity_key": identity_key,
+                "trade_hash": entry.get("hash"),
+                "reason": reason,
+            }
+            skip_key = hashlib.sha256(LED.canonical(material).encode()).hexdigest()
+            if skip_key in skip_keys:
+                return
+            self.ledger.append("settlement_skipped", {
+                "skip_key": skip_key, "identity_key": identity_key,
+                "trade_hash": entry.get("hash"), "reason": reason,
+                "client_order_id": payload.get("client_order_id"),
+                "event_id": payload.get("event_id"), "league": payload.get("league"),
+                "detected_at": now_iso(),
+            })
+            skip_keys.add(skip_key)
+
+        groups = collections.defaultdict(list)
+        for entry in self.ledger.entries("trade"):
+            payload = entry.get("payload") or {}
+            cid = str(payload.get("client_order_id") or "").strip()
+            key = f"client_order_id:{cid}" if cid else f"ledger_entry:{entry.get('hash')}"
+            groups[key].append(entry)
+
+        for identity_key, entries in groups.items():
+            payload = entries[0].get("payload") or {}
+            cid = str(payload.get("client_order_id") or "").strip()
+            if len(entries) != 1:
+                for entry in entries:
+                    record_skip(entry, entry.get("payload") or {}, identity_key,
+                                "duplicate_trade_identity")
                 continue
-            r = by_pair.get((m.group(1), m.group(2)))
-            if not r:
+            if identity_key in settled_keys or (cid and cid in settled_cids):
                 continue
-            home_won = (r.get("home_score") or 0) > (r.get("away_score") or 0)
-            payout = 1.0 if home_won else 0.0
-            self.ledger.append("settlement", {"event": key_ev, "outcome_yes": 1 if home_won else 0,
-                                              "payout_per_contract_usd": payout, "final": r,
-                                              "settled_at": now_iso()})
-            for t in self.state["trades"]:
-                if t.get("event") == key_ev and t.get("status") == "placed":
-                    t["status"] = "settled"
-                    t["payout_per_contract_usd"] = payout
-                    t["exit_reasoning"] = f"Settled from official final {r.get('away_score')}-{r.get('home_score')} (quarters H{r.get('home_quarters')} A{r.get('away_quarters')}); payout ${payout}/contract."
-        settled = [e for e in self.ledger.entries("settlement")]
-        self.state["settled_count"] = len(settled)
-        if len(settled) >= 20:
+            entry = entries[0]
+            match = IDENTITY.match_final_for_trade(payload, results)
+            if not match.get("ok"):
+                record_skip(entry, payload, identity_key, match.get("reason", "settlement_rejected"))
+                continue
+            validation = match["validation"]
+            if validation.get("winner") == "tie":
+                record_skip(entry, payload, identity_key, "tie_requires_market_rules")
+                continue
+            result = match["result"]
+            outcome_yes = 1 if validation["winner"] == "home" else 0
+            payout = float(outcome_yes)
+            settled_at = now_iso()
+            exit_reasoning = (
+                f"Settled from exact event {validation['event_id']} in {validation['league']} "
+                f"using ESPN public Tier-B final {result.get('away_score')}-{result.get('home_score')} "
+                f"(quarters H{result.get('home_quarters')} A{result.get('away_quarters')}); "
+                f"payout ${payout}/contract."
+            )
+            trade_ts = entry.get("ts")
+            try:
+                trade_recorded_at = datetime.fromtimestamp(float(trade_ts), timezone.utc).isoformat()
+            except (TypeError, ValueError, OSError):
+                trade_recorded_at = None
+            self.ledger.append("settlement", {
+                "settlement_schema": IDENTITY.SETTLEMENT_SCHEMA,
+                "settlement_key": identity_key,
+                "event": payload.get("event"), "event_id": validation["event_id"],
+                "league": validation["league"], "home": validation["home"],
+                "away": validation["away"], "side": "yes_home",
+                "client_order_id": payload.get("client_order_id"),
+                "order_id": payload.get("order_id"), "ticker": payload.get("ticker"),
+                "market_event_ticker": payload.get("market_event_ticker"),
+                "market_series_ticker": payload.get("market_series_ticker"),
+                "market_identity": match.get("market_identity"),
+                "strategy": payload.get("strategy") or "SH2-SIM-EDGE-001",
+                "trade_recorded_at": trade_recorded_at, "settled_at": settled_at,
+                "entry_price_usd": payload.get("entry_price_usd"),
+                "p_model": payload.get("p_model"), "p_market": payload.get("p_market"),
+                "contracts": payload.get("contracts"),
+                "gate_summary": payload.get("gate_summary"), "gates": payload.get("gates"),
+                "entry_reasoning": payload.get("entry_reasoning"),
+                "exit_reasoning": exit_reasoning,
+                "outcome_yes": outcome_yes, "result": "win" if outcome_yes else "loss",
+                "payout_per_contract_usd": payout, "final": result,
+                "validation": validation, "identity_verified": True,
+            })
+            settled_keys.add(identity_key)
+            if cid:
+                settled_cids.add(cid)
+            for trade in self.state.get("trades", []):
+                if (str(trade.get("client_order_id") or "") == cid and cid
+                        and trade.get("status") == "placed"):
+                    trade["status"] = "settled"
+                    trade["payout_per_contract_usd"] = payout
+                    trade["outcome_yes"] = outcome_yes
+                    trade["settled_at"] = settled_at
+                    trade["settlement_key"] = identity_key
+                    trade["exit_reasoning"] = exit_reasoning
+
+        verified = self._verified_settlements()
+        self.state["settled_count"] = len(verified)
+        self.state["legacy_unverified_settlement_count"] = (
+            len(self.ledger.entries("settlement")) - len(verified))
+        if len(verified) >= 20:
             oos = self._oos_stats()
             if oos and oos["logloss_model"] > oos["logloss_market"]:
                 self.state["suggestions"].append(
@@ -389,7 +586,7 @@ class Engine:
                 self.state["suggestions"].append("Keep champion blend weights; re-estimate next cycle.")
         else:
             self.state["suggestions"].append(
-                f"Collect more settlements (n={len(settled)}<20) before any promotion/retirement decision.")
+                f"Collect more verified settlements (n={len(verified)}<20) before any promotion/retirement decision.")
 
     # ---------------- orchestration ----------------
     def run(self):
