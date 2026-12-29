@@ -275,6 +275,13 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     # independent second estimator fails closed, so no BET can be manufactured
     # by a missing input.
     try:
+        from pathlib import Path as _Path
+        from .weather_normals import import_normals_jsonl
+        _imp = import_normals_jsonl(
+            conn, _Path(__file__).resolve().parent.parent / "data"
+            / "weather_normals__sh4c8a1f2e.jsonl")
+        if _imp:
+            summary["weather_normals_imported"] = _imp
         from .category_signals import evaluate_rain_month
         summary["category_weather"] = evaluate_rain_month(
             conn, cfg, mode=mode, kalshi_client=kalshi_client, summary=summary)
@@ -309,6 +316,15 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     (artifact_root / "reports").mkdir(parents=True, exist_ok=True)
     (artifact_root / "docs").mkdir(parents=True, exist_ok=True)
     summary["reports"] = generate_all_reports(conn, cfg, artifact_root / "reports")
+    # Honest move feed: label every logged >$0.10 move as REAL_MOVE or an
+    # opening-book/warmup artifact before any report reads it (session
+    # arena/00b08ac8: 3,340 of 4,244 historical rows were artifacts).
+    try:
+        from .price_move_report import write_price_move_report
+        summary["price_move_audit"] = write_price_move_report(
+            conn, artifact_root / "reports")
+    except Exception as e:
+        summary["errors"].append(f"price move audit: {e}")
     summary["dashboard"] = generate_dashboard(conn, cfg, artifact_root / "docs")
     # The ledger entry mutates data/savehumanity.db, so it MUST be sealed
     # BEFORE the registry is hashed — otherwise the committed registry is

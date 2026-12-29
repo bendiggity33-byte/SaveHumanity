@@ -39,8 +39,13 @@ on:
 permissions:
   contents: write
 
+# Deliberately NOT the shared `savehumanity-write` group: the canonical cycle
+# holds that group almost continuously on a */15 schedule, which starved this
+# job (observed 2026-12-29: run queued indefinitely behind main-branch cycles).
+# Race safety comes from committing TEXT artifacts only — the binary DB is never
+# touched here, so a rebase can always resolve.
 concurrency:
-  group: savehumanity-write      # same group as the canonical cycle: never race a DB push
+  group: savehumanity-weather-normals
   cancel-in-progress: false
 
 jobs:
@@ -61,7 +66,7 @@ jobs:
           python scripts/h6a1f0d93c4__collect_weather_normals.py \
             --first-year "${{ inputs.first_year || '2016' }}" \
             --last-year "${{ inputs.last_year || '2025' }}" \
-            --max-requests "${{ inputs.max_requests || '900' }}"
+            --max-requests "${{ inputs.max_requests || '900' }}" --pops
       - name: Commit artifacts (DB + report), retry with rebase
         run: |
           BR="${GITHUB_REF_NAME}"
@@ -72,8 +77,9 @@ jobs:
             git rebase --autostash "origin/$BR" || {
               git rebase --abort || true
               sleep $((attempt * 5)); continue; }
-            git add data/savehumanity.db data/weather_normals_collection__sh4c8a1f2e.json \
-                    reports/WEATHER_NORMALS_COLLECTION.md file_registry.json 2>/dev/null || true
+            git add data/weather_normals__sh4c8a1f2e.jsonl \
+                    data/weather_normals_collection__sh4c8a1f2e.json \
+                    reports/WEATHER_NORMALS_COLLECTION.md 2>/dev/null || true
             if git diff --cached --quiet; then echo "no changes"; exit 0; fi
             git commit -q -m "data: ERA5 weather normals $(date -u +%Y-%m-%dT%H:%M:%SZ) [collect] [skip ci]" || true
             if git push origin "HEAD:$BR"; then echo pushed; exit 0; fi

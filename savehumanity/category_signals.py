@@ -41,7 +41,7 @@ import math
 import time
 
 from .weather_normals import (at_least_one_rain_day, days_in_month,
-                              load_normals, month_normals)
+                              forecast_age_hours, load_normals, month_normals)
 
 STRATEGY_RAIN_MONTH = "SH-STRAT-006-weather-rain-month-climatology-v1"
 STRATEGY_RAIN_DAY = "SH-STRAT-007-weather-rain-day-forecast-blend-v1"
@@ -166,9 +166,13 @@ def evaluate_rain_month(conn, cfg, *, mode: str = "collect", kalshi_client=None,
             continue
         # Estimator B is only available once a forecast collector has stored
         # POPs for the month; without it AGREEMENT must fail closed rather than
-        # compare climatology with itself.
+        # compare climatology with itself. A stale forecast is not an estimator
+        # either, so its age is folded into the freshness check below.
+        fc_age_h = forecast_age_hours(conn, city)
         alt = _stored_forecast_estimate(conn, city=city, month=month, year=year,
                                         climatology=clim)
+        if alt is not None and (fc_age_h is None or fc_age_h > cfg.sla_stats_h):
+            alt = None
         summary["weather_rain_month_evaluated"] += 1
         ask = float(m["yes_ask"])
         p_model = float(clim["p"])
@@ -193,9 +197,12 @@ def evaluate_rain_month(conn, cfg, *, mode: str = "collect", kalshi_client=None,
         market_age_h = (now - float(m["retrieved_at"])) / 3600.0 if m.get("retrieved_at") else float("inf")
         clim_age_h = ((now - float(clim["normals_retrieved_at"])) / 3600.0
                       if clim.get("normals_retrieved_at") else float("inf"))
+        # The freshness slot covers every input the model stands on: climatology
+        # and (when present) the forecast that forms the second estimator.
+        input_age_h = max(clim_age_h, fc_age_h) if fc_age_h is not None else clim_age_h
         provenance_ok = bool(clim.get("payload_sha256")) and bool(clim.get("city"))
         gates = evaluate_market_gates(
-            cfg=cfg, market_age_hours=market_age_h, ratings_age_hours=clim_age_h,
+            cfg=cfg, market_age_hours=market_age_h, ratings_age_hours=input_age_h,
             provenance_ok=provenance_ok,
             provenance_reasons=[] if provenance_ok else ["climatology payload hash missing"],
             edge_prob=edge, ev_usd=ev, disagreement=disagreement,

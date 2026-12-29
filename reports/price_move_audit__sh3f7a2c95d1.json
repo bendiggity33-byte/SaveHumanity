@@ -1,0 +1,72 @@
+{
+ "decay": [
+  {
+   "bucket": 1,
+   "empty_book_ticks": 30271,
+   "mean_abs_move_per_h": 0.0547,
+   "mean_tick_gap_h": 2.19,
+   "median_abs_move_per_h": 0.0,
+   "n_obs": 1546,
+   "ticks_examined": 39966,
+   "ttc_hi_h": 50.8,
+   "ttc_lo_h": -24.5
+  },
+  {
+   "bucket": 2,
+   "empty_book_ticks": 30271,
+   "mean_abs_move_per_h": 0.0258,
+   "mean_tick_gap_h": 1.56,
+   "median_abs_move_per_h": 0.0072,
+   "n_obs": 1546,
+   "ticks_examined": 39966,
+   "ttc_hi_h": 65.8,
+   "ttc_lo_h": 50.8
+  },
+  {
+   "bucket": 3,
+   "empty_book_ticks": 30271,
+   "mean_abs_move_per_h": 0.0147,
+   "mean_tick_gap_h": 1.88,
+   "median_abs_move_per_h": 0.0086,
+   "n_obs": 1546,
+   "ticks_examined": 39966,
+   "ttc_hi_h": 145.1,
+   "ttc_lo_h": 65.8
+  },
+  {
+   "bucket": 4,
+   "empty_book_ticks": 30271,
+   "mean_abs_move_per_h": 0.0019,
+   "mean_tick_gap_h": 1.06,
+   "median_abs_move_per_h": 0.0,
+   "n_obs": 1546,
+   "ticks_examined": 39966,
+   "ttc_hi_h": 187.6,
+   "ttc_lo_h": 145.3
+  },
+  {
+   "bucket": 5,
+   "empty_book_ticks": 30271,
+   "mean_abs_move_per_h": 0.0034,
+   "mean_tick_gap_h": 5.37,
+   "median_abs_move_per_h": 0.0,
+   "n_obs": 1546,
+   "ticks_examined": 39966,
+   "ttc_hi_h": 404.8,
+   "ttc_lo_h": 187.6
+  }
+ ],
+ "n_real_shown": 60,
+ "stats": {
+  "artifacts": 3340,
+  "by_class": {
+   "NO_BASELINE": 3,
+   "OPEN_BOOK_ARTIFACT": 3189,
+   "REAL_MOVE": 904,
+   "WARMUP": 140,
+   "YOUNG_SERIES": 8
+  },
+  "n": 4244,
+  "real_moves": 904
+ }
+}

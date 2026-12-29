@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2399,
+  "count": 2402,
   "files": [
     {
       "bytes": 359,
@@ -143,11 +143,11 @@
       "unique_id": "sh-d13ca25bfbefb54f"
     },
     {
-      "bytes": 3262,
+      "bytes": 4119,
       "logical_name": ".github/workflows/h6a1f0d93c4__weather_normals_collect__sh4c8a1f2e.yml",
       "path": ".github/workflows/h6a1f0d93c4__weather_normals_collect__sh4c8a1f2e.yml",
-      "sha256": "5a692df0f5dacbe24b25df2e8478ab1b8cb4aaa4adcae9e968bd7df4be8707ab",
-      "unique_id": "sh-5a692df0f5dacbe2"
+      "sha256": "904d946d9d163d48abfe686f82d27b7fcf4e04742fc73c1f1d421caa931d1837",
+      "unique_id": "sh-904d946d9d163d48"
     },
     {
       "bytes": 1624,
@@ -7948,11 +7948,11 @@
       "unique_id": "sh-5184f41f14e11519"
     },
     {
-      "bytes": 19349504,
+      "bytes": 19685376,
       "logical_name": "data/savehumanity.db",
       "path": "data/savehumanity.db",
-      "sha256": "50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa",
-      "unique_id": "sh-50cfeb7240e2d6e4"
+      "sha256": "0ca138d8d057d2b56dbe63570880b290dfa2f809b848037b69563313e7e5da2b",
+      "unique_id": "sh-0ca138d8d057d2b5"
     },
     {
       "bytes": 1712128,
@@ -9131,6 +9131,13 @@
       "unique_id": "sh-46f295eb4a025da6"
     },
     {
+      "bytes": 8537,
+      "logical_name": "reports/PRICE_MOVE_AUDIT.md",
+      "path": "reports/PRICE_MOVE_AUDIT.md",
+      "sha256": "bf608daee601363e76546c3c5cbe23860f914b1d638a633f6079e6fe4906e68b",
+      "unique_id": "sh-bf608daee601363e"
+    },
+    {
       "bytes": 134736,
       "logical_name": "reports/PRICE_TIME_RESEARCH.md",
       "path": "reports/PRICE_TIME_RESEARCH.md",
@@ -9451,6 +9458,13 @@
       "path": "reports/limitations-log__sh-673245992b17c949.md",
       "sha256": "d39002898d2de8cdf9719eddf03342fe43318cac307ec0446899bc0b10b90ddb",
       "unique_id": "sh-d39002898d2de8cd"
+    },
+    {
+      "bytes": 1438,
+      "logical_name": "reports/price_move_audit__sh3f7a2c95d1.json",
+      "path": "reports/price_move_audit__sh3f7a2c95d1.json",
+      "sha256": "241f37affcca6ee0271dbedbea172fbf997f33513232e98192985c5dc1c4e831",
+      "unique_id": "sh-241f37affcca6ee0"
     },
     {
       "bytes": 12091,
@@ -11868,11 +11882,11 @@
       "unique_id": "sh-0ec09758bbd8769a"
     },
     {
-      "bytes": 14101,
+      "bytes": 14628,
       "logical_name": "savehumanity/category_signals.py",
       "path": "savehumanity/category_signals.py",
-      "sha256": "6d6346b77009523a751b2482f5e5c493f218e307d68f021fc61f3121cabc0cfa",
-      "unique_id": "sh-6d6346b77009523a"
+      "sha256": "cd8d6fe4dae6646b46cb902ce53fb2187da465db9338be70e67d871e0061c93b",
+      "unique_id": "sh-cd8d6fe4dae6646b"
     },
     {
       "bytes": 27370,
@@ -12050,18 +12064,25 @@
       "unique_id": "sh-82fb7b32c98711a2"
     },
     {
-      "bytes": 59966,
+      "bytes": 60774,
       "logical_name": "savehumanity/pipeline.py",
       "path": "savehumanity/pipeline.py",
-      "sha256": "c8efcd5bded8d092d697672b0929983e26d9326ba9628f71f9262a21523c16a3",
-      "unique_id": "sh-c8efcd5bded8d092"
+      "sha256": "fd3e4ddf30a5c00f9dac3f8273ed7e4965a1792b48f88e76e2dc300a0c5fc553",
+      "unique_id": "sh-fd3e4ddf30a5c00f"
     },
     {
-      "bytes": 20770,
+      "bytes": 4642,
+      "logical_name": "savehumanity/price_move_report.py",
+      "path": "savehumanity/price_move_report.py",
+      "sha256": "29b1c65f0d13007e6aa917cd442f5b40ad3d8e3b627029ab087266825b2de44b",
+      "unique_id": "sh-29b1c65f0d13007e"
+    },
+    {
+      "bytes": 22627,
       "logical_name": "savehumanity/price_tracker.py",
       "path": "savehumanity/price_tracker.py",
-      "sha256": "6c99213fdd6d9c94687370b8e45cf0058e080eb62051361313e91c1c300c7101",
-      "unique_id": "sh-6c99213fdd6d9c94"
+      "sha256": "691ee237e919ff1fb48afdec46b30ba72393e9dc6125d1e7e5cb4143fe21c506",
+      "unique_id": "sh-691ee237e919ff1f"
     },
     {
       "bytes": 64272,
@@ -12197,11 +12218,11 @@
       "unique_id": "sh-9388ecf85c3dc841"
     },
     {
-      "bytes": 11381,
+      "bytes": 16342,
       "logical_name": "savehumanity/weather_normals.py",
       "path": "savehumanity/weather_normals.py",
-      "sha256": "ebf5ed82c6e3d8163a17052e010cbc85d499983ec918b12657d83fc6561e887d",
-      "unique_id": "sh-ebf5ed82c6e3d816"
+      "sha256": "6b7de3a7ebadb2b0c75843dbe789a624b74fa803b2d4061cfb7ef88c09dc1076",
+      "unique_id": "sh-6b7de3a7ebadb2b0"
     },
     {
       "bytes": 425,
@@ -12449,11 +12470,11 @@
       "unique_id": "sh-8d454f851820f2db"
     },
     {
-      "bytes": 8173,
+      "bytes": 9535,
       "logical_name": "scripts/h6a1f0d93c4__collect_weather_normals.py",
       "path": "scripts/h6a1f0d93c4__collect_weather_normals.py",
-      "sha256": "80b210ffe067a5bf15a1ca069937112e1f3b08502da01105b6a6e3ca704e1342",
-      "unique_id": "sh-80b210ffe067a5bf"
+      "sha256": "6900cf888ab40c55cc95f15efadbfcb78750da9f657e030d65120edb2b4fb9c5",
+      "unique_id": "sh-6900cf888ab40c55"
     },
     {
       "bytes": 9142,

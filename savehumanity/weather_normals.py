@@ -62,6 +62,12 @@ CREATE TABLE IF NOT EXISTS weather_normals_daily (
   PRIMARY KEY (city, day, source)
 );
 CREATE INDEX IF NOT EXISTS idx_normals_daily_city ON weather_normals_daily(city, day);
+CREATE TABLE IF NOT EXISTS weather_forecast_days (
+  city TEXT NOT NULL, day TEXT NOT NULL, precip_prob REAL,
+  precip_mm REAL, source TEXT NOT NULL, retrieved_at REAL,
+  PRIMARY KEY (city, day, source)
+);
+CREATE INDEX IF NOT EXISTS idx_forecast_days_city ON weather_forecast_days(city, day);
 """
 
 
@@ -232,6 +238,117 @@ def days_in_month(year: int, month: int) -> int:
     if month == 12:
         return 31
     return (date(year, month + 1, 1) - date(year, month, 1)).days
+
+
+def forecast_url(lat: float, lon: float, days: int = 16) -> str:
+    return (f"{FORECAST_URL}?latitude={lat}&longitude={lon}"
+            f"&daily=precipitation_probability_max,precipitation_sum"
+            f"&forecast_days={int(days)}&timezone=UTC")
+
+
+def parse_openmeteo_forecast(payload) -> list[tuple[str, float | None, float | None]]:
+    """[(YYYY-MM-DD, POP %, mm)] from an Open-Meteo *forecast* payload.
+
+    POP arrives as an integer percentage; it is converted to a probability here
+    once so every consumer sees 0..1 and no caller has to remember the scale.
+    """
+    if isinstance(payload, str):
+        payload = json.loads(payload)
+    daily = (payload or {}).get("daily") or {}
+    days = daily.get("time") or []
+    pop = daily.get("precipitation_probability_max") or []
+    mm = daily.get("precipitation_sum") or []
+    out = []
+    for i, d in enumerate(days):
+        p = pop[i] if i < len(pop) else None
+        v = mm[i] if i < len(mm) else None
+        out.append((str(d), None if p is None else float(p) / 100.0,
+                    None if v is None else float(v)))
+    return out
+
+
+def store_forecast_days(conn, city: str, series, *, retrieved_at: float | None = None,
+                        source: str = "open-meteo-forecast") -> int:
+    ensure_schema(conn)
+    ts = retrieved_at or time.time()
+    n = 0
+    for day, pop, mm in series:
+        if pop is None:
+            continue
+        conn.execute(
+            "INSERT INTO weather_forecast_days(city,day,precip_prob,precip_mm,source,retrieved_at) "
+            "VALUES(?,?,?,?,?,?) ON CONFLICT(city,day,source) DO UPDATE SET "
+            "precip_prob=excluded.precip_prob, precip_mm=excluded.precip_mm, "
+            "retrieved_at=excluded.retrieved_at",
+            (city, day, pop, mm, source, ts))
+        n += 1
+    conn.commit()
+    return n
+
+
+def forecast_age_hours(conn, city: str, *, source: str = "open-meteo-forecast") -> float | None:
+    r = conn.execute("SELECT MAX(retrieved_at) m FROM weather_forecast_days "
+                     "WHERE city=? AND source=?", (city, source)).fetchone()
+    if not r or r[0] is None:
+        return None
+    return (time.time() - float(r[0])) / 3600.0
+
+
+def export_normals_jsonl(conn, path) -> int:
+    """Dump every ``weather_normals`` row to JSONL.
+
+    Why JSONL instead of the 19 MB binary DB: several sessions push the same
+    ``data/savehumanity.db`` every few minutes, so a collector that commits the
+    DB races them (and a binary rebase conflict is unresolvable). The normals
+    are tiny (<= a few hundred rows), carry the year-level evidence used for the
+    bootstrap, and the pipeline imports them at the start of its category pass.
+    """
+    from pathlib import Path as _P
+    ensure_schema(conn)
+    rows = conn.execute("SELECT * FROM weather_normals ORDER BY city, month").fetchall()
+    out = _P(path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", encoding="utf-8") as fh:
+        for r in rows:
+            fh.write(json.dumps(dict(r), sort_keys=True) + "\n")
+    return len(rows)
+
+
+def import_normals_jsonl(conn, path) -> int:
+    """Load normals rows from JSONL (idempotent; newer retrieved_at wins)."""
+    from pathlib import Path as _P
+    ensure_schema(conn)
+    p = _P(path)
+    if not p.exists():
+        return 0
+    n = 0
+    for line in p.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        existing = conn.execute(
+            "SELECT retrieved_at FROM weather_normals WHERE city=? AND month=? "
+            "AND variable=? AND source=?",
+            (r["city"], r["month"], r.get("variable", "precip"), r["source"])).fetchone()
+        if existing and (existing[0] or 0) >= (r.get("retrieved_at") or 0):
+            continue
+        store_normals(conn, {"city": r["city"], "month": r["month"],
+                             "variable": r.get("variable", "precip"),
+                             "rain_day_mm": r["rain_day_mm"],
+                             "p_rain_day": r["p_rain_day"], "se_boot": r["se_boot"],
+                             "n_years": r["n_years"], "wet_days": r["wet_days"],
+                             "dry_days": r["dry_days"], "years_json": r["years_json"],
+                             "source": r["source"]},
+                      lat=r.get("lat"), lon=r.get("lon"),
+                      source_url=r.get("source_url") or "",
+                      retrieved_at=r.get("retrieved_at"),
+                      payload_sha256=r.get("payload_sha256") or "")
+        n += 1
+    return n
 
 
 def precip_payload_sha256(payload) -> str:

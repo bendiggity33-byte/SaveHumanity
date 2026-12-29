@@ -33,9 +33,11 @@ sys.path.insert(0, str(ROOT))
 
 from savehumanity.db import connect  # noqa: E402
 from savehumanity.weather import parse_weather_title  # noqa: E402
-from savehumanity.weather_normals import (archive_url, month_normals,  # noqa: E402
-                                          parse_openmeteo_daily, store_daily,
-                                          store_normals)
+from savehumanity.weather_normals import (archive_url, export_normals_jsonl,  # noqa: E402
+                                          forecast_url, month_normals,
+                                          parse_openmeteo_daily,
+                                          parse_openmeteo_forecast, store_daily,
+                                          store_forecast_days, store_normals)
 
 
 def http_get_json(url: str, timeout: float = 30.0) -> dict:
@@ -68,6 +70,9 @@ def main() -> int:
     ap.add_argument("--max-requests", type=int, default=900)
     ap.add_argument("--sleep", type=float, default=0.2)
     ap.add_argument("--summary", default=str(ROOT / "data/weather_normals_collection__sh4c8a1f2e.json"))
+    ap.add_argument("--jsonl", default=str(ROOT / "data/weather_normals__sh4c8a1f2e.jsonl"))
+    ap.add_argument("--pops", action="store_true",
+                    help="also refresh 16-day precipitation-probability forecasts (estimator B)")
     a = ap.parse_args()
 
     coords = json.loads(Path(a.coords).read_text())["cities"]
@@ -137,7 +142,29 @@ def main() -> int:
         summary["cities"][city] = csum
         print(f"  {city}: " + ", ".join(
             f"{m}:{v.get('p_rain_day', v['status'])}" for m, v in csum["months"].items()))
+    # Estimator B input: 16-day POPs per city. Refreshed on every run so the
+    # forecast an AGREEMENT gate leans on is never a stale artifact.
+    if a.pops:
+        pop_ok = 0
+        for city in sorted(need):
+            rec = coords.get(city) or {}
+            if rec.get("lat") is None:
+                continue
+            try:
+                payload = http_get_json(forecast_url(rec["lat"], rec["lon"]))
+            except Exception as e:
+                summary["failures"].append({"city": city, "pops_error": str(e)[:200]})
+                continue
+            series = parse_openmeteo_forecast(payload)
+            if series:
+                store_forecast_days(conn, city, series)
+                pop_ok += 1
+            time.sleep(a.sleep)
+        summary["forecast_pop_cities"] = pop_ok
+
     summary["requests"] = requests_made
+    summary["normals_exported"] = export_normals_jsonl(conn, a.jsonl)
+    print(f"exported {summary['normals_exported']} normals rows -> {a.jsonl}")
     Path(a.summary).parent.mkdir(parents=True, exist_ok=True)
     Path(a.summary).write_text(json.dumps(summary, indent=1, sort_keys=True))
 

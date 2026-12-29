@@ -290,6 +290,45 @@ def audit_logged_moves(conn, *, min_baseline_age_s: float = 600.0) -> dict:
     return out
 
 
+def label_moves(conn, *, min_baseline_age_s: float = 600.0) -> dict:
+    """Persist the artifact/real classification onto every ``price_moves`` row.
+
+    The 2026-12-29 audit found 3,340 of 4,244 logged ">=$0.10 moves" were
+    artifacts (3,189 empty-book first quotes, 140 warmup, 8 young-series, 3
+    no-baseline). Recomputing that classification in every report was fragile:
+    the feed itself kept showing artifact jumps as market events. This writes
+    ``move_class``/``move_class_reason`` once so downstream queries, the
+    dashboard and the report all read the same verdict, and rows logged before
+    the classifier existed get corrected too.
+    """
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(price_moves)")}
+    for col in ("move_class", "move_class_reason"):
+        if col not in cols:
+            conn.execute(f"ALTER TABLE price_moves ADD COLUMN {col} TEXT")
+    audit = audit_logged_moves(conn, min_baseline_age_s=min_baseline_age_s)
+    real = 0
+    for row in audit["rows"]:
+        conn.execute("UPDATE price_moves SET move_class=?, move_class_reason=? WHERE id=?",
+                     (row["move_class"], row["reason"], row["id"]))
+        if row["move_class"] == "REAL_MOVE":
+            real += 1
+    conn.commit()
+    return {"n": audit["n"], "real_moves": real, "artifacts": audit["n"] - real,
+            "by_class": audit["by_class"]}
+
+
+def real_moves(conn, *, limit: int = 200) -> list[dict]:
+    """The honest >$0.10 feed: only rows labelled REAL_MOVE."""
+    try:
+        rows = conn.execute(
+            "SELECT ticker, ts, from_price, to_price, move_usd, news_urls, news_status, "
+            "move_class FROM price_moves WHERE move_class='REAL_MOVE' "
+            "ORDER BY ABS(move_usd) DESC LIMIT ?", (int(limit),)).fetchall()
+    except Exception:
+        return []
+    return [dict(r) for r in rows]
+
+
 def time_price_decay(conn, *, buckets: int = 5) -> list[dict]:
     """Price-volatility vs time-to-close (the "theta" question the project asks).
 
