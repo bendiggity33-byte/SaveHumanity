@@ -511,3 +511,15 @@ dashboard surfaces. Entry point:
 `tests/sh8b3f2a9c_2b541713_test_system.py`). Full index: PR #60 and the
 "Session arena/8b3f8f36-savehumanity" section of
 `SUPREME_MASTER_RESEARCH_LINKS.md`. Coordination: Issue #25.
+
+## ROI ranking (one command, reproducible)
+
+- Plain-language report: [reports/ROI_RANKING.md](reports/ROI_RANKING.md)
+- Machine-readable: [data/roi_ranking/roi_ranking.csv](data/roi_ranking/roi_ranking.csv), [data/roi_ranking/roi_ranking.json](data/roi_ranking/roi_ranking.json), [data/roi_ranking/signal_outcomes.csv](data/roi_ranking/signal_outcomes.csv)
+- Code: [savehumanity/roi_ranking.py](savehumanity/roi_ranking.py) · tests: [tests/test_roi_ranking.py](tests/test_roi_ranking.py)
+
+```bash
+python -m savehumanity.roi_ranking          # rebuild report + CSV + JSON (read-only on the DB)
+python -m savehumanity.roi_ranking --check  # exit 0 only if committed results reproduce
+```
+

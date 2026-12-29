@@ -17,6 +17,10 @@ recorded here. Nothing enters the gate policy on vibes.
 | S10 | Closing-line-value entry timing (wait for better price if CLV model predicts drift) | Needs price-time ticks from live-tracking workflow first. | **Queued** — tick collection is live in code/workflows. |
 | S11 | Weather: enter only on revision-stable forecasts (<1.5°F/h) | Needs NWS+Kalshi live overlap (Actions). Code + strategy frozen. | **Queued for first live slate**. |
 | S12 | Always-on WS host (24/7) replacing 5-min polls | Platform limit L6; dispatch-mode WS implemented. | **Removed from Actions design**; revisit if a host is provided. |
+| S13 | One-command, reproducible ROI ranking of signal cohorts (`python -m savehumanity.roi_ranking`, `--check`) | Built on the canonical DB, read-only. 12 unit tests incl. hand-computed ROI/drawdown/bootstrap cases, determinism, DB-unchanged, and tamper detection. **Test found a bug**: first-row-of-any-kind dedupe dropped 17 later BET rows after an earlier REJECT on the same ticker. Fixed to per-rule first-trigger before publishing. | **Implemented** — `reports/ROI_RANKING.md`, `data/roi_ranking/`. |
+| S14 | Placeholder-quote filter (bid 0 / ask 1 = not a real price) before ranking | 14 placeholder entries in the book; ranked ROI with/without them differs (e.g. R1 BET +1.5% clean vs +33% incl.). | **Implemented** (excluded from ranking, shown separately). |
+| S15 | Join `price_ticks` at signal timestamp to flag placeholders precisely (instead of latest snapshot) | Needs a signal-time quote join; current flag is conservative but may mis-classify. | **Queued** — next session. |
+| S16 | Gate-count × EV-threshold cohorts (R2–R7) as competing rules, all scored on identical events | Pooled reference and per-strategy cohorts are in the CSV; no cohort reaches 30 events yet. | **Queued until ≥30 settled events per cohort**. |
 
 ## Change log
 - 2026-12-25 — Initial end-to-end build (session claim: issue #1). Stdlib-only core:
