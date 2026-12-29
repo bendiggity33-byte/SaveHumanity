@@ -1,9 +1,9 @@
 {
  "session": "sh_e7bad6cb",
- "generated_at": "2026-12-29T17:00:09.018845+00:00",
+ "generated_at": "2026-12-29T20:56:13.478261+00:00",
  "demo_only": true,
  "live_refresh_attempt": {
-  "attempted_at": "2026-12-29T17:00:07.194171+00:00",
+  "attempted_at": "2026-12-29T20:56:11.226873+00:00",
   "kalshi_demo_public": {
    "ok": false,
    "error": "HTTPError: HTTP Error 410: Gone"
@@ -22,7 +22,7 @@
   "live_trades": 22,
   "live_settled": 18,
   "backtest_trades": 12,
-  "finals_rows": 93,
+  "finals_rows": 95,
   "jump_events": 468
  },
  "ledger_chain": {
@@ -32,7 +32,7 @@
   "method": "prev_hash continuity in file order (full re-hash in savehumanity.ledger)"
  },
  "portfolio_snapshot": {
-  "bankroll": 453.55,
+  "bankroll": 402.07,
   "realized_pnl_usd": -12.87,
   "open_positions": 4,
   "win_rate": 0.2778,
@@ -64,7 +64,7 @@
   "estimator_ab_means": {
    "A": 0.6461,
    "B": 0.5689,
-   "mc_se_mean": 0.00621
+   "mc_se_mean": 0.006188
   }
  },
  "gate_ablation": {
