@@ -325,22 +325,35 @@ def _upsert_resolution_row(conn, m: dict, cfg: Config, ts: float) -> bool:
 
 
 def ingest_resolutions(conn, client, cfg: Config, summary: dict, max_pages: int = 3, *,
-                       series_tickers: tuple[str, ...] = (),
+                       series_tickers: tuple[str, ...] | None = None,
                        tracked_tickers: tuple[str, ...] = (),
-                       include_db_open: bool = False) -> int:
-    """Track events until resolution via targeted + global DEMO queries.
+                       include_db_open: bool = False,
+                       sports_series=None,
+                       series_max_pages: int = 3) -> int:
+    """Track events until resolution via global + per-series + targeted DEMO queries.
 
     1. Global sweep with ``status=settled`` (up to ``max_pages``).
-    2. Optional per-series sweeps (``series_tickers``) so sports/weather/crypto
-       resolutions are not crowded out by global MVE combo pagination.
-    3. Optional targeted single-market lookups (``tracked_tickers``, plus DB
+    2. Per-series settled sweeps so sports/weather/crypto resolutions are not
+       crowded out: ``series_tickers`` adds explicit series (2 pages each);
+       when omitted entirely (None), the session sh5b82e809 default of the
+       five full-game sports series applies (``sports_series`` /
+       ``series_max_pages`` bound it). Session evidence: the generic sweep
+       alone captured 600 resolutions but ZERO KXNBAGAME moneylines — FX
+       15-minute/hourly series settle continuously and crowd the newest-first
+       generic listing while a game market settles once; the frozen v1
+       settlement replay therefore joined 0/243 signals until per-series
+       pulls landed (600 KXNBAGAME resolutions ingested live 2026-12-29).
+    3. Targeted single-market lookups (``tracked_tickers``, plus DB
        open/resting trades & active weather/signal tickers when
        ``include_db_open=True``) via ``GET /markets/{ticker}``, capturing both
        ``status='settled'`` and ``status='finalized'`` outcomes with ``yes``/``no``.
 
     A later provisional->final update overwrites; rows without a result are
-    skipped, never guessed. Best-effort: failures are logged and never raise."""
+    skipped, never guessed. Best-effort: per-series failures are logged and
+    never raise. Returns rows stored."""
     from .db import log_limitation
+    if series_tickers is None:
+        series_tickers = tuple(sports_series) if sports_series is not None else SPORTS_FULLGAME_SERIES
     ts = time.time()
     seen_markets: dict[str, dict] = {}
     try:
@@ -359,12 +372,16 @@ def ingest_resolutions(conn, client, cfg: Config, summary: dict, max_pages: int 
     for series in series_tickers or ():
         try:
             srows, _sp, _st = fetch_open_markets(
-                client, max_pages=2, series_ticker=series, status="settled")
+                client, max_pages=series_max_pages, series_ticker=series, status="settled")
             for m in srows:
                 if m.get("ticker"):
                     seen_markets[m["ticker"]] = m
-        except Exception as e:
+        except Exception as e:  # one series must never kill the sweep
             summary.setdefault("errors", []).append(f"Kalshi series resolution fetch failed ({series}): {e}")
+            log_limitation(conn, "kalshi", f"series settled pull failed for {series}: {e}",
+                           "that series' resolutions stale this run",
+                           "retry next run; wrong series name returns zero rows, never wrong rows",
+                           status="open")
 
     targets: list[str] = list(dict.fromkeys(t for t in (tracked_tickers or ()) if t))
     if include_db_open:
