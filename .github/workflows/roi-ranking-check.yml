@@ -1,21 +1,31 @@
 name: ROI ranking — reproducibility check (no Kalshi/secrets needed)
-# Re-derives the ROI ranking from the COMMITTED snapshot in data/roi_dataset/ and
-# fails if the snapshot, ranking.csv or ranking.json drift from their manifests.
-# Needs no DB and no network beyond pip.
+# Re-derives the ROI ranking and the ROI LEADERBOARD from the COMMITTED snapshot in
+# data/roi_dataset/ and fails if the snapshot, ranking.csv, ranking.json, the
+# leaderboard or the README ROI-BOARD block drift from what the snapshot implies.
+# Needs no DB and no network beyond pip. (Session dcedf805 added the board steps.)
 on:
   push:
     paths:
       - "savehumanity/roi_rank.py"
+      - "savehumanity/roi_board.py"
       - "tests/test_roi_rank.py"
+      - "tests/test_roi_board.py"
       - "data/roi_dataset/**"
       - "reports/ROI_RANKING.md"
+      - "reports/ROI_LEADERBOARD.md"
+      - "README.md"
+      - "scripts/reproduce_roi_board.sh"
       - ".github/workflows/roi-ranking-check.yml"
   pull_request:
     paths:
       - "savehumanity/roi_rank.py"
+      - "savehumanity/roi_board.py"
       - "tests/test_roi_rank.py"
+      - "tests/test_roi_board.py"
       - "data/roi_dataset/**"
       - "reports/ROI_RANKING.md"
+      - "reports/ROI_LEADERBOARD.md"
+      - "README.md"
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,10 +39,12 @@ jobs:
           python-version: "3.11"
       - name: Install deps
         run: pip install -r requirements.txt
-      - name: Unit tests for the ROI ranker
-        run: python -m pytest tests/test_roi_rank.py -q
+      - name: Unit tests for the ROI ranker and the leaderboard
+        run: python -m pytest tests/test_roi_rank.py tests/test_roi_board.py -q
       - name: Verify committed ranking reproduces from committed snapshot
         run: python -m savehumanity.roi_rank rank --check
+      - name: Verify committed ROI leaderboard and README block reproduce from the snapshot
+        run: python -m savehumanity.roi_board --check
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -40,3 +52,4 @@ jobs:
           path: |
             data/roi_dataset/
             reports/ROI_RANKING.md
+            reports/ROI_LEADERBOARD.md

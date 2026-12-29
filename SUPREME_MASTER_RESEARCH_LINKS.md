@@ -7,6 +7,7 @@ _Single entry point to every resource in this project. Each file carries a uniqu
 - Issues / coordination board: [https://github.com/bendiggity33-byte/SaveHumanity/issues](https://github.com/bendiggity33-byte/SaveHumanity/issues) (claim issue #1 + board issue)
 - Actions: [https://github.com/bendiggity33-byte/SaveHumanity/actions](https://github.com/bendiggity33-byte/SaveHumanity/actions)
 - Dashboard (Pages, when enabled): https://bendiggity33-byte.github.io/SaveHumanity/
+- **ROI leaderboard — start here** (session dcedf805, branch `arena/dcedf805-savehumanity`): [reports/ROI_LEADERBOARD.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dcedf805-savehumanity/reports/ROI_LEADERBOARD.md) · frozen input [data/roi_dataset/signals_snapshot.csv](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dcedf805-savehumanity/data/roi_dataset/signals_snapshot.csv) · reproduce: `bash scripts/reproduce_roi_board.sh`
 
 ## Every file (click through)
 

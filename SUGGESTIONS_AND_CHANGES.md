@@ -119,3 +119,17 @@ recorded here. Nothing enters the gate policy on vibes.
 | S34 | Regenerate `file_registry.json` — committed registry was stale (8 tracked files unregistered incl. injuries 20261229T053110Z + trade_analysis_report_20261229_sh23c06cc66c8c1.md) | test `test_registry_current_except_volatile_run_outputs` failed pre-session; clean after regen (2416 files, 0 collisions) | **Implemented & tested** |
 | S35 | Adopt `roi_rank --check` into the canonical daily workflow (path-scoped standalone workflow added this session) | `.github/workflows/roi-reproduce__sh6cae3694.yml` | **Queued — canonical workflow owner (avoid scope overlap)** |
 | S36 | DB drift vs frozen replay hash (`dd56cf…` at session start, `23fed693…` after merging main) vs frozen `58b8d3c2…`: frozen artifacts must not be rewritten; new report pins current hashes instead (regenerated post-merge) | `reports/ROI_ANALYSIS.md §9`; this session's flagged-limitations entry L-6c1 | **Documented; frozen spec untouched** |
+
+## Session arena/dcedf805-savehumanity (2026-12-29) — Kalshi github 4.0: ROI leaderboard
+
+| ID | Suggestion | Test / evidence | Status |
+|----|-----------|-----------------|--------|
+| S37 | Give the ROI analysis one front door: a leaderboard that reads only a frozen snapshot, starts with a bottom line, and has tables sorted by ROI | `savehumanity/roi_board.py`; `reports/ROI_LEADERBOARD.md`; README START HERE block; `tests/test_roi_board.py` (31 tests, incl. independent recomputation of the headline) | **Implemented** |
+| S38 | Reproduce from a frozen input, not the live DB (the DB is rewritten every cycle, so DB-hash checks cannot be stable) | `roi_rank export` re-run is byte-identical; `roi_board --check` passes; old snapshot archived under `data/roi_dataset/history/` | **Implemented** |
+| S39 | Show the sample as games, not signals, and add a per-market view | 63 signals = 16 games; 15/16 games have both legs. Per-market table in leaderboard §6 | **Implemented** (per-market). **Queued:** one-leg-per-game rule as primary independence check |
+| S40 | Report a leave-one-out sensitivity on every headline | Dropping best BET signal moves BET ROI +35.8% → +17.7% (test `test_leave_top_out_hand_computed`) | **Implemented** |
+| S41 | Fee sensitivity table (assumed vs published round-up vs whole-cent stress) | Published round-up within $0.0001/contract; stress −6.2% vs −5.2% | **Implemented** |
+| S42 | Use a verdict scheme that never reorders by verdict: sort by ROI and show the sample verdict as a column | Earlier draft sorted verdict-first, which put a −8.4% group above a +19.9% group; corrected | **Implemented** |
+| S43 | Freeze `roi_rank__sh6cae3694` inputs (or retire its check) so ROI_ANALYSIS reproduces | Fails on base commit; see D1 | **Queued** (next session, §6 of SESSION_LOG__dcedf805.md) |
+| S44 | Investigate signal 81's zero market price before using that row | D2 | **Queued** |
+| S45 | Pre-register the single DIRECTIONAL candidate (`ev_per_contract ≥ 0.05`, n=17, 10 games) and test only on post-cut-off signals | Board §4 | **Queued** |
