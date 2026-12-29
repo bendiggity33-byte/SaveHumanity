@@ -156,6 +156,20 @@ def test_pipeline_seed_fallback_skipped_when_real_rows_exist(tmp_path, monkeypat
     monkeypatch.setattr(sd, "fetch_official_nba", lambda c: {"ok": False, "errors": ["down"]})
     monkeypatch.setattr(sd, "link_markets_to_games", lambda c: 0)
     monkeypatch.setattr(sd, "fetch_bytes", lambda url: (_ for _ in ()).throw(TimeoutError("down")))
+    # Keep this unit test hermetic on runners with open egress. Without these
+    # stubs, Actions inserts live ESPN teams and the assertion below fails even
+    # though the seed-fallback guard itself is working correctly.
+    monkeypatch.setattr(
+        sd, "fetch_espn_league_tierb",
+        lambda *a, **k: {"team_rows": 0, "games_stored": 0, "errors": ["offline test"]},
+    )
+    monkeypatch.setattr(sd, "link_espn_finals_to_slate_games", lambda c: 0)
+    import savehumanity.weather as weather
+    monkeypatch.setattr(weather, "refresh_live_weather", lambda c: {"errors": []})
+    monkeypatch.setattr(
+        sd, "fetch_latest_injury_pdf",
+        lambda url: (_ for _ in ()).throw(TimeoutError("offline test")),
+    )
     summary = {"errors": []}
     ok = pl._live_ingest(conn, Config(), None, summary)
     assert ok is False
