@@ -15,6 +15,14 @@ jobs:
           python-version: "3.11"
       - name: Install deps
         run: pip install -r requirements.txt
+      - name: Secret scan (no committed credentials — SECURITY.md)
+        run: python scripts/check_no_secrets.py
+      - name: Large-file guard (no new oversized tracked files)
+        run: python scripts/check_large_files.py
+      - name: Lint canonical package (ruff; rules/scope in pyproject.toml)
+        run: |
+          pip install "ruff==0.17.8"
+          ruff check savehumanity/ scripts/check_no_secrets.py scripts/check_large_files.py
       - name: Run test suite
         run: python -m pytest tests/ -q
       - name: Offline seed pipeline smoke run

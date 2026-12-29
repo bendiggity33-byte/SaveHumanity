@@ -29,8 +29,7 @@ import math
 import re
 import time
 
-from .config import Config, KALSHI_DEMO_BASE_URLS
-
+from .config import KALSHI_DEMO_BASE_URLS, Config
 
 # ---------------------------------------------------------------------------
 # Canonical gate identity (issue #95, session arena/a386f1d1)

@@ -1,0 +1,17 @@
+# Optional local hooks — CI (.github/workflows/ci.yml) is the gate of
+# record and does not depend on this file. Install with:
+#   pip install pre-commit && pre-commit install
+# Ruff rules/scope come from pyproject.toml (canonical code only).
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        files: ^(savehumanity/|scripts/check_(no_secrets|large_files)\.py)
+  - repo: local
+    hooks:
+      - id: check-no-secrets
+        name: check_no_secrets (no committed credentials)
+        entry: python3 scripts/check_no_secrets.py
+        language: system
+        pass_filenames: false

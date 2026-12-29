@@ -62,7 +62,7 @@ import statistics
 import sys
 import urllib.error
 import urllib.request
-from collections import Counter, defaultdict
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -524,11 +524,9 @@ def evaluate_seed_slate(seed: dict, n_sims=20_000, seed_rng=20261225):
     research); scheduled games are projections. Provenance is False for the
     synthetic seed by design, so the hard gate blocks real betting."""
     from .config import Config
-    from .estimators import (estimator_a, luck_zscore, rest_profile,
-                             adjusted_player_minutes)
+    from .estimators import adjusted_player_minutes, estimator_a, luck_zscore, rest_profile
     from .simulation import simulate_game
-    from .staking import (confidence_tier_units, contracts_for_units,
-                          client_order_id)
+    from .staking import client_order_id, confidence_tier_units, contracts_for_units
     cfg = Config()
     games = seed.get("games", [])
     teams = {t["team"]: t for t in seed.get("team_stats", [])}
@@ -643,8 +641,9 @@ def build_parlays(seed: dict, n_sims=20_000, seed_rng=999):
     Each leg prob = normal CDF above the line (season mean/sd, career mean
     as the independent cross-check); joint priced by Gaussian-copula Monte
     Carlo with a shared pace factor, naive product printed beside it."""
-    from .estimators import norm_cdf
     import random
+
+    from .estimators import norm_cdf
     rng = random.Random(seed_rng)
     legs = []
     for p in seed.get("players", []):
@@ -877,7 +876,7 @@ def write_main_report(root: Path, run: dict) -> Path:
     L.append("")
     L.append("## Parlays (9-of-10 legs, copula vs naive)")
     for par in run["parlays"].get("parlays", []):
-        L.append(f"- Legs: " + "; ".join(f"{l['player']} over {l['line']:.0f} (p={l['prob']:.3f}, {l['last10_hits']}/10)"
+        L.append("- Legs: " + "; ".join(f"{l['player']} over {l['line']:.0f} (p={l['prob']:.3f}, {l['last10_hits']}/10)"
                                         for l in par["legs"]))
         L.append(f"- Naive product = **{par['naive_prob']:.4f}** · Gaussian-copula (rho={par['rho_assumed']}) = "
                  f"**{par['copula_prob']:.4f}** over {par['n_sims']} draws. {par['note']}")

@@ -15,6 +15,12 @@ concurrency:
 
 jobs:
   kalshi_demo_read_only_auth:
+    # SECURITY (2026-12-29 review): this job injects KALSHI_* secrets, so it
+    # must never run on pull_request — PR code + secrets is a "pwn request"
+    # (a branch could exfiltrate the keys via the auth artifact/log).
+    # Schedule + workflow_dispatch still run the probe; PRs get the
+    # synthetic-regression job below, which needs no secrets.
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Check out this isolated branch scope

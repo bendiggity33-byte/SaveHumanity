@@ -52,7 +52,7 @@ import math
 import os
 import sqlite3
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import datetime, timezone
 
 SESSION = "arena/f10f1aa9-savehumanity"
@@ -976,7 +976,7 @@ def render_report(payload: dict) -> str:
     lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---|")
     for r in payload["mid_distribution_by_category"]["by_category"]:
         b = r["bucket_shares"]
-        share = lambda k: f"{b[k]*100:.1f}%" if b.get(k) is not None else "n/a"
+        share = lambda k, b=b: f"{b[k]*100:.1f}%" if b.get(k) is not None else "n/a"
         top = ", ".join(f"{s} ({n})" for s, n in r["top_series"][:3])
         lines.append(f"| {r['category']} | {r['markets_with_live_mid']} | {r['median_mid']:.2f} | {r['mean_mid']:.2f} | {share('<0.25')} | {share('0.25-0.45')} | {share('0.45-0.55')} | {share('0.55-0.75')} | {share('>0.75')} | {top} |")
     lines.append("")

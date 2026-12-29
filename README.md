@@ -9,6 +9,18 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## Start here (repo map, security, dev setup)
+
+This tree contains the canonical package plus many frozen, hash-pinned
+session packs — see **[`docs/REPO_MAP.md`](docs/REPO_MAP.md)** for what is
+canonical vs frozen and where new work belongs. Credentials (Kalshi demo
+key ID + private key) live **only** in environment variables / GitHub
+Actions secrets — see **[`SECURITY.md`](SECURITY.md)**. To run checks:
+`make check` (secret scan + lint + full test suite + large-file guard);
+setup and PR rules are in **[`CONTRIBUTING.md`](CONTRIBUTING.md)**.
+Dependency versions are bounded in `requirements.txt` and bumped via
+Dependabot PRs that must pass CI.
+
 ## 2026-12-29 session arena/214a4f89 — **ROI you can read in 60 seconds, and reproduce**
 
 The ask was to make the ROI analysis simple to understand, reproducible, and to rank the

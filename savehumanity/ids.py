@@ -84,7 +84,7 @@ def file_record(path: Path, logical_name: str | None = None) -> dict:
     }
 
 
-def build_registry(root: Path, skip_dirs: frozenset[str] = frozenset({".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".tox", ".venv"})) -> dict:
+def build_registry(root: Path, skip_dirs: frozenset[str] = frozenset({".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".tox", ".venv", ".arena-venv", "venv", "node_modules", ".ruff_cache"})) -> dict:
     """Walk the repo and register every file. Detects unique-id collisions."""
     entries: list[dict] = []
     seen: dict[str, tuple[str, str]] = {}  # unique_id -> (path, full sha256)

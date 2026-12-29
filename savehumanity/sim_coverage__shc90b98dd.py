@@ -19,30 +19,29 @@ Deliverables (produced by scripts/sim_coverage__shc90b98dd.py):
 from __future__ import annotations
 
 import json
-import math
 import sqlite3
 import time
 from typing import Any, Iterable
 
 from .config import Config
+from .ledger import verify_chain
 from .market_slate import (
     SLATE_SOURCE,
-    simulate_margin_mc,
-    estimator_b_winpct,
+    _iso_to_epoch,
     _ratings,
     _spread_of,
-    _iso_to_epoch,
     decided_reason,
+    estimator_b_winpct,
     event_date_is_past,
-)
-from .staking import (
-    ev_per_contract,
-    confidence_tier_units,
-    contracts_for_units,
-    kelly_fraction,
+    simulate_margin_mc,
 )
 from .simulation import blend_with_market
-from .ledger import verify_chain
+from .staking import (
+    confidence_tier_units,
+    contracts_for_units,
+    ev_per_contract,
+    kelly_fraction,
+)
 
 DEFAULT_N_SIMS = 20_000
 PROP_LINES_NOTE = (

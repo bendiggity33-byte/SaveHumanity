@@ -91,8 +91,8 @@ from typing import Iterable
 
 from .gate_tournament import load_signals
 from .kalshi_fees__sh22b68fa5 import taker_fee_usd
+from .settlement_replay__sh5b82e809 import _to_epoch as to_epoch  # noqa: N812  (single ISO/epoch parser, shared on purpose)
 from .settlement_replay__sh5b82e809 import (
-    _to_epoch as to_epoch,  # noqa: N812  (single ISO/epoch parser, shared on purpose)
     build_settlement_index,
     resolve_signal,
 )
@@ -1382,8 +1382,8 @@ def render_brief(payload: dict) -> str:
         "",
         payload["headline"],
         "",
-        f"| Resolved | Pending | Excluded (synth/lookahead/bad) | Net P&L | Staked | ROI | p | Verdict |",
-        f"|---|---|---|---|---|---|---|---|",
+        "| Resolved | Pending | Excluded (synth/lookahead/bad) | Net P&L | Staked | ROI | p | Verdict |",
+        "|---|---|---|---|---|---|---|---|",
         f"| {t['resolved']} | {t['pending']} | {t['excluded_synthetic']}/"
         f"{t['excluded_lookahead']}/{t['excluded_bad_data']} | {_money(t['pnl_usd'])} | "
         f"{_usd(t['staked_usd'])} | {_pct(t['roi'])} | {_num(t['p_value'])} | "

@@ -127,8 +127,8 @@ def parse_scoreboard(payload: dict, game_date: str) -> list[dict]:
         return rows
     team_names = payload.get("teamNameMap") or {}
     for raw in payload["resultSets"][0].get("rowSet", []):
-        def g(k):
-            return raw[idx[k]] if k in idx else None
+        def g(k, _raw=raw):
+            return _raw[idx[k]] if k in idx else None
         hs, vs = g("HOME_SCORE"), g("VISITOR_SCORE")
         qs = [g(f"PTS_QTR{i}") for i in range(1, 5)]
         home_qs = None
@@ -716,7 +716,7 @@ def _espn_fallback_team_rows(conn, season: str, ts: float, out: dict) -> int:
     rows feed projections only. Import is local (collectors has no
     sports_data dependency today; keep it that way)."""
     try:
-        from .collectors import espn_standings, parse_espn_team_lines, _stat_value
+        from .collectors import _stat_value, espn_standings, parse_espn_team_lines
         year = int(str(season)[:4])  # "2026-27" -> ESPN season 2026
         data, prov = espn_standings("NBA", year)
         if not data:
@@ -920,8 +920,9 @@ def extract_pdf_text_clean(blob: bytes) -> str:
     dependencies (prefers ``pypdf`` when installed, else reconstructs lines
     from FlateDecode ``BT...ET`` coordinates)."""
     try:
-        import pypdf  # type: ignore
         import io
+
+        import pypdf  # type: ignore
         reader = pypdf.PdfReader(io.BytesIO(blob))
         txt = "\n".join((page.extract_text() or "") for page in reader.pages)
         if txt.strip():
@@ -1211,7 +1212,8 @@ def fetch_espn_league_tierb(conn, league_label: str, *, season_year: int,
     Every failure is captured in the returned errors list — this function
     never raises, mirroring the pipeline's best-effort live ingest.
     """
-    from .collectors import espn_scoreboard as _sb, espn_standings as _st
+    from .collectors import espn_scoreboard as _sb
+    from .collectors import espn_standings as _st
     sport_key = ESPN_TIERB_LEAGUES.get(league_label)
     out = {"league": league_label, "sport_key": sport_key, "team_rows": 0,
            "games_stored": 0, "finals": 0, "errors": []}

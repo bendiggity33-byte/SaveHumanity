@@ -672,7 +672,7 @@ def render_report(result: dict, manifest: dict, snapshot_sha: str, rows: list[di
     L.append(f"- Snapshot: `data/roi_dataset/{SNAPSHOT_NAME}` sha256 `{snapshot_sha}`")
     L.append(f"- Exported from DB sha256 `{manifest['db_sha256']}` at `{manifest['generated_at_utc']}` "
              f"(git `{manifest.get('git_head') or 'unknown'}`)")
-    L.append(f"- Settlement status counts (all stored signals): "
+    L.append("- Settlement status counts (all stored signals): "
              + ", ".join(f"{k} {v}" for k, v in manifest["settle_status_counts"].items()))
     L.append(f"- Fee: {manifest['fee_rate_assumed']} x price x (1 - price) per contract — "
              "**ASSUMED**, not read from Kalshi fee schedule. Gross ROI is in `ranking.csv`.")

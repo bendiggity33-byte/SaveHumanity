@@ -1,0 +1,9 @@
+# Canonical gates and security-sensitive configuration require owner review.
+* @bendiggity33-byte
+.github/workflows/ci.yml @bendiggity33-byte
+.github/workflows/tests.yml @bendiggity33-byte
+SECURITY.md @bendiggity33-byte
+savehumanity/config.py @bendiggity33-byte
+savehumanity/kalshi_client.py @bendiggity33-byte
+savehumanity/signing.py @bendiggity33-byte
+scripts/check_no_secrets.py @bendiggity33-byte

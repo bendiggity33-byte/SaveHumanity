@@ -26,7 +26,10 @@ from collections import defaultdict
 from datetime import datetime, timezone
 
 from .settled_history__sh04453c81 import (
-    ENTRIES_PATH, MARKETS_PATH, _read_gz_jsonl, utc_now_iso,
+    ENTRIES_PATH,
+    MARKETS_PATH,
+    _read_gz_jsonl,
+    utc_now_iso,
 )
 
 PREREG_PATH = os.path.join("strategies_prereg", "PREREG_sh04453c81_settled_gate_sweep.json")

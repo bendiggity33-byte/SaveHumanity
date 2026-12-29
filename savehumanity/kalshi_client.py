@@ -28,8 +28,7 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlparse
 
-from .config import (ALLOW_REAL_MONEY, KALSHI_DEMO_BASE_URLS,
-                     KALSHI_DEMO_READ_BASE_URLS, KALSHI_DEMO_TRADE_BASE_URLS)
+from .config import ALLOW_REAL_MONEY, KALSHI_DEMO_BASE_URLS, KALSHI_DEMO_READ_BASE_URLS, KALSHI_DEMO_TRADE_BASE_URLS
 
 # Demo host families after Kalshi's 2026-12-24 read/trade split (demo GETs
 # on the trading host return HTTP 410 read_endpoint_moved since 2026-12-28;
@@ -121,7 +120,7 @@ def is_geo_restriction(status, payload=None, message: str = "") -> bool:
 # 1-cent market) is rejected with HTTP 400 invalid_price. We therefore
 # carry prices as Decimal dollars end-to-end and snap to the band's tick
 # BEFORE sending — never by rounding to integer cents.
-from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP  # noqa: E402
+from decimal import ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, Decimal  # noqa: E402
 
 
 def _dec(v):
@@ -212,7 +211,7 @@ def normalize_pem(raw: str) -> str:
 def load_signer(private_key_pem: str):
     """Return sign(message_bytes)->base64str for Ed25519/RSA/ECDSA PEMs."""
     from cryptography.hazmat.primitives import hashes, serialization
-    from cryptography.hazmat.primitives.asymmetric import ed25519, padding, ec, rsa
+    from cryptography.hazmat.primitives.asymmetric import ec, ed25519, padding, rsa
     key = serialization.load_pem_private_key(normalize_pem(private_key_pem).encode(), password=None)
     if isinstance(key, ed25519.Ed25519PrivateKey):
         return lambda msg: base64.b64encode(key.sign(msg)).decode()
@@ -222,8 +221,7 @@ def load_signer(private_key_pem: str):
                              salt_length=padding.PSS.DIGEST_LENGTH),
             hashes.SHA256())).decode()
     if isinstance(key, ec.EllipticCurvePrivateKey):
-        from cryptography.hazmat.primitives.asymmetric.utils import (
-            encode_dss_signature, decode_dss_signature)
+        from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
         def _sign(msg):
             der = key.sign(msg, ec.ECDSA(hashes.SHA256()))
             r, s = decode_dss_signature(der)
