@@ -30,6 +30,18 @@ nothing — the system runs in a safe degraded mode until you rule on it.
 | R7 | p-values are per-row and unadjusted for the number of groups examined (~30 rows at p<0.05 implies one expected false positive). BET-vs-REJECT is an unpaired comparison. | §11 / §5 of the report. | Labels are sample-size aware and ranked groups always outrank non-ranked ones; a paired/Bonferroni variant is on the next-session list rather than silently claimed. |
 | R8 | The dashboard page is generated from an in-process connection, so its published `db.sha256` is absent (the CLI writes it). | `savehumanity/roi_rank.py::build(conn=...)` → `db.opened` says "caller-supplied connection". | Fingerprints still match; the authoritative hashed payload is `data/roi/signal_roi_latest.json` written by the CLI. |
 
+### Flagged 2026-12-29 (session arena/214a4f89): synthetic rows inside the finals DB
+
+`data/savehumanity.sqlite3` → `finals` contains rows whose `source` is
+`SYNTHETIC (not official)`. Their team pairs match live Kalshi game rows on a *different*
+date, so a relaxed date join ("same teams, ±1 day") would appear to settle **126 pending
+signals** — using fiction. The shared resolver already refuses anything whose source does not
+start with `https://site.api.espn.com`, and `tests/test_roi_rank__sh214a4f89.py` now pins that
+requirement through `roi_rank`'s own path. **Do not "fix" the date matching to include these
+rows**; the correct fix is to re-ingest official finals for 2026-12-27..29, which will resolve
+those signals properly. Reported here so no future session mistakes the missing evidence for
+a join bug.
+
 ## Flagged for review (unverified items — do not treat as verified)
 1. **Arena coordinates** (`data/arena_coordinates.json`) are compiled from public
    listings and rounded; verify against official arena addresses before using

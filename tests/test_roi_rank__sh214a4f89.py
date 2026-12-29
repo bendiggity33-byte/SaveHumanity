@@ -436,3 +436,40 @@ def test_category_readiness_counts_a_genuine_pre_close_quote(tmp_path):
     payload = rr.build(path, finals_db_path=None, sources=("resolutions",))
     row = payload["category_readiness"][0]
     assert row["with_pre_close_quote"] == 1
+
+
+def test_synthetic_finals_rows_can_never_settle_a_signal(tmp_path):
+    """Guard for a real trap found 2026-12-29.
+
+    The legacy finals DB contains rows whose source is 'SYNTHETIC (not official)'
+    and whose team pair matches live games on a *different* date. A naive
+    "+/-1 day" relaxation of the date join would settle 126 pending signals from
+    fiction. The shared resolver requires an official ESPN URL, and this test
+    pins that requirement through roi_rank's own path.
+    """
+    from savehumanity.settlement_replay__sh5b82e809 import build_settlement_index
+    finals_db = tmp_path / "finals.sqlite3"
+    f = sqlite3.connect(finals_db)
+    f.execute("CREATE TABLE finals (game_id TEXT, date TEXT, home_team TEXT, away_team TEXT, "
+              "home_score INTEGER, away_score INTEGER, status TEXT, source TEXT, "
+              "fetched_at REAL, sha256 TEXT)")
+    f.execute("INSERT INTO finals VALUES('4019','2026-12-26','Denver Nuggets',"
+              "'Minnesota Timberwolves',104,112,'final','SYNTHETIC (not official)',?,?)",
+              (SETTLED_AT, "deadbeef"))
+    f.commit()
+    f.close()
+    path = _mk_db(tmp_path, [{"id": 1, "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+                              "strategy_id": "S", "game_id": "G1"}])
+    conn = sqlite3.connect(path)
+    conn.row_factory = sqlite3.Row   # build_settlement_index reads by column name
+    conn.execute("INSERT OR REPLACE INTO games(game_id, league, date, away_team, home_team, "
+                 "status, source, retrieved_at) VALUES('G1','NBA','2026-12-28',"
+                 "'Minnesota Timberwolves','Denver Nuggets','scheduled',"
+                 "'kalshi_demo_event_ticker',?)", (SETTLED_AT,))
+    conn.commit()
+    ctx = build_settlement_index(conn, finals_db, want_finals=True)
+    conn.close()
+    assert ctx["espn_finals"] == {}, "a non-official finals row must be dropped at index time"
+    payload = rr.build(path, finals_db, sources=("resolutions", "finals"))
+    assert payload["totals"]["resolved"] == 0
+    assert payload["totals"]["pending"] == 1

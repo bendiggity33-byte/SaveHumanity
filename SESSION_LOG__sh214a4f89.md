@@ -115,12 +115,27 @@ significant yet**. That strengthens the headline's honesty rather than weakening
 prevents a future reader from promoting a row on an unadjusted p. Four tests pin the
 arithmetic (hand-worked m=4 example), `q ≥ p`, `None` handling and verdict precedence.
 
+## 3d. Why 126 signals are still pending — investigated, not assumed
+
+Before concluding "just wait", the pending set was audited:
+
+- All 126 sit on `kalshi_demo_event_ticker` games dated 2026-12-28/29 with `status='scheduled'`
+  and **zero** rows in `market_resolutions` — genuinely no evidence in the DB.
+- 0 of them match the ESPN finals index on (date, teams). A relaxed join that ignores the date
+  finds 10 "matches" — and every one of those is a `SYNTHETIC (not official)` row in the
+  legacy finals DB. Settling from them would have manufactured 126 fake outcomes and inflated
+  the ranking's `n`. The resolver's official-URL requirement is what stopped it, and a new
+  test pins that requirement through the ROI path so a future "fix" cannot quietly reintroduce
+  it (also flagged in `LIMITATIONS_AND_FLAGGED_REVIEW.md`).
+- Conclusion: pending is correct. The honest next step is the read-only resolution backfill in
+  Actions, or re-ingesting official finals for 2026-12-27..29 — not a looser join.
+
 ## 4. Verification performed
 
 | Check | Result |
 |---|---|
 | `python3 -m savehumanity.roi_rank --verify` on the canonical DB | **REPRODUCTION MATCH** (db, input, result fingerprints all equal) |
-| `pytest tests/test_roi_rank__sh214a4f89.py` | 23 passed |
+| `pytest tests/test_roi_rank__sh214a4f89.py` | 30 passed |
 | `pytest` (whole repo) | **1587 passed, 1 skipped, 4 xfailed, 5 xpassed** |
 | `pytest tests/test_pipeline.py tests/test_artifact_integrity_ordering__sh685652bf.py` | passed (pipeline step 8 writes artefacts before the registry is hashed) |
 | Seed-mode pipeline smoke run into a temp root | `roi_ranking` summary key present, `SIGNAL_ROI_RANKING.md` written, registry consistent (32 files, 0 collisions) |
