@@ -1,7 +1,12 @@
 name: CI — tests (no Kalshi/secrets needed)
 on:
+  # Push-only (no pull_request): GitHub tests PRs on a synthetic merge-ref
+  # tree, and `main` here moves every few minutes via bot data commits
+  # (committed DB + ROI artefacts). Merge-ref runs therefore recompute ROI
+  # artifacts against a DB this branch never contained and fail spuriously
+  # (observed 2026-12-29 on PR #368). Push events run this workflow from the
+  # branch tree as-is and still show as PR checks for same-repo branches.
   push:
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read

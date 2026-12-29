@@ -87,11 +87,11 @@
       "unique_id": "sh-0ef192414aae6684"
     },
     {
-      "bytes": 2640,
+      "bytes": 3071,
       "logical_name": ".github/workflows/ci.yml",
       "path": ".github/workflows/ci.yml",
-      "sha256": "2241ad038d09ebe0c0df0725e369dc8de871ee8e517d51e2e904cf091d0474bd",
-      "unique_id": "sh-2241ad038d09ebe0"
+      "sha256": "3e760c4fafa8fa39090249d424cd616da2337c8f28e6cabf107638e7baeafef5",
+      "unique_id": "sh-3e760c4fafa8fa39"
     },
     {
       "bytes": 4264,
@@ -1347,11 +1347,11 @@
       "unique_id": "sh-211122e5c5e02c23"
     },
     {
-      "bytes": 9683,
+      "bytes": 10007,
       "logical_name": "arena_4ea3aae3/repo_audit.py",
       "path": "arena_4ea3aae3/repo_audit.py",
-      "sha256": "2e0bf0bca4733b53cf6961a3b752724e0e9bbadd6b1599c03d59c3a3d54070d9",
-      "unique_id": "sh-2e0bf0bca4733b53"
+      "sha256": "51d46d2125e2374981065549e0d07ff33d5305cafec13cbb05be5633f0370aa4",
+      "unique_id": "sh-51d46d2125e23749"
     },
     {
       "bytes": 1834,
@@ -9222,11 +9222,11 @@
       "unique_id": "sh-c9e70f19d43cb1af"
     },
     {
-      "bytes": 58886,
+      "bytes": 58887,
       "logical_name": "data/roi_rankings__sh6cae3694.json",
       "path": "data/roi_rankings__sh6cae3694.json",
-      "sha256": "2ab622ea6a019e5b90df6c84bd7a8e8019ab1e65b2246203b33fc4deb8857961",
-      "unique_id": "sh-2ab622ea6a019e5b"
+      "sha256": "92a8e103667e51bb260d4fba4a6dc88a5960ba21a8a8037adf8a2ad83785357e",
+      "unique_id": "sh-92a8e103667e51bb"
     },
     {
       "bytes": 3520,
@@ -10398,11 +10398,11 @@
       "unique_id": "sh-9d9b642539311f29"
     },
     {
-      "bytes": 0,
+      "bytes": 2409,
       "logical_name": "pipeline_summary.json",
       "path": "pipeline_summary.json",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "unique_id": "sh-e3b0c44298fc1c14"
+      "sha256": "dfd28357e15915e177227d783b8896bea4d2d89d54e581861d3b42faa4255c80",
+      "unique_id": "sh-dfd28357e15915e1"
     },
     {
       "bytes": 2425,
@@ -10660,8 +10660,8 @@
       "bytes": 16505,
       "logical_name": "reports/ROI_ANALYSIS.md",
       "path": "reports/ROI_ANALYSIS.md",
-      "sha256": "446dc2c5cf79679ba9e8de245d95dc81c2883057a19e1acaa5543c6d54c93c4f",
-      "unique_id": "sh-446dc2c5cf79679b"
+      "sha256": "5758ce9c567d1be06eb0bd5bf055383c12f6a3ab1e32806dba4f69e79aa599ff",
+      "unique_id": "sh-5758ce9c567d1be0"
     },
     {
       "bytes": 2197,
@@ -18717,13 +18717,6 @@
     },
     {
       "paths": [
-        "docs/.nojekyll",
-        "pipeline_summary.json"
-      ],
-      "unique_id": "sh-e3b0c44298fc1c14"
-    },
-    {
-      "paths": [
         "reports/DAILY_SLATE.md",
         "reports/snapshots/DAILY_SLATE__sh-e009da1e2e70d9c3.md"
       ],
@@ -18885,7 +18878,7 @@
     },
     {
       "paths": [
-        "pipeline_summary.json",
+        "docs/.nojekyll",
         "tools/__init__.py"
       ],
       "unique_id": "sh-e3b0c44298fc1c14"
