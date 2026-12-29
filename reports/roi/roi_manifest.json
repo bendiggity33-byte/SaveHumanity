@@ -17,7 +17,7 @@
     "signals_bet": 11,
     "signals_settled": 57
   },
-  "dataset_sha256": "4a4883189fe8f1487b8ef81074d31ee34c901bace5afec298764b832f9e99828",
+  "dataset_sha256": "d83fe903406a686229070e28619bf13e32628d246e40920ed7b8450e9357fb1c",
   "fee_rate": 0.07,
   "market_gates": [
     {
@@ -72,7 +72,8 @@
       "no_close_time": 62
     },
     "signals": {
-      "no_verified_settlement": 240
+      "seed_excluded": 120,
+      "unresolved_no_evidence": 120
     }
   },
   "sources": {
@@ -80,5 +81,5 @@
     "canonical_db": "data/savehumanity.db",
     "time_price_archive": "data/sh8b3f2a9c_8753329b_time_price.jsonl"
   },
-  "spec": "roi-v1.1"
+  "spec": "roi-v1.2"
 }

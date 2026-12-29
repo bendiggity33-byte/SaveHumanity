@@ -12,7 +12,7 @@ decision, ROI by event type, correlations, lessons, and open questions.
 ## 2026-12-29 session sh_d59ba290 — ROI made simple, reproducible, and rankable
 
 - **One ROI pipeline replaces the pile of one-off numbers.** `savehumanity/roi.py`
-  (spec `roi-v1.1`, frozen in `docs/ROI_METHOD.md`) defines a bet exactly once —
+  (spec `roi-v1.2`, frozen in `docs/ROI_METHOD.md`) defines a bet exactly once —
   1 contract, entry at the executable ask (`1 − bid` for NO), 7% fee on
   `p × (1 − p)`, hold to settlement — and derives every figure from it.
   `build` freezes a hashed dataset, `rank` recomputes, `verify` fails loudly if

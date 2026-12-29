@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-29T06:28:20Z",
+ "built_utc": "2026-12-29T06:33:28Z",
  "counts": {
   "demo_trades": 24,
   "markets_by_category": {
@@ -18,7 +18,7 @@
   "signals_bet": 11,
   "signals_settled": 57
  },
- "dataset_sha256": "4a4883189fe8f1487b8ef81074d31ee34c901bace5afec298764b832f9e99828",
+ "dataset_sha256": "d83fe903406a686229070e28619bf13e32628d246e40920ed7b8450e9357fb1c",
  "fee_rate": 0.07,
  "hard_gates": [
   "PROVENANCE",
@@ -5420,6 +5420,7 @@
    "entry": 0.02,
    "ev_per_contract": 0.23937799999999998,
    "event": "KXNBAGAME-26DEC25PHILAL",
+   "evidence_ts": 1798247925.0,
    "game_id": "MK-KXNBAGAME-26DEC25PHILAL",
    "gate_map": {
     "AGREEMENT": 0,
@@ -5440,15 +5441,17 @@
    "model_prob": 0.26075,
    "price_basis": "signal_price",
    "price_yes": 0.02,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 81,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
    "ts": 1798245921.4824436,
-   "units": 0.25
+   "units": 0.25,
+   "won": false
   },
   {
    "category": "NBA",
@@ -5457,6 +5460,7 @@
    "entry": 0.39,
    "ev_per_contract": 0.07839699999999997,
    "event": "KXNBAGAME-26DEC25OKCMIN",
+   "evidence_ts": 1798258664.0,
    "game_id": "MK-KXNBAGAME-26DEC25OKCMIN",
    "gate_map": {
     "AGREEMENT": 0,
@@ -5477,15 +5481,17 @@
    "model_prob": 0.48505,
    "price_basis": "signal_price",
    "price_yes": 0.39,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 82,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
    "ts": 1798245921.5187292,
-   "units": 0.25
+   "units": 0.25,
+   "won": true
   },
   {
    "category": "NBA",
@@ -5494,6 +5500,7 @@
    "entry": 0.62,
    "ev_per_contract": -0.12704200000000004,
    "event": "KXNBAGAME-26DEC25OKCMIN",
+   "evidence_ts": 1798258664.0,
    "game_id": "MK-KXNBAGAME-26DEC25OKCMIN",
    "gate_map": {
     "AGREEMENT": 0,
@@ -5514,15 +5521,17 @@
    "model_prob": 0.50945,
    "price_basis": "signal_price",
    "price_yes": 0.62,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 83,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC25OKCMIN-MIN",
    "ts": 1798245921.5427284,
-   "units": 0.0
+   "units": 0.0,
+   "won": false
   },
   {
    "category": "NBA",
@@ -5531,6 +5540,7 @@
    "entry": 0.36,
    "ev_per_contract": 0.08929699999999999,
    "event": "KXNBAGAME-26DEC26PHXDAL",
+   "evidence_ts": 1798344996.0,
    "game_id": "MK-KXNBAGAME-26DEC26PHXDAL",
    "gate_map": {
     "AGREEMENT": 0,
@@ -5551,15 +5561,17 @@
    "model_prob": 0.465425,
    "price_basis": "signal_price",
    "price_yes": 0.36,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 84,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
    "ts": 1798245921.5513737,
-   "units": 0.25
+   "units": 0.25,
+   "won": false
   },
   {
    "category": "NBA",
@@ -5568,6 +5580,7 @@
    "entry": 0.65,
    "ev_per_contract": -0.13632499999999995,
    "event": "KXNBAGAME-26DEC26PHXDAL",
+   "evidence_ts": 1798344996.0,
    "game_id": "MK-KXNBAGAME-26DEC26PHXDAL",
    "gate_map": {
     "AGREEMENT": 0,
@@ -5588,15 +5601,17 @@
    "model_prob": 0.5296000000000001,
    "price_basis": "signal_price",
    "price_yes": 0.65,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 85,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26PHXDAL-DAL",
    "ts": 1798245921.5746253,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -5605,6 +5620,7 @@
    "entry": 0.78,
    "ev_per_contract": -0.20848700000000006,
    "event": "KXNBAGAME-26DEC26MEMLAC",
+   "evidence_ts": 1798352243.0,
    "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
    "gate_map": {
     "AGREEMENT": 0,
@@ -5625,15 +5641,17 @@
    "model_prob": 0.583525,
    "price_basis": "signal_price",
    "price_yes": 0.78,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 86,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26MEMLAC-MEM",
    "ts": 1798245921.58312,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -5642,6 +5660,7 @@
    "entry": 0.25,
    "ev_per_contract": 0.138175,
    "event": "KXNBAGAME-26DEC26MEMLAC",
+   "evidence_ts": 1798352243.0,
    "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
    "gate_map": {
     "AGREEMENT": 0,
@@ -5662,15 +5681,17 @@
    "model_prob": 0.4013,
    "price_basis": "signal_price",
    "price_yes": 0.25,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 87,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
    "ts": 1798245921.59068,
-   "units": 0.25
+   "units": 0.25,
+   "won": false
   },
   {
    "category": "NBA",
@@ -5679,6 +5700,7 @@
    "entry": 0.37,
    "ev_per_contract": 0.05720800000000001,
    "event": "KXNBAGAME-26DEC26CHAATL",
+   "evidence_ts": 1798327135.0,
    "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
    "gate_map": {
     "AGREEMENT": 0,
@@ -5699,15 +5721,17 @@
    "model_prob": 0.443525,
    "price_basis": "signal_price",
    "price_yes": 0.37,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 88,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
    "ts": 1798245921.613326,
-   "units": 0.25
+   "units": 0.25,
+   "won": true
   },
   {
    "category": "NBA",
@@ -5716,6 +5740,7 @@
    "entry": 0.64,
    "ev_per_contract": -0.105828,
    "event": "KXNBAGAME-26DEC26CHAATL",
+   "evidence_ts": 1798327135.0,
    "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
    "gate_map": {
     "AGREEMENT": 0,
@@ -5736,15 +5761,17 @@
    "model_prob": 0.5503,
    "price_basis": "signal_price",
    "price_yes": 0.64,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 89,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26CHAATL-ATL",
    "ts": 1798245921.637865,
-   "units": 0.0
+   "units": 0.0,
+   "won": false
   },
   {
    "category": "NBA",
@@ -5753,6 +5780,7 @@
    "entry": 0.43,
    "ev_per_contract": 0.020093000000000003,
    "event": "KXNBAGAME-26DEC26TORORL",
+   "evidence_ts": 1798341438.0,
    "game_id": "MK-KXNBAGAME-26DEC26TORORL",
    "gate_map": {
     "AGREEMENT": 1,
@@ -5773,15 +5801,17 @@
    "model_prob": 0.46725,
    "price_basis": "signal_price",
    "price_yes": 0.43,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 90,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26TORORL-TOR",
    "ts": 1798245921.6469355,
-   "units": 0.0
+   "units": 0.0,
+   "won": false
   },
   {
    "category": "NBA",
@@ -5790,6 +5820,7 @@
    "entry": 0.59,
    "ev_per_contract": -0.08515799999999987,
    "event": "KXNBAGAME-26DEC26TORORL",
+   "evidence_ts": 1798341438.0,
    "game_id": "MK-KXNBAGAME-26DEC26TORORL",
    "gate_map": {
     "AGREEMENT": 1,
@@ -5810,15 +5841,17 @@
    "model_prob": 0.5217750000000001,
    "price_basis": "signal_price",
    "price_yes": 0.59,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 91,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26TORORL-ORL",
    "ts": 1798245921.6542118,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -5827,6 +5860,7 @@
    "entry": 0.58,
    "ev_per_contract": 0.008898000000000024,
    "event": "KXNBAGAME-26DEC26DETCHI",
+   "evidence_ts": 1798344996.0,
    "game_id": "MK-KXNBAGAME-26DEC26DETCHI",
    "gate_map": {
     "AGREEMENT": 1,
@@ -5847,15 +5881,17 @@
    "model_prob": 0.60595,
    "price_basis": "signal_price",
    "price_yes": 0.58,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 92,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26DETCHI-DET",
    "ts": 1798245921.663043,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -5864,6 +5900,7 @@
    "entry": 0.44,
    "ev_per_contract": -0.07377299999999999,
    "event": "KXNBAGAME-26DEC26DETCHI",
+   "evidence_ts": 1798344996.0,
    "game_id": "MK-KXNBAGAME-26DEC26DETCHI",
    "gate_map": {
     "AGREEMENT": 1,
@@ -5884,15 +5921,17 @@
    "model_prob": 0.383475,
    "price_basis": "signal_price",
    "price_yes": 0.44,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 93,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26DETCHI-CHI",
    "ts": 1798245921.6710596,
-   "units": 0.0
+   "units": 0.0,
+   "won": false
   },
   {
    "category": "NBA",
@@ -5901,6 +5940,7 @@
    "entry": 0.37,
    "ev_per_contract": -0.04141700000000001,
    "event": "KXNBAGAME-26DEC27INDDEN",
+   "evidence_ts": 1798429968.0,
    "game_id": "MK-KXNBAGAME-26DEC27INDDEN",
    "gate_map": {
     "AGREEMENT": 1,
@@ -5921,15 +5961,17 @@
    "model_prob": 0.3449,
    "price_basis": "signal_price",
    "price_yes": 0.37,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 94,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27INDDEN-IND",
    "ts": 1798245921.680129,
-   "units": 0.0
+   "units": 0.0,
+   "won": false
   },
   {
    "category": "NBA",
@@ -5938,6 +5980,7 @@
    "entry": 0.66,
    "ev_per_contract": -0.035582999999999976,
    "event": "KXNBAGAME-26DEC27INDDEN",
+   "evidence_ts": 1798429968.0,
    "game_id": "MK-KXNBAGAME-26DEC27INDDEN",
    "gate_map": {
     "AGREEMENT": 1,
@@ -5958,15 +6001,17 @@
    "model_prob": 0.640125,
    "price_basis": "signal_price",
    "price_yes": 0.66,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 95,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27INDDEN-DEN",
    "ts": 1798245921.6878164,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -5975,6 +6020,7 @@
    "entry": 0.44,
    "ev_per_contract": -0.04707299999999999,
    "event": "KXNBAGAME-26DEC27PORDET",
+   "evidence_ts": 1798426351.0,
    "game_id": "MK-KXNBAGAME-26DEC27PORDET",
    "gate_map": {
     "AGREEMENT": 1,
@@ -5995,15 +6041,17 @@
    "model_prob": 0.410175,
    "price_basis": "signal_price",
    "price_yes": 0.44,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 96,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27PORDET-POR",
    "ts": 1798245921.6969504,
-   "units": 0.0
+   "units": 0.0,
+   "won": false
   },
   {
    "category": "NBA",
@@ -6012,6 +6060,7 @@
    "entry": 0.58,
    "ev_per_contract": -0.018126999999999942,
    "event": "KXNBAGAME-26DEC27PORDET",
+   "evidence_ts": 1798426351.0,
    "game_id": "MK-KXNBAGAME-26DEC27PORDET",
    "gate_map": {
     "AGREEMENT": 1,
@@ -6032,15 +6081,17 @@
    "model_prob": 0.578925,
    "price_basis": "signal_price",
    "price_yes": 0.58,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 97,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27PORDET-DET",
    "ts": 1798245921.705013,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -6049,6 +6100,7 @@
    "entry": 0.43,
    "ev_per_contract": -0.05255699999999999,
    "event": "KXNBAGAME-26DEC27MEMLAL",
+   "evidence_ts": 1798433392.0,
    "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
    "gate_map": {
     "AGREEMENT": 1,
@@ -6069,15 +6121,17 @@
    "model_prob": 0.3946,
    "price_basis": "signal_price",
    "price_yes": 0.43,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 98,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27MEMLAL-MEM",
    "ts": 1798245921.713164,
-   "units": 0.0
+   "units": 0.0,
+   "won": false
   },
   {
    "category": "NBA",
@@ -6086,6 +6140,7 @@
    "entry": 0.62,
    "ev_per_contract": -0.05651699999999998,
    "event": "KXNBAGAME-26DEC27MEMLAL",
+   "evidence_ts": 1798433392.0,
    "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
    "gate_map": {
     "AGREEMENT": 1,
@@ -6106,15 +6161,17 @@
    "model_prob": 0.579975,
    "price_basis": "signal_price",
    "price_yes": 0.62,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 99,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27MEMLAL-LAL",
    "ts": 1798245921.720687,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -6123,6 +6180,7 @@
    "entry": 0.75,
    "ev_per_contract": -0.16652499999999998,
    "event": "KXNBAGAME-26DEC27PHILAC",
+   "evidence_ts": 1798433392.0,
    "game_id": "MK-KXNBAGAME-26DEC27PHILAC",
    "gate_map": {
     "AGREEMENT": 0,
@@ -6143,15 +6201,17 @@
    "model_prob": 0.5966,
    "price_basis": "signal_price",
    "price_yes": 0.75,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 100,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27PHILAC-PHI",
    "ts": 1798245921.7297893,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -6160,6 +6220,7 @@
    "entry": 0.29,
    "ev_per_contract": 0.07763700000000003,
    "event": "KXNBAGAME-26DEC27PHILAC",
+   "evidence_ts": 1798433392.0,
    "game_id": "MK-KXNBAGAME-26DEC27PHILAC",
    "gate_map": {
     "AGREEMENT": 0,
@@ -6180,15 +6241,17 @@
    "model_prob": 0.38205,
    "price_basis": "signal_price",
    "price_yes": 0.29,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 101,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
    "ts": 1798245921.7375124,
-   "units": 0.25
+   "units": 0.25,
+   "won": false
   },
   {
    "category": "NBA",
@@ -6197,6 +6260,7 @@
    "entry": 0.67,
    "ev_per_contract": -0.12577700000000006,
    "event": "KXNBAGAME-26DEC27CHAMIA",
+   "evidence_ts": 1798422696.0,
    "game_id": "MK-KXNBAGAME-26DEC27CHAMIA",
    "gate_map": {
     "AGREEMENT": 0,
@@ -6217,15 +6281,17 @@
    "model_prob": 0.5597,
    "price_basis": "signal_price",
    "price_yes": 0.67,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 102,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27CHAMIA-MIA",
    "ts": 1798245921.7609544,
-   "units": 0.0
+   "units": 0.0,
+   "won": false
   },
   {
    "category": "NBA",
@@ -6234,6 +6300,7 @@
    "entry": 0.35,
    "ev_per_contract": 0.06310000000000002,
    "event": "KXNBAGAME-26DEC27CHAMIA",
+   "evidence_ts": 1798422696.0,
    "game_id": "MK-KXNBAGAME-26DEC27CHAMIA",
    "gate_map": {
     "AGREEMENT": 0,
@@ -6254,15 +6321,17 @@
    "model_prob": 0.429025,
    "price_basis": "signal_price",
    "price_yes": 0.35,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 103,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
    "ts": 1798245921.7691622,
-   "units": 0.25
+   "units": 0.25,
+   "won": true
   },
   {
    "category": "NBA",
@@ -6271,6 +6340,7 @@
    "entry": 0.76,
    "ev_per_contract": -0.11824299999999999,
    "event": "KXNBAGAME-26DEC27MILORL",
+   "evidence_ts": 1798422696.0,
    "game_id": "MK-KXNBAGAME-26DEC27MILORL",
    "gate_map": {
     "AGREEMENT": 0,
@@ -6291,15 +6361,17 @@
    "model_prob": 0.654525,
    "price_basis": "signal_price",
    "price_yes": 0.76,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 104,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27MILORL-ORL",
    "ts": 1798245921.7907517,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -6308,6 +6380,7 @@
    "entry": 0.27,
    "ev_per_contract": 0.04645299999999997,
    "event": "KXNBAGAME-26DEC27MILORL",
+   "evidence_ts": 1798422696.0,
    "game_id": "MK-KXNBAGAME-26DEC27MILORL",
    "gate_map": {
     "AGREEMENT": 0,
@@ -6328,15 +6401,17 @@
    "model_prob": 0.33025,
    "price_basis": "signal_price",
    "price_yes": 0.27,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 105,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
    "ts": 1798245921.7979655,
-   "units": 0.25
+   "units": 0.25,
+   "won": false
   },
   {
    "category": "NBA",
@@ -6345,6 +6420,7 @@
    "entry": 0.29,
    "ev_per_contract": 0.11971200000000005,
    "event": "KXNBAGAME-26DEC27OKCHOU",
+   "evidence_ts": 1798415672.0,
    "game_id": "MK-KXNBAGAME-26DEC27OKCHOU",
    "gate_map": {
     "AGREEMENT": 0,
@@ -6365,15 +6441,17 @@
    "model_prob": 0.42412500000000003,
    "price_basis": "signal_price",
    "price_yes": 0.29,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 106,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
    "ts": 1798245921.8201892,
-   "units": 0.25
+   "units": 0.25,
+   "won": true
   },
   {
    "category": "NBA",
@@ -6382,6 +6460,7 @@
    "entry": 0.72,
    "ev_per_contract": -0.16348700000000005,
    "event": "KXNBAGAME-26DEC27OKCHOU",
+   "evidence_ts": 1798415672.0,
    "game_id": "MK-KXNBAGAME-26DEC27OKCHOU",
    "gate_map": {
     "AGREEMENT": 0,
@@ -6402,15 +6481,17 @@
    "model_prob": 0.5706249999999999,
    "price_basis": "signal_price",
    "price_yes": 0.72,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 107,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27OKCHOU-HOU",
    "ts": 1798245921.8432288,
-   "units": 0.0
+   "units": 0.0,
+   "won": false
   },
   {
    "category": "NBA",
@@ -6419,6 +6500,7 @@
    "entry": 0.21,
    "ev_per_contract": 0.10196199999999996,
    "event": "KXNBAGAME-26DEC28CLEBOS",
+   "evidence_ts": null,
    "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
    "gate_map": {
     "AGREEMENT": 0,
@@ -6442,12 +6524,14 @@
    "resolution_source": "capture:sh8b3f2a9c_74c494d2_resolutions.jsonl",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 110,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
    "ts": 1798245921.869183,
-   "units": 0.25
+   "units": 0.25,
+   "won": false
   },
   {
    "category": "NBA",
@@ -6456,6 +6540,7 @@
    "entry": 0.81,
    "ev_per_contract": -0.1551730000000001,
    "event": "KXNBAGAME-26DEC28CLEBOS",
+   "evidence_ts": null,
    "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
    "gate_map": {
     "AGREEMENT": 0,
@@ -6479,12 +6564,14 @@
    "resolution_source": "capture:sh8b3f2a9c_74c494d2_resolutions.jsonl",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 111,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC28CLEBOS-BOS",
    "ts": 1798245921.89198,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -6493,6 +6580,7 @@
    "entry": 0.43,
    "ev_per_contract": 0.043268,
    "event": "KXNBAGAME-26DEC26PHXDAL",
+   "evidence_ts": 1798344996.0,
    "game_id": "MK-KXNBAGAME-26DEC26PHXDAL",
    "gate_map": {
     "AGREEMENT": 0,
@@ -6513,15 +6601,17 @@
    "model_prob": 0.490425,
    "price_basis": "signal_price",
    "price_yes": 0.43,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 134,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
    "ts": 1798272476.3107371,
-   "units": 0.25
+   "units": 0.25,
+   "won": false
   },
   {
    "category": "NBA",
@@ -6530,6 +6620,7 @@
    "entry": 0.6,
    "ev_per_contract": -0.12219999999999995,
    "event": "KXNBAGAME-26DEC26PHXDAL",
+   "evidence_ts": 1798344996.0,
    "game_id": "MK-KXNBAGAME-26DEC26PHXDAL",
    "gate_map": {
     "AGREEMENT": 0,
@@ -6550,15 +6641,17 @@
    "model_prob": 0.49460000000000004,
    "price_basis": "signal_price",
    "price_yes": 0.6,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 135,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26PHXDAL-DAL",
    "ts": 1798272476.3202481,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -6567,6 +6660,7 @@
    "entry": 0.76,
    "ev_per_contract": -0.18924300000000005,
    "event": "KXNBAGAME-26DEC26MEMLAC",
+   "evidence_ts": 1798352243.0,
    "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
    "gate_map": {
     "AGREEMENT": 0,
@@ -6587,15 +6681,17 @@
    "model_prob": 0.583525,
    "price_basis": "signal_price",
    "price_yes": 0.76,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 136,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26MEMLAC-MEM",
    "ts": 1798272476.3316576,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -6604,6 +6700,7 @@
    "entry": 0.25,
    "ev_per_contract": 0.148175,
    "event": "KXNBAGAME-26DEC26MEMLAC",
+   "evidence_ts": 1798352243.0,
    "game_id": "MK-KXNBAGAME-26DEC26MEMLAC",
    "gate_map": {
     "AGREEMENT": 0,
@@ -6624,15 +6721,17 @@
    "model_prob": 0.4113,
    "price_basis": "signal_price",
    "price_yes": 0.25,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 137,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
    "ts": 1798272476.3407388,
-   "units": 0.25
+   "units": 0.25,
+   "won": false
   },
   {
    "category": "NBA",
@@ -6641,6 +6740,7 @@
    "entry": 0.35,
    "ev_per_contract": 0.06760000000000002,
    "event": "KXNBAGAME-26DEC26CHAATL",
+   "evidence_ts": 1798327135.0,
    "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
    "gate_map": {
     "AGREEMENT": 0,
@@ -6661,15 +6761,17 @@
    "model_prob": 0.433525,
    "price_basis": "signal_price",
    "price_yes": 0.35,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 138,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
    "ts": 1798272476.351827,
-   "units": 0.25
+   "units": 0.25,
+   "won": true
   },
   {
    "category": "NBA",
@@ -6678,6 +6780,7 @@
    "entry": 0.66,
    "ev_per_contract": -0.11540800000000001,
    "event": "KXNBAGAME-26DEC26CHAATL",
+   "evidence_ts": 1798327135.0,
    "game_id": "MK-KXNBAGAME-26DEC26CHAATL",
    "gate_map": {
     "AGREEMENT": 0,
@@ -6698,15 +6801,17 @@
    "model_prob": 0.5603,
    "price_basis": "signal_price",
    "price_yes": 0.66,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 139,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26CHAATL-ATL",
    "ts": 1798272476.360408,
-   "units": 0.0
+   "units": 0.0,
+   "won": false
   },
   {
    "category": "NBA",
@@ -6715,6 +6820,7 @@
    "entry": 0.41,
    "ev_per_contract": 0.035317000000000015,
    "event": "KXNBAGAME-26DEC26TORORL",
+   "evidence_ts": 1798341438.0,
    "game_id": "MK-KXNBAGAME-26DEC26TORORL",
    "gate_map": {
     "AGREEMENT": 1,
@@ -6735,15 +6841,17 @@
    "model_prob": 0.46225,
    "price_basis": "signal_price",
    "price_yes": 0.41,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 140,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26TORORL-TOR",
    "ts": 1798272476.3715556,
-   "units": 0.25
+   "units": 0.25,
+   "won": false
   },
   {
    "category": "NBA",
@@ -6752,6 +6860,7 @@
    "entry": 0.6,
    "ev_per_contract": -0.08502499999999988,
    "event": "KXNBAGAME-26DEC26TORORL",
+   "evidence_ts": 1798341438.0,
    "game_id": "MK-KXNBAGAME-26DEC26TORORL",
    "gate_map": {
     "AGREEMENT": 1,
@@ -6772,15 +6881,17 @@
    "model_prob": 0.5317750000000001,
    "price_basis": "signal_price",
    "price_yes": 0.6,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 141,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26TORORL-ORL",
    "ts": 1798272476.5302117,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -6789,6 +6900,7 @@
    "entry": 0.6,
    "ev_per_contract": 0.004150000000000133,
    "event": "KXNBAGAME-26DEC26DETCHI",
+   "evidence_ts": 1798344996.0,
    "game_id": "MK-KXNBAGAME-26DEC26DETCHI",
    "gate_map": {
     "AGREEMENT": 1,
@@ -6809,15 +6921,17 @@
    "model_prob": 0.6209500000000001,
    "price_basis": "signal_price",
    "price_yes": 0.6,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 142,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26DETCHI-DET",
    "ts": 1798272476.5417523,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -6826,6 +6940,7 @@
    "entry": 0.41,
    "ev_per_contract": -0.05345799999999998,
    "event": "KXNBAGAME-26DEC26DETCHI",
+   "evidence_ts": 1798344996.0,
    "game_id": "MK-KXNBAGAME-26DEC26DETCHI",
    "gate_map": {
     "AGREEMENT": 1,
@@ -6846,15 +6961,17 @@
    "model_prob": 0.373475,
    "price_basis": "signal_price",
    "price_yes": 0.41,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 143,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC26DETCHI-CHI",
    "ts": 1798272476.5505412,
-   "units": 0.0
+   "units": 0.0,
+   "won": false
   },
   {
    "category": "NBA",
@@ -6863,6 +6980,7 @@
    "entry": 0.33,
    "ev_per_contract": -0.01057700000000004,
    "event": "KXNBAGAME-26DEC27INDDEN",
+   "evidence_ts": 1798429968.0,
    "game_id": "MK-KXNBAGAME-26DEC27INDDEN",
    "gate_map": {
     "AGREEMENT": 1,
@@ -6883,15 +7001,17 @@
    "model_prob": 0.3349,
    "price_basis": "signal_price",
    "price_yes": 0.33,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 144,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27INDDEN-IND",
    "ts": 1798272476.562169,
-   "units": 0.0
+   "units": 0.0,
+   "won": false
   },
   {
    "category": "NBA",
@@ -6900,6 +7020,7 @@
    "entry": 0.68,
    "ev_per_contract": -0.03510700000000009,
    "event": "KXNBAGAME-26DEC27INDDEN",
+   "evidence_ts": 1798429968.0,
    "game_id": "MK-KXNBAGAME-26DEC27INDDEN",
    "gate_map": {
     "AGREEMENT": 1,
@@ -6920,15 +7041,17 @@
    "model_prob": 0.660125,
    "price_basis": "signal_price",
    "price_yes": 0.68,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 145,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27INDDEN-DEN",
    "ts": 1798272476.7665555,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -6937,6 +7060,7 @@
    "entry": 0.44,
    "ev_per_contract": -0.052072999999999994,
    "event": "KXNBAGAME-26DEC27PORDET",
+   "evidence_ts": 1798426351.0,
    "game_id": "MK-KXNBAGAME-26DEC27PORDET",
    "gate_map": {
     "AGREEMENT": 1,
@@ -6957,15 +7081,17 @@
    "model_prob": 0.405175,
    "price_basis": "signal_price",
    "price_yes": 0.44,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 146,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27PORDET-POR",
    "ts": 1798272477.0243816,
-   "units": 0.0
+   "units": 0.0,
+   "won": false
   },
   {
    "category": "NBA",
@@ -6974,6 +7100,7 @@
    "entry": 0.59,
    "ev_per_contract": -0.02800799999999995,
    "event": "KXNBAGAME-26DEC27PORDET",
+   "evidence_ts": 1798426351.0,
    "game_id": "MK-KXNBAGAME-26DEC27PORDET",
    "gate_map": {
     "AGREEMENT": 1,
@@ -6994,15 +7121,17 @@
    "model_prob": 0.578925,
    "price_basis": "signal_price",
    "price_yes": 0.59,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 147,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27PORDET-DET",
    "ts": 1798272477.0332506,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -7011,6 +7140,7 @@
    "entry": 0.4,
    "ev_per_contract": -0.027200000000000023,
    "event": "KXNBAGAME-26DEC27MEMLAL",
+   "evidence_ts": 1798433392.0,
    "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
    "gate_map": {
     "AGREEMENT": 1,
@@ -7031,15 +7161,17 @@
    "model_prob": 0.3896,
    "price_basis": "signal_price",
    "price_yes": 0.4,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 148,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27MEMLAL-MEM",
    "ts": 1798272477.044382,
-   "units": 0.0
+   "units": 0.0,
+   "won": false
   },
   {
    "category": "NBA",
@@ -7048,6 +7180,7 @@
    "entry": 0.63,
    "ev_per_contract": -0.05134199999999997,
    "event": "KXNBAGAME-26DEC27MEMLAL",
+   "evidence_ts": 1798433392.0,
    "game_id": "MK-KXNBAGAME-26DEC27MEMLAL",
    "gate_map": {
     "AGREEMENT": 1,
@@ -7068,15 +7201,17 @@
    "model_prob": 0.594975,
    "price_basis": "signal_price",
    "price_yes": 0.63,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 149,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27MEMLAL-LAL",
    "ts": 1798272477.053211,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -7085,6 +7220,7 @@
    "entry": 0.75,
    "ev_per_contract": -0.16652499999999998,
    "event": "KXNBAGAME-26DEC27PHILAC",
+   "evidence_ts": 1798433392.0,
    "game_id": "MK-KXNBAGAME-26DEC27PHILAC",
    "gate_map": {
     "AGREEMENT": 0,
@@ -7105,15 +7241,17 @@
    "model_prob": 0.5966,
    "price_basis": "signal_price",
    "price_yes": 0.75,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 150,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27PHILAC-PHI",
    "ts": 1798272477.0786424,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -7122,6 +7260,7 @@
    "entry": 0.29,
    "ev_per_contract": 0.07763700000000003,
    "event": "KXNBAGAME-26DEC27PHILAC",
+   "evidence_ts": 1798433392.0,
    "game_id": "MK-KXNBAGAME-26DEC27PHILAC",
    "gate_map": {
     "AGREEMENT": 0,
@@ -7142,15 +7281,17 @@
    "model_prob": 0.38205,
    "price_basis": "signal_price",
    "price_yes": 0.29,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 151,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
    "ts": 1798272477.0876412,
-   "units": 0.25
+   "units": 0.25,
+   "won": false
   },
   {
    "category": "NBA",
@@ -7159,6 +7300,7 @@
    "entry": 0.71,
    "ev_per_contract": -0.13971299999999998,
    "event": "KXNBAGAME-26DEC27CHAMIA",
+   "evidence_ts": 1798422696.0,
    "game_id": "MK-KXNBAGAME-26DEC27CHAMIA",
    "gate_map": {
     "AGREEMENT": 0,
@@ -7179,15 +7321,17 @@
    "model_prob": 0.5847,
    "price_basis": "signal_price",
    "price_yes": 0.71,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 152,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27CHAMIA-MIA",
    "ts": 1798272477.0992107,
-   "units": 0.0
+   "units": 0.0,
+   "won": false
   },
   {
    "category": "NBA",
@@ -7196,6 +7340,7 @@
    "entry": 0.3,
    "ev_per_contract": 0.09432500000000003,
    "event": "KXNBAGAME-26DEC27CHAMIA",
+   "evidence_ts": 1798422696.0,
    "game_id": "MK-KXNBAGAME-26DEC27CHAMIA",
    "gate_map": {
     "AGREEMENT": 0,
@@ -7216,15 +7361,17 @@
    "model_prob": 0.409025,
    "price_basis": "signal_price",
    "price_yes": 0.3,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 153,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
    "ts": 1798272477.1113133,
-   "units": 0.25
+   "units": 0.25,
+   "won": true
   },
   {
    "category": "NBA",
@@ -7233,6 +7380,7 @@
    "entry": 0.75,
    "ev_per_contract": -0.10859999999999997,
    "event": "KXNBAGAME-26DEC27MILORL",
+   "evidence_ts": 1798422696.0,
    "game_id": "MK-KXNBAGAME-26DEC27MILORL",
    "gate_map": {
     "AGREEMENT": 0,
@@ -7253,15 +7401,17 @@
    "model_prob": 0.654525,
    "price_basis": "signal_price",
    "price_yes": 0.75,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 154,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27MILORL-ORL",
    "ts": 1798272477.1255877,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -7270,6 +7420,7 @@
    "entry": 0.27,
    "ev_per_contract": 0.05145299999999997,
    "event": "KXNBAGAME-26DEC27MILORL",
+   "evidence_ts": 1798422696.0,
    "game_id": "MK-KXNBAGAME-26DEC27MILORL",
    "gate_map": {
     "AGREEMENT": 0,
@@ -7290,15 +7441,17 @@
    "model_prob": 0.33525,
    "price_basis": "signal_price",
    "price_yes": 0.27,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 155,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
    "ts": 1798272477.134656,
-   "units": 0.25
+   "units": 0.25,
+   "won": false
   },
   {
    "category": "NBA",
@@ -7307,6 +7460,7 @@
    "entry": 0.3,
    "ev_per_contract": 0.10942500000000004,
    "event": "KXNBAGAME-26DEC27OKCHOU",
+   "evidence_ts": 1798415672.0,
    "game_id": "MK-KXNBAGAME-26DEC27OKCHOU",
    "gate_map": {
     "AGREEMENT": 0,
@@ -7327,15 +7481,17 @@
    "model_prob": 0.42412500000000003,
    "price_basis": "signal_price",
    "price_yes": 0.3,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 156,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
    "ts": 1798272477.1467803,
-   "units": 0.25
+   "units": 0.25,
+   "won": true
   },
   {
    "category": "NBA",
@@ -7344,6 +7500,7 @@
    "entry": 0.72,
    "ev_per_contract": -0.16848699999999994,
    "event": "KXNBAGAME-26DEC27OKCHOU",
+   "evidence_ts": 1798415672.0,
    "game_id": "MK-KXNBAGAME-26DEC27OKCHOU",
    "gate_map": {
     "AGREEMENT": 0,
@@ -7364,15 +7521,17 @@
    "model_prob": 0.565625,
    "price_basis": "signal_price",
    "price_yes": 0.72,
-   "resolution_source": "canonical_db",
+   "resolution_source": "kalshi_demo",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 157,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC27OKCHOU-HOU",
    "ts": 1798272477.1557248,
-   "units": 0.0
+   "units": 0.0,
+   "won": false
   },
   {
    "category": "NBA",
@@ -7381,6 +7540,7 @@
    "entry": 0.25,
    "ev_per_contract": 0.08044999999999997,
    "event": "KXNBAGAME-26DEC28CLEBOS",
+   "evidence_ts": null,
    "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
    "gate_map": {
     "AGREEMENT": 0,
@@ -7404,12 +7564,14 @@
    "resolution_source": "capture:sh8b3f2a9c_74c494d2_resolutions.jsonl",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 160,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
    "ts": 1798272477.188204,
-   "units": 0.25
+   "units": 0.25,
+   "won": false
   },
   {
    "category": "NBA",
@@ -7418,6 +7580,7 @@
    "entry": 0.77,
    "ev_per_contract": -0.13679700000000006,
    "event": "KXNBAGAME-26DEC28CLEBOS",
+   "evidence_ts": null,
    "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
    "gate_map": {
     "AGREEMENT": 0,
@@ -7441,12 +7604,14 @@
    "resolution_source": "capture:sh8b3f2a9c_74c494d2_resolutions.jsonl",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 161,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
    "ticker": "KXNBAGAME-26DEC28CLEBOS-BOS",
    "ts": 1798272477.1970162,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   },
   {
    "category": "NBA",
@@ -7455,6 +7620,7 @@
    "entry": 0.24,
    "ev_per_contract": 0.09195971317829454,
    "event": "KXNBAGAME-26DEC28CLEBOS",
+   "evidence_ts": null,
    "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
    "gate_map": {
     "AGREEMENT": 1,
@@ -7478,12 +7644,14 @@
    "resolution_source": "capture:sh8b3f2a9c_74c494d2_resolutions.jsonl",
    "result": "no",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 204,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
    "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
    "ts": 1798441936.2958126,
-   "units": 0.5
+   "units": 0.5,
+   "won": false
   },
   {
    "category": "NBA",
@@ -7492,6 +7660,7 @@
    "entry": 0.77,
    "ev_per_contract": -0.13237471317829463,
    "event": "KXNBAGAME-26DEC28CLEBOS",
+   "evidence_ts": null,
    "game_id": "MK-KXNBAGAME-26DEC28CLEBOS",
    "gate_map": {
     "AGREEMENT": 1,
@@ -7515,12 +7684,14 @@
    "resolution_source": "capture:sh8b3f2a9c_74c494d2_resolutions.jsonl",
    "result": "yes",
    "series": "KXNBAGAME",
+   "settle_source": "S1_kalshi_resolution",
    "side": "yes",
    "signal_id": 205,
    "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
    "ticker": "KXNBAGAME-26DEC28CLEBOS-BOS",
    "ts": 1798441936.3036444,
-   "units": 0.0
+   "units": 0.0,
+   "won": true
   }
  ],
  "skipped": {
@@ -7528,7 +7699,8 @@
    "no_close_time": 62
   },
   "signals": {
-   "no_verified_settlement": 240
+   "seed_excluded": 120,
+   "unresolved_no_evidence": 120
   }
  },
  "sources": {
@@ -7536,7 +7708,7 @@
   "canonical_db": "data/savehumanity.db",
   "time_price_archive": "data/sh8b3f2a9c_8753329b_time_price.jsonl"
  },
- "spec": "roi-v1.1",
+ "spec": "roi-v1.2",
  "trades": [
   {
    "category": "NBA",

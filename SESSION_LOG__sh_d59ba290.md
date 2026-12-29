@@ -1,6 +1,6 @@
 # SESSION LOG — arena/d59ba290 — ROI engine, spec `roi-v1`
 
-**Session:** `arena/d59ba290-savehumanity` · **Date:** 2026-12-29 · **UID prefix:** `sh-d59ba290` · **Spec:** `roi-v1.1`
+**Session:** `arena/d59ba290-savehumanity` · **Date:** 2026-12-29 · **UID prefix:** `sh-d59ba290` · **Spec:** `roi-v1.2`
 **Objective (verbatim from the directive):** *"turn our ROI analysis and make it simple to
 understand and a way to reproduce the results and rank best signals by ROI."*
 
@@ -35,7 +35,7 @@ with any other. That is the defect this session fixes.
 | `scripts/run_roi__sh_d59ba290.py` | one-command reproduction + determinism guard |
 | `tests/test_roi__sh_d59ba290.py` | 35 tests pinning the guarantees |
 | `.github/workflows/roi-board__sh_d59ba290.yml` | 6-hourly build/verify/rank/commit |
-| `data/roi/roi_dataset_v1.json` (+`.sha256`) | frozen dataset, `4a4883189fe8f148…` |
+| `data/roi/roi_dataset_v1.json` (+`.sha256`) | frozen dataset, `d83fe903406a6862…` |
 | `reports/ROI_SIMPLE.md`, `reports/roi_dashboard.html`, `reports/roi/*.csv` | outputs |
 
 ## 3. Design decisions and why
@@ -91,7 +91,16 @@ This is what caught the phantom +30.8%.
 7. **Categories:** eight categories now have resolved markets with prices (NBA, NFL, NCAA
    Football, NCAA Men's/Women's Basketball, Crypto, Other, Perps/Futures); only NBA has settled
    model signals. Non-sports categories cannot be ranked yet — a data gap, not a result.
-8. **Data-coverage defect found and fixed:** the canonical DB was missing finalized resolutions
+8. **Settlement is delegated to the frozen resolver (`roi-v1.2`).** The engine no longer decides
+   "did this settle?" itself. It calls `settlement_replay__sh5b82e809.resolve_signal`, inheriting
+   the S1 S3 S2 evidence hierarchy, SEED exclusion, a leg-identity guard and a **lookahead guard**
+   (evidence timestamp at or before the signal timestamp ⇒ excluded, not scored). Today all 57
+   settled signals are S1 and 0 are lookahead-tainted, so no number moved — this is a safety and
+   consistency change. It also makes the engine's numbers directly comparable with the parallel
+   `roi_rank.py` on `main`: 51 settled / −5.2% / BET +28.7% (n=10) versus 51 / −5.0% / +27.4%
+   here. Two independent implementations agreeing on sign, magnitude and null result is the
+   strongest evidence in this repo that these figures are properties of the data.
+9. **Data-coverage defect found and fixed:** the canonical DB was missing finalized resolutions
    that already existed in the repo's own timestamped capture
    (`data/sh8b3f2a9c_74c494d2_resolutions.jsonl`) — including a complete NBA game with 460
    archived ticks and no stored outcome. Merging captures *under* the DB raised the evidence base
@@ -103,7 +112,7 @@ This is what caught the phantom +30.8%.
 - `python -m savehumanity.roi all` twice → byte-identical MD, HTML and 5 CSVs (md5-verified).
 - `python -m savehumanity.roi verify` → `OK dataset matches the frozen snapshot`.
 - `python scripts/run_roi__sh_d59ba290.py` → end-to-end, `determinism OK across 6 artifacts`.
-- 35 new tests pass; full suite (1,524 tests) green.
+- 43 new tests pass; full suite green.
 - `file_registry.json` regenerated (2,424 files, 0 collisions); registry-freshness test green.
 - Output of the autopsy table independently reproduced in a scratch probe before being encoded.
 
@@ -112,7 +121,7 @@ This is what caught the phantom +30.8%.
 Resume with:
 
 ```bash
-python -m savehumanity.roi verify      # expect OK + 4a4883189fe8f148…
+python -m savehumanity.roi verify      # expect OK + d83fe903406a6862…
 python -m savehumanity.roi all         # rebuild every artifact
 python -m pytest tests/test_roi__sh_d59ba290.py -q
 ```

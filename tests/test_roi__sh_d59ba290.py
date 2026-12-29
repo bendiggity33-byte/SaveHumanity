@@ -47,6 +47,12 @@ def _fixture_conn() -> sqlite3.Connection:
         CREATE TABLE validation_gates (
             id INTEGER PRIMARY KEY, signal_id INTEGER, gate_name TEXT, passed INTEGER,
             value TEXT, detail TEXT);
+        CREATE TABLE games (
+            game_id TEXT PRIMARY KEY, league TEXT, date TEXT, tip_time TEXT,
+            away_team TEXT, home_team TEXT, status TEXT, away_score INTEGER,
+            home_score INTEGER, q1_away INTEGER, q2_away INTEGER, q3_away INTEGER,
+            q4_away INTEGER, q1_home INTEGER, q2_home INTEGER, q3_home INTEGER,
+            q4_home INTEGER, source TEXT, verified INTEGER, retrieved_at REAL);
         CREATE TABLE markets (
             ticker TEXT, event_ticker TEXT, series_ticker TEXT, title TEXT, category TEXT,
             league TEXT, yes_bid REAL, yes_ask REAL, yes_mid REAL, last_price REAL,
@@ -93,10 +99,15 @@ def _fixture_conn() -> sqlite3.Connection:
              (sid, "RISK_LIMITS", 1 if sid == 1 else 0, None, None),
              (sid, "FRESHNESS", 1, None, None)],
         )
+    conn.execute(
+        "INSERT INTO games (game_id, league, date, away_team, home_team, status,"
+        " away_score, home_score, source) VALUES ('g1','NBA','2026-12-27','AAA','BBB',"
+        " 'final', 101, 99, 'espn_scoreboard_tierb')")
     conn.executemany(
-        "INSERT INTO markets (ticker, category, close_time, source) VALUES (?,?,?,?)",
-        [("KXNBAGAME-26DEC27AAABBB-AAA", "NBA", close, "kalshi_demo"),
-         ("KXNBAGAME-26DEC27AAABBB-BBB", "NBA", close, "kalshi_demo")],
+        "INSERT INTO markets (ticker, category, close_time, source, side_team, game_id)"
+        " VALUES (?,?,?,?,?,?)",
+        [("KXNBAGAME-26DEC27AAABBB-AAA", "NBA", close, "kalshi_demo", "AAA", "g1"),
+         ("KXNBAGAME-26DEC27AAABBB-BBB", "NBA", close, "kalshi_demo", "BBB", "g1")],
     )
     # Ticks: one well before close (used) and one AFTER close (must be ignored).
     conn.executemany(
@@ -333,11 +344,51 @@ def test_dataset_hash_changes_when_a_settlement_changes():
 
 
 def test_build_skips_signals_without_a_verified_settlement():
+    """With no resolution and no final, the frozen resolver reports no evidence."""
+    conn = _fixture_conn()
+    conn.execute("DELETE FROM market_resolutions WHERE ticker LIKE '%-BBB'")
+    conn.execute("DELETE FROM games")
+    conn.commit()
+    built = roi.build_dataset(conn, archive_path=None, capture_paths=())
+    statuses = built["skipped"]["signals"]
+    assert sum(v for k, v in statuses.items() if k.startswith("unresolved")) == 1
+    assert len(built["signals"]) == 1
+
+
+def test_frozen_resolver_settles_from_a_final_game_when_the_resolution_is_missing():
+    """S3: a verified final on the signal's own game settles it without a Kalshi row."""
     conn = _fixture_conn()
     conn.execute("DELETE FROM market_resolutions WHERE ticker LIKE '%-BBB'")
     conn.commit()
     built = roi.build_dataset(conn, archive_path=None, capture_paths=())
-    assert built["skipped"]["signals"]["no_verified_settlement"] == 1
+    bbb = [s for s in built["signals"] if s["ticker"].endswith("-BBB")]
+    assert len(bbb) == 1
+    assert bbb[0]["settle_source"] in ("S3_main_db_final", "S2_espn_final")
+    # BBB (home, 99) lost to AAA (away, 101), so a YES on BBB must be a loss.
+    assert bbb[0]["won"] is False
+
+
+def test_seed_synthetic_signals_are_never_scored():
+    conn = _fixture_conn()
+    conn.execute("UPDATE signals SET ticker='KXNBAGAME-SEED-XYZ-AAA' WHERE id=1")
+    conn.execute("DELETE FROM games")
+    conn.commit()
+    built = roi.build_dataset(conn, archive_path=None, capture_paths=())
+    assert built["skipped"]["signals"].get("seed_excluded") == 1
+    assert all(s["signal_id"] != 1 for s in built["signals"])
+
+
+def test_lookahead_tainted_settlement_is_excluded_not_scored():
+    """If the evidence timestamp precedes the signal, the resolver refuses to score it."""
+    conn = _fixture_conn()
+    # Signal timestamped after the market closed -> its own outcome would be known.
+    late = roi._close_ts("2026-12-28T05:00:00Z")
+    conn.execute("UPDATE signals SET ts=? WHERE id=1", (late,))
+    conn.execute("DELETE FROM games")
+    conn.commit()
+    built = roi.build_dataset(conn, archive_path=None, capture_paths=())
+    assert built["skipped"]["signals"].get("lookahead") == 1
+    assert all(s["signal_id"] != 1 for s in built["signals"])
 
 
 def test_settled_signal_pnl_is_directionally_right(dataset):
@@ -483,6 +534,7 @@ def _capture_file(tmp_path, records) -> Path:
 def test_capture_fills_a_settlement_the_db_is_missing(tmp_path):
     conn = _fixture_conn()
     conn.execute("DELETE FROM market_resolutions WHERE ticker LIKE '%-BBB'")
+    conn.execute("DELETE FROM games")          # isolate: no S3 fallback either
     conn.commit()
     assert len(roi.build_dataset(conn, archive_path=None, capture_paths=())["signals"]) == 1
 

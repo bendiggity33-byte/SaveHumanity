@@ -1,14 +1,18 @@
-# ROI METHOD — frozen specification `roi-v1.1`
+# ROI METHOD — frozen specification `roi-v1.2`
 
 **UID:** sh-d59ba290-roi-v1 · **Engine:** `savehumanity/roi.py` · **Renderer:** `savehumanity/roi_report.py`
 **Frozen:** 2026-12-29. Any change to a rule below requires a new spec version and a new frozen
 dataset. Numbers produced under a spec version must always be reproducible under that version.
 
 * `roi-v1` — initial spec (canonical-DB settlements only).
-* `roi-v1.1` — **current.** Adds supplementary timestamped settlement captures (see §2.1) and a
+* `roi-v1.1` — adds supplementary timestamped settlement captures (see §2.1) and a
   `markets.close_time` fallback for markets whose settlement came from a capture. Raised the
   evidence base from 51 to 57 settled signals and from 155 to 243 resolved markets without
   changing a single measurement rule.
+* `roi-v1.2` — **current.** Settlement is delegated to the frozen pre-registered resolver
+  (`settlement_replay__sh5b82e809.resolve_signal`), which adds the S1/S2/S3 evidence hierarchy,
+  SEED-exclusion and a **lookahead guard**. Numbers are unchanged on today's data (all 57 are S1,
+  0 lookahead-tainted) — this is a consistency and safety change, not a re-measurement.
 
 ---
 
@@ -45,6 +49,25 @@ ranking key, and **one** reproducibility contract. Everything else is a view ove
 settlements are never used. A signal without a matching verified resolution is dropped and counted
 in `dataset.skipped`.
 
+**2.2 One settlement definition (`roi-v1.2`).**
+The engine does not implement its own "did this settle?" logic. It calls
+`settlement_replay__sh5b82e809.resolve_signal`, the frozen pre-registered resolver, so the ROI
+board and the settlement replay can never disagree about what settled. That resolver provides:
+
+* priority **S1** Kalshi resolution → **S3** verified final on the signal's own game row →
+  **S2** verified ESPN final matched by date and team pair;
+* **SEED exclusion** — a signal from a `SEED_SYNTHETIC` fixture is never scored, whatever else
+  matches;
+* a **lookahead guard** — if the settlement evidence timestamp is at or before the signal
+  timestamp, the signal is excluded (`lookahead`) rather than scored, because the outcome was
+  already knowable when the "signal" was emitted;
+* a leg-identity guard — a signal is only settled from a game result when the market's
+  `side_team` identifies which side it holds.
+
+Every skipped signal is counted by the resolver's own status name in `dataset.skipped.signals`
+(`seed_excluded`, `unresolved_no_evidence`, `lookahead`, …), so the excluded mass is always
+visible.
+
 **2.1 Supplementary settlement captures (`roi-v1.1`).**
 Some finalized resolutions exist in the repository's own timestamped capture files but were never
 ingested into `market_resolutions` — for example a full NBA game with 460 archived price ticks and
@@ -69,7 +92,7 @@ the canonical DB:
 
 | Tier | Source | What it answers | Current n |
 |---|---|---|---|
-| `signal` | `signals` ⋈ verified resolutions | Did the model's own signals make money? | 57 settled (11 BET) |
+| `signal` | `signals` ⋈ frozen resolver (S1/S2/S3) | Did the model's own signals make money? | 57 settled (11 BET), all S1 |
 | `market` | resolved markets with a pre-close observation | Does an edge survive without the model? | 243 markets |
 | `demo` | `trades` with `source='kalshi_demo'`, status closed/settled | What did the money we committed actually do? | 2 realised |
 
@@ -169,9 +192,30 @@ python -m savehumanity.roi all      # build + rank
 
 ---
 
+## 7.1 Reconciliation with the parallel ROI ranker
+
+A separate session shipped `savehumanity/roi_rank.py` + `reports/ROI_RANKING.md` (spec
+`ROI_RANK_v1`) on `main`, ranking the same signals from a committed CSV snapshot. The two
+implementations are deliberately independent, which makes them a useful cross-check:
+
+| Quantity | `roi_rank.py` (main, ROI_RANK_v1) | this engine, before captures | interpretation |
+|---|---|---|---|
+| settled signals | 51 | 51 | identical evidence set |
+| whole-set ROI | −5.2% | −5.0% | agrees within the return-definition difference (they divide by price, we divide by price+fee) |
+| `BET` ROI | +28.7% (n=10) | +27.4% (n=10) | same direction and magnitude |
+| `REJECT` ROI | −9.7% (n=41) | −9.4% (n=41) | same |
+| significant after correction | 0 | 0 | same conclusion |
+
+Two independent implementations landing on the same sign, magnitude and null result is the
+strongest evidence in this repository that the numbers are real properties of the data rather
+than of one author's code. They differ in scope, not in agreement: `roi_rank.py` covers the signal
+tier with a walk-forward split; this engine adds the market-control tier, the gate ladder, the
+pricing autopsy, calibration, the demo tier and the `build`/`rank`/`verify` hash contract.
+
 ## 8. Change log
 
 | Version | Date | Change |
 |---|---|---|
 | `roi-v1` | 2026-12-29 | Initial frozen spec: single bet definition, three tiers, six market gates, LCB ranking, seeded bootstraps, de-duplication before BH, `build`/`rank`/`verify` CLI |
+| `roi-v1.2` | 2026-12-29 | Settlement delegated to the frozen pre-registered resolver (S1>S3>S2 hierarchy, SEED exclusion, lookahead guard, leg-identity guard). Excluded signals counted by resolver status. No number changed on current data. |
 | `roi-v1.1` | 2026-12-29 | Supplementary timestamped settlement captures merged under the canonical DB (DB wins, conflicts reported); `markets.close_time` fallback; category backfill from the markets table then `config.categorize_series`. Evidence base 51→57 signals and 155→243 markets. No measurement rule changed. |

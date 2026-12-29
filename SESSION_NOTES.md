@@ -14,7 +14,7 @@ _Newest session first. `scripts/build_master_links.py` injects this file verbati
   definition, one fee model (`7% × p × (1−p)`), one settlement rule, three never-blended tiers
   (signals / market-control / demo). CLI: `build` · `rank` · `verify` · `all`.
 - **Reproducibility:** `data/roi/roi_dataset_v1.json` is frozen with
-  `dataset_sha256 = 4a4883189fe8f1487b8ef81074d31ee34c901bace5afec298764b832f9e99828`.
+  `dataset_sha256 = d83fe903406a686229070e28619bf13e32628d246e40920ed7b8450e9357fb1c`.
   `verify` re-derives it from the live DB and exits non-zero on drift. Two consecutive `rank`
   passes are byte-identical across all six artifacts (asserted in CI).
   One command: `python -m savehumanity.roi all` (or `scripts/run_roi__sh_d59ba290.py`).
@@ -37,7 +37,7 @@ _Newest session first. `scripts/build_master_links.py` injects this file verbati
   price ticks and no stored settlement. The engine now merges such timestamped captures *under*
   the DB (DB always wins, conflicts reported, `resolution_source` recorded on every row). Evidence
   base: 51→57 settled signals, 155→243 resolved markets, 0 conflicts.
-- **Tests:** 35 new tests in [`tests/test_roi__sh_d59ba290.py`](./tests/test_roi__sh_d59ba290.py)
+- **Tests:** 43 new tests in [`tests/test_roi__sh_d59ba290.py`](./tests/test_roi__sh_d59ba290.py)
   pin the arithmetic, the no-impossible-fills rule, the no-lookahead rule, the de-duplication, the
   anti-fluke ranking guardrail and hash stability. Full suite green.
 - **Automation:** [`.github/workflows/roi-board__sh_d59ba290.yml`](./.github/workflows/roi-board__sh_d59ba290.yml)

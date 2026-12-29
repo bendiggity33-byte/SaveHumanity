@@ -65,7 +65,7 @@ from typing import Any, Callable, Iterable, Sequence
 # --------------------------------------------------------------------------
 # Frozen constants. Changing any of these changes the spec → bump ROI_SPEC_VERSION.
 # --------------------------------------------------------------------------
-ROI_SPEC_VERSION = "roi-v1.1"
+ROI_SPEC_VERSION = "roi-v1.2"
 FEE_RATE = 0.07                  # repo standard Kalshi fee model, per contract
 MIN_RANKED_N = 30                # settled bets required before a row is RANKED
 MIN_PROVISIONAL_N = 10           # below this a row is INSUFFICIENT
@@ -398,22 +398,56 @@ def load_supplementary_resolutions(paths: Sequence[Path] | None = None
     return found, conflicts, counts
 
 
-def load_signals(conn: sqlite3.Connection, res: dict[str, dict]) -> tuple[list[dict], dict]:
-    """Model signals that meet a verified settlement. Only direct ticker matches."""
+def _settlement_context(conn: sqlite3.Connection, res: dict[str, dict]) -> dict:
+    """Resolver indexes, reusing the frozen pre-registered replay context.
+
+    ``resolve_signal`` / ``build_settlement_index`` come from
+    ``settlement_replay__sh5b82e809`` — the repository's frozen, pre-registered
+    settlement rules. Reusing them means this engine and the replay cannot drift
+    apart on what "settled" means, and it inherits their **lookahead guard**: if the
+    settlement evidence predates the signal, the signal is excluded, not scored.
+    """
+    from .settlement_replay__sh5b82e809 import build_settlement_index
+
+    finals = DB_PATH.with_name("savehumanity.sqlite3")
+    ctx = build_settlement_index(conn, finals if finals.exists() else None)
+    # Our resolutions dict is richer than the raw table (it also carries supplementary
+    # captures), so it replaces the resolver's view while keeping games/markets/finals.
+    merged: dict[str, dict] = {}
+    for ticker, record in res.items():
+        merged[ticker] = {
+            "ticker": ticker,
+            "result": record["result"],
+            "settlement_ts": None,
+            "close_time": record.get("close_time") or record.get("close_ts"),
+            "category": record.get("category"),
+        }
+    ctx["resolutions"] = merged
+    return ctx
+
+
+def load_signals(conn: sqlite3.Connection, res: dict[str, dict],
+                 ctx: dict | None = None) -> tuple[list[dict], dict]:
+    """Model signals that the frozen resolver settles. One settlement definition only."""
+    from .settlement_replay__sh5b82e809 import resolve_signal
+
+    ctx = ctx if ctx is not None else _settlement_context(conn, res)
     gates: dict[int, dict[str, bool]] = defaultdict(dict)
     for row in conn.execute("SELECT signal_id, gate_name, passed FROM validation_gates"):
         gates[row["signal_id"]][row["gate_name"]] = bool(row["passed"])
 
     rows: list[dict] = []
-    skipped = defaultdict(int)
+    skipped: dict[str, int] = defaultdict(int)
     for row in conn.execute(
         "SELECT id, ts, game_id, ticker, strategy_id, side, model_prob, market_prob,"
         "       price_usd, ev_per_contract, units, decision FROM signals ORDER BY id"
     ):
         ticker = row["ticker"]
-        resolution = res.get(ticker)
-        if resolution is None:
-            skipped["no_verified_settlement"] += 1
+        signal = {"id": row["id"], "ts": row["ts"], "game_id": row["game_id"],
+                  "ticker": ticker, "side": row["side"]}
+        status, detail = resolve_signal(signal, ctx)
+        if status != "settled":
+            skipped[status] += 1
             continue
         price = _f(row["price_usd"])
         if price is None or not (0.0 < price < 1.0):
@@ -423,6 +457,7 @@ def load_signals(conn: sqlite3.Connection, res: dict[str, dict]) -> tuple[list[d
         if side not in ("yes", "no"):
             skipped["bad_side"] += 1
             continue
+        resolution = res.get(ticker, {})
         gate_map = gates.get(row["id"], {})
         failed = sorted(name for name, ok in gate_map.items() if not ok)
         passed = sum(1 for ok in gate_map.values() if ok)
@@ -443,16 +478,19 @@ def load_signals(conn: sqlite3.Connection, res: dict[str, dict]) -> tuple[list[d
             "ev_per_contract": _f(row["ev_per_contract"]),
             "units": _f(row["units"]) or 0.0,
             "decision": row["decision"],
+            "won": bool(detail.get("win")),
+            "settle_source": detail.get("source"),
+            "evidence_ts": detail.get("evidence_ts"),
             "gates_passed": passed,
             "gates_total": len(gate_map),
             "gates_failed": ";".join(failed),
             "gate_map": {k: int(v) for k, v in sorted(gate_map.items())},
-            "result": resolution["result"],
-            "close_ts": resolution["close_ts"],
-            "category": resolution["category"] or "unknown",
-            "series": resolution["series"],
-            "resolution_source": ("canonical_db" if str(resolution.get("source", "")).startswith("kalshi")
-                                  else str(resolution.get("source") or "canonical_db")),
+            "result": (resolution.get("result")
+                       or ("yes" if detail.get("win") else "no")),
+            "close_ts": resolution.get("close_ts"),
+            "category": resolution.get("category") or "unknown",
+            "series": resolution.get("series"),
+            "resolution_source": resolution.get("source") or detail.get("source"),
         })
     return rows, dict(skipped)
 
@@ -707,9 +745,10 @@ def signal_bets(signals: Iterable[dict], *, where: Callable[[dict], bool] | None
     for row in signals:
         if where is not None and not where(row):
             continue
+        won = row["won"] if "won" in row else (row["side"] == row["result"])
         out.append(make_bet(
             entry=row["entry"],
-            won=(row["side"] == row["result"]),
+            won=won,
             ts=row["ts"],
             price_basis=row["price_basis"],
             key=f"s{row['signal_id']}",

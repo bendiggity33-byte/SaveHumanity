@@ -290,6 +290,13 @@ def render_markdown(rankings: dict, dataset: dict) -> str:
         out.append(f"- Settlement provenance: {provenance.get('canonical_db_tickers', 0)} tickers from "
                    f"the canonical DB · **{from_captures}** from timestamped captures that were never "
                    f"ingested (the DB always wins; **{conflicts} conflict(s)**).")
+    sources = {}
+    for row in dataset["signals"]:
+        sources[row.get("settle_source") or "unknown"] = sources.get(row.get("settle_source") or "unknown", 0) + 1
+    if sources:
+        out.append("- Settlement evidence: " + " · ".join(
+            f"`{name}` {n}" for name, n in sorted(sources.items(), key=lambda kv: -kv[1]))
+            + " (resolver shared with the frozen pre-registered settlement replay)")
     out.append("- Regenerate everything with: `python -m savehumanity.roi all`")
     out.append("")
 

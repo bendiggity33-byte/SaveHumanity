@@ -166,10 +166,12 @@ project scope is available, coordination runs on **Issues** with these labels:
 | Pricing autopsy (why earlier ROI figures were wrong) | sh_d59ba290 | `savehumanity/roi.py` | done |
 | Calibration + Brier on settled signals | sh_d59ba290 | `savehumanity/roi.py` | done |
 | Plain-English one-pager + static dashboard + 5 CSVs | sh_d59ba290 | `reports/ROI_SIMPLE.md`, `reports/roi_dashboard.html`, `reports/roi/` | done |
-| 35 tests pinning arithmetic, no-lookahead, no-free-contracts, guardrails, hash stability | sh_d59ba290 | `tests/test_roi__sh_d59ba290.py` | done |
+| 43 tests pinning arithmetic, no-lookahead, no-free-contracts, guardrails, hash stability, settlement sources | sh_d59ba290 | `tests/test_roi__sh_d59ba290.py` | done |
 | One-command reproduction + determinism assertion | sh_d59ba290 | `scripts/run_roi__sh_d59ba290.py` | done |
 | 6-hourly CI: tests → build → verify → rank → determinism → commit | sh_d59ba290 | `.github/workflows/roi-board__sh_d59ba290.yml` | done |
 | Supplementary settlement captures merged under the DB (`roi-v1.1`) | sh_d59ba290 | `savehumanity/roi.py` | done — 51→57 signals, 155→243 markets |
+| Settlement delegated to the frozen resolver, incl. lookahead + SEED guards (`roi-v1.2`) | sh_d59ba290 | `savehumanity/roi.py` | done — 57/57 S1, 0 lookahead |
+| Cross-check against the independent `roi_rank.py` on main | sh_d59ba290 | `docs/ROI_METHOD.md` §7.1 | done — same sign, magnitude and null result |
 | Category backfill (markets table → `config.categorize_series`) | sh_d59ba290 | `savehumanity/roi.py` | done |
 | Frozen method spec | sh_d59ba290 | `docs/ROI_METHOD.md` | done |
 | **Raise settled-signal count (240 of 297 unresolved)** | next session | resolution ingest (+ S-d65 DB backfill) | **open — the binding constraint** |
