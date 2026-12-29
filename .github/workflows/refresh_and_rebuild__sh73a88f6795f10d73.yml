@@ -18,8 +18,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: pip install -r requirements.txt
+      # `unittest discover` collected only ~171 of ~1700 tests — which is how
+      # the ROI artifact drift reached main while this job kept reporting the
+      # suite as passing/failing on 10% of it.
       - name: Unit tests
-        run: python3 -m unittest discover -s tests -v
+        run: python3 -m pytest tests -q
       - name: Refresh + simulate + gates + reports (paper unless explicitly executed elsewhere)
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}

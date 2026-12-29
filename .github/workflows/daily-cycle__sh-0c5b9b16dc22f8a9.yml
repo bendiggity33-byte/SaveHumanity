@@ -22,8 +22,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
+      - name: Install deps (signing needs cryptography; the suite needs pytest)
+        run: pip install -r requirements.txt
+      # The main suite is pytest-based. `unittest discover` collects only
+      # ~171 of ~1700 tests, so this gate was passing while skipping the
+      # other 90% -- including the ROI reproducibility checks.
       - name: Tests (must pass before any trading path)
-        run: python -m unittest discover -s tests -v
+        run: python -m pytest tests -q
       - name: Read-only Kalshi demo auth check FIRST
         continue-on-error: true
         env:

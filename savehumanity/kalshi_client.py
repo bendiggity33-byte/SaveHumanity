@@ -404,8 +404,19 @@ class KalshiClient:
         sent (#111). Legacy ``yes_price_cents`` (1..99) still works.
         For NO-side exposure the caller converts to YES terms first
         (see exits.apply_exit). Returns ``{"order": {...}}`` normalized."""
-        if ALLOW_REAL_MONEY and not self.allow_live_trading:
-            raise KalshiError("real-money trading is disabled by project policy")
+        # Fail-closed policy check. The previous condition
+        # (``ALLOW_REAL_MONEY and not self.allow_live_trading``) could never
+        # fire: ALLOW_REAL_MONEY is False, so the branch was dead and the
+        # message — "real-money trading is disabled by project policy" — was
+        # only ever reachable when policy said the opposite. Refuse instead
+        # when the caller explicitly opts into live trading while the project
+        # policy forbids real money. Demo orders (the default,
+        # allow_live_trading=False) are unaffected, and the demo host
+        # allowlist below stays the hard boundary either way.
+        if not ALLOW_REAL_MONEY and self.allow_live_trading:
+            raise KalshiError(
+                "real-money trading is disabled by project policy "
+                "(ALLOW_REAL_MONEY=False); this client is demo-only")
         # Revalidate at the order boundary as well as construction time. This
         # protects callers that mutate a client or reuse it after configuration
         # changes; no order can be sent to a lookalike or production host.
