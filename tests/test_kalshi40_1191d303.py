@@ -338,6 +338,22 @@ def test_no_production_or_order_path_in_isolated_module():
     assert "ALLOW_REAL_MONEY" in source  # explicit fail-closed policy check
 
 
+def test_report_explicitly_marks_incomplete_kalshi_capture(tmp_path):
+    base = _fake_fetcher()
+
+    def truncated_fetch(url):
+        if "external-api-read.demo.kalshi.co" in url:
+            return {"markets": [_market(EVENT + "-CHI")], "cursor": "more"}
+        return base(url)
+
+    k.capture(output_dir=tmp_path, dates=["2026-12-29"], leagues=["NBA"],
+              statuses=("open",), max_pages=1, include_weather=False,
+              fetcher=truncated_fetch, run_id="truncated-run")
+    payload = k.analyze_capture(output_dir=tmp_path, n_sims=10)
+    assert payload["source_manifest"]["kalshi_complete"] is False
+    assert "bounded snapshot" in k.render_report(payload)
+
+
 def test_cli_analyze_mode_writes_session_report(tmp_path, capsys):
     generated = datetime(2026, 12, 29, 3, 0, tzinfo=timezone.utc)
     k.capture(output_dir=tmp_path, dates=["2026-12-29"], leagues=["NBA"], statuses=("open",),

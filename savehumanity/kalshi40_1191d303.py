@@ -1179,6 +1179,8 @@ def render_report(payload: dict) -> str:
         "",
         f"- Markets: **{payload['counts']['markets']}**; indexed events: **{payload['counts']['event_index']}**; ESPN events: **{payload['counts']['events']}**; NWS periods: **{payload['counts']['weather_periods']}**.",
         f"- Source errors: **{payload['counts']['errors']}** (see manifest; failed feeds remain visible).",
+        f"- Kalshi pagination complete: **{str(payload['source_manifest'].get('kalshi_complete', False)).lower()}**; "
+        "if false, this is a bounded snapshot (page cap, cursor loop, or source error), not the full market universe.",
         "",
         "| Category group | Markets | Usable quotes | Settled | Mean YES mid | Mean spread |",
         "|---|---:|---:|---:|---:|---:|",

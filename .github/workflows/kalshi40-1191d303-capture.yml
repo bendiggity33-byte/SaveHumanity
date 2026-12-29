@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       max_pages:
-        description: "Kalshi pages per status filter (1-100; default 20)"
+        description: "Kalshi pages per status filter (1-1000; default 100)"
         required: false
-        default: "20"
+        default: "100"
         type: string
       skip_weather:
         description: "Skip NWS forecast collection"
@@ -55,13 +55,13 @@ jobs:
             pages="${{ inputs.max_pages }}"
             weather_arg="${{ inputs.skip_weather }}"
           else
-            pages="20"
+            pages="100"
             weather_arg="false"
           fi
           case "$pages" in
             ''|*[!0-9]*) pages="20" ;;
           esac
-          if [ "$pages" -lt 1 ] || [ "$pages" -gt 100 ]; then pages="20"; fi
+          if [ "$pages" -lt 1 ] || [ "$pages" -gt 1000 ]; then pages="100"; fi
           echo "pages=$pages" >> "$GITHUB_OUTPUT"
           echo "skip_weather=$weather_arg" >> "$GITHUB_OUTPUT"
       - name: Capture public sources and build offline analysis
