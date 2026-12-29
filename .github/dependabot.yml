@@ -1,0 +1,14 @@
+# Keep Python deps and GitHub Actions current so security fixes don't rot.
+# Added by session b682dfa8 (claim #361). New file only — no workflow edits.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5

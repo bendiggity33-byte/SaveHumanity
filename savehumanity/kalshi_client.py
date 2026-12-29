@@ -404,6 +404,20 @@ class KalshiClient:
         sent (#111). Legacy ``yes_price_cents`` (1..99) still works.
         For NO-side exposure the caller converts to YES terms first
         (see exits.apply_exit). Returns ``{"order": {...}}`` normalized."""
+        # Two-key real-money switch, fail-closed in BOTH mismatch directions
+        # (session b682dfa8). The demo-host allowlist below remains the primary
+        # boundary; this guard only refuses contradictory *intent* loudly
+        # instead of silently ignoring it:
+        #   * ALLOW_REAL_MONEY=False (project policy) + a client built with
+        #     allow_live_trading=True  -> refused (previously silently ignored);
+        #   * ALLOW_REAL_MONEY=True  + a client without the live opt-in -> refused.
+        # Demo orders (ALLOW_REAL_MONEY=False, allow_live_trading=False) are
+        # unaffected.
+        if not ALLOW_REAL_MONEY and self.allow_live_trading:
+            raise KalshiError(
+                "allow_live_trading=True refused while ALLOW_REAL_MONEY=False "
+                "(demo-only project policy; live trading requires a deliberate "
+                "config change in savehumanity/config.py)")
         if ALLOW_REAL_MONEY and not self.allow_live_trading:
             raise KalshiError("real-money trading is disabled by project policy")
         # Revalidate at the order boundary as well as construction time. This
