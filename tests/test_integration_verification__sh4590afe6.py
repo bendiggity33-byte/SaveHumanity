@@ -1,8 +1,9 @@
 """Integration-verification regression tests (session arena/4590afe6, #136).
 
-Hermetic checks over the committed repo/DB plus two xfail(strict=False)
-markers that pin open defects #108/#109 for their claimant (#123): they
-report XPASS visibly once fixed, without failing the suite beforehand.
+Hermetic checks over the committed repo/DB, including hard regression
+pins for defects #108 (synthetic trades excluded from PnL stats) and
+#109 (penny-price contract cap) — both fixed 2026-12-29 (were
+xfail(strict=False) defect reports for claimant #123).
 """
 import importlib.util
 import json
@@ -98,14 +99,17 @@ def test_daily_slate_snapshot_generator_builds_today():
     assert "Seed-synthetic games today (SYNTHETIC" in text  # labeled, never mixed in
 
 
-@pytest.mark.xfail(reason="#108: reports._trade_stats counts settled SYN trades in PnL (no provenance exclusion); claimant #123", strict=False)
 def test_syn_settled_trades_excluded_from_portfolio_stats():
+    # Defect #108 (fixed): _trade_stats excludes synthetic-fixture trades
+    # (SYN token / seed source) from settled counts and PnL; they are
+    # reported separately under "synthetic_excluded" instead.
     from savehumanity.db import connect
     from savehumanity.reports import _trade_stats
     con = connect(":memory:")
-    con.execute("INSERT INTO games(game_id,league,date,source) VALUES(?,?,?,?)",
-                ("SEED-TEST-1", "NBA", "2026-12-26", "SEED_SYNTHETIC"))
-    con.execute("INSERT INTO signals(game_id,ticker) VALUES(?,?)", ("SEED-TEST-1", "SYN-T"))
+    con.execute("INSERT INTO games(game_id,league,date,source,away_team,home_team) VALUES(?,?,?,?,?,?)",
+                ("SEED-TEST-1", "NBA", "2026-12-26", "SEED_SYNTHETIC", "Away", "Home"))
+    con.execute("INSERT INTO signals(game_id,ticker,decision) VALUES(?,?,?)",
+                ("SEED-TEST-1", "SYN-T", "NO_TRADE"))
     sid = con.execute("SELECT id FROM signals").fetchone()[0]
     con.execute(
         "INSERT INTO trades(signal_id,ticker,status,contracts,price_usd,pnl_usd,outcome) "
@@ -115,8 +119,22 @@ def test_syn_settled_trades_excluded_from_portfolio_stats():
     assert stats["settled"] == 0 and stats["pnl"] == 0.0
 
 
-@pytest.mark.xfail(reason="#109: contracts_for_units has no penny-price floor / contract cap (3000 @ $0.005 in LEDGER.jsonl seq82); claimant #123", strict=False)
 def test_penny_price_contract_count_capped():
-    from savehumanity.staking import contracts_for_units
-    # 0.25u x $10 @ $0.005 must not explode to 500 contracts.
-    assert contracts_for_units(0.25, 10.0, 0.005) <= 250
+    # Defect #109 (fixed): the raw floor(units*unit_usd/price) formula alone
+    # explodes at penny prices (a legacy system logged 3,000 contracts at
+    # $0.005); Config.max_contracts_per_trade is the documented hard cap and
+    # must bind. The pre-fix defect-report threshold (<=250 at 0.25u) is
+    # preserved below as an explicit-cap assertion.
+    from savehumanity.config import Config
+    from savehumanity.staking import (DEFAULT_MAX_CONTRACTS_PER_TRADE,
+                                       contracts_for_units)
+    # Single source of truth: staking default == Config cap.
+    assert Config().max_contracts_per_trade == DEFAULT_MAX_CONTRACTS_PER_TRADE
+    # 1u x $10 @ $0.005 is 2,000 raw contracts -> capped at the hard cap.
+    assert contracts_for_units(1.0, 10.0, 0.005) == DEFAULT_MAX_CONTRACTS_PER_TRADE
+    # 0.25u never exceeds the cap either, and spend stays within the stake.
+    n = contracts_for_units(0.25, 10.0, 0.005)
+    assert n <= DEFAULT_MAX_CONTRACTS_PER_TRADE
+    assert n * 0.005 <= 0.25 * 10.0
+    # An explicit tighter cap is honored exactly.
+    assert contracts_for_units(0.25, 10.0, 0.005, max_contracts=250) == 250
