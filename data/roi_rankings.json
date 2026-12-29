@@ -1,0 +1,490 @@
+{
+  "generated_at": "2026-12-29T06:10:27+00:00",
+  "db_path": "data/savehumanity.db",
+  "trade_set_sha256": "4b43d96823b9bec817e3c135a0be0cbb463a5303b9f00a90bbb16c90881a80f3",
+  "min_ranked_n": 30,
+  "definitions": [
+    {
+      "term": "ROI",
+      "meaning": "profit / money risked. Risk $2.50 and lose $1.25 -> -50%."
+    },
+    {
+      "term": "EV per contract",
+      "meaning": "expected profit on ONE contract if the model's probability is right, after the estimated Kalshi fee (p - price - 0.07*price*(1-price))."
+    },
+    {
+      "term": "Expected ROI",
+      "meaning": "EV per contract / price \u2014 the return the model EXPECTS per $1 staked. A forecast, not a result."
+    },
+    {
+      "term": "REALIZED ROI",
+      "meaning": "actual profit / actual stake on trades that have FINISHED (closed/settled with recorded PnL). The only ground truth."
+    },
+    {
+      "term": "Win rate",
+      "meaning": "finished trades with profit > $0, divided by finished trades."
+    },
+    {
+      "term": "PROVISIONAL",
+      "meaning": "fewer than 30 finished trades \u2014 too few to trust the ranking, however good the ROI looks. RANKED means >= 30 finished trades."
+    },
+    {
+      "term": "Gates",
+      "meaning": "the 10 validation checks a signal must pass before it can be bet on."
+    }
+  ],
+  "counts": {
+    "signals_total": 297,
+    "signals_fixture_excluded": 120,
+    "trades_total": 24,
+    "trades_finished": 2,
+    "trades_open": 22
+  },
+  "realized_by_strategy": [
+    {
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "status": "PROVISIONAL",
+      "n_finished": 2,
+      "n_open": 8,
+      "wins": 1,
+      "win_rate_pct": 50.0,
+      "win_rate_ci95_pct": [
+        9.5,
+        90.5
+      ],
+      "stake_usd": 4.84,
+      "pnl_usd": -0.59,
+      "roi_pct": -12.19,
+      "max_drawdown_usd": 1.25
+    },
+    {
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "status": "PROVISIONAL",
+      "n_finished": 0,
+      "n_open": 7,
+      "wins": 0,
+      "win_rate_pct": null,
+      "win_rate_ci95_pct": null,
+      "stake_usd": 0,
+      "pnl_usd": 0,
+      "roi_pct": null,
+      "max_drawdown_usd": 0.0
+    },
+    {
+      "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+      "status": "PROVISIONAL",
+      "n_finished": 0,
+      "n_open": 7,
+      "wins": 0,
+      "win_rate_pct": null,
+      "win_rate_ci95_pct": null,
+      "stake_usd": 0,
+      "pnl_usd": 0,
+      "roi_pct": null,
+      "max_drawdown_usd": 0.0
+    }
+  ],
+  "expected_by_strategy": [
+    {
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "n_bet_signals": 12,
+      "mean_ev_per_contract": 0.0966,
+      "median_ev_per_contract": 0.0838,
+      "mean_ev_ci95": [
+        0.0701,
+        0.1272
+      ],
+      "t_stat_mean_ev": 6.145,
+      "mean_expected_roi_pct": 125.7,
+      "median_expected_roi_pct": 25.8,
+      "avg_price_usd": 0.294,
+      "avg_gates_passed": 8.8,
+      "n_penny_price": 1
+    },
+    {
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "n_bet_signals": 9,
+      "mean_ev_per_contract": 0.0569,
+      "median_ev_per_contract": 0.039,
+      "mean_ev_ci95": [
+        0.0363,
+        0.0882
+      ],
+      "t_stat_mean_ev": 3.742,
+      "mean_expected_roi_pct": 21.1,
+      "median_expected_roi_pct": 13.8,
+      "avg_price_usd": 0.304,
+      "avg_gates_passed": 8.7,
+      "n_penny_price": 0
+    }
+  ],
+  "best_signals": [
+    {
+      "signal_id": 81,
+      "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "price_usd": 0.02,
+      "model_prob": 0.2607,
+      "ev_per_contract": 0.2394,
+      "expected_roi_pct": 1196.89,
+      "penny_price": true,
+      "gates": "9/10",
+      "realized": {
+        "status": "closed",
+        "pnl_usd": -1.25,
+        "roi_pct": -50.0
+      }
+    },
+    {
+      "signal_id": 220,
+      "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "side": "yes",
+      "price_usd": 0.25,
+      "model_prob": 0.4353,
+      "ev_per_contract": 0.1722,
+      "expected_roi_pct": 68.89,
+      "penny_price": false,
+      "gates": "8/10",
+      "realized": null
+    },
+    {
+      "signal_id": 87,
+      "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "price_usd": 0.25,
+      "model_prob": 0.4013,
+      "ev_per_contract": 0.1382,
+      "expected_roi_pct": 55.27,
+      "penny_price": false,
+      "gates": "9/10",
+      "realized": null
+    },
+    {
+      "signal_id": 110,
+      "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "price_usd": 0.21,
+      "model_prob": 0.3236,
+      "ev_per_contract": 0.102,
+      "expected_roi_pct": 48.55,
+      "penny_price": false,
+      "gates": "9/10",
+      "realized": null
+    },
+    {
+      "signal_id": 106,
+      "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "price_usd": 0.29,
+      "model_prob": 0.4241,
+      "ev_per_contract": 0.1197,
+      "expected_roi_pct": 41.28,
+      "penny_price": false,
+      "gates": "8/10",
+      "realized": null
+    },
+    {
+      "signal_id": 176,
+      "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "price_usd": 0.32,
+      "model_prob": 0.4476,
+      "ev_per_contract": 0.1124,
+      "expected_roi_pct": 35.12,
+      "penny_price": false,
+      "gates": "8/10",
+      "realized": null
+    },
+    {
+      "signal_id": 236,
+      "ticker": "KXNBAGAME-26DEC31LACCLE-LAC",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "side": "yes",
+      "price_usd": 0.25,
+      "model_prob": 0.3428,
+      "ev_per_contract": 0.0797,
+      "expected_roi_pct": 31.87,
+      "penny_price": false,
+      "gates": "8/10",
+      "realized": null
+    },
+    {
+      "signal_id": 101,
+      "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "price_usd": 0.29,
+      "model_prob": 0.3821,
+      "ev_per_contract": 0.0776,
+      "expected_roi_pct": 26.77,
+      "penny_price": false,
+      "gates": "9/10",
+      "realized": null
+    },
+    {
+      "signal_id": 84,
+      "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "price_usd": 0.36,
+      "model_prob": 0.4654,
+      "ev_per_contract": 0.0893,
+      "expected_roi_pct": 24.8,
+      "penny_price": false,
+      "gates": "8/10",
+      "realized": null
+    },
+    {
+      "signal_id": 82,
+      "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "price_usd": 0.39,
+      "model_prob": 0.485,
+      "ev_per_contract": 0.0784,
+      "expected_roi_pct": 20.1,
+      "penny_price": false,
+      "gates": "9/10",
+      "realized": {
+        "status": "closed",
+        "pnl_usd": 0.66,
+        "roi_pct": 28.2
+      }
+    },
+    {
+      "signal_id": 253,
+      "ticker": "KXNBAGAME-26DEC29MILOKC-MIL",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "side": "yes",
+      "price_usd": 0.18,
+      "model_prob": 0.2228,
+      "ev_per_contract": 0.0325,
+      "expected_roi_pct": 18.05,
+      "penny_price": false,
+      "gates": "10/10",
+      "realized": null
+    },
+    {
+      "signal_id": 103,
+      "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "price_usd": 0.35,
+      "model_prob": 0.429,
+      "ev_per_contract": 0.0631,
+      "expected_roi_pct": 18.03,
+      "penny_price": false,
+      "gates": "9/10",
+      "realized": null
+    },
+    {
+      "signal_id": 105,
+      "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "price_usd": 0.27,
+      "model_prob": 0.3302,
+      "ev_per_contract": 0.0465,
+      "expected_roi_pct": 17.2,
+      "penny_price": false,
+      "gates": "8/10",
+      "realized": null
+    },
+    {
+      "signal_id": 218,
+      "ticker": "KXNBAGAME-26DEC29PHISAC-SAC",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "side": "yes",
+      "price_usd": 0.24,
+      "model_prob": 0.292,
+      "ev_per_contract": 0.0392,
+      "expected_roi_pct": 16.34,
+      "penny_price": false,
+      "gates": "8/10",
+      "realized": null
+    },
+    {
+      "signal_id": 88,
+      "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "price_usd": 0.37,
+      "model_prob": 0.4435,
+      "ev_per_contract": 0.0572,
+      "expected_roi_pct": 15.46,
+      "penny_price": false,
+      "gates": "9/10",
+      "realized": null
+    },
+    {
+      "signal_id": 270,
+      "ticker": "KXNBAGAME-26DEC30BOSCHI-CHI",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "side": "yes",
+      "price_usd": 0.22,
+      "model_prob": 0.2624,
+      "ev_per_contract": 0.0304,
+      "expected_roi_pct": 13.81,
+      "penny_price": false,
+      "gates": "10/10",
+      "realized": null
+    },
+    {
+      "signal_id": 230,
+      "ticker": "KXNBAGAME-26DEC31MILATL-MIL",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "side": "yes",
+      "price_usd": 0.28,
+      "model_prob": 0.3296,
+      "ev_per_contract": 0.0355,
+      "expected_roi_pct": 12.68,
+      "penny_price": false,
+      "gates": "8/10",
+      "realized": null
+    },
+    {
+      "signal_id": 202,
+      "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "side": "yes",
+      "price_usd": 0.35,
+      "model_prob": 0.4046,
+      "ev_per_contract": 0.0387,
+      "expected_roi_pct": 11.06,
+      "penny_price": false,
+      "gates": "9/10",
+      "realized": null
+    },
+    {
+      "signal_id": 232,
+      "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "side": "yes",
+      "price_usd": 0.5,
+      "model_prob": 0.5628,
+      "ev_per_contract": 0.0453,
+      "expected_roi_pct": 9.06,
+      "penny_price": false,
+      "gates": "8/10",
+      "realized": null
+    },
+    {
+      "signal_id": 140,
+      "ticker": "KXNBAGAME-26DEC26TORORL-TOR",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "price_usd": 0.41,
+      "model_prob": 0.4622,
+      "ev_per_contract": 0.0353,
+      "expected_roi_pct": 8.61,
+      "penny_price": false,
+      "gates": "10/10",
+      "realized": null
+    },
+    {
+      "signal_id": 212,
+      "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "side": "yes",
+      "price_usd": 0.47,
+      "model_prob": 0.5264,
+      "ev_per_contract": 0.039,
+      "expected_roi_pct": 8.29,
+      "penny_price": false,
+      "gates": "9/10",
+      "realized": null
+    }
+  ],
+  "gate_configs": {
+    "available": true,
+    "top": [
+      {
+        "description": "k>=9/10 hard[provenance+risk_limits] EV>=0.05 disoff px>=0.0",
+        "n_bets": 7,
+        "stake_usd": 16.64,
+        "model_implied_roi_pct": 206.14,
+        "mtm_roi_pct": 22.81,
+        "stable": true
+      },
+      {
+        "description": "k>=9/10 hard[none] EV>=0.05 disoff px>=0.0",
+        "n_bets": 7,
+        "stake_usd": 16.64,
+        "model_implied_roi_pct": 206.14,
+        "mtm_roi_pct": 22.81,
+        "stable": true
+      },
+      {
+        "description": "k>=5/10 hard[provenance+risk_limits] EV>=0.05 disoff px>=0.0",
+        "n_bets": 12,
+        "stake_usd": 43.36,
+        "model_implied_roi_pct": 107.61,
+        "mtm_roi_pct": 12.6,
+        "stable": true
+      },
+      {
+        "description": "k>=6/10 hard[provenance+risk_limits] EV>=0.05 disoff px>=0.0",
+        "n_bets": 12,
+        "stake_usd": 43.36,
+        "model_implied_roi_pct": 107.61,
+        "mtm_roi_pct": 12.6,
+        "stable": true
+      },
+      {
+        "description": "k>=7/10 hard[provenance+risk_limits] EV>=0.05 disoff px>=0.0",
+        "n_bets": 12,
+        "stake_usd": 43.36,
+        "model_implied_roi_pct": 107.61,
+        "mtm_roi_pct": 12.6,
+        "stable": true
+      },
+      {
+        "description": "k>=8/10 hard[provenance+risk_limits] EV>=0.05 disoff px>=0.0",
+        "n_bets": 12,
+        "stake_usd": 43.36,
+        "model_implied_roi_pct": 107.61,
+        "mtm_roi_pct": 12.6,
+        "stable": true
+      },
+      {
+        "description": "k>=9/10 hard[provenance+risk_limits] EV>=0.0 disoff px>=0.0",
+        "n_bets": 12,
+        "stake_usd": 38.4,
+        "model_implied_roi_pct": 96.33,
+        "mtm_roi_pct": 9.17,
+        "stable": true
+      },
+      {
+        "description": "k>=9/10 hard[provenance+risk_limits] EV>=0.02 disoff px>=0.0",
+        "n_bets": 12,
+        "stake_usd": 38.4,
+        "model_implied_roi_pct": 96.33,
+        "mtm_roi_pct": 9.17,
+        "stable": true
+      }
+    ],
+    "emitting": {
+      "description": "k>=8/10 hard[provenance+risk_limits] EV>=0.03 dis<=0.15 px>=0.1",
+      "n_bets": 10,
+      "stake_usd": 56.32,
+      "model_implied_roi_pct": 25.93,
+      "mtm_roi_pct": 2.46,
+      "stable": true
+    },
+    "settled_trades": 0,
+    "snapshot_generated_at": "2026-12-29T03:25:19Z"
+  },
+  "caveats": [
+    "Only 2 finished trades in total \u2014 no strategy can be RANKED yet (needs >= 30). All realized ROIs below are PROVISIONAL.",
+    "2 finished trade(s) have no recorded win/loss outcome; wins are inferred from the sign of stored pnl_usd.",
+    "1 BET signal(s) priced under $0.10: their expected-ROI % is inflated by the tiny stake (flagged 'penny' in the signal list).",
+    "22 trade(s) not finished yet (executed/resting) \u2014 excluded from realized ROI.",
+    "120 seed/fixture signal(s) excluded from every aggregate (rule #108)."
+  ]
+}

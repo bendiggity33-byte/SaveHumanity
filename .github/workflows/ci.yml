@@ -26,6 +26,10 @@ jobs:
         run: |
           python -m savehumanity.pipeline --mode seed --db /tmp/ci_seed_smoke.db --artifact-root /tmp/ci_seed_artifacts > /tmp/pipeline-summary.json
           python -c "import json; d=json.load(open('/tmp/pipeline-summary.json')); assert d['signals']>0 and d['bets']==0 and not d['errors'], d; print('seed pipeline OK:', d['signals'], 'signals, provenance correctly blocks bets')"
+      - name: ROI ranking reproducibility (Kalshi GitHub 4.0)
+        run: |
+          python -m savehumanity.roi_ranking --db data/savehumanity.db --out-md /tmp/ROI_RANKINGS.md --out-json /tmp/roi_rankings.json
+          python -c "import json; d=json.load(open('/tmp/roi_rankings.json')); assert d['counts']['signals_total']>0 and 'realized_by_strategy' in d and 'expected_by_strategy' in d and d['trade_set_sha256']; print('roi ranking OK:', d['counts'])"
       - name: Upload dashboard preview artifact
         uses: actions/upload-artifact@v4
         with:

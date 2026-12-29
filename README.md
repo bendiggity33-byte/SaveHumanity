@@ -45,6 +45,14 @@ decision, ROI by event type, correlations, lessons, and open questions.
   the incident-era bets are correctly excluded; drop-one ablation unlocks 0.
   See `reports/STRATEGY_LEADERBOARD__sh4b843912.md` (model-implied ROI,
   settled_n=0 — hypotheses, not realized profit).
+- **ROI ranking — Kalshi GitHub 4.0** (`savehumanity/roi_ranking.py` →
+  `reports/ROI_RANKINGS.md` + `data/roi_rankings.json`): one plain-language,
+  reproducible ranking of best signals by ROI — REALIZED ROI from finished
+  demo trades (ground truth; ≥30 finished trades needed to RANK), EXPECTED
+  ROI per BET signal with bootstrap CI and t-stat, model-implied
+  gate-configuration ROI, and a best-signals list with realized outcomes.
+  Reproduce: `python -m savehumanity.roi_ranking` (read-only; trade-set
+  SHA-256 pins the inputs).
 - **Estimator C** (Pythagorean win%-logit, pinned HCA) logged per sim +
   calibration harness; emitting A/B unchanged. NCAA club-code key bug fixed.
 - **Multi-league Tier-B ESPN ingest** (NBA/NFL/NCAAF/NCAAMB/NCAWB standings
