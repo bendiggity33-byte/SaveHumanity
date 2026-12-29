@@ -1,0 +1,33 @@
+name: ROI ranking reproducibility check
+# Session arena/db85f8f9-savehumanity ("Kalshi github 4.0"): the canonical ROI
+# report (reports/ROI_RANKING.md) must always replay from the committed DB to
+# the committed payload hash. Dispatch anytime; weekly cron catches drift
+# introduced by data refreshes on the default branch. Read-only: no commits,
+# no trades, no credentials needed (local SQLite only).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: roi-ranking-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (hand-computed ROI arithmetic)
+        run: |
+          pip install -q pytest
+          python -m pytest tests/test_roi_ranking.py -q
+      - name: Replay ROI ranking and compare hashes (--check writes nothing)
+        run: python -m savehumanity.roi_ranking --check

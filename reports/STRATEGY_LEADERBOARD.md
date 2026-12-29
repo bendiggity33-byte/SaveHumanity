@@ -54,3 +54,15 @@ replay on the canonical DB now exists: `reports/SETTLEMENT_REPLAY__sh5b82e809.md
 KXNBAGAME resolutions, the frozen v2 replay settles 51 signals / 14 games (all S1):
 stored-BET net +$2.13 on $23.70 (p=0.83), grid 0 STABLE / 0 significant. The
 17-signal figures above are superseded; see `reports/SETTLEMENT_REPLAY__sh5b82e809.md`.
+
+## Canonical ROI ranking pointer (session db85f8f9, 2026-12-29)
+
+The single simple ROI view — every demo trade ranked by realized ROI, strategy
+roll-up, exits-vs-holding, open exposure, and model-claimed vs realized signals,
+with one-command reproduction (`python3 -m savehumanity.roi_ranking` / `--check`)
+— is now `reports/ROI_RANKING.md` (code: `savehumanity/roi_ranking.py`, data:
+`data/roi_ranking.json` + `data/roi_ranking_trades.csv`, tests:
+`tests/test_roi_ranking.py`). This board's recorded-exit subset (n=2, −12.2%)
+reconciles to it; the ROI ranking adds the held-to-settlement layer (n=9
+realized overall, +15.2%, PROVISIONAL). Weekly drift check:
+`.github/workflows/roi-ranking.yml`.

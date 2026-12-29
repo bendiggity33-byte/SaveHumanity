@@ -1,0 +1,25 @@
+trade_id,signal_id,roi_rank,ticker,side,contracts,price_usd,stake_usd,fee_assumed_usd,strategy_id,category,status,gates,sig_decision,sig_side,resolution_result,hold_gross_usd,hold_net_usd,hold_roi_net,recorded_pnl_usd,recorded_roi,realized_basis,realized_pnl_usd,realized_roi
+1,81,,KXNBAGAME-26DEC25PHILAL-LAL,yes,125.0,0.02,2.5,0.1715,SH-STRAT-005-market-slate-neutral-fullgame-v1,NBA,closed,9/10,BET,yes,no,-2.5,-2.6715,-1.0686,-1.25,-0.5,recorded exit,-1.25,-0.5
+2,82,,KXNBAGAME-26DEC25OKCMIN-OKC,yes,6.0,0.39,2.34,0.0999,SH-STRAT-005-market-slate-neutral-fullgame-v1,NBA,closed,9/10,BET,yes,yes,3.66,3.5601,1.5214,0.66,0.2821,recorded exit,0.66,0.2821
+3,84,,KXNBAGAME-26DEC26PHXDAL-PHX,yes,6.0,0.36,2.16,0.0968,SH-STRAT-005-market-slate-neutral-fullgame-v1,NBA,executed,8/10,BET,yes,no,-2.16,-2.2568,-1.0448,,,held to settlement,-2.2568,-1.0448
+4,87,,KXNBAGAME-26DEC26MEMLAC-LAC,yes,10.0,0.25,2.5,0.1313,SH-STRAT-005-market-slate-neutral-fullgame-v1,NBA,executed,9/10,BET,yes,no,-2.5,-2.6313,-1.0525,,,held to settlement,-2.6313,-1.0525
+5,88,,KXNBAGAME-26DEC26CHAATL-CHA,yes,6.0,0.37,2.22,0.0979,SH-STRAT-005-market-slate-neutral-fullgame-v1,NBA,executed,9/10,BET,yes,yes,3.78,3.6821,1.6586,,,held to settlement,3.6821,1.6586
+6,101,,KXNBAGAME-26DEC27PHILAC-LAC,yes,8.0,0.29,2.32,0.1153,SH-STRAT-005-market-slate-neutral-fullgame-v1,NBA,executed,9/10,BET,yes,no,-2.32,-2.4353,-1.0497,,,held to settlement,-2.4353,-1.0497
+7,103,,KXNBAGAME-26DEC27CHAMIA-CHA,yes,7.0,0.35,2.45,0.1115,SH-STRAT-005-market-slate-neutral-fullgame-v1,NBA,executed,9/10,BET,yes,yes,4.55,4.4385,1.8116,,,held to settlement,4.4385,1.8116
+8,105,,KXNBAGAME-26DEC27MILORL-MIL,yes,9.0,0.27,2.43,0.1242,SH-STRAT-005-market-slate-neutral-fullgame-v1,NBA,executed,8/10,BET,yes,no,-2.43,-2.5542,-1.0511,,,held to settlement,-2.5542,-1.0511
+9,106,,KXNBAGAME-26DEC27OKCHOU-OKC,yes,8.0,0.29,2.32,0.1153,SH-STRAT-005-market-slate-neutral-fullgame-v1,NBA,executed,8/10,BET,yes,yes,5.68,5.5647,2.3986,,,held to settlement,5.5647,2.3986
+10,110,,KXNBAGAME-26DEC28CLEBOS-CLE,yes,11.0,0.21,2.31,0.1277,SH-STRAT-005-market-slate-neutral-fullgame-v1,NBA,executed,9/10,BET,yes,,,,,,,not realized,,
+11,202,,KXNBAGAME-26DEC28MINDEN-MIN,yes,14.0,0.35,4.9,0.223,SH-STRAT-005-market-slate-neutral-fullgame-v2,NBA,executed,9/10,BET,yes,,,,,,,not realized,,
+12,212,,KXNBAGAME-26DEC29MIADAL-MIA,yes,10.0,0.47,4.7,0.1744,SH-STRAT-005-market-slate-neutral-fullgame-v2,NBA,executed,9/10,BET,yes,,,,,,,not realized,,
+13,218,,KXNBAGAME-26DEC29PHISAC-SAC,yes,20.0,0.24,4.8,0.2554,SH-STRAT-005-market-slate-neutral-fullgame-v2,NBA,executed,8/10,BET,yes,,,,,,,not realized,,
+14,220,,KXNBAGAME-26DEC29LACIND-LAC,yes,40.0,0.25,10.0,0.525,SH-STRAT-005-market-slate-neutral-fullgame-v2,NBA,executed,8/10,BET,yes,,,,,,,not realized,,
+15,230,,KXNBAGAME-26DEC31MILATL-MIL,yes,17.0,0.28,4.76,0.2399,SH-STRAT-005-market-slate-neutral-fullgame-v2,NBA,executed,8/10,BET,yes,,,,,,,not realized,,
+16,232,,KXNBAGAME-26DEC31ORLIND-ORL,yes,10.0,0.5,5.0,0.175,SH-STRAT-005-market-slate-neutral-fullgame-v2,NBA,executed,8/10,BET,yes,,,,,,,not realized,,
+17,236,,KXNBAGAME-26DEC31LACCLE-LAC,yes,40.0,0.25,10.0,0.525,SH-STRAT-005-market-slate-neutral-fullgame-v2,NBA,executed,8/10,BET,yes,,,,,,,not realized,,
+18,213,,KXNBAGAME-26DEC29MIADAL-DAL,no,5.0,0.45,2.25,0.0866,SH-9531E0EA-integrated-cycle-v1,NBA,resting,7/10,REJECT,yes,,,,,,,not realized,,
+19,212,,KXNBAGAME-26DEC29MIADAL-MIA,yes,5.0,0.47,2.35,0.0872,SH-9531E0EA-integrated-cycle-v1,NBA,resting,9/10,BET,yes,,,,,,,not realized,,
+20,297,,KXNBAGAME-27JAN03MEMORL-MEM,no,4.0,0.55,2.2,0.0693,SH-9531E0EA-integrated-cycle-v1,NBA,resting,7/10,REJECT,yes,,,,,,,not realized,,
+21,279,,KXNBAGAME-26DEC31ORLIND-IND,no,5.0,0.5,2.5,0.0875,SH-9531E0EA-integrated-cycle-v1,NBA,resting,7/10,REJECT,yes,,,,,,,not realized,,
+22,278,,KXNBAGAME-26DEC31ORLIND-ORL,yes,5.0,0.5,2.5,0.0875,SH-9531E0EA-integrated-cycle-v1,NBA,resting,8/10,REJECT,yes,,,,,,,not realized,,
+23,273,,KXNBAGAME-26DEC31MIAOKC-MIA,no,4.0,0.52,2.08,0.0699,SH-9531E0EA-integrated-cycle-v1,NBA,resting,7/10,REJECT,yes,,,,,,,not realized,,
+24,203,,KXNBAGAME-26DEC28MINDEN-DEN,yes,13.0,0.19,2.47,0.14,SH-9531E0EA-integrated-cycle-v1,NBA,resting,7/10,REJECT,yes,,,,,,,not realized,,
