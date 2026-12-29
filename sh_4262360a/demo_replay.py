@@ -45,6 +45,13 @@ from .models import (
     default_thresholds,
 )
 from .reporting import write_artifacts
+from .research_metrics import trade_summary
+from .roi_analysis import (
+    VERIFIED_DEMO_EVIDENCE_CLASS,
+    eligible_settled_records,
+    record_evidence_class,
+    settlement_exclusions,
+)
 from .walkforward import Ledger, iso_utc, run_walkforward
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -690,43 +697,61 @@ def _calibration_view(result: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _result_ledger_entries(result: dict[str, Any]) -> list[dict[str, Any]] | None:
+    if "ledger_entries" in result:
+        return result.get("ledger_entries") or []
+    ledger = result.get("ledger")
+    if ledger is not None and hasattr(ledger, "entries"):
+        return list(ledger.entries)
+    return None
+
+
 def _leaderboard(results: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     rows = []
     for strategy_id, result in results.items():
-        performance = result["performance"]
         records = result["records"]
-        trade = result.get("trade_metrics", {})
+        ledger_entries = _result_ledger_entries(result)
+        eligible = eligible_settled_records(records, ledger_entries)
+        trade = trade_summary(eligible)
+        exclusions = settlement_exclusions(records, ledger_entries)
         timing = result.get("timing_metrics", {})
         gate_rows = result.get("gate_metrics", {}).get("by_gate", [])
         pass_fractions = [r.get("gate_pass_fraction") for r in records
                           if isinstance(r.get("gate_pass_fraction"), (int, float))]
+        settled_count = len(eligible)
+        verified_count = sum(
+            record_evidence_class(row) == VERIFIED_DEMO_EVIDENCE_CLASS for row in eligible
+        )
         rows.append({
             "strategy_id": strategy_id,
             "strategy_sha256": result["strategy"]["payload_sha256"],
             "evaluations": len(records),
-            "paper_trades": performance["paper_trades"],
-            "settled_paper_trades": performance["settled_paper_trades"],
-            "paper_pnl_usd": performance["paper_pnl_usd"],
-            "paper_roi_pct": performance["paper_roi_pct"],
-            "win_rate": trade.get("win_rate"),
-            "win_rate_ci95": trade.get("win_rate_ci95", [None, None]),
-            "max_drawdown_usd": trade.get("max_drawdown_usd"),
-            "max_drawdown_pct_of_bankroll": trade.get("max_drawdown_pct_of_bankroll"),
-            "profit_factor": trade.get("profit_factor"),
-            "risk_reward_ratio": trade.get("risk_reward_ratio"),
-            "mean_ev_per_contract": trade.get("mean_ev_per_contract"),
-            "invalid_settled_records": trade.get("invalid_settled_records", 0),
-            "verified_demo_trades": performance["verified_demo_trades"],
-            "rejected": performance["rejected"],
-            "ledger_verify": result["ledger_verify"]["ok"],
+            "paper_trades": sum(row.get("decision") == "BET" for row in records),
+            "settled_paper_trades": settled_count,
+            "paper_pnl_usd": trade["pnl_usd"],
+            "paper_roi_pct": trade["roi_pct"],
+            "win_rate": trade["win_rate"],
+            "win_rate_ci95": trade["win_rate_ci95"],
+            "max_drawdown_usd": trade["max_drawdown_usd"],
+            "max_drawdown_pct_of_bankroll": trade["max_drawdown_pct_of_bankroll"],
+            "profit_factor": trade["profit_factor"],
+            "risk_reward_ratio": trade["risk_reward_ratio"],
+            "mean_ev_per_contract": trade["mean_ev_per_contract"],
+            "invalid_settled_records": sum(
+                count for reason, count in exclusions.items() if "invalid_pnl" in reason
+            ),
+            "settlement_exclusions": exclusions,
+            "verified_demo_trades": verified_count,
+            "rejected": sum(row.get("decision") == "REJECT" for row in records),
+            "ledger_verify": result.get("ledger_verify", {}).get("ok", False),
             "paper_record_class": "paper" if result.get("mode") == "paper" else "read_only_evaluation",
-            "evidence_classes": sorted({r["market_conditions"]["evidence_class"] for r in records}),
+            "evidence_classes": sorted({record_evidence_class(row) for row in records}),
             "settlement_evidence_classes": sorted({
-                r["market_conditions"].get("settlement_evidence_class") for r in records
-                if r["market_conditions"].get("settlement_evidence_class") is not None}),
-            "decision_counts": dict(Counter(r.get("decision") or "unknown" for r in records)),
-            "execution_class_counts": dict(Counter(r.get("execution_class") or "unknown" for r in records)),
-            "verified_demo_trade_flags": sum(r.get("verified_demo_trade") is True for r in records),
+                (row.get("market_conditions") or {}).get("settlement_evidence_class") for row in records
+                if (row.get("market_conditions") or {}).get("settlement_evidence_class") is not None}),
+            "decision_counts": dict(Counter(row.get("decision") or "unknown" for row in records)),
+            "execution_class_counts": dict(Counter(row.get("execution_class") or "unknown" for row in records)),
+            "verified_demo_trade_flags": sum(row.get("verified_demo_trade") is True for row in records),
             "calibration": _calibration_view(result),
             "calibration_basis": result.get("calibration_basis", "post-run diagnostic"),
             "average_gate_pass_fraction": (
@@ -737,15 +762,29 @@ def _leaderboard(results: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
             "event_type_metrics": result.get("event_type_trade_metrics", []),
             "execution_metrics": result.get("execution_trade_metrics", []),
             "evidence_metrics": result.get("evidence_trade_metrics", []),
-            "small_sample": performance["settled_paper_trades"] < 5,
+            "small_sample": settled_count < 5,
+            "rank": None, "rank_scope": "legacy_paper_roi", "rank_reason": None,
         })
-    rows.sort(key=lambda row: (
-        -(row["paper_pnl_usd"] or 0.0),
-        -(row["paper_roi_pct"] if row["paper_roi_pct"] is not None else float("-inf")),
-        -row["evaluations"], row["strategy_id"],
+    for row in rows:
+        if row["settled_paper_trades"] == 0:
+            row["rank_reason"] = "no eligible settled records"
+        elif row["settled_paper_trades"] < 5:
+            row["rank_reason"] = (
+                f"small sample n={row['settled_paper_trades']} (<5); descriptive ROI only"
+            )
+        elif row["paper_roi_pct"] is None:
+            row["rank_reason"] = "ROI undefined: no positive settled cost basis"
+    rankable = [row for row in rows if row["rank_reason"] is None]
+    rankable.sort(key=lambda row: (
+        -float(row["paper_roi_pct"]), -float(row["paper_pnl_usd"]), row["strategy_id"]
     ))
-    for index, row in enumerate(rows, 1):
+    for index, row in enumerate(rankable, 1):
         row["rank"] = index
+    rows.sort(key=lambda row: (
+        row["rank"] is None,
+        -(row["paper_roi_pct"] if row["rank"] is not None else 0.0),
+        row["strategy_id"],
+    ))
     return rows
 
 
@@ -772,7 +811,7 @@ def _render_leaderboard(rows: list[dict[str, Any]]) -> str:
     for row in rows:
         final_calibration = row["calibration"].get("p_final", {})
         lines.append(
-            f"| {row['rank']} | `{row['strategy_id']}` | {row['evaluations']} | {row['paper_trades']} | "
+            f"| {row['rank'] if row['rank'] is not None else '—'} | `{row['strategy_id']}` | {row['evaluations']} | {row['paper_trades']} | "
             f"{row['settled_paper_trades']} | {row['paper_pnl_usd']:.4f} | "
             f"{_fmt(row['paper_roi_pct'])} | {_pct(row['win_rate'])} | "
             f"{_fmt(row['max_drawdown_usd'])} | {_fmt(row['risk_reward_ratio'])} | "
@@ -780,9 +819,15 @@ def _render_leaderboard(rows: list[dict[str, Any]]) -> str:
             f"{_pct(row['average_gate_pass_fraction'])} | {row['verified_demo_trades']} | "
             f"{'yes' if row['small_sample'] else 'no'} |"
         )
+    unranked = [row for row in rows if row["rank"] is None]
+    if unranked:
+        lines += ["", "Unranked (descriptive only): " + "; ".join(
+            f"`{row['strategy_id']}` — {row['rank_reason']}" for row in unranked
+        )]
     lines += [
-        "", "Rankings use settled paper PnL only. Rejected counterfactuals and unverified demo labels are excluded. "
-        "See `research_comparison.md` for separate calibration, drawdown, risk/reward, sport, timing, gate, and execution rankings.", ""
+        "", "Rankings require at least five eligible settled paper trades. Rejected counterfactuals, "
+        "malformed settlements, and unverified demo labels are excluded. See `research_comparison.md` "
+        "for separate calibration, drawdown, risk/reward, sport, timing, gate, and execution rankings.", ""
     ]
     return "\n".join(lines)
 
@@ -805,6 +850,8 @@ def _ranking(rows: list[dict[str, Any]], getter, *, reverse: bool = True,
             sample_n = row["settled_paper_trades"]
         else:
             sample_n = row["evaluations"]
+        if (require_settled or require_prediction) and sample_n < 5:
+            continue
         eligible.append({
             "strategy_id": row["strategy_id"], "value": value,
             "settled_paper_trades": row["settled_paper_trades"],
@@ -863,7 +910,8 @@ def _research_comparison(results: dict[str, dict[str, Any]],
     ]
     return {
         "basis": (
-            "Frozen strategies on identical prepared events. Trade rankings require settled paper trades; "
+            "Frozen strategies on identical prepared events. Trade and calibration rankings require at least five "
+            "eligible observations; smaller samples remain descriptive and unranked; "
             "calibration rankings are post-run diagnostics over pre-event predictions, not verified out-of-sample "
             "calibration. No composite score is implied; small samples remain flagged."
         ),

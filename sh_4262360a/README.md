@@ -22,6 +22,16 @@ the first 16 hex characters of its strategy-payload SHA-256. All use Windows-saf
 characters. Repeated runs with the same input and seed are byte-identical; `generated_at` is the
 maximum valid input `evaluated_at`, not wall-clock time.
 
+## Reproducible ROI reports
+
+From the repository root, run `python3 -m sh_4262360a.roi_analysis`. The read-only
+reporter reads frozen result JSON, independently verifies ledger chains and settlement
+chronology, and writes root `ROI_LEADERBOARD.md` / `ROI_BY_SIGNAL.md` plus detailed
+JSON/Markdown under `research/arena-demo-replay/roi/`. Archived-DEMO paper, official/generic
+paper, synthetic fixtures, and verified DEMO fills are separate ranking scopes. A rank
+requires at least five eligible settled trades; zero-trade and small-sample rows remain
+visible but unranked. The reporter never fetches data or places orders.
+
 ## Evidence classes
 
 - `synthetic_fixture`: deterministic seed data with `seed-fixture://` URLs. It can

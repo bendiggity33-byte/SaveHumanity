@@ -11,6 +11,13 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 - **Sources:** Kalshi Get Markets https://docs.kalshi.com/api-reference/market/get-markets ; market data fields https://kalshiengineeringdesk.com/posts/kalshi-market-data-endpoints-and-response-structure
 
 
+## ROI quick access (offline reproduction)
+
+- [ROI_LEADERBOARD.md](ROI_LEADERBOARD.md) — root evidence-separated ROI and unranked tables.
+- [ROI_BY_SIGNAL.md](ROI_BY_SIGNAL.md) — root sport/event/category/gate tables.
+- [Reproducible ROI report](research/arena-demo-replay/roi/leaderboard.md) and [machine-readable JSON](research/arena-demo-replay/roi/leaderboard.json).
+- Reproduction: `python3 -m sh_4262360a.roi_analysis --output-dir research/arena-demo-replay/roi`. No orders or new simulations are run by the ROI reporter.
+
 ## Master documents & guides
 
 - [x] [README.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/README.md) · uid `7e688851bb4ca293` · unique name `7e688851bb4ca293__README.md`

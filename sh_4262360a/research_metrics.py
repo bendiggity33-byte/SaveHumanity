@@ -138,9 +138,9 @@ def trade_summary(
 ) -> dict[str, Any]:
     """Settled paper-trade performance; rejected counterfactuals are excluded.
 
-    A row claiming a settled win/loss must carry finite numeric PnL and stake
-    values.  Malformed settled rows are excluded and counted, never silently
-    assigned zero PnL or zero cost.
+    A row claiming a settled win/loss must carry finite numeric PnL and a
+    positive finite stake.  Malformed settled rows are excluded and counted,
+    never silently assigned zero PnL or zero cost.
     """
     rows = list(records)
     candidates = [
@@ -154,7 +154,7 @@ def trade_summary(
     for row in candidates:
         pnl = _number(row.get("pnl_usd"))
         stake = _number(row.get("stake_usd"))
-        if pnl is None or stake is None or stake < 0:
+        if pnl is None or stake is None or stake <= 0:
             invalid += 1
             continue
         settled.append(row)

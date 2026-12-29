@@ -39,6 +39,15 @@ decision, ROI by event type, correlations, lessons, and open questions.
   live behavior is verified by 142 unit tests + mock transport here and by
   the Actions auth-check workflow with repo secrets — see Issue #37.
 
+## ROI quick start — reproducible offline tables
+
+- [`ROI_LEADERBOARD.md`](ROI_LEADERBOARD.md) — evidence-separated ROI ranks and unranked strategies.
+- [`ROI_BY_SIGNAL.md`](ROI_BY_SIGNAL.md) — sport, event, category, gate, and execution-field tables.
+- [`research/arena-demo-replay/roi/leaderboard.json`](research/arena-demo-replay/roi/leaderboard.json) — machine-readable metrics and trade-level audit fields.
+
+Reproduce with `python3 -m sh_4262360a.roi_analysis --output-dir research/arena-demo-replay/roi`.
+No orders are placed. Synthetic paper results are not verified DEMO or official trading performance.
+
 ## Start here (new human or agent)
 1. [`SUPREME_MASTER_RESEARCH_LINKS.md`](SUPREME_MASTER_RESEARCH_LINKS.md) — every link, claim board, runbook.
 2. [`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — main report.

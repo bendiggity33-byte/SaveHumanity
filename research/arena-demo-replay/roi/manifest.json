@@ -1,0 +1,318 @@
+{
+  "basis": "Offline recomputation from frozen result JSON. ROI = settled paper PnL / positive settled stake. Rejected counterfactuals and malformed/unverified settlements are excluded. Synthetic fixtures, archived DEMO paper records, and verified DEMO fills are separate ranking scopes; no composite score. An ROI rank requires at least five eligible settled trades; smaller samples are descriptive only.",
+  "gate_ablation_audit": {
+    "flags": [
+      "no_new_ablation_run_performed"
+    ],
+    "input": {
+      "closed_or_early_exit_without_verified_outcome": 1,
+      "picks": 12,
+      "provenance_ok": 89,
+      "recorded_pnl_without_settled_pick": 1,
+      "records": 177,
+      "settled_picks": 0,
+      "synthetic_or_seed_records": 88,
+      "trade_records": 10,
+      "verified_outcomes": 0
+    },
+    "live_execution": false,
+    "paper_only": true,
+    "reason": "Only 0 actual settled picks with verified outcomes; 100 required before ablation conclusions or threshold proposals.",
+    "requirements": {
+      "fold_size": 25,
+      "min_settled_picks": 100,
+      "min_train": 50
+    },
+    "source_path": "research/arena-4650fc18-gate-ablation/gate_ablation_result__sh-9fd297b77109ba09212b095c.json",
+    "source_sha256": "9fd297b77109ba09212b095c713c4a0abc6fe059dacd2c2c31cc5fe02b8cc4ac",
+    "status": "INSUFFICIENT_SAMPLE"
+  },
+  "generated_at_basis": "source-derived only; no wall-clock timestamp is used for reproducibility",
+  "inputs": [
+    {
+      "canonical": false,
+      "records_sha256": "144f3fcbbb75134fa05099b73e572f45598a84ee9fd6786f6e4d6e19399cee15",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/walkforward_results__sh-2e8d1b3cbbc0f872.json",
+      "source_sha256": "2e8d1b3cbbc0f872e51c33e8214800621f9cb3e7540f32b57fc5688ab4057e2b",
+      "strategy_id": "SH-REPLAY-DEMO-BASE-V1",
+      "strategy_sha256": "197a5e7e12adeb4726a4081b8c1a6de854b178311344295462b4cb44b6667044"
+    },
+    {
+      "canonical": true,
+      "records_sha256": "43746cb2497a939cda773748a8b135e64e596dead8e9738506cbeb039631fe96",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/result.json",
+      "source_sha256": "c0fe90395b4b2e5c4c279eeb4dde7307e00fe9efee4d775a71d518354e19ff74",
+      "strategy_id": "SH-REPLAY-DEMO-BASE-V1",
+      "strategy_sha256": "197a5e7e12adeb4726a4081b8c1a6de854b178311344295462b4cb44b6667044"
+    },
+    {
+      "canonical": false,
+      "records_sha256": "57a7e7e80cbdc6aef524f5299fe7003be22e5a03956da433a8ff2c7db614d2e9",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/walkforward_results__sh-8d51d1d7b9bdf1e6.json",
+      "source_sha256": "8d51d1d7b9bdf1e61a8652d551c7d9ad0a860abfc4dd6826ad8f92e7ef3f1f8b",
+      "strategy_id": "SH-REPLAY-DEMO-BASE-V1",
+      "strategy_sha256": "197a5e7e12adeb4726a4081b8c1a6de854b178311344295462b4cb44b6667044"
+    },
+    {
+      "canonical": false,
+      "records_sha256": "8655a9cff8840a78c5ab462dccb9c42997185385080717b853352a4ab1d675bd",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/walkforward_results__sh-47f167f82914f6b4.json",
+      "source_sha256": "47f167f82914f6b45ad1d29de0de8931cfff253efdef5d6d86946b92b6273e22",
+      "strategy_id": "SH-REPLAY-DEMO-BASE-V1",
+      "strategy_sha256": "197a5e7e12adeb4726a4081b8c1a6de854b178311344295462b4cb44b6667044"
+    },
+    {
+      "canonical": false,
+      "records_sha256": "10036c5632bb8b8974838cb719f32a44ab3ff2542031a9fb01d18b8a5a1a4694",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/walkforward_results__sh-dc1136a545168378.json",
+      "source_sha256": "dc1136a545168378027c27af9d78ab73174ff3f714e5d3a784f7ba6a8b5d7a03",
+      "strategy_id": "SH-REPLAY-DEMO-CONSERVATIVE-V1",
+      "strategy_sha256": "b33a8806ca949204b737b5ffe70567e2ca39b7d1aba0c17755a6d1ba0b78fb3a"
+    },
+    {
+      "canonical": true,
+      "records_sha256": "dc27f0528cf98eae792875db8824fe8b7f16749c355ec4ac5f3f12f5ee087db7",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/result.json",
+      "source_sha256": "59e490adb0ed85f31ef47c6355154a01190b3dc8d0da7e75127a7e6719a28db3",
+      "strategy_id": "SH-REPLAY-DEMO-CONSERVATIVE-V1",
+      "strategy_sha256": "b33a8806ca949204b737b5ffe70567e2ca39b7d1aba0c17755a6d1ba0b78fb3a"
+    },
+    {
+      "canonical": false,
+      "records_sha256": "dc73b77353b23221036bff723edc1b55ca28a2b310ff8d59980a01e0be61f14b",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/walkforward_results__sh-353487865ce8dbbc.json",
+      "source_sha256": "353487865ce8dbbc1c5367286f010f42defea902d3c0efda96115bcba32e84e4",
+      "strategy_id": "SH-REPLAY-DEMO-CONSERVATIVE-V1",
+      "strategy_sha256": "b33a8806ca949204b737b5ffe70567e2ca39b7d1aba0c17755a6d1ba0b78fb3a"
+    },
+    {
+      "canonical": false,
+      "records_sha256": "ec4d172348e5b38ab9f6c96a75b898423ad7ab3d6e16db72cc13580c79f990ea",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/walkforward_results__sh-b9eca87eaa33d153.json",
+      "source_sha256": "b9eca87eaa33d153895eead1f1d6c3fc8cc92b67dd0abaf05ac1e605e71c1ac1",
+      "strategy_id": "SH-REPLAY-DEMO-CONSERVATIVE-V1",
+      "strategy_sha256": "b33a8806ca949204b737b5ffe70567e2ca39b7d1aba0c17755a6d1ba0b78fb3a"
+    },
+    {
+      "canonical": false,
+      "records_sha256": "06fa243421704f196b9b3d298e5839bbaadcf25027e22bef5f2f1f2e89e3939d",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/walkforward_results__sh-0924ebb0327102a0.json",
+      "source_sha256": "0924ebb0327102a0d7629bab406eefec75f7f2668b47ce61bb87e72cf68733cc",
+      "strategy_id": "SH-REPLAY-DEMO-STRICT-V1",
+      "strategy_sha256": "14e6802831001cb5e85c171b6523689ac943ae3344a2c8640ae03e5192ced367"
+    },
+    {
+      "canonical": false,
+      "records_sha256": "0ba5afa64b51b190ee29fa3d961f5d975e9b98472754808e7de337b738ea56f5",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/walkforward_results__sh-5eb48db96013ca40.json",
+      "source_sha256": "5eb48db96013ca40a9a17360abea38ed4e2ce1ad90150fae1f201d15287a86e7",
+      "strategy_id": "SH-REPLAY-DEMO-STRICT-V1",
+      "strategy_sha256": "14e6802831001cb5e85c171b6523689ac943ae3344a2c8640ae03e5192ced367"
+    },
+    {
+      "canonical": false,
+      "records_sha256": "5958ae57bbed6a404183e5d9a3997238afc8dac1c63ced3ccfcb382c468511d4",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/walkforward_results__sh-24bfe87f6d557406.json",
+      "source_sha256": "24bfe87f6d5574068c0c433f26fa6066d975823dcd2857c36f04f577b21c3c36",
+      "strategy_id": "SH-REPLAY-DEMO-STRICT-V1",
+      "strategy_sha256": "14e6802831001cb5e85c171b6523689ac943ae3344a2c8640ae03e5192ced367"
+    },
+    {
+      "canonical": true,
+      "records_sha256": "f3ff03f8bd1df0fdb68d7b2685c23fa0c72fe8675af5c7d0dfa5387e5ebb5d90",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/result.json",
+      "source_sha256": "e17771ecdf2ab1ab7eb3db69ff6e09270415e03d4b90585459e3b14c0804c91e",
+      "strategy_id": "SH-REPLAY-DEMO-STRICT-V1",
+      "strategy_sha256": "14e6802831001cb5e85c171b6523689ac943ae3344a2c8640ae03e5192ced367"
+    },
+    {
+      "canonical": true,
+      "records_sha256": "081cd8e6b406eb993ded8d3075dd211fc5b6b84ce291f249bbd8e5011ac3de67",
+      "source_path": "research/arena-4262360a/generated/walkforward_results__sh-21f279a13761fff6.json",
+      "source_sha256": "21f279a13761fff6ff4d60cd61785a343fd95f7e5c4c108c270d585af237d2bd",
+      "strategy_id": "SH-STRAT-005-walkforward-calibration-v1",
+      "strategy_sha256": "d8a842ed69743e7617d2a93a834ab7a9b2852b4ffce0f193c2b9edbdfb06cfd8"
+    }
+  ],
+  "leaderboard_experiments": [
+    {
+      "evidence_class": "kalshi_demo_archive",
+      "experiment_id": "SH-REPLAY-DEMO-BASE-V1:197a5e7e12ad:43746cb2497a",
+      "records_sha256": "43746cb2497a939cda773748a8b135e64e596dead8e9738506cbeb039631fe96",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/result.json",
+      "source_sha256": "c0fe90395b4b2e5c4c279eeb4dde7307e00fe9efee4d775a71d518354e19ff74",
+      "strategy_id": "SH-REPLAY-DEMO-BASE-V1",
+      "strategy_sha256": "197a5e7e12adeb4726a4081b8c1a6de854b178311344295462b4cb44b6667044"
+    },
+    {
+      "evidence_class": "kalshi_demo_archive",
+      "experiment_id": "SH-REPLAY-DEMO-CONSERVATIVE-V1:b33a8806ca94:dc27f0528cf9",
+      "records_sha256": "dc27f0528cf98eae792875db8824fe8b7f16749c355ec4ac5f3f12f5ee087db7",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/result.json",
+      "source_sha256": "59e490adb0ed85f31ef47c6355154a01190b3dc8d0da7e75127a7e6719a28db3",
+      "strategy_id": "SH-REPLAY-DEMO-CONSERVATIVE-V1",
+      "strategy_sha256": "b33a8806ca949204b737b5ffe70567e2ca39b7d1aba0c17755a6d1ba0b78fb3a"
+    },
+    {
+      "evidence_class": "kalshi_demo_archive",
+      "experiment_id": "SH-REPLAY-DEMO-STRICT-V1:14e680283100:f3ff03f8bd1d",
+      "records_sha256": "f3ff03f8bd1df0fdb68d7b2685c23fa0c72fe8675af5c7d0dfa5387e5ebb5d90",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/result.json",
+      "source_sha256": "e17771ecdf2ab1ab7eb3db69ff6e09270415e03d4b90585459e3b14c0804c91e",
+      "strategy_id": "SH-REPLAY-DEMO-STRICT-V1",
+      "strategy_sha256": "14e6802831001cb5e85c171b6523689ac943ae3344a2c8640ae03e5192ced367"
+    },
+    {
+      "evidence_class": "synthetic_fixture",
+      "experiment_id": "SH-STRAT-005-walkforward-calibration-v1:d8a842ed6974:081cd8e6b406",
+      "records_sha256": "081cd8e6b406eb993ded8d3075dd211fc5b6b84ce291f249bbd8e5011ac3de67",
+      "source_path": "research/arena-4262360a/generated/walkforward_results__sh-21f279a13761fff6.json",
+      "source_sha256": "21f279a13761fff6ff4d60cd61785a343fd95f7e5c4c108c270d585af237d2bd",
+      "strategy_id": "SH-STRAT-005-walkforward-calibration-v1",
+      "strategy_sha256": "d8a842ed69743e7617d2a93a834ab7a9b2852b4ffce0f193c2b9edbdfb06cfd8"
+    }
+  ],
+  "orders_placed": 0,
+  "research_reference_date": "2026-12-28",
+  "schema_version": 1,
+  "source_audit": [
+    {
+      "data_through": "2026-12-28T01:44:53Z",
+      "flags": [],
+      "generated_at": 1798422293.0,
+      "generated_at_basis": "maximum valid input evaluated_at; deterministic, not wall-clock time",
+      "mode": "paper",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/walkforward_results__sh-2e8d1b3cbbc0f872.json",
+      "source_sha256": "2e8d1b3cbbc0f872e51c33e8214800621f9cb3e7540f32b57fc5688ab4057e2b",
+      "status": "OK"
+    },
+    {
+      "data_through": "2026-12-28T01:44:53Z",
+      "flags": [],
+      "generated_at": 1798422293.0,
+      "generated_at_basis": "maximum valid input evaluated_at; deterministic, not wall-clock time",
+      "mode": "paper",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/result.json",
+      "source_sha256": "c0fe90395b4b2e5c4c279eeb4dde7307e00fe9efee4d775a71d518354e19ff74",
+      "status": "OK"
+    },
+    {
+      "data_through": "2026-12-28T01:44:53Z",
+      "flags": [],
+      "generated_at": 1798422293.0,
+      "generated_at_basis": "maximum valid input evaluated_at; deterministic, not wall-clock time",
+      "mode": "paper",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/walkforward_results__sh-8d51d1d7b9bdf1e6.json",
+      "source_sha256": "8d51d1d7b9bdf1e61a8652d551c7d9ad0a860abfc4dd6826ad8f92e7ef3f1f8b",
+      "status": "OK"
+    },
+    {
+      "data_through": "2026-12-28T01:44:53Z",
+      "flags": [],
+      "generated_at": 1798422293.0,
+      "generated_at_basis": "maximum valid input evaluated_at; deterministic, not wall-clock time",
+      "mode": "paper",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-BASE-V1/walkforward_results__sh-47f167f82914f6b4.json",
+      "source_sha256": "47f167f82914f6b45ad1d29de0de8931cfff253efdef5d6d86946b92b6273e22",
+      "status": "OK"
+    },
+    {
+      "data_through": "2026-12-28T01:44:53Z",
+      "flags": [],
+      "generated_at": 1798422293.0,
+      "generated_at_basis": "maximum valid input evaluated_at; deterministic, not wall-clock time",
+      "mode": "paper",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/walkforward_results__sh-dc1136a545168378.json",
+      "source_sha256": "dc1136a545168378027c27af9d78ab73174ff3f714e5d3a784f7ba6a8b5d7a03",
+      "status": "OK"
+    },
+    {
+      "data_through": "2026-12-28T01:44:53Z",
+      "flags": [],
+      "generated_at": 1798422293.0,
+      "generated_at_basis": "maximum valid input evaluated_at; deterministic, not wall-clock time",
+      "mode": "paper",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/result.json",
+      "source_sha256": "59e490adb0ed85f31ef47c6355154a01190b3dc8d0da7e75127a7e6719a28db3",
+      "status": "OK"
+    },
+    {
+      "data_through": "2026-12-28T01:44:53Z",
+      "flags": [],
+      "generated_at": 1798422293.0,
+      "generated_at_basis": "maximum valid input evaluated_at; deterministic, not wall-clock time",
+      "mode": "paper",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/walkforward_results__sh-353487865ce8dbbc.json",
+      "source_sha256": "353487865ce8dbbc1c5367286f010f42defea902d3c0efda96115bcba32e84e4",
+      "status": "OK"
+    },
+    {
+      "data_through": "2026-12-28T01:44:53Z",
+      "flags": [],
+      "generated_at": 1798422293.0,
+      "generated_at_basis": "maximum valid input evaluated_at; deterministic, not wall-clock time",
+      "mode": "paper",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-CONSERVATIVE-V1/walkforward_results__sh-b9eca87eaa33d153.json",
+      "source_sha256": "b9eca87eaa33d153895eead1f1d6c3fc8cc92b67dd0abaf05ac1e605e71c1ac1",
+      "status": "OK"
+    },
+    {
+      "data_through": "2026-12-28T01:44:53Z",
+      "flags": [],
+      "generated_at": 1798422293.0,
+      "generated_at_basis": "maximum valid input evaluated_at; deterministic, not wall-clock time",
+      "mode": "paper",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/walkforward_results__sh-0924ebb0327102a0.json",
+      "source_sha256": "0924ebb0327102a0d7629bab406eefec75f7f2668b47ce61bb87e72cf68733cc",
+      "status": "OK"
+    },
+    {
+      "data_through": "2026-12-28T01:44:53Z",
+      "flags": [],
+      "generated_at": 1798422293.0,
+      "generated_at_basis": "maximum valid input evaluated_at; deterministic, not wall-clock time",
+      "mode": "paper",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/walkforward_results__sh-5eb48db96013ca40.json",
+      "source_sha256": "5eb48db96013ca40a9a17360abea38ed4e2ce1ad90150fae1f201d15287a86e7",
+      "status": "OK"
+    },
+    {
+      "data_through": "2026-12-28T01:44:53Z",
+      "flags": [],
+      "generated_at": 1798422293.0,
+      "generated_at_basis": "maximum valid input evaluated_at; deterministic, not wall-clock time",
+      "mode": "paper",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/walkforward_results__sh-24bfe87f6d557406.json",
+      "source_sha256": "24bfe87f6d5574068c0c433f26fa6066d975823dcd2857c36f04f577b21c3c36",
+      "status": "OK"
+    },
+    {
+      "data_through": "2026-12-28T01:44:53Z",
+      "flags": [],
+      "generated_at": 1798422293.0,
+      "generated_at_basis": "maximum valid input evaluated_at; deterministic, not wall-clock time",
+      "mode": "paper",
+      "source_path": "research/arena-demo-replay/strategies/SH-REPLAY-DEMO-STRICT-V1/result.json",
+      "source_sha256": "e17771ecdf2ab1ab7eb3db69ff6e09270415e03d4b90585459e3b14c0804c91e",
+      "status": "OK"
+    },
+    {
+      "data_through": "2027-02-27T19:00:00Z",
+      "flags": [
+        "data_through_after_research_reference_date",
+        "generated_at_after_research_reference_date"
+      ],
+      "generated_at": 1803754800.0,
+      "generated_at_basis": "maximum valid input evaluated_at; deterministic, not wall-clock time",
+      "mode": "paper",
+      "source_path": "research/arena-4262360a/generated/walkforward_results__sh-21f279a13761fff6.json",
+      "source_sha256": "21f279a13761fff6ff4d60cd61785a343fd95f7e5c4c108c270d585af237d2bd",
+      "status": "FLAGGED_FOR_REVIEW"
+    }
+  ],
+  "source_data_through": [
+    "2026-12-28T01:44:53Z",
+    "2027-02-27T19:00:00Z"
+  ],
+  "verified_demo_trades": 0
+}

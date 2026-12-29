@@ -565,11 +565,27 @@ def evaluate_gates(*, obs: Observation, spec: StrategySpec, mode: str,
     return gates, decision
 
 
+def _valid_settled_numeric(record: dict[str, Any]) -> bool:
+    """Whether a legacy paper row has finite, positive-stake PnL inputs.
+
+    This is only a numeric guard; evidence eligibility is enforced by the
+    independent ROI reproducer.  No missing value is converted to zero.
+    """
+    if record.get("decision") != "BET" or record.get("outcome") not in ("win", "loss"):
+        return False
+    try:
+        stake = float(record.get("stake_usd"))
+        pnl = float(record.get("pnl_usd"))
+    except (TypeError, ValueError):
+        return False
+    return math.isfinite(stake) and math.isfinite(pnl) and stake > 0
+
+
 def _performance(records: list[dict[str, Any]], bankroll_usd: float = 1000.0) -> dict[str, Any]:
     paper = [r for r in records if r["decision"] == "BET"]
-    settled = [r for r in paper if r["outcome"] in ("win", "loss")]
-    cost = sum(float(r["stake_usd"] or 0) for r in settled)
-    pnl = sum(float(r["pnl_usd"] or 0) for r in settled)
+    settled = [r for r in paper if _valid_settled_numeric(r)]
+    cost = math.fsum(float(r["stake_usd"]) for r in settled)
+    pnl = math.fsum(float(r["pnl_usd"]) for r in settled)
     wins = sum(r["outcome"] == "win" for r in settled)
     by_type: dict[str, dict[str, Any]] = {}
     for r in settled:
@@ -577,8 +593,8 @@ def _performance(records: list[dict[str, Any]], bankroll_usd: float = 1000.0) ->
         row = by_type.setdefault(key, {"n": 0, "wins": 0, "cost_usd": 0.0, "pnl_usd": 0.0})
         row["n"] += 1
         row["wins"] += r["outcome"] == "win"
-        row["cost_usd"] += float(r["stake_usd"] or 0)
-        row["pnl_usd"] += float(r["pnl_usd"] or 0)
+        row["cost_usd"] += float(r["stake_usd"])
+        row["pnl_usd"] += float(r["pnl_usd"])
     for row in by_type.values():
         row["roi_pct"] = row["pnl_usd"] / row["cost_usd"] * 100 if row["cost_usd"] else None
         row["reliable"] = row["n"] >= 5
@@ -592,11 +608,11 @@ def _performance(records: list[dict[str, Any]], bankroll_usd: float = 1000.0) ->
         row["evaluations"] += 1
         if record["decision"] == "BET":
             row["paper_trades"] += 1
-        if record["decision"] == "BET" and record["outcome"] in ("win", "loss"):
+        if _valid_settled_numeric(record):
             row["settled_paper_trades"] += 1
             row["wins"] += int(record["outcome"] == "win")
-            row["cost_basis_usd"] += float(record["stake_usd"] or 0)
-            row["paper_pnl_usd"] += float(record["pnl_usd"] or 0)
+            row["cost_basis_usd"] += float(record["stake_usd"])
+            row["paper_pnl_usd"] += float(record["pnl_usd"])
     for row in by_evidence.values():
         row["paper_roi_pct"] = (row["paper_pnl_usd"] / row["cost_basis_usd"] * 100
                                  if row["cost_basis_usd"] else None)
@@ -1079,8 +1095,8 @@ def run_walkforward(observations: Iterable[Observation | dict[str, Any]],
 
 
 def rank_trades(records: list[dict[str, Any]], limit: int = 10) -> list[dict[str, Any]]:
-    settled = [r for r in records if r["decision"] == "BET" and r["outcome"] in ("win", "loss")]
-    return sorted(settled, key=lambda r: (r["pnl_usd"] or 0.0), reverse=True)[:limit]
+    settled = [r for r in records if _valid_settled_numeric(r)]
+    return sorted(settled, key=lambda r: float(r["pnl_usd"]), reverse=True)[:limit]
 
 
 def rank_event_types(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
