@@ -1312,11 +1312,11 @@
       "unique_id": "sh-21f8ff42903cd04b"
     },
     {
-      "bytes": 197,
+      "bytes": 95,
       "logical_name": "data/auth_checks/latest_auth_check.json",
       "path": "data/auth_checks/latest_auth_check.json",
-      "sha256": "3c36cf2f3f68191c723e9e05718b949022508ab03e3f78cf933a07e1347f407b",
-      "unique_id": "sh-3c36cf2f3f68191c"
+      "sha256": "e5db29eac68f3df6db1c9924e5d17c9d86ec444442a213657c84414f05d6b99b",
+      "unique_id": "sh-e5db29eac68f3df6"
     },
     {
       "bytes": 158,
@@ -8046,11 +8046,11 @@
       "unique_id": "sh-5184f41f14e11519"
     },
     {
-      "bytes": 22585344,
+      "bytes": 22974464,
       "logical_name": "data/savehumanity.db",
       "path": "data/savehumanity.db",
-      "sha256": "9080f22bc72b5cb1e7523c5cb005fe3ebf39f3c7e9361864bd652bf20b375a34",
-      "unique_id": "sh-9080f22bc72b5cb1"
+      "sha256": "c9d20338c46fe199fd18e8928126826872e481f92aeffda8444eb56454ebd746",
+      "unique_id": "sh-c9d20338c46fe199"
     },
     {
       "bytes": 1712128,
@@ -9096,11 +9096,11 @@
       "unique_id": "sh-9d9b642539311f29"
     },
     {
-      "bytes": 0,
+      "bytes": 2407,
       "logical_name": "pipeline_summary.json",
       "path": "pipeline_summary.json",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "unique_id": "sh-e3b0c44298fc1c14"
+      "sha256": "644e1c6a5fa4bdc32a08460e5199335f8a0f6a8eaedd9ecbfb4977f7111d1685",
+      "unique_id": "sh-644e1c6a5fa4bdc3"
     },
     {
       "bytes": 2425,
@@ -16932,13 +16932,6 @@
     },
     {
       "paths": [
-        "docs/.nojekyll",
-        "pipeline_summary.json"
-      ],
-      "unique_id": "sh-e3b0c44298fc1c14"
-    },
-    {
-      "paths": [
         "reports/DAILY_SLATE.md",
         "reports/snapshots/DAILY_SLATE__sh-10978b0c74a44760.md"
       ],
@@ -17121,7 +17114,7 @@
     },
     {
       "paths": [
-        "pipeline_summary.json",
+        "docs/.nojekyll",
         "tools/__init__.py"
       ],
       "unique_id": "sh-e3b0c44298fc1c14"
