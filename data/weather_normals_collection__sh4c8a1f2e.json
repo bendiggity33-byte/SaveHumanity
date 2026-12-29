@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-29T03:47:28Z",
+ "built_at": "2026-12-29T04:05:59Z",
  "calibration": {
   "buckets": 0,
   "pairs": 0,
@@ -70,51 +70,39 @@
      "years_stored": 9
     },
     "12": {
-     "n_years": 9,
-     "p_rain_day": 0.42294,
-     "se_boot": 0.02463,
+     "n_years": 8,
+     "p_rain_day": 0.42339,
+     "se_boot": 0.02724,
      "status": "ok",
-     "years_stored": 9
+     "years_stored": 8
     }
    }
   },
   "Charlotte": {
    "months": {
     "1": {
-     "n_years": 9,
-     "p_rain_day": 0.41935,
-     "se_boot": 0.02608,
-     "status": "ok",
-     "years_stored": 9
+     "status": "insufficient_years",
+     "years_stored": 0
     }
    }
   },
   "Chicago": {
    "months": {
     "1": {
-     "n_years": 9,
-     "p_rain_day": 0.46237,
-     "se_boot": 0.03323,
-     "status": "ok",
-     "years_stored": 9
+     "status": "insufficient_years",
+     "years_stored": 0
     },
     "12": {
-     "n_years": 9,
-     "p_rain_day": 0.40502,
-     "se_boot": 0.02694,
-     "status": "ok",
-     "years_stored": 9
+     "status": "insufficient_years",
+     "years_stored": 0
     }
    }
   },
   "College Station": {
    "months": {
     "1": {
-     "n_years": 9,
-     "p_rain_day": 0.39785,
-     "se_boot": 0.02312,
-     "status": "ok",
-     "years_stored": 9
+     "status": "insufficient_years",
+     "years_stored": 3
     },
     "12": {
      "n_years": 9,
@@ -182,11 +170,8 @@
   "Detroit": {
    "months": {
     "1": {
-     "n_years": 9,
-     "p_rain_day": 0.49462,
-     "se_boot": 0.04286,
-     "status": "ok",
-     "years_stored": 9
+     "status": "insufficient_years",
+     "years_stored": 4
     },
     "12": {
      "status": "insufficient_years",
@@ -499,12 +484,307 @@
    }
   }
  },
- "failures": [],
+ "failures": [
+  {
+   "city": "Boston",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2023
+  },
+  {
+   "city": "Charlotte",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2017
+  },
+  {
+   "city": "Charlotte",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2018
+  },
+  {
+   "city": "Charlotte",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2019
+  },
+  {
+   "city": "Charlotte",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2020
+  },
+  {
+   "city": "Charlotte",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2021
+  },
+  {
+   "city": "Charlotte",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2022
+  },
+  {
+   "city": "Charlotte",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2023
+  },
+  {
+   "city": "Charlotte",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2024
+  },
+  {
+   "city": "Charlotte",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2025
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2017
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2018
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2019
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2020
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2021
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2022
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2023
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2024
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2025
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2017
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2018
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2019
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2020
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2021
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2022
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2023
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2024
+  },
+  {
+   "city": "Chicago",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 12,
+   "year": 2025
+  },
+  {
+   "city": "College Station",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2017
+  },
+  {
+   "city": "College Station",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2018
+  },
+  {
+   "city": "College Station",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2019
+  },
+  {
+   "city": "College Station",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2020
+  },
+  {
+   "city": "College Station",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2021
+  },
+  {
+   "city": "College Station",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2022
+  },
+  {
+   "city": "Detroit",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2017
+  },
+  {
+   "city": "Detroit",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2019
+  },
+  {
+   "city": "Detroit",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2022
+  },
+  {
+   "city": "Detroit",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2023
+  },
+  {
+   "city": "Detroit",
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)",
+   "month": 1,
+   "year": 2024
+  },
+  {
+   "city": "Albuquerque",
+   "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
+  },
+  {
+   "city": "Atlanta",
+   "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
+  },
+  {
+   "city": "Austin",
+   "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
+  },
+  {
+   "city": "Boston",
+   "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
+  },
+  {
+   "city": "Charlotte",
+   "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
+  },
+  {
+   "city": "Chicago",
+   "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
+  },
+  {
+   "city": "College Station",
+   "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
+  },
+  {
+   "city": "Orlando",
+   "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
+  },
+  {
+   "city": "Philadelphia",
+   "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
+  },
+  {
+   "city": "Phoenix",
+   "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
+  },
+  {
+   "city": "Pittsburgh",
+   "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
+  },
+  {
+   "city": "Providence",
+   "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
+  },
+  {
+   "city": "Salt Lake City",
+   "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
+  },
+  {
+   "city": "San Antonio",
+   "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
+  },
+  {
+   "city": "San Francisco",
+   "observed_error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=15.0)"
+  }
+ ],
  "first_year": 2017,
  "forecast_pop_cities": 38,
  "last_year": 2025,
  "normals_exported": 20,
- "observed_cities": 38,
+ "observed_cities": 23,
  "requests": 180,
  "truncated_at_max_requests": true
 }
