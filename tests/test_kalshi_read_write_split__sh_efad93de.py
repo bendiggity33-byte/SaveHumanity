@@ -7,6 +7,7 @@ behavior without credentials, network access, or real orders.
 from __future__ import annotations
 
 import base64
+import time
 
 import pytest
 
@@ -15,7 +16,10 @@ from savehumanity.db import connect
 from savehumanity.kalshi_client import KalshiClient, KalshiError
 from savehumanity.kalshi_markets import ingest_kalshi_markets
 from savehumanity.pipeline import _auth_check
+from savehumanity.sports_data import record_ingestion
+from savehumanity.validation import DEMO_MARKET_URL_PREFIXES, market_provenance
 from savehumanity import settled_history__sh04453c81 as settled_history
+from savehumanity import category_probe__sh41d75d7f as category_probe
 
 WRITE = "https://external-api.demo.kalshi.co/trade-api/v2"
 READ = "https://external-api-read.demo.kalshi.co/trade-api/v2"
@@ -171,3 +175,43 @@ def test_settled_history_public_transport_uses_read_role_only():
     assert transport.base_url == READ
     with pytest.raises(KalshiError):
         settled_history.PublicTransport(base_url=WRITE)
+
+
+def test_read_host_batch_satisfies_market_provenance(tmp_path):
+    conn = connect(tmp_path / "provenance.db")
+    retrieved_at = time.time()
+    record_ingestion(
+        conn, "kalshi_demo", READ + "/markets", b"{}",
+        "kalshi_demo_markets", 0, retrieved_at=retrieved_at,
+    )
+    assert READ + "/" in DEMO_MARKET_URL_PREFIXES
+    # Historical write/shared URLs remain valid for old durable batches.
+    assert WRITE + "/" in DEMO_MARKET_URL_PREFIXES
+    ok, reasons = market_provenance(
+        conn, {"source": "kalshi_demo", "retrieved_at": retrieved_at})
+    assert ok, reasons
+    ok, _ = market_provenance(
+        conn, {"source": "kalshi_demo", "retrieved_at": retrieved_at + 1})
+    assert not ok
+    conn.close()
+
+
+def test_category_probe_cli_configures_read_role(monkeypatch, tmp_path):
+    captured = {}
+
+    class FakeClient:
+        def __init__(self, **kwargs):
+            captured.update(kwargs)
+
+    def stop_probe(_client):
+        raise KalshiError("stop after constructor capture")
+
+    monkeypatch.setattr(category_probe, "KalshiClient", FakeClient)
+    monkeypatch.setattr(category_probe, "run_probe", stop_probe)
+    result = category_probe.main([
+        "--out", str(tmp_path / "probe.json"),
+        "--history", str(tmp_path / "history.jsonl"),
+        "--report", str(tmp_path / "probe.md"),
+    ])
+    assert result == 1
+    assert captured == {"read_base_url": READ}

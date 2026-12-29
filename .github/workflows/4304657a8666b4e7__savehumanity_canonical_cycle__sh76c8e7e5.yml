@@ -168,6 +168,9 @@ jobs:
           os.makedirs("data/auth_checks", exist_ok=True)
           json.dump(rec, open("data/auth_checks/reconcile_latest.json", "w"), indent=2)
           PYEOF
+      - name: "Rebuild registry for generated research outputs"
+        if: always()
+        run: python3 -c "from savehumanity.ids import write_registry; from pathlib import Path; write_registry(Path('.'))"
       - name: "Commit regenerated research outputs [skip ci] (#182 fix: fresh commit on latest origin)"
         if: always()
         run: |

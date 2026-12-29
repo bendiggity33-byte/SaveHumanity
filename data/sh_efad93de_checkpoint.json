@@ -9,12 +9,15 @@
     "Role validation on every request and at pipeline/market-slate execution guards; read host cannot receive writes",
     "Market ingest provenance and direct settled-history public collector use the read host",
     "Standalone savehumanity.auth_check repaired to use KalshiClient and GET-only reads",
-    "New routing/signing/mutation/ingest/auth regression tests; file_registry rebuilt; full suite passed (1544 collected tests)",
+    "Market provenance accepts new read-host batches and historical URLs; category probe configures the read role",
+    "Public fetch_page read-host samples saved with raw JSON, source URLs, retrieval timestamp, and SHA-256 manifest",
+    "New routing/signing/mutation/ingest/auth regression tests; file_registry rebuilt; full suite passed (1546 collected tests)",
     "Isolated seed pipeline: 8 signals, 0 bets, 8 rejections, ledger ok, synthetic provenance false",
-    "Read-only Actions auth run 52436609199 authenticated=true and exchange_status_ok=true; no new order intentionally placed by this session"
+    "Read-only Actions auth run 52436609199 authenticated=true and exchange_status_ok=true; no new order intentionally placed by this session",
+    "Actions artifact commits rebuild file_registry.json; sanitized auth uses a temporary DB to avoid dirty tracked state"
   ],
   "key_numbers": {
-    "tests_collected": 1544,
+    "tests_collected": 1546,
     "canonical_settlements": 0,
     "as_if_held_bridge": {
       "n": 7,
@@ -37,16 +40,21 @@
     "exchange_status_ok": true,
     "tested_commit": "2cdfa30dcbb6637ce5cb74a78b39c2a947f58c68",
     "durable_result_commit": "57f4d024a66b7762fb5a27d5abb6b1443829a23b",
-    "v4_collect_run_queued": 52435146949
+    "v4_collect_run_queued": 52435146949,
+    "kalshi4_read_only_failed_run": 52437091534,
+    "kalshi4_read_only_failure": "test step failed on stale registry hash; auth/collection/analysis skipped",
+    "public_fetch_page_sample": "data/kalshi_read_host_sample_manifest__efad93de.json"
   },
   "pending": [
-    "Complete read-only v4 collect dispatch when Actions concurrency clears",
+    "Complete read-only v4 collect dispatch 52435146949 when Actions concurrency clears",
+    "Rerun Kalshi 4.0 read-only collection on the corrected commit; failed run 52437091534 never collected",
     "Reconcile actual demo orders/fills/positions before booking as-if-held PnL",
     "Integrate with the separate issue #294 read-host claim; do not duplicate other claimed research scopes",
     "Audit legacy parallel clients separately"
   ],
   "next_actions_ordered": [
     "Pull/rebase current branch and verify the durable auth artifact",
+    "Push the registry/workflow follow-up and dispatch a fresh read-only Kalshi 4.0 run",
     "Inspect collect run 52435146949 and fresh tick/error summaries",
     "Run the full test suite after any new changes and rebuild file_registry.json",
     "Do not promote gate/staking changes from the small non-significant bridge sample"
@@ -56,6 +64,9 @@
     "SESSION_LOG__sh_efad93de.md",
     "data/strategy_leaderboard__efad93de.json",
     "reports/STRATEGY_LEADERBOARD__efad93de.md",
-    "data/kalshi4_726d6842__payload__efad93de.json"
+    "data/kalshi4_726d6842__payload__efad93de.json",
+    "data/kalshi_read_host_nba_sample__efad93de.json",
+    "data/kalshi_read_host_exchange_status__efad93de.json",
+    "data/kalshi_read_host_sample_manifest__efad93de.json"
   ]
 }

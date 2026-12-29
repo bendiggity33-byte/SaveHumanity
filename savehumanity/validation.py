@@ -29,7 +29,7 @@ import math
 import re
 import time
 
-from .config import Config, KALSHI_DEMO_BASE_URLS
+from .config import Config, KALSHI_DEMO_BASE_URLS, KALSHI_DEMO_READ_URLS
 
 
 # ---------------------------------------------------------------------------
@@ -378,7 +378,13 @@ def decision_from_gates(gates: list[dict], cfg: Config, hard_gates=None, *,
 # ---------------------------------------------------------------------------
 NBA_STATS_SOURCE = "stats.nba.com"
 NBA_INJURY_URL_PREFIX = "https://official.nba.com/"
-DEMO_MARKET_URL_PREFIXES = tuple(url.rstrip("/") + "/" for url in KALSHI_DEMO_BASE_URLS)
+# Accept both historical write/shared URLs and the new dedicated read URL.
+# Fresh ingest records the read destination; old durable batches remain valid
+# provenance evidence and must not be invalidated by the 2026-12-28 migration.
+DEMO_MARKET_URL_PREFIXES = tuple(dict.fromkeys(
+    url.rstrip("/") + "/"
+    for url in (*KALSHI_DEMO_READ_URLS, *KALSHI_DEMO_BASE_URLS)
+))
 
 
 def _has_ingestion(conn, kind: str, *, sha256: str | None = None,

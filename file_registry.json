@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2399,
+  "count": 2402,
   "files": [
     {
       "bytes": 359,
@@ -10,11 +10,11 @@
       "unique_id": "sh-da5d7d4aec4192f4"
     },
     {
-      "bytes": 13117,
+      "bytes": 13325,
       "logical_name": ".github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml",
       "path": ".github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml",
-      "sha256": "d01e7728ea1a23a67f283609a2d5553021abbc5603301b2072b933bbbd679135",
-      "unique_id": "sh-d01e7728ea1a23a6"
+      "sha256": "0ffd7f93b7bce5960c5e0be80338fc697b29cb5939b7a85796fb4bacebb2c96d",
+      "unique_id": "sh-0ffd7f93b7bce596"
     },
     {
       "bytes": 2994,
@@ -199,18 +199,18 @@
       "unique_id": "sh-7b37e28261010bb2"
     },
     {
-      "bytes": 5333,
+      "bytes": 5810,
       "logical_name": ".github/workflows/kalshi-demo-auth-check.yml",
       "path": ".github/workflows/kalshi-demo-auth-check.yml",
-      "sha256": "dc163b0c34f80f8144488e19652317386e123497b0b3632819431c4d385a25ce",
-      "unique_id": "sh-dc163b0c34f80f81"
+      "sha256": "7adfe2600bdfd84e90370f6d7a0a286a9dbb43d51f83306a56cd465344bda08f",
+      "unique_id": "sh-7adfe2600bdfd84e"
     },
     {
-      "bytes": 2875,
+      "bytes": 3240,
       "logical_name": ".github/workflows/kalshi4-live-cycle__sh726d6842.yml",
       "path": ".github/workflows/kalshi4-live-cycle__sh726d6842.yml",
-      "sha256": "9d7d287efb463af39fd0625b192c4a04f207c07538c4b45126cc581da1364d80",
-      "unique_id": "sh-9d7d287efb463af3"
+      "sha256": "b6b9ac903985e5568de8d67a13eeddadcbb7b5796bc68f1688d14509065a9cb1",
+      "unique_id": "sh-b6b9ac903985e556"
     },
     {
       "bytes": 1047,
@@ -822,11 +822,11 @@
       "unique_id": "sh-ab142ca56f45b9d6"
     },
     {
-      "bytes": 2020,
+      "bytes": 2593,
       "logical_name": "SESSION_LOG__sh_efad93de.md",
       "path": "SESSION_LOG__sh_efad93de.md",
-      "sha256": "0ca4fb85f7b7a4ed81bf7f16e7164698736026918b382ec9fc073b032639764a",
-      "unique_id": "sh-0ca4fb85f7b7a4ed"
+      "sha256": "0d338f1f644be4836f4883c422d0b4932bf9f66bbd229aa11496317ed8a793bb",
+      "unique_id": "sh-0d338f1f644be483"
     },
     {
       "bytes": 1861,
@@ -1308,8 +1308,8 @@
       "bytes": 197,
       "logical_name": "data/auth_checks/latest_auth_check.json",
       "path": "data/auth_checks/latest_auth_check.json",
-      "sha256": "3c36cf2f3f68191c723e9e05718b949022508ab03e3f78cf933a07e1347f407b",
-      "unique_id": "sh-3c36cf2f3f68191c"
+      "sha256": "1ba28edc5f7aea1aea8a4ab5877b0fa06a6c649d5e8a6cbdf815b062ee39c97d",
+      "unique_id": "sh-1ba28edc5f7aea1a"
     },
     {
       "bytes": 158,
@@ -6590,6 +6590,27 @@
       "unique_id": "sh-fc3c83f992cbf2b0"
     },
     {
+      "bytes": 769,
+      "logical_name": "data/kalshi_read_host_exchange_status__efad93de.json",
+      "path": "data/kalshi_read_host_exchange_status__efad93de.json",
+      "sha256": "35fb6f096c1d1fe4ef0ff96551b3ecd2323505cd0bac1534cd9b3b1880bc22ff",
+      "unique_id": "sh-35fb6f096c1d1fe4"
+    },
+    {
+      "bytes": 2130,
+      "logical_name": "data/kalshi_read_host_nba_sample__efad93de.json",
+      "path": "data/kalshi_read_host_nba_sample__efad93de.json",
+      "sha256": "8eefe0387e3faa395306308029fbddf8379f5f5b214351f405ebe5c93b05d21e",
+      "unique_id": "sh-8eefe0387e3faa39"
+    },
+    {
+      "bytes": 1795,
+      "logical_name": "data/kalshi_read_host_sample_manifest__efad93de.json",
+      "path": "data/kalshi_read_host_sample_manifest__efad93de.json",
+      "sha256": "35990bbbbfc19b9528563aafba07e49ed9d83427180aeccd6db5129eb1213d86",
+      "unique_id": "sh-35990bbbbfc19b95"
+    },
+    {
       "bytes": 197997,
       "logical_name": "data/latest_state_sh2state.json",
       "path": "data/latest_state_sh2state.json",
@@ -8305,11 +8326,11 @@
       "unique_id": "sh-15367e25e96784d4"
     },
     {
-      "bytes": 2807,
+      "bytes": 3799,
       "logical_name": "data/sh_efad93de_checkpoint.json",
       "path": "data/sh_efad93de_checkpoint.json",
-      "sha256": "a7a08cff70384a5e53e0907e73f6bf7e21dc658ffe95156af6d17aed4e378324",
-      "unique_id": "sh-a7a08cff70384a5e"
+      "sha256": "302eefa657dccd133a4909ab30b3c171f06c1c9ea052d3dcb90f0cc5184524f0",
+      "unique_id": "sh-302eefa657dccd13"
     },
     {
       "bytes": 14956,
@@ -9250,11 +9271,11 @@
       "unique_id": "sh-9e6aa8a99aef5786"
     },
     {
-      "bytes": 5795,
+      "bytes": 7441,
       "logical_name": "reports/SESSION_2026-12-29__efad93de__KALSHI_READ_HOST.md",
       "path": "reports/SESSION_2026-12-29__efad93de__KALSHI_READ_HOST.md",
-      "sha256": "9f736c2b438a999b9e5115b2955def6a7bd0b1182eddd0782bb60266c38a1b03",
-      "unique_id": "sh-9f736c2b438a999b"
+      "sha256": "f67f160e40764216eff153e039fef1611e87a76f2098e06da1cf1e9d76b394c9",
+      "unique_id": "sh-f67f160e40764216"
     },
     {
       "bytes": 8755,
@@ -11889,11 +11910,11 @@
       "unique_id": "sh-a552390f790abb27"
     },
     {
-      "bytes": 18664,
+      "bytes": 18906,
       "logical_name": "savehumanity/category_probe__sh41d75d7f.py",
       "path": "savehumanity/category_probe__sh41d75d7f.py",
-      "sha256": "0ec09758bbd8769a12a282f35bda9140aabc5a2cc8c4d6f144e19d53d25424b2",
-      "unique_id": "sh-0ec09758bbd8769a"
+      "sha256": "9d6cda6e438ec3ae9e8032004f9338a7abb4ae403d9dd9bd0d2ac92278c9c44a",
+      "unique_id": "sh-9d6cda6e438ec3ae"
     },
     {
       "bytes": 27370,
@@ -12204,11 +12225,11 @@
       "unique_id": "sh-52223bcb125870bd"
     },
     {
-      "bytes": 41469,
+      "bytes": 41776,
       "logical_name": "savehumanity/validation.py",
       "path": "savehumanity/validation.py",
-      "sha256": "8c01e72cc1fdd8b8adf2bcd439c20f00020435a4a78b0f2623409a3876c03c63",
-      "unique_id": "sh-8c01e72cc1fdd8b8"
+      "sha256": "4cb1a8bb501f76bae4b74c282169f026aeca61ee7459cfacc9ddad1a6b4abb8c",
+      "unique_id": "sh-4cb1a8bb501f76ba"
     },
     {
       "bytes": 17233,
@@ -16362,11 +16383,11 @@
       "unique_id": "sh-13b88d4375553509"
     },
     {
-      "bytes": 6559,
+      "bytes": 8184,
       "logical_name": "tests/test_kalshi_read_write_split__sh_efad93de.py",
       "path": "tests/test_kalshi_read_write_split__sh_efad93de.py",
-      "sha256": "78324075004de630e1c30b0eb684236f6fa4c5ce9e440bf469b30b6cbe949fb1",
-      "unique_id": "sh-78324075004de630"
+      "sha256": "c883fe2ac097ecfbdc8685cadf8fd94057f8092e72c00cb351617373aac40ab3",
+      "unique_id": "sh-c883fe2ac097ecfb"
     },
     {
       "bytes": 2728,

@@ -59,6 +59,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/kalshi4_726d6842__live.jsonl data/kalshi4_726d6842__payload.json reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh726d6842.md || true
+          # Analysis is read-only with respect to the tracked DB. Rebuild the
+          # registry after generated JSONL/payload/report changes so the next
+          # workflow's integrity tests start green.
+          python3 -c "from savehumanity.ids import write_registry; from pathlib import Path; write_registry(Path('.'))"
+          git add file_registry.json
           if git diff --cached --quiet; then
             echo "no changes to commit"
           else

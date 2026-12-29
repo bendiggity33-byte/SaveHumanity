@@ -32,7 +32,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from urllib.parse import quote
 
-from .config import KALSHI_DEMO_BASE_URLS
+from .config import KALSHI_DEMO_READ_URLS
 from .kalshi_client import KalshiClient, KalshiError
 
 RESULT_PATH = os.path.join("data", "category_probe", "category_probe__sh41d75d7f.json")
@@ -371,7 +371,8 @@ def _append_history(result: dict, path: str) -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--base-url", default=KALSHI_DEMO_BASE_URLS[0])
+    ap.add_argument("--base-url", default=KALSHI_DEMO_READ_URLS[0],
+                    help="public DEMO READ base URL (the write host is rejected for GETs)")
     ap.add_argument("--out", default=RESULT_PATH)
     ap.add_argument("--history", default=HISTORY_PATH)
     ap.add_argument("--report", default=REPORT_PATH)
@@ -383,7 +384,9 @@ def main(argv=None) -> int:
         with open(args.out, encoding="utf-8") as fh:
             result = json.load(fh)
     else:
-        client = KalshiClient(base_url=args.base_url)  # no key: public endpoints only
+        # This probe is GET-only: configure the read role explicitly rather
+        # than passing the read host as the client's write base URL.
+        client = KalshiClient(read_base_url=args.base_url)  # no key: public endpoints only
         try:
             result = run_probe(client)
         except KalshiError as e:

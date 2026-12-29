@@ -1,0 +1,44 @@
+{
+  "session": "sh_efad93de",
+  "collection": "Kalshi DEMO public REST read host via Arena fetch_page",
+  "retrieved_at_utc": "2026-12-29T02:57:08.663562Z",
+  "verification": "fetch_page returned HTTP JSON payloads; each saved payload parsed with json.loads; SHA-256 recorded",
+  "bash_egress_note": "Direct sandbox bash TLS to Kalshi is blocked; this is a small fetch_page fallback, not a bulk collector.",
+  "records": [
+    {
+      "path": "data/kalshi_read_host_nba_sample__efad93de.json",
+      "source_url": "https://external-api-read.demo.kalshi.co/trade-api/v2/markets?limit=1&status=open&series_ticker=KXNBAGAME&mve_filter=exclude",
+      "sha256": "8eefe0387e3faa395306308029fbddf8379f5f5b214351f405ebe5c93b05d21e",
+      "bytes": 2130,
+      "json_valid": true
+    },
+    {
+      "path": "data/kalshi_read_host_exchange_status__efad93de.json",
+      "source_url": "https://external-api-read.demo.kalshi.co/trade-api/v2/exchange/status",
+      "sha256": "35fb6f096c1d1fe4ef0ff96551b3ecd2323505cd0bac1534cd9b3b1880bc22ff",
+      "bytes": 769,
+      "json_valid": true
+    }
+  ],
+  "normalized_observations": {
+    "exchange": {
+      "exchange_active": true,
+      "trading_active": true
+    },
+    "nba_market": {
+      "ticker": "KXNBAGAME-27JAN01LACTOR-TOR",
+      "title": "Toronto wins",
+      "status": "active",
+      "yes_bid_dollars": "0.6200",
+      "yes_ask_dollars": "0.7000",
+      "live_book_mid": 0.66,
+      "close_time": "2027-01-04T00:30:00Z",
+      "updated_time": "2026-12-29T01:36:33.399543Z",
+      "open_interest_fp": "0.00"
+    }
+  },
+  "limitations": [
+    "One NBA market and one exchange-status response are a connectivity/sample check, not a representative market dataset.",
+    "No credentials, account balances, positions, or orders were requested."
+  ]
+}
