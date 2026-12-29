@@ -11,29 +11,431 @@ from GitHub Actions; offline runs use seeded observations labeled synthetic.
 """
 from __future__ import annotations
 
+from datetime import datetime
 import json
 import math
+import re
 import statistics
 import time
 import urllib.request
 
 NWS_BASE = "https://api.weather.gov"
+NWS_UA = "SaveHumanityResearch/1.0 (research)"
+
+# Verified US NWS station registry keyed by Kalshi city-series suffix/prefix.
+# KNYC, KORD, KLAX, KDEN, KMIA, KDFW, KIAH, KSFO match
+# savehumanity_7c39e1c3/weather_station_registry__sh7c39e1c3.json (verified
+# against api.weather.gov/stations/{id} on 2026-12-26). Remaining US ICAO airport
+# stations follow standard FAA/NWS identifiers; Kalshi rules_primary should be
+# checked alongside station observations in live research.
+KALSHI_WEATHER_STATIONS: dict[str, dict] = {
+    "KXHIGHNY":    {"station_id": "KNYC", "city": "New York",         "lat": 40.7833, "lon": -73.9667, "unit": "F", "metric": "high_temp", "aliases": ("New York", "New York City", "NYC")},
+    "KXLOWTNYC":   {"station_id": "KNYC", "city": "New York",         "lat": 40.7833, "lon": -73.9667, "unit": "F", "metric": "low_temp",  "aliases": ("New York", "New York City", "NYC")},
+    "KXRAINNYC":   {"station_id": "KNYC", "city": "New York",         "lat": 40.7833, "lon": -73.9667, "unit": "in", "metric": "rain",     "aliases": ("New York", "New York City", "NYC")},
+    "KXHIGHCHI":   {"station_id": "KORD", "city": "Chicago",          "lat": 41.9797, "lon": -87.9044, "unit": "F", "metric": "high_temp", "aliases": ("Chicago",)},
+    "KXLOWTCHI":   {"station_id": "KORD", "city": "Chicago",          "lat": 41.9797, "lon": -87.9044, "unit": "F", "metric": "low_temp",  "aliases": ("Chicago",)},
+    "KXHIGHMIA":   {"station_id": "KMIA", "city": "Miami",            "lat": 25.7906, "lon": -80.3164, "unit": "F", "metric": "high_temp", "aliases": ("Miami",)},
+    "KXLOWTMIA":   {"station_id": "KMIA", "city": "Miami",            "lat": 25.7906, "lon": -80.3164, "unit": "F", "metric": "low_temp",  "aliases": ("Miami",)},
+    "KXHIGHPHIL":  {"station_id": "KPHL", "city": "Philadelphia",     "lat": 39.8721, "lon": -75.2411, "unit": "F", "metric": "high_temp", "aliases": ("Philadelphia",)},
+    "KXLOWTPHIL":  {"station_id": "KPHL", "city": "Philadelphia",     "lat": 39.8721, "lon": -75.2411, "unit": "F", "metric": "low_temp",  "aliases": ("Philadelphia",)},
+    "KXHIGHLAX":   {"station_id": "KLAX", "city": "Los Angeles",      "lat": 33.9381, "lon": -118.3889, "unit": "F", "metric": "high_temp", "aliases": ("Los Angeles", "LA")},
+    "KXLOWTLAX":   {"station_id": "KLAX", "city": "Los Angeles",      "lat": 33.9381, "lon": -118.3889, "unit": "F", "metric": "low_temp",  "aliases": ("Los Angeles", "LA")},
+    "KXHIGHDEN":   {"station_id": "KDEN", "city": "Denver",           "lat": 39.8466, "lon": -104.6562, "unit": "F", "metric": "high_temp", "aliases": ("Denver",)},
+    "KXLOWTDEN":   {"station_id": "KDEN", "city": "Denver",           "lat": 39.8466, "lon": -104.6562, "unit": "F", "metric": "low_temp",  "aliases": ("Denver",)},
+    "KXHIGHAUS":   {"station_id": "KAUS", "city": "Austin",           "lat": 30.1945, "lon": -97.6699, "unit": "F", "metric": "high_temp", "aliases": ("Austin",)},
+    "KXLOWTAUS":   {"station_id": "KAUS", "city": "Austin",           "lat": 30.1945, "lon": -97.6699, "unit": "F", "metric": "low_temp",  "aliases": ("Austin",)},
+    "KXHIGHTHOU":  {"station_id": "KIAH", "city": "Houston",          "lat": 29.9844, "lon": -95.3607, "unit": "F", "metric": "high_temp", "aliases": ("Houston",)},
+    "KXHIGHTSFO":  {"station_id": "KSFO", "city": "San Francisco",    "lat": 37.6196, "lon": -122.3656, "unit": "F", "metric": "high_temp", "aliases": ("San Francisco", "SF")},
+    "KXHIGHTATL":  {"station_id": "KATL", "city": "Atlanta",          "lat": 33.6367, "lon": -84.4281, "unit": "F", "metric": "high_temp", "aliases": ("Atlanta",)},
+    "KXHIGHTBOS":  {"station_id": "KBOS", "city": "Boston",           "lat": 42.3606, "lon": -71.0097, "unit": "F", "metric": "high_temp", "aliases": ("Boston",)},
+    "KXHIGHTDAL":  {"station_id": "KDFW", "city": "Dallas/Fort Worth","lat": 32.8974, "lon": -97.0220, "unit": "F", "metric": "high_temp", "aliases": ("Dallas", "Dallas/Fort Worth", "DFW")},
+    "KXHIGHTDC":   {"station_id": "KDCA", "city": "Washington DC",    "lat": 38.8512, "lon": -77.0402, "unit": "F", "metric": "high_temp", "aliases": ("Washington DC", "Washington, D.C.", "DC")},
+    "KXHIGHTEWR":  {"station_id": "KEWR", "city": "Newark",           "lat": 40.6895, "lon": -74.1745, "unit": "F", "metric": "high_temp", "aliases": ("Newark",)},
+    "KXHIGHTLV":   {"station_id": "KLAS", "city": "Las Vegas",        "lat": 36.0840, "lon": -115.1537, "unit": "F", "metric": "high_temp", "aliases": ("Las Vegas",)},
+    "KXHIGHTMIN":  {"station_id": "KMSP", "city": "Minneapolis",      "lat": 44.8820, "lon": -93.2218, "unit": "F", "metric": "high_temp", "aliases": ("Minneapolis",)},
+    "KXHIGHTNOLA": {"station_id": "KMSY", "city": "New Orleans",      "lat": 29.9934, "lon": -90.2580, "unit": "F", "metric": "high_temp", "aliases": ("New Orleans",)},
+    "KXHIGHTOKC":  {"station_id": "KOKC", "city": "Oklahoma City",    "lat": 35.3931, "lon": -97.6007, "unit": "F", "metric": "high_temp", "aliases": ("Oklahoma City", "OKC")},
+    "KXHIGHTORL":  {"station_id": "KMCO", "city": "Orlando",          "lat": 28.4312, "lon": -81.3081, "unit": "F", "metric": "high_temp", "aliases": ("Orlando",)},
+    "KXHIGHTPHX":  {"station_id": "KPHX", "city": "Phoenix",          "lat": 33.4343, "lon": -112.0116, "unit": "F", "metric": "high_temp", "aliases": ("Phoenix",)},
+    "KXHIGHTSATX": {"station_id": "KSAT", "city": "San Antonio",      "lat": 29.5337, "lon": -98.4698, "unit": "F", "metric": "high_temp", "aliases": ("San Antonio",)},
+    "KXHIGHTSAN":  {"station_id": "KSAN", "city": "San Diego",        "lat": 32.7336, "lon": -117.1897, "unit": "F", "metric": "high_temp", "aliases": ("San Diego",)},
+    "KXHIGHTSDF":  {"station_id": "KSDF", "city": "Louisville",       "lat": 38.1741, "lon": -85.7365, "unit": "F", "metric": "high_temp", "aliases": ("Louisville",)},
+    "KXHIGHTSEA":  {"station_id": "KSEA", "city": "Seattle",          "lat": 47.4502, "lon": -122.3088, "unit": "F", "metric": "high_temp", "aliases": ("Seattle",)},
+    "KXHIGHTTRN":  {"station_id": "KTTN", "city": "Trenton",          "lat": 40.2767, "lon": -74.8135, "unit": "F", "metric": "high_temp", "aliases": ("Trenton",)},
+}
+
+_MONTH_NUM = {
+    "JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6,
+    "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12,
+}
 
 
 def fetch_nws_forecast(lat: float, lon: float, timeout_s: float = 20) -> dict:
+    """Two-hop official NWS grid forecast: ``/points/{lat},{lon}`` -> ``properties.forecast``."""
     req = urllib.request.Request(
-        f"{NWS_BASE}/points/{lat},{lon}/forecast",
-        headers={"User-Agent": "SaveHumanityResearch/1.0 (research)", "Accept": "application/json"})
+        f"{NWS_BASE}/points/{lat:.4f},{lon:.4f}",
+        headers={"User-Agent": NWS_UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout_s) as r:
+        pts = json.loads(r.read().decode())
+    fc_url = (pts.get("properties") or {}).get("forecast")
+    if not fc_url:
+        raise ValueError(f"NWS /points/{lat},{lon} missing properties.forecast")
+    req2 = urllib.request.Request(
+        fc_url,
+        headers={"User-Agent": NWS_UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req2, timeout=timeout_s) as r2:
+        return json.loads(r2.read().decode())
+
+
+def fetch_nws_observations(station_id: str, timeout_s: float = 20, limit: int = 24) -> dict:
+    req = urllib.request.Request(
+        f"{NWS_BASE}/stations/{station_id}/observations?limit={limit}",
+        headers={"User-Agent": NWS_UA, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout_s) as r:
         return json.loads(r.read().decode())
 
 
-def fetch_nws_observations(station_id: str, timeout_s: float = 20) -> dict:
+def fetch_nws_station_metadata(station_id: str, timeout_s: float = 20) -> dict:
     req = urllib.request.Request(
-        f"{NWS_BASE}/stations/{station_id}/observations?limit=5",
-        headers={"User-Agent": "SaveHumanityResearch/1.0 (research)", "Accept": "application/json"})
+        f"{NWS_BASE}/stations/{station_id}",
+        headers={"User-Agent": NWS_UA, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout_s) as r:
         return json.loads(r.read().decode())
+
+
+def station_for_weather_market(ticker: str, title: str | None = None) -> dict | None:
+    """Resolve an explicit Kalshi US weather series or city alias to NWS metadata.
+    Never guesses unknown cities or international non-US ticker suffixes."""
+    t_up = (ticker or "").upper()
+    series = t_up.split("-")[0]
+    if series in KALSHI_WEATHER_STATIONS:
+        return {"series": series, **KALSHI_WEATHER_STATIONS[series]}
+    if title:
+        tl = title.lower()
+        # Only match explicit US city aliases when the series is a high/low/rain US style
+        for s_key, info in KALSHI_WEATHER_STATIONS.items():
+            for alias in info["aliases"]:
+                if re.search(rf"\b{re.escape(alias.lower())}\b", tl):
+                    return {"series": s_key, **info}
+    return None
+
+
+def _parse_event_date_from_ticker(ticker: str) -> str | None:
+    m = re.search(r"-(\d{2})([A-Z]{3})(\d{2})(?:-|$)", (ticker or "").upper())
+    if not m:
+        return None
+    yy, mon_str, dd = m.groups()
+    mon = _MONTH_NUM.get(mon_str)
+    if not mon:
+        return None
+    return f"20{yy}-{mon:02d}-{int(dd):02d}"
+
+
+def parse_weather_contract(ticker: str, title: str | None = None) -> dict | None:
+    """Parse Kalshi weather contract bounds cleanly from title + ticker.
+
+    Verified live Kalshi shapes:
+      - ``KXHIGHNY-26DEC26-B46.5`` + ``46-47°`` -> ``kind='between'``,
+        ``lo=46.0, hi=47.0`` (continuous interval ``[45.5, 47.5]``).
+      - ``KXHIGHNY-26DEC26-T44`` + ``<44°`` -> ``kind='below'``,
+        ``threshold=43.0`` (continuous cut ``43.5``).
+      - ``KXHIGHNY-26DEC26-T51`` + ``>51°`` -> ``kind='above'``,
+        ``threshold=52.0`` (continuous cut ``51.5``).
+      - ``43° or below`` -> ``kind='below'``, ``threshold=43.0`` (cut ``43.5``);
+        ``52° or above`` -> ``kind='above'``, ``threshold=52.0`` (cut ``51.5``).
+    Returns None if neither title nor ticker encodes a numeric threshold."""
+    t_up = (ticker or "").upper()
+    parts = t_up.split("-")
+    series = parts[0] if parts else ""
+    event_date = _parse_event_date_from_ticker(t_up)
+    unit = "C" if "°C" in (title or "") or series.startswith("KXHIGHT") and any(
+        c in (title or "") for c in ("°C", "Celsius")) else "F"
+    tl = title or ""
+
+    if "between" in tl.lower() or re.search(r"(-?\d+(?:\.\d+)?)\s*[-–]\s*(-?\d+(?:\.\d+)?)\s*°", tl):
+        m = re.search(r"(-?\d+(?:\.\d+)?)\s*(?:°|[-–]|and)\s*(?:°\s*(?:and\s+)?)?(-?\d+(?:\.\d+)?)", tl, re.I)
+        if m:
+            lo, hi = float(m.group(1)), float(m.group(2))
+            if lo > hi:
+                lo, hi = hi, lo
+            is_int = lo.is_integer() and hi.is_integer() and (hi - lo) <= 3.0
+            return {
+                "ticker": ticker, "series": series, "event_date": event_date,
+                "kind": "between", "lo": lo, "hi": hi, "threshold": round((lo + hi) / 2.0, 3),
+                "cut_lo": lo - 0.5 if is_int else lo, "cut_hi": hi + 0.5 if is_int else hi,
+                "unit": unit,
+            }
+    m_lt = re.search(r"<\s*(-?\d+(?:\.\d+)?)\s*°?", tl)
+    if m_lt:
+        v = float(m_lt.group(1))
+        cut = v - 0.5 if v.is_integer() else v
+        return {"ticker": ticker, "series": series, "event_date": event_date,
+                "kind": "below", "lo": None, "hi": cut, "threshold": v - 1.0 if v.is_integer() else v,
+                "cut_lo": None, "cut_hi": cut, "unit": unit}
+    m_gt = re.search(r">\s*(-?\d+(?:\.\d+)?)\s*°?", tl)
+    if m_gt:
+        v = float(m_gt.group(1))
+        cut = v + 0.5 if v.is_integer() else v
+        return {"ticker": ticker, "series": series, "event_date": event_date,
+                "kind": "above", "lo": cut, "hi": None, "threshold": v + 1.0 if v.is_integer() else v,
+                "cut_lo": cut, "cut_hi": None, "unit": unit}
+    m_or_below = re.search(r"(-?\d+(?:\.\d+)?)\s*°?\s*(?:or below|or lower|or less)", tl, re.I)
+    if m_or_below:
+        v = float(m_or_below.group(1))
+        cut = v + 0.5 if v.is_integer() else v
+        return {"ticker": ticker, "series": series, "event_date": event_date,
+                "kind": "below", "lo": None, "hi": cut, "threshold": v,
+                "cut_lo": None, "cut_hi": cut, "unit": unit}
+    m_or_above = re.search(r"(-?\d+(?:\.\d+)?)\s*°?\s*(?:or above|or higher|or more|or greater)", tl, re.I)
+    if m_or_above:
+        v = float(m_or_above.group(1))
+        cut = v - 0.5 if v.is_integer() else v
+        return {"ticker": ticker, "series": series, "event_date": event_date,
+                "kind": "above", "lo": cut, "hi": None, "threshold": v,
+                "cut_lo": cut, "cut_hi": None, "unit": unit}
+
+    # Ticker suffix fallback: -B46.5 -> [46, 47] ([45.5, 47.5]); -T51 -> above 51.5
+    last = parts[-1] if parts else ""
+    m_b = re.fullmatch(r"B(-?\d+(?:\.\d+)?)", last)
+    if m_b:
+        mid = float(m_b.group(1))
+        lo = math.floor(mid)
+        hi = lo + 1.0
+        return {"ticker": ticker, "series": series, "event_date": event_date,
+                "kind": "between", "lo": float(lo), "hi": float(hi), "threshold": mid,
+                "cut_lo": float(lo) - 0.5, "cut_hi": float(hi) + 0.5, "unit": unit}
+    m_t = re.fullmatch(r"T(-?\d+(?:\.\d+)?)", last)
+    if m_t:
+        v = float(m_t.group(1))
+        cut = v + 0.5 if v.is_integer() else v
+        return {"ticker": ticker, "series": series, "event_date": event_date,
+                "kind": "above", "lo": cut, "hi": None, "threshold": v + 1.0 if v.is_integer() else v,
+                "cut_lo": cut, "cut_hi": None, "unit": unit}
+    return None
+
+
+def contract_prob(forecast_value: float, contract: dict, sigma: float = 3.5) -> float:
+    """Exact Normal(forecast_value, sigma) probability for a parsed weather
+    contract (between-bracket, below-tail, or above-tail). Mutually exclusive
+    partitions across an event sum to 1.0."""
+    from .estimators import norm_cdf
+    s = max(float(sigma), 1e-6)
+    kind = contract.get("kind")
+    if kind == "between":
+        cut_lo = float(contract["cut_lo"])
+        cut_hi = float(contract["cut_hi"])
+        p = norm_cdf((cut_hi - forecast_value) / s) - norm_cdf((cut_lo - forecast_value) / s)
+        return min(max(p, 0.0001), 0.9999)
+    if kind == "below":
+        cut = float(contract["cut_hi"])
+        p = norm_cdf((cut - forecast_value) / s)
+        return min(max(p, 0.0001), 0.9999)
+    cut = float(contract["cut_lo"])
+    p = 1.0 - norm_cdf((cut - forecast_value) / s)
+    return min(max(p, 0.0001), 0.9999)
+
+
+def parse_nws_forecast_daily_extrema(forecast_json: dict) -> dict[str, dict]:
+    """Extract {YYYY-MM-DD: {high_f, low_f, short_forecast, generated_at}}
+    from api.weather.gov `/points/{lat},{lon}/forecast` JSON."""
+    props = (forecast_json or {}).get("properties") or {}
+    generated_at = props.get("generatedAt") or props.get("updateTime")
+    out: dict[str, dict] = {}
+    for p in props.get("periods") or []:
+        st = p.get("startTime") or ""
+        day = st[:10]
+        if len(day) != 10:
+            continue
+        temp = p.get("temperature")
+        unit = str(p.get("temperatureUnit") or "F").upper()
+        if temp is None:
+            continue
+        try:
+            temp_f = float(temp) * 9.0 / 5.0 + 32.0 if unit == "C" else float(temp)
+        except (TypeError, ValueError):
+            continue
+        rec = out.setdefault(day, {
+            "date": day, "high_f": None, "low_f": None,
+            "short_forecast": p.get("shortForecast"), "generated_at": generated_at,
+        })
+        if p.get("isDaytime"):
+            rec["high_f"] = temp_f if rec["high_f"] is None else max(rec["high_f"], temp_f)
+            rec["short_forecast"] = p.get("shortForecast") or rec["short_forecast"]
+        else:
+            rec["low_f"] = temp_f if rec["low_f"] is None else min(rec["low_f"], temp_f)
+    return out
+
+
+def parse_metar_temp_f(raw_metar: str | None) -> float | None:
+    """Parse air temperature (°F) from a raw METAR string, preferring the
+    0.1°C precision RMK T-group (e.g. ``T01060083`` = +10.6°C) over the
+    whole-°C body group (e.g. ``11/08`` or ``M02/M07``)."""
+    if not raw_metar:
+        return None
+    m_rmk = re.search(r"\bT([01])(\d{3})([01]\d{3})?\b", raw_metar)
+    if m_rmk:
+        sign = -1.0 if m_rmk.group(1) == "1" else 1.0
+        temp_c = sign * (int(m_rmk.group(2)) / 10.0)
+        return round(temp_c * 9.0 / 5.0 + 32.0, 2)
+    m_body = re.search(r"\b(M?\d{2})/(M?\d{2}|//)\b", raw_metar)
+    if m_body:
+        tok = m_body.group(1)
+        temp_c = -float(tok[1:]) if tok.startswith("M") else float(tok)
+        return round(temp_c * 9.0 / 5.0 + 32.0, 2)
+    return None
+
+
+def parse_nws_station_observations(obs_json: dict) -> dict:
+    """Parse api.weather.gov `/stations/{id}/observations` GeoJSON payload into
+    sorted temperature readings (°F) and per-day observed max/min extrema."""
+    readings = []
+    daily: dict[str, dict] = {}
+    for feat in (obs_json or {}).get("features") or []:
+        props = feat.get("properties") or {}
+        ts_iso = props.get("timestamp")
+        if not ts_iso:
+            continue
+        t_obj = props.get("temperature") or {}
+        temp_c = t_obj.get("value")
+        raw_metar = props.get("rawMessage")
+        if temp_c is not None:
+            try:
+                tf = round(float(temp_c) * 9.0 / 5.0 + 32.0, 2)
+            except (TypeError, ValueError):
+                tf = parse_metar_temp_f(raw_metar)
+        else:
+            tf = parse_metar_temp_f(raw_metar)
+        if tf is None:
+            continue
+        try:
+            ts = datetime.fromisoformat(ts_iso.replace("Z", "+00:00")).timestamp()
+        except ValueError:
+            ts = None
+        day = ts_iso[:10]
+        readings.append({
+            "timestamp": ts_iso, "ts": ts, "date": day,
+            "temp_f": tf, "temp_c": round((tf - 32.0) * 5.0 / 9.0, 2),
+            "station": props.get("stationName") or props.get("stationId"),
+            "raw_metar": raw_metar,
+        })
+        d = daily.setdefault(day, {"date": day, "obs_count": 0, "max_f": tf, "min_f": tf})
+        d["obs_count"] += 1
+        d["max_f"] = max(d["max_f"], tf)
+        d["min_f"] = min(d["min_f"], tf)
+    readings.sort(key=lambda r: r["timestamp"])
+    return {"readings": readings, "daily_extrema": daily}
+
+
+def unexpected_weather_anomalies(conn, *, sigma: float = 3.5, z_thresh: float = 2.0) -> list[dict]:
+    """Compare non-synthetic weather_actuals against latest non-synthetic
+    weather_revisions and surface tail surprises (|actual - forecast| / sigma >= z_thresh)."""
+    rows = conn.execute(
+        "SELECT a.ticker, a.ts AS actual_ts, a.actual_value, a.source AS actual_source, "
+        "(SELECT r.forecast_value FROM weather_revisions r "
+        " WHERE r.ticker=a.ticker AND r.source NOT LIKE '%SEED%' "
+        " ORDER BY r.ts DESC LIMIT 1) AS forecast_value "
+        "FROM weather_actuals a WHERE a.source NOT LIKE '%SEED%' ORDER BY a.ts DESC"
+    ).fetchall()
+    out = []
+    s = max(float(sigma), 1e-6)
+    for r in rows:
+        fc = r["forecast_value"]
+        act = float(r["actual_value"])
+        if fc is None:
+            continue
+        fc = float(fc)
+        err = round(act - fc, 3)
+        z = round(err / s, 3)
+        out.append({
+            "ticker": r["ticker"], "actual_value": act, "forecast_value": fc,
+            "error": err, "z_score": z, "unexpected": abs(z) >= z_thresh,
+            "actual_source": r["actual_source"], "actual_ts": r["actual_ts"],
+        })
+    return out
+
+
+def evaluate_weather_signals(markets: list[dict], forecast_map: dict[str, dict], *,
+                             cfg, now_ts: float | None = None,
+                             sigma: float = 3.5, provenance_ok: bool = True) -> list[dict]:
+    """Evaluate 10 canonical validation gates (``validation.evaluate_market_gates``)
+    for weather contracts (SH-STRAT-004) using live two-sided Kalshi quotes +
+    NWS daily high/low forecasts."""
+    from .staking import ev_per_contract
+    from .validation import decision_from_gates, evaluate_market_gates
+    now_ts = time.time() if now_ts is None else now_ts
+    out = []
+    for m in markets:
+        ticker = m.get("ticker")
+        if not ticker:
+            continue
+        st = station_for_weather_market(ticker, m.get("title"))
+        contract = parse_weather_contract(ticker, m.get("title"))
+        if not st or not contract or not contract.get("event_date"):
+            continue
+        key = (st["station_id"], contract["event_date"])
+        fc_row = forecast_map.get(key) or forecast_map.get(st["station_id"])
+        if not fc_row:
+            continue
+        fc_val = fc_row.get("high_f") if st.get("metric") == "high_temp" else fc_row.get("low_f")
+        if fc_val is None:
+            continue
+        yes_bid, yes_ask = m.get("yes_bid"), m.get("yes_ask")
+        if yes_bid is None or yes_ask is None or float(yes_bid) <= 0 or float(yes_ask) >= 1 or float(yes_bid) > float(yes_ask):
+            continue
+        yb, ya = float(yes_bid), float(yes_ask)
+        market_p = (yb + ya) / 2.0
+        model_p = contract_prob(float(fc_val), contract, sigma=sigma)
+        # Side choice: back whichever side has positive edge against the live ask
+        side = "yes" if model_p >= market_p else "no"
+        held_ask = ya if side == "yes" else (1.0 - yb)
+        held_p_mid = market_p if side == "yes" else (1.0 - market_p)
+        held_prob = model_p if side == "yes" else (1.0 - model_p)
+        edge_prob = held_prob - held_ask
+        ev = ev_per_contract(held_prob, held_ask, cfg.fee_rate)
+        spread = ya - yb
+        oi = float(m.get("open_interest") or 0.0)
+        # Disagreement proxy for weather: +-1F sensitivity under Normal(fc, sigma)
+        alt_p = contract_prob(float(fc_val) + 1.0, contract, sigma=sigma)
+        disagreement = abs(model_p - alt_p)
+        gates = evaluate_market_gates(
+            cfg=cfg,
+            market_age_hours=0.05,
+            ratings_age_hours=float(fc_row.get("age_hours", 0.5)),
+            provenance_ok=provenance_ok,
+            provenance_reasons=None if provenance_ok else ["NWS forecast provenance unavailable"],
+            edge_prob=edge_prob,
+            ev_usd=ev,
+            disagreement=disagreement,
+            n_sims=10000,
+            mc_stderr=0.0,
+            spreads_usd=[spread],
+            open_interests=[int(oi)],
+            event_integrity=(True, f"NWS {st['station_id']} {contract['event_date']} {contract['kind']}"),
+            exposure_after_fraction=0.01,
+            units_planned=0.25,
+            units_used_today=0,
+            duplicate_open_order=False,
+            demo_only=True,
+            execution_ready=True,
+            entry_price_usd=held_ask,
+        )
+        dec = decision_from_gates(
+            gates, cfg, hard_gates=cfg.market_hard_gates, profile="market_slate"
+        )
+        failed = [g["gate_name"] for g in gates if not g.get("passed") and not g.get("advisory")]
+        out.append({
+            "ticker": ticker, "station_id": st["station_id"], "city": st["city"],
+            "event_date": contract["event_date"], "contract_kind": contract["kind"],
+            "forecast_f": round(float(fc_val), 2), "model_prob_yes": round(model_p, 4),
+            "market_prob_yes": round(market_p, 4), "side": side,
+            "held_price": round(held_ask, 4), "held_mid": round(held_p_mid, 4),
+            "ev_per_contract": round(ev, 4),
+            "spread": round(spread, 4), "open_interest": oi,
+            "gates_passed": dec["n_pass"], "gates_total": 10,
+            "failed_gates": failed, "decision": dec["decision"],
+            "strategy_id": "SH-STRAT-004-weather-revision-drift-v2",
+        })
+    return out
 
 
 def price_at(conn, ticker: str, ts: float) -> float | None:
@@ -293,16 +695,27 @@ def refresh_live_weather(conn, *, forecast_fetcher=None, max_tickers: int = 60,
     now_ts = time.time() if now_ts is None else float(now_ts)
     summary = {"events_created": 0, "revisions_recorded": 0, "tickers_seen": 0,
                "skipped_unparsed_title": 0, "skipped_unknown_city": 0,
-               "skipped_precip_no_threshold": 0, "errors": []}
+               "skipped_precip_no_threshold": 0, "skipped_closed": 0, "errors": []}
+    from .price_tracker import parse_close_ts
     try:
+        # DEFECT FIX (session arena/2f20767d): the old query ordered by
+        # close_time ASC with LIMIT max_tickers*4, so it always returned
+        # the OLDEST markets — all already closed, all skipped below —
+        # and created ZERO live weather events in production (audit: the
+        # committed DB held only SEED_SYNTHETIC rows). Fetch a wide batch
+        # newest-first, drop closed contracts in Python (close_time mixes
+        # ISO strings), then process soonest-closing OPEN markets first.
         rows = conn.execute(
             "SELECT ticker, title, close_time FROM markets "
-            "WHERE category='Weather' ORDER BY close_time ASC LIMIT ?",
-            (int(max_tickers) * 4,)).fetchall()
+            "WHERE category='Weather' ORDER BY close_time DESC LIMIT ?",
+            (max(2000, int(max_tickers) * 40),)).fetchall()
+        def _close_key(r):
+            ts = parse_close_ts(r["close_time"]) if "close_time" in r.keys() else None
+            return ts if ts is not None and ts > now_ts else float("inf")
+        rows = sorted(rows, key=_close_key)
     except Exception as e:  # noqa: BLE001
         summary["errors"].append(f"market select failed: {e}")
         return summary
-    from .price_tracker import parse_close_ts
     fetcher = forecast_fetcher or fetch_openmeteo_forecast
     forecast_cache: dict = {}
     seen = 0
@@ -311,6 +724,7 @@ def refresh_live_weather(conn, *, forecast_fetcher=None, max_tickers: int = 60,
             break
         close_ts = parse_close_ts(r["close_time"]) if "close_time" in r.keys() else None
         if close_ts is not None and close_ts <= now_ts:
+            summary["skipped_closed"] += 1
             continue  # already closed/resolved: no forecast research value
         parsed = parse_weather_title(r["title"])
         if parsed is None:

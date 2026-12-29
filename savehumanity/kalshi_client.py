@@ -93,17 +93,28 @@ def _demo_url_role(base_url: str) -> str:
 
 
 def _read_base_for(base_url: str) -> str:
-    """Choose the dedicated read host for any standard demo configuration."""
-    # Shared hosts accept reads too, but using the dedicated read host avoids
-    # the trading host's GET deprecation and matches the SDK migration guide.
+    """Return the read-capable counterpart for an allowlisted demo base.
+
+    A shared host remains shared for both roles, preserving its established
+    behavior.  Dedicated read/trade hosts derive the other role's host.
+    """
+    base = _assert_demo_base_url(base_url)
+    if _demo_url_role(base) == "shared":
+        return base
     return KALSHI_DEMO_READ_BASE_URLS[0]
 
 
 def _trade_base_for(base_url: str) -> str:
-    """Choose a mutation host, never the read-only host."""
-    if _demo_url_role(base_url) == "read":
+    """Return the write-capable counterpart, never the read-only host."""
+    base = _assert_demo_base_url(base_url)
+    if _demo_url_role(base) == "read":
         return KALSHI_DEMO_TRADE_BASE_URLS[0]
-    return base_url
+    return base
+
+
+def _demo_base_pair(base_url: str) -> tuple[str, str]:
+    """Compatibility helper returning ``(read_base, trade_base)``."""
+    return _read_base_for(base_url), _trade_base_for(base_url)
 
 
 def _is_read_endpoint_moved(error: "KalshiError") -> bool:
@@ -268,17 +279,18 @@ def load_signer(private_key_pem: str):
 class KalshiClient:
     def __init__(self, *, key_id=None, private_key_pem=None, base_url=None,
                  read_base_url=None, timeout_s: float = 15.0, transport=None,
-                 allow_live_trading=False):
+                 allow_live_trading=False, trade_base_url=None):
         self.key_id = key_id
-        # ``base_url`` remains the backwards-compatible configured/trading
-        # URL.  Reads and writes have independent, explicitly validated
-        # destinations so a read-only host can never receive an order.
+        # ``base_url`` remains the backwards-compatible configured anchor.
+        # Explicit role overrides win; otherwise derive a safe counterpart.
         configured = _assert_demo_base_url(base_url or KALSHI_DEMO_TRADE_BASE_URLS[0])
         self.base_url = configured
-        self._read_base_explicit = read_base_url is not None
+        self._read_base_explicit = bool(read_base_url and read_base_url.strip())
+        self._trade_base_explicit = bool(trade_base_url and trade_base_url.strip())
         self.read_base_url = _assert_demo_read_base_url(
             read_base_url or _read_base_for(configured))
-        self.trade_base_url = _assert_demo_trade_base_url(_trade_base_for(configured))
+        self.trade_base_url = _assert_demo_trade_base_url(
+            trade_base_url or _trade_base_for(configured))
         self.timeout_s = timeout_s
         self.transport = transport  # callable(method, url, headers, body_bytes)->(status, dict)
         self._signer = load_signer(private_key_pem) if private_key_pem else None
@@ -304,7 +316,11 @@ class KalshiClient:
             if self._read_base_explicit
             else _assert_demo_read_base_url(_read_base_for(primary))
         )
-        self.trade_base_url = _assert_demo_trade_base_url(_trade_base_for(primary))
+        self.trade_base_url = (
+            _assert_demo_trade_base_url(self.trade_base_url)
+            if self._trade_base_explicit
+            else _assert_demo_trade_base_url(_trade_base_for(primary))
+        )
         return self.read_base_url, self.trade_base_url
 
     def _sign_path(self, path: str, base_url: str | None = None) -> str:
@@ -532,6 +548,11 @@ class KalshiClient:
         """First step of every live run: prove credentials WITHOUT trading."""
         bal = self.get_balance()
         return {"authenticated": True, "balance": bal}
+
+
+# Backwards-compatible name used by older session modules.  Keep one canonical
+# implementation so legacy callers receive the same read/write safeguards.
+KalshiDemoClient = KalshiClient
 
 
 class MockKalshiTransport:

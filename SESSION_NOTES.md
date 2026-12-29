@@ -2,6 +2,17 @@
 
 _Newest session first. `scripts/build_master_links.py` injects this file verbatim into SUPREME_MASTER_RESEARCH_LINKS.md, so session write-ups survive regeneration._
 
+## Session arena/2d33ae93 — ROI analysis made simple + reproducible ranking (2026-12-29)
+
+- Scope from the directive: turn the ROI analysis into something simple to understand, reproducible, and ranked by ROI. Code: [`savehumanity/roi_rank.py`](./savehumanity/roi_rank.py) · tests: [`tests/test_roi_rank.py`](./tests/test_roi_rank.py) (14 offline tests, including an export→rank→check round trip on a synthetic DB) · CI: [`.github/workflows/roi-ranking-check.yml`](./.github/workflows/roi-ranking-check.yml).
+- Output: [`reports/ROI_RANKING.md`](./reports/ROI_RANKING.md) (auto-generated) · frozen inputs [`data/roi_dataset/signals_snapshot.csv`](./data/roi_dataset/signals_snapshot.csv) with [`snapshot_manifest.json`](./data/roi_dataset/snapshot_manifest.json) · outputs [`ranking.csv`](./data/roi_dataset/ranking.csv) / [`ranking.json`](./data/roi_dataset/ranking.json) with [`ranking_manifest.json`](./data/roi_dataset/ranking_manifest.json).
+- **Reproducibility defect found and handled.** `settlement_replay__sh5b82e809` refuses to run on the current DB: the frozen spec hash `50cfeb…` no longer matches `data/savehumanity.db` (`dd56cf…`). It only reproduces with `--allow-different-db`, which I verified gives the published numbers (51 settled, stored-bet net +$2.13). The new snapshot removes the need for that override: its inputs are hashed and committed.
+- **Cross-check.** Flat-stake net over the 51 settled signals from the new ranker is −$1.325887; the replay's per-contract total is −$1.33. They agree.
+- **Results (honest).** 51 settled non-seed signals, all from `SH-STRAT-005-…-v1`. Overall flat-stake ROI −5.2% on $25.55 cost. 0 groups Bonferroni-significant. Gate-approved BET (n=10) +28.7% vs REJECT (n=41) −9.7%, Welch p=0.65: a difference to test, not an edge. The walk-forward late half for the best early group has n=1 and is reported as inconclusive.
+- **Coverage gaps.** Strategies 001/002 (v1 and v2) contain only seed-excluded rows. The v2 strategies have 88 signals, all unresolved. No Kalshi or ESPN data could be fetched from this sandbox (egress allowlist), so no new market or sports data was collected this session. The expansion asked for in the directive (weather, culture, elections, mentions, NBA/NFL/NCAA player stats, live demo trading) needs the Actions collectors and owner-provided secrets. It cannot be completed from this session alone. See flagged items F7–F9.
+- **Not done, deliberately:** no new Kalshi demo orders (no new evidence since the 2026-12-28 incident gating, and sandbox cannot reach the demo host); no real-money paths touched.
+- Next: once v2 signals settle (verified finals or S1 resolutions), re-export the snapshot and re-rank. Compare the new ranking against the prior `reports/STRATEGY_LEADERBOARD__sh4b843912.md`.
+
 ## Session arena/41d75d7f — Kalshi category universe probe + reachability analysis (2026-12-28)
 
 - Claim: [#206](https://github.com/bendiggity33-byte/SaveHumanity/issues/206) · PR (merged): [#218](https://github.com/bendiggity33-byte/SaveHumanity/pull/218) · fixes on branch `arena/41d75d7f-savehumanity`

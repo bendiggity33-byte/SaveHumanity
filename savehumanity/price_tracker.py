@@ -431,3 +431,288 @@ def time_price_summary(conn, ticker: str) -> dict:
     return {"ticker": ticker, "ticks": len(rows), "first_usd": prices[0],
             "last_usd": prices[-1], "min_usd": min(prices), "max_usd": max(prices),
             "range_u": round(max(prices) - min(prices), 4)}
+
+
+def build_news_query(ticker: str, title: str | None = None,
+                     category: str | None = None) -> str:
+    """Turn a Kalshi ticker + optional title/category into a human-readable
+    news search query (never raw ticker tokens like ``KXNBAGAME-26DEC26...``)."""
+    import re as _re
+    t_up = (ticker or "").upper()
+    series = t_up.split("-")[0]
+
+    # Map common series prefixes to crisp topic hints
+    topic = ""
+    if series.startswith("KXNBA"):
+        topic = "NBA"
+    elif series.startswith("KXNFL"):
+        topic = "NFL"
+    elif series.startswith("KXNCAAF"):
+        topic = "college football"
+    elif series.startswith(("KXNCAAMB", "KXNCAAWB")):
+        topic = "college basketball"
+    elif series.startswith(("KXHIGH", "KXLOW", "KXRAIN")):
+        topic = "weather forecast"
+    elif series.startswith(("KXBTC", "KXETH", "KXDOGE", "KXSOL")):
+        topic = "cryptocurrency price"
+    elif series.startswith("KXINX"):
+        topic = "S&P 500 market"
+    elif series.startswith("KXFED"):
+        topic = "Federal Reserve interest rate"
+    elif category and category not in ("Other", "Multivariate/Combo"):
+        topic = str(category)
+
+    clean = (title or "").strip()
+    if clean and clean.lower().startswith("title ") and "kx" in clean.lower():
+        clean = ""
+    if clean:
+        # Remove Kalshi boilerplate & contract thresholds so news RSS finds articles
+        clean = _re.sub(r"^(Will\s+the\s+|Will\s+|How\s+much\s+will\s+)", "", clean, flags=_re.I)
+        clean = _re.sub(r"\b(Winner|Total|Spread|Points|Rebounds|Assists|Touchdowns)\b\??", "", clean, flags=_re.I)
+        clean = _re.sub(r"\bon\s+[A-Z][a-z]{2,8}\s+\d{1,2}(?:,\s*\d{4})?\??", "", clean)
+        clean = _re.sub(r"\b(in\s+)?20\d{2}\b", "", clean)
+        clean = _re.sub(r"[?:\"']", " ", clean)
+        clean = _re.sub(r"\s+", " ", clean).strip(" -,:.")
+        # Limit overly long combo titles ("yes X,yes Y,yes Z") to first two legs
+        if "yes " in clean.lower() or "," in clean:
+            parts = [p.strip() for p in _re.split(r",|\byes\b|\bno\b", clean, flags=_re.I) if p.strip()]
+            clean = " ".join(parts[:2])
+        words = clean.split()[:8]
+        q = " ".join(words)
+        if topic and topic.lower() not in q.lower():
+            q = f"{q} {topic}"
+        return q.strip() or ticker
+
+    # Fallback when title is missing: parse ticker parts cleanly
+    parts = t_up.split("-")
+    if len(parts) >= 2 and parts[0].startswith(("KXNBA", "KXNFL", "KXNCAA")):
+        tail = parts[1]
+        m = _re.match(r"\d{2}[A-Z]{3}\d{2}([A-Z]+)", tail)
+        teams = m.group(1) if m else tail
+        return f"{teams} {topic or 'sports'}".strip()
+    if parts[0].startswith("KXHIGH") or parts[0].startswith("KXLOW"):
+        city_code = parts[0].replace("KXHIGHT", "").replace("KXHIGH", "").replace("KXLOWT", "").replace("KXLOW", "")
+        return f"{city_code} weather temperature forecast"
+    if parts[0].startswith("KXBTC"):
+        return "Bitcoin price news"
+    if parts[0].startswith("KXETH"):
+        return "Ethereum price news"
+    return f"{series} {topic}".strip()
+
+
+def cached_news_fetcher(conn, *, base_fetcher=None, min_delay_s: float = 0.25):
+    """Wrap ``google_news_rss`` (or custom ``base_fetcher(query) -> list[str]``)
+    with DB title lookup + natural-language ``build_news_query`` + in-run query
+    cache + gentle rate-limiting."""
+    fetch = base_fetcher or google_news_rss
+    cache: dict[str, list[str]] = {}
+    last_call = [0.0]
+
+    def _lookup(ticker: str, title: str | None = None, category: str | None = None) -> list[str]:
+        if title is None or category is None:
+            try:
+                row = conn.execute(
+                    "SELECT title, category FROM markets WHERE ticker=? LIMIT 1", (ticker,)
+                ).fetchone()
+                if row:
+                    title = title if title is not None else row["title"]
+                    category = category if category is not None else row["category"]
+            except Exception:
+                pass
+        query = build_news_query(ticker, title=title, category=category)
+        if query in cache:
+            return cache[query]
+        elapsed = time.monotonic() - last_call[0]
+        if last_call[0] > 0 and elapsed < min_delay_s:
+            time.sleep(min_delay_s - elapsed)
+        last_call[0] = time.monotonic()
+        urls = fetch(query)
+        cache[query] = list(urls or [])
+        return cache[query]
+
+    return _lookup
+
+
+def backfill_move_news(conn, *, news_fetcher=None, limit: int = 40,
+                       real_moves_only: bool = True) -> dict:
+    """Re-query news links for unlinked ``price_moves`` using human-readable queries.
+
+    Targets rows whose ``news_status`` begins with ``PENDING``,
+    ``NO_NEWS_FOUND``, or ``NEWS_FETCH_FAILED``. Keeps artifacts untouched when
+    ``real_moves_only=True``."""
+    fetcher = news_fetcher or cached_news_fetcher(conn)
+    candidates = conn.execute(
+        "SELECT pm.id, pm.ticker, pm.ts, pm.from_price, pm.to_price, pm.news_status, "
+        "m.title, m.category "
+        "FROM price_moves pm LEFT JOIN markets m ON m.ticker=pm.ticker "
+        "WHERE pm.news_status LIKE 'PENDING%' OR pm.news_status LIKE 'NO_NEWS_FOUND%' "
+        "   OR pm.news_status LIKE 'NEWS_FETCH_FAILED%' "
+        "ORDER BY pm.ts DESC"
+    ).fetchall()
+    summary = {"scanned": len(candidates), "attempted": 0, "linked": 0, "no_news": 0, "failed": 0}
+    for r in candidates:
+        if summary["attempted"] >= limit:
+            break
+        if real_moves_only:
+            klass, _ = classify_move(conn, r["ticker"], float(r["from_price"] or 0.0),
+                                     float(r["to_price"] or 0.0), float(r["ts"] or 0.0))
+            if klass != "REAL_MOVE":
+                continue
+        summary["attempted"] += 1
+        query = build_news_query(r["ticker"], title=r["title"], category=r["category"])
+        try:
+            try:
+                urls = fetcher(r["ticker"], title=r["title"], category=r["category"])
+            except TypeError:
+                urls = fetcher(r["ticker"])
+            status = "LINKED" if urls else "NO_NEWS_FOUND"
+            if urls:
+                summary["linked"] += 1
+            else:
+                summary["no_news"] += 1
+            conn.execute(
+                "UPDATE price_moves SET news_urls=?, news_status=?, notes=COALESCE(notes,'') || ? WHERE id=?",
+                (";".join(urls or []), status, f" | backfill_query={query}", r["id"]),
+            )
+        except Exception as e:
+            summary["failed"] += 1
+            conn.execute(
+                "UPDATE price_moves SET news_status=?, notes=COALESCE(notes,'') || ? WHERE id=?",
+                (f"NEWS_FETCH_FAILED: {e}", f" | backfill_query={query}", r["id"]),
+            )
+    conn.commit()
+    return summary
+
+
+def utc_hour_liquidity(conn) -> list[dict]:
+    """Bin live-book tick count and successive ``|Δmid|/h`` across UTC hours 00..23."""
+    rows = conn.execute(
+        "SELECT ticker, ts, yes_bid, yes_ask, yes_mid, last_price "
+        "FROM price_ticks ORDER BY ticker, ts"
+    ).fetchall()
+    hourly: dict[int, dict] = {
+        h: {"utc_hour": h, "live_ticks": 0, "abs_moves_per_h": [], "spreads": []}
+        for h in range(24)
+    }
+    prev_by_t: dict[str, tuple[float, float]] = {}
+    for r in rows:
+        if not _has_live_book(r):
+            prev_by_t.pop(r["ticker"], None)
+            continue
+        p = _tick_price(r)
+        if p is None or p <= 0:
+            continue
+        hr = datetime.fromtimestamp(float(r["ts"]), tz=timezone.utc).hour
+        hourly[hr]["live_ticks"] += 1
+        if r["yes_bid"] is not None and r["yes_ask"] is not None:
+            hourly[hr]["spreads"].append(float(r["yes_ask"]) - float(r["yes_bid"]))
+        prev = prev_by_t.get(r["ticker"])
+        if prev is not None and r["ts"] > prev[0]:
+            dt_h = (r["ts"] - prev[0]) / 3600.0
+            if dt_h > 0:
+                hourly[hr]["abs_moves_per_h"].append(abs(p - prev[1]) / dt_h)
+        prev_by_t[r["ticker"]] = (float(r["ts"]), float(p))
+    out = []
+    for h in range(24):
+        rec = hourly[h]
+        moves = rec["abs_moves_per_h"]
+        spreads = rec["spreads"]
+        out.append({
+            "utc_hour": h,
+            "live_ticks": rec["live_ticks"],
+            "n_moves": len(moves),
+            "mean_abs_move_per_h": round(sum(moves) / len(moves), 4) if moves else None,
+            "mean_spread": round(sum(spreads) / len(spreads), 4) if spreads else None,
+        })
+    return out
+
+
+def calibration_and_convergence_by_resolutions(conn, resolutions_by_ticker: dict[str, str] | None = None) -> dict:
+    """Measure live-book market probability calibration (deciles + extreme tails)
+    and accuracy convergence by ``seconds_to_close`` horizon on resolved tickers."""
+    import math as _math
+    if resolutions_by_ticker is None:
+        resolutions_by_ticker = {
+            r["ticker"]: str(r["result"]).lower()
+            for r in conn.execute("SELECT ticker, result FROM market_resolutions WHERE result IN ('yes','no')").fetchall()
+        }
+    if not resolutions_by_ticker:
+        return {"n_resolved_tickers_with_ticks": 0, "n_ticks": 0, "deciles": [], "horizons": [], "tails": {}}
+
+    placeholders = ",".join("?" for _ in resolutions_by_ticker)
+    ticks = conn.execute(
+        f"SELECT ticker, ts, seconds_to_close, yes_bid, yes_ask, yes_mid, last_price "
+        f"FROM price_ticks WHERE ticker IN ({placeholders}) ORDER BY ticker, ts",
+        list(resolutions_by_ticker.keys()),
+    ).fetchall()
+
+    # One latest tick per (ticker, horizon_bucket) avoids over-weighting high-frequency tickers,
+    # while also capturing overall tick calibration.
+    horizon_defs = [
+        ("<1h", -1e9, 3600.0),
+        ("1-6h", 3600.0, 21600.0),
+        ("6-24h", 21600.0, 86400.0),
+        ("24-72h", 86400.0, 259200.0),
+        (">72h", 259200.0, 1e12),
+    ]
+    horizon_obs: dict[str, dict[str, tuple[float, int]]] = {name: {} for name, _, _ in horizon_defs}
+    latest_per_ticker: dict[str, tuple[float, int]] = {}
+    all_obs: list[tuple[float, int]] = []
+
+    for r in ticks:
+        if not _has_live_book(r):
+            continue
+        p = _tick_price(r)
+        if p is None or not (0.0 < p < 1.0):
+            continue
+        res = resolutions_by_ticker.get(r["ticker"])
+        if res not in ("yes", "no"):
+            continue
+        y = 1 if res == "yes" else 0
+        all_obs.append((float(p), y))
+        latest_per_ticker[r["ticker"]] = (float(p), y)
+        ttc = r["seconds_to_close"]
+        if ttc is not None:
+            ttc_f = float(ttc)
+            for name, lo, hi in horizon_defs:
+                if lo <= ttc_f < hi:
+                    horizon_obs[name][r["ticker"]] = (float(p), y)
+                    break
+
+    def _metrics(pairs: list[tuple[float, int]]) -> dict:
+        if not pairs:
+            return {"n": 0, "brier": None, "log_loss": None, "mean_pred": None, "actual_yes_rate": None}
+        eps = 1e-6
+        brier = sum((p - y) ** 2 for p, y in pairs) / len(pairs)
+        ll = -sum(y * _math.log(min(max(p, eps), 1 - eps)) + (1 - y) * _math.log(min(max(1 - p, eps), 1 - eps))
+                  for p, y in pairs) / len(pairs)
+        return {
+            "n": len(pairs),
+            "brier": round(brier, 4),
+            "log_loss": round(ll, 4),
+            "mean_pred": round(sum(p for p, _ in pairs) / len(pairs), 4),
+            "actual_yes_rate": round(sum(y for _, y in pairs) / len(pairs), 4),
+        }
+
+    # Decile bins on deduped latest-per-ticker? Or all ticks — provide deduped ticker-level + tick count
+    deciles = []
+    ticker_pairs = list(latest_per_ticker.values())
+    for i in range(10):
+        lo, hi = i / 10.0, (i + 1) / 10.0
+        chunk = [(p, y) for p, y in ticker_pairs if (lo <= p < hi or (i == 9 and p == 1.0))]
+        m = _metrics(chunk)
+        deciles.append({"bin": f"{lo:.1f}-{hi:.1f}", **m})
+
+    tails = {
+        "longshots_lt_0.10": _metrics([(p, y) for p, y in ticker_pairs if p < 0.10]),
+        "favorites_gt_0.90": _metrics([(p, y) for p, y in ticker_pairs if p > 0.90]),
+    }
+    horizons = [{"horizon": name, **_metrics(list(horizon_obs[name].values()))} for name, _, _ in horizon_defs]
+    return {
+        "n_resolved_tickers_with_ticks": len(latest_per_ticker),
+        "n_ticks": len(all_obs),
+        "overall_latest": _metrics(ticker_pairs),
+        "deciles": deciles,
+        "tails": tails,
+        "horizons": horizons,
+    }

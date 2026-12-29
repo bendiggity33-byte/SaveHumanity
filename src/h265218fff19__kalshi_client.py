@@ -25,6 +25,7 @@ except ImportError:  # pragma: no cover
     requests = None  # type: ignore
 
 from h3ddd1ed648b__config import (
+    KALSHI_DEMO_READ_BASE,
     KALSHI_DEMO_READ_REST_BASE,
     KALSHI_DEMO_REST_BASE,
     KALSHI_DEMO_WS,
@@ -34,9 +35,11 @@ from h3ddd1ed648b__config import (
 )
 
 DEMO_HOSTS = {
-    "external-api.demo.kalshi.co", "external-api-read.demo.kalshi.co",
-    "demo-api.kalshi.co", "external-api-ws.demo.kalshi.co",
+    "demo.kalshi.co", "external-api.demo.kalshi.co",
+    "external-api-read.demo.kalshi.co", "demo-api.kalshi.co",
+    "external-api-ws.demo.kalshi.co",
 }
+READ_HOSTS = {"external-api-read.demo.kalshi.co"}
 
 
 def _normalise_pem(value: str) -> str:
@@ -178,15 +181,52 @@ class KalshiDemoClient:
         }
 
     # -- REST ------------------------------------------------------------
-    def _request(self, method: str, path: str, payload: Optional[dict] = None) -> dict:
+    @staticmethod
+    def _request_base(base: str, is_get: bool) -> str:
+        """Validate an exact demo URL and its read/write role."""
+        from urllib.parse import urlsplit
+
+        if not _is_demo_url(base):
+            raise ValueError("refusing non-demo Kalshi host")
+        host = urlsplit(base).hostname
+        read_hosts = READ_HOSTS | {"demo-api.kalshi.co"}
+        trade_hosts = {"external-api.demo.kalshi.co", "demo-api.kalshi.co"}
+        if is_get:
+            if host not in read_hosts:
+                raise ValueError("refusing a trading-only host for REST reads")
+        elif host not in trade_hosts:
+            raise ValueError("refusing to send an order/write to the read-only Kalshi host")
+        return base
+
+    def _request(self, method: str, path: str, payload: Optional[dict] = None,
+                 base_url: Optional[str] = None) -> dict:
         if self.simulated:
             return {"simulated": True, "path": path, "payload": payload or {}}
+        is_get = method.upper() == "GET"
+        if base_url is not None:
+            requested = self._request_base(base_url, is_get=False) if not is_get else None
+            if is_get:
+                # A legacy trade anchor is translated to its read counterpart;
+                # an explicit read/shared base remains exactly as requested.
+                from urllib.parse import urlsplit
+                host = urlsplit(base_url).hostname if _is_demo_url(base_url) else None
+                if host in READ_HOSTS or host == "demo-api.kalshi.co":
+                    requested = self._request_base(base_url, True)
+                elif host == "external-api.demo.kalshi.co":
+                    requested = self._request_base(self.read_base_url, True)
+                else:
+                    raise ValueError("refusing non-demo Kalshi host")
+        else:
+            requested = self.read_base_url if is_get else self.base_url
+            requested = self._request_base(requested, is_get)
         if requests is None:
             raise RuntimeError("requests library required for live demo calls")
-        is_get = method.upper() == "GET"
-        base = self.read_base_url if is_get else self.base_url
+        base = requested
         moved_fallback = False
         last_exc: Exception | None = None
+        # Preserve the client's established exponential-backoff policy.  The
+        # 410 endpoint-migration fallback below remains GET-only; mutations
+        # never switch to a read host.
         for attempt in range(4):
             url = base + path
             resp = requests.request(
@@ -194,14 +234,12 @@ class KalshiDemoClient:
                 json=payload, timeout=30,
             )
             if (is_get and resp.status_code == 410 and not moved_fallback
-                    and base != KALSHI_DEMO_READ_REST_BASE
+                    and base != KALSHI_DEMO_READ_BASE
                     and "read_endpoint_moved" in (resp.text or "").lower()):
                 moved_fallback = True
-                base = KALSHI_DEMO_READ_REST_BASE
+                base = self._request_base(KALSHI_DEMO_READ_BASE, True)
                 continue
             if resp.status_code in (429, 500, 502, 503, 504) and attempt < 3:
-                # Preserve the existing backoff policy; each attempt still
-                # uses the host selected for this HTTP method.
                 time.sleep(1.5 * (2 ** attempt))
                 last_exc = requests.HTTPError(f"{resp.status_code} retried", response=resp)
                 continue
@@ -255,13 +293,16 @@ class KalshiDemoClient:
         }
 
     def list_markets(self, limit: int = 100) -> dict:
-        return self._request("GET", f"/markets?limit={limit}")
+        return self._request("GET", f"/markets?limit={limit}",
+                             base_url=KALSHI_DEMO_READ_BASE)
 
     def get_market(self, ticker: str) -> dict:
-        return self._request("GET", f"/markets/{ticker}")
+        return self._request("GET", f"/markets/{ticker}",
+                             base_url=KALSHI_DEMO_READ_BASE)
 
     def get_orderbook(self, ticker: str) -> dict:
-        return self._request("GET", f"/markets/{ticker}/orderbook")
+        return self._request("GET", f"/markets/{ticker}/orderbook",
+                             base_url=KALSHI_DEMO_READ_BASE)
 
     def get_orders(self, limit: int = 100) -> dict:
         return self._request("GET", f"/portfolio/orders?limit={limit}")

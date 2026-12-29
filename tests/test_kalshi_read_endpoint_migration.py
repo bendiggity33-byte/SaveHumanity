@@ -160,3 +160,48 @@ def test_ingestion_records_read_host_and_passes_provenance(tmp_path):
     ok, reasons = market_provenance(conn, dict(market))
     assert ok, reasons
     conn.close()
+
+
+def test_arena_get_fallback_is_read_only_and_uses_dedicated_host(monkeypatch):
+    """The parallel client must migrate only GETs, never order mutations."""
+    import io
+    import urllib.error
+    import urllib.request
+
+    from savehumanity.arena_d6aa.config import Settings
+    from savehumanity.arena_d6aa.kalshi_client import KalshiDemoClient, KalshiError
+
+    shared = "https://demo-api.kalshi.co"
+    dedicated = "https://external-api-read.demo.kalshi.co"
+    client = KalshiDemoClient(Settings(http_base=shared, read_http_base=shared))
+    calls = []
+
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return b'{"markets": []}'
+
+    def opener(req, timeout):
+        calls.append(req.full_url)
+        if req.full_url.startswith(shared):
+            raise urllib.error.HTTPError(
+                req.full_url, 410, "moved", {},
+                io.BytesIO(b'{"error_code":"read_endpoint_moved"}'))
+        return Response()
+
+    monkeypatch.setattr(urllib.request, "urlopen", opener)
+    result = client.request("GET", "/trade-api/v2/markets", signed=False)
+    assert result == {"markets": []}
+    assert calls == [shared + "/trade-api/v2/markets", dedicated + "/trade-api/v2/markets"]
+
+    calls.clear()
+    with pytest.raises(KalshiError) as exc:
+        client.request("POST", "/trade-api/v2/portfolio/orders", body={}, signed=False)
+    assert exc.value.status == 410
+    # The fallback changed only the read base; the mutation anchor remains shared.
+    assert calls == [shared + "/trade-api/v2/portfolio/orders"]

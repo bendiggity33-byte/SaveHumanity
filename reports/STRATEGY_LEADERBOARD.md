@@ -43,3 +43,21 @@ _Generated 2026-12-29T02:51:59Z by `savehumanity/leaderboard.py` · trade-set SH
 - With the current demo book every strategy is PROVISIONAL. Ranks are ordering only and must not be used to promote or retire a strategy.
 - Settled-trade counts come from `trades.status` ∈ {closed, settled} with a recorded `pnl_usd`. Overdue resting trades are listed as exposure until a verified settlement or an exit path closes them (see reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md).
 - Gate counts come from `validation_gates` rows per signal. A trade with no gate rows is shown as `0/10` and is a data-quality flag, not a 0-gate pass.
+
+## Realized settlement replay pointer (session sh5b82e809, 2026-12-29)
+
+The board above is model-implied / recorded-exit based. Realized hold-to-settlement
+replay on the canonical DB now exists: `reports/SETTLEMENT_REPLAY__sh5b82e809.md`
+(frozen specs v1/v2 in `strategies_prereg/`).
+
+- v1 (Kalshi resolutions only): 0/243 settled — resolutions ingest captured zero
+  traded moneyline markets (FX crowding; fixed this session with per-series pulls).
+- v2 (+ ESPN finals): 17 settled signals = **5 distinct games**. Stored-BET ladder
+  replay: +$8.46 net on $11.92 cost, p=0.37. Grid (144 configs): 0 STABLE,
+  0 Bonferroni-significant. **No config is promotable at this n**; treat every
+  ROI figure here as provisional until ≥30 distinct settled games accumulate.
+
+**Update (post-live re-run, same session):** after the live cycle ingested 600
+KXNBAGAME resolutions, the frozen v2 replay settles 51 signals / 14 games (all S1):
+stored-BET net +$2.13 on $23.70 (p=0.83), grid 0 STABLE / 0 significant. The
+17-signal figures above are superseded; see `reports/SETTLEMENT_REPLAY__sh5b82e809.md`.

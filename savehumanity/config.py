@@ -21,11 +21,15 @@ KALSHI_DEMO_TRADE_BASE_URLS = [
     "https://external-api.demo.kalshi.co/trade-api/v2",
     "https://demo-api.kalshi.co/trade-api/v2",
 ]
-# Backwards-compatible union used by the URL guards and provenance checks.
-# Keep the trading host first: existing callers use [0] as their configured
-# base URL, while KalshiClient separately routes every GET to the read host.
+KALSHI_DEMO_SHARED_BASE_URLS = [
+    "https://demo-api.kalshi.co/trade-api/v2",
+]
+# Backwards-compatible union used by URL guards and provenance checks.  Read
+# first keeps legacy GET-only callers on a read-capable host; KalshiClient
+# separately derives the write counterpart for mutations.
 KALSHI_DEMO_BASE_URLS = list(dict.fromkeys(
-    KALSHI_DEMO_TRADE_BASE_URLS + KALSHI_DEMO_READ_BASE_URLS))
+    KALSHI_DEMO_READ_BASE_URLS + KALSHI_DEMO_TRADE_BASE_URLS
+    + KALSHI_DEMO_SHARED_BASE_URLS))
 KALSHI_DEMO_WS_URLS = [
     "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
     "wss://demo-api.kalshi.co/trade-api/ws/v2",
@@ -243,6 +247,13 @@ class Config:
         # on main ("Will the Nasdaq-100 be above 29989.99 at the end of
         # Dec 29, 2026...", 2,612 rows in the merged DB — all titles verified):
         "KXNASDAQ": "Finance",
+        # Fifth wave (session arena/2f20767d, 2026-12-29; titles verified
+        # in the stored demo DB audit): Truth Social endorsement counts,
+        # Mamdani executive-order counts, VoteHub approval thresholds,
+        # daily copper closes, Northstar snow totals, and Israeli league games.
+        "KXTRUMPENDORSEMENTS": "Politics", "KXMAMDANIEO": "Politics",
+        "KXTRUMPVH": "Politics", "KXCOPPERD": "Commodities",
+        "KXNORTHSTARSNOW": "Weather", "KXISRNLGAME": "Soccer",
     })
 
     @classmethod

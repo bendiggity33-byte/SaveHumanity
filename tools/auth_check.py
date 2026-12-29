@@ -27,10 +27,8 @@ def main() -> int:
     r = c.auth_check()                      # GET /portfolio/balance only
     out = {"status": r.status, "endpoint": r.endpoint, "detail": r.detail,
            "base": s.demo_base_url, "read_base": getattr(c, "read_base", None),
-           "demo_only": True,
-           "key_id_fingerprint": (s.kalshi_key_id[:4] + "…" +
-                                  str(len(s.kalshi_key_id)) + " chars")
-           if s.kalshi_key_id else "absent"}
+           "demo_only": True, "credentials_present": s.has_credentials,
+           "key_material_logged": False}
     print(json.dumps(out, indent=2))
     # publish a sanitized result so CI failures are diagnosable without logs
     from pathlib import Path
