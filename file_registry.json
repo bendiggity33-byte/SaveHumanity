@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2394,
+  "count": 2397,
   "files": [
     {
       "bytes": 359,
@@ -1506,6 +1506,13 @@
       "path": "data/gate_sweep__shf7b3867f.json",
       "sha256": "01e7c892051670cde7e8256be903588c05b0cdf3ebf06ba672a2020be5670ca4",
       "unique_id": "sh-01e7c892051670cd"
+    },
+    {
+      "bytes": 393653,
+      "logical_name": "data/gate_tournament__shD76EBAE8__payload.json",
+      "path": "data/gate_tournament__shD76EBAE8__payload.json",
+      "sha256": "a0bb8f2bb995fed85790ded200b9f2ff6557611e8885266aeee5ea162bf2c6bb",
+      "unique_id": "sh-a0bb8f2bb995fed8"
     },
     {
       "bytes": 19010,
@@ -6576,6 +6583,13 @@
       "unique_id": "sh-9a8bba4b69c10ae4"
     },
     {
+      "bytes": 171963,
+      "logical_name": "data/kalshi4_offline_replay__shD76EBAE8__payload.json",
+      "path": "data/kalshi4_offline_replay__shD76EBAE8__payload.json",
+      "sha256": "ca8b13e3ab8195a2c8eeffd55b761e392150dc908a07c4e7c400259279339fed",
+      "unique_id": "sh-ca8b13e3ab8195a2"
+    },
+    {
       "bytes": 197997,
       "logical_name": "data/latest_state_sh2state.json",
       "path": "data/latest_state_sh2state.json",
@@ -9220,6 +9234,13 @@
       "path": "reports/SESSION_2026-12-28__shc90b98dd__SIM_COVERAGE.md",
       "sha256": "9e6aa8a99aef578655901a548e6c5f675d4b539639fd66c3967fcfdcf1e7d94d",
       "unique_id": "sh-9e6aa8a99aef5786"
+    },
+    {
+      "bytes": 5092,
+      "logical_name": "reports/SESSION_2026-12-29__shD76EBAE8__ENDPOINT_VERIFICATION.md",
+      "path": "reports/SESSION_2026-12-29__shD76EBAE8__ENDPOINT_VERIFICATION.md",
+      "sha256": "3d09740d067ac9951973b0fd431f3681771c0e4cb3f19744eeb8f16a054e570b",
+      "unique_id": "sh-3d09740d067ac995"
     },
     {
       "bytes": 8755,
