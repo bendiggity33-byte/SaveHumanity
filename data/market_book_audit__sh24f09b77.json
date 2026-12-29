@@ -1,0 +1,187 @@
+{
+  "at_audit_time": {
+    "as_of": "2026-12-29T02:56:40.903331+00:00",
+    "close_time_counts": {
+      "close_time_future": 20971,
+      "close_time_passed": 16501
+    },
+    "valid_book_shape_and_close_future": 938,
+    "valid_book_shape_but_close_passed": 867,
+    "valid_book_shape_with_unknown_close": 0,
+    "warning": "Not a tradability verdict: exchange status and verified event linkage are separate."
+  },
+  "at_latest_retrieval": {
+    "as_of": "2026-12-28T07:02:42.171128+00:00",
+    "close_time_counts": {
+      "close_time_future": 28600,
+      "close_time_passed": 8872
+    },
+    "valid_book_shape_and_close_future": 1542,
+    "valid_book_shape_but_close_passed": 263,
+    "valid_book_shape_with_unknown_close": 0,
+    "warning": "Not a tradability verdict: exchange status and verified event linkage are separate."
+  },
+  "audit_schema": "sh24f09b77-market-book-v1",
+  "book_shape_counts": {
+    "ask_at_or_above_one": 7399,
+    "no_positive_ask": 28268,
+    "valid_two_sided_shape": 1805
+  },
+  "book_shape_examples": {
+    "ask_at_or_above_one": [
+      "KXMVEONEMISS-S2026VXD4NU4MR2CKL2NZ-DFW3VEBFS",
+      "KXMVEONEMISS-S2026R3NEU7MDSHTCTUV4-FFPE3N57Y",
+      "KXMVEONEMISS-S2026IYBT3KUYUSKTT3VI-SGEGTPDHB",
+      "KXMVEONEMISS-S2026QAMWPT7GAKLKSZNQ-W35BFLGT5",
+      "KXMVEONEMISS-S20263KCR22M5D4ONQMVL-4I43UK3OO"
+    ],
+    "no_positive_ask": [
+      "KXMVEONEMISS-S2026RZFNDI7FOVXV7R7Y-5ITAID75M",
+      "KXMVECROSSCATEGORY-S2026EBGEZHOCL5CMZEYD-KYB3P3YQF",
+      "KXMVECROSSCATEGORY-S2026WCGLHNPGHCY443II-IFTC6C7VX",
+      "KXMVECROSSCATEGORY-S2026O6VBAODHAMKPTXWS-RMXEINP3H",
+      "KXMVEONEMISS-S2026XIQJIAJSKIYPRW7X-BQWBRY5WP"
+    ],
+    "valid_two_sided_shape": [
+      "KXMVECROSSCATEGORY-S2026RM4VVW4D7RA2Z2KJ-AE5YVMPNM",
+      "KXQUICKSETTLE-25DEC26H1640-3",
+      "KXQUICKSETTLE-25DEC26H1640-2",
+      "KXNBAPTS-26DEC25MIABOS-BOSJTATUM0-40",
+      "KXNBA3PT-26DEC25MIABOS-BOSJTATUM0-7"
+    ]
+  },
+  "full_game_identity": {
+    "by_series": {
+      "KXNBAGAME": 108,
+      "KXNCAAFGAME": 50,
+      "KXNCAAMBGAME": 360,
+      "KXNCAAWBGAME": 338,
+      "KXNFLGAME": 68
+    },
+    "event_group_count": 462,
+    "leg_group_classification": {
+      "two_distinct_leg_candidates": 4,
+      "two_win_title_leg_candidates": 458
+    },
+    "leg_group_examples": {
+      "two_distinct_leg_candidates": [
+        {
+          "event_ticker": "KXNFLGAME-25SEP07MIAIND-DKCOPY",
+          "tickers": [
+            "KXNFLGAME-25SEP07MIAIND-DKCOPY-IND",
+            "KXNFLGAME-25SEP07MIAIND-DKCOPY-MIA"
+          ]
+        },
+        {
+          "event_ticker": "KXNFLGAME-25SEP07PITNYJ-DKCOPY",
+          "tickers": [
+            "KXNFLGAME-25SEP07PITNYJ-DKCOPY-NYJ",
+            "KXNFLGAME-25SEP07PITNYJ-DKCOPY-PIT"
+          ]
+        },
+        {
+          "event_ticker": "KXNFLGAME-25SEP07TBATL-DKCOPY",
+          "tickers": [
+            "KXNFLGAME-25SEP07TBATL-DKCOPY-ATL",
+            "KXNFLGAME-25SEP07TBATL-DKCOPY-TB"
+          ]
+        },
+        {
+          "event_ticker": "KXNFLGAME-25SEP04DALPHI-DKCOPY",
+          "tickers": [
+            "KXNFLGAME-25SEP04DALPHI-DKCOPY-DAL",
+            "KXNFLGAME-25SEP04DALPHI-DKCOPY-PHI"
+          ]
+        }
+      ],
+      "two_win_title_leg_candidates": [
+        {
+          "event_ticker": "KXNCAAMBGAME-26DEC29BRSTOHIO",
+          "tickers": [
+            "KXNCAAMBGAME-26DEC29BRSTOHIO-BRST",
+            "KXNCAAMBGAME-26DEC29BRSTOHIO-OHIO"
+          ]
+        },
+        {
+          "event_ticker": "KXNCAAMBGAME-26DEC29MI-DCMU",
+          "tickers": [
+            "KXNCAAMBGAME-26DEC29MI-DCMU-CMU",
+            "KXNCAAMBGAME-26DEC29MI-DCMU-MI-D"
+          ]
+        },
+        {
+          "event_ticker": "KXNBAGAME-26DEC29MILOKC",
+          "tickers": [
+            "KXNBAGAME-26DEC29MILOKC-MIL",
+            "KXNBAGAME-26DEC29MILOKC-OKC"
+          ]
+        },
+        {
+          "event_ticker": "KXNBAGAME-26DEC29HOULAL",
+          "tickers": [
+            "KXNBAGAME-26DEC29HOULAL-HOU",
+            "KXNBAGAME-26DEC29HOULAL-LAL"
+          ]
+        },
+        {
+          "event_ticker": "KXNCAAWBGAME-26DEC29INSTVALP",
+          "tickers": [
+            "KXNCAAWBGAME-26DEC29INSTVALP-INST",
+            "KXNCAAWBGAME-26DEC29INSTVALP-VALP"
+          ]
+        }
+      ]
+    },
+    "linked_rows_by_series": {
+      "KXNBAGAME": 70
+    },
+    "rows": 924,
+    "rows_with_game_id": 70,
+    "rows_with_moneyline_kind": 70,
+    "rows_with_side_team": 70,
+    "rows_without_game_id": 854,
+    "warning": "Leg candidates are not home/away verified without a sourced club-code map and exact event identity."
+  },
+  "generated_at": "2026-12-29T02:56:40.903331+00:00",
+  "identity_counts": {
+    "explicit_synthetic_seed_rows": 8,
+    "ticker_event_prefix_mismatch_synthetic": 4
+  },
+  "identity_examples": {
+    "ticker_event_prefix_mismatch_synthetic": [
+      {
+        "event_ticker": "SEEDPROP",
+        "ticker": "KXNRA-SEEDP001-PROP"
+      },
+      {
+        "event_ticker": "SEEDPROP",
+        "ticker": "KXNRA-SEEDP002-PROP"
+      },
+      {
+        "event_ticker": "SEEDPROP",
+        "ticker": "KXNRA-SEEDP025-PROP"
+      },
+      {
+        "event_ticker": "SEEDPROP",
+        "ticker": "KXNRA-SEEDP026-PROP"
+      }
+    ]
+  },
+  "internal_consistency_checks": "passed",
+  "latest_retrieval_age_hours_at_audit": 19.899647834102314,
+  "latest_retrieved_at": "2026-12-28T07:02:42.171128+00:00",
+  "legacy_simple_screen_pass_count": 1573,
+  "limitations": [
+    "markets has no exchange status column; close_time_passed is not a verified closed status.",
+    "A valid numeric book shape is not sufficient for order eligibility.",
+    "Full-game leg groups do not prove complementary YES/NO economics or home/away identity.",
+    "Stored quotes are stale unless latest_retrieval_age_hours_at_audit is acceptably small."
+  ],
+  "mode": "SQLite mode=ro + PRAGMA query_only; no network or orders",
+  "row_count": 37472,
+  "source_db": "data/savehumanity.db",
+  "source_db_sha256_after": "50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa",
+  "source_db_sha256_before": "50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa",
+  "source_db_unchanged": true,
+  "valid_two_sided_shape_count": 1805
+}

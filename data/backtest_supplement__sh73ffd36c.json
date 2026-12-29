@@ -1,0 +1,210 @@
+{
+ "pinnacle": {
+  "per_league_quality": {
+   "ATP Tour (singles)": {
+    "elo": 0.68101,
+    "diff": 0.65525,
+    "blend": 0.69283,
+    "margin": 0.69206,
+    "market_open": 0.5941,
+    "market_close": 0.59178
+   },
+   "MLB": {
+    "elo": 0.68484,
+    "diff": 0.68534,
+    "blend": 0.68458,
+    "margin": 0.68575,
+    "market_open": 0.68033,
+    "market_close": 0.68084
+   },
+   "NBA": {
+    "elo": 0.61349,
+    "diff": 0.61378,
+    "blend": 0.61734,
+    "margin": 0.62561,
+    "market_open": 0.58333,
+    "market_close": 0.57596
+   },
+   "NFL": {
+    "elo": 0.58955,
+    "diff": 0.63569,
+    "blend": 0.58948,
+    "margin": 0.56893,
+    "market_open": 0.55797,
+    "market_close": 0.55271
+   },
+   "NHL": {
+    "elo": 0.67367,
+    "diff": 0.67103,
+    "blend": 0.67114,
+    "margin": 0.67509,
+    "market_open": 0.65895,
+    "market_close": 0.65356
+   },
+   "WTA Tour (singles)": {
+    "elo": 0.68407,
+    "diff": 0.66006,
+    "blend": 0.70376,
+    "margin": 0.69848,
+    "market_open": 0.59604,
+    "market_close": 0.59308
+   }
+  },
+  "champion_per_league": {
+   "blend_shrunk_open|open|edge0.10|gates0.90": {
+    "ATP Tour (singles)": {
+     "n_bets": 262,
+     "roi_fee_adj": 0.0467,
+     "t": 0.36
+    },
+    "MLB": {
+     "n_bets": 0,
+     "roi_fee_adj": 0.0,
+     "t": 0.0
+    },
+    "NBA": {
+     "n_bets": 38,
+     "roi_fee_adj": -0.0498,
+     "t": -0.15
+    },
+    "NFL": {
+     "n_bets": 4,
+     "roi_fee_adj": -0.305,
+     "t": -0.41
+    },
+    "NHL": {
+     "n_bets": 0,
+     "roi_fee_adj": 0.0,
+     "t": 0.0
+    },
+    "WTA Tour (singles)": {
+     "n_bets": 249,
+     "roi_fee_adj": -0.0584,
+     "t": -0.47
+    }
+   },
+   "elo|open|edge0.10|gates1.00": {
+    "ATP Tour (singles)": {
+     "n_bets": 0,
+     "roi_fee_adj": 0.0,
+     "t": 0.0
+    },
+    "MLB": {
+     "n_bets": 130,
+     "roi_fee_adj": -0.0791,
+     "t": -0.79
+    },
+    "NBA": {
+     "n_bets": 113,
+     "roi_fee_adj": -0.0192,
+     "t": -0.14
+    },
+    "NFL": {
+     "n_bets": 39,
+     "roi_fee_adj": 0.0784,
+     "t": 0.31
+    },
+    "NHL": {
+     "n_bets": 137,
+     "roi_fee_adj": -0.0732,
+     "t": -0.6
+    },
+    "WTA Tour (singles)": {
+     "n_bets": 0,
+     "roi_fee_adj": 0.0,
+     "t": 0.0
+    }
+   },
+   "blend|open|edge0.03|gates0.75": {
+    "ATP Tour (singles)": {
+     "n_bets": 706,
+     "roi_fee_adj": -0.0162,
+     "t": -0.33
+    },
+    "MLB": {
+     "n_bets": 742,
+     "roi_fee_adj": 0.0041,
+     "t": 0.1
+    },
+    "NBA": {
+     "n_bets": 478,
+     "roi_fee_adj": -0.1104,
+     "t": -1.58
+    },
+    "NFL": {
+     "n_bets": 116,
+     "roi_fee_adj": -0.222,
+     "t": -1.85
+    },
+    "NHL": {
+     "n_bets": 482,
+     "roi_fee_adj": -0.0591,
+     "t": -1.02
+    },
+    "WTA Tour (singles)": {
+     "n_bets": 653,
+     "roi_fee_adj": -0.0584,
+     "t": -1.18
+    }
+   }
+  }
+ },
+ "sbr": {
+  "per_league_quality": {
+   "NBA": {
+    "elo": 0.62639,
+    "diff": 0.67437,
+    "blend": 0.62643,
+    "margin": 0.62612,
+    "market_open": 0.60567,
+    "market_close": 0.60094
+   },
+   "NFL": {
+    "elo": 0.64077,
+    "diff": 0.66993,
+    "blend": 0.64028,
+    "margin": 0.63995,
+    "market_open": 0.62349,
+    "market_close": 0.61297
+   }
+  },
+  "champion_per_league": {
+   "blend_shrunk_open|open|edge0.10|gates0.00": {
+    "NBA": {
+     "n_bets": 644,
+     "roi_fee_adj": 0.0525,
+     "t": 0.82
+    },
+    "NFL": {
+     "n_bets": 136,
+     "roi_fee_adj": 0.0828,
+     "t": 0.7
+    }
+   },
+   "blend_shrunk_open|open|edge0.10|gates0.90": {
+    "NBA": {
+     "n_bets": 594,
+     "roi_fee_adj": 0.0425,
+     "t": 0.7
+    },
+    "NFL": {
+     "n_bets": 127,
+     "roi_fee_adj": 0.0033,
+     "t": 0.03
+    }
+   },
+   "market_open|open|edge0.00|gates1.00": {
+    "NBA": {
+     "n_bets": 1167,
+     "roi_fee_adj": 0.0265,
+     "t": 1.76
+    },
+    "NFL": {
+     "n_bets": 162,
+     "roi_fee_adj": -0.0148,
+     "t": -0.34
+    }
+   }
+  }
+ }
+}

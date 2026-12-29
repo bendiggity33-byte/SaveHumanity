@@ -1,0 +1,309 @@
+match_id,sport,league,season,date,start_time_utc,home,away,home_score,away_score,result,open_home,open_draw,open_away,close_home,close_draw,close_away,open_prob_home,close_prob_home,close_prob_draw,close_prob_away,margin_pct,prob_move_pts,favorite,favorite_won
+OA1xkBXI,Soccer,2. Bundesliga,2024-2025,2024-08-02,2024-08-02T18:30:00Z,FC Koln,Hamburger SV,1,2,away,2.39,3.45,2.84,2.1,3.76,3.43,0.3946,0.4607,0.2573,0.282,3.37,6.61,home,False
+OWxD1lHO,Soccer,2. Bundesliga,2024-2025,2024-08-03,2024-08-03T11:00:00Z,Hertha Berlin,Paderborn,1,2,away,1.89,3.84,3.64,2.1,3.98,3.26,0.4972,0.4604,0.2429,0.2966,3.42,-3.67,home,False
+f5QUJVWh,Soccer,2. Bundesliga,2024-2025,2024-08-03,2024-08-03T11:00:00Z,Magdeburg,Elversberg,0,0,draw,1.86,3.84,3.76,2.27,3.66,3.14,0.5053,0.4268,0.2647,0.3085,3.22,-7.85,home,False
+fiod5WHa,Soccer,2. Bundesliga,2024-2025,2024-08-03,2024-08-03T11:00:00Z,Hannover,Regensburg,2,0,home,1.68,3.96,4.55,1.54,4.42,6.22,0.5576,0.6266,0.2183,0.1551,3.64,6.9,home,True
+zkVf7hmm,Soccer,2. Bundesliga,2024-2025,2024-08-03,2024-08-03T11:00:00Z,Karlsruher SC,Nurnberg,3,2,home,1.65,4.21,4.45,1.58,4.57,5.34,0.5673,0.6092,0.2106,0.1802,3.9,4.18,home,True
+EeIMLi2t,Soccer,2. Bundesliga,2024-2025,2024-08-03,2024-08-03T18:30:00Z,Schalke,Braunschweig,5,1,home,1.82,3.88,3.9,1.99,3.68,3.84,0.5166,0.4857,0.2626,0.2517,3.47,-3.09,home,True
+2Hl43AnC,Soccer,2. Bundesliga,2024-2025,2024-08-04,2024-08-04T11:30:00Z,Greuther Furth,Preussen Munster,3,1,home,1.79,3.8,4.11,2.05,3.93,3.44,0.5245,0.4722,0.2463,0.2814,3.3,-5.23,home,True
+SIOxI915,Soccer,2. Bundesliga,2024-2025,2024-08-04,2024-08-04T11:30:00Z,Ulm,Kaiserslautern,1,2,away,2.69,3.36,2.56,2.82,3.51,2.54,0.3507,0.3432,0.2757,0.381,3.32,-0.75,away,True
+vJqPCEPP,Soccer,2. Bundesliga,2024-2025,2024-08-04,2024-08-04T11:30:00Z,Darmstadt,Dusseldorf,0,2,away,2.57,3.42,2.65,3.19,3.65,2.24,0.3675,0.3032,0.265,0.4318,3.39,-6.43,away,True
+StuiCwhJ,Soccer,2. Bundesliga,2024-2025,2024-08-09,2024-08-09T16:30:00Z,Regensburg,Ulm,1,0,home,2.72,3.55,2.44,2.56,3.3,2.95,0.3471,0.3783,0.2935,0.3283,3.26,3.12,home,True
+h4pSHsOs,Soccer,2. Bundesliga,2024-2025,2024-08-09,2024-08-09T16:30:00Z,Kaiserslautern,Greuther Furth,2,2,draw,1.89,3.74,3.74,2.0,3.79,3.69,0.4973,0.4832,0.255,0.2619,3.49,-1.42,home,False
+IViLLjPF,Soccer,2. Bundesliga,2024-2025,2024-08-10,2024-08-10T11:00:00Z,Dusseldorf,Karlsruher SC,0,0,draw,1.89,3.84,3.64,1.97,3.82,3.76,0.4972,0.4903,0.2528,0.2569,3.54,-0.69,home,False
+YJ3eN30K,Soccer,2. Bundesliga,2024-2025,2024-08-10,2024-08-10T11:00:00Z,Nurnberg,Schalke,3,1,home,2.95,3.6,2.25,3.01,3.8,2.28,0.3194,0.3213,0.2545,0.4242,3.4,0.19,away,False
+tC1Aa08D,Soccer,2. Bundesliga,2024-2025,2024-08-10,2024-08-10T11:00:00Z,Elversberg,FC Koln,2,2,draw,3.32,3.73,2.03,3.94,4.11,1.85,0.2836,0.2446,0.2345,0.5209,3.77,-3.9,away,False
+CW9g3r9l,Soccer,2. Bundesliga,2024-2025,2024-08-10,2024-08-10T18:30:00Z,Hamburger SV,Hertha Berlin,1,1,draw,1.6,4.54,4.47,1.68,4.38,4.71,0.5847,0.5746,0.2204,0.205,3.59,-1.0,home,False
+KdD11Mw1,Soccer,2. Bundesliga,2024-2025,2024-08-11,2024-08-11T11:30:00Z,Paderborn,Darmstadt,3,1,home,1.78,3.9,4.04,1.91,3.89,3.95,0.5271,0.5064,0.2487,0.2449,3.38,-2.07,home,True
+MqxqEaN6,Soccer,2. Bundesliga,2024-2025,2024-08-11,2024-08-11T11:30:00Z,Preussen Munster,Hannover,0,0,draw,3.25,3.62,2.09,3.61,3.92,1.99,0.2896,0.2677,0.2466,0.4857,3.46,-2.19,away,False
+QHrzGLhf,Soccer,2. Bundesliga,2024-2025,2024-08-11,2024-08-11T11:30:00Z,Braunschweig,Magdeburg,1,3,away,2.48,3.29,2.84,2.54,3.61,2.75,0.3807,0.3806,0.2678,0.3516,3.43,-0.0,home,False
+800QQx7C,Soccer,2. Bundesliga,2024-2025,2024-08-23,2024-08-23T16:30:00Z,Hannover,Hamburger SV,1,0,home,2.17,3.8,2.97,2.65,3.69,2.6,0.4345,0.3653,0.2624,0.3723,3.3,-6.92,away,False
+zm2ISbx0,Soccer,2. Bundesliga,2024-2025,2024-08-23,2024-08-23T16:30:00Z,Karlsruher SC,Elversberg,3,2,home,1.62,4.28,4.65,1.71,4.34,4.53,0.5791,0.5645,0.2224,0.2131,3.6,-1.46,home,True
+IReyqKMt,Soccer,2. Bundesliga,2024-2025,2024-08-24,2024-08-24T11:00:00Z,Hertha Berlin,Regensburg,2,0,home,1.62,4.08,4.88,1.66,4.17,5.14,0.5784,0.581,0.2313,0.1877,3.68,0.27,home,True
+S2GROGyP,Soccer,2. Bundesliga,2024-2025,2024-08-24,2024-08-24T11:00:00Z,Greuther Furth,Paderborn,1,1,draw,2.27,3.68,2.87,2.53,3.79,2.65,0.4153,0.3813,0.2546,0.3641,3.65,-3.4,home,False
+lGJRqVt2,Soccer,2. Bundesliga,2024-2025,2024-08-24,2024-08-24T11:00:00Z,Preussen Munster,Kaiserslautern,0,1,away,2.76,3.59,2.38,2.74,3.63,2.54,0.3415,0.3529,0.2664,0.3807,3.41,1.14,away,True
+8xIwzspQ,Soccer,2. Bundesliga,2024-2025,2024-08-24,2024-08-24T18:30:00Z,FC Koln,Braunschweig,5,0,home,1.49,4.58,5.56,1.44,5.2,6.54,0.6276,0.668,0.185,0.1471,3.97,4.03,home,True
+n7mhuxM5,Soccer,2. Bundesliga,2024-2025,2024-08-25,2024-08-25T11:30:00Z,Ulm,Dusseldorf,1,2,away,4.15,3.86,1.78,3.6,3.41,2.16,0.2269,0.2686,0.2836,0.4477,3.4,4.17,away,True
+vL89UK7m,Soccer,2. Bundesliga,2024-2025,2024-08-25,2024-08-25T11:30:00Z,Darmstadt,Nurnberg,1,1,draw,2.06,3.72,3.24,2.07,3.61,3.66,0.4567,0.4675,0.2681,0.2644,3.33,1.08,home,False
+vsppsbig,Soccer,2. Bundesliga,2024-2025,2024-08-25,2024-08-25T11:30:00Z,Magdeburg,Schalke,2,2,draw,2.22,3.59,3.02,2.42,3.66,2.89,0.4249,0.4002,0.2646,0.3351,3.25,-2.47,home,False
+SGe0wGjI,Soccer,2. Bundesliga,2024-2025,2024-08-30,2024-08-30T16:30:00Z,Dusseldorf,Hannover,1,0,home,2.06,3.62,3.32,2.27,3.49,3.26,0.4567,0.4261,0.2772,0.2967,3.38,-3.06,home,True
+vs08wy8F,Soccer,2. Bundesliga,2024-2025,2024-08-30,2024-08-30T16:30:00Z,Regensburg,Greuther Furth,0,4,away,2.8,3.5,2.39,3.0,3.4,2.46,0.3365,0.3224,0.2845,0.3932,3.4,-1.41,away,True
+0Ug8yfLU,Soccer,2. Bundesliga,2024-2025,2024-08-31,2024-08-31T11:00:00Z,Hamburger SV,Preussen Munster,4,1,home,1.4,5.09,6.31,1.49,4.87,6.16,0.668,0.6461,0.1977,0.1563,3.88,-2.2,home,True
+A33XyOWA,Soccer,2. Bundesliga,2024-2025,2024-08-31,2024-08-31T11:00:00Z,Elversberg,Darmstadt,4,0,home,1.97,3.86,3.38,2.67,3.7,2.58,0.4777,0.3628,0.2618,0.3754,3.24,-11.5,away,False
+fgQ4JFGq,Soccer,2. Bundesliga,2024-2025,2024-08-31,2024-08-31T11:00:00Z,Nurnberg,Magdeburg,0,4,away,2.94,3.7,2.22,2.51,3.53,2.85,0.3206,0.3858,0.2744,0.3398,3.26,6.52,home,False
+jLJDHgod,Soccer,2. Bundesliga,2024-2025,2024-08-31,2024-08-31T18:30:00Z,Kaiserslautern,Hertha Berlin,3,4,away,1.81,4.04,3.76,2.27,3.77,3.04,0.5183,0.4257,0.2563,0.3179,3.47,-9.26,home,False
+llFOwp2b,Soccer,2. Bundesliga,2024-2025,2024-09-01,2024-09-01T11:30:00Z,Schalke,FC Koln,1,3,away,2.71,3.67,2.38,3.3,3.78,2.14,0.3476,0.2928,0.2556,0.4515,3.49,-5.48,away,True
+rF6aucw3,Soccer,2. Bundesliga,2024-2025,2024-09-01,2024-09-01T11:30:00Z,Braunschweig,Karlsruher SC,1,2,away,2.9,3.68,2.25,3.0,3.81,2.35,0.325,0.3264,0.257,0.4166,2.13,0.14,away,True
+tOBGu6Xo,Soccer,2. Bundesliga,2024-2025,2024-09-01,2024-09-01T11:30:00Z,Paderborn,Ulm,0,0,draw,1.53,4.28,5.5,1.59,4.46,5.43,0.6114,0.6063,0.2162,0.1775,3.73,-0.51,home,False
+hpQshzN8,Soccer,2. Bundesliga,2024-2025,2024-09-13,2024-09-13T16:30:00Z,Karlsruher SC,Schalke,2,0,home,1.85,3.92,3.69,2.05,3.83,3.44,0.5068,0.4692,0.2512,0.2796,3.96,-3.75,home,True
+jFQG4D6E,Soccer,2. Bundesliga,2024-2025,2024-09-13,2024-09-13T16:30:00Z,Preussen Munster,Paderborn,3,3,draw,3.73,3.87,1.86,3.27,3.8,2.13,0.2519,0.2945,0.2534,0.4521,3.85,4.25,away,False
+O8YUtAE7,Soccer,2. Bundesliga,2024-2025,2024-09-14,2024-09-14T11:00:00Z,Ulm,Nurnberg,1,2,away,2.09,3.61,3.27,2.23,3.42,3.41,0.4508,0.4337,0.2828,0.2836,3.41,-1.72,home,False
+QcOkjEiL,Soccer,2. Bundesliga,2024-2025,2024-09-14,2024-09-14T11:00:00Z,Hannover,Kaiserslautern,3,1,home,1.93,3.68,3.64,2.02,3.71,3.69,0.4867,0.478,0.2603,0.2617,3.56,-0.87,home,True
+UBvmWh0k,Soccer,2. Bundesliga,2024-2025,2024-09-14,2024-09-14T11:00:00Z,Darmstadt,Braunschweig,1,1,draw,1.66,4.06,4.58,2.0,3.66,3.8,0.5646,0.4824,0.2636,0.2539,3.64,-8.21,home,False
+pv3GyFxS,Soccer,2. Bundesliga,2024-2025,2024-09-14,2024-09-14T18:30:00Z,FC Koln,Magdeburg,1,2,away,1.5,4.48,5.54,1.43,5.24,6.72,0.6228,0.6731,0.1837,0.1432,3.89,5.03,home,False
+2gpMrWqe,Soccer,2. Bundesliga,2024-2025,2024-09-15,2024-09-15T11:30:00Z,Hertha Berlin,Dusseldorf,0,2,away,2.71,3.5,2.46,2.44,3.7,2.83,0.3477,0.3966,0.2615,0.3419,3.35,4.88,home,False
+fTtEphFr,Soccer,2. Bundesliga,2024-2025,2024-09-15,2024-09-15T11:30:00Z,Greuther Furth,Elversberg,0,0,draw,1.75,4.07,4.03,2.01,4.01,3.47,0.5364,0.4807,0.2409,0.2784,3.51,-5.58,home,False
+xxreUWU1,Soccer,2. Bundesliga,2024-2025,2024-09-15,2024-09-15T11:30:00Z,Hamburger SV,Regensburg,5,0,home,1.33,5.22,7.98,1.43,5.08,7.02,0.7035,0.6733,0.1895,0.1372,3.86,-3.02,home,True
+tp5ecVbl,Soccer,2. Bundesliga,2024-2025,2024-09-20,2024-09-20T16:30:00Z,Paderborn,Hannover,2,1,home,2.49,3.55,2.65,2.28,3.67,3.1,0.3786,0.4243,0.2636,0.3121,3.37,4.57,home,True
+xCb4e9T0,Soccer,2. Bundesliga,2024-2025,2024-09-20,2024-09-20T16:30:00Z,Schalke,Darmstadt,3,5,away,2.03,3.69,3.33,1.88,3.91,4.03,0.463,0.5135,0.2469,0.2396,3.58,5.05,home,False
+4nIo8nD6,Soccer,2. Bundesliga,2024-2025,2024-09-21,2024-09-21T11:00:00Z,Braunschweig,Greuther Furth,2,0,home,2.22,3.64,2.98,2.16,3.64,3.38,0.4247,0.4479,0.2658,0.2863,3.35,2.33,home,True
+QXvaHjjK,Soccer,2. Bundesliga,2024-2025,2024-09-21,2024-09-21T11:00:00Z,Nurnberg,Hertha Berlin,0,2,away,2.88,3.65,2.27,3.21,3.8,2.18,0.327,0.3015,0.2547,0.4439,3.34,-2.56,away,True
+pEJP2iyR,Soccer,2. Bundesliga,2024-2025,2024-09-21,2024-09-21T11:00:00Z,Dusseldorf,FC Koln,2,2,draw,2.45,3.56,2.69,3.2,3.71,2.21,0.3848,0.3021,0.2605,0.4374,3.45,-8.27,away,False
+z7QUBUDs,Soccer,2. Bundesliga,2024-2025,2024-09-21,2024-09-21T18:30:00Z,Kaiserslautern,Hamburger SV,2,2,draw,2.7,3.85,2.32,3.15,3.82,2.2,0.349,0.3071,0.2532,0.4397,3.38,-4.19,away,False
+0EBf6QsJ,Soccer,2. Bundesliga,2024-2025,2024-09-22,2024-09-22T11:30:00Z,Regensburg,Preussen Munster,0,3,away,2.37,3.56,2.8,2.34,3.56,3.08,0.3981,0.4137,0.2719,0.3143,3.29,1.57,home,False
+WYJwA8rf,Soccer,2. Bundesliga,2024-2025,2024-09-22,2024-09-22T11:30:00Z,Magdeburg,Karlsruher SC,2,2,draw,2.66,3.64,2.44,2.57,3.8,2.62,0.3545,0.3763,0.2545,0.3691,3.39,2.18,home,False
+px2CgmbD,Soccer,2. Bundesliga,2024-2025,2024-09-22,2024-09-22T11:30:00Z,Elversberg,Ulm,1,3,away,1.93,3.74,3.58,1.81,3.77,4.61,0.4866,0.534,0.2564,0.2097,3.47,4.74,home,False
+INLmOb34,Soccer,2. Bundesliga,2024-2025,2024-09-27,2024-09-27T16:30:00Z,Ulm,Braunschweig,3,1,home,2.34,3.41,2.96,2.74,3.29,2.73,0.4038,0.3525,0.2936,0.3538,3.52,-5.12,away,False
+WED02Hto,Soccer,2. Bundesliga,2024-2025,2024-09-27,2024-09-27T16:30:00Z,Greuther Furth,Dusseldorf,1,2,away,2.92,3.54,2.3,2.78,3.54,2.55,0.3232,0.3478,0.2731,0.3791,3.44,2.46,away,True
+WjVDBLJb,Soccer,2. Bundesliga,2024-2025,2024-09-28,2024-09-28T11:00:00Z,Darmstadt,Magdeburg,1,2,away,2.17,3.7,3.05,2.35,3.62,3.02,0.4352,0.412,0.2674,0.3206,3.29,-2.32,home,False
+n3D4KG2T,Soccer,2. Bundesliga,2024-2025,2024-09-28,2024-09-28T11:00:00Z,Regensburg,Kaiserslautern,0,0,draw,2.84,3.41,2.42,3.39,3.7,2.13,0.3326,0.2851,0.2612,0.4537,3.47,-4.75,away,False
+vHYL9alB,Soccer,2. Bundesliga,2024-2025,2024-09-28,2024-09-28T11:00:00Z,Hamburger SV,Paderborn,2,2,draw,1.72,4.48,3.88,1.89,3.99,3.85,0.5473,0.509,0.2411,0.2499,3.95,-3.83,home,False
+vwAdMxYG,Soccer,2. Bundesliga,2024-2025,2024-09-28,2024-09-28T18:30:00Z,Preussen Munster,Schalke,1,2,away,2.66,3.59,2.47,2.57,3.71,2.67,0.3549,0.3766,0.2609,0.3625,3.32,2.17,home,False
+AcIuQKYi,Soccer,2. Bundesliga,2024-2025,2024-09-29,2024-09-29T11:30:00Z,Hertha Berlin,Elversberg,1,4,away,1.84,4.01,3.73,1.86,4.08,3.96,0.5123,0.5193,0.2368,0.2439,3.53,0.71,home,False
+Ays5Dskn,Soccer,2. Bundesliga,2024-2025,2024-09-29,2024-09-29T11:30:00Z,FC Koln,Karlsruher SC,4,4,draw,1.64,4.26,4.62,1.51,4.9,6.0,0.5747,0.6411,0.1976,0.1613,3.3,6.64,home,False
+zqSU7wJN,Soccer,2. Bundesliga,2024-2025,2024-09-29,2024-09-29T11:30:00Z,Hannover,Nurnberg,2,0,home,1.56,4.33,5.26,1.46,4.89,6.74,0.6036,0.66,0.1971,0.143,3.78,5.64,home,True
+06wvZFHM,Soccer,2. Bundesliga,2024-2025,2024-10-04,2024-10-04T16:30:00Z,Paderborn,Regensburg,3,0,home,1.59,4.26,5.06,1.38,5.53,7.56,0.5926,0.6983,0.1743,0.1275,3.77,10.57,home,True
+htzWzxmA,Soccer,2. Bundesliga,2024-2025,2024-10-04,2024-10-04T16:30:00Z,Karlsruher SC,Darmstadt,3,3,draw,1.78,4.05,3.96,1.72,4.1,4.75,0.5294,0.5613,0.2355,0.2032,3.58,3.19,home,False
+4KgyFfQj,Soccer,2. Bundesliga,2024-2025,2024-10-05,2024-10-05T11:00:00Z,FC Koln,Ulm,2,0,home,1.37,5.06,7.27,1.31,5.79,9.35,0.6853,0.7319,0.1656,0.1025,4.3,4.66,home,True
+I5SHRX9d,Soccer,2. Bundesliga,2024-2025,2024-10-05,2024-10-05T11:00:00Z,Elversberg,Kaiserslautern,1,0,home,2.52,3.55,2.63,2.22,3.79,3.13,0.3748,0.4357,0.2552,0.309,3.38,6.09,home,True
+YDA4ky23,Soccer,2. Bundesliga,2024-2025,2024-10-05,2024-10-05T11:00:00Z,Nurnberg,Preussen Munster,3,2,home,2.47,3.63,2.83,2.73,3.57,2.58,0.3917,0.3543,0.2709,0.3748,3.4,-3.74,away,False
+pvFATgup,Soccer,2. Bundesliga,2024-2025,2024-10-05,2024-10-05T18:30:00Z,Schalke,Hertha Berlin,2,2,draw,2.28,3.8,3.01,2.34,3.82,2.91,0.4242,0.4138,0.2535,0.3327,3.28,-1.04,home,False
+2g2Log1S,Soccer,2. Bundesliga,2024-2025,2024-10-06,2024-10-06T11:30:00Z,Braunschweig,Hannover,2,0,home,2.99,3.46,2.3,3.27,3.45,2.29,0.316,0.2962,0.2808,0.423,3.23,-1.98,away,False
+6R8CmFWF,Soccer,2. Bundesliga,2024-2025,2024-10-06,2024-10-06T11:30:00Z,Magdeburg,Greuther Furth,2,2,draw,2.01,3.78,3.35,1.97,3.97,3.64,0.4691,0.4908,0.2436,0.2656,3.42,2.17,home,False
+dEtNxbIc,Soccer,2. Bundesliga,2024-2025,2024-10-06,2024-10-06T11:30:00Z,Dusseldorf,Hamburger SV,0,3,away,2.46,3.56,2.7,2.86,3.52,2.5,0.3843,0.3382,0.2748,0.3869,3.37,-4.61,away,True
+W8hitXOk,Soccer,2. Bundesliga,2024-2025,2024-10-18,2024-10-18T16:30:00Z,Darmstadt,FC Koln,5,1,home,3.69,4.29,1.79,3.64,4.0,1.96,0.255,0.2655,0.2416,0.493,3.49,1.05,away,False
+nqkSsp0f,Soccer,2. Bundesliga,2024-2025,2024-10-18,2024-10-18T16:30:00Z,Hertha Berlin,Braunschweig,3,1,home,1.82,3.94,3.91,1.91,3.9,3.93,0.5188,0.5061,0.2479,0.246,3.44,-1.27,home,True
+KUYo2Eo9,Soccer,2. Bundesliga,2024-2025,2024-10-19,2024-10-19T11:00:00Z,Hannover,Schalke,1,0,home,1.83,3.93,3.87,1.83,3.87,4.4,0.5159,0.5294,0.2504,0.2202,3.21,1.36,home,True
+l6GG589b,Soccer,2. Bundesliga,2024-2025,2024-10-19,2024-10-19T11:00:00Z,Regensburg,Dusseldorf,0,3,away,3.62,3.64,1.96,4.64,3.9,1.78,0.2603,0.2085,0.248,0.5435,3.37,-5.18,away,True
+r9D87Uvn,Soccer,2. Bundesliga,2024-2025,2024-10-19,2024-10-19T11:00:00Z,Preussen Munster,Elversberg,1,1,draw,2.4,3.81,2.64,2.64,3.71,2.59,0.3939,0.3662,0.2606,0.3732,3.44,-2.77,away,False
+6o5TuOU6,Soccer,2. Bundesliga,2024-2025,2024-10-19,2024-10-19T18:30:00Z,Kaiserslautern,Paderborn,3,0,home,2.35,3.6,2.81,3.13,3.65,2.27,0.4018,0.309,0.265,0.426,3.4,-9.28,away,False
+4rrbmRgU,Soccer,2. Bundesliga,2024-2025,2024-10-20,2024-10-20T11:30:00Z,Ulm,Karlsruher SC,0,1,away,2.88,3.51,2.34,3.79,3.65,2.01,0.3277,0.2548,0.2646,0.4805,3.53,-7.29,away,True
+EVjKq6Vs,Soccer,2. Bundesliga,2024-2025,2024-10-20,2024-10-20T11:30:00Z,Greuther Furth,Nurnberg,0,4,away,1.71,4.09,4.31,2.2,3.5,3.42,0.551,0.4402,0.2767,0.2832,3.27,-11.08,home,False
+hOt0vBg2,Soccer,2. Bundesliga,2024-2025,2024-10-20,2024-10-20T11:30:00Z,Hamburger SV,Magdeburg,3,1,home,1.58,4.58,4.72,1.7,4.25,4.69,0.5953,0.5674,0.227,0.2057,3.67,-2.8,home,True
+2iNWcH7k,Soccer,2. Bundesliga,2024-2025,2024-10-25,2024-10-25T16:30:00Z,Nurnberg,Regensburg,8,3,home,1.78,3.88,4.16,1.64,4.1,5.46,0.53,0.5881,0.2352,0.1766,3.68,5.81,home,True
+AL4P3nvB,Soccer,2. Bundesliga,2024-2025,2024-10-25,2024-10-25T16:30:00Z,FC Koln,Paderborn,1,2,away,1.63,4.44,4.47,1.51,4.69,6.27,0.5774,0.6399,0.206,0.1541,3.5,6.24,home,False
+UPyjK7Oi,Soccer,2. Bundesliga,2024-2025,2024-10-26,2024-10-26T11:00:00Z,Karlsruher SC,Hertha Berlin,1,3,away,2.15,4.0,2.9,2.21,3.89,3.08,0.4388,0.4375,0.2486,0.3139,3.42,-0.13,home,False
+r3AbGPNG,Soccer,2. Bundesliga,2024-2025,2024-10-26,2024-10-26T11:00:00Z,Elversberg,Hamburger SV,4,2,home,3.18,3.85,2.06,2.72,3.72,2.52,0.2968,0.3558,0.2602,0.384,3.33,5.9,away,False
+zw7jIog4,Soccer,2. Bundesliga,2024-2025,2024-10-26,2024-10-26T11:00:00Z,Schalke,Greuther Furth,3,4,away,1.98,3.85,3.37,1.96,3.7,3.94,0.4758,0.4933,0.2613,0.2454,3.43,1.75,home,False
+xWl4d4Wp,Soccer,2. Bundesliga,2024-2025,2024-10-26,2024-10-26T18:30:00Z,Dusseldorf,Kaiserslautern,3,4,away,1.82,3.85,4.0,1.74,3.98,4.76,0.5187,0.5547,0.2425,0.2028,3.61,3.6,home,False
+AHQvdex2,Soccer,2. Bundesliga,2024-2025,2024-10-27,2024-10-27T12:30:00Z,Magdeburg,Hannover,0,3,away,2.7,3.52,2.48,2.58,3.47,2.79,0.3502,0.3748,0.2787,0.3466,3.42,2.46,home,False
+Io8X1Q8N,Soccer,2. Bundesliga,2024-2025,2024-10-27,2024-10-27T12:30:00Z,Darmstadt,Ulm,1,1,draw,1.94,3.85,3.52,1.65,3.99,5.51,0.4866,0.5838,0.2414,0.1748,3.82,9.72,home,False
+Od8RJbU8,Soccer,2. Bundesliga,2024-2025,2024-10-27,2024-10-27T12:30:00Z,Braunschweig,Preussen Munster,1,1,draw,2.07,3.66,3.29,1.93,3.75,4.03,0.4556,0.5016,0.2582,0.2402,3.29,4.6,home,False
+rV6mPg6l,Soccer,2. Bundesliga,2024-2025,2024-11-01,2024-11-01T17:30:00Z,Ulm,Schalke,0,0,draw,2.72,3.44,2.5,2.75,3.21,2.79,0.3474,0.3518,0.3014,0.3468,3.36,0.44,home,False
+vc0dNXz1,Soccer,2. Bundesliga,2024-2025,2024-11-01,2024-11-01T17:30:00Z,Preussen Munster,Dusseldorf,1,0,home,3.02,3.71,2.18,3.79,3.65,2.01,0.3126,0.2548,0.2646,0.4805,3.53,-5.77,away,False
+Gfm6CGMr,Soccer,2. Bundesliga,2024-2025,2024-11-02,2024-11-02T12:00:00Z,Hannover,Karlsruher SC,2,1,home,2.09,3.67,3.27,1.97,3.71,3.89,0.4528,0.4908,0.2606,0.2486,3.42,3.8,home,True
+W4I3LB5D,Soccer,2. Bundesliga,2024-2025,2024-11-02,2024-11-02T12:00:00Z,Regensburg,Elversberg,1,0,home,3.37,3.76,2.01,4.44,3.85,1.82,0.2799,0.2177,0.2511,0.5312,3.44,-6.22,away,False
+pzuN8YL7,Soccer,2. Bundesliga,2024-2025,2024-11-02,2024-11-02T12:00:00Z,Greuther Furth,Darmstadt,1,5,away,2.29,3.62,2.88,2.8,3.72,2.45,0.4119,0.3454,0.2599,0.3947,3.41,-6.65,away,True
+jXR8WyEE,Soccer,2. Bundesliga,2024-2025,2024-11-02,2024-11-02T19:30:00Z,Hertha Berlin,FC Koln,0,1,away,3.13,3.91,2.06,2.76,3.69,2.5,0.3012,0.3506,0.2623,0.3871,3.33,4.94,away,True
+OKjEAfie,Soccer,2. Bundesliga,2024-2025,2024-11-03,2024-11-03T12:30:00Z,Paderborn,Braunschweig,0,0,draw,1.7,4.09,4.33,1.81,3.82,4.55,0.553,0.5343,0.2532,0.2125,3.4,-1.87,home,False
+dA6ZHxaL,Soccer,2. Bundesliga,2024-2025,2024-11-03,2024-11-03T12:30:00Z,Hamburger SV,Nurnberg,1,1,draw,1.45,5.05,5.73,1.7,4.29,4.52,0.6493,0.5642,0.2236,0.2122,4.26,-8.51,home,False
+naLHUFrR,Soccer,2. Bundesliga,2024-2025,2024-11-03,2024-11-03T12:30:00Z,Kaiserslautern,Magdeburg,2,2,draw,2.08,3.73,3.22,2.4,3.56,2.98,0.4538,0.4033,0.2719,0.3248,3.31,-5.05,home,False
+pUJDnl4C,Soccer,2. Bundesliga,2024-2025,2024-11-08,2024-11-08T17:30:00Z,Braunschweig,Hamburger SV,3,1,home,3.16,3.78,2.09,3.27,3.68,2.19,0.2987,0.2957,0.2628,0.4415,3.42,-0.3,away,False
+r5NdjW4m,Soccer,2. Bundesliga,2024-2025,2024-11-08,2024-11-08T17:30:00Z,Nurnberg,Kaiserslautern,0,0,draw,2.59,3.53,2.57,2.21,3.67,3.25,0.3648,0.4382,0.2639,0.298,3.27,7.34,home,False
+C0ejqFcK,Soccer,2. Bundesliga,2024-2025,2024-11-09,2024-11-09T12:00:00Z,FC Koln,Greuther Furth,1,0,home,1.34,5.48,7.4,1.36,5.77,7.74,0.7015,0.7085,0.167,0.1245,3.78,0.71,home,True
+jVQ4lAZa,Soccer,2. Bundesliga,2024-2025,2024-11-09,2024-11-09T12:00:00Z,Magdeburg,Ulm,0,0,draw,1.83,3.76,4.03,1.99,3.5,4.04,0.5153,0.4852,0.2759,0.239,3.58,-3.01,home,False
+rqnMwgLs,Soccer,2. Bundesliga,2024-2025,2024-11-09,2024-11-09T12:00:00Z,Darmstadt,Hertha Berlin,3,1,home,2.33,3.55,2.88,2.07,3.98,3.34,0.4056,0.4673,0.2431,0.2896,3.37,6.17,home,True
+vBuVyXkf,Soccer,2. Bundesliga,2024-2025,2024-11-09,2024-11-09T19:30:00Z,Dusseldorf,Paderborn,1,1,draw,2.04,3.8,3.26,2.19,3.53,3.42,0.4624,0.4423,0.2744,0.2832,3.23,-2.01,home,False
+COwwzBK6,Soccer,2. Bundesliga,2024-2025,2024-11-10,2024-11-10T12:30:00Z,Karlsruher SC,Preussen Munster,1,1,draw,1.67,4.23,4.45,1.78,4.05,4.4,0.5649,0.5423,0.2383,0.2194,3.6,-2.27,home,False
+WQgvYlkJ,Soccer,2. Bundesliga,2024-2025,2024-11-10,2024-11-10T12:30:00Z,Schalke,Regensburg,2,0,home,1.45,4.68,6.18,1.58,4.22,5.95,0.6475,0.6098,0.2283,0.1619,3.79,-3.77,home,True
+bXoQehsQ,Soccer,2. Bundesliga,2024-2025,2024-11-10,2024-11-10T12:30:00Z,Elversberg,Hannover,3,1,home,2.66,3.44,2.55,2.84,3.39,2.59,0.3551,0.3408,0.2855,0.3737,3.32,-1.43,away,False
+04Gll1uH,Soccer,2. Bundesliga,2024-2025,2024-11-22,2024-11-22T17:30:00Z,Paderborn,Nurnberg,3,2,home,1.75,4.05,4.11,2.0,3.86,3.65,0.5382,0.484,0.2508,0.2652,3.3,-5.42,home,True
+txiN20fA,Soccer,2. Bundesliga,2024-2025,2024-11-22,2024-11-22T17:30:00Z,Preussen Munster,FC Koln,0,1,away,4.38,4.23,1.67,4.47,4.02,1.78,0.2147,0.2163,0.2405,0.5432,3.43,0.16,away,True
+GGtoUulo,Soccer,2. Bundesliga,2024-2025,2024-11-23,2024-11-23T12:00:00Z,Dusseldorf,Elversberg,0,2,away,1.79,3.96,3.96,2.16,3.62,3.4,0.5252,0.448,0.2673,0.2846,3.33,-7.72,home,False
+YVTenuAT,Soccer,2. Bundesliga,2024-2025,2024-11-23,2024-11-23T12:00:00Z,Greuther Furth,Karlsruher SC,2,3,away,2.68,3.59,2.45,3.1,3.75,2.25,0.3521,0.3121,0.258,0.43,3.37,-4.0,away,True
+hGAStJXj,Soccer,2. Bundesliga,2024-2025,2024-11-23,2024-11-23T12:00:00Z,Hertha Berlin,Ulm,2,2,draw,1.7,3.95,4.57,1.54,4.41,6.28,0.5548,0.6272,0.219,0.1538,3.53,7.24,home,False
+vkSujNA4,Soccer,2. Bundesliga,2024-2025,2024-11-23,2024-11-23T12:00:00Z,Hannover,Darmstadt,1,2,away,1.88,3.75,3.84,2.05,3.74,3.58,0.5023,0.4715,0.2585,0.27,3.45,-3.08,home,False
+WOOXiqth,Soccer,2. Bundesliga,2024-2025,2024-11-23,2024-11-23T19:30:00Z,Hamburger SV,Schalke,2,2,draw,1.73,4.17,4.09,1.69,4.13,4.72,0.5441,0.5659,0.2315,0.2026,4.57,2.17,home,False
+nZgV0vPM,Soccer,2. Bundesliga,2024-2025,2024-11-24,2024-11-24T12:30:00Z,Regensburg,Magdeburg,0,1,away,3.45,3.67,2.02,3.88,3.7,1.98,0.2741,0.2495,0.2616,0.4889,3.31,-2.46,away,True
+pAcE4MPc,Soccer,2. Bundesliga,2024-2025,2024-11-24,2024-11-24T12:30:00Z,Kaiserslautern,Braunschweig,3,2,home,1.79,3.88,4.09,2.43,3.6,2.9,0.5266,0.3979,0.2686,0.3334,3.41,-12.87,home,True
+UL12an5F,Soccer,2. Bundesliga,2024-2025,2024-11-29,2024-11-29T17:30:00Z,Schalke,Kaiserslautern,0,3,away,2.09,3.76,3.46,2.12,3.63,3.49,0.463,0.4563,0.2665,0.2772,3.37,-0.67,home,False
+tMdrjrS1,Soccer,2. Bundesliga,2024-2025,2024-11-29,2024-11-29T17:30:00Z,Magdeburg,Hertha Berlin,1,3,away,2.25,3.72,2.89,2.6,3.69,2.64,0.4196,0.3718,0.262,0.3662,3.44,-4.77,home,False
+8SlUDoK8,Soccer,2. Bundesliga,2024-2025,2024-11-30,2024-11-30T12:00:00Z,Braunschweig,Regensburg,0,0,draw,1.57,4.17,5.41,1.67,4.01,5.37,0.6,0.5789,0.2411,0.18,3.44,-2.11,home,False
+W6V1eInp,Soccer,2. Bundesliga,2024-2025,2024-11-30,2024-11-30T12:00:00Z,FC Koln,Hannover,2,2,draw,1.73,3.94,4.37,1.79,3.76,4.79,0.545,0.5406,0.2574,0.202,3.34,-0.44,home,False
+lOH3cQZR,Soccer,2. Bundesliga,2024-2025,2024-11-30,2024-11-30T12:00:00Z,Elversberg,Paderborn,1,3,away,2.3,3.58,2.9,2.38,3.59,2.99,0.4106,0.4067,0.2696,0.3237,3.32,-0.39,home,False
+vXY9gdHd,Soccer,2. Bundesliga,2024-2025,2024-11-30,2024-11-30T19:30:00Z,Darmstadt,Preussen Munster,0,0,draw,1.75,4.37,3.87,1.76,3.94,4.7,0.5398,0.5491,0.2453,0.2056,3.48,0.93,home,False
+K68Zi4ck,Soccer,2. Bundesliga,2024-2025,2024-12-01,2024-12-01T12:30:00Z,Nurnberg,Dusseldorf,2,2,draw,2.74,3.57,2.42,2.31,3.43,3.24,0.3449,0.419,0.2822,0.2988,3.31,7.42,home,False
+d83f18z3,Soccer,2. Bundesliga,2024-2025,2024-12-01,2024-12-01T12:30:00Z,Karlsruher SC,Hamburger SV,1,3,away,2.58,3.56,2.58,2.34,3.8,2.92,0.367,0.4137,0.2548,0.3315,3.3,4.67,home,False
+lxcxCPlL,Soccer,2. Bundesliga,2024-2025,2024-12-01,2024-12-01T12:30:00Z,Ulm,Greuther Furth,1,1,draw,2.25,3.48,3.05,2.72,3.4,2.68,0.4194,0.3552,0.2842,0.3606,3.49,-6.42,away,False
+ADYi6fIa,Soccer,2. Bundesliga,2024-2025,2024-12-06,2024-12-06T17:30:00Z,Elversberg,Nurnberg,2,1,home,1.79,3.98,4.01,2.45,3.53,2.92,0.5274,0.3948,0.274,0.3312,3.39,-13.26,home,True
+UeIBQO3E,Soccer,2. Bundesliga,2024-2025,2024-12-06,2024-12-06T17:30:00Z,Paderborn,Schalke,2,4,away,1.91,3.85,3.61,1.76,4.02,4.57,0.4938,0.5486,0.2402,0.2113,3.58,5.48,home,False
+Eouq8Gmm,Soccer,2. Bundesliga,2024-2025,2024-12-07,2024-12-07T12:00:00Z,Greuther Furth,Hertha Berlin,2,1,home,2.69,3.62,2.43,3.14,3.75,2.23,0.3509,0.3081,0.258,0.4339,3.36,-4.27,away,False
+l0uP2LB7,Soccer,2. Bundesliga,2024-2025,2024-12-07,2024-12-07T12:00:00Z,Hannover,Ulm,3,2,home,1.53,4.17,5.83,1.61,4.04,5.94,0.6137,0.599,0.2387,0.1623,3.7,-1.48,home,True
+rRWa4YnC,Soccer,2. Bundesliga,2024-2025,2024-12-07,2024-12-07T12:00:00Z,Kaiserslautern,Karlsruher SC,3,1,home,2.6,3.55,2.55,2.65,3.54,2.67,0.3634,0.3648,0.2731,0.3621,3.44,0.14,home,True
+vgQ82CHO,Soccer,2. Bundesliga,2024-2025,2024-12-07,2024-12-07T19:30:00Z,Preussen Munster,Magdeburg,1,2,away,2.5,3.52,2.67,2.91,3.3,2.58,0.3778,0.3323,0.293,0.3748,3.43,-4.56,away,True
+Sl5IMF2t,Soccer,2. Bundesliga,2024-2025,2024-12-08,2024-12-08T12:30:00Z,Regensburg,FC Koln,0,1,away,7.16,5.01,1.38,6.4,4.6,1.51,0.1313,0.1508,0.2099,0.6393,3.59,1.96,away,True
+p8r863Cr,Soccer,2. Bundesliga,2024-2025,2024-12-08,2024-12-08T12:30:00Z,Dusseldorf,Braunschweig,5,0,home,1.78,3.82,4.19,1.79,3.75,4.76,0.5289,0.5396,0.2575,0.2029,3.54,1.07,home,True
+tzxH4sse,Soccer,2. Bundesliga,2024-2025,2024-12-08,2024-12-08T12:30:00Z,Hamburger SV,Darmstadt,2,2,draw,1.82,4.05,3.79,1.99,3.88,3.66,0.5182,0.4862,0.2494,0.2644,3.35,-3.2,home,False
+ELehZhnn,Soccer,2. Bundesliga,2024-2025,2024-12-13,2024-12-13T17:30:00Z,Hertha Berlin,Preussen Munster,1,2,away,1.68,4.13,4.4,1.66,4.1,5.3,0.5591,0.582,0.2357,0.1823,3.5,2.29,home,False
+hdjrHBWH,Soccer,2. Bundesliga,2024-2025,2024-12-13,2024-12-13T17:30:00Z,Karlsruher SC,Regensburg,4,2,home,1.41,4.95,6.62,1.44,4.77,7.3,0.6676,0.667,0.2014,0.1316,4.11,-0.06,home,True
+8rXmOSwo,Soccer,2. Bundesliga,2024-2025,2024-12-14,2024-12-14T12:00:00Z,Ulm,Hamburger SV,1,1,draw,4.01,3.83,1.82,4.17,3.76,1.89,0.2353,0.2317,0.257,0.5113,3.49,-0.35,away,False
+Moa0XWGb,Soccer,2. Bundesliga,2024-2025,2024-12-14,2024-12-14T12:00:00Z,Schalke,Dusseldorf,1,1,draw,2.6,3.45,2.6,2.5,3.57,2.83,0.3632,0.387,0.271,0.3419,3.35,2.39,home,False
+r1m9VAoB,Soccer,2. Bundesliga,2024-2025,2024-12-14,2024-12-14T12:00:00Z,Magdeburg,Paderborn,1,1,draw,2.48,3.53,2.69,2.49,3.43,2.94,0.381,0.3887,0.2822,0.3292,3.33,0.76,home,False
+dUdZIX15,Soccer,2. Bundesliga,2024-2025,2024-12-14,2024-12-14T19:30:00Z,Darmstadt,Kaiserslautern,5,1,home,2.27,3.76,2.84,1.93,3.79,3.96,0.4161,0.5008,0.255,0.2441,3.45,8.47,home,True
+Q9ljFk1U,Soccer,2. Bundesliga,2024-2025,2024-12-15,2024-12-15T12:30:00Z,Greuther Furth,Hannover,1,0,home,3.09,3.59,2.19,3.43,3.62,2.15,0.3057,0.2823,0.2674,0.4503,3.29,-2.34,away,False
+jRjHTlGN,Soccer,2. Bundesliga,2024-2025,2024-12-15,2024-12-15T12:30:00Z,Braunschweig,Elversberg,0,3,away,2.62,3.63,2.49,3.3,3.62,2.2,0.3605,0.2931,0.2672,0.4397,3.38,-6.74,away,True
+l4gRKgXh,Soccer,2. Bundesliga,2024-2025,2024-12-15,2024-12-15T12:30:00Z,FC Koln,Nurnberg,3,1,home,1.47,4.74,5.85,1.58,4.51,5.56,0.6404,0.6118,0.2143,0.1739,3.45,-2.86,home,True
+0xKZoWVi,Soccer,2. Bundesliga,2024-2025,2024-12-20,2024-12-20T17:30:00Z,Dusseldorf,Magdeburg,2,5,away,1.86,3.76,3.91,2.18,3.68,3.31,0.5075,0.4442,0.2632,0.2926,3.26,-6.33,home,False
+zJjVz6Nj,Soccer,2. Bundesliga,2024-2025,2024-12-20,2024-12-20T17:30:00Z,Elversberg,Schalke,1,4,away,2.06,3.72,3.27,2.15,3.73,3.32,0.4579,0.4496,0.2592,0.2912,3.44,-0.83,home,False
+IukbvuUr,Soccer,2. Bundesliga,2024-2025,2024-12-21,2024-12-21T12:00:00Z,Preussen Munster,Ulm,0,0,draw,1.97,3.55,3.69,2.25,3.25,3.55,0.4787,0.4299,0.2976,0.2725,3.38,-4.88,home,False
+Qq5atSaT,Soccer,2. Bundesliga,2024-2025,2024-12-21,2024-12-21T12:00:00Z,Paderborn,Karlsruher SC,1,2,away,2.12,3.69,3.16,2.16,3.66,3.36,0.4454,0.4478,0.2643,0.2879,3.38,0.25,home,False
+d4DrpA04,Soccer,2. Bundesliga,2024-2025,2024-12-21,2024-12-21T12:00:00Z,Hamburger SV,Greuther Furth,5,0,home,1.56,4.56,4.91,1.53,4.94,5.63,0.6025,0.6323,0.1958,0.1718,3.36,2.98,home,True
+jRYHb9Fc,Soccer,2. Bundesliga,2024-2025,2024-12-21,2024-12-21T19:30:00Z,Nurnberg,Braunschweig,1,0,home,2.0,3.6,3.55,1.67,4.24,4.98,0.4719,0.5783,0.2278,0.1939,3.55,10.64,home,True
+4UGjrlVG,Soccer,2. Bundesliga,2024-2025,2024-12-22,2024-12-22T12:30:00Z,Hannover,Hertha Berlin,0,0,draw,2.05,3.64,3.36,2.14,3.6,3.45,0.4601,0.4515,0.2684,0.2801,3.49,-0.86,home,False
+Am75xJbe,Soccer,2. Bundesliga,2024-2025,2024-12-22,2024-12-22T12:30:00Z,Regensburg,Darmstadt,2,1,home,3.51,3.95,1.91,4.84,4.04,1.72,0.2684,0.1995,0.239,0.5614,3.55,-6.88,away,False
+OvXPdmpA,Soccer,2. Bundesliga,2024-2025,2024-12-22,2024-12-22T12:30:00Z,Kaiserslautern,FC Koln,0,1,away,3.91,3.88,1.83,3.55,3.77,2.06,0.2413,0.2729,0.2569,0.4702,3.24,3.16,away,True
+OC8F3ecf,Soccer,2. Bundesliga,2024-2025,2025-01-17,2025-01-17T17:30:00Z,Regensburg,Hannover,0,1,away,4.79,4.71,1.56,4.11,3.44,2.0,0.1966,0.2353,0.2811,0.4836,3.4,3.87,away,True
+W2eEzcT7,Soccer,2. Bundesliga,2024-2025,2025-01-17,2025-01-17T17:30:00Z,Dusseldorf,Darmstadt,2,2,draw,2.26,3.63,2.93,2.46,3.56,2.89,0.4177,0.3934,0.2718,0.3348,3.34,-2.44,home,False
+IZolmzDD,Soccer,2. Bundesliga,2024-2025,2025-01-18,2025-01-18T12:00:00Z,Kaiserslautern,Ulm,2,1,home,1.63,4.05,4.93,2.02,3.54,3.72,0.577,0.4731,0.27,0.2569,4.64,-10.39,home,True
+UDF65HSs,Soccer,2. Bundesliga,2024-2025,2025-01-18,2025-01-18T12:00:00Z,Preussen Munster,Greuther Furth,2,1,home,2.32,3.56,2.88,2.32,3.33,3.31,0.407,0.4171,0.2906,0.2923,3.34,1.01,home,True
+bVOzBw5K,Soccer,2. Bundesliga,2024-2025,2025-01-18,2025-01-18T12:00:00Z,Braunschweig,Schalke,0,0,draw,2.98,3.85,2.15,3.31,3.63,2.19,0.3164,0.2921,0.2664,0.4415,3.42,-2.43,away,False
+b9m0b0LE,Soccer,2. Bundesliga,2024-2025,2025-01-18,2025-01-18T19:30:00Z,Hamburger SV,FC Koln,1,0,home,2.27,3.74,2.85,2.38,3.71,2.91,0.4161,0.4066,0.2608,0.3326,3.34,-0.95,home,True
+A9rtkdr1,Soccer,2. Bundesliga,2024-2025,2025-01-19,2025-01-19T12:30:00Z,Nurnberg,Karlsruher SC,2,1,home,2.36,3.72,2.73,1.9,3.91,3.96,0.4002,0.5087,0.2472,0.2441,3.46,10.85,home,True
+fys9dvjR,Soccer,2. Bundesliga,2024-2025,2025-01-19,2025-01-19T12:30:00Z,Paderborn,Hertha Berlin,1,2,away,2.0,4.15,3.15,2.23,3.69,3.18,0.4724,0.4337,0.2621,0.3042,3.39,-3.87,home,False
+j7SviIDl,Soccer,2. Bundesliga,2024-2025,2025-01-19,2025-01-19T12:30:00Z,Elversberg,Magdeburg,2,5,away,2.05,4.05,3.07,2.27,3.75,3.07,0.46,0.4265,0.2582,0.3153,3.29,-3.35,home,False
+nXjLG2ht,Soccer,2. Bundesliga,2024-2025,2025-01-24,2025-01-24T17:30:00Z,Magdeburg,Braunschweig,1,1,draw,1.9,3.74,3.76,1.52,4.51,6.49,0.4967,0.6364,0.2145,0.1491,3.37,13.98,home,False
+xbsdGYt0,Soccer,2. Bundesliga,2024-2025,2025-01-24,2025-01-24T17:30:00Z,Greuther Furth,Kaiserslautern,2,4,away,2.37,3.61,2.78,2.34,3.66,3.0,0.3986,0.4133,0.2643,0.3224,3.39,1.48,home,False
+6wZCCjtP,Soccer,2. Bundesliga,2024-2025,2025-01-25,2025-01-25T12:00:00Z,Schalke,Nurnberg,3,1,home,2.04,3.69,3.35,2.3,3.63,3.08,0.4626,0.4201,0.2662,0.3137,3.49,-4.25,home,True
+KbhINGlQ,Soccer,2. Bundesliga,2024-2025,2025-01-25,2025-01-25T12:00:00Z,Karlsruher SC,Dusseldorf,2,3,away,2.14,3.73,3.37,2.54,3.65,2.73,0.4527,0.3808,0.265,0.3543,3.4,-7.2,home,False
+dQ6N1ZR6,Soccer,2. Bundesliga,2024-2025,2025-01-25,2025-01-25T12:00:00Z,FC Koln,Elversberg,1,0,home,1.54,4.5,5.2,1.83,4.01,4.22,0.6104,0.5291,0.2415,0.2294,3.28,-8.13,home,True
+YPz5ECBC,Soccer,2. Bundesliga,2024-2025,2025-01-25,2025-01-25T19:30:00Z,Hertha Berlin,Hamburger SV,2,3,away,2.27,3.71,2.86,2.83,3.81,2.39,0.4157,0.3417,0.2538,0.4046,3.42,-7.4,away,True
+4WTlIfCm,Soccer,2. Bundesliga,2024-2025,2025-01-26,2025-01-26T12:30:00Z,Hannover,Preussen Munster,2,2,draw,1.63,3.96,5.11,1.67,3.95,5.49,0.5778,0.579,0.2448,0.1761,3.41,0.12,home,False
+hUgTEtNh,Soccer,2. Bundesliga,2024-2025,2025-01-26,2025-01-26T12:30:00Z,Ulm,Regensburg,5,1,home,1.8,3.53,4.47,2.12,3.23,3.96,0.5228,0.4563,0.2995,0.2443,3.38,-6.66,home,True
+hh0WaDdJ,Soccer,2. Bundesliga,2024-2025,2025-01-26,2025-01-26T12:30:00Z,Darmstadt,Paderborn,0,1,away,2.06,3.67,3.3,2.23,3.71,3.18,0.4576,0.4343,0.2611,0.3046,3.24,-2.32,home,False
+S665EXS9,Soccer,2. Bundesliga,2024-2025,2025-01-31,2025-01-31T17:30:00Z,Elversberg,Karlsruher SC,2,2,draw,2.21,3.71,2.96,2.12,3.78,3.37,0.4269,0.4566,0.2561,0.2873,3.3,2.97,home,False
+zX9DCBcM,Soccer,2. Bundesliga,2024-2025,2025-01-31,2025-01-31T17:30:00Z,Nurnberg,Darmstadt,1,0,home,2.33,3.53,2.88,2.54,3.48,2.84,0.405,0.3811,0.2781,0.3408,3.32,-2.39,home,True
+EqrxDKi5,Soccer,2. Bundesliga,2024-2025,2025-02-01,2025-02-01T12:00:00Z,Dusseldorf,Ulm,3,2,home,1.61,4.03,5.22,1.79,3.94,4.47,0.5855,0.5392,0.2449,0.2159,3.62,-4.64,home,True
+SKovTWs3,Soccer,2. Bundesliga,2024-2025,2025-02-01,2025-02-01T12:00:00Z,Regensburg,Hertha Berlin,2,0,home,4.06,3.82,1.81,4.52,3.79,1.82,0.2322,0.2139,0.255,0.5311,3.45,-1.84,away,False
+SUlh5Tkd,Soccer,2. Bundesliga,2024-2025,2025-02-01,2025-02-01T12:00:00Z,Braunschweig,FC Koln,1,2,away,4.4,3.95,1.72,4.37,3.64,1.88,0.214,0.221,0.2653,0.5137,3.55,0.7,away,True
+84j4Ggbc,Soccer,2. Bundesliga,2024-2025,2025-02-01,2025-02-01T19:30:00Z,Schalke,Magdeburg,2,5,away,2.56,3.07,2.93,2.41,3.52,2.99,0.3693,0.4015,0.2749,0.3236,3.35,3.22,home,False
+GA3Ihj6j,Soccer,2. Bundesliga,2024-2025,2025-02-02,2025-02-02T12:30:00Z,Paderborn,Greuther Furth,1,2,away,1.68,4.12,4.42,1.72,4.07,4.76,0.5593,0.5606,0.2369,0.2026,3.72,0.12,home,False
+K4op7kLq,Soccer,2. Bundesliga,2024-2025,2025-02-02,2025-02-02T12:30:00Z,Kaiserslautern,Preussen Munster,2,1,home,1.93,3.64,3.76,1.9,3.67,4.25,0.4894,0.509,0.2635,0.2275,3.41,1.96,home,True
+M9opBbMH,Soccer,2. Bundesliga,2024-2025,2025-02-02,2025-02-02T12:30:00Z,Hamburger SV,Hannover,2,2,draw,1.93,3.77,3.59,2.29,3.59,3.15,0.4879,0.4229,0.2697,0.3074,3.27,-6.51,home,False
+fe5LuAR8,Soccer,2. Bundesliga,2024-2025,2025-02-07,2025-02-07T17:30:00Z,Greuther Furth,Regensburg,2,1,home,1.68,3.99,4.67,1.92,3.6,4.28,0.5615,0.5046,0.2691,0.2263,3.23,-5.7,home,True
+lItHUqJ7,Soccer,2. Bundesliga,2024-2025,2025-02-07,2025-02-07T17:30:00Z,Preussen Munster,Hamburger SV,1,2,away,3.64,3.9,1.88,3.46,3.6,2.14,0.2584,0.2795,0.2686,0.4519,3.41,2.11,away,True
+d0wePlsS,Soccer,2. Bundesliga,2024-2025,2025-02-08,2025-02-08T12:00:00Z,Darmstadt,Elversberg,0,3,away,1.86,3.91,3.76,2.34,3.49,3.14,0.5075,0.414,0.2776,0.3085,3.24,-9.36,home,False
+ngp0YRJr,Soccer,2. Bundesliga,2024-2025,2025-02-08,2025-02-08T12:00:00Z,Magdeburg,Nurnberg,3,4,away,1.94,3.91,3.45,2.1,3.85,3.36,0.4858,0.4607,0.2513,0.288,3.35,-2.51,home,False
+rLw9W5le,Soccer,2. Bundesliga,2024-2025,2025-02-08,2025-02-08T12:00:00Z,Ulm,Paderborn,0,2,away,2.8,3.58,2.37,3.4,3.48,2.21,0.3374,0.2845,0.2779,0.4376,3.4,-5.3,away,True
+jNbUwldL,Soccer,2. Bundesliga,2024-2025,2025-02-08,2025-02-08T19:30:00Z,Hertha Berlin,Kaiserslautern,0,1,away,1.83,3.91,3.88,1.88,4.04,3.9,0.5155,0.5135,0.239,0.2475,3.58,-0.2,home,False
+0YqnRACF,Soccer,2. Bundesliga,2024-2025,2025-02-09,2025-02-09T12:30:00Z,FC Koln,Schalke,1,0,home,1.6,4.23,4.97,1.89,3.76,4.17,0.5882,0.5113,0.257,0.2317,3.49,-7.69,home,True
+SrUQJS4k,Soccer,2. Bundesliga,2024-2025,2025-02-09,2025-02-09T12:30:00Z,Karlsruher SC,Braunschweig,0,2,away,1.82,4.31,3.61,1.81,4.11,4.18,0.5191,0.5338,0.2351,0.2311,3.5,1.47,home,False
+lbIZH6Z1,Soccer,2. Bundesliga,2024-2025,2025-02-09,2025-02-09T12:30:00Z,Hannover,Dusseldorf,1,1,draw,2.13,3.48,3.33,1.99,3.73,3.79,0.4441,0.4858,0.2592,0.2551,3.45,4.17,home,False
+MqxBnIvg,Soccer,2. Bundesliga,2024-2025,2025-02-14,2025-02-14T17:30:00Z,Magdeburg,FC Koln,3,0,home,3.25,3.68,2.08,2.27,3.63,3.15,0.2902,0.4263,0.2666,0.3072,3.35,13.6,home,True
+xvNBjRuR,Soccer,2. Bundesliga,2024-2025,2025-02-14,2025-02-14T17:30:00Z,Paderborn,Preussen Munster,2,0,home,1.72,3.9,4.45,1.64,3.99,5.7,0.5472,0.5887,0.242,0.1694,3.58,4.15,home,True
+0Um2lvAt,Soccer,2. Bundesliga,2024-2025,2025-02-15,2025-02-15T12:00:00Z,Kaiserslautern,Hannover,0,0,draw,2.79,3.42,2.45,2.88,3.55,2.47,0.3385,0.3359,0.2725,0.3916,3.38,-0.26,away,False
+U9uJpd95,Soccer,2. Bundesliga,2024-2025,2025-02-15,2025-02-15T12:00:00Z,Braunschweig,Darmstadt,1,0,home,3.01,3.5,2.27,2.67,3.57,2.63,0.3139,0.3619,0.2707,0.3674,3.49,4.8,away,False
+Uy2jqqY0,Soccer,2. Bundesliga,2024-2025,2025-02-15,2025-02-15T12:00:00Z,Elversberg,Greuther Furth,2,0,home,1.79,3.96,3.96,1.67,4.16,5.05,0.5252,0.5773,0.2318,0.1909,3.72,5.21,home,True
+UDJ3hmBE,Soccer,2. Bundesliga,2024-2025,2025-02-15,2025-02-15T19:30:00Z,Dusseldorf,Hertha Berlin,2,1,home,2.25,3.6,2.98,2.34,3.68,3.0,0.4202,0.4139,0.2632,0.3229,3.24,-0.62,home,True
+O8YRrzvI,Soccer,2. Bundesliga,2024-2025,2025-02-16,2025-02-16T12:30:00Z,Regensburg,Hamburger SV,1,1,draw,5.09,4.23,1.59,5.72,4.31,1.59,0.185,0.1688,0.224,0.6072,3.58,-1.62,away,False
+dO3ro53l,Soccer,2. Bundesliga,2024-2025,2025-02-16,2025-02-16T12:30:00Z,Schalke,Karlsruher SC,2,1,home,2.15,3.69,3.09,1.93,3.83,3.92,0.4389,0.5009,0.2524,0.2466,3.43,6.2,home,True
+zkXjsN2D,Soccer,2. Bundesliga,2024-2025,2025-02-16,2025-02-16T12:30:00Z,Nurnberg,Ulm,2,0,home,1.78,3.76,4.31,2.01,3.62,3.84,0.5301,0.4811,0.2671,0.2518,3.42,-4.9,home,True
+2NLRDfwh,Soccer,2. Bundesliga,2024-2025,2025-02-21,2025-02-21T17:30:00Z,Hertha Berlin,Nurnberg,0,0,draw,2.04,3.9,3.48,1.93,3.8,3.96,0.4741,0.5012,0.2545,0.2443,3.38,2.71,home,False
+rD5haeOb,Soccer,2. Bundesliga,2024-2025,2025-02-21,2025-02-21T17:30:00Z,Hamburger SV,Kaiserslautern,3,0,home,1.69,4.19,4.33,1.72,3.93,4.99,0.5575,0.5611,0.2456,0.1934,3.62,0.35,home,True
+4Sg1cZhB,Soccer,2. Bundesliga,2024-2025,2025-02-22,2025-02-22T12:00:00Z,Karlsruher SC,Magdeburg,3,1,home,2.68,3.6,2.45,3.02,3.78,2.28,0.3523,0.3202,0.2558,0.4241,3.43,-3.22,away,False
+bkFzCY74,Soccer,2. Bundesliga,2024-2025,2025-02-22,2025-02-22T12:00:00Z,Ulm,Elversberg,0,0,draw,2.84,3.37,2.44,3.14,3.42,2.37,0.3326,0.3084,0.2831,0.4085,3.28,-2.42,away,False
+jcXsACxH,Soccer,2. Bundesliga,2024-2025,2025-02-22,2025-02-22T12:00:00Z,Preussen Munster,Regensburg,2,0,home,1.83,3.61,4.25,2.33,3.21,3.43,0.5161,0.4158,0.3018,0.2824,3.23,-10.04,home,True
+jqh9eDNN,Soccer,2. Bundesliga,2024-2025,2025-02-22,2025-02-22T19:30:00Z,Hannover,Paderborn,1,1,draw,2.1,3.43,3.45,2.18,3.54,3.43,0.4503,0.4442,0.2735,0.2823,3.27,-0.61,home,False
+ATYujioo,Soccer,2. Bundesliga,2024-2025,2025-02-23,2025-02-23T12:30:00Z,Greuther Furth,Braunschweig,3,0,home,2.06,3.63,3.35,2.05,3.62,3.72,0.4582,0.4723,0.2675,0.2603,3.29,1.41,home,True
+dMWZtE8U,Soccer,2. Bundesliga,2024-2025,2025-02-23,2025-02-23T12:30:00Z,FC Koln,Dusseldorf,1,1,draw,1.83,3.77,3.99,1.96,3.58,4.08,0.5144,0.4931,0.27,0.2369,3.46,-2.13,home,False
+zm2p1Hgn,Soccer,2. Bundesliga,2024-2025,2025-02-23,2025-02-23T12:30:00Z,Darmstadt,Schalke,2,0,home,2.05,3.67,3.34,2.25,3.56,3.25,0.4603,0.4302,0.2719,0.2979,3.3,-3.01,home,True
+CCLj8j7T,Soccer,2. Bundesliga,2024-2025,2025-02-28,2025-02-28T17:30:00Z,Dusseldorf,Greuther Furth,1,2,away,1.7,4.11,4.31,1.94,3.76,3.95,0.5531,0.4982,0.2571,0.2447,3.46,-5.48,home,False
+WGhHOBiA,Soccer,2. Bundesliga,2024-2025,2025-02-28,2025-02-28T17:30:00Z,Schalke,Preussen Munster,1,0,home,1.78,3.82,4.21,1.93,3.52,4.3,0.5294,0.5007,0.2745,0.2247,3.48,-2.87,home,True
+4MYiykyG,Soccer,2. Bundesliga,2024-2025,2025-03-01,2025-03-01T12:00:00Z,Braunschweig,Ulm,1,1,draw,2.18,3.39,3.27,2.47,3.3,3.08,0.433,0.3921,0.2935,0.3144,3.26,-4.09,home,False
+M1alHTqp,Soccer,2. Bundesliga,2024-2025,2025-03-01,2025-03-01T12:00:00Z,Nurnberg,Hannover,1,2,away,2.65,3.4,2.59,2.36,3.48,3.1,0.3568,0.4099,0.278,0.3121,3.37,5.31,home,False
+rHmcF7Ed,Soccer,2. Bundesliga,2024-2025,2025-03-01,2025-03-01T12:00:00Z,Kaiserslautern,Regensburg,3,0,home,1.58,4.23,5.18,1.61,4.07,5.86,0.5958,0.5987,0.2368,0.1645,3.75,0.29,home,True
+reCM2UUj,Soccer,2. Bundesliga,2024-2025,2025-03-01,2025-03-01T19:30:00Z,Karlsruher SC,FC Koln,1,0,home,3.08,3.68,2.16,3.63,3.61,2.08,0.3065,0.2666,0.2681,0.4653,3.33,-3.99,away,False
+ANuqwB63,Soccer,2. Bundesliga,2024-2025,2025-03-02,2025-03-02T12:30:00Z,Magdeburg,Darmstadt,4,1,home,2.12,3.77,3.11,1.96,3.86,3.77,0.4456,0.4932,0.2504,0.2564,3.45,4.75,home,True
+b3f9QXMc,Soccer,2. Bundesliga,2024-2025,2025-03-02,2025-03-02T12:30:00Z,Paderborn,Hamburger SV,2,0,home,2.56,3.54,2.59,2.31,3.65,3.05,0.3688,0.4184,0.2648,0.3169,3.47,4.96,home,True
+jJ8IMkMM,Soccer,2. Bundesliga,2024-2025,2025-03-02,2025-03-02T12:30:00Z,Elversberg,Hertha Berlin,4,0,home,2.22,3.75,2.92,2.4,3.52,3.01,0.4251,0.4034,0.275,0.3216,3.3,-2.18,home,True
+EyC4FSVg,Soccer,2. Bundesliga,2024-2025,2025-03-07,2025-03-07T17:30:00Z,Kaiserslautern,Elversberg,1,1,draw,2.41,3.53,2.77,3.0,3.65,2.34,0.3917,0.3222,0.2648,0.413,3.47,-6.96,away,False
+z9ePItLl,Soccer,2. Bundesliga,2024-2025,2025-03-07,2025-03-07T17:30:00Z,Darmstadt,Karlsruher SC,3,0,home,2.0,3.77,3.41,2.07,3.63,3.63,0.4724,0.4672,0.2664,0.2664,3.41,-0.52,home,True
+I9IeHl1s,Soccer,2. Bundesliga,2024-2025,2025-03-08,2025-03-08T12:00:00Z,Hertha Berlin,Schalke,1,2,away,1.95,3.79,3.51,1.85,3.85,4.3,0.4831,0.5234,0.2515,0.2252,3.28,4.03,home,False
+MPHQMAwK,Soccer,2. Bundesliga,2024-2025,2025-03-08,2025-03-08T12:00:00Z,Greuther Furth,Magdeburg,1,1,draw,2.79,3.66,2.34,3.13,3.6,2.29,0.3385,0.309,0.2687,0.4223,3.39,-2.95,away,False
+nkACD606,Soccer,2. Bundesliga,2024-2025,2025-03-08,2025-03-08T12:00:00Z,Ulm,FC Koln,0,1,away,3.77,3.64,1.93,3.61,3.33,2.19,0.2507,0.2679,0.2904,0.4416,3.39,1.72,away,True
+WzkYGKk1,Soccer,2. Bundesliga,2024-2025,2025-03-08,2025-03-08T19:30:00Z,Hamburger SV,Dusseldorf,4,1,home,1.78,4.07,3.91,1.7,4.1,4.88,0.5284,0.5672,0.2352,0.1976,3.71,3.88,home,True
+8fe7ZmNP,Soccer,2. Bundesliga,2024-2025,2025-03-09,2025-03-09T12:30:00Z,Regensburg,Paderborn,0,0,draw,3.95,3.64,1.88,5.47,3.91,1.68,0.2389,0.1768,0.2474,0.5758,3.38,-6.2,away,False
+rH3LBpVI,Soccer,2. Bundesliga,2024-2025,2025-03-09,2025-03-09T12:30:00Z,Preussen Munster,Nurnberg,0,1,away,2.9,3.35,2.41,2.82,3.34,2.63,0.3258,0.3429,0.2895,0.3676,3.42,1.7,away,True
+v1htFbKD,Soccer,2. Bundesliga,2024-2025,2025-03-09,2025-03-09T12:30:00Z,Hannover,Braunschweig,1,1,draw,1.6,4.05,5.28,1.79,3.82,4.67,0.5889,0.54,0.253,0.207,3.46,-4.89,home,False
+8vFUxNTH,Soccer,2. Bundesliga,2024-2025,2025-03-14,2025-03-14T17:30:00Z,Magdeburg,Hamburger SV,0,3,away,2.4,3.64,2.71,2.53,3.72,2.71,0.3929,0.3826,0.2602,0.3572,3.31,-1.03,home,False
+WYJ5rRat,Soccer,2. Bundesliga,2024-2025,2025-03-14,2025-03-14T17:30:00Z,Schalke,Hannover,1,2,away,2.56,3.35,2.71,2.25,3.59,3.22,0.3692,0.43,0.2695,0.3005,3.36,6.09,home,False
+0hznS5Fa,Soccer,2. Bundesliga,2024-2025,2025-03-15,2025-03-15T12:00:00Z,Dusseldorf,Regensburg,1,0,home,1.62,4.72,4.29,1.65,4.29,5.04,0.5811,0.5841,0.2247,0.1912,3.76,0.3,home,True
+UXR2ONEO,Soccer,2. Bundesliga,2024-2025,2025-03-15,2025-03-15T12:00:00Z,Paderborn,Kaiserslautern,5,3,home,1.98,3.09,4.31,1.75,4.05,4.62,0.4762,0.5522,0.2386,0.2092,3.48,7.61,home,True
+vaNDt5Uh,Soccer,2. Bundesliga,2024-2025,2025-03-15,2025-03-15T12:00:00Z,Elversberg,Preussen Munster,0,1,away,1.71,3.98,4.42,1.63,4.22,5.41,0.5505,0.5926,0.2289,0.1785,3.53,4.21,home,False
+hSWwURpm,Soccer,2. Bundesliga,2024-2025,2025-03-15,2025-03-15T19:30:00Z,FC Koln,Darmstadt,2,1,home,1.76,3.87,4.31,1.89,3.62,4.37,0.5367,0.5116,0.2671,0.2213,3.42,-2.51,home,True
+0EBMvqa5,Soccer,2. Bundesliga,2024-2025,2025-03-16,2025-03-16T12:30:00Z,Nurnberg,Greuther Furth,3,0,home,1.93,3.8,3.64,2.26,3.38,3.4,0.4906,0.4286,0.2866,0.2849,3.25,-6.21,home,True
+dKTfQqpC,Soccer,2. Bundesliga,2024-2025,2025-03-16,2025-03-16T12:30:00Z,Karlsruher SC,Ulm,0,0,draw,2.09,3.84,3.11,2.08,3.56,3.67,0.4512,0.4649,0.2716,0.2635,3.41,1.37,home,False
+llNxy1bU,Soccer,2. Bundesliga,2024-2025,2025-03-16,2025-03-16T12:30:00Z,Braunschweig,Hertha Berlin,1,5,away,3.17,3.59,2.15,3.33,3.33,2.31,0.2978,0.2906,0.2906,0.4189,3.35,-0.73,away,True
+2JovgZJF,Soccer,2. Bundesliga,2024-2025,2025-03-28,2025-03-28T17:30:00Z,Ulm,Darmstadt,2,1,home,2.93,3.34,2.39,3.32,3.29,2.34,0.3222,0.2917,0.2944,0.4139,3.25,-3.05,away,False
+40cne4qn,Soccer,2. Bundesliga,2024-2025,2025-03-28,2025-03-28T17:30:00Z,Hamburger SV,Elversberg,0,0,draw,1.82,3.95,3.9,1.85,3.96,4.12,0.5188,0.5219,0.2438,0.2343,3.58,0.3,home,False
+0SjegrEb,Soccer,2. Bundesliga,2024-2025,2025-03-29,2025-03-29T12:00:00Z,Hannover,Magdeburg,0,0,draw,2.05,3.76,3.26,2.51,3.76,2.71,0.46,0.3855,0.2574,0.3571,3.34,-7.44,home,False
+8hf3iMrB,Soccer,2. Bundesliga,2024-2025,2025-03-29,2025-03-29T12:00:00Z,Paderborn,FC Koln,1,2,away,2.44,3.48,2.76,2.06,3.5,3.8,0.3868,0.4693,0.2762,0.2544,3.43,8.25,home,False
+Ec5qXicd,Soccer,2. Bundesliga,2024-2025,2025-03-29,2025-03-29T12:00:00Z,Hertha Berlin,Karlsruher SC,3,1,home,1.83,3.96,3.79,1.68,3.96,5.35,0.5141,0.5753,0.2441,0.1807,3.47,6.11,home,True
+U5mWfek3,Soccer,2. Bundesliga,2024-2025,2025-03-29,2025-03-29T19:30:00Z,Kaiserslautern,Dusseldorf,3,1,home,2.37,3.51,2.84,2.32,3.64,3.06,0.3985,0.4174,0.2661,0.3165,3.26,1.9,home,True
+S0VIoiCk,Soccer,2. Bundesliga,2024-2025,2025-03-30,2025-03-30T11:30:00Z,Regensburg,Nurnberg,2,1,home,3.49,3.53,2.04,3.66,3.59,2.07,0.2703,0.264,0.2692,0.4668,3.49,-0.63,away,False
+St7yZDSq,Soccer,2. Bundesliga,2024-2025,2025-03-30,2025-03-30T11:30:00Z,Greuther Furth,Schalke,3,3,draw,2.68,3.43,2.54,2.69,3.43,2.69,0.3526,0.3592,0.2817,0.3592,3.5,0.66,,
+boumiDlS,Soccer,2. Bundesliga,2024-2025,2025-03-30,2025-03-30T11:30:00Z,Preussen Munster,Braunschweig,1,1,draw,2.26,3.33,3.17,2.06,3.46,3.86,0.4181,0.4697,0.2796,0.2507,3.35,5.16,home,False
+bskyzFET,Soccer,2. Bundesliga,2024-2025,2025-04-04,2025-04-04T16:30:00Z,Karlsruher SC,Hannover,1,0,home,2.66,3.43,2.56,3.01,3.51,2.4,0.3553,0.3214,0.2756,0.403,3.38,-3.39,away,False
+dUGiqBEq,Soccer,2. Bundesliga,2024-2025,2025-04-04,2025-04-04T16:30:00Z,Braunschweig,Paderborn,3,2,home,3.51,3.57,2.02,4.41,3.81,1.83,0.2688,0.2189,0.2534,0.5276,3.57,-4.98,away,False
+U1cKwcF4,Soccer,2. Bundesliga,2024-2025,2025-04-05,2025-04-05T11:00:00Z,Darmstadt,Greuther Furth,1,0,home,1.83,3.77,3.96,1.74,3.95,4.86,0.5135,0.556,0.2449,0.1991,3.36,4.25,home,True
+UJWCjgM9,Soccer,2. Bundesliga,2024-2025,2025-04-05,2025-04-05T11:00:00Z,Nurnberg,Hamburger SV,0,3,away,3.2,3.92,2.04,4.19,4.05,1.85,0.2954,0.2326,0.2406,0.5268,2.61,-6.28,away,True
+xS0SyypH,Soccer,2. Bundesliga,2024-2025,2025-04-05,2025-04-05T11:00:00Z,Dusseldorf,Preussen Munster,1,0,home,1.76,3.98,4.59,1.95,3.73,3.94,0.5477,0.4956,0.2591,0.2453,3.47,-5.21,home,True
+AasJuJph,Soccer,2. Bundesliga,2024-2025,2025-04-05,2025-04-05T18:30:00Z,FC Koln,Hertha Berlin,0,1,away,2.15,3.85,2.98,2.13,3.75,3.37,0.4386,0.4545,0.2582,0.2873,3.29,1.59,home,False
+QoQLlXjM,Soccer,2. Bundesliga,2024-2025,2025-04-06,2025-04-06T11:30:00Z,Magdeburg,Kaiserslautern,2,0,home,1.74,4.13,4.09,1.75,4.44,4.15,0.5415,0.5507,0.2171,0.2322,3.76,0.92,home,True
+UPu7Uhxi,Soccer,2. Bundesliga,2024-2025,2025-04-06,2025-04-06T11:30:00Z,Schalke,Ulm,2,1,home,1.91,3.94,3.57,1.88,3.82,4.13,0.4951,0.5135,0.2527,0.2338,3.58,1.84,home,True
+d6Y4hFic,Soccer,2. Bundesliga,2024-2025,2025-04-06,2025-04-06T11:30:00Z,Elversberg,Regensburg,6,0,home,1.38,4.81,7.57,1.36,5.21,9.4,0.6806,0.7114,0.1857,0.1029,3.36,3.07,home,True
+Iq50skqd,Soccer,2. Bundesliga,2024-2025,2025-04-11,2025-04-11T16:30:00Z,Hamburger SV,Braunschweig,2,4,away,1.48,4.67,5.84,1.39,5.36,7.84,0.6368,0.6961,0.1805,0.1234,3.35,5.93,home,False
+vXb21AzS,Soccer,2. Bundesliga,2024-2025,2025-04-11,2025-04-11T16:30:00Z,Greuther Furth,FC Koln,1,1,draw,3.5,3.61,2.02,3.63,3.74,2.04,0.2701,0.2667,0.2588,0.4745,3.31,-0.34,away,False
+Ai7o5hy3,Soccer,2. Bundesliga,2024-2025,2025-04-12,2025-04-12T11:00:00Z,Hannover,Elversberg,1,3,away,2.09,3.61,3.28,2.47,3.58,2.86,0.4512,0.3916,0.2702,0.3382,3.38,-5.96,home,False
+bHuZelbk,Soccer,2. Bundesliga,2024-2025,2025-04-12,2025-04-12T11:00:00Z,Hertha Berlin,Darmstadt,1,1,draw,2.02,3.7,3.4,2.08,3.74,3.52,0.4673,0.4658,0.259,0.2752,3.22,-0.15,home,False
+pALTHVK8,Soccer,2. Bundesliga,2024-2025,2025-04-12,2025-04-12T11:00:00Z,Ulm,Magdeburg,1,0,home,3.18,3.49,2.18,3.28,3.61,2.21,0.2967,0.2947,0.2678,0.4375,3.44,-0.2,away,False
+4ErsfSS1,Soccer,2. Bundesliga,2024-2025,2025-04-12,2025-04-12T18:30:00Z,Kaiserslautern,Nurnberg,1,2,away,2.32,3.57,2.89,1.79,4.16,4.23,0.4077,0.5395,0.2322,0.2283,3.55,13.18,home,False
+6J0f3W5F,Soccer,2. Bundesliga,2024-2025,2025-04-13,2025-04-13T11:30:00Z,Paderborn,Dusseldorf,1,2,away,1.82,3.9,3.94,1.65,4.16,5.27,0.5185,0.5849,0.232,0.1831,3.62,6.64,home,False
+j9m1aN4s,Soccer,2. Bundesliga,2024-2025,2025-04-13,2025-04-13T11:30:00Z,Preussen Munster,Karlsruher SC,1,1,draw,2.42,3.4,2.84,2.15,3.56,3.46,0.39,0.4494,0.2714,0.2792,3.5,5.93,home,False
+nysAc1Zg,Soccer,2. Bundesliga,2024-2025,2025-04-13,2025-04-13T11:30:00Z,Regensburg,Schalke,2,0,home,3.64,3.57,1.97,4.16,3.81,1.88,0.2586,0.2323,0.2536,0.514,3.48,-2.63,away,False
+beSqAvJa,Soccer,2. Bundesliga,2024-2025,2025-04-19,2025-04-19T11:00:00Z,Elversberg,Dusseldorf,1,1,draw,2.02,3.74,3.39,1.89,3.94,3.97,0.4682,0.5113,0.2453,0.2434,3.48,4.31,home,False
+jq4AQa3t,Soccer,2. Bundesliga,2024-2025,2025-04-19,2025-04-19T11:00:00Z,Braunschweig,Kaiserslautern,2,0,home,2.62,3.41,2.61,2.66,3.53,2.66,0.3607,0.3632,0.2737,0.3632,3.52,0.24,,
+v5zh8ImC,Soccer,2. Bundesliga,2024-2025,2025-04-19,2025-04-19T11:00:00Z,Nurnberg,Paderborn,2,3,away,2.73,3.5,2.46,3.55,3.91,2.01,0.346,0.2722,0.2471,0.4807,3.5,-7.39,away,True
+jVOyC0lm,Soccer,2. Bundesliga,2024-2025,2025-04-19,2025-04-19T18:30:00Z,Schalke,Hamburger SV,2,2,draw,2.89,3.68,2.27,3.07,3.84,2.24,0.327,0.3155,0.2522,0.4323,3.26,-1.15,away,False
+6cm5HMQP,Soccer,2. Bundesliga,2024-2025,2025-04-20,2025-04-20T11:30:00Z,Karlsruher SC,Greuther Furth,1,0,home,2.02,3.68,3.42,2.5,3.52,2.87,0.4674,0.3874,0.2751,0.3375,3.25,-8.0,home,True
+CIYa6dIO,Soccer,2. Bundesliga,2024-2025,2025-04-20,2025-04-20T11:30:00Z,Magdeburg,Regensburg,3,0,home,1.4,4.93,6.91,1.38,5.44,7.7,0.6727,0.6979,0.177,0.1251,3.83,2.52,home,True
+KluIeu46,Soccer,2. Bundesliga,2024-2025,2025-04-20,2025-04-20T11:30:00Z,FC Koln,Preussen Munster,3,1,home,1.53,4.31,5.69,1.43,5.13,6.97,0.6158,0.6739,0.1878,0.1383,3.77,5.81,home,True
+b97IOwYh,Soccer,2. Bundesliga,2024-2025,2025-04-20,2025-04-20T11:30:00Z,Ulm,Hertha Berlin,2,3,away,3.28,3.42,2.16,3.26,3.44,2.29,0.2876,0.2966,0.2811,0.4223,3.41,0.91,away,True
+vieJgJYI,Soccer,2. Bundesliga,2024-2025,2025-04-20,2025-04-20T11:30:00Z,Darmstadt,Hannover,3,1,home,2.34,3.4,2.96,2.2,3.65,3.28,0.4034,0.4399,0.2651,0.295,3.34,3.64,home,True
+EoH0yHHb,Soccer,2. Bundesliga,2024-2025,2025-04-25,2025-04-25T16:30:00Z,Greuther Furth,Ulm,0,1,away,2.18,3.41,3.25,2.14,3.45,3.63,0.4329,0.4525,0.2807,0.2668,3.26,1.96,home,False
+KrK8ZfnB,Soccer,2. Bundesliga,2024-2025,2025-04-25,2025-04-25T16:30:00Z,Hertha Berlin,Magdeburg,1,1,draw,2.16,3.77,3.01,2.35,3.97,2.81,0.4366,0.4118,0.2438,0.3444,3.33,-2.48,home,False
+CtamSCvo,Soccer,2. Bundesliga,2024-2025,2025-04-26,2025-04-26T11:00:00Z,Preussen Munster,Darmstadt,1,1,draw,2.94,3.4,2.35,2.98,3.76,2.31,0.3209,0.3244,0.2571,0.4185,3.44,0.35,away,False
+IJNiwwmn,Soccer,2. Bundesliga,2024-2025,2025-04-26,2025-04-26T11:00:00Z,Paderborn,Elversberg,1,1,draw,2.0,3.74,3.43,2.26,3.69,3.12,0.4722,0.4279,0.2621,0.31,3.4,-4.42,home,False
+SlszjGWi,Soccer,2. Bundesliga,2024-2025,2025-04-26,2025-04-26T11:00:00Z,Regensburg,Braunschweig,1,1,draw,2.79,3.29,2.53,2.85,3.46,2.54,0.3389,0.3395,0.2796,0.3809,3.36,0.06,away,False
+KOeRMH25,Soccer,2. Bundesliga,2024-2025,2025-04-26,2025-04-26T18:30:00Z,Dusseldorf,Nurnberg,3,3,draw,1.84,3.77,3.96,1.76,3.97,4.59,0.5121,0.5474,0.2427,0.2099,3.79,3.53,home,False
+27mrJZ1U,Soccer,2. Bundesliga,2024-2025,2025-04-27,2025-04-27T11:30:00Z,Hannover,FC Koln,1,0,home,2.58,3.38,2.66,3.78,3.86,1.96,0.3659,0.2559,0.2506,0.4935,3.38,-11.0,away,False
+6ufZKeXH,Soccer,2. Bundesliga,2024-2025,2025-04-27,2025-04-27T11:30:00Z,Hamburger SV,Karlsruher SC,1,2,away,1.5,4.76,5.39,1.52,4.92,5.71,0.6276,0.6349,0.1961,0.169,3.63,0.73,home,False
+tb8HXYGN,Soccer,2. Bundesliga,2024-2025,2025-04-27,2025-04-27T11:30:00Z,Kaiserslautern,Schalke,2,1,home,2.24,3.62,2.97,1.84,4.08,4.06,0.4214,0.5252,0.2368,0.238,3.49,10.38,home,True
+0zJAk7x9,Soccer,2. Bundesliga,2024-2025,2025-05-02,2025-05-02T16:30:00Z,Schalke,Paderborn,0,2,away,2.76,3.54,2.42,4.14,4.12,1.82,0.3424,0.2337,0.2348,0.5315,3.37,-10.88,away,True
+j5ckrPUr,Soccer,2. Bundesliga,2024-2025,2025-05-02,2025-05-02T16:30:00Z,Magdeburg,Preussen Munster,0,5,away,1.62,4.26,4.76,1.46,4.9,6.79,0.5812,0.6609,0.1969,0.1421,3.63,7.98,home,False
+6FArnYVG,Soccer,2. Bundesliga,2024-2025,2025-05-03,2025-05-03T11:00:00Z,Darmstadt,Hamburger SV,0,4,away,2.99,3.82,2.16,3.23,3.85,2.15,0.3158,0.2993,0.2511,0.4496,3.45,-1.65,away,True
+fcf6vsU7,Soccer,2. Bundesliga,2024-2025,2025-05-03,2025-05-03T11:00:00Z,Ulm,Hannover,1,2,away,2.96,3.33,2.37,2.64,3.57,2.66,0.3187,0.366,0.2707,0.3633,3.48,4.73,home,False
+nXjbt3ae,Soccer,2. Bundesliga,2024-2025,2025-05-03,2025-05-03T11:00:00Z,Braunschweig,Dusseldorf,2,2,draw,2.3,3.63,2.86,2.92,3.54,2.45,0.4102,0.3315,0.2734,0.3951,3.31,-7.87,away,False
+02urlf14,Soccer,2. Bundesliga,2024-2025,2025-05-03,2025-05-03T18:30:00Z,FC Koln,Regensburg,1,1,draw,1.32,5.41,8.16,1.2,7.18,14.23,0.7114,0.7991,0.1335,0.0674,4.29,8.77,home,False
+CExGTPFk,Soccer,2. Bundesliga,2024-2025,2025-05-04,2025-05-04T11:30:00Z,Karlsruher SC,Kaiserslautern,2,2,draw,2.32,3.65,2.82,2.55,3.74,2.67,0.4068,0.3792,0.2586,0.3622,3.41,-2.75,home,False
+YTQOR3p2,Soccer,2. Bundesliga,2024-2025,2025-05-04,2025-05-04T11:30:00Z,Hertha Berlin,Greuther Furth,1,0,home,1.75,4.57,3.72,1.94,4.02,3.69,0.5396,0.4979,0.2403,0.2618,3.52,-4.16,home,True
+fZBJmo7L,Soccer,2. Bundesliga,2024-2025,2025-05-04,2025-05-04T11:30:00Z,Nurnberg,Elversberg,1,3,away,3.53,3.81,1.94,4.69,4.36,1.68,0.2669,0.2055,0.221,0.5735,3.78,-6.15,away,True
+ELkE7ubf,Soccer,2. Bundesliga,2024-2025,2025-05-09,2025-05-09T16:30:00Z,Preussen Munster,Hertha Berlin,2,0,home,2.6,3.79,2.43,2.74,3.88,2.43,0.3628,0.3529,0.2492,0.3979,3.42,-1.0,away,False
+MNAZEN5K,Soccer,2. Bundesliga,2024-2025,2025-05-09,2025-05-09T16:30:00Z,Nurnberg,FC Koln,1,2,away,3.42,3.82,1.97,7.35,5.0,1.43,0.2754,0.1314,0.1932,0.6754,3.54,-14.4,away,True
+AZ3liKDD,Soccer,2. Bundesliga,2024-2025,2025-05-10,2025-05-10T11:00:00Z,Elversberg,Braunschweig,3,0,home,1.61,4.25,4.86,1.51,4.59,6.51,0.5848,0.6406,0.2108,0.1486,3.37,5.59,home,True
+E7Augtq1,Soccer,2. Bundesliga,2024-2025,2025-05-10,2025-05-10T11:00:00Z,Paderborn,Magdeburg,2,1,home,2.02,3.82,3.32,1.83,4.14,4.03,0.4679,0.5274,0.2331,0.2395,3.61,5.95,home,True
+zgXh2pME,Soccer,2. Bundesliga,2024-2025,2025-05-10,2025-05-10T11:00:00Z,Dusseldorf,Schalke,2,0,home,2.11,3.69,3.2,1.85,4.24,3.9,0.4482,0.5234,0.2284,0.2483,3.28,7.52,home,True
+M9V00OjR,Soccer,2. Bundesliga,2024-2025,2025-05-10,2025-05-10T18:30:00Z,Hamburger SV,Ulm,6,1,home,1.35,5.13,7.89,1.37,5.68,7.71,0.6972,0.7048,0.17,0.1252,3.57,0.76,home,True
+6en691Ts,Soccer,2. Bundesliga,2024-2025,2025-05-11,2025-05-11T11:30:00Z,Kaiserslautern,Darmstadt,2,1,home,2.2,3.69,3.0,2.0,4.16,3.42,0.4293,0.4841,0.2328,0.2831,3.28,5.49,home,True
+AmqN5JS6,Soccer,2. Bundesliga,2024-2025,2025-05-11,2025-05-11T11:30:00Z,Regensburg,Karlsruher SC,2,2,draw,3.12,3.53,2.2,3.76,3.76,1.95,0.3028,0.2546,0.2546,0.4909,4.47,-4.83,away,False
+tfCXf2El,Soccer,2. Bundesliga,2024-2025,2025-05-11,2025-05-11T11:30:00Z,Hannover,Greuther Furth,1,1,draw,2.02,4.02,3.19,2.2,3.77,3.18,0.4682,0.4395,0.2565,0.304,3.43,-2.87,home,False
+4UEN5vp4,Soccer,2. Bundesliga,2024-2025,2025-05-18,2025-05-18T13:30:00Z,Braunschweig,Nurnberg,1,4,away,1.97,3.8,3.45,1.8,4.09,4.15,0.4786,0.5337,0.2349,0.2315,4.1,5.51,home,False
+82LE70Fi,Soccer,2. Bundesliga,2024-2025,2025-05-18,2025-05-18T13:30:00Z,Magdeburg,Dusseldorf,4,2,home,2.12,3.99,2.96,2.34,4.11,2.71,0.4449,0.411,0.234,0.3549,3.97,-3.39,home,True
+CfIV3IEG,Soccer,2. Bundesliga,2024-2025,2025-05-18,2025-05-18T13:30:00Z,Ulm,Preussen Munster,2,2,draw,2.7,3.5,2.48,3.65,3.65,2.03,0.3496,0.2633,0.2633,0.4734,4.06,-8.63,away,False
+G8YSqcNp,Soccer,2. Bundesliga,2024-2025,2025-05-18,2025-05-18T13:30:00Z,Schalke,Elversberg,1,2,away,3.48,3.9,1.94,4.7,4.58,1.64,0.2713,0.2044,0.2098,0.5858,4.09,-6.69,away,True
+GADn4R8a,Soccer,2. Bundesliga,2024-2025,2025-05-18,2025-05-18T13:30:00Z,Greuther Furth,Hamburger SV,3,2,home,2.77,4.33,2.14,2.53,4.07,2.52,0.3408,0.3809,0.2368,0.3824,3.78,4.0,away,False
+OCY7B9GP,Soccer,2. Bundesliga,2024-2025,2025-05-18,2025-05-18T13:30:00Z,Darmstadt,Regensburg,3,1,home,1.32,5.32,8.51,1.37,5.38,7.65,0.7126,0.6975,0.1776,0.1249,4.65,-1.52,home,True
+OzHf25wC,Soccer,2. Bundesliga,2024-2025,2025-05-18,2025-05-18T13:30:00Z,Hertha Berlin,Hannover,1,1,draw,2.02,3.77,3.36,2.11,4.0,3.17,0.4679,0.456,0.2405,0.3035,3.94,-1.2,home,False
+fePw6mvm,Soccer,2. Bundesliga,2024-2025,2025-05-18,2025-05-18T13:30:00Z,Karlsruher SC,Paderborn,3,0,home,3.58,3.95,1.9,4.69,4.11,1.7,0.2638,0.2041,0.2329,0.563,4.48,-5.97,away,False
+r1sV3ccJ,Soccer,2. Bundesliga,2024-2025,2025-05-18,2025-05-18T13:30:00Z,FC Koln,Kaiserslautern,4,0,home,1.56,4.52,4.97,1.48,4.92,5.98,0.6028,0.6459,0.1943,0.1598,4.62,4.31,home,True
+xAqhVbnB,Soccer,2. Bundesliga,2024-2025,2025-05-23,2025-05-23T18:30:00Z,Saarbrucken,Braunschweig,0,2,away,2.26,3.43,3.08,2.29,3.53,3.1,0.4179,0.4189,0.2717,0.3094,4.25,0.09,home,False
+WA1QCjWq,Soccer,2. Bundesliga,2024-2025,2025-05-27,2025-05-27T18:30:00Z,Braunschweig,Saarbrucken,0,2,away,1.7,3.74,4.53,2.14,3.69,3.28,0.5465,0.448,0.2598,0.2923,4.32,-9.85,home,False

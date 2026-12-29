@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2431,
+  "count": 2505,
   "files": [
     {
       "bytes": 359,
@@ -339,11 +339,11 @@
       "unique_id": "sh-569698aad3a76b14"
     },
     {
-      "bytes": 3721,
+      "bytes": 4125,
       "logical_name": ".github/workflows/savehumanity-v4-cycle__sh4b843912.yml",
       "path": ".github/workflows/savehumanity-v4-cycle__sh4b843912.yml",
-      "sha256": "b322009e41b6a0f757b16d3c7a3fe62d4c125a146723b3ef2012a13a660486ef",
-      "unique_id": "sh-b322009e41b6a0f7"
+      "sha256": "c535b7999da212ae6dac821139f4383815c6e1bc733e87ba4f3200819a9f15d7",
+      "unique_id": "sh-c535b7999da212ae"
     },
     {
       "bytes": 936,
@@ -619,6 +619,13 @@
       "unique_id": "sh-ec16f9d65ac3a9a9"
     },
     {
+      "bytes": 1966,
+      "logical_name": "CHECKPOINT__sh73ffd36c.md",
+      "path": "CHECKPOINT__sh73ffd36c.md",
+      "sha256": "7d10fec3303a99c60350a1cf5618886de11300a055abbd6b38edd91662aa2be0",
+      "unique_id": "sh-7d10fec3303a99c6"
+    },
+    {
       "bytes": 92009,
       "logical_name": "FILE_MANIFEST.json",
       "path": "FILE_MANIFEST.json",
@@ -640,11 +647,11 @@
       "unique_id": "sh-35d3b128cc390a4b"
     },
     {
-      "bytes": 58117,
+      "bytes": 60187,
       "logical_name": "LIMITATIONS_AND_FLAGGED_REVIEW.md",
       "path": "LIMITATIONS_AND_FLAGGED_REVIEW.md",
-      "sha256": "ec2aaab9e69796740c010ef2c3f061914d023793e5f98bf89cd312adb8a17dca",
-      "unique_id": "sh-ec2aaab9e6979674"
+      "sha256": "68307463d2af48bbb1ad5152539a80a657643e732e7bb5ea5f12f215316f0b18",
+      "unique_id": "sh-68307463d2af48bb"
     },
     {
       "bytes": 6684,
@@ -661,11 +668,11 @@
       "unique_id": "sh-9902085b4025db28"
     },
     {
-      "bytes": 21148,
+      "bytes": 22106,
       "logical_name": "PROJECT_BOARD.md",
       "path": "PROJECT_BOARD.md",
-      "sha256": "a56751032fe64ed635f7f6fb45b0de5487785125832a6c5054a05fdcd73ed802",
-      "unique_id": "sh-a56751032fe64ed6"
+      "sha256": "d3435476a06096a9cfcb65df8fa6420764c0c19624ae78c70336be05c91d7724",
+      "unique_id": "sh-d3435476a06096a9"
     },
     {
       "bytes": 49070,
@@ -715,6 +722,13 @@
       "path": "SESSION_LOG__sh0672a977.md",
       "sha256": "3609b4efffc9ba6066332f30a720fabb0d33c3b201303444c2beb9fac954f29d",
       "unique_id": "sh-3609b4efffc9ba60"
+    },
+    {
+      "bytes": 5289,
+      "logical_name": "SESSION_LOG__sh24f09b77.md",
+      "path": "SESSION_LOG__sh24f09b77.md",
+      "sha256": "539e8f1368d1a8c4edfd0e04d728a05e8ecffb2495e73ad0ced7c8f162d8baff",
+      "unique_id": "sh-539e8f1368d1a8c4"
     },
     {
       "bytes": 3069,
@@ -906,11 +920,11 @@
       "unique_id": "sh-41bff73245378b8d"
     },
     {
-      "bytes": 21263,
+      "bytes": 22977,
       "logical_name": "SUGGESTIONS_AND_CHANGES.md",
       "path": "SUGGESTIONS_AND_CHANGES.md",
-      "sha256": "b0de810957f3a702870533ddb311f2d17b9703c923b7ceb456d4ca2e071e8089",
-      "unique_id": "sh-b0de810957f3a702"
+      "sha256": "7d345b6fa683b1bfdf70150d3209a128c39f550903d3fd86cecba0bd8e7e2286",
+      "unique_id": "sh-7d345b6fa683b1bf"
     },
     {
       "bytes": 15375,
@@ -920,11 +934,11 @@
       "unique_id": "sh-a4d9036c7cb16cd8"
     },
     {
-      "bytes": 738744,
+      "bytes": 765121,
       "logical_name": "SUPREME_MASTER_RESEARCH_LINKS.md",
       "path": "SUPREME_MASTER_RESEARCH_LINKS.md",
-      "sha256": "03fb7dbfe274f93102772eec69546e525ce98c062eaff0a96b2586ce7ff37071",
-      "unique_id": "sh-03fb7dbfe274f931"
+      "sha256": "23da8ed7206adca42a74ccf307e8fb7dc16512e14f09b700b683753e7101e75f",
+      "unique_id": "sh-23da8ed7206adca4"
     },
     {
       "bytes": 5332,
@@ -967,6 +981,13 @@
       "path": "SUPREME_MASTER_RESEARCH_LINKS__sh-4262360a.md",
       "sha256": "4e4650be7eac856c93c269f9be76d56efbd22b0ec89035a60374ecc917f8f463",
       "unique_id": "sh-4e4650be7eac856c"
+    },
+    {
+      "bytes": 3612,
+      "logical_name": "SUPREME_MASTER_RESEARCH_LINKS__sh24f09b77.md",
+      "path": "SUPREME_MASTER_RESEARCH_LINKS__sh24f09b77.md",
+      "sha256": "4ba991cdfccf69c6aca79b35ee004a130384f168d5460869ab7d8c381063a93f",
+      "unique_id": "sh-4ba991cdfccf69c6"
     },
     {
       "bytes": 7247,
@@ -1347,6 +1368,20 @@
       "unique_id": "sh-7ec2a1bc52a87c7f"
     },
     {
+      "bytes": 3835,
+      "logical_name": "data/backtest_supplement__sh73ffd36c.json",
+      "path": "data/backtest_supplement__sh73ffd36c.json",
+      "sha256": "b723449bf602a66c5997b39ae300d9e3c97674858a48569bcadf72b416012821",
+      "unique_id": "sh-b723449bf602a66c"
+    },
+    {
+      "bytes": 309088,
+      "logical_name": "data/backtest_tournament__sh73ffd36c.json",
+      "path": "data/backtest_tournament__sh73ffd36c.json",
+      "sha256": "0bb5e43650b66df8c9302ab6cc3a29f4b2b159a63e71fd0387f9d197c0cbbe5f",
+      "unique_id": "sh-0bb5e43650b66df8"
+    },
+    {
       "bytes": 115832,
       "logical_name": "data/category_probe/category_probe__sh41d75d7f.json",
       "path": "data/category_probe/category_probe__sh41d75d7f.json",
@@ -1375,6 +1410,13 @@
       "unique_id": "sh-1885a7f7c5c167e7"
     },
     {
+      "bytes": 6922,
+      "logical_name": "data/checkpoint__sh24f09b77.json",
+      "path": "data/checkpoint__sh24f09b77.json",
+      "sha256": "68b45d5bde30514c97c57cc5493914964c37e02e65fb83ed009d3c6762bebca6",
+      "unique_id": "sh-68b45d5bde30514c"
+    },
+    {
       "bytes": 41895,
       "logical_name": "data/ci-tests.txt",
       "path": "data/ci-tests.txt",
@@ -1394,6 +1436,300 @@
       "path": "data/evaluations.jsonl",
       "sha256": "b4e2eeaece773669947c84b5f7fdd16376f25c2c2971c79760e25f2b9e22f549",
       "unique_id": "sh-b4e2eeaece773669"
+    },
+    {
+      "bytes": 10714,
+      "logical_name": "data/external/MANIFEST.json",
+      "path": "data/external/MANIFEST.json",
+      "sha256": "7b20ca98f2d20439b5d80619ef2cfc96cad83b2dd351b5896b9875b1179ec938",
+      "unique_id": "sh-7b20ca98f2d20439"
+    },
+    {
+      "bytes": 1561355,
+      "logical_name": "data/external/nbaallelo_538/nbaallelo_subset.csv.gz",
+      "path": "data/external/nbaallelo_538/nbaallelo_subset.csv.gz",
+      "sha256": "bc962a88e3c3037026f17decf23def74d1b4b78965dd9842ee97a77123618e53",
+      "unique_id": "sh-bc962a88e3c30370"
+    },
+    {
+      "bytes": 56105,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/2-bundesliga-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/2-bundesliga-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "d29908e253526f916a6699d8c83b8a6fb8a99e1b25a131d5d1198182f307db97",
+      "unique_id": "sh-d29908e253526f91"
+    },
+    {
+      "bytes": 33301,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/a-league-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/a-league-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "dfe35ac2a97e3280bc925cb71f49934437f49e75c5d82fdcc1c9bdb25eba967b",
+      "unique_id": "sh-dfe35ac2a97e3280"
+    },
+    {
+      "bytes": 38137,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/allsvenskan-pinnacle-historical-odds-2025.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/allsvenskan-pinnacle-historical-odds-2025.csv",
+      "sha256": "cda505354d7551092453612afd738fad4780e98ab0caa2e5bdb90771f01ded0e",
+      "unique_id": "sh-cda505354d755109"
+    },
+    {
+      "bytes": 405301,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/atp-tennis-pinnacle-historical-odds-2025.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/atp-tennis-pinnacle-historical-odds-2025.csv",
+      "sha256": "aee6b552ddae47970e82770fe276ce76d7840c7436c94fe8077414b611dc4470",
+      "unique_id": "sh-aee6b552ddae4797"
+    },
+    {
+      "bytes": 36235,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/austrian-bundesliga-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/austrian-bundesliga-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "ba389b49a1a26936d876aeb8acadf7129e463a4a649f86fb923a5d4549a0a0e0",
+      "unique_id": "sh-ba389b49a1a26936"
+    },
+    {
+      "bytes": 62577,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/belgian-pro-league-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/belgian-pro-league-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "8e96da4595a2ef773024ba86534ffba2fd218d80f7f602bc66ce0fe8a926b6cb",
+      "unique_id": "sh-8e96da4595a2ef77"
+    },
+    {
+      "bytes": 61342,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/brasileirao-serie-a-pinnacle-historical-odds-2025.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/brasileirao-serie-a-pinnacle-historical-odds-2025.csv",
+      "sha256": "5ea588a43a8b9a2244cf0949bd82f20bbab7277ad2b11169ad3181b81aa46659",
+      "unique_id": "sh-5ea588a43a8b9a22"
+    },
+    {
+      "bytes": 55465,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/bundesliga-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/bundesliga-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "0c51f585104bb99b5a501dd757c3c614c3999b21239d397833d1d44f319ef881",
+      "unique_id": "sh-0c51f585104bb99b"
+    },
+    {
+      "bytes": 53266,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/champions-league-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/champions-league-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "828009806b71ac9f06cdfc3a896f55aceaad430540b6d19a312f40115f6d29aa",
+      "unique_id": "sh-828009806b71ac9f"
+    },
+    {
+      "bytes": 79049,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/conference-league-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/conference-league-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "7b75fe84f35f265ac1252e7e92af4d3e59c418b7aae46144570bdf7672bc0ea4",
+      "unique_id": "sh-7b75fe84f35f265a"
+    },
+    {
+      "bytes": 29959,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/copa-libertadores-pinnacle-historical-odds-2025.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/copa-libertadores-pinnacle-historical-odds-2025.csv",
+      "sha256": "14ae757744f80205aaa8f825980a244e3305c01a98f04d310263a0024774b798",
+      "unique_id": "sh-14ae757744f80205"
+    },
+    {
+      "bytes": 35230,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/danish-superliga-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/danish-superliga-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "ddc1c1f0726fa4bb7cf45654a3deaede0cd5e202420b90be3f0551450ad70400",
+      "unique_id": "sh-ddc1c1f0726fa4bb"
+    },
+    {
+      "bytes": 100454,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/efl-championship-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/efl-championship-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "be7e3db6ca4f3108754e81f300366327552a6979a3c1c8edb81eb81119f9e44d",
+      "unique_id": "sh-be7e3db6ca4f3108"
+    },
+    {
+      "bytes": 100737,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/efl-league-one-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/efl-league-one-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "a905a37c946b296b925aee436aa0dc3b0a617ce8f6209008342636e174123cb7",
+      "unique_id": "sh-a905a37c946b296b"
+    },
+    {
+      "bytes": 55418,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/ekstraklasa-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/ekstraklasa-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "fc853ec0c3cb6f2a4a31f9eeb1e82f6637c453ac2dd06ed33f28ae529e818026",
+      "unique_id": "sh-fc853ec0c3cb6f2a"
+    },
+    {
+      "bytes": 35428,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/eliteserien-pinnacle-historical-odds-2025.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/eliteserien-pinnacle-historical-odds-2025.csv",
+      "sha256": "05a22224c3c4be7455f31c4f2d0b0cc5a5f32cca338dc3c878d5eabebc1305d6",
+      "unique_id": "sh-05a22224c3c4be74"
+    },
+    {
+      "bytes": 56367,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/eredivisie-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/eredivisie-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "0735a234bf62e1793347daf296808292e63672a9ecce4f9897f2c385842fc688",
+      "unique_id": "sh-0735a234bf62e179"
+    },
+    {
+      "bytes": 50643,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/europa-league-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/europa-league-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "391b1a0c154db750db5d40ac278274ebc99b61aa6d33e49dd95362f11b67df40",
+      "unique_id": "sh-391b1a0c154db750"
+    },
+    {
+      "bytes": 44254,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/greek-super-league-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/greek-super-league-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "f700ad1d1983adb116c5bc5fd8e4f5e8ddf0b20653bccc2a2f1ff187d7f236df",
+      "unique_id": "sh-f700ad1d1983adb1"
+    },
+    {
+      "bytes": 81391,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/la-liga-2-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/la-liga-2-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "5448fc2ede7faeee3f645258a6e64ed8590a692086c97681d33192553e7c73ea",
+      "unique_id": "sh-5448fc2ede7faeee"
+    },
+    {
+      "bytes": 65430,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/la-liga-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/la-liga-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "04c92320afe10645afbf76cffbd59df92216c6157aeeb2f2484dd2e382a8d464",
+      "unique_id": "sh-04c92320afe10645"
+    },
+    {
+      "bytes": 59411,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/liga-mx-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/liga-mx-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "65d2038c81e07c7cad23598924c63d541206b9708e4109ca32692e426b799d23",
+      "unique_id": "sh-65d2038c81e07c7c"
+    },
+    {
+      "bytes": 52354,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/ligue-1-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/ligue-1-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "cb50667097ab6e4680dc1d0557d599ea5905a65bdea9ac9e6f3e27ff7442fc73",
+      "unique_id": "sh-cb50667097ab6e46"
+    },
+    {
+      "bytes": 52212,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/ligue-2-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/ligue-2-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "d70fa1f36932377edc4507094f1b417d71ff0a44160c33529d755dcfd8ddce69",
+      "unique_id": "sh-d70fa1f36932377e"
+    },
+    {
+      "bytes": 408816,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/mlb-pinnacle-historical-odds-2025.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/mlb-pinnacle-historical-odds-2025.csv",
+      "sha256": "77698ac98378be160ba5d2aa4c750db82c2bb23de37c85a5896fdcaf47b36698",
+      "unique_id": "sh-77698ac98378be16"
+    },
+    {
+      "bytes": 91690,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/mls-pinnacle-historical-odds-2025.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/mls-pinnacle-historical-odds-2025.csv",
+      "sha256": "fb86ce436799ea59947e867c8bde5da4585b66f09c4b204e99d3f700bd708652",
+      "unique_id": "sh-fb86ce436799ea59"
+    },
+    {
+      "bytes": 233964,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/nba-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/nba-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "215cf50e13a6b0eb852e83cbb6fd4c8de4cfd5017da50cc88e28cc4d78fb1dce",
+      "unique_id": "sh-215cf50e13a6b0eb"
+    },
+    {
+      "bytes": 52412,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/nfl-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/nfl-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "5884dc5965a155a319be70d32ac2bb2c8c1f6fe41ab27e0603881fac032af0ad",
+      "unique_id": "sh-5884dc5965a155a3"
+    },
+    {
+      "bytes": 242725,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/nhl-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/nhl-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "06126462a77cf69e7a40cfd417c93fc0d240fc75ea03481fb516d199eb232911",
+      "unique_id": "sh-06126462a77cf69e"
+    },
+    {
+      "bytes": 68856,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/premier-league-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/premier-league-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "0d3e7825f2c9f7eed0b4c55f0f762ac860e8272d747f708837277cc0599c3734",
+      "unique_id": "sh-0d3e7825f2c9f7ee"
+    },
+    {
+      "bytes": 60006,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/primeira-liga-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/primeira-liga-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "2f0bce6adc094e57e4ac172b23ff2308952e90ebabf7c9ce057068d4d9dfc69d",
+      "unique_id": "sh-2f0bce6adc094e57"
+    },
+    {
+      "bytes": 55672,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/saudi-pro-league-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/saudi-pro-league-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "611e29ed560c1ecbf973c9c77c81caddee77ac2e955ff3b15fcdb549d83f2179",
+      "unique_id": "sh-611e29ed560c1ecb"
+    },
+    {
+      "bytes": 43827,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/scottish-premiership-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/scottish-premiership-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "42ef3f84dad89c131c5b322de3462a3612e9f0488230a92f0dcbd6cb866a8931",
+      "unique_id": "sh-42ef3f84dad89c13"
+    },
+    {
+      "bytes": 64060,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/serie-a-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/serie-a-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "400aac1b00604ffd4f52cce5ddb1f2e96674a490925fc2afeb55ea82b07fb3d9",
+      "unique_id": "sh-400aac1b00604ffd"
+    },
+    {
+      "bytes": 66400,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/serie-b-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/serie-b-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "180f289154223ea2f1628544bed7e0570ca728eacd842772fad3247055cd022f",
+      "unique_id": "sh-180f289154223ea2"
+    },
+    {
+      "bytes": 41909,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/swiss-super-league-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/swiss-super-league-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "1e7db296ba9179e8005a19166381835f6e51db6e59a6cdb767bfc3dd056f9a7c",
+      "unique_id": "sh-1e7db296ba9179e8"
+    },
+    {
+      "bytes": 63171,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/turkish-super-lig-pinnacle-historical-odds-2024-25.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/turkish-super-lig-pinnacle-historical-odds-2024-25.csv",
+      "sha256": "5066a8448352f50e9438b3ad8f1328fbe785556829aa6b0545eda1d4e5d94c0d",
+      "unique_id": "sh-5066a8448352f50e"
+    },
+    {
+      "bytes": 383441,
+      "logical_name": "data/external/pinnacle_historical_odds/leagues/wta-tennis-pinnacle-historical-odds-2025.csv",
+      "path": "data/external/pinnacle_historical_odds/leagues/wta-tennis-pinnacle-historical-odds-2025.csv",
+      "sha256": "e82886c00b5f9a724e16cbc80299903624340d62dfdb175308588f1f0873d191",
+      "unique_id": "sh-e82886c00b5f9a72"
+    },
+    {
+      "bytes": 621024,
+      "logical_name": "data/external/sbr_10y/nba_archive_10Y.json.gz",
+      "path": "data/external/sbr_10y/nba_archive_10Y.json.gz",
+      "sha256": "22a3f0b4eb100be503db06ab4f5069e6bef9c3cc2dfe21e01ef9755c27bfb9a7",
+      "unique_id": "sh-22a3f0b4eb100be5"
+    },
+    {
+      "bytes": 112313,
+      "logical_name": "data/external/sbr_10y/nfl_archive_10Y.json.gz",
+      "path": "data/external/sbr_10y/nfl_archive_10Y.json.gz",
+      "sha256": "7371517481835371ea9fd04a9772dd8ff03077e6dc9d6093388ce78d327b549c",
+      "unique_id": "sh-7371517481835371"
     },
     {
       "bytes": 1437171,
@@ -1571,11 +1907,11 @@
       "unique_id": "sh-86d1b8c9dd88212c"
     },
     {
-      "bytes": 8762,
+      "bytes": 362,
       "logical_name": "data/h1c0ffee1234__market_sample.json",
       "path": "data/h1c0ffee1234__market_sample.json",
-      "sha256": "7d4a3bd5ca41ff663536b709fb699dab7cd16d652ab373428e2c3232ea5514cf",
-      "unique_id": "sh-7d4a3bd5ca41ff66"
+      "sha256": "8d8f5ca168c5d2a0b3752194f4977210f075116a3d83289359380bddd227d9a2",
+      "unique_id": "sh-8d8f5ca168c5d2a0"
     },
     {
       "bytes": 388,
@@ -1627,11 +1963,11 @@
       "unique_id": "sh-dd1ec525a8b7ba5d"
     },
     {
-      "bytes": 5069598,
+      "bytes": 5071428,
       "logical_name": "data/h476fe101c42__market_snapshots.json",
       "path": "data/h476fe101c42__market_snapshots.json",
-      "sha256": "5cdaf6f49deecadf3ba65e2d6589bf809eae60f2bcf20f4887430e07c9751754",
-      "unique_id": "sh-5cdaf6f49deecadf"
+      "sha256": "750332a9c862b0e8959cd19d8ff9b34dbedb653f28a1a6d1ba70de59473bdcb5",
+      "unique_id": "sh-750332a9c862b0e8"
     },
     {
       "bytes": 39942,
@@ -1662,11 +1998,11 @@
       "unique_id": "sh-075ae7941ee52759"
     },
     {
-      "bytes": 16368,
+      "bytes": 9940,
       "logical_name": "data/h7e0d2c9a441__source_probe.json",
       "path": "data/h7e0d2c9a441__source_probe.json",
-      "sha256": "4940b79d7990bd661da416f84c9dbfee41efacc235598c1620ff7ca5590c83a4",
-      "unique_id": "sh-4940b79d7990bd66"
+      "sha256": "9b026c08460ef6527f7319cbfca9c8169fb5901591e35ec187d3a39d18452f78",
+      "unique_id": "sh-9b026c08460ef652"
     },
     {
       "bytes": 49549,
@@ -1711,11 +2047,11 @@
       "unique_id": "sh-f6fbcf9a799fd831"
     },
     {
-      "bytes": 173754,
+      "bytes": 84336,
       "logical_name": "data/hca571eda900__jump_events.json",
       "path": "data/hca571eda900__jump_events.json",
-      "sha256": "d352f95a36e839fc8f9db789c174aa10c1ac6cfa4465f201a2498fb1fa3c1f14",
-      "unique_id": "sh-d352f95a36e839fc"
+      "sha256": "2c147d909d58b42702ea4a0961d2a9991ef2204005f40586c6e078572adfd3e9",
+      "unique_id": "sh-2c147d909d58b427"
     },
     {
       "bytes": 2426,
@@ -6751,11 +7087,60 @@
       "unique_id": "sh-9a8bba4b69c10ae4"
     },
     {
+      "bytes": 2643,
+      "logical_name": "data/kalshi_db_analysis__sh73ffd36c.json",
+      "path": "data/kalshi_db_analysis__sh73ffd36c.json",
+      "sha256": "1515bfc16b4bcc581b0e1472e092c87ff49abc65b91f069014b200ee79e616bc",
+      "unique_id": "sh-1515bfc16b4bcc58"
+    },
+    {
       "bytes": 202173,
       "logical_name": "data/latest_state_sh2state.json",
       "path": "data/latest_state_sh2state.json",
       "sha256": "7917a9b8470855a5250593857604035e243d7e4786a05e6183ff79a6712e9908",
       "unique_id": "sh-7917a9b8470855a5"
+    },
+    {
+      "bytes": 17857,
+      "logical_name": "data/league_identity_audit__sh24f09b77.json",
+      "path": "data/league_identity_audit__sh24f09b77.json",
+      "sha256": "b84b0169f457266988901ec5716ba046828ecd169a0a4a3fd6b6fae8ee1f7f8d",
+      "unique_id": "sh-b84b0169f4572669"
+    },
+    {
+      "bytes": 20306,
+      "logical_name": "data/league_identity_main_audit__sh24f09b77.json",
+      "path": "data/league_identity_main_audit__sh24f09b77.json",
+      "sha256": "e69dd737bebb287e301fff82df93514ecb796b149bdac9a8e6861d5968292117",
+      "unique_id": "sh-e69dd737bebb287e"
+    },
+    {
+      "bytes": 38226,
+      "logical_name": "data/league_identity_main_results__sh24f09b77.json",
+      "path": "data/league_identity_main_results__sh24f09b77.json",
+      "sha256": "3da58168c6ce076b2918caa27e391bb9020cf17d0e549642136aee51c58661fe",
+      "unique_id": "sh-3da58168c6ce076b"
+    },
+    {
+      "bytes": 203887,
+      "logical_name": "data/league_identity_main_snapshot__sh24f09b77.json",
+      "path": "data/league_identity_main_snapshot__sh24f09b77.json",
+      "sha256": "46ecee8b7556fb3b270695b4f149420df953aa9a24ae1cc179da9fd35be5d32d",
+      "unique_id": "sh-46ecee8b7556fb3b"
+    },
+    {
+      "bytes": 33004,
+      "logical_name": "data/league_identity_results__sh24f09b77.json",
+      "path": "data/league_identity_results__sh24f09b77.json",
+      "sha256": "79df03e56d542ebc88ba11e216807e046ddebe9098421c13eecdfc6120179378",
+      "unique_id": "sh-79df03e56d542ebc"
+    },
+    {
+      "bytes": 197997,
+      "logical_name": "data/league_identity_source_snapshot__sh24f09b77.json",
+      "path": "data/league_identity_source_snapshot__sh24f09b77.json",
+      "sha256": "475b3d7b54822d7f5388f3a4deb40854553796423935f7db5bcaab7243261ded",
+      "unique_id": "sh-475b3d7b54822d7f"
     },
     {
       "bytes": 2955,
@@ -6777,6 +7162,13 @@
       "path": "data/live_tracker_status.json",
       "sha256": "775030b6c8d192986b58aab64fa5928ecf9275eec9372bd57c30a7172d908c5a",
       "unique_id": "sh-775030b6c8d19298"
+    },
+    {
+      "bytes": 6203,
+      "logical_name": "data/market_book_audit__sh24f09b77.json",
+      "path": "data/market_book_audit__sh24f09b77.json",
+      "sha256": "61e162a02f272ff92cff6afef046f195176f3c7541ea3a84e691633fc305b40f",
+      "unique_id": "sh-61e162a02f272ff9"
     },
     {
       "bytes": 137,
@@ -7442,6 +7834,13 @@
       "path": "data/preregistrations/WEATHER_V1__preregistered__sh8605911a3f8fd699.json",
       "sha256": "5e61f840004c800f214a874d10bccadc9c923e688af1c38834b75b65f8c6cb3c",
       "unique_id": "sh-5e61f840004c800f"
+    },
+    {
+      "bytes": 32672,
+      "logical_name": "data/preregistrations/backtest_tournament__sh73ffd36c.json",
+      "path": "data/preregistrations/backtest_tournament__sh73ffd36c.json",
+      "sha256": "8ede283f7d66c179af29eb57b8c5997ddd2010402870c4a00dba52a24c6e5e0c",
+      "unique_id": "sh-8ede283f7d66c179"
     },
     {
       "bytes": 359220,
@@ -8557,6 +8956,13 @@
       "unique_id": "sh-1dddb934f0fd8beb"
     },
     {
+      "bytes": 3671,
+      "logical_name": "data/simulation_duplicate_audit__sh24f09b77.json",
+      "path": "data/simulation_duplicate_audit__sh24f09b77.json",
+      "sha256": "6eac84d8859c538915f3b79b15781cf50e651518df14f6be5aa4fa5963e26413",
+      "unique_id": "sh-6eac84d8859c5389"
+    },
+    {
       "bytes": 985,
       "logical_name": "data/strategies/STRAT-NBA-ML-001_PREREGISTRATION.json",
       "path": "data/strategies/STRAT-NBA-ML-001_PREREGISTRATION.json",
@@ -9285,6 +9691,13 @@
       "unique_id": "sh-1e160e6b9e2b441e"
     },
     {
+      "bytes": 11429,
+      "logical_name": "reports/BACKTEST_TOURNAMENT__sh73ffd36c.md",
+      "path": "reports/BACKTEST_TOURNAMENT__sh73ffd36c.md",
+      "sha256": "64040a31a36544ea8a2f16aa91b53b762ee5dd4d9415c8ea62c5e782014b6584",
+      "unique_id": "sh-64040a31a36544ea"
+    },
+    {
       "bytes": 11129,
       "logical_name": "reports/CATEGORY_EXPANSION_AND_GATE_TOURNAMENT__sh2f20767d.md",
       "path": "reports/CATEGORY_EXPANSION_AND_GATE_TOURNAMENT__sh2f20767d.md",
@@ -9388,6 +9801,13 @@
       "path": "reports/LIMITATIONS.md",
       "sha256": "69ec3d67030aecbd23c77ace30342059947eedf909d644cf1df918e2d515844f",
       "unique_id": "sh-69ec3d67030aecbd"
+    },
+    {
+      "bytes": 3688,
+      "logical_name": "reports/LIMITATIONS_AND_FLAGGED_FOR_REVIEW__sh24f09b77.md",
+      "path": "reports/LIMITATIONS_AND_FLAGGED_FOR_REVIEW__sh24f09b77.md",
+      "sha256": "5e4b1cb288b4eb9d7ced2fcaf9c8bacf1bed707c04ae5b3c5735865cbe207392",
+      "unique_id": "sh-5e4b1cb288b4eb9d"
     },
     {
       "bytes": 4873,
@@ -9537,6 +9957,13 @@
       "unique_id": "sh-9e6aa8a99aef5786"
     },
     {
+      "bytes": 7714,
+      "logical_name": "reports/SESSION_2026-12-29__sh73ffd36c__BACKTEST_AND_410FIX.md",
+      "path": "reports/SESSION_2026-12-29__sh73ffd36c__BACKTEST_AND_410FIX.md",
+      "sha256": "825522ffc7d0bcce43c712e470ac60f609d1e48278ef69a3a80ac7e050685b57",
+      "unique_id": "sh-825522ffc7d0bcce"
+    },
+    {
       "bytes": 8755,
       "logical_name": "reports/SESSION_32ab3ab8_AUTH_AND_LEDGER_AUDIT.md",
       "path": "reports/SESSION_32ab3ab8_AUTH_AND_LEDGER_AUDIT.md",
@@ -9607,11 +10034,25 @@
       "unique_id": "sh-0055d4656be8efdf"
     },
     {
+      "bytes": 5817,
+      "logical_name": "reports/SUGGESTIONS_AND_IMPROVEMENTS__sh24f09b77.md",
+      "path": "reports/SUGGESTIONS_AND_IMPROVEMENTS__sh24f09b77.md",
+      "sha256": "a79ef79082e97a6242fa9f22d44089dc6ccb03bf16890f94cf33e1d23fe746b1",
+      "unique_id": "sh-a79ef79082e97a62"
+    },
+    {
       "bytes": 239033,
       "logical_name": "reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__backtest_synthetic__sh705a3113d9074edb.md",
       "path": "reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__backtest_synthetic__sh705a3113d9074edb.md",
       "sha256": "115c2f456773f5320c672ad17cf6ed2160816696a3e213ea6f35ff6f19618b5b",
       "unique_id": "sh-115c2f456773f532"
+    },
+    {
+      "bytes": 10488,
+      "logical_name": "reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh24f09b77.md",
+      "path": "reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh24f09b77.md",
+      "sha256": "85148b2d05ef326f1871823022e1f604fa6a4d8da0f712b4ccd45ca2854cec10",
+      "unique_id": "sh-85148b2d05ef326f"
     },
     {
       "bytes": 14300,
@@ -9642,11 +10083,11 @@
       "unique_id": "sh-62c70da2f2bbdbaf"
     },
     {
-      "bytes": 61647,
+      "bytes": 62822,
       "logical_name": "reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md",
       "path": "reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md",
-      "sha256": "0842fa461b6474aa13adfbdd3fd35b28323256c1a35d04988abb552f99a23233",
-      "unique_id": "sh-0842fa461b6474aa"
+      "sha256": "53085892e24c32ee32141bd6fcddc1b884e970ec01bf616b7c71a3a471d51369",
+      "unique_id": "sh-53085892e24c32ee"
     },
     {
       "bytes": 18452,
@@ -11945,11 +12386,18 @@
       "unique_id": "sh-62bdb959c4b5ef4c"
     },
     {
-      "bytes": 1661,
+      "bytes": 2412,
       "logical_name": "savehumanity/auth_check.py",
       "path": "savehumanity/auth_check.py",
-      "sha256": "9dfc50d546d84e522029f77a9b9d1c7bed2e5b67b8cc6a7b16f7915af271c992",
-      "unique_id": "sh-9dfc50d546d84e52"
+      "sha256": "eb56d1deb1cb19ed0dd651f73c1b5f919b9f379a54e4cd332c48f9c8761824c0",
+      "unique_id": "sh-eb56d1deb1cb19ed"
+    },
+    {
+      "bytes": 41582,
+      "logical_name": "savehumanity/backtest_tournament.py",
+      "path": "savehumanity/backtest_tournament.py",
+      "sha256": "7d9b2f8ce22f201d17bd0087e3ad068ca0c8071c9da35a398ebbd94d5957ba8d",
+      "unique_id": "sh-7d9b2f8ce22f201d"
     },
     {
       "bytes": 4305,
@@ -12099,11 +12547,11 @@
       "unique_id": "sh-548d83e37db89a3d"
     },
     {
-      "bytes": 24112,
+      "bytes": 24355,
       "logical_name": "savehumanity/kalshi_client.py",
       "path": "savehumanity/kalshi_client.py",
-      "sha256": "42f600fe52917f8132f8c470723f5c7820a23e8efb28c21096b9b89e944e84a2",
-      "unique_id": "sh-42f600fe52917f81"
+      "sha256": "fec1daaff477eca03b6ef62523133ae7d1c71ae72e37f78e32e69c5baebdd925",
+      "unique_id": "sh-fec1daaff477eca0"
     },
     {
       "bytes": 5395,
@@ -12596,6 +13044,27 @@
       "unique_id": "sh-0c834ac4475fe5ce"
     },
     {
+      "bytes": 6363,
+      "logical_name": "scripts/ingest_external_datasets__sh73ffd36c.py",
+      "path": "scripts/ingest_external_datasets__sh73ffd36c.py",
+      "sha256": "fb9833d23f93f7dd4e7af405566ae2b48bb04c4f91c9ec7861d70da73d43a530",
+      "unique_id": "sh-fb9833d23f93f7dd"
+    },
+    {
+      "bytes": 8682,
+      "logical_name": "scripts/league_identity_audit__sh24f09b77.py",
+      "path": "scripts/league_identity_audit__sh24f09b77.py",
+      "sha256": "408b28f3d7fcfdd8d087acd4ba38df79c799f7d0d5c5e67bcf33d2772566d25b",
+      "unique_id": "sh-408b28f3d7fcfdd8"
+    },
+    {
+      "bytes": 11137,
+      "logical_name": "scripts/market_book_audit__sh24f09b77.py",
+      "path": "scripts/market_book_audit__sh24f09b77.py",
+      "sha256": "a3b45b97ed1665a96a7d43fcb08737a2bf84f7e48d0708ac7c47347fd320ba91",
+      "unique_id": "sh-a3b45b97ed1665a9"
+    },
+    {
       "bytes": 14484,
       "logical_name": "scripts/maxexec_report__shb43229d2.py",
       "path": "scripts/maxexec_report__shb43229d2.py",
@@ -12671,6 +13140,13 @@
       "path": "scripts/sim_coverage__shc90b98dd.py",
       "sha256": "9eb4aeff68f6be079d9d44a0710c63a52a320c2cdb3cc5f2fa8eb755b7ede6f8",
       "unique_id": "sh-9eb4aeff68f6be07"
+    },
+    {
+      "bytes": 6500,
+      "logical_name": "scripts/simulation_duplicate_audit__sh24f09b77.py",
+      "path": "scripts/simulation_duplicate_audit__sh24f09b77.py",
+      "sha256": "5dac7fac8e955206320986b9218c1c2f29f06719b373ee0d0bc7d389b6cfe9d3",
+      "unique_id": "sh-5dac7fac8e955206"
     },
     {
       "bytes": 13962,
@@ -15396,11 +15872,11 @@
       "unique_id": "sh-2cb5e6cc91879e71"
     },
     {
-      "bytes": 25049,
+      "bytes": 35184,
       "logical_name": "src/core_engine_sh2869bdc8f33819f97.py",
       "path": "src/core_engine_sh2869bdc8f33819f97.py",
-      "sha256": "7a6b2cef2731bdbc0de83b4bf66c6cd8cb805d21a7359fe2dec689b00bece167",
-      "unique_id": "sh-7a6b2cef2731bdbc"
+      "sha256": "3616f7413037e32a50e04bef90b0bf36469bfe3c932f4284de78cb9d2c2bd99c",
+      "unique_id": "sh-3616f7413037e32a"
     },
     {
       "bytes": 4933,
@@ -15415,6 +15891,13 @@
       "path": "src/core_gates_sh286afb1a4ab1b64ae.py",
       "sha256": "78d2a9514f6a99c1366ace1582584aadef8848c47470b8e7da8882f07e744e3f",
       "unique_id": "sh-78d2a9514f6a99c1"
+    },
+    {
+      "bytes": 19325,
+      "logical_name": "src/core_identity_sh24f09b77.py",
+      "path": "src/core_identity_sh24f09b77.py",
+      "sha256": "5f9e9cf72a0bb16ab1738c6abf94f85350437eb2f65572ae7f9716b08251bfcd",
+      "unique_id": "sh-5f9e9cf72a0bb16a"
     },
     {
       "bytes": 9239,
@@ -15473,11 +15956,11 @@
       "unique_id": "sh-29310bff99d4bd6d"
     },
     {
-      "bytes": 7521,
+      "bytes": 8226,
       "logical_name": "src/core_sports_data_sh2affa59498d889357.py",
       "path": "src/core_sports_data_sh2affa59498d889357.py",
-      "sha256": "4a24d6a6733c850d04d7afc4169e37a9e389529c45e0fef245f53e42e5ceffc7",
-      "unique_id": "sh-4a24d6a6733c850d"
+      "sha256": "e5464d31c82fc775d69e7db514f84ab41dcaf0c7a620b12616249cabed8647b9",
+      "unique_id": "sh-e5464d31c82fc775"
     },
     {
       "bytes": 5743,
@@ -15508,11 +15991,11 @@
       "unique_id": "sh-d5ccc015555d91ca"
     },
     {
-      "bytes": 13635,
+      "bytes": 15117,
       "logical_name": "src/h265218fff19__kalshi_client.py",
       "path": "src/h265218fff19__kalshi_client.py",
-      "sha256": "4cbd1e5fb59cc99df086a0d0c44d1d2384911f88c178863798009311d481ab76",
-      "unique_id": "sh-4cbd1e5fb59cc99d"
+      "sha256": "3aade04fc4d11e9bc856035a9f76abf7ccbb458b4c69d99378eb9a0fa7b5dbf8",
+      "unique_id": "sh-3aade04fc4d11e9b"
     },
     {
       "bytes": 14469,
@@ -15522,11 +16005,11 @@
       "unique_id": "sh-109cdef3da5aaa40"
     },
     {
-      "bytes": 6435,
+      "bytes": 6767,
       "logical_name": "src/h3ddd1ed648b__config.py",
       "path": "src/h3ddd1ed648b__config.py",
-      "sha256": "b5d91b69703a67bf198cf855b90ccfe55a93f0b628418848b049afb138f1c0b3",
-      "unique_id": "sh-b5d91b69703a67bf"
+      "sha256": "f9c286ea8ed1a3c2393887c8887c21489a824efca4c09d7b7d3de7254b864394",
+      "unique_id": "sh-f9c286ea8ed1a3c2"
     },
     {
       "bytes": 1391,
@@ -16285,6 +16768,13 @@
       "unique_id": "sh-33e5ccea60d709fe"
     },
     {
+      "bytes": 8782,
+      "logical_name": "tests/test_backtest_tournament__sh73ffd36c.py",
+      "path": "tests/test_backtest_tournament__sh73ffd36c.py",
+      "sha256": "4b053db8983ed7224ed1c17b903d8e47930505d612007fe0eb33dc8f1aad8317",
+      "unique_id": "sh-4b053db8983ed722"
+    },
+    {
       "bytes": 8003,
       "logical_name": "tests/test_canonical__sh98297a21.py",
       "path": "tests/test_canonical__sh98297a21.py",
@@ -16558,6 +17048,13 @@
       "unique_id": "sh-13b88d4375553509"
     },
     {
+      "bytes": 3910,
+      "logical_name": "tests/test_kalshi_read_routing__sh73ffd36c.py",
+      "path": "tests/test_kalshi_read_routing__sh73ffd36c.py",
+      "sha256": "0740fef0801611f234ade1714454d5a80a81c68cfa509b759f86a99e91a69c2f",
+      "unique_id": "sh-0740fef0801611f2"
+    },
+    {
       "bytes": 5334,
       "logical_name": "tests/test_kalshi_read_trade_routing__sh5b82e809.py",
       "path": "tests/test_kalshi_read_trade_routing__sh5b82e809.py",
@@ -16584,6 +17081,13 @@
       "path": "tests/test_leaderboard__sh_e2ac4cdc.py",
       "sha256": "7030232b971a65c09b95c15f1e695e3b76e63da9312b12e3e4894012b6ea9cc4",
       "unique_id": "sh-7030232b971a65c0"
+    },
+    {
+      "bytes": 21238,
+      "logical_name": "tests/test_league_identity__sh24f09b77.py",
+      "path": "tests/test_league_identity__sh24f09b77.py",
+      "sha256": "6ff567a95f067a8373a5e2c6fa709a1f333e1f5bf9a7700f903a8dce15c1b089",
+      "unique_id": "sh-6ff567a95f067a83"
     },
     {
       "bytes": 3344,
@@ -16717,6 +17221,13 @@
       "path": "tests/test_research_audit_a257281c__sh_a257281c_7d133643f66ae91d.py",
       "sha256": "c06a77cff86363d675a1377a1fcc43cce221ed50eae46a865513c680f2e0d851",
       "unique_id": "sh-c06a77cff86363d6"
+    },
+    {
+      "bytes": 4086,
+      "logical_name": "tests/test_research_audits__sh24f09b77.py",
+      "path": "tests/test_research_audits__sh24f09b77.py",
+      "sha256": "269870f5a1e4eea4956232a13d934b5fc27e085751f3a5b40bce2531e63a23b1",
+      "unique_id": "sh-269870f5a1e4eea4"
     },
     {
       "bytes": 6172,
@@ -16899,6 +17410,13 @@
       "path": "tests/test_slate_v2_exits_reports__sh20e0bddf.py",
       "sha256": "b802aebc2dc5fc5221a53cd8578337dd4363fa3858dd9f04caa3472836831125",
       "unique_id": "sh-b802aebc2dc5fc52"
+    },
+    {
+      "bytes": 2318,
+      "logical_name": "tests/test_src_read_routing__sh73ffd36c.py",
+      "path": "tests/test_src_read_routing__sh73ffd36c.py",
+      "sha256": "13a2111def4c34402c0db76ccd298f607ec1d7c913cee5ccd62e0fd4081fe82e",
+      "unique_id": "sh-13a2111def4c3440"
     },
     {
       "bytes": 6171,
@@ -17195,13 +17713,6 @@
         "reports/snapshots/WEATHER_RESEARCH__sh-4699a3c588e63993.md"
       ],
       "unique_id": "sh-4699a3c588e63993"
-    },
-    {
-      "paths": [
-        "savehumanity/auth_check.py",
-        "savehumanity_534a81c9/auth_check.py"
-      ],
-      "unique_id": "sh-9dfc50d546d84e52"
     },
     {
       "paths": [

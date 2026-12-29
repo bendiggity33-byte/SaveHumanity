@@ -25,6 +25,7 @@ except ImportError:  # pragma: no cover
     requests = None  # type: ignore
 
 from h3ddd1ed648b__config import (
+    KALSHI_DEMO_READ_BASE,
     KALSHI_DEMO_REST_BASE,
     KALSHI_DEMO_WS,
     KALSHI_KEY_ID_ENV,
@@ -32,7 +33,18 @@ from h3ddd1ed648b__config import (
     env,
 )
 
-DEMO_HOSTS = ("demo.kalshi.co", "external-api.demo.kalshi.co")
+# Exact demo hostnames (REST trade, REST read-only, WS). Session sh73ffd36c:
+# read host added for the HTTP 410 read_endpoint_moved migration; the guard
+# below now compares the parsed hostname exactly instead of a substring
+# (substring matching would also accept lookalike hosts).
+DEMO_HOSTS = (
+    "demo.kalshi.co",
+    "external-api.demo.kalshi.co",
+    "external-api-read.demo.kalshi.co",
+    "external-api-ws.demo.kalshi.co",
+    "demo-api.kalshi.co",
+)
+READ_HOSTS = ("external-api-read.demo.kalshi.co",)
 
 
 def _normalise_pem(value: str) -> str:
@@ -106,7 +118,15 @@ def describe_key_material(key_material: str) -> dict:
 
 
 def _is_demo_url(url: str) -> bool:
-    return any(h in url for h in DEMO_HOSTS)
+    """Exact-hostname demo check (session sh73ffd36c hardened the previous
+    substring check, which accepted lookalikes such as
+    ``external-api.demo.kalshi.co.evil.example``)."""
+    from urllib.parse import urlparse
+
+    try:
+        return urlparse(url).hostname in DEMO_HOSTS
+    except Exception:
+        return False
 
 
 @dataclass
@@ -162,12 +182,24 @@ class KalshiDemoClient:
         }
 
     # -- REST ------------------------------------------------------------
-    def _request(self, method: str, path: str, payload: Optional[dict] = None) -> dict:
+    def _request(self, method: str, path: str, payload: Optional[dict] = None,
+                 base_url: Optional[str] = None) -> dict:
         if self.simulated:
             return {"simulated": True, "path": path, "payload": payload or {}}
         if requests is None:
             raise RuntimeError("requests library required for live demo calls")
-        url = self.base_url + path
+        # Read-host routing (410 migration): market-data GETs may pass the
+        # read base explicitly; everything else defaults to the trade base,
+        # and POSTs are refused on a read host outright.
+        chosen = base_url or self.base_url
+        if not _is_demo_url(chosen):
+            raise ValueError("refusing non-demo Kalshi host")
+        if method.upper() != "GET":
+            from urllib.parse import urlparse
+
+            if urlparse(chosen).hostname in READ_HOSTS:
+                raise ValueError("refusing to send an order/write to the read-only Kalshi host")
+        url = chosen + path
         last_exc: Exception | None = None
         for attempt in range(4):
             resp = requests.request(
@@ -229,13 +261,13 @@ class KalshiDemoClient:
         }
 
     def list_markets(self, limit: int = 100) -> dict:
-        return self._request("GET", f"/markets?limit={limit}")
+        return self._request("GET", f"/markets?limit={limit}", base_url=KALSHI_DEMO_READ_BASE)
 
     def get_market(self, ticker: str) -> dict:
-        return self._request("GET", f"/markets/{ticker}")
+        return self._request("GET", f"/markets/{ticker}", base_url=KALSHI_DEMO_READ_BASE)
 
     def get_orderbook(self, ticker: str) -> dict:
-        return self._request("GET", f"/markets/{ticker}/orderbook")
+        return self._request("GET", f"/markets/{ticker}/orderbook", base_url=KALSHI_DEMO_READ_BASE)
 
     def get_orders(self, limit: int = 100) -> dict:
         return self._request("GET", f"/portfolio/orders?limit={limit}")

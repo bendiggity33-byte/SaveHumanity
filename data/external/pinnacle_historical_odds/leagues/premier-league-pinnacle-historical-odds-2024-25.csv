@@ -1,0 +1,381 @@
+match_id,sport,league,season,date,start_time_utc,home,away,home_score,away_score,result,open_home,open_draw,open_away,close_home,close_draw,close_away,open_prob_home,close_prob_home,close_prob_draw,close_prob_away,margin_pct,prob_move_pts,favorite,favorite_won
+Kl1AOZN9,Soccer,Premier League,2024-2025,2024-08-16,2024-08-16T19:00:00Z,Manchester Utd,Fulham,1,0,home,1.59,4.34,4.78,1.65,4.23,5.28,0.5886,0.5873,0.2291,0.1835,3.19,-0.12,home,True
+t4kJMDhM,Soccer,Premier League,2024-2025,2024-08-17,2024-08-17T11:30:00Z,Ipswich,Liverpool,0,2,away,7.09,5.21,1.36,8.14,6.09,1.34,0.132,0.1189,0.1589,0.7222,3.33,-1.31,away,True
+CntkHiGq,Soccer,Premier League,2024-2025,2024-08-17,2024-08-17T14:00:00Z,Arsenal,Wolves,2,0,home,1.18,7.29,10.86,1.15,9.05,18.76,0.7871,0.8415,0.1069,0.0516,3.34,5.44,home,True
+hdlcFVpd,Soccer,Premier League,2024-2025,2024-08-17,2024-08-17T14:00:00Z,Everton,Brighton,0,3,away,2.43,3.41,2.81,3.15,3.41,2.4,0.388,0.309,0.2854,0.4056,2.74,-7.9,away,True
+pjyqwZx3,Soccer,Premier League,2024-2025,2024-08-17,2024-08-17T14:00:00Z,Newcastle,Southampton,1,0,home,1.4,5.01,6.37,1.42,5.3,7.26,0.667,0.6833,0.1831,0.1336,3.06,1.63,home,True
+tIUiyD7F,Soccer,Premier League,2024-2025,2024-08-17,2024-08-17T14:00:00Z,Nottingham,Bournemouth,1,1,draw,2.61,3.48,2.57,2.24,3.5,3.37,0.3616,0.4339,0.2777,0.2884,2.89,7.23,home,False
+nHdPI4il,Soccer,Premier League,2024-2025,2024-08-17,2024-08-17T16:30:00Z,West Ham,Aston Villa,1,2,away,2.45,3.6,2.67,2.54,3.51,2.86,0.3849,0.3829,0.2771,0.34,2.83,-0.2,home,False
+8WpYGrM0,Soccer,Premier League,2024-2025,2024-08-18,2024-08-18T13:00:00Z,Brentford,Crystal Palace,2,1,home,2.4,3.41,2.86,2.92,3.24,2.66,0.3932,0.3334,0.3005,0.366,2.7,-5.98,away,False
+fmqtFMjD,Soccer,Premier League,2024-2025,2024-08-18,2024-08-18T15:30:00Z,Chelsea,Manchester City,0,2,away,3.79,4.03,1.81,3.86,3.91,1.97,0.2479,0.2534,0.2501,0.4965,2.24,0.55,away,True
+AeRSxQrK,Soccer,Premier League,2024-2025,2024-08-19,2024-08-19T19:00:00Z,Leicester,Tottenham,1,1,draw,4.36,4.15,1.68,4.64,4.33,1.71,0.2152,0.209,0.2239,0.5671,3.13,-0.63,away,False
+8j9FTL56,Soccer,Premier League,2024-2025,2024-08-24,2024-08-24T11:30:00Z,Brighton,Manchester Utd,2,1,home,2.18,3.65,2.91,2.42,3.76,2.86,0.4262,0.4016,0.2585,0.3399,2.88,-2.45,home,True
+2m3cvwKO,Soccer,Premier League,2024-2025,2024-08-24,2024-08-24T14:00:00Z,Tottenham,Everton,4,0,home,1.53,4.33,5.0,1.37,5.66,8.0,0.6026,0.7076,0.1713,0.1212,3.16,10.49,home,True
+U5cORazJ,Soccer,Premier League,2024-2025,2024-08-24,2024-08-24T14:00:00Z,Crystal Palace,West Ham,0,2,away,1.83,3.78,3.72,1.97,3.84,3.84,0.5061,0.4936,0.2532,0.2532,2.84,-1.25,home,False
+dCkAk3SP,Soccer,Premier League,2024-2025,2024-08-24,2024-08-24T14:00:00Z,Fulham,Leicester,2,1,home,1.76,3.66,4.16,1.88,3.81,4.26,0.5252,0.5169,0.255,0.2281,2.91,-0.84,home,True
+fNaktakC,Soccer,Premier League,2024-2025,2024-08-24,2024-08-24T14:00:00Z,Southampton,Nottingham,0,1,away,2.19,3.34,3.12,2.33,3.54,3.11,0.4242,0.4154,0.2734,0.3112,3.32,-0.88,home,False
+lAUlrLKa,Soccer,Premier League,2024-2025,2024-08-24,2024-08-24T14:00:00Z,Manchester City,Ipswich,4,1,home,1.08,10.36,16.79,1.1,11.0,31.0,0.8557,0.8807,0.0881,0.0312,3.23,2.49,home,True
+2g67Vsyf,Soccer,Premier League,2024-2025,2024-08-24,2024-08-24T16:30:00Z,Aston Villa,Arsenal,0,2,away,5.33,4.34,1.5,4.85,4.04,1.74,0.173,0.2005,0.2407,0.5588,2.84,2.75,away,True
+61T7bt5t,Soccer,Premier League,2024-2025,2024-08-25,2024-08-25T13:00:00Z,Wolves,Chelsea,2,6,away,4.1,3.95,1.71,3.91,3.94,1.93,0.2254,0.2489,0.247,0.5042,2.77,2.34,away,True
+6RCbX36s,Soccer,Premier League,2024-2025,2024-08-25,2024-08-25T13:00:00Z,Bournemouth,Newcastle,1,1,draw,2.78,3.68,2.25,2.63,3.66,2.68,0.3343,0.3704,0.2661,0.3635,2.66,3.6,home,False
+GdWtpsjm,Soccer,Premier League,2024-2025,2024-08-25,2024-08-25T15:30:00Z,Liverpool,Brentford,2,0,home,1.18,7.11,9.66,1.22,7.75,12.5,0.7763,0.7968,0.1254,0.0778,2.87,2.05,home,True
+ERWFdKZh,Soccer,Premier League,2024-2025,2024-08-31,2024-08-31T11:30:00Z,Arsenal,Brighton,1,1,draw,1.14,7.51,12.26,1.37,5.48,8.43,0.8034,0.708,0.177,0.1151,3.1,-9.54,home,False
+2Fanm72d,Soccer,Premier League,2024-2025,2024-08-31,2024-08-31T14:00:00Z,Nottingham,Wolves,1,1,draw,1.75,3.66,4.23,2.0,3.7,3.88,0.5286,0.4864,0.2629,0.2507,2.8,-4.22,home,False
+8QPOfb45,Soccer,Premier League,2024-2025,2024-08-31,2024-08-31T14:00:00Z,Brentford,Southampton,3,1,home,1.66,3.98,4.35,1.82,3.91,4.46,0.556,0.5337,0.2484,0.2178,2.94,-2.22,home,True
+SUdkBJln,Soccer,Premier League,2024-2025,2024-08-31,2024-08-31T14:00:00Z,Ipswich,Fulham,1,1,draw,2.26,3.44,2.91,3.07,3.43,2.43,0.4109,0.3166,0.2834,0.4,2.88,-9.43,away,False
+lpob9cJb,Soccer,Premier League,2024-2025,2024-08-31,2024-08-31T14:00:00Z,Leicester,Aston Villa,1,2,away,3.69,3.6,1.88,4.01,3.87,1.92,0.2508,0.2424,0.2512,0.5063,2.86,-0.83,away,True
+x6HuiG3U,Soccer,Premier League,2024-2025,2024-08-31,2024-08-31T14:00:00Z,Everton,Bournemouth,2,3,away,2.23,3.4,2.99,3.14,3.45,2.39,0.4164,0.3102,0.2823,0.4075,2.67,-10.62,away,True
+INsZAAf3,Soccer,Premier League,2024-2025,2024-08-31,2024-08-31T16:30:00Z,West Ham,Manchester City,1,3,away,8.07,5.98,1.25,7.7,5.25,1.41,0.1136,0.1261,0.185,0.6889,2.96,1.26,away,True
+U11vkTXq,Soccer,Premier League,2024-2025,2024-09-01,2024-09-01T12:30:00Z,Newcastle,Tottenham,2,1,home,1.98,3.91,3.15,2.53,3.89,2.66,0.4684,0.3844,0.25,0.3656,2.83,-8.4,home,True
+tvOWhxZH,Soccer,Premier League,2024-2025,2024-09-01,2024-09-01T12:30:00Z,Chelsea,Crystal Palace,1,1,draw,1.68,3.94,4.29,1.68,4.24,5.05,0.5501,0.5784,0.2292,0.1924,2.91,2.83,home,False
+z1q67ylB,Soccer,Premier League,2024-2025,2024-09-01,2024-09-01T15:00:00Z,Manchester Utd,Liverpool,0,3,away,4.07,4.25,1.66,3.51,4.11,2.0,0.2268,0.2771,0.2366,0.4863,2.82,5.03,away,True
+2kGeEq1e,Soccer,Premier League,2024-2025,2024-09-14,2024-09-14T11:30:00Z,Southampton,Manchester Utd,0,3,away,4.27,3.73,1.72,4.2,4.12,1.82,0.2161,0.2311,0.2356,0.5333,3.03,1.5,away,True
+2TvL16Hk,Soccer,Premier League,2024-2025,2024-09-14,2024-09-14T14:00:00Z,Brighton,Ipswich,0,0,draw,1.32,5.13,7.4,1.53,4.61,6.22,0.6965,0.6338,0.2103,0.1559,3.13,-6.28,home,False
+AiyHLR8L,Soccer,Premier League,2024-2025,2024-09-14,2024-09-14T14:00:00Z,Liverpool,Nottingham,0,1,away,1.23,6.1,8.58,1.22,7.11,12.95,0.7435,0.79,0.1356,0.0744,3.75,4.65,home,False
+beYTapn2,Soccer,Premier League,2024-2025,2024-09-14,2024-09-14T14:00:00Z,Crystal Palace,Leicester,2,2,draw,1.69,3.78,4.42,1.67,4.02,5.43,0.5466,0.5804,0.2411,0.1785,3.17,3.38,home,False
+jkLFNmv9,Soccer,Premier League,2024-2025,2024-09-14,2024-09-14T14:00:00Z,Fulham,West Ham,1,1,draw,2.53,3.31,2.65,2.36,3.41,3.21,0.3678,0.412,0.2851,0.3029,2.85,4.42,home,False
+tzSnG5Wr,Soccer,Premier League,2024-2025,2024-09-14,2024-09-14T14:00:00Z,Manchester City,Brentford,2,1,home,1.17,7.3,10.36,1.21,7.2,13.92,0.7854,0.7968,0.1339,0.0693,3.72,1.14,home,True
+Wplk7SgS,Soccer,Premier League,2024-2025,2024-09-14,2024-09-14T16:30:00Z,Aston Villa,Everton,3,2,home,1.42,4.57,6.09,1.68,4.0,5.44,0.6477,0.5784,0.2429,0.1786,2.91,-6.93,home,True
+AVat9lPF,Soccer,Premier League,2024-2025,2024-09-14,2024-09-14T19:00:00Z,Bournemouth,Chelsea,0,1,away,3.24,3.79,1.97,3.17,3.79,2.23,0.2858,0.3069,0.2567,0.4363,2.77,2.12,away,True
+AFJ3CNV7,Soccer,Premier League,2024-2025,2024-09-15,2024-09-15T13:00:00Z,Tottenham,Arsenal,0,1,away,3.44,3.75,1.92,2.77,3.49,2.63,0.2696,0.3513,0.2788,0.37,2.78,8.16,away,True
+Of1jzRNE,Soccer,Premier League,2024-2025,2024-09-15,2024-09-15T15:30:00Z,Wolves,Newcastle,1,2,away,3.06,3.65,2.1,3.6,3.73,2.07,0.3034,0.27,0.2605,0.4695,2.9,-3.35,away,True
+C0axT3Xo,Soccer,Premier League,2024-2025,2024-09-21,2024-09-21T11:30:00Z,West Ham,Chelsea,0,3,away,2.94,3.78,2.19,3.59,3.94,2.01,0.3205,0.2705,0.2464,0.4831,2.99,-5.0,away,True
+Q58Kw0U6,Soccer,Premier League,2024-2025,2024-09-21,2024-09-21T14:00:00Z,Southampton,Ipswich,1,1,draw,2.03,3.64,3.4,2.42,3.48,3.06,0.4641,0.4022,0.2797,0.3181,2.74,-6.19,home,False
+W2BSyvaJ,Soccer,Premier League,2024-2025,2024-09-21,2024-09-21T14:00:00Z,Tottenham,Brentford,3,1,home,1.47,4.72,5.69,1.48,5.1,6.23,0.637,0.6546,0.1899,0.1555,3.23,1.75,home,True
+d8abY4hR,Soccer,Premier League,2024-2025,2024-09-21,2024-09-21T14:00:00Z,Aston Villa,Wolves,3,1,home,1.5,4.56,5.46,1.67,4.21,5.16,0.6236,0.5813,0.2306,0.1881,3.01,-4.23,home,True
+dQG3srVs,Soccer,Premier League,2024-2025,2024-09-21,2024-09-21T14:00:00Z,Liverpool,Bournemouth,3,0,home,1.33,5.42,7.39,1.25,6.85,10.91,0.7016,0.771,0.1407,0.0883,3.76,6.94,home,True
+pYXoP0FD,Soccer,Premier League,2024-2025,2024-09-21,2024-09-21T14:00:00Z,Fulham,Newcastle,3,1,home,2.82,3.66,2.31,3.02,3.57,2.41,0.3343,0.3227,0.273,0.4044,2.62,-1.16,away,False
+xtzXn47K,Soccer,Premier League,2024-2025,2024-09-21,2024-09-21T14:00:00Z,Leicester,Everton,1,1,draw,2.43,3.42,2.81,2.1,3.52,3.69,0.3883,0.4617,0.2755,0.2628,3.13,7.34,home,False
+OIqwRMp1,Soccer,Premier League,2024-2025,2024-09-21,2024-09-21T16:30:00Z,Crystal Palace,Manchester Utd,0,0,draw,2.83,3.56,2.34,2.8,3.55,2.57,0.3329,0.3474,0.274,0.3785,2.79,1.46,away,False
+GhtVSrGl,Soccer,Premier League,2024-2025,2024-09-22,2024-09-22T13:00:00Z,Brighton,Nottingham,2,2,draw,1.68,3.94,4.65,1.84,3.82,4.45,0.5594,0.5277,0.2542,0.2182,3.0,-3.17,home,False
+UwFBuMaf,Soccer,Premier League,2024-2025,2024-09-22,2024-09-22T15:30:00Z,Manchester City,Arsenal,2,2,draw,1.76,3.74,4.35,1.81,3.66,4.91,0.5333,0.5367,0.2654,0.1979,2.94,0.34,home,False
+8MkyzwoT,Soccer,Premier League,2024-2025,2024-09-28,2024-09-28T11:30:00Z,Newcastle,Manchester City,1,1,draw,4.55,4.39,1.61,4.9,4.23,1.69,0.2057,0.1977,0.229,0.5733,3.22,-0.79,away,False
+4hy7UG8j,Soccer,Premier League,2024-2025,2024-09-28,2024-09-28T14:00:00Z,Nottingham,Fulham,0,1,away,2.18,3.46,3.2,2.65,3.16,3.0,0.4327,0.3674,0.3081,0.3245,2.71,-6.53,home,False
+GhdgPLWA,Soccer,Premier League,2024-2025,2024-09-28,2024-09-28T14:00:00Z,Arsenal,Leicester,4,2,home,1.09,10.95,19.11,1.2,6.8,17.5,0.8646,0.8032,0.1417,0.0551,3.75,-6.14,home,True
+WQcQHwPp,Soccer,Premier League,2024-2025,2024-09-28,2024-09-28T14:00:00Z,Chelsea,Brighton,4,2,home,1.64,4.37,4.39,1.81,4.2,4.15,0.5718,0.5356,0.2308,0.2336,3.15,-3.62,home,True
+bXkCusHi,Soccer,Premier League,2024-2025,2024-09-28,2024-09-28T14:00:00Z,Everton,Crystal Palace,2,1,home,2.58,3.32,2.7,2.79,3.35,2.7,0.3659,0.3489,0.2906,0.3605,2.73,-1.7,away,False
+l6f1Na1N,Soccer,Premier League,2024-2025,2024-09-28,2024-09-28T14:00:00Z,Brentford,West Ham,1,1,draw,2.14,3.74,3.06,2.26,3.56,3.27,0.4402,0.4299,0.2729,0.2971,2.92,-1.03,home,False
+K0JghK0c,Soccer,Premier League,2024-2025,2024-09-28,2024-09-28T16:30:00Z,Wolves,Liverpool,1,2,away,6.69,5.25,1.37,8.72,5.95,1.33,0.1397,0.1108,0.1624,0.7267,3.46,-2.89,away,True
+KnvLwLo4,Soccer,Premier League,2024-2025,2024-09-29,2024-09-29T13:00:00Z,Ipswich,Aston Villa,2,2,draw,3.66,3.73,1.92,3.64,3.59,2.1,0.2572,0.2669,0.2706,0.4626,2.95,0.96,away,False
+SCsTyaGG,Soccer,Premier League,2024-2025,2024-09-29,2024-09-29T15:30:00Z,Manchester Utd,Tottenham,0,3,away,2.44,3.83,2.56,2.12,3.89,3.27,0.3861,0.4559,0.2485,0.2956,3.46,6.99,home,False
+KQ2pRs2b,Soccer,Premier League,2024-2025,2024-09-30,2024-09-30T19:00:00Z,Bournemouth,Southampton,3,1,home,1.61,4.26,4.69,1.49,4.69,6.79,0.581,0.6506,0.2067,0.1428,3.16,6.96,home,True
+r3Wq3yFF,Soccer,Premier League,2024-2025,2024-10-05,2024-10-05T11:30:00Z,Crystal Palace,Liverpool,0,1,away,4.54,4.26,1.63,5.14,4.1,1.69,0.2061,0.1889,0.2368,0.5744,3.02,-1.73,away,True
+SQM1jbV9,Soccer,Premier League,2024-2025,2024-10-05,2024-10-05T14:00:00Z,Arsenal,Southampton,3,1,home,1.15,7.98,13.68,1.16,8.18,18.71,0.8142,0.8307,0.1178,0.0515,3.78,1.65,home,True
+YXAOeg7k,Soccer,Premier League,2024-2025,2024-10-05,2024-10-05T14:00:00Z,Leicester,Bournemouth,1,0,home,2.42,3.56,2.73,3.7,3.81,2.02,0.3897,0.263,0.2554,0.4817,2.78,-12.67,away,False
+bFdtqGNq,Soccer,Premier League,2024-2025,2024-10-05,2024-10-05T14:00:00Z,Brentford,Wolves,5,3,home,1.79,3.88,4.01,2.11,3.61,3.6,0.5242,0.4607,0.2693,0.27,2.87,-6.35,home,True
+d6dJHzU8,Soccer,Premier League,2024-2025,2024-10-05,2024-10-05T14:00:00Z,West Ham,Ipswich,4,1,home,1.74,3.95,4.22,1.92,3.84,4.05,0.5397,0.5066,0.2533,0.2402,2.82,-3.31,home,True
+tbEWgXy2,Soccer,Premier League,2024-2025,2024-10-05,2024-10-05T14:00:00Z,Manchester City,Fulham,3,2,home,1.12,9.19,14.35,1.26,6.52,11.37,0.8334,0.7668,0.1482,0.085,3.5,-6.66,home,True
+l0Zi1FqS,Soccer,Premier League,2024-2025,2024-10-05,2024-10-05T16:30:00Z,Everton,Newcastle,0,0,draw,3.44,3.73,1.99,3.71,3.77,2.0,0.2739,0.2605,0.2563,0.4832,3.48,-1.34,away,False
+ltBAlx0M,Soccer,Premier League,2024-2025,2024-10-06,2024-10-06T13:00:00Z,Aston Villa,Manchester Utd,0,0,draw,2.34,3.6,2.81,2.23,3.84,3.13,0.4028,0.4361,0.2532,0.3107,2.83,3.33,home,False
+nywy5cp3,Soccer,Premier League,2024-2025,2024-10-06,2024-10-06T13:00:00Z,Chelsea,Nottingham,1,1,draw,1.44,4.79,6.0,1.52,4.7,6.34,0.6491,0.6397,0.2069,0.1534,2.84,-0.94,home,False
+fsjksfhd,Soccer,Premier League,2024-2025,2024-10-06,2024-10-06T15:30:00Z,Brighton,Tottenham,3,2,home,2.82,3.61,2.33,2.94,3.95,2.3,0.3343,0.3308,0.2462,0.4229,2.81,-0.34,away,False
+OE9k61RO,Soccer,Premier League,2024-2025,2024-10-19,2024-10-19T11:30:00Z,Tottenham,West Ham,4,1,home,1.57,4.35,4.98,1.45,5.45,6.25,0.5966,0.6675,0.1776,0.1549,3.31,7.09,home,True
+Gl6s8NdC,Soccer,Premier League,2024-2025,2024-10-19,2024-10-19T14:00:00Z,Southampton,Leicester,2,3,away,2.37,3.48,2.85,2.23,3.5,3.41,0.398,0.4365,0.2781,0.2854,2.74,3.85,home,False
+UiYgHRZP,Soccer,Premier League,2024-2025,2024-10-19,2024-10-19T14:00:00Z,Manchester Utd,Brentford,2,1,home,1.55,4.31,5.27,1.67,4.41,4.92,0.6047,0.582,0.2204,0.1976,2.88,-2.27,home,True
+Y5lic6rf,Soccer,Premier League,2024-2025,2024-10-19,2024-10-19T14:00:00Z,Fulham,Aston Villa,1,3,away,2.71,3.42,2.51,2.48,3.46,2.98,0.3482,0.3923,0.2812,0.3265,2.78,4.41,home,False
+n9EQB5cm,Soccer,Premier League,2024-2025,2024-10-19,2024-10-19T14:00:00Z,Newcastle,Brighton,0,1,away,1.91,3.85,3.58,1.75,4.08,4.67,0.4927,0.5544,0.2378,0.2078,3.07,6.17,home,False
+tWiaepD6,Soccer,Premier League,2024-2025,2024-10-19,2024-10-19T14:00:00Z,Ipswich,Everton,0,2,away,2.46,3.33,2.83,2.44,3.43,3.06,0.3834,0.3986,0.2836,0.3178,2.82,1.52,home,False
+ShJjaSDs,Soccer,Premier League,2024-2025,2024-10-19,2024-10-19T16:30:00Z,Bournemouth,Arsenal,2,0,home,4.74,4.26,1.61,5.17,3.71,1.76,0.1978,0.1876,0.2614,0.551,3.11,-1.02,away,False
+SSZaQ4Ct,Soccer,Premier League,2024-2025,2024-10-20,2024-10-20T13:00:00Z,Wolves,Manchester City,1,2,away,8.03,5.79,1.29,8.08,5.46,1.38,0.1161,0.12,0.1775,0.7025,3.16,0.39,away,True
+2ot8gOsJ,Soccer,Premier League,2024-2025,2024-10-20,2024-10-20T15:30:00Z,Liverpool,Chelsea,2,1,home,1.7,4.21,4.14,1.72,4.4,4.55,0.5511,0.5653,0.221,0.2137,2.84,1.42,home,True
+KMCY9qSa,Soccer,Premier League,2024-2025,2024-10-21,2024-10-21T19:00:00Z,Nottingham,Crystal Palace,1,0,home,2.4,3.27,2.96,2.38,3.3,3.29,0.393,0.4091,0.295,0.2959,2.71,1.61,home,True
+v5b6XwQN,Soccer,Premier League,2024-2025,2024-10-25,2024-10-25T19:00:00Z,Leicester,Nottingham,1,3,away,2.56,3.42,2.66,3.07,3.4,2.46,0.3689,0.3174,0.2866,0.3961,2.64,-5.15,away,True
+ABRGMMB5,Soccer,Premier League,2024-2025,2024-10-26,2024-10-26T14:00:00Z,Aston Villa,Bournemouth,1,1,draw,1.73,3.96,4.24,1.79,3.97,4.54,0.542,0.542,0.2444,0.2137,3.08,-0.01,home,False
+rPPOK0tI,Soccer,Premier League,2024-2025,2024-10-26,2024-10-26T14:00:00Z,Brentford,Ipswich,4,3,home,1.65,4.07,4.67,1.68,4.16,5.19,0.5686,0.5789,0.2338,0.1874,2.83,1.03,home,True
+viJXIvBU,Soccer,Premier League,2024-2025,2024-10-26,2024-10-26T14:00:00Z,Brighton,Wolves,2,2,draw,1.51,4.44,5.6,1.58,4.41,5.79,0.6212,0.6131,0.2196,0.1673,3.24,-0.82,home,False
+zypxSHmo,Soccer,Premier League,2024-2025,2024-10-26,2024-10-26T14:00:00Z,Manchester City,Southampton,1,0,home,1.09,11.09,18.74,1.12,10.5,23.0,0.8647,0.8655,0.0923,0.0421,3.16,0.08,home,True
+rw5cZaeB,Soccer,Premier League,2024-2025,2024-10-26,2024-10-26T16:30:00Z,Everton,Fulham,1,1,draw,2.62,3.26,2.69,2.71,3.36,2.73,0.36,0.3572,0.2881,0.3546,3.29,-0.28,home,False
+EJlHkLuh,Soccer,Premier League,2024-2025,2024-10-27,2024-10-27T14:00:00Z,West Ham,Manchester Utd,2,1,home,2.75,3.44,2.47,3.39,3.72,2.15,0.3433,0.2867,0.2613,0.452,2.89,-5.66,away,False
+EcDtwrdn,Soccer,Premier League,2024-2025,2024-10-27,2024-10-27T14:00:00Z,Chelsea,Newcastle,2,1,home,1.86,3.89,3.7,1.82,4.03,4.29,0.5048,0.5331,0.2408,0.2262,3.07,2.83,home,True
+zD1kyMQb,Soccer,Premier League,2024-2025,2024-10-27,2024-10-27T14:00:00Z,Crystal Palace,Tottenham,1,0,home,3.2,3.66,2.1,3.78,3.97,1.95,0.2943,0.257,0.2447,0.4982,2.93,-3.73,away,False
+EqY7Orsg,Soccer,Premier League,2024-2025,2024-10-27,2024-10-27T16:30:00Z,Arsenal,Liverpool,2,2,draw,2.17,3.54,3.15,2.27,3.46,3.35,0.4344,0.4285,0.2811,0.2904,2.81,-0.59,home,False
+WIs9mjGL,Soccer,Premier League,2024-2025,2024-11-02,2024-11-02T12:30:00Z,Newcastle,Arsenal,1,0,home,3.36,3.58,2.06,4.03,3.69,1.96,0.2801,0.2411,0.2633,0.4957,2.93,-3.91,away,False
+21YvrUwq,Soccer,Premier League,2024-2025,2024-11-02,2024-11-02T15:00:00Z,Nottingham,West Ham,3,0,home,2.09,3.55,3.31,2.05,3.46,3.95,0.4504,0.4736,0.2806,0.2458,3.0,2.32,home,True
+MqhPmaA4,Soccer,Premier League,2024-2025,2024-11-02,2024-11-02T15:00:00Z,Bournemouth,Manchester City,2,1,home,5.23,4.49,1.53,6.11,4.42,1.56,0.1791,0.1588,0.2195,0.6218,3.09,-2.04,away,False
+OGMmt88e,Soccer,Premier League,2024-2025,2024-11-02,2024-11-02T15:00:00Z,Southampton,Everton,1,0,home,2.4,3.41,2.86,2.72,3.31,2.8,0.3932,0.358,0.2942,0.3478,2.69,-3.52,home,True
+lb85TUOk,Soccer,Premier League,2024-2025,2024-11-02,2024-11-02T15:00:00Z,Ipswich,Leicester,1,1,draw,2.13,3.53,3.25,2.36,3.54,3.09,0.4427,0.4115,0.2743,0.3142,2.98,-3.13,home,False
+rc1ER8g2,Soccer,Premier League,2024-2025,2024-11-02,2024-11-02T15:00:00Z,Liverpool,Brighton,2,1,home,1.31,5.87,7.1,1.36,5.79,7.93,0.7104,0.711,0.167,0.1219,3.41,0.07,home,True
+EJ4unbdE,Soccer,Premier League,2024-2025,2024-11-02,2024-11-02T17:30:00Z,Wolves,Crystal Palace,2,2,draw,2.58,3.37,2.66,2.44,3.34,3.13,0.3656,0.3984,0.291,0.3106,2.87,3.28,home,False
+drzevnw8,Soccer,Premier League,2024-2025,2024-11-03,2024-11-03T14:00:00Z,Tottenham,Aston Villa,4,1,home,1.86,4.1,3.54,1.99,4.04,3.59,0.5053,0.4885,0.2406,0.2708,2.86,-1.67,home,True
+zil0kCo9,Soccer,Premier League,2024-2025,2024-11-03,2024-11-03T16:30:00Z,Manchester Utd,Chelsea,1,1,draw,2.43,3.66,2.67,2.72,3.65,2.59,0.3885,0.3577,0.2666,0.3757,2.77,-3.08,away,False
+ratYowuH,Soccer,Premier League,2024-2025,2024-11-04,2024-11-04T20:00:00Z,Fulham,Brentford,2,1,home,1.91,3.71,3.71,2.02,3.76,3.73,0.4927,0.481,0.2584,0.2605,2.91,-1.16,home,True
+0d4cBEPP,Soccer,Premier League,2024-2025,2024-11-09,2024-11-09T15:00:00Z,Wolves,Southampton,2,0,home,1.93,3.73,3.6,1.95,3.75,4.01,0.487,0.4984,0.2592,0.2424,2.89,1.15,home,True
+K0RAmBXI,Soccer,Premier League,2024-2025,2024-11-09,2024-11-09T15:00:00Z,West Ham,Everton,0,0,draw,1.92,3.7,3.7,2.17,3.53,3.52,0.4907,0.4482,0.2755,0.2763,2.82,-4.25,home,False
+YTzyyYmD,Soccer,Premier League,2024-2025,2024-11-09,2024-11-09T15:00:00Z,Crystal Palace,Fulham,0,2,away,2.07,3.47,3.45,3.37,3.3,2.34,0.4553,0.2889,0.295,0.4161,2.71,-16.64,away,True
+nX2mpxRQ,Soccer,Premier League,2024-2025,2024-11-09,2024-11-09T15:00:00Z,Brentford,Bournemouth,3,2,home,2.19,3.65,3.02,2.64,3.53,2.74,0.4301,0.3688,0.2758,0.3554,2.7,-6.13,home,True
+6HqKvGll,Soccer,Premier League,2024-2025,2024-11-09,2024-11-09T17:30:00Z,Brighton,Manchester City,2,1,home,4.53,4.25,1.64,4.1,4.15,1.83,0.2071,0.2365,0.2336,0.5299,3.13,2.94,away,False
+0zTMbytK,Soccer,Premier League,2024-2025,2024-11-09,2024-11-09T20:00:00Z,Liverpool,Aston Villa,2,0,home,1.36,5.36,6.68,1.47,4.9,7.0,0.6862,0.6623,0.1987,0.1391,2.72,-2.39,home,True
+CzO2kX26,Soccer,Premier League,2024-2025,2024-11-10,2024-11-10T14:00:00Z,Tottenham,Ipswich,1,2,away,1.25,6.5,8.37,1.26,6.72,10.66,0.7454,0.7659,0.1436,0.0905,3.63,2.05,home,False
+KK9ggF3s,Soccer,Premier League,2024-2025,2024-11-10,2024-11-10T14:00:00Z,Manchester Utd,Leicester,3,0,home,1.42,4.87,6.3,1.35,5.62,8.93,0.6592,0.7187,0.1726,0.1087,3.07,5.95,home,True
+hY71igYg,Soccer,Premier League,2024-2025,2024-11-10,2024-11-10T14:00:00Z,Nottingham,Newcastle,1,3,away,2.63,3.36,2.62,2.81,3.3,2.72,0.3589,0.3467,0.2952,0.3581,2.65,-1.22,away,True
+CEnSxfJ0,Soccer,Premier League,2024-2025,2024-11-10,2024-11-10T16:30:00Z,Chelsea,Arsenal,1,1,draw,2.9,3.55,2.31,3.0,3.35,2.52,0.3255,0.324,0.2902,0.3858,2.87,-0.14,away,False
+EubK3NNG,Soccer,Premier League,2024-2025,2024-11-23,2024-11-23T12:30:00Z,Leicester,Chelsea,1,2,away,4.35,4.15,1.68,7.0,5.05,1.45,0.2156,0.1386,0.1922,0.6692,3.05,-7.7,away,True
+69B375Oi,Soccer,Premier League,2024-2025,2024-11-23,2024-11-23T15:00:00Z,Fulham,Wolves,1,4,away,1.7,3.96,4.44,1.57,4.43,5.91,0.5518,0.6173,0.2188,0.164,3.19,6.54,home,False
+Cl3y4WHa,Soccer,Premier League,2024-2025,2024-11-23,2024-11-23T15:00:00Z,Arsenal,Nottingham,3,0,home,1.28,5.53,9.2,1.41,4.8,8.86,0.7296,0.6883,0.2022,0.1095,3.04,-4.13,home,True
+WveT5hmm,Soccer,Premier League,2024-2025,2024-11-23,2024-11-23T15:00:00Z,Bournemouth,Brighton,1,2,away,2.09,3.73,3.17,2.49,3.6,2.88,0.4505,0.3912,0.2706,0.3382,2.66,-5.93,home,False
+p21q2AnC,Soccer,Premier League,2024-2025,2024-11-23,2024-11-23T15:00:00Z,Aston Villa,Crystal Palace,2,2,draw,1.69,3.92,4.57,1.75,3.84,5.01,0.5553,0.554,0.2525,0.1935,3.14,-0.13,home,False
+v3JHq2Wp,Soccer,Premier League,2024-2025,2024-11-23,2024-11-23T15:00:00Z,Everton,Brentford,0,0,draw,2.36,3.43,2.9,2.38,3.42,3.18,0.3997,0.4091,0.2847,0.3062,2.7,0.94,home,False
+A7iT11hT,Soccer,Premier League,2024-2025,2024-11-23,2024-11-23T17:30:00Z,Manchester City,Tottenham,0,4,away,1.45,4.97,5.57,1.44,5.28,6.71,0.6443,0.6723,0.1834,0.1443,3.29,2.8,home,False
+MoLoKr8c,Soccer,Premier League,2024-2025,2024-11-24,2024-11-24T14:00:00Z,Southampton,Liverpool,2,3,away,7.12,5.29,1.35,10.0,5.95,1.31,0.1312,0.097,0.1629,0.7401,3.14,-3.43,away,True
+SOaC5qg4,Soccer,Premier League,2024-2025,2024-11-24,2024-11-24T16:30:00Z,Ipswich,Manchester Utd,1,1,draw,3.61,3.85,1.9,5.15,4.16,1.68,0.2606,0.1886,0.2334,0.578,2.98,-7.2,away,False
+6wwaduGj,Soccer,Premier League,2024-2025,2024-11-25,2024-11-25T20:00:00Z,Newcastle,West Ham,0,2,away,1.57,4.24,5.12,1.5,4.71,6.64,0.5963,0.6475,0.2062,0.1463,2.96,5.12,home,False
+lbC2G07M,Soccer,Premier League,2024-2025,2024-11-29,2024-11-29T20:00:00Z,Brighton,Southampton,1,1,draw,1.45,4.79,5.86,1.38,5.68,7.25,0.6451,0.6977,0.1695,0.1328,3.86,5.26,home,False
+G8ds9Iad,Soccer,Premier League,2024-2025,2024-11-30,2024-11-30T15:00:00Z,Crystal Palace,Newcastle,1,1,draw,2.8,3.41,2.44,3.3,3.53,2.27,0.3369,0.2951,0.2759,0.429,2.68,-4.17,away,False
+MuIyTwiS,Soccer,Premier League,2024-2025,2024-11-30,2024-11-30T15:00:00Z,Nottingham,Ipswich,1,0,home,1.55,4.19,5.41,1.74,3.98,4.94,0.6037,0.5588,0.2443,0.1968,2.84,-4.49,home,True
+SIv3qay9,Soccer,Premier League,2024-2025,2024-11-30,2024-11-30T15:00:00Z,Wolves,Bournemouth,2,4,away,2.61,3.5,2.55,2.75,3.48,2.66,0.3611,0.3541,0.2798,0.3661,2.69,-0.7,away,True
+SrOgIMxA,Soccer,Premier League,2024-2025,2024-11-30,2024-11-30T15:00:00Z,Brentford,Leicester,4,1,home,1.61,4.26,4.77,1.63,4.36,5.38,0.5829,0.5964,0.223,0.1807,2.87,1.34,home,True
+EwcGLeq2,Soccer,Premier League,2024-2025,2024-11-30,2024-11-30T17:30:00Z,West Ham,Arsenal,2,5,away,5.66,4.35,1.51,7.34,4.89,1.45,0.1653,0.1322,0.1985,0.6693,3.04,-3.31,away,True
+6Dg8NHEk,Soccer,Premier League,2024-2025,2024-12-01,2024-12-01T13:30:00Z,Tottenham,Fulham,1,1,draw,1.57,4.48,4.8,1.98,4.06,3.61,0.5961,0.4911,0.2395,0.2694,2.84,-10.5,home,False
+EFETUaMF,Soccer,Premier League,2024-2025,2024-12-01,2024-12-01T13:30:00Z,Manchester Utd,Everton,4,0,home,1.51,4.35,5.71,1.62,4.07,5.98,0.6205,0.5992,0.2385,0.1623,3.02,-2.13,home,True
+Kt3YAvVq,Soccer,Premier League,2024-2025,2024-12-01,2024-12-01T13:30:00Z,Chelsea,Aston Villa,3,0,home,1.62,4.32,4.56,1.75,4.07,4.69,0.5779,0.5546,0.2385,0.2069,3.03,-2.33,home,True
+82qTWLi3,Soccer,Premier League,2024-2025,2024-12-01,2024-12-01T16:00:00Z,Liverpool,Manchester City,2,0,home,2.18,3.52,3.14,2.06,3.76,3.6,0.4322,0.4717,0.2584,0.2699,2.92,3.94,home,True
+lfGIwU4m,Soccer,Premier League,2024-2025,2024-12-03,2024-12-03T19:30:00Z,Ipswich,Crystal Palace,0,1,away,2.64,3.33,2.62,3.35,3.39,2.3,0.3571,0.2903,0.2869,0.4228,2.83,-6.68,away,True
+M7EQy8Za,Soccer,Premier League,2024-2025,2024-12-03,2024-12-03T20:15:00Z,Leicester,West Ham,3,1,home,2.6,3.44,2.6,3.04,3.5,2.43,0.3629,0.3206,0.2784,0.401,2.62,-4.23,away,False
+AsQtYPYO,Soccer,Premier League,2024-2025,2024-12-04,2024-12-04T19:30:00Z,Newcastle,Liverpool,3,3,draw,3.56,3.89,1.9,3.68,3.74,2.04,0.2639,0.264,0.2598,0.4762,2.93,0.01,away,False
+EejihTJt,Soccer,Premier League,2024-2025,2024-12-04,2024-12-04T19:30:00Z,Southampton,Chelsea,1,5,away,4.96,4.3,1.58,9.07,5.95,1.33,0.1889,0.107,0.1631,0.7298,3.02,-8.19,away,True
+IZ7ZZo4C,Soccer,Premier League,2024-2025,2024-12-04,2024-12-04T19:30:00Z,Manchester City,Nottingham,3,0,home,1.25,6.03,9.33,1.31,5.88,10.02,0.7456,0.7388,0.1646,0.0966,3.32,-0.68,home,True
+ldBbYYS7,Soccer,Premier League,2024-2025,2024-12-04,2024-12-04T19:30:00Z,Everton,Wolves,4,0,home,1.94,3.56,3.71,2.14,3.36,3.8,0.4836,0.4545,0.2895,0.256,2.81,-2.91,home,True
+KGJsxHTr,Soccer,Premier League,2024-2025,2024-12-04,2024-12-04T20:15:00Z,Arsenal,Manchester Utd,2,0,home,1.43,4.75,6.36,1.48,4.89,6.64,0.6554,0.6555,0.1984,0.1461,3.08,0.01,home,True
+StNkzebe,Soccer,Premier League,2024-2025,2024-12-04,2024-12-04T20:15:00Z,Aston Villa,Brentford,3,1,home,1.61,4.23,4.76,1.68,4.23,5.06,0.5818,0.5783,0.2297,0.192,2.93,-0.35,home,True
+fgbpdxLE,Soccer,Premier League,2024-2025,2024-12-05,2024-12-05T19:30:00Z,Fulham,Brighton,3,1,home,2.23,3.58,3.01,2.64,3.65,2.7,0.4231,0.3702,0.2678,0.362,2.31,-5.28,home,True
+0WxBsw6L,Soccer,Premier League,2024-2025,2024-12-05,2024-12-05T20:15:00Z,Bournemouth,Tottenham,1,0,home,2.94,3.86,2.16,2.21,3.97,3.06,0.3202,0.4388,0.2443,0.3169,3.12,11.86,home,True
+Imm8loJ5,Soccer,Premier League,2024-2025,2024-12-07,2024-12-07T15:00:00Z,Brentford,Newcastle,4,2,home,2.86,3.5,2.35,3.02,3.74,2.33,0.3296,0.3222,0.2602,0.4176,2.77,-0.74,away,False
+MLgaj7lg,Soccer,Premier League,2024-2025,2024-12-07,2024-12-07T15:00:00Z,Aston Villa,Southampton,1,0,home,1.43,4.78,6.27,1.33,5.79,9.42,0.6548,0.7295,0.1676,0.103,3.07,7.47,home,True
+j1oGnPmI,Soccer,Premier League,2024-2025,2024-12-07,2024-12-07T15:00:00Z,Crystal Palace,Manchester City,2,2,draw,5.66,4.39,1.51,4.69,4.04,1.76,0.1656,0.2072,0.2406,0.5522,2.89,4.16,away,False
+O6Rja2XN,Soccer,Premier League,2024-2025,2024-12-07,2024-12-07T17:30:00Z,Manchester Utd,Nottingham,2,3,away,1.64,3.97,4.88,1.69,3.98,5.33,0.5717,0.5742,0.2438,0.182,3.06,0.25,home,False
+0StR463n,Soccer,Premier League,2024-2025,2024-12-08,2024-12-08T14:00:00Z,Fulham,Arsenal,1,1,draw,5.46,4.19,1.55,5.5,4.2,1.64,0.1717,0.1766,0.2312,0.5922,2.97,0.49,away,False
+MsVZ2pYb,Soccer,Premier League,2024-2025,2024-12-08,2024-12-08T14:00:00Z,Ipswich,Bournemouth,1,2,away,3.14,3.59,2.15,3.92,3.82,1.95,0.2998,0.2477,0.2542,0.498,2.97,-5.21,away,True
+U7Ys1O2B,Soccer,Premier League,2024-2025,2024-12-08,2024-12-08T14:00:00Z,Leicester,Brighton,2,2,draw,4.24,4.02,1.72,4.98,4.27,1.68,0.2212,0.1949,0.2273,0.5778,3.02,-2.63,away,False
+KxDMgteo,Soccer,Premier League,2024-2025,2024-12-08,2024-12-08T16:30:00Z,Tottenham,Chelsea,3,4,away,2.03,3.92,3.17,2.93,4.1,2.25,0.4633,0.3315,0.2369,0.4316,2.96,-13.19,away,True
+xEs71hEi,Soccer,Premier League,2024-2025,2024-12-09,2024-12-09T20:00:00Z,West Ham,Wolves,2,1,home,1.95,3.71,3.55,1.82,3.99,4.37,0.482,0.534,0.2436,0.2224,2.89,5.21,home,True
+6gZNcADG,Soccer,Premier League,2024-2025,2024-12-14,2024-12-14T15:00:00Z,Arsenal,Everton,0,0,draw,1.2,6.54,11.51,1.25,6.5,13.0,0.7766,0.7761,0.1493,0.0746,3.08,-0.04,home,False
+jaGmEVcc,Soccer,Premier League,2024-2025,2024-12-14,2024-12-14T15:00:00Z,Liverpool,Fulham,2,2,draw,1.26,6.19,8.49,1.29,6.13,9.62,0.7397,0.7438,0.1565,0.0997,4.23,0.41,home,False
+jcyUg1Cr,Soccer,Premier League,2024-2025,2024-12-14,2024-12-14T15:00:00Z,Newcastle,Leicester,4,0,home,1.31,5.47,7.96,1.29,6.29,9.49,0.7122,0.7457,0.1529,0.1014,3.96,3.35,home,True
+zoBXDM3E,Soccer,Premier League,2024-2025,2024-12-14,2024-12-14T15:00:00Z,Wolves,Ipswich,1,2,away,1.72,3.99,4.25,2.0,3.65,3.93,0.5447,0.4862,0.2664,0.2474,2.84,-5.85,home,False
+CCPxhuse,Soccer,Premier League,2024-2025,2024-12-14,2024-12-14T17:30:00Z,Nottingham,Aston Villa,2,1,home,2.56,3.36,2.69,2.73,3.28,2.81,0.3685,0.3567,0.2968,0.3465,2.71,-1.19,home,True
+vLnVelrT,Soccer,Premier League,2024-2025,2024-12-15,2024-12-15T14:00:00Z,Brighton,Crystal Palace,1,3,away,1.71,3.91,4.44,1.92,3.73,4.14,0.5487,0.5054,0.2602,0.2344,3.05,-4.33,home,False
+nR9dC9S9,Soccer,Premier League,2024-2025,2024-12-15,2024-12-15T16:30:00Z,Manchester City,Manchester Utd,1,2,away,1.49,4.68,5.45,1.53,4.9,5.85,0.6282,0.6354,0.1984,0.1662,2.86,0.72,home,False
+KxTpjJB7,Soccer,Premier League,2024-2025,2024-12-15,2024-12-15T19:00:00Z,Southampton,Tottenham,0,5,away,4.27,4.46,1.65,4.04,4.49,1.79,0.22,0.2406,0.2165,0.543,2.89,2.06,away,True
+b5T1jS5j,Soccer,Premier League,2024-2025,2024-12-15,2024-12-15T19:00:00Z,Chelsea,Brentford,2,1,home,1.43,4.97,5.95,1.32,6.3,8.25,0.6544,0.7302,0.153,0.1168,3.75,7.58,home,True
+pvoFaWr4,Soccer,Premier League,2024-2025,2024-12-16,2024-12-16T20:00:00Z,Bournemouth,West Ham,1,1,draw,1.66,4.19,4.43,1.78,4.13,4.42,0.5647,0.5453,0.235,0.2196,3.02,-1.93,home,False
+8b9uC0YQ,Soccer,Premier League,2024-2025,2024-12-21,2024-12-21T12:30:00Z,Aston Villa,Manchester City,2,1,home,3.39,3.78,1.99,3.21,3.7,2.24,0.2778,0.303,0.2629,0.4342,2.82,2.52,away,False
+8YPlwwXP,Soccer,Premier League,2024-2025,2024-12-21,2024-12-21T15:00:00Z,West Ham,Brighton,1,1,draw,2.81,3.59,2.35,2.83,3.68,2.48,0.3357,0.3436,0.2643,0.3921,2.83,0.79,away,False
+jJC46vdl,Soccer,Premier League,2024-2025,2024-12-21,2024-12-21T15:00:00Z,Brentford,Nottingham,0,2,away,2.13,3.61,3.17,2.53,3.66,2.78,0.4421,0.3844,0.2657,0.3498,2.82,-5.77,home,False
+jXiwLwBs,Soccer,Premier League,2024-2025,2024-12-21,2024-12-21T15:00:00Z,Ipswich,Newcastle,0,4,away,3.76,3.8,1.87,4.6,4.24,1.73,0.25,0.2108,0.2287,0.5605,3.13,-3.92,away,True
+bqGC4IQ0,Soccer,Premier League,2024-2025,2024-12-21,2024-12-21T17:30:00Z,Crystal Palace,Arsenal,1,5,away,5.49,4.14,1.55,7.6,4.6,1.47,0.1704,0.1278,0.2112,0.6609,2.92,-4.26,away,True
+KCqfHeA6,Soccer,Premier League,2024-2025,2024-12-22,2024-12-22T14:00:00Z,Manchester Utd,Bournemouth,0,3,away,1.73,4.06,4.14,1.88,3.8,4.25,0.5423,0.5162,0.2554,0.2284,3.04,-2.61,home,False
+Kb4L2deD,Soccer,Premier League,2024-2025,2024-12-22,2024-12-22T14:00:00Z,Everton,Chelsea,0,0,draw,4.89,4.05,1.63,5.01,4.11,1.69,0.192,0.1929,0.2352,0.5719,3.46,0.09,away,False
+OpjoJHuf,Soccer,Premier League,2024-2025,2024-12-22,2024-12-22T14:00:00Z,Leicester,Wolves,0,3,away,2.33,3.41,2.96,3.05,3.51,2.41,0.4048,0.319,0.2772,0.4038,2.77,-8.58,away,True
+n5d7QamK,Soccer,Premier League,2024-2025,2024-12-22,2024-12-22T14:00:00Z,Fulham,Southampton,0,0,draw,1.44,4.7,6.2,1.68,4.15,5.88,0.6499,0.5915,0.2395,0.169,0.63,-5.84,home,False
+Sxm2FZvJ,Soccer,Premier League,2024-2025,2024-12-22,2024-12-22T16:30:00Z,Tottenham,Liverpool,3,6,away,3.2,4.04,1.99,4.9,4.55,1.65,0.2941,0.1982,0.2134,0.5885,2.99,-9.6,away,True
+hQP2pfvg,Soccer,Premier League,2024-2025,2024-12-26,2024-12-26T12:30:00Z,Manchester City,Everton,1,1,draw,1.22,6.39,9.93,1.36,5.5,9.0,0.7612,0.7151,0.1768,0.1081,2.82,-4.6,home,False
+0jTArY85,Soccer,Premier League,2024-2025,2024-12-26,2024-12-26T15:00:00Z,Newcastle,Aston Villa,3,0,home,1.87,3.91,3.67,1.94,3.87,3.89,0.5031,0.5,0.2506,0.2494,3.09,-0.31,home,True
+I7BKXGfm,Soccer,Premier League,2024-2025,2024-12-26,2024-12-26T15:00:00Z,Bournemouth,Crystal Palace,0,0,draw,1.81,3.79,4.06,2.13,3.66,3.5,0.5199,0.4565,0.2657,0.2778,2.84,-6.34,home,False
+S4qiO3Nj,Soccer,Premier League,2024-2025,2024-12-26,2024-12-26T15:00:00Z,Southampton,West Ham,0,1,away,2.83,3.51,2.37,3.12,3.63,2.31,0.3333,0.3115,0.2677,0.4207,2.89,-2.18,away,True
+dIMJtCwI,Soccer,Premier League,2024-2025,2024-12-26,2024-12-26T15:00:00Z,Nottingham,Tottenham,1,0,home,2.69,3.64,2.41,2.16,3.92,3.22,0.3502,0.4501,0.248,0.3019,2.86,9.98,home,True
+rFdpSCOO,Soccer,Premier League,2024-2025,2024-12-26,2024-12-26T15:00:00Z,Chelsea,Fulham,1,2,away,1.46,4.8,5.71,1.46,4.94,6.86,0.6411,0.663,0.1959,0.1411,3.31,2.19,home,False
+hb3Vo7Fc,Soccer,Premier League,2024-2025,2024-12-26,2024-12-26T17:30:00Z,Wolves,Manchester Utd,2,0,home,3.81,3.89,1.84,4.44,4.01,1.8,0.2469,0.2186,0.2421,0.5393,3.02,-2.83,away,False
+WAyfnG9t,Soccer,Premier League,2024-2025,2024-12-26,2024-12-26T20:00:00Z,Liverpool,Leicester,3,1,home,1.12,9.69,14.08,1.09,12.25,27.0,0.8367,0.8855,0.0788,0.0357,3.61,4.87,home,True
+nm3yUYgC,Soccer,Premier League,2024-2025,2024-12-27,2024-12-27T19:30:00Z,Brighton,Brentford,0,0,draw,1.69,4.17,4.24,1.63,4.6,5.05,0.5544,0.5963,0.2113,0.1925,2.89,4.19,home,False
+EZ4TVfPa,Soccer,Premier League,2024-2025,2024-12-27,2024-12-27T20:15:00Z,Arsenal,Ipswich,1,0,home,1.13,8.41,15.15,1.13,9.25,23.5,0.8272,0.8545,0.1044,0.0411,3.56,2.74,home,True
+r7OTf2bS,Soccer,Premier League,2024-2025,2024-12-29,2024-12-29T14:30:00Z,Leicester,Manchester City,0,2,away,7.22,5.58,1.33,10.25,6.42,1.27,0.1295,0.0937,0.1497,0.7566,4.07,-3.57,away,True
+Eeb8mKj2,Soccer,Premier League,2024-2025,2024-12-29,2024-12-29T15:00:00Z,Tottenham,Wolves,2,2,draw,1.33,5.72,6.92,1.68,4.64,4.6,0.7019,0.5789,0.2096,0.2114,2.81,-12.3,home,False
+hMoIx3xp,Soccer,Premier League,2024-2025,2024-12-29,2024-12-29T15:00:00Z,Crystal Palace,Southampton,2,1,home,1.56,4.2,5.28,1.53,4.45,6.43,0.5999,0.6322,0.2174,0.1504,3.38,3.23,home,True
+nLvRzs7d,Soccer,Premier League,2024-2025,2024-12-29,2024-12-29T15:00:00Z,Everton,Nottingham,0,2,away,2.45,3.19,2.96,2.71,3.07,3.0,0.3852,0.3589,0.3168,0.3242,2.81,-2.63,home,False
+vFRCbpa3,Soccer,Premier League,2024-2025,2024-12-29,2024-12-29T15:00:00Z,Fulham,Bournemouth,2,2,draw,2.01,3.65,3.45,2.27,3.5,3.31,0.4688,0.4284,0.2778,0.2938,2.84,-4.04,home,False
+U3teBNr9,Soccer,Premier League,2024-2025,2024-12-29,2024-12-29T17:15:00Z,West Ham,Liverpool,0,5,away,5.63,4.83,1.46,7.75,5.5,1.39,0.1661,0.1252,0.1765,0.6983,3.03,-4.08,away,True
+0O6wpopA,Soccer,Premier League,2024-2025,2024-12-30,2024-12-30T19:45:00Z,Aston Villa,Brighton,2,2,draw,1.95,3.74,3.54,1.86,3.89,4.25,0.4826,0.522,0.2496,0.2284,3.0,3.94,home,False
+zsLLdOTF,Soccer,Premier League,2024-2025,2024-12-30,2024-12-30T19:45:00Z,Ipswich,Chelsea,2,0,home,6.19,4.91,1.42,7.55,5.28,1.4,0.1511,0.1278,0.1828,0.6894,3.61,-2.32,away,False
+Sv00ktMk,Soccer,Premier League,2024-2025,2024-12-30,2024-12-30T20:00:00Z,Manchester Utd,Newcastle,0,2,away,1.97,3.72,3.5,2.71,3.6,2.58,0.4779,0.3567,0.2685,0.3747,3.44,-12.12,away,True
+MwenrPEM,Soccer,Premier League,2024-2025,2025-01-01,2025-01-01T17:30:00Z,Brentford,Arsenal,1,3,away,6.41,4.67,1.43,6.0,4.5,1.56,0.1459,0.1618,0.2158,0.6224,2.99,1.59,away,True
+MeIPCzKD,Soccer,Premier League,2024-2025,2025-01-04,2025-01-04T12:30:00Z,Tottenham,Newcastle,1,2,away,2.43,3.81,2.59,3.9,4.69,1.79,0.3882,0.2494,0.2074,0.5433,2.83,-13.88,away,True
+2Hv391DL,Soccer,Premier League,2024-2025,2025-01-04,2025-01-04T15:00:00Z,Bournemouth,Everton,1,0,home,1.71,3.86,4.47,1.7,3.97,5.23,0.5478,0.5704,0.2442,0.1854,3.13,2.26,home,True
+EVEHEdk1,Soccer,Premier League,2024-2025,2025-01-04,2025-01-04T15:00:00Z,Southampton,Brentford,0,5,away,2.82,3.64,2.32,3.44,3.65,2.16,0.3344,0.2829,0.2666,0.4505,2.76,-5.15,away,True
+M1LZ3uyq,Soccer,Premier League,2024-2025,2025-01-04,2025-01-04T15:00:00Z,Aston Villa,Leicester,2,1,home,1.25,5.92,9.44,1.34,5.69,8.32,0.7443,0.716,0.1686,0.1153,4.22,-2.82,home,True
+fTbGGIKl,Soccer,Premier League,2024-2025,2025-01-04,2025-01-04T15:00:00Z,Manchester City,West Ham,4,1,home,1.25,6.2,8.7,1.26,7.24,10.79,0.7433,0.7747,0.1348,0.0905,2.45,3.14,home,True
+zPRk0cz8,Soccer,Premier League,2024-2025,2025-01-04,2025-01-04T15:00:00Z,Crystal Palace,Chelsea,1,1,draw,3.91,3.9,1.81,3.64,3.94,2.0,0.2402,0.2671,0.2468,0.4861,2.85,2.69,away,False
+E9ws2J5e,Soccer,Premier League,2024-2025,2025-01-04,2025-01-04T17:30:00Z,Brighton,Arsenal,1,1,draw,4.37,3.96,1.71,4.93,3.68,1.8,0.2146,0.1969,0.2638,0.5393,3.01,-1.77,away,False
+2VJyO0SE,Soccer,Premier League,2024-2025,2025-01-05,2025-01-05T14:00:00Z,Fulham,Ipswich,2,2,draw,1.43,4.67,6.42,1.59,4.2,6.15,0.654,0.6108,0.2312,0.1579,2.96,-4.32,home,False
+bcDpMvcR,Soccer,Premier League,2024-2025,2025-01-05,2025-01-05T16:30:00Z,Liverpool,Manchester Utd,2,2,draw,1.37,5.2,6.7,1.36,5.55,8.55,0.6812,0.7122,0.1745,0.1133,3.24,3.1,home,False
+2g6Z30ht,Soccer,Premier League,2024-2025,2025-01-06,2025-01-06T20:00:00Z,Wolves,Nottingham,0,3,away,2.67,3.4,2.55,4.01,3.54,2.01,0.3531,0.2423,0.2744,0.4833,2.94,-11.08,away,True
+A1GB5DTp,Soccer,Premier League,2024-2025,2025-01-14,2025-01-14T19:30:00Z,Chelsea,Bournemouth,2,2,draw,1.51,4.61,5.25,1.54,4.8,5.71,0.6191,0.6287,0.2017,0.1696,3.28,0.96,home,False
+EVUuBZ5N,Soccer,Premier League,2024-2025,2025-01-14,2025-01-14T19:30:00Z,West Ham,Fulham,3,2,home,2.64,3.46,2.55,3.22,3.3,2.42,0.3574,0.3024,0.2951,0.4024,2.68,-5.49,away,False
+xW0bbdMH,Soccer,Premier League,2024-2025,2025-01-14,2025-01-14T19:30:00Z,Brentford,Manchester City,2,2,draw,4.83,4.44,1.57,5.18,4.51,1.61,0.1936,0.1864,0.214,0.5996,3.59,-0.73,away,False
+I3yXCeyB,Soccer,Premier League,2024-2025,2025-01-14,2025-01-14T20:00:00Z,Nottingham,Liverpool,1,1,draw,4.65,4.19,1.63,5.7,4.3,1.62,0.2015,0.1711,0.2268,0.6021,2.53,-3.04,away,False
+Q9bbTGLi,Soccer,Premier League,2024-2025,2025-01-15,2025-01-15T19:30:00Z,Newcastle,Wolves,3,0,home,1.39,5.08,6.57,1.37,5.4,8.5,0.6733,0.7068,0.1793,0.1139,3.28,3.35,home,True
+Ycf7dziU,Soccer,Premier League,2024-2025,2025-01-15,2025-01-15T19:30:00Z,Everton,Aston Villa,0,1,away,2.85,3.31,2.45,3.55,3.13,2.35,0.3307,0.2744,0.3112,0.4145,2.67,-5.63,away,True
+pxOPEH6b,Soccer,Premier League,2024-2025,2025-01-15,2025-01-15T19:30:00Z,Leicester,Crystal Palace,0,2,away,3.26,3.52,2.13,4.07,3.63,1.97,0.2893,0.2388,0.2678,0.4934,2.88,-5.05,away,True
+4I2j0Ii5,Soccer,Premier League,2024-2025,2025-01-15,2025-01-15T20:00:00Z,Arsenal,Tottenham,2,1,home,1.31,5.95,7.35,1.38,5.35,8.2,0.7151,0.7011,0.1809,0.118,3.35,-1.4,home,True
+OMZGGwxn,Soccer,Premier League,2024-2025,2025-01-16,2025-01-16T19:30:00Z,Ipswich,Brighton,0,2,away,3.46,3.7,1.99,3.94,3.75,1.97,0.2722,0.2469,0.2594,0.4937,2.81,-2.53,away,True
+W616Rfj4,Soccer,Premier League,2024-2025,2025-01-16,2025-01-16T20:00:00Z,Manchester Utd,Southampton,3,1,home,1.26,5.99,8.74,1.29,6.1,11.0,0.7383,0.7526,0.1592,0.0883,3.0,1.43,home,True
+WjLTUTdd,Soccer,Premier League,2024-2025,2025-01-18,2025-01-18T12:30:00Z,Newcastle,Bournemouth,1,4,away,1.61,4.2,4.77,1.66,4.25,5.2,0.5811,0.5849,0.2284,0.1867,3.0,0.38,home,False
+0ngNNCkT,Soccer,Premier League,2024-2025,2025-01-18,2025-01-18T15:00:00Z,Brentford,Liverpool,0,2,away,5.67,5.03,1.44,6.33,5.0,1.49,0.1649,0.1535,0.1943,0.6522,2.91,-1.14,away,True
+4fGNjBJF,Soccer,Premier League,2024-2025,2025-01-18,2025-01-18T15:00:00Z,West Ham,Crystal Palace,0,2,away,2.43,3.45,2.78,2.86,3.32,2.66,0.3878,0.3405,0.2933,0.3661,2.68,-4.73,away,True
+vgtkxC4M,Soccer,Premier League,2024-2025,2025-01-18,2025-01-18T15:00:00Z,Leicester,Fulham,0,2,away,3.9,3.79,1.84,4.65,3.79,1.81,0.241,0.2085,0.2558,0.5357,3.14,-3.25,away,True
+hMkFPYKG,Soccer,Premier League,2024-2025,2025-01-18,2025-01-18T17:30:00Z,Arsenal,Aston Villa,2,2,draw,1.35,5.04,7.71,1.57,4.35,6.1,0.693,0.6179,0.223,0.159,3.08,-7.51,home,False
+CQMutf5c,Soccer,Premier League,2024-2025,2025-01-19,2025-01-19T14:00:00Z,Everton,Tottenham,3,2,home,2.57,3.53,2.57,2.56,3.51,2.85,0.3666,0.3806,0.2776,0.3419,2.64,1.4,home,True
+OQHLWkSq,Soccer,Premier League,2024-2025,2025-01-19,2025-01-19T14:00:00Z,Manchester Utd,Brighton,1,3,away,1.93,3.78,3.56,2.34,3.45,3.25,0.4872,0.417,0.2828,0.3002,2.49,-7.02,home,False
+WtIFhXl3,Soccer,Premier League,2024-2025,2025-01-19,2025-01-19T14:00:00Z,Nottingham,Southampton,3,2,home,1.36,4.99,7.59,1.37,5.15,9.23,0.6888,0.707,0.1881,0.1049,3.24,1.82,home,True
+WSxsvYZ9,Soccer,Premier League,2024-2025,2025-01-19,2025-01-19T16:30:00Z,Ipswich,Manchester City,0,6,away,6.36,4.97,1.41,8.5,5.5,1.37,0.1473,0.1143,0.1766,0.7091,2.94,-3.3,away,True
+KWZgIjDj,Soccer,Premier League,2024-2025,2025-01-20,2025-01-20T20:00:00Z,Chelsea,Wolves,3,1,home,1.29,5.85,7.96,1.44,5.25,6.8,0.7233,0.6729,0.1846,0.1425,3.2,-5.04,home,True
+QViwotmf,Soccer,Premier League,2024-2025,2025-01-25,2025-01-25T15:00:00Z,Liverpool,Ipswich,4,1,home,1.08,11.47,17.31,1.1,12.25,24.5,0.8646,0.8813,0.0791,0.0396,3.15,1.67,home,True
+SflfsbnJ,Soccer,Premier League,2024-2025,2025-01-25,2025-01-25T15:00:00Z,Southampton,Newcastle,1,3,away,5.38,4.68,1.5,6.62,5.04,1.47,0.1743,0.1467,0.1927,0.6606,2.97,-2.76,away,True
+SzQCUK2D,Soccer,Premier League,2024-2025,2025-01-25,2025-01-25T15:00:00Z,Brighton,Everton,0,1,away,1.65,4.25,5.31,1.74,3.69,5.42,0.5886,0.5579,0.2631,0.1791,3.02,-3.07,home,False
+beYeY23l,Soccer,Premier League,2024-2025,2025-01-25,2025-01-25T15:00:00Z,Bournemouth,Nottingham,5,0,home,2.15,3.47,3.24,1.97,3.73,3.94,0.438,0.4931,0.2604,0.2465,2.95,5.51,home,True
+vZHCau2m,Soccer,Premier League,2024-2025,2025-01-25,2025-01-25T15:00:00Z,Wolves,Arsenal,0,1,away,6.49,4.59,1.43,5.93,4.15,1.61,0.1438,0.1636,0.2338,0.6026,3.07,1.98,away,True
+MconqKH6,Soccer,Premier League,2024-2025,2025-01-25,2025-01-25T17:30:00Z,Manchester City,Chelsea,3,1,home,1.72,4.24,4.02,2.39,3.89,2.85,0.5454,0.4077,0.2505,0.3419,2.64,-13.77,home,True
+8jRt51vQ,Soccer,Premier League,2024-2025,2025-01-26,2025-01-26T14:00:00Z,Tottenham,Leicester,1,2,away,1.41,5.29,5.75,1.51,5.05,5.85,0.6615,0.6422,0.192,0.1658,3.12,-1.93,home,False
+YXCbhOfK,Soccer,Premier League,2024-2025,2025-01-26,2025-01-26T14:00:00Z,Crystal Palace,Brentford,1,2,away,1.88,3.7,3.83,1.97,3.8,3.84,0.5003,0.4923,0.2552,0.2525,3.12,-0.8,home,False
+6Ly4WtY0,Soccer,Premier League,2024-2025,2025-01-26,2025-01-26T16:30:00Z,Aston Villa,West Ham,1,1,draw,1.63,4.12,4.79,1.47,4.9,6.9,0.5761,0.6609,0.1983,0.1408,2.93,8.49,home,False
+hIgVn2Is,Soccer,Premier League,2024-2025,2025-01-26,2025-01-26T19:00:00Z,Fulham,Manchester Utd,0,1,away,2.46,3.39,2.79,2.4,3.55,3.03,0.3835,0.4052,0.2739,0.3209,2.84,2.16,home,False
+v9YLQH0n,Soccer,Premier League,2024-2025,2025-02-01,2025-02-01T12:30:00Z,Nottingham,Brighton,7,0,home,2.19,3.55,3.09,2.68,3.45,2.74,0.43,0.363,0.282,0.355,2.8,-6.7,home,True
+0r3B6EFU,Soccer,Premier League,2024-2025,2025-02-01,2025-02-01T15:00:00Z,Newcastle,Fulham,1,2,away,1.63,4.19,4.65,1.77,3.82,4.91,0.5749,0.5483,0.2541,0.1977,3.04,-2.66,home,False
+Q58nCIog,Soccer,Premier League,2024-2025,2025-02-01,2025-02-01T15:00:00Z,Everton,Leicester,4,0,home,1.52,4.18,5.83,1.96,3.34,4.53,0.6156,0.4952,0.2906,0.2142,3.04,-12.05,home,True
+YVBfAdG5,Soccer,Premier League,2024-2025,2025-02-01,2025-02-01T15:00:00Z,Ipswich,Southampton,1,2,away,1.88,3.72,3.82,1.91,3.75,4.18,0.5006,0.5086,0.259,0.2324,2.95,0.8,home,False
+z1BLcJWa,Soccer,Premier League,2024-2025,2025-02-01,2025-02-01T15:00:00Z,Bournemouth,Liverpool,0,2,away,4.05,4.08,1.75,4.66,4.26,1.72,0.2322,0.2082,0.2277,0.5641,3.07,-2.4,away,True
+nZyUOeVb,Soccer,Premier League,2024-2025,2025-02-01,2025-02-01T17:30:00Z,Wolves,Aston Villa,2,0,home,3.38,3.64,2.03,3.32,3.48,2.28,0.2783,0.2932,0.2798,0.427,2.72,1.5,away,False
+ERvUgyWO,Soccer,Premier League,2024-2025,2025-02-02,2025-02-02T14:00:00Z,Brentford,Tottenham,0,2,away,2.37,3.9,2.61,1.97,4.21,3.51,0.3975,0.4928,0.2306,0.2766,3.0,9.53,home,False
+SU438zoI,Soccer,Premier League,2024-2025,2025-02-02,2025-02-02T14:00:00Z,Manchester Utd,Crystal Palace,0,2,away,1.91,3.69,3.72,1.78,3.73,4.97,0.4924,0.5449,0.26,0.1951,3.11,5.25,home,False
+8E9Tec1C,Soccer,Premier League,2024-2025,2025-02-02,2025-02-02T16:30:00Z,Arsenal,Manchester City,5,1,home,1.98,3.73,3.44,1.91,4.17,3.77,0.4747,0.509,0.2331,0.2579,2.86,3.43,home,True
+4jKwEvHt,Soccer,Premier League,2024-2025,2025-02-03,2025-02-03T20:00:00Z,Chelsea,West Ham,2,1,home,1.31,5.67,7.67,1.29,6.55,9.45,0.7134,0.7499,0.1477,0.1024,3.37,3.66,home,True
+A31Hp3IU,Soccer,Premier League,2024-2025,2025-02-12,2025-02-12T19:30:00Z,Everton,Liverpool,2,2,draw,6.3,4.72,1.43,7.9,4.65,1.45,0.1484,0.1227,0.2085,0.6687,3.13,-2.56,away,False
+hvmA4Rqp,Soccer,Premier League,2024-2025,2025-02-14,2025-02-14T20:00:00Z,Brighton,Chelsea,3,0,home,2.65,3.59,2.47,2.95,3.78,2.36,0.3557,0.33,0.2575,0.4125,2.73,-2.58,away,False
+xSMDOnyG,Soccer,Premier League,2024-2025,2025-02-15,2025-02-15T12:30:00Z,Leicester,Arsenal,0,2,away,8.18,5.41,1.31,10.15,5.52,1.33,0.1142,0.0955,0.1756,0.7289,3.16,-1.87,away,True
+8lQxNZaB,Soccer,Premier League,2024-2025,2025-02-15,2025-02-15T15:00:00Z,Aston Villa,Ipswich,1,1,draw,1.34,5.12,7.81,1.44,4.99,7.41,0.6977,0.6744,0.1946,0.131,2.98,-2.33,home,False
+CMnhLYoL,Soccer,Premier League,2024-2025,2025-02-15,2025-02-15T15:00:00Z,West Ham,Brentford,0,1,away,2.29,3.57,2.91,2.4,3.71,2.93,0.4118,0.4055,0.2623,0.3322,2.75,-0.63,home,False
+E7GiH4Tk,Soccer,Premier League,2024-2025,2025-02-15,2025-02-15T15:00:00Z,Manchester City,Newcastle,4,0,home,1.63,4.4,4.44,2.09,4.07,3.29,0.5755,0.4654,0.239,0.2956,2.81,-11.01,home,True
+MXJaFrb2,Soccer,Premier League,2024-2025,2025-02-15,2025-02-15T15:00:00Z,Southampton,Bournemouth,1,3,away,4.3,4.07,1.7,6.32,4.79,1.51,0.2181,0.1537,0.2028,0.6434,2.92,-6.43,away,True
+t0T4Q863,Soccer,Premier League,2024-2025,2025-02-15,2025-02-15T15:00:00Z,Fulham,Nottingham,2,1,home,2.05,3.47,3.49,2.12,3.55,3.63,0.4591,0.4585,0.2738,0.2678,2.89,-0.06,home,True
+l6tJ25Ed,Soccer,Premier League,2024-2025,2025-02-15,2025-02-15T17:30:00Z,Crystal Palace,Everton,1,2,away,1.84,3.38,4.45,2.0,3.25,4.53,0.5108,0.4862,0.2992,0.2146,2.84,-2.46,home,False
+UZvLMQ5S,Soccer,Premier League,2024-2025,2025-02-16,2025-02-16T14:00:00Z,Liverpool,Wolves,2,1,home,1.15,8.41,12.18,1.23,7.1,12.75,0.8122,0.7876,0.1364,0.076,3.23,-2.47,home,True
+v9lpNfH8,Soccer,Premier League,2024-2025,2025-02-16,2025-02-16T16:30:00Z,Tottenham,Manchester Utd,1,0,home,2.22,3.83,2.87,2.21,3.9,3.13,0.425,0.44,0.2493,0.3107,2.84,1.5,home,True
+hxj39Vm2,Soccer,Premier League,2024-2025,2025-02-19,2025-02-19T19:30:00Z,Aston Villa,Liverpool,2,2,draw,3.67,3.89,1.88,3.97,4.04,1.88,0.2567,0.2442,0.24,0.5158,3.13,-1.25,away,False
+xQ77QTN0,Soccer,Premier League,2024-2025,2025-02-21,2025-02-21T20:00:00Z,Leicester,Brentford,0,4,away,3.01,3.65,2.2,3.74,3.86,1.99,0.3132,0.2599,0.2518,0.4884,2.9,-5.33,away,True
+jTZJZX0E,Soccer,Premier League,2024-2025,2025-02-22,2025-02-22T12:30:00Z,Everton,Manchester Utd,2,2,draw,2.86,3.33,2.44,2.67,3.15,2.97,0.3299,0.3641,0.3086,0.3273,2.87,3.42,home,False
+27gPDjve,Soccer,Premier League,2024-2025,2025-02-22,2025-02-22T15:00:00Z,Arsenal,West Ham,0,1,away,1.21,6.69,10.43,1.29,5.82,12.73,0.7711,0.7559,0.1675,0.0766,2.56,-1.52,home,False
+MVlXtk8s,Soccer,Premier League,2024-2025,2025-02-22,2025-02-22T15:00:00Z,Southampton,Brighton,0,4,away,4.0,3.91,1.79,5.83,4.51,1.57,0.2349,0.1665,0.2152,0.6183,3.02,-6.84,away,True
+fsjHFC9r,Soccer,Premier League,2024-2025,2025-02-22,2025-02-22T15:00:00Z,Bournemouth,Wolves,0,1,away,1.59,4.32,4.84,1.66,4.21,5.27,0.5894,0.585,0.2307,0.1843,2.97,-0.44,home,False
+pSSSXBVQ,Soccer,Premier League,2024-2025,2025-02-22,2025-02-22T15:00:00Z,Fulham,Crystal Palace,0,2,away,1.98,3.5,3.68,2.1,3.49,3.77,0.4753,0.4632,0.2787,0.258,2.8,-1.21,home,False
+tbEbSkgl,Soccer,Premier League,2024-2025,2025-02-22,2025-02-22T15:00:00Z,Ipswich,Tottenham,1,4,away,3.4,3.83,1.97,3.42,3.85,2.1,0.2767,0.2843,0.2526,0.4631,2.83,0.76,away,True
+OMsYBU87,Soccer,Premier League,2024-2025,2025-02-22,2025-02-22T17:30:00Z,Aston Villa,Chelsea,2,1,home,2.69,3.57,2.45,2.68,3.61,2.65,0.3507,0.3631,0.2696,0.3673,2.75,1.24,away,False
+Qol2nBpK,Soccer,Premier League,2024-2025,2025-02-23,2025-02-23T14:00:00Z,Newcastle,Nottingham,4,3,home,1.67,4.07,4.51,1.92,3.88,4.01,0.5616,0.5067,0.2507,0.2426,2.79,-5.49,home,True
+pjBFO7hD,Soccer,Premier League,2024-2025,2025-02-23,2025-02-23T16:30:00Z,Manchester City,Liverpool,0,2,away,2.45,3.75,2.59,3.24,3.87,2.21,0.3847,0.3027,0.2534,0.4438,1.95,-8.2,away,True
+jBtlw776,Soccer,Premier League,2024-2025,2025-02-25,2025-02-25T19:30:00Z,Brighton,Bournemouth,2,1,home,2.14,3.64,3.13,2.01,3.92,3.63,0.4402,0.4839,0.2481,0.268,2.81,4.37,home,True
+vVsPvKrB,Soccer,Premier League,2024-2025,2025-02-25,2025-02-25T19:30:00Z,Wolves,Fulham,1,2,away,3.03,3.44,2.27,2.42,3.31,3.2,0.311,0.402,0.2939,0.304,2.78,9.1,home,False
+zcyYxbDN,Soccer,Premier League,2024-2025,2025-02-25,2025-02-25T19:30:00Z,Crystal Palace,Aston Villa,4,1,home,2.62,3.3,2.67,2.27,3.55,3.26,0.3603,0.4281,0.2738,0.2981,2.9,6.78,home,True
+WSM3Xyyo,Soccer,Premier League,2024-2025,2025-02-25,2025-02-25T20:15:00Z,Chelsea,Southampton,4,0,home,1.14,8.25,13.47,1.18,8.25,16.0,0.8178,0.8218,0.1175,0.0606,3.12,0.41,home,True
+Akj8r2qn,Soccer,Premier League,2024-2025,2025-02-26,2025-02-26T19:30:00Z,Tottenham,Manchester City,0,1,away,3.72,4.37,1.76,3.96,4.19,1.85,0.2522,0.2448,0.2313,0.5239,3.17,-0.75,away,True
+IcrtuTxf,Soccer,Premier League,2024-2025,2025-02-26,2025-02-26T19:30:00Z,Brentford,Everton,1,1,draw,2.08,3.56,3.32,2.03,3.68,3.8,0.4523,0.4794,0.2645,0.2561,2.75,2.71,home,False
+IyVjgJc4,Soccer,Premier League,2024-2025,2025-02-26,2025-02-26T19:30:00Z,Manchester Utd,Ipswich,3,2,home,1.38,4.99,6.9,1.52,4.52,6.65,0.6773,0.639,0.2149,0.1461,2.95,-3.82,home,True
+nwzcyoxJ,Soccer,Premier League,2024-2025,2025-02-26,2025-02-26T19:30:00Z,Nottingham,Arsenal,0,0,draw,4.18,3.71,1.8,4.37,3.45,1.96,0.2248,0.2224,0.2817,0.4959,2.89,-0.24,away,False
+ABRreuTi,Soccer,Premier League,2024-2025,2025-02-26,2025-02-26T20:15:00Z,Liverpool,Newcastle,2,0,home,1.42,5.11,5.92,1.37,5.65,8.0,0.6589,0.7073,0.1715,0.1211,3.19,4.85,home,True
+W4vHttEb,Soccer,Premier League,2024-2025,2025-02-27,2025-02-27T20:00:00Z,West Ham,Leicester,2,0,home,1.69,4.0,4.45,1.79,3.79,4.83,0.5549,0.5426,0.2563,0.2011,2.96,-1.22,home,True
+W2wDbEZq,Soccer,Premier League,2024-2025,2025-03-08,2025-03-08T12:30:00Z,Nottingham,Manchester City,1,0,home,3.66,3.95,1.86,3.91,3.87,1.94,0.2568,0.2484,0.251,0.5006,2.96,-0.84,away,False
+nHM7kycT,Soccer,Premier League,2024-2025,2025-03-08,2025-03-08T15:00:00Z,Brighton,Fulham,2,1,home,1.9,3.69,3.76,2.01,3.55,4.0,0.495,0.4834,0.2737,0.2429,2.92,-1.16,home,True
+rw5P7ICc,Soccer,Premier League,2024-2025,2025-03-08,2025-03-08T15:00:00Z,Crystal Palace,Ipswich,1,0,home,1.5,4.18,6.2,1.57,4.21,6.39,0.6247,0.6178,0.2304,0.1518,3.1,-0.69,home,True
+v5bY5dsA,Soccer,Premier League,2024-2025,2025-03-08,2025-03-08T15:00:00Z,Liverpool,Southampton,3,1,home,1.07,13.37,18.67,1.11,11.5,26.0,0.8792,0.8778,0.0847,0.0375,2.63,-0.14,home,True
+viJaicSG,Soccer,Premier League,2024-2025,2025-03-08,2025-03-08T17:30:00Z,Brentford,Aston Villa,0,1,away,2.75,3.66,2.56,2.15,3.96,3.21,0.3539,0.4519,0.2454,0.3027,2.92,9.8,home,False
+6uIFIZQF,Soccer,Premier League,2024-2025,2025-03-08,2025-03-08T20:00:00Z,Wolves,Everton,1,1,draw,2.31,3.36,3.37,2.88,3.0,2.88,0.4214,0.3378,0.3243,0.3378,2.78,-8.36,,
+IJyLdh4d,Soccer,Premier League,2024-2025,2025-03-09,2025-03-09T14:00:00Z,Tottenham,Bournemouth,2,2,draw,2.28,3.85,2.75,2.86,3.83,2.4,0.413,0.3403,0.2541,0.4055,2.74,-7.27,away,False
+jqIwpFKj,Soccer,Premier League,2024-2025,2025-03-09,2025-03-09T14:00:00Z,Chelsea,Leicester,1,0,home,1.17,7.81,10.65,1.24,6.85,13.0,0.7939,0.7834,0.1418,0.0747,2.94,-1.04,home,True
+nV1t4zCM,Soccer,Premier League,2024-2025,2025-03-09,2025-03-09T16:30:00Z,Manchester Utd,Arsenal,1,1,draw,4.06,3.61,1.85,5.05,3.72,1.78,0.2315,0.1925,0.2613,0.5462,2.86,-3.9,away,False
+YRJ7Ked3,Soccer,Premier League,2024-2025,2025-03-10,2025-03-10T20:00:00Z,West Ham,Newcastle,0,1,away,3.63,3.81,1.9,3.39,3.55,2.22,0.2588,0.2872,0.2743,0.4386,2.71,2.83,away,True
+0zXw9MgJ,Soccer,Premier League,2024-2025,2025-03-15,2025-03-15T15:00:00Z,Manchester City,Brighton,2,2,draw,1.52,4.74,5.07,1.83,3.99,4.3,0.6171,0.5307,0.2434,0.2259,2.96,-8.64,home,False
+CE0dR39m,Soccer,Premier League,2024-2025,2025-03-15,2025-03-15T15:00:00Z,Southampton,Wolves,1,2,away,3.26,3.54,2.12,3.97,3.43,2.07,0.2891,0.2454,0.284,0.4706,2.65,-4.38,away,True
+KrrkXYu9,Soccer,Premier League,2024-2025,2025-03-15,2025-03-15T15:00:00Z,Everton,West Ham,1,1,draw,2.09,3.37,3.49,2.12,3.31,3.92,0.4506,0.4584,0.2936,0.2479,2.89,0.78,home,False
+ncbVC4ff,Soccer,Premier League,2024-2025,2025-03-15,2025-03-15T15:00:00Z,Ipswich,Nottingham,2,4,away,3.53,3.64,1.98,3.99,3.58,2.0,0.2665,0.2433,0.2712,0.4855,3.0,-2.31,away,True
+27BOGDeS,Soccer,Premier League,2024-2025,2025-03-15,2025-03-15T17:30:00Z,Bournemouth,Brentford,1,2,away,1.79,4.0,3.91,1.76,4.35,4.32,0.5249,0.5519,0.2233,0.2248,2.95,2.7,home,False
+Eq0NEQPs,Soccer,Premier League,2024-2025,2025-03-16,2025-03-16T13:30:00Z,Fulham,Tottenham,2,0,home,2.06,3.86,3.16,1.85,4.1,4.08,0.4575,0.525,0.2369,0.2381,2.95,6.75,home,True
+WM1fBiJk,Soccer,Premier League,2024-2025,2025-03-16,2025-03-16T13:30:00Z,Arsenal,Chelsea,1,0,home,1.74,3.88,4.29,1.73,3.74,5.39,0.5394,0.5607,0.2594,0.18,3.09,2.13,home,True
+hATVArP6,Soccer,Premier League,2024-2025,2025-03-16,2025-03-16T19:00:00Z,Leicester,Manchester Utd,0,3,away,4.35,3.98,1.71,4.56,3.82,1.83,0.2157,0.2134,0.2548,0.5318,2.75,-0.22,away,True
+nXEvvsgg,Soccer,Premier League,2024-2025,2025-04-01,2025-04-01T18:45:00Z,Wolves,West Ham,1,0,home,2.26,3.34,3.14,2.39,3.29,3.27,0.4173,0.4069,0.2956,0.2974,2.82,-1.03,home,True
+vRiDNL8C,Soccer,Premier League,2024-2025,2025-04-01,2025-04-01T18:45:00Z,Arsenal,Fulham,2,1,home,1.34,4.87,8.41,1.51,4.3,7.6,0.6971,0.6452,0.2266,0.1282,2.64,-5.19,home,True
+QHQVu3Ot,Soccer,Premier League,2024-2025,2025-04-01,2025-04-01T19:00:00Z,Nottingham,Manchester Utd,1,0,home,2.29,3.41,3.02,2.35,3.46,3.19,0.4116,0.4139,0.2811,0.3049,2.8,0.24,home,True
+2T43YxNU,Soccer,Premier League,2024-2025,2025-04-02,2025-04-02T18:45:00Z,Newcastle,Brentford,2,1,home,1.58,4.47,4.74,1.7,4.29,4.69,0.5928,0.5686,0.2253,0.2061,3.46,-2.43,home,True
+6Dg5Psv0,Soccer,Premier League,2024-2025,2025-04-02,2025-04-02T18:45:00Z,Bournemouth,Ipswich,1,2,away,1.43,4.76,6.17,1.4,5.4,7.52,0.6527,0.6918,0.1794,0.1288,3.24,3.92,home,False
+UF6ezahI,Soccer,Premier League,2024-2025,2025-04-02,2025-04-02T18:45:00Z,Manchester City,Leicester,2,0,home,1.15,8.22,12.2,1.2,8.0,13.5,0.8103,0.8072,0.1211,0.0717,3.24,-0.31,home,True
+xQXNUKVo,Soccer,Premier League,2024-2025,2025-04-02,2025-04-02T18:45:00Z,Southampton,Crystal Palace,1,1,draw,4.16,3.8,1.78,5.72,4.13,1.63,0.2256,0.1697,0.235,0.5954,3.05,-5.6,away,False
+zgoMLawP,Soccer,Premier League,2024-2025,2025-04-02,2025-04-02T18:45:00Z,Brighton,Aston Villa,0,3,away,2.1,3.68,3.2,2.38,3.5,3.11,0.4491,0.409,0.2781,0.313,2.74,-4.01,home,False
+UXkVSb0b,Soccer,Premier League,2024-2025,2025-04-02,2025-04-02T19:00:00Z,Liverpool,Everton,1,0,home,1.25,5.71,10.31,1.5,4.41,7.31,0.7462,0.6471,0.2201,0.1328,3.02,-9.91,home,True
+YmDnxLN5,Soccer,Premier League,2024-2025,2025-04-03,2025-04-03T19:00:00Z,Chelsea,Tottenham,1,0,home,1.54,4.79,4.72,1.67,4.46,4.83,0.6069,0.5813,0.2177,0.201,3.01,-2.55,home,True
+AiB4sbFi,Soccer,Premier League,2024-2025,2025-04-05,2025-04-05T11:30:00Z,Everton,Arsenal,1,1,draw,5.37,3.67,1.65,4.19,3.19,2.1,0.1749,0.2321,0.3048,0.4631,2.83,5.72,away,False
+IcOIJfNp,Soccer,Premier League,2024-2025,2025-04-05,2025-04-05T14:00:00Z,Crystal Palace,Brighton,2,1,home,2.49,3.43,2.72,2.58,3.4,2.89,0.3786,0.3771,0.2862,0.3367,2.77,-0.15,home,True
+jRQluTkL,Soccer,Premier League,2024-2025,2025-04-05,2025-04-05T14:00:00Z,West Ham,Bournemouth,2,2,draw,2.9,3.48,2.33,3.04,3.55,2.4,0.3249,0.3202,0.2742,0.4056,2.73,-0.47,away,False
+xKUDwGEG,Soccer,Premier League,2024-2025,2025-04-05,2025-04-05T14:00:00Z,Ipswich,Wolves,1,2,away,2.84,3.25,2.5,2.85,3.27,2.7,0.3322,0.3416,0.2978,0.3606,2.71,0.94,away,True
+jmvvRxVA,Soccer,Premier League,2024-2025,2025-04-05,2025-04-05T16:30:00Z,Aston Villa,Nottingham,2,1,home,2.07,3.62,3.29,2.15,3.45,3.66,0.4543,0.4524,0.2819,0.2657,2.82,-0.2,home,True
+IDStskL8,Soccer,Premier League,2024-2025,2025-04-06,2025-04-06T13:00:00Z,Tottenham,Southampton,3,1,home,1.34,5.65,6.73,1.37,5.64,7.87,0.6962,0.7057,0.1714,0.1229,3.43,0.95,home,True
+UgR5uxp4,Soccer,Premier League,2024-2025,2025-04-06,2025-04-06T13:00:00Z,Fulham,Liverpool,3,2,home,4.37,4.05,1.69,4.29,3.55,1.94,0.2144,0.2263,0.2734,0.5003,3.03,1.19,away,False
+bDsnPGaN,Soccer,Premier League,2024-2025,2025-04-06,2025-04-06T13:00:00Z,Brentford,Chelsea,0,0,draw,3.12,3.84,2.08,2.94,3.65,2.42,0.3019,0.3311,0.2667,0.4022,2.73,2.92,away,False
+4YpfJoT1,Soccer,Premier League,2024-2025,2025-04-06,2025-04-06T15:30:00Z,Manchester Utd,Manchester City,0,0,draw,3.11,3.7,2.13,3.48,3.75,2.11,0.303,0.2795,0.2594,0.461,2.8,-2.34,away,False
+d8snL7bk,Soccer,Premier League,2024-2025,2025-04-07,2025-04-07T19:00:00Z,Leicester,Newcastle,0,3,away,5.05,4.38,1.56,7.45,4.85,1.45,0.1855,0.1303,0.2002,0.6695,3.01,-5.52,away,True
+Odt2npcl,Soccer,Premier League,2024-2025,2025-04-12,2025-04-12T11:30:00Z,Manchester City,Crystal Palace,5,2,home,1.41,4.9,6.35,1.64,4.35,5.3,0.6623,0.593,0.2236,0.1835,2.83,-6.94,home,True
+6HF565lK,Soccer,Premier League,2024-2025,2025-04-12,2025-04-12T14:00:00Z,Southampton,Aston Villa,0,3,away,5.03,4.33,1.57,6.23,4.64,1.53,0.1864,0.1559,0.2093,0.6348,2.96,-3.05,away,True
+QLxJr2dD,Soccer,Premier League,2024-2025,2025-04-12,2025-04-12T14:00:00Z,Nottingham,Everton,0,1,away,1.81,3.53,4.37,1.99,3.38,4.35,0.519,0.4887,0.2877,0.2236,2.83,-3.03,home,False
+viaxWOC7,Soccer,Premier League,2024-2025,2025-04-12,2025-04-12T14:00:00Z,Brighton,Leicester,2,2,draw,1.33,5.35,7.71,1.29,5.95,10.93,0.7037,0.7492,0.1624,0.0884,3.48,4.55,home,False
+IyBTXpre,Soccer,Premier League,2024-2025,2025-04-12,2025-04-12T16:30:00Z,Arsenal,Brentford,1,1,draw,1.27,5.81,9.1,1.62,4.24,5.66,0.7363,0.5994,0.229,0.1716,2.98,-13.69,home,False
+SQfWi6ZQ,Soccer,Premier League,2024-2025,2025-04-13,2025-04-13T13:00:00Z,Liverpool,West Ham,2,1,home,1.19,6.9,11.14,1.28,6.12,10.75,0.7817,0.7529,0.1575,0.0896,3.77,-2.88,home,True
+Wb1NgS4E,Soccer,Premier League,2024-2025,2025-04-13,2025-04-13T13:00:00Z,Chelsea,Ipswich,2,2,draw,1.22,6.78,9.03,1.21,7.43,13.76,0.7604,0.7995,0.1302,0.0703,3.37,3.91,home,False
+x06y1qCs,Soccer,Premier League,2024-2025,2025-04-13,2025-04-13T13:00:00Z,Wolves,Tottenham,4,2,home,2.43,3.62,2.68,2.29,3.63,3.16,0.3879,0.4245,0.2678,0.3077,2.86,3.66,home,True
+KOZApOR0,Soccer,Premier League,2024-2025,2025-04-13,2025-04-13T15:30:00Z,Newcastle,Manchester Utd,4,1,home,1.74,4.06,4.11,1.62,4.35,5.45,0.54,0.5989,0.223,0.178,3.07,5.89,home,True
+AB7LZ6Dr,Soccer,Premier League,2024-2025,2025-04-14,2025-04-14T19:00:00Z,Bournemouth,Fulham,1,0,home,1.93,3.67,3.66,2.24,3.45,3.43,0.487,0.4343,0.282,0.2837,2.78,-5.27,home,True
+tW9QWPoQ,Soccer,Premier League,2024-2025,2025-04-16,2025-04-16T18:30:00Z,Newcastle,Crystal Palace,5,0,home,1.81,3.82,4.03,1.68,3.99,5.24,0.52,0.5742,0.2418,0.1841,3.67,5.41,home,True
+6ubhc1B6,Soccer,Premier League,2024-2025,2025-04-19,2025-04-19T14:00:00Z,Brentford,Brighton,4,2,home,2.58,3.67,2.49,2.7,3.66,2.6,0.3651,0.3602,0.2657,0.3741,2.82,-0.49,away,False
+KG1fDD14,Soccer,Premier League,2024-2025,2025-04-19,2025-04-19T14:00:00Z,West Ham,Southampton,1,1,draw,1.56,4.23,5.2,1.64,4.3,5.25,0.5992,0.5904,0.2252,0.1844,3.28,-0.88,home,False
+QsEgeutJ,Soccer,Premier League,2024-2025,2025-04-19,2025-04-19T14:00:00Z,Crystal Palace,Bournemouth,0,0,draw,2.17,3.58,3.11,2.59,3.54,2.79,0.434,0.3759,0.2751,0.349,2.7,-5.81,home,False
+hl6uJrYP,Soccer,Premier League,2024-2025,2025-04-19,2025-04-19T14:00:00Z,Everton,Manchester City,0,2,away,4.1,3.74,1.81,4.13,3.73,1.93,0.2293,0.2355,0.2607,0.5038,2.84,0.62,away,True
+YRapaNtf,Soccer,Premier League,2024-2025,2025-04-19,2025-04-19T16:30:00Z,Aston Villa,Newcastle,4,1,home,2.24,3.67,2.92,2.55,3.65,2.71,0.4206,0.3788,0.2647,0.3565,3.51,-4.18,home,True
+drGaiWvo,Soccer,Premier League,2024-2025,2025-04-20,2025-04-20T13:00:00Z,Manchester Utd,Wolves,0,1,away,1.71,3.84,4.52,2.6,3.5,2.8,0.5484,0.3743,0.2781,0.3476,2.75,-17.4,home,False
+pnoKB0Qa,Soccer,Premier League,2024-2025,2025-04-20,2025-04-20T13:00:00Z,Ipswich,Arsenal,0,4,away,7.04,4.68,1.4,8.93,5.22,1.37,0.1328,0.1084,0.1854,0.7063,3.35,-2.44,away,True
+xMsCDMem,Soccer,Premier League,2024-2025,2025-04-20,2025-04-20T13:00:00Z,Fulham,Chelsea,1,2,away,2.9,3.48,2.34,3.15,3.61,2.31,0.3255,0.309,0.2696,0.4214,2.74,-1.64,away,True
+QegS9veC,Soccer,Premier League,2024-2025,2025-04-20,2025-04-20T15:30:00Z,Leicester,Liverpool,0,1,away,8.01,5.74,1.3,13.5,7.25,1.22,0.1169,0.0718,0.1337,0.7945,3.17,-4.51,away,True
+CjbnFZWi,Soccer,Premier League,2024-2025,2025-04-21,2025-04-21T19:00:00Z,Tottenham,Nottingham,1,2,away,2.23,3.77,2.88,2.4,3.55,3.06,0.4227,0.4064,0.2748,0.3188,2.52,-1.62,home,False
+tjEpOUFM,Soccer,Premier League,2024-2025,2025-04-22,2025-04-22T19:00:00Z,Manchester City,Aston Villa,2,1,home,1.6,4.38,4.71,1.91,4.06,3.96,0.5865,0.5121,0.2409,0.247,2.24,-7.44,home,True
+SnlB9V0T,Soccer,Premier League,2024-2025,2025-04-23,2025-04-23T19:00:00Z,Arsenal,Crystal Palace,2,2,draw,1.41,4.52,7.08,1.4,4.85,9.1,0.6618,0.6932,0.2001,0.1067,3.04,3.15,home,False
+vRHTRCGc,Soccer,Premier League,2024-2025,2025-04-26,2025-04-26T11:30:00Z,Chelsea,Everton,1,0,home,1.52,4.27,5.67,1.44,4.95,7.5,0.6157,0.6744,0.1962,0.1295,2.98,5.86,home,True
+M9ZJxUUF,Soccer,Premier League,2024-2025,2025-04-26,2025-04-26T14:00:00Z,Wolves,Leicester,3,0,home,1.55,4.14,5.51,1.55,4.46,6.03,0.604,0.6232,0.2166,0.1602,3.52,1.92,home,True
+QNkHI8wp,Soccer,Premier League,2024-2025,2025-04-26,2025-04-26T14:00:00Z,Newcastle,Ipswich,3,0,home,1.24,6.19,9.14,1.17,8.5,17.5,0.7485,0.8302,0.1143,0.0555,2.95,8.17,home,True
+ldyCvj03,Soccer,Premier League,2024-2025,2025-04-26,2025-04-26T14:00:00Z,Southampton,Fulham,1,2,away,4.85,4.1,1.62,5.08,4.11,1.68,0.1932,0.1901,0.235,0.5749,3.54,-0.31,away,True
+nXUs49Oj,Soccer,Premier League,2024-2025,2025-04-26,2025-04-26T14:00:00Z,Brighton,West Ham,3,2,home,1.56,4.26,5.23,1.79,4.0,4.46,0.6008,0.5409,0.242,0.2171,3.29,-5.99,home,True
+tWk3BiWG,Soccer,Premier League,2024-2025,2025-04-27,2025-04-27T13:00:00Z,Bournemouth,Manchester Utd,1,1,draw,2.06,3.62,3.31,1.98,3.93,3.72,0.4563,0.4911,0.2474,0.2614,2.83,3.48,home,False
+zgBxQjoA,Soccer,Premier League,2024-2025,2025-04-27,2025-04-27T15:30:00Z,Liverpool,Tottenham,5,1,home,1.28,6.18,7.65,1.2,7.95,13.75,0.7276,0.8076,0.1219,0.0705,3.18,8.0,home,True
+YmgPGn8d,Soccer,Premier League,2024-2025,2025-05-01,2025-05-01T18:30:00Z,Nottingham,Brentford,0,2,away,1.95,3.68,3.57,2.35,3.61,3.22,0.4817,0.42,0.2734,0.3065,1.31,-6.16,home,False
+OCxRmFfE,Soccer,Premier League,2024-2025,2025-05-02,2025-05-02T19:00:00Z,Manchester City,Wolves,1,0,home,1.33,5.46,7.57,1.33,5.6,9.75,0.7046,0.7278,0.1729,0.0993,3.3,2.33,home,True
+b5ejVoNk,Soccer,Premier League,2024-2025,2025-05-03,2025-05-03T11:30:00Z,Aston Villa,Fulham,1,0,home,1.72,3.9,4.34,1.88,3.78,4.28,0.5443,0.5164,0.2568,0.2268,3.01,-2.79,home,True
+YN9YsP6e,Soccer,Premier League,2024-2025,2025-05-03,2025-05-03T14:00:00Z,Everton,Ipswich,2,2,draw,1.56,4.0,5.61,1.57,4.3,6.09,0.5995,0.6162,0.225,0.1588,3.37,1.67,home,False
+tlDtt3y8,Soccer,Premier League,2024-2025,2025-05-03,2025-05-03T14:00:00Z,Leicester,Southampton,2,0,home,1.95,3.7,3.56,2.45,3.61,2.91,0.482,0.3967,0.2693,0.334,2.88,-8.52,home,True
+SM4Kz8aS,Soccer,Premier League,2024-2025,2025-05-03,2025-05-03T16:30:00Z,Arsenal,Bournemouth,1,2,away,1.43,4.61,6.48,1.68,4.05,5.25,0.6532,0.5764,0.2391,0.1845,3.26,-7.68,home,False
+82abV6vm,Soccer,Premier League,2024-2025,2025-05-04,2025-05-04T13:00:00Z,West Ham,Tottenham,1,1,draw,2.35,3.7,2.74,1.85,3.95,4.22,0.4012,0.5245,0.2456,0.2299,3.07,12.33,home,False
+KKqaTPi2,Soccer,Premier League,2024-2025,2025-05-04,2025-05-04T13:00:00Z,Brentford,Manchester Utd,4,3,home,2.04,3.77,3.26,1.65,4.34,4.96,0.4615,0.5838,0.222,0.1942,3.81,12.23,home,True
+nRyoiTq9,Soccer,Premier League,2024-2025,2025-05-04,2025-05-04T13:00:00Z,Brighton,Newcastle,1,1,draw,2.71,3.72,2.36,3.13,3.75,2.26,0.3476,0.3106,0.2592,0.4302,2.86,-3.7,away,False
+tQUgk7EL,Soccer,Premier League,2024-2025,2025-05-04,2025-05-04T15:30:00Z,Chelsea,Liverpool,3,1,home,2.95,3.39,2.35,2.34,3.84,2.95,0.3199,0.4162,0.2536,0.3302,2.68,9.63,home,True
+xdGPqoxq,Soccer,Premier League,2024-2025,2025-05-05,2025-05-05T19:00:00Z,Crystal Palace,Nottingham,1,1,draw,2.25,3.37,3.13,2.19,3.5,3.5,0.419,0.4442,0.2779,0.2779,2.8,2.51,home,False
+6yO4xthU,Soccer,Premier League,2024-2025,2025-05-10,2025-05-10T14:00:00Z,Southampton,Manchester City,0,0,draw,7.1,5.63,1.33,15.0,8.0,1.19,0.1316,0.0646,0.1211,0.8143,3.2,-6.7,away,False
+G2JFfN7b,Soccer,Premier League,2024-2025,2025-05-10,2025-05-10T14:00:00Z,Wolves,Brighton,0,2,away,2.52,3.52,2.63,3.08,3.39,2.45,0.374,0.3159,0.287,0.3971,2.78,-5.81,away,True
+Y9pOP28O,Soccer,Premier League,2024-2025,2025-05-10,2025-05-10T14:00:00Z,Ipswich,Brentford,0,1,away,3.7,3.91,1.86,5.83,4.84,1.52,0.2541,0.1656,0.1994,0.635,3.6,-8.85,away,True
+xriFROwC,Soccer,Premier League,2024-2025,2025-05-10,2025-05-10T14:00:00Z,Fulham,Everton,1,3,away,1.84,3.44,4.34,1.77,3.75,4.94,0.5105,0.5464,0.2579,0.1958,3.41,3.59,home,False
+4Uh7Tp9a,Soccer,Premier League,2024-2025,2025-05-10,2025-05-10T16:30:00Z,Bournemouth,Aston Villa,0,1,away,2.14,3.65,3.13,2.62,3.58,2.73,0.4405,0.3715,0.2719,0.3566,2.73,-6.9,home,False
+xdWmtOh5,Soccer,Premier League,2024-2025,2025-05-11,2025-05-11T11:00:00Z,Newcastle,Chelsea,2,0,home,2.05,3.88,3.15,2.29,3.73,3.1,0.4589,0.4251,0.261,0.314,2.74,-3.38,home,True
+8xG7dqwn,Soccer,Premier League,2024-2025,2025-05-11,2025-05-11T13:15:00Z,Tottenham,Crystal Palace,0,2,away,2.05,3.81,3.2,3.13,3.74,2.26,0.459,0.3104,0.2598,0.4299,2.93,-14.86,away,True
+UVSurpOh,Soccer,Premier League,2024-2025,2025-05-11,2025-05-11T13:15:00Z,Manchester Utd,West Ham,0,2,away,1.71,3.9,4.46,2.02,3.68,3.74,0.5489,0.4787,0.2628,0.2585,3.42,-7.02,home,False
+YNPdv2NH,Soccer,Premier League,2024-2025,2025-05-11,2025-05-11T13:15:00Z,Nottingham,Leicester,2,2,draw,1.31,5.4,8.14,1.39,5.19,7.91,0.7125,0.6927,0.1855,0.1217,3.85,-1.98,home,False
+8GvXq6gt,Soccer,Premier League,2024-2025,2025-05-11,2025-05-11T15:30:00Z,Liverpool,Arsenal,2,2,draw,1.99,3.35,3.84,2.24,3.68,3.22,0.4734,0.434,0.2642,0.3019,2.87,-3.95,home,False
+prBWju7N,Soccer,Premier League,2024-2025,2025-05-16,2025-05-16T18:30:00Z,Aston Villa,Tottenham,2,0,home,1.54,4.91,4.67,1.26,7.0,11.0,0.6085,0.7725,0.139,0.0885,2.74,16.4,home,True
+jLXc70i4,Soccer,Premier League,2024-2025,2025-05-16,2025-05-16T19:15:00Z,Chelsea,Manchester Utd,1,0,home,1.51,4.62,5.27,1.56,4.7,5.75,0.6198,0.6237,0.207,0.1692,2.77,0.39,home,True
+K0PE3IjT,Soccer,Premier League,2024-2025,2025-05-18,2025-05-18T11:00:00Z,Everton,Southampton,2,0,home,1.38,4.78,7.41,1.43,4.95,7.6,0.678,0.677,0.1956,0.1274,3.29,-0.1,home,True
+b7OC1VKr,Soccer,Premier League,2024-2025,2025-05-18,2025-05-18T13:15:00Z,West Ham,Nottingham,1,2,away,2.55,3.39,2.68,3.05,3.44,2.44,0.3699,0.3188,0.2827,0.3985,2.84,-5.1,away,True
+2ai3oJUp,Soccer,Premier League,2024-2025,2025-05-18,2025-05-18T14:00:00Z,Brentford,Fulham,2,3,away,2.08,3.7,3.22,2.07,3.79,3.56,0.4529,0.47,0.2567,0.2733,2.78,1.71,home,False
+GpQqbdEj,Soccer,Premier League,2024-2025,2025-05-18,2025-05-18T14:00:00Z,Leicester,Ipswich,2,0,home,2.35,3.53,2.84,2.27,3.77,3.11,0.4011,0.4288,0.2582,0.313,2.73,2.77,home,True
+xI7Oh1xB,Soccer,Premier League,2024-2025,2025-05-18,2025-05-18T15:30:00Z,Arsenal,Newcastle,1,0,home,1.68,4.03,4.52,1.94,3.79,3.98,0.5591,0.5002,0.256,0.2438,3.06,-5.89,home,True
+fgvk9MMi,Soccer,Premier League,2024-2025,2025-05-19,2025-05-19T19:00:00Z,Brighton,Liverpool,3,2,home,3.42,3.89,1.94,2.2,3.99,3.09,0.2746,0.4418,0.2436,0.3146,2.88,16.73,home,True
+Wh8WLa6c,Soccer,Premier League,2024-2025,2025-05-20,2025-05-20T19:00:00Z,Manchester City,Bournemouth,3,1,home,1.52,4.59,5.26,1.34,5.8,8.9,0.6172,0.7238,0.1672,0.109,3.1,10.66,home,True
+boy65vMG,Soccer,Premier League,2024-2025,2025-05-20,2025-05-20T19:00:00Z,Crystal Palace,Wolves,4,2,home,1.99,3.53,3.62,2.41,3.26,3.23,0.4732,0.4024,0.2974,0.3002,3.13,-7.08,home,True
+44RKa9ke,Soccer,Premier League,2024-2025,2025-05-25,2025-05-25T15:00:00Z,Bournemouth,Leicester,2,0,home,1.33,5.34,7.63,1.34,5.67,9.01,0.7026,0.722,0.1706,0.1074,3.36,1.94,home,True
+4Q2eCnZ0,Soccer,Premier League,2024-2025,2025-05-25,2025-05-25T15:00:00Z,Newcastle,Everton,0,1,away,1.38,4.95,6.89,1.28,6.19,10.36,0.6761,0.7517,0.1554,0.0929,3.93,7.56,home,False
+4vrUQolf,Soccer,Premier League,2024-2025,2025-05-25,2025-05-25T15:00:00Z,Wolves,Brentford,1,1,draw,2.77,3.73,2.32,3.0,3.82,2.31,0.3405,0.3242,0.2546,0.4211,2.8,-1.63,away,False
+Cj63AQ3D,Soccer,Premier League,2024-2025,2025-05-25,2025-05-25T15:00:00Z,Nottingham,Chelsea,0,1,away,3.23,3.54,2.13,3.5,3.87,2.07,0.2916,0.2781,0.2516,0.4703,2.72,-1.35,away,True
+OUZLS7Js,Soccer,Premier League,2024-2025,2025-05-25,2025-05-25T15:00:00Z,Tottenham,Brighton,1,4,away,3.2,4.12,1.97,3.83,4.06,1.92,0.294,0.2539,0.2395,0.5065,2.82,-4.01,away,True
+QJFTcmK7,Soccer,Premier League,2024-2025,2025-05-25,2025-05-25T15:00:00Z,Fulham,Manchester City,0,2,away,4.43,4.05,1.68,6.32,4.57,1.52,0.2114,0.1529,0.2114,0.6357,3.49,-5.85,away,True
+hQ7FLjCE,Soccer,Premier League,2024-2025,2025-05-25,2025-05-25T15:00:00Z,Ipswich,West Ham,1,3,away,3.06,3.62,2.18,3.28,3.63,2.23,0.3078,0.2963,0.2678,0.4359,2.88,-1.14,away,True
+hnqjYTeK,Soccer,Premier League,2024-2025,2025-05-25,2025-05-25T15:00:00Z,Southampton,Arsenal,1,2,away,6.79,4.79,1.4,11.73,6.54,1.25,0.1376,0.0821,0.1473,0.7706,3.82,-5.55,away,True
+lh1OJUtR,Soccer,Premier League,2024-2025,2025-05-25,2025-05-25T15:00:00Z,Liverpool,Crystal Palace,1,1,draw,1.43,4.74,6.3,1.38,6.04,7.14,0.6542,0.7034,0.1607,0.1359,3.03,4.92,home,False
+pOnfE84l,Soccer,Premier League,2024-2025,2025-05-25,2025-05-25T15:00:00Z,Manchester Utd,Aston Villa,2,0,home,3.88,3.97,1.8,4.82,4.37,1.68,0.242,0.2011,0.2218,0.577,3.15,-4.08,away,False
