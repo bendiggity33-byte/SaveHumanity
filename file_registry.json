@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2393,
+  "count": 2394,
   "files": [
     {
       "bytes": 359,
@@ -11721,11 +11721,11 @@
       "unique_id": "sh-d9367d36d3f6e38a"
     },
     {
-      "bytes": 3057,
+      "bytes": 4730,
       "logical_name": "savehumanity/arena_d6aa/config.py",
       "path": "savehumanity/arena_d6aa/config.py",
-      "sha256": "66678cfa38c3ebe5f23188d904f4344078c464ec58873338fca57544428be8b9",
-      "unique_id": "sh-66678cfa38c3ebe5"
+      "sha256": "4b920c12f8f63d1386a973e842ba19a3b07725ac3cbd65171f096f75fe3e1017",
+      "unique_id": "sh-4b920c12f8f63d13"
     },
     {
       "bytes": 13187,
@@ -11756,11 +11756,11 @@
       "unique_id": "sh-e715d4835b5e1527"
     },
     {
-      "bytes": 6802,
+      "bytes": 8222,
       "logical_name": "savehumanity/arena_d6aa/kalshi_client.py",
       "path": "savehumanity/arena_d6aa/kalshi_client.py",
-      "sha256": "e40dfe22a1ba52ad4bd2d217c77f81c8994fb722b78b61c5d496247b3ebf1e70",
-      "unique_id": "sh-e40dfe22a1ba52ad"
+      "sha256": "2909ef17f9d1ba949f5f76bf39907cb0c18a34b246f493f47a384c0de065df57",
+      "unique_id": "sh-2909ef17f9d1ba94"
     },
     {
       "bytes": 6722,
@@ -12421,11 +12421,11 @@
       "unique_id": "sh-e8baf2dfc849718b"
     },
     {
-      "bytes": 2214,
+      "bytes": 2640,
       "logical_name": "scripts/ha7435206100__auth_check.py",
       "path": "scripts/ha7435206100__auth_check.py",
-      "sha256": "1b7abf7432b809ac3d3542544cf75f8876280c3006a281de09ab205bfa2ff69d",
-      "unique_id": "sh-1b7abf7432b809ac"
+      "sha256": "2743c4f9c79f42344de8876d7de4d5c190af76773543e5f6f87579b440ff794d",
+      "unique_id": "sh-2743c4f9c79f4234"
     },
     {
       "bytes": 9528,
@@ -16045,6 +16045,13 @@
       "path": "tests/test_arena_coordinates_nba__sh87ff47d5.py",
       "sha256": "39bc5555e503c093023abad856e9078398f5be653d416f06562a7c2823a0c41d",
       "unique_id": "sh-39bc5555e503c093"
+    },
+    {
+      "bytes": 2827,
+      "logical_name": "tests/test_arena_kalshi_read_write.py",
+      "path": "tests/test_arena_kalshi_read_write.py",
+      "sha256": "dfdfb0d4de2fad4a8c6da488c99b1bfc51352d26aea79b776a7cf739527f4f1b",
+      "unique_id": "sh-dfdfb0d4de2fad4a"
     },
     {
       "bytes": 4480,
