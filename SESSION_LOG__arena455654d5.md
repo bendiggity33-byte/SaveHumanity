@@ -53,13 +53,33 @@ this does not prove that the local pipeline transport works. No local
 `KALSHI_KEY_ID` or `KALSHI_PRIVATE_KEY` was present; no authenticated request
 was attempted and no order was placed.
 
+## Actions verification (2026-12-29 UTC)
+
+- GitHub Actions run `52465368244` completed the canonical read-only auth
+  workflow successfully. The fetched sanitized result at
+  `2026-12-29T06:34:17Z` records `secrets_present=true`, `authenticated=true`,
+  and an empty error. No balance values or credentials were persisted. Its
+  `exchange_status_ok=false` is a legacy-schema flag, not evidence that the
+  public status request failed.
+- GitHub Actions run `52465472381` completed the collect-only workflow. The
+  fresh `kalshi_demo_markets` ingestion (id 57) was retrieved at
+  `2026-12-29T06:34:55.740919Z` from
+  `https://external-api-read.demo.kalshi.co/trade-api/v2/markets`, with 4,802
+  raw records, payload SHA-256
+  `125e38e20e488b18208f50692464716632777113dd0e26f2a83228b795dc365a`, and
+  `pages=20;truncated=True` (not a complete universe capture).
+- All 4,802 rows in that fresh batch pass `market_provenance`. Database counts
+  changed from 37,472 to 41,546 markets and from 39,966 to 40,681 price ticks;
+  trades stayed at 19 and settlements stayed at 0. No orders were placed and
+  no settlement, gate tournament, or leaderboard workflow was run.
+- The full `tests/` suite passed with exit 0 in 117.187 seconds. The registry
+  has 2,394 files, zero collisions, and zero hash mismatches against a fresh
+  rebuild.
+
 ## Next safe steps
 
-1. Run the canonical read-only authentication check in GitHub Actions with the
-   existing demo secrets, then run public collection through the canonical
-   client and verify fresh provenance in `data/savehumanity.db`.
-2. Only after fresh ingestion is verified, resume settlement and
-   gate/leaderboard research. Do not treat the endpoint checks above as live
-   authentication or as permission to execute orders.
-3. Audit parallel/legacy client namespaces separately; they are not covered by
+1. Owner review of the fresh ingestion/provenance evidence may permit
+   settlement and gate/leaderboard research to resume; this checkpoint does
+   not authorize real-money trading or order placement.
+2. Audit parallel/legacy client namespaces separately; they are not covered by
    the canonical routing tests.
