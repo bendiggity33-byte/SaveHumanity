@@ -1,0 +1,72 @@
+name: ROI at a glance — front-door reproducibility check (sh0882ef46)
+# Gate for the ROI tables at the top of README.md and reports/ROI_AT_A_GLANCE.md.
+# The dashboard module computes no ROI itself: it formats the three committed,
+# already-verified payloads (signal_roi / roi_rank snapshot / ladder). This
+# workflow fails if the published page or README section no longer reproduces
+# from those payloads, and re-runs every upstream ROI verify + test suite so
+# the three engines cannot silently diverge onto different samples again
+# (the defect found by session arena/0882ef46: roi_rank frozen at n=51 while
+# canonical was n=63, its report never committed, ladder check red on hash drift).
+# Read-only; no Kalshi credentials, no network beyond checkout + pip.
+on:
+  push:
+    paths:
+      - "savehumanity/roi_dashboard__sh0882ef46.py"
+      - "savehumanity/signal_roi.py"
+      - "savehumanity/roi_rank.py"
+      - "savehumanity/roi_rank__sh6cae3694.py"
+      - "tests/test_roi_dashboard__sh0882ef46.py"
+      - "tests/test_roi_rank.py"
+      - "tests/test_roi_rank__sh214a4f89.py"
+      - "tests/test_roi_rank__sh6cae3694.py"
+      - "data/roi/signal_roi_latest.json"
+      - "data/roi/signal_roi_latest.csv"
+      - "data/roi_dataset/**"
+      - "data/roi_rankings__sh6cae3694.json"
+      - "data/signal_roi_rankings__sh6cae3694.csv"
+      - "data/savehumanity.db"
+      - "data/savehumanity.sqlite3"
+      - "reports/ROI_AT_A_GLANCE.md"
+      - "reports/ROI_RANKING.md"
+      - "reports/ROI_ANALYSIS.md"
+      - "reports/SIGNAL_ROI_RANKING.md"
+      - "README.md"
+      - "scripts/reproduce_roi.sh"
+      - ".github/workflows/roi-at-a-glance__sh0882ef46.yml"
+  pull_request:
+    paths:
+      - "savehumanity/roi_dashboard__sh0882ef46.py"
+      - "savehumanity/signal_roi.py"
+      - "savehumanity/roi_rank.py"
+      - "savehumanity/roi_rank__sh6cae3694.py"
+      - "tests/test_roi_dashboard__sh0882ef46.py"
+      - "data/roi/**"
+      - "data/roi_dataset/**"
+      - "reports/ROI_AT_A_GLANCE.md"
+      - "reports/ROI_RANKING.md"
+      - "README.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  roi-front-door:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Canonical 1-contract ranking reproduces from the DB
+        run: python -m savehumanity.signal_roi --verify
+      - name: Snapshot ranking reproduces from the committed snapshot
+        run: python -m savehumanity.roi_rank rank --check
+      - name: Ladder artifacts reproduce from the committed DBs
+        run: python -m savehumanity.roi_rank__sh6cae3694 --check
+      - name: Front door (README section + ROI_AT_A_GLANCE) reproduces from payloads
+        run: python -m savehumanity.roi_dashboard__sh0882ef46 --check
+      - name: All ROI test suites
+        run: >-
+          python -m pytest tests/test_roi_rank.py tests/test_roi_rank__sh214a4f89.py
+          tests/test_roi_rank__sh6cae3694.py tests/test_roi_dashboard__sh0882ef46.py -q

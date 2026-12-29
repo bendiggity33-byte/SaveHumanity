@@ -226,3 +226,12 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Files: `savehumanity/roi_rank__sh6cae3694.py`, `reports/ROI_ANALYSIS.md`, `data/signal_roi_rankings__sh6cae3694.csv`, `data/roi_rankings__sh6cae3694.json`, `scripts/reproduce_roi.sh`, `tests/test_roi_rank__sh6cae3694.py`, `.github/workflows/roi-reproduce__sh6cae3694.yml`, `file_registry.json` (regenerated; stale-drift fix), README/SESSION_LOG/SUGGESTIONS/LIMITATIONS/PROJECT_BOARD/MASTER_LINKS updates.
 - Status: needs-review on PR. Full suite green (1588 passed). Frozen settlement-replay artifacts untouched; no live/demo orders; no credentials used.
 - Follow-ups: canonical-workflow adoption of `roi_rank__sh6cae3694 --check`; fee-schedule verification; re-run frozen replay as settled games accumulate (≥30 games before promotion).
+
+## Session arena/0882ef46-savehumanity (2026-12-29) — ROI front door
+| ID | Task | Status | Owner session | Files |
+|----|------|--------|---------------|-------|
+| T-0882-1 | Refresh `roi_rank` snapshot 51→63 resolved; create missing `reports/ROI_RANKING.md`; regenerate ladder artifacts (hashes only, 0 numbers changed) so all 3 engines share one sample | done on branch; all verifies green | arena/0882ef46-savehumanity | `data/roi_dataset/*`, `reports/ROI_RANKING.md`, `reports/ROI_ANALYSIS.md`, `data/roi_rankings__sh6cae3694.json` |
+| T-0882-2 | ROI front door: generated tables at top of README + `reports/ROI_AT_A_GLANCE.md` (strategy/BET-REJECT/gates/price-band/category/signals + 3-engine reconciliation), formatter-only module, `--check` gate | done on branch | arena/0882ef46-savehumanity | `savehumanity/roi_dashboard__sh0882ef46.py`, `README.md`, `reports/ROI_AT_A_GLANCE.md` |
+| T-0882-3 | One-command reproduce (all 4 verifies + 4 suites) + CI gate workflow + 17 dashboard tests | done on branch | arena/0882ef46-savehumanity | `scripts/reproduce_roi.sh`, `.github/workflows/roi-at-a-glance__sh0882ef46.yml`, `tests/test_roi_dashboard__sh0882ef46.py` |
+| T-0882-4 | Scheduled `roi_rank` snapshot refresh behind the 6h canonical job (stale banner/test mitigates meanwhile; LIMITATIONS R12) | OPEN | any | `.github/workflows/h2f9a7c3d15__roi_ranking.yml` |
+| T-0882-5 | Ladder payload row-fingerprint redesign under new spec version (whole-file hash brittleness; LIMITATIONS R12) | OPEN | any | `savehumanity/roi_rank__sh6cae3694.py` |

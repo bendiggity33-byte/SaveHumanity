@@ -1,5 +1,7 @@
 # ROI in 60 seconds — what the numbers mean and how to reproduce them
 
+> **Front door (session `arena/0882ef46`):** the live tables now sit at the top of `README.md` and in `reports/ROI_AT_A_GLANCE.md` — start there. This page remains the method/definitions companion; if the two ever disagree, the generated tables win and this page should be corrected.
+
 _Session `arena/214a4f89-savehumanity` ("Kalshi github 4.0"). This page exists because the
 ROI analysis was spread across a dozen long reports and nobody could answer three simple
 questions in under a minute: **did we make money, which signal was best, and can I check it

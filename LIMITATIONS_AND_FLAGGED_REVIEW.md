@@ -344,3 +344,32 @@ Three fixes:
 Lesson recorded because it will recur: **any new default path in this project must point at
 nothing**, and artefact mutation is now enforced by the suite, not by asking people to check
 `git status`.
+
+### R12 — ROI front door: snapshot staleness + ladder hash brittleness (2026-12-29, arena/0882ef46)
+
+Session `arena/0882ef46-savehumanity` found the three ROI engines describing *different*
+samples: canonical `signal_roi` at 63 resolved, the `roi_rank` snapshot frozen at 51
+(and its README-linked report `reports/ROI_RANKING.md` never committed), while the ladder
+engine's `--check` was red on a whole-DB-file hash drift with **zero numbers changed**
+(regeneration diff was hashes/timestamps only). Fixed this session by refreshing the
+snapshot (→63/160/128 of 351, report created) and regenerating the ladder artifacts;
+all checks green and the three 1-contract nets reconcile to <0.4¢ (fee rounding).
+Two residual risks, deliberately **labelled, not hidden**:
+
+* **Snapshot staleness will recur.** The 6-hour canonical workflow updates
+  `signal_roi_latest.json` but nothing refreshes the `roi_rank` snapshot. The front door
+  (`savehumanity/roi_dashboard__sh0882ef46.py`) now prints a ⚠️ stale banner in its
+  reconciliation table and its committed test fails when snapshot n ≠ canonical resolved —
+  that failure is the reminder to run `python3 -m savehumanity.roi_rank all` and regenerate
+  the dashboard in the same change. Proper fix (scheduled snapshot refresh in the ranking
+  workflow) is proposed, not implemented this session.
+* **Ladder payload includes whole-file DB hashes.** Append-only tick commits therefore
+  break `roi_rank__sh6cae3694 --check` even when no signal number moves (observed:
+  payload `4dca033f…` → `373940f5…`, numbers identical). The canonical engine's
+  row-consumed fingerprints do not have this flaw. Redesigning the ladder payload to
+  row fingerprints changes a frozen engine's contract, so it needs a new spec version
+  and its own session — until then, a red ladder check after a bot tick commit usually
+  means "regenerate artifacts", not "numbers changed"; verify with the diff.
+* Generated manifests embed the generating machine's absolute DB path
+  (`/home/user/…` here, `/home/runner/…` in CI). Cosmetic provenance noise only;
+  no check keys on the path.
