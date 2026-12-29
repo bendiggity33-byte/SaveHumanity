@@ -15,7 +15,7 @@ reproducibility. Lines are priced as P(stat > line) etc.
 from __future__ import annotations
 
 import random
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 
 def _poisson(rng: random.Random, lam: float) -> int:

@@ -153,3 +153,41 @@ ROI-artifact drift failures — already owned by an open PR. `RISK_LIMITS` passe
 64/351 (18.2%) and is a hard gate; `CONCENTRATION`, `EVENT_INTEGRITY`, `INJURY_RISK`
 and `LUCK_BAND` pass 351/351, 223/223, 128/128, 128/128 — four non-discriminating
 gates worth the pre-registered ablation already queued as Q10.
+
+## Session arena/d83c46fd-savehumanity (2026-12-29) — repo review: red CI, under-tested order gate, latent crashes
+| ID | Suggestion | Evidence | Status |
+|----|-----------|----------|--------|
+| S-D1 | Treat "committed derived artifacts must match the committed DB" as part of the **write** transaction, not a later repair: any cycle that commits `data/savehumanity.db` must regenerate `reports/ROI_ANALYSIS.md`, `data/roi_rankings__sh6cae3694.json`, `data/roi_dataset/`, `data/roi/` in the same commit | 3 scheduled jobs were red on main at their *test* step ("Refresh Official Data & Rebuild" ×6 consecutive, "SH2 24-7", "canonical cycle"); artifacts pinned at 51 settled vs DB at 63. Proven by stashing the fix → `FAILED (failures=2)` | **Implemented & tested** — `scripts/regenerate_derived_artifacts.sh` wired into the 2 scheduled DB-committers; regeneration placed inside the `with-db` branch so the #182 text-only fallback cannot re-create drift |
+| S-D2 | Replace `unittest discover` with `pytest` wherever the **main** suite is the gate | `unittest` collects **171** of **1787** tests; a step literally named "Tests (must pass before any trading path)" was running 9.6% of the suite. 4 of those jobs also had **no dependency install**, so `cryptography` was absent and the auth-check could not sign | **Implemented** — 6 workflows converted + installs added. Left alone (correct by design): `pipeline-and-settle.yml`, `sh00c4a6f4__price_archive.yml`, `sh8b3f2a9c_03609cb6_ci-tests.yml` are stdlib-only `unittest.TestCase` suites |
+| S-D3 | The `ALLOW_REAL_MONEY` order guard had **zero coverage for the `ALLOW_REAL_MONEY=False` half** of its two-key design, leaving one quadrant open: a per-client `allow_live_trading=True` could outrun a project policy that forbids real money | `if ALLOW_REAL_MONEY and not self.allow_live_trading` is constant `False` under today's policy; `grep "disabled by project policy" tests/` → no hits. **Review correction:** this session first called it dead code and inverted it, which broke PR #367's `test_place_order_two_key_gate_blocks_before_transport` — proving the condition was a deliberate interlock, not dead code. Reconciled, not reverted | **Implemented & tested** — gate is now `bool(ALLOW_REAL_MONEY) != bool(allow_live_trading)` → refuse, preserving all four quadrants (both PR #367 pins intact) and closing `False/True`. 8 tests in `tests/test_demo_only_guard__shd83c46fd.py` |
+| S-D4 | Fix 3 latent `NameError`s: `Optional[...]` used while only `Any` was imported | `pyflakes` undefined-name hits in `src/h7f5d7f159df__live_tracker.py`, `src/hd671d2fff09__simulator.py`, `src/hd95c4a3833a__validation_gates.py`; masked by `from __future__ import annotations`, fatal to `typing.get_type_hints()` | **Fixed** — `pyflakes` now clean of undefined names in `src/`; `get_type_hints` resolves |
+| S-D5 | `README.md` links twice to `reports/ROI_RANKING.md` ("Start here for ROI") but the generated file was never committed → 404 on GitHub | `git ls-files reports/ROI_RANKING.md` empty; `DEFAULT_REPORT` in `savehumanity/roi_rank.py` writes it | **Fixed** — file tracked |
+| S-D6 | **Owner decision, not done here:** bot commits carry `[skip ci]`, so `ci.yml` (the only job running all 1787 tests) never runs on exactly the pushes that mutate the DB. Removing that tag from DB-committing cycles closes the detection loop; regeneration (S-D1) closes the prevention loop | `grep -n "skip ci" .github/workflows/*.yml` | **Proposed** |
+| S-D7 | Consolidate the 88 workflow files (52 scheduled; 7 commit the canonical DB) — the redundancy flagged in #71/S36 is now the main reason the same drift can be re-introduced by any one of them | `yaml` trigger census: 48 schedule+dispatch, 16 dispatch-only, 9 push | **Proposed — needs owner sign-off; nothing deleted this session** |
+| S-D8 | Credential hygiene was **re-verified, not assumed**: 0 tracked `.pem/.key/.env`; a DER-decode scan of every `BEGIN…END PRIVATE KEY` block across all 2617 tracked files found **0** real key bodies (all hits are framing code, doc placeholders, test fixtures) | scan output: `files containing REAL private key bytes: 0` | **Confirmed clean** |
+| S-D9 | With ~8 concurrent agent sessions each merging to a main that bot-commits every few minutes, a branch that is green at push time can be red at merge time for reasons that are nobody's bug but everybody's. Two mitigations worth adopting: (a) re-sync + re-run gates immediately **before** merging rather than trusting an older green check, and (b) never hand-merge generated files — take either side and re-derive with `scripts/regenerate_derived_artifacts.sh` + the registry rebuild, since `.gitattributes`' `merge=ours` driver is opt-in per clone and is NOT set here, so GitHub merges generated files as if it were absent | Observed live: main drifted again at `f5dd31b` (cycle committed a new DB) minutes after this branch fixed the first drift; a naive merge of PR #375 would have landed main already-red on `roi_rank__sh6cae3694 --check` (verified: main's DB `c1e63ab2` vs branch pin `2355d89d`); PR #369's merge made main's `ci.yml` fail outright | **Proposed — process change, no code owner yet** |
+
+## Session arena/65d45e94-savehumanity (2026-12-29) — repo review & hardening pass
+
+Full-suite review (`python -m pytest tests`) plus a security read of the
+credential and demo-boundary code. Baseline was **1770 passed, 1 skipped,
+4 xfailed, 5 xpassed** once the stale ROI artifact (below) was refreshed.
+
+| ID | Suggestion | Evidence | Status |
+|----|-----------|----------|--------|
+| R-65d1 | ROI reproducibility firewall was RED on the branch tip: `data/roi_rankings__sh6cae3694.json` + `reports/ROI_ANALYSIS.md` were stale vs `data/savehumanity.db` (payload `4dca03…` committed vs `5e09d6…` recomputed; a recorded resting trade #27 had landed without regenerating artifacts) | `tests/test_roi_rank__sh6cae3694.py` (2 failures) → both pass after `python3 -m savehumanity.roi_rank__sh6cae3694` | **Fixed & tested** |
+| R-65d2 | The lookalike-demo-host guard test was still a non-strict `xfail` documenting a defect that is now FIXED — misleading ("substring check lets `demo…evil` through") and unenforced | `kalshi_client._assert_demo_base_url` is now exact-match (scheme + exact hostname + `/trade-api/v2` + port + no userinfo/query/fragment), re-validated at construction/request/retry/order. Test converted to a real parametrized regression guard (8 lookalike vectors refused) + positive test for the 3 real demo hosts | **Implemented & tested** |
+| R-65d3 | No root `SECURITY.md`; the demo-only guarantee and the "keys are env-only, never logged/committed" policy were spread across code and session logs | `SECURITY.md` consolidates: demo hard guard, exact-host allowlist, POST-never-retried, secret handling (`signing.pem_header`/`auth_check` framing-only diagnostics), rotation steps, disclosure | **Implemented** |
+| R-65d4 | `file_registry.json` staleness after code edits | regenerated via `write_registry(Path('.'))` (2617 files); both registry tests green | **Implemented & tested** |
+
+Credential audit (no code change needed): `git ls-files` tracks no key/`.env`/
+`.pem` files; secrets are read only from `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY`
+env vars; no code path prints key material (only presence booleans + PEM framing);
+`ALLOW_REAL_MONEY=False` and the demo-URL allowlist re-validate at four boundaries.
+Confirmed the operator's note that the API key and key are secure.
+
+Repo-size note (not changed here, would need history rewrite): ~350 MB of generated
+data is tracked (e.g. `data/sh8b3f2a9c_8753329b_time_price.jsonl` 74 MB,
+`state/price-series-…jsonl` 40 MB, duplicate 17 MB dashboard payloads). Forward-only
+mitigation belongs with the #71 workflow-consolidation owner; deleting tracked
+artifacts is out of scope for a review pass.

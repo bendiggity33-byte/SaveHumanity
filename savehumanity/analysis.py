@@ -15,8 +15,6 @@ from __future__ import annotations
 import math
 import re
 import statistics
-from collections import defaultdict
-from typing import Any
 
 from .gates import fee_estimate
 from .models import log_loss

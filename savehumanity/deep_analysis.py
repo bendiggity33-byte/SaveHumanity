@@ -35,7 +35,7 @@ import time
 from pathlib import Path
 
 from .config import Config, categorize_series
-from .db import rows as _rows  # reused SQL->dict helper (read-only use)
+from .db import connect_readonly, rows as _rows  # reused SQL->dict helper (read-only use)
 
 ROOT = Path(__file__).resolve().parent.parent
 SESSION_TAG = "sh3907b619"
@@ -51,11 +51,12 @@ TIME_BUCKETS: tuple[tuple[str, float], ...] = (
 
 
 def connect_ro(db_path: str | Path) -> sqlite3.Connection:
-    """Open the store strictly read-only: analysis can never mutate evidence."""
-    uri = f"file:{Path(db_path).as_posix()}?mode=ro"
-    conn = sqlite3.connect(uri, uri=True)
-    conn.row_factory = sqlite3.Row
-    return conn
+    """Open the store strictly read-only: analysis can never mutate evidence.
+
+    Compatibility wrapper around :func:`savehumanity.db.connect_readonly`;
+    the short name is retained because existing research scripts import it.
+    """
+    return connect_readonly(db_path)
 
 
 def wilson_interval(wins: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -422,7 +423,7 @@ def _md_table(headers, data_rows) -> str:
 def render_markdown(payload: dict) -> str:
     gp, cov, tp, cal = (payload["gate_profile"], payload["category_coverage"],
                         payload["time_price"], payload["calibration"])
-    L = [f"# DEEP ANALYSIS - gate ablation, rankings, calibration, time x price\n",
+    L = ["# DEEP ANALYSIS - gate ablation, rankings, calibration, time x price\n",
          f"_Generated {payload['generated_at_utc']} UTC by session "
          f"`{payload['session']}` (read-only over `{payload['db_path']}`). "
          "Kalshi DEMO only; no orders placed by this analysis._\n"]

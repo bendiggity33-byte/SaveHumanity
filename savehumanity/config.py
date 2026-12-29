@@ -150,6 +150,11 @@ class Config:
         "KXNCAAM": "NCAA Men's Basketball", "KXNCAAWB": "NCAA Women's Basketball",
         "KXBTC": "Crypto", "KXETH": "Crypto",
         "KXHIGH": "Weather", "KXLOW": "Weather", "KXPRECIP": "Weather", "KXWIND": "Weather",
+        # KXLOWE (Lowe's KPI series) must win over the KXLOW weather prefix:
+        # categorize_series matches longest-prefix-first, and no demo weather
+        # series starts with KXLOWE (DB-verified 2026-12-29: KXLOWC*/KXLOWT*
+        # only) — audit #81, was miscategorizing Lowe's tickers as Weather.
+        "KXLOWE": "Companies",
         "KXMENTION": "Mentions", "KXPRES": "Elections/Politics", "KXPRIM": "Elections/Politics",
         "KXGOLD": "Commodities", "KXOIL": "Commodities",
         "KXFED": "Economics", "KXCPI": "Economics",

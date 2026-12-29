@@ -109,7 +109,7 @@ def luck_zscore(team: dict, league: str) -> float:
 def rest_profile(schedule_dates: list[str], game_date: str) -> dict:
     """Rest/back-to-back/3-in-4 computed from the official schedule dates
     (ISO dates on or before game_date, excluding game_date itself)."""
-    from datetime import date, timedelta
+    from datetime import date
     def parse(s):
         y, m, d = s[:10].split("-")
         return date(int(y), int(m), int(d))

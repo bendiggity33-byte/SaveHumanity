@@ -23,7 +23,7 @@ import re
 import time
 import urllib.request
 import zlib
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 from .config import REPO_ROOT

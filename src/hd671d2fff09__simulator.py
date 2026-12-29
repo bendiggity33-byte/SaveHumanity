@@ -20,7 +20,7 @@ from __future__ import annotations
 import math
 import random
 import statistics
-from typing import Any
+from typing import Any, Optional
 
 from h3ddd1ed648b__config import (
     DISAGREEMENT_THRESHOLD,

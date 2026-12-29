@@ -206,13 +206,24 @@ jobs:
             cp -f /tmp/artifacts/data/ledger_export.jsonl data/ 2>/dev/null || true
             cp -rf /tmp/artifacts/data/auth_checks/. data/auth_checks/ 2>/dev/null || true
             cp -rf /tmp/artifacts/data/injury_reports/. data/injury_reports/ 2>/dev/null || true
-            if [ "$1" = "with-db" ]; then cp -f /tmp/artifacts/data/savehumanity.db data/ 2>/dev/null || true; fi
+            # The DB and everything derived from it must move atomically.
+            # Regenerating only when the new DB is actually being committed keeps
+            # the `--check` gates consistent in BOTH paths: in the text-only
+            # fallback the DB stays on origin's version, so the ROI artifacts
+            # must stay on origin's version too (committing refreshed reports
+            # against a stale DB is exactly the drift that red-lights main).
+            if [ "$1" = "with-db" ]; then
+              cp -f /tmp/artifacts/data/savehumanity.db data/ 2>/dev/null || true
+              bash scripts/regenerate_derived_artifacts.sh >/tmp/derive.log 2>&1 \
+                || echo "::warning::derived ROI artifacts failed to regenerate; committing DB+reports as-is"
+              tail -5 /tmp/derive.log || true
+            fi
           }
           for attempt in 1 2 3 4 5 6; do
             git fetch origin "$BR" || { sleep $((attempt * 5)); continue; }
             git reset --hard "origin/$BR" >/dev/null 2>&1 || true
             overlay with-db
-            git add -A reports docs file_registry.json data/savehumanity.db data/ledger_export.jsonl data/injury_reports data/auth_checks || true
+            git add -A reports docs file_registry.json data/savehumanity.db data/roi_rankings__sh6cae3694.json data/signal_roi_rankings__sh6cae3694.csv data/roi data/roi_dataset data/ledger_export.jsonl data/injury_reports data/auth_checks || true
             if git diff --cached --quiet; then echo "No changes to commit."; exit 0; fi
             git commit -q -m "chore: canonical cycle $(date -u +%Y-%m-%dT%H:%M:%SZ) [demo-only, sh76c8e7e5] [skip ci]" || true
             if git push origin "HEAD:$BR"; then echo "pushed (attempt $attempt)"; exit 0; fi

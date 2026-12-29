@@ -9,6 +9,12 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+**New here?** Start with [`REPO_MAP.md`](REPO_MAP.md) (what is canonical vs.
+frozen session packs, and why the DB is committed), [`SECURITY.md`](SECURITY.md)
+(where the demo keypair lives — GitHub Actions secrets only), and
+[`CONTRIBUTING.md`](CONTRIBUTING.md) (run the suite, regenerate ROI artefacts
+on drift). Latest review: [`docs/REVIEW_2026-12-29_arena99fbdecd.md`](docs/REVIEW_2026-12-29_arena99fbdecd.md).
+
 ## 2026-12-29 session arena/214a4f89 — **ROI you can read in 60 seconds, and reproduce**
 
 The ask was to make the ROI analysis simple to understand, reproducible, and to rank the

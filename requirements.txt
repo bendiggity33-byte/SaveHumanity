@@ -1,7 +1,13 @@
-# Runtime deps for both merged implementations (savehumanity/ and src/ trees).
-# The arena/814a7b9c pack also runs on the stdlib alone; cryptography enables
-# in-process Ed25519/RSA signing (openssl CLI fallback otherwise).
-cryptography>=42.0.0
-requests>=2.31.0
-websockets>=12.0
-pytest>=8.0.0
+# Runtime deps for the canonical savehumanity/ package.
+# Upper bounds are deliberate (2026-12-29 review): an unbounded `>=` let a
+# surprise major release silently change signing/HTTP behaviour. Tested
+# with cryptography 51.0.1 / requests 2.34.2 / websockets 17.4.
+# Bump deliberately via Dependabot PRs gated by the full test suite.
+# Lint-only deps live in requirements-dev.txt. pytest stays here for now:
+# 32 scheduled workflows run `pip install -r requirements.txt` and then
+# invoke pytest — move it to requirements-dev.txt when those workflows are
+# consolidated (see REPO_MAP.md).
+cryptography>=42.0.0,<52
+requests>=2.31.0,<3
+websockets>=12.0,<18
+pytest>=8.0.0,<10

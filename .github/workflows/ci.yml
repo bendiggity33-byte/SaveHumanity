@@ -1,23 +1,55 @@
 name: CI — tests (no Kalshi/secrets needed)
 on:
+  # Push-only (no pull_request): GitHub tests PRs on a synthetic merge-ref
+  # tree, and `main` here moves every few minutes via bot data commits
+  # (committed DB + ROI artefacts). Merge-ref runs therefore recompute ROI
+  # artifacts against a DB this branch never contained and fail spuriously
+  # (observed 2026-12-29 on PR #368). Push events run this workflow from the
+  # branch tree as-is and still show as PR checks for same-repo branches.
   push:
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
+          cache: pip
       - name: Install deps
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Lint canonical package (ruff, config in pyproject.toml)
+        run: python -m ruff check savehumanity/
       - name: Run test suite
-        run: python -m pytest tests/ -q
+        run: |
+          set -o pipefail
+          python -m pytest tests/ -q --tb=short -rf 2>&1 | tee /tmp/pytest.log
+      - name: Summarize test failures
+        if: failure()
+        run: |
+          {
+            echo "### Test failures (python ${{ matrix.python-version }})"
+            echo '```'
+            grep -E '^FAILED ' /tmp/pytest.log | head -n 40
+            grep -A 40 'short test summary' /tmp/pytest.log | tail -n 41
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          # Also emit ::error annotations: they surface via the check-runs API
+          # even where raw job logs are not reachable (e.g. log mirrors/EOF).
+          grep -E '^FAILED ' /tmp/pytest.log | head -n 40 | while IFS= read -r line; do
+            esc=$(printf '%s' "$line" | sed 's/%/%25/g; s/\r/%0D/g')
+            echo "::error title=pytest failure::$esc"
+          done
       - name: Offline seed pipeline smoke run
+        if: matrix.python-version == '3.11'
         # Fresh throwaway DB (session sh5b82e809): seed mode against the
         # committed DB now yields 0 signals — the live cycle marked the 4
         # synthetic seed games final and seed mode skips the market slate —
@@ -27,6 +59,7 @@ jobs:
           python -m savehumanity.pipeline --mode seed --db /tmp/ci_seed_smoke.db --artifact-root /tmp/ci_seed_artifacts > /tmp/pipeline-summary.json
           python -c "import json; d=json.load(open('/tmp/pipeline-summary.json')); assert d['signals']>0 and d['bets']==0 and not d['errors'], d; print('seed pipeline OK:', d['signals'], 'signals, provenance correctly blocks bets')"
       - name: Upload dashboard preview artifact
+        if: matrix.python-version == '3.11'
         uses: actions/upload-artifact@v4
         with:
           name: dashboard-docs

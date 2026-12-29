@@ -50,11 +50,10 @@ from dataclasses import replace
 from .config import Config
 from .db import log_limitation, rows
 from .estimators import MARGIN_SD, norm_cdf
-from .ids import sha256_hex
 from .sports_data import parse_event_ticker, split_codes
 from .ledger import append_entry, publish_pick_hash
 from .simulation import blend_with_market
-from .staking import (client_order_id, confidence_tier_units, contracts_for_units, order_plan,
+from .staking import (client_order_id, confidence_tier_units, order_plan,
                       ev_per_contract, kelly_fraction)
 from .validation import decision_from_gates, evaluate_market_gates, market_provenance
 
@@ -68,8 +67,7 @@ GAME_SERIES_LEAGUE = {
     "KXNCAAFGAME": "NCAA Football",
 }
 SLATE_SOURCE = "kalshi_demo_event_ticker"
-from .strategies import (STRATEGY_ID_MARKET_SLATE_V2 as STRATEGY_ID,
-                         STRATEGY_ID_SLATE_V1 as STRATEGY_ID_V1)  # 005-v2 emits; v1/006 frozen history
+from .strategies import (STRATEGY_ID_MARKET_SLATE_V2 as STRATEGY_ID)  # 005-v2 emits; v1/006 frozen history
 
 
 # ---------------------------------------------------------------------------

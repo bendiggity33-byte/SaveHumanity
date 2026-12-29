@@ -26,6 +26,8 @@ def assert_demo_host(base_url: str):
 
 def _sign_openssl(message: str, pem: str) -> bytes:
     with tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False) as kf: kf.write(pem); kpath = kf.name
+    try: os.chmod(kpath, 0o600)  # key file: owner-only regardless of platform defaults
+    except OSError: pass
     with tempfile.NamedTemporaryFile("wb", suffix=".txt", delete=False) as mf: mf.write(message.encode()); mpath = mf.name
     try:
         probe = subprocess.run(["openssl","pkey","-in",kpath,"-text","-noout"], capture_output=True, text=True, timeout=15)

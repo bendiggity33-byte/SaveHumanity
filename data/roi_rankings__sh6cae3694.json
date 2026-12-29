@@ -2,14 +2,14 @@
   "report": "ROI_ANALYSIS",
   "generator": "savehumanity.roi_rank__sh6cae3694",
   "spec_note": "content-addressed; --check recomputes from the committed databases and compares payload_sha256",
-  "ran_at_epoch": 1798528188.8648815,
-  "ran_at_iso": "2026-12-29T07:09:48Z",
+  "ran_at_epoch": 1798568685.540355,
+  "ran_at_iso": "2026-12-29T18:24:45Z",
   "fee_rate_assumed": 0.07,
   "fee_label": "ASSUMED (price*(1-price) per contract); not verified vs live fee schedule",
   "db_path": "data/savehumanity.db",
-  "db_sha256": "4b7af8fb267386815e5ee79bcf5641e279f523a840eb087037923bab372e0de5",
+  "db_sha256": "1959572b36e517c665507f4e2a0ced0e0e30ad50f156693bbdef88591ba3619a",
   "finals_path": "data/savehumanity.sqlite3",
-  "finals_sha256": "4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33",
+  "finals_sha256": "17c2fe8ec99ad7988fb4d02ecbb45403008c8d90f1d31dcc126064aafcdf783b",
   "sources": [
     "resolutions",
     "finals"
@@ -2106,7 +2106,21 @@
       "placed_day": "2026-12-29",
       "hold_net_usd": null,
       "hold_status": "unresolved_no_evidence"
+    },
+    {
+      "trade_id": 27,
+      "ticker": "KXNBAGAME-26DEC30PHIPHX-PHI",
+      "side": "no",
+      "contracts": 4,
+      "price_usd": 0.51,
+      "status": "resting",
+      "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+      "recorded_pnl_usd": null,
+      "placed_at": 1798563421.3956718,
+      "placed_day": "2026-12-29",
+      "hold_net_usd": null,
+      "hold_status": "unresolved_no_evidence"
     }
   ],
-  "payload_sha256": "4dca033fc2919a28d5df22883606e05a1a83ff4ec0f6f363e7bbaf4720a45c45"
+  "payload_sha256": "66d54d4424f770410181717e3463b7b239ba4148443ce722f7d6204de23ef553"
 }

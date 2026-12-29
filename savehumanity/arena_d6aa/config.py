@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import urlparse
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent  # subpackage: arena_d6aa -> savehumanity -> repo
 
@@ -19,15 +20,35 @@ DEMO_WS_URLS = (
 FORBIDDEN_HOSTS = ("api.elections.kalshi.com", "api.kalshi.com")
 
 
+_DEMO_HTTP_HOSTS = frozenset(urlparse(_b).hostname for _b in DEMO_HTTP_BASES)
+_DEMO_WS_HOSTS = frozenset(urlparse(_b).hostname for _b in DEMO_WS_URLS)
+
+
 def assert_demo_url(url: str) -> str:
-    low = url.lower()
-    for bad in FORBIDDEN_HOSTS:
-        if bad in low:
-            raise ValueError(f"REFUSING production Kalshi host (demo-only system): {url}")
-    if low.startswith("https://") and any(low.startswith(b) for b in DEMO_HTTP_BASES):
-        return url.rstrip("/")
-    if low.startswith("wss://") and any(low.startswith(b) for b in DEMO_WS_URLS):
-        return url.rstrip("/")
+    """Return `url` only when its parsed hostname is an allowlisted DEMO host.
+
+    Exact-hostname matching, never substring/prefix: both
+    'https://demo-api.kalshi.co.evil.example/...' and the userinfo trick
+    'https://demo-api.kalshi.co@evil.example/...' start with an allowlisted
+    prefix but are not Kalshi (defect #63 pattern; the canonical client in
+    savehumanity/kalshi_client.py enforces the same rule). FORBIDDEN_HOSTS is
+    retained for import compatibility but no longer used — the allowlist
+    alone decides, and fails closed.
+    """
+    if not isinstance(url, str) or not url.strip():
+        raise ValueError(f"URL is not an allowlisted Kalshi DEMO endpoint: {url!r}")
+    candidate = url.strip()
+    parsed = urlparse(candidate)
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise ValueError(f"URL is not an allowlisted Kalshi DEMO endpoint: {url}") from exc
+    hosts = (_DEMO_HTTP_HOSTS if parsed.scheme == "https"
+             else _DEMO_WS_HOSTS if parsed.scheme == "wss" else frozenset())
+    if (parsed.hostname in hosts and parsed.username is None
+            and parsed.password is None and port in (None, 443)
+            and not parsed.fragment):
+        return candidate.rstrip("/")
     raise ValueError(f"URL is not an allowlisted Kalshi DEMO endpoint: {url}")
 
 
