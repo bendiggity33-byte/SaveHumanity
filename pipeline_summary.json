@@ -1,55 +1,56 @@
 {
-  "mode": "collect",
-  "ts": 1798524623.7352235,
-  "signals": 0,
-  "bets": 0,
-  "rejections": 0,
+  "mode": "live",
+  "ts": 1798525068.7130067,
+  "signals": 54,
+  "bets": 2,
+  "rejections": 52,
   "settled": 0,
   "errors": [],
   "provenance_ok": false,
   "preregistrations": [
     {
       "strategy_id": "SH-STRAT-001-fullgame-dual-estimator-v2",
-      "frozen_at": 1798524623.7353823,
+      "frozen_at": 1798525068.7131572,
       "sha256": "0a1aa37f46fdd4c8053fb94a4c16badb54f01be61d728546dc2223fd3db0394a"
     },
     {
       "strategy_id": "SH-STRAT-002-player-prop-edge-z-v2",
-      "frozen_at": 1798524623.7380571,
+      "frozen_at": 1798525068.7149913,
       "sha256": "80ed6c5810cff057f1e0932bc2ef49be141827fbbbba055c33015d63b7dc8756"
     },
     {
       "strategy_id": "SH-STRAT-003-parlay-rho-9of10-v2",
-      "frozen_at": 1798524623.7409277,
+      "frozen_at": 1798525068.7167337,
       "sha256": "cc37f0708458980c9d06446645c3d87fd5b79e42104c5fa2e3f38a259b631eb7"
     },
     {
       "strategy_id": "SH-STRAT-004-weather-revision-drift-v2",
-      "frozen_at": 1798524623.743446,
+      "frozen_at": 1798525068.7183795,
       "sha256": "80f9ec7edeb0461fad0c17f4967cb1c639bd12d9a7dbc4d32126deeb9d561c97"
     },
     {
       "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
-      "frozen_at": 1798524623.7458863,
+      "frozen_at": 1798525068.720282,
       "sha256": "85858273d8777057cd74415a14be2630a886a47ccfc5501cb6af527097787466"
     },
     {
       "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
-      "frozen_at": 1798524623.748412,
+      "frozen_at": 1798525068.7222674,
       "sha256": "289a6e0bc6f362e25f79ad3826c72cfdc3ce7ec3dee1d9dec879fd8fc2a78a93"
     },
     {
       "strategy_id": "SH-STRAT-006-market-slate-neutral-fullgame-v2",
-      "frozen_at": 1798524623.7508488,
+      "frozen_at": 1798525068.7239099,
       "sha256": "4fdc651e1a036bb013e27a7a50e62d1dd1b260d0733efe483d44805531a26937"
     }
   ],
   "ledger_verify": {
     "ok": true,
-    "entries": 2101,
+    "entries": 2117,
     "first_bad_seq": null,
     "reason": ""
   },
+  "kalshi_authenticated": true,
   "kalshi_sports_series_fetched": {
     "KXNBAGAME": 70,
     "KXNFLGAME": 40,
@@ -57,25 +58,277 @@
     "KXNCAAMBGAME": 336,
     "KXNCAAWBGAME": 326
   },
-  "kalshi_market_payload_sha256": "861d6a968ddaab310404777281cc8d44a357e904f3ead3a6671f0770ad0a9a46",
+  "kalshi_market_payload_sha256": "2c9cb74f18e81d72d1f5fa67c8f439530cb531e7e245dac39a590ab88ed467d3",
   "kalshi_markets_fetched": 4806,
   "kalshi_market_pages": 20,
-  "price_ticks_recorded": 1834,
-  "price_ticks_skipped_no_book": 44229,
+  "resolutions_recorded": 3560,
+  "official_nba": {
+    "ok": false,
+    "team_rows": 0,
+    "fallback_team_rows": 30,
+    "player_rows": 0,
+    "games_stored": 0,
+    "verified_finals": 0,
+    "errors": [
+      "nba_stats_traditional: The read operation timed out",
+      "nba_stats_opponent: The read operation timed out",
+      "nba_stats_advanced: The read operation timed out",
+      "player stats: The read operation timed out",
+      "team abbreviations: no TEAM_ABBREVIATION values in official payloads; Kalshi ticker linker will fall back to title matching only",
+      "scoreboard 2026-12-29: The read operation timed out",
+      "scoreboard 2026-12-28: The read operation timed out"
+    ],
+    "abbrev_captured": 30,
+    "id_name_map_size": 0,
+    "team_abbreviations": 0
+  },
+  "markets_linked_to_games": 2112,
+  "espn_tierb": {
+    "NBA": {
+      "league": "NBA",
+      "sport_key": "NBA",
+      "team_rows": 30,
+      "games_stored": 13,
+      "finals": 4,
+      "errors": []
+    },
+    "NFL": {
+      "league": "NFL",
+      "sport_key": "NFL",
+      "team_rows": 32,
+      "games_stored": 1,
+      "finals": 1,
+      "errors": []
+    },
+    "NCAA Football": {
+      "league": "NCAA Football",
+      "sport_key": "NCAAF",
+      "team_rows": 124,
+      "games_stored": 5,
+      "finals": 2,
+      "errors": []
+    },
+    "NCAA Men's Basketball": {
+      "league": "NCAA Men's Basketball",
+      "sport_key": "NCAAMB",
+      "team_rows": 365,
+      "games_stored": 18,
+      "finals": 5,
+      "errors": []
+    },
+    "NCAA Women's Basketball": {
+      "league": "NCAA Women's Basketball",
+      "sport_key": "NCAWB",
+      "team_rows": 363,
+      "games_stored": 12,
+      "finals": 7,
+      "errors": []
+    }
+  },
+  "slate_finals_linked": 0,
+  "weather_live": {
+    "events_created": 0,
+    "revisions_recorded": 0,
+    "tickers_seen": 0,
+    "skipped_unparsed_title": 0,
+    "skipped_unknown_city": 0,
+    "skipped_precip_no_threshold": 0,
+    "errors": []
+  },
+  "injury_report_stored": "/home/runner/work/SaveHumanity/SaveHumanity/data/injury_reports/27ed41bea72a2fe65f5e3b7072e36b92a1900042f226fee6e31f6ab15816eb87.pdf",
+  "injury_content_kind": "pdf",
+  "injury_revision_time": "2026-12-29T06:15:00.000Z",
+  "provenance_rejections": 34,
+  "parlay_candidates": 3,
+  "parlays_priced": 3,
+  "duplicate_simulations_skipped": 23,
+  "slate": {
+    "created": 0,
+    "skipped": 81,
+    "reasons": {
+      "club codes ambiguous or unknown": 22,
+      "no sourced club-code map for league": 55,
+      "event ticker not parseable": 4
+    },
+    "refused_live": {
+      "MK-KXNBAGAME-26DEC25PHILAL": "event date already past",
+      "MK-KXNBAGAME-26DEC25OKCMIN": "KXNBAGAME-26DEC25OKCMIN-MIN yes_bid 0.99 >= 0.95 (decided on the book)",
+      "MK-KXNBAGAME-26DEC26PHXDAL": "event date already past",
+      "MK-KXNBAGAME-26DEC26MEMLAC": "event date already past",
+      "MK-KXNBAGAME-26DEC26CHAATL": "event date already past",
+      "MK-KXNBAGAME-26DEC26TORORL": "event date already past",
+      "MK-KXNBAGAME-26DEC26DETCHI": "event date already past",
+      "MK-KXNBAGAME-26DEC27INDDEN": "event date already past",
+      "MK-KXNBAGAME-26DEC27PORDET": "KXNBAGAME-26DEC27PORDET-POR yes_ask 0.03 <= 0.05 (decided on the book)",
+      "MK-KXNBAGAME-26DEC27MEMLAL": "event date already past",
+      "MK-KXNBAGAME-26DEC27PHILAC": "event date already past",
+      "MK-KXNBAGAME-26DEC27CHAMIA": "event date already past",
+      "MK-KXNBAGAME-26DEC27MILORL": "event date already past",
+      "MK-KXNBAGAME-26DEC27OKCHOU": "event date already past",
+      "MK-KXNBAGAME-26DEC28MINDEN": "event date already past",
+      "MK-KXNBAGAME-26DEC28CLEBOS": "event date already past"
+    }
+  },
+  "price_ticks_recorded": 1836,
+  "price_ticks_skipped_no_book": 44242,
   "price_moves_flagged": 0,
   "price_move_scan": {
-    "scanned": 27190,
+    "scanned": 27192,
     "logged": 0,
     "warmup": 2,
-    "open_book": 147,
+    "open_book": 146,
     "young_series": 0,
-    "below_threshold": 1477,
+    "below_threshold": 1482,
     "duplicate": 32,
     "no_price": 2651,
-    "thin_series": 22881
+    "thin_series": 22879
   },
-  "db_compaction": {
-    "ran": false,
-    "bytes_before": 24104960
-  }
+  "exits": 10,
+  "exit_detail": [
+    {
+      "trade_id": 6,
+      "action": "EXIT_FAILED",
+      "rule": "STOP_LOSS",
+      "reason": "sell failed: HTTP 404 POST /portfolio/events/orders: {\"error\":{\"code\":\"market_not_found\",\"message\":\"market not found\"}}; trade left open for retry",
+      "price_source": "live_book_mid"
+    },
+    {
+      "trade_id": 7,
+      "action": "EXIT_FAILED",
+      "rule": "THESIS_INVALIDATED",
+      "reason": "sell failed: HTTP 404 POST /portfolio/events/orders: {\"error\":{\"code\":\"market_not_found\",\"message\":\"market not found\"}}; trade left open for retry",
+      "price_source": "last_price_dead_book"
+    },
+    {
+      "trade_id": 8,
+      "action": "EXIT_FAILED",
+      "rule": "HARD_STOP",
+      "reason": "sell failed: HTTP 404 POST /portfolio/events/orders: {\"error\":{\"code\":\"market_not_found\",\"message\":\"market not found\"}}; trade left open for retry",
+      "price_source": "last_price_dead_book"
+    },
+    {
+      "trade_id": 10,
+      "action": "EXIT_FAILED",
+      "rule": "HARD_STOP",
+      "reason": "sell failed: HTTP 404 POST /portfolio/events/orders: {\"error\":{\"code\":\"market_not_found\",\"message\":\"market not found\"}}; trade left open for retry",
+      "price_source": "last_price_dead_book"
+    },
+    {
+      "trade_id": 11,
+      "action": "EXIT",
+      "rule": "THESIS_INVALIDATED",
+      "exit_price": 0.99,
+      "realized_pnl_usd": 8.96,
+      "exit_client_order_id": "sh-cd71afc319e6dce72e276222",
+      "kalshi_order_id": "01a2c07b-b330-717d-bc90-cffa462f058b",
+      "price_source": "last_price_dead_book"
+    },
+    {
+      "trade_id": 18,
+      "action": "EXIT_DEFERRED_UNFILLED",
+      "rule": "THESIS_INVALIDATED",
+      "reason": "resting order unfilled; sell deferred until a fill is confirmed",
+      "price_source": "live_book_mid"
+    },
+    {
+      "trade_id": 20,
+      "action": "EXIT_DEFERRED_UNFILLED",
+      "rule": "THESIS_INVALIDATED",
+      "reason": "resting order unfilled; sell deferred until a fill is confirmed",
+      "price_source": "live_book_mid"
+    },
+    {
+      "trade_id": 21,
+      "action": "EXIT",
+      "rule": "THESIS_INVALIDATED",
+      "exit_price": 0.485,
+      "realized_pnl_usd": -0.08,
+      "exit_client_order_id": "sh-ff55797a8498778f8b2a652e",
+      "kalshi_order_id": "01a2c07b-b330-7cb6-ae86-ab1686627b6c",
+      "price_source": "live_book_mid"
+    },
+    {
+      "trade_id": 23,
+      "action": "EXIT_DEFERRED_UNFILLED",
+      "rule": "THESIS_INVALIDATED",
+      "reason": "resting order unfilled; sell deferred until a fill is confirmed",
+      "price_source": "live_book_mid"
+    },
+    {
+      "trade_id": 24,
+      "action": "EXIT",
+      "rule": "HARD_STOP",
+      "exit_price": 0.01,
+      "realized_pnl_usd": -2.34,
+      "exit_client_order_id": "sh-96d460ac1e5ddfe1fd5e2a25",
+      "kalshi_order_id": "01a2c07b-b330-7cd9-b064-a8f250e0d08e",
+      "price_source": "last_price_dead_book"
+    }
+  ],
+  "resolution_settlement": {
+    "dry_run": true,
+    "planned": 8,
+    "skipped_unsent": 0,
+    "settled": 0
+  },
+  "reports": {
+    "TRADE_ANALYSIS_STRATEGY_RESEARCH.md": {
+      "path": "/home/runner/work/SaveHumanity/SaveHumanity/reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md",
+      "sha256": "1a186e00ca6e2b66af176b68f0ffeab0b63c77c97daf56b837e720222fba98c9",
+      "snapshot": "reports/snapshots/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh-1a186e00ca6e2b66.md"
+    },
+    "RANKINGS.md": {
+      "path": "/home/runner/work/SaveHumanity/SaveHumanity/reports/RANKINGS.md",
+      "sha256": "681747a1d4b648123af9361c0ff91583a6a6069a326515635dc808da5d2b8f2b",
+      "snapshot": "reports/snapshots/RANKINGS__sh-681747a1d4b64812.md"
+    },
+    "DAILY_SLATE.md": {
+      "path": "/home/runner/work/SaveHumanity/SaveHumanity/reports/DAILY_SLATE.md",
+      "sha256": "e009da1e2e70d9c36b0c6a41fc2f1e1306f495cccf1e8b65c8599da3127a8239",
+      "snapshot": "reports/snapshots/DAILY_SLATE__sh-e009da1e2e70d9c3.md"
+    },
+    "OPEN_QUESTIONS.md": {
+      "path": "/home/runner/work/SaveHumanity/SaveHumanity/reports/OPEN_QUESTIONS.md",
+      "sha256": "63001b9e9a40b1c57c9fddda10cb3fc144206087a01cfcd8ddbed076bad1d9fd",
+      "snapshot": "reports/snapshots/OPEN_QUESTIONS__sh-63001b9e9a40b1c5.md"
+    },
+    "SUGGESTIONS_AND_CHANGES.md": {
+      "path": "/home/runner/work/SaveHumanity/SaveHumanity/reports/SUGGESTIONS_AND_CHANGES.md",
+      "sha256": "5b7b00a2e1aadab6cceb85052538079cde05c1cb49eec53d78496a0009a1a6f9",
+      "snapshot": "reports/snapshots/SUGGESTIONS_AND_CHANGES__sh-5b7b00a2e1aadab6.md"
+    },
+    "LIMITATIONS.md": {
+      "path": "/home/runner/work/SaveHumanity/SaveHumanity/reports/LIMITATIONS.md",
+      "sha256": "cd54e6825c2b007626f47f840646e58daebb31d94dc2dafc3f149c8c64579158",
+      "snapshot": "reports/snapshots/LIMITATIONS__sh-cd54e6825c2b0076.md"
+    },
+    "WEATHER_RESEARCH.md": {
+      "path": "/home/runner/work/SaveHumanity/SaveHumanity/reports/WEATHER_RESEARCH.md",
+      "sha256": "624d6d90d7190cebd2c2c03c989723c51595b38c3272153c781a6eb4b616718b",
+      "snapshot": "reports/snapshots/WEATHER_RESEARCH__sh-624d6d90d7190ceb.md"
+    },
+    "PRICE_TIME_RESEARCH.md": {
+      "path": "/home/runner/work/SaveHumanity/SaveHumanity/reports/PRICE_TIME_RESEARCH.md",
+      "sha256": "c2956ca458a115a6da461b617a45f2577e27d4e08e1fc297d38ac0761b7b7157",
+      "snapshot": "reports/snapshots/PRICE_TIME_RESEARCH__sh-c2956ca458a115a6.md"
+    },
+    "PARLAYS.md": {
+      "path": "/home/runner/work/SaveHumanity/SaveHumanity/reports/PARLAYS.md",
+      "sha256": "0fdd1623ecd480ae4873b9e2ec5e9aa208ea233b13b67fe3e32e1cdca5b66f2a",
+      "snapshot": "reports/snapshots/PARLAYS__sh-0fdd1623ecd480ae.md"
+    }
+  },
+  "dashboard": {
+    "index.html": "/home/runner/work/SaveHumanity/SaveHumanity/docs/index.html",
+    "projections.html": "/home/runner/work/SaveHumanity/SaveHumanity/docs/projections.html",
+    "bets.html": "/home/runner/work/SaveHumanity/SaveHumanity/docs/bets.html",
+    "trades.html": "/home/runner/work/SaveHumanity/SaveHumanity/docs/trades.html",
+    "slate.html": "/home/runner/work/SaveHumanity/SaveHumanity/docs/slate.html",
+    "injuries.html": "/home/runner/work/SaveHumanity/SaveHumanity/docs/injuries.html",
+    "weather.html": "/home/runner/work/SaveHumanity/SaveHumanity/docs/weather.html",
+    "integrity.html": "/home/runner/work/SaveHumanity/SaveHumanity/docs/integrity.html",
+    "limitations.html": "/home/runner/work/SaveHumanity/SaveHumanity/docs/limitations.html"
+  },
+  "file_registry_count": 2410,
+  "file_registry_collisions": []
 }
