@@ -6,9 +6,21 @@ import os
 from dataclasses import dataclass, field
 
 # --- Kalshi (DEMO ONLY — real-money trading is hard-disabled) ---
+# Trade/auth base (POST orders, signed portfolio calls). Unchanged.
 KALSHI_DEMO_BASE_URLS = [
     "https://external-api.demo.kalshi.co/trade-api/v2",
     "https://demo-api.kalshi.co/trade-api/v2",
+]
+KALSHI_DEMO_TRADE_BASE_URLS = list(KALSHI_DEMO_BASE_URLS)
+# Read-only market-data base. Kalshi moved public read endpoints here:
+# the last canonical cycle (2026-12-29T02:29Z, pipeline_summary.json) failed
+# every read with HTTP 410 {"code":"read_endpoint_moved","message":"Use
+# https://external-api-read.demo.kalshi.co with the same request path."} on
+# GET /exchange/status and GET /markets. Verified live 2026-12-29 (session
+# sh73ffd36c): GET external-api-read.../trade-api/v2/exchange/status -> 200.
+# Orders are NEVER routed to the read host (enforced in kalshi_client).
+KALSHI_DEMO_READ_BASE_URLS = [
+    "https://external-api-read.demo.kalshi.co/trade-api/v2",
 ]
 KALSHI_DEMO_WS_URLS = [
     "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
