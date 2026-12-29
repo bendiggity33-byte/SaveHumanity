@@ -42,7 +42,7 @@ import urllib.request
 from datetime import datetime, timezone
 from urllib.parse import quote, urlencode
 
-from .config import KALSHI_DEMO_BASE_URLS
+from .config import KALSHI_DEMO_READ_URLS
 from .kalshi_client import _assert_demo_base_url
 
 DATA_DIR = os.path.join("data", "settled_history")
@@ -94,15 +94,18 @@ def _guard_path(path: str) -> str:
 
 
 def _demo_base() -> str:
+    """Return the dedicated public DEMO read host (never the write host).
+
+    Kalshi's dedicated trading host stopped accepting GETs on 2026-12-28.
+    The shared demo-api host remains a valid read fallback.
+    """
     last_error = None
-    for candidate in KALSHI_DEMO_BASE_URLS:
-        if "/trade-api/v2" not in candidate or candidate.startswith("wss"):
-            continue
+    for candidate in KALSHI_DEMO_READ_URLS:
         try:
-            return _assert_demo_base_url(candidate)
+            return _assert_demo_base_url(candidate, purpose="read")
         except Exception as exc:  # pragma: no cover - config guard
             last_error = exc
-    raise CollectorError(f"no allow-listed demo base URL: {last_error}")
+    raise CollectorError(f"no allow-listed demo read base URL: {last_error}")
 
 
 class PublicTransport:
@@ -111,7 +114,7 @@ class PublicTransport:
     def __init__(self, base_url: str | None = None, min_interval_s: float = DEFAULT_MIN_INTERVAL_S,
                  timeout_s: float = 30.0):
         # Explicit URLs are validated too: no caller can point the collector at a production host.
-        self.base_url = _assert_demo_base_url(base_url or _demo_base())
+        self.base_url = _assert_demo_base_url(base_url or _demo_base(), purpose="read")
         self.min_interval_s = min_interval_s
         self.timeout_s = timeout_s
         self._last = 0.0

@@ -1,0 +1,61 @@
+{
+  "session": "sh_efad93de",
+  "branch": "arena/efad93de-savehumanity",
+  "base": "013891099f5f35b22238417342eac4e5cc3d3cc1",
+  "date_utc": "2026-12-29",
+  "demo_only": true,
+  "done": [
+    "Canonical Kalshi DEMO REST read/write routing: GET -> external-api-read.demo.kalshi.co; writes -> external-api.demo.kalshi.co; shared demo-api compatibility retained",
+    "Role validation on every request and at pipeline/market-slate execution guards; read host cannot receive writes",
+    "Market ingest provenance and direct settled-history public collector use the read host",
+    "Standalone savehumanity.auth_check repaired to use KalshiClient and GET-only reads",
+    "New routing/signing/mutation/ingest/auth regression tests; file_registry rebuilt; full suite passed (1544 collected tests)",
+    "Isolated seed pipeline: 8 signals, 0 bets, 8 rejections, ledger ok, synthetic provenance false",
+    "Read-only Actions auth run 52436609199 authenticated=true and exchange_status_ok=true; no new order intentionally placed by this session"
+  ],
+  "key_numbers": {
+    "tests_collected": 1544,
+    "canonical_settlements": 0,
+    "as_if_held_bridge": {
+      "n": 7,
+      "wins": 3,
+      "cost_usd": 16.40,
+      "fees_usd": 0.83,
+      "pnl_net_usd": 3.77,
+      "roi_net_pct": 22.99,
+      "max_drawdown_usd": 4.90,
+      "poisson_binomial_p_one_sided": 0.28244,
+      "statistically_significant": false
+    },
+    "gate_tournament_signals": 243,
+    "current_emitting_counterfactual_bets": 8,
+    "current_emitting_model_implied_roi_pct": 28.0
+  },
+  "live_verification": {
+    "workflow_run": 52436609199,
+    "authenticated": true,
+    "exchange_status_ok": true,
+    "tested_commit": "2cdfa30dcbb6637ce5cb74a78b39c2a947f58c68",
+    "durable_result_commit": "57f4d024a66b7762fb5a27d5abb6b1443829a23b",
+    "v4_collect_run_queued": 52435146949
+  },
+  "pending": [
+    "Complete read-only v4 collect dispatch when Actions concurrency clears",
+    "Reconcile actual demo orders/fills/positions before booking as-if-held PnL",
+    "Integrate with the separate issue #294 read-host claim; do not duplicate other claimed research scopes",
+    "Audit legacy parallel clients separately"
+  ],
+  "next_actions_ordered": [
+    "Pull/rebase current branch and verify the durable auth artifact",
+    "Inspect collect run 52435146949 and fresh tick/error summaries",
+    "Run the full test suite after any new changes and rebuild file_registry.json",
+    "Do not promote gate/staking changes from the small non-significant bridge sample"
+  ],
+  "artifacts": [
+    "reports/SESSION_2026-12-29__efad93de__KALSHI_READ_HOST.md",
+    "SESSION_LOG__sh_efad93de.md",
+    "data/strategy_leaderboard__efad93de.json",
+    "reports/STRATEGY_LEADERBOARD__efad93de.md",
+    "data/kalshi4_726d6842__payload__efad93de.json"
+  ]
+}

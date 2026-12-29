@@ -15,6 +15,7 @@ from savehumanity.db import connect
 from savehumanity.kalshi_client import KalshiClient, KalshiError
 from savehumanity.kalshi_markets import ingest_kalshi_markets
 from savehumanity.pipeline import _auth_check
+from savehumanity import settled_history__sh04453c81 as settled_history
 
 WRITE = "https://external-api.demo.kalshi.co/trade-api/v2"
 READ = "https://external-api-read.demo.kalshi.co/trade-api/v2"
@@ -162,3 +163,11 @@ def test_pipeline_auth_check_is_read_only_and_uses_read_host(tmp_path):
     assert len(transport.calls) == 2
     assert all(call[0] == "GET" for call in transport.calls)
     assert all(call[1].startswith(READ + "/") for call in transport.calls)
+
+
+def test_settled_history_public_transport_uses_read_role_only():
+    assert settled_history._demo_base() == READ
+    transport = settled_history.PublicTransport(min_interval_s=0)
+    assert transport.base_url == READ
+    with pytest.raises(KalshiError):
+        settled_history.PublicTransport(base_url=WRITE)
