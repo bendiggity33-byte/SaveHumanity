@@ -308,7 +308,8 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
             _roi_payload,
             artifact_root / "data" / "roi" / "signal_roi_latest.json",
             artifact_root / "reports" / "SIGNAL_ROI_RANKING.md",
-            artifact_root / "data" / "roi" / "signal_roi_history.jsonl")
+            artifact_root / "data" / "roi" / "signal_roi_history.jsonl",
+            artifact_root / "reports" / "ROI_BOTTOM_LINE.md")
         summary["roi_ranking"] = {
             "resolved": _roi_payload["totals"]["resolved"],
             "pending": _roi_payload["totals"]["pending"],

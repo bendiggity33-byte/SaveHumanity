@@ -238,3 +238,24 @@ or append-only JSONL unioned on read — belongs in its own session.
 
 Post-repair sample: 63 resolved / 160 pending / 128 synthetic excluded of 351 signals →
 **−$1.65 on $32.65 staked, ROI −5.1%**, win 49.2%, p=0.654, no FDR-significant row.
+
+## 3g. The page was correct in the report and wrong on `main`
+
+After #346 merged I checked `origin/main:reports/ROI_BOTTOM_LINE.md` and read
+"No stored signal has a verified outcome yet — 8 signal(s) are synthetic fixtures". The
+published page had been overwritten with **fixture data from the test suite**.
+
+Cause: `write_outputs` had gained `brief_path=OUT_BRIEF` (a repo path) as its default. Tests
+call it with tmp json/md paths and assume every other default is inert; one of them wasn't.
+This is the second time this exact bug has appeared (it was fixed for `history_path` in the
+first batch), which is the signal that the guard, not the discipline, was missing.
+
+Fixed three ways: the default is now `None` (the CLI derives the brief from `--md`, so
+redirecting the report moves the brief too), a regression test asserts a json/md-only call
+touches nothing in the repo, and `tests/conftest.py` now hashes every file under `reports/`,
+`data/roi/` and `docs/` at session start and fails the suite if any digest changes. The
+first version of that guard compared `git status` and silently missed the case, because the
+artefact was already dirty from my own regeneration — content digests don't have that hole,
+and I verified the guard fires by deliberately polluting a page in a throwaway test.
+
+`git status` after a full run is clean by construction now, instead of by instruction.
