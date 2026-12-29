@@ -74,6 +74,8 @@ jobs:
         run: |
           git config user.name "savehumanity-bot"
           git config user.email "savehumanity-bot@users.noreply.github.com"
+          # Seal the DB/ledger and generated summaries before hashing them.
+          python3 -c "from savehumanity.ids import write_registry; from pathlib import Path; write_registry(Path('.'))"
           git add -A
           if git diff --cached --quiet; then
             echo "nothing to commit"; exit 0

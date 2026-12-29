@@ -7,6 +7,7 @@ behavior without credentials, network access, or real orders.
 from __future__ import annotations
 
 import base64
+import json
 import time
 
 import pytest
@@ -20,6 +21,7 @@ from savehumanity.sports_data import record_ingestion
 from savehumanity.validation import DEMO_MARKET_URL_PREFIXES, market_provenance
 from savehumanity import settled_history__sh04453c81 as settled_history
 from savehumanity import category_probe__sh41d75d7f as category_probe
+from savehumanity import kalshi4_726d6842 as kalshi4_research
 
 WRITE = "https://external-api.demo.kalshi.co/trade-api/v2"
 READ = "https://external-api-read.demo.kalshi.co/trade-api/v2"
@@ -215,3 +217,41 @@ def test_category_probe_cli_configures_read_role(monkeypatch, tmp_path):
     ])
     assert result == 1
     assert captured == {"read_base_url": READ}
+
+
+def test_pipeline_auth_summary_does_not_persist_balance_values(tmp_path):
+    class SensitiveTransport(RecordingTransport):
+        def __call__(self, method, url, headers, body):
+            if method == "GET" and url.endswith("/portfolio/balance"):
+                self.calls.append((method, url, headers, body))
+                return 200, {"balance": 987654, "private_note": "do-not-persist"}
+            return super().__call__(method, url, headers, body)
+
+    client = KalshiClient(transport=SensitiveTransport())
+    conn = connect(tmp_path / "sensitive-auth.db")
+    result = _auth_check(conn, Config(), client)
+    encoded = json.dumps(result)
+    assert result["authenticated"] is True
+    assert result["balance_payload_keys"] == ["balance", "private_note"]
+    assert "987654" not in encoded
+    assert "do-not-persist" not in encoded
+
+
+def test_kalshi4_auth_payload_does_not_persist_balance_values(monkeypatch):
+    class FakeClient:
+        def __init__(self, **kwargs):
+            pass
+
+        def auth_check(self):
+            return {"authenticated": True,
+                    "balance": {"balance": 987654, "private_note": "do-not-persist"}}
+
+    monkeypatch.setenv("KALSHI_KEY_ID", "test-key")
+    monkeypatch.setenv("KALSHI_PRIVATE_KEY", "test-pem")
+    monkeypatch.setattr("savehumanity.kalshi_client.KalshiClient", FakeClient)
+    result = kalshi4_research.demo_auth_check()
+    encoded = json.dumps(result)
+    assert result["authenticated"] is True
+    assert result["auth_check"]["balance_payload_keys"] == ["balance", "private_note"]
+    assert "987654" not in encoded
+    assert "do-not-persist" not in encoded

@@ -1,0 +1,325 @@
+{
+  "session": "sh_efad93de",
+  "generated_at": "2026-12-29T03:21:02.253748+00:00",
+  "source_db": "data/savehumanity.db",
+  "source_db_sha256": "4fc9b1cada91f0bb29a106b4e09623a0d929c128d1d95a0ee7d1aceac3531619",
+  "snapshot_note": "Aggregate inventory from the verified v4 collect snapshot; markets are historical stored rows, not a claim that every row is currently open.",
+  "total_kalshi_demo_markets": 41532,
+  "category_count_validation": "sum(categories.markets) equals the direct source-filtered DB count (41532)",
+  "categories": [
+    {
+      "category": "Baseball",
+      "markets": 133,
+      "series": 6,
+      "quoted": 0,
+      "latest_market_retrieved": 1798437223.8021443,
+      "ticked_markets": 70,
+      "ticks": 70,
+      "latest_tick_utc": "2026-12-26T04:28:26.336343+00:00"
+    },
+    {
+      "category": "Commodities",
+      "markets": 330,
+      "series": 54,
+      "quoted": 11,
+      "latest_market_retrieved": 1798422309.2185078,
+      "ticked_markets": 315,
+      "ticks": 342,
+      "latest_tick_utc": "2026-12-26T01:34:44.510603+00:00"
+    },
+    {
+      "category": "Cricket",
+      "markets": 56,
+      "series": 3,
+      "quoted": 0,
+      "latest_market_retrieved": 1798513703.8729415,
+      "ticked_markets": 36,
+      "ticks": 36,
+      "latest_tick_utc": "2026-12-26T10:29:28.225771+00:00"
+    },
+    {
+      "category": "Crypto",
+      "markets": 3822,
+      "series": 26,
+      "quoted": 78,
+      "latest_market_retrieved": 1798437223.8021443,
+      "ticked_markets": 3723,
+      "ticks": 3732,
+      "latest_tick_utc": "2026-12-29T03:08:35.705558+00:00"
+    },
+    {
+      "category": "Culture",
+      "markets": 342,
+      "series": 5,
+      "quoted": 2,
+      "latest_market_retrieved": 1798513703.8729415,
+      "ticked_markets": 283,
+      "ticks": 284,
+      "latest_tick_utc": "2026-12-26T04:57:33.206805+00:00"
+    },
+    {
+      "category": "Economics",
+      "markets": 1405,
+      "series": 43,
+      "quoted": 229,
+      "latest_market_retrieved": 1798513703.8729415,
+      "ticked_markets": 122,
+      "ticks": 122,
+      "latest_tick_utc": "2026-12-29T03:08:36.180285+00:00"
+    },
+    {
+      "category": "Esports",
+      "markets": 1777,
+      "series": 9,
+      "quoted": 449,
+      "latest_market_retrieved": 1798513703.8729415,
+      "ticked_markets": 1260,
+      "ticks": 2343,
+      "latest_tick_utc": "2026-12-29T03:08:36.085440+00:00"
+    },
+    {
+      "category": "Finance",
+      "markets": 2792,
+      "series": 2,
+      "quoted": 136,
+      "latest_market_retrieved": 1798441362.1711283,
+      "ticked_markets": 99,
+      "ticks": 792,
+      "latest_tick_utc": "2026-12-29T03:08:36.178702+00:00"
+    },
+    {
+      "category": "Intl Basketball",
+      "markets": 920,
+      "series": 35,
+      "quoted": 116,
+      "latest_market_retrieved": 1798513703.8729415,
+      "ticked_markets": 701,
+      "ticks": 1089,
+      "latest_tick_utc": "2026-12-29T03:08:36.086093+00:00"
+    },
+    {
+      "category": "Intl Hockey",
+      "markets": 96,
+      "series": 5,
+      "quoted": 0,
+      "latest_market_retrieved": 1798437223.8021443,
+      "ticked_markets": 46,
+      "ticks": 52,
+      "latest_tick_utc": "2026-12-26T02:56:55.180564+00:00"
+    },
+    {
+      "category": "Mentions",
+      "markets": 37,
+      "series": 3,
+      "quoted": 6,
+      "latest_market_retrieved": 1798513703.8729415,
+      "ticked_markets": 23,
+      "ticks": 43,
+      "latest_tick_utc": "2026-12-29T03:08:35.707615+00:00"
+    },
+    {
+      "category": "Multivariate (MVE)",
+      "markets": 1959,
+      "series": 3,
+      "quoted": 4,
+      "latest_market_retrieved": 1798234672.7984433,
+      "ticked_markets": 1959,
+      "ticks": 1959,
+      "latest_tick_utc": "2026-12-26T01:34:34.632200+00:00"
+    },
+    {
+      "category": "NBA",
+      "markets": 15078,
+      "series": 51,
+      "quoted": 1126,
+      "latest_market_retrieved": 1798513703.8729415,
+      "ticked_markets": 9953,
+      "ticks": 17381,
+      "latest_tick_utc": "2026-12-29T03:08:36.221208+00:00"
+    },
+    {
+      "category": "NCAA Football",
+      "markets": 763,
+      "series": 29,
+      "quoted": 35,
+      "latest_market_retrieved": 1798513703.8729415,
+      "ticked_markets": 368,
+      "ticks": 539,
+      "latest_tick_utc": "2026-12-29T03:08:35.681534+00:00"
+    },
+    {
+      "category": "NCAA Men's Basketball",
+      "markets": 1188,
+      "series": 7,
+      "quoted": 18,
+      "latest_market_retrieved": 1798513703.8729415,
+      "ticked_markets": 334,
+      "ticks": 385,
+      "latest_tick_utc": "2026-12-28T07:12:17.494480+00:00"
+    },
+    {
+      "category": "NCAA Women's Basketball",
+      "markets": 846,
+      "series": 4,
+      "quoted": 4,
+      "latest_market_retrieved": 1798513703.8729415,
+      "ticked_markets": 100,
+      "ticks": 100,
+      "latest_tick_utc": "2026-12-26T02:09:37.050812+00:00"
+    },
+    {
+      "category": "NFL",
+      "markets": 6681,
+      "series": 69,
+      "quoted": 684,
+      "latest_market_retrieved": 1798513703.8729415,
+      "ticked_markets": 4947,
+      "ticks": 8668,
+      "latest_tick_utc": "2026-12-29T03:08:36.216325+00:00"
+    },
+    {
+      "category": "NHL",
+      "markets": 944,
+      "series": 20,
+      "quoted": 0,
+      "latest_market_retrieved": 1798513703.8729415,
+      "ticked_markets": 353,
+      "ticks": 353,
+      "latest_tick_utc": "2026-12-26T06:20:35.029836+00:00"
+    },
+    {
+      "category": "Other",
+      "markets": 183,
+      "series": 31,
+      "quoted": 65,
+      "latest_market_retrieved": 1798513703.8729415,
+      "ticked_markets": 141,
+      "ticks": 151,
+      "latest_tick_utc": "2026-12-29T03:08:36.182199+00:00"
+    },
+    {
+      "category": "Perps/Futures",
+      "markets": 18,
+      "series": 1,
+      "quoted": 17,
+      "latest_market_retrieved": 1798513703.8729415,
+      "ticked_markets": 15,
+      "ticks": 28,
+      "latest_tick_utc": "2026-12-28T07:12:17.626704+00:00"
+    },
+    {
+      "category": "Politics",
+      "markets": 47,
+      "series": 8,
+      "quoted": 8,
+      "latest_market_retrieved": 1798248857.3874419,
+      "ticked_markets": 47,
+      "ticks": 47,
+      "latest_tick_utc": "2026-12-26T01:15:18.463313+00:00"
+    },
+    {
+      "category": "Soccer",
+      "markets": 1339,
+      "series": 94,
+      "quoted": 58,
+      "latest_market_retrieved": 1798422309.2185078,
+      "ticked_markets": 1288,
+      "ticks": 1350,
+      "latest_tick_utc": "2026-12-26T10:45:20.621620+00:00"
+    },
+    {
+      "category": "Tech/Science",
+      "markets": 9,
+      "series": 1,
+      "quoted": 0,
+      "latest_market_retrieved": 1798234861.5277624,
+      "ticked_markets": 9,
+      "ticks": 9,
+      "latest_tick_utc": "2026-12-26T01:15:16.059829+00:00"
+    },
+    {
+      "category": "Tennis",
+      "markets": 80,
+      "series": 6,
+      "quoted": 5,
+      "latest_market_retrieved": 1798283706.265131,
+      "ticked_markets": 80,
+      "ticks": 98,
+      "latest_tick_utc": "2026-12-26T11:15:46.235844+00:00"
+    },
+    {
+      "category": "Weather",
+      "markets": 687,
+      "series": 91,
+      "quoted": 77,
+      "latest_market_retrieved": 1798437223.8021443,
+      "ticked_markets": 608,
+      "ticks": 656,
+      "latest_tick_utc": "2026-12-29T03:08:35.975319+00:00"
+    }
+  ],
+  "requested_coverage": [
+    {
+      "requested": "NBA",
+      "present_exact_category": true
+    },
+    {
+      "requested": "NFL",
+      "present_exact_category": true
+    },
+    {
+      "requested": "NCAA Football",
+      "present_exact_category": true
+    },
+    {
+      "requested": "NCAA Men's Basketball",
+      "present_exact_category": true
+    },
+    {
+      "requested": "NCAA Women's Basketball",
+      "present_exact_category": true
+    },
+    {
+      "requested": "Weather",
+      "present_exact_category": true
+    },
+    {
+      "requested": "Crypto",
+      "present_exact_category": true
+    },
+    {
+      "requested": "Economics",
+      "present_exact_category": true
+    },
+    {
+      "requested": "Finance",
+      "present_exact_category": true
+    },
+    {
+      "requested": "Commodities",
+      "present_exact_category": true
+    },
+    {
+      "requested": "Politics",
+      "present_exact_category": true
+    },
+    {
+      "requested": "Tech/Science",
+      "present_exact_category": true
+    },
+    {
+      "requested": "Other",
+      "present_exact_category": true
+    },
+    {
+      "requested": "Companies",
+      "present_exact_category": false
+    }
+  ],
+  "limitations": [
+    "Counts describe the stored snapshot, not live market availability or representative sampling.",
+    "No exact Companies category is present; company-related markets may be classified under Finance, Tech/Science, or Other and require a separate review.",
+    "Tick coverage is based on stored price_ticks joined by ticker; it does not establish quote freshness for every market.",
+    "SEED_SYNTHETIC rows are excluded from the Kalshi category inventory by using the kalshi_demo source filter in the source query."
+  ]
+}

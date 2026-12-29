@@ -11,15 +11,17 @@
     "Standalone savehumanity.auth_check repaired to use KalshiClient and GET-only reads",
     "Market provenance accepts new read-host batches and historical URLs; category probe configures the read role",
     "Public fetch_page read-host samples saved with raw JSON, source URLs, retrieval timestamp, and SHA-256 manifest",
-    "New routing/signing/mutation/ingest/auth regression tests; file_registry rebuilt; full suite passed (1546 collected tests)",
+    "New routing/signing/mutation/ingest/auth regression tests; file_registry rebuilt; full suite passed (1548 collected tests)",
     "Isolated seed pipeline: 8 signals, 0 bets, 8 rejections, ledger ok, synthetic provenance false",
     "Read-only Actions auth run 52436609199 authenticated=true and exchange_status_ok=true; no new order intentionally placed by this session",
     "Actions artifact commits rebuild file_registry.json; sanitized auth uses a temporary DB to avoid dirty tracked state",
     "v4 read-only collect 52435146949 succeeded and committed 4bc129b: authenticated=true, errors=[], 4838 markets, 1622 ticks, zero bets/signals/settlements",
-    "Refreshed research on a consistent DB copy: 4250 price moves, 1064 usable moves; no threshold or settlement promotion"
+    "Refreshed research on a consistent DB copy: 4250 price moves, 1064 usable moves; no threshold or settlement promotion",
+    "Persisted auth summaries contain balance field names only; Kalshi 4.0 commit-back overlays remote heads and uploads sanitized outputs",
+    "Aggregate category audit validated 41532 Kalshi DEMO rows; exact Companies label remains flagged for classification review"
   ],
   "key_numbers": {
-    "tests_collected": 1546,
+    "tests_collected": 1548,
     "canonical_settlements": 0,
     "as_if_held_bridge": {
       "n": 7,
@@ -76,6 +78,8 @@
     "reports/STRATEGY_LEADERBOARD__efad93de.md",
     "data/kalshi4_726d6842__payload__efad93de.json",
     "reports/KALSHI4_ANALYSIS__efad93de.md",
+    "reports/KALSHI_CATEGORY_COVERAGE__efad93de.md",
+    "data/kalshi_category_coverage__efad93de.json",
     "data/kalshi_read_host_nba_sample__efad93de.json",
     "data/kalshi_read_host_exchange_status__efad93de.json",
     "data/kalshi_read_host_sample_manifest__efad93de.json"

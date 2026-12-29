@@ -887,7 +887,13 @@ def _auth_check(conn, cfg, kalshi_client=None) -> dict:
     try:
         st = client.exchange_status()
         bal = client.get_balance()
-        summary.update({"authenticated": True, "exchange_status": st, "balance": bal})
+        # Persist only the balance schema, never account values. The client
+        # API still returns the balance to callers that explicitly need it.
+        summary.update({
+            "authenticated": True,
+            "exchange_status": st,
+            "balance_payload_keys": sorted(bal.keys()) if isinstance(bal, dict) else [],
+        })
         append_entry(conn, "auth_check", {"ok": True})
     except Exception as e:
         summary.update({"authenticated": False, "error": str(e)})

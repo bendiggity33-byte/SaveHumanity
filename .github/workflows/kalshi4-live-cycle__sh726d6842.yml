@@ -58,15 +58,54 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/kalshi4_726d6842__live.jsonl data/kalshi4_726d6842__payload.json reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh726d6842.md || true
-          # Analysis is read-only with respect to the tracked DB. Rebuild the
-          # registry after generated JSONL/payload/report changes so the next
-          # workflow's integrity tests start green.
-          python3 -c "from savehumanity.ids import write_registry; from pathlib import Path; write_registry(Path('.'))"
-          git add file_registry.json
-          if git diff --cached --quiet; then
-            echo "no changes to commit"
-          else
-            git commit -m "Kalshi4 sh726d6842 live cycle: auth-check + collect + analysis [demo-only, read-only]"
-            git push
-          fi
+          # Preserve only this session's text artifacts. The tracked DB is not
+          # committed by this read-only research workflow.
+          mkdir -p /tmp/kalshi4-commit/data /tmp/kalshi4-commit/reports
+          for f in data/kalshi4_726d6842__live.jsonl data/kalshi4_726d6842__payload.json reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh726d6842.md; do
+            if [ -f "$f" ]; then
+              mkdir -p "/tmp/kalshi4-commit/$(dirname "$f")"
+              cp -f "$f" "/tmp/kalshi4-commit/$f"
+            fi
+          done
+          BR="$GITHUB_REF_NAME"
+          for attempt in 1 2 3 4; do
+            if ! git fetch origin "$BR"; then
+              sleep $((attempt * 5))
+              continue
+            fi
+            # Overlay onto the latest remote head instead of rebasing a binary
+            # DB or losing another workflow's commit.
+            git reset --hard "origin/$BR" >/dev/null 2>&1 || true
+            for f in data/kalshi4_726d6842__live.jsonl data/kalshi4_726d6842__payload.json reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh726d6842.md; do
+              if [ -f "/tmp/kalshi4-commit/$f" ]; then
+                mkdir -p "$(dirname "$f")"
+                cp -f "/tmp/kalshi4-commit/$f" "$f"
+              fi
+            done
+            python3 -c "from savehumanity.ids import write_registry; from pathlib import Path; write_registry(Path('.'))"
+            git add data/kalshi4_726d6842__live.jsonl data/kalshi4_726d6842__payload.json reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh726d6842.md file_registry.json 2>/dev/null || true
+            git add file_registry.json
+            if git diff --cached --quiet; then
+              echo "no changes to commit"
+              exit 0
+            fi
+            git commit -m "Kalshi4 sh726d6842 live cycle: auth-check + collect + analysis [demo-only, read-only] run ${GITHUB_RUN_ID}"
+            if git push origin "HEAD:$BR"; then
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "::warning::push failed after retries; sanitized outputs retained in /tmp/kalshi4-commit and the upload artifact"
+          exit 1
+      - name: Upload sanitized read-only research outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kalshi4-read-only-${{ github.run_id }}
+          path: |
+            /tmp/kalshi4-commit/data/
+            /tmp/kalshi4-commit/reports/
+            data/kalshi4_726d6842__live.jsonl
+            data/kalshi4_726d6842__payload.json
+            reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh726d6842.md
+          if-no-files-found: warn

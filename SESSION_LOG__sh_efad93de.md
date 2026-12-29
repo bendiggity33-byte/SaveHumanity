@@ -10,7 +10,7 @@ Kalshi 4.0 P0 repair for the 2026-12-28 DEMO REST GET cutoff: route all GETs to 
 ## Done
 
 - Added canonical read/write URL roles and regression tests; updated market ingest, slate guard, settled-history collector, and standalone auth check.
-- Rebuilt `file_registry.json`; full suite green (1,546 collected tests).
+- Rebuilt `file_registry.json`; full suite green (1,548 collected tests).
 - Isolated seed simulation: 8 signals, 0 bets, 8 rejections, valid ledger; synthetic provenance remains a hard stop.
 - Read-only Actions auth run 52436609199: `authenticated=true`, `exchange_status_ok=true`, no orders placed by this session's dispatch.
 - Public fetch_page samples reached the read host; raw JSON + SHA-256 manifest saved under `data/kalshi_read_host_*__efad93de.json`.
@@ -18,6 +18,8 @@ Kalshi 4.0 P0 repair for the 2026-12-28 DEMO REST GET cutoff: route all GETs to 
 - v4 read-only collect 52435146949 completed and committed `4bc129b`: authenticated=true, errors=[], 4,838 markets, 1,622 ticks, 0 bets/signals/settlements; provenance remains false in collect-only mode.
 - Corrected Kalshi 4.0 read-only workflow 52438361163 was dispatched on `3872cbc`; no result is claimed while queued.
 - Repaired workflow registry rebuilds and isolated the sanitized auth check's temporary DB; YAML parsing and a no-credential temporary-DB smoke check passed.
+- Sanitized persisted auth output to balance field names only and added retry-safe Kalshi 4.0 artifact commit-back; regression tests cover both auth payload paths.
+- Added an aggregate category-coverage audit (41,532 Kalshi DEMO rows); all requested labels are present except exact `Companies`, which remains flagged for review.
 - Preserved offline gate-tournament and Kalshi 4.0 research outputs on a consistent copy of the collected DB: 4,250 moves / 1,064 usable; the 7-row as-if-held bridge is +$3.77 net / +22.99% ROI but p=0.28244 and is not statistically significant; canonical settled count remains 0.
 
 ## Pending / flagged

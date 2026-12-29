@@ -29,7 +29,8 @@ Sources (retrieved 2026-12-29): https://docs.kalshi.com/getting_started/api_envi
 7. `savehumanity/validation.py`: market provenance accepts both historical write/shared URLs and the new read host, so fresh ingest remains verifiable without invalidating old batches.
 8. `savehumanity/category_probe__sh41d75d7f.py`: the public GET probe now defaults to and explicitly configures the read role instead of passing the read host as a write URL.
 9. Added `tests/test_kalshi_read_write_split__sh_efad93de.py`: routing matrix, shared-host compatibility, role rejection, mutation fail-closed behavior, signing path, ingest provenance, read-only auth, settled-history coverage, hashed read-host provenance, and category-probe role capture.
-10. Repaired the Actions artifact-commit path: the sanitized auth check now uses a temporary DB, and the auth, canonical-cycle, and Kalshi 4.0 workflows rebuild `file_registry.json` before committing generated files. This prevents a sanitized auth result from making the next workflow's integrity tests fail.
+10. Repaired the Actions artifact-commit path: the sanitized auth check now uses a temporary DB, and the auth, canonical-cycle, v4, and Kalshi 4.0 workflows rebuild `file_registry.json` before committing generated files. This prevents a sanitized auth result from making the next workflow's integrity tests fail.
+11. Sanitized persisted auth output to balance field names only (not account values), and made the Kalshi 4.0 commit-back retry-safe with remote-head overlays plus sanitized artifact upload. The client API used by explicit balance callers is unchanged.
 
 ## Live verification
 
@@ -41,14 +42,14 @@ Sources (retrieved 2026-12-29): https://docs.kalshi.com/getting_started/api_envi
   - `error: ""`
   - tested code commit `2cdfa30dcbb6637ce5cb74a78b39c2a947f58c68`.
 - The earlier v4 auth dispatch **52435020276** also completed successfully, but its log archive could not be downloaded from this sandbox; the durable manual-auth result above is the evidence used for the authenticated claim.
-- The v4 `mode=collect` dispatch **52435146949** eventually completed successfully and committed durable result **`4bc129b`**. Its sanitized summary records `authenticated=true`, `errors=[]`, 4,838 Kalshi markets fetched, 1,622 price ticks recorded, and `bets=0`, `signals=0`, `settled=0`. `provenance_ok=false` remains a collect-only limitation, not trading authorization.
+- The v4 `mode=collect` dispatch **52435146949** eventually completed successfully and committed durable result **`4bc129b`**. Its summary records `authenticated=true`, `errors=[]`, 4,838 Kalshi markets fetched, 1,622 price ticks recorded, and `bets=0`, `signals=0`, `settled=0`. Auth output is persisted with balance field names only, never account values. `provenance_ok=false` remains a collect-only limitation, not trading authorization.
 - The first Kalshi 4.0 read-only workflow dispatch **52437091534** failed in its test step on the older pushed commit. Its auth, collection, and analysis steps were skipped; it produced no verified live-collection result. The failure was a stale registry hash for the Actions-written auth artifact, which the follow-up registry rebuild and workflow commit-path repairs address.
 - A corrected Kalshi 4.0 read-only workflow dispatch **52438361163** was queued on commit `3872cbc` when this checkpoint was written; no result is claimed until it finishes.
 - Public `fetch_page` samples independently reached the new read host. Raw JSON and SHA-256 provenance are preserved in `data/kalshi_read_host_nba_sample__efad93de.json`, `data/kalshi_read_host_exchange_status__efad93de.json`, and `data/kalshi_read_host_sample_manifest__efad93de.json`. The sample is a connectivity check, not a representative dataset.
 
 ## Offline verification and simulation
 
-- Full repository suite: **1,546 tests collected; full run passed** after the routing, provenance/probe, and workflow/registry repairs.
+- Full repository suite: **1,548 tests collected; full run passed** after the routing, provenance/probe, workflow/registry, and auth-sanitization repairs.
 - Seed pipeline in an isolated temporary DB/artifact root: `signals=8`, `bets=0`, `rejections=8`, `settled=0`, `provenance_ok=false`, ledger verification `ok=true`. Synthetic data still cannot authorize a bet.
 - Gate tournament refresh over 243 stored signals on a consistent copy of the v4-collected DB: current emitting configuration produced 8 counterfactual bets on $46.62 stake with 28.0% **model-implied** ROI. This is not realized profit and was not used to change thresholds.
 - The refreshed price/time study contains 4,250 moves, 3,186 series-init artifacts, and 1,064 usable moves. Jump alignment is 35/57 (`p=0.05558`); tick-derived alignment is 17/20 (`p=0.00129`). These are exploratory associations, not proof of a tradable edge.
@@ -56,6 +57,8 @@ Sources (retrieved 2026-12-29): https://docs.kalshi.com/getting_started/api_envi
 - The canonical `settlements` table remains at 0. The 7-row bridge is explicitly as-if-held and must not be blended with closed-trade PnL or booked as verified account performance until demo fills are reconciled.
 
 Raw durable research outputs are preserved as `data/strategy_leaderboard__efad93de.json`, `reports/STRATEGY_LEADERBOARD__efad93de.md`, `data/kalshi4_726d6842__payload__efad93de.json`, and `reports/KALSHI4_ANALYSIS__efad93de.md`.
+
+The read-only category audit in `reports/KALSHI_CATEGORY_COVERAGE__efad93de.md` and `data/kalshi_category_coverage__efad93de.json` covers 41,532 source-filtered Kalshi DEMO market rows. All requested named categories are present except an exact `Companies` label, which is flagged for classification review rather than inferred. Category counts were validated against a separate direct DB count.
 
 ## Suggestions / improvements and next actions
 

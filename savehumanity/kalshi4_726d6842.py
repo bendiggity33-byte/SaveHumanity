@@ -965,7 +965,18 @@ def demo_auth_check() -> dict:
         from .kalshi_client import KalshiClient
         client = KalshiClient(key_id=os.environ["KALSHI_KEY_ID"],
                               private_key_pem=os.environ["KALSHI_PRIVATE_KEY"])
-        return {"authenticated": True, "auth_check": client.auth_check()}
+        auth = client.auth_check()
+        balance = auth.get("balance") if isinstance(auth, dict) else None
+        authenticated = bool(auth.get("authenticated")) if isinstance(auth, dict) else False
+        # The balance is needed to prove authentication, but must not be
+        # copied into durable research payloads or reports.
+        return {
+            "authenticated": authenticated,
+            "auth_check": {
+                "authenticated": authenticated,
+                "balance_payload_keys": sorted(balance.keys()) if isinstance(balance, dict) else [],
+            },
+        }
     except Exception as e:  # noqa: BLE001
         return {"authenticated": False, "reason": f"{type(e).__name__}: {e}"}
 

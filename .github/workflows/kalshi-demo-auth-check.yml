@@ -43,8 +43,8 @@ jobs:
           d = json.load(open('/tmp/auth.json'))
           summary = os.environ.get('GITHUB_STEP_SUMMARY', '')
           lines = ["## Kalshi DEMO auth check (read-only)", f"- authenticated: {d.get('authenticated')}"]
-          if d.get('balance'):
-              lines.append(f"- balance payload keys: {sorted(d['balance'].keys())}")
+          if d.get('balance_payload_keys'):
+              lines.append(f"- balance payload keys: {d['balance_payload_keys']}")
           if d.get('error'):
               lines.append(f"- error: {d['error']}")
           lines.append("- No orders were placed (read-only check).")
