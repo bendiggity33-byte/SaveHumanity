@@ -61,9 +61,9 @@
       "sha256": "1783f46531965c34520146b5cb1ac1edf5a031093862bce6682c78049ffd8de4"
     },
     {
-      "bytes": 2550,
+      "bytes": 3410,
       "path": "report.md",
-      "sha256": "d733a1e580a5fa3e4e87c9fae86be87e0db3b0eb1fd8228329c0e789ac62e8cb"
+      "sha256": "fe96af134d9d28fb6d463df2c052e6723602a51578b413d0d3778ae32859cd55"
     },
     {
       "bytes": 3995234,
@@ -71,9 +71,9 @@
       "sha256": "cc4b5cef33ec7c356d22c265b1389107e6505175a6e44805ce192c4dfff97a31"
     },
     {
-      "bytes": 57120,
+      "bytes": 61787,
       "path": "run_summary.json",
-      "sha256": "6c4cd60b0923cc68b1e6c35d883ee4809a501604875d3bd5444dd9f418e6d1d6"
+      "sha256": "0868fd6bd09aeabcc2ec32dac63c71963cc5bdfe25e5210cac25cb6d735613d3"
     },
     {
       "bytes": 1864217,

@@ -46,6 +46,27 @@
 | technology | observed | Science and Technology | 210 |
 | science | observed | Science and Technology | 210 |
 
+## Requested series coverage
+
+The `/series` listing is complete when its stage has no cursor. Counts below are
+unique series with explicit Kalshi category labels, not inferred ticker matches.
+
+| Requested label | Status | Series | Observed categories |
+|---|---|---:|---|
+| sports | observed | 4523 | Sports |
+| weather | observed | 680 | Climate and Weather |
+| culture | observed | 2 | Culture |
+| elections | observed | 2908 | Elections |
+| politics | observed | 2776 | Politics |
+| mentions | observed | 503 | Mentions |
+| crypto | observed | 364 | Crypto |
+| economics | observed | 1047 | Economics |
+| finance | observed | 1725 | Finance, Financials |
+| commodities | observed | 249 | Commodities |
+| companies | observed | 398 | Companies |
+| technology | observed | 426 | Science and Technology |
+| science | observed | 426 | Science and Technology |
+
 ## Limitations and errors
 
 - events: page cap reached; truncation=True

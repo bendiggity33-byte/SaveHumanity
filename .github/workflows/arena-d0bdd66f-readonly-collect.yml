@@ -27,6 +27,14 @@ on:
         description: "Maximum historical-market pages (1000 rows each)"
         required: false
         default: "5"
+      event_detail_limit:
+        description: "Maximum metadata-only event-detail reads per pass"
+        required: false
+        default: "100"
+      candle_limit:
+        description: "Maximum candlestick reads per pass after verified series joins"
+        required: false
+        default: "20"
   push:
     branches:
       - arena/d0bdd66f-savehumanity
@@ -64,6 +72,8 @@ jobs:
           INPUT_OPEN_PAGES: ${{ github.event.inputs.open_pages }}
           INPUT_EVENT_PAGES: ${{ github.event.inputs.event_pages }}
           INPUT_HISTORICAL_PAGES: ${{ github.event.inputs.historical_pages }}
+          INPUT_EVENT_DETAIL_LIMIT: ${{ github.event.inputs.event_detail_limit }}
+          INPUT_CANDLE_LIMIT: ${{ github.event.inputs.candle_limit }}
         run: |
           set -euo pipefail
           RUN_ID="$INPUT_RUN_ID"
@@ -80,6 +90,12 @@ jobs:
               exit 2
             fi
           done
+          for value in "$INPUT_EVENT_DETAIL_LIMIT" "$INPUT_CANDLE_LIMIT"; do
+            if [[ ! "$value" =~ ^[0-9]+$ ]] || [ "$value" -lt 0 ] || [ "$value" -gt 500 ]; then
+              echo 'Metadata/candlestick limits must be integers from 0 to 500; no collection was attempted'
+              exit 2
+            fi
+          done
           RESUME_ARGS=()
           if [ "$INPUT_RESUME" = "true" ]; then
             RESUME_ARGS+=(--resume)
@@ -91,6 +107,8 @@ jobs:
             --max-open-pages "$INPUT_OPEN_PAGES" \
             --max-event-pages "$INPUT_EVENT_PAGES" \
             --max-historical-pages "$INPUT_HISTORICAL_PAGES" \
+            --event-detail-limit "$INPUT_EVENT_DETAIL_LIMIT" \
+            --candle-limit "$INPUT_CANDLE_LIMIT" \
             "${RESUME_ARGS[@]}"
       - name: Compress evidence JSONL for durable storage
         if: always()

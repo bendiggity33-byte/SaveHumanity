@@ -59,6 +59,14 @@ SENSITIVE_EXACT = {
     "client_order_id", "private_key", "public_key", "access_key", "key_id",
     "primary_participant_key", "api_key", "api_key_id",
 }
+REQUESTED_CATEGORY_ALIASES = {
+    "sports": {"sports"}, "weather": {"climate and weather", "weather"},
+    "culture": {"culture"}, "elections": {"elections"}, "politics": {"politics"},
+    "mentions": {"mentions"}, "crypto": {"crypto"}, "economics": {"economics"},
+    "finance": {"finance", "financials"}, "commodities": {"commodities"},
+    "companies": {"companies"}, "technology": {"science and technology", "technology"},
+    "science": {"science and technology", "science"},
+}
 
 
 def utc_now() -> str:
@@ -556,12 +564,95 @@ def normalized_markets(output: Path, *, historical: bool = False) -> tuple[list[
     return normalized, duplicates
 
 
+def market_rank(row: dict[str, Any]) -> tuple[int, Decimal, str]:
+    market = row.get("data") or {}
+    volume = parse_decimal(market.get("volume_24h_fp") or market.get("volume_fp")) or Decimal(0)
+    return (0 if quote_state(market) == "two_sided_strict" else 1, -volume, str(row.get("ticker")))
+
+
 def select_detail_markets(markets: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
-    def rank(row: dict[str, Any]) -> tuple[int, Decimal, str]:
+    return sorted(markets, key=market_rank)[:limit]
+
+
+def select_event_markets(markets: list[dict[str, Any]], known_events: dict[str, dict[str, Any]],
+                         limit: int) -> tuple[list[dict[str, Any]], int, int]:
+    """Choose one market per missing/incomplete event, without ticker guessing."""
+    eligible: dict[str, dict[str, Any]] = {}
+    invalid = 0
+    for row in markets:
         market = row.get("data") or {}
-        volume = parse_decimal(market.get("volume_24h_fp") or market.get("volume_fp")) or Decimal(0)
-        return (0 if quote_state(market) == "two_sided_strict" else 1, -volume, str(row.get("ticker")))
-    return sorted(markets, key=rank)[:limit]
+        event_ticker = str(market.get("event_ticker") or "")
+        if not event_ticker or not re.fullmatch(TICKER, event_ticker):
+            invalid += 1
+            continue
+        known = known_events.get(event_ticker, {})
+        if event_ticker in known_events and known.get("series_ticker") and known.get("category"):
+            continue
+        eligible.setdefault(event_ticker, row)
+    selected = sorted(eligible.values(), key=market_rank)[:max(0, limit)]
+    return selected, invalid, max(0, len(eligible) - len(selected))
+
+
+def select_candle_markets(markets: list[dict[str, Any]], limit: int,
+                          existing_tickers: set[str] | None = None) -> tuple[list[dict[str, Any]], int]:
+    """Only select rows whose explicit event and series records both joined."""
+    existing_tickers = existing_tickers or set()
+    candidates = []
+    for row in markets:
+        market = row.get("data") or {}
+        event = row.get("event") or {}
+        series = row.get("series") or {}
+        event_series = str(event.get("series_ticker") or "")
+        ticker = str(market.get("ticker") or row.get("ticker") or "")
+        if ticker in existing_tickers:
+            continue
+        if (not event_series or series.get("ticker") != event_series
+                or not re.fullmatch(TICKER, event_series) or not re.fullmatch(TICKER, ticker)):
+            continue
+        candidates.append(row)
+    selected = sorted(candidates, key=market_rank)[:max(0, limit)]
+    return selected, max(0, len(candidates) - len(selected))
+
+
+def series_category_names(data: dict[str, Any]) -> list[str]:
+    """Return only explicit Kalshi category labels; never infer from tickers."""
+    categories = data.get("categories")
+    if isinstance(categories, list):
+        return [str(value) for value in categories if value]
+    if data.get("category"):
+        return [str(data["category"])]
+    return []
+
+
+def requested_series_coverage(series_rows: list[dict[str, Any]]) -> tuple[dict[str, Any], dict[str, Any]]:
+    aliases = REQUESTED_CATEGORY_ALIASES
+    category_counts: dict[str, int] = {}
+    requested: dict[str, dict[str, Any]] = {}
+    for label, accepted in aliases.items():
+        requested[label] = {
+            "status": "not_observed_in_this_snapshot", "series_count": 0,
+            "observed_categories": [], "series_tickers": [],
+        }
+    for row in series_rows:
+        data = row.get("data") or {}
+        ticker = str(data.get("ticker") or row.get("id") or "")
+        if not ticker:
+            continue
+        names = series_category_names(data)
+        for name in names:
+            category_counts[name] = category_counts.get(name, 0) + 1
+        lowered_names = {name.lower(): name for name in names}
+        for label, accepted in aliases.items():
+            matches = sorted({lowered_names[name] for name in lowered_names.keys() & accepted})
+            if not matches:
+                continue
+            entry = requested[label]
+            entry["series_count"] += 1
+            entry["observed_categories"] = sorted(set(entry["observed_categories"]) | set(matches))
+            if len(entry["series_tickers"]) < 5:
+                entry["series_tickers"].append(ticker)
+            entry["status"] = "observed"
+    return category_counts, requested
 
 
 def aggregate(output: Path, result: dict[str, Any]) -> dict[str, Any]:
@@ -575,7 +666,11 @@ def aggregate(output: Path, result: dict[str, Any]) -> dict[str, Any]:
     write_jsonl(output / "series_dedup.jsonl", series)
 
     categories: dict[str, dict[str, Any]] = {}
-    now = time.time()
+    # Derive offsets from the recorded run clock, not the machine running a report
+    # regeneration, so identical evidence produces identical derived metrics.
+    now = parse_time(result.get("completed_utc") or result.get("updated_utc") or result.get("started_utc"))
+    if now is None:
+        now = time.time()
     for row in open_markets:
         market = row.get("data") or {}
         category = str(row.get("category") or "unmapped")
@@ -624,14 +719,7 @@ def aggregate(output: Path, result: dict[str, Any]) -> dict[str, Any]:
         category_rows.append(bucket)
     write_json(output / "category_summary.json", category_rows)
 
-    aliases = {
-        "sports": {"sports"}, "weather": {"climate and weather", "weather"},
-        "culture": {"culture"}, "elections": {"elections"}, "politics": {"politics"},
-        "mentions": {"mentions"}, "crypto": {"crypto"}, "economics": {"economics"},
-        "finance": {"finance", "financials"}, "commodities": {"commodities"},
-        "companies": {"companies"}, "technology": {"science and technology", "technology"},
-        "science": {"science and technology", "science"},
-    }
+    aliases = REQUESTED_CATEGORY_ALIASES
     universe = {}
     for label, accepted in aliases.items():
         matches = [row for row in category_rows if row["category"].lower() in accepted]
@@ -641,6 +729,7 @@ def aggregate(output: Path, result: dict[str, Any]) -> dict[str, Any]:
             "strict_two_sided": sum(row["strict_two_sided"] for row in matches),
             "status": "observed" if matches else "not_observed_in_this_snapshot",
         }
+    series_category_counts, series_universe = requested_series_coverage(series)
     settlement_rows = sum(
         1 for row in historical_markets
         if (row.get("data") or {}).get("result")
@@ -655,6 +744,8 @@ def aggregate(output: Path, result: dict[str, Any]) -> dict[str, Any]:
         "series_unique": len(series), "series_duplicates_removed": series_duplicates,
         "categories": category_rows,
         "requested_universe_coverage": universe,
+        "series_category_counts": dict(sorted(series_category_counts.items())),
+        "requested_series_coverage": series_universe,
         "historical_kalshi_settlement_fields_present": settlement_rows,
         "settlement_verification": "Kalshi fields only; not independently verified official outcomes",
         "boundary_quotes_preserved_not_midpointed": True,
@@ -684,8 +775,26 @@ def write_report(output: Path, result: dict[str, Any]) -> None:
         )
     lines += ["", "## Requested universe coverage", "", "| Requested label | Status | Observed categories | Open markets |",
               "|---|---|---|---:|"]
-    for label, row in aggregation.get("requested_universe_coverage", {}).items():
+    for label in REQUESTED_CATEGORY_ALIASES:
+        row = aggregation.get("requested_universe_coverage", {}).get(label)
+        if row is None:
+            continue
         lines.append(f"| {label} | {row['status']} | {', '.join(row['observed_categories']) or '—'} | {row['open_markets']} |")
+    lines += [
+        "", "## Requested series coverage", "",
+        "The `/series` listing is complete when its stage has no cursor. Counts below are",
+        "unique series with explicit Kalshi category labels, not inferred ticker matches.",
+        "", "| Requested label | Status | Series | Observed categories |",
+        "|---|---|---:|---|",
+    ]
+    for label in REQUESTED_CATEGORY_ALIASES:
+        row = aggregation.get("requested_series_coverage", {}).get(label)
+        if row is None:
+            continue
+        lines.append(
+            f"| {label} | {row['status']} | {row['series_count']} | "
+            f"{', '.join(row['observed_categories']) or '—'} |"
+        )
     lines += ["", "## Limitations and errors", ""]
     lines.extend(f"- {item}" for item in result.get("limitations", []))
     lines.extend(f"- {json.dumps(item, sort_keys=True)}" for item in result.get("errors", []))
@@ -697,6 +806,7 @@ def write_report(output: Path, result: dict[str, Any]) -> None:
 
 def finalize(output: Path, result: dict[str, Any]) -> None:
     aggregate(output, result)
+    result["limitations"] = list(dict.fromkeys(result.get("limitations", [])))
     successful_stages = [s for s in result["stages"].values() if s.get("status") in {"complete", "complete_partial"}]
     result["complete"] = bool(result["stages"]) and all(
         s.get("status") == "complete" for s in result["stages"].values()
@@ -728,8 +838,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-settled-pages", type=int, default=3)
     parser.add_argument("--max-historical-pages", type=int, default=5)
     parser.add_argument("--detail-limit", type=int, default=20)
-    parser.add_argument("--candle-limit", type=int, default=5)
+    parser.add_argument("--event-detail-limit", type=int, default=100)
+    parser.add_argument("--candle-limit", type=int, default=20)
     args = parser.parse_args(argv)
+    for name in ("detail_limit", "event_detail_limit", "candle_limit"):
+        value = getattr(args, name)
+        if value < 0 or (name != "detail_limit" and value > 500):
+            parser.error(f"--{name.replace('_', '-')} must be between 0 and 500")
     output = args.output_dir or Path("research/arena-d0bdd66f/runs") / args.run_id
     output.mkdir(parents=True, exist_ok=True)
     summary_path = output / "run_summary.json"
@@ -820,30 +935,37 @@ def main(argv: list[str] | None = None) -> int:
         detail_state["status"] = "complete"
         save_checkpoint(output, result)
 
+    event_detail_limit = max(0, args.event_detail_limit)
     event_detail_state = result["stages"].setdefault(
         "event_details", {"status": "pending", "rows": 0}
     )
+    # A larger cap on resume is an explicit request for another bounded pass.
+    if event_detail_state.get("event_detail_limit") != event_detail_limit:
+        event_detail_state["status"] = "pending"
     if event_detail_state.get("status") not in {"complete", "complete_partial"}:
         event_detail_state["status"] = "running"
+        event_detail_state["event_detail_limit"] = event_detail_limit
         known_events = event_map(output)
+        event_selected, invalid_events, event_pending = select_event_markets(
+            open_markets, known_events, event_detail_limit
+        )
+        event_detail_state["selected"] = len(event_selected)
+        event_detail_state["skipped_invalid"] = invalid_events
+        event_detail_state["pending"] = event_pending
+        if invalid_events:
+            result["limitations"].append(
+                f"event metadata skipped for {invalid_events} market(s): invalid event ticker"
+            )
         had_error = False
-        for row in selected:
+        for row in event_selected:
             market = row.get("data") or {}
             event_ticker = str(market.get("event_ticker") or "")
-            known = known_events.get(event_ticker, {})
-            if event_ticker in known_events and known.get("series_ticker") and known.get("category"):
-                continue
-            if not event_ticker or not re.fullmatch(TICKER, event_ticker):
-                result["limitations"].append(
-                    f"event metadata skipped for {market.get('ticker') or 'unknown'}: invalid event ticker"
-                )
-                continue
             encoded_event = urllib.parse.quote(event_ticker, safe="")
             response = call(client, result, output, f"/events/{encoded_event}",
                             {"exclude_markets": "true"})
-            event = response.payload.get("event") if response.payload else None
-            if response.status == 200 and isinstance(event, dict):
-                clean_event = sanitize(event)
+            payload_event = response.payload.get("event") if response.payload else None
+            if response.status == 200 and isinstance(payload_event, dict):
+                clean_event = sanitize(payload_event)
                 append_jsonl(output / "event_details.jsonl", {
                     "id": event_ticker, "received_utc": response.received_utc,
                     "data": clean_event,
@@ -857,20 +979,48 @@ def main(argv: list[str] | None = None) -> int:
                     "stage": "event_details", "event_ticker": event_ticker,
                     "status": response.status, "error_code": code,
                 })
-        event_detail_state["status"] = "error" if had_error else "complete"
+        if had_error:
+            event_detail_state["status"] = "error"
+        elif event_detail_state["pending"]:
+            event_detail_state["status"] = "complete_partial"
+            result["limitations"].append(
+                f"event_details: page cap reached; {event_detail_state['pending']} event(s) remain"
+            )
+        else:
+            event_detail_state["status"] = "complete"
         save_checkpoint(output, result)
 
-    events = event_map(output)
+    # Re-normalize after event details so candlesticks cannot use an unverified join.
+    open_markets, _ = normalized_markets(output)
+    candle_limit = max(0, args.candle_limit)
     candle_state = result["stages"].setdefault("candlesticks", {"status": "pending", "rows": 0})
+    if candle_state.get("candle_limit") != candle_limit:
+        candle_state["status"] = "pending"
     if candle_state.get("status") not in {"complete", "complete_partial"}:
         candle_state["status"] = "running"
-        for row in selected[:max(0, args.candle_limit)]:
+        candle_state["candle_limit"] = candle_limit
+        existing_candles = {
+            str(row.get("ticker") or "") for row in read_jsonl(output / "candlesticks.jsonl")
+            if row.get("ticker")
+        }
+        candle_selected, candle_pending = select_candle_markets(
+            open_markets, candle_limit, existing_candles
+        )
+        candle_state["selected"] = len(candle_selected)
+        candle_state["pending"] = candle_pending
+        candle_state["skipped"] = 0
+        had_error = False
+        for row in candle_selected:
             market = row.get("data") or {}
-            event = events.get(str(market.get("event_ticker") or ""), {})
-            series_ticker = str(event.get("series_ticker") or "")
-            ticker = str(market.get("ticker") or "")
-            if not series_ticker or not re.fullmatch(TICKER, series_ticker) or not re.fullmatch(TICKER, ticker):
-                result["limitations"].append(f"candlestick skipped for {ticker or 'unknown'}: no verified series join")
+            event = row.get("event") or {}
+            series_data = row.get("series") or {}
+            series_ticker = str(series_data.get("ticker") or "")
+            ticker = str(market.get("ticker") or row.get("ticker") or "")
+            if not series_ticker or series_ticker != str(event.get("series_ticker") or ""):
+                candle_state["skipped"] += 1
+                result["limitations"].append(
+                    f"candlestick skipped for {ticker or 'unknown'}: no verified series join"
+                )
                 continue
             end_ts = int(time.time())
             response = call(client, result, output,
@@ -883,7 +1033,21 @@ def main(argv: list[str] | None = None) -> int:
                     "received_utc": response.received_utc, "data": sanitize(response.payload),
                 })
                 candle_state["rows"] = int(candle_state.get("rows", 0)) + 1
-        candle_state["status"] = "complete"
+            else:
+                had_error = True
+                result["errors"].append({
+                    "stage": "candlesticks", "ticker": ticker,
+                    "status": response.status, "error_code": response.error_code,
+                })
+        if had_error or candle_state["skipped"]:
+            candle_state["status"] = "error" if had_error else "complete_partial"
+        elif candle_pending:
+            candle_state["status"] = "complete_partial"
+            result["limitations"].append(
+                f"candlesticks: page cap reached; {candle_pending} eligible market(s) remain"
+            )
+        else:
+            candle_state["status"] = "complete"
         save_checkpoint(output, result)
 
     finalize(output, result)

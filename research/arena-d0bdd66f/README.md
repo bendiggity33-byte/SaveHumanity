@@ -26,6 +26,22 @@ event listing. They remain explicitly `unmapped`; category assignment requires a
 event-detail or series join, never a ticker-prefix guess. JSONL evidence is stored
 as deterministic `.jsonl.gz` files to keep the repository durable but compact.
 
+## Larger bounded snapshot and requested series coverage
+
+Actions run `52437116825` collected 30,316 unique open-market records, 5,000
+historical markets, 4,000 events, and the same complete 18,377-series listing in
+97 requests. Its open-market, event, settled-market, and historical-market stages
+remained page-capped. The early metadata/candlestick stages were sample-limited;
+their row counts are not universe coverage. The corrected collector uses bounded
+metadata-only event-detail reads and explicit event→series joins before candlestick
+requests.
+
+Both run reports now include a separate requested-series table derived only from
+explicit category labels in the complete `/series` listing. All 13 requested labels
+were observed there, including Culture (2 series), Mentions (503), and Commodities
+(249); absence from a capped open-market listing is not absence of series coverage.
+Run `runs/sh-d0bdd66f-20261229T025748Z-52437116825/` contains the full report.
+
 ## Current work
 
 `sh_d0bdd66f/readonly_collect.py` is an isolated GET-only collector for live and

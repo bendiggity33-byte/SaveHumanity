@@ -664,6 +664,188 @@
     "historical_markets_unique": 2000,
     "open_market_duplicates_removed": 0,
     "open_markets_unique": 9355,
+    "requested_series_coverage": {
+      "commodities": {
+        "observed_categories": [
+          "Commodities"
+        ],
+        "series_count": 249,
+        "series_tickers": [
+          "KXWTIWHEN",
+          "KXWTIW",
+          "KXWTITHRESHOLD",
+          "KXWTIMONTHLY",
+          "KXWTIMINM"
+        ],
+        "status": "observed"
+      },
+      "companies": {
+        "observed_categories": [
+          "Companies"
+        ],
+        "series_count": 398,
+        "series_tickers": [
+          "XCEOCHANGE",
+          "WEWORKCEO",
+          "WEALTHY",
+          "WEALTH",
+          "VISIONPRO"
+        ],
+        "status": "observed"
+      },
+      "crypto": {
+        "observed_categories": [
+          "Crypto"
+        ],
+        "series_count": 364,
+        "series_tickers": [
+          "KXZECY",
+          "KXZECPERP",
+          "KXZECMINY",
+          "KXZECMINMON",
+          "KXZECMINH"
+        ],
+        "status": "observed"
+      },
+      "culture": {
+        "observed_categories": [
+          "Culture"
+        ],
+        "series_count": 2,
+        "series_tickers": [
+          "KXXBANNEDMURRAYHILLGUY1",
+          "KXXBANNEDGROK"
+        ],
+        "status": "observed"
+      },
+      "economics": {
+        "observed_categories": [
+          "Economics"
+        ],
+        "series_count": 1047,
+        "series_tickers": [
+          "YINVERT",
+          "WTAX",
+          "WRECSS",
+          "WHEAT",
+          "WEALTHY"
+        ],
+        "status": "observed"
+      },
+      "elections": {
+        "observed_categories": [
+          "Elections"
+        ],
+        "series_count": 2908,
+        "series_tickers": [
+          "TIPPINGPOINT",
+          "SENATEWY",
+          "SENATEWV",
+          "SENATEWI",
+          "SENATEWA"
+        ],
+        "status": "observed"
+      },
+      "finance": {
+        "observed_categories": [
+          "Finance",
+          "Financials"
+        ],
+        "series_count": 1725,
+        "series_tickers": [
+          "WTIW",
+          "WTIMIN",
+          "WTIMAX",
+          "WTIH",
+          "WTI"
+        ],
+        "status": "observed"
+      },
+      "mentions": {
+        "observed_categories": [
+          "Mentions"
+        ],
+        "series_count": 503,
+        "series_tickers": [
+          "KXZUCKMENTION",
+          "KXZMMENTION",
+          "KXZIWEMENTION",
+          "KXZELENSKYYMENTION",
+          "KXZAKARIAMENTION"
+        ],
+        "status": "observed"
+      },
+      "politics": {
+        "observed_categories": [
+          "Politics"
+        ],
+        "series_count": 2776,
+        "series_tickers": [
+          "ZYNBAN",
+          "WTAX",
+          "WGA",
+          "VCHAIR",
+          "VAXMAND"
+        ],
+        "status": "observed"
+      },
+      "science": {
+        "observed_categories": [
+          "Science and Technology"
+        ],
+        "series_count": 426,
+        "series_tickers": [
+          "WEIGHTDRUGSQ",
+          "WEBB",
+          "VAXXOMNI",
+          "TOPLLM",
+          "TESLAOPTIMUS"
+        ],
+        "status": "observed"
+      },
+      "sports": {
+        "observed_categories": [
+          "Sports"
+        ],
+        "series_count": 4523,
+        "series_tickers": [
+          "KXZYWOOMVPBP",
+          "KXZYWOOMVP",
+          "KXYUGIOH",
+          "KXWWOMENSINGLES",
+          "KXWWEFIGHTOCCUR"
+        ],
+        "status": "observed"
+      },
+      "technology": {
+        "observed_categories": [
+          "Science and Technology"
+        ],
+        "series_count": 426,
+        "series_tickers": [
+          "WEIGHTDRUGSQ",
+          "WEBB",
+          "VAXXOMNI",
+          "TOPLLM",
+          "TESLAOPTIMUS"
+        ],
+        "status": "observed"
+      },
+      "weather": {
+        "observed_categories": [
+          "Climate and Weather"
+        ],
+        "series_count": 680,
+        "series_tickers": [
+          "USCLIMATE",
+          "TSUNAMI",
+          "TROPSTORM",
+          "TORNADO",
+          "TEMPMON"
+        ],
+        "status": "observed"
+      }
+    },
     "requested_universe_coverage": {
       "commodities": {
         "observed_categories": [],
@@ -763,6 +945,36 @@
         "status": "observed",
         "strict_two_sided": 0
       }
+    },
+    "series_category_counts": {
+      "AI": 6,
+      "Business": 1,
+      "Climate and Weather": 680,
+      "Commodities": 249,
+      "Companies": 398,
+      "Crypto": 364,
+      "Culture": 2,
+      "Demo": 1,
+      "Economics": 1047,
+      "Education": 1,
+      "Elections": 2908,
+      "Entertainment": 2696,
+      "Exotics": 21,
+      "Finance": 2,
+      "Financials": 1723,
+      "Health": 98,
+      "Mentions": 503,
+      "Other": 1,
+      "Politics": 2776,
+      "Science and Technology": 426,
+      "Social": 50,
+      "Sports": 4523,
+      "Test": 8,
+      "Transportation": 42,
+      "World": 145,
+      "harrison-test": 6,
+      "other": 26,
+      "test": 1
     },
     "series_duplicates_removed": 0,
     "series_unique": 18377,

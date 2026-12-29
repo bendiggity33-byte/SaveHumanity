@@ -15209,23 +15209,23 @@
   {
    "path": ".github/workflows/arena-d0bdd66f-readonly-collect.yml",
    "logical_name": ".github/workflows/arena-d0bdd66f-readonly-collect.yml",
-   "sha256": "d1c20ef5b11b9d586a55d56f2fe21d5e03e5987254a729d21ce25c8c1195c35a",
-   "unique_id": "sh-d1c20ef5b11b9d58",
-   "bytes": 9461
+   "sha256": "159482b34d9c5df11ceb2cd292af0afd9edaf0eb893034e93a31242ddb265319",
+   "unique_id": "sh-159482b34d9c5df1",
+   "bytes": 10358
   },
   {
    "path": "research/arena-d0bdd66f/LIMITATIONS.md",
    "logical_name": "research/arena-d0bdd66f/LIMITATIONS.md",
-   "sha256": "f08769b85cb9a3e78cc093c9a8de6d18f4f36e1cc7906ce98bca1aa99299c7da",
-   "unique_id": "sh-f08769b85cb9a3e7",
-   "bytes": 1865
+   "sha256": "ab38993a1da7279036dce16ad03be91b8cae0ddce9b746246287f70e33010759",
+   "unique_id": "sh-ab38993a1da72790",
+   "bytes": 2111
   },
   {
    "path": "research/arena-d0bdd66f/README.md",
    "logical_name": "research/arena-d0bdd66f/README.md",
-   "sha256": "30338e37a347f15b7891305d2869c163a7ef042d6f0264648bb2ee04438b62aa",
-   "unique_id": "sh-30338e37a347f15b",
-   "bytes": 2711
+   "sha256": "daacc6133529204930e913bc4f87e88672c32389d8e1a423b67c2a028fbc7372",
+   "unique_id": "sh-daacc61335292049",
+   "bytes": 3680
   },
   {
    "path": "research/arena-d0bdd66f/auth_result.json",
@@ -15237,9 +15237,9 @@
   {
    "path": "research/arena-d0bdd66f/source_manifest.json",
    "logical_name": "research/arena-d0bdd66f/source_manifest.json",
-   "sha256": "089544c0e1eca10b92f91bd3f6fd7856db47803c1b1c7623259633e381232b4e",
-   "unique_id": "sh-089544c0e1eca10b",
-   "bytes": 1139
+   "sha256": "9d9800dae77da2d0ca82de7fd3bd2a6495ae420ae72de246ec632e34e0bd1dda",
+   "unique_id": "sh-9d9800dae77da2d0",
+   "bytes": 1306
   },
   {
    "path": "sh_d0bdd66f/README.md",
@@ -15265,9 +15265,9 @@
   {
    "path": "sh_d0bdd66f/readonly_collect.py",
    "logical_name": "sh_d0bdd66f/readonly_collect.py",
-   "sha256": "2818820b001005eec1499ab0ecadd23b28681f6113624ec09c6e1a4a202d8179",
-   "unique_id": "sh-2818820b001005ee",
-   "bytes": 41761
+   "sha256": "4e909fed0734cf0a163da44ff79b583def67a883d14182f6dd4687a31808253b",
+   "unique_id": "sh-4e909fed0734cf0a",
+   "bytes": 49377
   },
   {
    "path": "tests/test_d0bdd66f_auth.py",
@@ -15279,9 +15279,9 @@
   {
    "path": "tests/test_d0bdd66f_collect.py",
    "logical_name": "tests/test_d0bdd66f_collect.py",
-   "sha256": "8bb5cabb2490858039ad80784b0de7330d59651633656e36327460ba0eb84181",
-   "unique_id": "sh-8bb5cabb24908580",
-   "bytes": 7387
+   "sha256": "2715fd4fdca265bfc924146dc040c273881e18a4e5c30d173993451d3cfb6f29",
+   "unique_id": "sh-2715fd4fdca265bf",
+   "bytes": 12830
   }
  ],
  "identical_content_duplicates": [

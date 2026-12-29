@@ -12,6 +12,9 @@
    listing stages reached their caps. Direct markets without a matching event in
    the bounded event listing remain `unmapped`; no category is inferred from a
    ticker prefix. `complete_partial` or an error is never full universe coverage.
+   The separate `/series` listing is complete and confirms all 13 requested category
+   labels, but it does not make the capped open-market snapshot complete. Early
+   sample-limited metadata/candlestick stages are not evidence of full coverage.
 4. **Settlement is not independently verified.** Kalshi result/settlement/rules
    fields are preserved with provenance, but no external official final-score or
    weather source has yet been joined for these new records.

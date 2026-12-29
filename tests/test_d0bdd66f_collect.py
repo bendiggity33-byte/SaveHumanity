@@ -16,7 +16,10 @@ from sh_d0bdd66f.readonly_collect import (
     paginate,
     quote_state,
     read_jsonl,
+    requested_series_coverage,
     sanitize,
+    select_candle_markets,
+    select_event_markets,
     validate_read_path,
     write_jsonl,
 )
@@ -138,6 +141,54 @@ def test_gzip_evidence_roundtrip_and_deterministic_compression(tmp_path):
     assert compressed[0].read_bytes() == first_bytes
 
 
+def test_event_selection_is_unique_bounded_and_never_uses_ticker_guesses():
+    def row(ticker, event):
+        return {"ticker": ticker, "data": {"ticker": ticker, "event_ticker": event,
+                                           "yes_bid_dollars": "0.4000", "yes_ask_dollars": "0.6000"}}
+    markets = [row("A", "EVENT-A"), row("B", "EVENT-A"), row("C", "EVENT-B"),
+               row("D", "KNOWN"), row("E", "")]
+    known = {"KNOWN": {"event_ticker": "KNOWN", "series_ticker": "SERIES", "category": "Sports"}}
+    selected, invalid, pending = select_event_markets(markets, known, 1)
+    assert [item["ticker"] for item in selected] == ["A"]
+    assert invalid == 1
+    assert pending == 1
+    selected, invalid, pending = select_event_markets(markets, known, 0)
+    assert selected == [] and pending == 2
+
+
+def test_candle_selection_requires_verified_event_and_series_join():
+    def row(ticker, event_series, series_ticker):
+        return {"ticker": ticker, "data": {"ticker": ticker},
+                "event": {"series_ticker": event_series},
+                "series": {"ticker": series_ticker}}
+    rows = [row("A", "SERIES", "SERIES"), row("B", "SERIES", "OTHER"),
+            row("C", "", ""), row("D", "SERIES", "SERIES")]
+    selected, pending = select_candle_markets(rows, 1, {"A"})
+    assert [item["ticker"] for item in selected] == ["D"]
+    assert pending == 0
+    selected, pending = select_candle_markets(rows, 1)
+    assert [item["ticker"] for item in selected] == ["A"] and pending == 1
+
+
+def test_requested_series_coverage_uses_explicit_categories_only():
+    rows = [
+        {"data": {"ticker": "CULTURE", "categories": ["Culture"]}},
+        {"data": {"ticker": "MENTIONS", "category": "Mentions"}},
+        {"data": {"ticker": "COMMODITY", "categories": ["Commodities"]}},
+        {"data": {"ticker": "SPORT", "categories": ["Sports"]}},
+        {"data": {"ticker": "FIN", "categories": ["Financials"]}},
+        {"data": {"ticker": "UNKNOWN", "categories": []}},
+    ]
+    counts, coverage = requested_series_coverage(rows)
+    assert counts["Culture"] == 1 and counts["Mentions"] == 1
+    assert coverage["culture"]["status"] == "observed"
+    assert coverage["mentions"]["series_count"] == 1
+    assert coverage["commodities"]["series_count"] == 1
+    assert coverage["finance"]["series_count"] == 1
+    assert coverage["weather"]["status"] == "not_observed_in_this_snapshot"
+    assert "UNKNOWN" not in json.dumps(coverage)
+
+
 def test_completed_pagination_does_not_make_another_request(tmp_path):
     result = new_result("offline-test")
     result["stages"]["open_markets"] = {"status": "complete", "next_page": 1, "rows": 1}
@@ -165,6 +216,54 @@ def test_client_refuses_redirect_and_only_sends_get(tmp_path):
     assert opener.requests[0].full_url.startswith(
         "https://external-api-read.demo.kalshi.co/trade-api/v2/markets?"
     )
+
+
+def test_main_uses_metadata_only_event_reads_and_verified_candle_joins(tmp_path, monkeypatch):
+    import sh_d0bdd66f.readonly_collect as collector
+
+    def market(ticker, event):
+        return {"ticker": ticker, "event_ticker": event, "status": "open",
+                "yes_bid_dollars": "0.4000", "yes_ask_dollars": "0.6000"}
+    responses = [
+        make_response("/portfolio/balance", {"balance": 1}),
+        make_response("/historical/cutoff", {"cutoff": 1}),
+        make_response("/series", {"series": [{"ticker": "SERIES", "category": "Sports"}]}),
+        make_response("/events", {"events": [{"event_ticker": "KNOWN", "series_ticker": "SERIES",
+                                               "category": "Sports", "markets": []}]}),
+        make_response("/markets", {"markets": [market("A", "KNOWN"), market("B", "MISSING"),
+                                                market("C", "UNKNOWN")]}),
+        make_response("/markets", {"markets": []}),
+        make_response("/historical/markets", {"markets": []}),
+        make_response("/events/MISSING", {"event": {"event_ticker": "MISSING",
+                                                     "series_ticker": "SERIES", "category": "Sports"}}),
+        make_response("/series/SERIES/markets/A/candlesticks", {"candlesticks": []}),
+        make_response("/series/SERIES/markets/B/candlesticks", {"candlesticks": []}),
+    ]
+    client = FakeClient(responses)
+    monkeypatch.setenv("KALSHI_KEY_ID", "offline-key")
+    monkeypatch.setenv("KALSHI_PRIVATE_KEY", "offline-private-key")
+    monkeypatch.setattr(collector, "_load_key_with_format", lambda value: (object(), "base64_der"))
+    monkeypatch.setattr(collector, "DemoReadClient", lambda *args: client)
+    output = tmp_path / "run"
+    rc = collector.main([
+        "--run-id", "offline-main", "--output-dir", str(output),
+        "--detail-limit", "0", "--event-detail-limit", "1", "--candle-limit", "2",
+        "--max-open-pages", "1", "--max-event-pages", "1",
+        "--max-settled-pages", "1", "--max-historical-pages", "1",
+    ])
+    assert rc == 0
+    event_call = next(call for call in client.calls if call[0] == "/events/MISSING")
+    assert event_call[1] == {"exclude_markets": "true"}
+    candle_paths = [call[0] for call in client.calls if call[0].endswith("/candlesticks")]
+    assert candle_paths == ["/series/SERIES/markets/A/candlesticks",
+                            "/series/SERIES/markets/B/candlesticks"]
+    assert not any("UNKNOWN" in call[0] for call in client.calls)
+    result = json.loads((output / "run_summary.json").read_text())
+    assert result["authenticated"] is True and result["orders_placed"] == 0
+    assert result["stages"]["event_details"]["rows"] == 1
+    assert result["stages"]["candlesticks"]["rows"] == 2
+    assert len(read_jsonl(output / "event_details.jsonl")) == 1
+    assert len(read_jsonl(output / "candlesticks.jsonl")) == 2
 
 
 def test_missing_secrets_fail_before_any_collection(tmp_path, monkeypatch):
