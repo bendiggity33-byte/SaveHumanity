@@ -2,6 +2,14 @@
 
 _Newest session first. `scripts/build_master_links.py` injects this file verbatim into SUPREME_MASTER_RESEARCH_LINKS.md, so session write-ups survive regeneration._
 
+## Session arena/6efeed33-savehumanity — Tier-B ESPN player logs for the props universe (2026-12-29)
+
+- Session report: [reports/SESSION_2026-12-29__sh6efeed33__TIERB_PLAYER_LOGS.md](./reports/SESSION_2026-12-29__sh6efeed33__TIERB_PLAYER_LOGS.md) · session log: [SESSION_LOG__sh6efeed33.md](./SESSION_LOG__sh6efeed33.md) · leaderboard (fresh, 243 signals): [reports/STRATEGY_LEADERBOARD__sh6efeed33.md](./reports/STRATEGY_LEADERBOARD__sh6efeed33.md) · code: [savehumanity/espn_player_stats__sh6efeed33.py](./savehumanity/espn_player_stats__sh6efeed33.py) · tests: [tests/test_espn_player_stats_tierb__sh6efeed33.py](./tests/test_espn_player_stats_tierb__sh6efeed33.py) (7 new, offline)
+- **No demo order placed.** Read-only actions only: live auth check (Actions run 52435114830, `mode=auth-check`, job `Read-only Kalshi DEMO auth check` completed **success**; prior verified live auth 2026-12-28T07:09:07Z `authenticated: true`), gate tournament refresh (243 signals; emitting config = 8 bets on $46.62, 28.0% model-implied ROI, STABLE; eligible config family unchanged), fresh session artifacts, code + tests.
+- **Finding closed (gap)**: `player_game_stats` was empty (0 rows). Tier-B ESPN boxscore logs now ingest for the five project leagues (research only, verified=0, namespaced ids) — this unblocks props/parlay calibration research with measured data. Full report + flagged items in the session report.
+- **Blocked here, by design**: live proof of the player-log path (first `live` cycle on Actions); sandbox egress still GitHub/PyPI-only.
+- All TESTS green (1,543 collected); registry rebuilt after the new files (2 freshness failures found + fixed); seed pipeline re-verified offline (0 bets, 0 errors).
+
 ## Session arena/41d75d7f — Kalshi category universe probe + reachability analysis (2026-12-28)
 
 - Claim: [#206](https://github.com/bendiggity33-byte/SaveHumanity/issues/206) · PR (merged): [#218](https://github.com/bendiggity33-byte/SaveHumanity/pull/218) · fixes on branch `arena/41d75d7f-savehumanity`

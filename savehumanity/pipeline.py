@@ -972,6 +972,15 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
                 conn, _label, season_year=_today.year, dates_iso=_dates)
         summary["espn_tierb"] = _espn_summary
         summary["slate_finals_linked"] = link_espn_finals_to_slate_games(conn)
+        # Session sh6efeed33: Tier-B per-player boxscore logs from the final
+        # Tier-B games -> player_game_stats (verified=0, research only; never
+        # settles). Gap close: player_game_stats was empty until this.
+        try:
+            from .espn_player_stats__sh6efeed33 import fetch_all_espn_player_stats_tierb
+            summary["espn_player_logs"] = fetch_all_espn_player_stats_tierb(
+                conn, dates_iso=_dates, event_limit=60)
+        except Exception as e:
+            summary["espn_player_logs"] = {"error": str(e)}
         _any_rows = any(v.get("team_rows") or v.get("games_stored") for v in _espn_summary.values())
         if not _any_rows:
             log_limitation(conn, "sports_data",
