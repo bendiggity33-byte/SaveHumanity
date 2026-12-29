@@ -34,6 +34,7 @@ sys.path.insert(0, str(ROOT))
 from savehumanity.db import connect  # noqa: E402
 from savehumanity.weather import parse_weather_title  # noqa: E402
 from savehumanity.weather_normals import (archive_url, export_normals_jsonl,  # noqa: E402
+                                          store_observed_days,  # noqa: E402
                                           forecast_url, month_normals,
                                           parse_openmeteo_daily,
                                           parse_openmeteo_forecast, store_daily,
@@ -220,6 +221,36 @@ def main() -> int:
                 pop_ok += 1
             time.sleep(a.sleep)
         summary["forecast_pop_cities"] = pop_ok
+
+    # Recent observed precipitation: the other half of forecast calibration.
+    # One request per city (last 60 days) is cheap and lets
+    # weather_calibration compute an empirical hit rate per POP bucket, which is
+    # the evidence SAMPLE_MC needs for a forecast estimator.
+    if a.pops:
+        from datetime import date, timedelta
+        cal_ok = 0
+        end = date.today() - timedelta(days=1)
+        start = end - timedelta(days=60)
+        for city in sorted(need):
+            rec = coords.get(city) or {}
+            if rec.get("lat") is None:
+                continue
+            try:
+                payload = http_get_json(archive_url(rec["lat"], rec["lon"],
+                                                     start.isoformat(), end.isoformat()))
+            except Exception as e:
+                summary["failures"].append({"city": city, "observed_error": str(e)[:200]})
+                continue
+            series = parse_openmeteo_daily(payload)
+            if series:
+                store_observed_days(conn, city, series)
+                cal_ok += 1
+        summary["observed_cities"] = cal_ok
+        try:
+            from savehumanity.weather_calibration import compute_calibration
+            summary["calibration"] = compute_calibration(conn)
+        except Exception as e:
+            summary["failures"].append({"calibration_error": str(e)[:200]})
 
     summary["requests"] = requests_made
     summary["normals_exported"] = export_normals_jsonl(conn, a.jsonl)

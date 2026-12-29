@@ -282,10 +282,15 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
             / "weather_normals__sh4c8a1f2e.jsonl")
         if _imp:
             summary["weather_normals_imported"] = _imp
-        from .category_signals import evaluate_rain_month
+        from .category_signals import evaluate_rain_day, evaluate_rain_month
         summary["category_weather"] = evaluate_rain_month(
             conn, cfg, mode=mode, kalshi_client=kalshi_client, summary=summary)
-        summary["signals"] += summary["category_weather"].get("weather_rain_month_signals", 0)
+        summary["category_weather"].update(
+            evaluate_rain_day(conn, cfg, mode=mode, kalshi_client=kalshi_client,
+                              summary=summary))
+        summary["signals"] += (
+            summary["category_weather"].get("weather_rain_month_signals", 0)
+            + summary["category_weather"].get("weather_rain_day_signals", 0))
     except Exception as e:
         summary["errors"].append(f"category weather pass: {e}")
         log_limitation(conn, "category_models",

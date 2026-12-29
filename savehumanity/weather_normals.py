@@ -68,6 +68,11 @@ CREATE TABLE IF NOT EXISTS weather_forecast_days (
   PRIMARY KEY (city, day, source)
 );
 CREATE INDEX IF NOT EXISTS idx_forecast_days_city ON weather_forecast_days(city, day);
+CREATE TABLE IF NOT EXISTS weather_observed_days (
+  city TEXT NOT NULL, day TEXT NOT NULL, precip_mm REAL,
+  source TEXT NOT NULL, retrieved_at REAL,
+  PRIMARY KEY (city, day, source)
+);
 """
 
 
@@ -281,6 +286,30 @@ def store_forecast_days(conn, city: str, series, *, retrieved_at: float | None =
             "precip_prob=excluded.precip_prob, precip_mm=excluded.precip_mm, "
             "retrieved_at=excluded.retrieved_at",
             (city, day, pop, mm, source, ts))
+        n += 1
+    conn.commit()
+    return n
+
+
+def store_observed_days(conn, city: str, series, *, retrieved_at: float | None = None,
+                        source: str = "open-meteo-era5-archive") -> int:
+    """Recent observed precipitation, kept separate from the climatology series.
+
+    Calibration needs forecast-vs-observed pairs. Merging these recent days into
+    ``weather_normals_daily`` would let a partially observed month pose as a
+    complete climatology year, so they get their own table.
+    """
+    ensure_schema(conn)
+    ts = retrieved_at or time.time()
+    n = 0
+    for day, mm in series:
+        if mm is None:
+            continue
+        conn.execute(
+            "INSERT INTO weather_observed_days(city,day,precip_mm,source,retrieved_at) "
+            "VALUES(?,?,?,?,?) ON CONFLICT(city,day,source) DO UPDATE SET "
+            "precip_mm=excluded.precip_mm, retrieved_at=excluded.retrieved_at",
+            (city, day, mm, source, ts))
         n += 1
     conn.commit()
     return n

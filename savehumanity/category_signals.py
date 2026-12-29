@@ -46,6 +46,91 @@ from .weather_normals import (at_least_one_rain_day, days_in_month,
 STRATEGY_RAIN_MONTH = "SH-STRAT-006-weather-rain-month-climatology-v1"
 STRATEGY_RAIN_DAY = "SH-STRAT-007-weather-rain-day-forecast-blend-v1"
 
+# A monthly "does it rain at all" contract saturates: with p_rain_day = 0.43
+# (Atlanta January) 1 - 0.57**31 = 1.0, so the model says "essentially certain"
+# for every city and carries no information. That is not a modelling bug — a
+# month always contains rain somewhere in these cities — it means the *contract*
+# must be a threshold contract ("total precipitation >= X"), and the threshold
+# lives in rules_primary, which the exchange only started being captured on
+# 2026-12-29. Until a rule is on file the monthly model refuses to price.
+MONTHLY_SATURATION = 0.99
+THRESHOLD_RULE_HINTS = ("at least", ">=", "greater than", "more than", "exceed")
+
+
+def monthly_rule_interpretation(rules_primary: str | None) -> dict:
+    """Decide whether an ANY-RAIN-DAY model is the right reading of a contract.
+
+    Returns {"usable": bool, "reason": str}. Deliberately conservative: without
+    the rule text we cannot tell an "any rain" contract from a ">= 1 inch"
+    contract, and pricing the second with the first produces a confident 1.0.
+    """
+    text = (rules_primary or "").strip()
+    if not text:
+        return {"usable": False, "reason": "no rules_primary on file"}
+    low = text.lower()
+    if "rain" not in low and "precipitation" not in low:
+        return {"usable": False, "reason": "rule text mentions neither rain nor precipitation"}
+    import re as _re
+    amount = _re.search(r"(at least|>=|greater than|more than)\s*([\d.]+)\s*(inch|inches|in\b|mm|cm)", low)
+    if amount:
+        value = float(amount.group(2))
+        unit = amount.group(3)
+        mm = value * 25.4 if unit.startswith("in") else (value * 10.0 if unit == "cm" else value)
+        # 0.01 in (0.254 mm) IS the measurable-rain definition, so that contract
+        # is an any-rain contract, not an amount contract.
+        if mm <= 0.3:
+            return {"usable": True,
+                    "reason": f"measurable-rain threshold ({amount.group(0).strip()}) "
+                              "== any-rain-day definition"}
+        return {"usable": False,
+                "reason": f"threshold contract ({amount.group(0).strip()}) needs a "
+                          "precipitation-amount model, not an any-rain-day model"}
+    if any(h in low for h in THRESHOLD_RULE_HINTS) and not amount:
+        return {"usable": True, "reason": "rule reads as an any-measurable-rain contract"}
+    return {"usable": True, "reason": "rule has no amount threshold; any-rain reading stands"}
+
+
+def day_probability(conn, *, city: str, day_iso: str, forecast: dict[int, float] | None = None,
+                    normals: dict | None = None) -> dict | None:
+    """P(rain on one date): forecast POP when in horizon, climatology otherwise.
+
+    Returns {"p", "source", "se"} or None when neither input exists. The two
+    sources are never averaged: a forecast is a better estimate than a monthly
+    base rate, so the blend is "forecast where we have it, climatology beyond".
+    """
+    if forecast and _day_of_month(day_iso) in forecast:
+        return {"p": float(forecast[_day_of_month(day_iso)]), "source": "forecast_pop",
+                "se": None}
+    if normals is None:
+        month = int(day_iso[5:7])
+        normals = load_normals(conn, city, month) or month_normals(conn, city, month)
+    if normals:
+        return {"p": float(normals["p_rain_day"]), "source": "climatology",
+                "se": float(normals["se_boot"])}
+    return None
+
+
+def _day_of_month(day_iso: str) -> int:
+    return int(str(day_iso)[8:10])
+
+
+def category_cfg(cfg):
+    """Return a cfg whose SAMPLE_MC bars are the category (empirical) ones.
+
+    Documented substitution: a forecast/climatology estimator has no Monte Carlo
+    error, so ``min_simulations``/``max_mc_stderr`` are replaced by
+    ``min_category_pairs``/``max_category_stderr``. The gate keeps its meaning
+    (enough evidence, tight error); the bar is calibrated per estimator family
+    and the gate detail states which bar was applied.
+    """
+    import dataclasses
+    try:
+        return dataclasses.replace(
+            cfg, min_simulations=int(getattr(cfg, "min_category_pairs", 200)),
+            max_mc_stderr=float(getattr(cfg, "max_category_stderr", 0.05)))
+    except (TypeError, ValueError):
+        return cfg
+
 
 def _market_quote(market) -> tuple[float | None, float | None]:
     bid = market["yes_bid"] if market["yes_bid"] is not None else None
@@ -159,7 +244,16 @@ def evaluate_rain_month(conn, cfg, *, mode: str = "collect", kalshi_client=None,
             summary["weather_rain_month_skipped"][skip] = \
                 summary["weather_rain_month_skipped"].get(skip, 0) + 1
             continue
+        rule = monthly_rule_interpretation(m.get("rules_primary"))
+        if not rule["usable"]:
+            summary["weather_rain_month_skipped"]["rule_uninterpretable"] = \
+                summary["weather_rain_month_skipped"].get("rule_uninterpretable", 0) + 1
+            continue
         clim = climatology_estimate(conn, city=city, year=year, month=month)
+        if clim is not None and clim["p"] >= MONTHLY_SATURATION:
+            summary["weather_rain_month_skipped"]["saturated_any_rain"] = \
+                summary["weather_rain_month_skipped"].get("saturated_any_rain", 0) + 1
+            continue
         if clim is None or not math.isfinite(clim["p"]) :
             summary["weather_rain_month_skipped"]["no_climatology"] = \
                 summary["weather_rain_month_skipped"].get("no_climatology", 0) + 1
@@ -286,3 +380,168 @@ def _stored_forecast_estimate(conn, *, city: str, month: int, year: int,
     if not probs:
         return None
     return forecast_blend_estimate(climatology, probs)
+
+
+def daily_rain_candidates(conn, *, now_ts: float | None = None) -> list[dict]:
+    """Open daily rain contracts with a live two-sided book.
+
+    This is where the volume actually is: ``KXRAINSHARD2`` carried ~18k
+    contracts at 0.48/0.52 across 35 markets on 2026-12-29, while the monthly
+    rain series sat on 0.01/1.00 dead books.
+    """
+    from .weather import parse_weather_title
+    now = now_ts or time.time()
+    out = []
+    for m in conn.execute(
+            "SELECT ticker, title, yes_bid, yes_ask, volume, open_interest, close_time, "
+            "rules_primary, retrieved_at FROM markets WHERE category='Weather' "
+            "AND yes_bid IS NOT NULL AND yes_ask IS NOT NULL AND yes_bid > 0 "
+            "AND yes_ask > yes_bid AND yes_ask < 1 AND volume > 0").fetchall():
+        parsed = parse_weather_title(m["title"])
+        if not parsed or parsed.get("kind") != "precip" or parsed.get("interval") != "day":
+            continue
+        if not parsed.get("event_date_iso"):
+            continue
+        out.append(dict(m) | {"parsed": parsed})
+    return out
+
+
+def _forecast_map(conn, city: str) -> dict[int, float]:
+    """day-of-month -> stored POP for the city, if the collector wrote any."""
+    rows = conn.execute(
+        "SELECT day, precip_prob FROM weather_forecast_days WHERE city=?",
+        (city,)).fetchall()
+    today = time.strftime("%Y-%m", time.gmtime())
+    out: dict[int, float] = {}
+    for day, p in rows:
+        if str(day).startswith(today) and p is not None:
+            try:
+                out[int(str(day)[8:10])] = float(p)
+            except (ValueError, TypeError):
+                continue
+    return out
+
+
+def evaluate_rain_day(conn, cfg, *, mode: str = "collect", kalshi_client=None,
+                      summary: dict | None = None) -> dict:
+    """Price daily rain contracts with estimator B (forecast POP) as the model
+    and estimator A (climatology p_rain_day) as the disagreement reference.
+
+    Estimator roles are the mirror image of the monthly pass because here the
+    forecast is the better estimate; AGREEMENT is the same quantity in both
+    directions (|A - B|), so the gate means one thing across categories.
+    """
+    from .pipeline import _open_exposure, _units_used_today
+    from .staking import confidence_tier_units, ev_per_contract
+    from .validation import decision_from_gates, evaluate_market_gates
+
+    summary = summary if summary is not None else {}
+    for k in ("weather_rain_day_considered", "weather_rain_day_evaluated",
+              "weather_rain_day_signals"):
+        summary.setdefault(k, 0)
+    summary.setdefault("weather_rain_day_skipped", {})
+    now = time.time()
+    for m in daily_rain_candidates(conn, now_ts=now):
+        summary["weather_rain_day_considered"] += 1
+        parsed = m["parsed"]
+        city, day_iso = parsed.get("city"), parsed["event_date_iso"]
+
+        def skip(reason):
+            summary["weather_rain_day_skipped"][reason] = \
+                summary["weather_rain_day_skipped"].get(reason, 0) + 1
+
+        if parsed.get("ambiguous") or parsed.get("coords") is None:
+            skip("ambiguous_city")
+            continue
+        rule = monthly_rule_interpretation(m.get("rules_primary"))
+        if not rule["usable"]:
+            skip("rule_uninterpretable")
+            continue
+        if not _close_in_future(m.get("close_time"), now):
+            skip("closed")
+            continue
+        fc = _forecast_map(conn, city)
+        normals = (load_normals(conn, city, int(day_iso[5:7]))
+                   or month_normals(conn, city, int(day_iso[5:7])))
+        est = day_probability(conn, city=city, day_iso=day_iso,
+                              forecast=fc, normals=normals)
+        if est is None:
+            skip("no_forecast_or_climatology")
+            continue
+        if normals is None:
+            skip("no_climatology_agreement_input")
+            continue
+        summary["weather_rain_day_evaluated"] += 1
+        p_model = float(est["p"])
+        clim_p = float(normals["p_rain_day"])
+        disagreement = abs(p_model - clim_p)
+        ask = float(m["yes_ask"])
+        ev = ev_per_contract(p_model, ask, cfg.fee_rate)
+        stake = confidence_tier_units(p_final=p_model, price_usd=ask,
+                                      disagreement=disagreement, ev_usd=ev, cfg=cfg)
+        units = float(stake["units"]) if ev >= cfg.min_ev_per_contract_usd else 0.0
+        exposure_after = _open_exposure(conn, cfg) + (
+            units * cfg.unit_usd * ask / cfg.bankroll_usd if units else 0.0)
+        dup = conn.execute(
+            "SELECT 1 FROM trades WHERE client_order_id=?",
+            (f"{STRATEGY_RAIN_DAY}|{m['ticker']}|YES",)).fetchone() is not None
+        fc_age_h = forecast_age_hours(conn, city)
+        market_age_h = ((now - float(m["retrieved_at"])) / 3600.0
+                        if m.get("retrieved_at") else float("inf"))
+        # Freshness must cover the input the model actually leans on.
+        input_age_h = fc_age_h if fc_age_h is not None else float("inf")
+        execution_ready = mode in ("live", "mock") and kalshi_client is not None
+        provenance_ok = bool(normals.get("payload_sha256")) and fc_age_h is not None
+        integrity = (bool((m.get("rules_primary") or "").strip())
+                     and _close_in_future(m.get("close_time"), now) and is_two_sided(m),
+                     f"rules_primary={'yes' if (m.get('rules_primary') or '').strip() else 'MISSING'} "
+                     f"two_sided={is_two_sided(m)}")
+        # SAMPLE_MC evidence: how many matched forecast-vs-observed pairs sit
+        # behind this POP bucket at this city? Zero pairs -> no evidence -> the
+        # gate fails, which is the whole point of collecting the calibration.
+        from .weather_calibration import evidence_for
+        cal = evidence_for(conn, city, p_model) if est["source"] == "forecast_pop" else None
+        n_pairs = int(cal["n_pairs"]) if cal else 0
+        pair_se = float(cal["stderr"]) if cal else float("nan")
+        gates = evaluate_market_gates(
+            cfg=category_cfg(cfg), market_age_hours=market_age_h, ratings_age_hours=input_age_h,
+            provenance_ok=provenance_ok,
+            provenance_reasons=[] if provenance_ok else ["forecast/climatology evidence incomplete"],
+            edge_prob=p_model - ask, ev_usd=ev, disagreement=disagreement,
+            n_sims=n_pairs, mc_stderr=pair_se,
+            spreads_usd=[float(m["yes_ask"]) - float(m["yes_bid"])],
+            open_interests=[m["open_interest"]], event_integrity=integrity,
+            exposure_after_fraction=exposure_after, units_planned=units,
+            units_used_today=_units_used_today(conn), duplicate_open_order=dup,
+            execution_ready=execution_ready, entry_price_usd=ask)
+        dec = decision_from_gates(gates, cfg, profile="market_slate")
+        reason = (f"category=weather rain-day {city} {day_iso}; model P={p_model:.4f} "
+                  f"({est['source']}); climatology p_rain_day={clim_p:.4f} "
+                  f"({normals['n_years']} yrs); ask={ask:.3f} "
+                  f"edge={p_model - ask:+.4f} EV=${ev:.4f}; tier={stake['tier']}; "
+                  f"rule='{rule['reason']}'; calibration: n_pairs={n_pairs}"
+                  + (f" observed_rate={cal['observed_rate']:.3f} se={cal['stderr']:.3f}"
+                     if cal else " (no matched pairs yet)")
+                  + f"; SAMPLE_MC bar = category ({getattr(cfg, 'min_category_pairs', 200)} "
+                    f"pairs / {getattr(cfg, 'max_category_stderr', 0.05)} SE); {dec['reason']}")
+        if _duplicate_signal(conn, m["ticker"], STRATEGY_RAIN_DAY, "YES", p_model, ask):
+            skip("duplicate_signal")
+            continue
+        cur = conn.execute(
+            "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,"
+            "price_usd,ev_per_contract,units,decision,decision_reason,created_at) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (now, None, m["ticker"], STRATEGY_RAIN_DAY, "YES", p_model, ask, ask, ev,
+             units, dec["decision"], reason, now))
+        sid = cur.lastrowid
+        for g in gates:
+            conn.execute(
+                "INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail) "
+                "VALUES(?,?,?,?,?)",
+                (sid, g["gate_name"], 1 if g["passed"] else 0, g["value"], g["detail"]))
+        conn.commit()
+        summary["weather_rain_day_signals"] += 1
+    return {k: summary[k] for k in ("weather_rain_day_considered",
+                                    "weather_rain_day_evaluated",
+                                    "weather_rain_day_signals",
+                                    "weather_rain_day_skipped")}

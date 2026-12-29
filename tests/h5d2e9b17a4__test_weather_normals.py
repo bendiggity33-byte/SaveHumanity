@@ -144,8 +144,11 @@ def test_no_climatology_means_no_signal(tmp_path):
 
 def test_signal_emitted_but_agreement_fails_without_second_estimator(tmp_path):
     conn = dbmod.connect(tmp_path / "t.db")
-    _insert_market(conn, "KXRAINSHARD2-27JAN-TPA", "Rain in Tampa in Jan 2027?")
-    _seed_daily(conn, "Tampa", 1, list(range(2016, 2024)), [3, 9, 1, 7, 4, 11, 2, 6])
+    _insert_market(conn, "KXRAINSHARD2-27JAN-TPA", "Rain in Tampa in Jan 2027?",
+                   rules="Settles YES if it rains on any day of the month.")
+    # Dry-ish January: 1-(1-0.0113)^31 = 0.30, so the any-rain window does not
+    # saturate and the signal is actually priced.
+    _seed_daily(conn, "Tampa", 1, list(range(2016, 2024)), [1, 2, 1, 0, 2, 1, 1, 1])
     norm = month_normals(conn, "Tampa", 1)
     store_normals(conn, norm, lat=28.0879, lon=-82.4593, payload_sha256="abc123")
     cfg = Config()
@@ -160,17 +163,29 @@ def test_signal_emitted_but_agreement_fails_without_second_estimator(tmp_path):
     assert sig["decision"] != "BET"
 
 
-def test_missing_settlement_rule_blocks_integrity(tmp_path):
+def test_missing_settlement_rule_refuses_to_price(tmp_path):
+    """Without rules_primary we cannot tell an any-rain contract from a
+    '>= 2 inches' contract, and an any-rain model would answer ~1.0 for either.
+    The pass therefore refuses to price at all (stricter than gate failure)."""
     conn = dbmod.connect(tmp_path / "t.db")
-    _insert_market(conn, "KXRAINSHARD2-27JAN-MIA", "Rain in Miami in Jan 2027?",
-                   rules="")
+    _insert_market(conn, "KXRAINSHARD2-27JAN-MIA", "Rain in Miami in Jan 2027?", rules="")
     _seed_daily(conn, "Miami", 1, list(range(2016, 2024)), [4] * 8)
     store_normals(conn, month_normals(conn, "Miami", 1), payload_sha256="abc")
-    evaluate_rain_month(conn, Config(), mode="live")
-    sig = conn.execute("SELECT id FROM signals").fetchone()
-    row = conn.execute("SELECT passed,value FROM validation_gates WHERE signal_id=? "
-                       "AND gate_name='EVENT_INTEGRITY'", (sig["id"],)).fetchone()
-    assert row["passed"] == 0 and "rules_primary=MISSING" in row["value"]
+    summary = evaluate_rain_month(conn, Config(), mode="live")
+    assert conn.execute("SELECT COUNT(*) FROM signals").fetchone()[0] == 0
+    assert summary["weather_rain_month_skipped"]["rule_uninterpretable"] == 1
+
+
+def test_saturated_any_rain_month_is_skipped(tmp_path):
+    """A wet city in a winter month saturates 1-(1-p)^31 ~ 1.0: no information."""
+    conn = dbmod.connect(tmp_path / "t.db")
+    _insert_market(conn, "KXRAINSHARD2-27JAN-SEA", "Rain in Seattle in Jan 2027?",
+                   rules="Settles YES if it rains on any day of the month.")
+    _seed_daily(conn, "Seattle", 1, list(range(2016, 2024)), [20, 22, 19, 21, 23, 18, 20, 24])
+    store_normals(conn, month_normals(conn, "Seattle", 1), payload_sha256="abc")
+    summary = evaluate_rain_month(conn, Config(), mode="live")
+    assert summary["weather_rain_month_skipped"]["saturated_any_rain"] == 1
+    assert conn.execute("SELECT COUNT(*) FROM signals").fetchone()[0] == 0
 
 
 def test_ambiguous_and_dead_book_markets_are_skipped(tmp_path):

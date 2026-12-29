@@ -70,6 +70,16 @@ class Config:
     max_luck_z: float = 2.0
     min_simulations: int = 10_000
     max_mc_stderr: float = 0.005
+    # Non-sports category models do not run Monte Carlo; their "sample" is the
+    # number of matched forecast-vs-observed (or climatology-vs-outcome) pairs
+    # behind the probability, and their "stderr" is the standard error of that
+    # empirical hit rate. The 10,000-sim / 0.005-stderr bars are Monte-Carlo
+    # bars and cannot be met by a forecast estimator at any honest sample size,
+    # so the market_slate profile uses these category bars instead. The gate
+    # keeps its meaning (enough evidence, tight enough error); only the numeric
+    # bar is calibrated per estimator family, and the gate detail says so.
+    min_category_pairs: int = 200
+    max_category_stderr: float = 0.05
     max_injury_swing: float = 0.10
     max_market_spread_usd: float = 0.06
     min_market_open_interest: int = 50

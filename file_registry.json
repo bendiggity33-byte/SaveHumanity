@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2371,
+  "count": 2376,
   "files": [
     {
       "bytes": 359,
@@ -143,11 +143,11 @@
       "unique_id": "sh-d13ca25bfbefb54f"
     },
     {
-      "bytes": 4145,
+      "bytes": 4357,
       "logical_name": ".github/workflows/h6a1f0d93c4__weather_normals_collect__sh4c8a1f2e.yml",
       "path": ".github/workflows/h6a1f0d93c4__weather_normals_collect__sh4c8a1f2e.yml",
-      "sha256": "a05bd212d8865e5e7ccc0b6d3e8d8360f84e712c862d1bb9d25f3a199f028bb8",
-      "unique_id": "sh-a05bd212d8865e5e"
+      "sha256": "d7d1a749546b50c6ec5f82222b0a88845f1e501d6b8f87f25a6eb53dc4bdb741",
+      "unique_id": "sh-d7d1a749546b50c6"
     },
     {
       "bytes": 1624,
@@ -8382,6 +8382,20 @@
       "unique_id": "sh-5ef79c7b09c84fb0"
     },
     {
+      "bytes": 14548,
+      "logical_name": "data/weather_normals__sh4c8a1f2e.jsonl",
+      "path": "data/weather_normals__sh4c8a1f2e.jsonl",
+      "sha256": "21747279c6efa2af170e6f08496d04d462c634e567dbde80c6f1f00f99fdc7a1",
+      "unique_id": "sh-21747279c6efa2af"
+    },
+    {
+      "bytes": 15218,
+      "logical_name": "data/weather_normals_collection__sh4c8a1f2e.json",
+      "path": "data/weather_normals_collection__sh4c8a1f2e.json",
+      "sha256": "51ee3aefe282dd28441f10f5396c459945ee597f6b1f46d7d7234481b10f3e7a",
+      "unique_id": "sh-51ee3aefe282dd28"
+    },
+    {
       "bytes": 0,
       "logical_name": "docs/.nojekyll",
       "path": "docs/.nojekyll",
@@ -9346,6 +9360,13 @@
       "path": "reports/WEATHER_MODEL_BACKTEST.md",
       "sha256": "0e96e7f8121b988bba2002bd897d7f7b501a1498c09691c74872fb3f76a51624",
       "unique_id": "sh-0e96e7f8121b988b"
+    },
+    {
+      "bytes": 7534,
+      "logical_name": "reports/WEATHER_NORMALS_COLLECTION.md",
+      "path": "reports/WEATHER_NORMALS_COLLECTION.md",
+      "sha256": "4d504dfe9f93386ca748c38a04fa6936394f57951691c0344fc1a596e53d6b17",
+      "unique_id": "sh-4d504dfe9f93386c"
     },
     {
       "bytes": 2057,
@@ -11651,11 +11672,11 @@
       "unique_id": "sh-0ec09758bbd8769a"
     },
     {
-      "bytes": 15079,
+      "bytes": 28631,
       "logical_name": "savehumanity/category_signals.py",
       "path": "savehumanity/category_signals.py",
-      "sha256": "f082b84f29e2d381007f99f01d0ab09d4d47963d8fa7db850a21611436466a10",
-      "unique_id": "sh-f082b84f29e2d381"
+      "sha256": "8c2e20473ff9e4f6d60686d6052c032eee993f208bcff1a028f0fb8a5e61dd94",
+      "unique_id": "sh-8c2e20473ff9e4f6"
     },
     {
       "bytes": 27370,
@@ -11665,11 +11686,11 @@
       "unique_id": "sh-a765ac7faad78e18"
     },
     {
-      "bytes": 16548,
+      "bytes": 17246,
       "logical_name": "savehumanity/config.py",
       "path": "savehumanity/config.py",
-      "sha256": "fb9aea7e8b2621af868f9c0a9d541a6e25955ce0f08666582710b7ae9dd4ffdf",
-      "unique_id": "sh-fb9aea7e8b2621af"
+      "sha256": "d07c22a7243e1822714194ce7bd9eef78e9574bf9f01c623ede5183251e28c25",
+      "unique_id": "sh-d07c22a7243e1822"
     },
     {
       "bytes": 30667,
@@ -11833,11 +11854,11 @@
       "unique_id": "sh-82fb7b32c98711a2"
     },
     {
-      "bytes": 63053,
+      "bytes": 63337,
       "logical_name": "savehumanity/pipeline.py",
       "path": "savehumanity/pipeline.py",
-      "sha256": "7fde14274dd8c87cd9b702ce196437fea582b29aab8c1dfeb7e3ac10b43fc56a",
-      "unique_id": "sh-7fde14274dd8c87c"
+      "sha256": "5973ee3b6efb8b4d3dce23a495c07a0c7de30af5aa4283715fe8fed343128ccd",
+      "unique_id": "sh-5973ee3b6efb8b4d"
     },
     {
       "bytes": 4642,
@@ -11994,11 +12015,18 @@
       "unique_id": "sh-72d2187b6ae538b5"
     },
     {
-      "bytes": 16342,
+      "bytes": 4624,
+      "logical_name": "savehumanity/weather_calibration.py",
+      "path": "savehumanity/weather_calibration.py",
+      "sha256": "edffa5844a4352fe24c536541967ecf316274dceee553506a2888855f3af80d5",
+      "unique_id": "sh-edffa5844a4352fe"
+    },
+    {
+      "bytes": 17496,
       "logical_name": "savehumanity/weather_normals.py",
       "path": "savehumanity/weather_normals.py",
-      "sha256": "6b7de3a7ebadb2b0c75843dbe789a624b74fa803b2d4061cfb7ef88c09dc1076",
-      "unique_id": "sh-6b7de3a7ebadb2b0"
+      "sha256": "89cba0b858a2fc910c59dbe12386cc004eb3e222c588e9c3f0165a72d28b727b",
+      "unique_id": "sh-89cba0b858a2fc91"
     },
     {
       "bytes": 425,
@@ -12246,11 +12274,11 @@
       "unique_id": "sh-8d454f851820f2db"
     },
     {
-      "bytes": 10967,
+      "bytes": 13675,
       "logical_name": "scripts/h6a1f0d93c4__collect_weather_normals.py",
       "path": "scripts/h6a1f0d93c4__collect_weather_normals.py",
-      "sha256": "847b2dbc42e468482a69e18d80da1ee75afdfe2a931ca13ca427938332214b6b",
-      "unique_id": "sh-847b2dbc42e46848"
+      "sha256": "85a6347f5e9382b206bae0ad311d00dc6326216ea5b77eb82bf6caf0e02bfe61",
+      "unique_id": "sh-85a6347f5e9382b2"
     },
     {
       "bytes": 9142,
@@ -15816,11 +15844,11 @@
       "unique_id": "sh-c881a5caf8d5f9ce"
     },
     {
-      "bytes": 11512,
+      "bytes": 12525,
       "logical_name": "tests/h5d2e9b17a4__test_weather_normals.py",
       "path": "tests/h5d2e9b17a4__test_weather_normals.py",
-      "sha256": "74bd03e7c11e4cca3a85e15815860b7db681ba303fea5a1182ffa0210364c04f",
-      "unique_id": "sh-74bd03e7c11e4cca"
+      "sha256": "0b87b62a3ca160cda496bf87d28594e3dc09df028ef45c053bb01b68a35dcc4a",
+      "unique_id": "sh-0b87b62a3ca160cd"
     },
     {
       "bytes": 1334,
@@ -15828,6 +15856,13 @@
       "path": "tests/h6401e958518__test_staking.py",
       "sha256": "0b05d3b61e8163ac8b48e0cc6026c5722cf5f3f9911eb2070e07aa9cb6306001",
       "unique_id": "sh-0b05d3b61e8163ac"
+    },
+    {
+      "bytes": 6384,
+      "logical_name": "tests/h6f1c8d20b7__test_weather_daily_and_calibration.py",
+      "path": "tests/h6f1c8d20b7__test_weather_daily_and_calibration.py",
+      "sha256": "2518577d5c9b60b1f1fda5ca80d4715bdd4f2b3f3593ee885f42f233a4e69a3e",
+      "unique_id": "sh-2518577d5c9b60b1"
     },
     {
       "bytes": 2894,
