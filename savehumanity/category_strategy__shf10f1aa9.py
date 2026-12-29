@@ -1012,7 +1012,9 @@ def render_report(payload: dict) -> str:
         low = conc.get("low_concentration")
         lines.append(f"- Family concentration (probe all_series, 279 weather series): KXHIGH {khigh['series']} series / {khigh['open_markets']} markets / {khigh['two_sided_markets']} books (in {khigh['n_series_with_books']} series); KXRAIN {rain['series']} series / {rain['open_markets']} markets / {rain['two_sided_markets']} books ({rain['n_series_with_books']} series); KXLOW {low['series']} series / {low['open_markets']} markets / {low['two_sided_markets']} books ({low['n_series_with_books']} series).")
     lines.append(f"- DB Weather category: series in DB: {len(wd['db_series'])}; series starting KXHIGH {wd['db_series_counts']['KXHIGH_series']}, KXLOW {wd['db_series_counts']['KXLOW_series']}, KXRAIN {wd['db_series_counts']['KXRAIN_series']}, KXSNOW {wd['db_series_counts']['KXSNOW_series']}.")
-    lines.append(f"- Probe per-series split (top of the family): {probe_wx.get('top_series')}")
+    top_series = probe_wx.get("top_series") or []
+    top_str = ", ".join(f"{s.get('series')} ({s.get('open_markets')}m/{s.get('two_sided_markets')}b)" for s in top_series[:12])
+    lines.append(f"- Probe per-series split (top 12 of 279 weather series): {top_str}")
     gap = wd["weather_data_gaps"]
     lines.append(f"- Seed weather data: {gap['weather_events_rows']} events / {gap['weather_revisions_rows']} revisions / {gap['weather_actuals_rows']} actuals — **{gap['weather_events_synthetic_rows']} synthetic events, 0 real NWS sources**. {gap['gap_note']}")
     lines.append("")
