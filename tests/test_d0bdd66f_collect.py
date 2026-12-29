@@ -9,6 +9,7 @@ from sh_d0bdd66f.readonly_collect import (
     DemoReadClient,
     DemoRedirectError,
     Response,
+    append_jsonl,
     compress_jsonl,
     dedup,
     new_result,
@@ -128,6 +129,10 @@ def test_gzip_evidence_roundtrip_and_deterministic_compression(tmp_path):
     assert not raw.exists()
     assert read_jsonl(raw) == rows
     first_bytes = compressed[0].read_bytes()
+    append_jsonl(raw, {"id": "B", "data": {"ticker": "B"}})
+    assert [row["id"] for row in read_jsonl(raw)] == ["A", "B"]
+    compress_jsonl(tmp_path)
+    assert [row["id"] for row in read_jsonl(raw)] == ["A", "B"]
     write_jsonl(raw, rows)
     compress_jsonl(tmp_path)
     assert compressed[0].read_bytes() == first_bytes

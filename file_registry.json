@@ -15265,9 +15265,9 @@
   {
    "path": "sh_d0bdd66f/readonly_collect.py",
    "logical_name": "sh_d0bdd66f/readonly_collect.py",
-   "sha256": "7cfc41ebce65d65816ee24fafc7de71f98da6a3d98dde2ef977dfd413047b6d4",
-   "unique_id": "sh-7cfc41ebce65d658",
-   "bytes": 41337
+   "sha256": "2818820b001005eec1499ab0ecadd23b28681f6113624ec09c6e1a4a202d8179",
+   "unique_id": "sh-2818820b001005ee",
+   "bytes": 41761
   },
   {
    "path": "tests/test_d0bdd66f_auth.py",
@@ -15279,9 +15279,9 @@
   {
    "path": "tests/test_d0bdd66f_collect.py",
    "logical_name": "tests/test_d0bdd66f_collect.py",
-   "sha256": "25082cd762d4bae631f3f8c7952f6426a1bbbd23e161c9f05c1a10952df4b16c",
-   "unique_id": "sh-25082cd762d4bae6",
-   "bytes": 7152
+   "sha256": "8bb5cabb2490858039ad80784b0de7330d59651633656e36327460ba0eb84181",
+   "unique_id": "sh-8bb5cabb24908580",
+   "bytes": 7387
   }
  ],
  "identical_content_duplicates": [

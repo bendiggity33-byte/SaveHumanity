@@ -94,6 +94,12 @@ def write_json(path: Path, value: Any) -> None:
 
 def append_jsonl(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    compressed = path.with_name(path.name + ".gz")
+    if not path.exists() and compressed.exists():
+        # A resumed run may start after finalization compressed the prior pages.
+        # Restore the old raw stream before appending so it is not lost on read.
+        with gzip.open(compressed, "rt", encoding="utf-8") as source, path.open("w", encoding="utf-8") as target:
+            shutil.copyfileobj(source, target)
     with path.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(value, sort_keys=True, separators=(",", ":")) + "\n")
         handle.flush()
