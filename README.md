@@ -9,6 +9,34 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## 2026-12-29 session e005aa3b — ROI analysis, simplified + reproducible; signals ranked by ROI
+
+- **One simple command reproduces the ROI analysis and ranks signals by ROI:**
+  `tools/reproduce_roi__e005aa3b.sh` (or `SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) python -m savehumanity.roi_ranking`).
+  Frozen spec `strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.1.json` (sha256 `9accc4fe…`,
+  sidecar-checked; v1 `fc421db5…` remains the pre-outcome-join record, re-pinned
+  after a demo-only live collect rewrote the DB bytes — row counts verified
+  identical, results identical). Both committed DBs are sha256-attested read-only;
+  outputs are byte-identical across machines (verified by consecutive-run diff).
+  CI replay: `.github/workflows/roi-analysis__e005aa3b.yml`.
+- **Deliverables:** `reports/ROI_RANKINGS__e005aa3b.md` (plain-language: headline,
+  best signals by realized ROI with deterministic ordering ROI%→net$→id, per-ticker
+  dedup sensitivity, group cut tables by strategy/category/gates/side/price/decision
+  with EXPLORATORY/PROVISIONAL/RANKED labels, model-implied watchlist clearly
+  labeled hypothesis + §4b seed-excluded ADDITIONAL cut),
+  `data/roi_rankings__e005aa3b.csv` (per-signal audit trail) / `.json` (full payload),
+  `docs/ROI_ANALYSIS_SIMPLE.md` (explainer + reproduction runbook),
+  `savehumanity/roi_ranking.py`, 18 unit tests.
+- **Headline (honest):** 51 settled signals / 14 distinct games replay to **+$8.59 net
+  on $47.22 ladder cost = +18.19% ROI** (t=0.55, p=0.59 — **not significant**);
+  1-contract baseline net −$1.33; stored-BET book +$2.13 (+9.01% on $23.70), matching
+  the v2 SETTLEMENT_REPLAY stored-BET baseline exactly. +18.19% counts REJECT signals
+  the ladder would have sized on EV alone — it is a sizing counterfactual, not the
+  emitted book; quote the BET cut for like-for-like. Nothing is promoted; the binding
+  constraint remains ≥30 distinct settled games (currently 14).
+- **Full explainer:** [`docs/ROI_ANALYSIS_SIMPLE.md`](./docs/ROI_ANALYSIS_SIMPLE.md) ·
+  **report:** [`reports/ROI_RANKINGS__e005aa3b.md`](./reports/ROI_RANKINGS__e005aa3b.md) ·
+  session log: `SESSION_LOG__e005aa3b.md`.
 ## ROI ranking — reproducible, ranked by ROI (sh2d33ae93, 2026-12-29)
 
 **Start here for ROI:** [`reports/ROI_RANKING.md`](reports/ROI_RANKING.md) ranks every
@@ -39,6 +67,9 @@ hashed in `data/roi_dataset/ranking_manifest.json`. Method: `savehumanity/roi_ra
 **Honest status:** only one strategy (`SH-STRAT-005-…-v1`) has settled non-seed outcomes
 (51 signals, flat-stake ROI −5.2%). No group is Bonferroni-significant. Every top group is
 a hypothesis to test out of sample.
+
+
+_Two parallel ROI-ranking deliverables exist after PR #333 landed while this branch was open. They cross-check: the flat-stake 1-contract view is identical (net −$1.33 over 51 settled signals = −5.2% ROI on $25.55). Use the **sh2d33ae93** ranker for Bonferroni-controlled, snapshot-reproducible group-family ranking and `rank --check` drift detection; use the **e005aa3b** ranker (below) for the 1-unit ladder-stake view, BET-book cut, model-implied watchlist and the plain-language explainer/reproduction runbook. Neither promotes anything; both agree no group is significant at this n._
 
 ## 2026-12-29 session arena/2f20767d — category expansion (weather/politics/mentions/culture/elections + models + gate tournament)
 

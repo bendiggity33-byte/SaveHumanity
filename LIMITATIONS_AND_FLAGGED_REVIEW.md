@@ -232,6 +232,30 @@ vs pre-registered Tier-A provenance policy (Issue #97 — no unilateral change m
 | L38 | **PDF `BT...ET` literal `(ET)` trap & duplicate `"NCAWB"` key fixed**: Fixed line-bounded `BT`/`ET` regex in `savehumanity/sports_data.py` (verified `34/34` on `h9c39773c33328dad__injury-report-20261225t225327-0000.pdf` and `14/14` live on `ak-static.cms.nba.com` 2026-12-28) and removed duplicate `"NCAWB"` key in `collectors.py:SPORT_MAP` (`91` games across 5 ESPN leagues). | `savehumanity/{sports_data,collectors}.py`, `tests/test_sh05e83428_canonical_and_research.py` | FIXED & live-verified |
 | L39 | **H5 `<1h` & `1-6h` near-close resolution sample sparsity**: `68` finalized markets matched live two-sided ticks (`overall Brier=0.1789`), but `42` are `>72h`, `38` `24-72h`, `0` in `1-6h`/`6-24h`, and only `2` `<1h`. `1-6h`/`6-24h` tick-decay & horizon calibration require continuous 15m tick capture across game day (e.g. `KXHIGH*`, `KXBTC*`, NBA live close). | `reports/SH_05E83428_MASTER_RESEARCH_REPORT.md` | OPEN — monitor ongoing Actions tick capture |
 
+## Flagged for review — session e005aa3b (2026-12-29, ROI rankings)
+
+E1. **Realized-ROI headline is replay, not orders.** `reports/ROI_RANKINGS__e005aa3b.md`
+    §1/§2 replay the ladder over hold-to-settlement; no claim that these orders were
+    sent or filled. Recorded-exit truth remains `trades.pnl_usd` (n=2 closed).
+E2. **Ladder replay ignores gate counts by construction** (EV>0 ⇒ ≥0.25 units even on
+    a REJECT signal). The stored-BET book cut (+$2.13, +9.01% on $23.70) is the
+    like-for-like with the v2 stored-BET baseline and matches it exactly; the +18.19%
+    all-settled figure is an upper-bound sizing counterfactual, not a strategy result.
+E3. **Both-legs emission** inflates independent-trial counts (51 signals / 14 games /
+    27 tickers). The report prints distinct games/tickers everywhere and a
+    per-ticker dedup sensitivity view; quote only with those caveats.
+E4. **Model-implied watchlist seeds.** Frozen §4 includes seed-synthetic clones
+    (18× `KXNRA-SEEDP026-PROP`) because the spec froze "ALL stored signals."
+    §4b (ADDITIONAL, unfrozen) removes them; the next spec version should freeze
+    seed exclusion into the model-implied cut.
+E5. **Sandbox test runner** lacked pytest initially; installed via pip
+    (`--break-system-packages`, ephemeral). CI installs from requirements.txt (pytest>=8),
+    unaffected. Pre-existing main-branch test failures (file_registry freshness,
+    sh_5d218550 staking, sh_e7bad6cb artifact) are unrelated to this session.
+E6. **Fee assumption** (0.07·p·(1−p)) is ASSUMED, not the live Kalshi schedule; gross
+    PnL is carried alongside net in the JSON payload for re-pricing under any rate.
+E7. **effective n is the bottleneck**, not gate tuning: ≥30 distinct settled games
+    required before any ROI number can head a decision (currently 14).
 ## Session arena/2f20767d-savehumanity (2026-12-29) — flagged for review
 | # | Finding | Evidence | Status / next step |
 |---|---|---|---|

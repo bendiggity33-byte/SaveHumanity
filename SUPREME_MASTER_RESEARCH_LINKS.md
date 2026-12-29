@@ -2651,3 +2651,15 @@ Registry: 2496 files, 0 unique-id collisions, 43 identical-content duplicate pai
 - Scientific method: `reports/SCIENTIFIC_METHOD.md` · Coordination: `AGENT_COORDINATION.md`
 - Dashboard: `docs/index.html` (disagreement headline), `docs/projections.html`, `docs/bets.html`, `docs/trades.html`, `docs/injuries.html`
 - Workflows (canonical): `.github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml` (consolidated; supersedes canonical-cycle__sh98297a21, hb0fdf__live_cycle, daily-slate-refresh, kalshi-demo-auth-check, market-price-collector, settle-and-report — dispatch-only now), `.github/workflows/ci.yml`, `.github/workflows/pages.yml`
+
+## Session arena/e005aa3b-savehumanity — ROI analysis simplified + signal rankings (2026-12-29)
+
+- **Start here (human):** [ROI_ANALYSIS_SIMPLE.md](./docs/ROI_ANALYSIS_SIMPLE.md) — five numbers, outcome provenance, reproduction, FAQ
+- **The report:** [reports/ROI_RANKINGS__e005aa3b.md](./reports/ROI_RANKINGS__e005aa3b.md) — TL;DR, best signals by realized ROI, group cut tables, model-implied watchlist (labeled) + §4b seed-excluded
+- **Audit trail:** [data/roi_rankings__e005aa3b.csv](./data/roi_rankings__e005aa3b.csv) · [data/roi_rankings__e005aa3b.json](./data/roi_rankings__e005aa3b.json)
+- **Code:** [savehumanity/roi_ranking.py](./savehumanity/roi_ranking.py) · tests [tests/test_roi_ranking__e005aa3b.py](./tests/test_roi_ranking__e005aa3b.py) (17 pass)
+- **Frozen spec (written before outcome join):** [strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.json](./strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.json) · [.sha256](./strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.json.sha256) · re-pinned [v1.1](./strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.1.json) ([.sha256](./strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.1.json.sha256)) after demo-only live collect rewrote DB bytes (methodology identical, unit-tested)
+- **Reproduce byte-for-byte:** [tools/reproduce_roi__e005aa3b.sh](./tools/reproduce_roi__e005aa3b.sh) or `SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) python -m savehumanity.roi_ranking` (CSV sha256 stable across machines)
+- **CI replay (read-only, no secrets):** [.github/workflows/roi-analysis__e005aa3b.yml](./.github/workflows/roi-analysis__e005aa3b.yml)
+- **Session log:** [SESSION_LOG__e005aa3b.md](./SESSION_LOG__e005aa3b.md) · **Flags:** E1–E7 in [LIMITATIONS_AND_FLAGGED_REVIEW.md](./LIMITATIONS_AND_FLAGGED_REVIEW.md) · **Changes:** S37–S38 in [SUGGESTIONS_AND_CHANGES.md](./SUGGESTIONS_AND_CHANGES.md)
+- Headline: 51 settled / 14 games → +$8.59 on $47.22 = +18.19% ROI (p=0.59, not significant); stored-BET book +$2.13 (+9.01%), identical to the v2 SETTLEMENT_REPLAY baseline. Nothing promoted.
