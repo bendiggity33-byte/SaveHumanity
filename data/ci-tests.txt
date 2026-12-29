@@ -35,11 +35,11 @@ E       AssertionError: 1 != 0
 
 tests/test_roi_rank__sh6cae3694.py:165: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-db sha256    : ae76985f4c3beda5a434a05789c71d83ab6f35e4b7a5febae074c18ccf12d19d
-finals sha256: 4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33
-payload sha256 (numbers only): af55b28e4b083c8359d746e826215353e352d2d66a9e262381e0a812cf4d16d8
+db sha256    : 8ef1764941d5dd924e5bf988bbc2f22f6f09efece0c739e66ef467d95983a658
+finals sha256: bb8d39e67403c2ba15f5c7efdb94869d4f30dc1942f99b0fa826105a9f781edf
+payload sha256 (numbers only): b5d2aa1c0a680127e9617ee10ece7b18c6e42983b89430cf867498cbdc2e6ac5
 REPRODUCE FAILED:
-  - payload sha256 mismatch: committed 4dca033fc2919a28d5df22883606e05a1a83ff4ec0f6f363e7bbaf4720a45c45 != recomputed af55b28e4b083c8359d746e826215353e352d2d66a9e262381e0a812cf4d16d8
+  - payload sha256 mismatch: committed 4dca033fc2919a28d5df22883606e05a1a83ff4ec0f6f363e7bbaf4720a45c45 != recomputed b5d2aa1c0a680127e9617ee10ece7b18c6e42983b89430cf867498cbdc2e6ac5
   - Markdown mismatch: /home/runner/work/SaveHumanity/SaveHumanity/reports/ROI_ANALYSIS.md
 Regenerate with `python3 -m savehumanity.roi_rank__sh6cae3694` and commit the refreshed artifacts in the same change.
 _____ CommittedDatabaseInvariants.test_committed_artifacts_match_recompute _____
@@ -53,9 +53,9 @@ self = <test_roi_rank__sh6cae3694.CommittedDatabaseInvariants testMethod=test_co
                          self.payload["payload_sha256"],
                          "DB or code drift — run `python3 -m savehumanity.roi_rank__sh6cae3694` "
                          "and commit the refreshed artifacts in the same change.")
-E       AssertionError: '4dca033fc2919a28d5df22883606e05a1a83ff4ec0f6f363e7bbaf4720a45c45' != 'af55b28e4b083c8359d746e826215353e352d2d66a9e262381e0a812cf4d16d8'
+E       AssertionError: '4dca033fc2919a28d5df22883606e05a1a83ff4ec0f6f363e7bbaf4720a45c45' != 'b5d2aa1c0a680127e9617ee10ece7b18c6e42983b89430cf867498cbdc2e6ac5'
 E       - 4dca033fc2919a28d5df22883606e05a1a83ff4ec0f6f363e7bbaf4720a45c45
-E       + af55b28e4b083c8359d746e826215353e352d2d66a9e262381e0a812cf4d16d8
+E       + b5d2aa1c0a680127e9617ee10ece7b18c6e42983b89430cf867498cbdc2e6ac5
 E        : DB or code drift — run `python3 -m savehumanity.roi_rank__sh6cae3694` and commit the refreshed artifacts in the same change.
 
 tests/test_roi_rank__sh6cae3694.py:158: AssertionError
@@ -195,9 +195,9 @@ E       ModuleNotFoundError: No module named 'websockets'
 tests/test_ws_tracker_ad912669__1afeb983e02f.py:130: ModuleNotFoundError
 =========================== short test summary info ============================
 FAILED tests/test_roi_rank__sh6cae3694.py::CommittedDatabaseInvariants::test_check_entrypoint_passes - AssertionError: 1 != 0
-FAILED tests/test_roi_rank__sh6cae3694.py::CommittedDatabaseInvariants::test_committed_artifacts_match_recompute - AssertionError: '4dca033fc2919a28d5df22883606e05a1a83ff4ec0f6f363e7bbaf4720a45c45' != 'af55b28e4b083c8359d746e826215353e352d2d66a9e262381e0a812cf4d16d8'
+FAILED tests/test_roi_rank__sh6cae3694.py::CommittedDatabaseInvariants::test_committed_artifacts_match_recompute - AssertionError: '4dca033fc2919a28d5df22883606e05a1a83ff4ec0f6f363e7bbaf4720a45c45' != 'b5d2aa1c0a680127e9617ee10ece7b18c6e42983b89430cf867498cbdc2e6ac5'
 - 4dca033fc2919a28d5df22883606e05a1a83ff4ec0f6f363e7bbaf4720a45c45
-+ af55b28e4b083c8359d746e826215353e352d2d66a9e262381e0a812cf4d16d8
++ b5d2aa1c0a680127e9617ee10ece7b18c6e42983b89430cf867498cbdc2e6ac5
  : DB or code drift — run `python3 -m savehumanity.roi_rank__sh6cae3694` and commit the refreshed artifacts in the same change.
 FAILED tests/test_src_read_routing__sh73ffd36c.py::test_post_to_read_host_refused - RuntimeError: requests library required for live demo calls
 FAILED tests/test_ws_tracker_ad912669__1afeb983e02f.py::test_stream_captures_raw_frames_and_persists_them - ModuleNotFoundError: No module named 'websockets'
