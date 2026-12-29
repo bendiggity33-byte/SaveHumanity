@@ -1,0 +1,18 @@
+{
+  "archive": "data/sh8b3f2a9c_8753329b_time_price__full_archive__50f58bf3d28d.jsonl.gz",
+  "archive_sha256": "7e86b98498dae546e1f9ec0b15567bf39d73f63e5fd59eb15d3df904793b5fce",
+  "counters": {
+    "ambiguous_same_timestamp": 0,
+    "bad_json": 0,
+    "duplicate_rows": 1,
+    "invalid_or_empty_book": 5177,
+    "moves_ge_threshold": 39,
+    "rows": 478565,
+    "selected_rows": 8583
+  },
+  "generated_at": "2026-12-29T02:56:25.182626Z",
+  "news_claim": "not_collected",
+  "output": "data/category4/category4_price_moves__sh-a1587d1ad409eaf6.jsonl",
+  "schema": "category4.price_moves.v1",
+  "selected_tickers": 372
+}

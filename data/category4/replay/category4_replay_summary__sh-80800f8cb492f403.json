@@ -1,0 +1,77 @@
+{
+  "execution_policy": "PAPER_RESEARCH_ONLY_NO_ORDERS",
+  "generated_at": "2026-12-29T02:59:31.961810Z",
+  "hashes": {
+    "near_miss_summary_sha256": "e93a1be62df2ca11451fd22a3a232afd8000cbc02dbafbf8260454d61b67c2d7",
+    "near_misses_rows_sha256": "c98a44c9767610665660a61fae50d6c60d749e3fad485e1f591e1d72154c7dd5",
+    "positions_sha256": "29e52f3d041ce8ec69ee53d2133112a7c85e7c890463da7b428d53c83b00056d",
+    "report_sha256": "220da8d37e2ba3a2ecaa81931dd3a3f660799f6d4add6cbe378af61c187f0940",
+    "run_sha256": "41423375f664d163d66a44a5baf0f1ff0f7221f91b920cfdb44e6ed0e7685286"
+  },
+  "inputs": {
+    "archive": {
+      "counters": {
+        "ambiguous_same_timestamp": 0,
+        "bad_json": 0,
+        "duplicate_rows": 1,
+        "invalid_or_empty_book": 5177,
+        "rows": 478565,
+        "selected_rows": 8583
+      },
+      "path": "data/sh8b3f2a9c_8753329b_time_price__full_archive__50f58bf3d28d.jsonl.gz",
+      "sha256": "7e86b98498dae546e1f9ec0b15567bf39d73f63e5fd59eb15d3df904793b5fce"
+    },
+    "resolutions": {
+      "counters": {
+        "bad_json": 0,
+        "duplicates": 0,
+        "invalid": 0,
+        "rows": 372,
+        "unverified": 0
+      },
+      "path": "data/category4/category4_verified_resolutions__sh-089c355973921cc1.jsonl",
+      "sha256": "089c355973921cc164bf084030325080b3ea7e900287f5825067527d1eb41ee8"
+    }
+  },
+  "near_miss_ledger_retained": false,
+  "near_miss_rows": 397448,
+  "orders_placed": 0,
+  "outputs": {
+    "checkpoint": "data/category4/replay/replay_checkpoint.json",
+    "near_miss_ledger": null,
+    "near_miss_summary": "data/category4/replay/category4_near_miss_summary__sh-e93a1be62df2ca11.json",
+    "near_misses": "data/category4/replay/category4_near_miss_summary__sh-e93a1be62df2ca11.json",
+    "positions": "data/category4/replay/category4_position_audit__sh-29e52f3d041ce8ec.jsonl",
+    "report": "reports/category4/CATEGORY4_RESEARCH__sh-220da8d37e2ba3a2.md",
+    "run": "data/category4/replay/category4_replay__sh-41423375f664d163.json",
+    "stable_report": "reports/category4/CATEGORY4_RESEARCH.md"
+  },
+  "position_rows": 1552,
+  "resolution_counters": {
+    "bad_json": 0,
+    "duplicates": 0,
+    "invalid": 0,
+    "rows": 372,
+    "unverified": 0
+  },
+  "run_id": "ec038bc622af0c43",
+  "schema": "category4.replay.v1",
+  "split": {
+    "development_first_ts": 1798250392.993554,
+    "development_last_ts": 1798411552.906246,
+    "development_markets": 260,
+    "holdout_first_ts": 1798411553.15179,
+    "holdout_last_ts": 1798425153.52797,
+    "holdout_markets": 112,
+    "resolution_counters": {
+      "bad_json": 0,
+      "duplicates": 0,
+      "invalid": 0,
+      "rows": 372,
+      "unverified": 0
+    },
+    "resolved_markets": 372,
+    "rule": "sort by resolution detected_at; first 70% development, remaining chronological holdout",
+    "split_index": 260
+  }
+}

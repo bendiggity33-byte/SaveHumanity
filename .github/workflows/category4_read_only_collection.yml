@@ -16,9 +16,9 @@ on:
   push:
     branches: ["arena/30057116-savehumanity"]
     paths:
+      # Only workflow changes start this branch-local collection.  Code/test
+      # checkpoints use [skip ci] so they cannot duplicate an active run.
       - ".github/workflows/category4_read_only_collection.yml"
-      - "savehumanity/category4.py"
-      - "tests/test_category4.py"
 permissions:
   contents: write
 concurrency:
@@ -37,7 +37,6 @@ jobs:
       # existing unsigned KalshiClient transport and a DEMO-only base URL.
       - name: Collect finalized DEMO market evidence (read-only)
         id: collect
-        continue-on-error: true
         run: |
           python -m savehumanity.category4 collect \
             --limit "${{ inputs.limit || '400' }}" \
@@ -50,9 +49,9 @@ jobs:
           path: data/category4/**
           if-no-files-found: warn
       # Only compact JSON/JSONL evidence is committed.  No database, credentials,
-      # order output, or large position ledger is included.
+      # order output, or full near-miss ledger is included.
       - name: Commit compact category outputs (active branch only)
-        if: startsWith(github.ref, 'refs/heads/arena/')
+        if: always() && steps.collect.outcome == 'success' && startsWith(github.ref, 'refs/heads/arena/')
         run: |
           git config user.name "category4-read-only-bot[bot]"
           git config user.email "category4-read-only-bot@users.noreply.github.com"
@@ -63,3 +62,8 @@ jobs:
           fi
           git commit -m "Collect verified DEMO category settlements [skip ci]"
           git push origin "${GITHUB_REF_NAME}"
+      - name: Fail run when collection did not complete
+        if: always() && steps.collect.outcome != 'success'
+        run: |
+          echo "::error::Category 4 collection failed; evidence was uploaded but not committed."
+          exit 1

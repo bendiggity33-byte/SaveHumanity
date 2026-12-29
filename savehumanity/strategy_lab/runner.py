@@ -77,7 +77,7 @@ def _summary_result(result: dict[str, Any]) -> dict[str, Any]:
 def run_experiment(*, root: str | Path = ROOT, archive: str | Path | None = None,
                    resolutions_path: str | Path | None = None, write: bool = True,
                    bootstrap_iterations: int = 1000, spec_set: str = "v1",
-                   namespace: str | None = None) -> dict[str, Any]:
+                   namespace: str | None = None, include_ledgers: bool = False) -> dict[str, Any]:
     """Run the frozen grid on immutable inputs and optionally write artifacts.
 
     No credentials, network calls, or order endpoints are used.  The function
@@ -190,6 +190,11 @@ def run_experiment(*, root: str | Path = ROOT, archive: str | Path | None = None
             + (" --spec-set v2" if spec_set == "v2" else "")
         ),
     }
+    if include_ledgers:
+        # Opt-in for isolated research exports.  The default payload remains
+        # compact and existing v1/v2 artifacts are byte-for-byte unaffected.
+        payload["position_rows"] = position_rows
+        payload["near_miss_rows"] = near_miss_rows
     if spec_set == "v2":
         payload.update({"spec_set": spec_set, "namespace": namespace,
                         "analysis_schema_version": V2_ANALYSIS_SCHEMA_VERSION,

@@ -1,0 +1,14 @@
+{
+  "audit_rows": 372,
+  "execution_policy": "PAPER_RESEARCH_ONLY_NO_ORDERS_UNSIGNED_DEMO_GET",
+  "generated_at": "2026-12-29T02:49:21.298526Z",
+  "input_sha256": "e4f6423b014d6bc3980523db1db9363360cd7bff27fb1987b6c4b7e110fddf80",
+  "outputs": {
+    "audit": "data/category4/category4_audit__sh-089c355973921cc1.jsonl",
+    "verified": "data/category4/category4_verified_resolutions__sh-089c355973921cc1.jsonl"
+  },
+  "schema": "category4.checkpoint.v1",
+  "summary": "data/category4/category4_collection_summary__sh-b27abfbe6d81d60e.json",
+  "verified_rows": 372,
+  "verified_sha256": "089c355973921cc164bf084030325080b3ea7e900287f5825067527d1eb41ee8"
+}

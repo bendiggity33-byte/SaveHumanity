@@ -1,0 +1,25 @@
+{
+  "categories": {
+    "commodities": "inventory_or_prices_only_no_verified_settlements",
+    "companies": "inventory_or_prices_only_no_verified_settlements",
+    "crypto": "verified_historical_settlements",
+    "culture": "inventory_or_prices_only_no_verified_settlements",
+    "economics": "inventory_or_prices_only_no_verified_settlements",
+    "elections": "inventory_or_prices_only_no_verified_settlements",
+    "finance": "inventory_or_prices_only_no_verified_settlements",
+    "mentions": "inventory_or_prices_only_no_verified_settlements",
+    "nba": "verified_historical_settlements",
+    "ncaa_football": "inventory_or_prices_only_no_verified_settlements",
+    "ncaa_men_basketball": "inventory_or_prices_only_no_verified_settlements",
+    "ncaa_women_basketball": "inventory_or_prices_only_no_verified_settlements",
+    "nfl": "verified_historical_settlements",
+    "other": "inventory_or_prices_only_no_verified_settlements",
+    "politics": "inventory_or_prices_only_no_verified_settlements",
+    "sports": "verified_historical_settlements",
+    "technology_science": "inventory_or_prices_only_no_verified_settlements",
+    "weather": "verified_historical_settlements"
+  },
+  "generated_at": "2026-12-29T02:56:27.323020Z",
+  "output": "data/category4/category4_coverage__sh-840c153e68ad3b1c.json",
+  "verified_ticker_count": 372
+}

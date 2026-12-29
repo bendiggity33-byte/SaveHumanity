@@ -37,3 +37,5 @@ data/strategy_lab/strategy_lab_near_misses__*.jsonl
 data/strategy_lab/strategy_lab_positions__*.jsonl
 data/strategy_lab_v2/strategy_lab_v2_near_misses__*.jsonl
 data/strategy_lab_v2/strategy_lab_v2_positions__*.jsonl
+# Category 4 compact near-miss summaries are tracked; full ledgers can be large.
+data/category4/**/category4_near_misses__*.jsonl
