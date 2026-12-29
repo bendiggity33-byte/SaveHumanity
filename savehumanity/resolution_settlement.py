@@ -23,9 +23,35 @@ settlement (settlement.py, unchanged):
 from __future__ import annotations
 
 import time
+from datetime import datetime, timezone
 
 from .ledger import append_entry
 from .settlement import was_order_sent
+
+
+def _evidence_epoch(v) -> float | None:
+    """settlement_ts is stored as ISO-8601 text (e.g.
+    '2026-12-28T07:02:19.041592Z'), not epoch float — the same latent
+    crash class fixed in the session sh5b82e809 replay (`_to_epoch`).
+    Returns epoch seconds or None when absent/unparseable."""
+    if v is None:
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    s = str(v).strip()
+    if not s:
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        pass
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.timestamp()
 
 
 def _plan_rows(conn, now_ts: float) -> list[dict]:
@@ -40,6 +66,18 @@ def _plan_rows(conn, now_ts: float) -> list[dict]:
     for t in rows:
         if not was_order_sent(t):
             plan.append({"trade_id": t["id"], "ticker": t["ticker"], "action": "SKIP_UNSENT"})
+            continue
+        # Lookahead guard (session sh5b82e809): resolution evidence that
+        # predates order placement can never settle this trade (stale or
+        # mismatched row). Missing/unparseable evidence keeps prior
+        # behavior — result presence from the exchange is itself evidence
+        # of settlement, and Kalshi cannot settle before close.
+        ev_ts = _evidence_epoch(t["settlement_ts"])
+        placed = _evidence_epoch(t["placed_at"])
+        if ev_ts is not None and placed is not None and ev_ts <= placed:
+            plan.append({"trade_id": t["id"], "ticker": t["ticker"],
+                         "action": "SKIP_PREDATES_ORDER",
+                         "evidence_ts": ev_ts, "placed_at": placed})
             continue
         result = str(t["result"]).lower()
         side = (t["side"] or "yes").lower()

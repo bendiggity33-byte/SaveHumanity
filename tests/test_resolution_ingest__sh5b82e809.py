@@ -69,3 +69,43 @@ def test_series_failure_does_not_kill_generic_sweep(tmp_path):
     assert n == 2  # generic + NBA still landed
     assert any("KXNFLGAME" in e for e in summary["errors"])
     conn.close()
+
+
+# --- resolution-settlement planner lookahead guard -------------------------
+
+def test_planner_skips_resolution_predating_order(tmp_path):
+    """ISO settlement_ts <= placed_at must never settle the trade
+    (session sh5b82e809 audit), while later evidence settles normally and
+    missing evidence keeps prior behavior."""
+    from savehumanity import db as dbmod
+    from savehumanity.resolution_settlement import settle_from_resolutions
+
+    conn = dbmod.connect(tmp_path / "plan.db")
+    # placed_at 1798000000 = 2026-12-26T...; resolution ISO before that
+    conn.execute("INSERT INTO trades(id,ticker,side,contracts,price_usd,units,strategy_id,"
+                 "status,placed_at,kalshi_order_id,source) VALUES(1,'KXOLD-1','yes',10,0.40,"
+                 "0.25,'S','resting',1798000000,'oid-old','kalshi_demo')")
+    conn.execute("INSERT INTO trades(id,ticker,side,contracts,price_usd,units,strategy_id,"
+                 "status,placed_at,kalshi_order_id,source) VALUES(2,'KXNEW-1','yes',10,0.40,"
+                 "0.25,'S','resting',1798000000,'oid-new','kalshi_demo')")
+    conn.execute("INSERT INTO trades(id,ticker,side,contracts,price_usd,units,strategy_id,"
+                 "status,placed_at,kalshi_order_id,source) VALUES(3,'KXNODATE-1','yes',10,0.40,"
+                 "0.25,'S','resting',1798000000,'oid-nodate','kalshi_demo')")
+    conn.execute("INSERT INTO market_resolutions(ticker,result,settlement_ts,close_time,"
+                 "source,retrieved_at) VALUES('KXOLD-1','yes','2026-12-01T00:00:00Z',"
+                 "'2026-12-01T00:00:00Z','kalshi_demo',1797000000)")
+    conn.execute("INSERT INTO market_resolutions(ticker,result,settlement_ts,close_time,"
+                 "source,retrieved_at) VALUES('KXNEW-1','yes','2026-12-28T07:02:19.041592Z',"
+                 "'2026-12-28T07:00:00Z','kalshi_demo',1798000100)")
+    conn.execute("INSERT INTO market_resolutions(ticker,result,source,retrieved_at) "
+                 "VALUES('KXNODATE-1','no','kalshi_demo',1798000100)")
+    conn.commit()
+    plan = settle_from_resolutions(conn, dry_run=True, now_ts=1799000000.0)
+    by_id = {p["trade_id"]: p["action"] for p in plan["planned"]}
+    assert by_id[1] == "SKIP_PREDATES_ORDER"
+    assert by_id[2] == "SETTLE"
+    assert by_id[3] == "SETTLE"  # no evidence ts -> prior behavior preserved
+    applied = settle_from_resolutions(conn, dry_run=False, now_ts=1799000000.0)
+    assert [s["trade_id"] for s in applied["settled"]] == [2, 3]
+    assert conn.execute("SELECT status FROM trades WHERE id=1").fetchone()[0] == "resting"
+    conn.close()
