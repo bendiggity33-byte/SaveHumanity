@@ -12,7 +12,8 @@ This module is the single front door. It is deliberately boring:
   ``data/savehumanity.db`` (+ ``data/savehumanity.sqlite3`` for the ESPN
   finals fallback). Nothing is copied by hand.
 * The run emits a content-addressed payload (``data/roi_rankings__*.json``)
-  whose ``payload_sha256`` fingerprints every number in the report.
+  whose ``payload_sha256`` fingerprints every number in the report (wall-clock
+  and input-file hashes excluded; both recorded in the payload as information).
   ``--check`` recomputes everything and fails loudly if the committed
   artifacts drifted from the committed databases — that is the
   reproducibility gate, and it is wired into CI
@@ -70,8 +71,14 @@ DEFAULT_MD = ROOT / "reports" / "ROI_ANALYSIS.md"
 DEFAULT_CSV = ROOT / "data" / "signal_roi_rankings__sh6cae3694.csv"
 DEFAULT_JSON = ROOT / "data" / "roi_rankings__sh6cae3694.json"
 
-# Fields excluded from the content-addressed payload hash (wall-clock only).
-VOLATILE_KEYS = ("ran_at_epoch", "ran_at_iso")
+# Fields excluded from the content-addressed payload hash. Wall-clock is
+# excluded because it changes on every run; the two input-file hashes are
+# excluded because the canonical DB gains price ticks / ledger rows on every
+# collect commit, which changes its bytes without changing a single consumed
+# row or number. They are still recorded in the payload and printed by the
+# run as informational evidence; pass/fail is the numbers fingerprint —
+# the same contract documented for `savehumanity/signal_roi.py`.
+VOLATILE_KEYS = ("ran_at_epoch", "ran_at_iso", "db_sha256", "finals_sha256")
 
 FEE_RATE = 0.07  # ASSUMED (project frozen assumption); labeled in outputs
 
@@ -89,10 +96,13 @@ def _sha256_file(path: Path) -> str:
 
 
 def payload_fingerprint(payload: dict) -> str:
-    """SHA-256 over the payload with wall-clock fields removed.
+    """SHA-256 over the payload with volatile fields removed.
 
-    Two runs over the same committed databases must produce the same
-    fingerprint; that is what makes the report reproducible end-to-end.
+    Covers every number in the report. Wall-clock fields and the two
+    input-file SHA-256s are excluded (see VOLATILE_KEYS): the committed
+    databases gain bytes on every collect commit without changing any
+    consumed row, and reproducibility must not break on those commits.
+    Input hashes remain recorded in the payload as informational evidence.
     """
     scrubbed = {k: v for k, v in payload.items() if k not in VOLATILE_KEYS}
     blob = json.dumps(scrubbed, sort_keys=True, separators=(",", ":"),
@@ -752,7 +762,7 @@ def render_markdown(payload: dict) -> str:
     A(f"- counts: `{json.dumps(counts, sort_keys=True)}`")
     A(f"- distinct settled games={payload['distinct_settled_games']}, tickers={payload['distinct_settled_tickers']}, wins={payload['wins']}/{counts.get('settled', 0)}")
     A(f"- grid: {g['n_configs']} configs, {g['n_stable']} STABLE, {g['n_net_positive']} net-positive, {g['n_bonferroni_significant']} Bonferroni-significant (α={g['bonferroni_alpha']:.6f})")
-    A(f"- payload sha256 (numbers only, wall-clock excluded): `{payload['payload_sha256']}`")
+    A(f"- payload sha256 (numbers only; wall-clock and input-file hashes excluded, both recorded above for information): `{payload['payload_sha256']}`")
     A("- related frozen artifacts: `reports/SETTLEMENT_REPLAY__sh5b82e809.md`, "
       "`data/settlement_replay__sh5b82e809.json`, `strategies_prereg/SH-5B82E809-SETTLEMENT-REPLAY-v2.json`(+`.sha256`), "
       "`reports/STRATEGY_LEADERBOARD__sh4b843912.md`, `reports/RANKINGS.md`")

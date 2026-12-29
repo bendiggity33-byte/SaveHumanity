@@ -9,6 +9,76 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## ⭐ ROI at a glance — start here (tables first)
+
+**[`ROI_AT_A_GLANCE.md`](ROI_AT_A_GLANCE.md)** is the one-page front door to the
+ROI analysis: simple tables, one identical rule per row, and the exact commands
+to reproduce every number from the committed files (no keys, no network).
+**Kalshi DEMO only.** The honest one-liner: **63 settled signals / 16 games →
+−5.1% ROI (−$1.65 on $32.65 staked, 49.2% win rate, p=0.654) — nothing here is
+a statistically significant edge yet.** The model *did* beat the price on
+calibration (Brier 0.2069 vs 0.2121); fees and paying above the model's edge
+turned the book negative.
+
+| # | Method (one identical rule per row) | n | Net P&L | ROI | Verdict |
+|---|---|---:|---:|---:|---|
+| R5 | One contract per signal, held to settlement, net of published taker fee | 63 | −$1.65 | **−5.1%** | RANKED, not significant |
+| R5 | Same rule, frozen flat-stake snapshot | 51 | — | **−5.2%** | 0/23 groups Bonferroni-significant |
+| R3 | Stored-BET signals, 1-unit staking ladder, held to settlement | 12 bets | +$8.57 | **+27.7%** | Provisional (n=12) |
+| R4 | All settled signals, staking ladder | 24 bets | +$7.34 | **+11.9%** | Diagnostic |
+| R1 | Actual closed demo trades (recorded PnL) | 5 | +$5.95 | **+40.5%** | Realized, n=5 — ranks nothing |
+| R6 | Model-implied × EV, 144-config grid (no outcomes) | 144 configs | — | 120/144 net-positive | Hypotheses, **not profit**; 0 STABLE |
+
+| Rank | Strategy (one-contract rule) | Signals | Win rate | ROI | Verdict |
+|---:|---|---:|---:|---:|---|
+| 1 | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 59 | 49.1% | −5.1% | RANKED (not significant) |
+| 2 | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 4 | 50.0% | −3.7% | NO EVIDENCE |
+
+| Gates passed | n | ROI | | Filter | ROI |
+|---|---:|---:|---|---|---:|
+| 6/10 | 10 | **+6.9%** | | BET (n=12) | **+34.1%** |
+| 8/10 | 16 | −10.7% | | REJECT (n=51) | −10.1% |
+| 7/10 | 28 | −15.8% | | `risk_limits` gate edge | **+44.2 pts** |
+| 9/10 | 8 | **+71.2%** | | `edge_ev` gate edge | **+34.3 pts** |
+| 10/10 | 1 | −100.0% | | `edge_vs_market` gate edge | **−38.8 pts** (redesign) |
+
+**Verify it yourself (exit 0 = match):**
+
+```bash
+python3 -m savehumanity.signal_roi --verify        # recomputes and compares fingerprints
+python -m savehumanity.roi_rank rank --check       # flat-stake ranking vs its manifest
+python3 -m savehumanity.roi_rank__sh6cae3694 --check   # ladder report vs committed payload
+```
+
+Best individual signals by ROI (one-contract rule): #106 +228.4% ($0.29→WIN) ·
+#153/#156 +217.8% · #103/#138/#202 +173.2% · #88 +158.8%. Full tables,
+price bands, per-gate edges, exclusions and the pending queue (160 signals):
+**[`ROI_AT_A_GLANCE.md`](ROI_AT_A_GLANCE.md)** · `reports/SIGNAL_ROI_RANKING.md` ·
+`reports/ROI_ANALYSIS.md` · `reports/ROI_RANKING.md`.
+
+## 2026-12-29 session arena/7e6ad29c-savehumanity (“Kalshi github 4.0”) — ROI tables at the front of the repo + reproducibility repaired
+
+- **New canonical front page `ROI_AT_A_GLANCE.md`** (repo root): the whole ROI
+  analysis as a handful of clear tables — the book at a glance (R1–R6, never
+  blended), model-vs-price calibration, strategies ranked by ROI, gate-count
+  performance, BET/REJECT, price bands, best signals, per-gate ROI edges,
+  exact reproduce commands and fingerprints, and what would change the page.
+- **README now opens with an “ROI at a glance” section** (right after the title)
+  with the same headline tables and the three verify commands — the tables are
+  at the very beginning of the repository, as asked.
+- **Reproducibility repaired:** `savehumanity/roi_rank__sh6cae3694.py` previously
+  included the input-file SHA-256s in `payload_sha256`, so every bot price-time
+  collect commit (DB bytes change, zero numbers change) broke `--check`. The
+  fingerprint is now numbers-only; DB/finals hashes are recorded but
+  informational — the same contract already used by `signal_roi.py`. Artifacts
+  regenerated (fingerprint `79fa3cdd…`); `--check` passes.
+  Numbers were unchanged by the regeneration (63 settled / 16 games / 31 wins).
+- **Regenerated the missing `reports/ROI_RANKING.md`** — the README linked to it
+  but it was never committed; rebuilt deterministically from the frozen
+  snapshot (`roi_rank rank --check` passes).
+- All budgets/gates untouched; no strategy semantics changed; no orders placed;
+  demo-only. Log: `SESSION_LOG__sh4e8a17c2.md`.
+
 ## 2026-12-29 session arena/214a4f89 — **ROI you can read in 60 seconds, and reproduce**
 
 The ask was to make the ROI analysis simple to understand, reproducible, and to rank the
@@ -129,7 +199,9 @@ a hypothesis to test out of sample.
   drift (new workflow `.github/workflows/roi-reproduce__sh6cae3694.yml`;
   bash wrapper `scripts/reproduce_roi.sh`). The payload is content-addressed
   (`payload_sha256`, wall-clock excluded → identical fingerprint on rerun).
-  Current fingerprint `4dca033f…` reproduces exactly: 63 settled / 16 games;
+  Current fingerprint `79fa3cdd…` reproduces exactly: 63 settled / 16 games;
+  the payload hash is numbers-only (wall-clock and input-file SHA-256s are
+  excluded from it — the canonical DB gains ticks every collect commit).
   stored-BET +$8.57 on $30.91 (+27.7%); 144-config grid 0 STABLE / 0
   Bonferroni-significant.
 - **Honest verdict (unchanged, now easier to see)**: nothing is promotable at
@@ -223,7 +295,8 @@ a hypothesis to test out of sample.
   the Actions auth-check workflow with repo secrets — see Issue #37.
 
 ## Start here (new human or agent)
-1. [`SUPREME_MASTER_RESEARCH_LINKS.md`](SUPREME_MASTER_RESEARCH_LINKS.md) — every link, claim board, runbook.
+1. [`ROI_AT_A_GLANCE.md`](ROI_AT_A_GLANCE.md) — the ROI front page: tables first, then the one-command verify.
+2. [`SUPREME_MASTER_RESEARCH_LINKS.md`](SUPREME_MASTER_RESEARCH_LINKS.md) — every link, claim board, runbook.
 2. [`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — main report.
 3. [`reports/SCIENTIFIC_METHOD.md`](reports/SCIENTIFIC_METHOD.md) — hypothesis → falsification criteria.
 4. [`AGENT_COORDINATION.md`](AGENT_COORDINATION.md) — parallel-agent rules (Issues board).

@@ -226,3 +226,11 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Files: `savehumanity/roi_rank__sh6cae3694.py`, `reports/ROI_ANALYSIS.md`, `data/signal_roi_rankings__sh6cae3694.csv`, `data/roi_rankings__sh6cae3694.json`, `scripts/reproduce_roi.sh`, `tests/test_roi_rank__sh6cae3694.py`, `.github/workflows/roi-reproduce__sh6cae3694.yml`, `file_registry.json` (regenerated; stale-drift fix), README/SESSION_LOG/SUGGESTIONS/LIMITATIONS/PROJECT_BOARD/MASTER_LINKS updates.
 - Status: needs-review on PR. Full suite green (1588 passed). Frozen settlement-replay artifacts untouched; no live/demo orders; no credentials used.
 - Follow-ups: canonical-workflow adoption of `roi_rank__sh6cae3694 --check`; fee-schedule verification; re-run frozen replay as settled games accumulate (≥30 games before promotion).
+## Session arena/7e6ad29c-savehumanity (2026-12-29) — Kalshi 4.0: ROI tables at the front of the repo + reproducibility repair
+| ID | Task | Status | Owner session | Files |
+|----|------|--------|---------------|-------|
+| T-7e-1 | Canonical one-page ROI front door with simple tables + one-command reproduce | done; linked from README top | arena/7e6ad29c-savehumanity | `ROI_AT_A_GLANCE.md`, `README.md`, `SUPREME_MASTER_RESEARCH_LINKS.md` |
+| T-7e-2 | Numbers-only payload fingerprint for ladder ROI tool (input DB/finals hashes now informational; mirrors signal_roi.py contract); artifacts regenerated (`79fa3cdd…`), `--check` green | done | arena/7e6ad29c-savehumanity | `savehumanity/roi_rank__sh6cae3694.py`, `reports/ROI_ANALYSIS.md`, `data/roi_rankings__sh6cae3694.json`, `data/signal_roi_rankings__sh6cae3694.csv` |
+| T-7e-3 | Regenerate missing `reports/ROI_RANKING.md` (README linked a non-existent file); `roi_rank rank --check` green | done | arena/7e6ad29c-savehumanity | `reports/ROI_RANKING.md` |
+| T-7e-4 | Registry regenerated; full suite green (incl. 2 registry tests fixed) | done | arena/7e6ad29c-savehumanity | `file_registry.json` |
+| T-7e-5 | OPEN (inherited): ≥30 distinct settled games before any promotion; redesign `edge_vs_market` gate (−38.8 pts ROI edge); verify 7% ASSUMED fee vs published schedule | OPEN | any | ROI_AT_A_GLANCE.md §10 |

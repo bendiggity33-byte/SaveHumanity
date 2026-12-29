@@ -2611,6 +2611,9 @@ _Single entry point to every resource in this project. Each file carries a uniqu
 ## Key entry points
 
 - `README.md` — start here
+- `ROI_AT_A_GLANCE.md` — ROI front page: simple tables, one-command reproduce (2026-12-29, arena/7e6ad29c)
+- `reports/ROI_BOTTOM_LINE.md` · `reports/SIGNAL_ROI_RANKING.md` · `reports/ROI_ANALYSIS.md` · `reports/ROI_RANKING.md` — the four ROI reports (never blended; see ROI_AT_A_GLANCE.md §1)
+- `docs/ROI_IN_60_SECONDS.md` — ROI method, fees, limits
 - `reports/` — TRADE ANALYSIS & STRATEGY RESEARCH (unique-id filename above)
 - `docs/index.html` — dashboard (projection vs bet surfaces)
 - `data/strategies/` — frozen pre-registrations
