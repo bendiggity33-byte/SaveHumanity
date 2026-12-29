@@ -327,7 +327,8 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
         summary["errors"].append(f"price move audit: {e}")
     try:
         from .weather_normals import import_normals_jsonl
-        _n = import_normals_jsonl(conn, root / "data" / "weather_normals__sh4c8a1f2e.jsonl")
+        _n = import_normals_jsonl(
+            conn, artifact_root / "data" / "weather_normals__sh4c8a1f2e.jsonl")
         if _n:
             summary["weather_normals_imported"] = _n
     except Exception as e:  # noqa: BLE001
