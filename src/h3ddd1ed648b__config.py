@@ -18,12 +18,18 @@ CONFIG_DIR = PROJECT_ROOT / "config"
 # Kalshi DEMO ONLY. Real-money hosts are refused by the client module.
 # ---------------------------------------------------------------------------
 KALSHI_DEMO_REST_BASE = "https://external-api.demo.kalshi.co/trade-api/v2"
+KALSHI_DEMO_READ_REST_BASE = os.environ.get(
+    "KALSHI_DEMO_READ_BASE_URL",
+    os.environ.get("KALSHI_READ_BASE", "https://external-api-read.demo.kalshi.co/trade-api/v2"),
+)
 KALSHI_DEMO_REST_ALT = "https://demo-api.kalshi.co/trade-api/v2"
 # Read-only market-data base: Kalshi moved public GET endpoints here
 # (HTTP 410 read_endpoint_moved, 2026-12-29; session sh73ffd36c — same fix
 # as canonical savehumanity/config.KALSHI_DEMO_READ_BASE_URLS). Orders must
 # never be sent to this host.
-KALSHI_DEMO_READ_BASE = "https://external-api-read.demo.kalshi.co/trade-api/v2"
+# Backwards-compatible alias; both names must honor the same environment
+# override and exact demo-host policy.
+KALSHI_DEMO_READ_BASE = KALSHI_DEMO_READ_REST_BASE
 KALSHI_DEMO_WS = "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2"
 KALSHI_DEMO_WS_ALT = "wss://demo-api.kalshi.co/trade-api/ws/v2"
 KALSHI_KEY_ID_ENV = "KALSHI_KEY_ID"
@@ -93,6 +99,7 @@ OFFICIAL_SOURCES = {
     "nws_weather": "https://api.weather.gov",
     "noaa": "https://www.noaa.gov",
     "kalshi_demo": KALSHI_DEMO_REST_BASE,
+    "kalshi_demo_read": KALSHI_DEMO_READ_REST_BASE,
     "espn": "https://www.espn.com",
     "basketball_reference": "https://www.basketball-reference.com",
 }

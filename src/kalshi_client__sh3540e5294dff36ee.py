@@ -13,16 +13,32 @@ Demo WS: wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2
 """
 from __future__ import annotations
 import base64, hashlib, json, os, subprocess, tempfile, time, urllib.request, urllib.error, uuid
+from urllib.parse import urlparse
 
+DEMO_READ_BASES = ["https://external-api-read.demo.kalshi.co/trade-api/v2",
+                   "https://demo-api.kalshi.co/trade-api/v2"]
 DEMO_BASES = ["https://external-api.demo.kalshi.co/trade-api/v2",
               "https://demo-api.kalshi.co/trade-api/v2"]
 DEMO_WS = "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2"
 NS = uuid.UUID("12345678-1234-5678-1234-567812345678")  # project namespace for client_order_id
 
 def assert_demo_base(base):
-    if "demo" not in base:
+    parsed = urlparse(base)
+    if (parsed.scheme != "https" or parsed.hostname not in {
+            "external-api.demo.kalshi.co", "external-api-read.demo.kalshi.co",
+            "demo-api.kalshi.co"} or parsed.username is not None
+            or parsed.password is not None or parsed.query or parsed.fragment
+            or parsed.port not in (None, 443)
+            or parsed.path.rstrip("/") not in {"", "/trade-api/v2"}):
         raise ValueError(f"REFUSING non-demo base URL: {base}. This system is demo-only.")
     return base.rstrip("/")
+
+
+def _assert_role(base, hosts, role):
+    value = assert_demo_base(base)
+    if urlparse(value).hostname not in hosts:
+        raise ValueError(f"REFUSING non-{role} Kalshi demo base URL: {base}")
+    return value
 
 def client_order_id(signal_key):
     """Deterministic idempotency key: same signal -> same order id forever."""
@@ -71,8 +87,14 @@ def sign_request(key_id, private_key_pem, timestamp_ms, method, path):
         return _sign_openssl(msg, private_key_pem)
 
 class KalshiDemoClient:
-    def __init__(self, base=None, key_id=None, private_key_pem=None, timeout=20):
-        self.base = assert_demo_base(base or os.environ.get("KALSHI_BASE", DEMO_BASES[0]))
+    def __init__(self, base=None, key_id=None, private_key_pem=None, timeout=20, read_base=None):
+        self.base = _assert_role(
+            base or os.environ.get("KALSHI_BASE", DEMO_BASES[0]),
+            {"external-api.demo.kalshi.co", "demo-api.kalshi.co"}, "trade")
+        self.read_base = _assert_role(
+            read_base or os.environ.get("KALSHI_DEMO_READ_BASE_URL")
+            or os.environ.get("KALSHI_READ_BASE", DEMO_READ_BASES[0]),
+            {"external-api-read.demo.kalshi.co", "demo-api.kalshi.co"}, "read")
         self.key_id = key_id or os.environ.get("KALSHI_KEY_ID")
         pk = private_key_pem or os.environ.get("KALSHI_PRIVATE_KEY", "")
         self.private_key_pem = pk.replace("\\n", "\n") if pk else None
@@ -84,25 +106,37 @@ class KalshiDemoClient:
             if not (self.key_id and self.private_key_pem):
                 raise RuntimeError("Missing KALSHI_KEY_ID / KALSHI_PRIVATE_KEY (set as GitHub Actions secrets).")
             ts = str(int(time.time() * 1000))
-            h["KALSHI-ACCESS-KEY-ID"] = self.key_id
+            h["KALSHI-ACCESS-KEY"] = self.key_id
             h["KALSHI-ACCESS-TIMESTAMP"] = ts
             h["KALSHI-ACCESS-SIGNATURE"] = sign_request(self.key_id, self.private_key_pem, ts, method, path_no_query)
         return h
 
     def request(self, method, path, params=None, body=None, signed=False):
-        url = self.base + path
-        if params:
-            from urllib.parse import urlencode
-            url += "?" + urlencode({k: v for k, v in params.items() if v is not None})
-        data = json.dumps(body).encode() if body is not None else None
-        req = urllib.request.Request(url, data=data, method=method,
-                                       headers=self._headers(method, path, signed=signed))
-        try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as r:
-                return json.loads(r.read().decode() or "{}")
-        except urllib.error.HTTPError as e:
-            detail = e.read().decode(errors="replace")[:500]
-            raise RuntimeError(f"Kalshi demo API {method} {path} -> HTTP {e.code}: {detail}") from e
+        is_get = method.upper() == "GET"
+        base = self.read_base if is_get else self.base
+        moved_fallback = False
+        while True:
+            url = base + path
+            if params:
+                from urllib.parse import urlencode
+                url += "?" + urlencode({k: v for k, v in params.items() if v is not None})
+            data = json.dumps(body).encode() if body is not None else None
+            # Sign the full API path, never the query string.  The hostname
+            # changes between read and trade hosts, but this path does not.
+            sign_path = urlparse(url).path
+            req = urllib.request.Request(url, data=data, method=method.upper(),
+                                         headers=self._headers(method, sign_path, signed=signed))
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                    return json.loads(r.read().decode() or "{}")
+            except urllib.error.HTTPError as e:
+                detail = e.read().decode(errors="replace")[:500]
+                if (is_get and e.code == 410 and not moved_fallback
+                        and base != DEMO_READ_BASES[0] and "read_endpoint_moved" in detail.lower()):
+                    moved_fallback = True
+                    base = DEMO_READ_BASES[0]
+                    continue
+                raise RuntimeError(f"Kalshi demo API {method} {path} -> HTTP {e.code}: {detail}") from e
 
     # --- public (no auth) ---
     def list_markets(self, **params): return self.request("GET", "/markets", params=params)

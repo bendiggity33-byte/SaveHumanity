@@ -30,31 +30,54 @@ class KalshiError(RuntimeError):
 
 
 class KalshiDemoClient:
-    def __init__(self, base=None, timeout=20):
+    def __init__(self, base=None, timeout=20, read_base=None):
         self.base = (base or C.KALSHI_DEMO_BASES[0]).rstrip("/")
         C.assert_demo_only(self.base)
+        if urllib.parse.urlparse(self.base).hostname not in {
+                "external-api.demo.kalshi.co", "demo-api.kalshi.co"}:
+            raise KalshiError("refusing the read-only host for mutations")
+        configured_read = read_base or C.KALSHI_DEMO_READ_BASE
+        if not read_base and urllib.parse.urlparse(self.base).hostname == "demo-api.kalshi.co":
+            configured_read = self.base
+        self.read_base = configured_read.rstrip("/")
+        C.assert_demo_only(self.read_base)
+        if urllib.parse.urlparse(self.read_base).hostname not in {
+                "external-api-read.demo.kalshi.co", "demo-api.kalshi.co"}:
+            raise KalshiError("refusing a trading-only host for REST reads")
         self.timeout = timeout
         self.key_id = C.kalshi_key_id()
         self.pem = C.kalshi_private_key_pem()
 
     # -- transport ---------------------------------------------------------
     def _request(self, method, path, params=None, body=None, signed=False):
-        qs = urllib.parse.urlencode(params) if params else ""
-        url = f"{self.base}{path}" + (f"?{qs}" if qs else "")
-        data = json.dumps(body).encode() if body is not None else None
-        headers = {"Accept": "application/json", "User-Agent": "SaveHumanity-SH2/1.0 demo-research"}
-        if signed:
-            if not self.key_id or not self.pem:
-                raise KalshiError("missing KALSHI_KEY_ID / KALSHI_PRIVATE_KEY (cannot sign)")
-            headers.update(E.kalshi_sign(self.key_id, self.pem, str(int(time.time() * 1000)),
-                                         method, path))
-        req = urllib.request.Request(url, data=data, headers=headers, method=method)
-        try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as r:
-                return json.loads(r.read().decode("utf-8") or "{}")
-        except urllib.error.HTTPError as ex:
-            payload = ex.read().decode("utf-8", "replace")[:500]
-            raise KalshiError(f"HTTP {ex.code} {method} {path}: {payload}") from ex
+        is_get = method.upper() == "GET"
+        base = self.read_base if is_get else self.base
+        moved_fallback = False
+        while True:
+            qs = urllib.parse.urlencode(params) if params else ""
+            url = f"{base}{path}" + (f"?{qs}" if qs else "")
+            data = json.dumps(body).encode() if body is not None else None
+            headers = {"Accept": "application/json", "User-Agent": "SaveHumanity-SH2/1.0 demo-research"}
+            if signed:
+                if not self.key_id or not self.pem:
+                    raise KalshiError("missing KALSHI_KEY_ID / KALSHI_PRIVATE_KEY (cannot sign)")
+                # Sign the complete API path, excluding the query string.
+                sign_path = urllib.parse.urlparse(url).path
+                headers.update(E.kalshi_sign(self.key_id, self.pem, str(int(time.time() * 1000)),
+                                             method, sign_path))
+            req = urllib.request.Request(url, data=data, headers=headers, method=method.upper())
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                    return json.loads(r.read().decode("utf-8") or "{}")
+            except urllib.error.HTTPError as ex:
+                payload = ex.read().decode("utf-8", "replace")[:500]
+                if (is_get and ex.code == 410 and not moved_fallback
+                        and base != C.KALSHI_DEMO_READ_BASE
+                        and "read_endpoint_moved" in payload.lower()):
+                    moved_fallback = True
+                    base = C.KALSHI_DEMO_READ_BASE
+                    continue
+                raise KalshiError(f"HTTP {ex.code} {method} {path}: {payload}") from ex
 
     # -- public reads -------------------------------------------------------
     def exchange_status(self):

@@ -7,10 +7,14 @@ from dataclasses import dataclass, field
 
 # --- Kalshi DEMO only. Never point these at the production host. ---
 KALSHI_DEMO_REST = "https://external-api.demo.kalshi.co/trade-api/v2"
+KALSHI_DEMO_READ_REST = "https://external-api-read.demo.kalshi.co/trade-api/v2"
 KALSHI_DEMO_REST_ALT = "https://demo-api.kalshi.co/trade-api/v2"
 KALSHI_DEMO_WS = "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2"
 KALSHI_DEMO_WS_ALT = "wss://demo-api.kalshi.co/trade-api/ws/v2"
-DEMO_ONLY_HOSTS = ("demo.kalshi.co",)
+DEMO_ONLY_HOSTS = (
+    "external-api.demo.kalshi.co", "external-api-read.demo.kalshi.co",
+    "demo-api.kalshi.co", "external-api-ws.demo.kalshi.co",
+)
 
 # --- Validation gates: 10 per event. A trade may be placed when at
 # least `required_gate_fraction` of applicable gates pass. Per project

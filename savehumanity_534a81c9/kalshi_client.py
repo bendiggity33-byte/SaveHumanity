@@ -33,7 +33,8 @@ from datetime import datetime, timezone
 from typing import Any
 from urllib.parse import urlparse
 
-from .config import KalshiConfig, assert_demo_url
+from .config import (DEMO_READ_BASE, KalshiConfig, assert_demo_read_base,
+                     assert_demo_trade_base, assert_demo_url)
 from .signing import SigningUnavailable, auth_headers, load_private_key
 
 
@@ -51,7 +52,12 @@ def _path_of(full_url: str) -> str:
 class KalshiDemoClient:
     def __init__(self, config: KalshiConfig | None = None, timeout_s: float = 20.0):
         self.config = config or KalshiConfig.from_env()
-        assert_demo_url(self.config.rest_base)
+        # Keep the configured mutation destination and the dedicated read
+        # destination independent.  Role checks reject a read-only host for
+        # writes (and a trading-only host for reads) before transport.
+        self.trade_base = assert_demo_trade_base(self.config.rest_base)
+        self.read_base = assert_demo_read_base(
+            getattr(self.config, "read_rest_base", None) or DEMO_READ_BASE)
         assert_demo_url(self.config.ws_url)
         self.timeout_s = timeout_s
         self._private_key = None
@@ -59,28 +65,41 @@ class KalshiDemoClient:
     # -- transport ---------------------------------------------------------
     def _request(self, method: str, path: str, params: dict | None = None,
                  json_body: dict | None = None, auth: bool = False) -> dict:
-        url = self.config.rest_base.rstrip("/") + path
-        if params:
-            url += "?" + urllib.parse.urlencode(params)
-        assert_demo_url(url)
-        headers = {"Accept": "application/json"}
-        if auth:
-            if not self.config.has_credentials:
-                raise SigningUnavailable(
-                    "No KALSHI_KEY_ID / KALSHI_PRIVATE_KEY configured; "
-                    "authenticated demo calls unavailable (continuing offline).")
-            if self._private_key is None:
-                self._private_key = load_private_key(self.config.private_key_pem)
-            headers.update(auth_headers(self.config.key_id, self._private_key,
-                                        method, _path_of(url)))
-        data = json.dumps(json_body).encode("utf-8") if json_body is not None else None
-        req = urllib.request.Request(url, data=data, headers=headers, method=method)
-        try:
-            with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
-                return json.loads(resp.read().decode("utf-8"))
-        except urllib.error.HTTPError as e:
-            body = e.read().decode("utf-8", "replace")
-            raise KalshiApiError(e.code, body, url) from e
+        is_get = method.upper() == "GET"
+        base = self.read_base if is_get else self.trade_base
+        moved_fallback = False
+        while True:
+            url = base + path
+            if params:
+                url += "?" + urllib.parse.urlencode(params)
+            assert_demo_url(url)
+            headers = {"Accept": "application/json"}
+            if auth:
+                if not self.config.has_credentials:
+                    raise SigningUnavailable(
+                        "No KALSHI_KEY_ID / KALSHI_PRIVATE_KEY configured; "
+                        "authenticated demo calls unavailable (continuing offline).")
+                if self._private_key is None:
+                    self._private_key = load_private_key(self.config.private_key_pem)
+                # _path_of(url) is the full /trade-api/v2 path and excludes
+                # the query string, exactly as required by Kalshi.
+                headers.update(auth_headers(self.config.key_id, self._private_key,
+                                            method, _path_of(url)))
+            data = json.dumps(json_body).encode("utf-8") if json_body is not None else None
+            req = urllib.request.Request(url, data=data, headers=headers, method=method.upper())
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+                    return json.loads(resp.read().decode("utf-8"))
+            except urllib.error.HTTPError as e:
+                body = e.read().decode("utf-8", "replace")
+                # Migration fallback is deliberately GET-only.  It never
+                # resubmits an order or any other mutation after an error.
+                if (is_get and e.code == 410 and not moved_fallback
+                        and base != DEMO_READ_BASE and "read_endpoint_moved" in body.lower()):
+                    moved_fallback = True
+                    base = DEMO_READ_BASE
+                    continue
+                raise KalshiApiError(e.code, body, url) from e
 
     # -- public (no auth needed) -------------------------------------------
     def get_markets(self, **params: Any) -> dict:

@@ -32,7 +32,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from urllib.parse import quote
 
-from .config import KALSHI_DEMO_BASE_URLS
+from .config import KALSHI_DEMO_READ_BASE_URLS
 from .kalshi_client import KalshiClient, KalshiError
 
 RESULT_PATH = os.path.join("data", "category_probe", "category_probe__sh41d75d7f.json")
@@ -376,7 +376,7 @@ def _append_history(result: dict, path: str) -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--base-url", default=KALSHI_DEMO_BASE_URLS[0])
+    ap.add_argument("--base-url", default=KALSHI_DEMO_READ_BASE_URLS[0])
     ap.add_argument("--out", default=RESULT_PATH)
     ap.add_argument("--history", default=HISTORY_PATH)
     ap.add_argument("--report", default=REPORT_PATH)

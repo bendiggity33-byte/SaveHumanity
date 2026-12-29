@@ -354,7 +354,7 @@ def render_markdown(payload: dict) -> str:
         f"(settled demo trades: {payload['settled_trades']})._",
         "",
         "> **How to read ROI here:** with settled_n="
-        f"{payload['settled_trades']}, counterfactual ROI is ",
+        f"{payload['settled_trades']}, counterfactual ROI is",
         "> **model-implied expected ROI** at frozen model probabilities (plus a",
         "> mark-to-market column at latest usable prices). It ranks hypotheses;",
         "> it is not realized profit. Realized ROI only exists in the ledger",

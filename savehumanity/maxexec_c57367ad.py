@@ -234,8 +234,8 @@ def kalshi_demo_auth_check(root: Path) -> dict:
     priv = os.environ.get("KALSHI_PRIVATE_KEY", "")
     result["credentials_present"] = bool(key_id and priv)
     # 1) unauthenticated public probe (proves egress + demo host reachability)
-    # GET probe must use the demo READ host (2026-12-24 split; trading host
-    # returns 410 read_endpoint_moved for GETs since 2026-12-28).
+    # Kalshi requires all REST GETs (including this public probe) on the read
+    # host; order placement remains on external-api.demo.kalshi.co.
     probe_url = "https://external-api-read.demo.kalshi.co/trade-api/v2/markets?limit=1"
     try:
         req = urllib.request.Request(probe_url, headers={"Accept": "application/json"})
@@ -248,11 +248,15 @@ def kalshi_demo_auth_check(root: Path) -> dict:
     # 2) signed read-only check via the canonical demo-only client
     if result["credentials_present"]:
         try:
-            from .kalshi_client import KalshiDemoClient
-            from .signing import normalize_pem
-            client = KalshiDemoClient(key_id=key_id,
-                                      private_key_pem=normalize_pem(priv))
-            result["signed_check"] = client.auth_check()
+            from .kalshi_client import KalshiClient
+            client = KalshiClient(key_id=key_id, private_key_pem=priv)
+            auth = client.auth_check()
+            result["signed_check"] = {
+                "ok": bool(auth.get("authenticated")),
+                "balance": auth.get("balance"),
+                "read_base": client.read_base_url,
+                "trade_base": client.trade_base_url,
+            }
         except Exception as exc:
             result["signed_check"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
     else:
@@ -281,12 +285,11 @@ def try_place_demo_order(*, ticker, side_yes: bool, price, contracts,
     priv = os.environ.get("KALSHI_PRIVATE_KEY", "")
     if key_id and priv and contracts >= 1:
         try:
-            from .kalshi_client import KalshiDemoClient
-            from .signing import normalize_pem
-            client = KalshiDemoClient(key_id=key_id, private_key_pem=normalize_pem(priv))
+            from .kalshi_client import KalshiClient
+            client = KalshiClient(key_id=key_id, private_key_pem=priv)
             resp = client.place_order(ticker=ticker, action="buy",
                                       side="yes" if side_yes else "no",
-                                      count=int(contracts), price_dollars=float(price),
+                                      count=int(contracts), yes_price_dollars=float(price),
                                       client_order_id=client_order_id)
             return {"status": "PLACED_DEMO", "client_order_id": client_order_id,
                     "response": resp}

@@ -15,14 +15,26 @@ AND secrets are present AND host is demo.
 from __future__ import annotations
 import base64, hashlib, json, os, subprocess, tempfile, time, urllib.request, urllib.error, uuid
 from urllib.parse import urlparse
-from .config import DEMO_REST_BASE, ALLOWED_HOSTS, LIVE_DEMO_TRADING
+from .config import DEMO_READ_BASE, DEMO_REST_BASE, ALLOWED_HOSTS, LIVE_DEMO_TRADING
 
 class KalshiError(RuntimeError): pass
 
 def assert_demo_host(base_url: str):
-    host = urlparse(base_url).hostname or ""
-    if host not in ALLOWED_HOSTS:
-        raise KalshiError(f"REFUSED non-demo host {host!r}. Demo-only system; allowed={sorted(ALLOWED_HOSTS)}")
+    parsed = urlparse(base_url)
+    host = parsed.hostname or ""
+    if (parsed.scheme != "https" or host not in ALLOWED_HOSTS
+            or parsed.username is not None or parsed.password is not None
+            or parsed.query or parsed.fragment or parsed.port not in (None, 443)
+            or parsed.path.rstrip("/") not in {"", "/trade-api/v2"}):
+        raise KalshiError(f"REFUSED non-demo REST base {base_url!r}. Demo-only system; allowed={sorted(ALLOWED_HOSTS)}")
+    return base_url.rstrip("/")
+
+
+def _assert_role_base(base_url: str, hosts: set[str], role: str) -> str:
+    value = assert_demo_host(base_url)
+    if (urlparse(value).hostname or "") not in hosts:
+        raise KalshiError(f"REFUSED non-{role} Kalshi demo base {value!r}")
+    return value
 
 def _sign_openssl(message: str, pem: str) -> bytes:
     with tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False) as kf: kf.write(pem); kpath = kf.name
@@ -65,32 +77,44 @@ def sign_request(key_id: str, pem: str, method: str, path_without_query: str, ti
             "KALSHI-ACCESS-SIGNATURE": base64.b64encode(sig).decode()}
 
 class KalshiDemoClient:
-    def __init__(self, base_url: str = DEMO_REST_BASE, key_id: str | None = None, private_pem: str | None = None):
-        assert_demo_host(base_url)
-        self.base = base_url.rstrip("/")
+    def __init__(self, base_url: str = DEMO_REST_BASE, key_id: str | None = None,
+                 private_pem: str | None = None, read_base_url: str = DEMO_READ_BASE):
+        self.base = _assert_role_base(
+            base_url, {"external-api.demo.kalshi.co", "demo-api.kalshi.co"}, "trade")
+        self.read_base = _assert_role_base(
+            read_base_url, {"external-api-read.demo.kalshi.co", "demo-api.kalshi.co"}, "read")
         self.key_id = key_id or os.environ.get("KALSHI_KEY_ID")
         pem = private_pem or os.environ.get("KALSHI_PRIVATE_KEY")
         self.pem = pem.replace("\\n", "\n") if pem else None  # Actions secret may be escaped
         self.authenticated = bool(self.key_id and self.pem)
     # ---- transport ----
     def _request(self, method: str, path: str, body: dict | None = None, auth: bool = False, timeout: float = 20) -> dict:
-        url = self.base + path
-        full = urlparse(url); sign_path = full.path  # excludes query by construction
-        headers = {"Accept": "application/json", "Content-Type": "application/json"}
-        if auth:
-            if not self.authenticated:
-                raise KalshiError("No KALSHI_KEY_ID/KALSHI_PRIVATE_KEY configured (set GitHub Actions secrets). Read-only public calls still work.")
-            headers.update(sign_request(self.key_id, self.pem, method, sign_path))
-        data = json.dumps(body).encode() if body is not None else None
-        req = urllib.request.Request(url, data=data, headers=headers, method=method.upper())
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return json.loads(r.read().decode() or "{}")
-        except urllib.error.HTTPError as e:
-            detail = e.read().decode()[:500]
-            raise KalshiError(f"HTTP {e.code} {method} {path}: {detail}") from e
-        except Exception as e:  # connection failures are logged by caller, never fatal to whole run
-            raise KalshiError(f"Connection failed {method} {path}: {e}") from e
+        is_get = method.upper() == "GET"
+        base = self.read_base if is_get else self.base
+        moved_fallback = False
+        while True:
+            url = base + path
+            full = urlparse(url); sign_path = full.path  # excludes query by construction
+            headers = {"Accept": "application/json", "Content-Type": "application/json"}
+            if auth:
+                if not self.authenticated:
+                    raise KalshiError("No KALSHI_KEY_ID/KALSHI_PRIVATE_KEY configured (set GitHub Actions secrets). Read-only public calls still work.")
+                headers.update(sign_request(self.key_id, self.pem, method, sign_path))
+            data = json.dumps(body).encode() if body is not None else None
+            req = urllib.request.Request(url, data=data, headers=headers, method=method.upper())
+            try:
+                with urllib.request.urlopen(req, timeout=timeout) as r:
+                    return json.loads(r.read().decode() or "{}")
+            except urllib.error.HTTPError as e:
+                detail = e.read().decode()[:500]
+                if (is_get and e.code == 410 and not moved_fallback
+                        and base != DEMO_READ_BASE and "read_endpoint_moved" in detail.lower()):
+                    moved_fallback = True
+                    base = DEMO_READ_BASE
+                    continue
+                raise KalshiError(f"HTTP {e.code} {method} {path}: {detail}") from e
+            except Exception as e:  # connection failures are logged by caller, never fatal to whole run
+                raise KalshiError(f"Connection failed {method} {path}: {e}") from e
     # ---- public reads (no auth) ----
     def exchange_status(self): return self._request("GET", "/exchange/status")
     def get_series(self, ticker): return self._request("GET", f"/series/{ticker}")

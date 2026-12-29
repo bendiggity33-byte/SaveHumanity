@@ -8,8 +8,13 @@ Safety invariants enforced in code, not just documented:
 - duplicate suppression via deterministic client_order_id + ledger check.
 """
 import os
+from urllib.parse import urlparse
 
 # --- Kalshi DEMO endpoints (never api.elections.kalshi.com / production) ---
+KALSHI_DEMO_READ_BASE = os.environ.get(
+    "KALSHI_DEMO_READ_BASE_URL",
+    os.environ.get("KALSHI_READ_BASE", "https://external-api-read.demo.kalshi.co/trade-api/v2"),
+)
 KALSHI_DEMO_BASES = [
     "https://external-api.demo.kalshi.co/trade-api/v2",
     "https://demo-api.kalshi.co/trade-api/v2",
@@ -89,5 +94,15 @@ def trading_enabled() -> bool:
 
 
 def assert_demo_only(base: str) -> None:
-    if any(p in base for p in PRODUCTION_MARKERS) or "demo" not in base:
+    parsed = urlparse(base)
+    host = (parsed.hostname or "").lower()
+    allowed = {"external-api.demo.kalshi.co", "external-api-read.demo.kalshi.co",
+               "demo-api.kalshi.co", "external-api-ws.demo.kalshi.co"}
+    valid_path = (parsed.path.rstrip("/") in {"", "/trade-api/v2", "/trade-api/ws/v2"}
+                  or parsed.path.startswith("/trade-api/v2/")
+                  or parsed.path.startswith("/trade-api/ws/v2/"))
+    if (any(p in base for p in PRODUCTION_MARKERS) or parsed.scheme not in {"https", "wss"}
+            or host not in allowed or not valid_path or parsed.username is not None
+            or parsed.password is not None or parsed.fragment
+            or parsed.port not in (None, 443)):
         raise RuntimeError(f"REFUSED non-demo Kalshi base URL: {base!r} (demo-only invariant)")

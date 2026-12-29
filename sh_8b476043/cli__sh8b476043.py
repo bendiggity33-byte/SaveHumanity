@@ -19,7 +19,7 @@ from .report__sh8b476043 import (build_payload, render_daily_slate,
                                  render_dashboard_html, render_trade_report)
 
 ROOT = Path(__file__).resolve().parent.parent
-DEMO_PUBLIC_URL = "https://external-api.demo.kalshi.co/trade-api/v2/markets?limit=1"
+DEMO_PUBLIC_URL = "https://external-api-read.demo.kalshi.co/trade-api/v2/markets?limit=1"
 
 
 def auth_probe(timeout_s=15):

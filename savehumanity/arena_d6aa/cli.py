@@ -40,7 +40,7 @@ def get_store(settings):
 
 def cmd_auth_check(args):
     settings = Settings.from_env()
-    log(f"Kalshi DEMO base: {settings.http_base}")
+    log(f"Kalshi DEMO trade/base: {settings.http_base}; read: {settings.read_http_base}")
     if not settings.has_credentials:
         log("!! KALSHI_KEY_ID / KALSHI_PRIVATE_KEY not set in this environment. "
             "Set them as GitHub Actions secrets (repo Settings → Secrets → Actions) and the "

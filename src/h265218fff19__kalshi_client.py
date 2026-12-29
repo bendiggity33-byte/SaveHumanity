@@ -26,6 +26,7 @@ except ImportError:  # pragma: no cover
 
 from h3ddd1ed648b__config import (
     KALSHI_DEMO_READ_BASE,
+    KALSHI_DEMO_READ_REST_BASE,
     KALSHI_DEMO_REST_BASE,
     KALSHI_DEMO_WS,
     KALSHI_KEY_ID_ENV,
@@ -33,18 +34,12 @@ from h3ddd1ed648b__config import (
     env,
 )
 
-# Exact demo hostnames (REST trade, REST read-only, WS). Session sh73ffd36c:
-# read host added for the HTTP 410 read_endpoint_moved migration; the guard
-# below now compares the parsed hostname exactly instead of a substring
-# (substring matching would also accept lookalike hosts).
-DEMO_HOSTS = (
-    "demo.kalshi.co",
-    "external-api.demo.kalshi.co",
-    "external-api-read.demo.kalshi.co",
+DEMO_HOSTS = {
+    "demo.kalshi.co", "external-api.demo.kalshi.co",
+    "external-api-read.demo.kalshi.co", "demo-api.kalshi.co",
     "external-api-ws.demo.kalshi.co",
-    "demo-api.kalshi.co",
-)
-READ_HOSTS = ("external-api-read.demo.kalshi.co",)
+}
+READ_HOSTS = {"external-api-read.demo.kalshi.co"}
 
 
 def _normalise_pem(value: str) -> str:
@@ -118,14 +113,13 @@ def describe_key_material(key_material: str) -> dict:
 
 
 def _is_demo_url(url: str) -> bool:
-    """Exact-hostname demo check (session sh73ffd36c hardened the previous
-    substring check, which accepted lookalikes such as
-    ``external-api.demo.kalshi.co.evil.example``)."""
-    from urllib.parse import urlparse
-
+    from urllib.parse import urlsplit
     try:
-        return urlparse(url).hostname in DEMO_HOSTS
-    except Exception:
+        parsed = urlsplit(url)
+        return (parsed.scheme in {"https", "wss"} and parsed.hostname in DEMO_HOSTS
+                and parsed.username is None and parsed.password is None
+                and not parsed.fragment and parsed.port in (None, 443))
+    except (TypeError, ValueError):
         return False
 
 
@@ -141,10 +135,19 @@ class KalshiDemoClient:
     _signer: Any = field(default=None, repr=False)
 
     force_simulated: bool = False
+    read_base_url: str = KALSHI_DEMO_READ_REST_BASE
 
     def __post_init__(self) -> None:
-        if not _is_demo_url(self.base_url) or not _is_demo_url(self.ws_url):
+        if not _is_demo_url(self.base_url) or not _is_demo_url(self.ws_url) \
+                or not _is_demo_url(self.read_base_url):
             raise ValueError("Refusing non-demo Kalshi host. Demo-only policy.")
+        from urllib.parse import urlsplit
+        trade_host = urlsplit(self.base_url).hostname
+        read_host = urlsplit(self.read_base_url).hostname
+        if trade_host not in {"external-api.demo.kalshi.co", "demo-api.kalshi.co"}:
+            raise ValueError("Refusing the read-only host for mutations.")
+        if read_host not in {"external-api-read.demo.kalshi.co", "demo-api.kalshi.co"}:
+            raise ValueError("Refusing a trading-only host for REST reads.")
         if self.force_simulated:
             self.simulated = True
             return
@@ -162,52 +165,81 @@ class KalshiDemoClient:
         signature = self._signer.sign(message.encode())
         return base64.b64encode(signature).decode()
 
-    def _signing_path(self, path: str) -> str:
-        """Kalshi signs the FULL request path, including the /trade-api/v2 prefix
-        and any query string. Signing the bare endpoint is the classic 401
-        INCORRECT_API_KEY_SIGNATURE cause.
-        """
+    def _signing_path(self, path: str, base_url: str | None = None) -> str:
+        """Sign the full API path, including /trade-api/v2 and excluding query."""
         from urllib.parse import urlsplit
+        parts = urlsplit((base_url or self.base_url) + path.split("?", 1)[0])
+        return parts.path
 
-        parts = urlsplit(self.base_url + path)
-        return parts.path + (f"?{parts.query}" if parts.query else "")
-
-    def _headers(self, method: str, path: str) -> dict:
+    def _headers(self, method: str, path: str, base_url: str | None = None) -> dict:
         ts = int(time.time() * 1000)
         return {
             "KALSHI-ACCESS-KEY": self.key_id,
             "KALSHI-ACCESS-TIMESTAMP": str(ts),
-            "KALSHI-ACCESS-SIGNATURE": self._sign(ts, method, self._signing_path(path)),
+            "KALSHI-ACCESS-SIGNATURE": self._sign(ts, method, self._signing_path(path, base_url)),
             "Content-Type": "application/json",
         }
 
     # -- REST ------------------------------------------------------------
+    @staticmethod
+    def _request_base(base: str, is_get: bool) -> str:
+        """Validate an exact demo URL and its read/write role."""
+        from urllib.parse import urlsplit
+
+        if not _is_demo_url(base):
+            raise ValueError("refusing non-demo Kalshi host")
+        host = urlsplit(base).hostname
+        read_hosts = READ_HOSTS | {"demo-api.kalshi.co"}
+        trade_hosts = {"external-api.demo.kalshi.co", "demo-api.kalshi.co"}
+        if is_get:
+            if host not in read_hosts:
+                raise ValueError("refusing a trading-only host for REST reads")
+        elif host not in trade_hosts:
+            raise ValueError("refusing to send an order/write to the read-only Kalshi host")
+        return base
+
     def _request(self, method: str, path: str, payload: Optional[dict] = None,
                  base_url: Optional[str] = None) -> dict:
         if self.simulated:
             return {"simulated": True, "path": path, "payload": payload or {}}
+        is_get = method.upper() == "GET"
+        if base_url is not None:
+            requested = self._request_base(base_url, is_get=False) if not is_get else None
+            if is_get:
+                # A legacy trade anchor is translated to its read counterpart;
+                # an explicit read/shared base remains exactly as requested.
+                from urllib.parse import urlsplit
+                host = urlsplit(base_url).hostname if _is_demo_url(base_url) else None
+                if host in READ_HOSTS or host == "demo-api.kalshi.co":
+                    requested = self._request_base(base_url, True)
+                elif host == "external-api.demo.kalshi.co":
+                    requested = self._request_base(self.read_base_url, True)
+                else:
+                    raise ValueError("refusing non-demo Kalshi host")
+        else:
+            requested = self.read_base_url if is_get else self.base_url
+            requested = self._request_base(requested, is_get)
         if requests is None:
             raise RuntimeError("requests library required for live demo calls")
-        # Read-host routing (410 migration): market-data GETs may pass the
-        # read base explicitly; everything else defaults to the trade base,
-        # and POSTs are refused on a read host outright.
-        chosen = base_url or self.base_url
-        if not _is_demo_url(chosen):
-            raise ValueError("refusing non-demo Kalshi host")
-        if method.upper() != "GET":
-            from urllib.parse import urlparse
-
-            if urlparse(chosen).hostname in READ_HOSTS:
-                raise ValueError("refusing to send an order/write to the read-only Kalshi host")
-        url = chosen + path
+        base = requested
+        moved_fallback = False
         last_exc: Exception | None = None
+        # Preserve the client's established exponential-backoff policy.  The
+        # 410 endpoint-migration fallback below remains GET-only; mutations
+        # never switch to a read host.
         for attempt in range(4):
+            url = base + path
             resp = requests.request(
-                method, url, headers=self._headers(method, path),
+                method, url, headers=self._headers(method, path, base),
                 json=payload, timeout=30,
             )
+            if (is_get and resp.status_code == 410 and not moved_fallback
+                    and base != KALSHI_DEMO_READ_BASE
+                    and "read_endpoint_moved" in (resp.text or "").lower()):
+                moved_fallback = True
+                base = self._request_base(KALSHI_DEMO_READ_BASE, True)
+                continue
             if resp.status_code in (429, 500, 502, 503, 504) and attempt < 3:
-                # The demo key is shared with parallel sessions; back off.
                 time.sleep(1.5 * (2 ** attempt))
                 last_exc = requests.HTTPError(f"{resp.status_code} retried", response=resp)
                 continue
@@ -261,13 +293,16 @@ class KalshiDemoClient:
         }
 
     def list_markets(self, limit: int = 100) -> dict:
-        return self._request("GET", f"/markets?limit={limit}", base_url=KALSHI_DEMO_READ_BASE)
+        return self._request("GET", f"/markets?limit={limit}",
+                             base_url=KALSHI_DEMO_READ_BASE)
 
     def get_market(self, ticker: str) -> dict:
-        return self._request("GET", f"/markets/{ticker}", base_url=KALSHI_DEMO_READ_BASE)
+        return self._request("GET", f"/markets/{ticker}",
+                             base_url=KALSHI_DEMO_READ_BASE)
 
     def get_orderbook(self, ticker: str) -> dict:
-        return self._request("GET", f"/markets/{ticker}/orderbook", base_url=KALSHI_DEMO_READ_BASE)
+        return self._request("GET", f"/markets/{ticker}/orderbook",
+                             base_url=KALSHI_DEMO_READ_BASE)
 
     def get_orders(self, limit: int = 100) -> dict:
         return self._request("GET", f"/portfolio/orders?limit={limit}")

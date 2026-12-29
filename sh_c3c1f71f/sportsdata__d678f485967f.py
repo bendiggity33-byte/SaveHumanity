@@ -54,9 +54,9 @@ OFFICIAL_SOURCES: Dict[str, Dict[str, str]] = {
         "what": "injury statuses per team (official league PDFs linked for review)",
     },
     "kalshi-demo": {
-        "url": "https://external-api.demo.kalshi.co/trade-api/v2",
+        "url": "https://external-api-read.demo.kalshi.co/trade-api/v2",
         "trust": "exchange",
-        "what": "market catalog, order books, demo execution",
+        "what": "market catalog and order-book reads; demo execution uses the trading host",
     },
 }
 

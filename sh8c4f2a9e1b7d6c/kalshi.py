@@ -21,10 +21,12 @@ import json
 import os
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 
-from .config import DEMO_ONLY_HOSTS, KALSHI_DEMO_REST, KALSHI_DEMO_WS
+from .config import (DEMO_ONLY_HOSTS, KALSHI_DEMO_READ_REST,
+                     KALSHI_DEMO_REST, KALSHI_DEMO_WS)
 
 # --- RFC 8032 Ed25519 (sign only; verify not needed client-side) -------
 _Q = 2**255 - 19
@@ -137,11 +139,18 @@ class KalshiDemoClient:
     ws_url: str = KALSHI_DEMO_WS
     timeout: float = 20.0
     dry_run: bool = True   # True until auth_check passes AND caller opts in
+    read_base_url: str = KALSHI_DEMO_READ_REST
 
     def __post_init__(self):
         host = urllib.parse.urlparse(self.base_url).hostname or ""
-        if not any(host.endswith(d) for d in DEMO_ONLY_HOSTS):
+        read_host = urllib.parse.urlparse(self.read_base_url).hostname or ""
+        ws_host = urllib.parse.urlparse(self.ws_url).hostname or ""
+        if host not in DEMO_ONLY_HOSTS or read_host not in DEMO_ONLY_HOSTS or ws_host not in DEMO_ONLY_HOSTS:
             raise ValueError(f"refusing non-demo Kalshi host: {host!r} (demo only, ever)")
+        if host not in {"external-api.demo.kalshi.co", "demo-api.kalshi.co"}:
+            raise ValueError("refusing the read-only host for mutations")
+        if read_host not in {"external-api-read.demo.kalshi.co", "demo-api.kalshi.co"}:
+            raise ValueError("refusing a trading-only host for REST reads")
         if self.key_id is None:
             self.key_id = os.environ.get("KALSHI_KEY_ID")
         if self.private_key_b64 is None:
@@ -171,17 +180,33 @@ class KalshiDemoClient:
 
     def _request(self, method: str, path: str, body: dict | None = None,
                  signed: bool = True) -> dict:
-        url = self.base_url.rstrip("/") + path
-        data = json.dumps(body).encode() if body else None
-        req = urllib.request.Request(url, data=data, method=method)
-        req.add_header("Content-Type", "application/json")
-        if signed:
-            ts = int(time.time() * 1000)
-            req.add_header("KALSHI-ACCESS-KEY", self.key_id or "")
-            req.add_header("KALSHI-ACCESS-TIMESTAMP", str(ts))
-            req.add_header("KALSHI-ACCESS-SIGNATURE", self._sign(method, path, ts))
-        with urllib.request.urlopen(req, timeout=self.timeout) as resp:  # noqa: S310 (demo host allow-listed)
-            return json.loads(resp.read().decode())
+        is_get = method.upper() == "GET"
+        base = (self.read_base_url if is_get else self.base_url).rstrip("/")
+        moved_fallback = False
+        while True:
+            url = base + path
+            data = json.dumps(body).encode() if body else None
+            req = urllib.request.Request(url, data=data, method=method.upper())
+            req.add_header("Content-Type", "application/json")
+            if signed:
+                ts = int(time.time() * 1000)
+                req.add_header("KALSHI-ACCESS-KEY", self.key_id or "")
+                req.add_header("KALSHI-ACCESS-TIMESTAMP", str(ts))
+                # The signature covers the full API path, not the host/query.
+                req.add_header("KALSHI-ACCESS-SIGNATURE",
+                               self._sign(method, urllib.parse.urlparse(url).path, ts))
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as resp:  # noqa: S310 (demo host allow-listed)
+                    return json.loads(resp.read().decode())
+            except urllib.error.HTTPError as exc:
+                detail = exc.read().decode("utf-8", "replace") if exc.fp else ""
+                if (is_get and exc.code == 410 and not moved_fallback
+                        and base != KALSHI_DEMO_READ_REST
+                        and "read_endpoint_moved" in detail.lower()):
+                    moved_fallback = True
+                    base = KALSHI_DEMO_READ_REST
+                    continue
+                raise
 
     def auth_check(self) -> dict:
         """READ-ONLY: GET /portfolio/balance with demo credentials.
@@ -190,7 +215,8 @@ class KalshiDemoClient:
             return {"ok": False, "error": "KALSHI_KEY_ID / KALSHI_PRIVATE_KEY not set (in GitHub Actions these come from secrets)"}
         try:
             bal = self._request("GET", "/portfolio/balance")
-            return {"ok": True, "balance": bal, "host": self.base_url}
+            return {"ok": True, "balance": bal, "host": self.read_base_url,
+                    "read_base": self.read_base_url, "trade_base": self.base_url}
         except Exception as exc:  # logged by caller; cycle continues
             return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
 
