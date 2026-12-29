@@ -1,5 +1,12 @@
 # RANKINGS — BEST TRADES & BEST EVENT TYPES
 
+> **ROI SUPERSESSION (2026-12-29, spec `roi-v1`).** The ROI percentages on this page are a
+> *snapshot* rendered by the older report generator: they mix settled and exited trades, use a
+> single price basis without declaring it, and are not reproducible from a frozen dataset.
+> **For any ROI decision use [`reports/ROI_SIMPLE.md`](ROI_SIMPLE.md)** — one bet definition,
+> executable prices, declared gates, sample sizes, 90% bootstrap intervals, and a dataset hash
+> that `python -m savehumanity.roi verify` re-checks. This page remains as history.
+
 _Generated 2026-12-29 03:25:17Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC', 'espn_scoreboard_tierb']._
 
 > **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **19 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).

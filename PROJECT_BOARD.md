@@ -148,3 +148,28 @@ project scope is available, coordination runs on **Issues** with these labels:
 - [#266](https://github.com/bendiggity33-byte/SaveHumanity/issues/266) Non-overlapping canonical upgrades (`savehumanity/{kalshi_markets,weather,exits,settlement,price_tracker,collectors,sports_data}.py`; zero edits to `db.py`, `market_slate.py`, `pipeline.py`, `config.py`, `category_canary__sh8d9ce0e1.py`, or shared DB/ledger) + isolated read-only multi-source research & dashboard engine (`sh_05e83428/`, `scripts/sh_05e83428_*.py`, `.github/workflows/sh05e83428_live_research.yml`).
 - Live read-only Actions verification: run `52242977079` (`success`, 0 POST order calls verified by AST) captured `data/sh_05e83428/live_snapshot_20261228.json` (balance `+$31,907.68`, `6,791` markets / `1,612` two-sided live books, `1,000` live resolutions, `16/16` NWS station forecasts + METARs, `68` live weather signals incl. `KXHIGHMIA-26DEC28-B73.5` 10/10 `BET`, `91` ESPN 5-league games / `404` player boxscores, `8` live NBA injury PDFs / `14` rows, `29/30` news RSS backfill links, and `8/8` DB `resting` trades confirmed `executed` on Kalshi DEMO with `+$4.60` settled counterfactual vs `-$0.59` realized).
 - Deliverables: `reports/SH_05E83428_{MASTER_RESEARCH_REPORT,WEATHER_AND_NONSPORTS_REPORT,INCIDENT_182_AND_SETTLEMENT_AUDIT}.md`, `reports/SESSION_2026-12-28__sh05e83428__CANONICAL_AND_RESEARCH.md`, 7-file split dashboard `docs/sh_05e83428/`, `tests/test_sh05e83428_canonical_and_research.py`. **Ready for review on PR.**
+
+## Session arena/d59ba290 — ROI engine (spec `roi-v1`), 2026-12-29
+
+| Issue | Session | Scope | Status |
+|---|---|---|---|
+| (claim to be opened) | arena/d59ba290-savehumanity | ROI reproducibility engine, ranking discipline, plain-English report, CI guard | needs-review on push |
+
+| Task | Owner | Files | Status |
+|---|---|---|---|
+| Single bet/settlement definition + fee model | sh_d59ba290 | `savehumanity/roi.py` | done |
+| Frozen dataset with SHA-256 + `verify` tripwire | sh_d59ba290 | `data/roi/roi_dataset_v1.json(.sha256)` | done |
+| Metrics: ROI, 90% bootstrap CI, t-stat, BH q, perm-p, max DD, profit factor | sh_d59ba290 | `savehumanity/roi.py` | done |
+| Six cumulative market gates + gate ladder | sh_d59ba290 | `savehumanity/roi.py` | done |
+| Ten-gate ablation with "no contrast" accounting | sh_d59ba290 | `savehumanity/roi.py` | done |
+| Anti-fluke ranking (LCB) + de-duplication before BH | sh_d59ba290 | `savehumanity/roi.py` | done |
+| Pricing autopsy (why earlier ROI figures were wrong) | sh_d59ba290 | `savehumanity/roi.py` | done |
+| Calibration + Brier on settled signals | sh_d59ba290 | `savehumanity/roi.py` | done |
+| Plain-English one-pager + static dashboard + 5 CSVs | sh_d59ba290 | `reports/ROI_SIMPLE.md`, `reports/roi_dashboard.html`, `reports/roi/` | done |
+| 35 tests pinning arithmetic, no-lookahead, no-free-contracts, guardrails, hash stability | sh_d59ba290 | `tests/test_roi__sh_d59ba290.py` | done |
+| One-command reproduction + determinism assertion | sh_d59ba290 | `scripts/run_roi__sh_d59ba290.py` | done |
+| 6-hourly CI: tests → build → verify → rank → determinism → commit | sh_d59ba290 | `.github/workflows/roi-board__sh_d59ba290.yml` | done |
+| Frozen method spec | sh_d59ba290 | `docs/ROI_METHOD.md` | done |
+| **Raise settled-signal count (246 of 297 unresolved)** | next session | resolution ingest | **open — the binding constraint** |
+| Per-category ROI for weather/economics/crypto/elections | next session | `roi.category_panel()` (ready) | **open — needs settled signals** |
+| Promote `BET`/`REJECT` spread into staking | next session | `savehumanity/staking.py` | **queued — blocked on n ≥ 30** |

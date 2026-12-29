@@ -9,6 +9,30 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## 2026-12-29 session sh_d59ba290 — ROI made simple, reproducible, and rankable
+
+- **One ROI pipeline replaces the pile of one-off numbers.** `savehumanity/roi.py`
+  (spec `roi-v1`, frozen in `docs/ROI_METHOD.md`) defines a bet exactly once —
+  1 contract, entry at the executable ask (`1 − bid` for NO), 7% fee on
+  `p × (1 − p)`, hold to settlement — and derives every figure from it.
+  `build` freezes a hashed dataset, `rank` recomputes, `verify` fails loudly if
+  the DB no longer reproduces the frozen hash. `python -m savehumanity.roi all`.
+- **Plain-English output:** [`reports/ROI_SIMPLE.md`](reports/ROI_SIMPLE.md)
+  (one page: how a bet is scored, the scoreboard, the gate ladder, what is and
+  is not proven, glossary) and [`reports/roi_dashboard.html`](reports/roi_dashboard.html).
+  Machine-readable: `reports/roi/*.csv` + `roi_manifest.json`.
+- **Ranking discipline:** sorted by the **5th-percentile bootstrap ROI lower
+  bound**, not raw ROI; `RANKED` needs n ≥ 30; identical bet sets collapsed
+  before Benjamini–Hochberg. A 3-bet fluke cannot top the board by construction.
+- **The autopsy that kills the old numbers:** buying YES on every resolved market
+  shows **+30.8%** if the backtest allows a `$0.00` entry and **−3.9%** at the
+  executable ask. 41 of 155 markets had a last price of exactly $0.00 — those
+  "free contracts" were the edge. This is now a permanent diagnostic table.
+- **Current honest result:** 51 settled model signals, `BET` +27.4% (n=10) vs
+  `REJECT` −9.4% (n=41), whole-signal ROI −5.0% (90% CI −25% … +15%), Brier
+  0.2048. Nothing is promotable at this n; the constraint is settlements, not
+  gate tuning.
+
 ## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay
 
 - **P0: every Kalshi GET was HTTP 410 `read_endpoint_moved`** (Kalshi split demo
@@ -88,6 +112,9 @@ decision, ROI by event type, correlations, lessons, and open questions.
   the Actions auth-check workflow with repo secrets — see Issue #37.
 
 ## Start here (new human or agent)
+0. [`reports/ROI_SIMPLE.md`](reports/ROI_SIMPLE.md) — **the ROI answer in one page**
+   (`python -m savehumanity.roi all` reproduces every number; `verify` proves it).
+   Ranking method and frozen rules: [`docs/ROI_METHOD.md`](docs/ROI_METHOD.md).
 1. [`SUPREME_MASTER_RESEARCH_LINKS.md`](SUPREME_MASTER_RESEARCH_LINKS.md) — every link, claim board, runbook.
 2. [`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — main report.
 3. [`reports/SCIENTIFIC_METHOD.md`](reports/SCIENTIFIC_METHOD.md) — hypothesis → falsification criteria.
@@ -98,6 +125,8 @@ decision, ROI by event type, correlations, lessons, and open questions.
 pip install -r requirements.txt
 python -m pytest tests/ -q                      # full suite (142 tests)
 python -m savehumanity.pipeline --mode seed     # synthetic slate -> sims -> gates -> reports + dashboard
+python -m savehumanity.roi all                  # ranked ROI board from verified settlements
+python -m savehumanity.roi verify               # prove the frozen ROI dataset still reproduces
 python -m http.server 8000 --directory docs     # dashboard (or push and use GitHub Pages)
 ```
 Seed mode uses **fictional** players/teams and is labeled SYNTHETIC everywhere;

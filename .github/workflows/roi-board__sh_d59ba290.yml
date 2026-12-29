@@ -1,0 +1,116 @@
+name: ROI board (build · rank · verify)
+
+# UID: sh-d59ba290-roi-v1
+# Owns exactly one thing: the reproducible ROI analysis.
+#   reports/ROI_SIMPLE.md          plain-English one-pager
+#   reports/roi_dashboard.html     static dashboard
+#   reports/roi/*.csv              machine-readable leaderboards
+#   data/roi/roi_dataset_v1.json   frozen, hashed dataset (+ .sha256)
+#
+# Guarantees enforced on every run:
+#   1. the ROI unit tests pass;
+#   2. `build` reproduces the frozen dataset hash (or fails — a mismatch means
+#      the DB moved and every published ROI figure is stale);
+#   3. `rank` is byte-for-byte deterministic across two consecutive runs;
+#   4. only report artifacts are committed — the canonical DB is never written.
+#
+# No Kalshi credentials are used or required: this workflow reads the canonical
+# DB and the local time-price archive only. Demo money, research only.
+
+on:
+  schedule:
+    - cron: "42 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      refreeze:
+        description: "Re-freeze the dataset instead of verifying (use only when the DB legitimately changed; record why in SESSION_LOG)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roi-board-sh_d59ba290
+  cancel-in-progress: false
+
+jobs:
+  roi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install declared dependencies
+        run: python -m pip install --no-cache-dir -r requirements.txt
+
+      - name: ROI unit tests
+        run: python -m pytest tests/test_roi__sh_d59ba290.py -q
+
+      - name: Build the dataset
+        run: python -m savehumanity.roi build | tee roi-build.log
+
+      - name: Verify against the frozen snapshot
+        if: ${{ !inputs.refreeze }}
+        run: |
+          set -o pipefail
+          python -m savehumanity.roi verify | tee roi-verify.log
+          grep -q "^OK" roi-verify.log
+
+      - name: Rank and render
+        run: python -m savehumanity.roi rank
+
+      - name: Determinism check (two identical rank passes)
+        run: |
+          set -euo pipefail
+          md5sum reports/ROI_SIMPLE.md reports/roi_dashboard.html reports/roi/*.csv \
+            > /tmp/roi-digests-1.txt
+          python -m savehumanity.roi rank > /dev/null
+          md5sum -c /tmp/roi-digests-1.txt
+
+      - name: Publish run summary
+        run: |
+          {
+            echo "### ROI board"
+            echo '```'
+            cat roi-build.log
+            echo '```'
+            echo ""
+            sed -n '/## The headline/,/^## How every bet/p' reports/ROI_SIMPLE.md | head -20
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: roi-board
+          path: |
+            reports/ROI_SIMPLE.md
+            reports/roi_dashboard.html
+            reports/roi/*.csv
+            reports/roi/roi_manifest.json
+            data/roi/roi_dataset_v1.json
+            data/roi/roi_dataset_v1.sha256
+          if-no-files-found: error
+
+      - name: Commit report artifacts back
+        run: |
+          set -euo pipefail
+          git config user.name  "savehumanity-roi-bot"
+          git config user.email "roi-bot@users.noreply.github.com"
+          git add reports/ROI_SIMPLE.md reports/roi_dashboard.html reports/roi \
+                  data/roi
+          if git diff --cached --quiet; then
+            echo "ROI board unchanged — nothing to commit."
+            exit 0
+          fi
+          HASH=$(python -c "import json;print(json.load(open('data/roi/roi_dataset_v1.json'))['dataset_sha256'][:12])")
+          git commit -m "roi-board: rebuild (dataset ${HASH}) [skip ci]"
+          git push

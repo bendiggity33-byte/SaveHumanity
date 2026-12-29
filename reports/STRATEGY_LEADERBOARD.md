@@ -1,5 +1,11 @@
 # STRATEGY LEADERBOARD — Kalshi DEMO book
 
+> **ROI SUPERSESSION (2026-12-29, spec `roi-v1`).** This board ranks by *model-implied* /
+> recorded-exit PnL on the demo book. It is not comparable with realized settlement ROI.
+> **The canonical, reproducible ROI ranking is [`reports/ROI_SIMPLE.md`](ROI_SIMPLE.md)**
+> (`python -m savehumanity.roi all`). Keep this board for the gate-count and category breakdowns
+> of the demo book; do not quote its ROI column as a strategy result.
+
 _Generated 2026-12-28T06:57:58Z by `savehumanity/leaderboard.py` · trade-set SHA-256 `82b4806d9eca278c…` · source: canonical DB `trades` (`source='kalshi_demo'`), opened read-only._
 
 > **Demo money only.** ROI uses settled/closed trades only. Resting trades are exposure, not results.

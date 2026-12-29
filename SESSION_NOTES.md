@@ -2,6 +2,46 @@
 
 _Newest session first. `scripts/build_master_links.py` injects this file verbatim into SUPREME_MASTER_RESEARCH_LINKS.md, so session write-ups survive regeneration._
 
+## Session arena/d59ba290 — ROI made simple, reproducible and rankable (2026-12-29)
+
+- Branch `arena/d59ba290-savehumanity`. No demo order placed and no credential used: this session
+  is an analysis engine over settlements already stored, not a trading session.
+- **Problem:** ROI figures across the repo were not comparable. The same settlements produced
+  +30.8% or −3.9% depending on whether the author allowed a `$0.00` entry, used a mid or an ask,
+  counted both team tickers of one game, or included resting orders.
+- **Engine:** [`savehumanity/roi.py`](./savehumanity/roi.py) + [`savehumanity/roi_report.py`](./savehumanity/roi_report.py)
+  implement frozen spec **`roi-v1`** ([`docs/ROI_METHOD.md`](./docs/ROI_METHOD.md)). One bet
+  definition, one fee model (`7% × p × (1−p)`), one settlement rule, three never-blended tiers
+  (signals / market-control / demo). CLI: `build` · `rank` · `verify` · `all`.
+- **Reproducibility:** `data/roi/roi_dataset_v1.json` is frozen with
+  `dataset_sha256 = 054390b6e5148ebb5e36581687972265b18f423183795dbf45c1d8c1c86b8f6c`.
+  `verify` re-derives it from the live DB and exits non-zero on drift. Two consecutive `rank`
+  passes are byte-identical across all six artifacts (asserted in CI).
+  One command: `python -m savehumanity.roi all` (or `scripts/run_roi__sh_d59ba290.py`).
+- **Plain-English output:** [`reports/ROI_SIMPLE.md`](./reports/ROI_SIMPLE.md) and
+  [`reports/roi_dashboard.html`](./reports/roi_dashboard.html); machine-readable
+  [`reports/roi/`](./reports/roi/).
+- **Autopsy result (the headline finding):** buy-YES on every resolved market returns **+30.8%**
+  if `$0.00` entries are allowed, **−3.2%** at mid with a positive price, **−3.9%** at the
+  executable ask. 41 of 155 markets had a last observed price of exactly $0.00 — a fake free
+  contract. The engine now refuses any entry outside `(0, 1)` and prices market tests off the
+  executable side of the book.
+- **Ranking discipline:** sorted by the 5th-percentile bootstrap ROI lower bound (not raw ROI),
+  `RANKED` at n ≥ 30, identical bet sets collapsed before Benjamini–Hochberg. Ranking by raw ROI
+  is what let 2–3 bet groups top earlier boards.
+- **Current honest numbers:** 51 settled model signals → whole-signal ROI −5.0% (90% CI −25% …
+  +15%); `BET` +27.4% (n=10) vs `REJECT` −9.4% (n=41), spread +36.9%; Brier 0.2048 (better than a
+  coin flip); 0 of 17 groups with n ≥ 30 both profitable and q<0.10. Demo tier: 2 realised trades.
+- **Tests:** 35 new tests in [`tests/test_roi__sh_d59ba290.py`](./tests/test_roi__sh_d59ba290.py)
+  pin the arithmetic, the no-impossible-fills rule, the no-lookahead rule, the de-duplication, the
+  anti-fluke ranking guardrail and hash stability. Full suite green.
+- **Automation:** [`.github/workflows/roi-board__sh_d59ba290.yml`](./.github/workflows/roi-board__sh_d59ba290.yml)
+  — every 6 h: unit tests → build → verify → rank → determinism re-run → commit artifacts.
+- **Next session, in priority order:** (1) raise settled-signal count, which is the only real
+  constraint — 246 of 297 signals are unresolved; (2) run the same engine per category once
+  non-sports categories have settled model signals; (3) feed the `BET`-vs-`REJECT` spread into the
+  staking ladder only after n ≥ 30.
+
 ## Session arena/41d75d7f — Kalshi category universe probe + reachability analysis (2026-12-28)
 
 - Claim: [#206](https://github.com/bendiggity33-byte/SaveHumanity/issues/206) · PR (merged): [#218](https://github.com/bendiggity33-byte/SaveHumanity/pull/218) · fixes on branch `arena/41d75d7f-savehumanity`
