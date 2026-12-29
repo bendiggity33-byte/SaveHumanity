@@ -262,6 +262,23 @@ def _headline_block(rankings: dict, dataset: dict) -> list[str]:
         + ("Nothing here is yet safe to size up." if not credible
            else "See the leaderboard for the ones that survive."),
     ]
+    wf_hl = rankings.get("walk_forward") or []
+    if wf_hl:
+        ok = [r["candidate"] for r in wf_hl if r["flag"] == "CONSISTENT"]
+        bet_wf = next((r for r in wf_hl if r["candidate"] == "DECISION_BET"), None)
+        parts = []
+        if bet_wf is not None:
+            n_late = bet_wf["late_n"]
+            parts.append(
+                f"`BET` earns {pct(bet_wf['early_roi_pct'])} over the early half "
+                f"({bet_wf['early_n']} bets) but has only {n_late} "
+                f"{'bet' if n_late == 1 else 'bets'} in the late half "
+                f"({pct(bet_wf['late_roi_pct'])}) — not yet evidence of a repeatable edge.")
+        parts.append(
+            "Earns in both halves: " + (", ".join(f"`{c}`" for c in ok) if ok else "nothing") + ".")
+        parts.append("A backtest that only holds in the first half is a fitted number, not an edge.")
+        lines.append("4. **Out-of-sample:** " + " ".join(parts))
+    lines[0] = "## The headline, in four lines" if wf_hl else "## The headline, in three lines"
     if best is not None:
         lines.append("")
         lines.append(
@@ -794,6 +811,9 @@ def render_html(rankings: dict, dataset: dict) -> str:
         card("Fully gated market ROI", pct(fulls), "same rule, all gates applied"),
         card("Credible groups", f"{len(credible)} / {len(ranked)}",
              "profitable and q<0.10 after correction"),
+        card("Survives a holdout", str(len([r for r in (rankings.get("walk_forward") or [])
+                                           if r["flag"] == "CONSISTENT"])) + " candidates",
+             "earned in BOTH halves of the timeline"),
     ])
 
     ladder_rows = "".join(

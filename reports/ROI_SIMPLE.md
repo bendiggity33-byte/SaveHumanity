@@ -8,11 +8,12 @@ _One page. One method. One command to reproduce it._
 - Settlement evidence: `S1_kalshi_resolution` 57 (resolver shared with the frozen pre-registered settlement replay)
 - Regenerate everything with: `python -m savehumanity.roi all`
 
-## The headline, in three lines
+## The headline, in four lines
 
 1. **What we actually settled:** 57 model signals and 243 resolved markets have both a verified outcome and a usable entry price. That is the entire evidence base.
 2. **The model's own bets:** 11 settled `BET` signals returned **+19.0%** on $3.36 of stake (4/11 won). Range: -57.0% … +92.1%.
 3. **Verdict:** 0 of 20 groups with n ≥ 30 is both profitable and survives multiple-testing correction. Nothing here is yet safe to size up.
+4. **Out-of-sample:** `BET` earns +36.3% over the early half (10 bets) but has only 1 bet in the late half (-100.0%) — not yet evidence of a repeatable edge. Earns in both halves: `EV_GE_0.05`, `GATES_GE_8`. A backtest that only holds in the first half is a fitted number, not an edge.
 
 Top ranked group by the honest metric (pessimistic end of the ROI range): **market / FAVOURITE_NO** — +2.0% on n=44 (RANKED).
 
