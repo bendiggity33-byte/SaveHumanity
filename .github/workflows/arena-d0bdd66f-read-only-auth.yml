@@ -1,0 +1,103 @@
+name: arena-d0bdd66f Kalshi DEMO read-only Ed25519 auth
+
+# Isolated session workflow: GET-only authentication evidence, no orders.
+on:
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Session tracking issue for the sanitized result"
+        required: true
+        default: "317"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: arena-d0bdd66f-read-only-auth
+  cancel-in-progress: false
+
+jobs:
+  read_only_auth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Ed25519 backend
+        run: python -m pip install --no-cache-dir "cryptography>=42"
+      - name: Run GET-only DEMO authentication probe
+        id: auth
+        continue-on-error: true
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python sh_d0bdd66f/read_only_auth.py --output sh_d0bdd66f/auth_result.json
+      - name: Publish sanitized result to the session issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.inputs.issue_number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+
+          path = Path('sh_d0bdd66f/auth_result.json')
+          if not path.exists():
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_text(json.dumps({
+                  'mode': 'read_only', 'read_only': True, 'orders_placed': 0,
+                  'authenticated': False, 'ok': False,
+                  'error_codes': ['auth_result_not_produced'],
+                  'balance_values_recorded': False,
+              }, indent=2, sort_keys=True) + '\n')
+          result = json.loads(path.read_text(encoding='utf-8'))
+          body = (
+              '## Kalshi DEMO read-only Ed25519 authentication\n\n'
+              'Session `arena/d0bdd66f-savehumanity`. Sanitized GET-only evidence; '
+              'no orders, credentials, signatures, raw API bodies, or balance values.\n\n'
+              f'Actions run: {os.environ["RUN_URL"]}\n\n```json\n'
+              + json.dumps(result, indent=2, sort_keys=True)
+              + '\n```'
+          )
+          comment = Path(os.environ['RUNNER_TEMP']) / 'arena-d0bdd66f-auth-comment.md'
+          comment.write_text(body, encoding='utf-8')
+          subprocess.run([
+              'gh', 'issue', 'comment', os.environ['ISSUE_NUMBER'],
+              '--repo', os.environ['GITHUB_REPOSITORY'], '--body-file', str(comment),
+          ], check=True)
+          PY
+      - name: Upload sanitized evidence artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-d0bdd66f-readonly-auth-${{ github.run_id }}
+          path: sh_d0bdd66f/auth_result.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Fail honestly when authentication is not verified
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path('sh_d0bdd66f/auth_result.json')
+          result = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+          assert result.get('read_only') is True
+          assert result.get('orders_placed') == 0
+          assert result.get('balance_values_recorded') is False
+          if not result.get('authenticated'):
+              raise SystemExit('Kalshi DEMO authentication was not verified; no execution was attempted')
+          print(json.dumps({
+              'authenticated': result.get('authenticated'),
+              'exchange_status_http': result.get('exchange_status_http'),
+              'balance_http': result.get('balance_http'),
+              'orders_placed': result.get('orders_placed'),
+          }, sort_keys=True))
+          PY
