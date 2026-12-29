@@ -64,6 +64,36 @@ Deliberately **not** touched: `pipeline-and-settle.yml`,
 suites are stdlib-only `unittest.TestCase` by design (verified: they import
 `unittest`, not `pytest`) and are scoped to isolated packages.
 
+### 3. `ALLOW_REAL_MONEY` two-key gate — my first fix was WRONG; corrected
+
+**Written up honestly because the review process caught it.** I initially read
+`if ALLOW_REAL_MONEY and not self.allow_live_trading` as unreachable dead code
+(flag is `False`, so the condition is constant `False`) and inverted it to fail
+closed on the live opt-in. Merging latest main then broke
+`tests/test_demo_safety_invariants__sh322a3fd6.py::test_place_order_two_key_gate_blocks_before_transport`
+(PR #367, merged after my first commit), which **deliberately pins the original
+condition as one half of a two-key design**: an order needs *both* the project
+flag and the per-client opt-in. So it was not dead code — it was an
+intentionally-unreachable-under-today's-policy interlock with no coverage for
+the `ALLOW_REAL_MONEY = False` half.
+
+Reconciled rather than reverted: the gate is now
+
+    if bool(ALLOW_REAL_MONEY) != bool(self.allow_live_trading): raise ...
+
+which preserves all four quadrants — the two PR #367 pins exactly
+(`True/False` refuse, `True/True` allow), the normal demo path
+(`False/False` allow, must not be blocked), **and** the previously-open
+quadrant `False/True`, where a per-client opt-in could outrun a project policy
+that forbids real money. Pinned by `tests/test_demo_only_guard__shd83c46fd.py`
+(8 tests, all four quadrants + refusal-before-transport + gate reads the module
+global so it stays monkeypatchable + mutated bases + key-material independence).
+
+Still true from the original analysis: no exploit existed either way — the
+exact-host demo allowlist and `_NoDemoRedirect` are the hard boundary and hold.
+
+<details><summary>Superseded original write-up</summary>
+
 ### 3. `ALLOW_REAL_MONEY` guard was dead code and contradicted its own message
 
 `savehumanity/kalshi_client.py:407` read
@@ -82,6 +112,12 @@ flag invariant, demo orders still proceed, live opt-in refused *before* the
 transport sees a POST, mutated bases refused, refusal independent of key
 material). Verified these tests **fail against the old guard** (2 failures) and
 pass with the fix, so they are not decoration.
+
+*(Void: that verification proved the tests matched my then-assumption, which was
+itself wrong. PR #367's test is the counter-evidence. See the reconciled section
+above.)*
+
+</details>
 
 ### 4. Three latent `NameError`s in `src/`
 

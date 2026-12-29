@@ -1,78 +1,115 @@
-"""Regression tests for the demo-only order boundary (session sh_d83c46fd).
+"""Regression tests for the two-key demo-only order gate (session sh_d83c46fd).
 
-Why these exist. ``KalshiClient.place_order`` carried the project's headline
-safety claim — "real-money trading is hard-disabled in code
-(``ALLOW_REAL_MONEY = False``)" — but the guard that claimed it was
+Complements ``tests/test_demo_safety_invariants__sh322a3fd6.py`` (PR #367),
+which pins two of the four quadrants of the ``place_order`` gate:
 
-    if ALLOW_REAL_MONEY and not self.allow_live_trading: raise ...
+    policy True  + opt-in False -> refused
+    policy True  + opt-in True  -> allowed
 
-``ALLOW_REAL_MONEY`` is ``False``, so ``False and ...`` is always ``False``:
-the branch was unreachable and no test covered it (``grep`` for the message in
-``tests/`` returned nothing). The condition was also inverted relative to its
-own message — the only world in which it *could* fire is one where policy says
-real money IS allowed, where it would then refuse *demo* orders.
+This file pins the two quadrants that were NOT covered anywhere, plus the
+invariants the whole README rests on:
 
-Fixed to fail closed on the caller's live-trading opt-in while policy forbids
-real money. These tests pin both halves of the contract, because each half is
-broken by a different naive "fix":
+    policy False + opt-in False -> allowed   (the real demo path — must not be
+                                              blocked; a naive "fix" gets this
+                                              wrong and silently stops every
+                                              demo cycle)
+    policy False + opt-in True  -> refused   (an opt-in must not outrun a
+                                              project policy that forbids real
+                                              money; this quadrant was the one
+                                              left open before reconciliation)
 
-  * flip it back and the guard is dead code again (false assurance in README),
-  * invert it the other way and every demo order is silently refused,
-    breaking the whole pipeline while looking "safer".
+Review history recorded here so the reasoning is not lost: this session first
+read ``if ALLOW_REAL_MONEY and not self.allow_live_trading`` as unreachable dead
+code and inverted it. That broke PR #367's test, which shows the original
+condition was deliberate — half of a two-key design, simply untested in its
+False-flag state. The reconciled gate (``policy != opt-in`` -> refuse) keeps
+PR #367's contract exactly and closes the uncovered quadrant.
 
-The demo host allowlist remains the hard boundary either way; these tests also
-re-prove that mutating the client after construction cannot route an order off
-demo hosts. Offline only: mock transport, no network, no secrets, no real host.
+Offline only: mock transport, no network, no secrets, no real host.
 """
 from __future__ import annotations
 
 import pytest
 
 import savehumanity.config as config
+import savehumanity.kalshi_client as kc_module
 from savehumanity.kalshi_client import KalshiClient, KalshiError, MockKalshiTransport
 
 DEMO_URL = "https://demo-api.kalshi.co/trade-api/v2"
 
 
-def _order_kwargs(**over):
+def _kw(**over):
     kw = dict(ticker="KXNBAGAME-26JAN01AAA-BBB", action="buy", side="yes",
-              count=5, yes_price_cents=50, client_order_id="safety-1")
+              count=5, yes_price_cents=50, client_order_id="two-key-1")
     kw.update(over)
     return kw
 
 
 def test_policy_constant_is_hard_disabled():
-    """The documented invariant the whole README depends on."""
+    """The documented invariant: the flag is False, not merely unset."""
     assert config.ALLOW_REAL_MONEY is False
 
 
-def test_demo_order_still_proceeds_by_default():
-    """Demo trading must NOT be blocked by the real-money guard.
+def test_quadrant_policy_false_optin_false_proceeds():
+    """The normal demo path must NOT be refused.
 
-    This is the direction a naive fix gets wrong: making the guard refuse
-    ``allow_live_trading=False`` (the default) would silently stop every demo
-    cycle while appearing to add a safety check.
+    Guarding against the naive fix: refusing ``allow_live_trading=False`` would
+    look like added safety while silently halting every scheduled demo cycle.
     """
     transport = MockKalshiTransport()
     client = KalshiClient(base_url=DEMO_URL, transport=transport)
-    assert client.allow_live_trading is False
-    resp = client.place_order(**_order_kwargs())
-    assert resp["order"]["status"] == "resting"
+    assert kc_module.ALLOW_REAL_MONEY is False and client.allow_live_trading is False
+    assert client.place_order(**_kw())["order"]["status"] == "resting"
     assert [c[0] for c in transport.calls] == ["POST"]
 
 
-def test_live_trading_opt_in_is_refused_while_policy_forbids_real_money():
-    """The guard must actually be live now: opting into live trading while
-    ALLOW_REAL_MONEY is False is a hard refusal, sent before any request."""
+def test_quadrant_policy_false_optin_true_is_refused(monkeypatch):
+    """NEW coverage: a per-client live opt-in cannot outrun project policy.
+
+    This is the quadrant the pre-reconciliation form left open, and the reason
+    the gate was reconciled rather than simply reverted.
+    """
+    monkeypatch.setattr(kc_module, "ALLOW_REAL_MONEY", False)
     transport = MockKalshiTransport()
     client = KalshiClient(base_url=DEMO_URL, transport=transport,
                           allow_live_trading=True)
     with pytest.raises(KalshiError) as exc:
-        client.place_order(**_order_kwargs(client_order_id="must-not-send"))
-    assert "ALLOW_REAL_MONEY=False" in str(exc.value)
-    assert "demo-only" in str(exc.value)
+        client.place_order(**_kw(client_order_id="must-not-send"))
+    assert "BOTH keys" in str(exc.value)
     assert not [c for c in transport.calls if c[0] == "POST"], \
-        "refusal must happen before any order reaches the transport"
+        "refusal must happen before the transport sees an order"
+
+
+def test_quadrant_policy_true_optin_false_is_refused(monkeypatch):
+    """PR #367's 'locked' case, re-pinned here so the contract is documented
+    in one place."""
+    monkeypatch.setattr(kc_module, "ALLOW_REAL_MONEY", True)
+    transport = MockKalshiTransport()
+    client = KalshiClient(base_url=DEMO_URL, transport=transport)
+    with pytest.raises(KalshiError):
+        client.place_order(**_kw(client_order_id="gate-must-not-send"))
+    assert transport.calls == []
+
+
+def test_quadrant_policy_true_optin_true_proceeds(monkeypatch):
+    """PR #367's 'unlocked' case: proves the refusals above come from the gate
+    and not from the mock."""
+    monkeypatch.setattr(kc_module, "ALLOW_REAL_MONEY", True)
+    transport = MockKalshiTransport()
+    client = KalshiClient(base_url=DEMO_URL, transport=transport,
+                          allow_live_trading=True)
+    resp = client.place_order(**_kw(client_order_id="gate-demo-ok"))
+    assert resp["order"]["client_order_id"] == "gate-demo-ok"
+    assert [c[0] for c in transport.calls] == ["POST"]
+
+
+def test_gate_reads_the_module_global_so_it_is_monkeypatchable():
+    """The gate must resolve ALLOW_REAL_MONEY at call time from the module
+    namespace; a captured copy would make it untestable and un-flippable."""
+    import inspect
+    src = inspect.getsource(KalshiClient.place_order)
+    assert "ALLOW_REAL_MONEY" in src
+    assert "self.allow_live_trading" in src
 
 
 @pytest.mark.parametrize("mutated", [
@@ -89,18 +126,17 @@ def test_mutating_bases_after_construction_still_refuses_the_order(mutated):
     client.trade_base_url = mutated
     client.base_url = mutated
     with pytest.raises(KalshiError):
-        client.place_order(**_order_kwargs(client_order_id="must-not-send-2"))
+        client.place_order(**_kw(client_order_id="must-not-send-2"))
     assert not [c for c in transport.calls if c[0] == "POST"]
 
 
-def test_guard_does_not_depend_on_key_material():
+def test_gate_does_not_depend_on_key_material():
     """The refusal is a policy check, not an auth failure: it must fire for a
-    client with no credentials at all (and never log key material).
-    """
+    client with no credentials at all."""
     transport = MockKalshiTransport()
     client = KalshiClient(base_url=DEMO_URL, transport=transport,
                           allow_live_trading=True)
     assert client.key_id is None and client._signer is None
     with pytest.raises(KalshiError):
-        client.place_order(**_order_kwargs(client_order_id="anon-no-send"))
+        client.place_order(**_kw(client_order_id="anon-no-send"))
     assert not [c for c in transport.calls if c[0] == "POST"]
