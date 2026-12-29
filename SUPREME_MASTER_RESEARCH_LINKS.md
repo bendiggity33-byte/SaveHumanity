@@ -2676,3 +2676,29 @@ Registry: 2521 files, 0 unique-id collisions, 43 identical-content duplicate pai
 - Scientific method: `reports/SCIENTIFIC_METHOD.md` · Coordination: `AGENT_COORDINATION.md`
 - Dashboard: `docs/index.html` (disagreement headline), `docs/projections.html`, `docs/bets.html`, `docs/trades.html`, `docs/injuries.html`
 - Workflows (canonical): `.github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml` (consolidated; supersedes canonical-cycle__sh98297a21, hb0fdf__live_cycle, daily-slate-refresh, kalshi-demo-auth-check, market-price-collector, settle-and-report — dispatch-only now), `.github/workflows/ci.yml`, `.github/workflows/pages.yml`
+
+---
+
+## Session arena/6cae3694-savehumanity — simple, reproducible ROI analysis (2026-12-29)
+
+The ROI analysis, for humans, with a one-command reproduction and the best
+signals ranked by realized ROI. Demo-only; no live orders; no credentials.
+
+| Resource | What it is |
+|----------|------------|
+| [reports/ROI_ANALYSIS.md](./reports/ROI_ANALYSIS.md) | **Start here.** One-page front door: R1–R6 ROI taxonomy (recorded → hold-to-settlement → ladder replay → model-implied), headline table, best signals by realized ROI (§3), frozen 144-config realized grid (§4), strategies (§5), slices (§6), reproduce instructions (§7), audit appendix (§9). |
+| [savehumanity/roi_rank__sh6cae3694.py](./savehumanity/roi_rank__sh6cae3694.py) | Single generator: read-only over committed DBs; recomputes every number; content-addressed payload (`payload_sha256`, wall-clock excluded). `python -m savehumanity.roi_rank__sh6cae3694 [--check]`. |
+| [data/signal_roi_rankings__sh6cae3694.csv](./data/signal_roi_rankings__sh6cae3694.csv) | All 63 settled signals ranked by realized ladder ROI (total order; unstaked rows last). |
+| [data/roi_rankings__sh6cae3694.json](./data/roi_rankings__sh6cae3694.json) | Full payload: headline R1–R5, demo trades w/ hold-to-settlement counterfactual, slices (gates/category/side/decision), grid top-10, input hashes. |
+| [scripts/reproduce_roi.sh](./scripts/reproduce_roi.sh) | Bash convenience wrapper (module is the cross-platform canonical entry). |
+| [tests/test_roi_rank__sh6cae3694.py](./tests/test_roi_rank__sh6cae3694.py) | 17 tests: pure helpers + invariants pinned to the committed DB (351/63/16; stored-BET +$8.57; fingerprint equality). |
+| [.github/workflows/roi-reproduce__sh6cae3694.yml](./.github/workflows/roi-reproduce__sh6cae3694.yml) | CI gate: `python -m savehumanity.roi_rank__sh6cae3694 --check` + invariant tests on every push/PR (path-scoped, no secrets). |
+| [SESSION_LOG__sh6cae3694.md](./SESSION_LOG__sh6cae3694.md) | Session log (baseline verification, deviations incl. DB hash drift vs frozen replay, next steps). |
+| `reports/ROI_RANKING.md` + `savehumanity/roi_rank.py` + `data/roi_dataset/` (main, PR #333, sh2d33ae93) | **Parallel implementation, kept additive by repo convention.** Flat-stake export/rank design with walk-forward + Bonferroni; complements this pack's ladder-stake report. See also [PROJECT_BOARD.md](./PROJECT_BOARD.md). |
+
+Current fingerprint `4dca033fc2919a28d5df22883606e05a1a83ff4ec0f6f363e7bbaf4720a45c45`
+reproduces exactly from the committed databases (`--check` exit 0). Headline: 63
+settled signals / 16 games / 31 wins; stored-BET ladder +$8.57 on $30.91 (+27.7%,
+not significant); grid 0 STABLE / 0 Bonferroni-significant — **no
+configuration is promotable at this n; treat ROI rankings as hypotheses**.
+

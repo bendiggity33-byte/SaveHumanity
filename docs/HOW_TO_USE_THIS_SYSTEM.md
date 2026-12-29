@@ -59,3 +59,11 @@ the trade-analysis report is the primary content.
 Start at `SUPREME_MASTER_RESEARCH_LINKS.md`. The main report is
 `reports/<uid>__TRADE_ANALYSIS_STRATEGY_RESEARCH.md`. The flat trade log is
 `data/<uid>__TRADE_LOG.csv`; the audit trail is `data/LEDGER.jsonl`.
+
+**New (2026-12-29, session sh6cae3694) — the simple ROI front door:**
+read `reports/ROI_ANALYSIS.md` first. It separates recorded demo PnL from
+hold-to-settlement counterfactuals, staking-ladder replays, and model-implied
+numbers (R1–R6), lists every settled signal ranked by realized ROI
+(`data/signal_roi_rankings__sh6cae3694.csv`), and reproduces with one command:
+`python3 -m savehumanity.roi_rank__sh6cae3694` (verify with `--check`; bash wrapper
+`scripts/reproduce_roi.sh`; CI gate `roi-reproduce__sh6cae3694.yml`).
