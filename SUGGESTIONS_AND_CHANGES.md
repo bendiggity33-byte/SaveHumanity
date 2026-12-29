@@ -80,6 +80,8 @@ recorded here. Nothing enters the gate policy on vibes.
 | S34 | Wire multi-league Tier-B ESPN (standings+scoreboards, 5 leagues) + slate-final linker; fix CODE_FEED_SPORT NCAA keys | NFL/NCAA team_stats were seed-only; `NCAAB`/`NCAAW` matched no SPORT_MAP key | **Implemented & tested** (live landing awaits Actions cycle) |
 | S35 | Exchange-resolution settlement planner (dry-run) + owner flag; live weather via Open-Meteo for international universe | market_resolutions had no consumer; weather_events seed-only; NWS cannot cover Tokyo..Sao Paulo titles | **Implemented & tested**; flag decision -> owner |
 | S36 | Canonical v4 workflow consolidating auth/collect/live/tournament/tests/commit-back | 79 workflow files flagged since #71; v4 proposed replacement, nothing deleted | **Implemented** (owner consolidation pending) |
+| S37 | Rank every signal by realized ROI from a frozen spec (game-cluster bootstrap, event-structure and first-per-ticker sensitivity, one-command reproduction with `--check`) | `tests/test_roi_ranking.py` (12 tests: hand-computed P&L, look-ahead, seed exclusion, read-only DB, exit codes); committed run reproduces exactly | **Implemented & tested**. Ranking minimum (≥30 settled and ≥30 games) not met yet, so no group is ranked. |
+| S38 | Emit at most one signal per ticker per game (or mark repeats) so raw n is not inflated | 100 of 177 real signals repeat an earlier ticker; first-per-ticker sensitivity gives the same sign (ROI -5.45% vs -5.19%) | **Proposed, not implemented**. Needs a generator change and a new frozen spec before it changes the DB. |
 
 ## Session arena/5b82e809-savehumanity (2026-12-29) — implemented this session
 | ID | Suggestion | Evidence | Status |

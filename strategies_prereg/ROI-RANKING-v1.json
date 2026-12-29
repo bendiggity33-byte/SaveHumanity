@@ -1,0 +1,143 @@
+{
+  "spec_id": "ROI-RANKING-v1",
+  "session": "arena/9accaf69-savehumanity (Kalshi github 4.0)",
+  "frozen_at_utc": "2026-12-29T06:12:52Z",
+  "status": "FROZEN before the first run of savehumanity/roi_ranking.py in this session. These parameters are the only tunables of the ROI ranking. Any change requires a new spec_id (ROI-RANKING-v2) with its own sidecar hash, so every published ranking stays reproducible from its spec.",
+  "question": "Which signal families and individual signals made money per dollar risked, measured on verified settlement outcomes, and how sure can we be?",
+  "universe": {
+    "included": "every row of the canonical DB `signals` table (decision BET or REJECT) that is NOT a seed fixture.",
+    "excluded_seed_fixtures": "ticker contains '-SEED-' OR game source = 'SEED_SYNTHETIC'. Counted and reported, never pooled (same rule as SH-5B82E809-SETTLEMENT-REPLAY-v2).",
+    "decision_meaning": "BET = all gates passed and a stake was sized; REJECT = a gate failed. REJECT rows are scored too, so the report can show whether the gates separate winners from losers."
+  },
+  "settlement_rules": {
+    "reuses": "savehumanity.settlement_replay__sh5b82e809.resolve_signal + build_settlement_index (frozen join rules of SH-5B82E809-SETTLEMENT-REPLAY-v2, unchanged).",
+    "sources_priority_first_match_wins": [
+      "S1_kalshi_resolution: market_resolutions.result in {yes,no} for the signal ticker",
+      "S3_main_db_final: games row with status=final and non-seed source",
+      "S2_espn_finals_sqlite: finals row in data/savehumanity.sqlite3 with a sha256 and an ESPN source URL"
+    ],
+    "lookahead": "evidence timestamp must be strictly after signal ts; otherwise the signal is excluded from every source (counted as lookahead).",
+    "ties_and_unknown_legs": "unresolved_tie / unresolved_leg_unknown are counted, never guessed.",
+    "no_outcome_guessing": "a signal with no verified evidence stays unsettled and contributes nothing to ROI."
+  },
+  "pnl_definition": {
+    "stake": "1 contract bought at the signal's recorded price_usd on the signal side (flat stake, independent of the 1-unit ladder, so every signal is scored the same way).",
+    "gross_per_contract": "(1 if the held side wins else 0) - price_usd",
+    "fee_per_contract": "fee_rate * price_usd * (1 - price_usd)  [ASSUMED Kalshi-style fee; labelled ASSUMED in every output]",
+    "net_per_contract": "gross_per_contract - fee_per_contract",
+    "signal_roi": "net_per_contract / price_usd",
+    "group_roi": "sum(net_per_contract) / sum(price_usd) over the group's settled signals (return on dollars risked)"
+  },
+  "fee_rate": 0.07,
+  "ranking": {
+    "min_settled_signals_to_rank": 30,
+    "min_distinct_games_to_rank": 30,
+    "status_rule": "RANKED if both minimums are met, otherwise PROVISIONAL; PROVISIONAL groups are listed but never ordered above RANKED groups. Groups with zero settled signals are NO_SETTLED.",
+    "order": "status (RANKED first), then group ROI descending, then settled count descending, then group key ascending.",
+    "min_distinct_games_rationale": "Matches the project rule in reports/SETTLEMENT_REPLAY__sh5b82e809.md: ROI stays provisional until >=30 distinct settled games accumulate (signals on one game are correlated)."
+  },
+  "inference": {
+    "ci_method": "cluster bootstrap over game_id (signals on the same game are correlated, so games are resampled, not signals)",
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20261229,
+    "ci_level": 0.95,
+    "significance_test": "two-sided one-sample t-test on per-signal signal_roi",
+    "alpha": 0.05,
+    "multiple_testing": "Bonferroni over every non-empty group in every family (p_bonferroni = min(1, p * number_of_tests))",
+    "verdicts": {
+      "NO_SETTLED": "no settled signals in the group",
+      "PROVISIONAL": "below the ranking minimums; not promotable",
+      "PROFITABLE": "RANKED and CI lower bound > 0",
+      "PROFITABLE_SIGNIFICANT": "PROFITABLE and p_bonferroni < alpha",
+      "UNPROFITABLE": "RANKED and CI upper bound < 0",
+      "INCONCLUSIVE": "RANKED but the CI straddles 0"
+    }
+  },
+  "families": {
+    "strategy": {
+      "field": "strategy_id",
+      "description": "one group per strategy id (v1 and v2 kept separate)"
+    },
+    "decision": {
+      "field": "decision",
+      "description": "BET (gates passed) vs REJECT (gate failed)"
+    },
+    "strategy_x_gates": {
+      "fields": [
+        "strategy_id",
+        "gates_label"
+      ],
+      "description": "strategy id and the number of the 10 gates passed, shown as k/10 (gates_label = '{gates_passed}/{gates_total}')"
+    },
+    "market_series": {
+      "field": "ticker_series",
+      "description": "ticker prefix before the first '-' (e.g. KXNBAGAME, KXNFL, KXNCAAM)"
+    },
+    "ev_band": {
+      "field": "ev_per_contract",
+      "edges": [
+        0.0,
+        0.03,
+        0.1
+      ],
+      "labels": [
+        "EV<0",
+        "0<=EV<0.03",
+        "0.03<=EV<0.10",
+        "EV>=0.10"
+      ],
+      "description": "model EV per contract after fees"
+    },
+    "price_band": {
+      "field": "price_usd",
+      "edges": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "labels": [
+        "price<0.25",
+        "0.25<=price<0.5",
+        "0.5<=price<0.75",
+        "price>=0.75"
+      ],
+      "description": "executable entry price (ask) of the signal side"
+    },
+    "disagreement_band": {
+      "field": "disagreement",
+      "edges": [
+        0.03,
+        0.08,
+        0.15
+      ],
+      "labels": [
+        "disagreement<0.03",
+        "0.03<=dis<0.08",
+        "0.08<=dis<0.15",
+        "dis>=0.15"
+      ],
+      "description": "absolute gap between the two model estimators (lower = more agreement)"
+    }
+  },
+  "gates_total": 10,
+  "outputs": {
+    "report": "reports/ROI_RANKING.md",
+    "json": "data/roi_ranking/roi_ranking.json",
+    "csv": "data/roi_ranking/roi_signals.csv"
+  },
+  "reproduce": "python -m savehumanity.roi_ranking   (writes outputs);  python -m savehumanity.roi_ranking --check   (recomputes and verifies the committed result_sha256)",
+  "deviation_policy": "The canonical DB changes every live cycle. A changed DB is not a deviation from this spec; it changes the inputs. --check reports 'stale' (exit 3) when the DB hash differs from the committed run, and 'NOT REPRODUCIBLE' (exit 1) only when the DB hash matches but the result hash does not.",
+  "revisions_before_first_run": [
+    "2026-12-29T06:14:00Z: strategy_x_gates key relabelled to fields [strategy_id, gates_label] so the key reads 'strategy | 9/10' instead of an ambiguous count. Made before any run of the module; the spec was never applied to data before this edit.",
+    "2026-12-29T06:30:00Z: min_distinct_games_to_rank 10 -> 30 to match the project rule already written in reports/SETTLEMENT_REPLAY__sh5b82e809.md. Made after a non-committed exploratory run (output in /tmp only) showed the overall group reaching 14 games; the change follows the existing project standard, not the result.",
+    "2026-12-29T06:30:00Z: added event_structure and sensitivity blocks after the exploratory run showed that signals come in matched pairs (both legs of one game, repeated per cycle), so per-game P&L is nearly fixed by entry prices. Added so the report can show this; no ranking threshold depends on them."
+  ],
+  "event_structure": {
+    "purpose": "Signals are emitted for both legs of one event and repeated across cycles. This block shows, per game, the cost of buying each distinct leg once (first signal per ticker), how many legs won, and whether the pair could have locked a profit at the recorded prices.",
+    "per_game": "legs = distinct tickers; first signal per ticker by ts; settled_legs = legs whose first signal settled; sum_leg_prices, fees and net_one_contract_per_leg are over settled legs.",
+    "locked_profit_test": "two-leg complete games where sum_leg_prices + fees < 1.0 at the recorded prices (ex-ante arbitrage test)."
+  },
+  "sensitivity": {
+    "first_signal_per_ticker": "the same ROI and CI computed on the earliest settled signal per ticker only, removing cycle-to-cycle duplicates. Reported as a sensitivity check, not ranked."
+  }
+}

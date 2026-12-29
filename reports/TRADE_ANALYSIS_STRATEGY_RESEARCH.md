@@ -1,5 +1,14 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH
 
+## ROI ranking (session arena/9accaf69, 2026-12-29)
+
+Signals ranked by realized ROI from the frozen spec `strategies_prereg/ROI-RANKING-v1.json`.
+Full report: `reports/ROI_RANKING.md`. Reproduce: `python -m savehumanity.roi_ranking`.
+
+- 51 settled signals, 14 games, pooled ROI **-5.2%** (CI [-5.7%, -4.7%]). Verdict **PROVISIONAL**.
+- 0 groups meet the ranking minimum (≥30 settled and ≥30 games), so no strategy is ranked yet.
+- Signals come in matched pairs. Per-game P&L is set by entry prices (L40 in `LIMITATIONS_AND_FLAGGED_REVIEW.md`).
+
 _Generated 2026-12-29 03:25:17Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC', 'espn_scoreboard_tierb']._
 
 > **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **19 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).

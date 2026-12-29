@@ -2,6 +2,25 @@
 
 _Newest session first. `scripts/build_master_links.py` injects this file verbatim into SUPREME_MASTER_RESEARCH_LINKS.md, so session write-ups survive regeneration._
 
+## Session arena/9accaf69-savehumanity — ROI ranking, checkpoint (2026-12-29)
+
+**Status:** ROI ranking complete and committed to the branch. Demo trading: none in this session.
+
+- Frozen spec `strategies_prereg/ROI-RANKING-v1.json` (sidecar `.sha256`, hash `ca4e2ee3…`).
+  Revised once before its first committed run (min games 10→30; added `event_structure` and
+  `sensitivity` blocks). The revision log is in the spec.
+- Settlement source order verified in code: `resolve_signal` runs S1 (Kalshi resolutions), then S3
+  (main-DB final), then S2 (ESPN finals), and the first match wins.
+- Committed run: 177 non-seed, 51 settled, 14 games, 27 tickers, pooled ROI -5.19%, verdict PROVISIONAL.
+  Sensitivity (first signal per ticker, n=27): ROI -5.45%. Structure: 39 games, 13 complete two-leg,
+  13 with exactly one winner, 0 locked-profit.
+- Checkpoint for the next session: the binding constraint is still settled-signal count (51 settled
+  against a 30-game minimum that is not met). Next work is to grow settled games by collecting more
+  settlements, not by tuning gates. Open items: L40–L44 in `LIMITATIONS_AND_FLAGGED_REVIEW.md`; S37–S38
+  in `SUGGESTIONS_AND_CHANGES.md`.
+- Repo hygiene: `file_registry.json` regenerated with `write_registry`, which the registry test needed
+  after the new files were added.
+
 ## Session arena/41d75d7f — Kalshi category universe probe + reachability analysis (2026-12-28)
 
 - Claim: [#206](https://github.com/bendiggity33-byte/SaveHumanity/issues/206) · PR (merged): [#218](https://github.com/bendiggity33-byte/SaveHumanity/pull/218) · fixes on branch `arena/41d75d7f-savehumanity`

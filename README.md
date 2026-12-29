@@ -9,6 +9,30 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## 2026-12-29 session arena/9accaf69 — ROI ranking (simple, reproducible)
+
+- **New: `savehumanity/roi_ranking.py`** ranks every signal by realized ROI from a
+  frozen spec, `strategies_prereg/ROI-RANKING-v1.json` (sha256 in the sidecar).
+  Reproduce: `python -m savehumanity.roi_ranking`; verify: `python -m savehumanity.roi_ranking --check`
+  (exit 0 reproduces, 1 inconsistent, 2 missing, 3 stale). Outputs: `reports/ROI_RANKING.md`,
+  `data/roi_ranking/roi_ranking.json`, `data/roi_ranking/roi_signals.csv`.
+- **Result (committed run, `result_sha256` `973611eb…`):** 177 real signals, **51 settled** on
+  verified outcomes, **14 games**. Pooled ROI **-5.2%** (game-cluster bootstrap CI [-5.7%, -4.7%],
+  p = 0.595). Verdict **PROVISIONAL**. 0 groups meet the ranking minimum (≥30 settled and ≥30
+  games), so nothing is ranked or promoted. All 51 settlements came from S1 (Kalshi resolutions).
+- **Structure finding:** signals come in matched pairs. In 13 of 13 complete two-leg games exactly
+  one leg won, and the pair cost $1.023 on average. No game locked a profit after fees, so the
+  narrow CI measures the cost structure of the pairs, not the precision of a model edge.
+- **Spec revised before its first committed run** (logged in the spec's `revisions_before_first_run`):
+  the ranking minimum went from 10 to 30 games to match the project rule. The earlier 10-game
+  scratch run (UNPROFITABLE label) is superseded and is not cited.
+- **Tests:** `tests/test_roi_ranking.py` (12) checks hand-computed P&L, bootstrap determinism,
+  the spec hash, a read-only DB, known-answer settlement (look-ahead, seed, unresolved), the
+  event structure, the sensitivity check, and the `--check` exit codes.
+- **Limits:** fee is an ASSUMED 7%·p·(1−p) (the Kalshi schedule was not re-verified). Historical
+  signals keep the gate state recorded at signal time. No trades were placed in this session.
+  The full list is in `LIMITATIONS_AND_FLAGGED_REVIEW.md` (L40–L44).
+
 ## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay
 
 - **P0: every Kalshi GET was HTTP 410 `read_endpoint_moved`** (Kalshi split demo
