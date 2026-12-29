@@ -1,0 +1,30 @@
+{
+  "archive": "data/provenance_input_archive__sh_a46ec4f9.jsonl",
+  "archive_hash_algorithm": "sha256(JSONL bytes)",
+  "archive_sha256": "5c42049dbb4d9d46932eb2daf69ce7e175ad9135cd28987464cfaef704b84842",
+  "generated_at_utc": "2026-12-29T02:50:27.985812+00:00",
+  "limitations": [
+    "This archive preserves currently retained rows only; it cannot reconstruct overwritten historical rows.",
+    "Price-tick rows are hashed as raw rows but are not assigned an invented ingestion retrieval time or batch hash.",
+    "Source URLs are sanitized to scheme/host/path; no credentials or query tokens are exported.",
+    "The canonical DB was opened read-only and its SHA-256 was unchanged during export."
+  ],
+  "record_count": 9344,
+  "row_hash_algorithm": "sha256(canonical JSON of sanitized row)",
+  "scope": "Current retained ingestions, games, team stats, players, injuries, signal-relevant markets, and their relevant price ticks.",
+  "session_id": "sh_a46ec4f9",
+  "source_db": "data/savehumanity.db",
+  "source_db_sha256_after": "e98d3e7b5874d07911b81fe5ed01423148b0f5233d45c801573f9666fcbfea92",
+  "source_db_sha256_before": "e98d3e7b5874d07911b81fe5ed01423148b0f5233d45c801573f9666fcbfea92",
+  "source_snapshot_ts": 1798437236.3664508,
+  "table_counts": {
+    "games": 30,
+    "ingestions": 53,
+    "injuries": 20,
+    "markets": 3364,
+    "players": 60,
+    "price_ticks": 5775,
+    "team_stats": 42
+  },
+  "verification": "Run verify_archive() or the module's --verify mode before relying on the archive."
+}
