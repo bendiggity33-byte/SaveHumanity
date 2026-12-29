@@ -2,6 +2,19 @@
 
 _Newest session first. `scripts/build_master_links.py` injects this file verbatim into SUPREME_MASTER_RESEARCH_LINKS.md, so session write-ups survive regeneration._
 
+## Session arena/81b9dd73 — workflow concurrency / push-race audit (2026-12-29)
+
+- Claim: [#297](https://github.com/bendiggity33-byte/SaveHumanity/issues/297) · branch `arena/81b9dd73-savehumanity` (from `main` `013891099f`) · feeds [#71](https://github.com/bendiggity33-byte/SaveHumanity/issues/71) (workflow consolidation).
+- Board scan at start: 30+ open claims covering the Kalshi 4.0 scope. #277 (non-idempotent simulations insert) is already covered by PR #285 and claim #293, so this session did not take it. #294 (P0 demo read-host 410) is claimed by arena/f41d53bd, so this session did not touch it. Chose an unclaimed, read-only gap instead.
+- Baseline before changes: full pytest suite passed on the branch in a clean venv (`/tmp/shvenv`, `requirements.txt`).
+- **Finding (machine-verified):** of 82 workflows (0 parse errors), 50 are scheduled and 40 write to git. **21 scheduled git writers have no `concurrency` group.** Estimated fires from those 21: about 1,041 per day. Concurrent pushes to the same branch are the race behind incident #182.
+- Caveat: GitHub only fires `schedule` triggers from the default branch, so these numbers describe `main` after merge. Runs/day is a calendar estimate from the cron fields, not an observed count.
+- Added (isolated, no workflow edits, no network, no secrets): `scripts/workflow_concurrency_audit__sh81b9dd73.py`, `tests/test_workflow_audit__sh81b9dd73.py` (14 offline tests), `research/arena-81b9dd73-savehumanity/WORKFLOW_CONCURRENCY_AUDIT_sh_81b9dd73.{json,md}`.
+- **Registry:** my two new code files broke `test_registry_current_except_volatile_run_outputs` (green on base), so `file_registry.json` was regenerated with the repo's deterministic `savehumanity.ids.write_registry`. Side effect, verified: `pipeline_summary.json` had been recorded as an empty file (sha e3b0…); its real content is 2,324 bytes, so the old entry was stale and is now corrected.
+- **Not done, on purpose:** no `concurrency:` edits in workflows (canonical-workflow scope, owned by the #71 integration owner). `SUPREME_MASTER_RESEARCH_LINKS.md` not rebuilt (integration step).
+- **Verification:** full suite on the branch in a clean venv: 1540 passed, 1 skipped, 4 xfailed, 5 xpassed, 0 failed.
+- Next step for whoever takes #71: add `concurrency: {group: <branch>-writer, cancel-in-progress: false}` to the 21 flagged writers in one reviewed change, then re-run the audit and confirm `scheduled_git_writers_without_concurrency == 0`.
+
 ## Session arena/41d75d7f — Kalshi category universe probe + reachability analysis (2026-12-28)
 
 - Claim: [#206](https://github.com/bendiggity33-byte/SaveHumanity/issues/206) · PR (merged): [#218](https://github.com/bendiggity33-byte/SaveHumanity/pull/218) · fixes on branch `arena/41d75d7f-savehumanity`

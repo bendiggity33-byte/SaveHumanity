@@ -1,0 +1,1447 @@
+{
+  "high_risk_files": [
+    "collect-prices.yml",
+    "collect_price_time__shf9888800952450f9.yml",
+    "daily-settle-and-pages.yml",
+    "daily-slate.yml",
+    "h9d1a4e7c260__source_probe.yml",
+    "kalshi_demo_auth_check__she802f936cbd607fd.yml",
+    "live-tracker.yml",
+    "live-tracking.yml",
+    "pipeline-and-settle.yml",
+    "refresh-official-data.yml",
+    "refresh_and_rebuild__sh73a88f6795f10d73.yml",
+    "self_improve_weekly__shac34367ccdffc2cb.yml",
+    "settle_finals__sh903b00adbe80e00c.yml",
+    "sh-14e309be-reverify__840e4c428cb8.yml",
+    "sh-c3c1f71f-backtest-selfimprove__7abf74e26a00.yml",
+    "sh-c3c1f71f-data-refresh__23e30eed5ed2.yml",
+    "sh-c3c1f71f-live-tracker__58b2ce96a21c.yml",
+    "sh-c3c1f71f-research-cycle__fb27b0c3240b.yml",
+    "sh8b3f2a9c_3caa907f_settle-and-report.yml",
+    "sh8b3f2a9c_957e8d43_live-tracker.yml",
+    "sh8b3f2a9c_97594786_daily-research.yml"
+  ],
+  "parse_errors": [],
+  "records": [
+    {
+      "contents_write": true,
+      "cron": [
+        "*/15 * * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 96.0,
+      "file": "4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "SaveHumanity canonical cycle (consolidated, auth-first)",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": false,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "arena-25d88863-read-only__sh-507ea24ad7bba85d.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": true,
+      "name": "arena-25d88863 isolated read-only audit",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": false,
+      "cron": [
+        "23 4 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 1.0,
+      "file": "arena_11840982_read_only_auth__09eadf35c719.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": true,
+      "name": "arena-11840982 read-only demo auth and research regression",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch",
+        "pull_request",
+        "schedule"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": false,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "arena_4650fc18_read_only_auth__ad3cdac59a81a834c85e0d98.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": true,
+      "name": "Arena 4650fc18 read-only Kalshi DEMO auth",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch",
+        "pull_request"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": false,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "arena_4650fc18_read_only_snapshot__75edffe41bb118d6a6e6495c.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": true,
+      "name": "Arena 4650fc18 read-only DEMO snapshot",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch",
+        "pull_request"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": true,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "canonical-cycle__sh98297a21.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "Canonical cycle (sh98297a21) \u2014 auth, collect, gated demo trading",
+      "push_race_risk": "MEDIUM",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "category-probe__sh41d75d7f.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "Kalshi DEMO category probe (read-only, no secrets)",
+      "push_race_risk": "MEDIUM",
+      "triggers": [
+        "workflow_dispatch",
+        "push"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": false,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "ci.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": false,
+      "name": "CI \u2014 tests (no Kalshi/secrets needed)",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "push",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "*/5 * * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 288.0,
+      "file": "collect-prices.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "Collect Kalshi demo prices (time-price)",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "*/15 * * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 96.0,
+      "file": "collect_price_time__shf9888800952450f9.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "Collect Price-Time (24/7 tracking)",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "*/15 * * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 96.0,
+      "file": "cycle.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "SH2 24-7 Tracking & Demo Trading Cycle",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "*/15 * * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 96.0,
+      "file": "cycle__sh9531e0ea.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "cycle__sh9531e0ea (integrated 10-gate demo cycle)",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "41 13 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 1.0,
+      "file": "daily-cycle__sh-0c5b9b16dc22f8a9.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "daily-cycle",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "17 7 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 1.0,
+      "file": "daily-settle-and-pages.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "SH2 Daily Settlement, Verification & Pages",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "daily-slate-refresh.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "Daily slate refresh (official stats + Kalshi DEMO live pipeline)",
+      "push_race_risk": "MEDIUM",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "23 12 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 1.0,
+      "file": "daily-slate.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "daily-slate",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "demo-auth-check.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "demo-auth-check (read-only)",
+      "push_race_risk": "MEDIUM",
+      "triggers": [
+        "workflow_dispatch",
+        "push"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": false,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "deploy_dashboard__sh05e56a7778408887.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": false,
+      "name": "Deploy Dashboard (GitHub Pages)",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "*/30 * * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 48.0,
+      "file": "h4f5a488e23a__daily_pipeline.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "Daily research, simulation & demo trading cycle",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "*/15 * * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 96.0,
+      "file": "h7a644a53057__live_tracker_workflow.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "24/7 live price tracking (demo WebSocket)",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "0 5 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 1.0,
+      "file": "h9d1a4e7c260__source_probe.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "Probe official source reachability",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "0 6 * * 1"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.14,
+      "file": "had1d9d674f3__weekly_research.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "Weekly deep research & strategy review",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "hb0fdf6eb0eb30b7d__savehumanity_live_cycle__sh3210d634.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "SaveHumanity canonical live cycle (savehumanity package)",
+      "push_race_risk": "MEDIUM",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": false,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "hb5bfc64944b__dashboard_deploy.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": true,
+      "name": "Publish dashboard to GitHub Pages",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "push",
+        "workflow_dispatch",
+        "workflow_run"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": true,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "hb7e2c9f4d18__execution_canary.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "Demo execution canary (1 contract, cancelled)",
+      "push_race_risk": "MEDIUM",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": false,
+      "cron": [
+        "17 6 * * 1"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.14,
+      "file": "kalshi-auth-check.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": false,
+      "name": "kalshi-auth-check (READ-ONLY)",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": false,
+      "cron": [
+        "17 6 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 1.0,
+      "file": "kalshi-auth-check__sh-cb187fa33d1eea4b.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": false,
+      "name": "kalshi-auth-check",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": true,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "kalshi-demo-auth-check.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "Kalshi DEMO read-only auth check",
+      "push_race_risk": "MEDIUM",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "kalshi4-live-cycle__sh726d6842.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "Kalshi 4.0 live research cycle (sh726d6842, demo-only, read-only collection)",
+      "push_race_risk": "MEDIUM",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "17 6 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 1.0,
+      "file": "kalshi_demo_auth_check__she802f936cbd607fd.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "Kalshi Demo Auth Check (READ-ONLY)",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "*/10 * * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 144.0,
+      "file": "live-tracker.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "Live tracker \u2014 price \u00d7 time polling (24/7-capable, best-effort cron)",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "*/5 * * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 288.0,
+      "file": "live-tracking.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "live-tracking",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "market-price-collector.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "Market price collector (15-min ticks, >=$0.10 move alerts)",
+      "push_race_risk": "MEDIUM",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": false,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "pages.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": true,
+      "name": "pages",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch",
+        "push"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "31 6 * * *",
+        "31 11 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 2.0,
+      "file": "pipeline-and-settle.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "Pipeline, gates ledger & settlement",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "17 */6 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 4.0,
+      "file": "pipeline.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "pipeline (scheduled)",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch",
+        "push"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": false,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "price-integrity-probe__sh385f96db.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": true,
+      "name": "price-integrity-probe (read-only)",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch",
+        "push"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "*/5 * * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 288.0,
+      "file": "price-tracker__sh-60165116c233c250.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "price-tracker",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "probe-cdn-nba__sh3cd693a6.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "Probe cdn.nba.com official mirror (sh3cd693a6)",
+      "push_race_risk": "MEDIUM",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "probe-injury__sh48710919.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "Probe injury resolver #134 (sh48710919, read-only)",
+      "push_race_risk": "MEDIUM",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "probe-live__sh2622c46a.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "sh2622c46a live probe (read-only ESPN/Kalshi-demo/NWS)",
+      "push_race_risk": "MEDIUM",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "reconcile-demo__sh6e70c39b.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "Reconcile demo orders #182 (sh6e70c39b, read-only)",
+      "push_race_risk": "MEDIUM",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "23 */6 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 4.0,
+      "file": "refresh-official-data.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "Refresh official schedule/standings/stats/injuries",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "23 * * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 24.0,
+      "file": "refresh-slate__sh-edce1acb176c7ab6.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "refresh-slate",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "23 */2 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 12.0,
+      "file": "refresh_and_rebuild__sh73a88f6795f10d73.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "Refresh Official Data & Rebuild (freshness-gated)",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "*/15 * * * *",
+        "0 12 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 97.0,
+      "file": "savehumanity-v4-cycle__sh4b843912.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "SaveHumanity v4 cycle (sh_4b843912)",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "41 8 * * 1"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.14,
+      "file": "self_improve_weekly__shac34367ccdffc2cb.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "Self-Improvement (weekly)",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "settle-and-report.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "Settle sealed ledger from verified finals + regenerate reports",
+      "push_race_risk": "MEDIUM",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "7 * * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 24.0,
+      "file": "settle-ledger__sh-607184c3c507bccb.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "settle-ledger",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "11 7 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 1.0,
+      "file": "settle_finals__sh903b00adbe80e00c.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "Settle From Official Finals",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "settled-history__sh04453c81.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "Kalshi DEMO settled-market history (read-only, no secrets)",
+      "push_race_risk": "MEDIUM",
+      "triggers": [
+        "workflow_dispatch",
+        "push"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "23 7 * * 1"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.14,
+      "file": "sh-14e309be-reverify__840e4c428cb8.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "sh-14e309be arena + endpoint re-verification",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "sh-38396c98-kalshi-reconcile__a4c1e2f90b7d.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "SH 38396c98 Kalshi demo order reconciliation (read-only)",
+      "push_race_risk": "MEDIUM",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "33 13 * * *",
+        "23 * * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 25.0,
+      "file": "sh-38396c98-tierb-monitor__b2dd9b4698d7.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "SH 38396c98 Tier-B rolling monitor",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "0 13 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 1.0,
+      "file": "sh-9ff923da-agreement__a352bbc68658.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "SH 9ff923da ESPN date probe + agreement refresh",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": false,
+      "cron": [
+        "23 */6 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 4.0,
+      "file": "sh-c1e62bc3_cycle__shc1e62bc3.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": true,
+      "name": "sh-c1e62bc3 injury-flow + gate-ablation cycle",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": false,
+      "cron": [
+        "17 12 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 1.0,
+      "file": "sh-c3c1f71f-auth-check__4a88356e2cd0.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": false,
+      "name": "sh-c3c1f71f auth-check (read-only Kalshi demo)",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "33 5 * * 0"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.14,
+      "file": "sh-c3c1f71f-backtest-selfimprove__7abf74e26a00.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "sh-c3c1f71f backtest + self-improvement",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": false,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "sh-c3c1f71f-ci__105df75a096f.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": false,
+      "name": "sh-c3c1f71f CI (tests + integrity)",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "push",
+        "pull_request"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "23 */6 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 4.0,
+      "file": "sh-c3c1f71f-data-refresh__23e30eed5ed2.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "sh-c3c1f71f data refresh (official schedule/stats/injuries/weather)",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "*/15 * * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 96.0,
+      "file": "sh-c3c1f71f-live-tracker__58b2ce96a21c.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "sh-c3c1f71f live tracker (price x time, jumps, settlement)",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": false,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "sh-c3c1f71f-pages__fb4dc0bdf3eb.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": true,
+      "name": "sh-c3c1f71f dashboard (GitHub Pages)",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "10 0,6,12,18 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 4.0,
+      "file": "sh-c3c1f71f-research-cycle__fb27b0c3240b.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "sh-c3c1f71f research cycle (Kalshi demo, gated)",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "8 */6 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 4.0,
+      "file": "sh-dcdc714b-ws-tracker__1f618829c736.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "sh-dcdc714b ws-tracker (persistent segments)",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "17 2 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 1.0,
+      "file": "sh00c4a6f4__price_archive.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": true,
+      "name": "sh00c4a6f4 price archive (lossless, copy-only)",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "workflow_dispatch",
+        "push",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": false,
+      "cron": [
+        "30 6 * * 1"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.14,
+      "file": "sh292edc48_research_cycle.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": false,
+      "name": "sh292edc48-research-cycle",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": false,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "sh8b3f2a9c_03609cb6_ci-tests.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": false,
+      "name": "sh8b3f2a9c CI \u2014 unit tests (no secrets needed)",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch",
+        "push",
+        "pull_request"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": false,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "sh8b3f2a9c_267452bb_pages.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": true,
+      "name": "sh8b3f2a9c Publish dashboard (GitHub Pages)",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch",
+        "push"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "0 6 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 1.0,
+      "file": "sh8b3f2a9c_3caa907f_settle-and-report.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "sh8b3f2a9c Settle from verified finals + rebuild reports",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": false,
+      "cron": [
+        "0 6 * * 1"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.14,
+      "file": "sh8b3f2a9c_71f5ce97_kalshi-auth-check.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": false,
+      "name": "sh8b3f2a9c Kalshi demo auth check (read-only first)",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule",
+        "push"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "*/15 * * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 96.0,
+      "file": "sh8b3f2a9c_957e8d43_live-tracker.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "sh8b3f2a9c Live tracker (price as function of time, sharp moves)",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "0 12 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 1.0,
+      "file": "sh8b3f2a9c_97594786_daily-research.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": false,
+      "name": "sh8b3f2a9c Daily research collect-simulate-gate-trade-report",
+      "push_race_risk": "HIGH",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": false,
+      "cron": [
+        "0 14 * * 1"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.14,
+      "file": "sh8b476043__daily_slate_gates_audit__9f2c41a7.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": false,
+      "name": "sh8b476043 slate/gates audit (read-only)",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": false,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "sh_030118ca_read_only_auth_check.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": false,
+      "name": "sh_030118ca read-only Kalshi demo auth check",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch",
+        "push"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": false,
+      "cron": [
+        "17 */6 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 4.0,
+      "file": "sh_3dcf8352_kalshi_demo_readonly_auth.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": false,
+      "name": "sh_3dcf8352 Kalshi Demo Read-Only Auth Check (Ed25519)",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": false,
+      "cron": [
+        "5 */2 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 12.0,
+      "file": "sh_3dcf8352_rolling_refresh_and_settle.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": false,
+      "name": "sh_3dcf8352 Rolling Refresh, Injury PDF Archive & Rebuild",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": false,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "sh_3dcf8352_run_tests_and_pages_stage.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": false,
+      "name": "sh_3dcf8352 Tests, UID Audit & Dashboard Stage",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "push",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": false,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "sh_5d9766f0_ci.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": true,
+      "name": "sh_5d9766f0 isolated CI & optional read-only auth check",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "workflow_dispatch",
+        "pull_request"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "23 */6 * * *",
+        "47 6 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 5.0,
+      "file": "sh_c57367ad_daily_cycle.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "SH c57367ad \u2014 Kalshi Demo Cycle (auth-first, gates, research)",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "15 */2 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 12.0,
+      "file": "sh_e7bad6cb__daily_cycle.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "sh_e7bad6cb deep-analysis cycle (auth -> collect -> gates -> report)",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "writes_git": true
+    },
+    {
+      "contents_write": false,
+      "cron": [],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 0.0,
+      "file": "tests.yml",
+      "git_push_in_steps": false,
+      "has_concurrency": false,
+      "name": "tests",
+      "push_race_risk": "NONE",
+      "triggers": [
+        "push",
+        "pull_request"
+      ],
+      "writes_git": false
+    },
+    {
+      "contents_write": true,
+      "cron": [
+        "13 */2 * * *"
+      ],
+      "cron_errors": [],
+      "est_scheduled_runs_per_day": 12.0,
+      "file": "ws-tracker__sh-411b692f6e42df65.yml",
+      "git_push_in_steps": true,
+      "has_concurrency": true,
+      "name": "ws-tracker",
+      "push_race_risk": "LOW",
+      "triggers": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "writes_git": true
+    }
+  ],
+  "summary": {
+    "est_runs_per_day_from_unserialised_writers": 1041.42,
+    "est_scheduled_runs_per_day_all": 1995.12,
+    "parse_errors": 0,
+    "scheduled": 50,
+    "scheduled_git_writers": 40,
+    "scheduled_git_writers_without_concurrency": 21,
+    "session": "sh_81b9dd73",
+    "workflows_parsed": 82,
+    "workflows_total": 82
+  }
+}
