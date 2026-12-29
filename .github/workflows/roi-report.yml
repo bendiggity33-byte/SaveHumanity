@@ -1,0 +1,25 @@
+name: ROI report — reproducibility gate
+# Regenerates the ROI artifacts from the canonical DB and fails if the
+# committed reports drift (i.e. someone refreshed the DB without recommitting
+# reports/ROI_REPORT.md, reports/roi_signals.csv, reports/roi_report.json).
+# No Kalshi credentials required; the DB is tracked in the repo and opened read-only.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  roi-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Reproducibility check (byte-identical recompute)
+        run: python -m savehumanity.roi_report --check
+      - name: ROI report tests
+        run: |
+          pip install pytest
+          python -m pytest tests/test_roi_report__6e9cf3b0.py -q

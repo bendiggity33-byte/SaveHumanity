@@ -9,6 +9,20 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## 2026-12-29 session arena/6e9cf3b0 — simple, reproducible ROI report + signal ROI ranking
+
+- **One command** rebuilds the entire ROI analysis and proves it: `python -m savehumanity.roi_report`
+  (stdlib-only, canonical DB opened read-only, **no timestamps in output** — the header carries
+  `input_sha256`). `--check` exits 1 if the committed artifacts drift from a fresh recompute; CI
+  (`.github/workflows/roi-report.yml`) enforces it on every push.
+- **Best signals ranked by ROI** in `reports/ROI_REPORT.md` + `reports/roi_signals.csv` (one row per
+  signal; three rank columns: realized ROI / counterfactual hold-to-settlement ROI / ex-ante EV).
+- Three honest tiers, never blended: **R** realized demo trades (n=2 — accounting, not conclusions),
+  **CF** counterfactual hold-to-settlement on resolved signals (n=51; BET +33.3% gross / n=10 vs
+  REJECT −6.9% / n=41; overall −2.1% gross, −6.1% after est. fees; PROVISIONAL, nothing promotable),
+  **E** ex-ante EV for unresolved games.
+- Methodology + runbook: `docs/ROI_ANALYSIS.md`. Tests: `tests/test_roi_report__6e9cf3b0.py`.
+
 ## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay
 
 - **P0: every Kalshi GET was HTTP 410 `read_endpoint_moved`** (Kalshi split demo
