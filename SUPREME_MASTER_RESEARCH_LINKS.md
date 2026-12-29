@@ -2190,3 +2190,21 @@ Gate-count ablation (0–10) + strategy leaderboard + full-game MC rerun + price
 | Canonical v4 workflow | [.github/workflows/savehumanity-v4-cycle__sh4b843912.yml](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/4b843912-savehumanity/.github/workflows/savehumanity-v4-cycle__sh4b843912.yml) |
 | Tests (20 new) | [tests/test_gate_tournament_deadbook__sh4b843912.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/4b843912-savehumanity/tests/test_gate_tournament_deadbook__sh4b843912.py) · [tests/test_multileague_resolution_weather__sh4b843912.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/4b843912-savehumanity/tests/test_multileague_resolution_weather__sh4b843912.py) |
 | Refreshed main report / price-time / rankings | [TRADE_ANALYSIS_STRATEGY_RESEARCH.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) · [PRICE_TIME_RESEARCH.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/PRICE_TIME_RESEARCH.md) · [RANKINGS.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/RANKINGS.md) |
+
+---
+
+## Session arena/d41d9813-savehumanity (2026-12-29) — Kalshi GitHub 4.0 (read-host fix + realized ROI)
+| Resource | Link |
+|---|---|
+| Session report (main) | [reports/SESSION_2026-12-29__shd41d9813__KALSHI4_RESEARCH.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/SESSION_2026-12-29__shd41d9813__KALSHI4_RESEARCH.md) |
+| Gate tournament leaderboard (regenerated) | [reports/STRATEGY_LEADERBOARD__shd41d9813.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/STRATEGY_LEADERBOARD__shd41d9813.md) |
+| Checkpoint / session log | [SESSION_LOG__shd41d9813.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/SESSION_LOG__shd41d9813.md) |
+| Research module | [savehumanity/kalshi4_research__shd41d9813.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/savehumanity/kalshi4_research__shd41d9813.py) |
+| Read-host routing tests | [tests/test_kalshi_read_host_shd41d9813.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/tests/test_kalshi_read_host_shd41d9813.py) |
+| Research tests | [tests/test_kalshi4_research__shd41d9813.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/tests/test_kalshi4_research__shd41d9813.py) |
+| Fetched snapshot (provenance-stamped) | [data/kalshi4_0_snapshot__shd41d9813.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/kalshi4_0_snapshot__shd41d9813.json) |
+| Machine-readable results | [data/kalshi4_0_research__shd41d9813.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/kalshi4_0_research__shd41d9813.json) |
+| Strategy leaderboard CSV | [data/kalshi4_0_strategy_leaderboard__shd41d9813.csv](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/data/kalshi4_0_strategy_leaderboard__shd41d9813.csv) |
+| Kalshi API docs (host split) | [docs.kalshi.com/getting_started/api_environments](https://docs.kalshi.com/getting_started/api_environments) |
+
+- Canonical fix: demo GET→read host / writes→trade host routing in `kalshi_client.py` (410 `read_endpoint_moved` since 2026-12-28); realized settlement of trades 3–9 (net +$3.81 after taker fees), active MTM −$3.88, gate ablation on 31 realized signals.

@@ -1,0 +1,154 @@
+{
+  "markets": {
+    "KXNBAGAME-26DEC25OKCMIN-OKC": {
+      "result": "yes",
+      "settlement_ts": "2026-12-26T04:21:04.062419Z",
+      "status": "finalized",
+      "yes_ask": "1.0000",
+      "yes_bid": "0.0000"
+    },
+    "KXNBAGAME-26DEC25PHILAL-LAL": {
+      "result": "no",
+      "settlement_ts": "2026-12-26T01:22:19.069028Z",
+      "status": "finalized",
+      "yes_ask": "1.0000",
+      "yes_bid": "0.0000"
+    },
+    "KXNBAGAME-26DEC26CHAATL-CHA": {
+      "result": "yes",
+      "settlement_ts": "2026-12-26T23:22:12.176540Z",
+      "status": "finalized",
+      "yes_ask": "1.0000",
+      "yes_bid": "0.0000"
+    },
+    "KXNBAGAME-26DEC26DETCHI-DET": {
+      "result": "yes",
+      "settlement_ts": "2026-12-27T04:20:12.210225Z",
+      "status": "finalized"
+    },
+    "KXNBAGAME-26DEC26MEMLAC-LAC": {
+      "result": "no",
+      "settlement_ts": "2026-12-27T06:20:52.188774Z",
+      "status": "finalized",
+      "yes_ask": "1.0000",
+      "yes_bid": "0.0000"
+    },
+    "KXNBAGAME-26DEC26PHXDAL-PHX": {
+      "result": "no",
+      "settlement_ts": "2026-12-27T04:20:12.209269Z",
+      "status": "finalized",
+      "yes_ask": "1.0000",
+      "yes_bid": "0.0000"
+    },
+    "KXNBAGAME-26DEC26TORORL-TOR": {
+      "result": "no",
+      "settlement_ts": "2026-12-27T03:20:47.177868Z",
+      "status": "finalized"
+    },
+    "KXNBAGAME-26DEC27CHAMIA-CHA": {
+      "result": "yes",
+      "settlement_ts": "2026-12-28T01:55:14.731614Z",
+      "status": "finalized",
+      "yes_ask": "1.0000",
+      "yes_bid": "0.0000"
+    },
+    "KXNBAGAME-26DEC27INDDEN-IND": {
+      "result": "no",
+      "settlement_ts": "2026-12-28T03:56:19.058907Z",
+      "status": "finalized"
+    },
+    "KXNBAGAME-26DEC27MEMLAL-MEM": {
+      "result": "no",
+      "settlement_ts": "2026-12-28T04:53:24.095102Z",
+      "status": "finalized"
+    },
+    "KXNBAGAME-26DEC27MILORL-MIL": {
+      "result": "no",
+      "settlement_ts": "2026-12-28T01:55:14.726765Z",
+      "status": "finalized",
+      "yes_ask": "1.0000",
+      "yes_bid": "0.0000"
+    },
+    "KXNBAGAME-26DEC27OKCHOU-OKC": {
+      "result": "yes",
+      "settlement_ts": "2026-12-27T23:57:59.691784Z",
+      "status": "finalized",
+      "yes_ask": "1.0000",
+      "yes_bid": "0.0000"
+    },
+    "KXNBAGAME-26DEC27PHILAC-LAC": {
+      "result": "no",
+      "settlement_ts": "2026-12-28T04:53:24.095473Z",
+      "status": "finalized",
+      "yes_ask": "1.0000",
+      "yes_bid": "0.0000"
+    },
+    "KXNBAGAME-26DEC27PORDET-POR": {
+      "result": "no",
+      "settlement_ts": "2026-12-28T02:56:14.091504Z",
+      "status": "finalized"
+    },
+    "KXNBAGAME-26DEC28CLEBOS-CLE": {
+      "result": "",
+      "status": "active",
+      "yes_ask": "0.2200",
+      "yes_bid": "0.2100"
+    },
+    "KXNBAGAME-26DEC28MINDEN-MIN": {
+      "result": "",
+      "status": "active",
+      "yes_ask": "0.3200",
+      "yes_bid": "0.3100"
+    },
+    "KXNBAGAME-26DEC29LACIND-LAC": {
+      "result": "",
+      "status": "active",
+      "yes_ask": "0.3000",
+      "yes_bid": "0.2800"
+    },
+    "KXNBAGAME-26DEC29MIADAL-DAL": {
+      "no_ask": "0.5400",
+      "no_bid": "0.5200",
+      "result": "",
+      "status": "active",
+      "yes_ask": "0.4800",
+      "yes_bid": "0.4600"
+    },
+    "KXNBAGAME-26DEC29MIADAL-MIA": {
+      "no_ask": "0.4800",
+      "no_bid": "0.4700",
+      "result": "",
+      "status": "active",
+      "yes_ask": "0.5300",
+      "yes_bid": "0.5200"
+    },
+    "KXNBAGAME-26DEC29PHISAC-SAC": {
+      "result": "",
+      "status": "active",
+      "yes_ask": "0.2800",
+      "yes_bid": "0.2700"
+    },
+    "KXNBAGAME-26DEC31LACCLE-LAC": {
+      "result": "",
+      "status": "active",
+      "yes_ask": "0.2500",
+      "yes_bid": "0.2400"
+    },
+    "KXNBAGAME-26DEC31MILATL-MIL": {
+      "result": "",
+      "status": "active",
+      "yes_ask": "0.2700",
+      "yes_bid": "0.2500"
+    },
+    "KXNBAGAME-26DEC31ORLIND-ORL": {
+      "result": "",
+      "status": "active",
+      "yes_ask": "0.5000",
+      "yes_bid": "0.4800"
+    }
+  },
+  "note": "Per-ticker GET snapshots fetched in-session 2026-12-29. result/settlement_ts are Kalshi's own finalized values (rules_secondary: resolves on the official final result). Quotes are the fetched yes_bid/yes_ask/no_bid/no_ask at retrieval.",
+  "retrieved": "2026-12-29 (Arena session; fetch_page tool)",
+  "session": "shd41d9813",
+  "source": "Kalshi DEMO public read API (no credentials): https://external-api-read.demo.kalshi.co/trade-api/v2/markets/{ticker}"
+}

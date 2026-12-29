@@ -8,10 +8,16 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent  # subpackage: arena_d6aa -> savehumanity -> repo
 
 # Only Kalshi DEMO hosts are permitted anywhere in this codebase.
+# Host split (2026-12-29, shd41d9813): REST GETs must go to the demo
+# READ host — the trading/shared hosts return HTTP 410
+# `read_endpoint_moved` for GETs since 2026-12-28. Writes stay on the
+# trading host. Paths and signing are unchanged.
 DEMO_HTTP_BASES = (
     "https://demo-api.kalshi.co",
     "https://external-api.demo.kalshi.co",
+    "https://external-api-read.demo.kalshi.co",
 )
+DEMO_READ_BASE = "https://external-api-read.demo.kalshi.co"
 DEMO_WS_URLS = (
     "wss://demo-api.kalshi.co/trade-api/ws/v2",
     "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
@@ -29,6 +35,17 @@ def assert_demo_url(url: str) -> str:
     if low.startswith("wss://") and any(low.startswith(b) for b in DEMO_WS_URLS):
         return url.rstrip("/")
     raise ValueError(f"URL is not an allowlisted Kalshi DEMO endpoint: {url}")
+
+
+def read_demo_url(url: str) -> str:
+    """Map any allowlisted demo HTTP base to the demo READ host (GETs)."""
+    validated = assert_demo_url(url)
+    if validated.startswith(DEMO_READ_BASE):
+        return validated
+    for base in ("https://external-api.demo.kalshi.co", "https://demo-api.kalshi.co"):
+        if validated.startswith(base):
+            return DEMO_READ_BASE + validated[len(base):]
+    return validated
 
 
 @dataclass

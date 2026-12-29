@@ -69,7 +69,10 @@ class KalshiDemoClient:
         if params:
             clean = {k: v for k, v in params.items() if v is not None}
             qs = "?" + urllib.parse.urlencode(clean)
-        url = self.base + path + qs
+        # GETs -> demo READ host (trading hosts 410 GETs since 2026-12-28);
+        # writes -> configured trading host. Signing uses the path only.
+        base = read_demo_url(self.base) if method.upper() == "GET" else self.base
+        url = base + path + qs
         data = json.dumps(body).encode() if body is not None else None
         headers = {"Accept": "application/json"}
         if signed:

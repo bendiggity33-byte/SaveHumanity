@@ -6,10 +6,22 @@ import os
 from dataclasses import dataclass, field
 
 # --- Kalshi (DEMO ONLY — real-money trading is hard-disabled) ---
+# Host split (Kalshi docs, "API Environments and Endpoints", verified
+# 2026-12-29 session shd41d9813): since 2026-12-28 the demo TRADING host
+# rejects REST GETs with HTTP 410 `read_endpoint_moved`. All GETs (public
+# market data AND signed account reads) must go to the demo READ host;
+# POST/PUT/DELETE stay on the demo trading host. Paths/signing unchanged.
+#   GET        -> https://external-api-read.demo.kalshi.co/trade-api/v2
+#   POST/PUT/DELETE -> https://external-api.demo.kalshi.co/trade-api/v2
+# The legacy shared host (demo-api.kalshi.co) is retained as a trading
+# fallback only; the client routes its GETs to the read host too.
+KALSHI_DEMO_TRADE_BASE_URL = "https://external-api.demo.kalshi.co/trade-api/v2"
+KALSHI_DEMO_READ_BASE_URL = "https://external-api-read.demo.kalshi.co/trade-api/v2"
 KALSHI_DEMO_BASE_URLS = [
-    "https://external-api.demo.kalshi.co/trade-api/v2",
+    KALSHI_DEMO_TRADE_BASE_URL,
     "https://demo-api.kalshi.co/trade-api/v2",
 ]
+KALSHI_DEMO_READ_BASE_URLS = [KALSHI_DEMO_READ_BASE_URL]
 KALSHI_DEMO_WS_URLS = [
     "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
     "wss://demo-api.kalshi.co/trade-api/ws/v2",

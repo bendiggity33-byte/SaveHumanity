@@ -1,0 +1,4 @@
+strategy_id,settled_signals_deduped_n,settled_bet_signals_n,bet_win_rate,bet_mean_realized_ev_per_contract,all_mean_realized_ev_per_contract,all_mean_model_ev_per_contract,realized_trade_net_pnl_usd
+SH-STRAT-005-market-slate-neutral-fullgame-v1,51,10,0.4,0.1,-0.0108,-0.0264,3.2174
+SH-9531E0EA-integrated-cycle-v1,0,0,,,,,0.0
+SH-STRAT-005-market-slate-neutral-fullgame-v2,0,0,,,,,0.0

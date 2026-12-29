@@ -135,3 +135,10 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Files: `savehumanity/sim_coverage__shc90b98dd.py`, `scripts/sim_coverage__shc90b98dd.py`, `tests/test_sim_coverage__shc90b98dd.py`, `reports/SESSION_2026-12-28__shc90b98dd__SIM_COVERAGE.md`, `data/sh_c90b98dd__sim_coverage_payload.json`, `file_registry.json` (regenerated), `SESSION_LOG__shc90b98dd.md`.
 - Defect filed: #277 (simulations table not idempotent + slate sims never persisted).
 - Baseline suite green; 9 new tests pass; fresh-seed reproducibility verified bitwise (20000 sims x 4 games).
+
+## Session arena/d41d9813-savehumanity (2026-12-29) — Kalshi GitHub 4.0
+| Issue | Session | Scope | Status |
+|---|---|---|---|
+| (this session) | arena/d41d9813-savehumanity | Read-host routing fix (410), realized settlement/calibration/gate-ablation research, tournament regen, checkpoint docs | in progress → needs-review on push |
+- Files: `savehumanity/{config,kalshi_client,kalshi_markets,validation,settled_history__sh04453c81,maxexec_c57367ad,kalshi4_research__shd41d9813}.py`, `savehumanity/arena_d6aa/{config,kalshi_client}.py`, `tests/{test_kalshi_read_host_shd41d9813,test_kalshi4_research__shd41d9813}.py`, `data/kalshi4_0_{snapshot,research}__shd41d9813.json`, `data/kalshi4_0_strategy_leaderboard__shd41d9813.csv`, `data/strategy_leaderboard__shd41d9813.json`, `reports/{SESSION_2026-12-29__shd41d9813__KALSHI4_RESEARCH,STRATEGY_LEADERBOARD__shd41d9813}.md`, `SESSION_LOG__shd41d9813.md`, README/SUGGESTIONS/SUPREME/LIMITATIONS/board updates, `file_registry.json`.
+- Next (Actions, post-merge): v4 cycle auth-check → collect (read host) → resolutions ingest → planner dry-run review; confirm resting-trade fills (#182).

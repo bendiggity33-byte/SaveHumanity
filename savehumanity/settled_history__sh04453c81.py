@@ -42,7 +42,7 @@ import urllib.request
 from datetime import datetime, timezone
 from urllib.parse import quote, urlencode
 
-from .config import KALSHI_DEMO_BASE_URLS
+from .config import KALSHI_DEMO_BASE_URLS, KALSHI_DEMO_READ_BASE_URLS
 from .kalshi_client import _assert_demo_base_url
 
 DATA_DIR = os.path.join("data", "settled_history")
@@ -94,8 +94,11 @@ def _guard_path(path: str) -> str:
 
 
 def _demo_base() -> str:
+    # This collector issues ONLY GETs, so it must prefer the demo READ
+    # host: the trading host returns HTTP 410 read_endpoint_moved for
+    # GETs since 2026-12-28 (session shd41d9813).
     last_error = None
-    for candidate in KALSHI_DEMO_BASE_URLS:
+    for candidate in list(KALSHI_DEMO_READ_BASE_URLS) + list(KALSHI_DEMO_BASE_URLS):
         if "/trade-api/v2" not in candidate or candidate.startswith("wss"):
             continue
         try:

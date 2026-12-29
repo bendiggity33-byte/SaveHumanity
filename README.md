@@ -9,6 +9,27 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## 2026-12-29 Kalshi 4.0 session (arena/d41d9813, shd41d9813)
+
+- **P0 read-host fix**: Kalshi moved demo REST GETs to
+  `external-api-read.demo.kalshi.co` on 2026-12-28 (trading host returns
+  HTTP 410 `read_endpoint_moved` — the 2026-12-29T02:29Z cycle died on it,
+  freezing `market_resolutions` and settlement). Canonical client now routes
+  GET→READ host, writes→TRADING host per-method with the exact-host allowlist
+  intact (+ GET-only collectors, provenance prefixes, `arena_d6aa` client).
+  Tests: `tests/test_kalshi_read_host_shd41d9813.py`.
+- **First fee-accurate realized ROI**: re-collected the 9 finalized traded
+  legs via the read API (`data/kalshi4_0_snapshot__shd41d9813.json`); trades
+  3–9 settle 3W/4L — gross +$4.60, taker fees $0.79, **net +$3.81 (+23.2% on
+  $16.40)**; incl. early-closed +$3.22. Active MTM −$3.88 net of fees. DB
+  statuses unchanged (owner settlement flag; #182 fill reconciliation first).
+- **Realized gate ablation** (51 signals / 27 legs): 8/10 +$0.10, 9/10
+  +$0.22, 7/10 −$0.15 per contract (6/10 +$0.06, non-monotonic small-n);
+  model Brier 0.206 vs market 0.218 (deduped). Frozen candidate
+  S39 held for ≥30 new settled signals — no live threshold changed. Full
+  detail: `reports/SESSION_2026-12-29__shd41d9813__KALSHI4_RESEARCH.md`,
+  checkpoint `SESSION_LOG__shd41d9813.md`.
+
 ## 2026-12-28 max-execution session (arena/4b843912, sh_4b843912)
 
 - **P0 dead-book fix**: markets ingest stored fictitious mids ($0.00/$0.50)

@@ -150,7 +150,9 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
     series ahead of it in the global listing. Per-series failures are
     logged and never abort the run."""
     from .db import log_limitation
-    base_url = getattr(client, "base_url", None)
+    # Provenance URL: markets are READ via the demo read host (GETs 410 on
+    # the trading host since 2026-12-28, session shd41d9813).
+    base_url = getattr(client, "read_base_url", None) or getattr(client, "base_url", None)
     if base_url is not None:
         try:
             from .kalshi_client import _assert_demo_base_url
