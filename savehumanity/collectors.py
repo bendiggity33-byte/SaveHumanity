@@ -94,6 +94,20 @@ SPORT_MAP = {  # project sport -> (espn sport segment, league segment)
     "NCAAF": ("football", "college-football"),
     "NCAAMB": ("basketball", "mens-college-basketball"),
     "NCAWB": ("basketball", "womens-college-basketball"),
+    # --- 2026-12-29 league expansion (session arena/04912d8c) ---
+    # Registry + verification status: league_registry.LEAGUES. Segments
+    # marked verified were fetched live; pattern-followers fail soft
+    # (fetch_json returns provenance-with-error) if a slug is wrong.
+    # Cricket/Rugby/Boxing deliberately absent: no segment verified.
+    "NHL": ("hockey", "nhl"),
+    "EPL": ("soccer", "eng.1"),
+    "LALIGA": ("soccer", "esp.1"),
+    "BUNDESLIGA": ("soccer", "ger.1"),
+    "SERIEA": ("soccer", "ita.1"),
+    "ATP": ("tennis", "atp"),
+    "WTA": ("tennis", "wta"),
+    "PGA": ("golf", "pga"),
+    "UFC": ("mma", "ufc"),
 }
 
 
@@ -371,12 +385,18 @@ def parse_espn_team_lines(standings: dict, sport: str) -> dict[str, dict]:
             games = (_stat_value(stats, "wins") or 0) + (_stat_value(stats, "losses") or 0) \
                 + (_stat_value(stats, "ties") or 0)
         pf = _stat_value(stats, "avgPointsFor", "pointsForPerGame", "avgScoreFor",
-                         "pointsForAverage")
+                         "pointsForAverage",
+                         # Goal-based leagues (NHL/soccer standings, expansion
+                         # 2026-12-29): same pf/pa slots, goals not points.
+                         "avgGoalsFor", "goalsForPerGame")
         pa = _stat_value(stats, "avgPointsAgainst", "pointsAgainstPerGame",
-                         "avgScoreAgainst", "pointsAgainstAverage")
+                         "avgScoreAgainst", "pointsAgainstAverage",
+                         "avgGoalsAgainst", "goalsAgainstPerGame")
         if pf is None or pa is None:
-            total_pf = _stat_value(stats, "pointsFor", "totalPointsFor")
-            total_pa = _stat_value(stats, "pointsAgainst", "totalPointsAgainst")
+            total_pf = _stat_value(stats, "pointsFor", "totalPointsFor",
+                                   "goalsFor", "totalGoalsFor")
+            total_pa = _stat_value(stats, "pointsAgainst", "totalPointsAgainst",
+                                   "goalsAgainst", "totalGoalsAgainst")
             if games and total_pf is not None and total_pa is not None:
                 pf, pa = total_pf / games, total_pa / games
         if pf is None or pa is None or not games:

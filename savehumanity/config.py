@@ -260,6 +260,14 @@ class Config:
         "KXTRUMPENDORSEMENTS": "Politics", "KXMAMDANIEO": "Politics",
         "KXTRUMPVH": "Politics", "KXCOPPERD": "Commodities",
         "KXNORTHSTARSNOW": "Weather", "KXISRNLGAME": "Soccer",
+        # League expansion wave (session arena/04912d8c, 2026-12-29; every
+        # title below verified in the stored demo DB): KXPGATOUR titles are
+        # field-winner golf markets ("Masters Tournament: Brooks Koepka
+        # wins") previously categorised Other; KXPREMMATCH titles are
+        # English Premiership Rugby ("Harlequin FC wins", "Northampton
+        # Saints wins"), also previously Other; KXWODIMATCH is women's
+        # ODI cricket (the men's KXODIMATCH was already mapped).
+        "KXPGATOUR": "Golf", "KXPREMMATCH": "Rugby", "KXWODIMATCH": "Cricket",
     })
 
     @classmethod
@@ -299,6 +307,18 @@ _TOKEN_CATEGORIES = (
     ({"EARNINGS", "IPO", "COMPANY", "STOCK", "STOCKS"}, "Companies"),
     ({"OSCARS", "GRAMMY", "GRAMMYS", "EMMY", "EMMYS", "MOVIE", "BOXOFFICE",
       "SUPERBOWL", "WORLDUP"}, "Culture"),
+    # League expansion tokens (2026-12-29): caught only when no explicit
+    # series prefix matched. BOXING is a distinct token from BOXOFFICE
+    # above and does not shadow it (exact-token matching). T20/ODI are
+    # deliberately NOT tokens (too generic); cricket prefixes above are
+    # the evidenced path.
+    ({"NHL"}, "NHL"),
+    ({"TENNIS", "ATP", "WTA"}, "Tennis"),
+    ({"GOLF", "PGA"}, "Golf"),
+    ({"UFC", "MMA"}, "MMA"),
+    ({"BOXING"}, "Boxing"),
+    ({"RUGBY"}, "Rugby"),
+    ({"CRICKET"}, "Cricket"),
 )
 
 

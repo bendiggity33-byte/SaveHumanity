@@ -1114,6 +1114,12 @@ def compute_last10_over_counts(player_logs: list[dict], *, stat_key: str = "PTS"
 ESPN_TIERB_LEAGUES = {  # project league label -> collectors SPORT_MAP key
     "NBA": "NBA", "NFL": "NFL", "NCAA Football": "NCAAF",
     "NCAA Men's Basketball": "NCAAMB", "NCAA Women's Basketball": "NCAWB",
+    # League expansion 2026-12-29 (arena/04912d8c): NHL only, because its
+    # moneyline is two-legged and binary-margin shaped. Soccer is NOT
+    # Tier-B-ingested here yet: its markets are 3-way (home/draw/away)
+    # and the binary pipeline estimators would misprice the draw mass —
+    # see league_registry.LEAGUES + sport_models.soccer_probs.
+    "NHL": "NHL",
 }
 ESPN_TIERB_SOURCE = "site.api.espn.com (Tier B)"
 
@@ -1255,6 +1261,19 @@ def fetch_espn_league_tierb(conn, league_label: str, *, season_year: int,
                         "net_rating": None})
                 out["team_rows"] = upsert_team_stats(
                     conn, rows, ESPN_TIERB_SOURCE, rec["sha256"], ts)
+                # Persist club codes from the SAME hashed standings payload
+                # (pattern mirrors the NBA fallback above): without sourced
+                # codes the market slate cannot resolve event tickers like
+                # KXNHLGAME-27JAN01BOSCHI-BOS to team names. Codes only —
+                # anything without a code field yields no entry.
+                try:
+                    from .market_slate import espn_abbrev_map
+                    abbr = espn_abbrev_map(data)
+                    if abbr:
+                        out["abbrev_captured"] = upsert_team_abbreviations(
+                            conn, abbr, league_label, ESPN_TIERB_SOURCE, ts)
+                except Exception as e2:  # noqa: BLE001 - codes must never kill ingest
+                    out["errors"].append(f"abbrev capture: {e2}")
     except Exception as e:  # noqa: BLE001 - one league must not kill the cycle
         out["errors"].append(f"standings: {e}")
     # --- scoreboards -> games (today/yesterday by default from caller) ---

@@ -21,10 +21,17 @@ import math
 # Typical margin standard deviations (points) by league — calibration inputs,
 # recorded in pre-registrations; re-estimate from official results when live.
 MARGIN_SD = {"NBA": 12.0, "NFL": 13.5, "NCAA Football": 17.0,
-             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0}
+             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0,
+             # League expansion 2026-12-29 (arena/04912d8c): goal-margin sd
+             # for NHL (documented prior, flagged VERIFY — recalibrate from
+             # graded finals before research use beyond illustration).
+             # Soccer/rugby/cricket intentionally absent: their outcome
+             # shapes are not binary margin-normal (see sport_models.py).
+             "NHL": 2.1}
 # Pythagorean exponents (literature values; flagged VERIFY in limitations log).
 PYTH_EXPONENT = {"NBA": 13.91, "NFL": 2.37, "NCAA Football": 2.36,
-                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0}
+                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0,
+                 "NHL": 2.0}
 INJURY_MINUTES_FACTOR = {"OUT": 0.0, "DOUBTFUL": 0.25, "QUESTIONABLE": 0.70,
                          "PROBABLE": 0.95, "ACTIVE": 1.0, "": 1.0}
 

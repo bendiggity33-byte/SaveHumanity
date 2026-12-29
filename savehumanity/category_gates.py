@@ -37,6 +37,10 @@ GEO_BLOCKED_CATEGORIES = frozenset({
     "NBA", "NFL", "NCAA Football", "NCAA Men's Basketball",
     "NCAA Women's Basketball", "NHL", "Soccer", "Intl Basketball",
     "Intl Hockey", "Baseball", "Tennis", "Cricket", "Esports",
+    # League expansion 2026-12-29: the documented demo 403 covers
+    # "Sports" as a class; the new individual-sport categories join the
+    # same research-only posture until a category is proven tradable.
+    "Golf", "MMA", "Boxing", "Rugby",
 })
 
 # Shared roster keys (stable across categories for sweep aggregation).

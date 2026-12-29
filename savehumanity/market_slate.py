@@ -70,6 +70,11 @@ GAME_SERIES_LEAGUE = {
     "KXNCAAGAME": "NCAA Men's Basketball",
     "KXNCAAWGAME": "NCAA Women's Basketball",
     "KXNCAAFGAME": "NCAA Football",
+    # League expansion 2026-12-29 (arena/04912d8c): KXNHLGAME events are
+    # exactly 2-legged in the demo DB (15/15 events audited) with club
+    # codes matching ESPN abbreviations — the slate preconditions hold.
+    # Soccer GAME series are 3-legged (TIE leg) and deliberately excluded.
+    "KXNHLGAME": "NHL",
 }
 SLATE_SOURCE = "kalshi_demo_event_ticker"
 from .strategies import STRATEGY_ID_MARKET_SLATE_V2 as STRATEGY_ID  # 005-v2 emits; v1/006 frozen history
@@ -118,6 +123,16 @@ def espn_teams_map(payload) -> dict[str, str]:
     empty instead of inventing a mapping.
     """
     rows_ = (payload or {}).get("teams") if isinstance(payload, dict) else payload
+    if not rows_ and isinstance(payload, dict):
+        # Real ESPN teams payloads nest as sports[].leagues[].teams[]
+        # (verified live 2026-12-29 on hockey/nhl and soccer/eng.1);
+        # the flat {"teams": [...]} shape above is the fixture shape.
+        # Unwrap the nesting rather than silently returning no codes.
+        nested: list = []
+        for sport in payload.get("sports") or []:
+            for league in (sport or {}).get("leagues") or []:
+                nested += (league or {}).get("teams") or []
+        rows_ = nested
     rows_ = rows_ or []
     out: dict[str, str] = {}
     for item in rows_:
@@ -137,7 +152,8 @@ def espn_teams_map(payload) -> dict[str, str]:
 CODE_FEED_SPORT = {"NBA": "NBA", "NFL": "NFL",
                    "NCAA Men's Basketball": "NCAAMB",
                    "NCAA Women's Basketball": "NCAWB",
-                   "NCAA Football": "NCAAF"}
+                   "NCAA Football": "NCAAF",
+                   "NHL": "NHL"}
 #: a half-populated map makes ticker-code splits ambiguous (see split_codes)
 MIN_CODES_FOR_SLATE = 8
 
