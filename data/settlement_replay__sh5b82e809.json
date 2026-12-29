@@ -1,9 +1,9 @@
 {
  "spec_id": "SH-5B82E809-SETTLEMENT-REPLAY-v2",
  "spec_sha256": "822066b544b26e190e7e2293f75bee6a963b14f82a0ef011e233a07f96ad5d33",
- "db_sha256_at_run": "58b8d3c2f842a8de04c871fad4b3f985d3e68e01b640e8f18cf174da56ede887",
- "db_deviation": "main DB sha256 at run 58b8d3c2f842a8de04c871fad4b3f985d3e68e01b640e8f18cf174da56ede887 != frozen 50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa",
- "finals_db_sha256_at_run": "8d4e4f2736f74d89fd0f25123f94e592abad2b389fab0268fcfd69acedd32c89",
+ "db_sha256_at_run": "dd56cf124df0bd120a28f2bedb849831054994aa1612ae94c5e2eb269fb3a24c",
+ "db_deviation": "main DB sha256 at run dd56cf124df0bd120a28f2bedb849831054994aa1612ae94c5e2eb269fb3a24c != frozen 50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa; finals DB sha256 at run 4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33 != frozen 8d4e4f2736f74d89fd0f25123f94e592abad2b389fab0268fcfd69acedd32c89",
+ "finals_db_sha256_at_run": "4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33",
  "sources_used": [
   "resolutions",
   "finals"
@@ -17,7 +17,7 @@
  },
  "distinct_settled_games": 14,
  "distinct_settled_tickers": 27,
- "ran_at_epoch": 1798515422.077,
+ "ran_at_epoch": 1798525338.782,
  "fee_rate_assumed": 0.07,
  "counts": {
   "signals_total": 297,
@@ -15532,10 +15532,65 @@
    "recorded_pnl_usd": null,
    "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
    "hold_to_settlement": "unresolved (unresolved_no_evidence)"
+  },
+  {
+   "trade_id": 20,
+   "ticker": "KXNBAGAME-27JAN03MEMORL-MEM",
+   "side": "no",
+   "contracts": 4,
+   "price_usd": 0.55,
+   "status": "resting",
+   "recorded_pnl_usd": null,
+   "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+   "hold_to_settlement": "unresolved (unresolved_no_evidence)"
+  },
+  {
+   "trade_id": 21,
+   "ticker": "KXNBAGAME-26DEC31ORLIND-IND",
+   "side": "no",
+   "contracts": 5,
+   "price_usd": 0.5,
+   "status": "resting",
+   "recorded_pnl_usd": null,
+   "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+   "hold_to_settlement": "unresolved (unresolved_no_evidence)"
+  },
+  {
+   "trade_id": 22,
+   "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
+   "side": "yes",
+   "contracts": 5,
+   "price_usd": 0.5,
+   "status": "resting",
+   "recorded_pnl_usd": null,
+   "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+   "hold_to_settlement": "unresolved (unresolved_no_evidence)"
+  },
+  {
+   "trade_id": 23,
+   "ticker": "KXNBAGAME-26DEC31MIAOKC-MIA",
+   "side": "no",
+   "contracts": 4,
+   "price_usd": 0.52,
+   "status": "resting",
+   "recorded_pnl_usd": null,
+   "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+   "hold_to_settlement": "unresolved (unresolved_no_evidence)"
+  },
+  {
+   "trade_id": 24,
+   "ticker": "KXNBAGAME-26DEC28MINDEN-DEN",
+   "side": "yes",
+   "contracts": 13,
+   "price_usd": 0.19,
+   "status": "resting",
+   "recorded_pnl_usd": null,
+   "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+   "hold_to_settlement": "unresolved (unresolved_no_evidence)"
   }
  ],
  "deviations": [
-  "main DB sha256 at run 58b8d3c2f842a8de04c871fad4b3f985d3e68e01b640e8f18cf174da56ede887 != frozen 50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa",
+  "main DB sha256 at run dd56cf124df0bd120a28f2bedb849831054994aa1612ae94c5e2eb269fb3a24c != frozen 50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa; finals DB sha256 at run 4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33 != frozen 8d4e4f2736f74d89fd0f25123f94e592abad2b389fab0268fcfd69acedd32c89",
   "DEVIATION: v1 classify_settlement settlement_ts float() would have crashed on ISO-string settlement_ts at first real S1 match; v2 uses _to_epoch ISO parsing."
  ]
 }

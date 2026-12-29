@@ -182,7 +182,8 @@ def tmp_db(tmp_path):
 
 
 def test_end_to_end_payload_and_markdown(tmp_db):
-    p = build_rankings(tmp_db, tournament_json="/nonexistent/snap.json")
+    p = build_rankings(tmp_db, tournament_json="/nonexistent/snap.json",
+                       replay_json="/nonexistent/replay.json")
     assert p["counts"] == {"signals_total": 4, "signals_fixture_excluded": 1,
                            "trades_total": 3, "trades_finished": 2,
                            "trades_open": 1}
@@ -212,7 +213,8 @@ def test_empty_db_is_safe(tmp_path):
     conn.executescript(SCHEMA)
     conn.commit()
     conn.close()
-    p = build_rankings(path, tournament_json="/nonexistent/snap.json")
+    p = build_rankings(path, tournament_json="/nonexistent/snap.json",
+                       replay_json="/nonexistent/replay.json")
     assert p["realized_by_strategy"] == []
     assert p["expected_by_strategy"] == []
     assert "No finished trades yet" in render_markdown(p)
@@ -221,3 +223,88 @@ def test_empty_db_is_safe(tmp_path):
 def test_missing_db_raises(tmp_path):
     with pytest.raises(FileNotFoundError):
         build_rankings(str(tmp_path / "nope.db"))
+
+
+# --------------------------------------------------------------------------
+# MEASURED tier (settlement-replay snapshot)
+# --------------------------------------------------------------------------
+
+EMITTING_DESC = ("k>=8/10 hard[provenance+risk_limits] EV>=0.03 "
+                 "dis<=0.15 px>=0.1")
+
+
+def _replay_fixture(signals_total=4):
+    return {
+        "spec_id": "SH-5B82E809-SETTLEMENT-REPLAY-v2",
+        "counts": {"signals_total": signals_total, "seed_excluded": 0,
+                   "settled": 3, "unresolved_no_evidence": 1},
+        "distinct_settled_games": 2, "distinct_settled_tickers": 3,
+        "bonferroni_alpha": 0.001,
+        "stored_bet": {"n_bets": 2, "win_rate": 0.5, "total_cost_usd": 5.0,
+                       "total_net_pnl_usd": 0.5, "roi_on_cost_net_pct": 10.0,
+                       "t_stat": 0.5, "p_value": 0.65, "max_drawdown_usd": 2.0,
+                       "stable": False,
+                       "halves": [{"half": "H1", "n": 1, "roi_pct": -50.0},
+                                  {"half": "H2", "n": 1, "roi_pct": 70.0}]},
+        "per_contract_all_settled": {"n": 3, "win_rate": 0.33,
+                                     "net_pnl_per_contract": -0.02},
+        "calibration": {"brier_model": 0.20, "brier_market": 0.25,
+                        "brier_model_n": 3, "by_strategy": []},
+        "configs_ranked": [
+            {"description": EMITTING_DESC, "n_bets": 1, "win_rate": 0.0,
+             "total_net_pnl_usd": -2.5, "roi_on_cost_net_pct": -100.0,
+             "p_value": 0.9, "stable": False},
+            {"description": "k5|prov+risk|ev0.0|disNone|px0.1", "n_bets": 2,
+             "win_rate": 0.5, "total_net_pnl_usd": 1.0,
+             "roi_on_cost_net_pct": 20.0, "p_value": 0.7, "stable": False},
+        ],
+    }
+
+
+def _tournament_fixture():
+    return {"settled_trades": 0, "generated_at": "2026-01-01T00:00:00Z",
+            "emitting": {"description": EMITTING_DESC, "n_bets": 1,
+                         "total_stake_usd": 2.5,
+                         "model_implied_roi_pct": -100.0,
+                         "mtm_roi_pct": None, "stable": False},
+            "leaderboard": []}
+
+
+def test_measured_section_from_replay(tmp_db, tmp_path):
+    rpath = tmp_path / "replay.json"
+    rpath.write_text(json.dumps(_replay_fixture(signals_total=4)))
+    tpath = tmp_path / "tournament.json"
+    tpath.write_text(json.dumps(_tournament_fixture()))
+    p = build_rankings(tmp_db, tournament_json=str(tpath),
+                       replay_json=str(rpath))
+    mr = p["measured_replay"]
+    assert mr["available"] is True and mr["stale_vs_db"] is False
+    assert mr["stored_bet"]["roi_pct"] == 10.0
+    assert mr["configs"]["emitting"]["description"] == EMITTING_DESC
+    assert mr["configs"]["n_total"] == 2
+    assert mr["configs"]["n_stable"] == 0
+    assert mr["configs"]["n_significant"] == 0
+    assert mr["configs"]["best_by_net"]["description"].startswith("k5|")
+    assert not any("predates" in c for c in p["caveats"])
+    md = render_markdown(p)
+    for needle in ("MEASURED", "Currently-emitting", "Bonferroni", "Brier",
+                   "+10.0%", "-100.0%"):
+        assert needle in md, needle
+    json.dumps(p)
+
+
+def test_measured_missing_and_stale(tmp_db, tmp_path):
+    p = build_rankings(tmp_db, tournament_json="/nonexistent/t.json",
+                       replay_json="/nonexistent/r.json")
+    assert p["measured_replay"]["available"] is False
+    assert any("Settlement-replay snapshot not found" in c
+               for c in p["caveats"])
+    # placeholder section still renders (header + guidance line)
+    assert "MEASURED" in render_markdown(p)
+
+    rpath = tmp_path / "replay_stale.json"
+    rpath.write_text(json.dumps(_replay_fixture(signals_total=999)))
+    p2 = build_rankings(tmp_db, tournament_json="/nonexistent/t.json",
+                        replay_json=str(rpath))
+    assert p2["measured_replay"]["stale_vs_db"] is True
+    assert any("predates the current DB" in c for c in p2["caveats"])

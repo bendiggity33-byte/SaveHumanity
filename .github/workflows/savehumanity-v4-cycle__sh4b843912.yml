@@ -2,7 +2,8 @@ name: SaveHumanity v4 cycle (sh_4b843912)
 # Canonical consolidated cycle (session arena/4b843912-savehumanity):
 # read-only Kalshi DEMO auth check FIRST, then price collection (*/15) or
 # the full live pipeline (daily 12:00 UTC), category/mid durable-store
-# repairs, the gate-configuration tournament leaderboard, reports +
+# repairs, the gate-configuration tournament leaderboard, settlement
+# replay + ROI rankings, reports +
 # dashboard regeneration, and commit-back with rebase-retry. Supersedes
 # the ~78 accumulated per-session workflows flagged in reports/LIMITATIONS.md
 # (consolidation = owner action; this file is the proposed single canonical
@@ -66,6 +67,21 @@ jobs:
           python -m savehumanity.gate_tournament \
             --out-md reports/STRATEGY_LEADERBOARD__sh4b843912.md \
             --out-json data/strategy_leaderboard__sh4b843912.json
+      - name: Settlement replay (measured counterfactual ROI)
+        if: steps.mode.outputs.mode == 'live'
+        run: |
+          python -m savehumanity.settlement_replay__sh5b82e809 \
+            --spec strategies_prereg/SH-5B82E809-SETTLEMENT-REPLAY-v2.json \
+            --allow-different-db \
+            --out-md reports/SETTLEMENT_REPLAY__sh5b82e809.md \
+            --out-json data/settlement_replay__sh5b82e809.json
+      - name: ROI rankings (realized / measured / expected)
+        if: steps.mode.outputs.mode == 'live'
+        run: |
+          python -m savehumanity.roi_ranking \
+            --db data/savehumanity.db \
+            --out-md reports/ROI_RANKINGS.md \
+            --out-json data/roi_rankings.json
       - name: Unit tests (daily gate before commit-back)
         if: steps.mode.outputs.mode == 'live'
         run: python -m pytest tests/ -q

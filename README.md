@@ -48,11 +48,14 @@ decision, ROI by event type, correlations, lessons, and open questions.
 - **ROI ranking — Kalshi GitHub 4.0** (`savehumanity/roi_ranking.py` →
   `reports/ROI_RANKINGS.md` + `data/roi_rankings.json`): one plain-language,
   reproducible ranking of best signals by ROI — REALIZED ROI from finished
-  demo trades (ground truth; ≥30 finished trades needed to RANK), EXPECTED
-  ROI per BET signal with bootstrap CI and t-stat, model-implied
-  gate-configuration ROI, and a best-signals list with realized outcomes.
-  Reproduce: `python -m savehumanity.roi_ranking` (read-only; trade-set
-  SHA-256 pins the inputs).
+  demo trades (ground truth; ≥30 finished trades needed to RANK), MEASURED
+  counterfactual ROI from the frozen settlement replay (real Kalshi
+  outcomes × ladder stakes: stored BETs +9.0%, p=0.83 — no significant edge
+  yet), EXPECTED ROI per BET signal with bootstrap CI and t-stat,
+  model-implied gate-configuration ROI, and a best-signals list with
+  realized outcomes. Reproduce: `python -m savehumanity.roi_ranking`
+  (read-only; trade-set SHA-256 pins the inputs). Regenerated each live
+  cycle by the canonical v4 workflow (settlement replay → ROI rankings).
 - **Estimator C** (Pythagorean win%-logit, pinned HCA) logged per sim +
   calibration harness; emitting A/B unchanged. NCAA club-code key bug fixed.
 - **Multi-league Tier-B ESPN ingest** (NBA/NFL/NCAAF/NCAAMB/NCAWB standings

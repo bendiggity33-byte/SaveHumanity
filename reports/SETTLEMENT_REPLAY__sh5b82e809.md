@@ -1,7 +1,7 @@
 # Settlement Replay — realized ROI vs Kalshi resolutions (sh5b82e809)
 
 - Frozen spec: `SH-5B82E809-SETTLEMENT-REPLAY-v2` sha256 `822066b544b26e190e7e2293f75bee6a963b14f82a0ef011e233a07f96ad5d33` (written before any outcome join; see `strategies_prereg/`)
-- DB sha256 at run: `58b8d3c2f842a8de04c871fad4b3f985d3e68e01b640e8f18cf174da56ede887` — DEVIATION: main DB sha256 at run 58b8d3c2f842a8de04c871fad4b3f985d3e68e01b640e8f18cf174da56ede887 != frozen 50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa
+- DB sha256 at run: `dd56cf124df0bd120a28f2bedb849831054994aa1612ae94c5e2eb269fb3a24c` — DEVIATION: main DB sha256 at run dd56cf124df0bd120a28f2bedb849831054994aa1612ae94c5e2eb269fb3a24c != frozen 50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa; finals DB sha256 at run 4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33 != frozen 8d4e4f2736f74d89fd0f25123f94e592abad2b389fab0268fcfd69acedd32c89
 - Fee assumption: 0.07 * price*(1-price) per contract (project frozen assumption, labeled ASSUMED; gross shown alongside net)
 - Settlement sources: resolutions, finals (S1 Kalshi resolution > S3 main-DB final > S2 ESPN finals DB; first match wins). Staking: real 1-unit ladder replay (`confidence_tier_units` + `order_plan`).
 
@@ -103,10 +103,15 @@ Recorded exit PnL is shown as stored; hold-to-settlement is a counterfactual at 
 | 17 | KXNBAGAME-26DEC31LACCLE-LAC | yes | 40 | 0.25 | executed |  | unresolved |
 | 18 | KXNBAGAME-26DEC29MIADAL-DAL | no | 5 | 0.45 | resting |  | unresolved |
 | 19 | KXNBAGAME-26DEC29MIADAL-MIA | yes | 5 | 0.47 | resting |  | unresolved |
+| 20 | KXNBAGAME-27JAN03MEMORL-MEM | no | 4 | 0.55 | resting |  | unresolved |
+| 21 | KXNBAGAME-26DEC31ORLIND-IND | no | 5 | 0.5 | resting |  | unresolved |
+| 22 | KXNBAGAME-26DEC31ORLIND-ORL | yes | 5 | 0.5 | resting |  | unresolved |
+| 23 | KXNBAGAME-26DEC31MIAOKC-MIA | no | 4 | 0.52 | resting |  | unresolved |
+| 24 | KXNBAGAME-26DEC28MINDEN-DEN | yes | 13 | 0.19 | resting |  | unresolved |
 
 ## Deviations
 
-- main DB sha256 at run 58b8d3c2f842a8de04c871fad4b3f985d3e68e01b640e8f18cf174da56ede887 != frozen 50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa
+- main DB sha256 at run dd56cf124df0bd120a28f2bedb849831054994aa1612ae94c5e2eb269fb3a24c != frozen 50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa; finals DB sha256 at run 4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33 != frozen 8d4e4f2736f74d89fd0f25123f94e592abad2b389fab0268fcfd69acedd32c89
 - DEVIATION: v1 classify_settlement settlement_ts float() would have crashed on ISO-string settlement_ts at first real S1 match; v2 uses _to_epoch ISO parsing.
 
 ## Reading this honestly
