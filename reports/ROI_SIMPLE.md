@@ -177,7 +177,7 @@ _Settlement data exists for five team-sport categories, but only NBA has settled
 
 **Established (reproducible from the frozen dataset):**
 
-- The un-gated market ROI of -3.9% is a data artefact. It vanishes under freshness/density/dedup gates.
+- Blindly buying YES on every resolved market returns **+28.7%** if the backtest allows a `$0.00` entry, but **-3.9%** at the executable ask. The difference is entirely accounting: 121 of 243 markets had a last price of exactly `$0.00`, so they were free contracts that paid `$1.00`. The first number is not an edge, it is an error, and it is the error most of this project's earlier ROI figures contained.
 - At n=57 settled model signals, the whole-signal ROI is -4.9% (90% range -23.7% … +13.6%) — statistically indistinguishable from zero.
 - Splitting by decision is the informative cut: `BET` +19.0% (n=11) versus `REJECT` -8.0% (n=46). The gate stack is ordering outcomes in the right direction, but on samples far too small to certify.
 

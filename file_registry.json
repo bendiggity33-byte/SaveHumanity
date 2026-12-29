@@ -916,8 +916,8 @@
       "bytes": 739877,
       "logical_name": "SUPREME_MASTER_RESEARCH_LINKS.md",
       "path": "SUPREME_MASTER_RESEARCH_LINKS.md",
-      "sha256": "b6c82127ab5d962169c3b7601cc2c7371f27a16d2de9c22f4553907988c30f03",
-      "unique_id": "sh-b6c82127ab5d9621"
+      "sha256": "d7460aa0eb4ef1b49581d8156358b6050cba31bcddea40636157a894b4353989",
+      "unique_id": "sh-d7460aa0eb4ef1b4"
     },
     {
       "bytes": 5332,
@@ -9397,11 +9397,11 @@
       "unique_id": "sh-e33c86813807fc75"
     },
     {
-      "bytes": 15574,
+      "bytes": 15877,
       "logical_name": "reports/ROI_SIMPLE.md",
       "path": "reports/ROI_SIMPLE.md",
-      "sha256": "e342d604959acfbb658c57a1db3c2fd03cec6be5dc4f8702937d93c84c551805",
-      "unique_id": "sh-e342d604959acfbb"
+      "sha256": "468410ba0926da48076038716efa393fa3253d502d4c0205efff49cfaea35695",
+      "unique_id": "sh-468410ba0926da48"
     },
     {
       "bytes": 3671,
@@ -12176,11 +12176,11 @@
       "unique_id": "sh-2502db8657e46a13"
     },
     {
-      "bytes": 41861,
+      "bytes": 42478,
       "logical_name": "savehumanity/roi_report.py",
       "path": "savehumanity/roi_report.py",
-      "sha256": "5cc887b2983e78053d01bb51e13e963559c320fbd38299f8d7b01a9c0d1c1005",
-      "unique_id": "sh-5cc887b2983e7805"
+      "sha256": "0f3964567083d9630db6bb186df93fb0b09c2d774c57378d1df1336971593c08",
+      "unique_id": "sh-0f3964567083d963"
     },
     {
       "bytes": 7015,

@@ -557,8 +557,16 @@ def render_markdown(rankings: dict, dataset: dict) -> str:
     out.append("")
     out.append("**Established (reproducible from the frozen dataset):**")
     out.append("")
-    out.append(f"- The un-gated market ROI of {pct(zero['BUY_YES_ALL']['roi_pct']) if zero else 'n/a'} "
-               f"is a data artefact. It vanishes under freshness/density/dedup gates.")
+    autopsy = {r["mode"]: r for r in (rankings.get("pricing_autopsy") or [])}
+    if {"legacy", "executable"} <= set(autopsy):
+        leg, exe = autopsy["legacy"], autopsy["executable"]
+        out.append(f"- Blindly buying YES on every resolved market returns "
+                   f"**{pct(leg['roi_pct'])}** if the backtest allows a `$0.00` entry, but "
+                   f"**{pct(exe['roi_pct'])}** at the executable ask. The difference is entirely "
+                   f"accounting: {leg['zero_priced']} of {leg['n']} markets had a last price of "
+                   f"exactly `$0.00`, so they were free contracts that paid `$1.00`. The first "
+                   f"number is not an edge, it is an error, and it is the error most of this "
+                   f"project's earlier ROI figures contained.")
     out.append("- At n=" + str(all_sig["n"]) + " settled model signals, the whole-signal ROI is "
                f"{pct(all_sig['roi_pct'])} (90% range {_range(all_sig)}) — statistically "
                "indistinguishable from zero.")
