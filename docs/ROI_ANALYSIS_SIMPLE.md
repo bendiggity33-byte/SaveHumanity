@@ -1,5 +1,15 @@
 # ROI analysis, explained (e005aa3b)
 
+> **Parallel deliverable.** A parallel session (`arena/2d33ae93-savehumanity`, merged as
+> PR #333) shipped `savehumanity/roi_rank.py` — a complementary one-contract,
+> snapshot-committed ranker: `data/roi_dataset/signals_snapshot.csv` is hashed and frozen,
+> ranking covers strategy/league/gate-count/price/EV/confidence groups with Bonferroni
+> correction and a `rank --check` drift mode, report at `reports/ROI_RANKING.md`. Use it
+> when you need multiple-testing control over the group family and no-DB reproduction;
+> use this document's tooling when you need the 1-unit ladder-stake view, the
+> BET-book like-for-like cut, per-signal ranks and the plain-English formulas.
+> They cross-check numerically (flat-stake net −$1.33 both; stored-BET +$2.13 both).
+
 The one-paragraph version: we have a database of every trade *signal* the system has
 emitted. Some of those games are over. We match each signal to its **verified**
 outcome (Kalshi's own resolution first, our finals database second, the ESPN finals

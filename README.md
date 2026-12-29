@@ -26,7 +26,7 @@ decision, ROI by event type, correlations, lessons, and open questions.
   labeled hypothesis + §4b seed-excluded ADDITIONAL cut),
   `data/roi_rankings__e005aa3b.csv` (per-signal audit trail) / `.json` (full payload),
   `docs/ROI_ANALYSIS_SIMPLE.md` (explainer + reproduction runbook),
-  `savehumanity/roi_ranking.py`, 17 unit tests.
+  `savehumanity/roi_ranking.py`, 18 unit tests.
 - **Headline (honest):** 51 settled signals / 14 distinct games replay to **+$8.59 net
   on $47.22 ladder cost = +18.19% ROI** (t=0.55, p=0.59 — **not significant**);
   1-contract baseline net −$1.33; stored-BET book +$2.13 (+9.01% on $23.70), matching
@@ -37,6 +37,40 @@ decision, ROI by event type, correlations, lessons, and open questions.
 - **Full explainer:** [`docs/ROI_ANALYSIS_SIMPLE.md`](./docs/ROI_ANALYSIS_SIMPLE.md) ·
   **report:** [`reports/ROI_RANKINGS__e005aa3b.md`](./reports/ROI_RANKINGS__e005aa3b.md) ·
   session log: `SESSION_LOG__e005aa3b.md`.
+## ROI ranking — reproducible, ranked by ROI (sh2d33ae93, 2026-12-29)
+
+**Start here for ROI:** [`reports/ROI_RANKING.md`](reports/ROI_RANKING.md) ranks every
+signal group (strategy, league, gate count, price, edge, EV, confidence) by realized
+counterfactual ROI, with sample size, Bonferroni-adjusted p, a walk-forward check and
+plain-language caveats.
+
+Reproduce it from the committed snapshot (no DB, no network, no keys):
+
+```bash
+pip install -r requirements.txt
+python -m savehumanity.roi_rank rank --check   # re-derive ranking; fails on any drift
+python -m pytest tests/test_roi_rank.py -q
+```
+
+Refresh the snapshot from a DB (read-only on the DB; writes only `data/roi_dataset/`):
+
+```bash
+python -m savehumanity.roi_rank export --db data/savehumanity.db
+python -m savehumanity.roi_rank rank
+```
+
+Inputs are frozen by SHA-256 in `data/roi_dataset/snapshot_manifest.json`; outputs are
+hashed in `data/roi_dataset/ranking_manifest.json`. Method: `savehumanity/roi_rank.py`
+(reuses the frozen settlement rules of `settlement_replay__sh5b82e809.py`). CI check:
+`.github/workflows/roi-ranking-check.yml`.
+
+**Honest status:** only one strategy (`SH-STRAT-005-…-v1`) has settled non-seed outcomes
+(51 signals, flat-stake ROI −5.2%). No group is Bonferroni-significant. Every top group is
+a hypothesis to test out of sample.
+
+
+_Two parallel ROI-ranking deliverables exist after PR #333 landed while this branch was open. They cross-check: the flat-stake 1-contract view is identical (net −$1.33 over 51 settled signals = −5.2% ROI on $25.55). Use the **sh2d33ae93** ranker for Bonferroni-controlled, snapshot-reproducible group-family ranking and `rank --check` drift detection; use the **e005aa3b** ranker (below) for the 1-unit ladder-stake view, BET-book cut, model-implied watchlist and the plain-language explainer/reproduction runbook. Neither promotes anything; both agree no group is significant at this n._
+
 ## 2026-12-29 session arena/2f20767d — category expansion (weather/politics/mentions/culture/elections + models + gate tournament)
 
 - **Audit finding:** non-sports categories existed in `config.py` but had no

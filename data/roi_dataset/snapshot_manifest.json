@@ -1,0 +1,18 @@
+{
+  "spec": "ROI_RANK_v1",
+  "generated_at_utc": "2026-12-29T06:09:29Z",
+  "git_head": "8d8f4d23dcc66b65839d54c3881e7bfa8f381e22",
+  "db_path": "data/savehumanity.db",
+  "db_sha256": "dd56cf124df0bd120a28f2bedb849831054994aa1612ae94c5e2eb269fb3a24c",
+  "finals_db_sha256": "4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33",
+  "snapshot_file": "signals_snapshot.csv",
+  "snapshot_sha256": "2e0aed580144d8e938e7d008a63230e899708887afddecf6001b3a8a6bcd42e3",
+  "snapshot_rows": 297,
+  "settle_status_counts": {
+    "seed_excluded": 120,
+    "settled": 51,
+    "unresolved_no_evidence": 126
+  },
+  "fee_rate_assumed": 0.07,
+  "settlement_rules": "settlement_replay spec v2 (S1 resolutions > S3 main-DB final > S2 ESPN finals; seed excluded)"
+}
