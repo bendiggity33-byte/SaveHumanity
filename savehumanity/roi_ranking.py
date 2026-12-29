@@ -15,8 +15,11 @@ What this does NOT do: promote or retire any strategy, change any gate or
 threshold, or blend model-implied numbers with realized numbers. Model-implied
 ("expected") ranking is emitted as a separate, clearly-labeled companion table.
 
-Frozen spec: ``strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.json`` (sha256 in
-the sibling .sha256 file; the tool refuses to run on a tampered spec).
+Frozen spec: ``strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.1.json`` by default
+(sha256 in the sibling .sha256 file; the tool refuses to run on a tampered
+spec). v1 remains valid via ``--spec``; it is pinned to the pre-merge DB
+(sha256 dd56cf12… @ 8d8f4d2) and is the record of the original run. v1.1 pins
+the post-live-collect DB (23fed693…); methodology is byte-identical.
 
 Method (frozen, see spec for the authoritative text):
 
@@ -74,7 +77,8 @@ from .settlement_replay__sh5b82e809 import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-SPEC_REL = "strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.json"
+SPEC_REL = "strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.1.json"
+SPEC_REL_V1 = "strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.json"
 SESSION_TAG = "e005aa3b"
 FEE_RATE = 0.07  # assumed; mirrors Config().fee_rate — frozen in spec
 
@@ -99,8 +103,8 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def load_frozen_spec(root: Path) -> tuple[dict, str]:
-    spec_path = root / SPEC_REL
+def load_frozen_spec(root: Path, spec_rel: str | None = None) -> tuple[dict, str]:
+    spec_path = root / (spec_rel or SPEC_REL)
     raw = spec_path.read_bytes()
     spec = json.loads(raw)
     sidecar = Path(str(spec_path) + ".sha256")
@@ -614,11 +618,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out-md", default=str(ROOT / "reports/ROI_RANKINGS__e005aa3b.md"))
     ap.add_argument("--out-csv", default=str(ROOT / "data/roi_rankings__e005aa3b.csv"))
     ap.add_argument("--out-json", default=str(ROOT / "data/roi_rankings__e005aa3b.json"))
+    ap.add_argument("--spec", default=SPEC_REL,
+                    help=f"spec path relative to repo root (default {SPEC_REL}; "
+                         f"use {SPEC_REL_V1} for the pre-merge DB record)")
     ap.add_argument("--allow-different-db", action="store_true",
                     help="proceed when DBs differ from the frozen spec (recorded as DEVIATION)")
     args = ap.parse_args(argv)
     root = ROOT
-    spec, spec_sha = load_frozen_spec(root)
+    spec, spec_sha = load_frozen_spec(root, args.spec)
     shas, deviations = check_db_freeze(spec, root, args.allow_different_db)
     now = float(os.environ.get("SOURCE_DATE_EPOCH") or time.time())
     payload = build_payload(Path(args.db), Path(args.finals_db) if args.finals_db else None,

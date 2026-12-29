@@ -95,3 +95,23 @@ pinnable via `SOURCE_DATE_EPOCH`.
   the model-implied cut; consider REJECT-group counterfactual under the 75%
   gate rule with walk-forward halves.
 - Audit `resolution_settlement.py` `_to_epoch` usage parity (queued by v2).
+
+## Addendum — merged origin/main (live collect) + spec v1.1 (2026-12-29T06:25Z)
+
+- origin/main moved under this branch: `365aa9a` (SH v4 cycle 2026-12-29T06:10:43Z,
+  demo-only collect — rewrote `data/savehumanity.db` bytes dd56cf12… → 23fed693…)
+  and `e348868` (price ticks). Both merged in cleanly except `file_registry.json`
+  (count conflict; resolved to the union of both sides' entries, 2412 files,
+  integration test green).
+- DB row counts verified IDENTICAL (signals 297, trades 24, resolutions 4160,
+  games 90, simulations 88); v1 re-run with `--allow-different-db` produced
+  IDENTICAL results (51 settled / 14 games / +$8.59 on $47.22 = +18.19%; top
+  signal 106). The byte change is content-neutral for this analysis.
+- Spec **SH-E005AA3B-ROI-RANKING-v1.1** frozen (sha256 9accc4fe…): identical
+  methodology, re-pinned DB. `--spec` flag added to the module; default is now
+  v1.1; v1 remains valid for the pre-merge record (`--spec` …v1.json). Both
+  sidecar hashes verified by tests.
+- Outputs regenerated under v1.1 (SOURCE_DATE_EPOCH=1798525322): md 2b47ccd5…,
+  json edb1a646…, csv 78d6b614… (unchanged). Consecutive runs byte-identical.
+- Full test suite: **1588 passed** (was failing earlier only on missing sandbox
+  deps; cryptography/requests/websockets installed session-locally).

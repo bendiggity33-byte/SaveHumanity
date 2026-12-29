@@ -95,14 +95,20 @@ SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) python -m savehumanity.roi_ranking
 
 What gets verified, in order:
 
-1. **Frozen spec sidecar hash** — `strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.json`
-   vs `.sha256`. Mismatch ⇒ the tool refuses to run.
+1. **Frozen spec sidecar hash** — `strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.1.json`
+   vs `.sha256` (v1.1 pins the post-live-collect DB; identical methodology to v1,
+   which pinned the pre-merge DB and remains valid via `--spec …v1.json`).
+   Mismatch ⇒ the tool refuses to run.
 2. **DB hashes** — both committed DBs are hashed at run time and embedded in the
    report. Any change vs the freeze is a hard failure unless you pass
-   `--allow-different-db`, which records a DEVIATION in the output.
+   `--allow-different-db`, which records a DEVIATION in the output. (v1 did exactly
+   this: main moved under us with a demo-only live collect that rewrote the DB
+   bytes; row counts were verified identical and v1 re-run produced identical
+   results — hence v1.1, a byte-re-pin, not a methodology change.)
 3. **Determinism** — the only wall-clock field is `generated_at`; pin it with
    `SOURCE_DATE_EPOCH` and the CSV/JSON are byte-identical across machines
-   (verified: two consecutive runs → identical sha256 for all three outputs).
+   (verified: two consecutive runs → identical sha256 for all three outputs;
+   CSV sha256 `78d6b614…` is stable across both v1 and v1.1 runs).
 4. **CI replay** — `.github/workflows/roi-analysis__e005aa3b.yml` re-runs the frozen
    spec tests and the replay on every relevant push and uploads the three outputs
    as artifacts.
@@ -145,6 +151,7 @@ Until ≥30 distinct settled games accumulate, every ROI number is a hypothesis.
 whole-cent sent price, cost ≤ stake invariant enforced.
 
 **Spec / change control.** Methodology is frozen in
-`strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.json` (+ sidecar hash) and was written
-**before** any outcome join in this session. Any methodology change = a new spec
-version, never an edit.
+`strategies_prereg/SH-E005AA3B-ROI-RANKING-v1.json` (+ sidecar hash `fc421db5…`, written
+**before** any outcome join in this session). v1.1 re-pins the DB after main's
+demo-only live collect; methodology text is byte-identical between v1 and v1.1
+(unit-tested). Any methodology change = a new spec version, never an edit.

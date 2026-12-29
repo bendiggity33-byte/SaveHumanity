@@ -136,8 +136,18 @@ class TestTstatP:
 class TestSpecIntegrity:
     def test_committed_spec_sidecar_matches(self):
         spec, sha = rr.load_frozen_spec(rr.ROOT)
-        assert spec["spec_id"] == "SH-E005AA3B-ROI-RANKING-v1"
+        assert spec["spec_id"] == "SH-E005AA3B-ROI-RANKING-v1.1"
         assert len(sha) == 64
+
+    def test_v1_spec_still_valid_and_distinct(self):
+        v1, sha1 = rr.load_frozen_spec(rr.ROOT, rr.SPEC_REL_V1)
+        assert v1["spec_id"] == "SH-E005AA3B-ROI-RANKING-v1"
+        assert sha1 != ""
+        # methodology (everything except freeze inputs/ids) is identical v1 vs v1.1
+        v11, _ = rr.load_frozen_spec(rr.ROOT)
+        for key in ("settlement_join", "metrics", "fee_assumption", "groupings",
+                    "ranking_rules", "honesty_guardrails"):
+            assert v1[key] == v11[key], key
 
 
 @pytest.mark.skipif(not (rr.ROOT / "data/savehumanity.db").exists(),

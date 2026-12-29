@@ -1,7 +1,7 @@
 # ROI Rankings — simple, reproducible (session e005aa3b)
 
-_Generated 2026-12-29T06:05:13Z UTC · spec `SH-E005AA3B-ROI-RANKING-v1` sha256 `fc421db567ac101e7b122b3940483483714ba5766402a7816b12eddfb13e371f` · fee assumed 0.07·p·(1−p)/contract_
-_DB sha256 at run — main: `dd56cf124df0bd120a28f2bedb849831054994aa1612ae94c5e2eb269fb3a24c` · finals: `4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33`_
+_Generated 2026-12-29T06:22:02Z UTC · spec `SH-E005AA3B-ROI-RANKING-v1.1` sha256 `9accc4fef551972f1da44fb3fc53cbe64c39e65fc1a4db8bf9728f1baddc8bff` · fee assumed 0.07·p·(1−p)/contract_
+_DB sha256 at run — main: `23fed6931d32e4938c027bca290d436bcd95d5f8ba54adcc613fc59e962a3465` · finals: `4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33`_
 
 > **TL;DR** — 51 settled signals (14 games) replay to $+8.59 net on $47.22 ladder cost (ROI +18.19%); the stored-BET book alone is $+2.13 (+9.01%) on $23.70. Win rate 49.0%. The full per-signal ranking is reproducible from the committed DB with one command; treat EXPLORATORY cells as noise and see docs/ROI_ANALYSIS_SIMPLE.md before quoting.
 
