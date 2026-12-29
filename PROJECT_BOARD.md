@@ -136,6 +136,15 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Defect filed: #277 (simulations table not idempotent + slate sims never persisted).
 - Baseline suite green; 9 new tests pass; fresh-seed reproducibility verified bitwise (20000 sims x 4 games).
 
+## Session sh73ffd36c (2026-12-29) — arena/73ffd36c-savehumanity
+
+| Task | Status | Evidence |
+|---|---|---|
+| Fix Kalshi HTTP 410 read_endpoint_moved (collect+auth were failing live) | Done (code+tests); live Actions confirmation pending | kalshi_client read-host routing; test_kalshi_read_routing__sh73ffd36c.py; L35 |
+| Ingest verified historical datasets (Pinnacle/SBR/538) with provenance | Done | data/external/MANIFEST.json; scripts/ingest_external_datasets__sh73ffd36c.py |
+| 195-config pre-registered walk-forward tournament + leaderboard | Done — no config beats sharp prices after fees; SBR-open family gross-positive but t=1.01, not promoted | reports/BACKTEST_TOURNAMENT__sh73ffd36c.md |
+| Wire backtest into canonical v4 daily workflow | Done | savehumanity-v4-cycle__sh4b843912.yml |
+| NCAA odds/ratings ingestion; ridge-blend v2; slate price-precondition audit; near-settlement ticking | Proposed S37–S40 | SUGGESTIONS_AND_CHANGES.md |
 ## Session arena/5b82e809-savehumanity (2026-12-29, sh5b82e809)
 | ID | Task | Status | Owner session | Files |
 |----|------|--------|---------------|-------|
@@ -148,3 +157,14 @@ project scope is available, coordination runs on **Issues** with these labels:
 - [#266](https://github.com/bendiggity33-byte/SaveHumanity/issues/266) Non-overlapping canonical upgrades (`savehumanity/{kalshi_markets,weather,exits,settlement,price_tracker,collectors,sports_data}.py`; zero edits to `db.py`, `market_slate.py`, `pipeline.py`, `config.py`, `category_canary__sh8d9ce0e1.py`, or shared DB/ledger) + isolated read-only multi-source research & dashboard engine (`sh_05e83428/`, `scripts/sh_05e83428_*.py`, `.github/workflows/sh05e83428_live_research.yml`).
 - Live read-only Actions verification: run `52242977079` (`success`, 0 POST order calls verified by AST) captured `data/sh_05e83428/live_snapshot_20261228.json` (balance `+$31,907.68`, `6,791` markets / `1,612` two-sided live books, `1,000` live resolutions, `16/16` NWS station forecasts + METARs, `68` live weather signals incl. `KXHIGHMIA-26DEC28-B73.5` 10/10 `BET`, `91` ESPN 5-league games / `404` player boxscores, `8` live NBA injury PDFs / `14` rows, `29/30` news RSS backfill links, and `8/8` DB `resting` trades confirmed `executed` on Kalshi DEMO with `+$4.60` settled counterfactual vs `-$0.59` realized).
 - Deliverables: `reports/SH_05E83428_{MASTER_RESEARCH_REPORT,WEATHER_AND_NONSPORTS_REPORT,INCIDENT_182_AND_SETTLEMENT_AUDIT}.md`, `reports/SESSION_2026-12-28__sh05e83428__CANONICAL_AND_RESEARCH.md`, 7-file split dashboard `docs/sh_05e83428/`, `tests/test_sh05e83428_canonical_and_research.py`. **Ready for review on PR.**
+
+## Session arena/2f20767d-savehumanity (2026-12-29) — category expansion
+| ID | Task | Status | Owner session | Files |
+|----|------|--------|---------------|-------|
+| T-C1 | Category models (weather/GBM/counts/elections/culture) + calibration, frozen prereg v1 sha256 11ebbfd3… | done on branch | arena/2f20767d-savehumanity | `savehumanity/category_models.py`, `strategies_prereg/SH-CATEGORY-EXPANSION__sh2f20767d_v1.json(.sha256)` |
+| T-C2 | Per-category 10-gate rosters, k=1..10 × 4 hard sets, geo research-only semantics | done on branch | arena/2f20767d-savehumanity | `savehumanity/category_gates.py` |
+| T-C3 | Dynamic `/events` category discovery + verified politics/mentions/culture series; research ingest wired into hourly live leg; resolution default sweep extended | done on branch; live landing OPEN (first dispatch) | arena/2f20767d-savehumanity | `savehumanity/kalshi_markets.py`, `savehumanity/pipeline.py`, `savehumanity/config.py` |
+| T-C4 | Weather refresh closed-contract ordering defect fix | done on branch; verify next live run | arena/2f20767d-savehumanity | `savehumanity/weather.py` |
+| T-C5 | Sweep engine + daily Actions workflow (auth-first, hash-abort, text-only commits) | done on branch | arena/2f20767d-savehumanity | `savehumanity/category_sweep.py`, `.github/workflows/category-expansion__sh2f20767d.yml` |
+| T-C6 | Dispatch workflow once; verify discovery counts + Elections ingest + weather events_created≥1 | OPEN | next session / any | Actions runs; `data/category_sweep__sh2f20767d.json` |
+| T-C7 | Research-only category signal emission (Weather/Crypto/Econ) accumulating ≥30 settled/category, then REAL-tier tournament | OPEN | any | new signal emission (design in TRADE_ANALYSIS §7) |
