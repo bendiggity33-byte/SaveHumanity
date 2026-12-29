@@ -44,7 +44,8 @@ def _assert_demo_base_url(base_url: str) -> str:
     valid = (
         normalized in allowed
         and parsed.scheme == "https"
-        and parsed.hostname in {"external-api.demo.kalshi.co", "demo-api.kalshi.co"}
+        and parsed.hostname in {"external-api.demo.kalshi.co", "demo-api.kalshi.co",
+                                "external-api-read.demo.kalshi.co"}
         and parsed.path.rstrip("/") == "/trade-api/v2"
         and not parsed.query and not parsed.fragment
         and parsed.username is None and parsed.password is None
@@ -426,3 +427,48 @@ class MockKalshiTransport:
         if method == "GET" and path == "/exchange/status":
             return 200, {"exchange_open": True, "mock": True}
         return 404, {"error": f"unmocked {method} {path}"}
+
+
+def read_endpoint_moved(exc: Exception) -> bool:
+    """True when the exchange says the READ endpoint has moved (HTTP 410).
+
+    Verified against the live demo API on 2026-12-29:
+    ``GET https://external-api.demo.kalshi.co/trade-api/v2/markets`` ->
+    410 {"error": {"code": "read_endpoint_moved", "message": "Use
+    https://external-api-read.demo.kalshi.co with th..."}}. Detecting it lets a
+    caller retry once against the read host instead of recording "no data".
+    """
+    status = getattr(exc, "status", None)
+    payload = getattr(exc, "payload", None) or {}
+    text = ""
+    try:
+        if isinstance(payload, dict):
+            err = payload.get("error") or {}
+            text = f"{err.get('code', '')} {err.get('message', '')}"
+        text += " " + str(exc)
+    except Exception:  # noqa: BLE001
+        text = str(exc)
+    return status == 410 or "read_endpoint_moved" in text
+
+
+def read_client(client):
+    """Return a client bound to the demo READ host, preserving credentials.
+
+    Used only for GETs (markets/resolutions/balance). Non-demo hosts remain
+    impossible: ``KalshiClient`` validates the base URL on construction.
+    """
+    from .config import KALSHI_DEMO_READ_BASE_URLS
+    if client is None:
+        return client
+    base = KALSHI_DEMO_READ_BASE_URLS[0]
+    if getattr(client, "base_url", None) == base:
+        return client
+    new = KalshiClient(key_id=getattr(client, "key_id", None),
+                       private_key_pem=None, base_url=base,
+                       timeout_s=getattr(client, "timeout_s", 15.0),
+                       transport=getattr(client, "transport", None),
+                       allow_live_trading=False)
+    # Carry the signer across so signed reads (portfolio/balance) still work;
+    # the key material itself is never copied or logged.
+    new._signer = getattr(client, "_signer", None)
+    return new

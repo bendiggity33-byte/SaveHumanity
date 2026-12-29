@@ -118,6 +118,32 @@ def _num(v):
 
 def fetch_open_markets(client, *, max_pages: int = 20, page_size: int = 200, exclude_mve: bool = True,
                        series_ticker: str | None = None, status: str = "open"):
+    """Fetch a listing, following the READ endpoint if the exchange moved it.
+
+    On 2026-12-29 the demo API began answering 410 ``read_endpoint_moved`` for
+    GET /markets on the trading host. That surfaced as "collection failed" and
+    silently left every rule and resolution empty, so the retry lives here where
+    all listings (markets, resolutions, per-series) go through it.
+    """
+    try:
+        return _fetch_open_markets_once(client, max_pages=max_pages, page_size=page_size,
+                                       exclude_mve=exclude_mve,
+                                       series_ticker=series_ticker, status=status)
+    except Exception as exc:  # noqa: BLE001
+        from .kalshi_client import read_client, read_endpoint_moved
+        if not read_endpoint_moved(exc):
+            raise
+        alt = read_client(client)
+        if alt is client:
+            raise
+        return _fetch_open_markets_once(alt, max_pages=max_pages, page_size=page_size,
+                                        exclude_mve=exclude_mve,
+                                        series_ticker=series_ticker, status=status)
+
+
+def _fetch_open_markets_once(client, *, max_pages: int = 20, page_size: int = 200,
+                             exclude_mve: bool = True,
+                             series_ticker: str | None = None, status: str = "open"):
     """Return (rows, pages_fetched, truncated). Dedupes by ticker. Demo-only client.
     exclude_mve drops multivariate combo markets (mostly unpriced) so single-event markets are sampled.
     series_ticker restricts the listing to one series (per-series fetch).

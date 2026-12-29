@@ -9,7 +9,18 @@ from dataclasses import dataclass, field
 KALSHI_DEMO_BASE_URLS = [
     "https://external-api.demo.kalshi.co/trade-api/v2",
     "https://demo-api.kalshi.co/trade-api/v2",
+    # 2026-12-29: the demo READ API moved. GET /markets on the old host now
+    # returns HTTP 410 {"code": "read_endpoint_moved", "message": "Use
+    # https://external-api-read.demo.kalshi.co ..."}. Every market/resolution
+    # fetch was failing on it (that is why the canonical cycles went red and
+    # rules never populated). Still a DEMO host, still allowlisted exactly.
+    "https://external-api-read.demo.kalshi.co/trade-api/v2",
 ]
+# Reads (GET /markets, /portfolio/balance, resolutions) prefer the read host;
+# order-only calls keep using the trading host above.
+KALSHI_DEMO_READ_BASE_URLS = [
+    "https://external-api-read.demo.kalshi.co/trade-api/v2",
+] + [u for u in KALSHI_DEMO_BASE_URLS if "external-api-read" not in u]
 KALSHI_DEMO_WS_URLS = [
     "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
     "wss://demo-api.kalshi.co/trade-api/ws/v2",
