@@ -40,6 +40,30 @@ hashed in `data/roi_dataset/ranking_manifest.json`. Method: `savehumanity/roi_ra
 (51 signals, flat-stake ROI −5.2%). No group is Bonferroni-significant. Every top group is
 a hypothesis to test out of sample.
 
+## 2026-12-29 session arena/2f20767d — category expansion (weather/politics/mentions/culture/elections + models + gate tournament)
+
+- **Audit finding:** non-sports categories existed in `config.py` but had no
+  collector coverage (Elections 0 stored vs 19,959 live), no predictive models,
+  and `ingest_research_markets` had no production caller. Weather live refresh
+  had a closed-contract ordering defect (zero live events ever created).
+- **Built:** `category_models.py` (weather Normal σ-by-lead, GBM thresholds,
+  Poisson/NB counts, shrunk-poll elections, shrunk-trend culture),
+  `category_gates.py` (per-category 10-gate rosters, k=1..10 × 4 hard sets,
+  geo-block research-only), `category_sweep.py` (REAL coverage/calibration +
+  seeded synthetic tournament, 400 cells), dynamic `/events` category
+  discovery in `kalshi_markets.py` (no guessed tickers), research ingest wired
+  into the hourly live leg, resolution sweeps extended beyond sports, weather
+  ordering fix, daily Actions workflow. Frozen spec
+  `SH-CATEGORY-EXPANSION-v1` sha256 `11ebbfd3…` verified before evaluation.
+- **Results:** REAL non-sports model ROI = INSUFFICIENT_DATA (0 tick-joined
+  resolutions; inputs never persisted — now collectable). Synthetic tier is a
+  null result done right: best-of-40 maxima are winner's-curse noise
+  (max |t|=2.51/400 cells), corr(k,ROI)=+0.01, Elections loses −5.4% despite
+  90.7% win rate. **Nothing promoted.** Details:
+  `reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh2f20767d.md`,
+  `reports/CATEGORY_EXPANSION_AND_GATE_TOURNAMENT__sh2f20767d.md`,
+  `SESSION_LOG__sh2f20767d.md`. Demo-only; no orders placed.
+
 ## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay
 
 - **P0: every Kalshi GET was HTTP 410 `read_endpoint_moved`** (Kalshi split demo
