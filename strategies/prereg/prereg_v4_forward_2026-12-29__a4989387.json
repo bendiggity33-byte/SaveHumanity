@@ -1,0 +1,61 @@
+{
+  "prereg_id": "SH-PREREG-V4-FWD-20261229-a4989387",
+  "frozen_at": "2026-12-29T02:45:00Z",
+  "session": "a4989387",
+  "branch": "arena/a4989387-savehumanity",
+  "issue": 300,
+  "demo_only": true,
+  "freeze_basis": {
+    "db_file": "data/savehumanity.db",
+    "db_sha256_at_freeze": "50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa",
+    "payload_file": "data/v4_maxexec__a4989387_payload.json",
+    "payload_sha256_at_freeze": "2e59aa55c840ebe0905afa3a2370aa1e7918804b039c1282f27192a1ac15684f",
+    "n_signals": 243,
+    "n_resolutions": 600,
+    "signals_x_resolutions_overlap_at_freeze": 0,
+    "market_calibration_n_at_freeze": 3,
+    "rule": "Thresholds below are frozen NOW, before the forward data in each hypothesis exists. No mid-test threshold edits; report outcomes regardless of sign."
+  },
+  "hypotheses": [
+    {
+      "id": "H1-market-calibration",
+      "claim": "Once the collector persists usable pre-close prices at settlement (R1), Kalshi market prices are calibrated on resolved demo markets.",
+      "test": "First 100 resolutions (any category, excluding KXQUICKSETTLE novelty series) with a usable pre-close price: Brier(market) < Brier(0.5 base-rate) and ECE(10 bins) < 0.10.",
+      "falsified_if": "Brier(market) >= Brier(base-rate) on n>=100, or coverage still <50% of resolutions after R1 ships (collector defect persists).",
+      "status_at_freeze": "UNTESTABLE (n=3 usable of 600) — unblocked by R1"
+    },
+    {
+      "id": "H2-emitting-guards-forward-ROI",
+      "claim": "The frozen emitting guards (k>=8/10, hard provenance+risk_limits, EV>=0.03 after fees, disagreement<=0.15, entry>=0.10, model-market gap<=0.20, 1-unit staking ladder) produce positive realized ROI out-of-sample.",
+      "test": "Next signals admitted under exactly these guards, settled via stored resolutions (R3), 1-unit staking replay. Promotion requires n_settled>=30 AND mean PnL>0 AND one-sample t>1.0. Model-implied ROI never qualifies.",
+      "falsified_if": "n_settled>=30 with mean PnL<=0 or t<=-1.0.",
+      "status_at_freeze": "UNTESTABLE (settled signal outcomes = 0) — unblocked by R3"
+    },
+    {
+      "id": "H3-estimator-c-value",
+      "claim": "Estimator C (Pythagorean win%-logit, slope 3.0) adds calibration value over A/B on verified finals.",
+      "test": "First 20 games with verified=1 finals and stored A/B/C: logloss(C) < logloss(0.5*A+0.5*B blend) counts as a win; also report 3-way max-pairwise vs A-B disagreement distributions.",
+      "falsified_if": "logloss(C) >= blend on n>=20 -> C stays research-only and slope refit is re-frozen before any reuse.",
+      "status_at_freeze": "UNTESTABLE (verified games = 0; stored C = 0/56) — unblocked by R2 + verified finals"
+    },
+    {
+      "id": "H4-jump-momentum",
+      "claim": ">=0.10 jump direction predicts settlement direction on the same ticker (momentum, not reversal).",
+      "test": "Resolved tickers with >=1 stored jump: fraction where last jump sign matches outcome (yes=up/no=down) on n>=100 jump-events.",
+      "falsified_if": "match_rate <= 0.55 on n>=100 (or >=0.55 becomes the reversal claim only after a NEW preregistration).",
+      "status_at_freeze": "UNTESTABLE (0 moves on resolved tickers; 77.6% of jumps originate sub-$0.10 — penny-noise filter required first)"
+    },
+    {
+      "id": "H5-injury-gate-materiality",
+      "claim": "Star-OUT injury swing exceeding the 0.10 gate (seed-slate analytic swing) corresponds to >=0.10 market price movement around official injury news on real games.",
+      "test": "Real (non-seed) games with a stored injury diff: |price change in the 2h after report| >= 0.10 in >=50% of star-OUT cases.",
+      "falsified_if": "Rate <50% on n>=10 real cases -> injury gate threshold revisited under a new preregistration.",
+      "status_at_freeze": "UNTESTABLE (seed-only injuries/platforms; 0 injury_diffs) — method probe only in session a4989387"
+    }
+  ],
+  "explicit_non_promotions": [
+    "Extended-grid top configs (model-implied ROI up to ~120%) are NOT promoted: they readmit sub-$0.10 incident-era signals and settled_n=0.",
+    "Guarded-subset leaders (entry>=0.10, gap<=0.20) are hypotheses for H2, not strategies, until H2's settled-n rule fires.",
+    "Real-NBA A/C-vs-market gaps use a completed-season ESPN snapshot (games_played=82) and a 29-game feed HWR — frozen as descriptive only."
+  ]
+}

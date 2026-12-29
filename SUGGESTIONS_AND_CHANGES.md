@@ -80,3 +80,27 @@ recorded here. Nothing enters the gate policy on vibes.
 | S34 | Wire multi-league Tier-B ESPN (standings+scoreboards, 5 leagues) + slate-final linker; fix CODE_FEED_SPORT NCAA keys | NFL/NCAA team_stats were seed-only; `NCAAB`/`NCAAW` matched no SPORT_MAP key | **Implemented & tested** (live landing awaits Actions cycle) |
 | S35 | Exchange-resolution settlement planner (dry-run) + owner flag; live weather via Open-Meteo for international universe | market_resolutions had no consumer; weather_events seed-only; NWS cannot cover Tokyo..Sao Paulo titles | **Implemented & tested**; flag decision -> owner |
 | S36 | Canonical v4 workflow consolidating auth/collect/live/tournament/tests/commit-back | 79 workflow files flagged since #71; v4 proposed replacement, nothing deleted | **Implemented** (owner consolidation pending) |
+
+
+## 2026-12-29 — session a4989387 (issue #300)
+
+- **Implemented (research-only)**: `savehumanity/v4_maxexec.py` — audit,
+  Estimator-C read-only backfill, seed simulation sweep + MC convergence,
+  real-NBA A/C-vs-market, gate-pass analysis, extended gate grid
+  (entry-price/model-gap axes with guarded subset), open-trade MTM +
+  `exits.evaluate_exit` replay, jump study, resolution coverage.
+  Evidence: `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH__a4989387.md`.
+- **R1 (collector owner)**: persist last usable price + final tick in the
+  settlement sweep. 600 resolutions -> 3 usable prices blocks calibration.
+- **R2 (pipeline)**: persist estimator_c (computed in pipeline, NULL in
+  56/56 stored sims); read-only backfill path now exists for analysis.
+- **R3 (settle step)**: join resolutions onto signal tickers so realized
+  gate ROI replaces model-implied ROI (signals x resolutions = 0 today).
+- **R4**: refresh ESPN team_stats in-season (games_played=82 snapshot)
+  before acting on A/C-vs-market gaps; HWR must come from home-win share
+  of finals/feeds, never standings W/(W+L)==0.5.
+- **R6**: record downstream block reason on stored BETs that never trade
+  (signals 140/176; 140 is the only 10/10).
+- **Frozen**: preregistration H1-H5
+  (`strategies/prereg/prereg_v4_forward_2026-12-29__a4989387.json`);
+  emitting guards unchanged; no strategy promoted on model-implied ROI.

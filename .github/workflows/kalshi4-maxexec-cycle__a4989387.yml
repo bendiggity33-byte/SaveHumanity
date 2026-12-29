@@ -1,0 +1,72 @@
+name: Kalshi 4.0 max-exec research cycle (a4989387)
+# Session a4989387 (issue #300): durable automation for the v4 research
+# payload. RESEARCH-ONLY by design: it does NOT run the live pipeline
+# (the consolidated canonical cycle owns live/demo trading), it does NOT
+# place orders, and it never touches the DB (v4_maxexec opens it mode=ro).
+# Order every run: unit tests -> read-only Kalshi DEMO auth check ->
+# regenerate v4 research artifacts -> commit back under the shared
+# savehumanity-write concurrency group (serializes vs canonical writer).
+# DEMO ONLY: secrets are the demo keypair; real-money hosts hard-refused
+# in savehumanity/config.py. No secret material is written to the repo.
+on:
+  schedule:
+    - cron: "0 13 * * *"   # daily research regeneration after canonical live cycle
+  workflow_dispatch:
+    inputs:
+      sims:
+        description: "Monte Carlo sims per sweep run"
+        required: false
+        default: "6000"
+permissions:
+  contents: write
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m pytest tests/test_v4_maxexec__a4989387.py tests/test_gate_tournament_deadbook__sh4b843912.py -q
+      - name: Read-only Kalshi DEMO auth check (never trades; failure logged, research continues)
+        continue-on-error: true
+        run: python -m savehumanity.pipeline --mode auth-check | tee auth_check_summary.json
+      - name: Regenerate v4 research artifacts (read-only vs DB)
+        run: |
+          SIMS="${{ inputs.sims }}"
+          python -m savehumanity.v4_maxexec --db data/savehumanity.db \
+            --out-dir reports --sims "${SIMS:-6000}" | tee v4_summary.json
+      - name: Commit back (rebase-retry; research artifacts only)
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "savehumanity-bot@users.noreply.github.com"
+          git add reports/TRADE_ANALYSIS_STRATEGY_RESEARCH__a4989387.md \
+                  reports/STRATEGY_LEADERBOARD__a4989387.md \
+                  reports/V4_MAXEXEC_SESSION__a4989387.md \
+                  reports/v4_dashboard__a4989387.html \
+                  docs/v4_dashboard__a4989387.html \
+                  data/v4_maxexec__a4989387_payload.json \
+                  data/v4_maxexec__a4989387_sims.jsonl \
+                  auth_check_summary.json v4_summary.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "nothing to commit"; exit 0
+          fi
+          git commit -m "SH v4 max-exec research $(date -u +%Y-%m-%dT%H:%M:%SZ) [demo-only, research]"
+          for i in 1 2 3; do
+            if git push origin HEAD:${{ github.ref_name }}; then exit 0; fi
+            git pull --rebase origin ${{ github.ref_name }}
+          done
+          git push origin HEAD:${{ github.ref_name }}
