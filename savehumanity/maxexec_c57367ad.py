@@ -234,7 +234,9 @@ def kalshi_demo_auth_check(root: Path) -> dict:
     priv = os.environ.get("KALSHI_PRIVATE_KEY", "")
     result["credentials_present"] = bool(key_id and priv)
     # 1) unauthenticated public probe (proves egress + demo host reachability)
-    probe_url = "https://external-api.demo.kalshi.co/trade-api/v2/markets?limit=1"
+    # GET probe belongs on the READ host (trading host GETs -> 410 since
+    # 2026-12-28; session shf41d53bd).
+    probe_url = "https://external-api-read.demo.kalshi.co/trade-api/v2/markets?limit=1"
     try:
         req = urllib.request.Request(probe_url, headers={"Accept": "application/json"})
         with urllib.request.urlopen(req, timeout=10) as resp:  # noqa: S310 (fixed demo host)

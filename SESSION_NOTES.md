@@ -2,6 +2,15 @@
 
 _Newest session first. `scripts/build_master_links.py` injects this file verbatim into SUPREME_MASTER_RESEARCH_LINKS.md, so session write-ups survive regeneration._
 
+## Session arena/f41d53bd — Kalshi 4.0 P0 read-host routing + ROI refresh (2026-12-29)
+
+- Claim: [#294](https://github.com/bendiggity33-byte/SaveHumanity/issues/294) · branch `arena/f41d53bd-savehumanity`
+- **Demo orders placed: 0** (sandbox egress blocked; live check via read-only workflow dispatches only).
+- **P0:** at HEAD every canonical demo read answered HTTP 410 `read_endpoint_moved` — the demo trading host stopped accepting GETs 2026-12-28 (official docs). Fixed by per-method routing in canonical client/config (GET→`external-api-read.demo.kalshi.co`, writes→trading, shared unchanged, default base = read host, orders assert never-read-host), settled-history GET transport, legacy auth-check client, canonical `auth_check.py` rewrite (was importing nonexistent names), and 4 inline workflow/probe GETs.
+- **Second fix:** `ingest_resolutions` global settled sweep reached 0/17 open NBA trades (600 crypto-crowded rows) → targeted per-open-ticker GET pass added; live settlement application still behind owner flag (L33).
+- ROI refresh (read-only DB copy, 243 signals): emitting-config CF model-implied +28.0% (n=8, not realized); realized closed n=2 = −$0.59/−12.2%; settlements still 0 → no threshold changes. Report: [reports/SESSION_2026-12-29__shf41d53bd__READ_HOST_AND_ROI.md](./reports/SESSION_2026-12-29__shf41d53bd__READ_HOST_AND_ROI.md) · leaderboard `reports/STRATEGY_LEADERBOARD__shf41d53bd.md` · tests `tests/test_read_host_routing__shf41d53bd.py` (39).
+- Legacy 410-broken surfaces flagged (L35–L37), consolidation under #71; sports geo-eligibility still unverified.
+
 ## Session arena/41d75d7f — Kalshi category universe probe + reachability analysis (2026-12-28)
 
 - Claim: [#206](https://github.com/bendiggity33-byte/SaveHumanity/issues/206) · PR (merged): [#218](https://github.com/bendiggity33-byte/SaveHumanity/pull/218) · fixes on branch `arena/41d75d7f-savehumanity`

@@ -31,7 +31,7 @@ jobs:
         run: |
           python - <<'PY'
           import json, urllib.request
-          url = "https://external-api.demo.kalshi.co/trade-api/v2/markets?limit=1"
+          url = "https://external-api-read.demo.kalshi.co/trade-api/v2/markets?limit=1"  # GETs -> read host (410 on trading host since 2026-12-28)
           try:
               with urllib.request.urlopen(url, timeout=20) as r:
                   print("demo markets reachable:", r.status)

@@ -6,10 +6,72 @@ import os
 from dataclasses import dataclass, field
 
 # --- Kalshi (DEMO ONLY — real-money trading is hard-disabled) ---
+# Host split (official Kalshi docs, "API Environments and Endpoints",
+# https://docs.kalshi.com/getting_started/api_environments ): the demo
+# TRADING host stopped accepting REST GETs on 2026-12-28 (HTTP 410
+# `read_endpoint_moved`); GETs belong on the READ host, POST/PUT/DELETE
+# stay on the TRADING host, and the SHARED host accepts both. Request
+# paths, query parameters and Ed25519 signing (hostname excluded) are
+# unchanged across hosts. Canonical routing lives in
+# ``demo_read_base_url`` / ``demo_trading_base_url`` below and is applied
+# per-request by ``kalshi_client.KalshiClient`` (session shf41d53bd).
+KALSHI_DEMO_TRADING_BASE_URL = "https://external-api.demo.kalshi.co/trade-api/v2"
+KALSHI_DEMO_READ_BASE_URL = "https://external-api-read.demo.kalshi.co/trade-api/v2"
+KALSHI_DEMO_SHARED_BASE_URL = "https://demo-api.kalshi.co/trade-api/v2"
+# Order matters: [0] is the default base for GET-dominated callers (public
+# market collection). Writers derive the trading host from any base via
+# ``demo_trading_base_url``, so a read-host default can never send an
+# order to the read host (which refuses writes with a plain-403 HTML page).
 KALSHI_DEMO_BASE_URLS = [
-    "https://external-api.demo.kalshi.co/trade-api/v2",
-    "https://demo-api.kalshi.co/trade-api/v2",
+    KALSHI_DEMO_READ_BASE_URL,
+    KALSHI_DEMO_TRADING_BASE_URL,
+    KALSHI_DEMO_SHARED_BASE_URL,
 ]
+
+_DEMO_HOST_ROLES = {
+    "external-api-read.demo.kalshi.co": "read",
+    "external-api.demo.kalshi.co": "trading",
+    "demo-api.kalshi.co": "shared",
+}
+
+
+def demo_base_role(base_url: str) -> str:
+    """Host role of an allow-listed demo base URL: read|trading|shared.
+
+    Exact-hostname match only (no substring checks). Raises ValueError for
+    any non-allow-listed host so misconfiguration fails closed."""
+    from urllib.parse import urlparse
+
+    try:
+        parsed = urlparse(base_url or "")
+        port = parsed.port
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"not an allow-listed Kalshi demo base URL: {base_url!r}") from exc
+    role = _DEMO_HOST_ROLES.get(parsed.hostname or "")
+    if (role is None or parsed.scheme != "https"
+            or parsed.path.rstrip("/") != "/trade-api/v2"
+            or parsed.query or parsed.fragment
+            or parsed.username is not None or parsed.password is not None
+            or port not in (None, 443)):
+        raise ValueError(f"not an allow-listed Kalshi demo base URL: {base_url!r}")
+    return role
+
+
+def demo_read_base_url(base_url: str) -> str:
+    """Base URL that serves GETs for the environment of ``base_url``:
+    trading -> read host; read/shared -> unchanged."""
+    if demo_base_role(base_url) == "trading":
+        return KALSHI_DEMO_READ_BASE_URL
+    return (base_url or "").strip().rstrip("/")
+
+
+def demo_trading_base_url(base_url: str) -> str:
+    """Base URL that serves writes (POST/PUT/DELETE) for the environment of
+    ``base_url``: read -> trading host; trading/shared -> unchanged.
+    Never returns the read host, so an order can never be routed there."""
+    if demo_base_role(base_url) == "read":
+        return KALSHI_DEMO_TRADING_BASE_URL
+    return (base_url or "").strip().rstrip("/")
 KALSHI_DEMO_WS_URLS = [
     "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
     "wss://demo-api.kalshi.co/trade-api/ws/v2",

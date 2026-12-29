@@ -42,7 +42,7 @@ import urllib.request
 from datetime import datetime, timezone
 from urllib.parse import quote, urlencode
 
-from .config import KALSHI_DEMO_BASE_URLS
+from .config import KALSHI_DEMO_BASE_URLS, KALSHI_DEMO_READ_BASE_URL, demo_read_base_url
 from .kalshi_client import _assert_demo_base_url
 
 DATA_DIR = os.path.join("data", "settled_history")
@@ -94,8 +94,11 @@ def _guard_path(path: str) -> str:
 
 
 def _demo_base() -> str:
+    # GET-only collector: default to the dedicated READ host (the trading
+    # host answers 410 read_endpoint_moved to GETs since 2026-12-28;
+    # session shf41d53bd). Shared host stays shared via demo_read_base_url.
     last_error = None
-    for candidate in KALSHI_DEMO_BASE_URLS:
+    for candidate in [KALSHI_DEMO_READ_BASE_URL] + list(KALSHI_DEMO_BASE_URLS):
         if "/trade-api/v2" not in candidate or candidate.startswith("wss"):
             continue
         try:
@@ -111,7 +114,9 @@ class PublicTransport:
     def __init__(self, base_url: str | None = None, min_interval_s: float = DEFAULT_MIN_INTERVAL_S,
                  timeout_s: float = 30.0):
         # Explicit URLs are validated too: no caller can point the collector at a production host.
-        self.base_url = _assert_demo_base_url(base_url or _demo_base())
+        # This transport issues GETs only, so a trading-host base is mapped
+        # to its read host (410 otherwise); read/shared bases pass through.
+        self.base_url = demo_read_base_url(_assert_demo_base_url(base_url or _demo_base()))
         self.min_interval_s = min_interval_s
         self.timeout_s = timeout_s
         self._last = 0.0
