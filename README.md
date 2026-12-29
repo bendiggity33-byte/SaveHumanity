@@ -9,6 +9,55 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## ROI — read this first (the 4.0 front door)
+
+**Bottom line:** the book is n=63 settled signals — one-contract hold-to-settlement nets
+**$-1.65 on $32.65 (ROI -5.1%, p=0.654, 49.2% win rate)**. The 1-unit-ladder replay nets
+**$+8.57 on $30.91 (+27.7%) for BET signals** and **$+7.34 on $61.73 (+11.9%) for all settled
+signals**. No strategy has both ≥30 settled signals and a positive, statistically significant
+ROI — so the ranking below is a hypothesis generator, not a profit machine. Every number here
+reproduces from committed artifacts; see [`ROI_AT_A_GLANCE.md`](ROI_AT_A_GLANCE.md) for the full page.
+
+### Strategies ranked by ROI (one-contract baseline, settled signals)
+
+| # | Strategy | n | W/L | Win % | ROI | Verdict |
+|---|---|---:|---:|---:|---:|---|
+| 1 | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 59 | 29/30 | 49.1% | **-5.1%** | RANKED (not significant) |
+| 2 | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 4 | 2/2 | 50.0% | **-3.7%** | NO EVIDENCE |
+
+### Best signals by ROI (1-unit ladder, hold-to-settlement)
+
+| # | Signal | Ticker | Gates | Outcome | Net | Ladder ROI |
+|---|---:|---|---:|---|---:|---:|
+| 1 | #106 | `KXNBAGAME-26DEC27OKCHOU-OKC` | 8/10 | WIN | **$+5.56** | **+239.9%** |
+| 2 | #153 | `KXNBAGAME-26DEC27CHAMIA-CHA` | 8/10 | WIN | **$+5.48** | **+228.4%** |
+| 3 | #156 | `KXNBAGAME-26DEC27OKCHOU-OKC` | 7/10 | WIN | **$+5.48** | **+228.4%** |
+| 4 | #202 | `KXNBAGAME-26DEC28MINDEN-MIN` | 9/10 | WIN | **$+8.88** | **+181.2%** |
+| 5 | #103 | `KXNBAGAME-26DEC27CHAMIA-CHA` | 9/10 | WIN | **$+4.44** | **+181.2%** |
+
+### Reproduce it — one command, everything below is checked
+
+```bash
+python -m savehumanity.roi_reproduce     # ROI_ANALYSIS + SIGNAL_ROI_RANKING + ROI_RANKING + this page
+```
+
+Pack by pack: `python3 -m savehumanity.signal_roi --verify` (one-contract) ·
+`python3 -m savehumanity.roi_rank__sh6cae3694 --check` (ladder) ·
+`python3 -m savehumanity.roi_rank rank --check` (flat-stake snapshot, no DB needed) ·
+`python3 -m savehumanity.roi_glance --check` (this page).
+
+Deep docs: [`ROI_AT_A_GLANCE.md`](ROI_AT_A_GLANCE.md) ·
+[`reports/ROI_ANALYSIS.md`](reports/ROI_ANALYSIS.md) ·
+[`reports/SIGNAL_ROI_RANKING.md`](reports/SIGNAL_ROI_RANKING.md) ·
+[`reports/ROI_RANKING.md`](reports/ROI_RANKING.md) ·
+[`scripts/reproduce_roi.sh`](scripts/reproduce_roi.sh)
+
+---
+
+## Session log (newest first)
+
+> The front door above is the organized ROI analysis. Everything below is the accumulated session log, kept for history.
+
 ## 2026-12-29 session arena/214a4f89 — **ROI you can read in 60 seconds, and reproduce**
 
 The ask was to make the ROI analysis simple to understand, reproducible, and to rank the
@@ -39,7 +88,7 @@ best signals by ROI. Three new artefacts do exactly that (nothing existing was r
   fails on drift).
 
 First measured result on the canonical DB (2026-12-29): **63 resolved / 114 pending /
-120 synthetic-excluded** of 297 stored signals → **−$1.65 net on $32.65 staked, ROI −5.1%,
+120 synthetic-excluded** of 297 stored signals → **−$1.65 net on $32.65 staked, ROI -5.1%,
 p=0.65**, i.e. indistinguishable from zero. The honest read is the interesting part: the
 model *did* beat the price on calibration (Brier 0.2048 vs 0.2138, log-loss 0.6001 vs 0.6146
 on the 51-signal sample; realized 49.2% vs market), and the fees plus paying above the model's edge still turned

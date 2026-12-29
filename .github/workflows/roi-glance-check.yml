@@ -1,0 +1,59 @@
+name: ROI front door — reproduce check (roi_glance / roi_reproduce)
+
+# Keeps the repository's organized ROI section honest:
+#   * ROI_AT_A_GLANCE.md   (the 4.0 front door at the top of the repo)
+#   * README.md front door (pinned to the same payloads by tests/test_roi_glance.py)
+#   * data/roi/signal_roi_latest.json, data/roi_rankings__sh6cae3694.json,
+#     data/roi_dataset/ranking.json
+# Every check runs read-only on the committed databases — no Kalshi secrets,
+# no network beyond pip/checkout. If any number drifted, the build fails.
+
+on:
+  push:
+    paths:
+      - "savehumanity/roi_glance.py"
+      - "savehumanity/roi_reproduce.py"
+      - "savehumanity/signal_roi.py"
+      - "savehumanity/roi_rank.py"
+      - "savehumanity/roi_rank__sh6cae3694.py"
+      - "ROI_AT_A_GLANCE.md"
+      - "README.md"
+      - "data/roi/**"
+      - "data/roi_rankings__sh6cae3694.json"
+      - "data/roi_dataset/**"
+      - "tests/test_roi_glance.py"
+      - ".github/workflows/roi-glance-check.yml"
+  pull_request:
+    paths:
+      - "savehumanity/roi_glance.py"
+      - "savehumanity/roi_reproduce.py"
+      - "savehumanity/signal_roi.py"
+      - "savehumanity/roi_rank.py"
+      - "savehumanity/roi_rank__sh6cae3694.py"
+      - "ROI_AT_A_GLANCE.md"
+      - "README.md"
+      - "data/roi/**"
+      - "data/roi_rankings__sh6cae3694.json"
+      - "data/roi_dataset/**"
+      - "tests/test_roi_glance.py"
+      - ".github/workflows/roi-glance-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+      - name: Umbrella — every ROI pack reproduces
+        run: python -m savehumanity.roi_reproduce
+      - name: ROI front-door invariant tests
+        run: python -m pytest tests/test_roi_glance.py -q
