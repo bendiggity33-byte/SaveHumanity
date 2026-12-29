@@ -1,0 +1,39 @@
+# Project tool configuration.
+#
+# Only [tool.ruff] lives here — packaging metadata intentionally does not:
+# the documented install path is `pip install -r requirements.txt` and the
+# package is run from the repo root, not installed.
+#
+# Ruff is gated in CI (.github/workflows/ci.yml) at *correctness* level:
+# syntax errors (E9), undefined names (F821-F823), unused imports /
+# placeholder-free f-strings (F401/F541), and the loop-closure late-binding
+# bug class (B023). Style rules (line length, naming, ...) are NOT enabled:
+# the tree mixes maintained code with frozen, hash-pinned session
+# artefacts and a blanket reformat would invalidate preregistration hashes
+# for no behavioural gain. See REPO_REVIEW__arena843d306f.md.
+#
+# extend-exclude lists the frozen legacy duplicate trees (src/, system/,
+# savehumanity/arena_d6aa/, sh_*/, arena_*/, ...). Those are hash-pinned
+# session snapshots kept for provenance, not maintained code paths; linting
+# them would either fail CI on known legacy defects (4 undefined names) or
+# force edits that break their provenance hashes. New code belongs in
+# savehumanity/ (canonical) or tests/ and is linted by default.
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = [
+    "arena_*",
+    "docs",
+    "research",
+    "sessions",
+    "savehumanity/arena_d6aa",
+    "savehumanity_*",
+    "sh_*",
+    "sh8c*",
+    "src",
+    "system",
+    "tests_ea3c7a92",
+]
+
+[tool.ruff.lint]
+select = ["E9", "F821", "F822", "F823", "B023", "F401", "F541"]

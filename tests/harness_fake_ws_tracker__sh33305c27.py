@@ -2,7 +2,7 @@
 against a local fake Kalshi WebSocket that checks auth headers, sends ticker frames,
 and closes the socket to force reconnects. Run: python tests/harness_fake_ws_tracker__sh33305c27.py.
 Restore data/ afterwards (it writes TEST-A snapshots): git checkout -- data/"""
-import asyncio, json, os, subprocess, sys, base64
+import asyncio, json, os, sys
 from cryptography.hazmat.primitives.asymmetric import ed25519
 from cryptography.hazmat.primitives import serialization
 import websockets

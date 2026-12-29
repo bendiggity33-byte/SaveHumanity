@@ -44,7 +44,6 @@ import math
 import os
 import random
 import sqlite3
-import time
 import urllib.request
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -791,7 +790,7 @@ def injury_swing_experiment(n_sims=6000) -> dict:
     scenarios = []
     base_home, base_away = roster("H", 27.0), roster("A", 25.0)
     cases = [
-        ("home star OUT", {f"H0": "OUT"}),
+        ("home star OUT", {"H0": "OUT"}),
         ("away star OUT", {"A0": "OUT"}),
         ("home star QUESTIONABLE", {"H0": "QUESTIONABLE"}),
         ("both stars OUT", {"H0": "OUT", "A0": "OUT"}),
@@ -1057,7 +1056,7 @@ def render_report(p: dict) -> str:
     L.append(f"- Kalshi DEMO auth in this environment: `{json.dumps(p['demo_auth_check'])[:300]}`")
     L.append(f"- DB counts: `{json.dumps(p.get('db_counts', {}))}`")
     L.append("- SEED_SYNTHETIC rows are **never** settled and never count toward ROI. Counterfactual (rejected-signal) results are labelled CF; they measure threshold policy on identical signals, not live performance.")
-    L.append(f"- Fee model: taker fee `ceil(0.07·C·P·(1−P))` to the cent (VERIFY vs primary schedule; parallel session #274 owns the official fee module). Gross and net ROI are both reported.")
+    L.append("- Fee model: taker fee `ceil(0.07·C·P·(1−P))` to the cent (VERIFY vs primary schedule; parallel session #274 owns the official fee module). Gross and net ROI are both reported.")
     L.append("")
     L.append("## 1. Settlement bridge — the 8 resting demo trades (PO S23)")
     sb = [t for t in p["settlement_bridge"]]

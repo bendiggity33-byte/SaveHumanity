@@ -15,14 +15,13 @@ from __future__ import annotations
 
 import csv
 import hashlib
-import io
 import json
 import math
 import re
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -566,9 +565,9 @@ def parse_summary_player_lines(payload: dict) -> dict[str, dict]:
                 if not name:
                     continue
                 vals = dict(zip(labels, ath.get("stats") or []))
-                def num(k, default=0.0):
+                def num(k, default=0.0, _vals=vals):
                     try:
-                        return float(str(vals.get(k, "")).replace(",", ""))
+                        return float(str(_vals.get(k, "")).replace(",", ""))
                     except ValueError:
                         return default
                 out[name] = {
@@ -726,8 +725,8 @@ def parse_espn_boxscore_logs(payload: dict, sport: str) -> list[dict]:
                     "PASS_YDS": None, "RUSH_YDS": None, "REC_YDS": None, "REC": None, "TD": 0.0,
                 })
 
-                def _f(k):
-                    v = vals.get(k)
+                def _f(k, _vals=vals):
+                    v = _vals.get(k)
                     if v in (None, "", "--"):
                         return None
                     try:

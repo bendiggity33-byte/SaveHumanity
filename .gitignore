@@ -29,3 +29,21 @@ track-summary.json
 ledger-verify.json
 .arena-venv/
 venv/
+# --- repo review 2026-12-29 (arena/843d306f): credential material ---
+# API keys / private keys belong ONLY in environment variables or GitHub
+# Actions secrets — never in files. These patterns are a safety net on top
+# of the env-only loading in savehumanity/config.py + signing.py.
+*.p12
+*.pfx
+*.key.pem
+kalshi*.pem
+*private*key*.pem
+id_rsa
+id_ed25519
+credentials.json
+.envrc
+.ruff_cache/
+# SQLite sidecars (the DB itself is tracked on purpose, see above)
+*.db-journal
+*.db-wal
+*.db-shm

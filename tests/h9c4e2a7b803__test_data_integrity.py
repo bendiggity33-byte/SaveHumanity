@@ -5,7 +5,6 @@ merge-conflict markers or get truncated. These tests fail loudly instead of
 letting a broken ledger or dashboard payload ship.
 """
 import json
-import re
 import sys
 from pathlib import Path
 

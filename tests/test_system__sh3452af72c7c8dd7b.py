@@ -9,7 +9,6 @@ from ledger__sh6f39a7d5818cde9b import Ledger, freeze_preregistration, verify_pr
 from kalshi_client__sh3540e5294dff36ee import client_order_id, assert_demo_base, process_ws_message
 from price_time__sh3891f723be76232d import detect_jumps, snapshot_row
 from sports_data__sh16d241a67a536335 import diff_injury_reports
-import math
 
 FULL = {"now_iso":"2026-12-25T20:00:00+00:00","data_asof_iso":"2026-12-25T19:00:00+00:00","max_data_age_hours":6,
  "source_official":True,"yes_bid":0.55,"yes_ask":0.57,"spread_max":0.10,"volume_fp":100,"open_interest_fp":50,

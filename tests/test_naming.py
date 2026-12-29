@@ -1,6 +1,5 @@
 """Windows-safe, content-hash filenames + manifest."""
 import re
-from pathlib import Path
 
 import pytest
 

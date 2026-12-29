@@ -23,16 +23,15 @@ import json
 import time
 from pathlib import Path
 
-from .config import Config, KALSHI_DEMO_BASE_URLS, categorize_series
-from .db import (OPEN_TRADE_STATUSES, connect, log_limitation, rows,
-                   open_status_sql)
-from .estimators import (adjusted_player_minutes, estimator_a, estimator_c_winpct_logit,
+from .config import Config, categorize_series
+from .db import (connect, log_limitation, rows)
+from .estimators import (estimator_a, estimator_c_winpct_logit,
                           luck_zscore, rest_profile, three_way_disagreement)
 from .ledger import append_entry, publish_pick_hash, verify_chain
 from .market_slate import SLATE_SOURCE
 from .simulation import blend_with_market, simulate_game
 from .staking import (client_order_id, confidence_tier_units,
-                      contracts_for_units, ev_per_contract, kelly_fraction, order_plan)
+                      ev_per_contract, kelly_fraction, order_plan)
 from .sports_data import load_arena_coords, load_seed_slate, seed_into_db, arena_travel_miles
 from .strategies import evaluate_predictions, freeze_all, suggest_strategy_changes
 from .validation import (align_moneyline, current_injury_rows, decision_from_gates,
@@ -884,7 +883,7 @@ def _oos_evaluation(conn, cfg):
 
 def _client_from_env(summary, conn):
     import os
-    from .kalshi_client import KalshiClient, KalshiError
+    from .kalshi_client import KalshiClient
     summary.setdefault("errors", [])  # auth-check summary had no 'errors' key -> KeyError crash
     key_id, pem = os.environ.get("KALSHI_KEY_ID"), os.environ.get("KALSHI_PRIVATE_KEY")
     if not key_id or not pem:

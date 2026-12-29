@@ -1,8 +1,6 @@
 """Offline regression tests for isolated price archive/retention (stdlib only)."""
 from __future__ import annotations
 
-import gzip
-import hashlib
 import json
 import re
 import sqlite3

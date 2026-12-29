@@ -1,6 +1,4 @@
 """Kalshi 4.0 (sh726d6842) — settlement bridge, gate ablation, fees, synthetic gates."""
-import json
-import math
 import os
 import sqlite3
 

@@ -62,7 +62,7 @@ import statistics
 import sys
 import urllib.error
 import urllib.request
-from collections import Counter, defaultdict
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -877,7 +877,7 @@ def write_main_report(root: Path, run: dict) -> Path:
     L.append("")
     L.append("## Parlays (9-of-10 legs, copula vs naive)")
     for par in run["parlays"].get("parlays", []):
-        L.append(f"- Legs: " + "; ".join(f"{l['player']} over {l['line']:.0f} (p={l['prob']:.3f}, {l['last10_hits']}/10)"
+        L.append("- Legs: " + "; ".join(f"{l['player']} over {l['line']:.0f} (p={l['prob']:.3f}, {l['last10_hits']}/10)"
                                         for l in par["legs"]))
         L.append(f"- Naive product = **{par['naive_prob']:.4f}** · Gaussian-copula (rho={par['rho_assumed']}) = "
                  f"**{par['copula_prob']:.4f}** over {par['n_sims']} draws. {par['note']}")

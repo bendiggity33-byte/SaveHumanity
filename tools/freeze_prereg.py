@@ -3,7 +3,7 @@
 strategies/prereg/PREREG_INDEX.csv. Run BEFORE first demo bet per strategy.
 A changed prereg file = new version required; editing a frozen file changes
 its hash and breaks the index — that is the tamper-evidence working as intended."""
-import csv, hashlib, os, sys
+import csv, hashlib, os
 ROOT = os.path.join(os.path.dirname(__file__), "..", "strategies", "prereg")
 def sha(p):
     h = hashlib.sha256()

@@ -12,7 +12,6 @@ Exit code 1 if any hard check fails.
 """
 from __future__ import annotations
 import re
-import subprocess
 import sys
 from pathlib import Path
 

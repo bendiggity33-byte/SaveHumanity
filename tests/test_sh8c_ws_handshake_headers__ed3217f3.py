@@ -64,7 +64,6 @@ def test_load_private_key_handles_escaped_single_line_pem():
 
 
 def test_signature_verifies_with_reference_implementation():
-    from cryptography.exceptions import InvalidSignature
     from sh8c4f2a9e1b7d6c.kalshi import ed25519_sign, load_private_key
     k, pem, _ = _pem_and_seed()
     msg = b"1700000000000GET/trade-api/ws/v2"

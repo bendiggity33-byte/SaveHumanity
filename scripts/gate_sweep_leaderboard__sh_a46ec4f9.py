@@ -318,8 +318,8 @@ def render_markdown(payload: dict[str, Any]) -> str:
         "",
         "## 1. Verified Dataset Snapshot",
         "",
-        f"| Table | Rows |",
-        f"|---|---:|",
+        "| Table | Rows |",
+        "|---|---:|",
     ]
     for key in ("markets", "price_ticks", "price_moves", "signals", "validation_gates", "simulations", "trades", "ledger", "games", "team_stats", "players", "injuries", "weather_events", "weather_revisions"):
         lines.append(f"| `{key}` | {tc.get(key, 0):,} |")

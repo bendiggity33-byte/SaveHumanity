@@ -7,7 +7,6 @@ signals, 11 of them failed AGREEMENT because v1 estimator B was the market
 quote; trade 1 exited $0.02->$0.01 (-$1.25) while EV_now was +$0.250;
 trade 2's SELL drew HTTP 403 against a still-resting order.
 """
-import sqlite3
 import time
 import urllib.error
 

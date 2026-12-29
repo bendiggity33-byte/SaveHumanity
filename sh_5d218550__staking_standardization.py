@@ -24,7 +24,6 @@ import json
 import math
 import sqlite3
 import sys
-from dataclasses import dataclass, field
 from pathlib import Path
 
 # ---- frozen thresholds (mirror savehumanity/config.py, v2 pre-registration) ----
@@ -383,9 +382,9 @@ def render_markdown(summary: dict, records: list[dict], generated_at: str) -> st
         r = next(r for r in records if r["market_ticker"] == t)
         add(f"| {i} | {t} | ${r['stored_expected_value']:.4f} |")
     add("")
-    add(f"Under the standardized ladder the 4 flipped events carry **0.00 units** (None tier — EV ≤ 0), so the"
-        f" governance fix removes misleading TRADE decisions rather than staked exposure (notional PnL change $0.00).")
-    add(f"The misleading flag matters for the audit trail: 4 events would be recorded as 'TRADE' while staking 0 units —"
+    add("Under the standardized ladder the 4 flipped events carry **0.00 units** (None tier — EV ≤ 0), so the"
+        " governance fix removes misleading TRADE decisions rather than staked exposure (notional PnL change $0.00).")
+    add("The misleading flag matters for the audit trail: 4 events would be recorded as 'TRADE' while staking 0 units —"
         " a decision and a staking tier that disagree by construction.")
     add("")
     add("## All events ranked by units at risk (top 10 to review)")

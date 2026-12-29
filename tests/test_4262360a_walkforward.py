@@ -12,7 +12,6 @@ from sh_4262360a.analytics import time_price_summary, weather_event_study
 from sh_4262360a.cli import _sanitize_error, main as cli_main, read_only_auth_check
 from sh_4262360a.models import (
     OFFICIAL_EVIDENCE,
-    PAPER_EVIDENCE,
     StrategySpec,
     default_thresholds,
 )

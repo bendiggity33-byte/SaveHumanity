@@ -9,7 +9,6 @@ ambiguity refusals, and the home-YES moneyline semantics using fixtures
 built from real stored tickers/titles (data/savehumanity.db, 2026-12-25).
 No network, no credentials.
 """
-import pytest
 
 from savehumanity import db as dbmod
 from savehumanity.config import Config

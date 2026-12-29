@@ -127,8 +127,8 @@ def parse_scoreboard(payload: dict, game_date: str) -> list[dict]:
         return rows
     team_names = payload.get("teamNameMap") or {}
     for raw in payload["resultSets"][0].get("rowSet", []):
-        def g(k):
-            return raw[idx[k]] if k in idx else None
+        def g(k, _raw=raw):
+            return _raw[idx[k]] if k in idx else None
         hs, vs = g("HOME_SCORE"), g("VISITOR_SCORE")
         qs = [g(f"PTS_QTR{i}") for i in range(1, 5)]
         home_qs = None

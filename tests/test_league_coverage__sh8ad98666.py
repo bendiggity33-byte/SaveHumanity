@@ -3,13 +3,11 @@
 All fixtures are synthetic: no network, no real DB writes. The audit is asserted
 run against either the canonical read-only DB (smoke, guarded) or a temp fixture DB.
 """
-import json
 import os
 import sqlite3
 import sys
 import tempfile
 import unittest
-from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 

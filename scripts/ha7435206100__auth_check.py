@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from h3ddd1ed648b__config import KALSHI_DEMO_REST_BASE, data_path  # noqa: E402
+from h3ddd1ed648b__config import KALSHI_DEMO_REST_BASE  # noqa: E402
 from h265218fff19__kalshi_client import KalshiDemoClient  # noqa: E402
 
 

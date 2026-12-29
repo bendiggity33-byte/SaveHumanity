@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import shutil
 import sqlite3
 import sys
@@ -34,7 +33,6 @@ from savehumanity.sim_coverage__shc90b98dd import (  # noqa: E402
     suggestions_census,
     DEFAULT_N_SIMS,
 )
-from savehumanity.market_slate import SLATE_SOURCE  # noqa: E402
 
 SESSION = "sh_c90b98dd"
 STAMP = time.strftime("%Y-%m-%d", time.gmtime())
@@ -117,7 +115,7 @@ def build_report(payload: dict) -> str:
     now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
     lines: list[str] = [
-        f"# SESSION_2026-12-28__shc90b98dd__SIM_COVERAGE — Simulation-coverage + live-slate opportunity audit",
+        "# SESSION_2026-12-28__shc90b98dd__SIM_COVERAGE — Simulation-coverage + live-slate opportunity audit",
         "",
         "**Session:** sh_c90b98dd (branch `arena/c90b98dd-savehumanity`, session arena/c90b98dd-savehumanity)",
         f"**Date/UTC:** {now}  ·  **Scope:** read-only DB, session-scoped files, no orders placed",
@@ -134,7 +132,7 @@ def build_report(payload: dict) -> str:
         f"- 52 sim rows = **4 unique games × 13 identical inserts** (max duplication factor {cov['max_duplication_factor']}x).",
         f"- Distinct values per game: {json.dumps(cov['distinct_values_per_game'])} — every row in a game is identical (same MC seed), confirming accumulation is pure re-insert.",
         "- Root cause: `savehumanity/pipeline.py::_process_game` runs `INSERT INTO simulations ...` on every run; no dedupe/idempotency.",
-        f"- Fresh isolated seed run **verified bitwise-identical** (max |Δ| vs live rows: "
+        "- Fresh isolated seed run **verified bitwise-identical** (max |Δ| vs live rows: "
         + (f"{repro['max_delta']:.2e}" if isinstance(repro, dict) and repro.get('max_delta') is not None else "n/a") + ").",
         "- Impact: raw COUNT(*) over `simulations` overstates game coverage ~13x; any power stat computed off it is wrong.",
         "- Same defect as #188's DB-side mechanism (dashboard already display-deduped in #188; the DB row remains).",
@@ -149,7 +147,7 @@ def build_report(payload: dict) -> str:
 
     lines += ["",
               "## Finding 2 — live slate games have ZERO persisted simulations",
-              f"- 24 slate games (`MK-*`) carry markets: **0 rows in `simulations`**.",
+              "- 24 slate games (`MK-*`) carry markets: **0 rows in `simulations`**.",
               "- 4 seed games with markets: 13 identical rows each (52 total); 2 seed fixture games carry 0 markets.",
               "- The slate path (`market_slate.emit_signal`) computes the full-game margin in-memory on every cycle",
               "  (10–25 of 30 games are live) and never persists these rows, so the 'simulations' surface is",
@@ -157,7 +155,7 @@ def build_report(payload: dict) -> str:
               "  hypothesis ('full-game simulations identify live opportunities') remains only-seed evidence.",
               "",
               "## Finding 3 — market→game linkage is sparse (10.05%)",
-              f"- 33,472 markets; 3,364 (10.05%) linked to a game; 30 NBA games linked, **0 NFL / 0 NCAA-MB / 0 NCAA-FB / 0 NCAA-WB** games have linked markets.",
+              "- 33,472 markets; 3,364 (10.05%) linked to a game; 30 NBA games linked, **0 NFL / 0 NCAA-MB / 0 NCAA-FB / 0 NCAA-WB** games have linked markets.",
               "- The 12,908 markets with no league tag (category='Other') are never slate-eligible.",
               f"- Only 30 games exist at all; {sum(1 for g in link['games'] if g['n_markets'] == 0)} of them carry no markets (both are unlinked seed fixtures).",
               "",
@@ -302,11 +300,11 @@ def main():
         "fresh_seed_reproducibility": repro,
     }
 
-    data_path = ROOT / "data" / f"sh_c90b98dd__sim_coverage_payload.json"
+    data_path = ROOT / "data" / "sh_c90b98dd__sim_coverage_payload.json"
     data_path.parent.mkdir(parents=True, exist_ok=True)
     with open(data_path, "w") as f:
         json.dump(payload, f, indent=2, default=str)
-    report_path = ROOT / "reports" / f"SESSION_2026-12-28__shc90b98dd__SIM_COVERAGE.md"
+    report_path = ROOT / "reports" / "SESSION_2026-12-28__shc90b98dd__SIM_COVERAGE.md"
     with open(report_path, "w") as f:
         f.write(build_report(payload))
 

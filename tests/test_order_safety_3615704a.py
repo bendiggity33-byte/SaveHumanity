@@ -26,7 +26,7 @@ from savehumanity.config import Config
 from savehumanity.kalshi_client import (KalshiClient, KalshiError,
                                         is_geo_restriction)
 from savehumanity.settlement import settle_ready_trades
-from savehumanity.staking import (contracts_for_units, executable_limit_cents,
+from savehumanity.staking import (executable_limit_cents,
                                   order_plan)
 
 GEO_MSG = ("Trading is not currently allowed in Washington on markets in Sports, "

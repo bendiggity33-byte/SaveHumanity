@@ -1,15 +1,13 @@
 """End-to-end offline pipeline: seed mode must produce projections +
 logged rejections, NEVER bets (provenance hard gate), with a verifiable
 ledger, price ticks, weather revisions, reports, and separated surfaces."""
-import json
-from pathlib import Path
 
 import pytest
 
 from savehumanity import db as dbmod
 from savehumanity.config import Config
 from savehumanity.ledger import verify_chain
-from savehumanity.pipeline import ROOT, run_pipeline
+from savehumanity.pipeline import run_pipeline
 
 
 @pytest.fixture(scope="module")

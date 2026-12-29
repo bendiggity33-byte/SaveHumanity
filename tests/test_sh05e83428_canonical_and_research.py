@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -16,7 +15,6 @@ from savehumanity.kalshi_client import KalshiClient, MockKalshiTransport
 from savehumanity.kalshi_markets import (
     NON_SPORTS_RESEARCH_SERIES,
     WEATHER_RESEARCH_SERIES,
-    ingest_kalshi_markets,
     ingest_research_markets,
     ingest_resolutions,
 )
@@ -432,7 +430,6 @@ def test_real_nba_official_injury_pdf_parses_all_rows():
 def test_sh05e83428_bundle_and_dashboard_generation(tmp_path):
     from sh_05e83428.dashboard import generate_markdown_reports, generate_split_dashboard
     from sh_05e83428.deep_analytics import build_research_bundle
-    from sh_05e83428.live_collector import collect_live_snapshot
 
     # Smoke test live_collector cleanly with MockKalshiTransport and no real network
     db_copy = tmp_path / "test.db"

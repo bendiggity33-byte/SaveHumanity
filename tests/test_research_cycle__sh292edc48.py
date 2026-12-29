@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from savehumanity.research_cycle__sh292edc48 import (
-    ALLOW_REAL_MONEY, CANONICAL_HARD, accepts, ablation_table,
+    ALLOW_REAL_MONEY, accepts, ablation_table,
     bootstrap_mean_ci, candidate_preregistration, duplicate_signal_clusters,
     estimator_b_v2, mc_margin_prob, run_research,
 )

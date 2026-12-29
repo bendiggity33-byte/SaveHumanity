@@ -186,7 +186,6 @@ def test_shard_transfer_amount_is_centicents_and_never_crosses_accounts():
 
 
 def test_shard_transfer_body_uses_centicents():
-    import json
     from sh_arena8804f45e.config import Settings
     from sh_arena8804f45e.kalshi_client import KalshiDemoClient
     sent = {}

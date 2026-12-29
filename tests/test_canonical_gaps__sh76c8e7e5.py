@@ -10,7 +10,6 @@ Covers the audit fixes:
   * category mapping: API category preferred, token heuristics
   * settlement stamp visible in trade report
 """
-import json
 
 from savehumanity.config import Config, categorize_series
 from savehumanity.db import connect

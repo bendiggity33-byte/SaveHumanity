@@ -7,7 +7,6 @@ import json
 import sqlite3
 from decimal import Decimal
 
-import pytest
 
 import savehumanity.fills_fee_check__sh22b68fa5 as ff
 
