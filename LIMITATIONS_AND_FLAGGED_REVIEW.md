@@ -309,3 +309,25 @@ mutable binary blob from concurrent writers — either a single serialized write
 owns the DB, or append-only per-run JSONL (resolutions, ticks) that readers union on load.
 That is an architecture decision for a dedicated session; until then, any "the numbers went
 down" report should be checked with the continuity script before believing it.
+
+### R11 — fixture data reached a published page (fixed, 2026-12-29)
+
+`write_outputs` grew a `brief_path` parameter defaulting to
+`reports/ROI_BOTTOM_LINE.md`. The test suite calls `write_outputs(json, md)` with tmp paths
+and relies on every other default being inert, so a test run overwrote the published page
+with a one-signal fixture and `main` began telling readers "No stored signal has a verified
+outcome yet" while the real answer was 63 resolved signals at −5.1%. The same trap had
+already been fixed once for `history_path`; the new parameter reintroduced it.
+
+Three fixes:
+* `brief_path` now defaults to `None`, and the CLI derives it from `--md`'s directory, so
+  redirecting the report also redirects the brief.
+* `tests/conftest.py` now hashes every file in `reports/`, `data/roi/` and `docs/` at session
+  start and fails the run if any of them changes. It uses content digests rather than
+  `git status` on purpose: a file that is already dirty (normal while a session works) would
+  otherwise mask a fresh overwrite — which is exactly how this one slipped through.
+* A regression test asserts `write_outputs(payload, json, md)` leaves the repo untouched.
+
+Lesson recorded because it will recur: **any new default path in this project must point at
+nothing**, and artefact mutation is now enforced by the suite, not by asking people to check
+`git status`.
