@@ -8,6 +8,20 @@ _Single entry point to every resource in this project. Each file carries a uniqu
 - Actions: [https://github.com/bendiggity33-byte/SaveHumanity/actions](https://github.com/bendiggity33-byte/SaveHumanity/actions)
 - Dashboard (Pages, when enabled): https://bendiggity33-byte.github.io/SaveHumanity/
 
+## Current Kalshi 4.0 capture session (arena/1191d303-savehumanity)
+
+- [Claim #313 / coordination](https://github.com/bendiggity33-byte/SaveHumanity/issues/313)
+- [Capture + analysis module](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/1191d303-savehumanity/savehumanity/kalshi40_1191d303.py)
+- [Offline tests](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/1191d303-savehumanity/tests/test_kalshi40_1191d303.py)
+- [Dispatch workflow](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/1191d303-savehumanity/.github/workflows/kalshi40-1191d303-capture.yml)
+- [Durable capture data](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/1191d303-savehumanity/data/kalshi40_1191d303)
+- [Trade Analysis & Strategy Research](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/1191d303-savehumanity/reports/KALSHI40_1191D303_TRADE_ANALYSIS.md)
+- [Session-specific master links](SUPREME_MASTER_RESEARCH_LINKS__1191d303.md)
+
+Public GET only; no credentials or orders. ESPN is Tier B and exploratory
+simulations are non-emitting. See the session limitations before using any
+result for a trading decision.
+
 ## Every file (click through)
 
 - `SH-8f639b9faacbb05561b37289` [.gitattributes](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/d6aa0ec7-savehumanity/.gitattributes)

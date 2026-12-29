@@ -1,0 +1,143 @@
+name: Kalshi 4.0 isolated public-GET capture (1191d303)
+# Session arena/1191d303-savehumanity / issue #313.
+# Dispatch only: no schedule and no credentials are needed.  The workflow is
+# deliberately restricted to the current session branch so it cannot become a
+# second writer to main or to another agent's branch.  It reads public Kalshi
+# DEMO read markets, ESPN scoreboards, and NWS forecasts; it has no order path.
+on:
+  workflow_dispatch:
+    inputs:
+      max_pages:
+        description: "Kalshi pages per status filter (1-100; default 20)"
+        required: false
+        default: "20"
+        type: string
+      skip_weather:
+        description: "Skip NWS forecast collection"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: savehumanity-1191d303-capture
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Offline capture-pack regression tests
+        run: python -m pytest tests/test_kalshi40_1191d303.py -q
+      - name: Resolve capture controls
+        id: config
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            pages="${{ inputs.max_pages }}"
+            weather_arg="${{ inputs.skip_weather }}"
+          else
+            pages="20"
+            weather_arg="false"
+          fi
+          case "$pages" in
+            ''|*[!0-9]*) pages="20" ;;
+          esac
+          if [ "$pages" -lt 1 ] || [ "$pages" -gt 100 ]; then pages="20"; fi
+          echo "pages=$pages" >> "$GITHUB_OUTPUT"
+          echo "skip_weather=$weather_arg" >> "$GITHUB_OUTPUT"
+      - name: Capture public sources and build offline analysis
+        run: |
+          args=(--mode all
+                --output-dir data/kalshi40_1191d303
+                --report reports/KALSHI40_1191D303_TRADE_ANALYSIS.md
+                --max-pages "${{ steps.config.outputs.pages }}")
+          if [ "${{ steps.config.outputs.skip_weather }}" = "true" ]; then
+            args+=(--skip-weather)
+          fi
+          python -m savehumanity.kalshi40_1191d303 "${args[@]}"
+      - name: Validate artifact manifest and fail loudly on a total source outage
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('data/kalshi40_1191d303/latest_manifest.json')
+          m = json.loads(p.read_text())
+          counts = m['counts']
+          print(json.dumps({'run_id': m['run_id'], 'counts': counts,
+                            'kalshi_complete': m['kalshi_complete'],
+                            'errors': len(m.get('errors', []))}, sort_keys=True))
+          for key, value in m['artifacts'].items():
+              assert (Path('data/kalshi40_1191d303') / value).exists(), (key, value)
+          if not any(counts.get(k, 0) for k in ('markets', 'espn_events', 'weather_periods')):
+              raise SystemExit('total source outage: no normalized records captured')
+          PY
+      - name: Preserve generated files outside Git before retrying push
+        run: |
+          rm -rf /tmp/sh1191-data /tmp/sh1191-report.md /tmp/sh1191-registry.json
+          cp -a data/kalshi40_1191d303 /tmp/sh1191-data
+          cp reports/KALSHI40_1191D303_TRADE_ANALYSIS.md /tmp/sh1191-report.md
+          cp file_registry.json /tmp/sh1191-registry.json
+      - name: Regenerate repository integrity registry
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from savehumanity.ids import write_registry
+          write_registry(Path('.'))
+          PY
+      - name: Commit durable session artifacts to the current session branch only
+        if: github.ref_name == 'arena/1191d303-savehumanity'
+        run: |
+          set -euo pipefail
+          branch='arena/1191d303-savehumanity'
+          git config user.name 'savehumanity-1191d303[bot]'
+          git config user.email 'savehumanity-1191d303[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$branch"
+            git reset --hard "origin/$branch" >/dev/null
+            rm -rf data/kalshi40_1191d303
+            cp -a /tmp/sh1191-data data/kalshi40_1191d303
+            cp /tmp/sh1191-report.md reports/KALSHI40_1191D303_TRADE_ANALYSIS.md
+            cp /tmp/sh1191-registry.json file_registry.json
+            # The registry was generated before the reset; regenerate it on the
+            # fresh tree so it includes the restored artifacts and current files.
+            python - <<'PY'
+            from pathlib import Path
+            from savehumanity.ids import write_registry
+            write_registry(Path('.'))
+            PY
+            git add data/kalshi40_1191d303 reports/KALSHI40_1191D303_TRADE_ANALYSIS.md file_registry.json
+            if git diff --cached --quiet; then
+              echo 'No artifact changes to commit.'
+              exit 0
+            fi
+            git commit -m "Kalshi40 1191d303 public-GET capture $(date -u +%Y-%m-%dT%H:%M:%SZ) [demo-read-only]"
+            if git push origin "HEAD:$branch"; then
+              echo "Pushed session artifacts on attempt $attempt"
+              exit 0
+            fi
+            echo "Push raced on attempt $attempt; restoring generated files on latest origin"
+            sleep $((attempt * 3))
+          done
+          echo 'All durable-artifact pushes failed; workflow artifact is the backup and this step must fail loudly.'
+          exit 1
+      - name: Upload raw + normalized capture backup
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kalshi40-1191d303-capture-backup
+          path: |
+            data/kalshi40_1191d303/
+            reports/KALSHI40_1191D303_TRADE_ANALYSIS.md
+          if-no-files-found: error
