@@ -170,6 +170,6 @@ project scope is available, coordination runs on **Issues** with these labels:
 | T-C7 | Research-only category signal emission (Weather/Crypto/Econ) accumulating ≥30 settled/category, then REAL-tier tournament | OPEN | any | new signal emission (design in TRADE_ANALYSIS §7) |
 ## Session arena/6cae3694-savehumanity (2026-12-29) — Kalshi 4.0
 - Scope: ROI analysis → simple to understand, reproducible, signals ranked by ROI.
-- Files: `savehumanity/roi_rank.py`, `reports/ROI_ANALYSIS.md`, `data/signal_roi_rankings__sh6cae3694.csv`, `data/roi_rankings__sh6cae3694.json`, `scripts/reproduce_roi.sh`, `tests/test_roi_rank.py`, `.github/workflows/roi-reproduce__sh6cae3694.yml`, `file_registry.json` (regenerated; stale-drift fix), README/SESSION_LOG/SUGGESTIONS/LIMITATIONS/PROJECT_BOARD/MASTER_LINKS updates.
+- Files: `savehumanity/roi_rank__sh6cae3694.py`, `reports/ROI_ANALYSIS.md`, `data/signal_roi_rankings__sh6cae3694.csv`, `data/roi_rankings__sh6cae3694.json`, `scripts/reproduce_roi.sh`, `tests/test_roi_rank__sh6cae3694.py`, `.github/workflows/roi-reproduce__sh6cae3694.yml`, `file_registry.json` (regenerated; stale-drift fix), README/SESSION_LOG/SUGGESTIONS/LIMITATIONS/PROJECT_BOARD/MASTER_LINKS updates.
 - Status: needs-review on PR. Full suite green (1588 passed). Frozen settlement-replay artifacts untouched; no live/demo orders; no credentials used.
-- Follow-ups: canonical-workflow adoption of `roi_rank --check`; fee-schedule verification; re-run frozen replay as settled games accumulate (≥30 games before promotion).
+- Follow-ups: canonical-workflow adoption of `roi_rank__sh6cae3694 --check`; fee-schedule verification; re-run frozen replay as settled games accumulate (≥30 games before promotion).

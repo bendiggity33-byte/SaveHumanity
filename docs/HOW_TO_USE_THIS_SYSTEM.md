@@ -65,5 +65,5 @@ read `reports/ROI_ANALYSIS.md` first. It separates recorded demo PnL from
 hold-to-settlement counterfactuals, staking-ladder replays, and model-implied
 numbers (R1–R6), lists every settled signal ranked by realized ROI
 (`data/signal_roi_rankings__sh6cae3694.csv`), and reproduces with one command:
-`python3 -m savehumanity.roi_rank` (verify with `--check`; bash wrapper
+`python3 -m savehumanity.roi_rank__sh6cae3694` (verify with `--check`; bash wrapper
 `scripts/reproduce_roi.sh`; CI gate `roi-reproduce__sh6cae3694.yml`).

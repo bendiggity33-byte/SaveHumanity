@@ -41,20 +41,25 @@ decision, ROI by event type, correlations, lessons, and open questions.
   ladder ROI** (§3a system BET picks, §3b all settled). Machine-readable ranking:
   `data/signal_roi_rankings__sh6cae3694.csv`; full payload:
   `data/roi_rankings__sh6cae3694.json`.
-- **Reproducible end-to-end, one command**: `python3 -m savehumanity.roi_rank`
+- **Reproducible end-to-end, one command**: `python3 -m savehumanity.roi_rank__sh6cae3694`
   recomputes every number from the committed DBs (read-only, no network);
-  `python3 -m savehumanity.roi_rank --check` is the CI gate that fails on any
+  `python3 -m savehumanity.roi_rank__sh6cae3694 --check` is the CI gate that fails on any
   drift (new workflow `.github/workflows/roi-reproduce__sh6cae3694.yml`;
   bash wrapper `scripts/reproduce_roi.sh`). The payload is content-addressed
   (`payload_sha256`, wall-clock excluded → identical fingerprint on rerun).
-  Current fingerprint `9e195e29…` reproduces exactly: 51 settled / 14 games;
+  Current fingerprint `0f8a2e56…` reproduces exactly: 51 settled / 14 games;
   stored-BET +$2.13 on $23.70 (+9.0%); 144-config grid 0 STABLE / 0
   Bonferroni-significant.
 - **Honest verdict (unchanged, now easier to see)**: nothing is promotable at
   n=51 settled signals/14 games; R3 is a hypothesis, R4 a diagnostic, R6 an
   ordering of hypotheses. The report says so in plain English on page one.
-- `file_registry.json` regenerated (was stale vs tree: picked up 8 previously
-  committed-but-unregistered files); full suite green (1588 passed).
+- **Additive coexistence with main:** PR #333 (sh2d33ae93) landed a parallel ROI
+  pack (`reports/ROI_RANKING.md`, flat-stake export/rank, `savehumanity/roi_rank.py`,
+  `data/roi_dataset/`). Shared module names kept main's; this pack was renamed
+  `…roi_rank__sh6cae3694` and remains additive (ladder-stake economics + recorded
+  trades + slices + R1–R6 taxonomy). Both stay; compare by evidence.
+- `file_registry.json` regenerated (was stale vs tree); full suite green
+  (1675+ passed post-merge). Frozen artifacts untouched.
   Log: `SESSION_LOG__sh6cae3694.md`. Gaps: real book still mostly resting/executed.
 
 ## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay

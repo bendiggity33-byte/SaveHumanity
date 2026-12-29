@@ -24,7 +24,7 @@ ROI**. Autonomous decision-making per standing directive; all choices documented
   now `4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33`).
   Settled outcomes were unchanged (51 signals / 14 games / 25 wins / +$2.13);
   market marks/ticks grew (46,063 markets). **ROI artifacts were regenerated on
-  the merged tree** (fingerprint `9e195e29e81559f3…`, previously `a9caaddf…`),
+  the merged tree** (fingerprint `0f8a2e56274547f1…`, previously `a9caaddf…`),
   as were `file_registry.json` (2418 files) and the doc references.
 - Full test suite green at start (1587 passed / 1 skipped / xfail-xpass as marked);
   3 collection errors for missing optional deps (`cryptography`, `requests`,
@@ -45,7 +45,7 @@ ROI**. Autonomous decision-making per standing directive; all choices documented
    - §5 strategies realized vs model-implied;
    - §6 slices by decision / gates-passed / category / side;
    - §7 reproduce-me instructions; §8 what changes the ranking; §9 audit appendix.
-2. **`savehumanity/roi_rank.py`** — single generator; read-only; computes everything
+2. **`savehumanity/roi_rank__sh6cae3694.py`** — single generator; read-only; computes everything
    from the committed DBs; emits the md/csv/json; `payload_sha256` fingerprints every
    number (wall-clock excluded → reruns fingerprint identically — verified by
    `--check` exit 0 twice, and byte-identical md/csv modulo the normalized
@@ -56,10 +56,10 @@ ROI**. Autonomous decision-making per standing directive; all choices documented
    realized ladder ROI (total order; ties → PnL → signal_id; unstaked rows last).
 4. **`data/roi_rankings__sh6cae3694.json`** — full payload incl. demo trades,
    slices, grid top-10, counts, input hashes, `payload_sha256`.
-5. **Reproducibility gates**: `python3 -m savehumanity.roi_rank --check`;
+5. **Reproducibility gates**: `python3 -m savehumanity.roi_rank__sh6cae3694 --check`;
    `scripts/reproduce_roi.sh` (bash sugar; python module is the cross-platform
    canonical entry); CI workflow `.github/workflows/roi-reproduce__sh6cae3694.yml`
-   (path-scoped; read-only; no secrets); `tests/test_roi_rank.py` (17 tests:
+   (path-scoped; read-only; no secrets); `tests/test_roi_rank__sh6cae3694.py` (17 tests:
    pure helpers + invariants pinned to the committed DB: 297/51/14/25,
    stored-BET +2.13, grid guardrails, artifact-fingerprint equality).
 6. **`file_registry.json` regenerated** via `savehumanity.ids.write_registry`
@@ -71,9 +71,9 @@ ROI**. Autonomous decision-making per standing directive; all choices documented
 
 ## Verification
 
-- `python3 -m savehumanity.roi_rank` → fingerprint `9e195e29e81559f3…` (post-merge
+- `python3 -m savehumanity.roi_rank__sh6cae3694` → fingerprint `0f8a2e56274547f1…` (post-merge
   regeneration; pre-merge `a9caaddf…` over DB `dd56cf…`)
-- `python3 -m savehumanity.roi_rank --check` → `REPRODUCE OK` (exit 0), twice.
+- `python3 -m savehumanity.roi_rank__sh6cae3694 --check` → `REPRODUCE OK` (exit 0), twice.
 - `bash scripts/reproduce_roi.sh` → `REPRODUCE OK`.
 - `python3 -m pytest tests/ -q` → **1588 passed, 1 skipped, 4 xfailed, 5 xpassed**.
   (Fixed en route: optional deps missing in sandbox; `test_registry_current…`
@@ -95,7 +95,7 @@ ROI**. Autonomous decision-making per standing directive; all choices documented
   REJECT signals outperforming 10 staked BETs (+$6.46 vs +$2.13) — a diagnostic
   about the model undervaluing winners, not a license to bet everything.
 - Windows: `scripts/reproduce_roi.sh` is bash sugar; the canonical cross-platform
-  entry is `python -m savehumanity.roi_rank` (documented in the report §7).
+  entry is `python -m savehumanity.roi_rank__sh6cae3694` (documented in the report §7).
 - Manifest (`FILE_MANIFEST.json`) not regenerated — owned by the integration step
   per project protocol; new files registered in `file_registry.json` (which the
   integration test enforces) and listed in the session report instead.
@@ -128,3 +128,30 @@ the ROI artifacts changed content). Frozen settlement-replay artifacts still
 untouched. Re-verified after the merge: `--check` → OK; full suite green
 (see below). The 8 tracked-but-unregistered files discovered pre-merge remain
 registered post-merge.
+
+## Addendum 2 — parallel ROI pack landed on main mid-merge; additive coexistence
+
+While resolving the second main merge (PRs #327/#329, then #333), PR #333
+(session `arena/2d33ae93-savehumanity`, "ROI ranking: reproducible snapshot,
+ranked report, CI check") landed `savehumanity/roi_rank.py`,
+`tests/test_roi_rank.py`, `reports/ROI_RANKING.md`, `data/roi_dataset/` and
+`.github/workflows/roi-ranking-check.yml`. Repo convention ("shared module
+names take main's versions; parallel packs coexist additively under unique
+names") was applied:
+
+- main's `savehumanity/roi_rank.py` + `tests/test_roi_rank.py` kept as-is
+  (canonical names); my implementation renamed to
+  `savehumanity/roi_rank__sh6cae3694.py`, test to
+  `tests/test_roi_rank__sh6cae3694.py`.
+- My artifacts (`reports/ROI_ANALYSIS.md`, `data/{roi_rankings,signal_roi_rankings}__sh6cae3694.*`,
+  `scripts/reproduce_roi.sh`, `.github/workflows/roi-reproduce__sh6cae3694.yml`)
+  are additive and untouched in spirit; all self-references renamed.
+- My report's appendix cross-references their pack for A-B comparison; they do
+  flat-stake + export/snapshot, this pack does staking-ladder + recorded-trade
+  economics + slices + R1–R6 taxonomy.
+- Artifacts regenerated under the renamed module (fingerprint
+  `0f8a2e56274547f1…`, was `9e195e29…`/`a9caaddf…`). Settled numbers unchanged
+  throughout: 51/14/25 wins, stored-BET +$2.13 on $23.70.
+- git note: in the pending merge commit, main's two shared-name files were
+  staged verbatim (`git checkout origin/main -- …`) after confirming git's
+  ort merge had staged my side — their work must not be silently discarded.
