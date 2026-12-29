@@ -304,7 +304,7 @@ a hypothesis to test out of sample.
 ## Quickstart (offline, no keys, no network)
 ```bash
 pip install -r requirements.txt
-python -m pytest tests/ -q                      # full suite (142 tests)
+python -m pytest tests/ -q                      # full suite (1783 passed, 1 skipped at 2026-12-29)
 python -m savehumanity.pipeline --mode seed     # synthetic slate -> sims -> gates -> reports + dashboard
 python -m http.server 8000 --directory docs     # dashboard (or push and use GitHub Pages)
 ```
