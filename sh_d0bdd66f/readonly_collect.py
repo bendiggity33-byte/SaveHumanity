@@ -964,7 +964,11 @@ def main(argv: list[str] | None = None) -> int:
             response = call(client, result, output, f"/events/{encoded_event}",
                             {"exclude_markets": "true"})
             payload_event = response.payload.get("event") if response.payload else None
-            if response.status == 200 and isinstance(payload_event, dict):
+            if (payload_event is None and response.payload
+                    and response.payload.get("event_ticker")):
+                payload_event = response.payload
+            if (response.status == 200 and isinstance(payload_event, dict)
+                    and str(payload_event.get("event_ticker") or "") == event_ticker):
                 clean_event = sanitize(payload_event)
                 append_jsonl(output / "event_details.jsonl", {
                     "id": event_ticker, "received_utc": response.received_utc,
@@ -974,7 +978,9 @@ def main(argv: list[str] | None = None) -> int:
                 event_detail_state["rows"] = int(event_detail_state.get("rows", 0)) + 1
             else:
                 had_error = True
-                code = response.error_code or "missing_event"
+                code = response.error_code or (
+                    "invalid_event_response" if response.status == 200 else "missing_event"
+                )
                 result["errors"].append({
                     "stage": "event_details", "event_ticker": event_ticker,
                     "status": response.status, "error_code": code,

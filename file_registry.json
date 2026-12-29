@@ -15265,9 +15265,9 @@
   {
    "path": "sh_d0bdd66f/readonly_collect.py",
    "logical_name": "sh_d0bdd66f/readonly_collect.py",
-   "sha256": "4e909fed0734cf0a163da44ff79b583def67a883d14182f6dd4687a31808253b",
-   "unique_id": "sh-4e909fed0734cf0a",
-   "bytes": 49377
+   "sha256": "9254311f0393ffadb4149620a3c5fae5b1652c838bdc2f5b230e0f85ce53c4f3",
+   "unique_id": "sh-9254311f0393ffad",
+   "bytes": 49731
   },
   {
    "path": "tests/test_d0bdd66f_auth.py",
