@@ -2922,7 +2922,7 @@
   }
  ],
  "gate_stats": [],
- "generated_at_iso": "2026-12-29T12:59:55Z",
+ "generated_at_iso": "2026-12-29T18:57:17Z",
  "injury_changes": [
   {
    "from": "out",
@@ -3089,7 +3089,7 @@
     "settle": 5
    }
   },
-  "stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-29T12:59:55Z",
+  "stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-29T18:57:17Z",
   "verify": {
    "breaks": [],
    "chain_ok": true,
@@ -3097,7 +3097,7 @@
    "records": 18,
    "sealed_before_close_violations": [],
    "tamper_free": true,
-   "verified_at_s": 1798549195
+   "verified_at_s": 1798570637
   }
  },
  "limitations": [
@@ -3324,7 +3324,7 @@
  "portfolio": {
   "balance_dollars": 9995.05,
   "environment": "mock",
-  "fetched_at_s": 1798549195,
+  "fetched_at_s": 1798570637,
   "n_filled": 5,
   "n_orders": 5,
   "n_settled": 5,
@@ -3397,7 +3397,7 @@
   "Gated strategy ROI in NCAAW is -35.33% over 5 trades \u2014 is the edge positive before fees (check edge_c distribution)?"
  ],
  "rejections": [],
- "run_id": "2026-12-29-af057e",
+ "run_id": "2026-12-29-6ba08a",
  "selfimprove": {
   "applied": [
    {
