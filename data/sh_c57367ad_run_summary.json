@@ -1,23 +1,23 @@
 {
   "session": "sh_c57367ad",
-  "generated_at": "2026-12-29T13:27:08Z",
+  "generated_at": "2026-12-29T19:20:41Z",
   "auth": {
-    "checked_at": "2026-12-29T13:27:02Z",
+    "checked_at": "2026-12-29T19:20:35Z",
     "venue": "Kalshi DEMO",
     "mode": "read_only_auth_check",
     "credentials_present": true,
     "public_probe": {
       "url": "https://external-api-read.demo.kalshi.co/trade-api/v2/markets?limit=1",
       "http_status": 200,
-      "body_preview": "{\"cursor\":\"CgwIperO2QYQ4OaFpAESLEtYTVZFT05FTUlTUy1TMjAyNktVRU83WFVPWlpKUE1KUVotQk9ZR0VNRUQ0\",\"markets\":[{\"allowed_leg_misses\":2,\"can_close_early\":true,\"close_time\":\"2027-01-05T21:05:00Z\",\"created_time\":\"2026-12-29T13:27:01.344028Z\",\"custom_strike\":{\"Associated Events\":\"KXEFLCHAMPIONSHIPGAME-26DEC29S"
+      "body_preview": "{\"cursor\":\"CgwI_Y_Q2QYQ4KWkkwESMktYTVZFQ1JPU1NDQVRFR09SWS1TMjAyNjMzNFpDTFUyWENPMkQ1QUotNFBNREw0VU5U\",\"markets\":[{\"allowed_leg_misses\":0,\"can_close_early\":true,\"close_time\":\"2027-01-04T18:00:00Z\",\"created_time\":\"2026-12-29T19:20:29.308876Z\",\"custom_strike\":{\"Associated Events\":\"KXNCAAWBGAME-27JAN01SH"
     },
     "signed_check": {
       "authenticated": true,
       "balance": {
-        "balance": 3006555,
+        "balance": 2982294,
         "balance_breakdown": [
           {
-            "balance": "29928.3113",
+            "balance": "29702.7747",
             "exchange_index": 0
           },
           {
@@ -29,7 +29,7 @@
             "exchange_index": 2
           },
           {
-            "balance": "40.4400",
+            "balance": "23.3719",
             "exchange_index": 3
           },
           {
@@ -37,10 +37,10 @@
             "exchange_index": 4
           }
         ],
-        "balance_dollars": "30065.5506",
-        "portfolio_value": 359435,
-        "portfolio_value_dollars": "3594.3543",
-        "updated_ts": 1798550823
+        "balance_dollars": "29822.9459",
+        "portfolio_value": 352706,
+        "portfolio_value_dollars": "3527.0653",
+        "updated_ts": 1798572037
       }
     },
     "verdict": "PUBLIC_DEMO_OK_BUT_NO_SIGNED_CREDENTIALS -> paper mode for orders"
@@ -3508,8 +3508,8 @@
   ],
   "ledger": {
     "ok": true,
-    "entries": 106,
-    "head": "804684e29aa970c50301929ab87b94a36b926e755f0febe2f8510bebdb581564"
+    "entries": 112,
+    "head": "07e9437bd6c777fe0629850044d99121e5f91dc954bbd084d701817cd6e53bb9"
   },
   "open_questions": [
     "Does the momentum sharp-move replay (n=7982, mean PnL/contract $-0.1768) survive out-of-sample on the NEXT 30 days of demo archive data, or is it an in-sample artifact of Dec 25-26?",
