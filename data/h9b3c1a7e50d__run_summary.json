@@ -1,7 +1,7 @@
 {
   "session_id": "arena/b6744936-savehumanity",
-  "started_at": 1798531539.7285306,
-  "finished_at": 1798531627.369202,
+  "started_at": 1798536279.9195824,
+  "finished_at": 1798536371.224433,
   "games_evaluated": 6,
   "trades_placed_this_run": 0,
   "trades_total": 22,
@@ -28,7 +28,7 @@
       "http_status": 410,
       "response_body": "{\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
     },
-    "checked_at": 1798531620.7118144
+    "checked_at": 1798536361.2712672
   },
   "limitations_logged": 3,
   "time_price_events": 572,
