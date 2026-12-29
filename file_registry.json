@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2399,
+  "count": 2409,
   "files": [
     {
       "bytes": 359,
@@ -6604,6 +6604,69 @@
       "unique_id": "sh-f7f7117159b0556e"
     },
     {
+      "bytes": 361,
+      "logical_name": "data/kalshi40_1191d303/README.md",
+      "path": "data/kalshi40_1191d303/README.md",
+      "sha256": "3a24bf157a7301bf0cd5cfa0af353c91b49cbb7ac8f5eff8ff2c2dc1b70adc72",
+      "unique_id": "sh-3a24bf157a7301bf"
+    },
+    {
+      "bytes": 795959,
+      "logical_name": "data/kalshi40_1191d303/analysis.json",
+      "path": "data/kalshi40_1191d303/analysis.json",
+      "sha256": "d8791f3f3c9b65d07c379a613a6f74aa83a23ade3dca1cefb34aae3d0c7d2d89",
+      "unique_id": "sh-d8791f3f3c9b65d0"
+    },
+    {
+      "bytes": 12936,
+      "logical_name": "data/kalshi40_1191d303/events/events_20261229T025348Z-1935c98826.jsonl.gz",
+      "path": "data/kalshi40_1191d303/events/events_20261229T025348Z-1935c98826.jsonl.gz",
+      "sha256": "3560e490297b392a33e42a069459c6e7e783de769677469ac041f8135ff65b48",
+      "unique_id": "sh-3560e490297b392a"
+    },
+    {
+      "bytes": 802,
+      "logical_name": "data/kalshi40_1191d303/index.json",
+      "path": "data/kalshi40_1191d303/index.json",
+      "sha256": "4af70086f422d90f1301e7ed7b88223cf5f162d036bbe212de1a7bfdcc23c988",
+      "unique_id": "sh-4af70086f422d90f"
+    },
+    {
+      "bytes": 34523,
+      "logical_name": "data/kalshi40_1191d303/latest_manifest.json",
+      "path": "data/kalshi40_1191d303/latest_manifest.json",
+      "sha256": "259e9f54723648779b78c4fe283b30f28c533b5dd17740c039b7d09386e6bbaa",
+      "unique_id": "sh-259e9f5472364877"
+    },
+    {
+      "bytes": 34523,
+      "logical_name": "data/kalshi40_1191d303/manifests/manifest_20261229T025348Z-1935c98826.json",
+      "path": "data/kalshi40_1191d303/manifests/manifest_20261229T025348Z-1935c98826.json",
+      "sha256": "259e9f54723648779b78c4fe283b30f28c533b5dd17740c039b7d09386e6bbaa",
+      "unique_id": "sh-259e9f5472364877"
+    },
+    {
+      "bytes": 200034,
+      "logical_name": "data/kalshi40_1191d303/markets/markets_20261229T025348Z-1935c98826.jsonl.gz",
+      "path": "data/kalshi40_1191d303/markets/markets_20261229T025348Z-1935c98826.jsonl.gz",
+      "sha256": "1a964f09ebced0d18a15aaec1837bb7cde82b36c92afd6c6bcff25e5620cd4ce",
+      "unique_id": "sh-1a964f09ebced0d1"
+    },
+    {
+      "bytes": 468601,
+      "logical_name": "data/kalshi40_1191d303/raw/capture_20261229T025348Z-1935c98826.jsonl.gz",
+      "path": "data/kalshi40_1191d303/raw/capture_20261229T025348Z-1935c98826.jsonl.gz",
+      "sha256": "bc1ec6c35449bd00fae39cad506ef563e6bf8ff55f77529eef4bb13f4a707cd2",
+      "unique_id": "sh-bc1ec6c35449bd00"
+    },
+    {
+      "bytes": 3633,
+      "logical_name": "data/kalshi40_1191d303/weather/weather_20261229T025348Z-1935c98826.jsonl.gz",
+      "path": "data/kalshi40_1191d303/weather/weather_20261229T025348Z-1935c98826.jsonl.gz",
+      "sha256": "508043222e6023d1d3266166908b55a0b2f01c2353c4ed0ee59e6687295c909f",
+      "unique_id": "sh-508043222e6023d1"
+    },
+    {
       "bytes": 170440,
       "logical_name": "data/kalshi4_726d6842__payload.json",
       "path": "data/kalshi4_726d6842__payload.json",
@@ -9115,6 +9178,13 @@
       "path": "reports/KALSHI-PAYLOAD-FEE-SERIES-AUDIT__sh2a16c81d.md",
       "sha256": "280a7ba6a4d42c1edacb47667b0a16790208af5517a74455df200b1af74ea01e",
       "unique_id": "sh-280a7ba6a4d42c1e"
+    },
+    {
+      "bytes": 7666,
+      "logical_name": "reports/KALSHI40_1191D303_TRADE_ANALYSIS.md",
+      "path": "reports/KALSHI40_1191D303_TRADE_ANALYSIS.md",
+      "sha256": "28f201893bbef4d12962775865e9acc6df448db279d9deefb6a397f22f55ec15",
+      "unique_id": "sh-28f201893bbef4d1"
     },
     {
       "bytes": 39864,
@@ -16810,6 +16880,13 @@
         "dashboard/index__sh-d01de4e0b8d2fc81.html"
       ],
       "unique_id": "sh-5e47386c3898d72a"
+    },
+    {
+      "paths": [
+        "data/kalshi40_1191d303/latest_manifest.json",
+        "data/kalshi40_1191d303/manifests/manifest_20261229T025348Z-1935c98826.json"
+      ],
+      "unique_id": "sh-259e9f5472364877"
     },
     {
       "paths": [

@@ -1,0 +1,27 @@
+{
+  "runs": [
+    {
+      "artifacts": {
+        "events": "events/events_20261229T025348Z-1935c98826.jsonl.gz",
+        "markets": "markets/markets_20261229T025348Z-1935c98826.jsonl.gz",
+        "raw": "raw/capture_20261229T025348Z-1935c98826.jsonl.gz",
+        "weather": "weather/weather_20261229T025348Z-1935c98826.jsonl.gz"
+      },
+      "counts": {
+        "duplicate_markets": 0,
+        "errors": 0,
+        "espn_events": 67,
+        "espn_final_events": 11,
+        "markets": 4000,
+        "settled_markets": 2000,
+        "source_pages": 60,
+        "usable_markets": 50,
+        "weather_periods": 70
+      },
+      "generated_at": "2026-12-29T02:53:48.641922Z",
+      "run_id": "20261229T025348Z-1935c98826"
+    }
+  ],
+  "schema_version": 1,
+  "session": "arena/1191d303-savehumanity"
+}
