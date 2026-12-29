@@ -1,0 +1,136 @@
+{
+  "audit_schema": "sh24f09b77-simulation-duplicates-v1",
+  "conflicting_numeric_fields_per_game": {
+    "SEED-NBA-20261226-AUR-EMP": [
+      "blended_home_win",
+      "disagreement",
+      "estimator_b_home_win",
+      "final_home_win",
+      "n_sims"
+    ],
+    "SEED-NBA-20261227-HAR-LAK": [
+      "blended_home_win",
+      "disagreement",
+      "estimator_b_home_win",
+      "final_home_win",
+      "n_sims"
+    ],
+    "SEED-NCAA-20261228-GLK-PAC": [
+      "blended_home_win",
+      "disagreement",
+      "estimator_b_home_win",
+      "final_home_win",
+      "n_sims"
+    ],
+    "SEED-NFL-20261227-MTN-SUM": [
+      "n_sims"
+    ]
+  },
+  "distinct_numeric_payloads_per_game": {
+    "SEED-NBA-20261226-AUR-EMP": 2,
+    "SEED-NBA-20261227-HAR-LAK": 2,
+    "SEED-NCAA-20261228-GLK-PAC": 2,
+    "SEED-NFL-20261227-MTN-SUM": 2
+  },
+  "distinct_pipeline_payloads_per_game": {
+    "SEED-NBA-20261226-AUR-EMP": 2,
+    "SEED-NBA-20261227-HAR-LAK": 2,
+    "SEED-NCAA-20261228-GLK-PAC": 2,
+    "SEED-NFL-20261227-MTN-SUM": 2
+  },
+  "full_payload_excluding_id_ts": {
+    "distinct_payloads": 16,
+    "duplicate_groups": 12,
+    "excess_rows": 40,
+    "group_size_counts": {
+      "2": 4,
+      "4": 4,
+      "7": 4
+    },
+    "key_columns": [
+      "game_id",
+      "estimator_a_home_win",
+      "estimator_b_home_win",
+      "disagreement",
+      "blended_home_win",
+      "market_home_win",
+      "final_home_win",
+      "n_sims",
+      "inj_swing",
+      "notes",
+      "estimator_c_home_win"
+    ],
+    "rows_in_duplicate_groups": 52
+  },
+  "game_count_including_null": 4,
+  "games_with_conflicting_numeric_payloads": 4,
+  "games_with_conflicting_pipeline_payloads": 4,
+  "generated_at": "2026-12-29T02:57:19.833866+00:00",
+  "handoff": "Issues #277 and #293; integration owner must review any migration on a DB copy.",
+  "interpretation": "Full-payload and numeric dedup are different operations. Notes/provenance variation and conflicting n_sims/model values must be archived and reviewed; no rows were deleted or collapsed by this audit.",
+  "mode": "SQLite mode=ro + PRAGMA query_only; no canonical code/DB edits",
+  "null_game_id_rows": 0,
+  "numeric_groups_with_multiple_full_payload_variants": 4,
+  "numeric_payload_excluding_id_ts_notes": {
+    "distinct_payloads": 8,
+    "duplicate_groups": 4,
+    "excess_rows": 48,
+    "group_size_counts": {
+      "13": 4
+    },
+    "key_columns": [
+      "game_id",
+      "estimator_a_home_win",
+      "estimator_b_home_win",
+      "disagreement",
+      "blended_home_win",
+      "market_home_win",
+      "final_home_win",
+      "n_sims",
+      "inj_swing",
+      "estimator_c_home_win"
+    ],
+    "rows_in_duplicate_groups": 52
+  },
+  "pipeline_group_sizes_per_game": {
+    "SEED-NBA-20261226-AUR-EMP": [
+      13,
+      1
+    ],
+    "SEED-NBA-20261227-HAR-LAK": [
+      13,
+      1
+    ],
+    "SEED-NCAA-20261228-GLK-PAC": [
+      13,
+      1
+    ],
+    "SEED-NFL-20261227-MTN-SUM": [
+      13,
+      1
+    ]
+  },
+  "pipeline_predicate_exact_stored_values": {
+    "distinct_payloads": 8,
+    "duplicate_groups": 4,
+    "excess_rows": 48,
+    "group_size_counts": {
+      "13": 4
+    },
+    "key_columns": [
+      "game_id",
+      "n_sims",
+      "estimator_a_home_win",
+      "estimator_b_home_win",
+      "disagreement",
+      "final_home_win"
+    ],
+    "rows_in_duplicate_groups": 52
+  },
+  "pipeline_tolerance_self_join_pair_count": 312,
+  "row_count": 56,
+  "source_db": "data/savehumanity.db",
+  "source_db_sha256_after": "50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa",
+  "source_db_sha256_before": "50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa",
+  "source_db_unchanged": true
+}

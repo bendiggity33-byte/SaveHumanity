@@ -19,6 +19,11 @@ CONFIG_DIR = PROJECT_ROOT / "config"
 # ---------------------------------------------------------------------------
 KALSHI_DEMO_REST_BASE = "https://external-api.demo.kalshi.co/trade-api/v2"
 KALSHI_DEMO_REST_ALT = "https://demo-api.kalshi.co/trade-api/v2"
+# Read-only market-data base: Kalshi moved public GET endpoints here
+# (HTTP 410 read_endpoint_moved, 2026-12-29; session sh73ffd36c — same fix
+# as canonical savehumanity/config.KALSHI_DEMO_READ_BASE_URLS). Orders must
+# never be sent to this host.
+KALSHI_DEMO_READ_BASE = "https://external-api-read.demo.kalshi.co/trade-api/v2"
 KALSHI_DEMO_WS = "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2"
 KALSHI_DEMO_WS_ALT = "wss://demo-api.kalshi.co/trade-api/ws/v2"
 KALSHI_KEY_ID_ENV = "KALSHI_KEY_ID"

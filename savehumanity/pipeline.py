@@ -961,8 +961,23 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
             client = None
             summary["_live_client"] = None
     if client is not None:  # real DEMO markets + prices (public endpoint, paged)
-        from .kalshi_markets import ingest_kalshi_markets, ingest_resolutions
-        ingest_kalshi_markets(conn, client, cfg, summary)
+        # Session arena/2f20767d: the hourly live leg now ingests the full
+        # RESEARCH universe (sports + weather + crypto/finance/econ +
+        # politics/mentions/culture + dynamically discovered election
+        # series) instead of global+sports only. Audit evidence: the old
+        # global listing stored 0 Elections markets while 19,959 sat open
+        # live, and ingest_research_markets previously had no production
+        # caller. The */15 collect leg stays global-only (light cadence);
+        # ticks for research markets are recorded from the markets table
+        # either way. Per-series failures never raise (see kalshi_markets).
+        from .kalshi_markets import ingest_research_markets, ingest_resolutions
+        try:
+            ingest_research_markets(conn, client, cfg, summary)
+        except Exception as e:
+            summary["errors"].append(f"research market ingest: {e}")
+            log_limitation(conn, "kalshi", f"research market ingest failed: {e}",
+                           "research universes stale this cycle; sports ingest continues",
+                           "retry next cycle from Actions", status="open")
         try:
             ingest_resolutions(conn, client, cfg, summary)
         except Exception as e:

@@ -41,15 +41,76 @@ best signals by ROI. Three new artefacts do exactly that (nothing existing was r
 First measured result on the canonical DB (2026-12-29): **51 resolved / 126 pending /
 120 synthetic-excluded** of 297 stored signals → **−$1.33 net on $26.33 staked, ROI −5.1%,
 p=0.69**, i.e. indistinguishable from zero. The honest read is the interesting part: the
-model *did* beat the price on calibration (Brier 0.2050 vs 0.2140, log-loss 0.6000 vs 0.6150,
+model *did* beat the price on calibration (Brier 0.2048 vs 0.2138, log-loss 0.6001 vs 0.6146,
 realized 49.0% vs market 48.0%), and the fees plus paying above the model's edge still turned
 the book negative. Gate diagnostics say `edge_ev` (+42.7 pts ROI edge) and `risk_limits`
 (+36.8) carry the signal while `edge_vs_market` (−20.4) is currently counter-productive —
 each labelled with how much sample stands behind it.
 
+**Cross-check:** the independent module `savehumanity/roi_rank.py` (session sh2d33ae93,
+flat-stake with `Config.fee_rate`, Bonferroni) reports **−5.2%** on the same 51 signals while
+this one reports **−5.1%** net of the rounded published fee schedule. Two different code
+paths, two different correction methods, the same answer — that agreement is the strongest
+evidence yet that the headline number is real and the difference is only fee treatment.
+
 Read next: `docs/ROI_IN_60_SECONDS.md` (method, worked fee arithmetic, limits) and
 `tests/test_roi_rank__sh214a4f89.py` (16 tests: hand-computed PnL, universe rules,
 determinism, and a test that verification *fails* when one row changes).
+
+## ROI ranking — reproducible, ranked by ROI (sh2d33ae93, 2026-12-29)
+
+**Start here for ROI:** [`reports/ROI_RANKING.md`](reports/ROI_RANKING.md) ranks every
+signal group (strategy, league, gate count, price, edge, EV, confidence) by realized
+counterfactual ROI, with sample size, Bonferroni-adjusted p, a walk-forward check and
+plain-language caveats.
+
+Reproduce it from the committed snapshot (no DB, no network, no keys):
+
+```bash
+pip install -r requirements.txt
+python -m savehumanity.roi_rank rank --check   # re-derive ranking; fails on any drift
+python -m pytest tests/test_roi_rank.py -q
+```
+
+Refresh the snapshot from a DB (read-only on the DB; writes only `data/roi_dataset/`):
+
+```bash
+python -m savehumanity.roi_rank export --db data/savehumanity.db
+python -m savehumanity.roi_rank rank
+```
+
+Inputs are frozen by SHA-256 in `data/roi_dataset/snapshot_manifest.json`; outputs are
+hashed in `data/roi_dataset/ranking_manifest.json`. Method: `savehumanity/roi_rank.py`
+(reuses the frozen settlement rules of `settlement_replay__sh5b82e809.py`). CI check:
+`.github/workflows/roi-ranking-check.yml`.
+
+**Honest status:** only one strategy (`SH-STRAT-005-…-v1`) has settled non-seed outcomes
+(51 signals, flat-stake ROI −5.2%). No group is Bonferroni-significant. Every top group is
+a hypothesis to test out of sample.
+
+## 2026-12-29 session arena/2f20767d — category expansion (weather/politics/mentions/culture/elections + models + gate tournament)
+
+- **Audit finding:** non-sports categories existed in `config.py` but had no
+  collector coverage (Elections 0 stored vs 19,959 live), no predictive models,
+  and `ingest_research_markets` had no production caller. Weather live refresh
+  had a closed-contract ordering defect (zero live events ever created).
+- **Built:** `category_models.py` (weather Normal σ-by-lead, GBM thresholds,
+  Poisson/NB counts, shrunk-poll elections, shrunk-trend culture),
+  `category_gates.py` (per-category 10-gate rosters, k=1..10 × 4 hard sets,
+  geo-block research-only), `category_sweep.py` (REAL coverage/calibration +
+  seeded synthetic tournament, 400 cells), dynamic `/events` category
+  discovery in `kalshi_markets.py` (no guessed tickers), research ingest wired
+  into the hourly live leg, resolution sweeps extended beyond sports, weather
+  ordering fix, daily Actions workflow. Frozen spec
+  `SH-CATEGORY-EXPANSION-v1` sha256 `11ebbfd3…` verified before evaluation.
+- **Results:** REAL non-sports model ROI = INSUFFICIENT_DATA (0 tick-joined
+  resolutions; inputs never persisted — now collectable). Synthetic tier is a
+  null result done right: best-of-40 maxima are winner's-curse noise
+  (max |t|=2.51/400 cells), corr(k,ROI)=+0.01, Elections loses −5.4% despite
+  90.7% win rate. **Nothing promoted.** Details:
+  `reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh2f20767d.md`,
+  `reports/CATEGORY_EXPANSION_AND_GATE_TOURNAMENT__sh2f20767d.md`,
+  `SESSION_LOG__sh2f20767d.md`. Demo-only; no orders placed.
 
 ## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay
 

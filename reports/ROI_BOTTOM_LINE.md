@@ -1,27 +1,25 @@
 # ROI — bottom line
 
-Across 1 signals with a verified outcome, one contract each held to settlement made **$0.48** on **$0.52** staked — ROI **+93.2%** (win rate 100.0%, p=None). No strategy has both ≥30 settled signals and a positive, statistically significant ROI — so there is no defensible "best strategy" yet, only directional hints ranked below.
+No stored signal has a verified outcome yet, so no ROI can be ranked. 8 signal(s) are synthetic fixtures (fictional teams/prices) and can never settle, so they are excluded rather than counted as zero.
 
 | Resolved | Pending | Excluded (synth/lookahead/bad) | Net P&L | Staked | ROI | p | Verdict |
 |---|---|---|---|---|---|---|---|
-| 1 | 0 | 0/0/0 | $+0.48 | $0.52 | +93.2% | — | NO EVIDENCE |
+| 0 | 0 | 8/0/0 | — | — | — | — | NO DATA |
 
 ## Strategies by ROI
 
-| # | Strategy | n | ROI | Verdict |
-|---|---|---|---|---|
-| 1 | `S` | 1 | +93.2% | NO EVIDENCE |
+_No strategy has a verified outcome yet._
 
 ## Best individual signals (per-dollar ROI)
 
 | Signal | Ticker | Entry | Outcome | Net P&L | ROI |
 |---|---|---|---|---|---|
-| #1 | `KX-1` | $0.50 | WIN | $+0.48 | +93.2% |
+| — | _no resolved signals_ | — | — | — | — |
 
 ## The single most important next step
 
-**price_history_prerequisite** — No category has 100+ settled markets with a pre-close quote; the best is `NBA` with 1 of 1 settled markets (100.0% usable).  
-_Proposed:_ Before adding signals to weather/economics/crypto/culture, fix the prerequisite: snapshot a two-sided quote at a fixed horizon before close for those series and store it with its timestamp. Without that, any category ROI number is lookahead. (structural, nothing changed)
+**no_data** — No signal has a verified outcome yet.  
+_Proposed:_ Prioritise resolution coverage (backfill workflow) before any threshold work. (n/a, nothing changed)
 
 ## Verify it yourself
 
@@ -30,4 +28,4 @@ python3 -m savehumanity.signal_roi --verify        # RECOMPUTES and compares
 python3 -m savehumanity.signal_roi --explain <id>  # trace one row by hand
 ```
 
-_Full method, every table and the exclusions: `reports/SIGNAL_ROI_RANKING.md`. Result fingerprint `c73c8efc458f77b0…`. Rule: 1 contract at the recorded price, held to verified settlement, net of the published taker fee._
+_Full method, every table and the exclusions: `reports/SIGNAL_ROI_RANKING.md`. Result fingerprint `9408827482f6567e…`. Rule: 1 contract at the recorded price, held to verified settlement, net of the published taker fee._
