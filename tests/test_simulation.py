@@ -1,5 +1,4 @@
 """Simulation: pinned HCA, estimator independence, unit sizing, parlay, luck."""
-import math
 import statistics
 
 import pytest

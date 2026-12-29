@@ -1,0 +1,17 @@
+# Keep dependencies and Actions current with small weekly PRs instead of
+# infrequent, large manual bumps. Limits keep the PR queue reviewable given
+# the number of workflows in this repo.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5

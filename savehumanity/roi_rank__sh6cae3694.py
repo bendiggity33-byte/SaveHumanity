@@ -43,7 +43,6 @@ import csv
 import hashlib
 import io
 import json
-import math
 import sqlite3
 import statistics
 import time
@@ -63,6 +62,17 @@ from .settlement_replay__sh5b82e809 import (
 from .validation import canonical_gate_key
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _rel(path) -> str:
+    """Display path relative to ROOT when inside the repo, else as given.
+
+    Absolute paths outside ROOT (e.g. ``--out-md /tmp/...`` or a DB in a
+    scratch directory) used to crash with ``ValueError`` from
+    ``Path.relative_to`` — after all output was already written.
+    """
+    p = Path(path)
+    return str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p)
 
 DEFAULT_DB = ROOT / "data" / "savehumanity.db"
 DEFAULT_FINALS = ROOT / "data" / "savehumanity.sqlite3"
@@ -392,9 +402,9 @@ def compute(db_path: Path, finals_path: Path | None, base: Config | None = None)
         "ran_at_iso": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "fee_rate_assumed": FEE_RATE,
         "fee_label": "ASSUMED (price*(1-price) per contract); not verified vs live fee schedule",
-        "db_path": str(db_path.relative_to(ROOT)) if db_path.is_absolute() else str(db_path),
+        "db_path": _rel(db_path),
         "db_sha256": db_sha,
-        "finals_path": str(finals_path.relative_to(ROOT)) if finals_path and Path(finals_path).is_absolute() else (str(finals_path) if finals_path else None),
+        "finals_path": _rel(finals_path) if finals_path else None,
         "finals_sha256": finals_sha,
         "sources": list(sources),
         "counts": counts,
@@ -747,7 +757,7 @@ def render_markdown(payload: dict) -> str:
 
     A("## 9. Reproduce-me appendix (audit trail)")
     A("")
-    A(f"- generator: `savehumanity/roi_rank__sh6cae3694.py` (this file's `payload_sha256` covers every number)")
+    A("- generator: `savehumanity/roi_rank__sh6cae3694.py` (this file's `payload_sha256` covers every number)")
     A(f"- input hashes: main DB `{payload['db_sha256']}`; finals DB `{payload['finals_sha256']}`")
     A(f"- counts: `{json.dumps(counts, sort_keys=True)}`")
     A(f"- distinct settled games={payload['distinct_settled_games']}, tickers={payload['distinct_settled_tickers']}, wins={payload['wins']}/{counts.get('settled', 0)}")
@@ -846,9 +856,9 @@ def main(argv: list[str] | None = None) -> int:
     payload = compute(args.db, args.finals)
     _write_all(payload, args.out_md, args.out_csv, args.out_json)
     counts = payload["counts"]
-    print(f"wrote {args.out_md.relative_to(ROOT) if args.out_md.is_absolute() else args.out_md}")
-    print(f"wrote {args.out_csv.relative_to(ROOT) if args.out_csv.is_absolute() else args.out_csv}")
-    print(f"wrote {args.out_json.relative_to(ROOT) if args.out_json.is_absolute() else args.out_json}")
+    print(f"wrote {_rel(args.out_md)}")
+    print(f"wrote {_rel(args.out_csv)}")
+    print(f"wrote {_rel(args.out_json)}")
     print(f"settled={counts.get('settled', 0)} "
           f"games={payload['distinct_settled_games']} "
           f"payload_sha256={payload['payload_sha256']}")

@@ -5,7 +5,6 @@ Synthetic fixtures only — no DB, no network. Pins: frozen join rules
 drawdown, Student-t p-values against known values, calibration buckets,
 and the frozen 144-config grid shape.
 """
-import math
 
 import pytest
 

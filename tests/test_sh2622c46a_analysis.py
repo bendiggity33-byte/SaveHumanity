@@ -4,7 +4,6 @@ These import only the session module and (optionally) the canonical
 validation/staking modules to cross-check mirrors. No network, no DB writes.
 """
 import importlib.util
-import math
 import pathlib
 import sys
 

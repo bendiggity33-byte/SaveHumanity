@@ -3,16 +3,14 @@ and the gate-configuration tournament / strategy leaderboard.
 
 Offline only: synthetic DB rows + fixtures, no network.
 """
-import sqlite3
 
-import pytest
 
 from savehumanity import db as dbmod
 from savehumanity.category_audit import backfill_categories, repair_dead_book_mids
 from savehumanity.config import Config, categorize_series
 from savehumanity.gate_tournament import (
     GateConfig, ablation_configs, build_leaderboard, emitting_config,
-    evaluate_config, load_signals, render_markdown, signal_qualifies, sweep_grid)
+    evaluate_config, render_markdown, signal_qualifies, sweep_grid)
 from savehumanity.kalshi_markets import row_from_market
 from savehumanity.price_tracker import usable_yes_price
 

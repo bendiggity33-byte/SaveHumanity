@@ -1,8 +1,7 @@
 """Gate behaviour: ten gates, 75 % rule, side pricing, reasons recorded."""
 from sh_arena8804f45e.config import Settings
 from sh_arena8804f45e.validation_gates import (sports_event_gates, weather_event_gates,
-                                          evaluate, historical_event_gates,
-                                          THRESHOLDS)
+                                          evaluate, historical_event_gates)
 from sh_arena8804f45e.data_sources import Provenance
 
 

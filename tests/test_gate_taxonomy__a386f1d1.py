@@ -19,7 +19,6 @@ from savehumanity.validation import (
     MARKET_PROFILE_GATES,
     PROFILE_GATES,
     SPORT_PROFILE_GATES,
-    canonical_gate_key,
     decision_from_gates,
     evaluate_gates,
     evaluate_market_gates,

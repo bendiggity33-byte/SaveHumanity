@@ -1382,8 +1382,8 @@ def render_brief(payload: dict) -> str:
         "",
         payload["headline"],
         "",
-        f"| Resolved | Pending | Excluded (synth/lookahead/bad) | Net P&L | Staked | ROI | p | Verdict |",
-        f"|---|---|---|---|---|---|---|---|",
+        "| Resolved | Pending | Excluded (synth/lookahead/bad) | Net P&L | Staked | ROI | p | Verdict |",
+        "|---|---|---|---|---|---|---|---|",
         f"| {t['resolved']} | {t['pending']} | {t['excluded_synthetic']}/"
         f"{t['excluded_lookahead']}/{t['excluded_bad_data']} | {_money(t['pnl_usd'])} | "
         f"{_usd(t['staked_usd'])} | {_pct(t['roi'])} | {_num(t['p_value'])} | "

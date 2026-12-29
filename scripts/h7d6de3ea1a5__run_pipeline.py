@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from h3ddd1ed648b__config import DATA_DIR, DOCS_DIR, REPORTS_DIR, data_path  # noqa: E402
+from h3ddd1ed648b__config import DATA_DIR, REPORTS_DIR, data_path  # noqa: E402
 from hd7f59291f03__dashboard_data import build as build_dashboard  # noqa: E402
 from he0fa0164e29__pipeline import run  # noqa: E402
 

@@ -1,5 +1,4 @@
 """Dashboard: projection and bet surfaces separated, escapes content, no secrets."""
-import re
 
 from sh_arena8804f45e.dashboard import render
 

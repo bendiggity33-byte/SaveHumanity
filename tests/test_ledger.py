@@ -1,11 +1,10 @@
 """Ledger: pre-registration freeze, hash chain, tamper detection, settlement."""
 import json
-from pathlib import Path
 
 import pytest
 
 from sh_arena8804f45e.ledger import (Ledger, freeze_preregistration, preregistration_ok,
-                                 verify_pick_hash, sha)
+                                 verify_pick_hash)
 
 
 def test_preregistration_frozen_and_idempotent(tmp_path):

@@ -18,7 +18,7 @@ from savehumanity.settlement import settle_ready_trades, verify_final_consistenc
 from savehumanity.sports_data import (fetch_official_nba, link_markets_to_games,
                                       merge_linescore, parse_player_stats_payload,
                                       parse_scoreboard, parse_team_stats_payloads,
-                                      store_injury_report, upsert_games)
+                                      store_injury_report)
 from savehumanity.staking import confidence_tier_units, contracts_for_units
 from savehumanity.validation import evaluate_gates
 

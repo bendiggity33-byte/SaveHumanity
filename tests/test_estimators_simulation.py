@@ -1,4 +1,3 @@
-import math
 import pytest
 from savehumanity.estimators import (adjusted_player_minutes, estimator_a,
                                      haversine_miles, luck_zscore, norm_cdf,

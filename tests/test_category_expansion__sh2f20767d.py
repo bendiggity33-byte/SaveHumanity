@@ -3,7 +3,6 @@ collector, weather-refresh defect fix, and sweep mechanics."""
 from __future__ import annotations
 
 import math
-import sqlite3
 
 import pytest
 

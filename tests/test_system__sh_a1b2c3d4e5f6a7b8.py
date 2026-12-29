@@ -7,8 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from sh8c4f2a9e1b7d6c.config import GateConfig, SimConfig, StakingConfig, SystemConfig
-from sh8c4f2a9e1b7d6c.core import EstimatorResult, GameInput, MarketQuote, PlayerInput, TeamInput, utcnow
+from sh8c4f2a9e1b7d6c.config import GateConfig, SimConfig, StakingConfig
+from sh8c4f2a9e1b7d6c.core import EstimatorResult, GameInput, MarketQuote, PlayerInput, TeamInput
 from sh8c4f2a9e1b7d6c.gates import ALL_GATES, GateContext, evaluate_gates
 from sh8c4f2a9e1b7d6c.kalshi import KalshiDemoClient, ed25519_sign
 from sh8c4f2a9e1b7d6c.ledger import Ledger
@@ -165,7 +165,7 @@ class TestParlayStakingWeatherTracker(unittest.TestCase):
         self.assertIn("google.com/search", jumps[0]["candidate_cause_search_alt"])
 
     def test_injury_minutes_propagation(self):
-        from sh8c4f2a9e1b7d6c.simulation import adjusted_player_mean, prop_over_probability
+        from sh8c4f2a9e1b7d6c.simulation import prop_over_probability
         p = PlayerInput("P", "T", season_mean=25.0, season_sd=5.0, career_mean=25.0,
                         replacement_mean=5.0, status="out", line=20.0)
         self.assertLess(prop_over_probability(p, SimConfig()), 0.05)

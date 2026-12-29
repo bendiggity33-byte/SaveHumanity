@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from h3ddd1ed648b__config import DATA_DIR, data_path  # noqa: E402
+from h3ddd1ed648b__config import DATA_DIR  # noqa: E402
 from h265218fff19__kalshi_client import KalshiDemoClient, order_fingerprint  # noqa: E402
 
 SERIES = ["KXNBAGAME", "KXNFLGAME", "KXNCAAMBGAME"]

@@ -14,7 +14,6 @@ flat V2 response normalization, verified-live series categorization, and
 two known defects handed off to the kalshi_client/gates owner (#63, PR #77)
 as xfails so they turn green automatically once fixed.
 """
-import json
 import re
 
 import pytest

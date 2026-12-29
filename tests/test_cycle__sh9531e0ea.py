@@ -1,6 +1,5 @@
 """Tests for the sh9531e0ea integrated cycle (offline, mock transport)."""
 import json
-import sqlite3
 import sys
 from pathlib import Path
 

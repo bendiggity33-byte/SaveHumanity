@@ -3,7 +3,6 @@
 Every test builds an isolated tmp DB via the canonical schema; nothing here
 touches data/savehumanity.db.
 """
-import sqlite3
 import time
 
 import pytest

@@ -37,7 +37,7 @@ from pathlib import Path
 
 from .config import Config
 from .gates import fee_estimate
-from .staking import confidence_tier_units, ev_per_contract
+from .staking import confidence_tier_units
 from .validation import EXECUTION_PROFILE_GATES, canonical_gate_key
 
 HARD_SETS: dict[str, tuple[str, ...]] = {
