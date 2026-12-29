@@ -1,61 +1,61 @@
 [
   {
-    "boundary_quotes": 22,
+    "boundary_quotes": 39,
     "category": "Climate and Weather",
-    "close_offsets_seconds_median": 189518459.11200738,
+    "close_offsets_seconds_median": 100798.7682390213,
     "crossed_quotes": 0,
     "kalshi_settlement_fields_present": 0,
     "missing_quotes": 0,
-    "open_markets": 22,
-    "quote_ages_seconds_median": 21165786.451924086,
+    "open_markets": 70,
+    "quote_ages_seconds_median": 55331.994436979294,
     "sample_tickers": [
       {
-        "close_time": "2050-01-01T04:59:00Z",
+        "close_time": "2026-12-30T06:59:00Z",
         "quote_state": "boundary",
-        "ticker": "KXWARMING-50",
-        "title": "Will the world pass 2 degrees Celsius over pre-industrial levels before 2050?",
-        "yes_ask_dollars": "1.0000",
-        "yes_bid_dollars": "0.4800"
-      },
-      {
-        "close_time": "2050-01-01T04:59:00Z",
-        "quote_state": "boundary",
-        "ticker": "KXERUPTSUPER-0-50JAN01",
-        "title": "When will a supervolcano next erupt?",
+        "ticker": "KXHIGHDEN-26DEC29-T49",
+        "title": "Will the maximum temperature be >49\u00b0 on Dec 29, 2026?",
         "yes_ask_dollars": "1.0000",
         "yes_bid_dollars": "0.0000"
       },
       {
-        "close_time": "2035-12-31T04:59:00Z",
-        "quote_state": "boundary",
-        "ticker": "KXEARTHQUAKECALIFORNIA-35",
-        "title": "Will there be an at least 8.0 magnitude earthquake in California before 2035?",
-        "yes_ask_dollars": "1.0000",
-        "yes_bid_dollars": "0.0400"
+        "close_time": "2026-12-30T06:59:00Z",
+        "quote_state": "two_sided_strict",
+        "ticker": "KXHIGHDEN-26DEC29-T42",
+        "title": "Will the maximum temperature be <42\u00b0 on Dec 29, 2026?",
+        "yes_ask_dollars": "0.8300",
+        "yes_bid_dollars": "0.1600"
       },
       {
-        "close_time": "2032-12-31T15:00:00Z",
-        "quote_state": "boundary",
-        "ticker": "EUCLIMATE-2030",
-        "title": "Will the EU meet its climate goals?",
-        "yes_ask_dollars": "1.0000",
-        "yes_bid_dollars": "0.2400"
+        "close_time": "2026-12-30T06:59:00Z",
+        "quote_state": "two_sided_strict",
+        "ticker": "KXHIGHDEN-26DEC29-B48.5",
+        "title": "Will the maximum temperature be 48-49\u00b0 on Dec 29, 2026?",
+        "yes_ask_dollars": "0.9200",
+        "yes_bid_dollars": "0.0200"
       },
       {
-        "close_time": "2032-12-31T15:00:00Z",
-        "quote_state": "boundary",
-        "ticker": "INDIACLIMATE-30",
-        "title": "Will India meet its climate goals?",
-        "yes_ask_dollars": "1.0000",
-        "yes_bid_dollars": "0.0000"
+        "close_time": "2026-12-30T06:59:00Z",
+        "quote_state": "two_sided_strict",
+        "ticker": "KXHIGHDEN-26DEC29-B46.5",
+        "title": "Will the maximum temperature be 46-47\u00b0 on Dec 29, 2026?",
+        "yes_ask_dollars": "0.2600",
+        "yes_bid_dollars": "0.2300"
+      },
+      {
+        "close_time": "2026-12-30T06:59:00Z",
+        "quote_state": "two_sided_strict",
+        "ticker": "KXHIGHDEN-26DEC29-B44.5",
+        "title": "Will the maximum temperature be 44-45\u00b0 on Dec 29, 2026?",
+        "yes_ask_dollars": "0.6100",
+        "yes_bid_dollars": "0.2900"
       }
     ],
-    "strict_two_sided": 0
+    "strict_two_sided": 31
   },
   {
     "boundary_quotes": 42,
     "category": "Companies",
-    "close_offsets_seconds_median": 94960799.11200738,
+    "close_offsets_seconds_median": 94960798.76823902,
     "crossed_quotes": 0,
     "kalshi_settlement_fields_present": 4,
     "missing_quotes": 0,
@@ -108,7 +108,7 @@
   {
     "boundary_quotes": 376,
     "category": "Crypto",
-    "close_offsets_seconds_median": 201747659.11200738,
+    "close_offsets_seconds_median": 201747658.76823902,
     "crossed_quotes": 0,
     "kalshi_settlement_fields_present": 0,
     "missing_quotes": 0,
@@ -161,7 +161,7 @@
   {
     "boundary_quotes": 819,
     "category": "Economics",
-    "close_offsets_seconds_median": 192018599.11200738,
+    "close_offsets_seconds_median": 192018598.76823902,
     "crossed_quotes": 0,
     "kalshi_settlement_fields_present": 0,
     "missing_quotes": 0,
@@ -214,7 +214,7 @@
   {
     "boundary_quotes": 7754,
     "category": "Elections",
-    "close_offsets_seconds_median": 90244859.11200738,
+    "close_offsets_seconds_median": 90244858.76823902,
     "crossed_quotes": 0,
     "kalshi_settlement_fields_present": 0,
     "missing_quotes": 0,
@@ -265,121 +265,137 @@
     "strict_two_sided": 3
   },
   {
-    "boundary_quotes": 187,
+    "boundary_quotes": 207,
     "category": "Entertainment",
-    "close_offsets_seconds_median": 126532859.11200738,
+    "close_offsets_seconds_median": 126532858.76823902,
     "crossed_quotes": 0,
     "kalshi_settlement_fields_present": 7,
     "missing_quotes": 0,
-    "open_markets": 187,
-    "quote_ages_seconds_median": 22758980.78183484,
+    "open_markets": 208,
+    "quote_ages_seconds_median": 21702406.926407814,
     "sample_tickers": [
       {
-        "close_time": "2028-01-01T04:59:00Z",
+        "close_time": "2027-01-16T15:00:00Z",
         "quote_state": "boundary",
-        "ticker": "KXGTA7RELEASEDATE-USA-28JAN01",
-        "title": "Will Grand Theft Auto VII by Rockstar Games be released in the USA before Jan 1, 2028?",
-        "yes_ask_dollars": "1.0000",
-        "yes_bid_dollars": "0.0000"
-      },
-      {
-        "close_time": "2029-01-01T04:59:00Z",
-        "quote_state": "boundary",
-        "ticker": "KXGTA7RELEASEDATE-USA-29JAN01",
-        "title": "Will Grand Theft Auto VII by Rockstar Games be released in the USA before Jan 1, 2029?",
+        "ticker": "KX2SONGHONGKONG-27JAN02-THE",
+        "title": "Will The End Of The World be #2 on the Billboard Hong Kong Songs chart during the week of Jan 2, 2027?",
         "yes_ask_dollars": "0.0000",
         "yes_bid_dollars": "0.0000"
       },
       {
-        "close_time": "2030-01-01T04:59:00Z",
+        "close_time": "2027-01-16T15:00:00Z",
         "quote_state": "boundary",
-        "ticker": "KXGTA7RELEASEDATE-USA-30JAN01",
-        "title": "Will Grand Theft Auto VII by Rockstar Games be released in the USA before Jan 1, 2030?",
+        "ticker": "KX2SONGHONGKONG-27JAN02-SNO",
+        "title": "Will Snowman be #2 on the Billboard Hong Kong Songs chart during the week of Jan 2, 2027?",
         "yes_ask_dollars": "0.0000",
         "yes_bid_dollars": "0.0000"
       },
       {
-        "close_time": "2031-01-01T04:59:00Z",
+        "close_time": "2027-01-16T15:00:00Z",
         "quote_state": "boundary",
-        "ticker": "KXGTA7RELEASEDATE-USA-31JAN01",
-        "title": "Will Grand Theft Auto VII by Rockstar Games be released in the USA before Jan 1, 2031?",
+        "ticker": "KX2SONGHONGKONG-27JAN02-ALL",
+        "title": "Will All I Want For Christmas Is You be #2 on the Billboard Hong Kong Songs chart during the week of Jan 2, 2027?",
         "yes_ask_dollars": "0.0000",
         "yes_bid_dollars": "0.0000"
       },
       {
-        "close_time": "2032-01-01T04:59:00Z",
+        "close_time": "2027-01-16T15:00:00Z",
         "quote_state": "boundary",
-        "ticker": "KXGTA7RELEASEDATE-USA-32JAN01",
-        "title": "Will Grand Theft Auto VII by Rockstar Games be released in the USA before Jan 1, 2032?",
+        "ticker": "KX1SONGHONGKONG-27JAN02-THE",
+        "title": "Will The End Of The World be #1 on the Billboard Hong Kong Songs chart during the week of Jan 2, 2027?",
+        "yes_ask_dollars": "0.0000",
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2027-01-16T15:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KX1SONGHONGKONG-27JAN02-SNO",
+        "title": "Will Snowman be #1 on the Billboard Hong Kong Songs chart during the week of Jan 2, 2027?",
         "yes_ask_dollars": "0.0000",
         "yes_bid_dollars": "0.0000"
       }
     ],
-    "strict_two_sided": 0
+    "strict_two_sided": 1
   },
   {
-    "boundary_quotes": 37,
+    "boundary_quotes": 836,
     "category": "Financials",
-    "close_offsets_seconds_median": 126471659.11200738,
+    "close_offsets_seconds_median": 53998.7682390213,
     "crossed_quotes": 0,
     "kalshi_settlement_fields_present": 0,
     "missing_quotes": 0,
-    "open_markets": 37,
-    "quote_ages_seconds_median": 7872473.185883999,
+    "open_markets": 858,
+    "quote_ages_seconds_median": 44494.93944597244,
     "sample_tickers": [
       {
-        "close_time": "2040-01-01T04:59:00Z",
+        "close_time": "2027-01-29T20:30:00Z",
         "quote_state": "boundary",
-        "ticker": "KXRAMPBREX-40-RAMP",
-        "title": "Will Ramp or Brex IPO first?",
-        "yes_ask_dollars": "1.0000",
+        "ticker": "KX10YRDIRLM-27JAN29L-T5.04",
+        "title": "Will the 10-year U.S. Treasury yield be below 5.04% by Jan 29, 2027?",
+        "yes_ask_dollars": "0.0000",
         "yes_bid_dollars": "0.0000"
       },
       {
-        "close_time": "2040-01-01T04:59:00Z",
+        "close_time": "2027-01-29T20:30:00Z",
         "quote_state": "boundary",
-        "ticker": "KXRAMPBREX-40-BREX",
-        "title": "Will Ramp or Brex IPO first?",
-        "yes_ask_dollars": "1.0000",
+        "ticker": "KX10YRDIRLM-27JAN29L-T5.03",
+        "title": "Will the 10-year U.S. Treasury yield be below 5.03% by Jan 29, 2027?",
+        "yes_ask_dollars": "0.0000",
         "yes_bid_dollars": "0.0000"
       },
       {
-        "close_time": "2040-01-01T04:59:00Z",
+        "close_time": "2027-01-29T20:30:00Z",
         "quote_state": "boundary",
-        "ticker": "KXDEELRIP-40-DEEL",
-        "title": "Will Deel or Rippling IPO first?",
-        "yes_ask_dollars": "1.0000",
+        "ticker": "KX10YRDIRLM-27JAN29L-T5.02",
+        "title": "Will the 10-year U.S. Treasury yield be below 5.02% by Jan 29, 2027?",
+        "yes_ask_dollars": "0.0000",
         "yes_bid_dollars": "0.0000"
       },
       {
-        "close_time": "2040-01-01T04:59:00Z",
+        "close_time": "2027-01-29T20:30:00Z",
         "quote_state": "boundary",
-        "ticker": "KXDEELRIP-40-RIPP",
-        "title": "Will Deel or Rippling IPO first?",
-        "yes_ask_dollars": "1.0000",
+        "ticker": "KX10YRDIRLM-27JAN29L-T5.01",
+        "title": "Will the 10-year U.S. Treasury yield be below 5.01% by Jan 29, 2027?",
+        "yes_ask_dollars": "0.0000",
         "yes_bid_dollars": "0.0000"
       },
       {
-        "close_time": "2035-12-31T22:00:00Z",
+        "close_time": "2027-01-29T20:30:00Z",
         "quote_state": "boundary",
-        "ticker": "KXNEWROLEGS-35DEC-JWA",
-        "title": "Who will be the next CEO of Goldman Sachs?",
-        "yes_ask_dollars": "1.0000",
-        "yes_bid_dollars": "0.8400"
+        "ticker": "KX10YRDIRLM-27JAN29L-T5.00",
+        "title": "Will the 10-year U.S. Treasury yield be below 5.00% by Jan 29, 2027?",
+        "yes_ask_dollars": "0.0000",
+        "yes_bid_dollars": "0.0000"
       }
     ],
-    "strict_two_sided": 0
+    "strict_two_sided": 22
   },
   {
-    "boundary_quotes": 302,
+    "boundary_quotes": 303,
     "category": "Politics",
-    "close_offsets_seconds_median": 97639199.11200738,
+    "close_offsets_seconds_median": 97588858.76823902,
     "crossed_quotes": 0,
     "kalshi_settlement_fields_present": 1,
     "missing_quotes": 0,
-    "open_markets": 302,
+    "open_markets": 304,
     "quote_ages_seconds_median": 4091017.7405769825,
     "sample_tickers": [
+      {
+        "close_time": "2027-02-15T04:59:00Z",
+        "quote_state": "two_sided_strict",
+        "ticker": "KXHEGSETHIMPEACH-27JUL01-27FEB15",
+        "title": "Will Pete Hegseth be impeached before Feb 15, 2027?",
+        "yes_ask_dollars": "0.2500",
+        "yes_bid_dollars": "0.2300"
+      },
+      {
+        "close_time": "2028-01-01T15:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KX2028RRUN-28-SCOX",
+        "title": "Who will run for the Republican presidential nomination in 2028?",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0500"
+      },
       {
         "close_time": "2028-07-01T03:59:00Z",
         "quote_state": "boundary",
@@ -403,36 +419,36 @@
         "title": "Will Ben Wikler be the next Chair of the Democratic National Committee?",
         "yes_ask_dollars": "1.0000",
         "yes_bid_dollars": "0.5200"
-      },
-      {
-        "close_time": "2045-01-08T15:00:00Z",
-        "quote_state": "boundary",
-        "ticker": "KXNEXTDNCCHAIR-45-JKLE",
-        "title": "Will Jane Kleeb be the next Chair of the Democratic National Committee?",
-        "yes_ask_dollars": "1.0000",
-        "yes_bid_dollars": "0.0000"
-      },
-      {
-        "close_time": "2045-01-08T15:00:00Z",
-        "quote_state": "boundary",
-        "ticker": "KXNEXTDNCCHAIR-45-MKEN",
-        "title": "Will Malcolm Kenyatta be the next Chair of the Democratic National Committee?",
-        "yes_ask_dollars": "1.0000",
-        "yes_bid_dollars": "0.0000"
       }
     ],
-    "strict_two_sided": 0
+    "strict_two_sided": 1
   },
   {
-    "boundary_quotes": 210,
+    "boundary_quotes": 218,
     "category": "Science and Technology",
-    "close_offsets_seconds_median": 94910399.11200738,
+    "close_offsets_seconds_median": 94910398.76823902,
     "crossed_quotes": 0,
     "kalshi_settlement_fields_present": 2,
     "missing_quotes": 0,
-    "open_markets": 210,
+    "open_markets": 221,
     "quote_ages_seconds_median": 7463959.7469649315,
     "sample_tickers": [
+      {
+        "close_time": "2026-12-29T03:00:00Z",
+        "quote_state": "two_sided_strict",
+        "ticker": "KXQUICKSETTLE-28DEC26H2200-3",
+        "title": "1+1 = 3",
+        "yes_ask_dollars": "0.7000",
+        "yes_bid_dollars": "0.3000"
+      },
+      {
+        "close_time": "2026-12-29T03:00:00Z",
+        "quote_state": "two_sided_strict",
+        "ticker": "KXQUICKSETTLE-28DEC26H2200-2",
+        "title": "1+1 = 2",
+        "yes_ask_dollars": "0.7000",
+        "yes_bid_dollars": "0.3000"
+      },
       {
         "close_time": "2030-01-01T04:59:00Z",
         "quote_state": "boundary",
@@ -456,30 +472,14 @@
         "title": "Will SpaceX announce AGI before Jan 1, 2028?",
         "yes_ask_dollars": "1.0000",
         "yes_bid_dollars": "0.0000"
-      },
-      {
-        "close_time": "2030-01-01T04:59:00Z",
-        "quote_state": "boundary",
-        "ticker": "KXANTAGI-ANTHROPIC-01JAN30",
-        "title": "Will Anthropic announce AGI before Jan 1, 2030?",
-        "yes_ask_dollars": "0.0000",
-        "yes_bid_dollars": "0.0000"
-      },
-      {
-        "close_time": "2029-01-01T04:59:00Z",
-        "quote_state": "boundary",
-        "ticker": "KXANTAGI-ANTHROPIC-01JAN29",
-        "title": "Will Anthropic announce AGI before Jan 1, 2029?",
-        "yes_ask_dollars": "0.0000",
-        "yes_bid_dollars": "0.0000"
       }
     ],
-    "strict_two_sided": 0
+    "strict_two_sided": 3
   },
   {
     "boundary_quotes": 1,
     "category": "Social",
-    "close_offsets_seconds_median": 315748859.1120074,
+    "close_offsets_seconds_median": 315748858.768239,
     "crossed_quotes": 0,
     "kalshi_settlement_fields_present": 0,
     "missing_quotes": 0,
@@ -498,68 +498,76 @@
     "strict_two_sided": 0
   },
   {
-    "boundary_quotes": 613,
+    "boundary_quotes": 666,
     "category": "Sports",
-    "close_offsets_seconds_median": 111150059.11200738,
+    "close_offsets_seconds_median": 252058.7682390213,
     "crossed_quotes": 0,
     "kalshi_settlement_fields_present": 21,
     "missing_quotes": 0,
-    "open_markets": 647,
-    "quote_ages_seconds_median": 14010836.122828007,
+    "open_markets": 1188,
+    "quote_ages_seconds_median": 1045290.4831929207,
     "sample_tickers": [
       {
-        "close_time": "2026-12-31T01:15:00Z",
+        "close_time": "2026-12-31T00:30:00Z",
         "quote_state": "two_sided_strict",
-        "ticker": "KXNFLRECYDS-26DEC28NYGDET-DETASTBROWN14-90",
-        "title": "Amon-Ra St. Brown: 90+ receiving yards",
-        "yes_ask_dollars": "0.6000",
-        "yes_bid_dollars": "0.5900"
-      },
-      {
-        "close_time": "2026-12-31T01:15:00Z",
-        "quote_state": "two_sided_strict",
-        "ticker": "KXNFLRECYDS-26DEC28NYGDET-DETASTBROWN14-80",
-        "title": "Amon-Ra St. Brown: 80+ receiving yards",
-        "yes_ask_dollars": "0.7900",
-        "yes_bid_dollars": "0.7500"
+        "ticker": "KXNBAREB-26DEC28NOPTOR-NOPDQUEEN22-10",
+        "title": "Derik Queen: 10+ rebounds",
+        "yes_ask_dollars": "0.6400",
+        "yes_bid_dollars": "0.3100"
       },
       {
         "close_time": "2026-12-31T01:15:00Z",
         "quote_state": "boundary",
-        "ticker": "KXNFLRECYDS-26DEC28NYGDET-DETASTBROWN14-70",
-        "title": "Amon-Ra St. Brown: 70+ receiving yards",
+        "ticker": "KXNFLFIRSTTD-26DEC28NYGDET-DETTMARTIN17",
+        "title": "Tay Martin: 1st Touchdown",
         "yes_ask_dollars": "1.0000",
-        "yes_bid_dollars": "0.9900"
+        "yes_bid_dollars": "0.0000"
       },
       {
         "close_time": "2026-12-31T01:15:00Z",
         "quote_state": "boundary",
-        "ticker": "KXNFLRECYDS-26DEC28NYGDET-DETASTBROWN14-60",
-        "title": "Amon-Ra St. Brown: 60+ receiving yards",
+        "ticker": "KXNFLFIRSTTD-26DEC28NYGDET-DETLJACKSON9",
+        "title": "Lucky Jackson: 1st Touchdown",
         "yes_ask_dollars": "1.0000",
-        "yes_bid_dollars": "0.9900"
+        "yes_bid_dollars": "0.0000"
       },
       {
         "close_time": "2026-12-31T01:15:00Z",
         "quote_state": "boundary",
-        "ticker": "KXNFLRECYDS-26DEC28NYGDET-DETASTBROWN14-50",
-        "title": "Amon-Ra St. Brown: 50+ receiving yards",
+        "ticker": "KXNFLFIRSTTD-26DEC28NYGDET-DETCWILSON86",
+        "title": "Cedrick Wilson Jr.: 1st Touchdown",
         "yes_ask_dollars": "1.0000",
-        "yes_bid_dollars": "0.9800"
+        "yes_bid_dollars": "0.0000"
+      },
+      {
+        "close_time": "2026-12-31T01:15:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXNFLFIRSTTD-26DEC28NYGDET-DETASTBROWN14",
+        "title": "Amon-Ra St. Brown: 1st Touchdown",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
       }
     ],
-    "strict_two_sided": 34
+    "strict_two_sided": 522
   },
   {
-    "boundary_quotes": 1,
+    "boundary_quotes": 2,
     "category": "Test",
-    "close_offsets_seconds_median": 94960859.11200738,
+    "close_offsets_seconds_median": 94960858.76823902,
     "crossed_quotes": 0,
     "kalshi_settlement_fields_present": 0,
     "missing_quotes": 0,
-    "open_markets": 1,
+    "open_markets": 2,
     "quote_ages_seconds_median": 7528488.415272951,
     "sample_tickers": [
+      {
+        "close_time": "2026-12-29T03:00:00Z",
+        "quote_state": "boundary",
+        "ticker": "KXDEMOFUTHOURLY-26DEC29H03-UP",
+        "title": "Demo BTC at or above 48906.92 USD",
+        "yes_ask_dollars": "1.0000",
+        "yes_bid_dollars": "0.0000"
+      },
       {
         "close_time": "2030-01-01T05:00:00Z",
         "quote_state": "boundary",
@@ -574,7 +582,7 @@
   {
     "boundary_quotes": 2,
     "category": "World",
-    "close_offsets_seconds_median": 2290730399.112007,
+    "close_offsets_seconds_median": 2290730398.768239,
     "crossed_quotes": 0,
     "kalshi_settlement_fields_present": 0,
     "missing_quotes": 0,
@@ -601,14 +609,14 @@
     "strict_two_sided": 0
   },
   {
-    "boundary_quotes": 19010,
+    "boundary_quotes": 18111,
     "category": "unmapped",
-    "close_offsets_seconds_median": 166559.11200737953,
+    "close_offsets_seconds_median": 169258.7682390213,
     "crossed_quotes": 0,
     "kalshi_settlement_fields_present": 0,
     "missing_quotes": 0,
-    "open_markets": 19910,
-    "quote_ages_seconds_median": 30097.285148859024,
+    "open_markets": 18465,
+    "quote_ages_seconds_median": 30097.132177829742,
     "sample_tickers": [
       {
         "close_time": "2026-12-29T03:00:00Z",
@@ -651,6 +659,6 @@
         "yes_bid_dollars": "0.0000"
       }
     ],
-    "strict_two_sided": 900
+    "strict_two_sided": 354
   }
 ]

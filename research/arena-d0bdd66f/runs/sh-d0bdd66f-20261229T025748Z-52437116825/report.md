@@ -13,38 +13,38 @@
 
 | Category | Open markets | Strict two-sided | Boundary | Crossed | Missing | Median sec to close |
 |---|---:|---:|---:|---:|---:|---:|
-| Climate and Weather | 22 | 0 | 22 | 0 | 0 | 189518459.11200738 |
-| Companies | 42 | 0 | 42 | 0 | 0 | 94960799.11200738 |
-| Crypto | 376 | 0 | 376 | 0 | 0 | 201747659.11200738 |
-| Economics | 822 | 3 | 819 | 0 | 0 | 192018599.11200738 |
-| Elections | 7757 | 3 | 7754 | 0 | 0 | 90244859.11200738 |
-| Entertainment | 187 | 0 | 187 | 0 | 0 | 126532859.11200738 |
-| Financials | 37 | 0 | 37 | 0 | 0 | 126471659.11200738 |
-| Politics | 302 | 0 | 302 | 0 | 0 | 97639199.11200738 |
-| Science and Technology | 210 | 0 | 210 | 0 | 0 | 94910399.11200738 |
-| Social | 1 | 0 | 1 | 0 | 0 | 315748859.1120074 |
-| Sports | 647 | 34 | 613 | 0 | 0 | 111150059.11200738 |
-| Test | 1 | 0 | 1 | 0 | 0 | 94960859.11200738 |
-| World | 2 | 0 | 2 | 0 | 0 | 2290730399.112007 |
-| unmapped | 19910 | 900 | 19010 | 0 | 0 | 166559.11200737953 |
+| Climate and Weather | 70 | 31 | 39 | 0 | 0 | 100798.7682390213 |
+| Companies | 42 | 0 | 42 | 0 | 0 | 94960798.76823902 |
+| Crypto | 376 | 0 | 376 | 0 | 0 | 201747658.76823902 |
+| Economics | 822 | 3 | 819 | 0 | 0 | 192018598.76823902 |
+| Elections | 7757 | 3 | 7754 | 0 | 0 | 90244858.76823902 |
+| Entertainment | 208 | 1 | 207 | 0 | 0 | 126532858.76823902 |
+| Financials | 858 | 22 | 836 | 0 | 0 | 53998.7682390213 |
+| Politics | 304 | 1 | 303 | 0 | 0 | 97588858.76823902 |
+| Science and Technology | 221 | 3 | 218 | 0 | 0 | 94910398.76823902 |
+| Social | 1 | 0 | 1 | 0 | 0 | 315748858.768239 |
+| Sports | 1188 | 522 | 666 | 0 | 0 | 252058.7682390213 |
+| Test | 2 | 0 | 2 | 0 | 0 | 94960858.76823902 |
+| World | 2 | 0 | 2 | 0 | 0 | 2290730398.768239 |
+| unmapped | 18465 | 354 | 18111 | 0 | 0 | 169258.7682390213 |
 
 ## Requested universe coverage
 
 | Requested label | Status | Observed categories | Open markets |
 |---|---|---|---:|
-| sports | observed | Sports | 647 |
-| weather | observed | Climate and Weather | 22 |
+| sports | observed | Sports | 1188 |
+| weather | observed | Climate and Weather | 70 |
 | culture | not_observed_in_this_snapshot | — | 0 |
 | elections | observed | Elections | 7757 |
-| politics | observed | Politics | 302 |
+| politics | observed | Politics | 304 |
 | mentions | not_observed_in_this_snapshot | — | 0 |
 | crypto | observed | Crypto | 376 |
 | economics | observed | Economics | 822 |
-| finance | observed | Financials | 37 |
+| finance | observed | Financials | 858 |
 | commodities | not_observed_in_this_snapshot | — | 0 |
 | companies | observed | Companies | 42 |
-| technology | observed | Science and Technology | 210 |
-| science | observed | Science and Technology | 210 |
+| technology | observed | Science and Technology | 221 |
+| science | observed | Science and Technology | 221 |
 
 ## Requested series coverage
 
@@ -73,5 +73,7 @@ unique series with explicit Kalshi category labels, not inferred ticker matches.
 - open_markets: page cap reached; truncation=True
 - settled_markets: page cap reached; truncation=True
 - historical_markets: page cap reached; truncation=True
+- event_details: page cap reached; 1693 event(s) remain
+- candlesticks: page cap reached; 11797 eligible market(s) remain
 
 No profitability, trade, ROI, or composite ranking is claimed by this collection run.

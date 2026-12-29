@@ -1,14 +1,14 @@
 {
   "files": [
     {
-      "bytes": 9129,
+      "bytes": 45153,
       "path": "candlesticks.jsonl.gz",
-      "sha256": "bef0fe4ed0287278080ac309a774586c4732872e6fee4d16c4a01a60ad20f160"
+      "sha256": "c817436e364e7aa6ee5a0025325164095961c50ce3dcb576bf27acc503bc9e84"
     },
     {
-      "bytes": 21999,
+      "bytes": 22490,
       "path": "category_summary.json",
-      "sha256": "bb10da52fd6666b755a4fd1bc4a706d998e69ab0a0c13df0ae8017ea001004cd"
+      "sha256": "70845e634e068e5b4d1f03773631ac9219d541fea0dc8430e2c8553df89e07c7"
     },
     {
       "bytes": 3376,
@@ -21,9 +21,9 @@
       "sha256": "58cc2cfbec22849352647a7ff0299776ce6c006bb6699594e39a5886dd9b7daa"
     },
     {
-      "bytes": 373,
+      "bytes": 6314,
       "path": "event_details.jsonl.gz",
-      "sha256": "66838490470c8b76155e30a4491a57398b1678903b068ca0d09255a78c5ca7bd"
+      "sha256": "f68632e4a15fb0a659e9f0188cd2c1d1a816aaf999e6a1dc20100220a4650b69"
     },
     {
       "bytes": 570341,
@@ -51,9 +51,9 @@
       "sha256": "927bc039cf6a3a1e61c229ea934f1d56984ff8aaa60a74fdede1173d186e5e81"
     },
     {
-      "bytes": 1872558,
+      "bytes": 1942158,
       "path": "markets_dedup.jsonl.gz",
-      "sha256": "d29ae707cd1e3799076b1724d6b61cf07c80ac19c9e990dd2b0c8a52c5c93828"
+      "sha256": "4c8b9cc2a1a87b19b8933f8ab467dd8058cef35e7b14e27c9656c5713cdac3ce"
     },
     {
       "bytes": 1086418,
@@ -61,19 +61,19 @@
       "sha256": "1783f46531965c34520146b5cb1ac1edf5a031093862bce6682c78049ffd8de4"
     },
     {
-      "bytes": 3410,
+      "bytes": 3534,
       "path": "report.md",
-      "sha256": "fe96af134d9d28fb6d463df2c052e6723602a51578b413d0d3778ae32859cd55"
+      "sha256": "7b1357a9dae15ac307d30a3ffcd18e00327640a55eefbd4f8f50505d8ff603f9"
     },
     {
-      "bytes": 3995234,
+      "bytes": 4038641,
       "path": "responses.jsonl.gz",
-      "sha256": "cc4b5cef33ec7c356d22c265b1389107e6505175a6e44805ce192c4dfff97a31"
+      "sha256": "1fc894e5eee6b7c0de11a822767f5eeb0c6eef34fdcc8c8b457b5f0bb4beaf78"
     },
     {
-      "bytes": 61787,
+      "bytes": 94514,
       "path": "run_summary.json",
-      "sha256": "0868fd6bd09aeabcc2ec32dac63c71963cc5bdfe25e5210cac25cb6d735613d3"
+      "sha256": "1f02a7ea8d6f4be6095d77d4ba8a8b88605c2c7d7dc9547d2a9d6d99457ca14b"
     },
     {
       "bytes": 1864217,
