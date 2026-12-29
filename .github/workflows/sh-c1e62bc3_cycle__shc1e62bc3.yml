@@ -46,7 +46,7 @@ jobs:
           python -m sh_c1e62bc3.run_cycle__shc1e62bc3 \
             --db data/savehumanity.db \
             --out sh_c1e62bc3/artifacts \
-            --n-sims 6000 --exit-hazard 0.02
+            --n-sims 20000 --exit-hazard 0.02
       - name: Upload cycle artifacts
         if: always()
         uses: actions/upload-artifact@v4

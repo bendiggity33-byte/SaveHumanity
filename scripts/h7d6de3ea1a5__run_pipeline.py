@@ -151,7 +151,12 @@ def successive_fail_safe_n(sims: list[dict]) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-trades", action="store_true", help="evaluate gates but place no orders")
-    ap.add_argument("--sims", type=int, default=4000)
+    ap.add_argument(
+        "--sims", type=int, default=20000,
+        help="Monte Carlo simulations per game. Must clear the 10,000-sim "
+             "convergence floor (src/gates__sh95949396a3ae20e8.py) or the "
+             "simulation_convergence gate can never pass (DEFECT #314).",
+    )
     ap.add_argument(
         "--no-write",
         action="store_true",

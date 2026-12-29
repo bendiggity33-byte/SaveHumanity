@@ -226,3 +226,27 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Files: `savehumanity/roi_rank__sh6cae3694.py`, `reports/ROI_ANALYSIS.md`, `data/signal_roi_rankings__sh6cae3694.csv`, `data/roi_rankings__sh6cae3694.json`, `scripts/reproduce_roi.sh`, `tests/test_roi_rank__sh6cae3694.py`, `.github/workflows/roi-reproduce__sh6cae3694.yml`, `file_registry.json` (regenerated; stale-drift fix), README/SESSION_LOG/SUGGESTIONS/LIMITATIONS/PROJECT_BOARD/MASTER_LINKS updates.
 - Status: needs-review on PR. Full suite green (1588 passed). Frozen settlement-replay artifacts untouched; no live/demo orders; no credentials used.
 - Follow-ups: canonical-workflow adoption of `roi_rank__sh6cae3694 --check`; fee-schedule verification; re-run frozen replay as settled games accumulate (≥30 games before promotion).
+
+## Session arena/6b5aadc9-savehumanity (2026-12-29) — DEFECT #314: SAMPLE_MC gate floor
+
+| Field | Value |
+|---|---|
+| Scope | Fix the never-fixed gate-floor defect now that `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY` are configured and the canonical cycle will really trade |
+| Issue | [#314](https://github.com/bendiggity33-byte/SaveHumanity/issues/314) `[DEFECT] SAMPLE_MC gate cannot pass: canonical workflows run 6,000 sims (min 10,000, stderr<=0.005)` — was open, unclaimed, no PR touched it |
+| Option taken | **A** (the defect's own recommendation): 20,000-sim cycle. Option B (lower the floor) rejected — see S-6b4 |
+| Files | `savehumanity/config.py`, `.github/workflows/{4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5,hb0fdf6eb0eb30b7d__savehumanity_live_cycle__sh3210d634,h4f5a488e23a__daily_pipeline,sh-c1e62bc3_cycle__shc1e62bc3}.yml`, `scripts/h7d6de3ea1a5__run_pipeline.py`, `tests/test_sim_count_gate_floor__sh6b5aadc9.py` (new), regenerated `file_registry.json` |
+| Evidence | Reproduced from the canonical DB: SAMPLE_MC **301/301 (100%)** at n=20000 vs **0/50 (0%)** at n=6000. 20,000 sims costs 0.07s/game vs 0.02s — no runtime trade-off |
+| Status | needs-review on PR |
+
+**Why now:** with secrets live, every signal the canonical cycle produced was scored
+against 9 gates instead of 10 — the live policy was silently "≥8 of 9" against a
+frozen "≥8 of 10" spec, and no run summary reported it.
+
+**Non-overlap check performed:** PRs #359/#363/#368/#372 touch `savehumanity/pipeline.py`
+and `tests/workflows`; none touch the canonical cycle workflow, `Config.from_env`, or
+the sim-count invariant. `src/` python code and the frozen gate specs were left alone.
+
+**Follow-ups left for owners (not done here):** four non-discriminating gates
+(`CONCENTRATION` 351/351, `EVENT_INTEGRITY` 223/223, `INJURY_RISK` 128/128,
+`LUCK_BAND` 128/128) and the hard gate `RISK_LIMITS` at 64/351 (18.2%) — both already
+queued as Q10 / S17 for a pre-registered ablation, not edited in place.

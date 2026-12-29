@@ -11,7 +11,7 @@ on:
         default: true
       sims:
         description: "Monte Carlo simulations per game"
-        default: "6000"
+        default: "20000"
 
 permissions:
   contents: write
@@ -60,7 +60,10 @@ jobs:
       - name: Run autonomous cycle (collect, simulate, gate, demo trade, settle, report)
         run: |
           SIMS="${{ github.event.inputs.sims }}"
-          SIMS="${SIMS:-6000}"
+          # DEFECT #314: default must clear the 10,000-sim convergence floor
+          # (src gates__sh95949396a3ae20e8.py / pipeline__sh49e7a8bb2f34a123.py),
+          # otherwise simulation_convergence can never pass.
+          SIMS="${SIMS:-20000}"
           python scripts/h7d6de3ea1a5__run_pipeline.py --sims "$SIMS"
 
       - name: Verify tamper-evident ledger

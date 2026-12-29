@@ -119,3 +119,37 @@ recorded here. Nothing enters the gate policy on vibes.
 | S34 | Regenerate `file_registry.json` — committed registry was stale (8 tracked files unregistered incl. injuries 20261229T053110Z + trade_analysis_report_20261229_sh23c06cc66c8c1.md) | test `test_registry_current_except_volatile_run_outputs` failed pre-session; clean after regen (2416 files, 0 collisions) | **Implemented & tested** |
 | S35 | Adopt `roi_rank --check` into the canonical daily workflow (path-scoped standalone workflow added this session) | `.github/workflows/roi-reproduce__sh6cae3694.yml` | **Queued — canonical workflow owner (avoid scope overlap)** |
 | S36 | DB drift vs frozen replay hash (`dd56cf…` at session start, `23fed693…` after merging main) vs frozen `58b8d3c2…`: frozen artifacts must not be rewritten; new report pins current hashes instead (regenerated post-merge) | `reports/ROI_ANALYSIS.md §9`; this session's flagged-limitations entry L-6c1 | **Documented; frozen spec untouched** |
+
+## Session arena/6b5aadc9-savehumanity (2026-12-29) — DEFECT #314: SAMPLE_MC can never pass
+
+Context: the owner has now configured `KALSHI_KEY_ID` / `KALSHI_PRIVATE_KEY`, so the
+scheduled canonical cycle will really run and place demo orders. That makes the
+long-documented, never-fixed gate-floor defect live-impacting rather than cosmetic.
+
+| ID | Suggestion | Evidence | Status |
+|----|-----------|----------|--------|
+| S-6b1 | Every scheduled cycle must run a simulation count that can actually pass gate SAMPLE_MC | Reproduced independently from the canonical DB: `SAMPLE_MC` passes **301/301 (100%)** at `n_sims=20000` but **0/50 (0%)** at `n_sims=6000` | **Implemented & tested** |
+| S-6b2 | Make the gate floor fail-closed in config, not just correct in YAML | `Config.from_env()` now calls `assert_sims_meet_gate_floor()`; `SH_N_SIMULATIONS=6000` raises `ValueError` naming the gate, the floor and the remedy instead of silently producing 9-gate evaluations | **Implemented & tested** |
+| S-6b3 | A static CI invariant so a new workflow cannot reintroduce a sub-floor count | `tests/test_sim_count_gate_floor__sh6b5aadc9.py` parses all 88 workflows for `SH_N_SIMULATIONS` / `--n-sims` / `--sims` / `SIMS:-N` and asserts each `>= Config.min_simulations`; a separate test asserts the patterns still match (guards against pattern drift) | **Implemented & tested** |
+| S-6b4 | Record that 6,000 fails on **both** SAMPLE_MC terms, not only the count | `sqrt(0.5·0.5/6000)=0.00645 > 0.005`; measured `mc_stderr=0.00644` at n=6000 vs `0.00353` at n=20000. So option B (lower the floor) would have papered over a genuine precision shortfall | **Documented** — option A (20,000) taken |
+| S-6b5 | Confirm the fix is free before taking it | `simulate_game` timed at **0.02s (6,000)** vs **0.07s (20,000)** per game; the 25-minute workflow timeout is network-bound, so the raise costs nothing | **Implemented** |
+| S-6b6 | Confirm the fix is a sample-size change only, not a strategy change | Same seed, `estimator_b_home_win` moves by less than 2 MC stderr between 6,000 and 20,000 (pinned by test) — live and backtest signals stay comparable | **Implemented & tested** |
+
+**Why this mattered:** with secrets live, every signal the canonical cycle produced
+would have been scored against **9 gates instead of 10**. The live policy was
+silently "≥8 of 9" while the frozen spec and every backtest ran "≥8 of 10", and all
+gate-count ablations mixed incompatible sample sizes. Nothing in the run summary
+reported it.
+
+**Files touched:** `savehumanity/config.py` (guard), `.github/workflows/{4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5,hb0fdf6eb0eb30b7d__savehumanity_live_cycle__sh3210d634,h4f5a488e23a__daily_pipeline,sh-c1e62bc3_cycle__shc1e62bc3}.yml`, `scripts/h7d6de3ea1a5__run_pipeline.py` (default `--sims` 4000→20000), `tests/test_sim_count_gate_floor__sh6b5aadc9.py` (new, 24 tests), regenerated `file_registry.json`.
+
+**Deliberately not changed:** `Config.min_simulations` / `max_mc_stderr` (frozen gate
+specs — option B rejected on the evidence above); `src/` python code (parallel tree,
+another session's scope); the 6000-sim rows already stored in the DB (historical
+artifacts, left intact and still labelled by their own `n_sims`).
+
+**Still open (not this session's scope):** 2 pre-existing `tests/test_roi_rank__sh6cae3694.py`
+ROI-artifact drift failures — already owned by an open PR. `RISK_LIMITS` passes only
+64/351 (18.2%) and is a hard gate; `CONCENTRATION`, `EVENT_INTEGRITY`, `INJURY_RISK`
+and `LUCK_BAND` pass 351/351, 223/223, 128/128, 128/128 — four non-discriminating
+gates worth the pre-registered ablation already queued as Q10.

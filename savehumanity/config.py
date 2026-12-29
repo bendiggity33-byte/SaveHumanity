@@ -271,7 +271,41 @@ class Config:
         c.bankroll_usd = f("SH_BANKROLL_USD", c.bankroll_usd)
         c.n_simulations = int(env.get("SH_N_SIMULATIONS", c.n_simulations))
         c.rng_seed = int(env.get("SH_RNG_SEED", c.rng_seed))
+        c.assert_sims_meet_gate_floor()
         return c
+
+    def assert_sims_meet_gate_floor(self) -> None:
+        """Fail closed when the configured MC count cannot pass gate SAMPLE_MC.
+
+        SAMPLE_MC (savehumanity/validation.py, both gate profiles) passes only
+        when ``n_sims >= min_simulations`` AND ``mc_stderr <= max_mc_stderr``.
+        A cycle configured below the floor therefore produces signals that lose
+        a gate point for no model reason, which silently changes the live policy
+        from ">= 8 of 10" to ">= 8 of 9" and makes every gate-count ablation mix
+        incompatible sample sizes.
+
+        This was defect #314: the scheduled canonical/live workflows exported
+        ``SH_N_SIMULATIONS=6000`` against a 10,000 floor, so SAMPLE_MC failed on
+        every live signal. Reproduced from the committed canonical DB: 0/50 pass
+        at n_sims=6000 versus 301/301 (100%) at n_sims=20000. 6,000 sims also
+        breaches the stderr term on its own: sqrt(p(1-p)/6000) > 0.005 for every
+        0.184 < p < 0.816, so lowering the floor would not have been a fix.
+
+        Raising rather than clamping is deliberate: a silent clamp would hide
+        the misconfiguration in the run summary instead of surfacing it.
+        Measured cost of the fix is negligible (20,000 sims/game ~0.07s vs
+        ~0.02s at 6,000 on this machine), so there is no runtime trade-off.
+        """
+        if self.n_simulations >= self.min_simulations:
+            return
+        raise ValueError(
+            f"SH_N_SIMULATIONS={self.n_simulations} is below the SAMPLE_MC gate "
+            f"floor (Config.min_simulations={self.min_simulations}). At this count "
+            f"gate SAMPLE_MC can never pass, so every signal would be evaluated "
+            f"against 9 gates instead of 10. Set SH_N_SIMULATIONS >= "
+            f"{self.min_simulations} (the default is {type(self).n_simulations}) "
+            f"or pre-register a new gate-set version that lowers the floor."
+        )
 
     @property
     def unit_usd(self) -> float:
