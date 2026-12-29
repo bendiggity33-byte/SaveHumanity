@@ -67,11 +67,30 @@ def _fetch_many(jobs, *, workers: int, failures: list, city: str, month: int):
     return out
 
 
-def http_get_json(url: str, timeout: float = 30.0) -> dict:
+def http_get_json(url: str, timeout: float = 15.0) -> dict:
     import requests
     r = requests.get(url, timeout=timeout)
     r.raise_for_status()
     return r.json()
+
+
+def _already_fresh(conn, city: str, month: int, *, max_age_days: float = 30.0) -> bool:
+    """True when a recent, adequately-sampled normals row already exists.
+
+    The bootstrap SE depends only on the stored per-year counts, so a row built
+    from >= MIN_YEARS complete years within the last month needs no refetch.
+    """
+    from savehumanity.weather_normals import MIN_YEARS
+    try:
+        r = conn.execute(
+            "SELECT n_years, retrieved_at FROM weather_normals WHERE city=? AND month=? "
+            "AND variable='precip'", (city, month)).fetchone()
+    except Exception:
+        return False
+    if not r or (r[0] or 0) < MIN_YEARS:
+        return False
+    age_days = (time.time() - float(r[1] or 0)) / 86400.0
+    return age_days <= max_age_days
 
 
 def needed_months(conn) -> dict[str, set[int]]:
@@ -94,7 +113,11 @@ def main() -> int:
     ap.add_argument("--coords", default=str(ROOT / "data/weather_city_coords__sh4c8a1f2e.json"))
     ap.add_argument("--first-year", type=int, default=2017)
     ap.add_argument("--last-year", type=int, default=2025)
-    ap.add_argument("--max-requests", type=int, default=900)
+    # Bounded by default: the first two attempts (2026-12-29) ran past the job
+    # timeout with no artifact because one run tried to cover every city-month
+    # at once. Collection is now incremental — each run spends its budget, writes
+    # the JSONL, and the next run continues from whatever is still missing.
+    ap.add_argument("--max-requests", type=int, default=180)
     ap.add_argument("--sleep", type=float, default=0.0)
     ap.add_argument("--workers", type=int, default=6,
                     help="parallel HTTP workers; Open-Meteo archive is slow "
@@ -132,6 +155,9 @@ def main() -> int:
             continue
         csum = {"months": {}}
         for month in sorted(need[city]):
+            if _already_fresh(conn, city, month, max_age_days=30):
+                csum["months"][str(month)] = {"status": "cached"}
+                continue
             from datetime import date
             from savehumanity.weather_normals import days_in_month
             jobs = []

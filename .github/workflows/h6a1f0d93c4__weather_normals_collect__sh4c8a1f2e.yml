@@ -23,7 +23,7 @@ on:
       - "data/weather_city_coords__sh4c8a1f2e.json"
       - ".github/workflows/h6a1f0d93c4__weather_normals_collect__sh4c8a1f2e.yml"
   schedule:
-    - cron: "23 6 * * 1"        # Mondays 06:23 UTC
+    - cron: "23 */4 * * *"      # every 4 hours; each run is budget-bounded
   workflow_dispatch:
     inputs:
       first_year:
@@ -34,7 +34,7 @@ on:
         default: "2025"
       max_requests:
         description: "Hard cap on HTTP requests this run"
-        default: "900"
+        default: "180"
 
 permissions:
   contents: write
@@ -46,7 +46,10 @@ permissions:
 # touched here, so a rebase can always resolve.
 concurrency:
   group: savehumanity-weather-normals
-  cancel-in-progress: false
+  # Each run is incremental and commits what it collected, so a newer run may
+  # safely supersede a stalled one (the first two attempts sat past the job
+  # timeout with nothing written).
+  cancel-in-progress: true
 
 jobs:
   collect:
@@ -66,7 +69,7 @@ jobs:
           python scripts/h6a1f0d93c4__collect_weather_normals.py \
             --first-year "${{ inputs.first_year || '2017' }}" \
             --last-year "${{ inputs.last_year || '2025' }}" \
-            --max-requests "${{ inputs.max_requests || '900' }}" \
+            --max-requests "${{ inputs.max_requests || '180' }}" \
             --workers 6 --pops
       - name: Commit artifacts (DB + report), retry with rebase
         run: |
