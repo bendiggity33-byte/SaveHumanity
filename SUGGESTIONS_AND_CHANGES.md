@@ -80,3 +80,10 @@ recorded here. Nothing enters the gate policy on vibes.
 | S34 | Wire multi-league Tier-B ESPN (standings+scoreboards, 5 leagues) + slate-final linker; fix CODE_FEED_SPORT NCAA keys | NFL/NCAA team_stats were seed-only; `NCAAB`/`NCAAW` matched no SPORT_MAP key | **Implemented & tested** (live landing awaits Actions cycle) |
 | S35 | Exchange-resolution settlement planner (dry-run) + owner flag; live weather via Open-Meteo for international universe | market_resolutions had no consumer; weather_events seed-only; NWS cannot cover Tokyo..Sao Paulo titles | **Implemented & tested**; flag decision -> owner |
 | S36 | Canonical v4 workflow consolidating auth/collect/live/tournament/tests/commit-back | 79 workflow files flagged since #71; v4 proposed replacement, nothing deleted | **Implemented** (owner consolidation pending) |
+
+## Session arena/bc8c50cf (2026-12-29) — simulation-count vs SAMPLE_MC audit
+
+| # | Suggestion | Test | Verdict |
+|---|---|---|---|
+| S-bc8c50cf-1 | Canonical workflows run 6,000 simulations, but SAMPLE_MC requires >= 10,000 and stderr <= 0.005, so the gate cannot pass for 6,000-sim rows. Proposed: 20,000-sim cycle as a new strategy version (report §5, option A). | Audit on stored DB: 50/50 SAMPLE_MC fails at n=6000, 193/193 passes at n=20000; counterfactual upper bound 0 decision flips (all six near-flips blocked by hard gates). Strict xfail test. | **Documented, NOT implemented** — needs owner decision (live demo input; open incident #182). Evidence: research/arena-bc8c50cf/SIM_COUNT_GATE_AUDIT__shbc8c50cf.md |
+| S-bc8c50cf-2 | #277 (simulations insert not idempotent) — insert-side fix already in `pipeline.py` and passing its regression test; remaining legacy duplicates (48 redundant rows, ids 1–52) are a copy-only migration under #293. | Re-ran tests/test_research_cycle__sh292edc48.py::test_pipeline_seed_rerun_is_idempotent_sh292edc48 (pass); checked 2026-12-29 cycle rows 53–56 (distinct). | **Insert side verified; #277 proposed for close, legacy item moved to #293.** |

@@ -2,6 +2,15 @@
 
 _Newest session first. `scripts/build_master_links.py` injects this file verbatim into SUPREME_MASTER_RESEARCH_LINKS.md, so session write-ups survive regeneration._
 
+## Session arena/bc8c50cf — simulation-count vs SAMPLE_MC audit (2026-12-29)
+
+- Branch: `arena/bc8c50cf-savehumanity` (from `main` 013891099). Scope: data/research audit + gate-defect evidence. No live demo orders, no workflow/config/gate edits, no secrets used.
+- **Finding (defect, documented not changed):** canonical/live/daily workflows run 6,000 simulations; SAMPLE_MC needs >=10,000 and stderr <=0.005, so it cannot pass at 6,000. Stored DB: 50/50 fail at n=6000, 193/193 pass at n=20000. Counterfactual decision flips: 0 (six near-flips all blocked by hard gates). Report: [`research/arena-bc8c50cf/SIM_COUNT_GATE_AUDIT__shbc8c50cf.md`](./research/arena-bc8c50cf/SIM_COUNT_GATE_AUDIT__shbc8c50cf.md).
+- **#277 status:** insert-side idempotency is in `pipeline.py` and tested (passes). Legacy duplicates (48 redundant rows, ids 1–52) remain; copy-only migration belongs to #293. Proposed close-with-note.
+- **Files added:** `savehumanity/sim_count_gate_audit__shbc8c50cf.py`, `tests/test_sim_count_gate_audit__shbc8c50cf.py` (6 pass + 1 strict xfail), `research/arena-bc8c50cf/SIM_COUNT_GATE_AUDIT__shbc8c50cf.{md,json}`. Not added to `file_registry.json` (integration owner regenerates it).
+- **Verification:** full offline suite on the branch base: all pass (no failures; 3 xfailed, 4 xpassed pre-existing). Audit re-run reproduces the numbers above. Audit opens the DB read-only (tested: file bytes unchanged).
+- **Limits:** sandbox egress reaches only github/npm/pypi, so no new market or game data this session. The 6,000-vs-20,000 decision needs an owner call (live demo input + open incident #182). Recommended next step: pre-trade reconciliation pre-flight (#182/#88), then a 20,000-sim strategy version.
+
 ## Session arena/41d75d7f — Kalshi category universe probe + reachability analysis (2026-12-28)
 
 - Claim: [#206](https://github.com/bendiggity33-byte/SaveHumanity/issues/206) · PR (merged): [#218](https://github.com/bendiggity33-byte/SaveHumanity/pull/218) · fixes on branch `arena/41d75d7f-savehumanity`
