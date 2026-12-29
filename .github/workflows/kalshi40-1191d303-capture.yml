@@ -49,7 +49,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Offline capture-pack regression tests
-        run: python -m pytest tests/test_kalshi40_1191d303.py -q
+        run: python -m pytest tests/test_kalshi40_1191d303.py tests/test_kalshi40_capture_overlay__1191d303.py -q
       - name: Resolve capture controls
         id: config
         run: |
