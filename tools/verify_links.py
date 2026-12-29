@@ -17,6 +17,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# `python tools/verify_links.py` puts tools/ (not the repo root) on sys.path,
+# which breaks `from sh_arena8804f45e...` imports below. Add the root so the
+# tool works however it is invoked (also fine under `python -m tools...`).
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 LINKS = ROOT / "MASTER_LINKS_sh_arena8804f45e.md"
 REPO_URL = "https://github.com/bendiggity33-byte/SaveHumanity"
 
