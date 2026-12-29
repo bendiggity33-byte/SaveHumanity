@@ -65,7 +65,7 @@ from typing import Any, Callable, Iterable, Sequence
 # --------------------------------------------------------------------------
 # Frozen constants. Changing any of these changes the spec → bump ROI_SPEC_VERSION.
 # --------------------------------------------------------------------------
-ROI_SPEC_VERSION = "roi-v1.2"
+ROI_SPEC_VERSION = "roi-v1.3"
 FEE_RATE = 0.07                  # repo standard Kalshi fee model, per contract
 MIN_RANKED_N = 30                # settled bets required before a row is RANKED
 MIN_PROVISIONAL_N = 10           # below this a row is INSUFFICIENT
@@ -73,6 +73,7 @@ BOOTSTRAP_N = 2000               # resamples for the ROI confidence interval
 BOOTSTRAP_CI = 0.90              # two-sided; ranking uses the 5th percentile
 PERMUTATION_N = 2000             # outcome-shuffle null for the market tier
 SEED = 20261229                  # global deterministic seed
+MIN_WALK_FORWARD_N = 5           # bets required in EACH half before a holdout verdict
 
 ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT / "data" / "savehumanity.db"
@@ -1135,6 +1136,7 @@ def compute_rankings(dataset: dict, *, with_permutation: bool = True) -> dict:
         "gate_ladder": ladder,
         "calibration": calibration_table(signals),
         "gate_ablation": gate_ablation_table(signals),
+        "walk_forward": walk_forward_table(signals),
         "category_panel": category_panel(markets),
         "pricing_autopsy": pricing_autopsy(markets),
         "counts": dataset["counts"],
@@ -1182,6 +1184,62 @@ def pricing_autopsy(markets: Sequence[dict]) -> list[dict]:
         rows.append({"mode": mode, "label": label, "note": note,
                      "zero_priced": zero_priced, **metrics})
     return rows
+
+
+WALK_FORWARD_CANDIDATES: tuple[tuple[str, Callable[[dict], bool]], ...] = (
+    ("ALL", lambda r: True),
+    ("DECISION_BET", lambda r: r["decision"] == "BET"),
+    ("DECISION_REJECT", lambda r: r["decision"] == "REJECT"),
+    ("GATES_GE_8", lambda r: r["gates_passed"] >= 8),
+    ("GATES_GE_9", lambda r: r["gates_passed"] >= 9),
+    ("GATES_EQ_10", lambda r: r["gates_passed"] >= r["gates_total"]),
+    ("EV_GE_0.03", lambda r: (r["ev_per_contract"] or -9) >= 0.03),
+    ("EV_GE_0.05", lambda r: (r["ev_per_contract"] or -9) >= 0.05),
+    ("EDGE_GE_0.05", lambda r: (r["model_prob"] is not None and r["market_prob"] is not None
+                                and (r["model_prob"] - r["market_prob"]) >= 0.05)),
+    ("GATE_PASS_EDGE_EV", lambda r: bool(r["gate_map"].get("EDGE_EV"))),
+    ("GATE_FAIL_EDGE_EV", lambda r: not bool(r["gate_map"].get("EDGE_EV"))),
+)
+
+
+def walk_forward_table(signals: Sequence[dict]) -> list[dict]:
+    """Chronological holdout: does a group that looks good early still work late?
+
+    The median settled-signal timestamp splits the sample in two. A candidate is only
+    ``CONSISTENT`` when both halves hold at least ``MIN_WALK_FORWARD_N`` bets and both
+    are profitable. This is the cheapest defence against overfitting available on a
+    small sample, and it is the reason a single positive half is never quoted as a
+    result.
+    """
+    ordered = sorted(signals, key=lambda r: (r.get("ts") or 0.0))
+    if len(ordered) < 4:
+        return []
+    mid = len(ordered) // 2
+    halves = (ordered[:mid], ordered[mid:])
+    out = []
+    for name, rule in WALK_FORWARD_CANDIDATES:
+        early = [s for s in halves[0] if rule(s)]
+        late = [s for s in halves[1] if rule(s)]
+        e_m = compute_metrics(signal_bets(early), seed_key=f"wf|{name}|early")
+        l_m = compute_metrics(signal_bets(late), seed_key=f"wf|{name}|late")
+        enough = (e_m["n"] >= MIN_WALK_FORWARD_N and l_m["n"] >= MIN_WALK_FORWARD_N)
+        both_positive = ((e_m["roi_pct"] or 0) > 0 and (l_m["roi_pct"] or 0) > 0)
+        if not enough:
+            flag = "INCONCLUSIVE"
+        elif both_positive:
+            flag = "CONSISTENT"
+        elif (e_m["roi_pct"] or 0) > 0 and (l_m["roi_pct"] or 0) <= 0:
+            flag = "EARLY_ONLY"
+        else:
+            flag = "INCONSISTENT"
+        out.append({
+            "candidate": name,
+            "early_n": e_m["n"], "early_roi_pct": e_m["roi_pct"],
+            "late_n": l_m["n"], "late_roi_pct": l_m["roi_pct"],
+            "flag": flag,
+        })
+    out.sort(key=lambda r: -(r["late_roi_pct"] if r["late_roi_pct"] is not None else -999))
+    return out
 
 
 def gate_ablation_table(signals: Sequence[dict]) -> list[dict]:

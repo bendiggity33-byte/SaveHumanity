@@ -148,6 +148,40 @@ one experiment. They are collapsed into a single row with an alias list, before 
 multiple-testing correction. Skipping this step both inflates the apparent number of discoveries
 and inflates every q-value.
 
+### 5.1 Walk-forward holdout (the overfitting tripwire)
+
+Ranking by LCB answers "could this be luck?" It does not answer "did this only work once?"
+A chronological holdout does, and on a sample this small it is the cheapest defence available.
+
+| Item | Rule |
+|---|---|
+| Split | settled signals sorted by `ts`, cut at the median index (`len // 2`). **Never** random — random splits leak the future into the past |
+| Candidates | 11 fixed predicates, all in `WALK_FORWARD_CANDIDATES`: `ALL`, `DECISION_BET`, `DECISION_REJECT`, `GATES_GE_8`, `GATES_GE_9`, `GATES_EQ_10`, `EV_GE_0.03`, `EV_GE_0.05`, `EDGE_GE_0.05`, `GATE_PASS_EDGE_EV`, `GATE_FAIL_EDGE_EV` |
+| Minimum | `MIN_WALK_FORWARD_N = 5` settled bets **in each half** before any verdict |
+| `CONSISTENT` | both halves ≥ 5 bets and both ROI > 0 |
+| `EARLY_ONLY` | early > 0, late ≤ 0, both halves large enough |
+| `INCONSISTENT` | early ≤ 0 and late ≤ 0 |
+| `INCONCLUSIVE` | either half below the minimum — the honest answer for almost everything here |
+
+The candidate list is frozen with the spec so the holdout cannot be re-searched until something
+passes. A walk-forward verdict **never changes a rank**, a tier or a q-value; it is a separate,
+non-ranking diagnostic. Reporting it is mandatory precisely because it is unflattering.
+
+**Current result (dataset `d83fe903…`, 57 settled signals):**
+
+| Candidate | Early | Late | Verdict |
+|---|---|---|---|
+| `EV_GE_0.05` | 9 / +51.0% | 8 / +27.0% | CONSISTENT |
+| `GATES_GE_8` | 12 / +24.5% | 10 / +3.1% | CONSISTENT |
+| `DECISION_BET` | 10 / +36.3% | 1 / −100.0% | INCONCLUSIVE — effectively absent from the late half |
+| `EV_GE_0.03`, `EDGE_GE_0.05`, `GATE_PASS_EDGE_EV` | +36.3% / +18.3% / +36.3% | −7.3% each | EARLY_ONLY |
+| `ALL` | 28 / −6.8% | 29 / −3.2% | INCONSISTENT |
+
+Read together: the headline `BET` edge lives almost entirely in the early half of the sample, so it
+is a statement about one period, not a repeatable edge. `EV_GE_0.05` and `GATES_GE_8` are the only
+two candidates that earned in both halves, and both are still far below `n ≥ 30`. This is the
+finding a leaderboard alone would have hidden.
+
 ---
 
 ## 6. Reproducibility contract
@@ -217,5 +251,6 @@ pricing autopsy, calibration, the demo tier and the `build`/`rank`/`verify` hash
 | Version | Date | Change |
 |---|---|---|
 | `roi-v1` | 2026-12-29 | Initial frozen spec: single bet definition, three tiers, six market gates, LCB ranking, seeded bootstraps, de-duplication before BH, `build`/`rank`/`verify` CLI |
+| `roi-v1.3` | 2026-12-29 | Adds the **walk-forward holdout** (§5.1): median-timestamp split, 11 frozen candidates, `MIN_WALK_FORWARD_N = 5` per half, four verdicts. Diagnostic only — it cannot change a rank, tier or q-value. New `reports/roi/roi_walk_forward.csv`; `roi_gate_ablation.csv` also written. Dataset hash unchanged. |
 | `roi-v1.2` | 2026-12-29 | Settlement delegated to the frozen pre-registered resolver (S1>S3>S2 hierarchy, SEED exclusion, lookahead guard, leg-identity guard). Excluded signals counted by resolver status. No number changed on current data. |
 | `roi-v1.1` | 2026-12-29 | Supplementary timestamped settlement captures merged under the canonical DB (DB wins, conflicts reported); `markets.close_time` fallback; category backfill from the markets table then `config.categorize_series`. Evidence base 51→57 signals and 155→243 markets. No measurement rule changed. |

@@ -399,6 +399,61 @@ def test_settled_signal_pnl_is_directionally_right(dataset):
     assert by_key["s2"]["won"] is False and by_key["s2"]["pnl"] < 0
 
 
+def _wf_signal(idx, ts, decision="BET", won=True, entry=0.50, gates=9, ev=0.06):
+    return {
+        "signal_id": f"wf{idx}", "ts": ts, "ticker": f"T{idx}", "side": "yes",
+        "result": "yes" if won else "no", "won": won, "entry": entry,
+        "price_basis": "ask", "strategy": "S", "category": "NBA",
+        "decision": decision, "model_prob": 0.6, "market_prob": 0.5,
+        "ev_per_contract": ev, "gates_passed": gates, "gates_total": 10,
+        "gate_map": {"EDGE_EV": True},
+    }
+
+
+def test_walk_forward_splits_at_the_median_and_needs_five_per_half():
+    # 12 winners early, 12 losers late: a candidate that looks perfect early must
+    # not be called CONSISTENT.
+    early = [_wf_signal(i, ts=1_700_000_000 + i) for i in range(12)]
+    late = [_wf_signal(100 + i, ts=1_800_000_000 + i, won=False) for i in range(12)]
+    table = roi.walk_forward_table(early + late)
+    assert table, "walk-forward table must not be empty"
+    assert {r["candidate"] for r in table} >= {"ALL", "DECISION_BET"}
+    by = {r["candidate"]: r for r in table}
+    assert by["DECISION_BET"]["early_roi_pct"] > 0
+    assert by["DECISION_BET"]["late_roi_pct"] < 0
+    assert by["DECISION_BET"]["flag"] == "EARLY_ONLY"
+    for row in table:
+        assert row["flag"] in {"CONSISTENT", "EARLY_ONLY", "INCONSISTENT", "INCONCLUSIVE"}
+        both_big = (row["early_n"] >= roi.MIN_WALK_FORWARD_N
+                    and row["late_n"] >= roi.MIN_WALK_FORWARD_N)
+        both_positive = (row["early_roi_pct"] or 0) > 0 and (row["late_roi_pct"] or 0) > 0
+        if row["flag"] == "CONSISTENT":
+            assert both_big and both_positive
+        else:
+            assert not (both_big and both_positive)
+
+
+def test_walk_forward_marks_a_candidate_absent_from_one_half_inconclusive():
+    # Every accepted bet sits in the early half; the late half contains only REJECTs.
+    # That is exactly the shape of the real dataset, and it must NOT be called CONSISTENT.
+    early = [_wf_signal(i, ts=1_700_000_000 + i, won=True) for i in range(12)]
+    late = [_wf_signal(100 + i, ts=1_800_000_000 + i, decision="REJECT", won=False)
+            for i in range(12)]
+    by = {r["candidate"]: r for r in roi.walk_forward_table(early + late)}
+    assert by["DECISION_BET"]["late_n"] == 0
+    assert by["DECISION_BET"]["flag"] == "INCONCLUSIVE"
+    assert by["DECISION_REJECT"]["early_n"] == 0
+    assert by["DECISION_REJECT"]["flag"] == "INCONCLUSIVE"
+
+
+def test_walk_forward_depends_on_timestamps_not_row_order():
+    rows = ([_wf_signal(i, ts=1_700_000_000 + i) for i in range(6)]
+            + [_wf_signal(100 + i, ts=1_800_000_000 + i, won=False) for i in range(6)])
+    assert roi.walk_forward_table(rows) == roi.walk_forward_table(list(reversed(rows)))
+    assert roi.walk_forward_table([]) == []
+    assert roi.walk_forward_table(rows[:3]) == []
+
+
 def test_rankings_are_reproducible(dataset):
     first = roi.compute_rankings(dataset, with_permutation=False)
     second = roi.compute_rankings(dataset, with_permutation=False)

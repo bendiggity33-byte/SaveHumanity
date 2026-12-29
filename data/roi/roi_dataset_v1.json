@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-29T06:43:04Z",
+ "built_utc": "2026-12-29T06:48:10Z",
  "counts": {
   "demo_trades": 24,
   "markets_by_category": {
@@ -7708,7 +7708,7 @@
   "canonical_db": "data/savehumanity.db",
   "time_price_archive": "data/sh8b3f2a9c_8753329b_time_price.jsonl"
  },
- "spec": "roi-v1.2",
+ "spec": "roi-v1.3",
  "trades": [
   {
    "category": "NBA",

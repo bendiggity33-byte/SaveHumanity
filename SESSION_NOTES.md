@@ -32,6 +32,12 @@ _Newest session first. `scripts/build_master_links.py` injects this file verbati
 - **Current honest numbers:** 57 settled model signals → whole-signal ROI −4.9%; `BET` +19.0%
   (n=11) vs `REJECT` −8.0% (n=46), spread +27.0%; Brier 0.2048 (better than a coin flip); 0 of 20
   groups with n ≥ 30 both profitable and q<0.10. Demo tier: 2 realised trades.
+- **Overfitting tripwire (`roi-v1.3`):** the board is ranked by LCB, which answers "could this be
+  luck?" but not "did this only work once". A chronological holdout (median timestamp split, 11
+  frozen candidates, ≥5 bets per half) answers the second. Result: `EV_GE_0.05` (+51.0% → +27.0%)
+  and `GATES_GE_8` (+24.5% → +3.1%) earn in both halves; `DECISION_BET` earns +36.3% on 10 early
+  bets and has exactly 1 late bet, which lost. The headline BET edge is a first-half phenomenon.
+  Reported, not hidden — the verdict never affects a rank.
 - **Data-coverage fix (`roi-v1.1`):** the canonical DB was missing finalized resolutions that exist
   in `data/sh8b3f2a9c_74c494d2_resolutions.jsonl` — including a full NBA game with 460 archived
   price ticks and no stored settlement. The engine now merges such timestamped captures *under*

@@ -192,6 +192,18 @@ def write_csvs(rankings: dict, dataset: dict, out_dir: Path) -> list[Path]:
     written.append(path)
 
     cats = [r for r in rankings["markets"] if r["strategy"] in ("BUY_YES_ALL", "BUY_NO_ALL")]
+    path = out_dir / "roi_walk_forward.csv"
+    path.write_text(to_csv(rankings.get("walk_forward", []),
+                           ("candidate", "early_n", "early_roi_pct", "late_n",
+                            "late_roi_pct", "flag")), encoding="utf-8")
+    written.append(path)
+
+    path = out_dir / "roi_gate_ablation.csv"
+    path.write_text(to_csv(rankings.get("gate_ablation", []),
+                           ("gate", "pass_n", "pass_roi_pct", "fail_n", "fail_roi_pct",
+                            "spread_pct", "contrast")), encoding="utf-8")
+    written.append(path)
+
     path = out_dir / "roi_categories.csv"
     path.write_text(to_csv(cats, ("strategy", "gates", "gate_label", "universe", "n",
                                   "roi_pct", "roi_lcb_pct", "roi_ucb_pct", "win_rate",
@@ -397,6 +409,48 @@ def render_markdown(rankings: dict, dataset: dict) -> str:
                    f"threshold we set before anyone is allowed to act on it.")
         out.append("")
 
+    # ---- walk-forward / out-of-sample ------------------------------------
+    wf = rankings.get("walk_forward") or []
+    if wf:
+        out.append("### Does it still work later? (chronological holdout)")
+        out.append("")
+        out.append("Split the settled signals at the median timestamp. A good strategy earns in "
+                   "**both** halves. One that only earns in the first half was fitted to the first "
+                   "half — which is what most 'edges' in a small sample turn out to be.")
+        out.append("")
+        out.append("| Candidate | Early: n / ROI | Late: n / ROI | Verdict |")
+        out.append("|---|---|---|---|")
+        label = {"CONSISTENT": "**CONSISTENT** — earns in both halves",
+                 "EARLY_ONLY": "EARLY ONLY — the edge did not survive",
+                 "INCONSISTENT": "Inconsistent — loses in both halves",
+                 "INCONCLUSIVE": "Inconclusive — one half too small"}
+        for row in wf:
+            out.append(f"| `{row['candidate']}` | {row['early_n']} / {pct(row['early_roi_pct'])} | "
+                       f"{row['late_n']} / {pct(row['late_roi_pct'])} | {label[row['flag']]} |")
+        out.append("")
+        consistent = [r for r in wf if r["flag"] == "CONSISTENT"]
+        early_only = [r for r in wf if r["flag"] == "EARLY_ONLY"]
+        bet_row = next((r for r in wf if r["candidate"] == "DECISION_BET"), None)
+        if bet_row and bet_row["late_n"] <= 2:
+            out.append(f"**The uncomfortable finding:** `DECISION_BET` earned "
+                       f"{pct(bet_row['early_roi_pct'])} on {bet_row['early_n']} bets in the early "
+                       f"half and {pct(bet_row['late_roi_pct'])} on {bet_row['late_n']} in the late "
+                       f"half. Nearly every accepted bet in this dataset is in the first half, so "
+                       f"the headline `BET` ROI is a statement about one period, not a repeatable "
+                       f"edge. It is reported because it is true, and it is quarantined for the "
+                       f"same reason.")
+            out.append("")
+        if consistent:
+            out.append("Survives the holdout: " + ", ".join(
+                f"`{r['candidate']}`" for r in consistent) + ". These are the only candidates "
+                "worth spending the next batch of settlements on. ")
+            out.append("")
+        if early_only:
+            out.append("Did **not** survive the holdout: " + ", ".join(
+                f"`{r['candidate']}`" for r in early_only) + " — positive early, non-positive late. "
+                "Do not size up on these.")
+            out.append("")
+
     # ---- calibration ------------------------------------------------------
     cal = rankings.get("calibration") or []
     if cal:
@@ -574,6 +628,14 @@ def render_markdown(rankings: dict, dataset: dict) -> str:
                f"(n={bet_sig['n']}) versus `REJECT` {pct(rej_sig['roi_pct'])} (n={rej_sig['n']}). "
                "The gate stack is ordering outcomes in the right direction, but on samples far too "
                "small to certify.")
+    out.append("")
+    wf_rows = rankings.get("walk_forward") or []
+    consistent = [r["candidate"] for r in wf_rows if r["flag"] == "CONSISTENT"]
+    early_only = [r["candidate"] for r in wf_rows if r["flag"] == "EARLY_ONLY"]
+    out.append(f"- On a chronological holdout, {len(consistent)} candidate(s) earn in both halves "
+               f"({', '.join(f'`{c}`' for c in consistent) if consistent else 'none'}) and "
+               f"{len(early_only)} are positive early but not late "
+               f"({', '.join(f'`{c}`' for c in early_only) if early_only else 'none'}).")
     out.append("")
     out.append("**Not established — do not act as if it were:**")
     out.append("")

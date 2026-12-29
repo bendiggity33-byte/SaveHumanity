@@ -1,6 +1,6 @@
 # SESSION LOG — arena/d59ba290 — ROI engine, spec `roi-v1`
 
-**Session:** `arena/d59ba290-savehumanity` · **Date:** 2026-12-29 · **UID prefix:** `sh-d59ba290` · **Spec:** `roi-v1.2`
+**Session:** `arena/d59ba290-savehumanity` · **Date:** 2026-12-29 · **UID prefix:** `sh-d59ba290` · **Spec:** `roi-v1.3`
 **Objective (verbatim from the directive):** *"turn our ROI analysis and make it simple to
 understand and a way to reproduce the results and rank best signals by ROI."*
 

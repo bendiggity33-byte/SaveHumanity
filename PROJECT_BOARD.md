@@ -172,6 +172,8 @@ project scope is available, coordination runs on **Issues** with these labels:
 | Supplementary settlement captures merged under the DB (`roi-v1.1`) | sh_d59ba290 | `savehumanity/roi.py` | done — 51→57 signals, 155→243 markets |
 | Settlement delegated to the frozen resolver, incl. lookahead + SEED guards (`roi-v1.2`) | sh_d59ba290 | `savehumanity/roi.py` | done — 57/57 S1, 0 lookahead |
 | Cross-check against the independent `roi_rank.py` on main | sh_d59ba290 | `docs/ROI_METHOD.md` §7.1 | done — same sign, magnitude and null result |
+| Walk-forward holdout: chronological median split, 11 frozen candidates, 5-per-half minimum (`roi-v1.3`) | sh_d59ba290 | `savehumanity/roi.py` | done — `EV_GE_0.05` + `GATES_GE_8` consistent; `BET` early-only |
+| ROI board published to GitHub Pages | sh_d59ba290 | `docs/roi.html` | done — served after merge to `main` |
 | Category backfill (markets table → `config.categorize_series`) | sh_d59ba290 | `savehumanity/roi.py` | done |
 | Frozen method spec | sh_d59ba290 | `docs/ROI_METHOD.md` | done |
 | **Raise settled-signal count (240 of 297 unresolved)** | next session | resolution ingest (+ S-d65 DB backfill) | **open — the binding constraint** |
