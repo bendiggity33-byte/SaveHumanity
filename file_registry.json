@@ -185,11 +185,11 @@
       "unique_id": "sh-b419e369b2c59fea"
     },
     {
-      "bytes": 1140,
+      "bytes": 1644,
       "logical_name": ".github/workflows/kalshi-auth-check.yml",
       "path": ".github/workflows/kalshi-auth-check.yml",
-      "sha256": "ab6931148fd1b36fd6de38abe12ab4eefd273b573766e9456239848473283ed3",
-      "unique_id": "sh-ab6931148fd1b36f"
+      "sha256": "8eef58eaec06c68425643d34364eab9fbf1356dada743430c72a49ca03ed8a30",
+      "unique_id": "sh-8eef58eaec06c684"
     },
     {
       "bytes": 888,
