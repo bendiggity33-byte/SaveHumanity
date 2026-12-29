@@ -38,7 +38,8 @@ def _page(title, body, surface=None, extra_banner=""):
         ("index.html", "Headline"), ("projections.html", "Projections"),
         ("bets.html", "Bets (gated)"), ("trades.html", "Trade Analysis"),
         ("slate.html", "Daily Slate"), ("injuries.html", "Injuries"),
-        ("weather.html", "Weather"), ("integrity.html", "Data Integrity"),
+        ("weather.html", "Weather"), ("roi.html", "Signal ROI"),
+        ("integrity.html", "Data Integrity"),
         ("limitations.html", "Limitations")])
     banner = ""
     if surface == "projection":
@@ -262,6 +263,74 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
         body += ("<p>Artifact classes (OPEN_BOOK_ARTIFACT / WARMUP / YOUNG_SERIES) are listing noise and are "
                  "excluded from event counts. Only REAL_MOVE rows belong in a news-attribution study.</p>")
     body += "<p>Full analysis: <code>reports/PRICE_TIME_RESEARCH.md</code>.</p>"
+    # Signal ROI ranked by measured outcome (session arena/214a4f89). Read-only:
+    # the same payload the markdown report is rendered from, so the dashboard and
+    # reports/SIGNAL_ROI_RANKING.md can never tell different stories.
+    roi_body = "<h1>Signal ROI — ranked by what actually settled</h1>"
+    try:
+        from .roi_rank import build as _roi_build
+        roi = _roi_build(conn=conn)
+        t = roi["totals"]
+        import re as _re
+        _headline_html = _re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>",
+                                 roi["headline"])
+        _headline_html = _headline_html.replace("&", "&amp;").replace(
+            "&amp;lt;", "&lt;").replace("&amp;gt;", "&gt;")
+        _headline_html = _headline_html.replace("&amp;#", "&#")
+        roi_body += f"<p style='font-size:15px'>{_headline_html}</p>"
+        def _roi_txt(v, signed=True):
+            if v is None:
+                return "—"
+            return f"{v * 100:+.1f}%" if signed else f"{v * 100:.1f}%"
+
+        pnl_txt = "—" if t["pnl_usd"] is None else f"${t['pnl_usd']:+.2f}"
+        staked_txt = "—" if t["staked_usd"] is None else f"${t['staked_usd']:,.2f}"
+        roi_body += (f"<p>{t['resolved']} resolved · {t['pending']} pending · "
+                     f"{t['excluded_synthetic']} synthetic excluded · "
+                     f"net P&amp;L {pnl_txt} on {staked_txt} staked · "
+                     f"ROI {_roi_txt(t['roi'])} · p={t['p_value']}</p>")
+        roi_body += "<p>Rule: one contract at the recorded price, held to verified "
+        roi_body += ("settlement, net of the published taker fee — identical for every row. "
+                     "Full method and reproduction command: "
+                     "<code>reports/SIGNAL_ROI_RANKING.md</code>.</p>")
+        rows_ = roi["rankings"]["strategies"][:12]
+        roi_body += "<h2>Strategies by ROI</h2>" + _table(
+            ["Rank", "Strategy", "Signals", "W/L", "Win rate", "Net P&L $", "ROI", "Verdict"],
+            [[r["rank"], r["group"], r["n"], f"{r['wins']}/{r['losses']}",
+              "—" if r["win_rate"] is None else f"{r['win_rate'] * 100:.1f}%",
+              "—" if r["pnl_usd"] is None else f"{r['pnl_usd']:+.2f}",
+              "—" if r["roi"] is None else f"{r['roi'] * 100:+.1f}%", r["verdict"]]
+             for r in rows_])
+        roi_body += "<h2>Steps: does passing more gates pay?</h2>" + _table(
+            ["Gates passed", "Signals", "Win rate", "Net P&L $", "ROI", "Verdict"],
+            [[r["group"], r["n"],
+              "—" if r["win_rate"] is None else f"{r['win_rate'] * 100:.1f}%",
+              "—" if r["pnl_usd"] is None else f"{r['pnl_usd']:+.2f}",
+              "—" if r["roi"] is None else f"{r['roi'] * 100:+.1f}%", r["verdict"]]
+             for r in roi["rankings"]["by_gate_count"]])
+        roi_body += "<h2>Best individual signals by ROI</h2>" + _table(
+            ["Signal", "Ticker", "Entry $", "Outcome", "Net P&L $", "ROI"],
+            [[s_["signal_id"], s_["ticker"], f"{s_['price_usd']:.2f}",
+              "WIN" if s_["won"] else "LOSS", f"{s_['pnl_usd']:+.2f}",
+              "—" if s_["roi"] is None else f"{s_['roi'] * 100:+.1f}%"]
+             for s_ in roi["rankings"]["signals"][:12]])
+        recs = (roi.get("recommendations") or [])[:6]
+        if recs:
+            roi_body += "<h2>Next experiments (auto-generated, nothing changed)</h2><ul>"
+            for r in recs:
+                roi_body += (f"<li><strong>{html.escape(r['rule'])}</strong> — "
+                             f"{html.escape(r['finding'])} <em>Proposed:</em> "
+                             f"{html.escape(r['proposal'])} "
+                             f"<span style='color:#8b949e'>({html.escape(r['evidence_strength'])})</span></li>")
+            roi_body += "</ul>"
+        roi_body += ("<p class=note>Input fingerprint "
+                     f"<code>{roi['reproduce']['input_fingerprint'][:16]}…</code>, result "
+                     f"fingerprint <code>{roi['reproduce']['result_fingerprint'][:16]}…</code>. "
+                     "Reproduce with <code>python3 -m savehumanity.roi_rank --verify</code>.</p>")
+    except Exception as exc:  # never let a research page break the dashboard
+        roi_body += f"<p>ROI ranking unavailable this cycle: {type(exc).__name__}: {exc}</p>"
+    written["roi.html"] = _page("Signal ROI", roi_body, surface="projection")
+
     written["integrity.html"] = _page("Data Integrity", body, surface="projection")
 
     # limitations page mirrors report

@@ -9,6 +9,43 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## 2026-12-29 session arena/214a4f89 — **ROI you can read in 60 seconds, and reproduce**
+
+The ask was to make the ROI analysis simple to understand, reproducible, and to rank the
+best signals by ROI. Three new artefacts do exactly that (nothing existing was replaced):
+
+- **`reports/SIGNAL_ROI_RANKING.md`** — one page that opens with a plain-English bottom line,
+  then ranks strategies, gate counts, the BET/REJECT filter, categories, price bands and
+  individual signals by **one identical rule**: one contract at the recorded price, held to
+  verified settlement, net of the published taker fee. Every row shows `n`, a 95% win-rate
+  interval, a p-value and a plain-English verdict; groups under 30 resolved signals are
+  labelled `NO EVIDENCE`/`DIRECTIONAL` and sorted below every real ranking, so a lucky
+  longshot can never top the board.
+- **`python3 -m savehumanity.roi_rank --verify`** — recomputes from the DB and prints
+  `REPRODUCTION MATCH` (exit 0) or the exact drifting field (exit 1). Both an *input*
+  fingerprint (the rows consumed) and a *result* fingerprint (the numbers produced) are
+  published in the payload and in `data/roi/signal_roi_latest.json`; the DB is opened
+  `mode=ro` and a test hashes it before/after to prove the analysis never writes.
+- **`scripts/h9b7e2d5c481__backfill_signal_resolutions.py`** — the resolved sample is the
+  only thing limiting the ranking, so this asks the **demo** API about the *exact tickers the
+  model signalled* (`GET /markets/{ticker}`, read-only, no order path) instead of waiting for
+  a crowded settled-market sweep. Scheduled in
+  `.github/workflows/h2f9a7c3d15__roi_ranking.yml` (backfill → regenerate → verify, build
+  fails on drift).
+
+First measured result on the canonical DB (2026-12-29): **51 resolved / 126 pending /
+120 synthetic-excluded** of 297 stored signals → **−$1.33 net on $26.33 staked, ROI −5.1%,
+p=0.69**, i.e. indistinguishable from zero. The honest read is the interesting part: the
+model *did* beat the price on calibration (Brier 0.2050 vs 0.2140, log-loss 0.6000 vs 0.6150,
+realized 49.0% vs market 48.0%), and the fees plus paying above the model's edge still turned
+the book negative. Gate diagnostics say `edge_ev` (+42.7 pts ROI edge) and `risk_limits`
+(+36.8) carry the signal while `edge_vs_market` (−20.4) is currently counter-productive —
+each labelled with how much sample stands behind it.
+
+Read next: `docs/ROI_IN_60_SECONDS.md` (method, worked fee arithmetic, limits) and
+`tests/test_roi_rank__sh214a4f89.py` (16 tests: hand-computed PnL, universe rules,
+determinism, and a test that verification *fails* when one row changes).
+
 ## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay
 
 - **P0: every Kalshi GET was HTTP 410 `read_endpoint_moved`** (Kalshi split demo

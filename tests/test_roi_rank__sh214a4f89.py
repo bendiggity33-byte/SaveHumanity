@@ -1,0 +1,320 @@
+"""Tests for savehumanity/roi_rank.py (session arena/214a4f89-savehumanity).
+
+The point of this suite is that the ROI page is *checkable by hand*:
+
+* the fee and PnL arithmetic is verified against the published Kalshi
+  schedule and against numbers computed in the test, not against the module;
+* the universe rules (resolved / pending / synthetic / lookahead) are verified
+  with a real SQLite fixture built from the canonical schema;
+* reproducibility is verified by rebuilding twice and by mutating one row to
+  prove ``--verify`` actually fails when the data changes;
+* read-only access is verified by hashing the DB before and after.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import sqlite3
+from pathlib import Path
+
+import pytest
+
+from savehumanity import roi_rank as rr
+from savehumanity.db import connect
+from savehumanity.kalshi_fees__sh22b68fa5 import taker_fee_usd
+
+GATES = ["FRESHNESS", "PROVENANCE", "EDGE_EV", "AGREEMENT", "LUCK_BAND",
+         "SAMPLE_MC", "INJURY_RISK", "LIQUIDITY", "CONCENTRATION", "RISK_LIMITS"]
+
+SETTLED_AT = 1_790_000_000.0          # after every fixture signal timestamp
+SIGNAL_TS = 1_789_000_000.0
+
+
+def _sha(path: Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _mk_db(tmp_path: Path, signals: list[dict], resolutions: dict[str, str] | None = None,
+           close_time: str = "2026-12-29T00:00:00Z") -> Path:
+    """Build a canonical-schema DB with the given signals (one gate set each)."""
+    path = tmp_path / "roi.db"
+    conn = connect(path)
+    resolutions = resolutions or {}
+    for s in signals:
+        conn.execute(
+            "INSERT INTO signals(id, ts, game_id, ticker, strategy_id, side, model_prob, "
+            "market_prob, price_usd, ev_per_contract, units, decision) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+            (s["id"], s.get("ts", SIGNAL_TS), s.get("game_id"), s["ticker"], s["strategy_id"],
+             s.get("side", "yes"), s.get("model_prob", 0.6), s.get("market_prob", 0.55),
+             s.get("price_usd", 0.5), s.get("ev", 0.05), s.get("units", 1),
+             s.get("decision", "BET")))
+        failed = set(s.get("failed_gates", ()))
+        for name in GATES:
+            conn.execute(
+                "INSERT INTO validation_gates(signal_id, gate_name, passed, value, detail) "
+                "VALUES(?,?,?,?,?)",
+                (s["id"], name, 0 if name in failed else 1, "v", "d"))
+        conn.execute(
+            "INSERT OR IGNORE INTO markets(ticker, series_ticker, title, category, league, "
+            "yes_bid, yes_ask, yes_mid, last_price, close_time, game_id, source, retrieved_at) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (s["ticker"], s.get("series", "KXTEST"), "t", s.get("category", "NBA"),
+             s.get("category"), 0.48, 0.52, 0.5, 0.5, close_time, s.get("game_id"),
+             "kalshi_demo", SIGNAL_TS))
+    for ticker, result in resolutions.items():
+        conn.execute(
+            "INSERT INTO market_resolutions(ticker, series_ticker, category, title, result, "
+            "close_time, settlement_ts, source, retrieved_at) VALUES(?,?,?,?,?,?,?,?,?)",
+            (ticker, "KXTEST", "NBA", "t", result, close_time,
+             "2026-12-29T07:02:19.041592Z", "kalshi_demo", SETTLED_AT))
+    conn.commit()
+    conn.close()
+    return path
+
+
+# ---------------------------------------------------------------------------
+# arithmetic
+# ---------------------------------------------------------------------------
+def test_fee_matches_published_kalshi_schedule():
+    """roi_rank's fee helper must be the primary-source schedule, not a guess."""
+    for price in (0.02, 0.10, 0.25, 0.50, 0.73, 0.95):
+        assert rr.fee_per_contract(price) == pytest.approx(float(taker_fee_usd(price, 1)))
+
+
+def test_net_pnl_hand_computed_at_fifty_cents():
+    """0.50 contract: win pays 0.50, loss costs 0.50, fee = 0.07*0.5*0.5 = 0.0175."""
+    won, fee = rr.net_contract_pnl(0.50, True)
+    lost, _ = rr.net_contract_pnl(0.50, False)
+    assert fee == pytest.approx(0.0175)
+    assert won == pytest.approx(0.4825)
+    assert lost == pytest.approx(-0.5175)
+
+
+def test_net_pnl_hand_computed_at_twenty_cents():
+    """0.20 contract: fee = 0.07*0.2*0.8 = 0.0112; win pays 0.80-0.0112."""
+    won, fee = rr.net_contract_pnl(0.20, True)
+    assert fee == pytest.approx(0.0112)
+    assert won == pytest.approx(0.7888)
+    assert rr.net_contract_pnl(0.20, False)[0] == pytest.approx(-0.2112)
+
+
+def test_wilson_interval_matches_known_value():
+    lo, hi = rr.wilson(5, 10)
+    assert lo == pytest.approx(0.2366, abs=5e-4)
+    assert hi == pytest.approx(0.7634, abs=5e-4)
+    assert rr.wilson(0, 0) == (None, None)
+
+
+def test_stats_roi_and_drawdown_hand_computed():
+    rows = [
+        {"id": 1, "pnl_usd": 0.4825, "stake_usd": 0.5175, "price_usd": 0.5, "evidence_ts": 1},
+        {"id": 2, "pnl_usd": -0.5175, "stake_usd": 0.5175, "price_usd": 0.5, "evidence_ts": 2},
+        {"id": 3, "pnl_usd": 0.4825, "stake_usd": 0.5175, "price_usd": 0.5, "evidence_ts": 3},
+    ]
+    st = rr.stats(rows)
+    assert st["n"] == 3
+    assert st["wins"] == 2 and st["losses"] == 1
+    assert st["win_rate"] == pytest.approx(0.6667)
+    assert st["pnl_usd"] == pytest.approx(0.4475)
+    assert st["staked_usd"] == pytest.approx(1.5525)
+    assert st["roi"] == pytest.approx(0.4475 / 1.5525, rel=1e-3)
+    # chronological: +0.4825, -0.5175, +0.4825 -> trough needs 0.5175 of peak
+    assert st["max_drawdown_usd"] == pytest.approx(0.5175)
+    assert st["profit_factor"] == pytest.approx(0.965 / 0.5175, rel=1e-3)
+
+
+def test_verdict_labels_are_the_documented_ones():
+    assert rr.verdict(0, None, None) == "NO DATA"
+    assert rr.verdict(3, 0.5, 0.01) == "NO EVIDENCE"
+    assert rr.verdict(15, 0.4, 0.02).startswith("DIRECTIONAL")
+    assert rr.verdict(40, -0.2, 0.001) == "RANKED (losing, significant)"
+    assert rr.verdict(40, 0.2, 0.001) == "RANKED (profitable, significant)"
+    assert rr.verdict(40, 0.2, 0.9) == "RANKED (not significant)"
+
+
+# ---------------------------------------------------------------------------
+# universe rules on a real fixture DB
+# ---------------------------------------------------------------------------
+def test_buckets_resolved_pending_and_synthetic(tmp_path):
+    """A settled ticker scores; an unsettled one is PENDING; a -SEED- one is excluded."""
+    path = _mk_db(
+        tmp_path,
+        signals=[
+            {"id": 1, "ticker": "KXNBAGAME-26DEC27AAA", "strategy_id": "S1"},
+            {"id": 2, "ticker": "KXNBAGAME-26DEC30BBB", "strategy_id": "S1"},
+            {"id": 3, "ticker": "KXNRA-SEED-CCCDDD-CCC", "strategy_id": "S1"},
+        ],
+        resolutions={"KXNBAGAME-26DEC27AAA": "yes"},
+    )
+    payload = rr.build(path, finals_db_path=None, sources=("resolutions",))
+    t = payload["totals"]
+    assert t["signals_total"] == 3
+    assert t["resolved"] == 1
+    assert t["pending"] == 1
+    assert t["excluded_synthetic"] == 1
+    assert payload["rankings"]["strategies"][0]["group"] == "S1"
+
+
+def test_resolution_direction_is_scored_correctly(tmp_path):
+    """YES side + 'no' result is a loss worth exactly the stake, and vice versa."""
+    path = _mk_db(
+        tmp_path,
+        signals=[
+            {"id": 1, "ticker": "KX-A", "strategy_id": "S", "side": "yes", "price_usd": 0.40},
+            {"id": 2, "ticker": "KX-B", "strategy_id": "S", "side": "yes", "price_usd": 0.40},
+        ],
+        resolutions={"KX-A": "no", "KX-B": "yes"},
+    )
+    payload = rr.build(path, finals_db_path=None, sources=("resolutions",))
+    sigs = {s["ticker"]: s for s in payload["rankings"]["signals"]}
+    assert sigs["KX-A"]["won"] is False
+    assert sigs["KX-B"]["won"] is True
+    # stake = 0.40 + ceil(0.07*0.4*0.6 to 0.0001) = 0.40 + 0.0168
+    assert sigs["KX-A"]["pnl_usd"] == pytest.approx(-0.4168)
+    assert sigs["KX-B"]["pnl_usd"] == pytest.approx(0.6 - 0.0168)
+
+
+def test_lookahead_is_excluded_not_scored(tmp_path):
+    """Resolution evidence before the signal must never produce a scored row."""
+    path = _mk_db(
+        tmp_path,
+        signals=[{"id": 1, "ticker": "KX-LA", "strategy_id": "S"}],
+        resolutions={"KX-LA": "yes"},
+    )
+    conn = sqlite3.connect(path)
+    conn.execute("UPDATE market_resolutions SET settlement_ts='2026-08-01T00:00:00Z'")
+    conn.commit()
+    conn.close()
+    payload = rr.build(path, finals_db_path=None, sources=("resolutions",))
+    assert payload["totals"]["resolved"] == 0
+    assert payload["totals"]["excluded_lookahead"] == 1
+
+
+def test_gate_diagnostics_report_edges(tmp_path):
+    signals = [
+        {"id": 1, "ticker": "KX-1", "strategy_id": "S", "failed_gates": ["EDGE_EV"]},
+        {"id": 2, "ticker": "KX-2", "strategy_id": "S"},
+    ]
+    path = _mk_db(tmp_path, signals,
+                  resolutions={"KX-1": "yes", "KX-2": "no"})
+    payload = rr.build(path, finals_db_path=None, sources=("resolutions",))
+    diag = {g["gate"]: g for g in payload["gate_diagnostics"]}
+    assert diag["edge_ev"]["n_passed"] == 1
+    assert diag["edge_ev"]["n_failed"] == 1
+    # passing EDGE_EV lost, failing it won -> negative edge
+    assert diag["edge_ev"]["roi_edge_when_passed"] < 0
+    assert diag["freshness"]["n_failed"] == 0
+    assert "never failed" in diag["freshness"]["note"]
+
+
+# ---------------------------------------------------------------------------
+# reproducibility contract
+# ---------------------------------------------------------------------------
+def test_build_is_deterministic_and_read_only(tmp_path):
+    path = _mk_db(tmp_path, [{"id": 1, "ticker": "KX-A", "strategy_id": "S"}],
+                  resolutions={"KX-A": "yes"})
+    before = _sha(path)
+    one = rr.build(path, finals_db_path=None, sources=("resolutions",))
+    two = rr.build(path, finals_db_path=None, sources=("resolutions",))
+    assert _sha(path) == before, "roi_rank must never write to the canonical DB"
+    assert one["reproduce"]["input_fingerprint"] == two["reproduce"]["input_fingerprint"]
+    assert one["reproduce"]["result_fingerprint"] == two["reproduce"]["result_fingerprint"]
+    # generated_at is the only clock-dependent field
+    assert set(one) - {"generated_at"} == set(two) - {"generated_at"}
+
+
+def test_verify_matches_then_fails_when_data_changes(tmp_path):
+    path = _mk_db(tmp_path, [{"id": 1, "ticker": "KX-A", "strategy_id": "S"}],
+                  resolutions={"KX-A": "yes"})
+    out = tmp_path / "payload.json"
+    out.write_text(json.dumps(rr.build(path, finals_db_path=None,
+                                       sources=("resolutions",)), indent=2))
+    ok = rr.verify(out, path, finals_db_path=None)
+    assert ok["ok"] is True
+    conn = sqlite3.connect(path)
+    conn.execute("UPDATE market_resolutions SET result='no'")
+    conn.commit()
+    conn.close()
+    bad = rr.verify(out, path, finals_db_path=None)
+    assert bad["ok"] is False
+    assert bad["checks"]["result_fingerprint"]["match"] is False
+
+
+def test_write_outputs_and_history_dedupes(tmp_path):
+    path = _mk_db(tmp_path, [{"id": 1, "ticker": "KX-A", "strategy_id": "S"}],
+                  resolutions={"KX-A": "yes"})
+    payload = rr.build(path, finals_db_path=None, sources=("resolutions",))
+    first = rr.write_outputs(payload, tmp_path / "p.json", tmp_path / "p.md")
+    second = rr.write_outputs(payload, tmp_path / "p.json", tmp_path / "p.md")
+    assert first["history_appended"] is True
+    assert second["history_appended"] is False, "identical result must not append twice"
+    hist = tmp_path / "signal_roi_history.jsonl"
+    assert len(hist.read_text().strip().splitlines()) == 1
+
+
+def test_markdown_has_the_plain_english_front_matter(tmp_path):
+    path = _mk_db(tmp_path, [{"id": 1, "ticker": "KX-A", "strategy_id": "S"}],
+                  resolutions={"KX-A": "yes"})
+    md = rr.render_markdown(rr.build(path, finals_db_path=None,
+                                     sources=("resolutions",)))
+    for heading in ("**Bottom line.**", "## 1. How to read this in 60 seconds",
+                    "## 2. The book, in one row", "## 3. Strategies ranked by ROI",
+                    "## 4. Do the validation gates help?", "## 11. Which single gates",
+                    "## 14. Reproduce these exact numbers", "SHA-256"):
+        assert heading in md
+
+
+def test_empty_db_reports_no_data_instead_of_crashing(tmp_path):
+    path = _mk_db(tmp_path, [])
+    payload = rr.build(path, finals_db_path=None, sources=("resolutions",))
+    assert payload["totals"]["resolved"] == 0
+    assert "No stored signal has a verified outcome yet" in payload["headline"]
+    assert "no demo" not in rr.render_markdown(payload).lower()
+
+
+def test_cli_print_and_verify_exit_codes(tmp_path, capsys):
+    path = _mk_db(tmp_path, [{"id": 1, "ticker": "KX-A", "strategy_id": "S"}],
+                  resolutions={"KX-A": "yes"})
+    out = tmp_path / "p.json"
+    assert rr.main(["--db", str(path), "--no-finals", "--json", str(out),
+                    "--md", str(tmp_path / "p.md"),
+                    "--history", str(tmp_path / "h.jsonl")]) == 0
+    assert rr.main(["--db", str(path), "--no-finals", "--json", str(out),
+                    "--verify"]) == 0
+    capsys.readouterr()
+
+
+def test_history_defaults_next_to_the_payload(tmp_path):
+    """A run pointed at a temp payload must not append to the repo's log."""
+    path = _mk_db(tmp_path, [{"id": 1, "ticker": "KX-A", "strategy_id": "S"}],
+                  resolutions={"KX-A": "yes"})
+    payload = rr.build(path, finals_db_path=None, sources=("resolutions",))
+    out = rr.write_outputs(payload, tmp_path / "sub" / "p.json", tmp_path / "sub" / "p.md")
+    assert (tmp_path / "sub" / "signal_roi_history.jsonl").exists()
+    assert out["history_appended"] is True
+
+
+def test_recommendations_are_evidence_backed_and_non_mutating(tmp_path):
+    """Rules must cite numbers, stay PROPOSED, and only fire when the sample supports them."""
+    path = _mk_db(
+        tmp_path,
+        signals=[{"id": i, "ticker": f"KX-{i}", "strategy_id": "S",
+                  "failed_gates": ["EDGE_EV"] if i % 2 else []} for i in range(1, 5)],
+        resolutions={f"KX-{i}": "no" for i in range(1, 5)},
+    )
+    payload = rr.build(path, finals_db_path=None, sources=("resolutions",))
+    recs = payload["recommendations"]
+    assert recs, "a losing book must produce at least one proposal"
+    for r in recs:
+        assert r["status"].startswith("PROPOSED")
+        assert r["finding"] and r["proposal"]
+    # nothing a recommendation says may alter the scored numbers
+    assert payload["totals"]["resolved"] == 4
+
+
+def test_empty_universe_returns_the_no_data_recommendation(tmp_path):
+    path = _mk_db(tmp_path, [])
+    payload = rr.build(path, finals_db_path=None, sources=("resolutions",))
+    assert [r["rule"] for r in payload["recommendations"]] == ["no_data"]

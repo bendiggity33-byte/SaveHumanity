@@ -296,6 +296,34 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     append_entry(conn, "pipeline_run", {"mode": mode, "signals": summary["signals"],
                                         "bets": summary["bets"], "settled": summary["settled"]})
     conn.commit()
+
+    # 8) simple ROI ranking (session arena/214a4f89). Runs AFTER the ledger is
+    #    sealed so the published DB hash matches the sealed file, and BEFORE the
+    #    registry is hashed so the new artefacts are registered. Read-only on
+    #    the DB; a failure is logged and never breaks a cycle.
+    try:
+        from .roi_rank import build as _roi_build, write_outputs as _roi_write
+        _roi_payload = _roi_build(db_path, None, sources=("resolutions",))
+        _roi_out = _roi_write(
+            _roi_payload,
+            artifact_root / "data" / "roi" / "signal_roi_latest.json",
+            artifact_root / "reports" / "SIGNAL_ROI_RANKING.md",
+            artifact_root / "data" / "roi" / "signal_roi_history.jsonl")
+        summary["roi_ranking"] = {
+            "resolved": _roi_payload["totals"]["resolved"],
+            "pending": _roi_payload["totals"]["pending"],
+            "roi": _roi_payload["totals"]["roi"],
+            "result_fingerprint": _roi_payload["reproduce"]["result_fingerprint"],
+            **{k: v for k, v in _roi_out.items() if k != "history_appended"},
+        }
+    except Exception as e:  # pragma: no cover - defensive, logged not raised
+        summary.setdefault("errors", []).append(f"roi ranking: {e}")
+        log_limitation(conn, "roi_ranking",
+                       f"simple ROI ranking step failed: {e}",
+                       "reports/SIGNAL_ROI_RANKING.md stale for this cycle",
+                       "run python3 -m savehumanity.roi_rank manually", status="open")
+        conn.commit()
+
     from .ids import write_registry
     reg = write_registry(artifact_root)
     summary["file_registry_count"] = reg["count"]

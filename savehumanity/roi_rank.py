@@ -1,0 +1,1257 @@
+"""SIGNAL ROI RANKING — one page, one command, ranked by ROI.
+
+Session ``arena/214a4f89-savehumanity`` ("Kalshi github 4.0"). The standing
+directive asks for three things this module is built to answer:
+
+1. **Simple to understand.** One markdown page whose first sentence answers
+   "where did the money come from?" in plain English, followed by small
+   ranked tables. No jargon without a definition on the same page.
+2. **Reproducible.** Every number is a pure function of the canonical SQLite
+   DB plus this module. The payload carries an ``input_fingerprint`` (the
+   exact rows consumed) and a ``result_fingerprint`` (the numbers produced),
+   and ``--verify`` recomputes both and tells you MATCH or MISMATCH. Nothing
+   is random, nothing is clock-dependent inside the fingerprints, and the DB
+   is opened ``mode=ro`` so the analysis can never change what it measures.
+3. **Rank the best signals by ROI.** Individual signals, strategies, gate
+   counts, the BET/REJECT filter, categories, price bands and single gates are
+   each ranked by the same, one-line metric.
+
+The metric (deliberately the simplest possible bet):
+
+    1 contract at the recorded signal price, held to verified settlement,
+    net of the published Kalshi taker fee.
+
+* Win  -> PnL per contract = (1 - price) - fee
+* Lose -> PnL per contract = (0 - price) - fee
+* ROI  = total PnL / total staked, where stake = price + fee
+
+Why 1 contract instead of the live staking ladder? Because it makes every
+signal comparable across strategies (the ladder sizes trades by bankroll and
+tier, which would silently weight the ranking by stake rather than by edge)
+and because it is auditable by hand from the published table.
+
+Outcome resolution is NOT re-implemented here. It reuses the frozen resolver
+in :mod:`savehumanity.settlement_replay__sh5b82e809` (priority S1 Kalshi
+exchange resolution > S3 main-DB verified final > S2 ESPN finals DB, with the
+lookahead guard), so this ranking and the settlement replay can never
+disagree about whether a signal settled.
+
+Honesty rules encoded here (they are the reason the page is trustworthy):
+
+* A signal counts toward ROI only with a verified outcome. Unresolved signals
+  are reported as a PENDING QUEUE, never as zero PnL.
+* Synthetic fixtures (``-SEED-`` tickers) are excluded by rule and counted
+  separately — they are fictional and can never settle.
+* Signals whose resolution evidence predates the signal (lookahead) are
+  excluded, not scored.
+* Groups with n < 30 are labelled DIRECTIONAL and sorted below every RANKED
+  group, so one lucky trade can never top the board.
+* Every ROI is shown next to its n, its win-rate confidence interval and a
+  two-sided p-value. A big ROI on n=4 is printed as NO EVIDENCE.
+
+CLI::
+
+    python3 -m savehumanity.roi_rank                    # write report + JSON
+    python3 -m savehumanity.roi_rank --verify           # reproduce & compare
+    python3 -m savehumanity.roi_rank --print            # markdown to stdout
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import sqlite3
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Iterable
+
+from .gate_tournament import load_signals
+from .kalshi_fees__sh22b68fa5 import taker_fee_usd
+from .settlement_replay__sh5b82e809 import (
+    _to_epoch as to_epoch,  # noqa: N812  (single ISO/epoch parser, shared on purpose)
+    build_settlement_index,
+    resolve_signal,
+)
+
+MODULE_VERSION = "roi-rank-v1"
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_DB = ROOT / "data" / "savehumanity.db"
+DEFAULT_FINALS_DB = ROOT / "data" / "savehumanity.sqlite3"
+OUT_JSON = ROOT / "data" / "roi" / "signal_roi_latest.json"
+OUT_MD = ROOT / "reports" / "SIGNAL_ROI_RANKING.md"
+HISTORY = ROOT / "data" / "roi" / "signal_roi_history.jsonl"
+
+MIN_N_DIRECTIONAL = 10   # below this a group is NO EVIDENCE
+MIN_N_RANKED = 30        # at/above this a group may be RANKED (if significant)
+Z95 = 1.959963984540054
+
+#: Resolution sources, in the frozen priority order used by the replay.
+DEFAULT_SOURCES: tuple[str, ...] = ("resolutions", "finals")
+
+BUCKET_RESOLVED = "RESOLVED"
+BUCKET_PENDING = "PENDING"
+BUCKET_SYNTHETIC = "EXCLUDED_SYNTHETIC"
+BUCKET_LOOKAHEAD = "EXCLUDED_LOOKAHEAD"
+BUCKET_BAD = "EXCLUDED_BAD_DATA"
+
+
+# ---------------------------------------------------------------------------
+# small numeric helpers (all deterministic, stdlib only)
+# ---------------------------------------------------------------------------
+def utc_stamp(ts: float | None = None) -> str:
+    return time_stamp(time.time() if ts is None else ts)
+
+
+def time_stamp(ts: float) -> str:
+    return datetime.fromtimestamp(float(ts), tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def sha256_file(path: str | Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def fingerprint(obj) -> str:
+    """Stable SHA-256 over a JSON-able object (sorted keys, floats pinned)."""
+    def norm(o):
+        if isinstance(o, float):
+            return round(o, 12)
+        if isinstance(o, dict):
+            return {str(k): norm(v) for k, v in sorted(o.items(), key=lambda kv: str(kv[0]))}
+        if isinstance(o, (list, tuple)):
+            return [norm(v) for v in o]
+        return o
+    blob = json.dumps(norm(obj), sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
+def fee_per_contract(price: float) -> float:
+    """Published Kalshi taker fee for one contract at ``price``, in dollars."""
+    fee = float(taker_fee_usd(round(float(price), 4), 1))
+    return round(fee, 6)
+
+
+def net_contract_pnl(price: float, won: bool) -> tuple[float, float]:
+    """(net PnL, fee) for one contract bought at ``price`` and held to settlement."""
+    fee = fee_per_contract(price)
+    gross = (1.0 - price) if won else -price
+    return round(gross - fee, 6), fee
+
+
+def wilson(k: int, n: int, z: float = Z95) -> tuple[float | None, float | None]:
+    if n == 0:
+        return None, None
+    p = k / n
+    denom = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / denom
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
+    return round(max(0.0, centre - half), 4), round(min(1.0, centre + half), 4)
+
+
+def two_sided_p(t_stat: float | None) -> float | None:
+    """Normal-approximation two-sided p-value (n>=30 is the ranking bar)."""
+    if t_stat is None:
+        return None
+    return round(math.erfc(abs(t_stat) / math.sqrt(2.0)), 6)
+
+
+def max_drawdown(pnls_in_order: Iterable[float]) -> float:
+    peak = cum = worst = 0.0
+    for p in pnls_in_order:
+        cum += p
+        peak = max(peak, cum)
+        worst = max(worst, peak - cum)
+    return round(worst, 6)
+
+
+def verdict(n: int, roi: float | None, p: float | None) -> str:
+    """Plain-English confidence label. This is the column humans should read."""
+    if n == 0:
+        return "NO DATA"
+    if n < MIN_N_DIRECTIONAL:
+        return "NO EVIDENCE"
+    significant = p is not None and p < 0.05
+    if n < MIN_N_RANKED:
+        if significant and roi is not None and roi > 0:
+            return "DIRECTIONAL (small n, positive)"
+        if significant and roi is not None and roi < 0:
+            return "DIRECTIONAL (small n, negative)"
+        return "DIRECTIONAL (small n)"
+    if significant and roi is not None and roi > 0:
+        return "RANKED (profitable, significant)" if n < 100 else "STRONG (profitable, significant)"
+    if significant and roi is not None and roi < 0:
+        return "RANKED (losing, significant)"
+    return "RANKED (not significant)"
+
+
+def stats(rows: list[dict]) -> dict:
+    """The one metric block used by every table on the page."""
+    n = len(rows)
+    if n == 0:
+        return {"n": 0, "wins": 0, "losses": 0, "win_rate": None, "win_rate_ci": [None, None],
+                "staked_usd": None, "pnl_usd": None, "roi": None, "ev_per_contract": None,
+                "avg_entry_price": None, "t_stat": None, "p_value": None,
+                "max_drawdown_usd": None, "profit_factor": None, "verdict": "NO DATA"}
+    pnls = [r["pnl_usd"] for r in rows]
+    stakes = [r["stake_usd"] for r in rows]
+    wins = [p for p in pnls if p > 0]
+    losses = [p for p in pnls if p < 0]
+    total_pnl = round(sum(pnls), 6)
+    total_stake = round(sum(stakes), 6)
+    mean = total_pnl / n
+    sd = math.sqrt(sum((p - mean) ** 2 for p in pnls) / (n - 1)) if n >= 2 else None
+    t_stat = (mean / (sd / math.sqrt(n))) if (sd and sd > 0) else None
+    p_val = two_sided_p(t_stat)
+    roi = (total_pnl / total_stake) if total_stake > 0 else None
+    ordered = sorted(rows, key=lambda r: (r.get("evidence_ts") or 0.0, r["id"]))
+    gross_profit = sum(wins)
+    gross_loss = abs(sum(losses))
+    lo, hi = wilson(len(wins), n)
+    return {
+        "n": n,
+        "wins": len(wins),
+        "losses": len(losses),
+        "win_rate": round(len(wins) / n, 4),
+        "win_rate_ci": [lo, hi],
+        "staked_usd": total_stake,
+        "pnl_usd": total_pnl,
+        "roi": round(roi, 4) if roi is not None else None,
+        "ev_per_contract": round(mean, 6),
+        "avg_entry_price": round(sum(float(r["price_usd"]) for r in rows) / n, 4),
+        "t_stat": round(t_stat, 3) if t_stat is not None else None,
+        "p_value": p_val,
+        "max_drawdown_usd": max_drawdown(r["pnl_usd"] for r in ordered),
+        "profit_factor": round(gross_profit / gross_loss, 3) if gross_loss > 0 else None,
+        "verdict": verdict(n, roi, p_val),
+    }
+
+
+def calibration(rows: list[dict]) -> dict:
+    """Did the model beat the price? Model vs market vs what actually happened.
+
+    ``edge_vs_market`` is the honest bottom line: realized win rate minus the
+    mean market-implied probability at signal time. Positive means the model
+    found real disagreement with the price and was right about it.
+    """
+    usable = [r for r in rows if r.get("model_prob") is not None and r.get("won") is not None]
+    if not usable:
+        return {"n": 0, "mean_model_prob": None, "mean_market_prob": None,
+                "realized_win_rate": None, "brier_model": None, "brier_market": None,
+                "logloss_model": None, "logloss_market": None, "edge_vs_market": None,
+                "model_beat_market": None}
+    ys = [1.0 if r["won"] else 0.0 for r in usable]
+    mp = [min(0.999, max(0.001, float(r["market_prob"]))) if r.get("market_prob") is not None
+          else None for r in usable]
+    paired = [(float(r["model_prob"]), m, y) for r, m, y in zip(usable, mp, ys)
+              if m is not None]
+    n = len(usable)
+    mean_model = sum(float(r["model_prob"]) for r in usable) / n
+    realized = sum(ys) / n
+    brier_model = sum((float(r["model_prob"]) - y) ** 2 for r, y in zip(usable, ys)) / n
+    ll_model = -sum(y * math.log(min(0.999, max(0.001, float(r["model_prob"]))))
+                    + (1 - y) * math.log(1 - min(0.999, max(0.001, float(r["model_prob"]))))
+                    for r, y in zip(usable, ys)) / n
+    out = {"n": n, "mean_model_prob": round(mean_model, 4),
+           "mean_market_prob": None, "realized_win_rate": round(realized, 4),
+           "brier_model": round(brier_model, 4), "brier_market": None,
+           "logloss_model": round(ll_model, 4), "logloss_market": None,
+           "edge_vs_market": None, "model_beat_market": None}
+    if not paired:
+        return out
+    k = len(paired)
+    mean_market = sum(p[1] for p in paired) / k
+    brier_market = sum((p[1] - p[2]) ** 2 for p in paired) / k
+    ll_market = -sum(p[2] * math.log(p[1]) + (1 - p[2]) * math.log(1 - p[1])
+                     for p in paired) / k
+    out.update({
+        "mean_market_prob": round(mean_market, 4),
+        "brier_market": round(brier_market, 4),
+        "logloss_market": round(ll_market, 4),
+        "edge_vs_market": round(realized - mean_market, 4),
+        "model_beat_market": bool(brier_model < brier_market and ll_model < ll_market),
+    })
+    return out
+
+
+# ---------------------------------------------------------------------------
+# universe: signals -> resolved / pending / excluded
+# ---------------------------------------------------------------------------
+def load_universe(conn) -> list[dict]:
+    """Every stored signal with canonical gates, category and league."""
+    sigs = load_signals(conn)
+    market_meta = {}
+    for r in conn.execute("SELECT ticker, category, series_ticker, close_time FROM markets"):
+        market_meta[r["ticker"]] = {"category": r["category"],
+                                    "series_ticker": r["series_ticker"],
+                                    "close_time": r["close_time"]}
+    game_league = {}
+    for r in conn.execute("SELECT game_id, league, source FROM games"):
+        game_league[r["game_id"]] = {"league": r["league"], "game_source": r["source"]}
+    out = []
+    for s in sigs:
+        meta = market_meta.get(s.get("ticker"), {})
+        game = game_league.get(s.get("game_id"), {})
+        gates = s.get("gates") or {}
+        row = dict(s)
+        row.update({
+            "category": meta.get("category") or game.get("league") or "UNKNOWN",
+            "series_ticker": meta.get("series_ticker"),
+            "close_time": meta.get("close_time"),
+            "league": game.get("league"),
+            "gates_passed": sum(1 for v in gates.values() if v),
+            "gates_total": len(gates),
+            "failed_gates": sorted(k for k, v in gates.items() if not v),
+        })
+        out.append(row)
+    return out
+
+
+def classify(signals: list[dict], ctx: dict,
+             sources: tuple[str, ...] = DEFAULT_SOURCES) -> list[dict]:
+    """Attach a bucket, settle status and net PnL to every signal."""
+    out = []
+    for sig in signals:
+        status, detail = resolve_signal(sig, ctx, sources=sources, seed_exclude=True)
+        row = dict(sig)
+        row["resolve_status"] = status
+        row["resolution_source"] = detail.get("source")
+        row["evidence_ts"] = to_epoch(detail.get("evidence_ts"))
+        if status == "settled":
+            price = sig.get("price_usd")
+            if price is None or not (0.0 < float(price) < 1.0):
+                row["bucket"] = BUCKET_BAD
+                row["exclusion_reason"] = f"unusable entry price {price!r}"
+            else:
+                price = round(float(price), 4)
+                won = bool(detail.get("win"))
+                pnl, fee = net_contract_pnl(price, won)
+                row.update({
+                    "bucket": BUCKET_RESOLVED,
+                    "price_usd": price,
+                    "won": won,
+                    "fee_usd": fee,
+                    "stake_usd": round(price + fee, 6),
+                    "pnl_usd": pnl,
+                })
+        elif status == "seed_excluded":
+            row["bucket"] = BUCKET_SYNTHETIC
+            row["exclusion_reason"] = "synthetic fixture ticker (-SEED-); never settles"
+        elif status == "lookahead":
+            row["bucket"] = BUCKET_LOOKAHEAD
+            row["exclusion_reason"] = "resolution evidence predates the signal"
+        elif status in ("bad_price", "bad_result"):
+            row["bucket"] = BUCKET_BAD
+            row["exclusion_reason"] = status
+        else:
+            row["bucket"] = BUCKET_PENDING
+            row["exclusion_reason"] = status  # unresolved_* — event not settled yet
+        out.append(row)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# grouping / ranking
+# ---------------------------------------------------------------------------
+def _group(rows: list[dict], key) -> list[dict]:
+    buckets: dict[str, list[dict]] = {}
+    for r in rows:
+        buckets.setdefault(str(key(r)), []).append(r)
+    return [{"group": k, **stats(v)} for k, v in buckets.items()]
+
+
+def _ranked(rows: list[dict]) -> list[dict]:
+    """Ranked groups first (by ROI desc), then directional ones, then no-evidence."""
+    def sort_key(r):
+        n = r["n"]
+        tier = 0 if n >= MIN_N_RANKED else (1 if n >= MIN_N_DIRECTIONAL else 2)
+        roi = r["roi"] if r["roi"] is not None else float("-inf")
+        return (tier, -roi, -n, r["group"])
+    out = sorted(rows, key=sort_key)
+    for i, r in enumerate(out, 1):
+        r["rank"] = i
+        r["rankable"] = r["n"] >= MIN_N_RANKED
+    return out
+
+
+def _price_band(price: float) -> str:
+    if price < 0.10:
+        return "a. <$0.10 (longshot)"
+    if price < 0.30:
+        return "b. $0.10-0.30"
+    if price < 0.50:
+        return "c. $0.30-0.50"
+    if price < 0.70:
+        return "d. $0.50-0.70"
+    if price < 0.90:
+        return "e. $0.70-0.90"
+    return "f. >=$0.90 (heavy favourite)"
+
+
+def gate_diagnostics(resolved: list[dict]) -> list[dict]:
+    """Pass-vs-fail ROI for each canonical gate (does this gate discriminate?)."""
+    keys = sorted({k for r in resolved for k in (r.get("gates") or {})})
+    out = []
+    for k in keys:
+        passed = [r for r in resolved if (r.get("gates") or {}).get(k) is True]
+        failed = [r for r in resolved if (r.get("gates") or {}).get(k) is False]
+        sp, sf = stats(passed), stats(failed)
+        edge = None
+        if sp["roi"] is not None and sf["roi"] is not None:
+            edge = round(sp["roi"] - sf["roi"], 4)
+        if sf["n"] == 0:
+            note = "never failed on resolved signals — untested by this sample"
+        elif sp["n"] == 0:
+            note = "never passed on resolved signals — veto-only"
+        elif edge is None:
+            note = "not enough data on one side"
+        elif edge > 0.10:
+            note = "helpful: passing it predicts better ROI"
+        elif edge < -0.10:
+            note = "counter-productive: passing it predicts worse ROI"
+        else:
+            note = "indistinguishable: adds no measurable information"
+        out.append({
+            "gate": k,
+            "passed": sp, "failed": sf,
+            "roi_edge_when_passed": edge,
+            "n_passed": sp["n"], "n_failed": sf["n"],
+            "note": note,
+        })
+    out.sort(key=lambda r: (r["roi_edge_when_passed"] is None,
+                            -(r["roi_edge_when_passed"] or 0.0), r["gate"]))
+    return out
+
+
+def _headline(totals: dict, strategies: list[dict]) -> str:
+    if totals["resolved"] == 0:
+        bits = ["No stored signal has a verified outcome yet, so no ROI can be ranked."]
+        if totals["pending"]:
+            bits.append(f"{totals['pending']} signal(s) are waiting on events that have not "
+                        "settled and will be scored automatically once they do.")
+        if totals["excluded_synthetic"]:
+            bits.append(f"{totals['excluded_synthetic']} signal(s) are synthetic fixtures "
+                        "(fictional teams/prices) and can never settle, so they are excluded "
+                        "rather than counted as zero.")
+        return " ".join(bits)
+    best = next((s for s in strategies if s["rankable"] and (s["roi"] or 0) > 0), None)
+    roi = totals["roi"]
+    word = "made" if (total_pnl := totals["pnl_usd"] or 0) >= 0 else "lost"
+    parts = [
+        f"Across {totals['resolved']} signals with a verified outcome, one contract each "
+        f"held to settlement {word} **${abs(total_pnl):.2f}** on "
+        f"**${totals['staked_usd']:.2f}** staked — ROI **{roi * 100:+.1f}%** "
+        f"(win rate {totals['win_rate'] * 100:.1f}%, p={totals['p_value']})."
+    ]
+    if best:
+        parts.append(f"Best rankable strategy: `{best['group']}` at ROI "
+                     f"{best['roi'] * 100:+.1f}% on n={best['n']}.")
+    else:
+        parts.append("No strategy has both ≥30 settled signals and a positive, statistically "
+                     "significant ROI — so there is no defensible \"best strategy\" yet, only "
+                     "directional hints ranked below.")
+    if totals["pending"]:
+        parts.append(f"{totals['pending']} more signal(s) are pending settlement and will "
+                     "enter this ranking automatically.")
+    return " ".join(parts)
+
+
+# ---------------------------------------------------------------------------
+# build
+# ---------------------------------------------------------------------------
+def build(db_path: str | Path = DEFAULT_DB,
+          finals_db_path: str | Path | None = DEFAULT_FINALS_DB,
+          sources: tuple[str, ...] = DEFAULT_SOURCES,
+          top_signals: int = 15,
+          conn: sqlite3.Connection | None = None) -> dict:
+    """Compute the ROI payload.
+
+    ``conn`` lets the dashboard reuse its already-open connection instead of
+    opening a second one. Every query in this module is a SELECT, so passing a
+    read-write connection does not weaken the read-only guarantee; when no
+    connection is supplied (the CLI path) the DB is opened ``mode=ro``.
+    """
+    db_sha: str | None = None
+    owned = None
+    if conn is None:
+        db_path = Path(db_path)
+        if not db_path.exists():
+            raise FileNotFoundError(f"canonical DB not found: {db_path}")
+        owned = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        owned.row_factory = sqlite3.Row
+        db_sha = sha256_file(db_path)
+        conn = owned
+    else:
+        db_path = Path("<open connection>")
+    try:
+        signals = load_universe(conn)
+        use_finals = "finals" in sources and finals_db_path and Path(finals_db_path).exists()
+        ctx = build_settlement_index(conn, Path(finals_db_path) if use_finals else None,
+                                     want_finals=bool(use_finals))
+        effective_sources = ("resolutions", "finals") if use_finals else ("resolutions",)
+        rows = classify(signals, ctx, sources=effective_sources)
+        market_counts = {
+            "markets": conn.execute("SELECT COUNT(*) FROM markets").fetchone()[0],
+            "market_resolutions": conn.execute(
+                "SELECT COUNT(*) FROM market_resolutions").fetchone()[0],
+            "price_ticks": conn.execute("SELECT COUNT(*) FROM price_ticks").fetchone()[0],
+        }
+        resolutions_by_category = {
+            (r["category"] or "Other"): r["n"] for r in conn.execute(
+                "SELECT category, COUNT(*) n FROM market_resolutions GROUP BY category")}
+    finally:
+        if owned is not None:
+            owned.close()
+
+    resolved = [r for r in rows if r["bucket"] == BUCKET_RESOLVED]
+    pending = [r for r in rows if r["bucket"] == BUCKET_PENDING]
+    synthetic = [r for r in rows if r["bucket"] == BUCKET_SYNTHETIC]
+    lookahead = [r for r in rows if r["bucket"] == BUCKET_LOOKAHEAD]
+    bad = [r for r in rows if r["bucket"] == BUCKET_BAD]
+
+    totals = stats(resolved)
+    calib = calibration(resolved)
+    totals["calibration"] = calib
+    totals["signals_total"] = len(rows)
+    totals["resolved"] = len(resolved)
+    totals["pending"] = len(pending)
+    totals["excluded_synthetic"] = len(synthetic)
+    totals["excluded_lookahead"] = len(lookahead)
+    totals["excluded_bad_data"] = len(bad)
+
+    strategies = _ranked(_group(resolved, lambda r: r.get("strategy_id") or "UNKNOWN"))
+    by_gate_count = _ranked(_group(
+        resolved, lambda r: f"{r['gates_passed']}/{r['gates_total'] or 10}"))
+    by_decision = _ranked(_group(resolved, lambda r: r.get("decision") or "UNKNOWN"))
+    by_category = _ranked(_group(resolved, lambda r: r.get("category") or "UNKNOWN"))
+    by_price_band = sorted(_group(resolved, lambda r: _price_band(float(r["price_usd"]))),
+                           key=lambda r: r["group"])
+    by_side = _ranked(_group(resolved, lambda r: (r.get("side") or "yes").lower()))
+    by_source = _ranked(_group(resolved, lambda r: r.get("resolution_source") or "UNKNOWN"))
+    by_strategy_gate = _ranked(_group(
+        resolved,
+        lambda r: f"{r.get('strategy_id') or 'UNKNOWN'} | "
+                  f"{r['gates_passed']}/{r['gates_total'] or 10}"))
+
+    for r in resolved:  # per-signal ROI = net PnL / (price + fee), one contract
+        r["signal_roi"] = round(r["pnl_usd"] / r["stake_usd"], 6) if r["stake_usd"] else 0.0
+    sig_by_cat: dict[str, dict] = {}
+    for r in rows:
+        cat = r.get("category") or "UNKNOWN"
+        c = sig_by_cat.setdefault(cat, {"category": cat, "signals": 0, "resolved": 0,
+                                        "pending": 0, "excluded": 0})
+        c["signals"] += 1
+        if r["bucket"] == BUCKET_RESOLVED:
+            c["resolved"] += 1
+        elif r["bucket"] == BUCKET_PENDING:
+            c["pending"] += 1
+        else:
+            c["excluded"] += 1
+    category_coverage = []
+    for cat in sorted(set(resolutions_by_category) | set(sig_by_cat)):
+        sig = sig_by_cat.get(cat, {"signals": 0, "resolved": 0, "pending": 0, "excluded": 0})
+        category_coverage.append({
+            "category": cat,
+            "settled_markets_in_db": resolutions_by_category.get(cat, 0),
+            "signals": sig["signals"],
+            "resolved": sig["resolved"],
+            "pending": sig["pending"],
+            "excluded": sig["excluded"],
+            "coverage_gap": ("no signals" if sig["signals"] == 0 else
+                             ("scored" if sig["resolved"] > 0 else
+                              ("pending only" if sig["pending"] > 0 else "excluded only"))),
+        })
+    category_coverage.sort(key=lambda c: (-c["settled_markets_in_db"], c["category"]))
+    totals["resolved_pct_of_eligible"] = round(
+        100.0 * len(resolved) / max(1, len(resolved) + len(pending)), 2)
+    totals["category_coverage"] = category_coverage
+
+    ranked_signals = sorted(resolved, key=lambda r: (-r["signal_roi"], r["id"]))
+    signal_rows = [{
+        "signal_id": r["id"], "ticker": r.get("ticker"), "strategy_id": r.get("strategy_id"),
+        "category": r.get("category"), "side": r.get("side"),
+        "decision": r.get("decision"), "gates_passed": r["gates_passed"],
+        "gates_total": r["gates_total"], "price_usd": r["price_usd"],
+        "fee_usd": r["fee_usd"], "won": r["won"], "pnl_usd": r["pnl_usd"],
+        "stake_usd": r["stake_usd"],
+        "roi": round(r["pnl_usd"] / r["stake_usd"], 4) if r["stake_usd"] else None,
+        "model_prob": r.get("model_prob"), "market_prob": r.get("market_prob"),
+        "evidence_ts": r.get("evidence_ts"), "resolution_source": r.get("resolution_source"),
+        "signal_ts": r.get("ts"),
+    } for r in ranked_signals]
+
+    queue_map: dict[str, dict] = {}
+    for r in pending:
+        cat = r.get("category") or "UNKNOWN"
+        q = queue_map.setdefault(cat, {"group": cat, "n": 0, "next_close_time": None,
+                                       "earliest_signal_ts": None})
+        q["n"] += 1
+        close = r.get("close_time")
+        if close and (q["next_close_time"] is None or close < q["next_close_time"]):
+            q["next_close_time"] = close
+        ts = r.get("ts")
+        if ts is not None and (q["earliest_signal_ts"] is None
+                               or ts < q["earliest_signal_ts"]):
+            q["earliest_signal_ts"] = ts
+    queue = sorted(queue_map.values(), key=lambda q: (-q["n"], q["group"]))
+    exclusion_breakdown = {}
+    for r in synthetic + lookahead + bad:
+        key = r.get("exclusion_reason") or "unknown"
+        exclusion_breakdown[key] = exclusion_breakdown.get(key, 0) + 1
+    pending_reasons = {}
+    for r in pending:
+        key = r.get("exclusion_reason") or "unknown"
+        pending_reasons[key] = pending_reasons.get(key, 0) + 1
+
+    input_fp = fingerprint({
+        "module": MODULE_VERSION,
+        "sources": list(effective_sources),
+        "signals": [{"id": r["id"], "bucket": r["bucket"],
+                     "resolve_status": r.get("resolve_status"),
+                     "price_usd": r.get("price_usd") if r["bucket"] == BUCKET_RESOLVED else None,
+                     "won": r.get("won") if r["bucket"] == BUCKET_RESOLVED else None,
+                     "resolution_source": r.get("resolution_source"),
+                     "evidence_ts": r.get("evidence_ts")}
+                    for r in sorted(rows, key=lambda r: r["id"])],
+    })
+    result_fp = fingerprint({
+        "totals": {k: totals[k] for k in ("n", "wins", "losses", "staked_usd", "pnl_usd",
+                                          "roi", "ev_per_contract", "t_stat", "p_value",
+                                          "max_drawdown_usd", "win_rate")},
+        "strategies": [{k: s[k] for k in ("group", "n", "roi", "pnl_usd", "verdict")}
+                       for s in strategies],
+        "by_gate_count": [{k: s[k] for k in ("group", "n", "roi", "pnl_usd")}
+                          for s in by_gate_count],
+        "by_decision": [{k: s[k] for k in ("group", "n", "roi", "pnl_usd")}
+                        for s in by_decision],
+        "signals": [[r["signal_id"], r["pnl_usd"], r["price_usd"]] for r in signal_rows],
+        "calibration": calib,
+        "gate_edges": [[g["gate"], g["roi_edge_when_passed"]] for g in gate_diagnostics(resolved)],
+    })
+
+    payload = {
+        "module": MODULE_VERSION,
+        "generated_at": utc_stamp(),
+        "db": {
+            "path": str(db_path),
+            "sha256": db_sha,
+            "counts": market_counts,
+            "opened": "read-only (mode=ro)" if db_sha else
+                      "caller-supplied connection (SELECT-only)",
+        },
+        "finals_db_used": str(finals_db_path) if use_finals else None,
+        "resolution_sources": list(effective_sources),
+        "method": {
+            "metric": "1 contract at the recorded signal price, held to verified "
+                      "settlement, net of the published Kalshi taker fee",
+            "stake_usd": "price + taker fee per contract",
+            "roi": "total net PnL / total stake",
+            "significance": "two-sided normal p-value on the per-signal net PnL mean",
+            "min_n_ranked": MIN_N_RANKED,
+            "min_n_directional": MIN_N_DIRECTIONAL,
+            "resolver": "settlement_replay sh5b82e809 (S1 Kalshi resolution > S3 "
+                        "main-DB verified final > S2 ESPN finals DB, lookahead-guarded)",
+        },
+        "reproduce": {
+            "command": "python3 -m savehumanity.roi_rank --verify",
+            "input_fingerprint": input_fp,
+            "result_fingerprint": result_fp,
+        },
+        "totals": totals,
+        "headline": _headline(totals, strategies),
+        "rankings": {
+            "strategies": strategies,
+            "by_gate_count": by_gate_count,
+            "by_decision": by_decision,
+            "by_category": by_category,
+            "by_price_band": by_price_band,
+            "by_side": by_side,
+            "by_resolution_source": by_source,
+            "by_strategy_and_gate_count": by_strategy_gate,
+            "signals": signal_rows[:top_signals],
+            "signals_worst": signal_rows[-top_signals:][::-1] if signal_rows else [],
+        },
+        "gate_diagnostics": gate_diagnostics(resolved),
+        "category_coverage": category_coverage,
+        "pending_queue": queue,
+        "pending_reasons": pending_reasons,
+        "exclusions": exclusion_breakdown,
+    }
+    payload["recommendations"] = recommendations(payload)
+    return payload
+
+
+# ---------------------------------------------------------------------------
+# rendering
+# ---------------------------------------------------------------------------
+def _pct(v) -> str:
+    return "—" if v is None else f"{v * 100:+.1f}%"
+
+
+def _money(v) -> str:
+    """Signed money for P&L-style values."""
+    return "—" if v is None else f"${v:+.2f}"
+
+
+def _usd(v) -> str:
+    """Unsigned money for stake/notional-style values."""
+    return "—" if v is None else f"${v:,.2f}"
+
+
+def _num(v, digits=3) -> str:
+    return "—" if v is None else f"{v:.{digits}g}"
+
+
+def _table(headers: list[str], data: list[list]) -> list[str]:
+    if not data:
+        return ["_No rows._", ""]
+    out = ["| " + " | ".join(headers) + " |",
+           "|" + "|".join("---" for _ in headers) + "|"]
+    out += ["| " + " | ".join(str(c) for c in row) + " |" for row in data]
+    out.append("")
+    return out
+
+
+def _group_table(rows: list[dict], label: str, show_rank: bool = True) -> list[str]:
+    data = []
+    for r in rows:
+        lo, hi = r["win_rate_ci"]
+        row = []
+        if show_rank:
+            row.append(r.get("rank", "—"))
+        row += [
+            f"`{r['group']}`", r["n"], f"{r['wins']}/{r['losses']}",
+            f"{r['win_rate'] * 100:.1f}%" if r["win_rate"] is not None else "—",
+            f"[{lo * 100:.0f}–{hi * 100:.0f}%]" if lo is not None else "—",
+            _money(r["pnl_usd"]), _usd(r["staked_usd"]), _pct(r["roi"]),
+            _num(r["p_value"]), r["verdict"],
+        ]
+        data.append(row)
+    headers = (["Rank"] if show_rank else []) + [
+        label, "Signals", "W/L", "Win rate", "95% CI", "Net P&L",
+        "Staked", "ROI", "p", "Verdict"]
+    return _table(headers, data)
+
+
+def recommendations(payload: dict) -> list[dict]:
+    """Rule-based, evidence-carrying next experiments.
+
+    Every rule fires only when the sample can support it, states the numbers it
+    read, and is explicitly PROPOSED: no frozen pre-registration, threshold or
+    staking rule is changed by this function. It writes nothing anywhere.
+    """
+    t = payload["totals"]
+    recs: list[dict] = []
+
+    def add(rule: str, finding: str, proposal: str, strength: str) -> None:
+        recs.append({"rule": rule, "finding": finding, "proposal": proposal,
+                     "evidence_strength": strength, "status": "PROPOSED (nothing changed)"})
+
+    resolved = t["resolved"]
+    if resolved == 0:
+        add("no_data", "No signal has a verified outcome yet.",
+            "Prioritise resolution coverage (backfill workflow) before any threshold work.",
+            "n/a")
+        return recs
+
+    if t["pending"] >= resolved:
+        add("sample_is_the_constraint",
+            f"{t['pending']} signals are pending versus {resolved} resolved; "
+            f"coverage is {t['resolved_pct_of_eligible']}% of the scoreable universe.",
+            "Run the resolution backfill on a schedule (it is read-only) and do not tune "
+            "thresholds until resolved n at least doubles — tuning at this n is overfitting.",
+            "structural")
+
+    calib = t.get("calibration") or {}
+    if calib.get("model_beat_market") and (t["roi"] is not None and t["roi"] < 0):
+        add("edge_eaten_by_cost",
+            f"The model beats the market on Brier ({calib['brier_model']:.4f} vs "
+            f"{calib['brier_market']:.4f}) and log-loss ({calib['logloss_model']:.4f} vs "
+            f"{calib['logloss_market']:.4f}), yet net ROI is {t['roi'] * 100:+.1f}%.",
+            "Test an entry rule that pays no more than the model's fair value (limit below "
+            "the ask) instead of crossing the spread; measure with the same 1-contract "
+            "metric before changing any pre-registration.",
+            "strong" if resolved >= 30 else "directional")
+
+    for g in payload["gate_diagnostics"]:
+        if (g["roi_edge_when_passed"] is not None and g["roi_edge_when_passed"] <= -0.10
+                and g["n_passed"] >= 10 and g["n_failed"] >= 10):
+            add("counterproductive_gate",
+                f"`{g['gate']}` passed {g['n_passed']}× at ROI "
+                f"{g['passed']['roi'] * 100:+.1f}% and failed {g['n_failed']}× at ROI "
+                f"{g['failed']['roi'] * 100:+.1f}% (edge "
+                f"{g['roi_edge_when_passed'] * 100:+.1f} pts).",
+                f"Pre-register a variant that gates `{g['gate']}` differently (or drops it) "
+                "as a NEW strategy id — research only, never by editing the frozen spec.",
+                "directional" if resolved < 100 else "strong")
+        if (g["roi_edge_when_passed"] is not None and g["roi_edge_when_passed"] >= 0.10
+                and g["n_passed"] >= 10):
+            add("effective_gate",
+                f"`{g['gate']}` shows a {g['roi_edge_when_passed'] * 100:+.1f} pt ROI edge "
+                f"across {g['n_passed']} passes / {g['n_failed']} fails.",
+                f"Keep `{g['gate']}` as a hard requirement and re-measure at n>=100; if the "
+                "edge survives, tighten its threshold under a new strategy id.",
+                "directional" if resolved < 100 else "strong")
+        if g["n_failed"] == 0 and g["n_passed"] >= 10:
+            add("untested_gate",
+                f"`{g['gate']}` passed on every resolved signal, so its ROI contribution is "
+                "unmeasured.",
+                "Log the gate's raw value alongside its pass/fail so a future run can test "
+                "the threshold, rather than assuming it protects anything.",
+                "structural")
+
+    bet = next((r for r in payload["rankings"]["by_decision"] if r["group"] == "BET"), None)
+    rej = next((r for r in payload["rankings"]["by_decision"] if r["group"] == "REJECT"), None)
+    if bet and rej and bet["roi"] is not None and rej["roi"] is not None:
+        delta = bet["roi"] - rej["roi"]
+        if delta > 0.10 and bet["n"] >= 10:
+            add("filter_adds_value",
+                f"BET ROI {bet['roi'] * 100:+.1f}% (n={bet['n']}) versus REJECT "
+                f"{rej['roi'] * 100:+.1f}% (n={rej['n']}) — a {delta * 100:+.1f} pt gap.",
+                "Keep the current gate floor; the filter is separating outcomes. Re-run a "
+                "paired test (same events, both arms) before claiming significance.",
+                "directional")
+        elif delta < -0.10 and rej["n"] >= 10:
+            add("filter_inverted",
+                f"BET ROI {bet['roi'] * 100:+.1f}% is BELOW REJECT {rej['roi'] * 100:+.1f}%; "
+                "the filter is selecting worse outcomes on this sample.",
+                "Treat this as a P0 research question: audit which gate admits the losing "
+                "BETs before placing further demo orders under this strategy id.",
+                "directional")
+
+    for band in payload["rankings"]["by_price_band"]:
+        if (band["roi"] is not None and band["roi"] <= -0.30 and band["n"] >= 10):
+            add("price_floor_candidate",
+                f"Entries in `{band['group']}` returned ROI {band['roi'] * 100:+.1f}% over "
+                f"n={band['n']}.",
+                "Pre-register a minimum entry price (e.g. $0.10) as a separate strategy "
+                "variant and compare on the same events; do not edit the live spec.",
+                "directional")
+
+    if not recs:
+        add("no_actionable_signal",
+            f"With {resolved} resolved signals no rule crossed its evidence bar.",
+            "Keep collecting; re-run this ranking after the next settlement batch.",
+            "n/a")
+    return recs
+
+
+def trend_vs_previous(payload: dict, history_path: str | Path | None = None) -> dict | None:
+    """Compare this run with the most recent *different* published snapshot."""
+    hist = _read_history(Path(history_path) if history_path is not None else None)
+    prev = None
+    for h in reversed(hist):
+        if h.get("result_fingerprint") != payload["reproduce"]["result_fingerprint"]:
+            prev = h
+            break
+    if prev is None:
+        return None
+    cur = payload["totals"]
+    return {
+        "previous_generated_at": prev.get("generated_at"),
+        "resolved_delta": (cur["resolved"] or 0) - (prev.get("resolved") or 0),
+        "pnl_delta_usd": round((cur["pnl_usd"] or 0.0) - (prev.get("pnl_usd") or 0.0), 4),
+        "roi_previous": prev.get("roi"),
+        "roi_current": cur["roi"],
+        "win_rate_previous": prev.get("win_rate"),
+    }
+
+
+def render_markdown(payload: dict, trend: dict | None = None) -> str:
+    t = payload["totals"]
+    lines: list[str] = []
+    lines += [
+        "# SIGNAL ROI RANKING — the simple version",
+        "",
+        f"**Bottom line.** {payload['headline']}",
+        "",
+        f"_Generated {payload['generated_at']} by `savehumanity/roi_rank.py` "
+        f"({payload['module']}). Inputs: `{payload['db']['path']}` "
+        f"SHA-256 `{(payload['db']['sha256'] or 'n/a')[:16]}…`, "
+        f"opened **{payload['db']['opened']}**. "
+        f"Result fingerprint `{payload['reproduce']['result_fingerprint'][:16]}…`._",
+        "",
+        "## 1. How to read this in 60 seconds",
+        "",
+        "| Term | What it means on this page |",
+        "|---|---|",
+        "| **Signal** | One stored model recommendation: a ticker, a side, a price, a model "
+        "probability, and the 10 validation-gate results. |",
+        "| **ROI** | Net P&L ÷ money staked, for **one contract at the recorded price, held "
+        "to verified settlement, net of the published taker fee**. Same rule for every row, "
+        "so rows are comparable. |",
+        "| **n** | Resolved signals in the row. `n` is never hidden and never guessed. |",
+        "| **p** | Two-sided p-value. p<0.05 means the result is unlikely to be pure luck "
+        "*if* the sample is the only evidence. |",
+        "| **Verdict** | Plain-English label. `NO EVIDENCE` = too few resolved signals to "
+        "say anything. `DIRECTIONAL` = hint only. `RANKED` = ≥30 resolved signals. |",
+        "| **PENDING** | The event has not settled yet. These are a queue, not a zero. |",
+        "",
+        "One-line intuition: **a win pays `1 − price`, a loss costs `price`, and the fee is "
+        "`0.07 × price × (1 − price)` per contract.** Everything below is that arithmetic, "
+        "grouped different ways.",
+        "",
+        "## 2. The book, in one row",
+        "",
+    ]
+    lines += _table(
+        ["Resolved signals", "W / L", "Win rate", "Net P&L", "Staked", "ROI", "p",
+         "Max drawdown", "Verdict"],
+        [[t["resolved"], f"{t['wins']}/{t['losses']}",
+          f"{t['win_rate'] * 100:.1f}%" if t["win_rate"] is not None else "—",
+          _money(t["pnl_usd"]), _usd(t["staked_usd"]), _pct(t["roi"]),
+          _num(t["p_value"]), _usd(t["max_drawdown_usd"]), t["verdict"]]])
+
+    lines += [
+        f"Universe: **{t['signals_total']} stored signals** → **{t['resolved']} resolved** "
+        f"(scored), **{t['pending']} pending** (waiting on events), "
+        f"**{t['excluded_synthetic']} excluded as synthetic fixtures**, "
+        f"**{t['excluded_lookahead']} excluded for lookahead**, "
+        f"**{t['excluded_bad_data']} excluded for bad data**.",
+        "",
+    ]
+    c = t.get("calibration") or {}
+    if c.get("n"):
+        lines += [
+            "### 2.1 Did the model beat the price?",
+            "",
+            "_The model's probability and the market's probability, both scored against what "
+            "actually happened. `Edge vs market` = realized win rate minus mean market-implied "
+            "probability; positive means the disagreement with the price was right._",
+            "",
+        ]
+        lines += _table(
+            ["Resolved n", "Mean model prob", "Mean market prob", "Realized win rate",
+             "Edge vs market", "Brier model", "Brier market", "Log-loss model",
+             "Log-loss market", "Model beat market?"],
+            [[c["n"],
+              f"{c['mean_model_prob'] * 100:.1f}%" if c["mean_model_prob"] is not None else "—",
+              f"{c['mean_market_prob'] * 100:.1f}%" if c["mean_market_prob"] is not None else "—",
+              f"{c['realized_win_rate'] * 100:.1f}%" if c["realized_win_rate"] is not None else "—",
+              f"{c['edge_vs_market'] * 100:+.1f} pts" if c["edge_vs_market"] is not None else "—",
+              f"{c['brier_model']:.4f}", f"{c['brier_market']:.4f}",
+              f"{c['logloss_model']:.4f}", f"{c['logloss_market']:.4f}",
+              "YES" if c.get("model_beat_market") else
+              ("NO" if c.get("model_beat_market") is not None else "—")]])
+    lines += [
+        "## 3. Strategies ranked by ROI",
+        "",
+        "_Ranked rows first (n ≥ 30). Everything else is a hint, not a ranking._",
+        "",
+    ]
+    lines += _group_table(payload["rankings"]["strategies"], "Strategy")
+
+    lines += ["## 4. Do the validation gates help? (ROI by gates passed)", "",
+              "_If gates work, ROI should rise with the number passed. This table is the "
+              "test._", ""]
+    lines += _group_table(payload["rankings"]["by_gate_count"], "Gates passed")
+
+    lines += ["## 5. Did the trade/no-trade filter make the right calls?", "",
+              "_`BET` rows are signals the system acted on; `REJECT` rows are the ones it "
+              "declined. Comparing their hypothetical ROI shows whether the filter added "
+              "value._", ""]
+    lines += _group_table(payload["rankings"]["by_decision"], "Decision")
+
+    lines += ["## 6. By category", ""]
+    lines += _group_table(payload["rankings"]["by_category"], "Category")
+
+    lines += ["## 7. Where the edge lives: ROI by entry price", "",
+              "_Cheap contracts are lottery tickets: a winner returns many multiples, a "
+              "loser costs the whole stake. This splits ROI by what was paid._", ""]
+    lines += _group_table(payload["rankings"]["by_price_band"], "Entry price band",
+                          show_rank=False)
+
+    lines += ["## 8. Side and resolution source", "",
+              "_Side sanity check, plus which resolver produced each outcome (S1 exchange "
+              "resolution vs S3/S2 finals). If ROI depended on the source, that would be a "
+              "red flag._", ""]
+    lines += ["### 8a. Held side", ""]
+    lines += _group_table(payload["rankings"]["by_side"], "Side")
+    lines += ["### 8b. Resolution source", ""]
+    lines += _group_table(payload["rankings"]["by_resolution_source"], "Source")
+
+    lines += ["## 9. Best individual signals by ROI", "",
+              "_Highest return per dollar staked. Note the bias: cheap winning longshots "
+              "always top this table, so read §2 (P&L) alongside it._", ""]
+    sig_rows = [[f"#{s['signal_id']}", f"`{s['ticker']}`", f"`{s['strategy_id']}`",
+                 s["gates_passed"], f"${s['price_usd']:.2f}",
+                 "WIN" if s["won"] else "LOSS", _money(s["pnl_usd"]), _pct(s["roi"])]
+                for s in payload["rankings"]["signals"]]
+    lines += _table(["Signal", "Ticker", "Strategy", "Gates", "Entry", "Outcome",
+                     "Net P&L", "ROI"], sig_rows)
+
+    lines += ["## 10. Worst individual signals by ROI", ""]
+    sig_rows = [[f"#{s['signal_id']}", f"`{s['ticker']}`", f"`{s['strategy_id']}`",
+                 s["gates_passed"], f"${s['price_usd']:.2f}",
+                 "WIN" if s["won"] else "LOSS", _money(s["pnl_usd"]), _pct(s["roi"])]
+                for s in payload["rankings"]["signals_worst"]]
+    lines += _table(["Signal", "Ticker", "Strategy", "Gates", "Entry", "Outcome",
+                     "Net P&L", "ROI"], sig_rows)
+
+    lines += ["## 11. Which single gates discriminate?", "",
+              "_`ROI edge` = ROI when the gate passed minus ROI when it failed. A gate near "
+              "zero is not adding information and is a candidate for redesign._", ""]
+    gate_rows = []
+    for g in payload["gate_diagnostics"]:
+        gate_rows.append([f"`{g['gate']}`", g["n_passed"],
+                          _pct(g["passed"]["roi"]), g["n_failed"],
+                          _pct(g["failed"]["roi"]), _pct(g["roi_edge_when_passed"]),
+                          g.get("note", "")])
+    lines += _table(["Gate", "Passed n", "ROI when passed", "Failed n",
+                     "ROI when failed", "ROI edge", "What the sample says"],
+                    gate_rows)
+
+    lines += ["## 12. Waiting in the queue (pending settlement)", "",
+              "_These will enter the ranking automatically once their events resolve. "
+              "Nothing here is scored as zero._", ""]
+    lines += _table(["Category", "Pending signals", "Next close (UTC)"],
+                    [[f"`{q['group']}`", q["n"], q.get("next_close_time") or "—"]
+                     for q in payload["pending_queue"]])
+    if payload["pending_reasons"]:
+        lines += ["Pending reasons: " + ", ".join(
+            f"`{k}` × {v}" for k, v in sorted(payload["pending_reasons"].items())), ""]
+
+    lines += ["## 13. What is excluded, and why", ""]
+    lines += _table(["Exclusion reason", "Signals"],
+                    [[f"`{k}`", v] for k, v in sorted(payload["exclusions"].items())])
+    lines += [
+        "### 13.0 Where signalled markets exist vs where settled markets exist",
+        "",
+        "_`Settled markets in DB` counts exchange resolutions the system has ingested, "
+        "whatever the category. A category with many settled markets but zero signals is "
+        "where research could expand next; a category with signals but zero resolved ones "
+        "is simply waiting on events._",
+        "",
+    ]
+    lines += _table(
+        ["Category", "Settled markets in DB", "Stored signals", "Resolved", "Pending",
+         "Excluded", "State"],
+        [[f"`{c['category']}`", c["settled_markets_in_db"], c["signals"], c["resolved"],
+          c["pending"], c["excluded"], c["coverage_gap"]]
+         for c in payload["category_coverage"]])
+
+    if trend:
+        lines += [
+            "## 13.1 Change since the previous snapshot",
+            "",
+            f"_Previous snapshot {trend['previous_generated_at']}._",
+            "",
+        ]
+        lines += _table(
+            ["Metric", "Previous", "Now", "Change"],
+            [["Resolved signals", (t["resolved"] or 0) - trend["resolved_delta"],
+              t["resolved"], f"{trend['resolved_delta']:+d}"],
+             ["Net P&L", _money((t["pnl_usd"] or 0.0) - trend["pnl_delta_usd"]),
+              _money(t["pnl_usd"]), _money(trend["pnl_delta_usd"])],
+             ["ROI", _pct(trend["roi_previous"]), _pct(t["roi"]),
+              _pct(None if (t["roi"] is None or trend["roi_previous"] is None)
+                   else t["roi"] - trend["roi_previous"])],
+             ["Win rate",
+              f"{trend['win_rate_previous'] * 100:.1f}%"
+              if trend["win_rate_previous"] is not None else "—",
+              f"{t['win_rate'] * 100:.1f}%" if t["win_rate"] is not None else "—",
+              "—"]])
+
+    lines += [
+        "## 14. Reproduce these exact numbers",
+        "",
+        "```bash",
+        "python3 -m savehumanity.roi_rank --verify   # recompute and diff fingerprints",
+        "python3 -m savehumanity.roi_rank            # rewrite report + JSON",
+        "```",
+        "",
+        f"- Input fingerprint: `{payload['reproduce']['input_fingerprint']}`",
+        f"- Result fingerprint: `{payload['reproduce']['result_fingerprint']}`",
+        f"- DB SHA-256: `{payload['db']['sha256'] or 'not available (in-process connection)'}`",
+        f"- Resolution sources in force: `{', '.join(payload['resolution_sources'])}`",
+        "- The analysis opens the DB **read-only**, uses no network, and has no random "
+        "component, so the same signals always yield the same fingerprints.",
+        "- `--verify` compares the two **fingerprints** (pass/fail). The DB file hash is "
+        "reported too but is informational: the canonical DB gains price ticks and ledger "
+        "rows between runs, so its bytes change while the ranked signals do not.",
+        "",
+        "## 15. Known limits of this page",
+        "",
+        "- Outcomes come from the frozen resolver, so a signal settles here exactly when it "
+        "settles there. Disagreement between the two would be a bug, not a nuance.",
+        "- 1-contract sizing answers \"is there edge?\", not \"what would the bankroll have "
+        "done?\" The staking-ladder answer lives in `reports/STRATEGY_LEADERBOARD.md`.",
+        "- Fees use the published taker schedule; maker fills would be cheaper, so net ROI "
+        "here is conservative for resting orders.",
+        "- ≥30 resolved signals is a low bar for significance. Treat `RANKED` as \"worth "
+        "another look\", never as a green light to scale.",
+        "- Unpaired comparisons (BET vs REJECT) are indicative only; a paired test is on the "
+        "next-session list.",
+        "",
+        "## 16. What this sample implies — next experiments (auto-generated)",
+        "",
+        "_Each row states the numbers it read and is **PROPOSED only**: no frozen "
+        "pre-registration, threshold or staking rule is changed by this page. Unsuccessful "
+        "experiments belong in `SUGGESTIONS_AND_CHANGES.md` with their result._",
+        "",
+    ]
+    rec_rows = [[i, f"`{r['rule']}`", r["finding"], r["proposal"], r["evidence_strength"]]
+                for i, r in enumerate(payload.get("recommendations") or [], 1)]
+    lines += _table(["#", "Rule", "What the data says", "Proposed next step", "Evidence"],
+                    rec_rows)
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# persistence + verify
+# ---------------------------------------------------------------------------
+def _read_history(path: Path | None = None) -> list[dict]:
+    path = Path(path) if path is not None else HISTORY
+    if not path.exists():
+        return []
+    out = []
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            out.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    return out
+
+
+def append_history(payload: dict, path: Path | None = None) -> bool:
+    """Append a compact snapshot; an unchanged result fingerprint never appends twice."""
+    path = Path(path) if path is not None else HISTORY
+    path.parent.mkdir(parents=True, exist_ok=True)
+    seen = {h.get("result_fingerprint") for h in _read_history(path)}
+    fp = payload["reproduce"]["result_fingerprint"]
+    if fp in seen:
+        return False
+    t = payload["totals"]
+    entry = {
+        "generated_at": payload["generated_at"],
+        "input_fingerprint": payload["reproduce"]["input_fingerprint"],
+        "result_fingerprint": fp,
+        "db_sha256": payload["db"]["sha256"],
+        "resolved": t["resolved"], "pending": t["pending"],
+        "pnl_usd": t["pnl_usd"], "staked_usd": t["staked_usd"], "roi": t["roi"],
+        "win_rate": t["win_rate"], "p_value": t["p_value"],
+        "strategies": [{"group": s["group"], "n": s["n"], "roi": s["roi"],
+                        "verdict": s["verdict"]}
+                       for s in payload["rankings"]["strategies"]],
+    }
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(entry, sort_keys=True) + "\n")
+    return True
+
+
+def write_outputs(payload: dict, json_path: str | Path = OUT_JSON,
+                  md_path: str | Path = OUT_MD,
+                  history_path: str | Path | None = None) -> dict:
+    json_path, md_path = Path(json_path), Path(md_path)
+    # History lives next to the payload unless told otherwise. This keeps a test
+    # or a dry run that writes to a temp directory from appending to the repo's
+    # real snapshot log (a pollution bug caught in this session's own test run).
+    history = (Path(history_path) if history_path is not None
+               else json_path.parent / "signal_roi_history.jsonl")
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    md_path.parent.mkdir(parents=True, exist_ok=True)
+    trend = trend_vs_previous(payload, history)
+    json_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    md_path.write_text(render_markdown(payload, trend), encoding="utf-8")
+    appended = append_history(payload, history)
+    return {"json": str(json_path), "markdown": str(md_path),
+            "history_appended": appended}
+
+
+def verify(json_path: str | Path = OUT_JSON,
+           db_path: str | Path = DEFAULT_DB,
+           finals_db_path: str | Path | None = DEFAULT_FINALS_DB) -> dict:
+    """Recompute from the DB and compare with the published payload.
+
+    The pass/fail contract is the two *fingerprints*: the exact signal rows
+    consumed (``input``) and the exact numbers produced (``result``). Those are
+    the claim "these numbers follow from this data".
+
+    ``db_sha256`` is reported but is NOT part of ``ok``. The canonical DB gains a
+    price tick every poll cycle and a ledger row every run, so its file hash
+    legitimately changes while the signals and their outcomes do not. Gating on
+    it would make verification fail for reasons that have nothing to do with the
+    ranking — a false negative that would train everyone to ignore the check.
+    """
+    json_path = Path(json_path)
+    if not json_path.exists():
+        return {"ok": False, "reason": f"published payload missing: {json_path}"}
+    published = json.loads(json_path.read_text())
+    fresh = build(db_path, finals_db_path,
+                  sources=tuple(published.get("resolution_sources") or DEFAULT_SOURCES))
+    fingerprints = {
+        "input_fingerprint": (published["reproduce"]["input_fingerprint"],
+                              fresh["reproduce"]["input_fingerprint"]),
+        "result_fingerprint": (published["reproduce"]["result_fingerprint"],
+                               fresh["reproduce"]["result_fingerprint"]),
+    }
+    db_check = (published["db"]["sha256"], fresh["db"]["sha256"])
+    return {
+        "ok": all(a == b for a, b in fingerprints.values()),
+        "checks": {k: {"published": a, "recomputed": b, "match": a == b}
+                   for k, (a, b) in fingerprints.items()},
+        "db_sha256": {
+            "published": db_check[0],
+            "recomputed": db_check[1],
+            "match": db_check[0] == db_check[1],
+            "note": ("informational: the DB gains ticks/ledger rows between runs; "
+                     "the fingerprints above are the pass/fail contract"),
+        },
+        "published_generated_at": published.get("generated_at"),
+        "module": MODULE_VERSION,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(
+        description="Rank signals by ROI — simple, reproducible, one command.")
+    ap.add_argument("--db", default=str(DEFAULT_DB), help="canonical SQLite DB")
+    ap.add_argument("--finals-db", default=str(DEFAULT_FINALS_DB),
+                    help="optional finals DB (ESPN) for the S2 resolver")
+    ap.add_argument("--json", default=str(OUT_JSON), help="payload output path")
+    ap.add_argument("--md", default=str(OUT_MD), help="markdown report output path")
+    ap.add_argument("--history", default=None,
+                    help="snapshot log path (default: alongside --json)")
+    ap.add_argument("--top", type=int, default=15, help="individual signals per table")
+    ap.add_argument("--no-finals", action="store_true",
+                    help="recompute with exchange resolutions only (S1)")
+    ap.add_argument("--verify", action="store_true",
+                    help="recompute and compare against the published payload")
+    ap.add_argument("--print", dest="print_md", action="store_true",
+                    help="print the markdown instead of writing files")
+    args = ap.parse_args(argv)
+
+    if args.verify:
+        result = verify(args.json, args.db, None if args.no_finals else args.finals_db)
+        print(json.dumps(result, indent=2, sort_keys=True))
+        if not result["ok"]:
+            print("REPRODUCTION MISMATCH", file=sys.stderr)
+            return 1
+        print("REPRODUCTION MATCH")
+        return 0
+
+    payload = build(args.db, None if args.no_finals else args.finals_db,
+                    sources=("resolutions",) if args.no_finals else DEFAULT_SOURCES,
+                    top_signals=args.top)
+    if args.print_md:
+        print(render_markdown(payload, trend_vs_previous(payload)))
+        return 0
+    written = write_outputs(payload, args.json, args.md, args.history)
+    t = payload["totals"]
+    print(f"{payload['headline']}")
+    print(f"resolved={t['resolved']} pending={t['pending']} "
+          f"roi={t['roi']} p={t['p_value']} -> {written['markdown']}")
+    print(f"result_fingerprint={payload['reproduce']['result_fingerprint']}")
+    return 0
+
+
+if __name__ == "__main__":  # pragma: no cover
+    raise SystemExit(main())
