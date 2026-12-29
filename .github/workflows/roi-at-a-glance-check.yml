@@ -1,0 +1,56 @@
+name: ROI at a glance — front-page reproducibility gate
+# Fails the build if the ROI tables at the top of the repository (README
+# "ROI at a glance" section and ROI_AT_A_GLANCE.md) drift from the committed
+# machine-readable payloads, or if any of the three reproduce commands ever
+# fail on a fresh checkout. Read-only; no Kalshi secrets required.
+on:
+  push:
+    paths:
+      - "ROI_AT_A_GLANCE.md"
+      - "README.md"
+      - "reports/ROI_BOTTOM_LINE.md"
+      - "reports/SIGNAL_ROI_RANKING.md"
+      - "reports/ROI_ANALYSIS.md"
+      - "reports/ROI_RANKING.md"
+      - "data/roi/**"
+      - "data/roi_rankings__sh6cae3694.json"
+      - "data/signal_roi_rankings__sh6cae3694.csv"
+      - "savehumanity/signal_roi.py"
+      - "savehumanity/roi_rank.py"
+      - "savehumanity/roi_rank__sh6cae3694.py"
+      - "tests/test_roi_at_a_glance__sh4e8a17c2.py"
+      - ".github/workflows/roi-at-a-glance-check.yml"
+  pull_request:
+    paths:
+      - "ROI_AT_A_GLANCE.md"
+      - "README.md"
+      - "reports/ROI_*.md"
+      - "data/roi/**"
+      - "data/roi_rankings__sh6cae3694.json"
+      - "data/signal_roi_rankings__sh6cae3694.csv"
+      - "savehumanity/signal_roi.py"
+      - "savehumanity/roi_rank.py"
+      - "savehumanity/roi_rank__sh6cae3694.py"
+      - "tests/test_roi_at_a_glance__sh4e8a17c2.py"
+      - ".github/workflows/roi-at-a-glance-check.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  roi-glance-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: One-contract ranking reproduces
+        run: python -m savehumanity.signal_roi --verify
+      - name: Flat-stake ranking reproduces from snapshot
+        run: python -m savehumanity.roi_rank rank --check
+      - name: Ladder-replay report reproduces
+        run: python -m savehumanity.roi_rank__sh6cae3694 --check
+      - name: Front-page tables match committed payloads
+        run: python -m pytest tests/test_roi_at_a_glance__sh4e8a17c2.py tests/test_roi_rank__sh6cae3694.py -q
