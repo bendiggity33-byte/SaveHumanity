@@ -1,0 +1,235 @@
+match_id,sport,league,season,date,start_time_utc,home,away,home_score,away_score,result,open_home,open_draw,open_away,close_home,close_draw,close_away,open_prob_home,close_prob_home,close_prob_draw,close_prob_away,margin_pct,prob_move_pts,favorite,favorite_won
+80z4Sb8C,Soccer,Scottish Premiership,2024-2025,2024-08-03,2024-08-03T11:30:00Z,Hearts,Rangers,0,0,draw,4.52,3.89,1.7,4.56,4.32,1.71,0.2074,0.2118,0.2235,0.5647,3.56,0.43,away,False
+4STCQxwP,Soccer,Scottish Premiership,2024-2025,2024-08-03,2024-08-03T14:00:00Z,Motherwell,Ross County,0,0,draw,2.01,3.37,3.73,2.32,3.24,3.4,0.4683,0.4169,0.2986,0.2845,3.38,-5.14,home,False
+hO8MptOt,Soccer,Scottish Premiership,2024-2025,2024-08-04,2024-08-04T12:30:00Z,Dundee Utd,Dundee FC,2,2,draw,2.43,3.29,2.9,2.49,3.16,3.18,0.3881,0.389,0.3065,0.3046,3.25,0.08,home,False
+M30wsbN5,Soccer,Scottish Premiership,2024-2025,2024-08-04,2024-08-04T14:00:00Z,St. Mirren,Hibernian,3,0,home,2.45,3.14,2.99,2.76,3.34,2.69,0.3847,0.3506,0.2897,0.3597,3.35,-3.41,away,False
+EwcVrKhg,Soccer,Scottish Premiership,2024-2025,2024-08-04,2024-08-04T15:30:00Z,Celtic,Kilmarnock,4,0,home,1.17,7.36,12.55,1.12,10.17,21.8,0.7986,0.861,0.0948,0.0442,3.71,6.24,home,True
+IVgnuxhI,Soccer,Scottish Premiership,2024-2025,2024-08-05,2024-08-05T19:00:00Z,St Johnstone,Aberdeen,1,2,away,3.35,3.21,2.22,4.14,3.7,1.91,0.2815,0.2333,0.261,0.5057,3.54,-4.82,away,True
+A3wBwpYA,Soccer,Scottish Premiership,2024-2025,2024-08-10,2024-08-10T14:00:00Z,Ross County,Dundee Utd,1,1,draw,2.35,3.16,3.14,3.39,3.52,2.2,0.4013,0.2854,0.2749,0.4398,3.36,-11.59,away,False
+llk2u63b,Soccer,Scottish Premiership,2024-2025,2024-08-10,2024-08-10T14:00:00Z,Rangers,Motherwell,2,1,home,1.13,8.94,14.41,1.18,7.93,14.32,0.83,0.8122,0.1209,0.0669,4.34,-1.78,home,True
+G25rLyIq,Soccer,Scottish Premiership,2024-2025,2024-08-10,2024-08-10T16:30:00Z,Dundee FC,Hearts,3,1,home,3.14,3.51,2.18,3.06,3.64,2.32,0.2999,0.3165,0.2661,0.4174,3.26,1.66,away,False
+A1biJFnd,Soccer,Scottish Premiership,2024-2025,2024-08-11,2024-08-11T11:30:00Z,Hibernian,Celtic,0,2,away,6.73,4.67,1.41,9.04,5.99,1.3,0.1386,0.1057,0.1595,0.7348,4.68,-3.29,away,True
+jqhfwGMU,Soccer,Scottish Premiership,2024-2025,2024-08-11,2024-08-11T14:00:00Z,Aberdeen,St. Mirren,3,1,home,2.0,3.27,3.91,1.72,3.85,5.13,0.471,0.5612,0.2507,0.1881,3.61,9.02,home,True
+tOofsSYo,Soccer,Scottish Premiership,2024-2025,2024-08-11,2024-08-11T14:00:00Z,Kilmarnock,St Johnstone,0,3,away,1.76,3.42,4.85,1.61,4.13,5.76,0.5326,0.599,0.2335,0.1674,3.69,6.64,home,False
+6mrfwyvS,Soccer,Scottish Premiership,2024-2025,2024-08-24,2024-08-24T14:00:00Z,Hibernian,Dundee FC,2,2,draw,2.09,3.83,3.11,2.08,3.75,3.58,0.4509,0.4682,0.2597,0.272,2.68,1.73,home,False
+bNvnuc9F,Soccer,Scottish Premiership,2024-2025,2024-08-24,2024-08-24T14:00:00Z,Dundee Utd,St Johnstone,2,0,home,1.98,3.5,3.69,1.76,3.85,4.83,0.4757,0.549,0.251,0.2,3.5,7.33,home,True
+xxIYVhW1,Soccer,Scottish Premiership,2024-2025,2024-08-24,2024-08-24T14:00:00Z,Rangers,Ross County,6,0,home,1.23,6.21,9.73,1.16,8.4,16.98,0.755,0.8289,0.1145,0.0566,4.0,7.39,home,True
+hp0LgdO8,Soccer,Scottish Premiership,2024-2025,2024-08-25,2024-08-25T11:00:00Z,St. Mirren,Celtic,0,3,away,8.38,5.51,1.3,13.94,6.68,1.22,0.1115,0.0689,0.1438,0.7873,4.11,-4.26,away,True
+2eowsJv3,Soccer,Scottish Premiership,2024-2025,2024-08-25,2024-08-25T14:00:00Z,Aberdeen,Kilmarnock,2,0,home,1.66,4.03,4.59,1.79,3.56,5.14,0.5638,0.5402,0.2716,0.1881,3.41,-2.36,home,True
+jLJQXE1k,Soccer,Scottish Premiership,2024-2025,2024-08-25,2024-08-25T14:00:00Z,Motherwell,Hearts,3,1,home,2.76,3.33,2.52,3.23,3.31,2.37,0.342,0.2995,0.2923,0.4082,3.37,-4.25,away,False
+MwXA4DxR,Soccer,Scottish Premiership,2024-2025,2024-08-31,2024-08-31T14:00:00Z,St Johnstone,Motherwell,1,2,away,2.86,3.18,2.52,3.22,3.32,2.37,0.3296,0.3004,0.2914,0.4082,3.37,-2.91,away,True
+pru0nEGr,Soccer,Scottish Premiership,2024-2025,2024-08-31,2024-08-31T14:00:00Z,Dundee FC,St. Mirren,2,2,draw,2.24,3.29,3.22,2.35,3.36,3.22,0.4208,0.4117,0.2879,0.3004,3.37,-0.91,home,False
+QBw26Z7E,Soccer,Scottish Premiership,2024-2025,2024-08-31,2024-08-31T16:45:00Z,Ross County,Aberdeen,0,1,away,3.16,3.49,2.18,4.43,3.63,1.87,0.2981,0.2179,0.2659,0.5162,3.6,-8.02,away,True
+QcbTizgL,Soccer,Scottish Premiership,2024-2025,2024-09-01,2024-09-01T11:30:00Z,Celtic,Rangers,3,0,home,1.74,4.17,4.02,1.67,4.12,5.12,0.5405,0.5775,0.2341,0.1884,3.68,3.7,home,True
+b5oGrWF7,Soccer,Scottish Premiership,2024-2025,2024-09-01,2024-09-01T14:00:00Z,Kilmarnock,Hibernian,1,1,draw,2.48,3.36,2.78,2.66,3.26,2.86,0.3802,0.3642,0.2971,0.3387,3.23,-1.6,home,False
+xjc7phoe,Soccer,Scottish Premiership,2024-2025,2024-09-01,2024-09-01T14:00:00Z,Hearts,Dundee Utd,0,1,away,1.79,4.11,3.79,1.92,3.73,4.06,0.5242,0.5031,0.259,0.2379,3.52,-2.11,home,False
+I9Itai0l,Soccer,Scottish Premiership,2024-2025,2024-09-14,2024-09-14T14:00:00Z,Aberdeen,Motherwell,2,1,home,1.72,3.68,4.68,1.7,3.76,5.45,0.545,0.5669,0.2563,0.1768,3.77,2.19,home,True
+QXExJCiK,Soccer,Scottish Premiership,2024-2025,2024-09-14,2024-09-14T14:00:00Z,Hibernian,St Johnstone,2,0,home,1.67,3.89,4.76,1.59,4.28,5.71,0.5618,0.6061,0.2252,0.1688,3.77,4.43,home,True
+dG58DjFs,Soccer,Scottish Premiership,2024-2025,2024-09-14,2024-09-14T14:00:00Z,Ross County,Dundee FC,2,0,home,2.43,3.61,2.69,2.9,3.55,2.46,0.3881,0.3338,0.2727,0.3935,3.3,-5.43,away,False
+jFbHBUqf,Soccer,Scottish Premiership,2024-2025,2024-09-14,2024-09-14T14:00:00Z,St. Mirren,Kilmarnock,2,2,draw,2.15,3.27,3.46,2.5,3.18,3.15,0.4388,0.3876,0.3047,0.3076,3.19,-5.12,home,False
+xCYscVU0,Soccer,Scottish Premiership,2024-2025,2024-09-14,2024-09-14T14:00:00Z,Celtic,Hearts,2,0,home,1.14,8.4,12.74,1.13,9.93,18.6,0.8162,0.8514,0.0969,0.0517,3.94,3.52,home,True
+pxxje9aD,Soccer,Scottish Premiership,2024-2025,2024-09-15,2024-09-15T11:00:00Z,Dundee Utd,Rangers,0,1,away,7.84,5.05,1.34,6.02,4.61,1.53,0.119,0.1602,0.2093,0.6305,3.66,4.12,away,True
+YDQKVOmf,Soccer,Scottish Premiership,2024-2025,2024-09-21,2024-09-21T14:00:00Z,St. Mirren,Hearts,2,1,home,3.06,3.3,2.33,2.76,3.39,2.66,0.3086,0.3507,0.2855,0.3638,3.32,4.21,away,False
+xnXBXpJs,Soccer,Scottish Premiership,2024-2025,2024-09-21,2024-09-21T14:00:00Z,Ross County,St Johnstone,3,3,draw,2.04,3.39,3.62,1.87,3.53,4.59,0.4618,0.5162,0.2735,0.2103,3.59,5.44,home,False
+6kehDsLb,Soccer,Scottish Premiership,2024-2025,2024-09-28,2024-09-28T14:00:00Z,Motherwell,St. Mirren,2,1,home,2.35,3.22,3.08,2.2,3.3,3.64,0.4012,0.4403,0.2935,0.2661,3.23,3.92,home,True
+KfjY7nqJ,Soccer,Scottish Premiership,2024-2025,2024-09-28,2024-09-28T14:00:00Z,Hearts,Ross County,1,1,draw,1.65,3.87,4.94,1.61,4.09,5.83,0.5681,0.5989,0.2357,0.1654,3.71,3.08,home,False
+OSdP98E6,Soccer,Scottish Premiership,2024-2025,2024-09-28,2024-09-28T14:00:00Z,Dundee FC,Aberdeen,1,2,away,3.28,3.58,2.09,3.14,3.67,2.26,0.2869,0.3082,0.2637,0.4282,3.34,2.13,away,True
+pz7qF3jn,Soccer,Scottish Premiership,2024-2025,2024-09-28,2024-09-28T14:00:00Z,Kilmarnock,Dundee Utd,3,3,draw,2.36,3.1,3.18,2.09,3.39,3.84,0.3995,0.4628,0.2853,0.2519,3.39,6.33,home,False
+zq289aKN,Soccer,Scottish Premiership,2024-2025,2024-09-28,2024-09-28T16:45:00Z,St Johnstone,Celtic,0,6,away,12.02,6.74,1.19,18.81,9.0,1.14,0.0776,0.051,0.1067,0.8423,4.15,-2.66,away,True
+vH8aBLkB,Soccer,Scottish Premiership,2024-2025,2024-09-29,2024-09-29T11:00:00Z,Rangers,Hibernian,1,0,home,1.38,4.73,7.58,1.28,5.77,12.44,0.6785,0.7549,0.1675,0.0777,3.49,7.64,home,True
+hKYYPK44,Soccer,Scottish Premiership,2024-2025,2024-10-05,2024-10-05T14:00:00Z,Hibernian,Motherwell,1,2,away,1.93,3.63,3.73,1.85,3.68,4.46,0.488,0.5215,0.2622,0.2163,3.65,3.35,home,False
+nNVQRtzh,Soccer,Scottish Premiership,2024-2025,2024-10-05,2024-10-05T14:00:00Z,Dundee FC,Kilmarnock,2,3,away,2.17,3.45,3.21,2.29,3.49,3.22,0.4338,0.4224,0.2772,0.3004,3.38,-1.14,home,False
+tp7MGGRj,Soccer,Scottish Premiership,2024-2025,2024-10-05,2024-10-05T14:00:00Z,St. Mirren,Dundee Utd,0,1,away,2.76,3.15,2.62,2.36,3.25,3.31,0.3413,0.41,0.2977,0.2923,3.35,6.86,home,False
+MaQkMx4T,Soccer,Scottish Premiership,2024-2025,2024-10-06,2024-10-06T11:00:00Z,Ross County,Celtic,1,2,away,13.26,8.35,1.14,15.04,8.36,1.17,0.0703,0.0639,0.1149,0.8212,4.08,-0.64,away,True
+WEmv4wro,Soccer,Scottish Premiership,2024-2025,2024-10-06,2024-10-06T14:00:00Z,Aberdeen,Hearts,3,2,home,1.85,3.62,4.05,1.84,3.89,4.25,0.5082,0.5247,0.2482,0.2272,3.58,1.65,home,True
+EZMsObZG,Soccer,Scottish Premiership,2024-2025,2024-10-06,2024-10-06T19:00:00Z,Rangers,St Johnstone,2,0,home,1.12,9.34,14.99,1.09,11.97,26.05,0.8371,0.8827,0.0804,0.0369,3.94,4.56,home,True
+06DHzxJM,Soccer,Scottish Premiership,2024-2025,2024-10-19,2024-10-19T14:00:00Z,Hearts,St. Mirren,4,0,home,1.82,3.61,4.21,1.78,3.82,4.72,0.5164,0.5426,0.2528,0.2046,3.54,2.62,home,True
+Ywf8vKJc,Soccer,Scottish Premiership,2024-2025,2024-10-19,2024-10-19T14:00:00Z,Celtic,Aberdeen,2,2,draw,1.24,6.51,8.87,1.19,7.8,13.64,0.7517,0.8066,0.1231,0.0704,4.19,5.49,home,False
+h4hdTgBd,Soccer,Scottish Premiership,2024-2025,2024-10-19,2024-10-19T14:00:00Z,Motherwell,Dundee FC,0,1,away,2.19,3.57,3.09,2.01,3.78,3.68,0.4306,0.4812,0.2559,0.2629,3.38,5.06,home,False
+hfkric33,Soccer,Scottish Premiership,2024-2025,2024-10-19,2024-10-19T14:00:00Z,St Johnstone,Ross County,3,0,home,2.59,3.25,2.72,2.66,3.16,2.93,0.3638,0.3637,0.3061,0.3302,3.37,-0.01,home,True
+htA9xblA,Soccer,Scottish Premiership,2024-2025,2024-10-19,2024-10-19T14:00:00Z,Dundee Utd,Hibernian,3,2,home,2.19,3.45,3.18,2.9,3.4,2.54,0.4304,0.3339,0.2848,0.3813,3.26,-9.65,away,False
+pvklVFtp,Soccer,Scottish Premiership,2024-2025,2024-10-20,2024-10-20T11:00:00Z,Kilmarnock,Rangers,1,0,home,5.81,4.52,1.48,6.01,4.46,1.55,0.161,0.1606,0.2165,0.6229,3.58,-0.04,away,False
+EVQcoSWs,Soccer,Scottish Premiership,2024-2025,2024-10-26,2024-10-26T14:00:00Z,Ross County,Kilmarnock,2,1,home,2.96,3.32,2.37,4.04,3.37,2.04,0.3184,0.2393,0.2869,0.4739,3.45,-7.91,away,False
+MZtamF2S,Soccer,Scottish Premiership,2024-2025,2024-10-26,2024-10-26T14:00:00Z,Dundee FC,St Johnstone,1,2,away,1.76,3.78,4.29,1.83,3.76,4.51,0.5331,0.5284,0.2572,0.2144,3.41,-0.47,home,False
+Q7mjkyYF,Soccer,Scottish Premiership,2024-2025,2024-10-26,2024-10-26T16:30:00Z,Aberdeen,Dundee Utd,1,0,home,1.68,3.85,4.74,1.83,3.73,4.55,0.5584,0.5283,0.2592,0.2125,3.43,-3.01,home,True
+hIXUsgQk,Soccer,Scottish Premiership,2024-2025,2024-10-27,2024-10-27T12:00:00Z,Hibernian,Hearts,1,1,draw,2.48,3.28,2.84,2.33,3.37,3.24,0.3803,0.4148,0.2868,0.2983,3.46,3.45,home,False
+EXLwtXf2,Soccer,Scottish Premiership,2024-2025,2024-10-27,2024-10-27T15:00:00Z,Motherwell,Celtic,0,3,away,8.35,5.7,1.29,12.77,6.91,1.22,0.1119,0.0751,0.1388,0.7861,4.27,-3.68,away,True
+KU8P3zm9,Soccer,Scottish Premiership,2024-2025,2024-10-27,2024-10-27T15:00:00Z,Rangers,St. Mirren,2,1,home,1.2,6.66,10.83,1.27,6.17,11.88,0.7746,0.7618,0.1568,0.0814,3.37,-1.28,home,True
+QZeJu6GP,Soccer,Scottish Premiership,2024-2025,2024-10-30,2024-10-30T19:45:00Z,Hearts,Kilmarnock,1,2,away,1.9,3.58,3.87,1.81,3.75,4.6,0.4946,0.533,0.2573,0.2097,3.65,3.84,home,False
+dInkzpvm,Soccer,Scottish Premiership,2024-2025,2024-10-30,2024-10-30T19:45:00Z,Ross County,Hibernian,0,0,draw,3.09,3.31,2.3,4.34,3.47,1.93,0.3052,0.2223,0.278,0.4998,3.67,-8.29,away,False
+hptbYN8a,Soccer,Scottish Premiership,2024-2025,2024-10-30,2024-10-30T19:45:00Z,St. Mirren,St Johnstone,3,1,home,1.74,3.78,4.46,1.99,3.38,4.25,0.5404,0.4861,0.2862,0.2276,3.37,-5.43,home,True
+l8LMuO0J,Soccer,Scottish Premiership,2024-2025,2024-10-30,2024-10-30T19:45:00Z,Dundee Utd,Motherwell,1,2,away,2.17,3.3,3.36,1.94,3.58,4.17,0.4341,0.4982,0.27,0.2318,3.46,6.41,home,False
+rBIEspW6,Soccer,Scottish Premiership,2024-2025,2024-10-30,2024-10-30T19:45:00Z,Celtic,Dundee FC,2,0,home,1.12,8.71,17.68,1.15,8.65,17.09,0.839,0.8332,0.1108,0.0561,4.37,-0.58,home,True
+nqP5q61f,Soccer,Scottish Premiership,2024-2025,2024-10-30,2024-10-30T20:00:00Z,Aberdeen,Rangers,2,1,home,3.43,3.84,1.96,3.99,3.71,1.94,0.2745,0.242,0.2603,0.4977,3.56,-3.25,away,False
+jFtXp1h5,Soccer,Scottish Premiership,2024-2025,2024-11-02,2024-11-02T15:00:00Z,St Johnstone,Hearts,1,2,away,3.86,3.71,1.87,3.78,3.83,1.96,0.2436,0.2554,0.2521,0.4925,3.59,1.18,away,True
+pEZuquNH,Soccer,Scottish Premiership,2024-2025,2024-11-02,2024-11-02T15:00:00Z,St. Mirren,Ross County,0,0,draw,1.82,3.62,4.19,1.74,3.67,5.3,0.5162,0.5548,0.263,0.1821,3.59,3.86,home,False
+06gfF33D,Soccer,Scottish Premiership,2024-2025,2024-11-03,2024-11-03T15:00:00Z,Hibernian,Dundee Utd,1,1,draw,1.88,3.65,3.88,1.81,3.69,4.68,0.5001,0.5327,0.2613,0.206,3.72,3.26,home,False
+j7bYw2b4,Soccer,Scottish Premiership,2024-2025,2024-11-03,2024-11-03T15:00:00Z,Dundee FC,Kilmarnock,3,2,home,2.37,3.42,2.89,2.89,3.37,2.56,0.3979,0.3348,0.2872,0.378,3.34,-6.31,away,False
+4I66a07b,Soccer,Scottish Premiership,2024-2025,2024-11-09,2024-11-09T15:00:00Z,Hibernian,St. Mirren,1,2,away,1.8,3.59,4.32,1.81,3.67,4.74,0.5214,0.5333,0.263,0.2037,3.59,1.2,home,False
+ClgNeI6N,Soccer,Scottish Premiership,2024-2025,2024-11-09,2024-11-09T15:00:00Z,Motherwell,St Johnstone,2,1,home,1.78,3.65,4.35,2.2,3.49,3.41,0.5272,0.4395,0.277,0.2835,3.43,-8.77,home,True
+dh3b1Mxn,Soccer,Scottish Premiership,2024-2025,2024-11-09,2024-11-09T15:00:00Z,Dundee Utd,Ross County,3,0,home,1.74,3.71,4.53,1.82,3.55,4.89,0.5396,0.5305,0.272,0.1975,3.56,-0.91,home,True
+IRXmsJiU,Soccer,Scottish Premiership,2024-2025,2024-11-09,2024-11-09T17:30:00Z,Aberdeen,Dundee FC,4,1,home,1.65,3.96,4.8,1.92,3.6,4.25,0.568,0.5038,0.2687,0.2276,3.39,-6.43,home,True
+QXfFcvxB,Soccer,Scottish Premiership,2024-2025,2024-11-10,2024-11-10T15:00:00Z,Kilmarnock,Celtic,0,2,away,8.28,5.72,1.29,11.21,6.19,1.26,0.1128,0.0854,0.1547,0.7599,4.44,-2.74,away,True
+WYZgjdUp,Soccer,Scottish Premiership,2024-2025,2024-11-10,2024-11-10T17:00:00Z,Rangers,Hearts,1,0,home,1.41,4.71,6.81,1.38,5.29,8.37,0.6638,0.7014,0.183,0.1156,3.31,3.76,home,True
+vHlxjmz2,Soccer,Scottish Premiership,2024-2025,2024-11-23,2024-11-23T15:00:00Z,St Johnstone,Kilmarnock,1,0,home,3.05,3.37,2.29,3.66,3.55,2.08,0.3089,0.2638,0.272,0.4642,3.57,-4.51,away,False
+WjoUi95k,Soccer,Scottish Premiership,2024-2025,2024-11-23,2024-11-23T15:15:00Z,Ross County,Motherwell,2,1,home,2.82,3.25,2.52,2.74,3.04,2.95,0.3348,0.3533,0.3185,0.3282,3.29,1.85,home,True
+C2YeAHLG,Soccer,Scottish Premiership,2024-2025,2024-11-23,2024-11-23T15:45:00Z,Rangers,Dundee Utd,1,1,draw,1.29,5.4,8.94,1.23,6.63,12.88,0.723,0.7806,0.1448,0.0745,4.15,5.77,home,False
+fPWODjS8,Soccer,Scottish Premiership,2024-2025,2024-11-23,2024-11-23T16:00:00Z,St. Mirren,Aberdeen,2,1,home,3.38,3.44,2.11,2.76,3.5,2.59,0.279,0.3504,0.2763,0.3734,3.41,7.14,away,False
+OSMuEaMi,Soccer,Scottish Premiership,2024-2025,2024-11-23,2024-11-23T17:45:00Z,Dundee FC,Hibernian,4,1,home,2.65,3.26,2.65,2.94,3.34,2.54,0.3555,0.3292,0.2898,0.381,3.32,-2.63,away,False
+KfGlCwi4,Soccer,Scottish Premiership,2024-2025,2024-11-23,2024-11-23T19:45:00Z,Hearts,Celtic,1,4,away,7.58,5.21,1.34,6.48,5.01,1.46,0.1233,0.1485,0.1921,0.6593,3.89,2.53,away,True
+MZlGlqgt,Soccer,Scottish Premiership,2024-2025,2024-11-26,2024-11-26T19:45:00Z,Hibernian,Aberdeen,3,3,draw,2.55,3.28,2.76,2.55,3.46,2.84,0.3702,0.3795,0.2797,0.3408,3.33,0.93,home,False
+6qIbQTBE,Soccer,Scottish Premiership,2024-2025,2024-11-30,2024-11-30T15:00:00Z,Motherwell,Hibernian,0,3,away,2.77,3.27,2.55,2.93,3.39,2.52,0.3409,0.3304,0.2855,0.3841,3.31,-1.05,away,True
+AcYe68Kr,Soccer,Scottish Premiership,2024-2025,2024-11-30,2024-11-30T15:00:00Z,Dundee Utd,St. Mirren,2,0,home,2.04,3.33,3.67,2.36,3.35,3.21,0.4612,0.4099,0.2888,0.3014,3.38,-5.13,home,True
+SxVWBUdL,Soccer,Scottish Premiership,2024-2025,2024-11-30,2024-11-30T15:00:00Z,Celtic,Ross County,5,0,home,1.08,11.41,18.34,1.06,14.98,32.62,0.8669,0.9064,0.0641,0.0295,4.08,3.95,home,True
+vwQC2QJ7,Soccer,Scottish Premiership,2024-2025,2024-11-30,2024-11-30T15:00:00Z,Kilmarnock,Dundee FC,1,1,draw,2.08,3.45,3.43,2.07,3.54,3.72,0.4526,0.467,0.2731,0.2599,3.44,1.44,home,False
+0rB7O7tR,Soccer,Scottish Premiership,2024-2025,2024-12-01,2024-12-01T12:00:00Z,St Johnstone,Rangers,0,1,away,8.59,5.8,1.28,9.83,5.84,1.31,0.1088,0.0982,0.1652,0.7366,3.63,-1.06,away,True
+INy44nke,Soccer,Scottish Premiership,2024-2025,2024-12-01,2024-12-01T15:00:00Z,Hearts,Aberdeen,1,1,draw,2.48,3.45,2.73,1.86,3.79,4.24,0.3806,0.5183,0.2544,0.2274,3.73,13.77,home,False
+htjnHPY0,Soccer,Scottish Premiership,2024-2025,2024-12-04,2024-12-04T19:45:00Z,Dundee FC,Motherwell,4,1,home,2.08,3.55,3.33,2.04,3.61,3.73,0.4524,0.4735,0.2676,0.259,3.53,2.11,home,True
+t2Wtw7eK,Soccer,Scottish Premiership,2024-2025,2024-12-04,2024-12-04T19:45:00Z,Rangers,Kilmarnock,6,0,home,1.29,5.56,8.96,1.22,6.6,14.16,0.7268,0.7868,0.1454,0.0678,4.18,6.0,home,True
+dEdwJo4l,Soccer,Scottish Premiership,2024-2025,2024-12-04,2024-12-04T20:00:00Z,Aberdeen,Celtic,0,1,away,6.69,4.96,1.39,11.55,6.51,1.24,0.1396,0.0827,0.1468,0.7705,4.66,-5.69,away,True
+2gIyStmJ,Soccer,Scottish Premiership,2024-2025,2024-12-07,2024-12-07T15:00:00Z,Celtic,Hibernian,3,0,home,1.16,7.82,12.34,1.16,8.13,17.37,0.8049,0.8268,0.118,0.0552,4.26,2.19,home,True
+6ROST2I6,Soccer,Scottish Premiership,2024-2025,2024-12-07,2024-12-07T15:00:00Z,Aberdeen,St Johnstone,1,1,draw,1.61,3.94,5.24,1.64,4.14,5.43,0.5828,0.5889,0.2333,0.1779,3.55,0.61,home,False
+C4ofpO2m,Soccer,Scottish Premiership,2024-2025,2024-12-07,2024-12-07T15:00:00Z,Hearts,Dundee FC,2,0,home,1.81,3.84,3.96,1.66,4.17,5.17,0.5186,0.5817,0.2316,0.1868,3.56,6.31,home,True
+GdrBtt2C,Soccer,Scottish Premiership,2024-2025,2024-12-07,2024-12-07T15:00:00Z,St. Mirren,Motherwell,0,1,away,2.01,3.46,3.61,1.88,3.54,4.54,0.4678,0.5141,0.273,0.2129,3.47,4.63,home,False
+SW9NkpuQ,Soccer,Scottish Premiership,2024-2025,2024-12-07,2024-12-07T15:00:00Z,Dundee Utd,Kilmarnock,1,1,draw,2.22,3.32,3.22,1.97,3.49,4.15,0.4241,0.4904,0.2768,0.2328,3.51,6.63,home,False
+KUl2r2Xa,Soccer,Scottish Premiership,2024-2025,2024-12-08,2024-12-08T12:00:00Z,Ross County,Rangers,0,3,away,10.11,6.08,1.23,15.02,7.4,1.19,0.0919,0.0639,0.1297,0.8064,4.2,-2.8,away,True
+6a0IzBVj,Soccer,Scottish Premiership,2024-2025,2024-12-14,2024-12-14T15:00:00Z,St Johnstone,St. Mirren,2,3,away,2.77,3.29,2.53,2.89,3.19,2.68,0.3405,0.3351,0.3036,0.3613,3.26,-0.54,away,True
+QR9Noyvh,Soccer,Scottish Premiership,2024-2025,2024-12-14,2024-12-14T15:00:00Z,Hibernian,Ross County,3,1,home,1.53,4.15,5.72,1.45,4.5,7.82,0.6112,0.6633,0.2137,0.123,3.98,5.21,home,True
+f71vrgwH,Soccer,Scottish Premiership,2024-2025,2024-12-14,2024-12-14T15:00:00Z,Motherwell,Dundee Utd,4,3,home,2.36,3.3,2.99,2.53,3.38,2.92,0.3993,0.3824,0.2862,0.3313,3.36,-1.69,home,True
+YiDVqF84,Soccer,Scottish Premiership,2024-2025,2024-12-15,2024-12-15T15:00:00Z,Kilmarnock,Hearts,1,0,home,2.58,3.27,2.72,2.82,3.26,2.69,0.3653,0.3432,0.2969,0.3598,3.31,-2.2,away,False
+nJLikApp,Soccer,Scottish Premiership,2024-2025,2024-12-20,2024-12-20T19:45:00Z,Motherwell,Kilmarnock,1,1,draw,2.45,3.34,2.83,2.11,3.5,3.65,0.3847,0.4585,0.2764,0.2651,3.36,7.38,home,False
+YZJamlFd,Soccer,Scottish Premiership,2024-2025,2024-12-21,2024-12-21T15:00:00Z,Rangers,Dundee FC,1,0,home,1.22,5.98,11.34,1.09,12.11,26.79,0.7624,0.8844,0.0796,0.036,3.73,12.2,home,True
+bgm4bENc,Soccer,Scottish Premiership,2024-2025,2024-12-21,2024-12-21T15:00:00Z,Aberdeen,Hibernian,1,3,away,2.07,3.51,3.38,2.03,3.75,3.64,0.4541,0.4764,0.2579,0.2657,3.4,2.23,home,False
+jBlpe0Y2,Soccer,Scottish Premiership,2024-2025,2024-12-21,2024-12-21T15:00:00Z,Ross County,St. Mirren,1,2,away,3.1,3.1,2.41,2.97,3.2,2.61,0.3043,0.3262,0.3027,0.3711,3.23,2.19,away,True
+fLtDdhhA,Soccer,Scottish Premiership,2024-2025,2024-12-22,2024-12-22T12:00:00Z,Dundee Utd,Celtic,0,0,draw,10.22,5.77,1.24,8.47,5.56,1.35,0.0908,0.1137,0.1732,0.7132,3.87,2.29,away,False
+2opLfWMM,Soccer,Scottish Premiership,2024-2025,2024-12-22,2024-12-22T15:00:00Z,Hearts,St Johnstone,2,1,home,1.5,4.21,6.07,1.66,3.97,5.49,0.6237,0.5812,0.243,0.1757,3.64,-4.24,home,True
+OOnhgv3F,Soccer,Scottish Premiership,2024-2025,2024-12-26,2024-12-26T12:30:00Z,Hearts,Hibernian,1,2,away,2.05,3.51,3.45,2.16,3.56,3.45,0.4591,0.4479,0.2717,0.2804,3.37,-1.12,home,False
+ALKupzQ1,Soccer,Scottish Premiership,2024-2025,2024-12-26,2024-12-26T15:00:00Z,Kilmarnock,Aberdeen,4,0,home,2.64,3.21,2.7,2.56,3.46,2.83,0.3571,0.3781,0.2798,0.3421,3.3,2.1,home,True
+Kjt1iIXR,Soccer,Scottish Premiership,2024-2025,2024-12-26,2024-12-26T15:00:00Z,Celtic,Motherwell,4,0,home,1.15,7.77,13.98,1.13,9.58,19.53,0.8128,0.8505,0.1003,0.0492,4.05,3.76,home,True
+l6WWodek,Soccer,Scottish Premiership,2024-2025,2024-12-26,2024-12-26T15:00:00Z,Dundee FC,Ross County,0,3,away,1.78,3.71,4.31,1.82,3.69,4.65,0.5283,0.5306,0.2617,0.2077,3.55,0.23,home,False
+xSCR7wI8,Soccer,Scottish Premiership,2024-2025,2024-12-26,2024-12-26T15:00:00Z,St Johnstone,Dundee Utd,1,2,away,2.82,3.31,2.47,3.17,3.19,2.48,0.334,0.3056,0.3037,0.3907,3.22,-2.84,away,True
+Yg6z6HnL,Soccer,Scottish Premiership,2024-2025,2024-12-26,2024-12-26T17:45:00Z,St. Mirren,Rangers,2,1,home,6.57,4.54,1.43,10.5,5.45,1.32,0.142,0.0919,0.1771,0.731,3.63,-5.01,away,False
+Ob31KG1E,Soccer,Scottish Premiership,2024-2025,2024-12-29,2024-12-29T15:00:00Z,Motherwell,Rangers,2,2,draw,8.03,5.14,1.33,8.89,5.42,1.35,0.1163,0.1084,0.1778,0.7138,3.77,-0.79,away,False
+OdOs0nGa,Soccer,Scottish Premiership,2024-2025,2024-12-29,2024-12-29T15:00:00Z,St. Mirren,Dundee FC,1,2,away,1.94,3.57,3.74,1.9,3.75,4.13,0.4849,0.5085,0.2576,0.2339,3.51,2.35,home,False
+UPi60eAr,Soccer,Scottish Premiership,2024-2025,2024-12-29,2024-12-29T15:00:00Z,Celtic,St Johnstone,4,0,home,1.14,8.3,13.8,1.07,13.57,34.12,0.8197,0.9007,0.071,0.0282,3.76,8.1,home,True
+UcVY18om,Soccer,Scottish Premiership,2024-2025,2024-12-29,2024-12-29T15:00:00Z,Ross County,Hearts,2,2,draw,3.97,3.53,1.89,3.17,3.42,2.35,0.2367,0.3053,0.283,0.4118,3.34,6.86,away,False
+r3QEdD97,Soccer,Scottish Premiership,2024-2025,2024-12-29,2024-12-29T15:00:00Z,Hibernian,Kilmarnock,1,0,home,1.92,3.64,3.76,1.99,3.54,4.0,0.4907,0.4855,0.2729,0.2415,3.5,-0.51,home,True
+zwN6bZve,Soccer,Scottish Premiership,2024-2025,2024-12-29,2024-12-29T17:15:00Z,Dundee Utd,Aberdeen,1,0,home,2.46,3.41,2.77,2.26,3.6,3.19,0.3832,0.428,0.2687,0.3032,3.37,4.48,home,True
+4GqHEoVh,Soccer,Scottish Premiership,2024-2025,2025-01-02,2025-01-02T15:00:00Z,Rangers,Celtic,3,0,home,2.67,3.37,2.57,3.22,3.82,2.17,0.3532,0.3006,0.2534,0.446,3.32,-5.26,away,False
+dAMkbQpC,Soccer,Scottish Premiership,2024-2025,2025-01-02,2025-01-02T15:00:00Z,Aberdeen,Ross County,1,2,away,1.56,4.11,5.45,1.7,3.98,5.06,0.6003,0.5672,0.2423,0.1906,3.71,-3.31,home,False
+hxGbd4FO,Soccer,Scottish Premiership,2024-2025,2025-01-02,2025-01-02T15:00:00Z,Hearts,Motherwell,1,0,home,1.8,3.73,4.16,1.71,3.8,5.28,0.5221,0.5637,0.2537,0.1826,3.73,4.16,home,True
+jXsPCPa5,Soccer,Scottish Premiership,2024-2025,2025-01-02,2025-01-02T15:00:00Z,St Johnstone,Hibernian,1,1,draw,3.58,3.5,2.01,3.67,3.61,2.06,0.2629,0.2633,0.2677,0.4691,3.49,0.04,away,False
+r1e8G70t,Soccer,Scottish Premiership,2024-2025,2025-01-02,2025-01-02T15:00:00Z,Kilmarnock,St. Mirren,2,0,home,2.12,3.46,3.33,2.28,3.29,3.43,0.4446,0.4241,0.2939,0.2819,3.41,-2.04,home,True
+nayYA3UH,Soccer,Scottish Premiership,2024-2025,2025-01-02,2025-01-02T17:30:00Z,Dundee FC,Dundee Utd,1,2,away,2.43,3.36,2.85,3.2,3.44,2.32,0.3882,0.3022,0.2811,0.4168,3.42,-8.61,away,True
+joNcROEb,Soccer,Scottish Premiership,2024-2025,2025-01-05,2025-01-05T12:00:00Z,Hibernian,Rangers,3,3,draw,5.61,4.31,1.52,6.0,4.64,1.53,0.1669,0.1609,0.2081,0.631,3.58,-0.6,away,False
+KQEENtEN,Soccer,Scottish Premiership,2024-2025,2025-01-05,2025-01-05T14:30:00Z,Motherwell,Aberdeen,2,0,home,2.7,3.41,2.52,2.83,3.28,2.67,0.3493,0.3421,0.2952,0.3626,3.28,-0.71,away,False
+C0B6P2qB,Soccer,Scottish Premiership,2024-2025,2025-01-05,2025-01-05T15:00:00Z,Kilmarnock,Ross County,0,1,away,1.67,3.89,4.75,1.6,3.95,6.26,0.5615,0.6022,0.2439,0.1539,3.79,4.07,home,False
+KCZu9saU,Soccer,Scottish Premiership,2024-2025,2025-01-05,2025-01-05T15:00:00Z,Celtic,St. Mirren,3,0,home,1.1,9.32,21.01,1.14,9.4,18.46,0.8544,0.8453,0.1025,0.0522,3.77,-0.91,home,True
+bw5jTppn,Soccer,Scottish Premiership,2024-2025,2025-01-05,2025-01-05T15:00:00Z,Dundee Utd,Hearts,0,1,away,2.33,3.41,2.96,2.46,3.35,3.05,0.4048,0.3936,0.289,0.3174,3.29,-1.12,home,False
+vBeoIKyo,Soccer,Scottish Premiership,2024-2025,2025-01-05,2025-01-05T15:00:00Z,St Johnstone,Dundee FC,1,3,away,2.71,3.41,2.52,2.61,3.34,2.86,0.3484,0.3712,0.2901,0.3387,3.22,2.28,home,False
+Qcv6W1wC,Soccer,Scottish Premiership,2024-2025,2025-01-08,2025-01-08T19:45:00Z,Celtic,Dundee Utd,2,0,home,1.17,7.39,11.61,1.13,9.44,19.97,0.7942,0.8501,0.1018,0.0481,4.1,5.59,home,True
+rkwPnNNh,Soccer,Scottish Premiership,2024-2025,2025-01-08,2025-01-08T19:45:00Z,Kilmarnock,Motherwell,0,0,draw,1.96,3.52,3.73,1.85,3.48,4.86,0.4802,0.5229,0.278,0.1991,3.37,4.27,home,False
+WA96Uu8O,Soccer,Scottish Premiership,2024-2025,2025-01-09,2025-01-09T20:00:00Z,Dundee FC,Rangers,1,1,draw,8.39,5.43,1.3,9.99,6.01,1.29,0.1111,0.0961,0.1597,0.7442,4.17,-1.5,away,False
+jVtLUcLj,Soccer,Scottish Premiership,2024-2025,2025-01-11,2025-01-11T12:30:00Z,Ross County,Celtic,1,4,away,13.04,7.85,1.15,13.66,7.4,1.2,0.0714,0.0703,0.1297,0.8,4.17,-0.11,away,True
+4AO7h1Dc,Soccer,Scottish Premiership,2024-2025,2025-01-11,2025-01-11T15:00:00Z,St. Mirren,Dundee Utd,0,1,away,2.56,3.22,2.8,2.7,2.99,3.06,0.3691,0.359,0.3242,0.3168,3.16,-1.01,home,False
+bX1txtTG,Soccer,Scottish Premiership,2024-2025,2025-01-11,2025-01-11T15:00:00Z,Hibernian,Motherwell,3,1,home,1.71,3.83,4.56,1.52,4.47,6.48,0.549,0.6351,0.216,0.149,3.59,8.61,home,True
+KnjkzKcT,Soccer,Scottish Premiership,2024-2025,2025-01-12,2025-01-12T15:00:00Z,Rangers,St Johnstone,3,1,home,1.09,11.06,18.84,1.11,11.25,21.49,0.8647,0.8693,0.0858,0.0449,3.63,0.46,home,True
+W4rXuOTi,Soccer,Scottish Premiership,2024-2025,2025-01-12,2025-01-12T15:00:00Z,Aberdeen,Hearts,0,0,draw,2.31,3.4,2.99,2.68,3.43,2.71,0.4078,0.361,0.282,0.357,3.37,-4.69,home,False
+nq5rOXoo,Soccer,Scottish Premiership,2024-2025,2025-01-14,2025-01-14T20:00:00Z,Dundee FC,Celtic,3,3,draw,14.13,8.76,1.13,13.9,7.81,1.19,0.0661,0.0692,0.1231,0.8078,4.03,0.3,away,False
+2X4ntX7T,Soccer,Scottish Premiership,2024-2025,2025-01-15,2025-01-15T20:00:00Z,Rangers,Aberdeen,3,0,home,1.31,5.34,8.49,1.21,7.34,12.93,0.7145,0.7946,0.131,0.0744,4.0,8.02,home,True
+04W4UlR7,Soccer,Scottish Premiership,2024-2025,2025-01-25,2025-01-25T15:00:00Z,Hearts,Kilmarnock,3,2,home,1.86,3.47,4.19,1.87,3.61,4.48,0.5051,0.5167,0.2676,0.2157,3.5,1.16,home,True
+hCYkhhJE,Soccer,Scottish Premiership,2024-2025,2025-01-25,2025-01-25T15:00:00Z,Ross County,Hibernian,1,1,draw,3.34,3.54,2.08,4.16,3.5,1.96,0.2817,0.232,0.2757,0.4923,3.63,-4.98,away,False
+lvSbjWmR,Soccer,Scottish Premiership,2024-2025,2025-01-25,2025-01-25T15:00:00Z,St Johnstone,Motherwell,2,1,home,2.83,3.29,2.49,2.13,3.29,3.83,0.3337,0.4538,0.2938,0.2524,3.45,12.01,home,True
+xOMFjurA,Soccer,Scottish Premiership,2024-2025,2025-01-25,2025-01-25T15:00:00Z,Aberdeen,St. Mirren,0,3,away,1.8,3.75,4.14,2.02,3.5,3.93,0.5223,0.4782,0.276,0.2458,3.52,-4.4,home,False
+vkrdWAde,Soccer,Scottish Premiership,2024-2025,2025-01-26,2025-01-26T12:00:00Z,Dundee Utd,Rangers,1,3,away,5.44,4.33,1.53,5.53,4.47,1.58,0.1721,0.1743,0.2156,0.6101,3.75,0.22,away,True
+fuXCcmef,Soccer,Scottish Premiership,2024-2025,2025-02-01,2025-02-01T15:00:00Z,St. Mirren,St Johnstone,0,1,away,1.78,3.84,4.15,1.85,3.46,4.86,0.5284,0.5221,0.2792,0.1987,3.53,-0.63,home,False
+pADUpABl,Soccer,Scottish Premiership,2024-2025,2025-02-01,2025-02-01T15:00:00Z,Dundee FC,Hearts,0,6,away,2.88,3.32,2.42,3.25,3.5,2.27,0.3271,0.2976,0.2763,0.4261,3.39,-2.95,away,True
+tx7wqlt1,Soccer,Scottish Premiership,2024-2025,2025-02-01,2025-02-01T15:00:00Z,Hibernian,Aberdeen,2,0,home,1.96,3.6,3.64,1.84,3.7,4.51,0.4801,0.5249,0.261,0.2141,3.55,4.48,home,True
+nZ9osSAD,Soccer,Scottish Premiership,2024-2025,2025-02-01,2025-02-01T17:45:00Z,Kilmarnock,Dundee Utd,1,0,home,2.37,3.38,2.91,2.37,3.32,3.22,0.3975,0.4082,0.2914,0.3004,3.37,1.07,home,True
+SUnY4V2K,Soccer,Scottish Premiership,2024-2025,2025-02-02,2025-02-02T15:00:00Z,Motherwell,Celtic,1,3,away,10.41,6.53,1.21,16.14,7.57,1.18,0.0893,0.0595,0.1268,0.8137,4.15,-2.98,away,True
+bDw4a9Qs,Soccer,Scottish Premiership,2024-2025,2025-02-02,2025-02-02T15:00:00Z,Rangers,Ross County,4,0,home,1.2,6.38,11.68,1.09,12.2,26.38,0.7747,0.8844,0.079,0.0365,3.73,10.97,home,True
+WOvlYWRr,Soccer,Scottish Premiership,2024-2025,2025-02-05,2025-02-05T19:45:00Z,Celtic,Dundee FC,6,0,home,1.1,10.61,16.94,1.07,14.2,34.01,0.8557,0.9035,0.0681,0.0284,3.44,4.78,home,True
+6aInAQv0,Soccer,Scottish Premiership,2024-2025,2025-02-15,2025-02-15T15:00:00Z,Motherwell,Ross County,0,3,away,1.98,3.55,3.61,2.1,3.25,4.01,0.4748,0.4609,0.2978,0.2413,3.33,-1.39,home,False
+ShVKeRP6,Soccer,Scottish Premiership,2024-2025,2025-02-15,2025-02-15T15:00:00Z,Celtic,Dundee Utd,3,0,home,1.16,7.49,12.53,1.18,7.95,14.56,0.8016,0.8134,0.1207,0.0659,4.19,1.17,home,True
+bZEvCnAm,Soccer,Scottish Premiership,2024-2025,2025-02-15,2025-02-15T15:00:00Z,Kilmarnock,St Johnstone,3,1,home,1.79,3.75,4.17,1.86,3.52,4.67,0.5245,0.519,0.2743,0.2067,3.59,-0.55,home,True
+neoMg5fJ,Soccer,Scottish Premiership,2024-2025,2025-02-15,2025-02-15T15:00:00Z,Dundee FC,Aberdeen,1,2,away,2.78,3.43,2.45,2.84,3.42,2.57,0.3395,0.3407,0.2829,0.3765,3.36,0.11,away,True
+E1w8H8nQ,Soccer,Scottish Premiership,2024-2025,2025-02-16,2025-02-16T12:00:00Z,Hearts,Rangers,1,3,away,4.91,3.94,1.64,5.83,4.42,1.56,0.1908,0.1651,0.2178,0.6171,3.88,-2.57,away,True
+n9Qf849C,Soccer,Scottish Premiership,2024-2025,2025-02-16,2025-02-16T14:00:00Z,St. Mirren,Hibernian,0,0,draw,2.64,3.3,2.64,2.97,3.24,2.58,0.3571,0.326,0.2988,0.3752,3.29,-3.12,away,False
+8tpJ8YKh,Soccer,Scottish Premiership,2024-2025,2025-02-22,2025-02-22T12:30:00Z,Hibernian,Celtic,2,1,home,6.79,4.79,1.4,6.84,4.73,1.47,0.1376,0.1409,0.2037,0.6554,3.79,0.33,away,False
+0GtBAfjt,Soccer,Scottish Premiership,2024-2025,2025-02-22,2025-02-22T15:00:00Z,Dundee Utd,Motherwell,1,0,home,1.83,3.61,4.15,1.74,3.71,5.24,0.5134,0.5552,0.2604,0.1844,3.51,4.19,home,True
+GCWZ4jKH,Soccer,Scottish Premiership,2024-2025,2025-02-22,2025-02-22T15:00:00Z,Ross County,Dundee FC,3,1,home,2.37,3.36,2.92,2.34,3.29,3.31,0.3973,0.4135,0.2941,0.2923,3.34,1.62,home,True
+KMO26rvP,Soccer,Scottish Premiership,2024-2025,2025-02-22,2025-02-22T15:00:00Z,Aberdeen,Kilmarnock,1,0,home,1.92,3.57,3.82,2.13,3.38,3.74,0.4901,0.4546,0.2865,0.2589,3.27,-3.55,home,True
+UeYR6Ck5,Soccer,Scottish Premiership,2024-2025,2025-02-22,2025-02-22T15:00:00Z,Rangers,St. Mirren,0,2,away,1.19,6.84,11.1,1.17,7.99,16.01,0.7805,0.82,0.1201,0.0599,4.23,3.95,home,False
+ADl8nr4j,Soccer,Scottish Premiership,2024-2025,2025-02-23,2025-02-23T12:00:00Z,St Johnstone,Hearts,1,2,away,3.63,3.45,2.01,4.15,3.68,1.92,0.2592,0.2331,0.2629,0.5039,3.35,-2.6,away,True
+27yfAodc,Soccer,Scottish Premiership,2024-2025,2025-02-25,2025-02-25T20:00:00Z,Celtic,Aberdeen,5,1,home,1.15,8.0,13.36,1.13,9.7,18.97,0.8131,0.8503,0.0991,0.0507,4.08,3.72,home,True
+4WXA63eM,Soccer,Scottish Premiership,2024-2025,2025-02-26,2025-02-26T19:45:00Z,Hearts,St. Mirren,3,1,home,1.7,3.74,4.72,1.85,3.62,4.57,0.5511,0.522,0.2667,0.2113,3.56,-2.91,home,True
+CxexNOu3,Soccer,Scottish Premiership,2024-2025,2025-02-26,2025-02-26T19:45:00Z,St Johnstone,Ross County,1,0,home,2.0,3.31,3.83,2.48,3.2,3.15,0.4703,0.3903,0.3025,0.3073,3.32,-8.0,home,True
+bZU28PQ9,Soccer,Scottish Premiership,2024-2025,2025-02-26,2025-02-26T19:45:00Z,Dundee Utd,Hibernian,1,3,away,2.84,3.33,2.45,2.88,3.15,2.71,0.332,0.3359,0.3071,0.357,3.37,0.39,away,True
+dUCkaLmd,Soccer,Scottish Premiership,2024-2025,2025-02-26,2025-02-26T19:45:00Z,Motherwell,Dundee FC,2,1,home,2.25,3.33,3.17,2.37,3.36,3.18,0.4192,0.4081,0.2878,0.3041,3.4,-1.12,home,True
+l49s1sJq,Soccer,Scottish Premiership,2024-2025,2025-02-26,2025-02-26T20:00:00Z,Kilmarnock,Rangers,2,4,away,6.27,4.35,1.47,6.45,4.58,1.5,0.1491,0.1491,0.2099,0.641,4.0,-0.0,away,True
+A7eBZ1P8,Soccer,Scottish Premiership,2024-2025,2025-03-01,2025-03-01T15:00:00Z,Ross County,Kilmarnock,1,0,home,3.32,3.34,2.31,3.22,3.13,2.48,0.2914,0.3006,0.3092,0.3902,3.33,0.91,away,False
+j3OpJtuS,Soccer,Scottish Premiership,2024-2025,2025-03-01,2025-03-01T15:00:00Z,Dundee FC,St Johnstone,1,1,draw,2.04,3.48,3.5,2.33,3.36,3.27,0.461,0.4156,0.2882,0.2962,3.26,-4.54,home,False
+r13PBbX1,Soccer,Scottish Premiership,2024-2025,2025-03-01,2025-03-01T15:00:00Z,Rangers,Motherwell,1,2,away,1.12,9.08,15.34,1.14,8.9,21.0,0.8359,0.8458,0.1083,0.0459,3.72,0.99,home,False
+46lKXufL,Soccer,Scottish Premiership,2024-2025,2025-03-01,2025-03-01T17:30:00Z,St. Mirren,Celtic,2,5,away,10.0,6.01,1.24,10.19,5.75,1.3,0.0932,0.0942,0.167,0.7387,4.13,0.1,away,True
+MoFGDK2k,Soccer,Scottish Premiership,2024-2025,2025-03-02,2025-03-02T12:30:00Z,Hibernian,Hearts,2,1,home,2.26,3.5,3.28,2.63,3.26,2.88,0.4283,0.3677,0.2966,0.3357,3.42,-6.07,home,True
+pjgpL2AF,Soccer,Scottish Premiership,2024-2025,2025-03-02,2025-03-02T15:00:00Z,Aberdeen,Dundee Utd,2,2,draw,2.18,3.51,3.44,2.09,3.45,3.77,0.4435,0.4629,0.2804,0.2566,3.36,1.94,home,False
+4UW6OyH7,Soccer,Scottish Premiership,2024-2025,2025-03-15,2025-03-15T15:00:00Z,Hearts,Ross County,2,0,home,1.49,4.3,6.15,1.45,4.51,7.76,0.6294,0.663,0.2132,0.1239,4.03,3.36,home,True
+Wt81pJwR,Soccer,Scottish Premiership,2024-2025,2025-03-15,2025-03-15T15:00:00Z,Motherwell,St. Mirren,2,2,draw,2.65,3.16,2.73,2.94,3.04,2.75,0.356,0.3294,0.3185,0.3521,3.27,-2.66,away,False
+jRlYvc1l,Soccer,Scottish Premiership,2024-2025,2025-03-15,2025-03-15T15:00:00Z,St Johnstone,Aberdeen,0,0,draw,3.07,3.19,2.37,3.01,3.29,2.52,0.307,0.3216,0.2942,0.3841,3.3,1.47,away,False
+pQ9gnu9E,Soccer,Scottish Premiership,2024-2025,2025-03-15,2025-03-15T15:00:00Z,Kilmarnock,Hibernian,1,1,draw,2.59,3.1,2.85,2.43,3.3,3.14,0.3644,0.3984,0.2933,0.3083,3.3,3.4,home,False
+0xzjSJHr,Soccer,Scottish Premiership,2024-2025,2025-03-16,2025-03-16T12:30:00Z,Celtic,Rangers,2,3,away,1.81,3.75,4.09,1.67,4.09,5.2,0.5194,0.5782,0.2361,0.1857,3.56,5.88,home,False
+d4TbQcne,Soccer,Scottish Premiership,2024-2025,2025-03-16,2025-03-16T15:00:00Z,Dundee Utd,Dundee FC,2,4,away,1.68,3.75,4.86,1.85,3.89,4.17,0.5575,0.521,0.2478,0.2312,3.74,-3.65,home,False
+K6tkyF0D,Soccer,Scottish Premiership,2024-2025,2025-03-29,2025-03-29T15:00:00Z,Celtic,Hearts,3,0,home,1.23,6.36,9.6,1.2,7.35,13.09,0.7567,0.7969,0.1301,0.073,4.58,4.01,home,True
+OvmtwyW0,Soccer,Scottish Premiership,2024-2025,2025-03-29,2025-03-29T15:00:00Z,Aberdeen,Motherwell,4,1,home,1.8,3.71,4.19,1.71,3.83,5.19,0.5223,0.5631,0.2514,0.1855,3.86,4.08,home,True
+fycPxSyI,Soccer,Scottish Premiership,2024-2025,2025-03-29,2025-03-29T15:00:00Z,St. Mirren,Kilmarnock,5,1,home,2.29,3.23,3.19,2.4,3.22,3.28,0.4121,0.4037,0.3009,0.2954,3.21,-0.84,home,True
+jq08tAxg,Soccer,Scottish Premiership,2024-2025,2025-03-29,2025-03-29T15:00:00Z,Hibernian,St Johnstone,3,0,home,1.48,4.32,6.12,1.64,3.84,6.04,0.6311,0.5887,0.2514,0.1599,3.57,-4.24,home,True
+UTBarW7t,Soccer,Scottish Premiership,2024-2025,2025-03-29,2025-03-29T17:30:00Z,Dundee FC,Rangers,3,4,away,8.38,5.82,1.27,7.81,5.56,1.37,0.1106,0.1234,0.1733,0.7033,3.78,1.27,away,True
+b93Gvl75,Soccer,Scottish Premiership,2024-2025,2025-03-30,2025-03-30T13:30:00Z,Ross County,Dundee Utd,0,1,away,3.3,3.18,2.26,3.17,3.29,2.42,0.2859,0.3055,0.2943,0.4002,3.26,1.96,away,True
+6erak5LN,Soccer,Scottish Premiership,2024-2025,2025-04-05,2025-04-05T14:00:00Z,Ross County,Aberdeen,0,1,away,3.45,3.44,2.08,3.9,3.62,1.99,0.2731,0.2477,0.2669,0.4854,3.52,-2.54,away,True
+SleXz66U,Soccer,Scottish Premiership,2024-2025,2025-04-05,2025-04-05T14:00:00Z,Dundee FC,St. Mirren,2,0,home,2.63,3.27,2.67,2.81,3.36,2.64,0.3585,0.3447,0.2883,0.3669,3.23,-1.38,away,False
+bVviiRjB,Soccer,Scottish Premiership,2024-2025,2025-04-05,2025-04-05T14:00:00Z,Rangers,Hibernian,0,2,away,1.38,4.77,7.27,1.49,4.56,6.8,0.6761,0.6469,0.2114,0.1417,3.75,-2.92,home,False
+xGjrgmMb,Soccer,Scottish Premiership,2024-2025,2025-04-05,2025-04-05T14:00:00Z,Kilmarnock,Motherwell,2,0,home,1.83,3.54,4.28,1.78,3.77,4.77,0.5143,0.5419,0.2559,0.2022,3.67,2.76,home,True
+OCOVqqqo,Soccer,Scottish Premiership,2024-2025,2025-04-06,2025-04-06T11:00:00Z,St Johnstone,Celtic,1,0,home,15.82,7.71,1.14,20.5,8.11,1.15,0.0591,0.0468,0.1184,0.8348,4.17,-1.22,away,False
+Ukmze9in,Soccer,Scottish Premiership,2024-2025,2025-04-06,2025-04-06T13:30:00Z,Hearts,Dundee Utd,0,1,away,1.79,3.65,4.29,1.71,3.78,5.3,0.5242,0.5634,0.2549,0.1818,3.8,3.92,home,False
+CY4Q5Q54,Soccer,Scottish Premiership,2024-2025,2025-04-12,2025-04-12T11:30:00Z,Celtic,Kilmarnock,5,1,home,1.17,7.0,13.09,1.18,7.53,17.28,0.7958,0.8163,0.1279,0.0557,3.81,2.05,home,True
+Kb8Y34zH,Soccer,Scottish Premiership,2024-2025,2025-04-12,2025-04-12T14:00:00Z,Dundee Utd,St Johnstone,1,0,home,1.68,3.81,4.81,1.88,3.59,4.42,0.5586,0.5131,0.2687,0.2182,3.67,-4.55,home,True
+h6uaKPKc,Soccer,Scottish Premiership,2024-2025,2025-04-12,2025-04-12T14:00:00Z,St. Mirren,Ross County,3,2,home,1.78,3.61,4.46,1.55,4.11,6.63,0.5285,0.6208,0.2341,0.1451,3.93,9.23,home,True
+xbcCdMSj,Soccer,Scottish Premiership,2024-2025,2025-04-12,2025-04-12T14:00:00Z,Motherwell,Hearts,0,0,draw,3.57,3.54,2.0,4.45,3.83,1.82,0.2636,0.2171,0.2522,0.5307,3.53,-4.65,away,False
+G6BH7nyh,Soccer,Scottish Premiership,2024-2025,2025-04-13,2025-04-13T11:00:00Z,Aberdeen,Rangers,2,2,draw,5.19,4.5,1.53,2.49,3.67,2.79,0.1803,0.389,0.2639,0.3471,3.25,20.86,home,False
+tEds2r5T,Soccer,Scottish Premiership,2024-2025,2025-04-13,2025-04-13T13:30:00Z,Hibernian,Dundee FC,4,0,home,1.55,4.22,5.43,1.51,4.76,6.12,0.6051,0.6394,0.2028,0.1578,3.57,3.44,home,True
+SASmd6Es,Soccer,Scottish Premiership,2024-2025,2025-04-26,2025-04-26T11:30:00Z,Dundee Utd,Celtic,0,5,away,8.69,5.02,1.32,10.15,5.39,1.33,0.1074,0.0951,0.1791,0.7258,3.59,-1.23,away,True
+2TtW8qbm,Soccer,Scottish Premiership,2024-2025,2025-04-26,2025-04-26T14:00:00Z,St. Mirren,Rangers,2,2,draw,4.06,4.19,1.72,3.95,3.97,1.88,0.231,0.2441,0.2429,0.513,3.7,1.32,away,False
+djK4hOD6,Soccer,Scottish Premiership,2024-2025,2025-04-26,2025-04-26T14:00:00Z,Hearts,Dundee FC,0,1,away,1.54,4.3,5.33,1.56,4.27,6.17,0.6071,0.618,0.2258,0.1562,3.73,1.08,home,False
+jkDDj2rJ,Soccer,Scottish Premiership,2024-2025,2025-04-26,2025-04-26T14:00:00Z,Kilmarnock,Ross County,2,0,home,1.67,3.78,4.95,1.82,3.4,5.22,0.5621,0.5308,0.2841,0.1851,3.51,-3.13,home,True
+lQGdfpqf,Soccer,Scottish Premiership,2024-2025,2025-04-26,2025-04-26T14:00:00Z,Aberdeen,Hibernian,1,0,home,2.41,3.33,2.9,2.46,3.47,2.96,0.3914,0.3937,0.2791,0.3272,3.25,0.23,home,True
+rq0aE5zQ,Soccer,Scottish Premiership,2024-2025,2025-04-26,2025-04-26T14:00:00Z,Motherwell,St Johnstone,3,2,home,2.21,3.22,3.35,2.06,3.43,3.87,0.4263,0.4688,0.2816,0.2496,3.54,4.26,home,True
+29AJngso,Soccer,Scottish Premiership,2024-2025,2025-05-03,2025-05-03T14:00:00Z,Ross County,Hearts,1,3,away,4.19,3.66,1.81,4.19,3.69,1.9,0.2242,0.2304,0.2616,0.508,3.6,0.61,away,True
+Agpv7NSa,Soccer,Scottish Premiership,2024-2025,2025-05-03,2025-05-03T14:00:00Z,Dundee FC,Motherwell,1,2,away,2.14,3.44,3.3,2.06,3.55,3.74,0.4404,0.4692,0.2723,0.2585,3.45,2.88,home,False
+IHh6AdZi,Soccer,Scottish Premiership,2024-2025,2025-05-03,2025-05-03T14:00:00Z,St Johnstone,Kilmarnock,0,2,away,3.07,3.02,2.48,3.09,3.31,2.45,0.3073,0.313,0.2922,0.3948,3.39,0.57,away,True
+W8Yn51cC,Soccer,Scottish Premiership,2024-2025,2025-05-03,2025-05-03T14:00:00Z,Hibernian,Dundee Utd,3,1,home,1.78,3.7,4.33,1.7,3.99,5.06,0.5285,0.5675,0.2418,0.1907,3.65,3.9,home,True
+jVjE8z44,Soccer,Scottish Premiership,2024-2025,2025-05-03,2025-05-03T14:00:00Z,St. Mirren,Aberdeen,1,0,home,2.62,3.25,2.7,2.44,3.42,3.02,0.3602,0.3966,0.283,0.3204,3.34,3.64,home,True
+ncpN6EYG,Soccer,Scottish Premiership,2024-2025,2025-05-04,2025-05-04T11:00:00Z,Rangers,Celtic,1,1,draw,2.99,3.48,2.28,2.9,3.97,2.29,0.3154,0.3337,0.2437,0.4226,3.34,1.83,away,False
+bJp0jYIc,Soccer,Scottish Premiership,2024-2025,2025-05-06,2025-05-06T18:45:00Z,Partick Thistle,Ayr,0,1,away,2.86,3.16,2.44,2.74,3.28,2.64,0.325,0.348,0.2907,0.3612,4.86,2.31,away,True
+KYY8lCmA,Soccer,Scottish Premiership,2024-2025,2025-05-09,2025-05-09T18:45:00Z,Ayr,Partick Thistle,0,2,away,1.92,3.4,3.8,1.99,3.63,3.66,0.4831,0.478,0.2621,0.2599,5.12,-0.51,home,False
+00AdLDmA,Soccer,Scottish Premiership,2024-2025,2025-05-10,2025-05-10T14:00:00Z,Dundee Utd,St. Mirren,0,2,away,2.18,3.42,3.23,2.45,3.42,3.01,0.4325,0.3952,0.2831,0.3217,3.28,-3.73,home,False
+4YGmNZIc,Soccer,Scottish Premiership,2024-2025,2025-05-10,2025-05-10T14:00:00Z,Hearts,Motherwell,3,0,home,1.58,4.08,5.23,1.61,4.24,5.49,0.5919,0.5977,0.227,0.1753,3.91,0.58,home,True
+YD84JiIM,Soccer,Scottish Premiership,2024-2025,2025-05-10,2025-05-10T14:00:00Z,Celtic,Hibernian,3,1,home,1.24,6.19,9.44,1.29,6.12,10.25,0.7509,0.7481,0.1577,0.0942,3.62,-0.28,home,True
+hfmV4h3T,Soccer,Scottish Premiership,2024-2025,2025-05-10,2025-05-10T14:00:00Z,Kilmarnock,Dundee FC,3,2,home,1.8,3.78,4.1,1.93,3.62,4.15,0.5221,0.5004,0.2668,0.2327,3.53,-2.17,home,True
+xSO1aWQj,Soccer,Scottish Premiership,2024-2025,2025-05-10,2025-05-10T14:00:00Z,St Johnstone,Ross County,2,1,home,2.27,3.25,3.2,2.05,3.43,3.92,0.4153,0.4716,0.2818,0.2466,3.45,5.62,home,True
+GYBTDVup,Soccer,Scottish Premiership,2024-2025,2025-05-11,2025-05-11T11:00:00Z,Rangers,Aberdeen,4,0,home,1.65,4.02,4.72,1.49,4.78,6.43,0.5682,0.6479,0.202,0.1501,3.59,7.97,home,True
+d05DadY2,Soccer,Scottish Premiership,2024-2025,2025-05-13,2025-05-13T18:45:00Z,Partick Thistle,Livingston,0,2,away,3.68,3.3,1.99,3.65,3.22,2.15,0.2522,0.261,0.2959,0.4431,4.96,0.88,away,True
+4fhOZC23,Soccer,Scottish Premiership,2024-2025,2025-05-14,2025-05-14T18:45:00Z,Dundee FC,Ross County,1,1,draw,2.01,3.49,3.58,1.97,3.71,3.87,0.4679,0.4902,0.2603,0.2495,3.56,2.23,home,False
+CKeWXjXF,Soccer,Scottish Premiership,2024-2025,2025-05-14,2025-05-14T18:45:00Z,Hearts,St Johnstone,2,1,home,1.44,4.55,6.5,1.66,3.65,6.18,0.6502,0.5802,0.2639,0.1559,3.82,-6.99,home,True
+hU3vWU1S,Soccer,Scottish Premiership,2024-2025,2025-05-14,2025-05-14T18:45:00Z,Motherwell,Kilmarnock,3,0,home,3.06,3.3,2.33,2.74,3.24,2.78,0.3086,0.3532,0.2987,0.3481,3.33,4.46,home,True
+l0kAQ8Pk,Soccer,Scottish Premiership,2024-2025,2025-05-14,2025-05-14T18:45:00Z,Rangers,Dundee Utd,3,1,home,1.38,4.86,7.14,1.26,6.27,10.8,0.6769,0.7589,0.1525,0.0885,4.57,8.2,home,True
+pSrJOnf2,Soccer,Scottish Premiership,2024-2025,2025-05-14,2025-05-14T18:45:00Z,St. Mirren,Hibernian,2,2,draw,2.76,3.28,2.54,2.59,3.38,2.85,0.3415,0.3738,0.2865,0.3397,3.28,3.23,home,False
+ObFyC9Ad,Soccer,Scottish Premiership,2024-2025,2025-05-14,2025-05-14T19:00:00Z,Aberdeen,Celtic,1,5,away,5.31,4.1,1.57,3.68,3.83,1.99,0.1761,0.2625,0.2522,0.4854,3.53,8.63,away,True
+4Q8Lcz3F,Soccer,Scottish Premiership,2024-2025,2025-05-16,2025-05-16T18:45:00Z,Livingston,Partick Thistle,2,0,home,1.63,3.76,4.87,1.75,3.62,4.84,0.5655,0.542,0.262,0.196,5.43,-2.35,home,True
+CYz5njn9,Soccer,Scottish Premiership,2024-2025,2025-05-17,2025-05-17T11:30:00Z,Celtic,St. Mirren,1,1,draw,1.17,7.41,11.53,1.2,7.02,11.35,0.794,0.7833,0.1339,0.0828,6.39,-1.08,home,False
+YmPDpUGL,Soccer,Scottish Premiership,2024-2025,2025-05-17,2025-05-17T11:30:00Z,Dundee Utd,Aberdeen,2,1,home,2.6,3.47,2.58,2.57,3.57,2.63,0.3627,0.3708,0.2669,0.3623,4.94,0.81,home,True
+rNAqu8vq,Soccer,Scottish Premiership,2024-2025,2025-05-17,2025-05-17T11:30:00Z,Hibernian,Rangers,2,2,draw,3.5,3.77,1.95,3.43,4.16,1.92,0.2686,0.2769,0.2283,0.4947,5.28,0.84,away,False
+C220yQw8,Soccer,Scottish Premiership,2024-2025,2025-05-18,2025-05-18T14:00:00Z,Ross County,Motherwell,1,1,draw,2.54,3.17,2.85,1.83,3.75,4.19,0.3714,0.5195,0.2535,0.2269,5.18,14.81,home,False
+UwXpqxcE,Soccer,Scottish Premiership,2024-2025,2025-05-18,2025-05-18T14:00:00Z,St Johnstone,Dundee FC,0,2,away,2.14,3.47,3.26,3.42,3.7,2.05,0.4399,0.2783,0.2573,0.4644,5.05,-16.16,away,True
+vk4hwn9e,Soccer,Scottish Premiership,2024-2025,2025-05-18,2025-05-18T14:00:00Z,Kilmarnock,Hearts,0,1,away,2.62,3.39,2.61,2.43,3.38,2.93,0.3601,0.3924,0.2821,0.3255,4.87,3.23,home,False
+Im1rx7ae,Soccer,Scottish Premiership,2024-2025,2025-05-22,2025-05-22T19:00:00Z,Livingston,Ross County,1,1,draw,2.45,3.18,2.97,1.9,3.52,4.45,0.3853,0.5085,0.2745,0.2171,3.51,12.32,home,False
+QD4jzoU7,Soccer,Scottish Premiership,2024-2025,2025-05-26,2025-05-26T19:00:00Z,Ross County,Livingston,2,4,away,2.54,3.3,2.76,2.73,3.18,2.85,0.3717,0.3551,0.3048,0.3401,3.16,-1.67,home,False

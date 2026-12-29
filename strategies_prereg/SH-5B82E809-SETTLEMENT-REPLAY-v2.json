@@ -1,0 +1,39 @@
+{
+  "spec_id": "SH-5B82E809-SETTLEMENT-REPLAY-v2",
+  "session": "arena/5b82e809-savehumanity (sh5b82e809)",
+  "frozen_at_utc": "2026-12-29T02:42:00Z",
+  "status": "FROZEN before any signal was joined to a finals-based outcome in this session. Amendment to v1 (sha256 b0d26f05...): v1's single source (market_resolutions) settled 0/243 signals — the generic settled sweep is crowded out by FX 15M/hourly series and captured zero KXNBAGAME moneyline resolutions. v1 output remains on record unchanged; v2 adds two further verified settlement sources under stricter linkage rules. Hypotheses, grid, staking, metrics, ranking and flags are IDENTICAL to v1.",
+  "db_sha256_at_freeze": {
+    "data/savehumanity.db": "50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa",
+    "data/savehumanity.sqlite3": "8d4e4f2736f74d89fd0f25123f94e592abad2b389fab0268fcfd69acedd32c89"
+  },
+  "schema_inspected_at_freeze": "Column names of games/markets/finals tables only. No finals row was joined to any signal and no outcome computed before this freeze.",
+  "settlement_sources_priority_first_match_wins": [
+    {
+      "id": "S1_kalshi_resolution",
+      "rule": "market_resolutions.ticker == signal.ticker AND result in {yes,no}. Evidence ts = settlement_ts parsed as ISO-8601 (the column stores ISO strings, NOT epoch floats — v1's float() comparison was a latent crash on first real match, fixed in v2 code and logged as a deviation), falling back to close_time ISO. Must be > signal.ts or the signal is lookahead-excluded entirely (no fallthrough to weaker sources)."
+    },
+    {
+      "id": "S3_main_db_final",
+      "rule": "games row via signal.game_id with status='final', non-seed source (source != 'SEED_SYNTHETIC'), both scores present, retrieved_at > signal.ts. Leg = markets.side_team for signal.ticker. Winner = higher score; tie -> unresolved_tie. verified flag is recorded in output but not required; source tier is labeled per signal."
+    },
+    {
+      "id": "S2_espn_finals_sqlite",
+      "rule": "data/savehumanity.sqlite3 finals row with status='final', source LIKE 'https://site.api.espn.com%', sha256 NOT NULL, both scores present, fetched_at > signal.ts. Linkage: main-DB games row for signal.game_id gives (date, away_team, home_team); match finals row on exact date AND normalized team-name set equality (case/space-insensitive, either orientation — the same conservative rule as sports_data.link_espn_finals_to_slate_games). Leg = markets.side_team. Winner from finals scores under the finals row's own home/away orientation. Tie -> unresolved_tie."
+    }
+  ],
+  "leg_and_win_definition": "held_team = markets.side_team (normalized). held_wins if held_team == winning team. win = held_wins when signal.side='yes', else (not held_wins). Missing side_team -> unresolved_leg_unknown. Missing games row for S2/S3 -> unresolved_no_game_link (S1 does not need a game row).",
+  "seed_exclusion": "Signals whose ticker contains '-SEED-' or whose game source is SEED_SYNTHETIC are classed seed_excluded in the primary replay: settling synthetic-generator signals against synthetic-generator finals would measure self-consistency, not market edge. Counted and reported, never silently dropped. (112 of 243 signals at freeze.)",
+  "lookahead_rule": "Evidence timestamp (S1 settlement_ts/close_time, S3 retrieved_at, S2 fetched_at) must be strictly greater than signal.ts for the matched source; violation excludes the signal from ALL sources (counted lookahead). If evidence ts is unparseable/missing for S1, fall back to close_time; if both missing, S1 outcome is used but flagged evidence_ts_missing (Kalshi settlement is definitionally post-close; counted separately).",
+  "pools_reported": [
+    "primary: real (non-seed) signals settled by any source, with per-source counts",
+    "per-source breakdowns (S1/S3/S2 n, win rate, net pnl at 1-contract and ladder)",
+    "seed_excluded counted, not pooled"
+  ],
+  "unchanged_from_v1": "144-config grid, signal_qualifies, ladder staking (confidence_tier_units+order_plan, $10 unit), fee assumption 0.07*C*(1-C) gross+net, ROI-on-cost, drawdown by evidence ts, walk-forward median split of the settled pool, STABLE (n>=3 & net>0 both halves), Bonferroni alpha=0.05/144, ranking rule, calibration/Brier, actual-trades section (now also resolved through S1/S2/S3 via the trade's signal game link).",
+  "outputs": [
+    "reports/SETTLEMENT_REPLAY__sh5b82e809.md (v2 run overwrites v1's zero-coverage report; v1 numbers are quoted in the v2 report header for the record)",
+    "data/settlement_replay__sh5b82e809.json (v2 payload; v1 payload values summarized in-report)"
+  ],
+  "deviation_policy": "Same as v1: deviations logged in-report; this spec is never edited after freeze."
+}

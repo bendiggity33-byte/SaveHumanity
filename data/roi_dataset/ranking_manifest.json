@@ -1,0 +1,8 @@
+{
+  "family_size": 23,
+  "min_n": 10,
+  "ranking_csv_sha256": "ef05fcc3f1e8cd4b09e4823e30af6e4c999dc27f2d65c41635dd07f6e878b111",
+  "ranking_json_sha256": "7f27b27fa55aabcdbbc4c9eab504252e7018d55f8a6b803a6928c5d39d216a21",
+  "snapshot_sha256": "2e0aed580144d8e938e7d008a63230e899708887afddecf6001b3a8a6bcd42e3",
+  "spec": "ROI_RANK_v1"
+}

@@ -1,0 +1,248 @@
+{
+  "generated_at": "2026-12-29T02:49:28.597226+00:00",
+  "session": "sh73ffd36c",
+  "sources": [
+    {
+      "id": "pinnacle_historical_odds",
+      "repo": "https://github.com/minmaxxxer/pinnacle-historical-odds",
+      "via": "https://codeload.github.com/minmaxxxer/pinnacle-historical-odds/tar.gz/refs/heads/main",
+      "license": "MIT (repo LICENSE); source data: Pinnacle historical odds as published by repo author",
+      "retrieved_at": "2026-12-29T02:49:28.597226+00:00",
+      "games": 20401,
+      "files": [
+        {
+          "path": "leagues/2-bundesliga-pinnacle-historical-odds-2024-25.csv",
+          "rows": 308,
+          "sha256": "d29908e253526f916a6699d8c83b8a6fb8a99e1b25a131d5d1198182f307db97"
+        },
+        {
+          "path": "leagues/a-league-pinnacle-historical-odds-2024-25.csv",
+          "rows": 176,
+          "sha256": "dfe35ac2a97e3280bc925cb71f49934437f49e75c5d82fdcc1c9bdb25eba967b"
+        },
+        {
+          "path": "leagues/allsvenskan-pinnacle-historical-odds-2025.csv",
+          "rows": 224,
+          "sha256": "cda505354d7551092453612afd738fad4780e98ab0caa2e5bdb90771f01ded0e"
+        },
+        {
+          "path": "leagues/atp-tennis-pinnacle-historical-odds-2025.csv",
+          "rows": 2412,
+          "sha256": "aee6b552ddae47970e82770fe276ce76d7840c7436c94fe8077414b611dc4470"
+        },
+        {
+          "path": "leagues/austrian-bundesliga-pinnacle-historical-odds-2024-25.csv",
+          "rows": 195,
+          "sha256": "ba389b49a1a26936d876aeb8acadf7129e463a4a649f86fb923a5d4549a0a0e0"
+        },
+        {
+          "path": "leagues/belgian-pro-league-pinnacle-historical-odds-2024-25.csv",
+          "rows": 320,
+          "sha256": "8e96da4595a2ef773024ba86534ffba2fd218d80f7f602bc66ce0fe8a926b6cb"
+        },
+        {
+          "path": "leagues/brasileirao-serie-a-pinnacle-historical-odds-2025.csv",
+          "rows": 337,
+          "sha256": "5ea588a43a8b9a2244cf0949bd82f20bbab7277ad2b11169ad3181b81aa46659"
+        },
+        {
+          "path": "leagues/bundesliga-pinnacle-historical-odds-2024-25.csv",
+          "rows": 307,
+          "sha256": "0c51f585104bb99b5a501dd757c3c614c3999b21239d397833d1d44f319ef881"
+        },
+        {
+          "path": "leagues/champions-league-pinnacle-historical-odds-2024-25.csv",
+          "rows": 277,
+          "sha256": "828009806b71ac9f06cdfc3a896f55aceaad430540b6d19a312f40115f6d29aa"
+        },
+        {
+          "path": "leagues/conference-league-pinnacle-historical-odds-2024-25.csv",
+          "rows": 404,
+          "sha256": "7b75fe84f35f265ac1252e7e92af4d3e59c418b7aae46144570bdf7672bc0ea4"
+        },
+        {
+          "path": "leagues/copa-libertadores-pinnacle-historical-odds-2025.csv",
+          "rows": 152,
+          "sha256": "14ae757744f80205aaa8f825980a244e3305c01a98f04d310263a0024774b798"
+        },
+        {
+          "path": "leagues/danish-superliga-pinnacle-historical-odds-2024-25.csv",
+          "rows": 193,
+          "sha256": "ddc1c1f0726fa4bb7cf45654a3deaede0cd5e202420b90be3f0551450ad70400"
+        },
+        {
+          "path": "leagues/efl-championship-pinnacle-historical-odds-2024-25.csv",
+          "rows": 557,
+          "sha256": "be7e3db6ca4f3108754e81f300366327552a6979a3c1c8edb81eb81119f9e44d"
+        },
+        {
+          "path": "leagues/efl-league-one-pinnacle-historical-odds-2024-25.csv",
+          "rows": 557,
+          "sha256": "a905a37c946b296b925aee436aa0dc3b0a617ce8f6209008342636e174123cb7"
+        },
+        {
+          "path": "leagues/ekstraklasa-pinnacle-historical-odds-2024-25.csv",
+          "rows": 306,
+          "sha256": "fc853ec0c3cb6f2a4a31f9eeb1e82f6637c453ac2dd06ed33f28ae529e818026"
+        },
+        {
+          "path": "leagues/eliteserien-pinnacle-historical-odds-2025.csv",
+          "rows": 206,
+          "sha256": "05a22224c3c4be7455f31c4f2d0b0cc5a5f32cca338dc3c878d5eabebc1305d6"
+        },
+        {
+          "path": "leagues/eredivisie-pinnacle-historical-odds-2024-25.csv",
+          "rows": 321,
+          "sha256": "0735a234bf62e1793347daf296808292e63672a9ecce4f9897f2c385842fc688"
+        },
+        {
+          "path": "leagues/europa-league-pinnacle-historical-odds-2024-25.csv",
+          "rows": 269,
+          "sha256": "391b1a0c154db750db5d40ac278274ebc99b61aa6d33e49dd95362f11b67df40"
+        },
+        {
+          "path": "leagues/greek-super-league-pinnacle-historical-odds-2024-25.csv",
+          "rows": 236,
+          "sha256": "f700ad1d1983adb116c5bc5fd8e4f5e8ddf0b20653bccc2a2f1ff187d7f236df"
+        },
+        {
+          "path": "leagues/la-liga-2-pinnacle-historical-odds-2024-25.csv",
+          "rows": 468,
+          "sha256": "5448fc2ede7faeee3f645258a6e64ed8590a692086c97681d33192553e7c73ea"
+        },
+        {
+          "path": "leagues/la-liga-pinnacle-historical-odds-2024-25.csv",
+          "rows": 380,
+          "sha256": "04c92320afe10645afbf76cffbd59df92216c6157aeeb2f2484dd2e382a8d464"
+        },
+        {
+          "path": "leagues/liga-mx-pinnacle-historical-odds-2024-25.csv",
+          "rows": 340,
+          "sha256": "65d2038c81e07c7cad23598924c63d541206b9708e4109ca32692e426b799d23"
+        },
+        {
+          "path": "leagues/ligue-1-pinnacle-historical-odds-2024-25.csv",
+          "rows": 310,
+          "sha256": "cb50667097ab6e4680dc1d0557d599ea5905a65bdea9ac9e6f3e27ff7442fc73"
+        },
+        {
+          "path": "leagues/ligue-2-pinnacle-historical-odds-2024-25.csv",
+          "rows": 308,
+          "sha256": "d70fa1f36932377edc4507094f1b417d71ff0a44160c33529d755dcfd8ddce69"
+        },
+        {
+          "path": "leagues/mlb-pinnacle-historical-odds-2025.csv",
+          "rows": 2458,
+          "sha256": "77698ac98378be160ba5d2aa4c750db82c2bb23de37c85a5896fdcaf47b36698"
+        },
+        {
+          "path": "leagues/mls-pinnacle-historical-odds-2025.csv",
+          "rows": 526,
+          "sha256": "fb86ce436799ea59947e867c8bde5da4585b66f09c4b204e99d3f700bd708652"
+        },
+        {
+          "path": "leagues/nba-pinnacle-historical-odds-2024-25.csv",
+          "rows": 1321,
+          "sha256": "215cf50e13a6b0eb852e83cbb6fd4c8de4cfd5017da50cc88e28cc4d78fb1dce"
+        },
+        {
+          "path": "leagues/nfl-pinnacle-historical-odds-2024-25.csv",
+          "rows": 285,
+          "sha256": "5884dc5965a155a319be70d32ac2bb2c8c1f6fe41ab27e0603881fac032af0ad"
+        },
+        {
+          "path": "leagues/nhl-pinnacle-historical-odds-2024-25.csv",
+          "rows": 1396,
+          "sha256": "06126462a77cf69e7a40cfd417c93fc0d240fc75ea03481fb516d199eb232911"
+        },
+        {
+          "path": "leagues/premier-league-pinnacle-historical-odds-2024-25.csv",
+          "rows": 380,
+          "sha256": "0d3e7825f2c9f7eed0b4c55f0f762ac860e8272d747f708837277cc0599c3734"
+        },
+        {
+          "path": "leagues/primeira-liga-pinnacle-historical-odds-2024-25.csv",
+          "rows": 308,
+          "sha256": "2f0bce6adc094e57e4ac172b23ff2308952e90ebabf7c9ce057068d4d9dfc69d"
+        },
+        {
+          "path": "leagues/saudi-pro-league-pinnacle-historical-odds-2024-25.csv",
+          "rows": 305,
+          "sha256": "611e29ed560c1ecbf973c9c77c81caddee77ac2e955ff3b15fcdb549d83f2179"
+        },
+        {
+          "path": "leagues/scottish-premiership-pinnacle-historical-odds-2024-25.csv",
+          "rows": 234,
+          "sha256": "42ef3f84dad89c131c5b322de3462a3612e9f0488230a92f0dcbd6cb866a8931"
+        },
+        {
+          "path": "leagues/serie-a-pinnacle-historical-odds-2024-25.csv",
+          "rows": 380,
+          "sha256": "400aac1b00604ffd4f52cce5ddb1f2e96674a490925fc2afeb55ea82b07fb3d9"
+        },
+        {
+          "path": "leagues/serie-b-pinnacle-historical-odds-2024-25.csv",
+          "rows": 388,
+          "sha256": "180f289154223ea2f1628544bed7e0570ca728eacd842772fad3247055cd022f"
+        },
+        {
+          "path": "leagues/swiss-super-league-pinnacle-historical-odds-2024-25.csv",
+          "rows": 230,
+          "sha256": "1e7db296ba9179e8005a19166381835f6e51db6e59a6cdb767bfc3dd056f9a7c"
+        },
+        {
+          "path": "leagues/turkish-super-lig-pinnacle-historical-odds-2024-25.csv",
+          "rows": 341,
+          "sha256": "5066a8448352f50e9438b3ad8f1328fbe785556829aa6b0545eda1d4e5d94c0d"
+        },
+        {
+          "path": "leagues/wta-tennis-pinnacle-historical-odds-2025.csv",
+          "rows": 2286,
+          "sha256": "e82886c00b5f9a724e16cbc80299903624340d62dfdb175308588f1f0873d191"
+        }
+      ],
+      "fields": "match_id,sport,league,season,date,start_time_utc,home,away,home_score,away_score,result,open/close decimal odds (1/X/2), devig probs",
+      "verification": "row counts + header asserted in ingest; no missing scores (checked 2026-12-29: 20,401 rows, 0 missing scores)"
+    },
+    {
+      "id": "sbr_10y",
+      "repo": "https://github.com/flancast90/sportsbookreview-scraper",
+      "via": "https://codeload.github.com/flancast90/sportsbookreview-scraper/tar.gz/refs/heads/main",
+      "license": "MIT (repo LICENSE.md); odds/results scraped from sportsbookreview.com by repo author",
+      "retrieved_at": "2026-12-29T02:49:28.597226+00:00",
+      "files": [
+        {
+          "path": "nba_archive_10Y.json.gz",
+          "rows": 13903,
+          "sha256": "22a3f0b4eb100be503db06ab4f5069e6bef9c3cc2dfe21e01ef9755c27bfb9a7",
+          "sha256_uncompressed": "0c9858489d224c54dcf2f2d1b70c3a122675381d35ae03ce0a81204f739f0e98"
+        },
+        {
+          "path": "nfl_archive_10Y.json.gz",
+          "rows": 2956,
+          "sha256": "7371517481835371ea9fd04a9772dd8ff03077e6dc9d6093388ce78d327b549c",
+          "sha256_uncompressed": "b8a577c8df582e6655b34d59f900ad588f1a4d9faa9448c8cce8473bf9809747"
+        }
+      ],
+      "fields": "season,date,teams,quarter scores,finals,close ML,open/close spreads,open/close totals",
+      "verification": "JSON parsed; seasons NBA/NFL 2011-2021 asserted"
+    },
+    {
+      "id": "nbaallelo_538",
+      "repo": "https://github.com/ArnavChauhan1/nba-elo-analysis (FiveThirtyEight nbaallelo.csv)",
+      "via": "https://codeload.github.com/ArnavChauhan1/nba-elo-analysis/tar.gz/refs/heads/main",
+      "license": "Repo contents as published; FiveThirtyEight data",
+      "retrieved_at": "2026-12-29T02:49:28.597226+00:00",
+      "games": 63138,
+      "files": [
+        {
+          "path": "nbaallelo_subset.csv.gz",
+          "rows": 63138,
+          "sha256": "bc962a88e3c3037026f17decf23def74d1b4b78965dd9842ee97a77123618e53"
+        }
+      ],
+      "fields": "gameorder,year_id,date_game,home/away team ids (franchise),scores,pre-game Elo (elo_i),538 forecast prob",
+      "verification": "home-perspective dedupe by game_location=H; row count asserted >120k"
+    }
+  ]
+}
