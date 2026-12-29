@@ -545,11 +545,36 @@ def _parse_minutes(v: Any) -> float:
         return 0.0
 
 
+def _team_name_from_team_block(team_block: dict) -> str | None:
+    """Best-effort team name from an ESPN summary team block (defensive).
+
+    Shape (boxscore.players[]): {"team": {"id"/"displayName"/"shortDisplayName"/
+    "name"/"abbreviation": ...} or the statistics block may carry "team":
+    {...}}. Returns the name or None — never a guess.
+    """
+    tb = team_block.get("team")
+    if isinstance(tb, dict):
+        return (tb.get("displayName") or tb.get("shortDisplayName")
+                or tb.get("name") or tb.get("abbreviation"))
+    if isinstance(tb, str) and tb.strip():
+        return tb.strip()
+    for stat_block in team_block.get("statistics") or []:
+        st = stat_block.get("team")
+        if isinstance(st, dict):
+            return st.get("displayName") or st.get("shortDisplayName") or st.get("name")
+        if isinstance(st, str) and st.strip():
+            return st.strip()
+    slug = team_block.get("teamSlug") or team_block.get("slug")
+    return str(slug).strip() if slug else None
+
+
 def parse_summary_player_lines(payload: dict) -> dict[str, dict]:
-    """{athlete_displayName: {MIN, PTS, REB, AST, date}} from a boxscore.
+    """{athlete_displayName: {MIN, PTS, REB, AST, date, team, athlete_id}} from a boxscore.
 
     ESPN summary shape: boxscore.players[].statistics[].athletes[] with
     stats[] aligned to labels[] (e.g. ["MIN","PTS","REB","AST",...]).
+    The team column of player_game_stats is resolved here (null when the
+    payload does not name it — never guessed).
     """
     out: dict[str, dict] = {}
     game_date = ""
@@ -559,7 +584,8 @@ def parse_summary_player_lines(payload: dict) -> dict[str, dict]:
         pass
     players = (((payload or {}).get("boxscore") or {}).get("players") or [])
     for team_block in players:
-        for stat_block in team_block.get("statistics") or []:
+        team = _team_name_from_team_block(team_block or {})
+        for stat_block in (team_block or {}).get("statistics") or []:
             labels = stat_block.get("labels") or []
             for ath in stat_block.get("athletes") or []:
                 name = ((ath.get("athlete") or {}).get("displayName"))
@@ -575,7 +601,7 @@ def parse_summary_player_lines(payload: dict) -> dict[str, dict]:
                     "MIN": _parse_minutes(vals.get("MIN")),
                     "PTS": num("PTS"), "REB": num("REB"), "AST": num("AST"),
                     "athlete_id": str((ath.get("athlete") or {}).get("id", "")),
-                    "date": game_date}
+                    "date": game_date, "team": team}
     return out
 
 
