@@ -1,0 +1,108 @@
+# Session 2026-12-29 · arena/00b08ac8 · weather category build, settlement-rule capture, honest move feed
+
+Branch `arena/00b08ac8-savehumanity` (from `0138910`). Demo only. No real-money code
+path was touched, and no demo order was placed this session (correctly: no
+category signal can reach `BET` while `EVENT_INTEGRITY`/`AGREEMENT` fail closed).
+
+## 1. What the audit actually found (evidence, not narrative)
+
+Ran against the committed `data/savehumanity.db` (19 MB, 28 tables):
+
+| finding | number | consequence |
+|---|---|---|
+| markets | 37,472 | — |
+| two-sided books | 2,865 (7.6%) | 92% of the "universe" cannot be priced |
+| mids present | 1,573 | — |
+| `price_ticks` | 39,966 over 26,836 tickers | 22,799 tickers have exactly **1** tick |
+| tickers with >=10 ticks | 115 (max 28 ticks) | per-ticker theta is unestimable |
+| `price_moves` logged | 4,244 | — |
+| …classified **REAL_MOVE** | **904 (21.3%)** | 3,340 are artifacts (3,189 empty-book first quotes) |
+| signals | 243 (19 BET / 224 REJECT) | — |
+| trades | 19 (2 closed, -$0.59; 15 executed; 2 resting) | — |
+| `settlements` | **0** | every ROI figure in the project is model-implied or MTM |
+| `market_resolutions` | 600 (239 yes / 361 no) | none intersect an open trade ticker |
+| games verified | 0 of 41 | official-final settlement cannot fire |
+| weather normals / actuals | 0 / 0 | weather had **no model at all** |
+
+Direct sandbox probes to Kalshi demo, ESPN and NWS all fail with TLS EOF again
+(2026-12-29), so collection stays GitHub-Actions-only. `archive-api.open-meteo.com`
+is reachable *through the page-fetch path* but not from `bash`, which is why the
+climatology collector is a workflow rather than a pipeline call.
+
+Weather, the category the directive asks about first after sports, was the most
+obviously broken: `KXRAINSHARD2` carries ~18k contracts and a real 0.48/0.52
+book, and `parse_weather_title` did not recognise **either** rain title shape
+(`Rain in <City> in <Mon YYYY>?`, `Will it rain in <City> on <date>?`), nor did
+45 of the cities in live titles have coordinates.
+
+## 2. What was built
+
+1. **Settlement rules are now captured, not assumed.** `markets` gains
+   `rules_primary`, `rules_secondary`, `market_status`, `result`,
+   `expiration_value`, `settlement_sources`, written verbatim from the exchange
+   payload on every ingest. A frozen strategy's settlement rule can now be
+   checked against the contract that actually settled.
+2. **Verified city coordinates.** `scripts/h4d19c7a2b__build_weather_city_coords.py`
+   builds `data/weather_city_coords__sh4c8a1f2e.json` (52 cities, 51 with
+   coordinates) from the US-Census-derived `kelvins/US-Cities-Database`, with
+   per-city ambiguity accounting. Naive averaging had put San Francisco in Daly
+   City and Houston in Fort Bend County; the builder keeps the largest 0.1°-deg
+   cluster of county rows and records what it dropped. **Springfield is
+   refused** (IL/MA/MO) rather than guessed.
+3. **Rain-month climatology model.** `savehumanity/weather_normals.py`:
+   ERA5 daily precipitation → `p_rain_day` (>= 0.254 mm, the NWS measurable
+   threshold) → `P(>=1 rain day in the month)` with a **year-level block
+   bootstrap** SE (2,000 resamples, fixed seed) so within-month storm clustering
+   is carried into the interval. Refuses fewer than 8 complete years. Nothing
+   defaults to 0.5; missing data yields `None`, never a probability.
+4. **Category signals on the existing gate roster.**
+   `savehumanity/category_signals.py` runs the *unmodified* ten-gate
+   `market_slate` profile (`validation.evaluate_market_gates`) and documents, per
+   slot, what the evidence is for a non-sports contract (quote age + climatology
+   age, hashed ERA5 payload, bootstrap draws as the "sample", one binary contract
+   with a live book + future close + settlement rule on file as `EVENT_INTEGRITY`).
+   No second gate taxonomy was invented, so "8/10 gates" stays comparable to the
+   sports leaderboard.
+5. **Out-of-sample backtest that cannot leak the price.**
+   `savehumanity/weather_backtest.py` fits on years <= cutoff, scores held-out
+   years, and compares Brier vs equal-odds and vs persistence, excluding pairs
+   with fewer than 3 held-out years from the aggregate. No market data is read.
+6. **Honest >= $0.10 move feed.** `price_tracker.label_moves` persists
+   `REAL_MOVE` / `OPEN_BOOK_ARTIFACT` / `WARMUP` / `YOUNG_SERIES` / `NO_BASELINE`
+   on every row and `reports/PRICE_MOVE_AUDIT.md` publishes the artifact
+   accounting next to the real moves. The largest verified repricings are real
+   game swings, e.g. `KXNBAGAME-26DEC25OKCMIN-OKC` 0.335 → 0.955 at
+   2026-12-26T03:15:57Z (the complementary MIN leg went 0.665 → 0.045 in the same
+   second — internally consistent, which is exactly what the classifier should
+   let through).
+7. **ERA5 collector workflow** (`h6a1f0d93c4__weather_normals_collect__sh4c8a1f2e.yml`)
+   with its own concurrency group, parallel fetches, and **text-only commits**
+   (`data/weather_normals__sh4c8a1f2e.jsonl`) so it never races the 19 MB binary
+   DB that parallel sessions push every few minutes.
+
+## 3. What the fail-closed design means right now
+
+The weather strategy **cannot** produce a demo bet yet, by construction:
+
+* no `rules_primary` on any stored market row → `EVENT_INTEGRITY` fails;
+* no POP forecasts stored for a city → `AGREEMENT` fails (comparing climatology
+  with itself would be a fake pass);
+* climatology rows only arrive from the collector workflow.
+
+That is the intended behaviour, and it is tested
+(`tests/h5d2e9b17a4__test_weather_normals.py`). A model that cannot yet clear its
+own gates must not be given a demo bankroll to "see what happens".
+
+## 4. Next highest-value work (queued)
+
+1. Land one canonical ingest so `rules_primary` is populated for live contracts;
+   then `EVENT_INTEGRITY` becomes satisfiable on merit.
+2. Let the collector's POP refresh fill `weather_forecast_days`; then AGREEMENT
+   has a genuine second estimator and the first weather signals can reach a BET
+   decision — still gated by EV and liquidity.
+3. Extend the same evidence-substitution pattern to crypto/economics/finance
+   (3,822 / 1,070 / 2,792 markets, **0** labelled outcomes): they need an
+   outcome collector before any model is worth writing.
+4. Keep pushing on the real blocker: 0 settlements. Nothing in this repo can
+   report realized ROI until resolved tickers intersect open trades or official
+   finals verify.

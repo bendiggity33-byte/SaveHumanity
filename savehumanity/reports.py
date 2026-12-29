@@ -720,6 +720,37 @@ def _weather_report(conn, cfg):
                      "(candidate drift signal SH-STRAT-004). Actual-vs-forecast misses resolve threshold "
                      "contracts non-linearly — always price P(actual>threshold) from the forecast "
                      "distribution (weather.threshold_prob), never a point forecast.\n")
+    # Rain-month climatology model (session arena/00b08ac8, 2026-12-29): the
+    # category's first actual estimator. Rendered from stored rows only, so an
+    # empty table reads as "not collected yet", never as a modelled probability.
+    lines.append("\n## Rain-month climatology model (SH-STRAT-006)\n")
+    try:
+        norm = rows(conn, "SELECT city, month, p_rain_day, se_boot, n_years, "
+                          "retrieved_at FROM weather_normals ORDER BY city, month")
+    except Exception:
+        norm = []
+    if not norm:
+        lines.append("No climatology rows stored yet — run "
+                     "`scripts/h6a1f0d93c4__collect_weather_normals.py` in Actions "
+                     "(sandbox has no egress to open-meteo). With no normals the model "
+                     "returns None and emits no signal: a missing input never becomes a "
+                     "0.5 guess.\n")
+    else:
+        lines.append(f"{len(norm)} (city, month) climatologies on file. Model: "
+                     "P(>=1 measurable rain day) with a year-level block bootstrap SE; "
+                     "see reports/WEATHER_MODEL_BACKTEST.md for out-of-sample scoring "
+                     "and reports/PRICE_MOVE_AUDIT.md for the price side.\n")
+        lines.append(_md_table(["city", "month", "p_rain_day", "SE", "years"],
+                               [[r["city"], r["month"], round(r["p_rain_day"], 4),
+                                 round(r["se_boot"] or 0, 4), r["n_years"]]
+                                for r in norm[:40]]))
+    cat_sig = rows(conn, "SELECT strategy_id, decision, COUNT(*) n FROM signals "
+                         "WHERE strategy_id LIKE 'SH-STRAT-00%weather%' "
+                         "GROUP BY strategy_id, decision")
+    if cat_sig:
+        lines.append("\nWeather-category signals by decision:\n")
+        lines.append(_md_table(["strategy", "decision", "n"],
+                               [[c["strategy_id"], c["decision"], c["n"]] for c in cat_sig]))
     lines.append("\n## Method\nEvent study: Δprice over [revision, +15min] minus pre-revision drift; "
                  "regression beta across revisions. Unexpected weather = |actual - forecast| in the tail "
                  "of the historical station distribution; those revisions produce the largest jumps and "
