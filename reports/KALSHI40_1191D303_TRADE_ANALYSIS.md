@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — Kalshi 4.0 capture pack (1191d303)
 
-_Run `20261229T025513Z-9e56b24c9f` · generated 2026-12-29T02:56:58.082477Z · session `arena/1191d303-savehumanity`._
+_Run `20261229T025833Z-99a65d58fa` · generated 2026-12-29T03:00:25.959136Z · session `arena/1191d303-savehumanity`._
 
 ## Safety and provenance
 
@@ -11,27 +11,28 @@ _Run `20261229T025513Z-9e56b24c9f` · generated 2026-12-29T02:56:58.082477Z · s
 
 ## Capture inventory
 
-- Markets: **20000**; indexed events: **5804**; ESPN events: **67**; NWS periods: **70**.
+- Markets: **20000**; indexed events: **5725**; ESPN events: **67**; NWS periods: **70**.
 - Source errors: **0** (see manifest; failed feeds remain visible).
+- Kalshi pagination complete: **false**; if false, this is a bounded snapshot (page cap, cursor loop, or source error), not the full market universe.
 
 | Category group | Markets | Usable quotes | Settled | Mean YES mid | Mean spread |
 |---|---:|---:|---:|---:|---:|
 | Commodities | 54 | 7 | 0 | 0.49857 | 0.90286 |
 | Cricket | 22 | 0 | 0 | — | — |
-| Crypto | 1335 | 0 | 855 | — | — |
-| Economics | 6527 | 8 | 5892 | 0.44875 | 0.8575 |
+| Crypto | 1300 | 0 | 820 | — | — |
+| Economics | 6442 | 7 | 5807 | 0.45357 | 0.86429 |
 | Esports | 1246 | 4 | 1123 | 0.5 | 0.05 |
 | Finance | 4 | 1 | 0 | 0.5 | 0.96 |
 | Intl Basketball | 191 | 0 | 162 | — | — |
 | Intl Hockey | 24 | 0 | 0 | — | — |
 | Mentions | 8 | 0 | 0 | — | — |
-| Multivariate (MVE) | 2851 | 0 | 597 | — | — |
-| NBA | 1701 | 384 | 7 | 0.37195 | 0.04609 |
+| Multivariate (MVE) | 2823 | 0 | 566 | — | — |
+| NBA | 1701 | 384 | 7 | 0.37203 | 0.04875 |
 | NCAA Football | 193 | 0 | 30 | — | — |
 | NCAA Men's Basketball | 1274 | 0 | 99 | — | — |
 | NCAA Women's Basketball | 571 | 0 | 94 | — | — |
-| NFL | 1566 | 42 | 0 | 0.35655 | 0.17929 |
-| NHL | 279 | 0 | 139 | — | — |
+| NFL | 1566 | 43 | 0 | 0.33872 | 0.20953 |
+| NHL | 427 | 0 | 290 | — | — |
 | Other | 1035 | 2 | 298 | 0.5 | 0.4 |
 | Perps/Futures | 19 | 0 | 18 | — | — |
 | Politics | 51 | 0 | 0 | — | — |

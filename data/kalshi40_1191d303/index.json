@@ -41,6 +41,27 @@
       },
       "generated_at": "2026-12-29T02:55:13.911462Z",
       "run_id": "20261229T025513Z-9e56b24c9f"
+    },
+    {
+      "artifacts": {
+        "events": "events/events_20261229T025833Z-99a65d58fa.jsonl.gz",
+        "markets": "markets/markets_20261229T025833Z-99a65d58fa.jsonl.gz",
+        "raw": "raw/capture_20261229T025833Z-99a65d58fa.jsonl.gz",
+        "weather": "weather/weather_20261229T025833Z-99a65d58fa.jsonl.gz"
+      },
+      "counts": {
+        "duplicate_markets": 0,
+        "errors": 0,
+        "espn_events": 67,
+        "espn_final_events": 12,
+        "markets": 20000,
+        "settled_markets": 10000,
+        "source_pages": 220,
+        "usable_markets": 448,
+        "weather_periods": 70
+      },
+      "generated_at": "2026-12-29T02:58:33.513239Z",
+      "run_id": "20261229T025833Z-99a65d58fa"
     }
   ],
   "schema_version": 1,
