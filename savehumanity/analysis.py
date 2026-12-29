@@ -68,6 +68,80 @@ def is_synthetic_record(r: dict) -> bool:
                 or "seed" in source or "synthetic" in source)
 
 
+def merge_outcomes(picks: dict, evaluations: dict, settlements: dict) -> list[dict]:
+    """Merge ledger payloads (keyed by pick_id) into ``analyse_trades`` records.
+
+    This is the loader the ``analyse_trades`` docstring references: without it
+    the ledger ROI numbers could not be reproduced from ``data/LEDGER.jsonl``
+    by any committed code path. PnL is always RECOMPUTED here via
+    :func:`trade_pnl` from (decision, side, price, contracts, outcome) — the
+    stored PnL is carried along as ``pnl_stored`` purely so callers can audit
+    recomputed-vs-stored. Evaluation payloads win over pick payloads on
+    shared keys (they carry gates/EV/disagreement); unsettled picks get
+    ``pnl={"settled": False, ...}`` and ``outcome_yes=None``.
+    """
+    records: list[dict] = []
+    for pick_id, pick in picks.items():
+        ev = evaluations.get(pick_id) or {}
+        rec = {**pick, **{k: v for k, v in ev.items() if v is not None}}
+        rec.setdefault("pick_id", pick_id)
+        st = settlements.get(pick_id)
+        if st is not None:
+            rec["outcome_yes"] = st.get("outcome_yes")
+            stored = (st.get("pnl") or {}).get("pnl_dollars")
+            rec["pnl_stored"] = stored
+            rec["settled_at"] = st.get("settled_at") or rec.get("ts")
+            try:
+                price = float(rec.get("price_dollars") or 0)
+                contracts = float(rec.get("contracts") or 0)
+            except (TypeError, ValueError):
+                price, contracts = 0.0, 0.0
+            rec["pnl"] = trade_pnl(rec.get("decision"), rec.get("side"), price,
+                                  contracts, st.get("outcome_yes"))
+        else:
+            rec["outcome_yes"] = None
+            rec["pnl_stored"] = None
+            rec["settled_at"] = None
+            rec["pnl"] = {"settled": False, "pnl_dollars": 0.0, "roi": None}
+        records.append(rec)
+    return records
+
+
+def records_from_ledger(ledger_path) -> list[dict]:
+    """Parse a hash-chained ledger JSONL into merged records (see above).
+
+    Only ``PICK_PUBLISHED`` / ``EVALUATION`` / ``PICK_SETTLED`` entries are
+    used, keyed by ``pick_id``; file order of first publication is preserved
+    so the output is deterministic for a given ledger file.
+    """
+    import json as _json
+    from pathlib import Path as _Path
+
+    picks: dict[str, dict] = {}
+    evaluations: dict[str, dict] = {}
+    settlements: dict[str, dict] = {}
+    with _Path(ledger_path).open(encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                entry = _json.loads(line)
+            except _json.JSONDecodeError:
+                continue
+            payload = entry.get("payload") or {}
+            pick_id = payload.get("pick_id")
+            if not pick_id:
+                continue
+            if entry.get("type") == "PICK_PUBLISHED":
+                picks.setdefault(pick_id, payload)
+            elif entry.get("type") == "EVALUATION":
+                evaluations[pick_id] = payload
+            elif entry.get("type") == "PICK_SETTLED":
+                settlements[pick_id] = payload
+    return merge_outcomes(picks, evaluations, settlements)
+
+
 def analyse_trades(records: list[dict]) -> dict:
     """records: merged evaluation+settlement dicts (see pipeline.merge_outcomes).
 

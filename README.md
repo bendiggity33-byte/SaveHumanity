@@ -9,6 +9,25 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## ROI in 30 seconds (session arena/3107b37b)
+
+One page, one formula, one command:
+
+- **Page:** [`reports/ROI_LEADERBOARD.md`](reports/ROI_LEADERBOARD.md) —
+  **ROI = total PnL ÷ total staked**, settled trades only, both books ranked
+  separately (never blended).
+- **Reproduce:** `python3 -m savehumanity.roi_report`
+  (regenerates `ROI_LEADERBOARD.md` + `roi_leaderboard.json` + `roi_trades.csv`);
+  `--check` verifies the committed JSON in CI.
+- **Guide:** [`docs/ROI_SIMPLE_GUIDE.md`](docs/ROI_SIMPLE_GUIDE.md) — worked
+  example, RANKED vs PROVISIONAL (≥30 settled on ≥30 distinct markets), and why
+  the ledger headline changed from +397.8% as recorded to −103.6% on the 10
+  integrity-clean rows (NO-side bets priced at the YES price + outcomes
+  conflicting with exchange resolutions are quarantined, never edited).
+- **Today:** nothing is RANKED yet in either book — demo book −12.2% ROI on
+  2 settled trades (provisional). See the guide's limitations before citing
+  any ROI number from this repo.
+
 ## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay
 
 - **P0: every Kalshi GET was HTTP 410 `read_endpoint_moved`** (Kalshi split demo

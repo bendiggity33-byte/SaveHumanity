@@ -17,6 +17,12 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run test suite
         run: python -m pytest tests/ -q
+      - name: ROI leaderboard reproducibility check
+        # Committed reports/roi_*.json must match a fresh recompute from
+        # data/savehumanity.db + data/LEDGER.jsonl (session sh3107b37b).
+        # If new settled data landed without regenerating, this fails with:
+        # regenerate via `python3 -m savehumanity.roi_report` and commit.
+        run: python -m savehumanity.roi_report --check
       - name: Offline seed pipeline smoke run
         # Fresh throwaway DB (session sh5b82e809): seed mode against the
         # committed DB now yields 0 signals — the live cycle marked the 4
