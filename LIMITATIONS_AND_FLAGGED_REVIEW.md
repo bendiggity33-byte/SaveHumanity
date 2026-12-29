@@ -344,3 +344,27 @@ Three fixes:
 Lesson recorded because it will recur: **any new default path in this project must point at
 nothing**, and artefact mutation is now enforced by the suite, not by asking people to check
 `git status`.
+
+### R12 — ladder ROI `--check` breaks on any DB tick ingestion (flagged, 2026-12-29, shb91ce7fa)
+
+`savehumanity/roi_rank__sh6cae3694.py` folds the whole-DB SHA-256 into its
+content-addressed payload. On 2026-12-29 its `--check` FAILED while every
+ranked number was identical to the committed report (63 settled, same nets) —
+the DB had simply gained price ticks between 07:09 and 15:45 UTC. Anyone
+running the check between bot commits sees a spurious failure and may either
+ignore real drift or churn-regenerate pointless hash-only diffs.
+
+Mitigation shipped this session: the canonical front door
+(`savehumanity/roi_summary.py`, `reports/ROI.md`) fingerprints **numbers
+only**, like `signal_roi`, and covers the ladder numbers live. The ladder
+report was regenerated from the current DB so its own `--check` passes at
+this commit. **Recommended fix (queued, S40):** re-pin the sh6cae3694 payload
+hash to numbers-only (exclude `db_sha256`/`finals_sha256`, keeping them as
+informational fields) under a new module version — do not silently edit the
+frozen gate in place without bumping its version note.
+
+Also flagged this session: Kalshi demo egress is blocked in the Arena sandbox
+(TLS EOF on `external-api-read.demo.kalshi.co`), so the resolution backfill
+that would grow the 63-signal sample can only run via GitHub Actions — which
+is where it is already scheduled. The 160 pending signals inspected are
+January-2027 games; correctly unscored.
