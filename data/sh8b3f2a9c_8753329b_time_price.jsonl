@@ -305545,3 +305545,4 @@
 {"channel": "trade", "count_fp": "102.46", "price_usd": 0.027, "seq": 4942, "source": "kalshi_demo_ws", "ticker": "KXPRESPERSON-28-JPRI", "trade_id": "0729c179-3649-97b6-12f9-a7824dba7ded", "ts": 1798522596}
 {"channel": "trade", "count_fp": "17.11", "price_usd": 0.026, "seq": 4943, "source": "kalshi_demo_ws", "ticker": "KXPRESPERSON-28-JPRI", "trade_id": "0729c179-3649-9a42-2532-a48079d61bbd", "ts": 1798522596}
 {"channel": "trade", "count_fp": "1.00", "price_usd": 0.01, "seq": 4944, "source": "kalshi_demo_ws", "ticker": "KXBTC1M-M-27JAN0109-T62898.53", "trade_id": "0729c178-5a21-93f7-a2ab-2f978ce83c41", "ts": 1798522596}
+{"retrieved_at": "2026-12-29T07:06:10.289459+00:00", "ticker": "KXBTC-26DEC2917-T57749.99", "ts": 1798520400, "yes_mid": null}
