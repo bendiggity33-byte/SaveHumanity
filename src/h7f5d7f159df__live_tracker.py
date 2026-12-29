@@ -7,7 +7,7 @@ attaches official-source links for news that may have caused them.
 from __future__ import annotations
 
 import time
-from typing import Any
+from typing import Any, Optional
 
 from h3ddd1ed648b__config import JUMP_THRESHOLD_USD
 

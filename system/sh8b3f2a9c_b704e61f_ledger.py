@@ -81,7 +81,7 @@ def verify_chain(path: Path) -> dict:
 
 def verify_pick(ledger_path: Path, pick_hash: str, pick: dict) -> bool:
     """True if a pre-tip pick hash resolves to an identical pick in the ledger."""
-    path = Path(path)
+    path = Path(ledger_path)
     if not path.exists():
         return False
     for line in path.read_text(encoding="utf-8").splitlines():
