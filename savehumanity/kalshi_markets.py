@@ -150,7 +150,9 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
     series ahead of it in the global listing. Per-series failures are
     logged and never abort the run."""
     from .db import log_limitation
-    base_url = getattr(client, "base_url", None)
+    # Provenance records the host the GETs were actually served from: the
+    # client's read base (trading-host GETs answer 410 since 2026-12-28).
+    base_url = getattr(client, "read_base_url", None) or getattr(client, "base_url", None)
     if base_url is not None:
         try:
             from .kalshi_client import _assert_demo_base_url
@@ -291,6 +293,51 @@ def ingest_resolutions(conn, client, cfg: Config, summary: dict, max_pages: int 
              result, m.get("close_time"), m.get("settlement_ts"),
              "kalshi_demo", ts))
         n += 1
+    # Targeted pass for OPEN-TRADE tickers (session shf41d53bd): the global
+    # settled listing is newest-first and crowded out by hourly crypto
+    # series, so sports game tickers may never appear within max_pages
+    # (2026-12-29 DB: 600 resolution rows, 0 overlapping the 17 open NBA
+    # trades — the settlement planner could never fire for them). One
+    # GET /markets/{ticker} per distinct unresolved open-trade ticker
+    # (KalshiClient routes it to the READ host) closes the universe gap.
+    # Best-effort per ticker: failures are logged, never abort the sweep.
+    targeted = 0
+    try:
+        from .db import OPEN_TRADE_STATUSES, open_status_sql
+        have = {r[0] for r in conn.execute("SELECT ticker FROM market_resolutions")}
+        wanted = [r[0] for r in conn.execute(
+            "SELECT DISTINCT t.ticker FROM trades t WHERE " + open_status_sql("t.status"),
+            OPEN_TRADE_STATUSES) if r[0] and r[0] not in have]
+    except Exception:
+        wanted = []
+    get_market = getattr(client, "get_market", None)
+    if callable(get_market):
+        for ticker in wanted:
+            try:
+                resp = get_market(ticker)
+            except Exception as e:
+                summary.setdefault("errors", []).append(f"resolution fetch failed ({ticker}): {e}")
+                continue
+            m = (resp or {}).get("market") or {}
+            result = str(m.get("result") or "").strip().lower()
+            if m.get("ticker") != ticker or result not in ("yes", "no"):
+                continue  # not settled (yet) on the exchange — never guess
+            r = row_from_market(m, cfg, ts)
+            conn.execute(
+                "INSERT INTO market_resolutions(ticker,series_ticker,category,title,result,"
+                "close_time,settlement_ts,source,retrieved_at) VALUES(?,?,?,?,?,?,?,?,?) "
+                "ON CONFLICT(ticker) DO UPDATE SET series_ticker=excluded.series_ticker, "
+                "category=excluded.category, title=excluded.title, result=excluded.result, "
+                "close_time=excluded.close_time, settlement_ts=excluded.settlement_ts, "
+                "source=excluded.source, retrieved_at=excluded.retrieved_at",
+                (ticker, r["series_ticker"] if r else m.get("series_ticker"),
+                 r["category"] if r else "Other",
+                 r["title"] if r else m.get("title"),
+                 result, m.get("close_time"), m.get("settlement_ts"),
+                 "kalshi_demo", ts))
+            targeted += 1
+    summary["resolutions_targeted_recorded"] = targeted
     conn.commit()
+    n += targeted
     summary["resolutions_recorded"] = n
     return n

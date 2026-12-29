@@ -33,7 +33,7 @@ jobs:
           import json, time, urllib.request
 
           targets = {
-              "kalshi_demo_status": "https://external-api.demo.kalshi.co/trade-api/v2/exchange/status",
+              "kalshi_demo_status": "https://external-api-read.demo.kalshi.co/trade-api/v2/exchange/status",
               "nba_injury_pdf_dec25": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-25_08_00AM.pdf",
               "nws_chi_mdw_obs": "https://api.weather.gov/stations/KMDW/observations/latest",
               "nws_nyc_obs": "https://api.weather.gov/stations/KNYC/observations/latest",

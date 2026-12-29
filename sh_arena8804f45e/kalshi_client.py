@@ -26,7 +26,7 @@ import base64, hashlib, json, time, urllib.request, urllib.error
 from dataclasses import dataclass, field, asdict
 from datetime import datetime, timezone
 from pathlib import Path
-from .config import Settings, assert_demo_url, DEMO_READ_BASE
+from .config import Settings, assert_demo_url, DEMO_READ_BASE, DEMO_WRITE_BASE
 
 # ---------------------------------------------------------------- Ed25519 ---
 # Pure-Python RFC 8032 Ed25519 (reference math, public-domain style).
@@ -212,9 +212,22 @@ class KalshiDemoClient:
             return KalshiResult("unavailable", path, {}, "no KALSHI_KEY_ID/KALSHI_PRIVATE_KEY", at)
         is_read = method.upper() == "GET"
         n = attempts if attempts is not None else (3 if is_read else 1)
+        # Host split (demo cutoff 2026-12-28; session shf41d53bd): GETs on a
+        # trading-host base are routed to the READ host (410 otherwise);
+        # writes on a read-host base are routed to the TRADING host (the
+        # read host refuses orders). Shared host (demo-api...) passes
+        # through for both. Exact-hostname match only.
+        from urllib.parse import urlparse as _urlparse
+        _host = _urlparse(self.base).hostname
+        if is_read and _host == "external-api.demo.kalshi.co":
+            _base = DEMO_READ_BASE
+        elif not is_read and _host == "external-api-read.demo.kalshi.co":
+            _base = DEMO_WRITE_BASE
+        else:
+            _base = self.base
         for i in range(n):
             self._throttle()
-            url = self.base + path
+            url = _base + path
             data = json.dumps(body).encode() if body is not None else None
             req = urllib.request.Request(url, data=data, method=method,
                                          headers=self._headers(method, path))
