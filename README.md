@@ -9,6 +9,113 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## ROI AT A GLANCE — the whole analysis on one screen
+
+_Every number below is recomputed from the repository and reproducible with the two
+commands in §R6. Two independent tracks agree on the headline: overall ROI is negative,
+no strategy is statistically distinguishable from break-even, and the BET/REJECT filter
+plus high-EV signals are the only things that look like edge (both unproven at current
+sample size). Generated 2026-12-29._
+
+### R1. The answer in one table
+
+| Resolved | W/L | Win rate | Net P&L | Staked | **ROI** | p | Verdict |
+|---|---|---|---|---|---|---|---|
+| 63 | 31/32 | 49.2% | −$1.65 | $32.65 | **−5.1%** | 0.654 | RANKED (not significant) |
+
+Universe: 351 stored signals → **63 resolved** (scored) · **160 pending** (events not settled yet — a queue, not a zero) · **128 synthetic fixtures excluded** · 0 lookahead/bad-data exclusions.
+One-contract rule: buy 1 contract at the signal's recorded price, hold to verified settlement, net of the published taker fee (`0.07 × price × (1 − price)`). The model *did* beat the price on calibration (Brier 0.2069 vs 0.2121; log-loss 0.6041 vs 0.6089; realized 49.2% vs 48.1% implied) — fees plus paying above fair value still turned the book negative.
+
+### R2. Strategies ranked by ROI (track A, live DB, read-only)
+
+| # | Strategy | n | W/L | ROI | p | Verdict |
+|---|---|---|---|---|---|---|
+| 1 | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 59 | 29/30 | −5.1% | 0.657 | RANKED (not significant) |
+| 2 | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 4 | 2/2 | −3.7% | 0.946 | NO EVIDENCE |
+
+### R3. Ranking best signals / configurations by ROI (track B, frozen snapshot, 51 settled)
+
+Top of 23 ranked groups (n ≥ 10), flat-stake, Bonferroni family = 23 — **0 groups significant**; every row below is a hypothesis to test out-of-sample, not a proven edge:
+
+| # | Group | n | Win% | ROI | Both halves positive? |
+|---|---|---|---|---|---|
+| 1 | `ev_per_contract ≥ 0.05` | 14 | 50.0% | **+66.8%** | yes (+67.7% → +65.5%) |
+| 2 | `gates_passed ≥ 8 & ev ≥ 0.05` | 12 | 50.0% | **+66.2%** | yes (+67.7% → +63.2%) |
+| 3 | `edge_vs_market ≥ 0.10` | 10 | 40.0% | +41.1% | yes (+20.2% → +70.4%) |
+| 4 | `gates_passed ≥ 8 & ev ≥ 0.00` | 14 | 42.9% | +38.5% | yes (+49.7% → +20.3%) |
+| 5 | `price_band 0.25–0.40` | 16 | 43.8% | +34.4% | yes (+31.4% → +38.7%) |
+| 6 | `ev_per_contract ≥ 0.03` | 17 | 41.2% | +30.2% | yes (+49.7% → +10.7%) |
+
+Candidates to eliminate: `price_band 0.40–0.60` (−38.8%, n=13), `gates_passed 7/10` (−29.5%, n=22), `edge_vs_market < 0` (−21.1%, n=23). Full table: `reports/ROI_RANKING.md`.
+
+### R4. The two filters that actually separate outcomes
+
+| Filter | Passed (n) | ROI when passed | Failed (n) | ROI when failed | Edge |
+|---|---|---|---|---|---|
+| `risk_limits` gate | 12 | +34.1% | 51 | −10.1% | **+44.2 pts** |
+| BET vs REJECT decision | BET 12 | **+34.1%** | REJECT 51 | −10.1% | **+44.2 pts** |
+| `edge_ev` gate | 21 | +22.4% | 42 | −11.9% | **+34.3 pts** |
+| `edge_vs_market` gate | 51 | −12.6% | 12 | +26.2% | **−38.8 pts (counter-productive)** |
+
+Track B agrees directionally: BET ROI +28.7% (n=10, Welch p=0.646) vs REJECT −9.7% (n=41); `gates_passed ≥ 8` → n=19, +26.7% ROI.
+
+### R5. ROI by gates passed and by entry price (track A)
+
+| Gates passed | n | ROI | | Entry price band | n | ROI |
+|---|---|---|---|---|---|---|
+| 6/10 | 10 | +6.9% | | < $0.10 (longshot) | 1 | −100.0% |
+| 7/10 | 28 | −15.8% | | $0.10–0.30 | 10 | −63.6% |
+| 8/10 | 16 | −10.7% | | $0.30–0.50 | 21 | +5.2% |
+| 9/10 | 8 | +71.2% | | $0.50–0.70 | 19 | −1.0% |
+| 10/10 | 1 | −100.0% | | $0.70–0.90 | 12 | −2.2% |
+
+Small-n rows are labelled DIRECTIONAL in the full report and sorted below every real ranking — never trust a single band.
+
+### R5b. Best individual signals by ROI (track A; per-dollar ROI favors cheap winners)
+
+| Signal | Ticker | Gates | Entry | Outcome | Net P&L | ROI |
+|---|---|---|---|---|---|---|
+| #106 | `KXNBAGAME-26DEC27OKCHOU-OKC` | 8 | $0.29 | WIN | +$0.70 | +228.4% |
+| #153 | `KXNBAGAME-26DEC27CHAMIA-CHA` | 8 | $0.30 | WIN | +$0.69 | +217.8% |
+| #156 | `KXNBAGAME-26DEC27OKCHOU-OKC` | 7 | $0.30 | WIN | +$0.69 | +217.8% |
+| #103 | `KXNBAGAME-26DEC27CHAMIA-CHA` | 9 | $0.35 | WIN | +$0.63 | +173.2% |
+| #138 | `KXNBAGAME-26DEC26CHAATL-CHA` | 8 | $0.35 | WIN | +$0.63 | +173.2% |
+
+Read §R1 (P&L) alongside this table — per-dollar ROI always flatters longshots.
+
+### R6. Reproduce every number yourself (two independent tracks, both pass 2026-12-29)
+
+```bash
+pip install -r requirements.txt
+
+# Track A — live DB, read-only (mode=ro), prints REPRODUCTION MATCH or the exact drifting field
+python3 -m savehumanity.signal_roi --verify
+python3 -m savehumanity.signal_roi --explain 106     # hand-trace one row: price, fee, formula, gates, resolver evidence
+python3 -m savehumanity.signal_roi                   # rewrite report + JSON + CSV
+
+# Track B — frozen snapshot, no DB and no network needed
+python -m savehumanity.roi_rank rank --check         # prints "check OK" or the drifting hash
+python -m savehumanity.roi_rank rank                 # re-render reports/ROI_RANKING.md from the snapshot
+```
+
+- Track A fingerprints (published in `reports/SIGNAL_ROI_RANKING.md` and `data/roi/signal_roi_latest.json`): input `935eb82c…`, result `21c2dc8e…`. Same signals ⇒ same fingerprints, always.
+- Track B manifest: `data/roi_dataset/ranking_manifest.json` (SHA-256 of `ranking.csv`/`ranking.json`, checked against regeneration).
+- The two tracks disagree only on fee treatment and sample (63 vs 51): **−5.1% vs −5.2%** — the headline result is robust to method choice.
+- Spreadsheets: `data/roi/signal_roi_latest.csv` (track A) · `data/roi_dataset/ranking.csv` (track B).
+
+**Where the full reports live (in reading order):**
+
+| # | File | What it is |
+|---|---|---|
+| 1 | `reports/ROI_BOTTOM_LINE.md` | The same answer in ~20 lines — start here if you read nothing else |
+| 2 | `reports/SIGNAL_ROI_RANKING.md` | Track A full page: every table above, exclusions, pending queue, auto-generated next experiments |
+| 3 | `reports/ROI_ANALYSIS.md` | R1–R6 disambiguation: recorded demo ROI (+40.5%, n=5) vs replays vs per-contract baseline — which number is which |
+| 4 | `reports/ROI_RANKING.md` | Track B full ranking: 23 groups, Bonferroni, walk-forward halves, gate-count rules |
+| 5 | `docs/ROI_IN_60_SECONDS.md` | Method, worked fee arithmetic, known limits |
+| 6 | `reports/STRATEGY_LEADERBOARD.md` · `reports/RANKINGS.md` | Staking-ladder (1-unit confidence) answer and model-implied ranking |
+
+**Honest bottom line:** no validated edge yet. The book is −5.1% ROI, the model beats the price on calibration, the BET filter separates winners from losers (+44 pts), `risk_limits`/`edge_ev` pass-side ROI is positive, and 160 resolved-able signals are pending. Grow the resolved sample first (scheduled backfill: `.github/workflows/h2f9a7c3d15__roi_ranking.yml`) — do not tune thresholds at n≈60.
+
 ## 2026-12-29 session arena/214a4f89 — **ROI you can read in 60 seconds, and reproduce**
 
 The ask was to make the ROI analysis simple to understand, reproducible, and to rank the
@@ -223,10 +330,12 @@ a hypothesis to test out of sample.
   the Actions auth-check workflow with repo secrets — see Issue #37.
 
 ## Start here (new human or agent)
-1. [`SUPREME_MASTER_RESEARCH_LINKS.md`](SUPREME_MASTER_RESEARCH_LINKS.md) — every link, claim board, runbook.
-2. [`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — main report.
-3. [`reports/SCIENTIFIC_METHOD.md`](reports/SCIENTIFIC_METHOD.md) — hypothesis → falsification criteria.
-4. [`AGENT_COORDINATION.md`](AGENT_COORDINATION.md) — parallel-agent rules (Issues board).
+1. **[ROI AT A GLANCE](#roi-at-a-glance--the-whole-analysis-on-one-screen)** — the ROI bottom line, strategies/signals ranked by ROI, and how to reproduce every number (top of this file).
+2. [`SUPREME_MASTER_RESEARCH_LINKS.md`](SUPREME_MASTER_RESEARCH_LINKS.md) — every link, claim board, runbook.
+3. [`reports/SIGNAL_ROI_RANKING.md`](reports/SIGNAL_ROI_RANKING.md) — full ROI ranking with fingerprints (track A) · [`reports/ROI_RANKING.md`](reports/ROI_RANKING.md) — Bonferroni ranking (track B).
+4. [`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — main report.
+5. [`reports/SCIENTIFIC_METHOD.md`](reports/SCIENTIFIC_METHOD.md) — hypothesis → falsification criteria.
+6. [`AGENT_COORDINATION.md`](AGENT_COORDINATION.md) — parallel-agent rules (Issues board).
 
 ## Quickstart (offline, no keys, no network)
 ```bash

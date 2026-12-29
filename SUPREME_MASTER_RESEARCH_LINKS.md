@@ -2618,3 +2618,17 @@ _Single entry point to every resource in this project. Each file carries a uniqu
 - `.github/workflows/` — auth-check, daily slate, live tracking, tests, pages
 
 _Regenerate: `python -m savehumanity.cli report && python -m savehumanity.cli dashboard && python -m savehumanity.cli master-links`_
+
+---
+
+## 2026-12-29 addendum — ROI front page (session `arena/922da86c-savehumanity`, branch `arena/922da86c-savehumanity`)
+
+The repository now opens with the ROI answer. Read-order for ROI:
+
+1. `README.md` → **ROI AT A GLANCE** (top of file, right after the demo-only notice) — bottom-line table, strategies/signals/gates ranked by ROI, reproduction commands.
+2. `reports/ROI_BOTTOM_LINE.md` — ~20-line version.
+3. `reports/SIGNAL_ROI_RANKING.md` + `data/roi/signal_roi_latest.json` + `data/roi/signal_roi_latest.csv` — track A (live DB opened read-only; `python3 -m savehumanity.signal_roi --verify` → `REPRODUCTION MATCH`; input fingerprint `935eb82c…`, result fingerprint `21c2dc8e…`).
+4. `reports/ROI_RANKING.md` + `data/roi_dataset/ranking.csv` + `data/roi_dataset/ranking_manifest.json` — track B (frozen snapshot; `python -m savehumanity.roi_rank rank --check` → `check OK`). **Regenerated 2026-12-29** — this file was referenced by the README but missing from the tree; it is now committed.
+5. `reports/ROI_ANALYSIS.md` — R1–R6 taxonomy (recorded demo ROI vs ladder replays vs per-contract baseline); refreshed artifacts commit (`payload_sha256` 4dca033f… → 373940f5…) with **zero change to any measured number** (only DB/ledger bytes and run timestamps moved; verified by field-by-field diff).
+6. `docs/ROI_IN_60_SECONDS.md` — method and worked fee arithmetic.
+7. `SESSION_LOG__sh922da86c_roi_frontpage.md` — what changed, what was verified, what to do next.
