@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — Kalshi 4.0 capture pack (1191d303)
 
-_Run `20261229T025348Z-1935c98826` · generated 2026-12-29T02:54:10.037729Z · session `arena/1191d303-savehumanity`._
+_Run `20261229T025513Z-9e56b24c9f` · generated 2026-12-29T02:56:58.082477Z · session `arena/1191d303-savehumanity`._
 
 ## Safety and provenance
 
@@ -11,32 +11,38 @@ _Run `20261229T025348Z-1935c98826` · generated 2026-12-29T02:54:10.037729Z · s
 
 ## Capture inventory
 
-- Markets: **4000**; indexed events: **1422**; ESPN events: **67**; NWS periods: **70**.
+- Markets: **20000**; indexed events: **5804**; ESPN events: **67**; NWS periods: **70**.
 - Source errors: **0** (see manifest; failed feeds remain visible).
 
 | Category group | Markets | Usable quotes | Settled | Mean YES mid | Mean spread |
 |---|---:|---:|---:|---:|---:|
-| Cricket | 2 | 0 | 0 | — | — |
-| Crypto | 226 | 0 | 226 | — | — |
-| Economics | 1412 | 1 | 1077 | 0.44 | 0.86 |
-| Esports | 310 | 4 | 239 | 0.5 | 0.05 |
-| Intl Basketball | 23 | 0 | 0 | — | — |
+| Commodities | 54 | 7 | 0 | 0.49857 | 0.90286 |
+| Cricket | 22 | 0 | 0 | — | — |
+| Crypto | 1335 | 0 | 855 | — | — |
+| Economics | 6527 | 8 | 5892 | 0.44875 | 0.8575 |
+| Esports | 1246 | 4 | 1123 | 0.5 | 0.05 |
+| Finance | 4 | 1 | 0 | 0.5 | 0.96 |
+| Intl Basketball | 191 | 0 | 162 | — | — |
+| Intl Hockey | 24 | 0 | 0 | — | — |
 | Mentions | 8 | 0 | 0 | — | — |
-| Multivariate (MVE) | 758 | 0 | 142 | — | — |
-| NBA | 532 | 0 | 0 | — | — |
-| NCAA Football | 19 | 0 | 19 | — | — |
-| NCAA Men's Basketball | 250 | 0 | 51 | — | — |
-| NCAA Women's Basketball | 144 | 0 | 47 | — | — |
-| NFL | 75 | 45 | 0 | 0.34444 | 0.192 |
-| NHL | 50 | 0 | 9 | — | — |
-| Other | 52 | 0 | 52 | — | — |
-| Perps/Futures | 6 | 0 | 5 | — | — |
-| Soccer | 3 | 0 | 3 | — | — |
-| Weather | 130 | 0 | 130 | — | — |
+| Multivariate (MVE) | 2851 | 0 | 597 | — | — |
+| NBA | 1701 | 384 | 7 | 0.37195 | 0.04609 |
+| NCAA Football | 193 | 0 | 30 | — | — |
+| NCAA Men's Basketball | 1274 | 0 | 99 | — | — |
+| NCAA Women's Basketball | 571 | 0 | 94 | — | — |
+| NFL | 1566 | 42 | 0 | 0.35655 | 0.17929 |
+| NHL | 279 | 0 | 139 | — | — |
+| Other | 1035 | 2 | 298 | 0.5 | 0.4 |
+| Perps/Futures | 19 | 0 | 18 | — | — |
+| Politics | 51 | 0 | 0 | — | — |
+| Politics/Elections | 19 | 0 | 0 | — | — |
+| Soccer | 330 | 0 | 27 | — | — |
+| Tennis | 32 | 0 | 0 | — | — |
+| Weather | 668 | 0 | 659 | — | — |
 
 ## ESPN event states
 
-Status counts: `{"final": 11, "in_progress": 7, "scheduled": 49}`.
+Status counts: `{"final": 12, "in_progress": 6, "scheduled": 49}`.
 
 | League | Date | Status | Matchup | Venue | Source |
 |---|---|---|---|---|---|
@@ -92,7 +98,7 @@ Exploratory Tier-B baseline only; not a validated strategy, full-game player mod
 |---|---:|---:|---:|---:|---:|
 | — | — | — | — | — | — |
 
-Skip reasons: `{"ambiguous_market_match": 2, "event_not_scheduled": 18, "missing_complementary_leg": 5, "missing_scoring_average": 6, "no_unique_exact_market_match": 36}`.
+Skip reasons: `{"ambiguous_market_match": 18, "event_not_scheduled": 18, "missing_scoring_average": 6, "no_unique_exact_market_match": 23, "unusable_market_quote": 2}`.
 
 ## Suggestions & improvements / rejected opportunities
 
