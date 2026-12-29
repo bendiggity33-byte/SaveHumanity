@@ -344,3 +344,32 @@ Three fixes:
 Lesson recorded because it will recur: **any new default path in this project must point at
 nothing**, and artefact mutation is now enforced by the suite, not by asking people to check
 `git status`.
+
+### R12 — input-file hashes made the ladder ROI gate fail on every collect commit (fixed, 2026-12-29)
+
+`savehumanity/roi_rank__sh6cae3694.py` included `db_sha256` and `finals_sha256` in
+`payload_sha256`. The canonical DB gains price ticks / ledger rows on every bot
+collect commit (`[skip ci]`), so the committed artifacts drifted from the committed
+DB even when **zero consumed rows and zero numbers changed** — `--check` failed, and
+`roi-reproduce__sh6cae3694.yml` would fail on any PR that touched the DB path.
+
+Fix: `VOLATILE_KEYS` now excludes `db_sha256`/`finals_sha256` in addition to the
+wall-clock fields; both hashes remain recorded in the payload and printed by the run
+as informational evidence. This is the same contract `signal_roi.py` already documents
+(pass/fail = numbers fingerprints; DB hash informational). Artifacts regenerated —
+payload `79fa3cdd…`; **no number changed** (63 settled / 16 games / 31 wins). Verified:
+`--check` OK, full suite green, `roi-glance-check` workflow green on PR #355.
+
+Still open (unchanged): the mutable binary DB is committed from concurrent writers;
+see R10. The ladder tool still hashes the *whole* DB for its informational field, and
+its fee rule remains ASSUMED 7% rather than the published schedule — both flagged
+here for the record.
+
+### R13 — README linked a report that was never committed (fixed, 2026-12-29)
+
+`reports/ROI_RANKING.md` (flat-stake ranking, `savehumanity/roi_rank.py`) is linked
+from the README's ROI section but was absent from the tree (lost in the history
+squash). Regenerated deterministically from `data/roi_dataset/signals_snapshot.csv`
+(`python -m savehumanity.roi_rank rank`); `rank --check` passes and the file is now
+committed. All ROI links in the README/`ROI_AT_A_GLANCE.md` are now existence-checked
+by `tests/test_roi_at_a_glance__sh4e8a17c2.py`.
