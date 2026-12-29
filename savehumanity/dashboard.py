@@ -38,8 +38,8 @@ def _page(title, body, surface=None, extra_banner=""):
         ("index.html", "Headline"), ("projections.html", "Projections"),
         ("bets.html", "Bets (gated)"), ("trades.html", "Trade Analysis"),
         ("slate.html", "Daily Slate"), ("injuries.html", "Injuries"),
-        ("weather.html", "Weather"), ("integrity.html", "Data Integrity"),
-        ("limitations.html", "Limitations")])
+        ("weather.html", "Weather"), ("roi.html", "ROI Signals"),
+        ("integrity.html", "Data Integrity"), ("limitations.html", "Limitations")])
     banner = ""
     if surface == "projection":
         banner = '<div class="banner proj">PROJECTION SURFACE — safe to publish. Model output only; nothing here is a bet recommendation.</div>'

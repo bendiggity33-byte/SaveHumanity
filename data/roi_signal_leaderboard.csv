@@ -1,0 +1,17 @@
+rank,status,name,kind,n_signals,n_independent_tickers,wins,win_rate_pct,cost_usd,net_pnl_usd,roi_pct,roi_ci95_cluster_low_pct,roi_ci95_cluster_high_pct,stable_halves,bonferroni_significant,validated
+1,TOO_SMALL,k5|prov+risk|ev0.0|disNone|px0.0,gate_configuration,10,10,4,40.0,23.7,2.1347,9.01,-79.38,99.44,False,False,False
+2,TOO_SMALL,k5|prov+risk|ev0.0|disNone|px0.1,gate_configuration,9,9,4,44.44,21.2,4.8062,22.67,-72.06,122.27,False,False,False
+3,TOO_SMALL,k9|prov+risk|ev0.0|disNone|px0.0,gate_configuration,7,7,3,42.86,16.79,1.381,8.23,-70.6,94.92,False,False,False
+4,TOO_SMALL,k9|prov+risk|ev0.0|disNone|px0.1,gate_configuration,6,6,3,50.0,14.29,4.0525,28.36,-63.47,125.45,False,False,False
+5,TOO_SMALL,k5|prov+risk|ev0.0|dis0.15|px0.0,gate_configuration,1,1,0,0.0,2.46,-2.5616,-104.13,-104.13,-104.13,False,False,False
+1,TOO_SMALL,SH-STRAT-005-market-slate-neutral-fullgame-v1,signal_pattern:strategy,10,10,4,40.0,23.7,2.1347,9.01,-79.38,99.44,,,False
+2,TOO_SMALL,category_NBA,signal_pattern:category,10,10,4,40.0,23.7,2.1347,9.01,-79.38,99.44,,,False
+3,TOO_SMALL,confidence_low,signal_pattern:confidence,10,10,4,40.0,23.7,2.1347,9.01,-79.38,99.44,,,False
+4,TOO_SMALL,league_NBA,signal_pattern:league,10,10,4,40.0,23.7,2.1347,9.01,-79.38,99.44,,,False
+5,TOO_SMALL,gates_9_of_10,signal_pattern:gate_count,6,6,3,50.0,14.33,3.9426,27.51,-64.95,126.33,,,False
+6,TOO_SMALL,price_30_40c,signal_pattern:entry_price,4,4,3,75.0,9.17,9.4239,102.77,-35.5,174.15,,,False
+7,TOO_SMALL,price_20_30c,signal_pattern:entry_price,4,4,1,25.0,9.57,-2.0561,-21.48,-105.19,150.58,,,False
+8,TOO_SMALL,gates_8_of_10,signal_pattern:gate_count,3,3,1,33.33,6.91,0.7537,10.91,-105.11,239.86,,,False
+9,TOO_SMALL,gates_10_of_10,signal_pattern:gate_count,1,1,0,0.0,2.46,-2.5616,-104.13,-104.13,-104.13,,,False
+10,TOO_SMALL,price_40_50c,signal_pattern:entry_price,1,1,0,0.0,2.46,-2.5616,-104.13,-104.13,-104.13,,,False
+11,TOO_SMALL,price_00_10c,signal_pattern:entry_price,1,1,0,0.0,2.5,-2.6715,-106.86,-106.86,-106.86,,,False

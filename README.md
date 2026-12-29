@@ -88,10 +88,25 @@ decision, ROI by event type, correlations, lessons, and open questions.
   the Actions auth-check workflow with repo secrets — see Issue #37.
 
 ## Start here (new human or agent)
-1. [`SUPREME_MASTER_RESEARCH_LINKS.md`](SUPREME_MASTER_RESEARCH_LINKS.md) — every link, claim board, runbook.
-2. [`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — main report.
-3. [`reports/SCIENTIFIC_METHOD.md`](reports/SCIENTIFIC_METHOD.md) — hypothesis → falsification criteria.
-4. [`AGENT_COORDINATION.md`](AGENT_COORDINATION.md) — parallel-agent rules (Issues board).
+1. **[`reports/ROI_SIGNAL_LEADERBOARD.md`](reports/ROI_SIGNAL_LEADERBOARD.md) — the simple, reproducible realized-ROI answer.** It separates observed ROI from validated evidence and ranks gate configurations, signal patterns, and individual settled signals.
+2. [`docs/roi.html`](docs/roi.html) — zero-build visual ROI dashboard.
+3. [`SUPREME_MASTER_RESEARCH_LINKS.md`](SUPREME_MASTER_RESEARCH_LINKS.md) — every link, claim board, runbook.
+4. [`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — full research report.
+5. [`reports/SCIENTIFIC_METHOD.md`](reports/SCIENTIFIC_METHOD.md) — hypothesis → falsification criteria.
+6. [`AGENT_COORDINATION.md`](AGENT_COORDINATION.md) — parallel-agent rules (Issues board).
+
+### Reproduce the ROI ranking
+
+```bash
+python -m savehumanity.roi_analysis
+```
+
+The command reads the canonical databases without modifying them and regenerates
+Markdown, JSON, CSV, and HTML outputs. ROI uses executable entry cost, verified
+settlement, and an explicitly labeled fee assumption. Equivalent gate configs are
+collapsed; uncertainty is clustered by independent ticker; no signal is called
+`VALIDATED` without 30 tickers, stable time halves, corrected significance, and a
+positive 95% lower confidence bound.
 
 ## Quickstart (offline, no keys, no network)
 ```bash

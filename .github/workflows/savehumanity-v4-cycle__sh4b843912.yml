@@ -66,6 +66,9 @@ jobs:
           python -m savehumanity.gate_tournament \
             --out-md reports/STRATEGY_LEADERBOARD__sh4b843912.md \
             --out-json data/strategy_leaderboard__sh4b843912.json
+      - name: Realized ROI signal leaderboard (read-only analysis)
+        if: steps.mode.outputs.mode == 'live'
+        run: python -m savehumanity.roi_analysis
       - name: Unit tests (daily gate before commit-back)
         if: steps.mode.outputs.mode == 'live'
         run: python -m pytest tests/ -q
