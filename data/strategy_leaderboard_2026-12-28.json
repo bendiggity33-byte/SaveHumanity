@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-28",
+  "generated_by": "arena/99819162-savehumanity",
+  "total_opportunities": 19,
+  "total_ev_available": 2.737,
+  "leaderboard": [
+    {
+      "strategy_id": "S01_Full10",
+      "name": "Full-10 (all gates, 75%)",
+      "gates": 10,
+      "threshold": 0.75,
+      "plays_placed": 19,
+      "total_ev": 2.737,
+      "ev_per_play": 0.144,
+      "capture_rate": 1.0
+    },
+    {
+      "strategy_id": "S03_EV4",
+      "name": "EV-Focused (4 gates, 75%)",
+      "gates": 4,
+      "threshold": 0.75,
+      "plays_placed": 19,
+      "total_ev": 2.737,
+      "ev_per_play": 0.144,
+      "capture_rate": 1.0
+    },
+    {
+      "strategy_id": "S05_NoAgree",
+      "name": "No-Agreement (5 gates, 80%)",
+      "gates": 5,
+      "threshold": 0.8,
+      "plays_placed": 19,
+      "total_ev": 2.737,
+      "ev_per_play": 0.144,
+      "capture_rate": 1.0
+    },
+    {
+      "strategy_id": "S06_LowThresh",
+      "name": "Low-Threshold (5 gates, 60%)",
+      "gates": 5,
+      "threshold": 0.6,
+      "plays_placed": 19,
+      "total_ev": 2.737,
+      "ev_per_play": 0.144,
+      "capture_rate": 1.0
+    },
+    {
+      "strategy_id": "S07_HighThresh",
+      "name": "High-Threshold (5 gates, 80%)",
+      "gates": 5,
+      "threshold": 0.8,
+      "plays_placed": 19,
+      "total_ev": 2.737,
+      "ev_per_play": 0.144,
+      "capture_rate": 1.0
+    },
+    {
+      "strategy_id": "S08_MCOnly",
+      "name": "MC-Simulation Only (5 gates, 80%)",
+      "gates": 5,
+      "threshold": 0.8,
+      "plays_placed": 19,
+      "total_ev": 2.737,
+      "ev_per_play": 0.144,
+      "capture_rate": 1.0
+    },
+    {
+      "strategy_id": "S10_AggrEV",
+      "name": "Aggr-EV Blend (6 gates, 67%)",
+      "gates": 6,
+      "threshold": 0.67,
+      "plays_placed": 19,
+      "total_ev": 2.737,
+      "ev_per_play": 0.144,
+      "capture_rate": 1.0
+    },
+    {
+      "strategy_id": "S02_Core6",
+      "name": "Core-6 (6 gates, 83%)",
+      "gates": 6,
+      "threshold": 0.83,
+      "plays_placed": 4,
+      "total_ev": 0.372,
+      "ev_per_play": 0.093,
+      "capture_rate": 0.136
+    },
+    {
+      "strategy_id": "S04_Agree3",
+      "name": "Agreement-Only (3 gates, 67%)",
+      "gates": 3,
+      "threshold": 0.67,
+      "plays_placed": 4,
+      "total_ev": 0.372,
+      "ev_per_play": 0.093,
+      "capture_rate": 0.136
+    },
+    {
+      "strategy_id": "S09_UltraCons",
+      "name": "Ultra-Conservative (7 gates, 100%)",
+      "gates": 7,
+      "threshold": 1.0,
+      "plays_placed": 4,
+      "total_ev": 0.372,
+      "ev_per_play": 0.093,
+      "capture_rate": 0.136
+    }
+  ]
+}
