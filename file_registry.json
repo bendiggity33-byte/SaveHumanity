@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2402,
+  "count": 2405,
   "files": [
     {
       "bytes": 359,
@@ -323,6 +323,13 @@
       "path": ".github/workflows/refresh_and_rebuild__sh73a88f6795f10d73.yml",
       "sha256": "f39765107bc32f7a98d9b9779f9bc3224a6cd5b0e8d3797e61df02fca763b020",
       "unique_id": "sh-f39765107bc32f7a"
+    },
+    {
+      "bytes": 1500,
+      "logical_name": ".github/workflows/roi-analysis__e005aa3b.yml",
+      "path": ".github/workflows/roi-analysis__e005aa3b.yml",
+      "sha256": "dc779b9d77197c6f536becc9e9652b21a368a6b3884321cde49bb75e25c6ad65",
+      "unique_id": "sh-dc779b9d77197c6f"
     },
     {
       "bytes": 3721,
@@ -12029,6 +12036,13 @@
       "unique_id": "sh-064a04567dead21e"
     },
     {
+      "bytes": 30710,
+      "logical_name": "savehumanity/roi_ranking.py",
+      "path": "savehumanity/roi_ranking.py",
+      "sha256": "fc5e12c9dde964f9d817a64d74c87c174b3a4e566000484c07803dfe4bd958aa",
+      "unique_id": "sh-fc5e12c9dde964f9"
+    },
+    {
       "bytes": 7015,
       "logical_name": "savehumanity/sample_data.py",
       "path": "savehumanity/sample_data.py",
@@ -16535,6 +16549,13 @@
       "path": "tests/test_resolution_ingest__sh5b82e809.py",
       "sha256": "7da7dae3eb2ea1792a5d76cf5e68f5c579d9fc208189229fd7dd11880172966f",
       "unique_id": "sh-7da7dae3eb2ea179"
+    },
+    {
+      "bytes": 5853,
+      "logical_name": "tests/test_roi_ranking__e005aa3b.py",
+      "path": "tests/test_roi_ranking__e005aa3b.py",
+      "sha256": "82b3787880ab13d88bdf840f420811351ae50c91ac6279d3c5635e354be231c6",
+      "unique_id": "sh-82b3787880ab13d8"
     },
     {
       "bytes": 2152,
