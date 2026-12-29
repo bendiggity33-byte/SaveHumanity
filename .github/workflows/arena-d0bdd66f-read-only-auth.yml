@@ -2,11 +2,16 @@ name: arena-d0bdd66f Kalshi DEMO read-only Ed25519 auth
 
 # Isolated session workflow: GET-only authentication evidence, no orders.
 on:
+  # A push trigger works from this session branch even though workflow_dispatch
+  # events are only received for workflows present on the repository's default branch.
+  push:
+    branches:
+      - arena/d0bdd66f-savehumanity
   workflow_dispatch:
     inputs:
       issue_number:
         description: "Session tracking issue for the sanitized result"
-        required: true
+        required: false
         default: "317"
 
 permissions:
@@ -19,6 +24,7 @@ concurrency:
 
 jobs:
   read_only_auth:
+    if: github.ref == 'refs/heads/arena/d0bdd66f-savehumanity'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -39,7 +45,7 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ github.event.inputs.issue_number }}
+          ISSUE_NUMBER: ${{ github.event.inputs.issue_number || '317' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           python - <<'PY'
