@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2419,
+  "count": 2426,
   "files": [
     {
       "bytes": 359,
@@ -213,11 +213,11 @@
       "unique_id": "sh-9d7d287efb463af3"
     },
     {
-      "bytes": 6230,
+      "bytes": 6712,
       "logical_name": ".github/workflows/kalshi40-1191d303-capture.yml",
       "path": ".github/workflows/kalshi40-1191d303-capture.yml",
-      "sha256": "3d1e21b2c09fd3d448413263e3fbfbd14e2fa5e32323b5b5dfb6674ec1ba2cba",
-      "unique_id": "sh-3d1e21b2c09fd3d4"
+      "sha256": "ee93761216bf38b67bec152580e9d535c1d6ba43fc9c97c0d78597155df1dc46",
+      "unique_id": "sh-ee93761216bf38b6"
     },
     {
       "bytes": 1047,
@@ -6632,6 +6632,13 @@
       "unique_id": "sh-a8b55c6769af9dd2"
     },
     {
+      "bytes": 12977,
+      "logical_name": "data/kalshi40_1191d303/events/events_20261229T025833Z-99a65d58fa.jsonl.gz",
+      "path": "data/kalshi40_1191d303/events/events_20261229T025833Z-99a65d58fa.jsonl.gz",
+      "sha256": "6a4ca0ab5c8fe5bf57881c07b72720fca931c6a53e6c58105f2d7226faac1dde",
+      "unique_id": "sh-6a4ca0ab5c8fe5bf"
+    },
+    {
       "bytes": 12961,
       "logical_name": "data/kalshi40_1191d303/events/events_20261229T030119Z-d2e1384d12.jsonl.gz",
       "path": "data/kalshi40_1191d303/events/events_20261229T030119Z-d2e1384d12.jsonl.gz",
@@ -6639,11 +6646,11 @@
       "unique_id": "sh-51d0535f1156b0fb"
     },
     {
-      "bytes": 2246,
+      "bytes": 2966,
       "logical_name": "data/kalshi40_1191d303/index.json",
       "path": "data/kalshi40_1191d303/index.json",
-      "sha256": "4314d9de1eca81dab9782d0be37174635e39edeebdf2081e59251a12e1a49800",
-      "unique_id": "sh-4314d9de1eca81da"
+      "sha256": "7b74fe85960652c0af74aa80d5f369670043e02a995aeb88df64dc461a467562",
+      "unique_id": "sh-7b74fe85960652c0"
     },
     {
       "bytes": 1150993,
@@ -6667,6 +6674,13 @@
       "unique_id": "sh-06e919304b1c5b1d"
     },
     {
+      "bytes": 125926,
+      "logical_name": "data/kalshi40_1191d303/manifests/manifest_20261229T025833Z-99a65d58fa.json",
+      "path": "data/kalshi40_1191d303/manifests/manifest_20261229T025833Z-99a65d58fa.json",
+      "sha256": "d6e2c84b72e199ed7f3d0e914eacaddfc41ac03b3957a65f013e958cd8377f03",
+      "unique_id": "sh-d6e2c84b72e199ed"
+    },
+    {
       "bytes": 1150993,
       "logical_name": "data/kalshi40_1191d303/manifests/manifest_20261229T030119Z-d2e1384d12.json",
       "path": "data/kalshi40_1191d303/manifests/manifest_20261229T030119Z-d2e1384d12.json",
@@ -6686,6 +6700,13 @@
       "path": "data/kalshi40_1191d303/markets/markets_20261229T025513Z-9e56b24c9f.jsonl.gz",
       "sha256": "3fc401dbd5612489bfbcb8075a9079d9892f2232ba91144037aa19ab004ff564",
       "unique_id": "sh-3fc401dbd5612489"
+    },
+    {
+      "bytes": 1022684,
+      "logical_name": "data/kalshi40_1191d303/markets/markets_20261229T025833Z-99a65d58fa.jsonl.gz",
+      "path": "data/kalshi40_1191d303/markets/markets_20261229T025833Z-99a65d58fa.jsonl.gz",
+      "sha256": "cbce7e339d02c6eec34607e5d69765a2cb9d7f5738a3bbb5166f56246d63d37b",
+      "unique_id": "sh-cbce7e339d02c6ee"
     },
     {
       "bytes": 11463314,
@@ -6709,6 +6730,13 @@
       "unique_id": "sh-652e191cfed24c04"
     },
     {
+      "bytes": 1732379,
+      "logical_name": "data/kalshi40_1191d303/raw/capture_20261229T025833Z-99a65d58fa.jsonl.gz",
+      "path": "data/kalshi40_1191d303/raw/capture_20261229T025833Z-99a65d58fa.jsonl.gz",
+      "sha256": "8c81c484b537a381024c20f483c0ec7f5d4dbe82657f0669e359e2a45ce15e74",
+      "unique_id": "sh-8c81c484b537a381"
+    },
+    {
       "bytes": 15046561,
       "logical_name": "data/kalshi40_1191d303/raw/capture_20261229T030119Z-d2e1384d12.jsonl.gz",
       "path": "data/kalshi40_1191d303/raw/capture_20261229T030119Z-d2e1384d12.jsonl.gz",
@@ -6728,6 +6756,13 @@
       "path": "data/kalshi40_1191d303/weather/weather_20261229T025513Z-9e56b24c9f.jsonl.gz",
       "sha256": "c3f89c2b4efdc9cbe964162f85bb49dda373ce1157e6b21f5faa11f5309ff066",
       "unique_id": "sh-c3f89c2b4efdc9cb"
+    },
+    {
+      "bytes": 3628,
+      "logical_name": "data/kalshi40_1191d303/weather/weather_20261229T025833Z-99a65d58fa.jsonl.gz",
+      "path": "data/kalshi40_1191d303/weather/weather_20261229T025833Z-99a65d58fa.jsonl.gz",
+      "sha256": "6d37fe9202574d268a6332f4a1e76f7f9172654202587f4155ca27c8f962025a",
+      "unique_id": "sh-6d37fe9202574d26"
     },
     {
       "bytes": 3636,
@@ -12631,6 +12666,13 @@
       "unique_id": "sh-0c834ac4475fe5ce"
     },
     {
+      "bytes": 7426,
+      "logical_name": "scripts/kalshi40_capture_overlay__1191d303.py",
+      "path": "scripts/kalshi40_capture_overlay__1191d303.py",
+      "sha256": "32fe049288108806b5c95273feceeebbacfe820c6b336c77fce642b1e7d238b7",
+      "unique_id": "sh-32fe049288108806"
+    },
+    {
       "bytes": 14484,
       "logical_name": "scripts/maxexec_report__shb43229d2.py",
       "path": "scripts/maxexec_report__shb43229d2.py",
@@ -16479,6 +16521,13 @@
       "path": "tests/test_kalshi40_1191d303.py",
       "sha256": "5bf6fee5263ece78043dbc984a0767c8008121addec58902088fd6fc9e35fa18",
       "unique_id": "sh-5bf6fee5263ece78"
+    },
+    {
+      "bytes": 3954,
+      "logical_name": "tests/test_kalshi40_capture_overlay__1191d303.py",
+      "path": "tests/test_kalshi40_capture_overlay__1191d303.py",
+      "sha256": "0817b70850a08a5847aa7b878ea51108423f0c7e69b819bdb0edf373dfb9a704",
+      "unique_id": "sh-0817b70850a08a58"
     },
     {
       "bytes": 11286,

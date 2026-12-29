@@ -23,7 +23,9 @@ on:
     paths:
       - .github/workflows/kalshi40-1191d303-capture.yml
       - savehumanity/kalshi40_1191d303.py
+      - scripts/kalshi40_capture_overlay__1191d303.py
       - tests/test_kalshi40_1191d303.py
+      - tests/test_kalshi40_capture_overlay__1191d303.py
 
 permissions:
   contents: write
@@ -92,10 +94,11 @@ jobs:
           PY
       - name: Preserve generated files outside Git before retrying push
         run: |
-          rm -rf /tmp/sh1191-data /tmp/sh1191-report.md /tmp/sh1191-registry.json
+          rm -rf /tmp/sh1191-data /tmp/sh1191-report.md /tmp/sh1191-registry.json /tmp/sh1191-overlay.py
           cp -a data/kalshi40_1191d303 /tmp/sh1191-data
           cp reports/KALSHI40_1191D303_TRADE_ANALYSIS.md /tmp/sh1191-report.md
           cp file_registry.json /tmp/sh1191-registry.json
+          cp scripts/kalshi40_capture_overlay__1191d303.py /tmp/sh1191-overlay.py
       - name: Regenerate repository integrity registry
         run: |
           python - <<'PY'
@@ -113,10 +116,14 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git fetch origin "$branch"
             git reset --hard "origin/$branch" >/dev/null
-            rm -rf data/kalshi40_1191d303
-            cp -a /tmp/sh1191-data data/kalshi40_1191d303
-            cp /tmp/sh1191-report.md reports/KALSHI40_1191D303_TRADE_ANALYSIS.md
-            cp /tmp/sh1191-registry.json file_registry.json
+            # Never replace the whole capture directory: a dispatch may have
+            # started from an older ref.  Overlay only this run and merge the
+            # index so artifacts from the latest origin remain durable.
+            python /tmp/sh1191-overlay.py \
+              --source-dir /tmp/sh1191-data \
+              --destination-dir data/kalshi40_1191d303 \
+              --source-report /tmp/sh1191-report.md \
+              --destination-report reports/KALSHI40_1191D303_TRADE_ANALYSIS.md
             # The registry was generated before the reset; regenerate it on the
             # fresh tree so it includes the restored artifacts and current files.
             python -c 'from pathlib import Path; from savehumanity.ids import write_registry; write_registry(Path("."))'
