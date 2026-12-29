@@ -20,16 +20,28 @@ from typing import Any
 
 try:
     from .provenance_policy__sh_a46ec4f9 import (
-        DB_PATH, ROOT, assess_record, classify_source, open_readonly,
-        sanitize_url, sha256_file, snapshot_timestamp,
+        DB_PATH,
+        ROOT,
+        assess_record,
+        classify_source,
+        open_readonly,
+        sanitize_url,
+        sha256_file,
+        snapshot_timestamp,
     )
 except ImportError:  # direct script execution
     repo_root = Path(__file__).resolve().parents[1]
     if str(repo_root) not in sys.path:
         sys.path.insert(0, str(repo_root))
     from savehumanity.provenance_policy__sh_a46ec4f9 import (
-        DB_PATH, ROOT, assess_record, classify_source, open_readonly,
-        sanitize_url, sha256_file, snapshot_timestamp,
+        DB_PATH,
+        ROOT,
+        assess_record,
+        classify_source,
+        open_readonly,
+        sanitize_url,
+        sha256_file,
+        snapshot_timestamp,
     )
 
 SESSION_ID = "sh_a46ec4f9"

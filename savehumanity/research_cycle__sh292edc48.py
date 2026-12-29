@@ -697,7 +697,7 @@ def render_report(p):
         "",
         f"- Usable (non-placeholder) ticks: {p['price_time']['usable_ticks']} over {p['price_time']['tickers_with_ge2_usable_ticks']} tickers with ≥2 ticks; {p['price_time']['consecutive_moves_analyzed']} consecutive moves analyzed.",
         f"- Mean |Δmid| ${p['price_time']['mean_abs_move_usd']}, jump ≥10¢ rate {p['price_time']['jump_ge_10c_rate']}, corr(seconds-to-close, |Δ|) = {p['price_time']['corr_seconds_to_close_vs_abs_move']}.",
-        f"- By hours-to-close: " + "; ".join(f"{b}: n={v['n_moves']}, mean|Δ|={v['mean_abs_move_usd']}, jump={v['jump_ge_10c_rate']}" for b, v in p["price_time"]["by_hours_to_close"].items()) + ".",
+        "- By hours-to-close: " + "; ".join(f"{b}: n={v['n_moves']}, mean|Δ|={v['mean_abs_move_usd']}, jump={v['jump_ge_10c_rate']}" for b, v in p["price_time"]["by_hours_to_close"].items()) + ".",
         f"- Stored ≥$0.10 move alerts: {I['price_moves_total']}; news linkage: {I['price_moves_news_status']}. The 503-failure bucket alone ({I['price_moves_news_status'].get('NEWS_FETCH_FAILED', 0)}) shows the news lookup needs retry/backoff — currently ~90% of jumps have no linked news.",
         "",
         "## 6. Weather revision study",

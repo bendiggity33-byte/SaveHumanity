@@ -21,6 +21,11 @@ concurrency:
 
 jobs:
   snapshot:
+    # SECURITY (2026-12-29 review): secret-bearing jobs must not run on
+    # pull_request (PR code + KALSHI_* secrets = "pwn request"). The
+    # pull_request trigger above is kept so the workflow file is exercised,
+    # but this job is skipped for PRs; use workflow_dispatch to snapshot.
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

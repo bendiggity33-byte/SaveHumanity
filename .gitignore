@@ -29,3 +29,21 @@ track-summary.json
 ledger-verify.json
 .arena-venv/
 venv/
+# --- hardening (2026-12-29 repo review): credential containers & caches ---
+# The template is tracked on purpose (placeholders only — see SECURITY.md);
+# every other .env.* stays ignored.
+!.env.example
+*.p12
+*.pfx
+*.p8
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+id_ecdsa
+id_ecdsa.*
+credentials*.json
+service-account*.json
+.aws/
+.gnupg/
+.ruff_cache/

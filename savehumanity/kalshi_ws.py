@@ -21,6 +21,7 @@ from .config import KALSHI_DEMO_WS_URLS
 
 async def _run(url, tickers, seconds, db_path, key_id=None, private_key_pem=None):
     import websockets
+
     from .db import connect
     from .kalshi_client import load_signer
     headers = {}
@@ -60,6 +61,7 @@ def record(tickers, seconds=300, db_path="data/savehumanity.db", key_id=None, pr
     """Record WS ticks for `seconds`. Returns count-or-error dict; never raises."""
     try:
         import asyncio
+
         import websockets  # noqa: F401
     except ImportError:
         return {"ok": False, "error": "websockets package not installed; REST polling continues"}

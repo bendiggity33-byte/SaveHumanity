@@ -16,7 +16,6 @@ import argparse
 import datetime as dt
 import hashlib
 import json
-import math
 import sqlite3
 import sys
 from collections import Counter, defaultdict

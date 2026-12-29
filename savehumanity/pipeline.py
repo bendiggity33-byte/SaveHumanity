@@ -23,21 +23,39 @@ import json
 import time
 from pathlib import Path
 
-from .config import Config, KALSHI_DEMO_BASE_URLS, categorize_series
-from .db import (OPEN_TRADE_STATUSES, connect, log_limitation, rows,
-                   open_status_sql)
-from .estimators import (adjusted_player_minutes, estimator_a, estimator_c_winpct_logit,
-                          luck_zscore, rest_profile, three_way_disagreement)
+from .config import Config, categorize_series
+from .db import connect, log_limitation, rows
+from .estimators import (
+    estimator_a,
+    estimator_c_winpct_logit,
+    luck_zscore,
+    rest_profile,
+    three_way_disagreement,
+)
 from .ledger import append_entry, publish_pick_hash, verify_chain
 from .market_slate import SLATE_SOURCE
 from .simulation import blend_with_market, simulate_game
-from .staking import (client_order_id, confidence_tier_units,
-                      contracts_for_units, ev_per_contract, kelly_fraction, order_plan)
-from .sports_data import load_arena_coords, load_seed_slate, seed_into_db, arena_travel_miles
+from .sports_data import arena_travel_miles, load_arena_coords, load_seed_slate, seed_into_db
+from .staking import (
+    client_order_id,
+    confidence_tier_units,
+    ev_per_contract,
+    kelly_fraction,
+    order_plan,
+)
 from .strategies import evaluate_predictions, freeze_all, suggest_strategy_changes
-from .validation import (align_moneyline, current_injury_rows, decision_from_gates,
-                         evaluate_gates, game_provenance, input_freshness,
-                         injury_rows_for_game, market_age_hours, market_provenance, prop_side)
+from .validation import (
+    align_moneyline,
+    current_injury_rows,
+    decision_from_gates,
+    evaluate_gates,
+    game_provenance,
+    injury_rows_for_game,
+    input_freshness,
+    market_age_hours,
+    market_provenance,
+    prop_side,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -102,7 +120,8 @@ def _freshness_hours(conn):
 
 
 def _open_exposure(conn, cfg: Config) -> float:
-    from .db import OPEN_TRADE_STATUSES as _OPEN, open_status_sql as _sql
+    from .db import OPEN_TRADE_STATUSES as _OPEN
+    from .db import open_status_sql as _sql
     r = conn.execute("SELECT COALESCE(SUM(contracts*price_usd),0) s FROM trades "
                      "WHERE " + _sql(), _OPEN).fetchone()
     return (r["s"] or 0.0) / cfg.bankroll_usd if cfg.bankroll_usd else 0.0
@@ -283,8 +302,8 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     conn.commit()
 
     # 7) reports + dashboard (integration step)
-    from .reports import generate_all_reports
     from .dashboard import generate_dashboard
+    from .reports import generate_all_reports
     (artifact_root / "reports").mkdir(parents=True, exist_ok=True)
     (artifact_root / "docs").mkdir(parents=True, exist_ok=True)
     summary["reports"] = generate_all_reports(conn, cfg, artifact_root / "reports")
@@ -302,7 +321,8 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     #    registry is hashed so the new artefacts are registered. Read-only on
     #    the DB; a failure is logged and never breaks a cycle.
     try:
-        from .signal_roi import build as _roi_build, write_outputs as _roi_write
+        from .signal_roi import build as _roi_build
+        from .signal_roi import write_outputs as _roi_write
         _roi_payload = _roi_build(db_path, None, sources=("resolutions",))
         _roi_out = _roi_write(
             _roi_payload,
@@ -884,7 +904,8 @@ def _oos_evaluation(conn, cfg):
 
 def _client_from_env(summary, conn):
     import os
-    from .kalshi_client import KalshiClient, KalshiError
+
+    from .kalshi_client import KalshiClient
     summary.setdefault("errors", [])  # auth-check summary had no 'errors' key -> KeyError crash
     key_id, pem = os.environ.get("KALSHI_KEY_ID"), os.environ.get("KALSHI_PRIVATE_KEY")
     if not key_id or not pem:
@@ -945,12 +966,10 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
     client = kalshi_client or _client_from_env(summary, conn)
     summary["_live_client"] = client
     summary["kalshi_authenticated"] = False
-    kalshi_ok = False
     if client is not None:
         try:
             client.get_balance()  # auth first, read-only
             summary["kalshi_authenticated"] = True
-            kalshi_ok = True
         except Exception as e:
             summary["errors"].append(f"Kalshi auth failed: {e}")
             log_limitation(conn, "kalshi", f"live auth failed: {e}", "market ingest skipped; sports ingest continues",
@@ -1005,9 +1024,9 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
     # requires the official league source). Also bridges decided finals
     # onto ticker-derived slate games so exits evaluate at true prices.
     try:
-        from .sports_data import (ESPN_TIERB_LEAGUES, fetch_espn_league_tierb,
-                                  link_espn_finals_to_slate_games)
         import datetime as _dt
+
+        from .sports_data import ESPN_TIERB_LEAGUES, fetch_espn_league_tierb, link_espn_finals_to_slate_games
         _today = _dt.date.today()
         _dates = [_today.isoformat(), (_today - _dt.timedelta(days=1)).isoformat()]
         _espn_summary = {}

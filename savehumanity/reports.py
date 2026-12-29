@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 
 from .config import Config
-from .db import OPEN_TRADE_STATUSES, rows, open_status_sql
+from .db import OPEN_TRADE_STATUSES, open_status_sql, rows
 from .ids import sha256_hex, unique_filename
 
 #: How many content-addressed snapshots to keep on disk per report. Older

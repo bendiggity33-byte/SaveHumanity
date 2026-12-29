@@ -11,13 +11,13 @@ from GitHub Actions; offline runs use seeded observations labeled synthetic.
 """
 from __future__ import annotations
 
-from datetime import datetime
 import json
 import math
 import re
 import statistics
 import time
 import urllib.request
+from datetime import datetime
 
 NWS_BASE = "https://api.weather.gov"
 NWS_UA = "SaveHumanityResearch/1.0 (research)"

@@ -753,7 +753,7 @@ def run(datasets=("pinnacle", "sbr"), quick_leagues: set[str] | None = None,
 
 
 def render_report(p: dict) -> str:
-    L = [f"# BACKTEST TOURNAMENT — historical walk-forward (session sh73ffd36c)",
+    L = ["# BACKTEST TOURNAMENT — historical walk-forward (session sh73ffd36c)",
          f"_Generated {p['generated_at']} · spec sha256 `{p['spec_sha256'][:16]}…` · "
          f"{p['n_configs']} pre-registered configs · DEMO/paper units only._", "",
          "> **How to read this:** every strategy was frozen (hash above) BEFORE "
@@ -786,7 +786,7 @@ def render_report(p: dict) -> str:
         L.append(f"\nMonte Carlo check: analytic vs {mc['sims_per_game']:,}-draw MC on {mc['n_games']} games — "
                  f"mean |Δ| {mc['mean_abs_analytic_vs_mc']}, max |Δ| {mc['max_abs_analytic_vs_mc']}.")
         # Bonferroni critical t approx for n_configs two-sided alpha=0.05
-        from math import sqrt, log
+        from math import log, sqrt
         ncfg = p["n_configs"]
         z = sqrt(2 * log(max(ncfg, 2)))  # rough extreme-value threshold
         L.append(f"\n### Strategy leaderboard ({dsname}) — top 25 by fee-adjusted ROI")

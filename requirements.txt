@@ -1,7 +1,15 @@
 # Runtime deps for both merged implementations (savehumanity/ and src/ trees).
 # The arena/814a7b9c pack also runs on the stdlib alone; cryptography enables
 # in-process Ed25519/RSA signing (openssl CLI fallback otherwise).
-cryptography>=42.0.0
-requests>=2.31.0
-websockets>=12.0
-pytest>=8.0.0
+#
+# Upper bounds (2026-12-29 review): previously unbounded `>=` floors meant
+# any future major release landed in CI untested. Bounds sit one major past
+# the newest versions the full suite was verified against on 2026-12-29
+# (cryptography 51.0.1, requests 2.34.2, websockets 17.4, pytest 9.2.0 —
+# suite green after ROI artifact regeneration). Dependabot
+# (.github/dependabot.yml) proposes bumps inside these ranges; widen a bound
+# only with a green full-suite run on the new version.
+cryptography>=42.0.0,<52
+requests>=2.31.0,<3.0
+websockets>=12.0,<18
+pytest>=8.0.0,<10

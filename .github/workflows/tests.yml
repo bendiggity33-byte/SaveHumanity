@@ -3,6 +3,11 @@ on:
   push:
     branches: ["main", "arena/**"]
   pull_request:
+# Least privilege: this gate runs PR code and needs no secrets and no
+# write access (see SECURITY.md). The commit-back collector workflows are
+# the deliberate exception, not this one.
+permissions:
+  contents: read
 jobs:
   unit:
     runs-on: ubuntu-latest

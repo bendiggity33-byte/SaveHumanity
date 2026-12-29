@@ -18,8 +18,7 @@ import math
 import random
 import statistics
 
-from .estimators import (MARGIN_SD, fatigue_points, norm_cdf,
-                         adjusted_player_minutes)
+from .estimators import MARGIN_SD, adjusted_player_minutes, fatigue_points, norm_cdf
 
 
 def log_loss(p: float, y: int, eps: float = 1e-12) -> float:

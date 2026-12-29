@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
 
-from .validation import (CONTEXT_PROFILE_GATES, canonical_gate_key)
+from .validation import CONTEXT_PROFILE_GATES, canonical_gate_key
 
 
 @dataclass(frozen=True)

@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 import time
 
-from .config import Config, KALSHI_DEMO_BASE_URLS, categorize_series
+from .config import KALSHI_DEMO_BASE_URLS, Config, categorize_series
 
 # Series-prefix -> league. Conservative: anything not listed stays None (unclassified).
 # TODO(verify): confirm each prefix against the official Kalshi series list before relying on it.

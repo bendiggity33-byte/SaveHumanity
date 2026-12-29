@@ -1,0 +1,74 @@
+# Project metadata + lint configuration.
+#
+# NOTE: pytest configuration intentionally stays in pytest.ini (the single
+# source CI and local runs have always used) — do not add [tool.pytest]
+# here, or the two will silently diverge.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "savehumanity"
+version = "1.0.0"  # keep in sync with savehumanity/__init__.py
+description = "Self-improving gated research system (Kalshi DEMO only)"
+requires-python = ">=3.11"
+dependencies = [
+    "cryptography>=42.0.0,<52",
+    "requests>=2.31.0,<3.0",
+    "websockets>=12.0,<18",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0,<10", "ruff==0.17.8"]
+
+[tool.setuptools]
+packages = ["savehumanity", "savehumanity.arena_d6aa"]
+
+[tool.ruff]
+target-version = "py311"
+# This codebase's established style is compact, long-line module code;
+# reformatting ~3,000 legacy E501 lines is churn without behaviour change,
+# so line length is not gated. Correctness-adjacent rules ARE gated.
+line-length = 120
+extend-exclude = [
+    # Frozen, hash-pinned evidence packs from past sessions. Editing them
+    # would break their own integrity tests — lint only canonical code.
+    "sh_*",
+    "arena_*",
+    "savehumanity_*",
+    "src",
+    "sessions",
+    "tests_ea3c7a92",
+    "research",
+    "data",
+    "state",
+    "reports",
+    "docs",
+    "dashboard",
+    "strategies",
+    "strategies_prereg",
+    "system",
+    "tools",
+    "tests",
+    ".arena-venv",
+    "venv",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B023"]
+ignore = [
+    "E501",  # line too long — legacy compact style (see above)
+    "E402",  # module import not at top — sys.path bootstraps in scripts/tests
+    "E701", "E702",  # multiple statements one line — legacy compact style
+    "E731",  # lambda assignment — legacy style, behaviour pinned by tests
+    "E741",  # ambiguous variable name (l, O, I) — legacy style
+    # F841 (unused variable): 25 legacy sites remain. Not auto-fixed because
+    # several RHS are calls with intended side effects (e.g.
+    # `prec = record_ingestion(...)` in sports_data writes provenance); each site needs a
+    # human audit. New code in canonical files should not add more.
+    "F841",
+]
+# B023 (function defined in a loop binding the loop variable) stays enabled
+# on purpose: bind by default argument (`def f(x, _v=v)`) so a future
+# refactor that stores the callable cannot silently capture the last item.

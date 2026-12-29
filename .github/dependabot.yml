@@ -1,0 +1,21 @@
+# Keep dependencies and Actions moving inside the tested version ranges in
+# requirements.txt / pyproject.toml. Updates arrive as PRs and must pass
+# ci.yml (secret scan + lint + full suite + seed smoke) before merge.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"

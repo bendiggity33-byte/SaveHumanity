@@ -31,8 +31,6 @@ and the cycle still completes steps 3-7 from the committed DB state.
 from __future__ import annotations
 
 import json
-import math
-import sqlite3
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -40,8 +38,7 @@ from urllib.parse import quote_plus
 
 from . import db as dbmod
 from .config import Config, categorize_series
-from .staking import (client_order_id, confidence_tier_units, ev_per_contract,
-                      order_plan)
+from .staking import client_order_id, confidence_tier_units, ev_per_contract, order_plan
 from .validation import decision_from_gates, evaluate_market_gates
 
 SESSION = "sh9531e0ea"
