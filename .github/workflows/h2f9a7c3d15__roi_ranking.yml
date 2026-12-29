@@ -154,6 +154,12 @@ jobs:
       - name: Regenerate the ROI ranking
         run: python scripts/h8c1d4f7a92b__roi_rank.py
 
+      - name: Regenerate the ROI front door (ROI.md + README block)
+        # Session sh_cdaa1c4d: the beginning-of-repo tables must be republished
+        # in the same commit as a refreshed ranking, or they silently go stale
+        # (guarded by .github/workflows/roi-front-door.yml).
+        run: python3 -m savehumanity.roi_front_door
+
       - name: Refuse to publish a ranking that lost settled signals
         run: |
           python - <<'PY'
@@ -178,7 +184,7 @@ jobs:
         run: |
           git config user.name "savehumanity-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -A data/roi reports/SIGNAL_ROI_RANKING.md
+          git add -A data/roi reports/SIGNAL_ROI_RANKING.md ROI.md README.md
           if git diff --cached --quiet; then
             echo "no ranking change"
           else

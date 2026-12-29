@@ -1,0 +1,46 @@
+name: ROI front door — beginning-of-repo tables reproduce
+
+# Session arena/cdaa1c4d-savehumanity. ROI.md (repo root) and the ROI block at
+# the top of README.md are generated from the canonical payload
+# data/roi/signal_roi_latest.json by savehumanity/roi_front_door.py.
+# This workflow fails on any drift between those tables and the payload, and
+# (deep check) between the payload and the committed DB fingerprints.
+# The scheduled ranking workflow regenerates the front door whenever it
+# republishes the ranking; this check is the guard that it never forgets.
+on:
+  push:
+    paths:
+      - "ROI.md"
+      - "README.md"
+      - "savehumanity/roi_front_door.py"
+      - "savehumanity/signal_roi.py"
+      - "data/roi/signal_roi_latest.json"
+      - "data/roi_rankings__sh6cae3694.json"
+      - "tests/test_roi_front_door__sh_cdaa1c4d.py"
+      - ".github/workflows/roi-front-door.yml"
+  pull_request:
+    paths:
+      - "ROI.md"
+      - "README.md"
+      - "savehumanity/roi_front_door.py"
+      - "savehumanity/signal_roi.py"
+      - "data/roi/signal_roi_latest.json"
+      - "data/roi_rankings__sh6cae3694.json"
+      - "tests/test_roi_front_door__sh_cdaa1c4d.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  roi-front-door:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Front-door tests (determinism, ordering, drift detection)
+        run: python -m pytest tests/test_roi_front_door__sh_cdaa1c4d.py -q
+      - name: Verify ROI.md + README block reproduce from payload and DB
+        run: python3 -m savehumanity.roi_front_door --check
