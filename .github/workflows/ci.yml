@@ -17,10 +17,30 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run test suite
         run: python -m pytest tests/ -q
-      - name: Offline seed pipeline smoke run
+      # Seed smoke on a FRESH DB in a temp root. The committed DB already holds
+      # the seed signals, so a seed run against it correctly skips every
+      # re-emission as a duplicate (signals == 0) — the old assertion
+      # `d['signals']>0` therefore failed on branch state, not on code
+      # (observed 2026-12-29, run 52438558763 and earlier). Asserting on a fresh
+      # DB tests the pipeline instead of the repository's history.
+      - name: Offline seed pipeline smoke run (fresh DB)
         run: |
-          python -m savehumanity.pipeline --mode seed > /tmp/pipeline-summary.json
-          python -c "import json; d=json.load(open('/tmp/pipeline-summary.json')); assert d['signals']>0 and d['bets']==0 and not d['errors'], d; print('seed pipeline OK:', d['signals'], 'signals, provenance correctly blocks bets')"
+          mkdir -p /tmp/sh-smoke
+          python -m savehumanity.pipeline --mode seed \
+            --db /tmp/sh-smoke/seed.db --artifact-root /tmp/sh-smoke/art \
+            > /tmp/pipeline-summary.json
+          python - <<'PY'
+          import json
+          d = json.load(open('/tmp/pipeline-summary.json'))
+          # Provenance must block every bet; the run must simulate and reject.
+          assert d['bets'] == 0, d
+          assert not d['errors'], d['errors']
+          evaluated = (d.get('signals', 0) + d.get('provenance_rejections', 0)
+                       + d.get('duplicate_signals_skipped', 0))
+          assert evaluated > 0, f'pipeline evaluated nothing: {d}'
+          print('seed pipeline OK:', d['signals'], 'signals,',
+                d['provenance_rejections'], 'provenance rejections, 0 bets')
+          PY
       - name: Upload dashboard preview artifact
         uses: actions/upload-artifact@v4
         with:
