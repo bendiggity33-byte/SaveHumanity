@@ -446,6 +446,12 @@ class KalshiClient:
         return {"authenticated": True, "balance": bal}
 
 
+# Legacy alias (session sh73ffd36c merge): older session modules
+# (maxexec_c57367ad, fills_fee_check) import KalshiDemoClient from this
+# module; the canonical client is KalshiClient with read/trade routing.
+KalshiDemoClient = KalshiClient
+
+
 class MockKalshiTransport:
     """Deterministic in-memory Kalshi demo for offline tests/pipeline.
     Enforces the same idempotency rule as the real API: a repeated

@@ -1,0 +1,309 @@
+match_id,sport,league,season,date,start_time_utc,home,away,home_score,away_score,result,open_home,open_draw,open_away,close_home,close_draw,close_away,open_prob_home,close_prob_home,close_prob_draw,close_prob_away,margin_pct,prob_move_pts,favorite,favorite_won
+8fi5af76,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-09,2024-08-09T19:15:00Z,Sporting CP,Rio Ave,3,1,home,1.16,7.43,13.1,1.13,9.74,19.86,0.8034,0.8526,0.0989,0.0485,3.8,4.92,home,True
+ANZ5UE6t,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-10,2024-08-10T14:30:00Z,AFS,Nacional,1,1,draw,2.23,3.24,3.28,2.08,3.43,3.82,0.4223,0.4649,0.2819,0.2531,3.41,4.26,home,False
+G0EWFFim,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-10,2024-08-10T17:00:00Z,Casa Pia,Boavista,0,1,away,2.2,3.15,3.45,1.92,3.42,4.5,0.4281,0.503,0.2824,0.2146,3.55,7.49,home,False
+4MpEcYyJ,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-10,2024-08-10T19:30:00Z,FC Porto,Gil Vicente,3,0,home,1.22,6.17,10.89,1.25,6.29,11.4,0.7635,0.7643,0.1519,0.0838,4.67,0.08,home,True
+WSx0LyUP,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-11,2024-08-11T14:30:00Z,Estoril,Santa Clara,1,4,away,2.1,3.16,3.72,2.82,3.02,2.88,0.4486,0.3433,0.3206,0.3361,3.3,-10.53,home,False
+2HCvEgMa,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-11,2024-08-11T17:00:00Z,Famalicao,Benfica,2,0,home,5.78,4.5,1.48,5.91,4.3,1.54,0.1616,0.161,0.2212,0.6178,5.11,-0.06,away,False
+Wd4eABLO,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-11,2024-08-11T17:00:00Z,SC Farense,Moreirense,1,2,away,2.73,3.14,2.67,2.83,3.2,2.74,0.3458,0.3428,0.3032,0.3541,3.08,-0.3,away,True
+2ViDShyg,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-11,2024-08-11T19:30:00Z,Braga,Estrela,1,1,draw,1.36,5.08,7.26,1.46,4.83,7.27,0.6873,0.6653,0.2011,0.1336,2.95,-2.2,home,False
+bq6mCXjC,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-12,2024-08-12T19:15:00Z,Arouca,Vitoria Guimaraes,0,1,away,2.77,3.22,2.58,3.62,3.37,2.17,0.3408,0.2672,0.287,0.4458,3.38,-7.36,away,True
+vFHm6aPE,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-16,2024-08-16T16:00:00Z,Santa Clara,FC Porto,0,2,away,5.71,5.41,1.41,4.85,3.79,1.77,0.1638,0.1992,0.2549,0.5459,3.5,3.54,away,True
+0OdEi0AL,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-16,2024-08-16T19:15:00Z,Gil Vicente,AFS,4,2,home,2.64,3.44,2.56,2.16,3.39,3.62,0.3573,0.4477,0.2852,0.2671,3.42,9.03,home,True
+4d35gMu9,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-17,2024-08-17T14:30:00Z,Rio Ave,SC Farense,1,0,home,1.94,3.45,3.88,2.1,3.42,3.78,0.4849,0.4609,0.283,0.2561,3.31,-2.4,home,True
+6P1SbHHl,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-17,2024-08-17T17:00:00Z,Nacional,Sporting CP,1,6,away,9.34,5.67,1.27,12.54,6.99,1.22,0.1,0.0765,0.1372,0.7863,4.25,-2.35,away,True
+bJv1rdX7,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-17,2024-08-17T19:30:00Z,Benfica,Casa Pia,3,0,home,1.16,7.61,12.82,1.21,6.98,13.63,0.8046,0.7923,0.1373,0.0703,4.31,-1.22,home,True
+dfrpnvYr,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-18,2024-08-18T14:30:00Z,Moreirense,Arouca,3,1,home,2.54,3.07,2.94,2.02,3.23,4.36,0.3716,0.4788,0.2994,0.2218,3.4,10.72,home,True
+Cl1KVIm2,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-18,2024-08-18T17:00:00Z,Vitoria Guimaraes,Estoril,1,0,home,1.7,3.71,4.79,1.54,4.13,6.89,0.5515,0.6264,0.2336,0.14,3.66,7.49,home,True
+hMygpI2e,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-18,2024-08-18T19:30:00Z,Boavista,Braga,0,1,away,5.74,4.29,1.51,5.47,4.2,1.63,0.1629,0.1767,0.2302,0.5931,3.44,1.38,away,True
+nuLe4wfR,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-19,2024-08-19T19:15:00Z,Estrela,Famalicao,0,3,away,2.54,3.13,2.89,3.12,3.27,2.46,0.3717,0.3103,0.2961,0.3936,3.28,-6.14,away,True
+Qo8NIx9K,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-23,2024-08-23T19:15:00Z,SC Farense,Sporting CP,0,5,away,13.46,8.08,1.15,13.74,8.18,1.18,0.0696,0.0698,0.1173,0.8129,4.25,0.02,away,True
+AJqfDGWs,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-24,2024-08-24T14:30:00Z,Casa Pia,Santa Clara,0,2,away,2.39,3.3,2.96,3.07,2.91,2.74,0.395,0.3149,0.3322,0.3528,3.43,-8.01,away,True
+Iqm2Bf1f,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-24,2024-08-24T17:00:00Z,FC Porto,Rio Ave,2,0,home,1.22,5.93,12.03,1.22,6.52,13.53,0.765,0.7829,0.1465,0.0706,4.7,1.79,home,True
+buGyeZGD,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-24,2024-08-24T19:30:00Z,Famalicao,Boavista,1,0,home,1.81,3.5,4.44,1.58,3.97,6.52,0.5195,0.6096,0.2426,0.1477,3.82,9.01,home,True
+roZE7fGP,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-24,2024-08-24T19:30:00Z,Benfica,Estrela,1,0,home,1.19,6.77,11.91,1.15,8.35,18.93,0.7839,0.8344,0.1149,0.0507,4.22,5.05,home,True
+ETPp2Ywm,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-25,2024-08-25T14:30:00Z,Arouca,Nacional,1,0,home,1.98,3.63,3.54,1.85,3.79,4.33,0.4751,0.5221,0.2548,0.2231,3.53,4.7,home,True
+bgeA9YV6,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-25,2024-08-25T17:00:00Z,Estoril,Gil Vicente,0,0,draw,2.26,3.22,3.26,3.26,3.12,2.47,0.4175,0.2972,0.3105,0.3923,3.21,-12.03,away,False
+W6gI7C0J,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-25,2024-08-25T19:30:00Z,Braga,Moreirense,3,1,home,1.45,4.49,6.43,1.73,3.97,4.86,0.6458,0.5581,0.2432,0.1987,3.57,-8.77,home,True
+vw0zcen1,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-25,2024-08-25T19:30:00Z,AFS,Vitoria Guimaraes,1,0,home,3.96,3.61,1.87,5.34,3.82,1.7,0.2373,0.1805,0.2524,0.5671,3.73,-5.67,away,False
+2HhHhL6j,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-30,2024-08-30T19:15:00Z,Moreirense,Benfica,1,1,draw,7.12,4.77,1.39,7.4,4.7,1.45,0.1313,0.1302,0.2051,0.6647,3.76,-0.11,away,False
+8fHL3oFi,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-31,2024-08-31T14:30:00Z,Santa Clara,AFS,2,1,home,1.89,3.48,4.03,1.72,3.47,5.96,0.497,0.5605,0.2778,0.1617,3.74,6.35,home,True
+IPz4GObc,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-31,2024-08-31T17:00:00Z,Boavista,Estoril,0,0,draw,2.61,3.09,2.84,2.76,2.94,3.03,0.3618,0.3509,0.3294,0.3196,3.25,-1.09,home,False
+zqEg0C8a,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-31,2024-08-31T17:00:00Z,Estrela,Casa Pia,0,1,away,2.18,3.25,3.4,2.54,3.23,3.03,0.4325,0.381,0.2996,0.3194,3.33,-5.15,home,False
+jwZBE2T9,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-08-31,2024-08-31T19:30:00Z,Sporting CP,FC Porto,2,0,home,2.05,3.41,3.57,2.03,3.51,3.88,0.4597,0.4758,0.2752,0.249,3.52,1.62,home,True
+MaC1bjwC,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-01,2024-09-01T14:30:00Z,Nacional,SC Farense,2,0,home,2.37,3.3,2.99,1.97,3.66,3.93,0.3983,0.4903,0.2639,0.2458,3.53,9.2,home,True
+4MAU1Pq4,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-01,2024-09-01T17:00:00Z,Rio Ave,Arouca,1,0,home,2.42,3.24,2.95,2.43,3.25,3.18,0.3895,0.3981,0.2977,0.3042,3.37,0.86,home,True
+AJDx03EG,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-01,2024-09-01T19:30:00Z,Gil Vicente,Braga,0,0,draw,4.65,4.03,1.66,4.08,3.64,1.94,0.2018,0.2367,0.2654,0.4979,3.53,3.49,away,False
+G0UZurNp,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-01,2024-09-01T19:30:00Z,Vitoria Guimaraes,Famalicao,2,1,home,1.9,3.39,4.13,2.03,3.23,4.3,0.4949,0.4761,0.2992,0.2247,3.48,-1.89,home,True
+2i9QJc5k,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-13,2024-09-13T19:15:00Z,Arouca,Sporting CP,0,3,away,12.06,7.17,1.18,12.59,6.8,1.22,0.0775,0.0759,0.1406,0.7835,4.62,-0.16,away,True
+jDkLuuS8,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-14,2024-09-14T14:30:00Z,Casa Pia,Moreirense,3,1,home,2.82,2.91,2.77,2.99,2.96,2.78,0.3348,0.3241,0.3274,0.3486,3.2,-1.07,away,False
+dj4CCtbM,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-14,2024-09-14T17:00:00Z,AFS,Rio Ave,1,0,home,2.4,3.22,3.01,2.84,3.05,2.83,0.3933,0.3408,0.3173,0.342,3.33,-5.25,away,False
+AHCYHyz2,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-14,2024-09-14T19:30:00Z,Benfica,Santa Clara,4,1,home,1.14,8.0,14.98,1.26,6.2,12.27,0.8206,0.7657,0.1556,0.0786,3.64,-5.49,home,True
+GfywT1r3,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-14,2024-09-14T19:30:00Z,Famalicao,Gil Vicente,1,1,draw,2.0,3.31,3.84,1.97,3.38,4.32,0.4706,0.4905,0.2859,0.2237,3.5,1.99,home,False
+llqi5bjd,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-15,2024-09-15T14:30:00Z,FC Porto,SC Farense,2,1,home,1.16,7.47,13.65,1.11,10.45,24.93,0.8063,0.869,0.0923,0.0387,3.67,6.27,home,True
+r7SgPJsS,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-15,2024-09-15T17:00:00Z,Estoril,Nacional,1,0,home,2.12,3.38,3.4,2.61,3.19,2.97,0.4443,0.3708,0.3034,0.3258,3.33,-7.35,home,True
+AgUoRuDF,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-15,2024-09-15T19:30:00Z,Braga,Vitoria Guimaraes,0,2,away,1.99,3.44,3.7,2.12,3.44,3.67,0.4725,0.4558,0.2809,0.2633,3.49,-1.67,home,False
+SYfr7KLq,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-16,2024-09-16T19:15:00Z,Estrela,Boavista,2,2,draw,2.12,3.12,3.7,2.06,3.17,4.27,0.444,0.469,0.3048,0.2263,3.51,2.5,home,False
+dWuzzAem,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-20,2024-09-20T19:15:00Z,Nacional,Braga,0,3,away,3.82,3.88,1.83,4.59,3.98,1.76,0.2456,0.21,0.2422,0.5477,3.73,-3.56,away,True
+4dqrYmQa,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-21,2024-09-21T14:30:00Z,Santa Clara,Estrela,1,0,home,1.88,3.41,4.19,1.71,3.68,5.53,0.5,0.5637,0.262,0.1743,3.74,6.37,home,True
+dEUaYdKr,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-21,2024-09-21T14:30:00Z,Rio Ave,Estoril,2,2,draw,2.22,3.23,3.33,1.91,3.44,4.51,0.4248,0.5054,0.2806,0.214,3.6,8.06,home,False
+0OxiWRfC,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-21,2024-09-21T17:00:00Z,Vitoria Guimaraes,FC Porto,0,3,away,3.35,3.3,2.18,4.28,3.39,1.98,0.2815,0.226,0.2854,0.4886,3.37,-5.55,away,True
+URS7Wzke,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-21,2024-09-21T19:30:00Z,Moreirense,Famalicao,0,0,draw,2.58,3.08,2.88,3.0,2.92,2.8,0.3658,0.3227,0.3315,0.3458,3.29,-4.31,away,False
+xUmTwJdL,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-22,2024-09-22T14:30:00Z,Gil Vicente,Casa Pia,1,1,draw,2.05,3.24,3.75,2.15,3.2,3.9,0.4588,0.4498,0.3022,0.248,3.4,-0.9,home,False
+xrT1hIBE,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-22,2024-09-22T17:00:00Z,SC Farense,Arouca,0,1,away,2.81,3.33,2.47,2.89,3.44,2.52,0.3354,0.3348,0.2813,0.3839,3.35,-0.06,away,True
+QgMGUEJ7,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-22,2024-09-22T19:30:00Z,Sporting CP,AFS,3,0,home,1.07,12.61,21.9,1.1,12.16,21.01,0.8821,0.875,0.0792,0.0458,3.89,-0.7,home,True
+YyyaU5PO,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-23,2024-09-23T19:15:00Z,Boavista,Benfica,0,3,away,9.06,5.53,1.28,14.46,7.38,1.19,0.1029,0.0662,0.1297,0.8042,4.5,-3.67,away,True
+Mgiq1nfn,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-27,2024-09-27T19:15:00Z,Estoril,Sporting CP,0,3,away,8.89,5.88,1.26,16.08,8.36,1.15,0.1045,0.0592,0.1138,0.8271,5.14,-4.54,away,True
+6sHZtq9U,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-28,2024-09-28T14:30:00Z,Estrela,Moreirense,2,1,home,2.73,3.12,2.68,3.32,3.09,2.45,0.3456,0.2916,0.3133,0.3951,3.3,-5.4,away,False
+n1x9erON,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-28,2024-09-28T17:00:00Z,Casa Pia,Vitoria Guimaraes,1,1,draw,3.77,3.22,2.06,4.33,3.22,2.03,0.2499,0.2233,0.3003,0.4764,3.41,-2.66,away,False
+Qol0c4gB,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-28,2024-09-28T19:30:00Z,Benfica,Gil Vicente,5,1,home,1.16,7.48,12.55,1.17,8.25,15.82,0.8016,0.8225,0.1166,0.0608,3.91,2.09,home,True
+zwT1l9At,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-29,2024-09-29T14:30:00Z,Famalicao,Nacional,0,0,draw,1.77,3.65,4.43,1.72,3.75,5.27,0.5307,0.5602,0.257,0.1828,3.78,2.96,home,False
+4IKIpR95,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-29,2024-09-29T17:00:00Z,FC Porto,Arouca,4,0,home,1.26,5.76,9.26,1.21,6.87,14.66,0.7381,0.7945,0.1399,0.0656,4.02,5.64,home,True
+CrOQr5vI,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-29,2024-09-29T19:30:00Z,Santa Clara,Boavista,1,0,home,1.58,3.78,5.84,1.52,4.14,7.14,0.5922,0.6329,0.2324,0.1347,3.95,4.07,home,True
+ILphaQOb,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-29,2024-09-29T19:30:00Z,Braga,Rio Ave,4,0,home,1.43,4.56,6.69,1.56,4.22,6.19,0.6547,0.6166,0.228,0.1554,3.95,-3.81,home,True
+r3W9nmug,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-09-30,2024-09-30T19:15:00Z,AFS,SC Farense,0,0,draw,1.88,3.62,3.94,2.15,3.39,3.67,0.5009,0.4504,0.2857,0.2639,3.26,-5.04,home,False
+W6JYB384,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-10-04,2024-10-04T19:15:00Z,Rio Ave,Famalicao,1,1,draw,2.8,3.24,2.54,3.01,2.93,2.79,0.3371,0.3219,0.3307,0.3473,3.19,-1.51,away,False
+SYCsAswH,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-10-05,2024-10-05T14:30:00Z,Moreirense,Santa Clara,1,0,home,2.6,3.13,2.81,2.72,2.84,3.19,0.3629,0.3558,0.3408,0.3034,3.32,-0.7,home,True
+bgLQDPwh,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-10-05,2024-10-05T14:30:00Z,Gil Vicente,Estrela,3,0,home,1.94,3.4,3.93,1.92,3.43,4.48,0.4844,0.5029,0.2815,0.2155,3.56,1.85,home,True
+txwHOthA,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-10-05,2024-10-05T17:00:00Z,Arouca,AFS,1,1,draw,2.19,3.37,3.25,2.17,3.24,3.79,0.4303,0.446,0.2987,0.2553,3.33,1.56,home,False
+YVFk8L7T,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-10-05,2024-10-05T19:30:00Z,Sporting CP,Casa Pia,2,0,home,1.11,9.24,16.55,1.12,10.41,21.6,0.8423,0.8625,0.0928,0.0447,3.52,2.02,home,True
+I3iM2aVj,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-10-06,2024-10-06T14:30:00Z,Vitoria Guimaraes,Boavista,2,2,draw,1.47,4.15,6.8,1.38,4.74,9.86,0.6368,0.6988,0.2034,0.0978,3.7,6.2,home,False
+rowvjMoo,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-10-06,2024-10-06T14:30:00Z,SC Farense,Estoril,1,0,home,2.46,3.4,2.79,2.13,3.28,3.87,0.3838,0.4546,0.2952,0.2502,3.28,7.08,home,True
+COal6Yyq,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-10-06,2024-10-06T19:30:00Z,FC Porto,Braga,2,1,home,1.73,3.85,4.37,1.44,4.81,7.3,0.5419,0.6682,0.2,0.1318,3.93,12.62,home,True
+ER2eHJ1s,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-10-25,2024-10-25T17:45:00Z,Casa Pia,Nacional,1,0,home,2.06,3.24,3.74,2.22,3.33,3.55,0.4573,0.4363,0.2909,0.2728,3.24,-2.1,home,True
+viJc2jy8,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-10-25,2024-10-25T19:45:00Z,Santa Clara,Gil Vicente,2,1,home,1.81,3.48,4.43,2.12,2.99,4.36,0.5185,0.4555,0.323,0.2215,3.55,-6.3,home,True
+MFrrA2fE,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-10-26,2024-10-26T14:30:00Z,Estoril,Arouca,4,1,home,2.67,3.09,2.75,3.23,3.16,2.46,0.3527,0.2998,0.3065,0.3937,3.26,-5.29,away,False
+2mZxaxnD,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-10-26,2024-10-26T17:00:00Z,Boavista,Moreirense,0,2,away,3.4,3.04,2.28,3.51,3.08,2.36,0.277,0.2757,0.3142,0.4101,3.33,-0.13,away,True
+Uunj8tPQ,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-10-26,2024-10-26T19:30:00Z,Famalicao,Sporting CP,0,3,away,8.25,4.89,1.34,12.28,5.75,1.28,0.1131,0.0786,0.1678,0.7537,3.66,-3.45,away,True
+Y7sM2Knl,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-10-27,2024-10-27T15:30:00Z,Braga,SC Farense,2,0,home,1.28,5.73,8.99,1.3,5.83,10.09,0.7322,0.7397,0.165,0.0953,3.99,0.76,home,True
+UgROMuvK,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-10-27,2024-10-27T18:00:00Z,Benfica,Rio Ave,5,0,home,1.18,7.06,12.93,1.12,9.81,21.37,0.7947,0.8572,0.0979,0.0449,4.16,6.25,home,True
+6LuU0bH0,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-10-27,2024-10-27T20:30:00Z,Estrela,Vitoria Guimaraes,2,2,draw,4.34,3.36,1.86,5.36,3.61,1.75,0.2162,0.1803,0.2676,0.5521,3.5,-3.6,away,False
+WQFk4C6e,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-10-28,2024-10-28T20:15:00Z,AFS,FC Porto,0,5,away,9.97,5.4,1.28,10.95,5.23,1.35,0.094,0.0892,0.1869,0.7239,2.33,-0.48,away,True
+UNhKBFVI,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-01,2024-11-01T20:15:00Z,Sporting CP,Estrela,5,1,home,1.08,11.63,20.41,1.08,12.77,30.22,0.8728,0.8926,0.0755,0.0319,3.73,1.98,home,True
+0r13FcWg,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-02,2024-11-02T15:30:00Z,Rio Ave,Casa Pia,2,2,draw,2.23,3.11,3.44,2.44,3.21,3.21,0.4228,0.3968,0.3016,0.3016,3.29,-2.6,home,False
+z1FoSzGa,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-02,2024-11-02T18:00:00Z,SC Farense,Benfica,1,2,away,8.38,5.72,1.29,26.6,9.41,1.12,0.1116,0.0363,0.1025,0.8612,3.67,-7.53,away,True
+EoRxUdom,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-02,2024-11-02T20:30:00Z,Gil Vicente,Boavista,1,2,away,1.7,3.6,5.01,1.78,3.57,5.19,0.552,0.543,0.2707,0.1862,3.46,-0.9,home,False
+f5nCrd0t,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-03,2024-11-03T15:30:00Z,AFS,Famalicao,2,3,away,3.16,3.11,2.37,3.56,2.98,2.4,0.2986,0.2719,0.3248,0.4033,3.31,-2.67,away,True
+rRIgQEpC,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-03,2024-11-03T18:00:00Z,Vitoria Guimaraes,Moreirense,1,0,home,1.8,3.34,4.75,1.82,3.43,5.13,0.5214,0.5304,0.2814,0.1882,3.59,0.9,home,True
+vgC2OhFO,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-03,2024-11-03T18:00:00Z,Arouca,Braga,1,2,away,3.96,3.76,1.83,4.73,3.87,1.76,0.2371,0.2037,0.2489,0.5474,3.8,-3.35,away,True
+dAfCDy16,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-03,2024-11-03T20:30:00Z,FC Porto,Estoril,4,0,home,1.17,7.23,12.99,1.13,9.55,21.68,0.7988,0.8544,0.1011,0.0445,3.58,5.56,home,True
+pWz7ZINP,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-04,2024-11-04T20:15:00Z,Nacional,Santa Clara,2,0,home,3.29,3.17,2.27,2.85,3.1,2.78,0.2868,0.3396,0.3122,0.3482,3.32,5.28,away,False
+Uc9TxhUH,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-08,2024-11-08T20:15:00Z,Moreirense,Gil Vicente,3,2,home,2.22,2.93,3.69,2.2,3.05,3.99,0.4239,0.44,0.3174,0.2426,3.3,1.62,home,True
+MkHetRzA,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-09,2024-11-09T15:30:00Z,Casa Pia,SC Farense,1,1,draw,1.97,3.36,3.88,2.01,3.19,4.47,0.4775,0.4808,0.303,0.2162,3.47,0.33,home,False
+zcy1KqEj,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-09,2024-11-09T15:30:00Z,Estoril,AFS,0,0,draw,2.45,3.07,3.07,2.19,3.22,3.75,0.3852,0.4417,0.3004,0.2579,3.38,5.65,home,False
+8rLKvEa5,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-09,2024-11-09T18:00:00Z,Famalicao,Arouca,0,0,draw,1.89,3.43,4.1,2.35,3.19,3.39,0.497,0.4115,0.3032,0.2853,3.4,-8.55,home,False
+AFkqXMcd,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-09,2024-11-09T20:30:00Z,Boavista,Rio Ave,0,2,away,2.83,3.1,2.61,2.97,3.25,2.57,0.3336,0.3258,0.2977,0.3765,3.35,-0.79,away,True
+lxJmrm6c,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-10,2024-11-10T15:30:00Z,Estrela,Nacional,2,0,home,2.46,3.17,2.96,2.25,3.31,3.47,0.3836,0.4295,0.292,0.2785,3.47,4.6,home,True
+0IHCtzVh,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-10,2024-11-10T16:30:00Z,Santa Clara,Vitoria Guimaraes,1,0,home,2.79,2.94,2.77,2.8,2.96,2.96,0.3383,0.3458,0.3271,0.3271,3.28,0.75,home,True
+IHA4v55M,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-10,2024-11-10T18:45:00Z,Braga,Sporting CP,2,4,away,4.8,3.94,1.65,5.38,4.39,1.6,0.195,0.179,0.2193,0.6017,3.87,-1.61,away,True
+l01zZrTq,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-10,2024-11-10T20:45:00Z,Benfica,FC Porto,4,1,home,1.99,3.58,3.56,1.93,3.63,4.16,0.4728,0.5011,0.2664,0.2325,3.4,2.83,home,True
+CvWwg4KF,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-29,2024-11-29T20:15:00Z,SC Farense,Estrela,1,0,home,2.49,3.17,2.92,2.33,3.15,3.48,0.379,0.4151,0.307,0.2779,3.4,3.6,home,True
+phUoirkS,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-30,2024-11-30T15:30:00Z,Rio Ave,Moreirense,3,2,home,2.94,3.3,2.4,2.75,3.19,2.81,0.3209,0.352,0.3035,0.3445,3.3,3.11,home,True
+dpTPq0s2,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-30,2024-11-30T18:00:00Z,Nacional,Boavista,0,0,draw,1.99,3.25,3.97,2.02,3.31,4.2,0.4731,0.4782,0.2918,0.23,3.53,0.51,home,False
+4xBIoMCk,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-11-30,2024-11-30T20:30:00Z,Sporting CP,Santa Clara,0,1,away,1.1,9.2,19.54,1.24,6.5,12.21,0.8504,0.7738,0.1476,0.0786,4.22,-7.66,home,False
+x4labade,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-01,2024-12-01T15:30:00Z,Estoril,Famalicao,2,1,home,3.45,3.07,2.24,3.27,3.1,2.47,0.2729,0.296,0.3122,0.3918,3.32,2.3,away,False
+4jji0LRr,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-01,2024-12-01T18:00:00Z,Arouca,Benfica,0,2,away,10.73,6.18,1.22,13.13,7.06,1.21,0.0867,0.0729,0.1356,0.7914,4.43,-1.38,away,True
+xt6C73Z8,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-01,2024-12-01T20:30:00Z,AFS,Braga,0,1,away,4.8,3.91,1.66,8.63,4.66,1.41,0.1953,0.1115,0.2064,0.6821,3.97,-8.39,away,True
+p69K5s4L,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-02,2024-12-02T18:45:00Z,Vitoria Guimaraes,Gil Vicente,4,0,home,1.72,3.62,4.77,1.76,3.57,5.3,0.5447,0.5479,0.2701,0.182,3.7,0.32,home,True
+GCxVfQk3,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-02,2024-12-02T20:45:00Z,FC Porto,Casa Pia,2,0,home,1.19,6.7,11.64,1.19,6.88,17.93,0.7813,0.8069,0.1396,0.0536,4.15,2.55,home,True
+A9UZAxt1,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-05,2024-12-05T20:15:00Z,Moreirense,Sporting CP,2,1,home,9.39,5.33,1.29,9.78,5.42,1.33,0.0996,0.0984,0.1776,0.7239,3.86,-0.11,away,False
+d4ZgGXHt,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-06,2024-12-06T20:15:00Z,Braga,Estoril,2,2,draw,1.35,4.99,7.66,1.23,6.4,13.8,0.6912,0.7804,0.15,0.0696,4.17,8.93,home,False
+rNSs9GAD,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-07,2024-12-07T15:30:00Z,Gil Vicente,Nacional,2,1,home,2.06,3.32,3.62,2.03,3.4,4.05,0.4567,0.4766,0.2845,0.2389,3.36,1.99,home,True
+4Ux2EBng,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-07,2024-12-07T18:00:00Z,Benfica,Vitoria Guimaraes,1,0,home,1.3,5.18,9.36,1.28,5.73,11.88,0.7195,0.7512,0.1678,0.0809,3.99,3.17,home,True
+OCdnKtJE,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-07,2024-12-07T18:00:00Z,Santa Clara,Rio Ave,1,0,home,1.79,3.31,4.89,1.68,3.68,5.84,0.5244,0.5733,0.2617,0.1649,3.82,4.89,home,True
+d640dwR7,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-07,2024-12-07T20:30:00Z,Famalicao,FC Porto,1,1,draw,5.62,4.13,1.54,9.0,4.85,1.39,0.1664,0.1072,0.1989,0.6939,3.67,-5.92,away,False
+QqRACkH5,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-08,2024-12-08T15:30:00Z,Boavista,SC Farense,1,1,draw,2.49,3.2,2.9,2.67,3.05,3.03,0.3793,0.3628,0.3176,0.3197,3.24,-1.65,home,False
+GAyRCbBl,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-08,2024-12-08T18:00:00Z,Casa Pia,AFS,1,1,draw,2.05,3.09,3.99,1.83,3.38,5.14,0.4593,0.527,0.2853,0.1876,3.69,6.77,home,False
+pSpeIKmR,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-09,2024-12-09T20:15:00Z,Estrela,Arouca,2,1,home,2.59,3.15,2.82,2.85,3.09,2.79,0.3649,0.3397,0.3133,0.347,3.29,-2.52,away,False
+f1CONzs4,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-14,2024-12-14T15:30:00Z,SC Farense,Gil Vicente,0,1,away,3.08,3.05,2.45,2.78,3.13,2.83,0.3061,0.3484,0.3094,0.3422,3.26,4.23,home,False
+6H1qRlWb,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-14,2024-12-14T18:00:00Z,Nacional,Moreirense,1,0,home,2.87,3.07,2.59,3.23,3.0,2.57,0.3286,0.3,0.323,0.377,3.2,-2.86,away,False
+bBvIAToI,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-14,2024-12-14T20:30:00Z,Sporting CP,Boavista,3,2,home,1.06,13.48,21.57,1.11,11.05,22.14,0.8867,0.8691,0.0873,0.0436,3.66,-1.76,home,True
+4CqWHpgo,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-15,2024-12-15T15:30:00Z,Arouca,Santa Clara,1,0,home,3.07,3.12,2.41,3.48,3.03,2.4,0.307,0.2779,0.3192,0.4029,3.41,-2.91,away,False
+YTh0N6VN,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-15,2024-12-15T18:00:00Z,AFS,Benfica,1,1,draw,12.96,7.17,1.17,13.34,7.03,1.21,0.072,0.0718,0.1363,0.7919,4.37,-0.02,away,False
+fwYQ87GU,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-15,2024-12-15T20:30:00Z,Estoril,Casa Pia,0,2,away,2.62,3.06,2.85,3.06,2.84,2.83,0.3603,0.3166,0.3411,0.3423,3.23,-4.37,away,True
+MmEGPdCi,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-16,2024-12-16T18:45:00Z,Braga,Famalicao,3,3,draw,1.57,3.99,5.56,1.56,4.19,6.4,0.5967,0.6188,0.2304,0.1508,3.59,2.21,home,False
+Ak8zTA1n,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-16,2024-12-16T20:15:00Z,FC Porto,Estrela,2,0,home,1.13,8.16,15.8,1.15,8.68,19.43,0.8264,0.8392,0.1112,0.0497,3.62,1.27,home,True
+CE4iPS0B,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-16,2024-12-16T20:45:00Z,Rio Ave,Vitoria Guimaraes,2,2,draw,4.19,3.39,1.88,4.98,3.57,1.8,0.224,0.1937,0.2703,0.536,3.65,-3.02,away,False
+pAq8Q2Nc,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-19,2024-12-19T17:00:00Z,Nacional,Benfica,0,2,away,9.02,5.74,1.27,10.7,6.15,1.27,0.1034,0.0896,0.1558,0.7546,4.35,-1.38,away,True
+6174EW3j,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-20,2024-12-20T20:15:00Z,Casa Pia,Arouca,3,1,home,2.33,3.04,3.32,2.46,2.87,3.59,0.4051,0.3933,0.3371,0.2695,3.35,-1.18,home,True
+E3SPLEBG,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-21,2024-12-21T15:30:00Z,Famalicao,SC Farense,1,2,away,1.83,3.4,4.5,1.96,3.28,4.54,0.5142,0.4928,0.2945,0.2127,3.53,-2.14,home,False
+Y7ajxzdc,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-21,2024-12-21T18:00:00Z,Boavista,AFS,0,0,draw,2.34,3.09,3.21,2.44,3.13,3.3,0.4022,0.397,0.3095,0.2935,3.24,-0.52,home,False
+EH7bzEQ9,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-21,2024-12-21T20:30:00Z,Moreirense,FC Porto,0,3,away,6.27,4.27,1.48,7.14,4.49,1.48,0.1491,0.1349,0.2145,0.6507,3.84,-1.43,away,True
+MTVXJhtT,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-22,2024-12-22T17:00:00Z,Santa Clara,Braga,0,2,away,3.0,3.28,2.37,3.32,3.11,2.44,0.3144,0.2917,0.3114,0.3969,3.26,-2.27,away,True
+fyTXlDu3,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-22,2024-12-22T20:30:00Z,Gil Vicente,Sporting CP,0,0,draw,9.41,5.82,1.25,8.64,5.51,1.35,0.0986,0.1115,0.1748,0.7136,3.8,1.29,away,False
+6FnwTVIq,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-23,2024-12-23T18:45:00Z,Vitoria Guimaraes,Nacional,2,2,draw,1.53,4.01,6.1,1.39,4.82,9.36,0.6126,0.6959,0.2007,0.1034,3.37,8.33,home,False
+EujoR9md,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-23,2024-12-23T18:45:00Z,Benfica,Estoril,3,0,home,1.08,11.17,19.74,1.11,10.29,23.84,0.8685,0.8662,0.0934,0.0403,4.0,-0.23,home,True
+nV56YieM,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-23,2024-12-23T20:45:00Z,Estrela,Rio Ave,1,0,home,2.5,3.13,2.93,2.47,3.18,3.2,0.3771,0.3924,0.3048,0.3029,3.18,1.53,home,True
+M97esMwf,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-27,2024-12-27T20:15:00Z,Arouca,Gil Vicente,1,1,draw,2.44,3.23,2.94,2.26,3.12,3.7,0.3868,0.4282,0.3102,0.2616,3.33,4.14,home,False
+UBSGl4oK,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-28,2024-12-28T15:30:00Z,AFS,Estrela,1,1,draw,2.49,3.12,2.97,2.45,2.95,3.5,0.3793,0.3952,0.3282,0.2766,3.29,1.59,home,False
+jkaCwvwJ,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-28,2024-12-28T18:00:00Z,Estoril,Moreirense,2,2,draw,3.28,3.07,2.33,2.83,3.06,2.84,0.2877,0.3423,0.3166,0.3411,3.23,5.46,home,False
+zgqEUrfl,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-28,2024-12-28T20:30:00Z,FC Porto,Boavista,4,0,home,1.13,8.38,16.55,1.15,8.73,19.01,0.8312,0.8388,0.1105,0.0507,3.67,0.76,home,True
+86sMSMO0,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-29,2024-12-29T15:30:00Z,Rio Ave,Nacional,2,1,home,2.46,3.04,3.08,2.13,3.21,3.96,0.3834,0.4543,0.3014,0.2443,3.35,7.08,home,True
+Eq4mqr9s,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-29,2024-12-29T15:30:00Z,SC Farense,Vitoria Guimaraes,2,2,draw,4.38,3.54,1.81,5.4,3.56,1.75,0.2147,0.1785,0.2707,0.5508,3.75,-3.62,away,False
+Iy14u086,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-29,2024-12-29T18:00:00Z,Braga,Casa Pia,1,2,away,1.43,4.53,6.81,1.51,4.41,6.72,0.6555,0.6381,0.2185,0.1434,3.78,-1.73,home,False
+thRumiAF,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-29,2024-12-29T20:30:00Z,Sporting CP,Benfica,1,0,home,2.05,3.59,3.38,2.6,3.45,2.79,0.4592,0.3724,0.2806,0.347,3.29,-8.69,home,True
+4YzVQ0gD,Soccer,Primeira Liga (Liga Portugal),2024-2025,2024-12-30,2024-12-30T20:15:00Z,Famalicao,Santa Clara,1,2,away,3.0,2.95,2.58,3.11,2.83,2.8,0.3145,0.3116,0.3424,0.3461,3.2,-0.29,away,True
+YX4PFAKa,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-03,2025-01-03T20:15:00Z,Vitoria Guimaraes,Sporting CP,4,4,draw,5.44,4.04,1.57,3.86,3.61,2.02,0.1721,0.2512,0.2686,0.4801,3.11,7.92,away,False
+Q71HHWkm,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-04,2025-01-04T15:30:00Z,Moreirense,AFS,1,1,draw,1.74,3.46,4.91,1.94,3.14,4.95,0.5384,0.4976,0.3074,0.195,3.6,-4.09,home,False
+fmgYDlkC,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-04,2025-01-04T18:00:00Z,Benfica,Braga,1,2,away,1.4,4.8,6.81,1.34,5.75,8.84,0.6679,0.7222,0.1683,0.1095,3.33,5.43,home,False
+GrJj1sVP,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-04,2025-01-04T20:30:00Z,Boavista,Arouca,1,3,away,2.88,3.17,2.7,4.09,3.16,2.11,0.3361,0.2363,0.3058,0.458,3.49,-9.99,away,True
+6NKpNhSP,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-05,2025-01-05T15:30:00Z,Santa Clara,SC Farense,0,0,draw,1.6,3.62,6.01,1.68,3.35,7.07,0.5854,0.575,0.2884,0.1366,3.52,-1.04,home,False
+G61whwhC,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-05,2025-01-05T18:00:00Z,Casa Pia,Famalicao,1,1,draw,2.54,2.99,3.01,2.19,3.17,3.83,0.3713,0.442,0.3053,0.2527,3.32,7.07,home,False
+nR9MeLhm,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-05,2025-01-05T20:30:00Z,Estrela,Estoril,2,4,away,2.26,2.91,3.62,2.37,3.12,3.43,0.4165,0.4081,0.31,0.282,3.4,-0.84,home,False
+8tbVgaNa,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-06,2025-01-06T20:15:00Z,Gil Vicente,Rio Ave,1,1,draw,2.13,3.02,3.85,2.19,3.19,3.8,0.4428,0.4419,0.3034,0.2547,3.33,-0.08,home,False
+ETXbakzJ,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-12,2025-01-12T15:30:00Z,Nacional,FC Porto,2,0,home,9.24,5.8,1.27,8.16,4.88,1.41,0.1013,0.1182,0.1977,0.6841,3.67,1.69,away,False
+jPFL4GyI,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-17,2025-01-17T20:15:00Z,Benfica,Famalicao,4,0,home,1.21,6.13,11.41,1.22,6.77,13.47,0.7672,0.7869,0.1418,0.0713,4.16,1.97,home,True
+MqO48bxg,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-18,2025-01-18T15:30:00Z,Santa Clara,Estoril,2,3,away,1.56,3.81,6.13,1.68,3.63,5.96,0.601,0.5732,0.2653,0.1616,3.85,-2.78,home,False
+A5fnjHMO,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-18,2025-01-18T18:00:00Z,Rio Ave,Sporting CP,0,3,away,9.77,6.2,1.23,9.12,5.37,1.35,0.0951,0.1058,0.1796,0.7146,3.66,1.07,away,True
+lKsnLyMb,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-18,2025-01-18T20:30:00Z,Vitoria Guimaraes,Arouca,2,2,draw,1.56,3.95,5.79,1.72,3.69,5.37,0.6008,0.5598,0.2609,0.1793,3.86,-4.11,home,False
+G6qvNcin,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-19,2025-01-19T15:30:00Z,Moreirense,SC Farense,0,0,draw,1.81,3.34,4.67,1.94,3.28,4.67,0.5183,0.4983,0.2947,0.207,3.45,-2.0,home,False
+pnyeJFjB,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-19,2025-01-19T15:30:00Z,Nacional,AFS,3,1,home,2.12,3.19,3.62,2.01,3.23,4.38,0.4444,0.4805,0.299,0.2205,3.54,3.61,home,True
+xtET2f6U,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-19,2025-01-19T18:00:00Z,Estrela,Braga,0,1,away,4.61,3.82,1.7,4.87,4.0,1.72,0.2033,0.1981,0.2411,0.5608,3.67,-0.52,away,True
+QHUeAK7t,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-19,2025-01-19T20:30:00Z,Gil Vicente,FC Porto,3,1,home,7.91,4.88,1.35,7.91,4.48,1.45,0.1179,0.1216,0.2148,0.6636,3.93,0.37,away,False
+U9RC6x75,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-20,2025-01-20T20:15:00Z,Boavista,Casa Pia,2,3,away,3.16,3.12,2.36,4.12,3.19,2.09,0.2983,0.2346,0.303,0.4624,3.47,-6.38,away,True
+KGiVKSRF,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-24,2025-01-24T20:15:00Z,Arouca,Moreirense,1,0,home,2.35,3.14,3.16,2.45,3.14,3.27,0.4013,0.3953,0.3085,0.2962,3.24,-0.59,home,True
+dr6zao5d,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-25,2025-01-25T15:30:00Z,SC Farense,Rio Ave,1,2,away,2.54,3.08,2.92,2.46,3.23,3.15,0.3711,0.3933,0.2995,0.3072,3.36,2.22,home,False
+rFdABOl2,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-25,2025-01-25T15:30:00Z,Famalicao,Estrela,0,0,draw,1.86,3.37,4.38,1.76,3.51,5.43,0.5059,0.5478,0.2747,0.1775,3.72,4.19,home,False
+zkg2DpKk,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-25,2025-01-25T18:00:00Z,Casa Pia,Benfica,3,1,home,8.55,5.25,1.31,9.25,5.11,1.36,0.1092,0.104,0.1883,0.7076,3.91,-0.52,away,False
+Wzw5X5BL,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-25,2025-01-25T20:30:00Z,Sporting CP,Nacional,2,0,home,1.1,10.56,17.23,1.16,9.37,14.56,0.8562,0.8309,0.1029,0.0662,3.75,-2.52,home,True
+zTHR07zp,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-26,2025-01-26T15:30:00Z,Estoril,Vitoria Guimaraes,1,0,home,4.91,3.67,1.69,4.49,3.6,1.87,0.1907,0.2151,0.2683,0.5165,3.53,2.44,away,False
+hUkwJ6dS,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-26,2025-01-26T18:00:00Z,FC Porto,Santa Clara,1,1,draw,1.38,4.53,8.08,1.68,3.69,5.9,0.6778,0.5747,0.2617,0.1636,3.57,-10.31,home,False
+OAZdZRt9,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-26,2025-01-26T20:30:00Z,Braga,Boavista,3,0,home,1.25,5.73,9.82,1.28,6.0,10.77,0.7433,0.7506,0.1601,0.0892,4.08,0.74,home,True
+OlbMMlc3,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-27,2025-01-27T20:15:00Z,AFS,Gil Vicente,1,0,home,2.61,3.04,2.88,3.34,3.03,2.48,0.3617,0.2899,0.3196,0.3905,3.27,-7.18,away,False
+M5HqQN3e,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-01-31,2025-01-31T20:15:00Z,Boavista,Famalicao,0,2,away,3.26,3.13,2.3,3.83,3.37,2.1,0.2891,0.2525,0.287,0.4605,3.4,-3.66,away,True
+IXAhO1Y7,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-01,2025-02-01T15:30:00Z,Santa Clara,Casa Pia,2,1,home,1.83,3.26,4.77,2.13,3.1,4.13,0.5141,0.454,0.3119,0.2341,3.42,-6.02,home,True
+lfEJriyK,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-01,2025-02-01T15:30:00Z,Nacional,Arouca,1,2,away,2.49,3.18,2.91,2.42,3.14,3.32,0.379,0.4001,0.3083,0.2916,3.29,2.11,home,False
+6gimpqeR,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-01,2025-02-01T18:00:00Z,Gil Vicente,Estoril,1,2,away,2.17,3.04,3.7,2.21,3.03,3.96,0.4347,0.4372,0.3189,0.244,3.5,0.24,home,False
+lhJySqZr,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-01,2025-02-01T20:30:00Z,Vitoria Guimaraes,AFS,2,0,home,1.44,4.22,7.2,1.59,4.05,6.17,0.6488,0.606,0.2379,0.1562,3.79,-4.29,home,True
+pv3vn5QE,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-02,2025-02-02T18:00:00Z,Sporting CP,SC Farense,3,1,home,1.1,10.05,16.52,1.16,8.3,17.02,0.8503,0.8279,0.1157,0.0564,4.13,-2.24,home,True
+2whIvNIl,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-02,2025-02-02T20:30:00Z,Estrela,Benfica,2,3,away,10.22,5.97,1.24,14.31,7.22,1.2,0.0913,0.0671,0.133,0.8,4.17,-2.42,away,True
+b5oRx1m1,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-03,2025-02-03T18:45:00Z,Moreirense,Braga,1,2,away,4.32,3.51,1.82,3.15,3.38,2.42,0.2172,0.3093,0.2882,0.4025,2.65,9.21,away,True
+WIqZzuID,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-03,2025-02-03T20:45:00Z,Rio Ave,FC Porto,2,2,draw,9.05,5.33,1.3,7.54,4.63,1.45,0.1035,0.1277,0.208,0.6642,3.83,2.42,away,False
+hAaETHRp,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-07,2025-02-07T20:15:00Z,FC Porto,Sporting CP,1,1,draw,2.52,3.32,2.76,2.94,3.14,2.66,0.3742,0.3288,0.3078,0.3634,3.45,-4.55,away,False
+Yq1Qvrzn,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-08,2025-02-08T15:30:00Z,AFS,Santa Clara,1,2,away,3.69,3.09,2.14,3.89,2.94,2.29,0.2552,0.2486,0.329,0.4224,3.39,-0.66,away,True
+0CKZz0ZA,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-08,2025-02-08T18:00:00Z,Benfica,Moreirense,3,2,home,1.18,6.62,13.11,1.18,7.57,15.64,0.7885,0.8121,0.1266,0.0613,4.35,2.36,home,True
+nkd6Znb6,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-08,2025-02-08T20:30:00Z,Famalicao,Vitoria Guimaraes,0,0,draw,3.28,3.03,2.35,3.45,3.2,2.32,0.2875,0.2805,0.3024,0.4171,3.34,-0.7,away,False
+MR8rZw4N,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-09,2025-02-09T15:30:00Z,Estoril,Boavista,2,1,home,1.75,3.68,4.48,1.57,4.12,6.34,0.5359,0.614,0.234,0.152,3.74,7.81,home,True
+vPhby9Tg,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-09,2025-02-09T15:30:00Z,SC Farense,Nacional,0,2,away,2.58,3.17,2.8,2.44,3.12,3.31,0.3656,0.3969,0.3104,0.2926,3.25,3.14,home,False
+hnHRxM4b,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-09,2025-02-09T18:00:00Z,Braga,Gil Vicente,2,0,home,1.48,4.39,6.1,1.65,4.06,5.41,0.633,0.5843,0.2375,0.1782,3.72,-4.87,home,True
+I94kwVbs,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-09,2025-02-09T20:30:00Z,Casa Pia,Estrela,1,0,home,1.81,3.4,4.56,1.92,3.33,4.69,0.5183,0.5035,0.2903,0.2061,3.44,-1.48,home,True
+rHkFXQSI,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-10,2025-02-10T20:15:00Z,Arouca,Rio Ave,1,1,draw,2.11,3.37,3.78,2.07,3.41,3.87,0.4578,0.4669,0.2834,0.2497,3.47,0.91,home,False
+QDf8kal4,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-14,2025-02-14T20:15:00Z,Boavista,Estrela,0,1,away,2.56,3.03,2.94,2.56,2.95,3.29,0.3682,0.3779,0.328,0.2941,3.36,0.97,home,False
+80lVffQq,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-15,2025-02-15T15:30:00Z,Moreirense,Casa Pia,3,2,home,2.34,3.06,3.58,2.54,3.09,3.18,0.4135,0.3816,0.3137,0.3048,3.18,-3.19,home,True
+EwTeteBj,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-15,2025-02-15T17:00:00Z,Nacional,Estoril,2,2,draw,2.09,3.28,3.6,2.2,3.37,3.55,0.4509,0.44,0.2873,0.2727,3.3,-1.09,home,False
+KzGs4b3c,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-15,2025-02-15T18:00:00Z,Santa Clara,Benfica,0,1,away,5.36,4.07,1.57,4.29,3.35,1.99,0.1745,0.2254,0.2887,0.4859,3.41,5.09,away,True
+G29j2xY9,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-15,2025-02-15T20:30:00Z,Sporting CP,Arouca,2,2,draw,1.17,7.27,12.71,1.24,6.69,11.67,0.7981,0.7742,0.1435,0.0823,4.16,-2.39,home,False
+h0d0iLJi,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-16,2025-02-16T15:30:00Z,Rio Ave,AFS,1,1,draw,2.16,3.29,3.39,2.24,3.37,3.45,0.436,0.4322,0.2873,0.2806,3.3,-0.38,home,False
+MulHmwJG,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-16,2025-02-16T18:00:00Z,SC Farense,FC Porto,0,1,away,8.33,4.88,1.34,5.97,3.93,1.63,0.1121,0.1618,0.2457,0.5925,3.55,4.97,away,True
+lG7b0G2M,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-16,2025-02-16T20:30:00Z,Vitoria Guimaraes,Braga,0,0,draw,2.59,3.31,2.9,2.28,3.17,3.57,0.3738,0.4241,0.305,0.2709,3.42,5.04,home,False
+U5iPoHmT,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-17,2025-02-17T20:15:00Z,Gil Vicente,Famalicao,0,2,away,2.6,2.95,2.99,2.31,3.11,3.58,0.3635,0.4188,0.311,0.2702,3.38,5.52,home,False
+0UsD5Bv2,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-21,2025-02-21T20:15:00Z,Braga,Nacional,1,0,home,1.45,4.55,6.31,1.53,4.16,6.89,0.6458,0.629,0.2313,0.1397,3.91,-1.68,home,True
+EciwgYfd,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-22,2025-02-22T15:30:00Z,Casa Pia,Gil Vicente,1,0,home,2.28,3.04,3.42,2.26,3.16,3.63,0.4138,0.4278,0.3059,0.2663,3.44,1.4,home,True
+fkju9pof,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-22,2025-02-22T18:00:00Z,Benfica,Boavista,3,0,home,1.05,15.1,24.29,1.13,9.61,21.56,0.8987,0.8547,0.1005,0.0448,3.54,-4.4,home,True
+fgUPGym3,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-22,2025-02-22T20:30:00Z,Estoril,Rio Ave,2,1,home,2.2,3.3,3.29,2.17,3.41,3.57,0.4282,0.4456,0.2836,0.2708,3.42,1.74,home,True
+SzzaTEW8,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-23,2025-02-23T15:30:00Z,Estrela,Santa Clara,0,0,draw,3.87,3.21,2.03,3.93,3.06,2.21,0.2432,0.2461,0.3161,0.4377,3.37,0.3,away,False
+boRtDgnS,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-23,2025-02-23T15:30:00Z,Arouca,SC Farense,2,2,draw,1.85,3.43,4.27,1.94,3.48,4.31,0.5069,0.4981,0.2777,0.2242,3.48,-0.88,home,False
+fHCC7X9k,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-23,2025-02-23T18:00:00Z,AFS,Sporting CP,2,2,draw,7.66,5.01,1.34,9.37,5.13,1.36,0.1213,0.1029,0.188,0.7091,3.69,-1.84,away,False
+2JXXEFHF,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-23,2025-02-23T20:30:00Z,Famalicao,Moreirense,2,0,home,2.22,3.04,3.57,2.48,3.01,3.35,0.4251,0.39,0.3213,0.2887,3.4,-3.52,home,True
+nPnXA6Gs,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-02-24,2025-02-24T20:15:00Z,FC Porto,Vitoria Guimaraes,1,1,draw,1.62,3.72,5.48,1.83,3.57,4.77,0.5777,0.5274,0.2703,0.2023,3.62,-5.03,home,False
+llql7OF6,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-01,2025-03-01T15:30:00Z,Nacional,Famalicao,2,1,home,2.63,3.07,2.83,2.82,3.13,2.78,0.3589,0.343,0.309,0.3479,3.38,-1.59,away,False
+xAPrT5xQ,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-01,2025-03-01T18:00:00Z,Arouca,FC Porto,0,2,away,5.83,4.08,1.53,6.21,4.12,1.58,0.1603,0.1553,0.2341,0.6105,3.67,-0.49,away,True
+OUPdzNqg,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-01,2025-03-01T20:30:00Z,Vitoria Guimaraes,Casa Pia,1,0,home,1.64,3.64,5.49,1.84,3.3,5.3,0.5717,0.525,0.2927,0.1823,3.52,-4.67,home,True
+8hGENq0m,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-02,2025-03-02T15:30:00Z,Moreirense,Estrela,1,1,draw,1.81,3.33,4.69,1.93,3.27,4.7,0.5183,0.4998,0.295,0.2052,3.67,-1.85,home,False
+U74NLNUa,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-02,2025-03-02T15:30:00Z,Boavista,Santa Clara,1,0,home,4.51,3.35,1.84,5.28,3.39,1.81,0.2084,0.1827,0.2845,0.5328,3.69,-2.58,away,False
+M1sd52pJ,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-02,2025-03-02T18:00:00Z,SC Farense,AFS,0,1,away,2.28,3.04,3.42,2.33,3.03,3.65,0.4138,0.4154,0.3194,0.2652,3.32,0.16,home,False
+CjdvIuUO,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-02,2025-03-02T20:30:00Z,Rio Ave,Braga,2,1,home,4.38,3.88,1.72,3.96,3.73,1.94,0.2139,0.2437,0.2588,0.4975,3.61,2.98,away,False
+GO2VJ1aC,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-03,2025-03-03T20:15:00Z,Sporting CP,Estoril,3,1,home,1.2,6.93,10.68,1.3,5.79,10.28,0.7779,0.7402,0.1662,0.0936,3.92,-3.77,home,True
+xhWCWvqI,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-07,2025-03-07T20:15:00Z,Estrela,Gil Vicente,1,1,draw,2.65,3.13,2.76,2.82,2.99,2.91,0.3563,0.3434,0.3239,0.3328,3.27,-1.29,home,False
+8dbJwdjo,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-08,2025-03-08T15:30:00Z,AFS,Arouca,0,1,away,2.88,3.06,2.6,3.45,3.14,2.35,0.328,0.2804,0.308,0.4116,3.39,-4.76,away,True
+Gxr4Y0E5,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-08,2025-03-08T18:00:00Z,Estoril,SC Farense,2,2,draw,2.12,3.23,3.73,2.58,3.07,3.13,0.4495,0.3753,0.3154,0.3093,3.28,-7.42,home,False
+OOMnqISN,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-08,2025-03-08T18:00:00Z,Benfica,Nacional,3,0,home,1.13,8.35,14.84,1.21,6.97,14.04,0.8254,0.7938,0.1378,0.0684,4.11,-3.17,home,True
+z3j51arh,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-08,2025-03-08T20:30:00Z,Braga,FC Porto,1,0,home,3.35,3.45,2.11,3.46,3.32,2.26,0.281,0.2799,0.2917,0.4285,3.27,-0.11,away,False
+Or5VlMbn,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-09,2025-03-09T15:30:00Z,Santa Clara,Moreirense,1,1,draw,1.93,3.07,4.56,2.09,2.95,4.62,0.4874,0.4628,0.3279,0.2094,3.39,-2.46,home,False
+dd3wm0Tb,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-09,2025-03-09T18:00:00Z,Casa Pia,Sporting CP,1,3,away,6.17,4.34,1.51,7.38,4.41,1.48,0.1537,0.1305,0.2185,0.651,3.79,-2.31,away,True
+GbJvovbB,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-09,2025-03-09T20:30:00Z,Boavista,Vitoria Guimaraes,1,2,away,6.07,3.87,1.55,5.8,3.72,1.68,0.1542,0.1663,0.2594,0.5743,3.65,1.21,away,True
+pIZKUIDU,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-10,2025-03-10T20:15:00Z,Famalicao,Rio Ave,1,0,home,1.93,2.95,5.16,1.96,3.34,4.4,0.493,0.4921,0.2888,0.2192,3.69,-0.1,home,True
+dGafu9Rk,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-15,2025-03-15T15:30:00Z,Gil Vicente,Santa Clara,0,1,away,3.01,2.95,2.57,2.73,2.95,3.05,0.3133,0.3545,0.3281,0.3173,3.32,4.12,home,False
+vHMQwH7r,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-15,2025-03-15T15:30:00Z,SC Farense,Braga,0,1,away,4.29,3.62,1.8,4.07,3.46,2.0,0.2189,0.2375,0.2793,0.4832,3.47,1.86,away,True
+U1qEawD4,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-15,2025-03-15T18:00:00Z,FC Porto,AFS,2,0,home,1.22,6.0,11.13,1.23,6.16,14.77,0.7616,0.7795,0.1556,0.0649,4.31,1.78,home,True
+2FsMcHsH,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-15,2025-03-15T20:30:00Z,Sporting CP,Famalicao,3,1,home,1.27,5.57,10.01,1.3,5.32,12.05,0.7381,0.7395,0.1807,0.0798,4.02,0.14,home,True
+4t32wmd2,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-16,2025-03-16T15:30:00Z,Arouca,Estoril,1,1,draw,1.9,3.46,4.03,1.95,3.56,4.16,0.4949,0.4959,0.2716,0.2325,3.41,0.1,home,False
+8dEszZ67,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-16,2025-03-16T15:30:00Z,Nacional,Casa Pia,3,1,home,2.55,3.1,2.9,2.33,3.31,3.3,0.3701,0.4149,0.2921,0.293,3.43,4.48,home,True
+CUKYyexe,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-16,2025-03-16T18:00:00Z,Rio Ave,Benfica,2,3,away,8.57,5.54,1.29,10.6,5.96,1.28,0.1088,0.0904,0.1608,0.7488,4.34,-1.84,away,True
+KWufqwpL,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-16,2025-03-16T20:30:00Z,Vitoria Guimaraes,Estrela,2,0,home,1.33,4.58,9.87,1.6,3.71,7.09,0.7017,0.6035,0.2603,0.1362,3.56,-9.82,home,True
+n5SnoaF8,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-16,2025-03-16T20:30:00Z,Moreirense,Boavista,1,0,home,1.7,3.51,5.17,1.7,3.62,5.77,0.5515,0.5668,0.2662,0.167,3.78,1.53,home,True
+S2WmxqFt,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-28,2025-03-28T20:15:00Z,Gil Vicente,Benfica,0,3,away,7.53,4.7,1.38,9.94,5.26,1.33,0.1241,0.0965,0.1823,0.7212,4.26,-2.76,away,True
+MavHlYL0,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-29,2025-03-29T15:30:00Z,Casa Pia,Rio Ave,2,1,home,2.02,3.28,3.79,1.89,3.41,4.68,0.4654,0.5107,0.2831,0.2062,3.6,4.53,home,True
+fkfxdGTQ,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-29,2025-03-29T18:00:00Z,Estrela,Sporting CP,0,3,away,9.96,5.84,1.24,10.99,5.42,1.31,0.0931,0.0876,0.1776,0.7348,3.89,-0.55,away,True
+Yes4AFrK,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-29,2025-03-29T20:30:00Z,Braga,Arouca,2,1,home,1.6,3.99,5.21,1.72,3.77,5.29,0.5854,0.5614,0.2561,0.1825,3.57,-2.41,home,True
+4vYZ4g6s,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-30,2025-03-30T14:30:00Z,Famalicao,AFS,4,1,home,1.81,3.39,4.58,1.74,3.52,5.66,0.5184,0.555,0.2744,0.1706,3.55,3.66,home,True
+QXp8jfil,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-30,2025-03-30T14:30:00Z,Santa Clara,Nacional,1,0,home,1.8,3.33,4.77,1.8,3.36,5.46,0.5214,0.5361,0.2872,0.1767,3.63,1.47,home,True
+YZ5TcxaE,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-30,2025-03-30T17:00:00Z,Estoril,FC Porto,1,2,away,6.55,4.37,1.45,6.57,4.21,1.54,0.1425,0.1465,0.2286,0.6249,3.91,0.4,away,True
+QgMr3Xzf,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-03-30,2025-03-30T19:30:00Z,Moreirense,Vitoria Guimaraes,2,2,draw,3.57,3.04,2.22,4.02,3.08,2.17,0.2644,0.2405,0.3139,0.4456,3.43,-2.39,away,False
+fDxPnCjD,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-01,2025-04-01T19:15:00Z,Boavista,Gil Vicente,1,3,away,3.42,3.13,2.23,3.38,3.2,2.35,0.2758,0.2862,0.3023,0.4116,3.39,1.04,away,True
+YJPj1B56,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-02,2025-04-02T19:15:00Z,Benfica,SC Farense,3,2,home,1.16,7.28,13.95,1.14,9.03,20.55,0.8048,0.8462,0.1068,0.0469,3.66,4.14,home,True
+Sbd0HNe4,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-04,2025-04-04T19:15:00Z,AFS,Estoril,0,3,away,2.55,3.06,2.93,3.27,3.23,2.39,0.3699,0.2958,0.2995,0.4047,3.38,-7.41,away,True
+vwG5etZp,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-05,2025-04-05T17:00:00Z,Arouca,Famalicao,1,2,away,2.43,3.18,2.99,2.88,3.18,2.69,0.3881,0.336,0.3043,0.3597,3.34,-5.21,away,True
+OQk9F1QG,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-05,2025-04-05T19:30:00Z,Vitoria Guimaraes,Santa Clara,2,0,home,2.06,3.06,4.0,1.99,3.07,4.85,0.457,0.4858,0.3149,0.1993,3.44,2.88,home,True
+fobhJqRi,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-06,2025-04-06T14:30:00Z,Gil Vicente,Moreirense,0,1,away,2.33,3.06,3.29,2.53,2.89,3.42,0.4049,0.3824,0.3347,0.2829,3.37,-2.25,home,False
+UNhHDueT,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-06,2025-04-06T17:00:00Z,Nacional,Estrela,0,1,away,2.06,3.28,3.65,2.11,3.34,3.83,0.4561,0.4582,0.2894,0.2524,3.44,0.2,home,False
+EeUm8JIj,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-06,2025-04-06T19:30:00Z,FC Porto,Benfica,1,4,away,2.95,3.23,2.43,3.66,3.39,2.15,0.3198,0.2644,0.2855,0.4501,3.33,-5.54,away,True
+AsEjSvAM,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-07,2025-04-07T17:45:00Z,SC Farense,Casa Pia,0,0,draw,2.8,2.95,2.75,2.38,3.21,3.32,0.337,0.4068,0.3016,0.2916,3.29,6.98,home,False
+t2MZVMAc,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-07,2025-04-07T19:15:00Z,Rio Ave,Boavista,0,2,away,1.88,3.43,4.19,2.07,3.4,3.88,0.5008,0.4668,0.2842,0.249,3.49,-3.4,home,False
+xUFrU0uA,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-07,2025-04-07T19:45:00Z,Sporting CP,Braga,1,1,draw,1.5,4.44,5.66,1.39,4.98,8.46,0.6239,0.6928,0.1934,0.1138,3.84,6.89,home,False
+l2tiewv9,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-11,2025-04-11T19:15:00Z,Gil Vicente,Vitoria Guimaraes,0,1,away,3.78,3.14,2.08,3.65,3.12,2.28,0.2487,0.2652,0.3102,0.4246,3.31,1.65,away,True
+Mel5XZo2,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-12,2025-04-12T14:30:00Z,Famalicao,Estoril,3,0,home,2.04,3.3,3.71,1.99,3.42,4.15,0.4612,0.4851,0.2823,0.2326,3.59,2.39,home,True
+Uc9QvIgS,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-12,2025-04-12T14:30:00Z,Boavista,Nacional,0,1,away,2.97,3.11,2.49,3.27,3.31,2.35,0.3177,0.2959,0.2923,0.4118,3.35,-2.18,away,True
+SYC9r0f3,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-12,2025-04-12T17:00:00Z,Santa Clara,Sporting CP,0,1,away,6.0,3.93,1.55,7.16,3.96,1.55,0.1563,0.1346,0.2434,0.6219,3.74,-2.17,away,True
+zaGHtvPF,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-12,2025-04-12T19:30:00Z,Casa Pia,FC Porto,0,1,away,6.35,4.13,1.5,5.83,3.87,1.65,0.1477,0.1656,0.2494,0.585,3.6,1.79,away,True
+vDWEMIXq,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-13,2025-04-13T14:30:00Z,Estrela,SC Farense,0,1,away,2.68,3.09,2.76,2.67,3.09,2.98,0.3523,0.3623,0.3131,0.3246,3.37,1.0,home,False
+AHUagH8L,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-13,2025-04-13T17:00:00Z,Braga,AFS,4,1,home,1.36,4.89,7.65,1.44,4.51,8.23,0.6869,0.6692,0.2137,0.1171,3.77,-1.76,home,True
+QTfdZeHk,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-13,2025-04-13T17:00:00Z,Benfica,Arouca,2,2,draw,1.22,6.35,10.24,1.11,10.03,24.78,0.7626,0.8655,0.0958,0.0388,4.1,10.28,home,False
+nwzNKd2d,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-13,2025-04-13T19:30:00Z,Moreirense,Rio Ave,0,2,away,1.99,3.07,4.27,2.25,3.17,3.65,0.473,0.4299,0.3051,0.265,3.39,-4.31,home,False
+fLW5k87m,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-18,2025-04-18T14:30:00Z,Rio Ave,Santa Clara,1,1,draw,3.38,3.05,2.29,4.23,3.3,2.02,0.279,0.2285,0.2929,0.4785,3.45,-5.05,away,False
+zuhu47Mt,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-18,2025-04-18T14:30:00Z,SC Farense,Boavista,0,1,away,1.79,3.49,4.58,1.76,3.67,5.12,0.5253,0.5485,0.263,0.1885,3.6,2.32,home,False
+KjGVmeWr,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-18,2025-04-18T17:00:00Z,FC Porto,Famalicao,2,1,home,1.42,4.52,6.85,1.55,4.38,6.16,0.6573,0.6229,0.2204,0.1567,3.58,-3.44,home,True
+4vjZ7GNE,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-18,2025-04-18T19:30:00Z,Sporting CP,Moreirense,3,1,home,1.24,5.86,10.52,1.15,7.71,24.19,0.7522,0.8356,0.1246,0.0397,4.06,8.35,home,True
+GzLEmnx0,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-19,2025-04-19T14:30:00Z,Nacional,Gil Vicente,0,3,away,2.39,3.14,3.08,2.58,3.11,3.1,0.3941,0.3757,0.3117,0.3127,3.17,-1.85,home,False
+lW7npDV7,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-19,2025-04-19T14:30:00Z,AFS,Casa Pia,1,1,draw,2.91,2.97,2.62,3.06,3.21,2.54,0.3236,0.3167,0.3019,0.3815,3.2,-0.69,away,False
+GI9vnZ0e,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-19,2025-04-19T17:00:00Z,Arouca,Estrela,1,0,home,1.93,3.38,4.03,2.05,3.23,4.2,0.4878,0.4711,0.299,0.2299,3.55,-1.67,home,True
+O0OMoQ6C,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-19,2025-04-19T17:00:00Z,Estoril,Braga,0,2,away,4.03,3.63,1.85,4.98,3.76,1.76,0.2332,0.194,0.257,0.549,3.49,-3.92,away,True
+KSHVq4yP,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-19,2025-04-19T19:30:00Z,Vitoria Guimaraes,Benfica,0,3,away,4.76,3.73,1.7,5.94,4.41,1.56,0.197,0.1625,0.2188,0.6187,3.61,-3.45,away,True
+rRILbX1b,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-25,2025-04-25T19:30:00Z,Famalicao,Braga,1,1,draw,3.2,3.3,2.25,3.76,3.42,2.1,0.2948,0.2571,0.2826,0.4603,3.45,-3.77,away,False
+nJFxek1N,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-26,2025-04-26T14:30:00Z,Santa Clara,Arouca,2,0,home,1.91,3.44,4.01,1.93,3.18,4.99,0.4922,0.5016,0.3044,0.194,3.3,0.93,home,True
+vgCUdBWA,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-26,2025-04-26T17:00:00Z,Gil Vicente,SC Farense,1,0,home,2.15,3.19,3.53,2.55,3.01,3.24,0.438,0.3796,0.3216,0.2988,3.3,-5.84,home,True
+27Bl0PL5,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-26,2025-04-26T19:30:00Z,Estrela,FC Porto,2,0,home,6.48,4.39,1.45,6.74,3.99,1.56,0.144,0.1427,0.241,0.6164,4.0,-0.13,away,False
+OMacb3jI,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-27,2025-04-27T14:30:00Z,Moreirense,Nacional,1,1,draw,2.12,3.22,3.57,2.72,3.12,2.9,0.444,0.3559,0.3103,0.3338,3.3,-8.81,home,False
+ADKD0gXo,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-27,2025-04-27T17:00:00Z,Vitoria Guimaraes,Rio Ave,3,0,home,1.53,4.11,5.85,1.47,4.63,7.03,0.6121,0.6551,0.208,0.137,3.85,4.3,home,True
+Wji9kTOp,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-27,2025-04-27T17:00:00Z,Benfica,AFS,6,0,home,1.08,11.52,22.8,1.08,13.15,30.91,0.8763,0.8952,0.0735,0.0313,3.43,1.89,home,True
+Wn35dsLU,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-27,2025-04-27T19:30:00Z,Boavista,Sporting CP,0,5,away,10.31,6.22,1.22,20.34,8.55,1.14,0.09,0.0471,0.1121,0.8408,4.33,-4.29,away,True
+fs8t2oig,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-04-29,2025-04-29T19:30:00Z,Casa Pia,Estoril,1,3,away,2.12,3.37,3.4,2.56,3.11,3.11,0.4439,0.3779,0.3111,0.3111,3.37,-6.6,home,False
+l6vK7SpT,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-02,2025-05-02T19:15:00Z,FC Porto,Moreirense,3,1,home,1.28,5.23,10.05,1.31,5.55,10.7,0.7288,0.7361,0.1738,0.0901,3.7,0.73,home,True
+6sBpOmV9,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-03,2025-05-03T14:30:00Z,Nacional,Vitoria Guimaraes,1,2,away,4.04,3.47,1.89,4.08,3.7,1.93,0.2325,0.2372,0.2615,0.5013,3.35,0.47,away,True
+ObgfDWGi,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-03,2025-05-03T14:30:00Z,SC Farense,Famalicao,2,1,home,2.59,3.3,2.7,2.97,3.33,2.53,0.3644,0.3262,0.2909,0.3829,3.23,-3.82,away,False
+ILUk268j,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-03,2025-05-03T17:00:00Z,Braga,Santa Clara,1,1,draw,1.61,3.74,5.57,1.79,3.58,5.01,0.5816,0.5384,0.2692,0.1924,3.76,-4.31,home,False
+0rTI5uFr,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-03,2025-05-03T19:30:00Z,Estoril,Benfica,1,2,away,9.5,6.32,1.23,15.87,8.01,1.17,0.0978,0.0604,0.1197,0.8198,4.26,-3.73,away,True
+KQn3BAo4,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-04,2025-05-04T17:00:00Z,Arouca,Casa Pia,0,0,draw,2.14,3.3,3.45,2.11,3.39,3.77,0.4408,0.4583,0.2852,0.2565,3.42,1.75,home,False
+YeRQ3Jqe,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-04,2025-05-04T19:30:00Z,Sporting CP,Gil Vicente,2,1,home,1.19,6.63,11.97,1.11,9.57,27.65,0.7819,0.865,0.1003,0.0347,4.16,8.3,home,True
+bH7xQ90c,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-05,2025-05-05T18:30:00Z,Rio Ave,Estrela,2,0,home,2.27,3.24,3.22,2.46,3.24,3.14,0.4157,0.3933,0.2986,0.3081,3.36,-2.24,home,True
+hvoB9lGG,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-05,2025-05-05T19:15:00Z,AFS,Boavista,1,2,away,2.45,3.26,2.9,2.48,3.29,3.08,0.3852,0.3908,0.2946,0.3147,3.19,0.56,home,False
+K4ZDP06E,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-10,2025-05-10T14:30:00Z,Nacional,Rio Ave,3,3,draw,2.06,3.47,3.45,2.02,3.84,3.52,0.4565,0.4762,0.2505,0.2733,3.96,1.97,home,False
+tKNMNvyR,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-10,2025-05-10T14:30:00Z,Santa Clara,Famalicao,2,1,home,2.08,3.12,3.82,1.92,3.27,4.67,0.4522,0.5004,0.2938,0.2057,4.08,4.82,home,True
+hbsS1cE7,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-10,2025-05-10T17:00:00Z,Benfica,Sporting CP,1,1,draw,2.22,3.25,3.3,2.22,3.43,3.44,0.4245,0.4362,0.2823,0.2815,3.27,1.17,home,False
+CGgRWHDs,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-10,2025-05-10T19:30:00Z,Casa Pia,Braga,2,1,home,4.86,3.81,1.67,6.8,4.35,1.5,0.1928,0.1409,0.2203,0.6388,4.36,-5.19,away,False
+tY2exvjK,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-10,2025-05-10T19:30:00Z,Gil Vicente,Arouca,1,1,draw,2.39,3.16,3.08,2.26,3.26,3.45,0.3949,0.4258,0.2952,0.279,3.91,3.09,home,False
+C2EhIIbl,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-11,2025-05-11T14:30:00Z,Estrela,AFS,0,1,away,1.85,3.45,4.27,2.35,3.13,3.46,0.5077,0.4115,0.309,0.2795,3.4,-9.62,home,False
+QPK8EzbD,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-11,2025-05-11T17:00:00Z,Vitoria Guimaraes,SC Farense,1,2,away,1.57,3.95,5.66,1.51,4.2,7.26,0.5971,0.638,0.2294,0.1327,3.81,4.09,home,False
+YVszVerf,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-11,2025-05-11T17:00:00Z,Moreirense,Estoril,2,2,draw,2.23,3.24,3.3,2.71,3.21,2.79,0.423,0.3552,0.2998,0.345,3.9,-6.78,home,False
+hCM0GdT0,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-11,2025-05-11T19:30:00Z,Boavista,FC Porto,1,2,away,8.81,5.51,1.29,7.99,4.68,1.43,0.1061,0.1206,0.2058,0.6736,3.81,1.45,away,True
+Yk6HsZRa,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-16,2025-05-16T18:00:00Z,Famalicao,Casa Pia,2,1,home,1.9,3.44,4.05,1.88,3.55,4.42,0.4947,0.5115,0.2709,0.2176,3.98,1.68,home,True
+tdTrbfCt,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-16,2025-05-16T18:00:00Z,Rio Ave,Gil Vicente,1,1,draw,2.58,3.16,2.81,2.84,3.43,2.53,0.3657,0.3389,0.2806,0.3805,3.89,-2.68,away,False
+2VcYwiRO,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-17,2025-05-17T17:00:00Z,Sporting CP,Vitoria Guimaraes,2,0,home,1.37,4.84,7.38,1.29,5.6,11.13,0.6809,0.7428,0.1711,0.0861,4.36,6.19,home,True
+88MxkHZP,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-17,2025-05-17T17:00:00Z,AFS,Moreirense,0,3,away,2.41,3.31,2.91,1.88,3.45,4.52,0.3912,0.51,0.2779,0.2121,4.3,11.88,home,False
+E9RjdYtg,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-17,2025-05-17T17:00:00Z,Estoril,Estrela,4,0,home,2.2,3.24,3.36,2.65,3.36,2.75,0.4285,0.3633,0.2866,0.3501,3.86,-6.52,home,True
+GEZjRDsJ,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-17,2025-05-17T17:00:00Z,Arouca,Boavista,4,1,home,1.76,3.81,4.28,2.0,3.76,3.65,0.5339,0.4808,0.2557,0.2635,3.99,-5.31,home,True
+KntrTZC6,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-17,2025-05-17T17:00:00Z,SC Farense,Santa Clara,1,2,away,2.92,3.06,2.56,2.71,3.18,2.82,0.3231,0.3555,0.3029,0.3416,3.81,3.24,home,False
+Sh39qecm,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-17,2025-05-17T17:00:00Z,FC Porto,Nacional,3,0,home,1.2,6.43,11.52,1.3,5.73,9.28,0.7747,0.7315,0.166,0.1025,5.15,-4.32,home,True
+f5fQuDdC,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-17,2025-05-17T17:00:00Z,Braga,Benfica,1,1,draw,4.19,4.04,1.72,5.91,4.59,1.52,0.2236,0.1619,0.2085,0.6296,4.5,-6.16,away,False
+xn9SqjhD,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-05-24,2025-05-24T18:45:00Z,AFS,Vizela,3,0,home,2.45,3.24,2.86,2.71,3.2,2.8,0.3827,0.3553,0.3009,0.3439,3.86,-2.75,home,True
+2uT67gpK,Soccer,Primeira Liga (Liga Portugal),2024-2025,2025-06-01,2025-06-01T18:45:00Z,Vizela,AFS,2,2,draw,2.12,3.32,3.41,1.76,3.88,4.63,0.4424,0.5453,0.2474,0.2073,4.19,10.29,home,False

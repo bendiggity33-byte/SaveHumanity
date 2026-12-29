@@ -81,6 +81,12 @@ recorded here. Nothing enters the gate policy on vibes.
 | S35 | Exchange-resolution settlement planner (dry-run) + owner flag; live weather via Open-Meteo for international universe | market_resolutions had no consumer; weather_events seed-only; NWS cannot cover Tokyo..Sao Paulo titles | **Implemented & tested**; flag decision -> owner |
 | S36 | Canonical v4 workflow consolidating auth/collect/live/tournament/tests/commit-back | 79 workflow files flagged since #71; v4 proposed replacement, nothing deleted | **Implemented** (owner consolidation pending) |
 
+| S37 | sh73ffd36c: enforce universal price-integrity precondition [0.05,0.95] in live slate path too (currently Config.min_entry_price_usd=0.10 is gate-level; backtest showed thr=0 configs bet artifact prices) | backtest_tournament universal precondition; audit market_slate signal path for the same hole | **Proposed** (backtest-side implemented) |
+| S38 | sh73ffd36c: ridge-stabilized blend logistic (ridge≈1.0 on standardized features) as amendment v2 — NBA blend elo-coefficient flips negative (−0.074); tennis blend logloss 0.69-0.70 vs diff 0.655 | coefficients diagnostic in session report §3 | **Proposed, test in-sample first** |
+| S39 | sh73ffd36c: NCAA prob-quality ingestion (KenPom-style ratings history) — no odds, calibration only; and SBR quarter-score 1H/2H market study (home_2H_spread exists in source) | data/external has NBA/NFL/MLB/NHL/tennis/soccer only | **Proposed** |
+| S40 | sh73ffd36c: live collector — also tick short-dated series near settlement (only 2/600 resolved tickers have ticks) | kalshi_db_analysis__sh73ffd36c.json | **Proposed** (Actions collect change) |
+| S41 | sh73ffd36c: tiered/Kelly sizing evaluation on tournament winners is meaningless while all fee-adj ROIs ≤0 on sharp prices — revisit only if a config clears Bonferroni | BACKTEST_TOURNAMENT__sh73ffd36c.md | **Deferred by evidence** |
+| S42 | sh73ffd36c: src/ parallel client (h265218fff19) received the same 410 read-host routing + exact-hostname guard as canonical savehumanity client; canonical remains authoritative, src kept consistent to avoid a silently-broken second live path | src/h265218fff19__kalshi_client.py; tests/test_src_read_routing__sh73ffd36c.py | **Implemented & tested** |
 ## Session arena/5b82e809-savehumanity (2026-12-29) — implemented this session
 | ID | Suggestion | Evidence | Status |
 |---|---|---|---|
