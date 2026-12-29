@@ -13,7 +13,7 @@ Resume here. Demo/paper only. Read in order:
 
 ## Next highest-value tasks (in order)
 1. Confirm 410 fix on next Actions collect/live cycle (check pipeline_summary errors=[] and price_ticks_recorded>0).
-2. S39: NCAA ratings-history ingestion for prob-quality; SBR 1H/2H quarter-market study.
+2. S39: NCAA dated game-log ingestion (GitHub search 2026-12-29 found only end-of-season KenPom ratings — rejected as lookahead-prone, L38); SBR 1H/2H quarter-market study.
 3. S38: ridge-blend amendment v2 (in-sample test first; new pre-registration hash required).
 4. S37: audit live slate path for sub-5c/above-95c artifact-price bets (mirror backtest precondition).
 5. S40: tick short-dated series near settlement in Actions collect.
