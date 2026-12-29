@@ -56,6 +56,6 @@ A pinned rerun reproduced all four durable files byte-for-byte and did not dupli
 - **Small and dependent sample:** 14 distinct games, repeated ticker/side emissions, and paired legs limit statistical inference.
 - **No fresh collection or authentication:** this run used only the committed DB. It did not contact Kalshi, verify live account state, or place orders.
 - **Counterfactual labels:** ladder and hold-to-settlement results are research replays, never realized profit from new trades.
-- **Workflow review:** `.github/workflows/roi-analysis.yml` is intentionally secrets-free and read-only; its scheduled commit-back still needs a live Actions run for operational verification.
+- **Workflow review:** `.github/workflows/roi-analysis.yml` is intentionally secrets-free and read-only; its scheduled commit-back still needs a live Actions run for operational verification. A manual dispatch on the pushed session branch returned GitHub 404 because the new workflow is not registered in the repository's default-branch Actions list; an owner-approved PR/default-branch update is required.
 
 No real-money trading, Kalshi authentication, demo order, or new external data collection occurred in this session.

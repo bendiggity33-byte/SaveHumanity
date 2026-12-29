@@ -10,6 +10,7 @@ _Newest session first. `scripts/build_master_links.py` injects this file verbati
 - **Ranking:** first eligible emission per ticker/side (27 ranked rows); all 297 rows retained in the CSV. Game-clustered significance diagnostics, strategy/category/market/timing breakdowns, all 144 frozen gate configurations, and output hashes are included.
 - **Verification:** 10 new ROI tests passed; 169 focused regression tests passed. Independent raw-SQL recomputation matched every signal and demo replay PnL row. A pinned rerun reproduced Markdown/JSON/CSV/history byte-for-byte without a duplicate history entry.
 - **Automation:** [`.github/workflows/roi-analysis.yml`](./.github/workflows/roi-analysis.yml) is a daily/dispatch, secrets-free, read-only snapshot workflow with artifact upload and durable commit-back. No Kalshi authentication, fresh market collection, or demo order occurred in this session.
+- **Actions status:** the branch was pushed as commit `63f1ae7`, but GitHub returned 404 for manual dispatch because the new workflow is not registered in the repository's default-branch Actions list. Live execution remains pending an owner-approved PR/default-branch update; no other branch was pushed.
 - **Open review:** only 14 distinct settled games; fee model remains assumed; 22 open/resting/executed DEMO positions need read-only reconciliation; more independent sports/category samples and a true out-of-sample set are required before promotion.
 
 ## Session arena/41d75d7f — Kalshi category universe probe + reachability analysis (2026-12-28)
