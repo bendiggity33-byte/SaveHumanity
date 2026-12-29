@@ -1,5 +1,0 @@
-DIAG pytest summary (sh5b82e809) - test ids and one-line tracebacks only
-python: Python 3.11.18
-FAILED tests/test_official_ingest__sh0672a977.py::test_pipeline_seed_fallback_skipped_when_real_rows_exist - assert ['Atlanta Haw...valiers', ...] == ['Real Team']
------ short tb -----
-/home/runner/work/SaveHumanity/SaveHumanity/tests/test_official_ingest__sh0672a977.py:163: assert ['Atlanta Haw...valiers', ...] == ['Real Team']

@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2404,
+  "count": 2403,
   "files": [
     {
       "bytes": 359,
@@ -134,13 +134,6 @@
       "path": ".github/workflows/deploy_dashboard__sh05e56a7778408887.yml",
       "sha256": "c206035c92ddea62c0a4d960c54bfce52c3118fdc30693b24f96b9de3d97e96f",
       "unique_id": "sh-c206035c92ddea62"
-    },
-    {
-      "bytes": 2287,
-      "logical_name": ".github/workflows/diag-pytest__sh5b82e809.yml",
-      "path": ".github/workflows/diag-pytest__sh5b82e809.yml",
-      "sha256": "e03be792a98bfe0fa5200bcb43e2b55bc70cf54727e3d859e59df543cdaa9de5",
-      "unique_id": "sh-e03be792a98bfe0f"
     },
     {
       "bytes": 3046,
@@ -16474,11 +16467,11 @@
       "unique_id": "sh-fd3d1b1ce3d75cb7"
     },
     {
-      "bytes": 6928,
+      "bytes": 7630,
       "logical_name": "tests/test_official_ingest__sh0672a977.py",
       "path": "tests/test_official_ingest__sh0672a977.py",
-      "sha256": "7949eda9db044cc23d76a28f72cc30e248848032a4610a005d8886ded91e4912",
-      "unique_id": "sh-7949eda9db044cc2"
+      "sha256": "fb5ba8591b7c5461fa6f26221adaf08688eccc02d56dd28928512e389392813e",
+      "unique_id": "sh-fb5ba8591b7c5461"
     },
     {
       "bytes": 5940,

@@ -156,6 +156,15 @@ def test_pipeline_seed_fallback_skipped_when_real_rows_exist(tmp_path, monkeypat
     monkeypatch.setattr(sd, "fetch_official_nba", lambda c: {"ok": False, "errors": ["down"]})
     monkeypatch.setattr(sd, "link_markets_to_games", lambda c: 0)
     monkeypatch.setattr(sd, "fetch_bytes", lambda url: (_ for _ in ()).throw(TimeoutError("down")))
+    # Hermeticity (session sh5b82e809): _live_ingest also runs the Tier-B ESPN
+    # ingest via collectors' REAL network fetchers. With sandbox egress blocked
+    # that silently failed and this test passed by accident; in GitHub Actions
+    # (open egress) ESPN standings succeed and insert real NBA teams, breaking
+    # the assertion below. Pin the Tier-B fetcher down like the others.
+    monkeypatch.setattr(sd, "fetch_espn_league_tierb",
+                        lambda conn, label, **kw: {"league": label, "sport_key": None,
+                                                   "team_rows": 0, "games_stored": 0,
+                                                   "finals": 0, "errors": ["down"]})
     summary = {"errors": []}
     ok = pl._live_ingest(conn, Config(), None, summary)
     assert ok is False
