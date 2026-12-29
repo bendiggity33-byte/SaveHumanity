@@ -16,7 +16,6 @@ import math
 import random
 import statistics
 
-from .simulation import PlayerInput
 
 
 def phi_inv(p: float) -> float:

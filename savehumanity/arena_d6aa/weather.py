@@ -9,12 +9,8 @@ feed is unreachable; the pipeline logs it and continues (see LIMITATIONS).
 """
 from __future__ import annotations
 
-import json
-import time
-import urllib.parse
-import urllib.request
 
-from .feeds import fetch_json, UA
+from .feeds import fetch_json
 
 
 def nws_forecast(lat: float, lon: float) -> dict:

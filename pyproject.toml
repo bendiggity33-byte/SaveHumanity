@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "savehumanity"
+version = "1.0.0"  # keep in sync with savehumanity/__init__.py
+description = "Self-improving gated research & trading system (Kalshi DEMO only)"
+requires-python = ">=3.11"
+# Mirror of requirements.txt (kept in sync manually; workflows install the
+# requirements files directly). Only the canonical package ships — the
+# frozen session packs under src/, sh_*/, arena_*/ are not packages.
+dependencies = [
+    "cryptography>=42.0.0,<52",
+    "requests>=2.31.0,<3",
+    "websockets>=12.0,<18",
+]
+
+[tool.setuptools.packages.find]
+include = ["savehumanity", "savehumanity.*"]
+
+# NOTE: no [tool.pytest.ini_options] here on purpose — pytest.ini at the
+# repo root remains the single pytest configuration. Adding a pytest table
+# to pyproject.toml would silently take precedence over pytest.ini.
+
+[tool.ruff]
+target-version = "py311"
+# Scope to the canonical package in CI (`ruff check savehumanity/`); the
+# frozen session packs and tests carry historical lint debt.
+
+[tool.ruff.lint]
+select = ["E9", "F"]
+# F841 (unused variable): 33 legacy instances in savehumanity/ — mostly
+# audited assignment-for-side-effect / report-building locals. Ignored as
+# tracked debt (see docs/REVIEW_2026-12-29_arena99fbdecd.md); do not add new
+# ones. F401/F541 were fixed repo-wide in the canonical package on
+# 2026-12-29, so the rest of F is enforced.
+ignore = ["F841"]

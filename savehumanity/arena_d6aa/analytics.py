@@ -2,7 +2,6 @@
 lessons and the standing list of performance questions."""
 from __future__ import annotations
 
-import math
 import statistics
 
 
