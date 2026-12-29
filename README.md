@@ -90,8 +90,9 @@ decision, ROI by event type, correlations, lessons, and open questions.
 ## Start here (new human or agent)
 1. [`SUPREME_MASTER_RESEARCH_LINKS.md`](SUPREME_MASTER_RESEARCH_LINKS.md) — every link, claim board, runbook.
 2. [`reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) — main report.
-3. [`reports/SCIENTIFIC_METHOD.md`](reports/SCIENTIFIC_METHOD.md) — hypothesis → falsification criteria.
-4. [`AGENT_COORDINATION.md`](AGENT_COORDINATION.md) — parallel-agent rules (Issues board).
+3. [`reports/ROI_SIMPLE.md`](reports/ROI_SIMPLE.md) — **ROI in plain English**: 60-second explainer + best signals ranked by realized ROI. Reproduce: `python -m savehumanity.roi` (see [`docs/ROI_REPRODUCTION.md`](docs/ROI_REPRODUCTION.md)).
+4. [`reports/SCIENTIFIC_METHOD.md`](reports/SCIENTIFIC_METHOD.md) — hypothesis → falsification criteria.
+5. [`AGENT_COORDINATION.md`](AGENT_COORDINATION.md) — parallel-agent rules (Issues board).
 
 ## Quickstart (offline, no keys, no network)
 ```bash

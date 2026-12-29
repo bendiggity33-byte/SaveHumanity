@@ -2,6 +2,19 @@
 
 _Newest session first. `scripts/build_master_links.py` injects this file verbatim into SUPREME_MASTER_RESEARCH_LINKS.md, so session write-ups survive regeneration._
 
+## Session arena/eab5d488-savehumanity — ROI, made simple + reproducible + ranked by ROI (2026-12-29)
+
+- Goal (user request): turn the ROI analysis into something simple to understand, trivially reproducible, and able to **rank best signals by ROI**.
+- New module: [`savehumanity/roi.py`](./savehumanity/roi.py) — stdlib-only, read-only over the canonical DB (`mode=ro`). One command: `python -m savehumanity.roi`. Options: `--generated-at` (byte-identical markdown reruns), `--top`, `--db`, `--out-dir`.
+- Two lenses, never blended: **Lens A** = actual Kalshi DEMO book (settled/closed with recorded `pnl_usd` only; 2 of 24 settled; −12.2% ROI, PROVISIONAL). **Lens B** = signal replay counterfactual: all 51 signals whose ticker has a verified `market_resolutions` row, replayed one contract at recorded price to settlement (REJECT signals included deliberately — no survivorship bias). BET cut: +10.8% mean ROI vs REJECT −12.9% (n=10/41; noisy, PROVISIONAL).
+- **Best signals by realized ROI (Lens B, hold-to-settlement):** #106 KXNBAGAME-26DEC27OKCHOU-OKC BET @ $0.29 → +239.9% ($+0.696/ctr, EV claimed +$0.120) · #156/#153/#138 (REJECT, +228%/+228%/+181% on winners the gates rejected) · #103, #88, #82 (BET winners, +181%/+166%/+152%). Full tables: [`reports/ROI_SIMPLE.md`](./reports/ROI_SIMPLE.md) · machine-readable [`reports/roi_summary.json`](./reports/roi_summary.json).
+- **Reproducibility contract:** `input_sha256` = SHA-256 over every signal/resolution/trade field used; independent of wall-clock, paths, ordering. Committed DB is git-tracked, so clean checkout ⇒ identical fingerprint `c7c021577872b860…` and identical metrics; only `generated_at` varies (override with `--generated-at` to eliminate). Walkthrough + hand-verification recipe: [`docs/ROI_REPRODUCTION.md`](./docs/ROI_REPRODUCTION.md).
+- Rollups included: by strategy / by gates-passed (9/10 +30.3% mean ROI, 8/10 +16.7%, 7/10 −35.2%, 10/10 n=1 −104% — all PROVISIONAL, n<30) / by category (NBA only today) / by decision (BET vs REJECT).
+- Fees: unrounded `0.07·p·(1−p)` Kalshi taker approximation, flagged everywhere; rounding to cents flips < $0.01/ctr and never an ROI rank at this n.
+- Tests: [`tests/test_roi__eab5d488.py`](./tests/test_roi__eab5d488.py) — 8 tests, fixture DB, cover PnL math, demo-source filtering, ROI rank order, exclusions (unresolved/zero-price), fingerprint stability+sensitivity, byte-identical rerun. All pass.
+- Honest gaps (unchanged, flagged): Lens B ignores exits/partial fills and unit→dollar normalization is absent by design (ROI is per contract); resolved-signal coverage is NBA-only single-strategy; demo-book n is far below the 30-trade RANKED bar; nothing here promotes/retires a strategy.
+
+
 ## Session arena/41d75d7f — Kalshi category universe probe + reachability analysis (2026-12-28)
 
 - Claim: [#206](https://github.com/bendiggity33-byte/SaveHumanity/issues/206) · PR (merged): [#218](https://github.com/bendiggity33-byte/SaveHumanity/pull/218) · fixes on branch `arena/41d75d7f-savehumanity`

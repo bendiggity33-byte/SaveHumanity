@@ -18,7 +18,9 @@ recorded here. Nothing enters the gate policy on vibes.
 | S11 | Weather: enter only on revision-stable forecasts (<1.5°F/h) | Needs NWS+Kalshi live overlap (Actions). Code + strategy frozen. | **Queued for first live slate**. |
 | S12 | Always-on WS host (24/7) replacing 5-min polls | Platform limit L6; dispatch-mode WS implemented. | **Removed from Actions design**; revisit if a host is provided. |
 
+
 ## Change log
+- 2026-12-29 — Session arena/eab5d488-savehumanity: ROI made simple + reproducible + ranked by realized ROI. Lens A (demo book) and Lens B (signal replay vs verified resolutions) kept separate; BET cut +10.8% vs REJECT −12.9% mean ROI (n=10/41, PROVISIONAL); gate rollup 9/10 > 8/10 > 7/10 directionally monotone; coverage NBA-only; nothing promoted. Regenerate with `python -m savehumanity.roi` (fingerprinted, byte-deterministic with `--generated-at`).
 - 2026-12-25 — Initial end-to-end build (session claim: issue #1). Stdlib-only core:
   dual Ed25519/RSA-PSS signing, Kalshi demo REST+WS clients, ESPN/BRef/injury/NWS feed
   adapters with provenance, two-estimator simulation, 10-gate policy at 75% (8/10),
@@ -89,3 +91,4 @@ recorded here. Nothing enters the gate policy on vibes.
 | S-5b3 | Frozen-spec realized settlement replay (v1 S1-only → v2 multi-source) joining all stored signals to verified outcomes with ladder staking, 144-config grid, Bonferroni + walk-forward flags | Specs sha256 b0d26f05…/822066b5…; `reports/SETTLEMENT_REPLAY__sh5b82e809.md`; 17 settled = 5 games, stored-BET +$8.46 (p=0.37), 0 STABLE / 0 significant | **Implemented & tested** (20 tests); re-run as settlements accumulate (target ≥30 distinct games) |
 | S-5b4 | ISO-timestamp-safe settlement evidence handling (`_to_epoch`) for all resolution consumers | `market_resolutions.settlement_ts` is ISO text; v1 float() latent crash | **Implemented in replay module**; audit `resolution_settlement.py` queued |
 | S-5b5 | Effective-sample disclosure in replay report (distinct games/tickers alongside signal n) | 17 signals = 5 games; calibration buckets are paired-leg noise | **Implemented** in report rendering |
+| S21 | Simple, reproducible ROI report + per-signal ROI ranking (`python -m savehumanity.roi`) | 8/8 fixture-DB tests pass; deterministic `input_sha256` fingerprint (`c7c02157…`); hand-verified signal #106 (+239.9%) against DB; byte-identical rerun with `--generated-at` | **Implemented** — `reports/ROI_SIMPLE.md`, `reports/roi_summary.json`, `docs/ROI_REPRODUCTION.md`, `savehumanity/roi.py` |
