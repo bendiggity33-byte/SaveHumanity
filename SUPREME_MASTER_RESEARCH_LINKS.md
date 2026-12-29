@@ -2190,3 +2190,18 @@ Gate-count ablation (0–10) + strategy leaderboard + full-game MC rerun + price
 | Canonical v4 workflow | [.github/workflows/savehumanity-v4-cycle__sh4b843912.yml](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/4b843912-savehumanity/.github/workflows/savehumanity-v4-cycle__sh4b843912.yml) |
 | Tests (20 new) | [tests/test_gate_tournament_deadbook__sh4b843912.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/4b843912-savehumanity/tests/test_gate_tournament_deadbook__sh4b843912.py) · [tests/test_multileague_resolution_weather__sh4b843912.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/4b843912-savehumanity/tests/test_multileague_resolution_weather__sh4b843912.py) |
 | Refreshed main report / price-time / rankings | [TRADE_ANALYSIS_STRATEGY_RESEARCH.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) · [PRICE_TIME_RESEARCH.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/PRICE_TIME_RESEARCH.md) · [RANKINGS.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/RANKINGS.md) |
+
+---
+
+# Session sh73ffd36c (2026-12-29) — 410 fix + historical backtest tournament
+
+| Resource | Link |
+|---|---|
+| Session report | [reports/SESSION_2026-12-29__sh73ffd36c__BACKTEST_AND_410FIX.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/73ffd36c-savehumanity/reports/SESSION_2026-12-29__sh73ffd36c__BACKTEST_AND_410FIX.md) |
+| Backtest tournament report | [reports/BACKTEST_TOURNAMENT__sh73ffd36c.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/73ffd36c-savehumanity/reports/BACKTEST_TOURNAMENT__sh73ffd36c.md) |
+| Backtest engine | [savehumanity/backtest_tournament.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/73ffd36c-savehumanity/savehumanity/backtest_tournament.py) |
+| External datasets + manifest | [data/external/MANIFEST.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/73ffd36c-savehumanity/data/external/MANIFEST.json) |
+| Pre-registration (frozen specs) | [data/preregistrations/backtest_tournament__sh73ffd36c.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/73ffd36c-savehumanity/data/preregistrations/backtest_tournament__sh73ffd36c.json) |
+| Checkpoint / resume point | [CHECKPOINT__sh73ffd36c.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/73ffd36c-savehumanity/CHECKPOINT__sh73ffd36c.md) |
+| Kalshi 410 routing tests | [tests/test_kalshi_read_routing__sh73ffd36c.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/73ffd36c-savehumanity/tests/test_kalshi_read_routing__sh73ffd36c.py) |
+| Backtest tests | [tests/test_backtest_tournament__sh73ffd36c.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/73ffd36c-savehumanity/tests/test_backtest_tournament__sh73ffd36c.py) |

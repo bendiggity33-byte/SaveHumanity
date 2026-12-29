@@ -1,0 +1,321 @@
+match_id,sport,league,season,date,start_time_utc,home,away,home_score,away_score,result,open_home,open_draw,open_away,close_home,close_draw,close_away,open_prob_home,close_prob_home,close_prob_draw,close_prob_away,margin_pct,prob_move_pts,favorite,favorite_won
+lC9amBRH,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-07-26,2024-07-26T18:45:00Z,Club Brugge KV,KV Mechelen,1,1,draw,1.36,4.99,7.09,1.35,5.4,8.23,0.6829,0.7072,0.1768,0.116,4.74,2.43,home,False
+AN1O8Ige,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-07-27,2024-07-27T14:00:00Z,Dender,Royale Union SG,0,0,draw,6.31,4.66,1.42,5.25,4.28,1.61,0.1471,0.1822,0.2235,0.5942,4.52,3.51,away,False
+pv38okdU,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-07-27,2024-07-27T16:15:00Z,Beerschot VA,Leuven,0,0,draw,2.76,3.33,2.48,3.25,3.49,2.25,0.3399,0.2962,0.2759,0.4279,3.87,-4.37,away,False
+0jwI5hsn,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-07-27,2024-07-27T18:45:00Z,Anderlecht,St. Truiden,1,0,home,1.59,4.13,4.92,1.39,5.22,7.58,0.5854,0.6898,0.1837,0.1265,4.29,10.44,home,True
+KhgJ3WBb,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-07-28,2024-07-28T11:30:00Z,Genk,St. Liege,0,0,draw,1.7,3.98,4.26,1.57,4.37,5.61,0.5476,0.6101,0.2192,0.1707,4.4,6.25,home,False
+SIdR1AtB,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-07-28,2024-07-28T14:00:00Z,Kortrijk,Gent,0,1,away,4.93,4.31,1.56,4.15,3.89,1.84,0.1885,0.2314,0.2468,0.5218,4.15,4.28,away,True
+lYpz0lBN,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-07-28,2024-07-28T16:30:00Z,Charleroi,Antwerp,0,1,away,2.81,3.4,2.41,3.67,3.42,2.11,0.3342,0.2623,0.2815,0.4562,3.88,-7.19,away,True
+KGy6fSYp,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-07-28,2024-07-28T17:15:00Z,Westerlo,Cercle Brugge KSV,3,0,home,3.08,3.64,2.14,3.04,3.61,2.31,0.3044,0.3166,0.2666,0.4167,3.89,1.23,away,False
+YeJhIVQi,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-02,2024-08-02T18:45:00Z,Royale Union SG,Beerschot VA,3,1,home,1.28,5.51,9.0,1.27,5.93,10.28,0.7275,0.7475,0.1601,0.0924,5.33,2.0,home,True
+69H0G9e4,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-03,2024-08-03T14:00:00Z,KV Mechelen,Westerlo,2,4,away,1.77,4.08,3.85,2.37,3.6,2.95,0.5281,0.4062,0.2674,0.3264,3.87,-12.19,home,False
+2yB9EmQG,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-03,2024-08-03T16:15:00Z,Leuven,Genk,3,1,home,3.17,3.83,2.03,3.02,3.28,2.49,0.2951,0.3191,0.2938,0.387,3.76,2.41,away,False
+A1EHCRfT,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-03,2024-08-03T18:45:00Z,St. Truiden,Charleroi,1,4,away,2.44,3.32,2.81,3.04,3.41,2.4,0.3841,0.3166,0.2823,0.4011,3.89,-6.75,away,True
+fZkl75Ij,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-04,2024-08-04T11:30:00Z,Antwerp,Anderlecht,1,2,away,2.68,3.4,2.51,1.81,3.79,4.01,0.3501,0.5184,0.2476,0.234,6.57,16.83,home,False
+nshZU8Ac,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-04,2024-08-04T14:00:00Z,Cercle Brugge KSV,Kortrijk,1,2,away,1.49,4.59,5.41,1.5,4.48,6.44,0.625,0.6379,0.2136,0.1486,4.52,1.29,home,False
+r9orTnuA,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-04,2024-08-04T16:30:00Z,St. Liege,Club Brugge KV,1,0,home,4.84,4.21,1.59,5.93,4.57,1.54,0.1925,0.1626,0.2111,0.6263,3.68,-2.99,away,False
+Ee8FAvPr,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-04,2024-08-04T17:15:00Z,Gent,Dender,1,2,away,1.33,5.21,7.54,1.5,4.44,5.62,0.6985,0.6232,0.2105,0.1663,6.98,-7.53,home,False
+SK9PyHNs,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-09,2024-08-09T18:45:00Z,St. Liege,KV Mechelen,0,0,draw,2.29,3.46,2.95,2.64,3.28,2.82,0.4102,0.3648,0.2936,0.3415,3.83,-4.53,home,False
+zoDXZfhf,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-10,2024-08-10T14:00:00Z,Dender,Kortrijk,4,1,home,2.26,3.38,3.06,2.24,3.4,3.35,0.4154,0.4296,0.2831,0.2873,3.91,1.42,home,True
+GfLuYYM6,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-10,2024-08-10T16:15:00Z,Westerlo,Royale Union SG,4,3,home,4.81,4.38,1.57,3.64,3.81,1.99,0.1937,0.2642,0.2524,0.4833,3.97,7.05,away,False
+l8JmWCiJ,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-10,2024-08-10T18:45:00Z,Anderlecht,Leuven,1,1,draw,1.56,4.12,5.25,1.74,3.96,4.65,0.5967,0.5514,0.2423,0.2063,4.23,-4.53,home,False
+4G1zfGqQ,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-11,2024-08-11T11:30:00Z,Genk,Club Brugge KV,3,2,home,3.19,3.49,2.14,3.92,3.8,1.92,0.2937,0.2455,0.2533,0.5012,3.91,-4.82,away,False
+zah6lf7m,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-11,2024-08-11T14:00:00Z,Antwerp,St. Truiden,6,1,home,1.53,4.2,5.41,1.39,4.87,8.23,0.6071,0.6876,0.1963,0.1161,4.63,8.05,home,True
+dEtFnYy0,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-11,2024-08-11T16:30:00Z,Charleroi,Gent,1,0,home,2.97,3.72,2.17,2.87,3.54,2.47,0.3158,0.3364,0.2727,0.3909,3.58,2.06,away,False
+rVvNpC6C,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-11,2024-08-11T17:15:00Z,Cercle Brugge KSV,Beerschot VA,4,1,home,1.49,4.42,5.7,1.5,4.8,5.99,0.6256,0.6398,0.1999,0.1602,4.19,1.42,home,True
+vcYVrjyP,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-16,2024-08-16T18:45:00Z,Royale Union SG,Charleroi,1,0,home,1.48,4.82,5.18,1.82,3.77,4.4,0.6278,0.5273,0.2546,0.2181,4.2,-10.05,home,True
+f98u3gMt,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-17,2024-08-17T14:00:00Z,Beerschot VA,Genk,3,4,away,4.01,3.79,1.79,5.17,4.25,1.63,0.2327,0.1856,0.2258,0.5886,4.22,-4.71,away,True
+jy2l1Xjg,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-17,2024-08-17T16:15:00Z,St. Truiden,Dender,3,3,draw,2.88,3.39,2.36,2.82,3.39,2.57,0.3257,0.3414,0.284,0.3746,3.87,1.57,away,False
+dY4daBL5,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-17,2024-08-17T18:45:00Z,KV Mechelen,Anderlecht,1,3,away,3.13,3.57,2.14,3.11,3.62,2.27,0.2995,0.3097,0.266,0.4243,3.83,1.02,away,True
+Img5ckjI,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-18,2024-08-18T11:30:00Z,Club Brugge KV,Antwerp,1,0,home,1.69,4.19,4.11,1.75,4.0,4.51,0.5511,0.5478,0.2397,0.2126,4.32,-0.33,home,True
+OnLxuszi,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-18,2024-08-18T14:00:00Z,Leuven,Cercle Brugge KSV,1,1,draw,3.05,3.77,2.24,2.49,3.56,2.81,0.3154,0.3868,0.2705,0.3427,3.84,7.14,home,False
+tOkNnggc,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-18,2024-08-18T16:30:00Z,Kortrijk,St. Liege,1,0,home,2.47,2.93,3.14,2.32,3.34,3.23,0.3803,0.4144,0.2879,0.2977,4.0,3.42,home,True
+EylVpXN9,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-18,2024-08-18T17:15:00Z,Gent,Westerlo,4,1,home,1.67,4.51,3.99,2.0,3.9,3.52,0.559,0.4805,0.2464,0.273,4.05,-7.85,home,True
+CnbAyTpd,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-24,2024-08-24T16:15:00Z,Westerlo,Leuven,1,1,draw,1.93,3.78,3.5,2.37,3.47,3.05,0.485,0.4065,0.2776,0.3159,3.8,-7.85,home,False
+vgjdaWx3,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-24,2024-08-24T18:45:00Z,Antwerp,KV Mechelen,0,1,away,1.63,4.13,4.64,1.45,4.96,6.43,0.5727,0.6588,0.1926,0.1486,4.68,8.61,home,False
+Yiq5cA7F,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-25,2024-08-25T11:30:00Z,Dender,Club Brugge KV,1,2,away,4.45,4.17,1.65,6.68,4.61,1.48,0.2099,0.1436,0.2081,0.6483,4.23,-6.63,away,True
+65sDelxS,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-25,2024-08-25T14:00:00Z,St. Truiden,Royale Union SG,0,0,draw,5.63,4.34,1.5,4.91,3.94,1.71,0.1653,0.1954,0.2435,0.5611,4.23,3.01,away,False
+QkOqjSak,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-25,2024-08-25T16:30:00Z,St. Liege,Beerschot VA,1,0,home,1.88,3.65,3.78,2.04,3.5,3.77,0.4969,0.4708,0.2744,0.2548,4.12,-2.61,home,True
+YFRil6U1,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-25,2024-08-25T17:15:00Z,Charleroi,Kortrijk,1,0,home,1.67,3.84,4.72,1.81,3.69,4.63,0.5591,0.5315,0.2607,0.2078,3.95,-2.76,home,True
+EB4vC9M8,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-30,2024-08-30T18:45:00Z,Genk,Westerlo,1,0,home,1.62,4.2,4.6,1.7,4.37,4.39,0.5754,0.563,0.219,0.218,4.49,-1.24,home,True
+hvNaH4bl,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-31,2024-08-31T14:00:00Z,KV Mechelen,Charleroi,5,2,home,2.58,3.72,2.44,2.84,3.49,2.5,0.3635,0.339,0.2759,0.3851,3.86,-2.45,away,False
+KCqJ4REr,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-31,2024-08-31T16:15:00Z,Beerschot VA,Dender,1,2,away,2.87,3.3,2.42,2.99,3.36,2.46,0.3273,0.322,0.2866,0.3914,3.86,-0.52,away,True
+hQsR25qe,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-08-31,2024-08-31T18:45:00Z,Leuven,St. Liege,2,0,home,1.88,3.53,3.97,1.95,3.51,4.09,0.4985,0.492,0.2734,0.2346,4.22,-0.64,home,True
+lhyz1qE7,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-01,2024-09-01T11:30:00Z,Club Brugge KV,Cercle Brugge KSV,3,0,home,1.52,4.4,5.25,1.56,4.49,5.59,0.6116,0.6148,0.2136,0.1716,4.26,0.32,home,True
+0trLOn6E,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-01,2024-09-01T14:00:00Z,Gent,Antwerp,1,1,draw,2.33,3.53,2.82,2.51,3.57,2.78,0.4022,0.3837,0.2698,0.3465,3.82,-1.85,home,False
+MeWTMQzR,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-01,2024-09-01T16:30:00Z,Royale Union SG,Anderlecht,0,0,draw,1.84,3.74,3.88,1.93,3.68,3.97,0.5086,0.4974,0.2608,0.2418,4.18,-1.12,home,False
+0S2nAmiL,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-01,2024-09-01T17:15:00Z,Kortrijk,St. Truiden,1,1,draw,1.93,3.62,3.65,2.09,3.34,3.82,0.485,0.4602,0.288,0.2518,3.97,-2.48,home,False
+l6G8FrT0,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-13,2024-09-13T18:45:00Z,Dender,St. Liege,0,2,away,1.96,3.34,3.85,1.96,3.38,4.21,0.4771,0.4889,0.2835,0.2276,4.36,1.18,home,False
+MJEGDMcD,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-14,2024-09-14T14:00:00Z,Cercle Brugge KSV,Genk,2,3,away,2.44,3.71,2.59,3.0,3.78,2.27,0.3846,0.321,0.2548,0.4242,3.84,-6.36,away,True
+byrLKw5t,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-14,2024-09-14T16:15:00Z,Kortrijk,Club Brugge KV,0,3,away,6.38,4.68,1.42,7.13,4.89,1.43,0.1459,0.1343,0.1959,0.6698,4.41,-1.15,away,True
+SGZyHe45,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-14,2024-09-14T18:45:00Z,Anderlecht,Westerlo,2,2,draw,1.76,4.04,3.9,1.74,3.97,4.66,0.53,0.552,0.2419,0.2061,4.12,2.2,home,False
+61oTIHZh,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-15,2024-09-15T11:30:00Z,Antwerp,Royale Union SG,2,0,home,2.19,3.44,3.14,2.68,3.44,2.67,0.4284,0.3593,0.28,0.3607,3.84,-6.91,away,False
+zswpFZYH,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-15,2024-09-15T14:00:00Z,St. Truiden,Leuven,2,1,home,2.81,3.35,2.44,2.99,3.44,2.42,0.3344,0.3221,0.28,0.398,3.84,-1.23,away,False
+UuWhDD3U,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-15,2024-09-15T16:30:00Z,Charleroi,Beerschot VA,3,0,home,1.55,4.15,5.33,1.51,4.33,6.59,0.6009,0.6338,0.221,0.1452,4.49,3.29,home,True
+ph62XGln,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-15,2024-09-15T17:15:00Z,Gent,KV Mechelen,2,0,home,1.65,4.12,4.49,1.76,4.09,4.35,0.5656,0.545,0.2345,0.2205,4.26,-2.06,home,True
+KlJVrBhM,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-17,2024-09-17T18:00:00Z,Anderlecht,Genk,0,2,away,2.16,3.64,3.03,2.58,3.57,2.7,0.4336,0.3734,0.2698,0.3568,3.81,-6.02,home,False
+6qhcMjto,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-20,2024-09-20T18:45:00Z,St. Liege,Royale Union SG,0,0,draw,4.86,3.7,1.68,4.93,3.62,1.78,0.1921,0.1949,0.2654,0.5397,4.09,0.28,away,False
+MizppfYi,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-21,2024-09-21T14:00:00Z,Beerschot VA,St. Truiden,0,3,away,2.55,3.3,2.7,2.62,3.35,2.79,0.368,0.3675,0.2874,0.3451,3.86,-0.05,home,False
+dUU8vj2T,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-21,2024-09-21T16:15:00Z,Westerlo,Antwerp,1,2,away,3.13,3.74,2.08,3.23,3.77,2.15,0.2992,0.2977,0.2551,0.4472,4.0,-0.15,away,True
+lp3JTYmB,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-21,2024-09-21T18:45:00Z,Anderlecht,Charleroi,0,0,draw,1.88,3.76,3.69,2.3,3.49,3.15,0.4976,0.4186,0.2758,0.3056,3.88,-7.91,home,False
+tKaBVfJb,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-22,2024-09-22T11:30:00Z,Club Brugge KV,Gent,2,4,away,1.52,4.4,5.24,1.47,4.72,6.48,0.6114,0.6501,0.2025,0.1475,4.65,3.86,home,False
+jXR0tCXG,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-22,2024-09-22T14:00:00Z,KV Mechelen,Cercle Brugge KSV,2,0,home,2.61,3.61,2.47,2.08,3.92,3.29,0.3598,0.4624,0.2453,0.2923,3.98,10.26,home,True
+AaiSRCIN,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-22,2024-09-22T16:30:00Z,Genk,Dender,4,0,home,1.56,4.25,5.0,1.48,4.68,6.53,0.5956,0.6481,0.205,0.1469,4.25,5.26,home,True
+f5YirY24,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-22,2024-09-22T17:15:00Z,Leuven,Kortrijk,1,1,draw,1.74,3.74,4.36,1.76,3.82,4.7,0.5364,0.5449,0.2511,0.204,4.27,0.85,home,False
+jX91wkGq,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-26,2024-09-26T18:45:00Z,Cercle Brugge KSV,Gent,2,1,home,2.5,3.59,2.59,3.39,3.54,2.17,0.3757,0.2841,0.2721,0.4438,3.83,-9.16,away,False
+8UZ19A13,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-27,2024-09-27T18:45:00Z,Charleroi,Club Brugge KV,1,1,draw,3.95,3.9,1.78,3.91,3.83,1.91,0.2363,0.2458,0.251,0.5032,4.04,0.95,away,False
+88bRdXHc,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-28,2024-09-28T14:00:00Z,Genk,KV Mechelen,2,1,home,1.52,4.51,5.12,1.39,5.37,7.19,0.612,0.6886,0.1782,0.1331,4.47,7.66,home,True
+K8g7mTvp,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-28,2024-09-28T16:15:00Z,St. Liege,Westerlo,1,2,away,2.77,3.44,2.42,2.87,3.34,2.56,0.339,0.3355,0.2883,0.3762,3.85,-0.35,away,True
+GfwA7lWF,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-28,2024-09-28T18:45:00Z,Dender,Anderlecht,1,1,draw,2.66,3.65,2.41,3.85,3.81,1.93,0.353,0.2497,0.2523,0.498,4.03,-10.34,away,False
+t26uZTPj,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-29,2024-09-29T14:00:00Z,Royale Union SG,Kortrijk,3,0,home,1.3,5.39,8.12,1.34,5.26,9.38,0.7136,0.7155,0.1823,0.1022,4.3,0.19,home,True
+4zhzeBnA,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-29,2024-09-29T16:30:00Z,Gent,Leuven,3,0,home,1.89,3.98,3.45,2.26,3.45,3.27,0.4944,0.4262,0.2792,0.2946,3.81,-6.82,home,True
+SYdFo79d,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-09-29,2024-09-29T17:15:00Z,Cercle Brugge KSV,St. Truiden,1,1,draw,1.66,4.02,4.52,1.96,3.68,3.85,0.5617,0.4898,0.2609,0.2493,4.17,-7.19,home,False
+IuNXacU6,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-04,2024-10-04T18:45:00Z,Westerlo,Beerschot VA,2,2,draw,1.56,4.29,5.03,1.4,5.06,7.5,0.5975,0.6834,0.1891,0.1276,4.52,8.59,home,False
+zcVG3uVs,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-05,2024-10-05T14:00:00Z,KV Mechelen,Leuven,5,0,home,2.48,3.52,2.65,2.47,3.38,2.96,0.3787,0.3898,0.2849,0.3253,3.86,1.11,home,True
+jPgp917K,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-05,2024-10-05T16:15:00Z,Kortrijk,Genk,2,1,home,4.72,4.02,1.63,5.09,4.18,1.65,0.1972,0.1886,0.2296,0.5818,4.18,-0.87,away,False
+jgLubyaJ,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-05,2024-10-05T18:45:00Z,Dender,Charleroi,1,0,home,2.83,3.31,2.44,3.53,3.23,2.24,0.3317,0.2726,0.2979,0.4295,3.93,-5.91,away,False
+Sj8kmKp1,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-06,2024-10-06T11:30:00Z,Anderlecht,St. Liege,3,0,home,1.58,3.86,5.5,1.76,3.81,4.73,0.5894,0.5452,0.2519,0.2029,4.21,-4.42,home,True
+OI1bobFD,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-06,2024-10-06T14:00:00Z,Antwerp,Cercle Brugge KSV,3,0,home,1.73,3.94,4.16,1.68,4.14,4.88,0.5391,0.5714,0.2319,0.1967,4.17,3.23,home,True
+fwAsktGl,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-06,2024-10-06T16:30:00Z,Club Brugge KV,Royale Union SG,1,1,draw,1.83,3.72,3.94,2.08,3.41,3.75,0.5111,0.462,0.2818,0.2562,4.07,-4.92,home,False
+MDTO1Jaf,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-06,2024-10-06T17:15:00Z,St. Truiden,Gent,1,1,draw,3.89,3.74,1.83,2.64,3.5,2.68,0.2401,0.365,0.2754,0.3596,3.76,12.5,home,False
+6PXCdquC,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-18,2024-10-18T18:45:00Z,Beerschot VA,Anderlecht,2,1,home,5.1,4.43,1.53,6.45,4.53,1.5,0.1823,0.1487,0.2118,0.6395,4.25,-3.36,away,False
+WtzvBrf5,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-19,2024-10-19T14:00:00Z,Westerlo,Club Brugge KV,1,2,away,4.12,4.33,1.67,3.71,3.93,1.93,0.2263,0.2586,0.2442,0.4972,4.21,3.23,away,True
+2iRLfN9O,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-19,2024-10-19T16:15:00Z,Cercle Brugge KSV,Dender,0,0,draw,1.81,3.82,3.91,1.93,3.74,3.9,0.5163,0.4973,0.2566,0.2461,4.19,-1.9,home,False
+8UkQ5mIP,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-19,2024-10-19T18:45:00Z,Royale Union SG,Gent,0,0,draw,1.8,3.7,4.09,1.53,4.16,6.74,0.5191,0.627,0.2306,0.1423,4.23,10.8,home,False
+xptd0Rum,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-20,2024-10-20T11:30:00Z,Genk,St. Truiden,3,2,home,1.37,5.05,6.79,1.49,4.66,6.37,0.6789,0.6436,0.2058,0.1506,4.27,-3.52,home,True
+I31VEQft,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-20,2024-10-20T14:00:00Z,Leuven,Antwerp,1,1,draw,3.4,3.34,2.11,2.78,3.47,2.55,0.2755,0.3459,0.2771,0.3771,4.01,7.03,away,False
+baU4b5Aa,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-20,2024-10-20T16:30:00Z,St. Liege,Charleroi,2,1,home,3.37,3.12,2.23,3.04,3.17,2.54,0.2784,0.3169,0.3039,0.3792,3.81,3.84,away,False
+OGWVC4Ph,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-20,2024-10-20T17:15:00Z,KV Mechelen,Kortrijk,3,0,home,1.68,4.07,4.33,1.71,3.99,4.85,0.5553,0.5614,0.2406,0.1979,4.16,0.61,home,True
+6alMNLwB,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-25,2024-10-25T18:45:00Z,Kortrijk,Beerschot VA,1,0,home,1.87,3.64,3.86,1.78,3.79,4.66,0.5005,0.5401,0.2536,0.2063,4.02,3.96,home,True
+YD423ihd,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-26,2024-10-26T14:00:00Z,Charleroi,Leuven,0,2,away,2.18,3.39,3.5,2.09,3.28,3.9,0.4413,0.4602,0.2932,0.2466,3.98,1.89,home,False
+vBilRfp3,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-26,2024-10-26T16:15:00Z,Dender,KV Mechelen,2,5,away,2.24,3.52,2.98,2.74,3.43,2.62,0.4188,0.3515,0.2808,0.3676,3.82,-6.72,away,True
+CbGg5DNq,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-26,2024-10-26T18:45:00Z,St. Truiden,Westerlo,2,0,home,2.84,3.4,2.38,2.5,3.75,2.68,0.3302,0.3847,0.2565,0.3589,3.98,5.45,home,True
+hdOn9MOH,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-27,2024-10-27T12:30:00Z,Club Brugge KV,Anderlecht,2,1,home,1.5,4.23,5.86,1.61,4.27,5.3,0.6209,0.5949,0.2243,0.1807,4.4,-2.59,home,True
+AXfDPs9b,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-27,2024-10-27T15:00:00Z,Antwerp,St. Liege,3,0,home,1.47,4.32,6.09,1.79,3.75,4.64,0.6322,0.5367,0.2562,0.2071,4.08,-9.55,home,True
+xKd5R3vn,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-27,2024-10-27T17:30:00Z,Gent,Genk,0,2,away,2.73,3.52,2.4,2.96,3.54,2.39,0.3433,0.3252,0.272,0.4028,3.87,-1.8,away,True
+0MRf70gU,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-10-27,2024-10-27T18:15:00Z,Royale Union SG,Cercle Brugge KSV,1,3,away,1.45,4.44,6.31,1.42,4.74,7.8,0.6425,0.6749,0.2022,0.1229,4.34,3.24,home,False
+023IUTje,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-01,2024-11-01T19:45:00Z,Westerlo,Dender,2,0,home,1.85,3.82,3.77,1.83,3.98,4.1,0.5063,0.5246,0.2412,0.2342,4.16,1.83,home,True
+SzQyIj7k,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-02,2024-11-02T15:00:00Z,St. Liege,St. Truiden,2,1,home,2.39,3.2,2.98,2.41,3.18,3.22,0.3923,0.399,0.3024,0.2986,4.0,0.67,home,True
+84OwxCbL,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-02,2024-11-02T17:15:00Z,Leuven,Club Brugge KV,0,1,away,3.74,3.82,1.85,5.05,3.87,1.7,0.25,0.1896,0.2474,0.5631,4.47,-6.04,away,True
+Sl5AWkMr,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-02,2024-11-02T19:45:00Z,KV Mechelen,Royale Union SG,1,1,draw,4.0,3.92,1.77,3.32,3.65,2.15,0.2336,0.2895,0.2634,0.4471,4.03,5.59,away,False
+8jq5NCqS,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-03,2024-11-03T12:30:00Z,Genk,Antwerp,2,0,home,1.93,3.85,3.43,1.68,4.07,4.98,0.4845,0.5714,0.2359,0.1928,4.17,8.69,home,True
+0vLVwYT8,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-03,2024-11-03T15:00:00Z,Cercle Brugge KSV,Charleroi,2,0,home,2.37,3.45,2.83,2.25,3.41,3.31,0.3961,0.4274,0.282,0.2905,3.98,3.13,home,True
+zwocPYEF,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-03,2024-11-03T17:30:00Z,Anderlecht,Kortrijk,4,0,home,1.4,4.75,6.57,1.49,4.59,6.41,0.6632,0.6422,0.2085,0.1493,4.5,-2.1,home,True
+KrrqGUy2,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-03,2024-11-03T18:15:00Z,Beerschot VA,Gent,0,0,draw,4.36,4.15,1.66,5.35,4.23,1.61,0.2138,0.179,0.2263,0.5947,4.44,-3.48,away,False
+6Ls1uo5D,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-08,2024-11-08T19:45:00Z,St. Truiden,KV Mechelen,2,1,home,2.33,3.47,2.86,2.43,3.62,2.85,0.4022,0.3962,0.266,0.3378,3.86,-0.6,home,True
+8QaElkrR,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-09,2024-11-09T15:00:00Z,Kortrijk,Antwerp,1,2,away,3.82,3.81,1.83,3.26,3.49,2.24,0.2445,0.295,0.2756,0.4294,3.97,5.05,away,True
+hCGJcSKs,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-09,2024-11-09T17:15:00Z,Dender,Leuven,1,1,draw,2.73,3.19,2.6,3.37,3.33,2.26,0.3441,0.2855,0.2889,0.4257,3.95,-5.87,away,False
+MTPm3lcK,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-09,2024-11-09T19:45:00Z,Charleroi,Westerlo,1,0,home,1.93,3.65,3.61,2.15,3.8,3.22,0.4846,0.4477,0.2533,0.2989,3.88,-3.69,home,True
+Y7qgs7z1,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-10,2024-11-10T12:30:00Z,Cercle Brugge KSV,Anderlecht,0,5,away,2.69,3.59,2.41,3.04,3.52,2.34,0.349,0.3162,0.2731,0.4108,4.04,-3.28,away,True
+nBB5jBDE,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-10,2024-11-10T15:00:00Z,Gent,St. Liege,5,0,home,1.77,3.74,4.2,1.83,3.66,4.54,0.5278,0.5255,0.2627,0.2118,3.99,-0.23,home,True
+K4JJS7L7,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-10,2024-11-10T17:30:00Z,Royale Union SG,Genk,4,0,home,2.06,3.52,3.35,2.21,3.45,3.4,0.4545,0.4366,0.2797,0.2838,3.65,-1.79,home,True
+v9jpqT5l,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-10,2024-11-10T18:15:00Z,Beerschot VA,Club Brugge KV,2,2,draw,8.04,5.73,1.29,10.29,6.09,1.27,0.1158,0.0927,0.1566,0.7508,4.88,-2.31,away,False
+YmNgaudn,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-22,2024-11-22T19:45:00Z,Antwerp,Dender,1,1,draw,1.41,4.71,6.41,1.54,4.29,6.19,0.6582,0.622,0.2233,0.1547,4.4,-3.62,home,False
+ER4Se6kf,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-23,2024-11-23T15:00:00Z,Club Brugge KV,St. Truiden,7,0,home,1.34,5.14,7.29,1.34,5.46,8.75,0.6923,0.715,0.1755,0.1095,4.37,2.27,home,True
+UFG2cJQb,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-23,2024-11-23T17:15:00Z,St. Liege,Cercle Brugge KSV,1,0,home,2.61,3.33,2.62,2.51,3.33,2.95,0.3597,0.3839,0.2894,0.3267,3.77,2.42,home,True
+rLBrhOlJ,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-23,2024-11-23T19:45:00Z,Genk,Charleroi,3,0,home,1.61,4.1,4.83,1.59,4.14,5.74,0.5794,0.602,0.2312,0.1668,4.47,2.27,home,True
+dS7JgyQN,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-24,2024-11-24T12:30:00Z,KV Mechelen,Beerschot VA,3,0,home,1.4,5.01,6.16,1.43,4.95,6.87,0.6637,0.668,0.193,0.139,4.69,0.43,home,True
+zDJAeceB,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-24,2024-11-24T15:00:00Z,Leuven,Royale Union SG,1,1,draw,3.9,3.59,1.88,4.07,3.32,2.03,0.2403,0.2364,0.2898,0.4739,3.95,-0.4,away,False
+ngIZgpK6,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-24,2024-11-24T17:30:00Z,Anderlecht,Gent,6,0,home,1.89,3.73,3.67,1.93,3.71,3.95,0.4946,0.4978,0.259,0.2432,4.08,0.32,home,True
+SAbklFmo,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-24,2024-11-24T18:15:00Z,Westerlo,Kortrijk,4,0,home,1.69,3.99,4.35,1.75,3.95,4.57,0.5519,0.5477,0.2426,0.2097,4.34,-0.42,home,True
+zZfo8zuH,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-29,2024-11-29T19:45:00Z,Kortrijk,KV Mechelen,3,1,home,2.99,3.6,2.2,3.46,3.67,2.09,0.3135,0.2779,0.262,0.4601,4.0,-3.56,away,False
+rJtxCIuh,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-30,2024-11-30T17:15:00Z,Club Brugge KV,Dender,4,1,home,1.27,5.78,8.41,1.19,7.19,15.08,0.7295,0.8036,0.133,0.0634,4.57,7.41,home,True
+80YRKDOM,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-11-30,2024-11-30T19:45:00Z,Charleroi,St. Liege,1,1,draw,1.83,3.35,4.46,1.91,3.29,4.69,0.5111,0.5031,0.2921,0.2049,4.07,-0.8,home,False
+fwSBOePc,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-01,2024-12-01T12:30:00Z,St. Truiden,Genk,2,2,draw,4.17,4.08,1.7,3.45,3.92,2.02,0.2235,0.2787,0.2453,0.476,4.0,5.52,away,False
+SWZP0hXj,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-01,2024-12-01T15:00:00Z,Leuven,Anderlecht,0,0,draw,2.63,3.3,2.62,3.33,3.47,2.22,0.357,0.289,0.2774,0.4336,3.89,-6.8,away,False
+rabg6E9T,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-01,2024-12-01T15:00:00Z,Beerschot VA,Cercle Brugge KSV,3,2,home,3.63,3.76,1.89,3.97,3.88,1.88,0.2573,0.2418,0.2475,0.5107,4.15,-1.55,away,False
+GWvpAdA4,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-01,2024-12-01T17:30:00Z,Royale Union SG,Antwerp,2,1,home,1.72,3.48,4.87,1.88,3.49,4.53,0.5413,0.5119,0.2757,0.2124,3.92,-2.94,home,True
+zmzKMZgA,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-01,2024-12-01T18:15:00Z,Westerlo,Gent,2,2,draw,2.4,3.56,2.72,2.26,3.71,3.06,0.3912,0.4259,0.2595,0.3146,3.88,3.48,home,False
+zBI6DVGd,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-07,2024-12-07T15:00:00Z,Genk,Kortrijk,3,2,home,1.32,5.33,7.59,1.41,4.76,8.0,0.7034,0.6791,0.2012,0.1197,4.43,-2.43,home,True
+0IZ7HaZR,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-07,2024-12-07T17:15:00Z,St. Liege,Leuven,1,1,draw,2.75,2.99,2.73,2.96,3.23,2.55,0.3416,0.325,0.2978,0.3772,3.96,-1.67,away,False
+hGEnAHR1,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-07,2024-12-07T17:15:00Z,KV Mechelen,Club Brugge KV,1,2,away,3.94,3.98,1.77,4.78,4.12,1.69,0.2372,0.2005,0.2326,0.567,4.36,-3.67,away,True
+IZsiLsz3,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-07,2024-12-07T19:45:00Z,Gent,St. Truiden,2,0,home,1.78,3.88,3.98,1.7,3.98,4.93,0.5247,0.5643,0.2411,0.1946,4.23,3.97,home,True
+4jtaJL4F,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-08,2024-12-08T12:30:00Z,Antwerp,Charleroi,1,3,away,1.75,3.74,4.32,1.84,3.72,4.38,0.5339,0.5223,0.2583,0.2194,4.06,-1.16,home,False
+dlLwCwck,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-08,2024-12-08T15:00:00Z,Cercle Brugge KSV,Royale Union SG,0,0,draw,4.21,3.72,1.78,4.2,3.9,1.83,0.2224,0.2287,0.2463,0.5249,4.1,0.64,away,False
+SpFbFinp,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-08,2024-12-08T17:30:00Z,Anderlecht,Beerschot VA,2,1,home,1.27,5.78,8.51,1.27,6.1,11.16,0.7305,0.7564,0.1575,0.0861,4.09,2.6,home,True
+Ig6YXKJ8,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-08,2024-12-08T18:15:00Z,Dender,Westerlo,1,0,home,2.74,3.5,2.41,2.86,3.42,2.52,0.3425,0.3366,0.2815,0.382,3.89,-0.59,away,False
+WvDlQTHa,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-13,2024-12-13T19:45:00Z,KV Mechelen,Antwerp,1,1,draw,2.63,3.4,2.56,2.46,3.31,3.03,0.357,0.3914,0.2909,0.3178,3.87,3.43,home,False
+vsY9XBPP,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-14,2024-12-14T15:00:00Z,Beerschot VA,St. Liege,0,0,draw,3.04,3.46,2.23,2.78,3.44,2.58,0.3085,0.3465,0.2801,0.3734,3.8,3.81,away,False
+APOuSkmm,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-14,2024-12-14T17:15:00Z,Leuven,Charleroi,1,0,home,2.25,3.2,3.24,2.54,3.22,3.0,0.4171,0.3794,0.2993,0.3213,3.76,-3.77,home,True
+EmEV98XI,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-14,2024-12-14T19:45:00Z,Kortrijk,Dender,0,3,away,2.32,3.27,3.04,2.11,3.27,3.84,0.4044,0.4556,0.294,0.2504,4.02,5.12,home,False
+xrJ6FC3s,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-15,2024-12-15T12:30:00Z,Club Brugge KV,Genk,2,0,home,1.65,4.11,4.51,1.59,4.31,5.49,0.5658,0.6029,0.2224,0.1746,4.31,3.71,home,True
+p8MEDjYg,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-15,2024-12-15T15:00:00Z,Royale Union SG,Westerlo,3,1,home,1.5,4.34,5.67,1.43,5.03,6.87,0.6211,0.67,0.1905,0.1395,4.37,4.9,home,True
+v5GdO7nC,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-15,2024-12-15T17:30:00Z,St. Truiden,Anderlecht,0,2,away,3.29,3.62,2.06,3.65,3.6,2.05,0.2852,0.2635,0.2672,0.4692,3.96,-2.17,away,True
+tzGNBU26,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-15,2024-12-15T18:15:00Z,Gent,Cercle Brugge KSV,1,1,draw,1.9,3.86,3.53,2.0,3.78,3.63,0.4925,0.4808,0.2544,0.2649,4.0,-1.17,home,False
+0vTnZO0U,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-20,2024-12-20T19:45:00Z,Westerlo,KV Mechelen,1,1,draw,1.95,3.89,3.34,2.32,3.64,3.0,0.4796,0.4148,0.2644,0.3208,3.91,-6.48,home,False
+v5bcgSon,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-21,2024-12-21T15:00:00Z,Charleroi,St. Truiden,2,1,home,1.91,3.55,3.79,1.81,3.61,4.7,0.4897,0.5301,0.2658,0.2041,4.23,4.04,home,True
+CId5i6Gb,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-21,2024-12-21T17:15:00Z,Dender,Antwerp,1,3,away,3.62,3.56,1.95,3.82,3.49,2.03,0.2582,0.2515,0.2753,0.4732,4.09,-0.67,away,True
+h8tWx715,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-21,2024-12-21T19:45:00Z,Beerschot VA,Kortrijk,2,2,draw,2.64,3.33,2.59,2.28,3.27,3.4,0.3556,0.4223,0.2945,0.2832,3.85,6.67,home,False
+lGqFtk2t,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-22,2024-12-22T12:30:00Z,Genk,Anderlecht,2,0,home,1.95,3.7,3.48,2.03,3.51,3.8,0.4791,0.4734,0.2738,0.2529,4.07,-0.57,home,True
+prwOvTWh,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-22,2024-12-22T15:00:00Z,St. Liege,Gent,0,1,away,2.79,3.29,2.48,3.03,3.26,2.49,0.3364,0.3178,0.2954,0.3868,3.84,-1.85,away,True
+Y395MoHO,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-22,2024-12-22T17:30:00Z,Royale Union SG,Club Brugge KV,2,2,draw,2.57,3.3,2.68,2.51,3.23,3.03,0.3653,0.3838,0.2983,0.3179,3.8,1.85,home,False
+ENUvyoWH,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-22,2024-12-22T18:15:00Z,Cercle Brugge KSV,Leuven,1,0,home,2.35,3.25,3.01,2.42,3.2,3.18,0.3994,0.3973,0.3004,0.3023,4.02,-0.21,home,True
+CWyv65Vi,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-26,2024-12-26T12:30:00Z,Antwerp,Genk,2,2,draw,2.72,3.48,2.43,2.46,3.38,2.98,0.3447,0.3916,0.285,0.3233,3.79,4.69,home,False
+8bVn4q04,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-26,2024-12-26T15:00:00Z,Kortrijk,Charleroi,0,1,away,3.04,3.29,2.31,4.18,3.53,1.93,0.3086,0.2299,0.2722,0.4979,4.07,-7.88,away,True
+8pjEkpoB,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-26,2024-12-26T15:00:00Z,Club Brugge KV,Westerlo,4,3,home,1.39,5.04,6.38,1.28,5.91,9.92,0.6695,0.7432,0.161,0.0959,5.13,7.37,home,True
+bm8LqFEk,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-26,2024-12-26T17:30:00Z,KV Mechelen,St. Liege,0,0,draw,1.81,3.63,4.15,1.65,3.96,5.36,0.5169,0.5799,0.2416,0.1785,4.52,6.3,home,False
+pQqhr2wo,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-26,2024-12-26T19:45:00Z,Gent,Royale Union SG,1,3,away,3.34,3.61,2.04,3.28,3.58,2.2,0.2807,0.2935,0.2689,0.4376,3.88,1.28,away,True
+tCTf2NUG,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-27,2024-12-27T17:30:00Z,Leuven,Beerschot VA,2,0,home,1.63,3.86,5.01,1.71,3.94,5.09,0.5722,0.565,0.2452,0.1898,3.51,-0.72,home,True
+0h8LmOFN,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-27,2024-12-27T19:45:00Z,Anderlecht,Dender,2,3,away,1.43,4.56,6.34,1.56,4.12,6.16,0.6497,0.6128,0.232,0.1552,4.61,-3.69,home,False
+6DBTsgq2,Soccer,Belgian Pro League (Jupiler),2024-2025,2024-12-27,2024-12-27T19:45:00Z,St. Truiden,Cercle Brugge KSV,1,1,draw,2.53,3.36,2.68,2.5,3.44,2.87,0.3708,0.3849,0.2798,0.3353,3.91,1.42,home,False
+CjYfbETr,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-10,2025-01-10T19:45:00Z,St. Liege,Kortrijk,1,0,home,1.93,3.43,3.85,2.24,3.16,3.62,0.4845,0.4296,0.3045,0.2658,3.91,-5.49,home,True
+8xIcIZKE,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-11,2025-01-11T15:00:00Z,Westerlo,St. Truiden,1,2,away,1.93,3.98,3.32,2.0,3.75,3.67,0.484,0.4812,0.2566,0.2622,3.91,-0.28,home,False
+fZiO3z6L,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-11,2025-01-11T17:15:00Z,Genk,Leuven,2,0,home,1.52,4.18,5.59,1.49,4.56,6.5,0.6114,0.6427,0.21,0.1473,4.43,3.13,home,True
+Ui66GDkR,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-11,2025-01-11T19:45:00Z,Charleroi,Royale Union SG,1,2,away,3.48,3.55,2.01,3.21,3.43,2.29,0.2694,0.2996,0.2804,0.42,3.98,3.02,away,True
+p4W2dhbe,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-12,2025-01-12T12:30:00Z,Beerschot VA,Antwerp,1,1,draw,4.3,4.06,1.68,4.27,3.75,1.85,0.2165,0.2249,0.2561,0.5191,4.14,0.84,away,False
+Qy7yBiDl,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-12,2025-01-12T15:00:00Z,Dender,Gent,0,0,draw,3.23,3.57,2.1,3.27,3.33,2.31,0.2905,0.2943,0.289,0.4166,3.9,0.39,away,False
+n9lG5dy9,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-12,2025-01-12T17:30:00Z,Anderlecht,Club Brugge KV,0,3,away,3.24,3.71,2.04,4.98,3.77,1.74,0.2889,0.1929,0.2549,0.5522,4.08,-9.6,away,True
+tWPBfWS7,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-12,2025-01-12T18:15:00Z,Cercle Brugge KSV,KV Mechelen,1,0,home,2.23,3.51,3.01,2.56,3.27,2.92,0.4208,0.376,0.2944,0.3296,3.89,-4.48,home,True
+APtuVC4K,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-17,2025-01-17T19:45:00Z,Gent,Charleroi,1,1,draw,2.09,3.66,3.17,2.2,3.35,3.48,0.4484,0.4369,0.2869,0.2762,4.04,-1.15,home,False
+dt5MsjlQ,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-18,2025-01-18T15:00:00Z,Dender,Cercle Brugge KSV,0,1,away,2.88,3.34,2.39,2.76,3.05,2.87,0.326,0.3488,0.3157,0.3355,3.86,2.28,home,False
+8KORL8R6,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-18,2025-01-18T17:15:00Z,KV Mechelen,Genk,1,2,away,3.07,3.62,2.15,3.23,3.48,2.26,0.3053,0.2979,0.2765,0.4257,3.94,-0.74,away,True
+M30p9Vs1,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-18,2025-01-18T19:45:00Z,Club Brugge KV,Beerschot VA,4,2,home,1.15,7.86,13.04,1.22,7.0,12.63,0.81,0.7869,0.1371,0.076,4.17,-2.32,home,True
+0fLJNUdf,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-19,2025-01-19T12:30:00Z,Kortrijk,Anderlecht,0,2,away,3.8,3.73,1.85,3.58,3.56,2.09,0.2455,0.2689,0.2704,0.4606,3.87,2.34,away,True
+fHbh79CD,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-19,2025-01-19T15:00:00Z,Royale Union SG,Leuven,1,0,home,1.47,4.27,6.16,1.49,4.5,6.62,0.6318,0.6426,0.2128,0.1446,4.44,1.08,home,True
+4nIzKndJ,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-19,2025-01-19T17:30:00Z,St. Truiden,St. Liege,1,2,away,2.13,3.26,3.44,1.77,3.78,4.7,0.44,0.542,0.2538,0.2041,4.23,10.2,home,False
+vuXAPjSs,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-19,2025-01-19T18:15:00Z,Antwerp,Westerlo,3,2,home,1.71,4.1,4.11,1.97,3.76,3.73,0.5455,0.4873,0.2553,0.2574,4.17,-5.82,home,True
+lC9RLTr4,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-24,2025-01-24T19:45:00Z,St. Truiden,Antwerp,1,1,draw,3.09,3.55,2.17,2.34,3.5,3.08,0.3035,0.4118,0.2753,0.3129,3.77,10.83,home,False
+pv3zK7DG,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-25,2025-01-25T15:00:00Z,Westerlo,Genk,1,2,away,3.22,3.84,2.02,3.31,3.99,2.05,0.2913,0.2903,0.2409,0.4688,4.05,-0.1,away,True
+h46rIorT,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-25,2025-01-25T17:15:00Z,Charleroi,Cercle Brugge KSV,1,1,draw,1.96,3.5,3.84,1.95,3.55,4.04,0.483,0.4921,0.2703,0.2375,4.2,0.91,home,False
+v18oxUBm,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-25,2025-01-25T19:45:00Z,Club Brugge KV,Kortrijk,1,1,draw,1.16,7.33,12.8,1.21,6.89,13.46,0.8007,0.7902,0.1388,0.071,4.59,-1.05,home,False
+8t02YoBC,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-26,2025-01-26T12:30:00Z,St. Liege,Dender,1,0,home,2.16,3.23,3.4,2.68,3.0,2.98,0.434,0.3581,0.3199,0.322,4.2,-7.59,home,True
+EuSZFweo,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-26,2025-01-26T15:00:00Z,Beerschot VA,Royale Union SG,0,4,away,6.55,4.54,1.42,7.71,4.73,1.42,0.1417,0.1241,0.2022,0.6737,4.53,-1.77,away,True
+nRBgz8t0,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-26,2025-01-26T17:30:00Z,Anderlecht,KV Mechelen,4,1,home,1.67,3.88,4.68,2.06,3.41,3.84,0.5595,0.4672,0.2822,0.2506,3.91,-9.24,home,True
+GbBJNkEi,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-26,2025-01-26T18:15:00Z,Leuven,Gent,0,0,draw,2.34,3.24,3.03,2.53,3.22,3.01,0.4009,0.3808,0.2992,0.3201,3.8,-2.01,home,False
+Iiqqm6s3,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-01-31,2025-01-31T19:45:00Z,Leuven,KV Mechelen,1,0,home,2.23,3.35,3.13,2.4,3.25,3.18,0.4205,0.4011,0.2962,0.3027,3.88,-1.94,home,True
+QHniopCF,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-01,2025-02-01T15:00:00Z,Charleroi,Dender,5,0,home,1.61,3.59,5.73,1.83,3.44,4.85,0.5782,0.5238,0.2786,0.1976,4.33,-5.45,home,True
+xd6dP2kd,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-01,2025-02-01T17:15:00Z,Cercle Brugge KSV,St. Liege,1,1,draw,1.79,3.59,4.27,1.76,3.67,4.93,0.5214,0.5445,0.2611,0.1944,4.35,2.31,home,False
+rZU0zTcc,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-01,2025-02-01T19:45:00Z,Genk,Beerschot VA,1,0,home,1.28,5.78,8.16,1.18,7.54,15.29,0.7255,0.8106,0.1269,0.0626,4.55,8.51,home,True
+CEMHWpcM,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-02,2025-02-02T12:30:00Z,Antwerp,Club Brugge KV,2,1,home,4.17,3.83,1.76,4.63,3.78,1.78,0.2243,0.2072,0.2538,0.539,4.23,-1.71,away,False
+xxrFCP5j,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-02,2025-02-02T15:00:00Z,Royale Union SG,St. Truiden,2,1,home,1.45,4.1,7.05,1.37,4.89,9.05,0.6413,0.6985,0.1957,0.1057,4.49,5.72,home,True
+v1O9Y6S9,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-02,2025-02-02T17:30:00Z,Gent,Anderlecht,1,0,home,2.46,3.36,2.76,2.2,3.24,3.61,0.3812,0.437,0.2967,0.2663,4.02,5.58,home,True
+Wb3lROKq,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-02,2025-02-02T18:15:00Z,Kortrijk,Westerlo,1,2,away,2.84,3.48,2.35,3.12,3.65,2.25,0.3306,0.3085,0.2637,0.4278,3.89,-2.21,away,True
+rXTdh1Jr,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-07,2025-02-07T19:45:00Z,KV Mechelen,Gent,3,3,draw,2.38,3.37,2.87,2.14,3.59,3.48,0.3944,0.4523,0.2696,0.2781,3.32,5.79,home,False
+Mqt0qOtS,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-08,2025-02-08T15:00:00Z,Club Brugge KV,Leuven,1,0,home,1.35,4.96,7.59,1.32,5.62,9.99,0.6896,0.7315,0.1718,0.0967,3.56,4.19,home,True
+AqLDlJI7,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-08,2025-02-08T17:15:00Z,Dender,St. Truiden,2,1,home,2.58,3.23,2.73,2.81,3.39,2.62,0.3645,0.3447,0.2857,0.3697,3.25,-1.98,away,False
+OSdWytZ1,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-08,2025-02-08T19:45:00Z,Genk,Cercle Brugge KSV,2,1,home,1.6,4.13,4.84,1.72,3.83,5.1,0.5821,0.5598,0.2514,0.1888,3.86,-2.23,home,True
+IFRVw24k,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-09,2025-02-09T12:30:00Z,Anderlecht,Antwerp,2,0,home,2.07,3.51,3.34,1.78,3.89,4.81,0.4526,0.5472,0.2504,0.2025,2.68,9.46,home,True
+jZlIaqR8,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-09,2025-02-09T15:00:00Z,Kortrijk,Royale Union SG,1,2,away,5.5,4.36,1.51,6.02,4.6,1.53,0.1694,0.1602,0.2096,0.6302,3.71,-0.92,away,True
+xWM5jule,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-09,2025-02-09T17:30:00Z,Westerlo,St. Liege,4,2,home,1.76,3.79,4.17,1.72,4.07,4.76,0.5301,0.5606,0.2369,0.2026,3.72,3.05,home,True
+ClwRcNeL,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-09,2025-02-09T18:15:00Z,Beerschot VA,Charleroi,1,1,draw,4.14,3.6,1.81,4.46,3.76,1.83,0.2254,0.2163,0.2566,0.5271,3.66,-0.91,away,False
+vNHljWgC,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-14,2025-02-14T19:45:00Z,St. Liege,Genk,1,2,away,4.47,3.78,1.74,4.92,3.8,1.76,0.2105,0.1965,0.2544,0.5492,3.46,-1.4,away,True
+j1o78D9t,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-15,2025-02-15T15:00:00Z,Leuven,Dender,3,2,home,1.86,3.51,4.13,2.16,3.08,4.05,0.505,0.4475,0.3138,0.2387,3.46,-5.75,home,True
+h6JthhPa,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-15,2025-02-15T17:15:00Z,Antwerp,Kortrijk,2,1,home,1.6,4.21,4.92,1.65,4.09,5.38,0.5864,0.5848,0.2359,0.1793,3.64,-0.17,home,True
+nTvG6ivg,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-15,2025-02-15T19:45:00Z,St. Truiden,Club Brugge KV,2,2,draw,5.39,4.52,1.51,5.12,4.2,1.65,0.1736,0.1879,0.2291,0.583,3.95,1.43,away,False
+WjVXgEfm,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-16,2025-02-16T12:30:00Z,Gent,Beerschot VA,3,2,home,1.48,4.47,5.96,1.59,4.34,5.59,0.6331,0.6058,0.2219,0.1723,3.82,-2.74,home,True
+Qi30CMAE,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-16,2025-02-16T15:00:00Z,Royale Union SG,KV Mechelen,0,1,away,1.51,4.38,5.61,1.63,4.28,5.26,0.6196,0.5915,0.2253,0.1833,3.73,-2.82,home,False
+vycN4V85,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-16,2025-02-16T17:30:00Z,Charleroi,Anderlecht,0,1,away,2.27,3.39,3.08,2.57,3.29,2.94,0.4155,0.3766,0.2942,0.3292,3.32,-3.89,home,False
+zkBclAOO,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-16,2025-02-16T18:15:00Z,Cercle Brugge KSV,Westerlo,1,1,draw,2.21,3.55,3.07,2.31,3.53,3.14,0.4269,0.4184,0.2738,0.3078,3.47,-0.85,home,False
+nNy6FnNN,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-21,2025-02-21T19:45:00Z,KV Mechelen,St. Truiden,1,1,draw,1.92,3.75,3.64,1.85,3.97,4.11,0.4903,0.5219,0.2432,0.2349,3.57,3.16,home,False
+b15OXTxh,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-22,2025-02-22T15:00:00Z,Dender,Beerschot VA,0,0,draw,1.83,3.67,4.05,1.75,3.81,4.91,0.5127,0.5507,0.253,0.1963,3.76,3.8,home,False
+WfDxAQpo,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-22,2025-02-22T17:15:00Z,Westerlo,Charleroi,1,3,away,2.34,3.57,2.83,2.71,3.57,2.61,0.4028,0.3575,0.2714,0.3712,3.23,-4.54,away,True
+KfIdJUNb,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-22,2025-02-22T19:45:00Z,Antwerp,Leuven,2,2,draw,1.93,3.55,3.77,1.71,3.91,5.1,0.4865,0.5641,0.2467,0.1892,3.66,7.77,home,False
+0joW29wI,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-23,2025-02-23T12:30:00Z,Club Brugge KV,St. Liege,1,2,away,1.21,6.35,10.72,1.27,6.04,11.44,0.7672,0.7568,0.1591,0.084,4.04,-1.04,home,False
+nsKlLjgn,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-23,2025-02-23T15:00:00Z,Genk,Gent,0,0,draw,1.56,4.02,5.67,1.58,4.14,6.13,0.6013,0.61,0.2328,0.1572,3.76,0.87,home,False
+8Glv1m8U,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-23,2025-02-23T17:30:00Z,Anderlecht,Royale Union SG,0,2,away,2.78,3.51,2.41,3.02,3.22,2.56,0.3395,0.3208,0.3008,0.3784,3.23,-1.87,away,True
+vcYcH8hB,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-23,2025-02-23T18:15:00Z,Kortrijk,Cercle Brugge KSV,1,1,draw,2.95,3.36,2.36,3.31,3.3,2.34,0.3197,0.2926,0.2935,0.4139,3.25,-2.71,away,False
+YamfOG5e,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-02-28,2025-02-28T19:45:00Z,Charleroi,Genk,1,1,draw,2.66,3.47,2.53,2.72,3.43,2.68,0.3549,0.3561,0.2824,0.3614,3.23,0.13,away,False
+QDduUoxH,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-01,2025-03-01T15:00:00Z,Gent,Club Brugge KV,1,1,draw,3.96,3.9,1.8,3.82,3.83,1.95,0.2372,0.2528,0.2521,0.4951,3.57,1.55,away,False
+YJJ6p7Mc,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-01,2025-03-01T15:00:00Z,Cercle Brugge KSV,Antwerp,0,0,draw,2.37,3.42,2.89,2.36,3.28,3.28,0.3979,0.41,0.295,0.295,3.35,1.21,home,False
+0nknQxyq,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-01,2025-03-01T17:15:00Z,St. Truiden,Kortrijk,4,2,home,1.78,3.83,4.18,1.8,3.84,4.53,0.5289,0.5359,0.2512,0.2129,3.67,0.69,home,True
+h0bXV774,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-01,2025-03-01T19:45:00Z,Royale Union SG,Dender,4,1,home,1.33,5.19,8.13,1.38,5.22,8.27,0.7043,0.6987,0.1847,0.1166,3.71,-0.56,home,True
+hOtKM3Uj,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-02,2025-03-02T15:00:00Z,Beerschot VA,KV Mechelen,1,0,home,3.41,3.6,2.03,3.72,3.45,2.11,0.2757,0.2603,0.2807,0.459,3.26,-1.54,away,False
+MujlSP6T,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-02,2025-03-02T17:30:00Z,St. Liege,Anderlecht,0,2,away,3.73,3.53,1.95,3.43,3.17,2.35,0.2519,0.2824,0.3055,0.4121,3.25,3.04,away,True
+6oXDroiA,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-02,2025-03-02T18:15:00Z,Leuven,Westerlo,0,0,draw,2.26,3.52,2.99,2.29,3.5,3.23,0.417,0.4231,0.2769,0.3,3.2,0.61,home,False
+rV6xyfk1,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-07,2025-03-07T19:45:00Z,St. Truiden,Beerschot VA,2,0,home,1.63,4.18,4.71,1.57,4.5,5.59,0.576,0.6136,0.2141,0.1723,3.81,3.76,home,True
+GKMcrxcR,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-08,2025-03-08T15:00:00Z,Kortrijk,Leuven,2,0,home,2.74,3.27,2.57,2.57,3.17,3.04,0.3443,0.3765,0.3052,0.3183,3.35,3.21,home,True
+dfdNtpwK,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-08,2025-03-08T17:15:00Z,Charleroi,KV Mechelen,0,1,away,1.93,3.62,3.76,2.21,3.49,3.39,0.4887,0.4376,0.2771,0.2853,3.4,-5.1,home,False
+SxmgyO0s,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-08,2025-03-08T19:45:00Z,Dender,Genk,0,1,away,3.98,3.78,1.82,4.73,3.8,1.78,0.2359,0.204,0.2539,0.5421,3.64,-3.19,away,True
+n3DTxGKl,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-09,2025-03-09T12:30:00Z,Cercle Brugge KSV,Club Brugge KV,1,3,away,4.22,3.84,1.76,5.34,3.76,1.71,0.2224,0.1804,0.2562,0.5634,3.8,-4.2,away,True
+Gr5pZXJD,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-09,2025-03-09T15:00:00Z,Westerlo,Anderlecht,2,0,home,2.62,3.56,2.52,2.99,3.57,2.39,0.3603,0.3238,0.2712,0.4051,3.3,-3.65,away,False
+f5YlpbSE,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-09,2025-03-09T17:30:00Z,Antwerp,Gent,0,1,away,2.2,3.6,3.04,1.98,3.56,4.0,0.4283,0.4875,0.2712,0.2413,3.59,5.92,home,False
+URt3Mfz8,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-09,2025-03-09T18:15:00Z,Royale Union SG,St. Liege,3,0,home,1.26,5.6,10.1,1.34,5.4,9.47,0.7409,0.7196,0.1786,0.1018,3.71,-2.13,home,True
+xSnIVJUI,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-15,2025-03-15T19:45:00Z,Genk,Royale Union SG,2,1,home,2.38,3.41,2.87,2.59,3.44,2.81,0.3957,0.3739,0.2815,0.3446,3.27,-2.18,home,True
+l6Gzl1pm,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-16,2025-03-16T12:30:00Z,St. Liege,Antwerp,0,0,draw,3.16,3.4,2.22,3.04,3.11,2.62,0.2983,0.3187,0.3115,0.3698,3.22,2.04,away,False
+426arcEO,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-16,2025-03-16T17:30:00Z,KV Mechelen,Dender,2,1,home,1.72,3.88,4.42,2.01,3.61,3.84,0.5457,0.4807,0.2677,0.2516,3.49,-6.5,home,True
+Io8ipJqC,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-16,2025-03-16T17:30:00Z,Leuven,St. Truiden,3,2,home,2.28,3.37,3.08,2.75,3.16,2.84,0.4138,0.3523,0.3066,0.3411,3.22,-6.15,home,True
+ULZ3gNMP,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-16,2025-03-16T17:30:00Z,Gent,Kortrijk,1,2,away,1.64,4.04,4.8,1.94,3.72,3.98,0.5722,0.4978,0.2596,0.2426,3.55,-7.44,home,False
+dIvAXu06,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-16,2025-03-16T17:30:00Z,Anderlecht,Cercle Brugge KSV,3,0,home,1.72,3.8,4.52,2.0,3.29,4.32,0.5455,0.4829,0.2936,0.2236,3.54,-6.26,home,True
+lhy2Z1Vg,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-16,2025-03-16T17:30:00Z,Club Brugge KV,Charleroi,4,2,home,1.56,4.46,5.85,1.44,4.67,7.7,0.6186,0.6687,0.2062,0.1251,3.84,5.01,home,True
+dWJrnuFa,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-16,2025-03-16T17:34:00Z,Beerschot VA,Westerlo,1,2,away,3.45,3.81,1.96,3.28,3.71,2.18,0.2728,0.2951,0.2609,0.444,3.31,2.23,away,True
+hplawPlo,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-28,2025-03-28T19:45:00Z,Leuven,Charleroi,0,0,draw,2.93,3.11,2.52,2.85,3.15,2.74,0.3221,0.3396,0.3072,0.3532,3.33,1.75,away,False
+OKh7rxmn,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-29,2025-03-29T15:00:00Z,Beerschot VA,St. Truiden,0,1,away,2.85,3.66,2.29,3.5,3.76,2.08,0.3308,0.2767,0.2576,0.4657,3.24,-5.4,away,True
+8hWo1Sth,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-29,2025-03-29T17:15:00Z,St. Liege,KV Mechelen,2,2,draw,2.68,3.41,2.54,2.81,3.17,2.76,0.352,0.3443,0.3052,0.3505,3.36,-0.77,away,False
+WC2e0he5,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-29,2025-03-29T19:45:00Z,Royale Union SG,Antwerp,5,1,home,1.51,4.35,5.71,1.45,4.75,7.28,0.6205,0.6647,0.2029,0.1324,3.75,4.42,home,True
+hSj4bWPH,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-30,2025-03-30T11:30:00Z,Club Brugge KV,Anderlecht,2,0,home,1.61,3.74,5.57,1.52,4.18,7.15,0.5816,0.6344,0.2307,0.1349,3.7,5.29,home,True
+dYjFtGHb,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-30,2025-03-30T14:00:00Z,Kortrijk,Cercle Brugge KSV,2,2,draw,2.75,3.3,2.54,2.62,3.1,3.04,0.3429,0.3694,0.3122,0.3184,3.32,2.65,home,False
+0hfCdAfU,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-30,2025-03-30T16:30:00Z,Genk,Gent,4,0,home,1.69,3.7,4.91,1.55,4.29,6.27,0.5553,0.6217,0.2246,0.1537,3.78,6.64,home,True
+t6Uga6B4,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-03-30,2025-03-30T17:15:00Z,Dender,Westerlo,1,0,home,2.69,3.45,2.51,2.38,3.61,2.97,0.3507,0.4064,0.2679,0.3257,3.39,5.57,home,True
+xYN2cptH,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-04,2025-04-04T18:45:00Z,KV Mechelen,Dender,5,2,home,1.78,3.77,4.26,1.87,3.79,4.24,0.5291,0.5169,0.2551,0.228,3.45,-1.22,home,True
+h0pOvfnB,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-05,2025-04-05T14:00:00Z,Cercle Brugge KSV,Beerschot VA,2,1,home,1.46,4.46,6.23,1.44,4.55,7.97,0.6403,0.6679,0.2114,0.1207,3.97,2.76,home,True
+rVQAeOAT,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-05,2025-04-05T16:15:00Z,Westerlo,Leuven,2,2,draw,1.91,3.64,3.79,1.81,3.95,4.32,0.4929,0.5327,0.2441,0.2232,3.71,3.98,home,False
+vJPMGDun,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-05,2025-04-05T18:45:00Z,Gent,Royale Union SG,0,3,away,4.0,3.66,1.85,4.29,3.82,1.85,0.235,0.2251,0.2528,0.522,3.54,-0.99,away,True
+CWNUEiAb,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-06,2025-04-06T11:30:00Z,Antwerp,Club Brugge KV,2,3,away,4.05,3.76,1.81,4.76,4.13,1.71,0.2318,0.2026,0.2335,0.5639,3.7,-2.92,away,True
+0QmWxYGN,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-06,2025-04-06T14:00:00Z,St. Truiden,Kortrijk,0,3,away,1.87,3.65,3.91,1.76,3.78,4.89,0.5024,0.5478,0.2551,0.1972,3.72,4.54,home,False
+WYwWCVvB,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-06,2025-04-06T16:30:00Z,Anderlecht,Genk,1,2,away,2.76,3.45,2.62,2.79,3.5,2.57,0.3505,0.3469,0.2765,0.3766,3.32,-0.36,away,True
+S22sj2Yj,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-06,2025-04-06T17:15:00Z,Charleroi,St. Liege,1,0,home,1.69,3.75,4.79,1.93,3.45,4.39,0.5545,0.5002,0.2798,0.2199,3.58,-5.42,home,True
+f9fTD5Qc,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-11,2025-04-11T18:45:00Z,Westerlo,Charleroi,2,2,draw,2.5,3.44,2.7,2.79,3.45,2.6,0.377,0.347,0.2806,0.3724,3.29,-3.0,away,False
+pbP2XBvo,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-12,2025-04-12T14:00:00Z,Kortrijk,Beerschot VA,3,2,home,1.83,3.68,4.04,1.64,4.24,5.27,0.5128,0.5889,0.2278,0.1833,3.54,7.62,home,True
+x6RmeFWi,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-12,2025-04-12T16:15:00Z,St. Truiden,Cercle Brugge KSV,3,1,home,2.24,3.45,3.08,2.29,3.31,3.4,0.4208,0.4228,0.2925,0.2847,3.29,0.2,home,True
+xY53fNOq,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-12,2025-04-12T18:45:00Z,Royale Union SG,Anderlecht,2,0,home,1.66,3.91,4.77,1.66,3.96,5.47,0.5642,0.5805,0.2433,0.1762,3.78,1.63,home,True
+bmfCh1gd,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-13,2025-04-13T11:30:00Z,Antwerp,Gent,0,1,away,2.07,3.51,3.41,2.05,3.83,3.5,0.4552,0.4715,0.2524,0.2762,3.46,1.63,home,False
+jylxCqeA,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-13,2025-04-13T14:00:00Z,KV Mechelen,Leuven,1,1,draw,1.83,3.69,4.09,1.81,3.9,4.43,0.5146,0.534,0.2478,0.2182,3.46,1.94,home,False
+QgnbG4o3,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-13,2025-04-13T16:30:00Z,Club Brugge KV,Genk,1,0,home,1.81,3.85,3.95,1.67,4.17,5.03,0.5186,0.5772,0.2312,0.1916,3.74,5.86,home,True
+OlnpANPM,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-13,2025-04-13T17:15:00Z,Dender,St. Liege,1,1,draw,2.21,3.28,3.29,2.39,3.22,3.3,0.4263,0.4054,0.3009,0.2936,3.2,-2.09,home,False
+hK4841mp,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-19,2025-04-19T14:00:00Z,Leuven,Dender,4,4,draw,2.15,3.33,3.39,2.19,3.39,3.54,0.4386,0.4416,0.2853,0.2732,3.41,0.29,home,False
+0p8G2uId,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-19,2025-04-19T16:15:00Z,Charleroi,KV Mechelen,3,0,home,2.0,3.55,3.56,2.3,3.39,3.29,0.4705,0.4206,0.2854,0.294,3.37,-4.99,home,True
+r9X0Aiy3,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-19,2025-04-19T18:45:00Z,St. Liege,Westerlo,1,1,draw,2.56,3.38,2.68,2.35,3.38,3.21,0.3686,0.412,0.2864,0.3016,3.29,4.33,home,False
+Khu7ErGF,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-20,2025-04-20T11:30:00Z,Anderlecht,Antwerp,0,0,draw,2.0,3.52,3.6,2.03,3.57,3.82,0.4709,0.4762,0.2708,0.253,3.45,0.53,home,False
+h6wFCMpS,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-20,2025-04-20T14:00:00Z,Genk,Royale Union SG,1,2,away,2.43,3.41,2.81,2.65,3.35,2.8,0.388,0.3653,0.289,0.3457,3.3,-2.27,home,False
+CjKo708k,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-20,2025-04-20T16:30:00Z,Gent,Club Brugge KV,0,5,away,4.75,4.12,1.63,5.23,4.21,1.64,0.1974,0.1841,0.2287,0.5872,3.85,-1.32,away,True
+jZz98V5F,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-22,2025-04-22T18:30:00Z,St. Liege,Leuven,0,1,away,2.32,3.2,3.15,2.33,3.21,3.42,0.4063,0.4154,0.3015,0.283,3.31,0.92,home,False
+pYTH69zS,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-22,2025-04-22T18:30:00Z,KV Mechelen,Westerlo,2,3,away,2.07,3.73,3.22,1.83,4.19,3.96,0.455,0.5266,0.23,0.2434,3.76,7.16,home,False
+t4Fm1mbk,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-22,2025-04-22T18:30:00Z,Dender,Charleroi,2,1,home,3.04,3.34,2.32,3.44,3.53,2.17,0.3105,0.2809,0.2738,0.4453,3.48,-2.96,away,False
+0C0tTsV8,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-23,2025-04-23T18:30:00Z,Anderlecht,Gent,5,0,home,1.85,3.7,3.95,1.85,3.74,4.38,0.508,0.5216,0.258,0.2203,3.62,1.36,home,True
+KGNg5vw2,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-23,2025-04-23T18:30:00Z,Antwerp,Genk,1,1,draw,3.07,3.52,2.22,3.1,3.71,2.26,0.3072,0.3118,0.2605,0.4277,3.46,0.46,away,False
+U3bMtY57,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-24,2025-04-24T18:30:00Z,Patro Eisden,Beveren,3,2,home,2.36,3.23,2.92,2.36,3.29,3.11,0.3939,0.4038,0.2897,0.3065,4.92,1.0,home,True
+YwEmRLaL,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-24,2025-04-24T18:30:00Z,Club Brugge KV,Royale Union SG,0,1,away,1.88,3.66,3.9,2.0,3.48,4.06,0.5011,0.4837,0.278,0.2383,3.37,-1.74,home,False
+Yy5Drfye,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-24,2025-04-24T18:30:00Z,Sporting Lokeren,RWDM Brussels,2,0,home,3.81,3.57,1.86,3.24,3.3,2.28,0.243,0.2939,0.2885,0.4176,5.03,5.09,away,False
+YXKdgg14,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-25,2025-04-25T19:00:00Z,Beerschot VA,Kortrijk,2,0,home,3.05,3.41,2.28,4.23,3.83,1.85,0.3094,0.2277,0.2515,0.5207,3.8,-8.16,away,False
+xW8daRS1,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-26,2025-04-26T14:00:00Z,Leuven,St. Liege,1,1,draw,2.24,3.23,3.29,2.26,3.3,3.47,0.4212,0.4281,0.2932,0.2788,3.37,0.69,home,False
+4x1rNUK8,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-26,2025-04-26T16:15:00Z,Westerlo,KV Mechelen,2,2,draw,2.38,3.62,2.74,2.55,3.72,2.68,0.3959,0.3792,0.26,0.3608,3.41,-1.66,home,False
+6oJ4iXVG,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-26,2025-04-26T18:45:00Z,Cercle Brugge KSV,St. Truiden,3,1,home,2.01,3.61,3.48,2.4,3.4,3.11,0.4685,0.4036,0.2849,0.3115,3.23,-6.49,home,True
+OQDG4M4s,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-26,2025-04-26T18:45:00Z,Charleroi,Dender,4,1,home,1.78,3.76,4.21,1.58,4.31,5.78,0.5274,0.6098,0.2235,0.1667,3.79,8.24,home,True
+hOfKLaNr,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-27,2025-04-27T11:30:00Z,Gent,Anderlecht,0,1,away,2.84,2.98,2.69,3.32,3.39,2.29,0.3324,0.2916,0.2856,0.4228,3.29,-4.07,away,True
+QygSJwhe,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-27,2025-04-27T14:00:00Z,Genk,Antwerp,0,1,away,1.57,4.23,5.13,1.52,4.67,5.98,0.5962,0.633,0.206,0.1609,3.93,3.68,home,False
+M3nyIHM7,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-27,2025-04-27T16:30:00Z,Royale Union SG,Club Brugge KV,0,0,draw,2.67,3.36,2.58,2.74,3.08,2.92,0.3534,0.3536,0.3146,0.3318,3.21,0.02,home,False
+rTH2oF3k,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-27,2025-04-27T17:15:00Z,Beveren,Patro Eisden,1,2,away,2.29,3.29,2.98,2.05,3.52,3.57,0.4058,0.4637,0.27,0.2663,5.2,5.79,home,False
+veBBqgY1,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-04-27,2025-04-27T17:15:00Z,RWDM Brussels,Sporting Lokeren,3,2,home,1.46,4.31,5.89,1.59,4.11,5.44,0.6303,0.5955,0.2304,0.1741,5.61,-3.47,home,True
+nsvNuLEE,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-01,2025-05-01T11:30:00Z,Antwerp,Anderlecht,1,3,away,2.7,3.44,2.5,2.12,3.52,3.6,0.3491,0.4564,0.2749,0.2688,3.36,10.73,home,False
+8dSVwaqR,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-01,2025-05-01T14:00:00Z,Club Brugge KV,Gent,4,1,home,1.33,5.5,7.23,1.2,7.01,12.05,0.7014,0.7869,0.1347,0.0784,5.9,8.56,home,True
+AsCO20Zg,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-02,2025-05-02T18:45:00Z,Westerlo,Dender,4,2,home,1.81,3.92,3.91,1.71,4.29,4.59,0.5196,0.5646,0.2251,0.2103,3.58,4.5,home,True
+0nywZOFk,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-03,2025-05-03T14:00:00Z,Cercle Brugge KSV,Kortrijk,0,2,away,1.9,3.58,3.9,1.83,3.66,4.6,0.4956,0.5269,0.2635,0.2096,3.71,3.14,home,False
+6y8YmqE8,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-03,2025-05-03T14:00:00Z,Sporting Lokeren,Patro Eisden,1,2,away,2.86,3.32,2.35,2.63,3.16,2.84,0.3248,0.3625,0.3017,0.3357,4.88,3.77,home,False
+695X0v46,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-03,2025-05-03T16:15:00Z,Leuven,KV Mechelen,1,2,away,2.74,3.34,2.53,2.79,3.56,2.54,0.3444,0.347,0.2719,0.3811,3.3,0.25,away,True
+vuJ1Yx7l,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-03,2025-05-03T18:45:00Z,Royale Union SG,Genk,1,0,home,1.95,3.65,3.6,1.75,3.66,5.24,0.4817,0.5518,0.2639,0.1843,3.55,7.01,home,True
+vN3uaIYI,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-04,2025-05-04T11:30:00Z,St. Liege,Charleroi,0,1,away,3.04,3.19,2.39,4.33,3.44,1.95,0.3101,0.2233,0.281,0.4957,3.45,-8.68,away,True
+6qvoX2p2,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-04,2025-05-04T14:00:00Z,St. Truiden,Beerschot VA,2,1,home,1.49,4.56,5.61,1.41,5.28,7.16,0.628,0.6831,0.1824,0.1345,3.83,5.51,home,True
+fVoSMLQP,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-09,2025-05-09T18:45:00Z,Charleroi,Westerlo,4,3,home,1.89,3.87,3.62,1.69,4.39,4.57,0.4974,0.5699,0.2194,0.2107,3.83,7.25,home,True
+f5Kugp7L,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-10,2025-05-10T14:00:00Z,Kortrijk,St. Truiden,2,2,draw,2.4,3.45,2.84,3.43,3.62,2.07,0.3936,0.2774,0.2629,0.4597,5.09,-11.62,away,False
+nuHXf6x9,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-10,2025-05-10T14:00:00Z,Beerschot VA,Cercle Brugge KSV,4,2,home,4.22,3.8,1.77,5.75,4.41,1.52,0.2225,0.1643,0.2142,0.6215,5.86,-5.82,away,False
+AeicHalm,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-10,2025-05-10T16:15:00Z,KV Mechelen,St. Liege,0,0,draw,1.82,3.69,4.07,1.53,4.56,5.99,0.5154,0.6286,0.2109,0.1605,3.98,11.32,home,False
+z7CAWGy1,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-10,2025-05-10T18:45:00Z,Anderlecht,Royale Union SG,0,1,away,2.92,3.36,2.38,3.75,3.28,2.16,0.323,0.2578,0.2947,0.4475,3.45,-6.52,away,True
+8KAIUf6D,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-11,2025-05-11T11:30:00Z,Gent,Antwerp,0,3,away,2.56,3.45,2.64,2.79,3.78,2.44,0.3688,0.347,0.2561,0.3968,3.28,-2.17,away,True
+E1BtnNrL,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-11,2025-05-11T14:00:00Z,Patro Eisden,Sporting Lokeren,1,1,draw,1.81,3.64,3.94,2.14,3.3,3.56,0.5111,0.4445,0.2883,0.2672,5.12,-6.66,home,False
+n3FchbbK,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-11,2025-05-11T16:30:00Z,Genk,Club Brugge KV,0,2,away,3.22,3.57,2.12,3.78,3.96,1.93,0.2923,0.2556,0.2439,0.5005,3.52,-3.68,away,True
+WAu6FwJa,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-11,2025-05-11T17:15:00Z,Dender,Leuven,5,0,home,2.43,3.39,2.83,2.51,3.57,2.82,0.3883,0.3856,0.2711,0.3432,3.31,-0.26,home,True
+vyqEDHmC,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-16,2025-05-16T18:45:00Z,Leuven,Westerlo,0,2,away,2.35,3.53,2.85,2.63,3.7,2.52,0.4016,0.363,0.2581,0.3789,4.73,-3.85,away,True
+z3xNBeIO,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-17,2025-05-17T16:15:00Z,St. Liege,Dender,0,0,draw,2.22,3.36,3.21,2.02,3.49,3.73,0.4251,0.4716,0.273,0.2554,4.97,4.65,home,False
+Io6TnxMs,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-17,2025-05-17T18:45:00Z,Antwerp,Royale Union SG,0,4,away,3.88,3.62,1.88,5.66,3.89,1.62,0.2418,0.1681,0.2446,0.5873,5.1,-7.37,away,True
+v1fxoGjf,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-18,2025-05-18T11:30:00Z,Anderlecht,Club Brugge KV,1,3,away,3.75,3.67,1.91,4.99,3.97,1.67,0.2509,0.1907,0.2396,0.5697,5.11,-6.03,away,True
+jFCWVb3t,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-18,2025-05-18T14:00:00Z,KV Mechelen,Charleroi,1,1,draw,2.41,3.5,2.78,2.2,3.67,3.12,0.3913,0.4339,0.2601,0.306,4.75,4.26,home,False
+nRcpqfL6,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-18,2025-05-18T16:30:00Z,Gent,Genk,1,4,away,3.81,3.87,1.84,3.31,3.99,2.01,0.2466,0.2877,0.2386,0.4737,5.03,4.11,away,True
+06PBCMp2,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-18,2025-05-18T17:15:00Z,Patro Eisden,Cercle Brugge KSV,1,5,away,3.0,3.28,2.38,3.14,3.24,2.32,0.3149,0.301,0.2917,0.4073,5.81,-1.4,away,True
+SCHczQx9,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-23,2025-05-23T18:45:00Z,Cercle Brugge KSV,Patro Eisden,3,1,home,1.68,3.82,4.48,1.48,4.67,6.23,0.551,0.6433,0.2039,0.1528,5.03,9.23,home,True
+AHSXTxYh,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-24,2025-05-24T18:00:00Z,Charleroi,Leuven,2,1,home,1.63,3.87,4.81,1.57,4.31,5.41,0.5682,0.6044,0.2202,0.1754,5.38,3.63,home,True
+IsWuSG25,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-24,2025-05-24T18:00:00Z,Westerlo,St. Liege,0,0,draw,1.88,3.69,3.61,1.78,4.06,4.13,0.4925,0.5349,0.2345,0.2305,5.02,4.24,home,False
+vcKlQfXH,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-24,2025-05-24T18:00:00Z,Dender,KV Mechelen,2,2,draw,3.3,3.52,2.04,2.96,3.94,2.19,0.2813,0.3223,0.2421,0.4356,4.83,4.1,away,False
+EVACnTRb,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-25,2025-05-25T16:30:00Z,Club Brugge KV,Antwerp,1,1,draw,1.28,5.47,8.27,1.18,8.26,13.91,0.7201,0.8145,0.1164,0.0691,4.04,9.45,home,False
+I3H3lkcn,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-25,2025-05-25T16:30:00Z,Genk,Anderlecht,2,1,home,1.87,3.65,3.76,1.99,3.64,3.67,0.4976,0.4787,0.2617,0.2596,4.97,-1.89,home,True
+Sz6hsYkJ,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-25,2025-05-25T16:30:00Z,Royale Union SG,Gent,3,1,home,1.2,5.92,12.02,1.1,9.95,25.38,0.7677,0.8666,0.0958,0.0376,4.9,9.89,home,True
+thPCUuEb,Soccer,Belgian Pro League (Jupiler),2024-2025,2025-05-29,2025-05-29T16:30:00Z,Antwerp,Charleroi,1,2,away,2.28,3.58,2.81,2.35,3.45,3.15,0.4085,0.412,0.2806,0.3074,3.28,0.35,home,False

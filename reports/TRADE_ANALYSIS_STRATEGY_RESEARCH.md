@@ -422,3 +422,14 @@ No settled trades yet — correlations require settled history (n>=3 per pair).
 
 ## Weather markets — what to watch
 See WEATHER_RESEARCH.md: forecast revisions precede price moves; the event study estimates Δprice per unit forecast revision. Unexpected weather (actuals far from forecast) resolves threshold contracts abruptly — injury-style swing analysis applies: price the contract off the forecast distribution, never off a point forecast.
+
+---
+
+## Appendix — historical walk-forward evidence (session sh73ffd36c, 2026-12-29)
+
+Verified historical backtest over Pinnacle open/close odds (20,401 games), SBR 2011–2021 (16,828), FiveThirtyEight NBA 1946–2015 (63,138): 195 pre-registered configs, identical test games, fee-adjusted ROI. Full report: [BACKTEST_TOURNAMENT__sh73ffd36c.md](BACKTEST_TOURNAMENT__sh73ffd36c.md); session report: [SESSION_2026-12-29__sh73ffd36c__BACKTEST_AND_410FIX.md](SESSION_2026-12-29__sh73ffd36c__BACKTEST_AND_410FIX.md).
+
+- **Vs sharp Pinnacle prices nothing survives fees** (best −0.98% fee-adj, t=−0.11). Gates improve ROI (−6.75% → −4.70% at 75%) but create no edge vs the open.
+- **Vs softer 2011–2021 consensus lines** one family is gross-positive (+10.3% gross / +5.8% fee-adj, t=1.01, CI includes 0, decaying H2) — hypothesis only, NOT promoted to emitting.
+- Market close logloss (0.619 pinnacle / 0.603 sbr) beats all our estimators; blend collapses only in tennis.
+- Kalshi live path was broken by the exchange-side 410 read-endpoint migration; fixed with read-host routing (orders hard-refused on read host). Live confirmation pending next Actions cycle.

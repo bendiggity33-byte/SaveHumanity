@@ -135,3 +135,13 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Files: `savehumanity/sim_coverage__shc90b98dd.py`, `scripts/sim_coverage__shc90b98dd.py`, `tests/test_sim_coverage__shc90b98dd.py`, `reports/SESSION_2026-12-28__shc90b98dd__SIM_COVERAGE.md`, `data/sh_c90b98dd__sim_coverage_payload.json`, `file_registry.json` (regenerated), `SESSION_LOG__shc90b98dd.md`.
 - Defect filed: #277 (simulations table not idempotent + slate sims never persisted).
 - Baseline suite green; 9 new tests pass; fresh-seed reproducibility verified bitwise (20000 sims x 4 games).
+
+## Session sh73ffd36c (2026-12-29) — arena/73ffd36c-savehumanity
+
+| Task | Status | Evidence |
+|---|---|---|
+| Fix Kalshi HTTP 410 read_endpoint_moved (collect+auth were failing live) | Done (code+tests); live Actions confirmation pending | kalshi_client read-host routing; test_kalshi_read_routing__sh73ffd36c.py; L35 |
+| Ingest verified historical datasets (Pinnacle/SBR/538) with provenance | Done | data/external/MANIFEST.json; scripts/ingest_external_datasets__sh73ffd36c.py |
+| 195-config pre-registered walk-forward tournament + leaderboard | Done — no config beats sharp prices after fees; SBR-open family gross-positive but t=1.01, not promoted | reports/BACKTEST_TOURNAMENT__sh73ffd36c.md |
+| Wire backtest into canonical v4 daily workflow | Done | savehumanity-v4-cycle__sh4b843912.yml |
+| NCAA odds/ratings ingestion; ridge-blend v2; slate price-precondition audit; near-settlement ticking | Proposed S37–S40 | SUGGESTIONS_AND_CHANGES.md |
