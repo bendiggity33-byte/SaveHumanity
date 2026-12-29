@@ -107,3 +107,41 @@ failure with no step-level detail visible (logs unavailable). That workflow
 d678f485967f.py` (GET-only kalshi-demo URL at line 61 still on the trading
 host, out of this session's scope per user instruction). Flagged, not silently
 repaired.
+
+## 2026-12-29 (session 2) — Simple, reproducible ROI analysis + ranked signal tables
+**Goal (user):** make ROI analysis simple to understand, way to reproduce the
+results, rank best signals by ROI, and organize easy clear tables at the top of
+the repository.
+
+**Delivered (commit 7a263f2):**
+- `savehumanity/roi_ranking.py` — one command, offline, deterministic ROI analysis.
+  Replays all 243 stored signals through the frozen 1-unit staking ladder
+  (`confidence_tier_units` + `order_plan`); ranks signals by model-implied ROI;
+  ranks the STABLE ≥10-bet configs from the tournament sweep; writes provenance
+  (git commit, DB sha256, generated_at) into every artifact.
+- `reports/ROI_ANALYSIS__sh865d98b2.md` + `data/roi_analysis__sh865d98b2.json` —
+  generated artifacts. JSON is byte-reproducible modulo `generated_at`
+  (verified double-run diff: 0 content differences).
+- README.md top section "READ FIRST — ROI at a glance" with clear tables (top
+  signals by ROI, top STABLE configs, realized demo ledger) + reproduction
+  command; Start-here list now points at the ROI guide.
+- 6 new tests (`tests/test_roi_ranking__sh865d98b2.py`) pinning the contract:
+  sort order, emitting subset = config gates, top-12 eligible configs in the
+  doc, provenance present, deterministic re-run.
+- file_registry.json regenerated (2398 files, 0 collisions).
+
+**Verified:** full suite `1540 passed, 1 skipped, 4 xfailed, 5 xpassed`;
+fresh clean clone double-run diff shows only `generated_at` changes.
+
+**Key numbers (snapshot 2026-12-29T06:19Z, DB sha256 50cfeb7240e2…, git f3b6991):**
+243 stored signals → 95 with a staked outcome → 8 signals would emit today
+($46.62 stake, 28.0% model-implied ROI, $13.06 model PnL). Top STABLE config
+`k9|prov+risk|ev0.0|disNone|px0.0`: 10 bets, $28.70 stake, 123.5% model ROI, 19.0%
+MTM. Top signal #1 (`KXNBAGAME-26DEC25PHILAL-LAL`) is tiny-stake noise (sub-$0.10
+price, 1196.9% model-implied ROI); the doc calls this out explicitly. Realized
+ledger ground truth: settled=0; v1 strategy closed 2 trades for -$0.59 (-12.2%).
+
+**Not done / open:** per-category ROI breakdowns (weather/politics/mentions are
+tracked in the DB but not yet ranked — awaiting per-category data cadence);
+canonical-cycle CI failure (flagged above) remains a pre-existing systemic issue
+outside this branch's scope.
