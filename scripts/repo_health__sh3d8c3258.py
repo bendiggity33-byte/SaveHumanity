@@ -336,11 +336,17 @@ def audit(root: Path = REPO_ROOT) -> Report:
 # ------------------------------------------------------------------ verdict --
 # Metrics where a *higher* value is worse and a baseline therefore ratchets.
 #
-# Deliberately NOT ratcheted: ``tracked_files`` and ``tracked_bytes``. A research
-# repo that stores a price series legitimately grows, and a gate that fails every
-# session on +1 file gets switched off within a day. Size is reported; structural
-# decay (duplicate payloads, unsafe workflows, sprawling docs) is gated. Update
-# the baseline in the same PR that spends the budget, and say why.
+# Only things a commit can change deliberately are gated. Everything measured in
+# bytes is reported, not gated — and that is a lesson from the first day this
+# gate ran: ``large_file_bytes`` tripped within an hour because scheduled bots
+# append to a tracked JSONL every 15 minutes. A gate that goes red while nobody
+# is committing teaches people to ignore red. So:
+#
+#   gated   : structure — doc sprawl, workflow count, cron load, write
+#             permissions, missing concurrency groups, stray top-level trees.
+#   reported: size — tracked bytes, duplicate payloads, large files. These are
+#             real costs (see the review), but they move without a commit, so
+#             they belong in a report and in a human decision, not in CI.
 REGRESSION_METRICS = (
     "root_markdown_files",
     "workflow_files",
@@ -348,10 +354,7 @@ REGRESSION_METRICS = (
     "workflows_without_concurrency",
     "cron_entries",
     "scheduled_runs_per_day",
-    "duplicate_groups",
-    "duplicate_redundant_bytes",
-    "large_files",
-    "large_file_bytes",
+    "distinct_crons",
     "unknown_top_level_dirs",
 )
 

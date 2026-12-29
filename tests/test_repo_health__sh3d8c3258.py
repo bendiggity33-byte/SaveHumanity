@@ -101,16 +101,22 @@ def test_binary_files_are_skipped(tmp_path):
 
 # ------------------------------------------------------------------ ratchet ---
 def test_regressions_flag_only_worsening_metrics():
-    report = rh.Report(workflow_files=5, duplicate_groups=3, cron_entries=7)
-    baseline = {"workflow_files": 5, "duplicate_groups": 2, "cron_entries": 7}
+    report = rh.Report(workflow_files=5, cron_entries=9, root_markdown_files=3)
+    baseline = {"workflow_files": 5, "cron_entries": 7, "root_markdown_files": 3}
     regressed = rh.regressions(report, baseline)
-    assert regressed == ["duplicate_groups: 2 -> 3 (+1)"]
+    assert regressed == ["cron_entries: 7 -> 9 (+2)"]
 
 
-def test_growth_in_file_count_is_reported_but_not_gated():
-    # A research repo grows; that alone must not fail the gate.
-    report = rh.Report(tracked_files=5000, tracked_bytes=10**10)
-    assert rh.regressions(report, {"tracked_files": 1, "tracked_bytes": 1}) == []
+def test_size_metrics_are_reported_but_not_gated():
+    # Bots append to tracked series every few minutes; size must not gate CI.
+    report = rh.Report(tracked_files=5000, tracked_bytes=10**10,
+                       large_files=99, large_file_bytes=10**11,
+                       duplicate_groups=40, duplicate_redundant_bytes=10**9)
+    assert rh.regressions(report, {
+        "tracked_files": 1, "tracked_bytes": 1, "large_files": 1,
+        "large_file_bytes": 1, "duplicate_groups": 1,
+        "duplicate_redundant_bytes": 1,
+    }) == []
 
 
 def test_regressions_ignore_unknown_baseline_keys():

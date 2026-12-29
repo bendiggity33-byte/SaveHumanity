@@ -13,6 +13,7 @@ python3 scripts/repo_health__sh3d8c3258.py --md /tmp/health.md # the same, as a 
 python3 scripts/add_workflow_concurrency__sh3d8c3258.py --check # workflow race gate
 python3 -m pytest tests/ -q                                    # 1,826 tests, 124 files
 python3 scripts/registry_sync__sh3d8c3258.py --check            # registry gate
+bash scripts/prepush_gate__sh3d8c3258.sh                        # all gates, pre-push
 ```
 
 ## Verdict
@@ -97,7 +98,12 @@ DB change without regenerating artifacts turns `main` red, and the next session
 inherits a red baseline.
 
 **Done here:** artifacts regenerated from the committed DB (63 resolved signals,
-`sHA 5e09d60b…`), both tests green. **Recommended:** make the *writer* regenerate
+payload `5e09d60b…`), both tests green. While this branch was being written the
+same drift happened *again* — a scheduled collector committed new rows to the
+same DB about 40 minutes later, and `--check` went red with payload `836f05ac…`.
+That is the argument for the recommendation below in one line: the artifact and
+the DB must move in the same commit, or every session spends its first ten
+minutes regenerating someone else's output. **Recommended:** make the *writer* regenerate
 — the job that commits the DB should run the ROI module and commit its outputs in
 the same commit, so drift cannot be introduced. Until then, treat
 `--check` as a pre-push step in `scripts/reproduce_roi.sh`.
@@ -166,6 +172,16 @@ be reading. These need an owner's decision:
   that spends the budget, and say why in the PR body.
 - **One writer per artifact.** Any file under `data/`, `reports/`, `docs/data/`
   should have exactly one job allowed to write it. Everything else reads.
+- **Gate what a commit can change.** The first version of the ratchet gated bytes
+  and went red within the hour because scheduled collectors append to a tracked
+  JSONL every 15 minutes. It now gates *structure* (doc sprawl, workflow count,
+  cron load, write permissions, missing concurrency groups, stray top-level
+  trees) and only *reports* size. A gate that goes red while nobody is committing
+  teaches people to ignore red CI.
+- **Gates are advisory by default.** Whole-repo gates run inside GitHub's
+  synthetic merge commit, where they can fail a PR for another session's change.
+  They print the drift and skip; `REPO_HEALTH_GATE=1` enforces them for the
+  integration owner (pre-push or a dedicated workflow).
 - **Delete a session's workflow when its PR merges.** 88 workflow files for ~10
   live jobs is the root cause of both the schedule load and the push races.
 - **Close claims on completion.** 20 `[CLAIM]` issues are still open on work whose
@@ -186,6 +202,7 @@ be reading. These need an owner's decision:
 | `tests/test_registry_sync__sh3d8c3258.py` | New. 8 tests: scope isolation, idempotency, relative paths, exit codes, live-repo gate. |
 | `file_registry.json` | Rescoped sync: 26 entries (21 workflows + 5 new code files), no runtime path touched. |
 | `reports/repo_health_baseline__sh3d8c3258.json` | New. The ratchet's starting point. |
+| `scripts/prepush_gate__sh3d8c3258.sh` | New. One command before `git push`: registry, workflow concurrency, ROI reproducibility, health ratchet, targeted tests — each failure prints its own fix. |
 | `reports/REPO_HEALTH__sh3d8c3258.md` | New. Generated audit table (do not hand-edit). |
 
 Nothing in `savehumanity/` analysis code, the DB schema, the strategy registry or
@@ -198,8 +215,9 @@ opened read-only by every new tool here.
   other sessions' reports. Those change shared state and are the integration
   owner's call; this branch only adds measurement, mechanical safety, and one
   drift fix.
-- No new workflow file. The two gates live in `tests/`, which the existing
-  `ci.yml` already runs — one less scheduled thing to clean up later.
+- No new workflow file. The gates live in `tests/` (in the suite `ci.yml` already
+  runs) and in `scripts/prepush_gate__sh3d8c3258.sh` — one less scheduled thing to
+  clean up later.
 
 ## Suggested order of work
 
