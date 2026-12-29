@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2437,
+  "count": 2436,
   "files": [
     {
       "bytes": 359,
@@ -57,13 +57,6 @@
       "path": ".github/workflows/category-probe__sh41d75d7f.yml",
       "sha256": "c0941ce4604a07c3648e3b4df7b731513bb4f64b8db93b90bcdbc7b83fe69964",
       "unique_id": "sh-c0941ce4604a07c3"
-    },
-    {
-      "bytes": 1289,
-      "logical_name": ".github/workflows/ci-diagnostic-1191d303.yml",
-      "path": ".github/workflows/ci-diagnostic-1191d303.yml",
-      "sha256": "9fc90540ae0c21b49a438ef7b34a1b74e5ba337b3bb8746e01cbcd28c9d3f7ab",
-      "unique_id": "sh-9fc90540ae0c21b4"
     },
     {
       "bytes": 970,
