@@ -15284,18 +15284,18 @@
    "bytes": 12830
   },
   {
-   "bytes": 7502,
+   "bytes": 25536,
    "logical_name": "ROI_BY_SIGNAL.md",
    "path": "ROI_BY_SIGNAL.md",
-   "sha256": "ff5227a59db7a4921690ba8f09dd7a2f48da8aecb5c378da934bfc996a5cb6f0",
-   "unique_id": "sh-ff5227a59db7a492"
+   "sha256": "99e2bea63ca3e214f22e338e2add73db2bbe34b8c8c37d0c69d6d6cd4c4a04de",
+   "unique_id": "sh-99e2bea63ca3e214"
   },
   {
-   "bytes": 3342,
+   "bytes": 5201,
    "logical_name": "ROI_LEADERBOARD.md",
    "path": "ROI_LEADERBOARD.md",
-   "sha256": "64b81582fcecac533bf3c6336ae98b099d2efd39238885151bb182d06e721fc0",
-   "unique_id": "sh-64b81582fcecac53"
+   "sha256": "e9ef02e64a6a9db52a9fd5242b48b1c686b4e7bcc9297f933fcc24c0a88cf173",
+   "unique_id": "sh-e9ef02e64a6a9db5"
   },
   {
    "bytes": 3163,
@@ -15305,18 +15305,18 @@
    "unique_id": "sh-19edf298fbaa5624"
   },
   {
-   "bytes": 641787,
+   "bytes": 654115,
    "logical_name": "research/arena-demo-replay/roi/leaderboard.json",
    "path": "research/arena-demo-replay/roi/leaderboard.json",
-   "sha256": "19dec10da1df38c43f7c1dba29539eb3a33865d6adaa5413b9750f79f0552937",
-   "unique_id": "sh-19dec10da1df38c4"
+   "sha256": "5df2e34228ead6faf6df4e12413400f0930d55cbd01135b49de2c3516b64f99e",
+   "unique_id": "sh-5df2e34228ead6fa"
   },
   {
-   "bytes": 11640,
+   "bytes": 12571,
    "logical_name": "research/arena-demo-replay/roi/leaderboard.md",
    "path": "research/arena-demo-replay/roi/leaderboard.md",
-   "sha256": "4bd3e07f4f14a165b82790dd5a060b5a7048438cb35a02dc618a4c3346f2db15",
-   "unique_id": "sh-4bd3e07f4f14a165"
+   "sha256": "13e255ad44f58e60dbc41460a834c1c663e40ecccf3264f8832553ec26c854dc",
+   "unique_id": "sh-13e255ad44f58e60"
   },
   {
    "bytes": 16657,
@@ -15326,18 +15326,18 @@
    "unique_id": "sh-be25114d442d4a61"
   },
   {
-   "bytes": 65346,
+   "bytes": 73153,
    "logical_name": "sh_4262360a/roi_analysis.py",
    "path": "sh_4262360a/roi_analysis.py",
-   "sha256": "47c840be54974d0bb89181a3279e31f18c1f965e953df4fe0b72d4a7695acf2a",
-   "unique_id": "sh-47c840be54974d0b"
+   "sha256": "91bc92d36ba02dc6e2fb9689b7dd830f9dcb603012ac0646dabac41d883fe4eb",
+   "unique_id": "sh-91bc92d36ba02dc6"
   },
   {
-   "bytes": 9312,
+   "bytes": 9762,
    "logical_name": "tests/test_roi_analysis.py",
    "path": "tests/test_roi_analysis.py",
-   "sha256": "0ed9f2e6951d0a531555f6eebdbf22a38cae5cc8e628c5b3e275ed94717d768b",
-   "unique_id": "sh-0ed9f2e6951d0a53"
+   "sha256": "d781871e615855ae3214e4a69bd5cd874c0be64f99a5d76090f3499b374fd0fc",
+   "unique_id": "sh-d781871e615855ae"
   }
  ],
  "identical_content_duplicates": [

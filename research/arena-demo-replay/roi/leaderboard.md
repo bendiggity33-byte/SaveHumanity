@@ -39,6 +39,17 @@ These rows use synthetic fixtures and paper execution only. They must not be int
 
 _Verified DEMO fills in the canonical frozen ROI inputs: 0. No verified-demo ROI ranking is available._
 
+## Risk, EV, and prediction diagnostics
+
+EV intervals and calibration values are descriptive diagnostics, not proof of profitability.
+
+| Strategy | Evidence | Settled | Max DD $ | Risk/reward | Mean EV/contract | EV 95% CI | Realized return 95% CI | EV CI > 0 | Prediction field | Brier | Log loss | Prediction n |
+|---|---|---:|---:|---:|---:|---|---|---|---|---:|---:|---:|
+| `SH-REPLAY-DEMO-BASE-V1` | kalshi_demo_archive | 0 | — | — | — | — | — | no | p_final | 0.2352 | 0.6620 | 34 |
+| `SH-REPLAY-DEMO-CONSERVATIVE-V1` | kalshi_demo_archive | 0 | — | — | — | — | — | no | p_final | 0.2618 | 0.7188 | 34 |
+| `SH-REPLAY-DEMO-STRICT-V1` | kalshi_demo_archive | 0 | — | — | — | — | — | no | p_final | 0.2618 | 0.7188 | 34 |
+| `SH-STRAT-005-walkforward-calibration-v1` | synthetic_fixture | 44 | 22.1712 | 0.6647 | 0.1109 | 0.0908–0.1311 | -20.03%–34.58% | yes | p_model | 0.2127 | 0.6153 | 60 |
+
 ## Performance by league and event type
 
 Only settled records contribute PnL/ROI; evaluations and rejected records remain visible.

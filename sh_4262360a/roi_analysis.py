@@ -426,14 +426,26 @@ def _grouped(
 def _calibration(result: dict[str, Any], game_ids: set[str]) -> dict[str, Any]:
     history = [row for row in result.get("prediction_history", [])
                if str(row.get("game_id") or "") in game_ids]
-    pairs = []
-    for row in history:
-        probability = _number(row.get("p_final"))
-        outcome = row.get("y")
-        if probability is not None and outcome in (0, 1) and 0 <= probability <= 1:
-            pairs.append((probability, int(outcome)))
+    # Older synthetic artifacts have p_model but no p_final.  Use the first
+    # available model-prediction field and label it explicitly.  p_market is
+    # deliberately excluded: it is a market quote, not a model prediction.
+    field = "p_final"
+    pairs: list[tuple[float, int]] = []
+    for candidate in ("p_final", "p_model"):
+        candidate_pairs = []
+        for row in history:
+            probability = _number(row.get(candidate))
+            outcome = row.get("y")
+            if probability is not None and outcome in (0, 1) and 0 <= probability <= 1:
+                candidate_pairs.append((probability, int(outcome)))
+        if candidate_pairs:
+            field, pairs = candidate, candidate_pairs
+            break
     metrics = probability_metrics(pairs)
-    metrics["basis"] = "post-run diagnostic over pre-event p_final predictions; not trade ROI"
+    metrics["probability_field"] = field
+    metrics["basis"] = (
+        f"post-run diagnostic over pre-event {field} predictions; not trade ROI"
+    )
     return metrics
 
 
@@ -523,10 +535,13 @@ def _trade_details(
         if record.get("decision") != "BET":
             continue
         conditions = record.get("market_conditions") or {}
-        entry_price = _number(record.get("price_usd"))
+        entry_price = _number(record.get("entry_price_usd"))
+        if entry_price is None:
+            entry_price = _number(record.get("price_usd"))
         exit_price = _number(record.get("exit_price_usd"))
         if exit_price is None:
             exit_price = _number(conditions.get("exit_price_usd"))
+        movement = _number(record.get("price_movement_usd"))
         category = (record.get("category") or record.get("sport_category")
                     or conditions.get("category") or conditions.get("market_category"))
         details.append({
@@ -538,10 +553,15 @@ def _trade_details(
             "side": record.get("side"), "contracts": record.get("contracts"),
             "units": record.get("units"), "entry_price_usd": entry_price,
             "exit_price_usd": exit_price,
-            "price_movement_usd": (exit_price - entry_price
-                                   if entry_price is not None and exit_price is not None else None),
-            "entry_at": record.get("published_at") or record.get("evaluated_at"),
-            "exit_at": record.get("exit_at") or record.get("settled_at"),
+            "price_movement_usd": (
+                movement if movement is not None else
+                (exit_price - entry_price
+                 if entry_price is not None and exit_price is not None else None)
+            ),
+            "entry_at": (record.get("entry_at") or record.get("published_at")
+                         or record.get("evaluated_at")),
+            "exit_at": (record.get("exit_at") or record.get("exit_time")
+                        or record.get("settled_at")),
             "result_available_at": record.get("result_available_at"),
             "seconds_to_close_at_evaluation": _number(
                 record.get("seconds_to_close_at_evaluation")),
@@ -551,6 +571,14 @@ def _trade_details(
             "eligible_for_roi": id(record) in settled_ids,
             "stake_usd": _number(record.get("stake_usd")),
             "pnl_usd": _number(record.get("pnl_usd")),
+            "trade_roi_pct": (
+                _number(record.get("pnl_usd")) / _number(record.get("stake_usd")) * 100
+                if _number(record.get("stake_usd")) is not None
+                and _number(record.get("stake_usd")) > 0
+                and _number(record.get("pnl_usd")) is not None else None
+            ),
+            "ev_per_contract": _number(record.get("ev_per_contract")),
+            "gate_pass_fraction": _number(record.get("gate_pass_fraction")),
             "settlement_source": record.get("settlement_source"),
             "verified_demo_trade": record.get("verified_demo_trade") is True,
             "ledger_settlement": _matching_settlement(record, entries) if entries else None,
@@ -560,8 +588,11 @@ def _trade_details(
 
 def _field_availability(records: list[dict[str, Any]]) -> dict[str, int]:
     fields = {
-        "entry_price_usd": lambda r: _number(r.get("price_usd")),
-        "entry_at": lambda r: r.get("published_at") or r.get("evaluated_at"),
+        "entry_price_usd": lambda r: (
+            _number(r.get("entry_price_usd")) if _number(r.get("entry_price_usd")) is not None
+            else _number(r.get("price_usd"))
+        ),
+        "entry_at": lambda r: r.get("entry_at") or r.get("published_at") or r.get("evaluated_at"),
         "category": lambda r: (r.get("category") or r.get("sport_category")
                                or (r.get("market_conditions") or {}).get("category")),
         "market_type": lambda r: (r.get("market_type")
@@ -569,7 +600,8 @@ def _field_availability(records: list[dict[str, Any]]) -> dict[str, int]:
         "exit_price_usd": lambda r: (_number(r.get("exit_price_usd"))
                                      if _number(r.get("exit_price_usd")) is not None
                                      else _number((r.get("market_conditions") or {}).get("exit_price_usd"))),
-        "exit_at": lambda r: r.get("exit_at") or r.get("settled_at"),
+        "exit_at": lambda r: r.get("exit_at") or r.get("exit_time") or r.get("settled_at"),
+        "price_movement_usd": lambda r: _number(r.get("price_movement_usd")),
         "result_available_at": lambda r: r.get("result_available_at"),
         "execution_class": lambda r: r.get("execution_class"),
         "evidence_class": lambda r: record_evidence_class(r),
@@ -813,6 +845,12 @@ def _ci(values: list[Any]) -> str:
     return f"{_pct(values[0])}–{_pct(values[1])}"
 
 
+def _numeric_ci(values: list[Any]) -> str:
+    if len(values) != 2 or values[0] is None or values[1] is None:
+        return "—"
+    return f"{_fmt(values[0])}–{_fmt(values[1])}"
+
+
 def _row_table(rows: list[dict[str, Any]], *, synthetic: bool = False) -> list[str]:
     lines = [
         "| Rank | Strategy | Evidence | Settled | Cost $ | PnL $ | ROI % | Win rate (95% CI) | Mean EV/contract | Max DD $ | Risk/reward | Small n |",
@@ -904,6 +942,9 @@ def render_markdown(report: dict[str, Any]) -> str:
         for row in verified_unranked:
             lines.append(f"| `{row['strategy_id']}` | {row['evaluations']} | {row['settled_paper_trades']} | "
                          f"{_fmt(row['paper_roi_pct'])} | {row['rank_reason']} |")
+    lines += ["", "## Risk, EV, and prediction diagnostics", "",
+              "EV intervals and calibration values are descriptive diagnostics, not proof of profitability.", ""]
+    lines += _diagnostics_table(report)
     lines += ["", "## Performance by league and event type", "",
               "Only settled records contribute PnL/ROI; evaluations and rejected records remain visible.", "",
               "| Strategy | Evidence | League | Evaluations | Settled | ROI % | Win rate | Max DD $ | Reliable n≥5 |",
@@ -1022,6 +1063,30 @@ def _root_scope_table(rows: list[dict[str, Any]]) -> list[str]:
     return lines
 
 
+def _diagnostics_table(report: dict[str, Any]) -> list[str]:
+    lines = [
+        "| Strategy | Evidence | Settled | Max DD $ | Risk/reward | Mean EV/contract | EV 95% CI | Realized return 95% CI | EV CI > 0 | Prediction field | Brier | Log loss | Prediction n |",
+        "|---|---|---:|---:|---:|---:|---|---|---|---|---:|---:|---:|",
+    ]
+    for row in report["experiments"]:
+        diagnostics = row["diagnostics"]
+        ev = diagnostics["pre_trade_ev_per_contract"]
+        realized = diagnostics["realized_return_per_stake"]
+        calibration = row["calibration"]
+        if isinstance(calibration.get("p_final"), dict):
+            calibration = calibration["p_final"]
+        lines.append(
+            f"| `{row['strategy_id']}` | {row['evidence_class']} | {row['settled_paper_trades']} | "
+            f"{_fmt(row['max_drawdown_usd'])} | {_fmt(row['risk_reward_ratio'])} | "
+            f"{_fmt(row['mean_ev_per_contract'])} | {_numeric_ci(ev['ci95'])} | "
+            f"{_ci(realized['ci95'])} | {'yes' if diagnostics['positive_ev_ci95'] else 'no'} | "
+            f"{_fmt(calibration.get('probability_field', 'p_final'))} | "
+            f"{_fmt(calibration.get('brier'))} | {_fmt(calibration.get('log_loss'))} | "
+            f"{calibration.get('n', 0)} |"
+        )
+    return lines
+
+
 def render_root_leaderboard(report: dict[str, Any]) -> str:
     lines = [
         "# ROI leaderboard — Kalshi research (DEMO only)", "",
@@ -1050,7 +1115,27 @@ def render_root_leaderboard(report: dict[str, Any]) -> str:
               "The count covers only the canonical frozen result JSON files listed in the ROI manifest. "
               "Legacy trade reports/database rows are not silently promoted to verified settlements; "
               "early exits and open/resting records require explicit verified fill and settlement evidence before ROI ranking.", ""]
-    lines += ["## FLAGGED FOR REVIEW", ""]
+    lines += ["", "## Risk, EV, and prediction diagnostics", "",
+              "EV intervals are descriptive normal-approximation diagnostics, not proof of statistical significance. "
+              "Brier/log-loss values are post-run diagnostics over pre-event predictions, not trade ROI.", ""]
+    lines += _diagnostics_table(report)
+    lines += ["", "## Trade-level field coverage", "",
+              "Counts below cover BET records only. A quoted price on a REJECT decision is not an entry fill; "
+              "`result_available_at` is settlement availability, not an exit fill. Full trade rows and per-trade ROI are in [ROI_BY_SIGNAL.md](ROI_BY_SIGNAL.md).", "",
+              "| Strategy | Evidence | BET | Settled | BET entry-price fields | BET exit-price fields | BET price-movement fields | BET exit-time fields | BET trade-ROI fields |",
+              "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for row in report["experiments"]:
+        details = row["trade_details"]
+        lines.append(
+            f"| `{row['strategy_id']}` | {row['evidence_class']} | {len(details)} | "
+            f"{row['settled_paper_trades']} | "
+            f"{sum(detail.get('entry_price_usd') is not None for detail in details)} | "
+            f"{sum(detail.get('exit_price_usd') is not None for detail in details)} | "
+            f"{sum(detail.get('price_movement_usd') is not None for detail in details)} | "
+            f"{sum(detail.get('exit_at') is not None for detail in details)} | "
+            f"{sum(detail.get('trade_roi_pct') is not None for detail in details)} |"
+        )
+    lines += ["", "## FLAGGED FOR REVIEW", ""]
     flagged_sources = [source for source in report["source_audit"] if source["status"] != "OK"]
     if flagged_sources:
         for source in flagged_sources:
@@ -1113,12 +1198,44 @@ def render_root_signals(report: dict[str, Any]) -> str:
                              f"{metric.get(dimension, 'not_supplied')} | {metric['evaluations']} | "
                              f"{metric['settled_paper_trades']} | {_fmt(metric['roi_pct'])} | "
                              f"{'yes' if metric['reliable'] else 'no'} |")
+    lines += ["", "## Market/ticker ROI (settled signals)", "",
+              "Only tickers with at least one eligible settled paper trade are shown here; zero-trade tickers remain in the detailed JSON. "
+              "Ticker rows are descriptive only and are not ranked; current one-trade ticker samples are not reliable evidence.", "",
+              "| Strategy | Evidence | Ticker | Evaluations | Settled | Cost $ | PnL $ | ROI % | Win rate | Max DD $ | Risk/reward | Reliable n≥5 |",
+              "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
+    for row in report["experiments"]:
+        for metric in row["market_metrics"]:
+            if metric["settled_paper_trades"] <= 0:
+                continue
+            lines.append(f"| `{row['strategy_id']}` | {row['evidence_class']} | `{metric.get('ticker', 'not_supplied')}` | "
+                         f"{metric['evaluations']} | {metric['settled_paper_trades']} | "
+                         f"{_fmt(metric['cost_basis_usd'])} | {_fmt(metric['pnl_usd'])} | {_fmt(metric['roi_pct'])} | "
+                         f"{_pct(metric['win_rate'])} | {_fmt(metric['max_drawdown_usd'])} | "
+                         f"{_fmt(metric['risk_reward_ratio'])} | {'yes' if metric['reliable'] else 'no'} |")
+    lines += ["", "## Trade-level entry/exit, timing, and price movement", "",
+              "`—` means the frozen record did not supply the field. Settlement availability is not an exit fill.", "",
+              "| Strategy | Evidence | Ticker | League | Market | Side | Entry $ | Exit $ | Δ price $ | Entry time | Exit time | Result available | Seconds to close | Outcome | ROI eligible | Trade ROI % | EV/contract | PnL $ |",
+              "|---|---|---|---|---|---|---:|---:|---:|---|---|---|---:|---|---|---:|---:|---:|"]
+    for row in report["experiments"]:
+        for detail in row["trade_details"]:
+            lines.append(
+                f"| `{row['strategy_id']}` | {row['evidence_class']} | `{detail.get('ticker') or 'not_supplied'}` | "
+                f"{_fmt(detail.get('league'))} | {_fmt(detail.get('event_type'))} | {_fmt(detail.get('side'))} | "
+                f"{_fmt(detail.get('entry_price_usd'))} | {_fmt(detail.get('exit_price_usd'))} | "
+                f"{_fmt(detail.get('price_movement_usd'))} | {_fmt(detail.get('entry_at'))} | "
+                f"{_fmt(detail.get('exit_at'))} | {_fmt(detail.get('result_available_at'))} | "
+                f"{_fmt(detail.get('seconds_to_close_at_evaluation'), 1)} | {_fmt(detail.get('outcome'))} | "
+                f"{'yes' if detail['eligible_for_roi'] else 'no'} | "
+                f"{_fmt(detail.get('trade_roi_pct'))} | {_fmt(detail.get('ev_per_contract'))} | "
+                f"{_fmt(detail.get('pnl_usd'))} |"
+            )
     lines += ["", "## Gate and execution audit", "",
-              "| Strategy | Evidence | Gates | Avg pass fraction | Failed gates | Entry price fields | Exit price fields | Exit-time fields |",
-              "|---|---|---:|---:|---|---:|---:|---:|"]
+              "| Strategy | Evidence | BET / REJECT | Gates | Avg pass fraction | Failed gates | Quoted price fields (all decisions) | Exit price fields (all decisions) | Exit-time fields (all decisions) |",
+              "|---|---|---:|---:|---:|---|---|---:|---:|---:|"]
     for row in report["experiments"]:
         available = row["field_availability"]
         lines.append(f"| `{row['strategy_id']}` | {row['evidence_class']} | "
+                     f"{row['paper_trades']} / {row['rejected']} | "
                      f"{','.join(map(str, row['gate_configuration']['gates_total'])) or '—'} | "
                      f"{_pct(row['gate_configuration']['average_gate_pass_fraction'])} | "
                      f"{json.dumps(row['gate_metrics'].get('failed_gate_counts', {}), sort_keys=True)} | "

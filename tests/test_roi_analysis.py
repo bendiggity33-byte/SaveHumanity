@@ -197,6 +197,13 @@ def test_persisted_synthetic_and_archived_replay_reproduction():
     assert synthetic_row["paper_roi_pct"] == pytest.approx(-1.8306635571251735)
     assert synthetic_row["rank"] == 1
     assert synthetic_row["ledger_verification"]["ok"] is True
+    assert synthetic_row["calibration"]["probability_field"] == "p_model"
+    assert synthetic_row["calibration"]["n"] == 60
+    base_row = next(row for row in report["experiments"]
+                    if row["strategy_id"] == "SH-REPLAY-DEMO-BASE-V1")
+    assert base_row["calibration"]["probability_field"] == "p_final"
+    assert base_row["calibration"]["n"] == 34
+    assert base_row["calibration"]["brier"] == pytest.approx(0.23522392728051278)
     assert any(source["status"] == "FLAGGED_FOR_REVIEW"
                for source in report["source_audit"])
 
