@@ -1,0 +1,24 @@
+{
+  "authenticated": true,
+  "balance_http": 200,
+  "balance_values_recorded": false,
+  "credentials_present": true,
+  "error_codes": [
+    "read_endpoint_moved"
+  ],
+  "exchange_status_http": 410,
+  "exchange_status_ok": false,
+  "key_secret_format": "base64_der",
+  "key_type": "ed25519",
+  "mode": "read_only",
+  "ok": true,
+  "orders_placed": 0,
+  "read_only": true,
+  "read_only_endpoints": [
+    "GET /exchange/status",
+    "GET /portfolio/balance"
+  ],
+  "source_actions_run_id": 52436211364,
+  "source_issue": 317,
+  "timestamp_utc": "2026-12-29T02:50:57.920364Z"
+}

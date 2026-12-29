@@ -1,0 +1,200 @@
+name: arena-d0bdd66f Kalshi DEMO read-only evidence collection
+
+# Branch-isolated evidence job.  The push trigger exists only so GitHub indexes
+# this new workflow while it is on a non-default session branch; the job itself
+# runs only for an explicit workflow_dispatch on this exact branch.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Optional unique run identifier (letters, digits, dot, underscore, hyphen)"
+        required: false
+        default: ""
+      resume:
+        description: "Resume an existing run directory from its checkpoint"
+        type: boolean
+        required: false
+        default: false
+      open_pages:
+        description: "Maximum open-market pages (1000 rows each)"
+        required: false
+        default: "20"
+      event_pages:
+        description: "Maximum open-event pages (200 rows each)"
+        required: false
+        default: "20"
+      historical_pages:
+        description: "Maximum historical-market pages (1000 rows each)"
+        required: false
+        default: "5"
+  push:
+    branches:
+      - arena/d0bdd66f-savehumanity
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: arena-d0bdd66f-readonly-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/arena/d0bdd66f-savehumanity'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install offline test and Ed25519 dependencies
+        run: python -m pip install --no-cache-dir "cryptography>=42" pytest
+      - name: Run isolated offline safety tests
+        run: python -m pytest -o addopts='' -q tests/test_d0bdd66f_auth.py tests/test_d0bdd66f_collect.py
+      - name: Collect authenticated GET-only DEMO evidence
+        id: collect
+        continue-on-error: true
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          INPUT_RUN_ID: ${{ github.event.inputs.run_id }}
+          INPUT_RESUME: ${{ github.event.inputs.resume }}
+          INPUT_OPEN_PAGES: ${{ github.event.inputs.open_pages }}
+          INPUT_EVENT_PAGES: ${{ github.event.inputs.event_pages }}
+          INPUT_HISTORICAL_PAGES: ${{ github.event.inputs.historical_pages }}
+        run: |
+          set -euo pipefail
+          RUN_ID="$INPUT_RUN_ID"
+          if [ -z "$RUN_ID" ]; then
+            RUN_ID="sh-d0bdd66f-$(date -u +%Y%m%dT%H%M%SZ)-${GITHUB_RUN_ID}"
+          fi
+          if [[ ! "$RUN_ID" =~ ^[A-Za-z0-9_.-]+$ ]]; then
+            echo 'Invalid run identifier; no collection was attempted'
+            exit 2
+          fi
+          for value in "$INPUT_OPEN_PAGES" "$INPUT_EVENT_PAGES" "$INPUT_HISTORICAL_PAGES"; do
+            if [[ ! "$value" =~ ^[0-9]+$ ]] || [ "$value" -lt 1 ] || [ "$value" -gt 100 ]; then
+              echo 'Page limits must be integers from 1 to 100; no collection was attempted'
+              exit 2
+            fi
+          done
+          RESUME_ARGS=()
+          if [ "$INPUT_RESUME" = "true" ]; then
+            RESUME_ARGS+=(--resume)
+          fi
+          echo "RUN_ID=$RUN_ID" >> "$GITHUB_ENV"
+          python -m sh_d0bdd66f.readonly_collect \
+            --run-id "$RUN_ID" \
+            --output-dir "research/arena-d0bdd66f/runs/$RUN_ID" \
+            --max-open-pages "$INPUT_OPEN_PAGES" \
+            --max-event-pages "$INPUT_EVENT_PAGES" \
+            --max-historical-pages "$INPUT_HISTORICAL_PAGES" \
+            "${RESUME_ARGS[@]}"
+      - name: Publish sanitized collection summary to issue 317
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+
+          run_id = os.environ.get('RUN_ID', 'unknown')
+          path = Path('research/arena-d0bdd66f/runs') / run_id / 'run_summary.json'
+          if path.exists():
+              result = json.loads(path.read_text(encoding='utf-8'))
+              aggregation = result.get('aggregation', {})
+              safe = {
+                  'run_id': result.get('run_id'),
+                  'authenticated': result.get('authenticated'),
+                  'ok': result.get('ok'),
+                  'complete': result.get('complete'),
+                  'balance_http': result.get('balance_http'),
+                  'key_type': result.get('key_type'),
+                  'key_secret_format': result.get('key_secret_format'),
+                  'orders_placed': result.get('orders_placed'),
+                  'balance_values_recorded': result.get('balance_values_recorded'),
+                  'request_count': len(result.get('requests', [])),
+                  'open_markets_unique': aggregation.get('open_markets_unique', 0),
+                  'historical_markets_unique': aggregation.get('historical_markets_unique', 0),
+                  'stage_statuses': {k: v.get('status') for k, v in result.get('stages', {}).items()},
+                  'errors': result.get('errors', []),
+                  'limitations': result.get('limitations', []),
+              }
+          else:
+              safe = {'run_id': run_id, 'authenticated': False, 'ok': False,
+                      'orders_placed': 0, 'error_code': 'summary_not_produced'}
+          body = (
+              '## Kalshi DEMO read-only evidence collection\n\n'
+              'Session `arena/d0bdd66f-savehumanity`; GET-only Kalshi requests; '
+              'no orders, credentials, signatures, balance values, or raw auth payloads.\n\n'
+              f'Actions run: {os.environ["RUN_URL"]}\n\n```json\n'
+              + json.dumps(safe, indent=2, sort_keys=True)
+              + '\n```\n\nFull sanitized responses, checkpoints, deduplicated records, and hashes '
+              'are in the Actions artifact and the branch-local evidence directory.'
+          )
+          comment = Path(os.environ['RUNNER_TEMP']) / 'arena-d0bdd66f-collection-comment.md'
+          comment.write_text(body, encoding='utf-8')
+          subprocess.run([
+              'gh', 'issue', 'comment', '317', '--repo', os.environ['GITHUB_REPOSITORY'],
+              '--body-file', str(comment),
+          ], check=True)
+          PY
+      - name: Upload sanitized evidence and checkpoint artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-d0bdd66f-readonly-collection-${{ github.run_id }}
+          path: research/arena-d0bdd66f/runs/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Commit only isolated evidence to this session branch
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ ! -d research/arena-d0bdd66f ]; then
+            echo 'No isolated evidence directory to commit'
+            exit 0
+          fi
+          git config user.name 'arena-ai-coding-agent[bot]'
+          git config user.email '298482267+arena-ai-coding-agent[bot]@users.noreply.github.com'
+          git add -- research/arena-d0bdd66f
+          if git diff --cached --quiet; then
+            echo 'No evidence changes to commit'
+            exit 0
+          fi
+          git commit -m "research: Kalshi DEMO read-only evidence ${RUN_ID:-unknown}"
+          git push origin HEAD:refs/heads/arena/d0bdd66f-savehumanity
+      - name: Fail honestly if authentication or collection did not verify
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          run_id = os.environ.get('RUN_ID', 'unknown')
+          path = Path('research/arena-d0bdd66f/runs') / run_id / 'run_summary.json'
+          if not path.exists():
+              raise SystemExit('Collection summary was not produced; no execution was attempted')
+          result = json.loads(path.read_text(encoding='utf-8'))
+          assert result.get('read_only') is True
+          assert result.get('orders_placed') == 0
+          assert result.get('balance_values_recorded') is False
+          if not result.get('authenticated'):
+              raise SystemExit('Kalshi DEMO authentication was not verified; collection failed closed')
+          if not result.get('ok'):
+              raise SystemExit('Collection did not produce verified evidence; see sanitized limitations')
+          print(json.dumps({
+              'authenticated': True,
+              'ok': True,
+              'complete': result.get('complete'),
+              'orders_placed': 0,
+              'open_markets': result.get('aggregation', {}).get('open_markets_unique', 0),
+              'historical_markets': result.get('aggregation', {}).get('historical_markets_unique', 0),
+          }, sort_keys=True))
+          PY

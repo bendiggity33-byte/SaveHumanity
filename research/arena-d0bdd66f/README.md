@@ -1,0 +1,35 @@
+# arena/d0bdd66f — Kalshi 4.0 evidence research
+
+## Verified starting point
+
+The read-only Ed25519 DEMO authentication check passed in GitHub Actions run
+`52436211364` on `arena/d0bdd66f-savehumanity`. The stored secret was parsed as
+base64 PKCS#8 DER; authenticated `GET /portfolio/balance` returned HTTP 200.
+The sanitized result is in `auth_result.json` and issue `#317`.
+
+No orders were placed. No balance values, key IDs, private keys, signatures, or
+raw authentication payloads were persisted. The public `/exchange/status` request
+returned HTTP 410 (`read_endpoint_moved`), so it is not required for authentication.
+
+## Current work
+
+`sh_d0bdd66f/readonly_collect.py` is an isolated GET-only collector for live and
+historical DEMO market evidence. It authenticates before collection, refuses
+redirects and non-allowlisted paths, sanitizes credential-like fields, checkpoints
+each page, deduplicates records, and preserves boundary quotes without inventing
+midpoints. The matching Actions workflow writes only this research directory to
+the same session branch and uploads an artifact.
+
+## Evidence rules
+
+- Kalshi listing prices can lag; retain request and market-update timestamps.
+- Historical and live partitions must be labeled separately.
+- Kalshi `result`, `settlement_ts`, and rules fields are not independent official
+  settlement proof. External official sources must be joined and timestamped before
+  claiming verified settlement.
+- Page-cap truncation and request errors are limitations, not zero coverage.
+- No ROI, win-rate, drawdown, profitability, or composite ranking is claimed from
+  collection alone. Strategy simulations require frozen signals, thresholds,
+  market universe, settlement rules, and independent out-of-sample data.
+
+See `LIMITATIONS.md` and the run directories for current evidence and limitations.

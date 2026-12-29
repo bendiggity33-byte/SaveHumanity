@@ -1,0 +1,25 @@
+{
+  "session_branch": "arena/d0bdd66f-savehumanity",
+  "issue": 317,
+  "auth_actions_run_id": 52436211364,
+  "official_documentation": [
+    {
+      "url": "https://docs.kalshi.com/getting_started/api_keys",
+      "use": "Ed25519 PKCS#8 key format and timestamp_ms + METHOD + path signing"
+    },
+    {
+      "url": "https://docs.kalshi.com/api-reference/market/get-markets",
+      "use": "GET /markets filters, cursor pagination, dollar quote fields, caching limitation"
+    },
+    {
+      "url": "https://docs.kalshi.com/api-reference/market/get-series-list",
+      "use": "GET /series category, metadata, and settlement-source fields"
+    },
+    {
+      "url": "https://docs.kalshi.com/getting_started/historical_data",
+      "use": "live/historical partitions and cutoff provenance"
+    }
+  ],
+  "credential_material_recorded": false,
+  "orders_placed": 0
+}
