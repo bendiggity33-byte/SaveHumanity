@@ -59,11 +59,11 @@
       "unique_id": "sh-c0941ce4604a07c3"
     },
     {
-      "bytes": 1164,
+      "bytes": 1286,
       "logical_name": ".github/workflows/ci-diagnostic-1191d303.yml",
       "path": ".github/workflows/ci-diagnostic-1191d303.yml",
-      "sha256": "04a52db78855b1c7247fcf0d7d5d5ff4d54481d7e9bb3548b9eb6b4252784e15",
-      "unique_id": "sh-04a52db78855b1c7"
+      "sha256": "516ce12eb70bef3daff0a4e86c8d96892d5da08cb2abdaae3f6396817bb393f3",
+      "unique_id": "sh-516ce12eb70bef3d"
     },
     {
       "bytes": 970,

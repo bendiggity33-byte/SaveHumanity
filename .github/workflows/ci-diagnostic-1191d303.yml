@@ -1,6 +1,11 @@
 name: CI diagnostic 1191d303 (temporary)
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - arena/1191d303-savehumanity
+    paths:
+      - .github/workflows/ci-diagnostic-1191d303.yml
 permissions:
   contents: write
 jobs:
