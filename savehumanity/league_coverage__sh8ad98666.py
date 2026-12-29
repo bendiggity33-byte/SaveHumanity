@@ -286,6 +286,27 @@ def build_audit(db_path: str) -> dict:
                 "price_ticks": _tick_coverage(conn, league),
             }
         audit["opposing_side_same_event_trades"] = _opposing_side_events(conn)
+        audit["readiness"] = {}
+        for lg, m in audit["leagues"].items():
+            gates = m["validation_gates"]
+            failing = sorted([g for g, v in gates.items() if v["rate"] is not None and v["rate"] < 0.5],
+                             key=lambda g: gates[g]["rate"])
+            games_verified = sum(v for k, v in m["games"]["by_status"].items() if "verified=1" in k)
+            bets = m["signals"]["bet_summary"]["n"]
+            seed_share = 0.0
+            tot = m["signals"]["provenance_split"]["seed_tickers"]["n"] + m["signals"]["provenance_split"]["real_tickers"]["n"]
+            if tot:
+                seed_share = m["signals"]["provenance_split"]["seed_tickers"]["n"] / tot
+            audit["readiness"][lg] = {
+                "bet_signals": bets,
+                "two_sided_rate": m["markets"].get("two_sided_rate"),
+                "seed_signal_share": round(seed_share, 3),
+                "verified_games": games_verified,
+                "failing_gates": failing,
+                "verdict": "BET-ready" if (bets > 0 and games_verified > 0)
+                           else ("partial" if (bets > 0 or games_verified > 0)
+                                 else "blocked"),
+            }
         audit["elapsed_s"] = round(time.time() - started, 2)
         audit["provenance"] = (
             "Read-only audit of the stored canonical DB. Markets carry kalshi_demo provenance; "
@@ -333,6 +354,15 @@ def render_markdown(audit) -> str:
         out.append(f"| {s['league']} | {s['markets']:,} | "
                    f"{two_pct} | "
                    f"{s['signals']} ({s['bet']}/{s['reject']}) | {s['simulations']} | {s['games']} | {s['trades']} | {s['resolutions']} | {s['tick_rows']:,} | {m['price_ticks']['distinct_tickers']:,} |")
+    out.append("")
+    out.append("## Readiness verdict")
+    out.append("")
+    out.append("| League | Verdict | BET signals | Two-sided % | Seed share | Verified games | Failing gates |")
+    out.append("|---|---|---|---|---|---|---|")
+    for lg, r in audit["readiness"].items():
+        out.append(f"| {lg} | {r['verdict']} | {r['bet_signals']} | "
+                   f"{(r['two_sided_rate'] or 0)*100:.1f}% | {r['seed_signal_share']*100:.0f}% | "
+                   f"{r['verified_games']} | {', '.join(r['failing_gates']) or '—'} |")
     out.append("")
     out.append("## Per-league detail")
     for league in SPORT_LEAGUES:

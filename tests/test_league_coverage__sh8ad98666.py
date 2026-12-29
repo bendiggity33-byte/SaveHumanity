@@ -186,11 +186,26 @@ class TestLeagueCoverage(unittest.TestCase):
         self.assertEqual(nfl["price_ticks"]["n"], 2)
         self.assertEqual(nfl["price_ticks"]["distinct_tickers"], 1)
 
+    def test_readiness_verdict_structure(self):
+        audit = lc.build_audit(self.db)
+        self.assertIn("readiness", audit)
+        for league in ["NBA", "NFL", "NCAA Football", "NCAA Men's Basketball", "NCAA Women's Basketball"]:
+            r = audit["readiness"][league]
+            self.assertIn("verdict", r)
+            self.assertIn("bet_signals", r)
+            self.assertIn("failing_gates", r)
+            self.assertIn("verified_games", r)
+        # NFL fixture: 1 BET signal on real ticker, no verified games -> partial
+        self.assertEqual(audit["readiness"]["NFL"]["verdict"], "partial")
+        # NCAA Women's: 1 market row, nothing else -> blocked
+        self.assertEqual(audit["readiness"]["NCAA Women's Basketball"]["verdict"], "blocked")
+
     def test_report_renders_and_contains(self):
         audit = lc.build_audit(self.db)
         md = lc.render_markdown(audit)
         self.assertIn("Multi-league market-coverage", md)
         self.assertIn("NFL", md)
+        self.assertIn("Readiness verdict", md)
         self.assertIn("BET summary", md)
 
     def test_module_does_not_write_canonical_db(self):

@@ -1,7 +1,7 @@
 {
   "db_path": "/home/user/SaveHumanity/data/savehumanity.db",
-  "started_at": 1798512421.7085724,
-  "started_utc": "2026-12-29T02:47:01Z",
+  "started_at": 1798513003.4319084,
+  "started_utc": "2026-12-29T02:56:43Z",
   "leagues": {
     "NBA": {
       "markets": {
@@ -2557,6 +2557,61 @@
       ]
     }
   ],
-  "elapsed_s": 0.2,
+  "readiness": {
+    "NBA": {
+      "bet_signals": 19,
+      "two_sided_rate": 0.0605,
+      "seed_signal_share": 0.391,
+      "verified_games": 0,
+      "failing_gates": [
+        "RISK_LIMITS",
+        "EDGE_EV",
+        "LIQUIDITY"
+      ],
+      "verdict": "partial"
+    },
+    "NFL": {
+      "bet_signals": 0,
+      "two_sided_rate": 0.0803,
+      "seed_signal_share": 1.0,
+      "verified_games": 0,
+      "failing_gates": [
+        "AGREEMENT",
+        "EDGE_EV",
+        "PROVENANCE",
+        "RISK_LIMITS"
+      ],
+      "verdict": "blocked"
+    },
+    "NCAA Football": {
+      "bet_signals": 0,
+      "two_sided_rate": 0.0269,
+      "seed_signal_share": 0.0,
+      "verified_games": 0,
+      "failing_gates": [],
+      "verdict": "blocked"
+    },
+    "NCAA Men's Basketball": {
+      "bet_signals": 0,
+      "two_sided_rate": 0.009,
+      "seed_signal_share": 1.0,
+      "verified_games": 0,
+      "failing_gates": [
+        "EDGE_EV",
+        "PROVENANCE",
+        "RISK_LIMITS"
+      ],
+      "verdict": "blocked"
+    },
+    "NCAA Women's Basketball": {
+      "bet_signals": 0,
+      "two_sided_rate": 0.0,
+      "seed_signal_share": 0.0,
+      "verified_games": 0,
+      "failing_gates": [],
+      "verdict": "blocked"
+    }
+  },
+  "elapsed_s": 0.18,
   "provenance": "Read-only audit of the stored canonical DB. Markets carry kalshi_demo provenance; signals/simulations carry SEED provenance for NBA seed games (final=unverified). No live API calls were made; all numbers are frozen at the stored timestamps."
 }

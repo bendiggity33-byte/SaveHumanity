@@ -1,6 +1,6 @@
 # Multi-league market-coverage & readiness audit — sports universe
 
-_Session `arena/8ad98666-savehumanity` · generated 2026-12-29T02:47:01Z · read-only of `/home/user/SaveHumanity/data/savehumanity.db`_
+_Session `arena/8ad98666-savehumanity` · generated 2026-12-29T02:56:43Z · read-only of `/home/user/SaveHumanity/data/savehumanity.db`_
 
 ## Headline
 
@@ -11,6 +11,16 @@ _Session `arena/8ad98666-savehumanity` · generated 2026-12-29T02:47:01Z · read
 | NCAA Football | 633 | 2.7% | 0 (0/0) | 0 | 0 | 0 | 0 | 533 | 368 |
 | NCAA Men's Basketball | 664 | 0.9% | 14 (0/14) | 14 | 1 | 0 | 0 | 386 | 335 |
 | NCAA Women's Basketball | 631 | 0.0% | 0 (0/0) | 0 | 0 | 0 | 0 | 100 | 100 |
+
+## Readiness verdict
+
+| League | Verdict | BET signals | Two-sided % | Seed share | Verified games | Failing gates |
+|---|---|---|---|---|---|---|
+| NBA | partial | 19 | 6.0% | 39% | 0 | RISK_LIMITS, EDGE_EV, LIQUIDITY |
+| NFL | blocked | 0 | 8.0% | 100% | 0 | AGREEMENT, EDGE_EV, PROVENANCE, RISK_LIMITS |
+| NCAA Football | blocked | 0 | 2.7% | 0% | 0 | — |
+| NCAA Men's Basketball | blocked | 0 | 0.9% | 100% | 0 | EDGE_EV, PROVENANCE, RISK_LIMITS |
+| NCAA Women's Basketball | blocked | 0 | 0.0% | 0% | 0 | — |
 
 ## Per-league detail
 ### NBA
