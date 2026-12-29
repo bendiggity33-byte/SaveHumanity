@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — Kalshi 4.0 capture pack (1191d303)
 
-_Run `20261229T030119Z-d2e1384d12` · generated 2026-12-29T03:18:21.795716Z · session `arena/1191d303-savehumanity`._
+_Run `20261229T032101Z-1d77e1177c` · generated 2026-12-29T03:22:45.723488Z · session `arena/1191d303-savehumanity`._
 
 ## Safety and provenance
 
@@ -11,39 +11,35 @@ _Run `20261229T030119Z-d2e1384d12` · generated 2026-12-29T03:18:21.795716Z · s
 
 ## Capture inventory
 
-- Markets: **199997**; indexed events: **49383**; ESPN events: **67**; NWS periods: **70**.
+- Markets: **20000**; indexed events: **5157**; ESPN events: **67**; NWS periods: **70**.
 - Source errors: **0** (see manifest; failed feeds remain visible).
 - Kalshi pagination complete: **false**; if false, this is a bounded snapshot (page cap, cursor loop, or source error), not the full market universe.
 
 | Category group | Markets | Usable quotes | Settled | Mean YES mid | Mean spread |
 |---|---:|---:|---:|---:|---:|
-| Baseball | 171 | 0 | 0 | — | — |
-| Commodities | 2310 | 238 | 629 | 0.50072 | 0.91201 |
-| Companies | 9 | 0 | 0 | — | — |
-| Cricket | 106 | 0 | 10 | — | — |
-| Crypto | 62655 | 78 | 54533 | 0.50282 | 0.01949 |
-| Culture | 1343 | 3 | 0 | 0.48 | 0.84667 |
-| Economics | 11253 | 30 | 9712 | 0.47683 | 0.907 |
-| Esports | 3873 | 4 | 3557 | 0.5 | 0.05 |
-| Finance | 3369 | 234 | 0 | 0.52049 | 0.45808 |
-| Intl Basketball | 1356 | 0 | 1133 | — | — |
-| Intl Hockey | 90 | 0 | 0 | — | — |
-| Mentions | 44 | 4 | 9 | 0.52375 | 0.3775 |
-| Multivariate (MVE) | 37305 | 0 | 2482 | — | — |
-| NBA | 20644 | 805 | 10855 | 0.36478 | 0.03699 |
-| NCAA Football | 3262 | 23 | 198 | 0.48826 | 0.65739 |
-| NCAA Men's Basketball | 2884 | 25 | 501 | 0.538 | 0.0128 |
-| NCAA Women's Basketball | 1504 | 2 | 435 | 0.42 | 0.06 |
-| NFL | 16607 | 1278 | 10036 | 0.34171 | 0.0707 |
-| NHL | 3703 | 56 | 1858 | 0.12304 | 0.06036 |
-| Other | 19523 | 81 | 2280 | 0.40788 | 0.34283 |
-| Perps/Futures | 53 | 1 | 52 | 0.625 | 0.09 |
-| Politics | 772 | 11 | 9 | 0.33959 | 0.45555 |
-| Politics/Elections | 418 | 0 | 0 | — | — |
-| Soccer | 3579 | 37 | 531 | 0.37514 | 0.18703 |
-| Tech/Science | 121 | 3 | 0 | 0.52667 | 0.68 |
-| Tennis | 246 | 8 | 92 | 0.49938 | 0.02625 |
-| Weather | 2797 | 192 | 1088 | 0.4375 | 0.27203 |
+| Commodities | 45 | 7 | 0 | 0.5 | 0.9 |
+| Cricket | 22 | 0 | 0 | — | — |
+| Crypto | 773 | 0 | 773 | — | — |
+| Culture | 6 | 0 | 0 | — | — |
+| Economics | 6015 | 3 | 5520 | 0.46833 | 0.91667 |
+| Esports | 1281 | 4 | 1052 | 0.5 | 0.05 |
+| Intl Basketball | 203 | 0 | 162 | — | — |
+| Intl Hockey | 22 | 0 | 0 | — | — |
+| Mentions | 8 | 0 | 0 | — | — |
+| Multivariate (MVE) | 2359 | 0 | 537 | — | — |
+| NBA | 2375 | 529 | 7 | 0.36526 | 0.02367 |
+| NCAA Football | 211 | 0 | 30 | — | — |
+| NCAA Men's Basketball | 906 | 1 | 99 | 0.035 | 0.03 |
+| NCAA Women's Basketball | 579 | 0 | 94 | — | — |
+| NFL | 2578 | 120 | 0 | 0.26365 | 0.05517 |
+| NHL | 956 | 2 | 740 | 0.035 | 0.01 |
+| Other | 760 | 6 | 292 | 0.5 | 0.76 |
+| Perps/Futures | 19 | 0 | 18 | — | — |
+| Politics | 50 | 0 | 0 | — | — |
+| Politics/Elections | 19 | 0 | 0 | — | — |
+| Soccer | 150 | 0 | 27 | — | — |
+| Tennis | 8 | 0 | 0 | — | — |
+| Weather | 655 | 0 | 649 | — | — |
 
 ## ESPN event states
 
@@ -95,15 +91,15 @@ Status counts: `{"final": 14, "in_progress": 4, "scheduled": 49}`.
 
 ## Exploratory game-margin Monte Carlo (not a strategy)
 
-**1** exact matches; **0** eligible for trading. Mean |model−market|: `0.05425`; mean |MC−analytic|: `0.004143`.
+**0** exact matches; **0** eligible for trading. Mean |model−market|: `None`; mean |MC−analytic|: `None`.
 
 Exploratory Tier-B baseline only; not a validated strategy, full-game player model, or ROI estimate.
 
 | Event | ESPN avg home/away | Margin SD assumption | Simulated home win | Market complement avg | MC stderr |
 |---|---:|---:|---:|---:|---:|
-| PHI @ PHX (2026-12-30) | 111.9/111.0 | 12.0 | 0.5258 | 0.5800 | 0.0079 |
+| — | — | — | — | — | — |
 
-Skip reasons: `{"ambiguous_market_match": 29, "event_not_scheduled": 18, "missing_scoring_average": 6, "no_unique_exact_market_match": 10, "unusable_market_quote": 3}`.
+Skip reasons: `{"ambiguous_market_match": 23, "event_not_scheduled": 18, "missing_complementary_leg": 1, "missing_scoring_average": 6, "no_unique_exact_market_match": 16, "unusable_market_quote": 3}`.
 
 ## Suggestions & improvements / rejected opportunities
 
