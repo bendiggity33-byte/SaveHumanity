@@ -52,6 +52,14 @@ def _page(title, body, surface=None, extra_banner=""):
             f"<nav>{nav}</nav></header><main>{banner}{extra_banner}{body}</main></body></html>")
 
 
+class _RawHtml(str):
+    """HTML built by this module (inline SVG) that must reach the page raw.
+
+    Replaces a string-prefix test in _cell ('<svg'), which would have passed
+    any DB-derived string beginning with those characters through unescaped.
+    Only _sparkline_svg may construct this."""
+
+
 def _sparkline_svg(conn, ticker, width=140, height=36, max_points=60):
     """Inline SVG price-vs-time sparkline for one ticker (no JS deps).
 
@@ -77,7 +85,7 @@ def _sparkline_svg(conn, ticker, width=140, height=36, max_points=60):
     span = (hi - lo) or 0.01
     coords = " ".join(f"{i * width / (len(pts) - 1):.1f},{height - 2 - (p - lo) / span * (height - 4):.1f}"
                       for i, p in enumerate(pts))
-    return (f'<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+    return _RawHtml(f'<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
             f'style="background:#161b22;border:1px solid #30363d;border-radius:4px" '
             f'aria-label="price vs time {html.escape(str(ticker))}">'
             f'<polyline fill="none" stroke="#58a6ff" stroke-width="1.5" points="{coords}"/></svg>')
@@ -93,8 +101,11 @@ def _table(headers, data):
     # Cells built by this module's own helpers (inline SVG sparklines, numeric
     # content only) are inserted raw; everything else is escaped.
     def _cell(c):
-        s = str(c)
-        return s if s.startswith("<svg") else html.escape(s)
+        # Only this module's own _RawHtml cells (inline SVG) pass through raw;
+        # every other value — including one starting with '<svg' — is escaped.
+        if isinstance(c, _RawHtml):
+            return str(c)
+        return html.escape(str(c))
     trs = "".join("<tr>" + "".join(f"<td>{_cell(c)}</td>" for c in r) + "</tr>" for r in data)
     return f"<table><tr>{th}</tr>{trs}</table>"
 
@@ -272,11 +283,12 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
         roi = _roi_build(conn=conn)
         t = roi["totals"]
         import re as _re
+        # Escape BEFORE the **bold** substitution. The old order escaped only
+        # '&' (then patched entities back), so a literal '<' in the headline
+        # would have reached the page raw. '*' is untouched by html.escape,
+        # so legitimate output is unchanged.
         _headline_html = _re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>",
-                                 roi["headline"])
-        _headline_html = _headline_html.replace("&", "&amp;").replace(
-            "&amp;lt;", "&lt;").replace("&amp;gt;", "&gt;")
-        _headline_html = _headline_html.replace("&amp;#", "&#")
+                                 html.escape(roi["headline"]))
         roi_body += f"<p style='font-size:15px'>{_headline_html}</p>"
         def _roi_txt(v, signed=True):
             if v is None:

@@ -1,7 +1,9 @@
 # Runtime deps for both merged implementations (savehumanity/ and src/ trees).
 # The arena/814a7b9c pack also runs on the stdlib alone; cryptography enables
 # in-process Ed25519/RSA signing (openssl CLI fallback otherwise).
-cryptography>=42.0.0
-requests>=2.31.0
-websockets>=12.0
-pytest>=8.0.0
+# Upper bounds keep an untested future major release out of CI: bump a bound
+# deliberately, only after the suite passes on the new major locally.
+cryptography>=42.0.0,<52
+requests>=2.31.0,<3.1
+websockets>=12.0,<18
+pytest>=8.0.0,<10

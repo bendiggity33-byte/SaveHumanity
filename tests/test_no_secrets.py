@@ -28,6 +28,12 @@ REPO_WIDE_PATTERNS = [
 OWNED_PATTERNS = [
     re.compile(r"KALSHI_PRIVATE_KEY\s*=\s*['\"][^'\"]{20,}"),
 ]
+# Repo-wide assignment scan (added 2026-12-29): the owned-files pattern above
+# only polices this session's files, but a pasted-literal-env assignment is a
+# leak in ANY session's files. Documentation placeholders use the literal
+# '-----BEGIN PRIVATE KEY-----...' — skipped because a real key body never
+# contains '...' (dots are outside the base64 alphabet).
+ASSIGNMENT_RE = re.compile(r"KALSHI_PRIVATE_KEY\s*=\s*['\"]([^'\"]{20,})['\"]")
 
 
 def files():
@@ -101,3 +107,24 @@ def test_no_production_kalshi_hosts_in_code():
                 continue
             bad.append((str(p.relative_to(ROOT)), line.strip()[:100]))
     assert bad == [], f"non-demo Kalshi hosts referenced: {bad}"
+
+
+def test_no_kalshi_key_literal_assignments_repo_wide():
+    """Whole tree: no KALSHI_PRIVATE_KEY='...' literal assignment.
+
+    Keys enter only via environment variables / GitHub Actions secrets
+    (savehumanity/kalshi_client.py header). The sanctioned documentation
+    placeholders ('-----BEGIN PRIVATE KEY-----...') are skipped via the
+    '...' rule documented at ASSIGNMENT_RE.
+    """
+    hits = []
+    for p in files():
+        try:
+            text = p.read_text(errors="ignore")
+        except Exception:
+            continue
+        for m in ASSIGNMENT_RE.finditer(text):
+            if "..." in m.group(1):
+                continue
+            hits.append(str(p.relative_to(ROOT)))
+    assert hits == [], f"KALSHI_PRIVATE_KEY literal assignment committed: {sorted(set(hits))}"
