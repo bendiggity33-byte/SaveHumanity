@@ -57,6 +57,30 @@
   "Companies": {
    "calibration": {
     "additional_n_for_pm005": 356,
+    "diagnostics_non_binding": {
+     "H-C1_cluster_diff_brier": [
+      -0.18567,
+      -0.21263,
+      0.56903
+     ],
+     "H-C5_band_clusters": 2,
+     "H-C5_band_n": 14,
+     "H-C5_band_nonzero_volume_cluster_yes_minus_mid": [
+      0.905,
+      0.905,
+      0.905
+     ],
+     "H-C5_band_nonzero_volume_n": 1,
+     "H-C5_cluster_yes_minus_mid": [
+      -0.0421,
+      -0.115,
+      0.905
+     ],
+     "largest_cluster_share": 0.9655,
+     "n": 29,
+     "n_clusters": 2,
+     "zero_volume_share": 0.9655
+    },
     "entries_no_candle_60m": 0,
     "entries_not_two_sided_60m": 23,
     "entries_usable_by_horizon": {
@@ -204,6 +228,30 @@
   "Elections": {
    "calibration": {
     "additional_n_for_pm005": 374,
+    "diagnostics_non_binding": {
+     "H-C1_cluster_diff_brier": [
+      -0.17664,
+      -0.24924,
+      -0.03294
+     ],
+     "H-C5_band_clusters": 1,
+     "H-C5_band_n": 1,
+     "H-C5_band_nonzero_volume_cluster_yes_minus_mid": [
+      null,
+      null,
+      null
+     ],
+     "H-C5_band_nonzero_volume_n": 0,
+     "H-C5_cluster_yes_minus_mid": [
+      -0.045,
+      -0.045,
+      -0.045
+     ],
+     "largest_cluster_share": 0.1818,
+     "n": 11,
+     "n_clusters": 7,
+     "zero_volume_share": 0.4545
+    },
     "entries_no_candle_60m": 0,
     "entries_not_two_sided_60m": 16,
     "entries_usable_by_horizon": {
@@ -266,6 +314,30 @@
   "Entertainment": {
    "calibration": {
     "additional_n_for_pm005": 231,
+    "diagnostics_non_binding": {
+     "H-C1_cluster_diff_brier": [
+      0.08086,
+      -0.01506,
+      0.16799
+     ],
+     "H-C5_band_clusters": 23,
+     "H-C5_band_n": 44,
+     "H-C5_band_nonzero_volume_cluster_yes_minus_mid": [
+      0.4271,
+      0.181,
+      0.6454
+     ],
+     "H-C5_band_nonzero_volume_n": 28,
+     "H-C5_cluster_yes_minus_mid": [
+      0.4075,
+      0.1929,
+      0.5945
+     ],
+     "largest_cluster_share": 0.0779,
+     "n": 154,
+     "n_clusters": 41,
+     "zero_volume_share": 0.2792
+    },
     "entries_no_candle_60m": 0,
     "entries_not_two_sided_60m": 288,
     "entries_usable_by_horizon": {
@@ -485,6 +557,30 @@
   "Mentions": {
    "calibration": {
     "additional_n_for_pm005": 284,
+    "diagnostics_non_binding": {
+     "H-C1_cluster_diff_brier": [
+      -0.16034,
+      -0.19948,
+      -0.10933
+     ],
+     "H-C5_band_clusters": 9,
+     "H-C5_band_n": 38,
+     "H-C5_band_nonzero_volume_cluster_yes_minus_mid": [
+      -0.0878,
+      -0.1,
+      -0.0833
+     ],
+     "H-C5_band_nonzero_volume_n": 18,
+     "H-C5_cluster_yes_minus_mid": [
+      -0.0662,
+      -0.0939,
+      0.035
+     ],
+     "largest_cluster_share": 0.2178,
+     "n": 101,
+     "n_clusters": 10,
+     "zero_volume_share": 0.505
+    },
     "entries_no_candle_60m": 3,
     "entries_not_two_sided_60m": 42,
     "entries_usable_by_horizon": {
@@ -752,6 +848,30 @@
   "Politics": {
    "calibration": {
     "additional_n_for_pm005": 350,
+    "diagnostics_non_binding": {
+     "H-C1_cluster_diff_brier": [
+      -0.17297,
+      -0.23484,
+      -0.14217
+     ],
+     "H-C5_band_clusters": 7,
+     "H-C5_band_n": 7,
+     "H-C5_band_nonzero_volume_cluster_yes_minus_mid": [
+      null,
+      null,
+      null
+     ],
+     "H-C5_band_nonzero_volume_n": 0,
+     "H-C5_cluster_yes_minus_mid": [
+      -0.0986,
+      -0.12,
+      -0.0729
+     ],
+     "largest_cluster_share": 0.2286,
+     "n": 35,
+     "n_clusters": 13,
+     "zero_volume_share": 0.7429
+    },
     "entries_no_candle_60m": 0,
     "entries_not_two_sided_60m": 58,
     "entries_usable_by_horizon": {
@@ -830,6 +950,30 @@
   "Science and Technology": {
    "calibration": {
     "additional_n_for_pm005": 374,
+    "diagnostics_non_binding": {
+     "H-C1_cluster_diff_brier": [
+      -0.14914,
+      -0.24586,
+      0.10014
+     ],
+     "H-C5_band_clusters": 1,
+     "H-C5_band_n": 2,
+     "H-C5_band_nonzero_volume_cluster_yes_minus_mid": [
+      null,
+      null,
+      null
+     ],
+     "H-C5_band_nonzero_volume_n": 0,
+     "H-C5_cluster_yes_minus_mid": [
+      -0.0725,
+      -0.0725,
+      -0.0725
+     ],
+     "largest_cluster_share": 0.3636,
+     "n": 11,
+     "n_clusters": 6,
+     "zero_volume_share": 0.5455
+    },
     "entries_no_candle_60m": 0,
     "entries_not_two_sided_60m": 27,
     "entries_usable_by_horizon": {
@@ -943,7 +1087,7 @@
   ],
   "primary_horizon_min": 60
  },
- "generated_at_utc": "2026-12-29T02:57:08Z",
+ "generated_at_utc": "2026-12-29T02:59:22Z",
  "inputs": {
   "db": {
    "path": "data/savehumanity.db",
@@ -963,5 +1107,5 @@
   "settled_source_commit": "d81d96ab7210d401a5c5aad9a783f31eab27f3a0@actions-run-52436416725"
  },
  "out_of_scope_entries_excluded": 0,
- "prereg_id": "PREREG_cf88b81b_category_calibration"
+ "prereg_id": "PREREG_cf88b81b_category_calibration_v2_series_frame"
 }

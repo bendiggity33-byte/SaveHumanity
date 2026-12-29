@@ -49,6 +49,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 PREREG_ID = "PREREG_cf88b81b_category_calibration"
+PREREG_BY_FRAME = {
+    "v1_listing_capped_1M_volume_sorted": "PREREG_cf88b81b_category_calibration",
+    "v2_series_frame": "PREREG_cf88b81b_category_calibration_v2_series_frame",
+}
 MIN_N = 100
 MIN_TWO_SIDED_SHARE = 0.25
 MIN_N_LONGSHOT = 30
@@ -176,6 +180,36 @@ def bootstrap_mean_ci(values, resamples: int = BOOTSTRAP_RESAMPLES, seed: int = 
     lo = means[int(0.025 * resamples)]
     hi = means[min(resamples - 1, int(0.975 * resamples))]
     return (sum(values) / n, lo, hi)
+
+
+def cluster_bootstrap_mean_ci(cluster_sums: dict, resamples: int = BOOTSTRAP_RESAMPLES,
+                              seed: int = BOOTSTRAP_SEED):
+    """Cluster bootstrap: resample EVENTS (clusters), not rows.
+
+    cluster_sums: {cluster_id: (sum_of_values, count)}. Rows in the same event are
+    not independent (one settlement date, one underlying), so a row-level bootstrap
+    overstates precision. Returns (mean, lo, hi) or (None, None, None).
+    """
+    keys = list(cluster_sums.keys())
+    k = len(keys)
+    total_n = sum(cluster_sums[c][1] for c in keys)
+    if k == 0 or total_n == 0:
+        return (None, None, None)
+    total_s = sum(cluster_sums[c][0] for c in keys)
+    rng = random.Random(seed)
+    means = []
+    for _ in range(resamples):
+        s_, n_ = 0.0, 0
+        for _j in range(k):
+            c = keys[rng.randrange(k)]
+            s_ += cluster_sums[c][0]
+            n_ += cluster_sums[c][1]
+        means.append(s_ / n_ if n_ else float("nan"))
+    means = [m for m in means if m == m]
+    means.sort()
+    lo = means[int(0.025 * len(means))] if means else None
+    hi = means[min(len(means) - 1, int(0.975 * len(means)))] if means else None
+    return (total_s / total_n, lo, hi)
 
 
 def reliability_bins(mids, ys, n_bins: int = N_BINS):
@@ -403,6 +437,10 @@ def settled_calibration(entries: list[dict], markets: list[dict]) -> dict:
     not_two_sided = Counter()
     no_candle = Counter()
     rule_violations = Counter()
+    event_of = {}
+    for m in markets:
+        if m.get("ticker"):
+            event_of[m["ticker"]] = m.get("event_ticker") or ""
     sports_excluded = 0
     for e in entries:
         cat = canonical_category(e.get("category"))
@@ -429,7 +467,7 @@ def settled_calibration(entries: list[dict], markets: list[dict]) -> dict:
         if result not in ("yes", "no"):
             continue
         rows_by_cat[cat][h].append((e.get("ticker"), mid_of(bid, ask), 1 if result == "yes" else 0,
-                                    float(ask) - float(bid)))
+                                    float(ask) - float(bid), entry.get("candle_volume")))
 
     categories = sorted((set(rows_by_cat) | {c for c, _ in not_two_sided} | {c for c, _ in no_candle}
                          | set(settled_per_cat)) - {"OUT_OF_SCOPE"})
@@ -460,9 +498,11 @@ def settled_calibration(entries: list[dict], markets: list[dict]) -> dict:
             "H-C5": hypothesis_c5(mids, ys),
         }
         tight60 = sum(1 for r in primary if r[3] <= TIGHT_SPREAD_USD + 1e-12)
+        diag = _diagnostics(primary, event_of)
         report[cat] = {
             "settled_markets_listed": settled_per_cat.get(cat, 0),
             "usable_60m_spread_le_010_sensitivity": tight60,
+            "diagnostics_non_binding": diag,
             "tight_share_60m_sensitivity": round(tight60 / n60, 4) if n60 else None,
             "entries_usable_by_horizon": {str(h): len(by_h.get(h, [])) for h in HORIZONS},
             "entries_not_two_sided_60m": nts,
@@ -474,6 +514,67 @@ def settled_calibration(entries: list[dict], markets: list[dict]) -> dict:
             "hypotheses": hyps,
         }
     return report
+
+
+def _cluster_of(ticker: str, event_of: dict) -> str:
+    return event_of.get(ticker) or (ticker or "").rsplit("-", 1)[0]
+
+
+def _diagnostics(primary_rows: list, event_of: dict) -> dict:
+    """Non-binding checks on the 60m usable rows. They do NOT change any frozen verdict.
+
+    * n_clusters: distinct events among usable rows (effective sample for dependence).
+    * zero_volume_share: entries whose entry candle had no traded volume (thin quote).
+    * H-C1 / H-C5 re-estimated with a CLUSTER bootstrap (resample events).
+    * H-C5 band restricted to candles with traded volume > 0 (sensitivity).
+    """
+    n = len(primary_rows)
+    if n == 0:
+        return {"n": 0}
+    clusters = {}
+    for t, _mid, _y, _spr, _cv in primary_rows:
+        clusters.setdefault(_cluster_of(t, event_of), []).append(_mid)
+    zero_vol = sum(1 for r in primary_rows if not r[4])
+    # H-C1 cluster bootstrap on per-row Brier difference vs naive 0.5
+    c1 = defaultdict(lambda: [0.0, 0])
+    for t, mid, y, _spr, _cv in primary_rows:
+        c = _cluster_of(t, event_of)
+        c1[c][0] += ((mid - y) ** 2) - ((NAIVE - y) ** 2)
+        c1[c][1] += 1
+    c1_mean, c1_lo, c1_hi = cluster_bootstrap_mean_ci({k: tuple(v) for k, v in c1.items()})
+    # H-C5 cluster bootstrap on the longshot band
+    c5 = defaultdict(lambda: [0.0, 0])
+    band_nonzero = []
+    for t, mid, y, _spr, cv in primary_rows:
+        if LONGSHOT_BAND[0] <= mid <= LONGSHOT_BAND[1]:
+            c = _cluster_of(t, event_of)
+            c5[c][0] += (y - mid)
+            c5[c][1] += 1
+            if cv:
+                band_nonzero.append((t, mid, y))
+    c5_mean, c5_lo, c5_hi = cluster_bootstrap_mean_ci({k: tuple(v) for k, v in c5.items()})
+    band_clusters_nz = {}
+    for t, mid, y in band_nonzero:
+        c = _cluster_of(t, event_of)
+        band_clusters_nz.setdefault(c, [0.0, 0])
+        band_clusters_nz[c][0] += (y - mid)
+        band_clusters_nz[c][1] += 1
+    nz_mean, nz_lo, nz_hi = cluster_bootstrap_mean_ci({k: tuple(v) for k, v in band_clusters_nz.items()})
+
+    def _r(x, nd=4):
+        return None if x is None else round(x, nd)
+    return {
+        "n": n,
+        "n_clusters": len(clusters),
+        "largest_cluster_share": round(max(len(v) for v in clusters.values()) / n, 4),
+        "zero_volume_share": round(zero_vol / n, 4),
+        "H-C1_cluster_diff_brier": [_r(c1_mean, 5), _r(c1_lo, 5), _r(c1_hi, 5)],
+        "H-C5_band_n": sum(v[1] for v in c5.values()),
+        "H-C5_band_clusters": len(c5),
+        "H-C5_cluster_yes_minus_mid": [_r(c5_mean), _r(c5_lo), _r(c5_hi)],
+        "H-C5_band_nonzero_volume_n": len(band_nonzero),
+        "H-C5_band_nonzero_volume_cluster_yes_minus_mid": [_r(nz_mean), _r(nz_lo), _r(nz_hi)],
+    }
 
 
 def build_report(db_stats: dict, cal: dict, inputs: dict, settled_source_commit: str | None,
@@ -518,7 +619,7 @@ def render_markdown(rep: dict) -> str:
     L = []
     L.append("# Non-sports category research — auto tables (cf88b81b)")
     L.append("")
-    L.append(f"- Prereg: `{rep['prereg_id']}` (frozen before this run; see `strategies_prereg/`)")
+    L.append(f"- Prereg: `{rep.get('prereg_id', PREREG_ID)}` (frozen before this run; see `strategies_prereg/`)")
     L.append(f"- Generated (UTC): `{rep['generated_at_utc']}`")
     inp = rep["inputs"]
     L.append(f"- Stored DB: `{inp.get('db', {}).get('path', 'n/a')}` sha256 `{inp.get('db', {}).get('sha256', 'n/a')}`")
@@ -532,7 +633,7 @@ def render_markdown(rep: dict) -> str:
     L.append("")
     L.append("## 1. Coverage and tradability by category (DB + settled entries)")
     L.append("")
-    L.append("| Category | Runner block | Markets (DB) | Tickers w/ ticks | Two-sided tick share | Tight (<=$0.10) share, sensitivity | Median spread $ | Mid jumps >= $0.10 | Moves >= $0.10 | Resolved (DB) | Settled listed (#280) | Usable entries 60m | Two-sided share 60m | Tight share 60m, sensitivity | Status |")
+    L.append("| Category | Runner block | Markets (DB) | Tickers w/ ticks | Two-sided tick share | Tight (<=$0.10) share, sensitivity | Median spread $ | Mid jumps >= $0.10 | Moves >= $0.10 | Resolved (DB) | Settled listed (frame) | Usable entries 60m | Two-sided share 60m | Tight share 60m, sensitivity | Status |")
     L.append("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|")
     order = sorted(rep["categories"].items(), key=lambda kv: -((kv[1]["db"].get("markets") or 0)
                                                               + (kv[1]["calibration"].get("settled_markets_listed") or 0)))
@@ -582,7 +683,21 @@ def render_markdown(rep: dict) -> str:
         e = r["eligibility"]
         L.append(f"| {c} | {e['status']} | {'; '.join(e['reasons']) or 'all criteria met'} |")
     L.append("")
-    L.append("## 4. News-link status of >= $0.10 moves (DB)")
+    L.append("## 4. Non-binding diagnostics (do NOT change any frozen verdict above)")
+    L.append("")
+    L.append("| Category | n 60m | Clusters (events) | Largest cluster share | Zero-volume entry share | H-C1 diff Brier, cluster bootstrap | H-C5 band n / clusters | H-C5 yes-minus-mid, cluster bootstrap | H-C5 band, traded-volume only |")
+    L.append("|---|---:|---:|---:|---:|---|---|---|---|")
+    for c, r in order:
+        dg = (r["calibration"] or {}).get("diagnostics_non_binding") or {}
+        if not dg.get("n"):
+            continue
+        L.append("| {c} | {n} | {nc} | {lcs} | {zv} | {h1} | {b}/{bc} | {h5} | {h5nz} |".format(
+            c=c, n=dg["n"], nc=dg["n_clusters"], lcs=_fmt(dg["largest_cluster_share"]),
+            zv=_fmt(dg["zero_volume_share"]), h1=dg["H-C1_cluster_diff_brier"],
+            b=dg["H-C5_band_n"], bc=dg["H-C5_band_clusters"], h5=dg["H-C5_cluster_yes_minus_mid"],
+            h5nz=dg["H-C5_band_nonzero_volume_cluster_yes_minus_mid"]))
+    L.append("")
+    L.append("## 5. News-link status of >= $0.10 moves (DB)")
     L.append("")
     L.append("| Category | Moves >= $0.10 | News status counts |")
     L.append("|---|---:|---|")
@@ -609,6 +724,7 @@ def run(db_path: str, settled_dir: str | None, settled_source_commit: str | None
     else:
         cal = {}
     rep = build_report(db_stats, cal, inputs, settled_source_commit, generated_at)
+    rep["prereg_id"] = PREREG_BY_FRAME.get(frame_label, PREREG_ID)
     os.makedirs(os.path.dirname(out_json) or ".", exist_ok=True)
     with open(out_json, "w", encoding="utf-8") as fh:
         json.dump(rep, fh, indent=1, sort_keys=True)

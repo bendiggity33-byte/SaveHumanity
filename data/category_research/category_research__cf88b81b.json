@@ -823,7 +823,7 @@
    "rows": 21855,
    "sha256": "bd978a0026e307a6d1d0fde32cdd48e9c0bf8441f527ae195d5631858f34a1c6"
   },
-  "settled_frame": "v1_listing_capped_1M_volume_sorted (#280 branch arena/04453c81-savehumanity, run 52245687336 family)",
+  "settled_frame": "v1_listing_capped_1M_volume_sorted (#280 branch arena/04453c81-savehumanity; source run ID NOT verified, do not cite)",
   "settled_markets": {
    "path": "/tmp/sh280_in/settled_markets__sh04453c81.jsonl.gz",
    "rows": 93370,

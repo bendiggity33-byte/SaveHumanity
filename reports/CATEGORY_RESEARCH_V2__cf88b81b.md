@@ -1,7 +1,7 @@
 # Non-sports category research — auto tables (cf88b81b)
 
-- Prereg: `PREREG_cf88b81b_category_calibration` (frozen before this run; see `strategies_prereg/`)
-- Generated (UTC): `2026-12-29T02:57:08Z`
+- Prereg: `PREREG_cf88b81b_category_calibration_v2_series_frame` (frozen before this run; see `strategies_prereg/`)
+- Generated (UTC): `2026-12-29T02:59:22Z`
 - Stored DB: `data/savehumanity.db` sha256 `50cfeb7240e2d6e426c60284a8df283b91c6115cf6823e96e61389331fcc51fa`
 - Settled entries: rows 2400 sha256 `3d8c4717ea24d2531c338f63fb201d9fb046523e6ddd73d87f58e1f667683455`
 - Settled markets: rows 14822 sha256 `b1af647759ca846d5cb74a556448a66671fafb6a35e78961b7fb80233771c118`
@@ -11,7 +11,7 @@
 
 ## 1. Coverage and tradability by category (DB + settled entries)
 
-| Category | Runner block | Markets (DB) | Tickers w/ ticks | Two-sided tick share | Tight (<=$0.10) share, sensitivity | Median spread $ | Mid jumps >= $0.10 | Moves >= $0.10 | Resolved (DB) | Settled listed (#280) | Usable entries 60m | Two-sided share 60m | Tight share 60m, sensitivity | Status |
+| Category | Runner block | Markets (DB) | Tickers w/ ticks | Two-sided tick share | Tight (<=$0.10) share, sensitivity | Median spread $ | Mid jumps >= $0.10 | Moves >= $0.10 | Resolved (DB) | Settled listed (frame) | Usable entries 60m | Two-sided share 60m | Tight share 60m, sensitivity | Status |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | Entertainment | unverified_conservative | 0 | 0 | - | - | - | 0 | 0 | 0 | 8931 | 154 | 0.3484 | 0.8766 | RESEARCH_ONLY |
 | Crypto | not_documented | 3822 | 3723 | 0.0024 | 0.0000 | 0.9200 | 0 | 0 | 46 | 0 | 0 | - | - | RESEARCH_ONLY |
@@ -69,7 +69,18 @@
 | Perps/Futures | RESEARCH_ONLY | n_ok_60m=0<100; two_sided_share=None<0.25 |
 | Unknown | RESEARCH_ONLY | n_ok_60m=0<100; two_sided_share=None<0.25 |
 
-## 4. News-link status of >= $0.10 moves (DB)
+## 4. Non-binding diagnostics (do NOT change any frozen verdict above)
+
+| Category | n 60m | Clusters (events) | Largest cluster share | Zero-volume entry share | H-C1 diff Brier, cluster bootstrap | H-C5 band n / clusters | H-C5 yes-minus-mid, cluster bootstrap | H-C5 band, traded-volume only |
+|---|---:|---:|---:|---:|---|---|---|---|
+| Entertainment | 154 | 41 | 0.0779 | 0.2792 | [0.08086, -0.01506, 0.16799] | 44/23 | [0.4075, 0.1929, 0.5945] | [0.4271, 0.181, 0.6454] |
+| Science and Technology | 11 | 6 | 0.3636 | 0.5455 | [-0.14914, -0.24586, 0.10014] | 2/1 | [-0.0725, -0.0725, -0.0725] | [None, None, None] |
+| Mentions | 101 | 10 | 0.2178 | 0.5050 | [-0.16034, -0.19948, -0.10933] | 38/9 | [-0.0662, -0.0939, 0.035] | [-0.0878, -0.1, -0.0833] |
+| Elections | 11 | 7 | 0.1818 | 0.4545 | [-0.17664, -0.24924, -0.03294] | 1/1 | [-0.045, -0.045, -0.045] | [None, None, None] |
+| Politics | 35 | 13 | 0.2286 | 0.7429 | [-0.17297, -0.23484, -0.14217] | 7/7 | [-0.0986, -0.12, -0.0729] | [None, None, None] |
+| Companies | 29 | 2 | 0.9655 | 0.9655 | [-0.18567, -0.21263, 0.56903] | 14/2 | [-0.0421, -0.115, 0.905] | [0.905, 0.905, 0.905] |
+
+## 5. News-link status of >= $0.10 moves (DB)
 
 | Category | Moves >= $0.10 | News status counts |
 |---|---:|---|

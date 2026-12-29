@@ -330,3 +330,36 @@ def test_real_store_read_only_smoke():
     assert _sha(REAL_DB) == before
     assert isinstance(stats, dict) and stats
     assert "OUT_OF_SCOPE" not in stats
+
+
+def test_cluster_bootstrap_widens_vs_row_when_rows_are_dependent():
+    # One event with 50 rows all at +1, plus 10 events at 0. Row-level data looks
+    # precise; cluster-level data is what it is. Cluster CI must contain the cluster mean.
+    from savehumanity import category_research__cf88b81b as m
+    clusters = {"E0": (50.0, 50)}
+    for i in range(1, 11):
+        clusters[f"E{i}"] = (0.0, 1)
+    mean, lo, hi = m.cluster_bootstrap_mean_ci(clusters, resamples=500, seed=1)
+    assert abs(mean - (50.0 / 60.0)) < 1e-9
+    assert lo <= mean <= hi
+    assert hi - lo > 0
+
+
+def test_cluster_bootstrap_empty_returns_none():
+    from savehumanity import category_research__cf88b81b as m
+    assert m.cluster_bootstrap_mean_ci({}) == (None, None, None)
+
+
+def test_diagnostics_counts_clusters_and_zero_volume():
+    from savehumanity import category_research__cf88b81b as m
+    rows = [
+        ("A-1", 0.5, 1, 0.02, 10.0),
+        ("A-2", 0.4, 0, 0.02, 0.0),
+        ("B-1", 0.6, 1, 0.02, 5.0),
+    ]
+    event_of = {"A-1": "EV_A", "A-2": "EV_A", "B-1": "EV_B"}
+    d = m._diagnostics(rows, event_of)
+    assert d["n"] == 3
+    assert d["n_clusters"] == 2
+    assert abs(d["zero_volume_share"] - 1 / 3) < 1e-4
+    assert d["largest_cluster_share"] == round(2 / 3, 4)

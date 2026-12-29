@@ -1,0 +1,80 @@
+{
+  "prereg_id": "PREREG_cf88b81b_category_calibration_v3_census_cluster",
+  "supersedes": [
+    "PREREG_cf88b81b_category_calibration (v1, listing frame)",
+    "PREREG_cf88b81b_category_calibration_v2_series_frame (v2, capped at 800 candles)"
+  ],
+  "session": "arena/cf88b81b-savehumanity",
+  "issue": "https://github.com/bendiggity33-byte/SaveHumanity/issues/302",
+  "frozen_at_utc": "2026-12-29T02:58:43Z",
+  "status": "FROZEN BEFORE THE v3 CENSUS RUN. Written AFTER the v2 run was inspected: v2 diagnostics showed (a) pseudo-replication (rows cluster in events), (b) zero-volume 'two-sided' entry quotes, (c) a single-event dominance in Mentions and Companies. v3 fixes those in the inference and the tradability rule. Do not edit after the run; any further change needs a v4 file.",
+  "sampling_frame": "Identical to v2: the 149 series from the public probe snapshot (run 52198597542), per-category top 25.",
+  "candle_request_policy": {
+    "rule": "CENSUS. Request candlesticks for EVERY settled market in the frame with result in {yes,no} and volume > 0. No volume-ordered cap.",
+    "safety_cap": 6000,
+    "rationale": "v2 capped at 800 volume-ordered markets and left 3,033 traded markets unrequested. A census removes cap-driven selection. The safety cap is a runaway guard only; if it binds, the run is INVALID for v3 and must be reported as such.",
+    "entry_rule": "Same as v1/v2: last candle ending at or before close minus horizon (15, 60, 1440 min); executable YES quotes yes_bid/yes_ask close; status ok only if 0 < bid <= ask < 1."
+  },
+  "constants_inherited": true,
+  "primary_horizon_min": 60,
+  "inference_change": {
+    "v1_v2": "row-level bootstrap (2000 resamples, seed 20261229)",
+    "v3": "CLUSTER bootstrap: resample EVENTS (event_ticker, fallback ticker prefix), 2000 resamples, seed 20261229. Rows within one event share a settlement date and an underlying and are not independent. Row-level Wilson bins (H-C2) are reported unchanged and labelled row-level."
+  },
+  "eligibility_v3": {
+    "rule": "ELIGIBLE_FOR_STRATEGY_TEST only if ALL hold: (a) not in documented_runner_block (unchanged); (b) n_ok_60m >= 100 rows; (c) n_clusters_60m >= 10; (d) two_sided_share_60m >= 0.25 (unchanged definition); (e) TRADED two-sided share >= 0.25, where traded share = count(ok rows with entry candle volume > 0) / (ok + not_two_sided rows with a candle) at 60m.",
+    "why_e": "v2 showed 50-97% of 'two-sided' entries sat in zero-volume candles, so a two-sided book alone does not make a price executable."
+  },
+  "hypotheses": [
+    {
+      "id": "H-C1",
+      "statement": "Entry mid is more informative than the naive 0.5: Brier(mid) < Brier(0.5) per eligible category.",
+      "test": "Per-row Brier difference; CLUSTER bootstrap 95% CI must lie entirely below 0 at n >= 100 rows and >= 10 clusters.",
+      "falsified_if": "mean >= 0, or CI includes 0."
+    },
+    {
+      "id": "H-C2",
+      "statement": "Entry mids are calibrated: |mean(mid) - mean(y)| <= 0.05 per category at n >= 100.",
+      "test": "Gap on rows (point estimate); populated bins (n >= 10) use row-level Wilson CIs, labelled as such.",
+      "falsified_if": "gap > 0.05 or a populated bin whose Wilson CI excludes its mean mid."
+    },
+    {
+      "id": "H-C3",
+      "statement": "Brier(15m) < Brier(60m) < Brier(1440m) on the common market set, n >= 100.",
+      "test": "Unchanged from v1.",
+      "falsified_if": "ordering fails."
+    },
+    {
+      "id": "H-C4",
+      "statement": "Two-sided share at 60m >= 0.25 per category (unchanged definition).",
+      "test": "Unchanged from v1.",
+      "falsified_if": "share < 0.25."
+    },
+    {
+      "id": "H-C5",
+      "statement": "Longshot bias: in the [0.03, 0.15] band, yes-rate minus mean mid is below zero.",
+      "test": "CLUSTER bootstrap CI of (y - mid) over band rows; need >= 30 band rows and >= 5 band clusters.",
+      "falsified_if": "CI includes 0 or is above 0."
+    },
+    {
+      "id": "H-C6",
+      "statement": "Thin quotes miscalibrate more: mean |y - mid| at 60m is larger on zero-volume entry candles than on traded-volume candles, per category.",
+      "test": "Two cluster-bootstrap CIs of mean |y - mid| (zero-volume group, traded group). SUPPORTED only if the zero-volume CI lies entirely above the traded CI. Each group needs >= 30 rows and >= 5 clusters.",
+      "falsified_if": "CIs overlap or the order is reversed."
+    }
+  ],
+  "decision_rules": {
+    "insufficient": "Below any required n or cluster count, the hypothesis is INSUFFICIENT_N with the shortfall reported. No conclusion.",
+    "no_rescue": "A failed or INSUFFICIENT hypothesis is never re-tested on another horizon, band, or subset. A new prereg is required.",
+    "entertainment_kxrt_rule": "Series-level results are reported for any series with > 10 usable rows. A category verdict built on one series is labelled SINGLE_SERIES and cannot make the category eligible.",
+    "gross_of_fees": "Returns and PnL are gross of fees. The fee schedule is not verified here."
+  },
+  "known_limitations": [
+    "Demo venue: demo prices may not reflect production price formation.",
+    "Top-25-series frame per category, not a census of all non-sports series.",
+    "Listing is per series; settled markets settled before the listing window are included as listed.",
+    "The naive-0.5 benchmark in H-C1 is weak where outcomes are mostly NO; a stronger benchmark (for example a leave-one-event-out base rate) is not in v3 and is proposed for v4.",
+    "Candlestick granularity differs by market life (1-min vs 60-min); H-C3 is reported with granularity.",
+    "Settlement rules and time alignment of KXRT-style score ladders are NOT verified here; see the flagged anomaly in the analysis."
+  ]
+}

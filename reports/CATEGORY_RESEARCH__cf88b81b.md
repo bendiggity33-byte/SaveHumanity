@@ -6,7 +6,7 @@
 - Settled entries: rows 21855 sha256 `bd978a0026e307a6d1d0fde32cdd48e9c0bf8441f527ae195d5631858f34a1c6`
 - Settled markets: rows 93370 sha256 `d6aaf3e646ea17ab62fa3f406124dc761bf4a0c501dc2684489dc9d52d426e81`
 - Settled source commit: `5e901ebb8625831a900e558d0dbb65d52ac1c914`
-- Settled sampling frame: `v1_listing_capped_1M_volume_sorted (#280 branch arena/04453c81-savehumanity, run 52245687336 family)`
+- Settled sampling frame: `v1_listing_capped_1M_volume_sorted (#280 branch arena/04453c81-savehumanity; source run ID NOT verified, do not cite)`
 - All PnL / returns are gross of fees. Demo venue. No orders placed by this analysis.
 
 ## 1. Coverage and tradability by category (DB + settled entries)
