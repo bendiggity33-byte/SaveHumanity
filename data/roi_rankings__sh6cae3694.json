@@ -2,12 +2,12 @@
   "report": "ROI_ANALYSIS",
   "generator": "savehumanity.roi_rank__sh6cae3694",
   "spec_note": "content-addressed; --check recomputes from the committed databases and compares payload_sha256",
-  "ran_at_epoch": 1798526326.1205559,
-  "ran_at_iso": "2026-12-29T06:38:46Z",
+  "ran_at_epoch": 1798527602.8178859,
+  "ran_at_iso": "2026-12-29T07:00:02Z",
   "fee_rate_assumed": 0.07,
   "fee_label": "ASSUMED (price*(1-price) per contract); not verified vs live fee schedule",
   "db_path": "data/savehumanity.db",
-  "db_sha256": "6c7b0436e99681fea171aed4271c70af4e1953e6f4078447615d07d68f25328d",
+  "db_sha256": "ad244c42f605ffca1bc0e85e43568d6bd6fc9d5a57dd838077bdacb282446f6b",
   "finals_path": "data/savehumanity.sqlite3",
   "finals_sha256": "4627bd75b8dfa680bc09482088b6e1d3a3d5d6c24013fa17b455f591e4fdbd33",
   "sources": [
@@ -15,44 +15,44 @@
     "finals"
   ],
   "counts": {
-    "signals_total": 297,
-    "seed_excluded": 120,
-    "settled": 51,
-    "unresolved_no_evidence": 126
+    "signals_total": 351,
+    "seed_excluded": 128,
+    "settled": 63,
+    "unresolved_no_evidence": 160
   },
-  "distinct_settled_games": 14,
-  "distinct_settled_tickers": 27,
-  "wins": 25,
+  "distinct_settled_games": 16,
+  "distinct_settled_tickers": 31,
+  "wins": 31,
   "headline": {
-    "recorded_trades_n": 2,
-    "recorded_cost_usd": 4.84,
-    "recorded_pnl_usd": -0.59,
-    "recorded_roi_pct": -12.19,
-    "hold_to_settlement_n": 9,
-    "hold_to_settlement_wins": 4,
-    "hold_to_settlement_net_usd": 4.69,
+    "recorded_trades_n": 5,
+    "recorded_cost_usd": 14.71,
+    "recorded_pnl_usd": 5.95,
+    "recorded_roi_pct": 40.45,
+    "hold_to_settlement_n": 12,
+    "hold_to_settlement_wins": 5,
+    "hold_to_settlement_net_usd": 8.52,
     "stored_bet": {
-      "n": 10,
-      "staked": 10,
-      "win_rate": 0.4,
-      "cost_usd": 23.7,
-      "net_pnl_usd": 2.13,
-      "roi_pct": 9.01,
-      "n_bets": 10
+      "n": 12,
+      "staked": 12,
+      "win_rate": 0.4167,
+      "cost_usd": 30.91,
+      "net_pnl_usd": 8.57,
+      "roi_pct": 27.74,
+      "n_bets": 12
     },
     "all_settled_ladder": {
-      "n": 51,
-      "staked": 20,
-      "win_rate": 0.4902,
-      "cost_usd": 47.22,
-      "net_pnl_usd": 8.59,
-      "roi_pct": 18.19,
-      "n_bets": 20
+      "n": 63,
+      "staked": 24,
+      "win_rate": 0.4921,
+      "cost_usd": 61.73,
+      "net_pnl_usd": 7.34,
+      "roi_pct": 11.9,
+      "n_bets": 24
     },
-    "one_contract_net_total_usd": -1.33,
-    "ladder_all_cost_usd": 47.22,
-    "ladder_all_net_usd": 8.59,
-    "ladder_all_roi_pct": 18.19
+    "one_contract_net_total_usd": -1.65,
+    "ladder_all_cost_usd": 61.73,
+    "ladder_all_net_usd": 7.34,
+    "ladder_all_roi_pct": 11.9
   },
   "settled_signals": [
     {
@@ -143,6 +143,35 @@
       "category": "NBA"
     },
     {
+      "signal_id": 202,
+      "ts": 1798441936.163833,
+      "date": "2026-12-28",
+      "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "side": "yes",
+      "decision": "BET",
+      "model_prob": 0.4046,
+      "price_usd": 0.35,
+      "win": true,
+      "source": "S1_kalshi_resolution",
+      "gates_passed": 9,
+      "one_contract_net_usd": 0.6341,
+      "one_contract_roi_pct": 181.16,
+      "ladder": {
+        "contracts": 14,
+        "units": 0.5,
+        "tier": "Medium",
+        "limit_price_usd": 0.35,
+        "cost_usd": 4.9,
+        "gross_pnl_usd": 9.1,
+        "fee_usd": 0.223,
+        "net_pnl_usd": 8.8771,
+        "roi_pct": 181.17
+      },
+      "rank": 4,
+      "category": "NBA"
+    },
+    {
       "signal_id": 103,
       "ts": 1798245921.7691622,
       "date": "2026-12-26",
@@ -168,7 +197,7 @@
         "net_pnl_usd": 4.4385,
         "roi_pct": 181.16
       },
-      "rank": 4,
+      "rank": 5,
       "category": "NBA"
     },
     {
@@ -197,7 +226,7 @@
         "net_pnl_usd": 4.4385,
         "roi_pct": 181.16
       },
-      "rank": 5,
+      "rank": 6,
       "category": "NBA"
     },
     {
@@ -226,7 +255,7 @@
         "net_pnl_usd": 3.6821,
         "roi_pct": 165.86
       },
-      "rank": 6,
+      "rank": 7,
       "category": "NBA"
     },
     {
@@ -255,7 +284,7 @@
         "net_pnl_usd": 3.5601,
         "roi_pct": 152.14
       },
-      "rank": 7,
+      "rank": 8,
       "category": "NBA"
     },
     {
@@ -284,7 +313,7 @@
         "net_pnl_usd": 1.6118,
         "roi_pct": 69.47
       },
-      "rank": 8,
+      "rank": 9,
       "category": "NBA"
     },
     {
@@ -313,7 +342,7 @@
         "net_pnl_usd": 1.5328,
         "roi_pct": 63.87
       },
-      "rank": 9,
+      "rank": 10,
       "category": "NBA"
     },
     {
@@ -342,7 +371,7 @@
         "net_pnl_usd": -2.2358,
         "roi_pct": -103.99
       },
-      "rank": 10,
+      "rank": 11,
       "category": "NBA"
     },
     {
@@ -371,7 +400,7 @@
         "net_pnl_usd": -2.2358,
         "roi_pct": -103.99
       },
-      "rank": 11,
+      "rank": 12,
       "category": "NBA"
     },
     {
@@ -400,7 +429,7 @@
         "net_pnl_usd": -2.5616,
         "roi_pct": -104.13
       },
-      "rank": 12,
+      "rank": 13,
       "category": "NBA"
     },
     {
@@ -429,7 +458,7 @@
         "net_pnl_usd": -2.2568,
         "roi_pct": -104.48
       },
-      "rank": 13,
+      "rank": 14,
       "category": "NBA"
     },
     {
@@ -458,7 +487,7 @@
         "net_pnl_usd": -2.4353,
         "roi_pct": -104.97
       },
-      "rank": 14,
+      "rank": 15,
       "category": "NBA"
     },
     {
@@ -487,7 +516,7 @@
         "net_pnl_usd": -2.4353,
         "roi_pct": -104.97
       },
-      "rank": 15,
+      "rank": 16,
       "category": "NBA"
     },
     {
@@ -516,7 +545,7 @@
         "net_pnl_usd": -2.5542,
         "roi_pct": -105.11
       },
-      "rank": 16,
+      "rank": 17,
       "category": "NBA"
     },
     {
@@ -545,7 +574,7 @@
         "net_pnl_usd": -2.5542,
         "roi_pct": -105.11
       },
-      "rank": 17,
+      "rank": 18,
       "category": "NBA"
     },
     {
@@ -574,7 +603,7 @@
         "net_pnl_usd": -2.6313,
         "roi_pct": -105.25
       },
-      "rank": 18,
+      "rank": 19,
       "category": "NBA"
     },
     {
@@ -603,7 +632,94 @@
         "net_pnl_usd": -2.6313,
         "roi_pct": -105.25
       },
-      "rank": 19,
+      "rank": 20,
+      "category": "NBA"
+    },
+    {
+      "signal_id": 160,
+      "ts": 1798272477.188204,
+      "date": "2026-12-26",
+      "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "decision": "REJECT",
+      "model_prob": 0.3436,
+      "price_usd": 0.25,
+      "win": false,
+      "source": "S1_kalshi_resolution",
+      "gates_passed": 8,
+      "one_contract_net_usd": -0.2631,
+      "one_contract_roi_pct": -105.25,
+      "ladder": {
+        "contracts": 10,
+        "units": 0.25,
+        "tier": "Low",
+        "limit_price_usd": 0.25,
+        "cost_usd": 2.5,
+        "gross_pnl_usd": -2.5,
+        "fee_usd": 0.1313,
+        "net_pnl_usd": -2.6313,
+        "roi_pct": -105.25
+      },
+      "rank": 21,
+      "category": "NBA"
+    },
+    {
+      "signal_id": 204,
+      "ts": 1798441936.2958126,
+      "date": "2026-12-28",
+      "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "side": "yes",
+      "decision": "REJECT",
+      "model_prob": 0.3447,
+      "price_usd": 0.24,
+      "win": false,
+      "source": "S1_kalshi_resolution",
+      "gates_passed": 8,
+      "one_contract_net_usd": -0.2528,
+      "one_contract_roi_pct": -105.32,
+      "ladder": {
+        "contracts": 20,
+        "units": 0.5,
+        "tier": "Medium",
+        "limit_price_usd": 0.24,
+        "cost_usd": 4.8,
+        "gross_pnl_usd": -4.8,
+        "fee_usd": 0.2554,
+        "net_pnl_usd": -5.0554,
+        "roi_pct": -105.32
+      },
+      "rank": 22,
+      "category": "NBA"
+    },
+    {
+      "signal_id": 110,
+      "ts": 1798245921.869183,
+      "date": "2026-12-26",
+      "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "decision": "BET",
+      "model_prob": 0.3236,
+      "price_usd": 0.21,
+      "win": false,
+      "source": "S1_kalshi_resolution",
+      "gates_passed": 9,
+      "one_contract_net_usd": -0.2216,
+      "one_contract_roi_pct": -105.53,
+      "ladder": {
+        "contracts": 11,
+        "units": 0.25,
+        "tier": "Low",
+        "limit_price_usd": 0.21,
+        "cost_usd": 2.31,
+        "gross_pnl_usd": -2.31,
+        "fee_usd": 0.1277,
+        "net_pnl_usd": -2.4377,
+        "roi_pct": -105.53
+      },
+      "rank": 23,
       "category": "NBA"
     },
     {
@@ -632,7 +748,7 @@
         "net_pnl_usd": -2.6715,
         "roi_pct": -106.86
       },
-      "rank": 20,
+      "rank": 24,
       "category": "NBA"
     },
     {
@@ -651,7 +767,7 @@
       "one_contract_net_usd": -0.6365,
       "one_contract_roi_pct": -102.66,
       "ladder": null,
-      "rank": 21,
+      "rank": 25,
       "category": "NBA"
     },
     {
@@ -670,7 +786,7 @@
       "one_contract_net_usd": 0.3341,
       "one_contract_roi_pct": 51.4,
       "ladder": null,
-      "rank": 22,
+      "rank": 26,
       "category": "NBA"
     },
     {
@@ -689,7 +805,7 @@
       "one_contract_net_usd": 0.208,
       "one_contract_roi_pct": 26.67,
       "ladder": null,
-      "rank": 23,
+      "rank": 27,
       "category": "NBA"
     },
     {
@@ -708,7 +824,7 @@
       "one_contract_net_usd": -0.6561,
       "one_contract_roi_pct": -102.52,
       "ladder": null,
-      "rank": 24,
+      "rank": 28,
       "category": "NBA"
     },
     {
@@ -727,7 +843,7 @@
       "one_contract_net_usd": 0.3931,
       "one_contract_roi_pct": 66.62,
       "ladder": null,
-      "rank": 25,
+      "rank": 29,
       "category": "NBA"
     },
     {
@@ -746,7 +862,7 @@
       "one_contract_net_usd": -0.4572,
       "one_contract_roi_pct": -103.92,
       "ladder": null,
-      "rank": 26,
+      "rank": 30,
       "category": "NBA"
     },
     {
@@ -765,7 +881,7 @@
       "one_contract_net_usd": -0.3863,
       "one_contract_roi_pct": -104.41,
       "ladder": null,
-      "rank": 27,
+      "rank": 31,
       "category": "NBA"
     },
     {
@@ -784,7 +900,7 @@
       "one_contract_net_usd": 0.3243,
       "one_contract_roi_pct": 49.14,
       "ladder": null,
-      "rank": 28,
+      "rank": 32,
       "category": "NBA"
     },
     {
@@ -803,7 +919,7 @@
       "one_contract_net_usd": -0.4572,
       "one_contract_roi_pct": -103.92,
       "ladder": null,
-      "rank": 29,
+      "rank": 33,
       "category": "NBA"
     },
     {
@@ -822,7 +938,7 @@
       "one_contract_net_usd": 0.4029,
       "one_contract_roi_pct": 69.47,
       "ladder": null,
-      "rank": 30,
+      "rank": 34,
       "category": "NBA"
     },
     {
@@ -841,7 +957,7 @@
       "one_contract_net_usd": -0.4472,
       "one_contract_roi_pct": -103.99,
       "ladder": null,
-      "rank": 31,
+      "rank": 35,
       "category": "NBA"
     },
     {
@@ -860,7 +976,7 @@
       "one_contract_net_usd": 0.3635,
       "one_contract_roi_pct": 58.63,
       "ladder": null,
-      "rank": 32,
+      "rank": 36,
       "category": "NBA"
     },
     {
@@ -879,7 +995,7 @@
       "one_contract_net_usd": 0.2369,
       "one_contract_roi_pct": 31.58,
       "ladder": null,
-      "rank": 33,
+      "rank": 37,
       "category": "NBA"
     },
     {
@@ -898,7 +1014,7 @@
       "one_contract_net_usd": -0.6855,
       "one_contract_roi_pct": -102.31,
       "ladder": null,
-      "rank": 34,
+      "rank": 38,
       "category": "NBA"
     },
     {
@@ -917,7 +1033,7 @@
       "one_contract_net_usd": 0.2272,
       "one_contract_roi_pct": 29.9,
       "ladder": null,
-      "rank": 35,
+      "rank": 39,
       "category": "NBA"
     },
     {
@@ -936,7 +1052,64 @@
       "one_contract_net_usd": -0.7341,
       "one_contract_roi_pct": -101.96,
       "ladder": null,
-      "rank": 36,
+      "rank": 40,
+      "category": "NBA"
+    },
+    {
+      "signal_id": 108,
+      "ts": 1798245921.851503,
+      "date": "2026-12-26",
+      "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "decision": "REJECT",
+      "model_prob": 0.449,
+      "price_usd": 0.47,
+      "win": true,
+      "source": "S1_kalshi_resolution",
+      "gates_passed": 7,
+      "one_contract_net_usd": 0.5126,
+      "one_contract_roi_pct": 109.06,
+      "ladder": null,
+      "rank": 41,
+      "category": "NBA"
+    },
+    {
+      "signal_id": 109,
+      "ts": 1798245921.859818,
+      "date": "2026-12-26",
+      "ticker": "KXNBAGAME-26DEC28MINDEN-DEN",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "decision": "REJECT",
+      "model_prob": 0.5251,
+      "price_usd": 0.58,
+      "win": false,
+      "source": "S1_kalshi_resolution",
+      "gates_passed": 8,
+      "one_contract_net_usd": -0.5971,
+      "one_contract_roi_pct": -102.94,
+      "ladder": null,
+      "rank": 42,
+      "category": "NBA"
+    },
+    {
+      "signal_id": 111,
+      "ts": 1798245921.89198,
+      "date": "2026-12-26",
+      "ticker": "KXNBAGAME-26DEC28CLEBOS-BOS",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "decision": "REJECT",
+      "model_prob": 0.6656,
+      "price_usd": 0.81,
+      "win": true,
+      "source": "S1_kalshi_resolution",
+      "gates_passed": 7,
+      "one_contract_net_usd": 0.1792,
+      "one_contract_roi_pct": 22.13,
+      "ladder": null,
+      "rank": 43,
       "category": "NBA"
     },
     {
@@ -955,7 +1128,7 @@
       "one_contract_net_usd": 0.3832,
       "one_contract_roi_pct": 63.87,
       "ladder": null,
-      "rank": 37,
+      "rank": 44,
       "category": "NBA"
     },
     {
@@ -974,7 +1147,7 @@
       "one_contract_net_usd": 0.2272,
       "one_contract_roi_pct": 29.9,
       "ladder": null,
-      "rank": 38,
+      "rank": 45,
       "category": "NBA"
     },
     {
@@ -993,7 +1166,7 @@
       "one_contract_net_usd": -0.6757,
       "one_contract_roi_pct": -102.38,
       "ladder": null,
-      "rank": 39,
+      "rank": 46,
       "category": "NBA"
     },
     {
@@ -1012,7 +1185,7 @@
       "one_contract_net_usd": 0.3832,
       "one_contract_roi_pct": 63.87,
       "ladder": null,
-      "rank": 40,
+      "rank": 47,
       "category": "NBA"
     },
     {
@@ -1031,7 +1204,7 @@
       "one_contract_net_usd": -0.4269,
       "one_contract_roi_pct": -104.13,
       "ladder": null,
-      "rank": 41,
+      "rank": 48,
       "category": "NBA"
     },
     {
@@ -1050,7 +1223,7 @@
       "one_contract_net_usd": -0.3455,
       "one_contract_roi_pct": -104.69,
       "ladder": null,
-      "rank": 42,
+      "rank": 49,
       "category": "NBA"
     },
     {
@@ -1069,7 +1242,7 @@
       "one_contract_net_usd": 0.3048,
       "one_contract_roi_pct": 44.82,
       "ladder": null,
-      "rank": 43,
+      "rank": 50,
       "category": "NBA"
     },
     {
@@ -1088,7 +1261,7 @@
       "one_contract_net_usd": -0.4572,
       "one_contract_roi_pct": -103.92,
       "ladder": null,
-      "rank": 44,
+      "rank": 51,
       "category": "NBA"
     },
     {
@@ -1107,7 +1280,7 @@
       "one_contract_net_usd": 0.3931,
       "one_contract_roi_pct": 66.62,
       "ladder": null,
-      "rank": 45,
+      "rank": 52,
       "category": "NBA"
     },
     {
@@ -1126,7 +1299,7 @@
       "one_contract_net_usd": -0.4168,
       "one_contract_roi_pct": -104.2,
       "ladder": null,
-      "rank": 46,
+      "rank": 53,
       "category": "NBA"
     },
     {
@@ -1145,7 +1318,7 @@
       "one_contract_net_usd": 0.3537,
       "one_contract_roi_pct": 56.14,
       "ladder": null,
-      "rank": 47,
+      "rank": 54,
       "category": "NBA"
     },
     {
@@ -1164,7 +1337,7 @@
       "one_contract_net_usd": 0.2369,
       "one_contract_roi_pct": 31.58,
       "ladder": null,
-      "rank": 48,
+      "rank": 55,
       "category": "NBA"
     },
     {
@@ -1183,7 +1356,7 @@
       "one_contract_net_usd": -0.7244,
       "one_contract_roi_pct": -102.03,
       "ladder": null,
-      "rank": 49,
+      "rank": 56,
       "category": "NBA"
     },
     {
@@ -1202,7 +1375,7 @@
       "one_contract_net_usd": 0.2369,
       "one_contract_roi_pct": 31.58,
       "ladder": null,
-      "rank": 50,
+      "rank": 57,
       "category": "NBA"
     },
     {
@@ -1221,46 +1394,132 @@
       "one_contract_net_usd": -0.7341,
       "one_contract_roi_pct": -101.96,
       "ladder": null,
-      "rank": 51,
+      "rank": 58,
+      "category": "NBA"
+    },
+    {
+      "signal_id": 158,
+      "ts": 1798272477.166812,
+      "date": "2026-12-26",
+      "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "decision": "REJECT",
+      "model_prob": 0.439,
+      "price_usd": 0.44,
+      "win": true,
+      "source": "S1_kalshi_resolution",
+      "gates_passed": 7,
+      "one_contract_net_usd": 0.5428,
+      "one_contract_roi_pct": 123.35,
+      "ladder": null,
+      "rank": 59,
+      "category": "NBA"
+    },
+    {
+      "signal_id": 159,
+      "ts": 1798272477.176542,
+      "date": "2026-12-26",
+      "ticker": "KXNBAGAME-26DEC28MINDEN-DEN",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "decision": "REJECT",
+      "model_prob": 0.5401,
+      "price_usd": 0.6,
+      "win": false,
+      "source": "S1_kalshi_resolution",
+      "gates_passed": 8,
+      "one_contract_net_usd": -0.6168,
+      "one_contract_roi_pct": -102.8,
+      "ladder": null,
+      "rank": 60,
+      "category": "NBA"
+    },
+    {
+      "signal_id": 161,
+      "ts": 1798272477.1970162,
+      "date": "2026-12-26",
+      "ticker": "KXNBAGAME-26DEC28CLEBOS-BOS",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "side": "yes",
+      "decision": "REJECT",
+      "model_prob": 0.6456,
+      "price_usd": 0.77,
+      "win": true,
+      "source": "S1_kalshi_resolution",
+      "gates_passed": 7,
+      "one_contract_net_usd": 0.2176,
+      "one_contract_roi_pct": 28.26,
+      "ladder": null,
+      "rank": 61,
+      "category": "NBA"
+    },
+    {
+      "signal_id": 203,
+      "ts": 1798441936.2855966,
+      "date": "2026-12-28",
+      "ticker": "KXNBAGAME-26DEC28MINDEN-DEN",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "side": "yes",
+      "decision": "REJECT",
+      "model_prob": 0.5892,
+      "price_usd": 0.66,
+      "win": false,
+      "source": "S1_kalshi_resolution",
+      "gates_passed": 7,
+      "one_contract_net_usd": -0.6757,
+      "one_contract_roi_pct": -102.38,
+      "ladder": null,
+      "rank": 62,
+      "category": "NBA"
+    },
+    {
+      "signal_id": 205,
+      "ts": 1798441936.3036444,
+      "date": "2026-12-28",
+      "ticker": "KXNBAGAME-26DEC28CLEBOS-BOS",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "side": "yes",
+      "decision": "REJECT",
+      "model_prob": 0.65,
+      "price_usd": 0.77,
+      "win": true,
+      "source": "S1_kalshi_resolution",
+      "gates_passed": 7,
+      "one_contract_net_usd": 0.2176,
+      "one_contract_roi_pct": 28.26,
+      "ladder": null,
+      "rank": 63,
       "category": "NBA"
     }
   ],
   "stored_bet_dedup_per_ticker": {
-    "n": 10,
-    "staked": 10,
-    "win_rate": 0.4,
-    "cost_usd": 23.7,
-    "net_pnl_usd": 2.13,
-    "roi_pct": 9.01,
-    "n_bets": 10
+    "n": 12,
+    "staked": 12,
+    "win_rate": 0.4167,
+    "cost_usd": 30.91,
+    "net_pnl_usd": 8.57,
+    "roi_pct": 27.74,
+    "n_bets": 12
   },
   "settled_dedup_per_ticker": {
-    "n": 11,
-    "staked": 11,
-    "win_rate": 0.4545,
-    "cost_usd": 25.88,
-    "net_pnl_usd": 5.89,
-    "roi_pct": 22.77,
-    "n_bets": 11
+    "n": 13,
+    "staked": 13,
+    "win_rate": 0.4615,
+    "cost_usd": 33.28,
+    "net_pnl_usd": 12.14,
+    "roi_pct": 36.48,
+    "n_bets": 13
   },
   "by_gates_passed": [
     {
-      "gates": "8/10",
-      "n": 12,
-      "staked": 7,
-      "win_rate": 0.5,
-      "cost_usd": 16.58,
-      "net_pnl_usd": 5.61,
-      "roi_pct": 33.82
-    },
-    {
       "gates": "9/10",
-      "n": 6,
-      "staked": 6,
+      "n": 8,
+      "staked": 8,
       "win_rate": 0.5,
-      "cost_usd": 14.33,
-      "net_pnl_usd": 3.94,
-      "roi_pct": 27.51
+      "cost_usd": 21.54,
+      "net_pnl_usd": 10.38,
+      "roi_pct": 48.2
     },
     {
       "gates": "6/10",
@@ -1273,12 +1532,21 @@
     },
     {
       "gates": "7/10",
-      "n": 22,
+      "n": 28,
       "staked": 5,
-      "win_rate": 0.4091,
+      "win_rate": 0.5,
       "cost_usd": 11.53,
       "net_pnl_usd": -0.01,
       "roi_pct": -0.09
+    },
+    {
+      "gates": "8/10",
+      "n": 16,
+      "staked": 9,
+      "win_rate": 0.375,
+      "cost_usd": 23.88,
+      "net_pnl_usd": -2.08,
+      "roi_pct": -8.7
     },
     {
       "gates": "10/10",
@@ -1293,162 +1561,171 @@
   "by_category": [
     {
       "category": "NBA",
-      "n": 51,
-      "staked": 20,
-      "win_rate": 0.4902,
-      "cost_usd": 47.22,
-      "net_pnl_usd": 8.59,
-      "roi_pct": 18.19
+      "n": 63,
+      "staked": 24,
+      "win_rate": 0.4921,
+      "cost_usd": 61.73,
+      "net_pnl_usd": 7.34,
+      "roi_pct": 11.9
     }
   ],
   "by_side": [
     {
       "side": "yes",
-      "n": 51,
-      "staked": 20,
-      "win_rate": 0.4902,
-      "cost_usd": 47.22,
-      "net_pnl_usd": 8.59,
-      "roi_pct": 18.19
+      "n": 63,
+      "staked": 24,
+      "win_rate": 0.4921,
+      "cost_usd": 61.73,
+      "net_pnl_usd": 7.34,
+      "roi_pct": 11.9
     }
   ],
   "by_decision": [
     {
-      "decision": "REJECT",
-      "n": 41,
-      "staked": 10,
-      "win_rate": 0.5122,
-      "cost_usd": 23.52,
-      "net_pnl_usd": 6.46,
-      "roi_pct": 27.45
+      "decision": "BET",
+      "n": 12,
+      "staked": 12,
+      "win_rate": 0.4167,
+      "cost_usd": 30.91,
+      "net_pnl_usd": 8.57,
+      "roi_pct": 27.74
     },
     {
-      "decision": "BET",
-      "n": 10,
-      "staked": 10,
-      "win_rate": 0.4,
-      "cost_usd": 23.7,
-      "net_pnl_usd": 2.13,
-      "roi_pct": 9.01
+      "decision": "REJECT",
+      "n": 51,
+      "staked": 12,
+      "win_rate": 0.5098,
+      "cost_usd": 30.82,
+      "net_pnl_usd": -1.23,
+      "roi_pct": -3.99
     }
   ],
   "by_strategy": [
     {
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "n": 4,
+      "staked": 2,
+      "win_rate": 0.5,
+      "cost_usd": 9.7,
+      "net_pnl_usd": 3.82,
+      "roi_pct": 39.4
+    },
+    {
       "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
-      "n": 51,
-      "staked": 20,
-      "win_rate": 0.4902,
-      "cost_usd": 47.22,
-      "net_pnl_usd": 8.59,
-      "roi_pct": 18.19
+      "n": 59,
+      "staked": 22,
+      "win_rate": 0.4915,
+      "cost_usd": 52.03,
+      "net_pnl_usd": 3.52,
+      "roi_pct": 6.77
     }
   ],
   "gate_grid": {
     "n_configs": 144,
     "n_with_bets": 144,
     "n_stable": 0,
-    "n_net_positive": 40,
+    "n_net_positive": 120,
     "bonferroni_alpha": 0.00034722222222222224,
     "n_bonferroni_significant": 0,
     "top10": [
       {
         "config": "k5|prov+risk|ev0.0|disNone|px0.1",
-        "n_bets": 9,
-        "win_rate": 0.4444,
-        "net_pnl_usd": 4.81,
-        "roi_pct": 22.67,
+        "n_bets": 11,
+        "win_rate": 0.4545,
+        "net_pnl_usd": 11.25,
+        "roi_pct": 39.58,
         "max_drawdown_usd": 7.4497,
-        "p_value": 0.654806,
+        "p_value": 0.577868,
         "stable": false
       },
       {
         "config": "k5|prov+risk|ev0.03|disNone|px0.1",
-        "n_bets": 9,
-        "win_rate": 0.4444,
-        "net_pnl_usd": 4.81,
-        "roi_pct": 22.67,
+        "n_bets": 11,
+        "win_rate": 0.4545,
+        "net_pnl_usd": 11.25,
+        "roi_pct": 39.58,
         "max_drawdown_usd": 7.4497,
-        "p_value": 0.654806,
+        "p_value": 0.577868,
         "stable": false
       },
       {
         "config": "k6|prov+risk|ev0.0|disNone|px0.1",
-        "n_bets": 9,
-        "win_rate": 0.4444,
-        "net_pnl_usd": 4.81,
-        "roi_pct": 22.67,
+        "n_bets": 11,
+        "win_rate": 0.4545,
+        "net_pnl_usd": 11.25,
+        "roi_pct": 39.58,
         "max_drawdown_usd": 7.4497,
-        "p_value": 0.654806,
+        "p_value": 0.577868,
         "stable": false
       },
       {
         "config": "k6|prov+risk|ev0.03|disNone|px0.1",
-        "n_bets": 9,
-        "win_rate": 0.4444,
-        "net_pnl_usd": 4.81,
-        "roi_pct": 22.67,
+        "n_bets": 11,
+        "win_rate": 0.4545,
+        "net_pnl_usd": 11.25,
+        "roi_pct": 39.58,
         "max_drawdown_usd": 7.4497,
-        "p_value": 0.654806,
+        "p_value": 0.577868,
         "stable": false
       },
       {
         "config": "k7|prov+risk|ev0.0|disNone|px0.1",
-        "n_bets": 9,
-        "win_rate": 0.4444,
-        "net_pnl_usd": 4.81,
-        "roi_pct": 22.67,
+        "n_bets": 11,
+        "win_rate": 0.4545,
+        "net_pnl_usd": 11.25,
+        "roi_pct": 39.58,
         "max_drawdown_usd": 7.4497,
-        "p_value": 0.654806,
+        "p_value": 0.577868,
         "stable": false
       },
       {
         "config": "k7|prov+risk|ev0.03|disNone|px0.1",
-        "n_bets": 9,
-        "win_rate": 0.4444,
-        "net_pnl_usd": 4.81,
-        "roi_pct": 22.67,
+        "n_bets": 11,
+        "win_rate": 0.4545,
+        "net_pnl_usd": 11.25,
+        "roi_pct": 39.58,
         "max_drawdown_usd": 7.4497,
-        "p_value": 0.654806,
+        "p_value": 0.577868,
         "stable": false
       },
       {
         "config": "k8|prov+risk|ev0.0|disNone|px0.1",
-        "n_bets": 9,
-        "win_rate": 0.4444,
-        "net_pnl_usd": 4.81,
-        "roi_pct": 22.67,
+        "n_bets": 11,
+        "win_rate": 0.4545,
+        "net_pnl_usd": 11.25,
+        "roi_pct": 39.58,
         "max_drawdown_usd": 7.4497,
-        "p_value": 0.654806,
+        "p_value": 0.577868,
         "stable": false
       },
       {
         "config": "k8|prov+risk|ev0.03|disNone|px0.1",
-        "n_bets": 9,
-        "win_rate": 0.4444,
-        "net_pnl_usd": 4.81,
-        "roi_pct": 22.67,
+        "n_bets": 11,
+        "win_rate": 0.4545,
+        "net_pnl_usd": 11.25,
+        "roi_pct": 39.58,
         "max_drawdown_usd": 7.4497,
-        "p_value": 0.654806,
+        "p_value": 0.577868,
         "stable": false
       },
       {
         "config": "k5|market-hard|ev0.0|disNone|px0.1",
-        "n_bets": 9,
-        "win_rate": 0.4444,
-        "net_pnl_usd": 4.81,
-        "roi_pct": 22.67,
+        "n_bets": 11,
+        "win_rate": 0.4545,
+        "net_pnl_usd": 11.25,
+        "roi_pct": 39.58,
         "max_drawdown_usd": 7.4497,
-        "p_value": 0.654806,
+        "p_value": 0.577868,
         "stable": false
       },
       {
         "config": "k5|market-hard|ev0.03|disNone|px0.1",
-        "n_bets": 9,
-        "win_rate": 0.4444,
-        "net_pnl_usd": 4.81,
-        "roi_pct": 22.67,
+        "n_bets": 11,
+        "win_rate": 0.4545,
+        "net_pnl_usd": 11.25,
+        "roi_pct": 39.58,
         "max_drawdown_usd": 7.4497,
-        "p_value": 0.654806,
+        "p_value": 0.577868,
         "stable": false
       }
     ]
@@ -1600,8 +1877,9 @@
       "recorded_pnl_usd": null,
       "placed_at": 1798245921.870839,
       "placed_day": "2026-12-26",
-      "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_net_usd": -2.44,
+      "hold_status": "settled:S1_kalshi_resolution",
+      "hold_win": false
     },
     {
       "trade_id": 11,
@@ -1609,13 +1887,14 @@
       "side": "yes",
       "contracts": 14,
       "price_usd": 0.35,
-      "status": "executed",
+      "status": "closed",
       "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
-      "recorded_pnl_usd": null,
+      "recorded_pnl_usd": 8.96,
       "placed_at": 1798441936.1664884,
       "placed_day": "2026-12-28",
-      "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_net_usd": 8.88,
+      "hold_status": "settled:S1_kalshi_resolution",
+      "hold_win": true
     },
     {
       "trade_id": 12,
@@ -1749,9 +2028,9 @@
       "side": "no",
       "contracts": 5,
       "price_usd": 0.5,
-      "status": "resting",
+      "status": "closed",
       "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
-      "recorded_pnl_usd": null,
+      "recorded_pnl_usd": -0.08,
       "placed_at": 1798520734.4328558,
       "placed_day": "2026-12-29",
       "hold_net_usd": null,
@@ -1763,7 +2042,7 @@
       "side": "yes",
       "contracts": 5,
       "price_usd": 0.5,
-      "status": "resting",
+      "status": "executed",
       "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
       "recorded_pnl_usd": null,
       "placed_at": 1798520734.4328558,
@@ -1791,14 +2070,43 @@
       "side": "yes",
       "contracts": 13,
       "price_usd": 0.19,
-      "status": "resting",
+      "status": "closed",
       "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
-      "recorded_pnl_usd": null,
+      "recorded_pnl_usd": -2.34,
       "placed_at": 1798520734.4328558,
+      "placed_day": "2026-12-29",
+      "hold_net_usd": -2.61,
+      "hold_status": "settled:S1_kalshi_resolution",
+      "hold_win": false
+    },
+    {
+      "trade_id": 25,
+      "ticker": "KXNBAGAME-26DEC29MILOKC-MIL",
+      "side": "yes",
+      "contracts": 31,
+      "price_usd": 0.16,
+      "status": "executed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "recorded_pnl_usd": null,
+      "placed_at": 1798525658.5484848,
+      "placed_day": "2026-12-29",
+      "hold_net_usd": null,
+      "hold_status": "unresolved_no_evidence"
+    },
+    {
+      "trade_id": 26,
+      "ticker": "KXNBAGAME-26DEC30BOSCHI-CHI",
+      "side": "yes",
+      "contracts": 23,
+      "price_usd": 0.21,
+      "status": "executed",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+      "recorded_pnl_usd": null,
+      "placed_at": 1798525659.0796502,
       "placed_day": "2026-12-29",
       "hold_net_usd": null,
       "hold_status": "unresolved_no_evidence"
     }
   ],
-  "payload_sha256": "d4b7bf90339d79fe16e87b0efa76d0d4726f452c90bac12088a6dd7e39104417"
+  "payload_sha256": "180c8b1f1577a3f644d6e8663b728708000f3bd5475bc415cf4b03de8d140b77"
 }

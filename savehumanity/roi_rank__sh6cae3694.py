@@ -27,8 +27,9 @@ Honesty rules (same as the settlement replay it builds on):
   resolutions/finals.
 * MODEL-IMPLIED numbers (frozen model probabilities) are hypotheses, not
   profit, and are linked to — never blended with — realized numbers.
-* n=51 settled signals span ~14 distinct games; configs were searched over a
-  grid. No configuration here is promotable. See the report's honesty notes.
+* The settled sample spans a limited number of distinct games; configs were
+  searched over a grid. No configuration here is promotable at this sample
+  size. See the report's honesty notes.
 
 CLI (the one command):
 
@@ -525,7 +526,7 @@ def render_markdown(payload: dict) -> str:
       f"{h['recorded_trades_n']} trade(s), {_fmt_usd(h['recorded_pnl_usd'])} on "
       f"${h['recorded_cost_usd']:.2f} deployed "
       f"({_fmt_pct(h['recorded_roi_pct'])} ROI).** This is the only number that is "
-      f"literally \"profit\". It is tiny and negative; it means nothing yet.")
+      f"literally \"profit\". It is small; it means nothing yet.")
     A(f"- **Hold-to-settlement counterfactual on those same trades: "
       f"{_fmt_plain_usd(h['hold_to_settlement_net_usd'])} net over "
       f"{h['hold_to_settlement_n']} resolved trade(s) "
@@ -534,7 +535,8 @@ def render_markdown(payload: dict) -> str:
       f"with the real 1-unit staking ladder: {sb['n_bets']} bets, "
       f"{_fmt_usd(sb['net_pnl_usd'])} net on ${sb['cost_usd']:.2f} cost "
       f"({_fmt_pct(sb['roi_pct'])} ROI), {100*(sb['win_rate'] or 0):.1f}% win rate.** "
-      f"Statistically indistinguishable from break-even (p≈0.83 in the frozen replay).")
+      f"Statistically indistinguishable from break-even (frozen v2 replay reported "
+      f"p≈0.83 at n=10).")
     A(f"- **ALL settled signals replayed through the ladder: {al['n_bets']} bets, "
       f"{_fmt_usd(al['net_pnl_usd'])} net on ${al['cost_usd']:.2f} "
       f"({_fmt_pct(al['roi_pct'])} ROI).** One-contract baseline over the same set: "
@@ -560,9 +562,9 @@ def render_markdown(payload: dict) -> str:
     A("")
     A("| # | Name | What it means | Trust it? |")
     A("|---|---|---|---|")
-    A("| R1 | **Recorded demo ROI** | Actual closed Kalshi-demo trades with a stored exit PnL, ROI on deployed capital | Yes — but n=2, so it ranks nothing yet |")
+    A(f"| R1 | **Recorded demo ROI** | Actual closed Kalshi-demo trades with a stored exit PnL, ROI on deployed capital | Yes — but n={h['recorded_trades_n']}, so it ranks nothing yet |")
     A("| R2 | **Hold-to-settlement counterfactual** | What those same trades would have returned if held to resolution (verified outcomes, ASSUMED fee) | Directionally useful, still small n |")
-    A("| R3 | **Stored-BET ladder replay ROI** | Settled signals the system would have staked (1-unit confidence ladder), settled at verified outcomes | Best available realized estimate; n=10 — provisional |")
+    A(f"| R3 | **Stored-BET ladder replay ROI** | Settled signals the system would have staked (1-unit confidence ladder), settled at verified outcomes | Best available realized estimate; n={sb['n_bets']} — provisional |")
     A("| R4 | **All-settled ladder replay ROI** | Same replay over *every* settled signal regardless of decision | Diagnostic of the whole signal stream |")
     A("| R5 | **Per-contract baseline** | 1 contract per settled signal, symmetric YES/NO | Diagnostic; ignores staking ladder |")
     A("| R6 | **Model-implied ROI (leaderboard)** | Frozen model probabilities × EV, *no outcomes involved* | **Not profit.** Hypothesis ranking only — see `reports/STRATEGY_LEADERBOARD__sh4b843912.md` |")

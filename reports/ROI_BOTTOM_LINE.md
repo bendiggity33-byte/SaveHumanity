@@ -1,31 +1,25 @@
 # ROI — bottom line
 
-Across 51 signals with a verified outcome, one contract each held to settlement lost **$1.33** on **$26.33** staked — ROI **-5.1%** (win rate 49.0%, p=0.690335). No strategy has both ≥30 settled signals and a positive, statistically significant ROI — so there is no defensible "best strategy" yet, only directional hints ranked below. 126 more signal(s) are pending settlement and will enter this ranking automatically.
+No stored signal has a verified outcome yet, so no ROI can be ranked. 8 signal(s) are synthetic fixtures (fictional teams/prices) and can never settle, so they are excluded rather than counted as zero.
 
 | Resolved | Pending | Excluded (synth/lookahead/bad) | Net P&L | Staked | ROI | p | Verdict |
 |---|---|---|---|---|---|---|---|
-| 51 | 126 | 120/0/0 | $-1.33 | $26.33 | -5.1% | 0.69 | RANKED (not significant) |
+| 0 | 0 | 8/0/0 | — | — | — | — | NO DATA |
 
 ## Strategies by ROI
 
-| # | Strategy | n | ROI | Verdict |
-|---|---|---|---|---|
-| 1 | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 51 | -5.1% | RANKED (not significant) |
+_No strategy has a verified outcome yet._
 
 ## Best individual signals (per-dollar ROI)
 
 | Signal | Ticker | Entry | Outcome | Net P&L | ROI |
 |---|---|---|---|---|---|
-| #106 | `KXNBAGAME-26DEC27OKCHOU-OKC` | $0.29 | WIN | $+0.70 | +228.4% |
-| #153 | `KXNBAGAME-26DEC27CHAMIA-CHA` | $0.30 | WIN | $+0.69 | +217.8% |
-| #156 | `KXNBAGAME-26DEC27OKCHOU-OKC` | $0.30 | WIN | $+0.69 | +217.8% |
-| #103 | `KXNBAGAME-26DEC27CHAMIA-CHA` | $0.35 | WIN | $+0.63 | +173.2% |
-| #138 | `KXNBAGAME-26DEC26CHAATL-CHA` | $0.35 | WIN | $+0.63 | +173.2% |
+| — | _no resolved signals_ | — | — | — | — |
 
 ## The single most important next step
 
-**sample_is_the_constraint** — 126 signals are pending versus 51 resolved; coverage is 28.81% of the scoreable universe.  
-_Proposed:_ Run the resolution backfill on a schedule (it is read-only) and do not tune thresholds until resolved n at least doubles — tuning at this n is overfitting. (structural, nothing changed)
+**no_data** — No signal has a verified outcome yet.  
+_Proposed:_ Prioritise resolution coverage (backfill workflow) before any threshold work. (n/a, nothing changed)
 
 ## Verify it yourself
 
@@ -34,4 +28,4 @@ python3 -m savehumanity.signal_roi --verify        # RECOMPUTES and compares
 python3 -m savehumanity.signal_roi --explain <id>  # trace one row by hand
 ```
 
-_Full method, every table and the exclusions: `reports/SIGNAL_ROI_RANKING.md`. Result fingerprint `4e11426accbd6b23…`. Rule: 1 contract at the recorded price, held to verified settlement, net of the published taker fee._
+_Full method, every table and the exclusions: `reports/SIGNAL_ROI_RANKING.md`. Result fingerprint `9408827482f6567e…`. Rule: 1 contract at the recorded price, held to verified settlement, net of the published taker fee._

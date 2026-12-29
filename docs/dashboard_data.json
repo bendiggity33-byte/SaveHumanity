@@ -1,78 +1,78 @@
 {
-  "generated_at": "2026-12-29T06:36:57Z",
-  "signals": 297,
+  "generated_at": "2026-12-29T06:50:37Z",
+  "signals": 351,
   "bets": 5,
-  "trades": 24,
+  "trades": 26,
   "latest_sims": [
     {
-      "game_id": "ESPN-NCAWB-401922063",
-      "estimator_a_home_win": 0.8736317738627272,
-      "estimator_b_home_win": 0.3566925287684659,
-      "disagreement": 0.5169392450942613,
-      "final_home_win": 0.6151621513155965
+      "game_id": "ESPN-NBA-401910219",
+      "estimator_a_home_win": 0.6129156074896132,
+      "estimator_b_home_win": 0.2684207470404668,
+      "disagreement": 0.34449486044914635,
+      "final_home_win": 0.44066817726504
     },
     {
-      "game_id": "ESPN-NCAAMB-401926140",
-      "estimator_a_home_win": 0.9884722600025797,
-      "estimator_b_home_win": 0.23011350736325775,
-      "disagreement": 0.758358752639322,
-      "final_home_win": 0.6092928836829188
+      "game_id": "ESPN-NBA-401910218",
+      "estimator_a_home_win": 0.5086493745447249,
+      "estimator_b_home_win": 0.1866414670955232,
+      "disagreement": 0.3220079074492017,
+      "final_home_win": 0.34764542082012406
     },
     {
-      "game_id": "ESPN-NCAAMB-401917592",
-      "estimator_a_home_win": 0.9962101636287315,
-      "estimator_b_home_win": 0.4026741407700172,
-      "disagreement": 0.5935360228587143,
-      "final_home_win": 0.6994421521993743
+      "game_id": "ESPN-NBA-401910217",
+      "estimator_a_home_win": 0.7980540412900888,
+      "estimator_b_home_win": 0.3809454631713506,
+      "disagreement": 0.41710857811873825,
+      "final_home_win": 0.5894997522307197
     },
     {
-      "game_id": "ESPN-NCAAMB-401920815",
-      "estimator_a_home_win": 0.9951638782531287,
-      "estimator_b_home_win": 0.38557885503238976,
-      "disagreement": 0.6095850232207389,
-      "final_home_win": 0.6903713666427592
+      "game_id": "ESPN-NBA-401910216",
+      "estimator_a_home_win": 0.8757081027898165,
+      "estimator_b_home_win": 0.37889115448146987,
+      "disagreement": 0.4968169483083466,
+      "final_home_win": 0.6272996286356431
     },
     {
-      "game_id": "ESPN-NCAAMB-401918094",
-      "estimator_a_home_win": 0.9934015411110677,
-      "estimator_b_home_win": 0.21997259461428775,
-      "disagreement": 0.77342894649678,
-      "final_home_win": 0.6066870678626777
+      "game_id": "ESPN-NBA-401910215",
+      "estimator_a_home_win": 0.4341502077650614,
+      "estimator_b_home_win": 0.16682103678715043,
+      "disagreement": 0.267329170977911,
+      "final_home_win": 0.3004856222761059
     },
     {
-      "game_id": "ESPN-NCAAMB-401909795",
-      "estimator_a_home_win": 0.9969737481834116,
-      "estimator_b_home_win": 0.26085927938788267,
-      "disagreement": 0.7361144687955289,
-      "final_home_win": 0.6289165137856472
+      "game_id": "ESPN-NBA-401910214",
+      "estimator_a_home_win": 0.5414150806031545,
+      "estimator_b_home_win": 0.15804542807220678,
+      "disagreement": 0.3833696525309477,
+      "final_home_win": 0.3497302543376806
     },
     {
-      "game_id": "ESPN-NCAAMB-401921830",
-      "estimator_a_home_win": 0.9996853686060232,
-      "estimator_b_home_win": 0.47820861014442756,
-      "disagreement": 0.5214767584615956,
-      "final_home_win": 0.7389469893752254
+      "game_id": "ESPN-NBA-401910213",
+      "estimator_a_home_win": 0.5201962159282493,
+      "estimator_b_home_win": 0.22774772695211204,
+      "disagreement": 0.29244848897613723,
+      "final_home_win": 0.3739719714401807
     },
     {
-      "game_id": "ESPN-NCAAMB-401921190",
-      "estimator_a_home_win": 0.9968522098544461,
-      "estimator_b_home_win": 0.30198496615397763,
-      "disagreement": 0.6948672437004685,
-      "final_home_win": 0.6494185880042118
+      "game_id": "ESPN-NBA-401910212",
+      "estimator_a_home_win": 0.7275844917451914,
+      "estimator_b_home_win": 0.25445923803714987,
+      "disagreement": 0.4731252537080415,
+      "final_home_win": 0.4910218648911706
     },
     {
-      "game_id": "ESPN-NCAAMB-401906875",
-      "estimator_a_home_win": 0.9976214207253047,
-      "estimator_b_home_win": 0.43664121843358633,
-      "disagreement": 0.5609802022917183,
-      "final_home_win": 0.7171313195794455
+      "game_id": "ESPN-NBA-401910211",
+      "estimator_a_home_win": 0.7728629654148643,
+      "estimator_b_home_win": 0.28568797869047585,
+      "disagreement": 0.48717498672438847,
+      "final_home_win": 0.5292754720526701
     },
     {
-      "game_id": "ESPN-NCAAMB-401906859",
-      "estimator_a_home_win": 0.9957285739700728,
-      "estimator_b_home_win": 0.29373733249191275,
-      "disagreement": 0.7019912414781599,
-      "final_home_win": 0.6447329532309928
+      "game_id": "SEED-NBA-20261227-HAR-LAK",
+      "estimator_a_home_win": 0.6046149127231438,
+      "estimator_b_home_win": 0.6880984411249632,
+      "disagreement": 0.08348352840181938,
+      "final_home_win": 0.5581783384620267
     }
   ]
 }

@@ -42,7 +42,10 @@ project scope is available, coordination runs on **Issues** with these labels:
 |---|---|
 | Scope | Make ROI analysis simple, reproducible, and ranked by signal ROI |
 | Branch | `arena/214a4f89-savehumanity` |
-| Status | implemented + tested locally, needs-review on push |
+| Status | **MERGED** — PRs [#338](https://github.com/bendiggity33-byte/SaveHumanity/pull/338) and [#345](https://github.com/bendiggity33-byte/SaveHumanity/pull/345) |
+| Live now | `reports/ROI_BOTTOM_LINE.md` (20 lines), `reports/SIGNAL_ROI_RANKING.md`, dashboard tab `docs/roi.html`, workflow `h2f9a7c3d15__roi_ranking.yml` running green on `main` |
+| Current answer | 63 resolved / 160 pending / 128 synthetic excluded → **−$1.65 on $32.65 staked, ROI −5.1%**, win 49.2%, p=0.654, nothing FDR-significant; fingerprint `21c2dc8ea498d416…` |
+| Defects found by running it | R9 (Actions checkout published a stale ranking, 51 vs 63) · R10 (a bot commit silently deleted six settled bets; repaired, tripwire added) |
 
 **Task list**
 
@@ -202,6 +205,12 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Live read-only Actions verification: run `52242977079` (`success`, 0 POST order calls verified by AST) captured `data/sh_05e83428/live_snapshot_20261228.json` (balance `+$31,907.68`, `6,791` markets / `1,612` two-sided live books, `1,000` live resolutions, `16/16` NWS station forecasts + METARs, `68` live weather signals incl. `KXHIGHMIA-26DEC28-B73.5` 10/10 `BET`, `91` ESPN 5-league games / `404` player boxscores, `8` live NBA injury PDFs / `14` rows, `29/30` news RSS backfill links, and `8/8` DB `resting` trades confirmed `executed` on Kalshi DEMO with `+$4.60` settled counterfactual vs `-$0.59` realized).
 - Deliverables: `reports/SH_05E83428_{MASTER_RESEARCH_REPORT,WEATHER_AND_NONSPORTS_REPORT,INCIDENT_182_AND_SETTLEMENT_AUDIT}.md`, `reports/SESSION_2026-12-28__sh05e83428__CANONICAL_AND_RESEARCH.md`, 7-file split dashboard `docs/sh_05e83428/`, `tests/test_sh05e83428_canonical_and_research.py`. **Ready for review on PR.**
 
+## Session arena/36463c76-savehumanity (2026-12-29, sh36463c76)
+| ID | Task | Status | Owner session | Files |
+|----|------|--------|---------------|-------|
+| T-36463c76-1 | F6 float-edge epsilon in live price_tracker + deep_analysis (exact-$0.10 moves dropped) | done; regression test added | arena/36463c76-savehumanity | `savehumanity/price_tracker.py`, `deep_analysis.py`, `tests/test_price_move_integrity__sh385f96.py` |
+| T-36463c76-2 | Live cycle accumulation + frozen v2 replay re-run (57 settled / 15 games; stored-BET −$0.30; 0 STABLE) | done; ≥30-game target still OPEN for scheduled cycles | arena/36463c76-savehumanity | `SESSION_LOG__sh36463c76.md`, `reports/SETTLEMENT_REPLAY__sh5b82e809.md` |
+| T-36463c76-3 | Category probe reports effective read/trade hosts post-split | done | arena/36463c76-savehumanity | `savehumanity/category_probe__sh41d75d7f.py` |
 ## Session arena/2f20767d-savehumanity (2026-12-29) — category expansion
 | ID | Task | Status | Owner session | Files |
 |----|------|--------|---------------|-------|

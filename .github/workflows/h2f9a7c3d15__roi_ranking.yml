@@ -53,6 +53,22 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Reset to the freshest branch tip
+        run: |
+          git fetch origin "${GITHUB_REF_NAME}"
+          git reset --hard "origin/${GITHUB_REF_NAME}"
+
+      - name: Did the last commit drop settlement rows?
+        # data/savehumanity.db is one mutable binary file committed by several
+        # automation jobs, so an overlapping push can carry a DB without another
+        # job's rows. Append-only tables must never shrink. Non-blocking: we want
+        # this loud in the summary, not to stop the ranking from being published.
+        continue-on-error: true
+        run: |
+          python scripts/h1d5c3e8a96__db_continuity.py check \
+            --against "HEAD~1:data/savehumanity.db" --db data/savehumanity.db \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Read-only demo auth check (never trades)
         run: python scripts/ha7435206100__auth_check.py
         continue-on-error: true
@@ -68,6 +84,25 @@ jobs:
             python scripts/h9b7e2d5c481__backfill_signal_resolutions.py \
               --apply --limit "$LIMIT" --sleep 0.25
           fi
+
+      - name: Report what the backfill did
+        if: always()
+        continue-on-error: true
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          path = "data/roi/resolution_backfill_latest.json"
+          if not os.path.exists(path):
+              print("## Resolution backfill\n\n_no artefact written_")
+          else:
+              d = json.load(open(path))
+              print("## Resolution backfill\n")
+              print(f"- candidates {d.get('candidates')} / queried {d.get('queried')} / "
+                    f"resolved **{d.get('resolved')}**")
+              print(f"- signals covered {d.get('signals_covered')} / "
+                    f"newly scoreable **{d.get('signals_newly_scoreable')}**")
+              print(f"- mode `{d.get('mode')}` apply={d.get('apply')} errors={len(d.get('errors') or [])}")
+          PY
 
       - name: Commit new resolutions
         run: |
@@ -92,6 +127,17 @@ jobs:
         with:
           persist-credentials: true
 
+      - name: Reset to the freshest branch tip
+        # actions/checkout pins the SHA that TRIGGERED the run, which predates the
+        # "chore(roi): resolution backfill" commit the job above just pushed. On
+        # 2026-12-29 that silently published 51 resolved signals while the DB
+        # already had 63 — the ranking looked fine and was simply stale. `needs:`
+        # only orders the jobs; it does not move the checkout.
+        run: |
+          git fetch origin "${GITHUB_REF_NAME}"
+          git reset --hard "origin/${GITHUB_REF_NAME}"
+          git log --oneline -3
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -107,6 +153,23 @@ jobs:
 
       - name: Regenerate the ROI ranking
         run: python scripts/h8c1d4f7a92b__roi_rank.py
+
+      - name: Refuse to publish a ranking that lost settled signals
+        run: |
+          python - <<'PY'
+          import json, subprocess, sys
+          new = json.load(open("data/roi/signal_roi_latest.json"))["totals"]
+          try:
+              old = json.loads(subprocess.check_output(
+                  ["git", "show", "HEAD:data/roi/signal_roi_latest.json"]))["totals"]
+          except Exception:
+              old = {"resolved": 0}
+          print(f"resolved: last published={old['resolved']} recomputed={new['resolved']}")
+          if new["resolved"] < old["resolved"]:
+              sys.exit(f"DB REGRESSION: {old['resolved']} settled signals became "
+                       f"{new['resolved']} — the canonical DB lost settlement rows. "
+                       "See LIMITATIONS R10 and scripts/h1d5c3e8a96__db_continuity.py")
+          PY
 
       - name: Reproduce the published numbers (fails the build on drift)
         run: python scripts/h8c1d4f7a92b__roi_rank.py --verify

@@ -1,15 +1,15 @@
 {
   "already_settled_exchange_but_no_result": 0,
-  "apply": false,
-  "candidates": 50,
+  "apply": true,
+  "candidates": 46,
   "db": "/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db",
-  "dry_run": true,
+  "dry_run": false,
   "errors": [],
-  "finished_at": "2026-12-29T06:37:56Z",
+  "finished_at": "2026-12-29T06:51:55Z",
   "mode": "kalshi_demo_read_only",
-  "queried": 25,
+  "queried": 46,
   "resolved": 0,
-  "signals_covered": 126,
+  "signals_covered": 160,
   "signals_newly_scoreable": 0,
   "skipped": [
     {
@@ -111,9 +111,93 @@
     {
       "ticker": "KXNBAGAME-26DEC31MIAOKC-MIA",
       "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC31MIAOKC-OKC",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC30BOSCHI-BOS",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC30BOSCHI-CHI",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC30PHIPHX-PHI",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC30PHIPHX-PHX",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29LACIND-IND",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29PHISAC-PHI",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29PHISAC-SAC",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29BKNPOR-BKN",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29BKNPOR-POR",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29ORLCHA-CHA",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29ORLCHA-ORL",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29MIADAL-DAL",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29CHIATL-ATL",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29CHIATL-CHI",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29HOULAL-HOU",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29HOULAL-LAL",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29MILOKC-MIL",
+      "why": "active"
+    },
+    {
+      "ticker": "KXNBAGAME-26DEC29MILOKC-OKC",
+      "why": "active"
     }
   ],
-  "started_at": "2026-12-29T06:37:54Z",
-  "still_open": 25,
+  "started_at": "2026-12-29T06:51:45Z",
+  "still_open": 46,
   "written": []
 }

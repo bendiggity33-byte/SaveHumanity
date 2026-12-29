@@ -165,3 +165,39 @@ Regenerated artifacts on the merged tree: fingerprint
 Settled outcomes identical again (51/14/25 wins; stored-BET +$2.13 on $23.70;
 grid 0 STABLE/0 Bonferroni) — the drift only touches market marks/ticks and
 registry inputs. `--check` OK; frozen artifacts untouched.
+
+## Addendum 4 — fourth DB rotation during merge resolution; sample grew to 63 settled
+
+While re-merging main to unblock PR #339, the resolution backfill that landed on
+main (PRs #338/#343/#346, `0ad8898f` + collection cycles) had resolved **12 more
+signals: 51 → 63 settled (wins 25 → 31), games 14 → 16, tickers 27 → 31**;
+stored signals 297 → 351; synthetic-excluded 120 → 128; unresolved 126 → 160.
+Headlines moved: recorded demo trades n=5 (+$5.95 / +40.5%), hold-to-settlement
++$8.52 / 12 resolved, stored-BET replay **+$8.57 on $30.91 (+27.7%, 12 bets,
+41.7% wins)**, all-settled ladder **+$7.34 on $61.73 (+11.9%)**, R5 one-contract
+−$1.65, grid 144 configs 0 STABLE / **120 net-positive** / 0 Bonferroni.
+Nothing promotable at this n — verdict unchanged.
+
+Fingerprint `180c8b1f1577a3f644d6e8663b728708000f3bd5475bc415cf4b03de8d140b77`;
+DB sha256 `ad244c42f605ffca1bc0e85e43568d6bd6fc9d5a57dd838077bdacb282446f6b`
+(finals DB `4627bd75…` unchanged). Pinned-invariant tests updated to the new
+sample (351/63/128; 16 games/31 tickers/31 wins; stored-BET $8.57/$30.91; R4
+$7.34). Module templates de-hardcoded (stale n=2/n=10 "tiny and negative" prose
+now derived from the data).
+
+**Also fixed a real integrity defect:** commit `9bfc69f0` had captured the
+*synthetic no-data* `reports/ROI_BOTTOM_LINE.md` — the full pytest suite rewrites
+that file in the repo root (`signal_roi.ROOT` is hardwired to the repo), and the
+pre-commit `git add -A` staged the rewrite over the merge's correct copy; the
+committed `file_registry.json` still hashed main's blob, so the committed tree
+was inconsistent. `b30817eb` restores main's blob (51 settled, ROI −5.1%).
+Process rule going forward: run the suite first, **then**
+`git restore reports/ROI_BOTTOM_LINE.md` (or take origin/main's copy), **then**
+regenerate `file_registry.json`, **then** commit without another suite run.
+Main churned again to `22880578` (PR #346) during this very session; the next
+merge cycle will likely rotate the DB again. **Correction to the fixed-defect
+note above:** the subsequent `git merge origin/main` found origin/main carrying the
+SAME no-data brief blob (`b6574ce3` — written there by the same pytest-clobber
+foot-gun in main's own automation), so add/add resolved clean to main's content;
+the merge stages `b6574ce3` and my branch's diff vs main on that path is zero.
+The defect lives upstream now; fix ownership sits with main's ROI pack session.
