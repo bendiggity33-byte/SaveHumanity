@@ -1,6 +1,6 @@
 # ROI RANKINGS — best signals by ROI (simple edition)
 
-_Generated 2026-12-29T06:11:29Z by `savehumanity/roi.py` · payload SHA-256 `4aaa50cdbca5f56b…` · DB SHA-256 `dd56cf124df0bd12…` · Kalshi DEMO only; ASSUMED fee = 0.07 * price*(1-price) per contract (project frozen assumption)._
+_Generated 2026-12-29T06:20:41Z by `savehumanity/roi.py` · payload SHA-256 `4aaa50cdbca5f56b…` · DB SHA-256 `dd56cf124df0bd12…` · Kalshi DEMO only; ASSUMED fee = 0.07 * price*(1-price) per contract (project frozen assumption)._
 
 ## 1. Answer in 30 seconds
 

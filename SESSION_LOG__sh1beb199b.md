@@ -72,3 +72,24 @@ python -m pytest tests/test_roi_rankings.py -q
 
 Re-run as settlements accumulate toward ≥30 distinct games; only then revisit
 promotion. Calibration (Book D vs C gap) is the highest-value modelling target.
+
+## Follow-up (same session): tables at the beginning of the repository
+
+Request: *"Organize and provide easy clear to read tables at the beginning of
+the repository."* The README previously opened with chronology (session notes)
+and buried ROI under "Start here" item 0. Now, directly under the title/intro
+and DEMO warning (lines ~12-69), a generated **"ROI at a glance"** block holds:
+
+- verdict bullets (evidence size, promised-vs-delivered, bottom line),
+- the 4-books table (A recorded / B BET ladder / C headline 1-contract / D model-implied),
+- compact rankings by strategy, by gates passed, by BET-vs-REJECT,
+- top-8 settled signals by ROI, and the 30-second reproduce commands.
+
+Implementation: `render_readme_tables` / `splice_readme` / `update_readme` in
+`savehumanity/roi.py`, spliced between `<!-- ROI-TABLES:BEGIN/END -->` markers
+(idempotent regex splice — a first version accumulated a stray `-->` on
+re-runs; caught by `--verify-only --update-readme` mismatch, fixed and pinned
+by test). Refresh: `python -m savehumanity.roi --update-readme`; CI now also
+runs `--verify-only --update-readme` so stale README tables fail the build.
+3 new tests (15 total in `tests/test_roi_rankings.py`); full suite re-run green
+after registry regeneration.

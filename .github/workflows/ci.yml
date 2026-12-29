@@ -25,6 +25,7 @@ jobs:
           python -m savehumanity.roi --out-md /tmp/ROI_RANKINGS.md --out-html /tmp/ROI_RANKINGS.html --out-json /tmp/roi_rankings.json --out-csv /tmp/roi_signals.csv
           python -m savehumanity.roi --verify-only
           python -c "import json; a=json.load(open('data/roi_rankings.json')); b=json.load(open('/tmp/roi_rankings.json')); assert a['payload_sha256']==b['payload_sha256'], (a['payload_sha256'], b['payload_sha256']); print('ROI payload hash OK:', a['payload_sha256'][:16])"
+          python -m savehumanity.roi --verify-only --update-readme
       - name: Offline seed pipeline smoke run
         # Fresh throwaway DB (session sh5b82e809): seed mode against the
         # committed DB now yields 0 signals — the live cycle marked the 4
