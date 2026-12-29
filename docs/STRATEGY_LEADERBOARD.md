@@ -1,5 +1,11 @@
 # Strategy leaderboard (permanent, Kalshi DEMO book)
 
+> **Headline ROI ranking moved:** for the simple, reproducible
+> "best signals by ROI" view (deduped settled signals + this demo book),
+> start at [`reports/ROI_RANKING.md`](../reports/ROI_RANKING.md)
+> (`python -m savehumanity.roi_ranking`). This page remains the
+> demo-trades-only detail behind §2 of that report.
+
 Module: `savehumanity/leaderboard.py` · Tests: `tests/test_leaderboard__sh_e2ac4cdc.py`
 Session: `arena/e2ac4cdc-savehumanity` ("Kalshi github 4.0")
 
