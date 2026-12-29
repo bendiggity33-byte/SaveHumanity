@@ -5,18 +5,24 @@
 - Added durable public-GET capture for open and settled Kalshi DEMO markets,
   ESPN event states, and NWS forecasts with exact provenance and compressed
   raw/normalized artifacts.
+- Added cursor pagination with a **1–1,000 page ceiling per status filter**,
+  routine **100-page** captures, explicit incomplete/truncation reporting, and
+  regression coverage for both pagination and warning behavior.
 - Added dead-book/one-sided quote handling, pagination loop protection,
   redirect/host refusal, and fail-soft per-source errors.
 - Added an exact-match-only exploratory Monte Carlo baseline and a report that
   separates it from registered strategies and realized ROI.
 - Added dispatch/push Actions automation restricted to this session branch,
   with artifact backup and loud persistence failure.
+- Added a non-destructive run-overlay persistence path: retries preserve
+  existing capture files, merge indexes, and retain the newest manifest/report.
 
 ## Proposed next experiments (not implemented or promoted here)
 
-1. After the first real capture, measure category coverage, quote freshness,
-   exact-match yield, and source-error rates; compare them with the existing
-   canonical ingest rather than assuming improvement.
+1. Compare the bounded 100-page snapshots with the expanded 1,000-page snapshot
+   for category coverage, quote freshness, exact-match yield, and source-error
+   rates; compare them with the existing canonical ingest rather than assuming
+   improvement.
 2. Join verified Kalshi settlement results to frozen normalized snapshots and
    run walk-forward, fee-adjusted gate-count comparisons. Require the existing
    minimum sample and Wilson/breakeven promotion criteria before changing any
@@ -28,6 +34,9 @@
    titles as news evidence.
 5. Evaluate lossless raw-archive retention against GitHub's file-size limit and
    move older raw archives to durable release storage if needed.
+6. Separately isolate the canonical live-ingest test from real ESPN network
+   calls so generic `ci.yml` can run offline deterministically. That change is
+   outside #313 and was not made in this pack.
 
 Each future change must have a frozen preregistration, identical-event
 comparison, out-of-sample evaluation, and an auditable accept/reject decision.

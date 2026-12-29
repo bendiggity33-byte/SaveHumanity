@@ -1,11 +1,14 @@
 # LIMITATIONS & FLAGGED FOR REVIEW — sh_1191d303
 
-1. **Sandbox egress:** direct TLS to Kalshi/ESPN/NWS is blocked in the coding
-   sandbox. Public GET reachability was checked through the page-fetch tool;
-   Actions run 52436246131 reached the capture and manifest-validation steps,
-   but its commit step failed on a workflow heredoc defect. A corrected run is
-   required before durable live artifacts can be claimed. Log/artifact downloads
-   from GitHub's results receiver also failed with external EOF errors.
+1. **Sandbox egress and bounded captures:** direct TLS to Kalshi/ESPN/NWS is
+   blocked in the coding sandbox. Public GET reachability was checked through
+   the page-fetch tool, and Actions captures reached the public sources. The
+   final routine run is explicitly incomplete (`kalshi_complete=false`) because
+   it is bounded by the 100-page routine cap; the expanded run also remained
+   incomplete at the 1,000-page ceiling. Neither is a full-universe claim.
+   GitHub log/artifact downloads also returned external EOF/sign-in/truncation
+   errors, so diagnosis used committed failure artifacts and a sanitized
+   temporary diagnostic rather than unavailable raw logs.
 2. **No authenticated demo-account check in this pack:** public market GETs do
    not require or use `KALSHI_KEY_ID`/`KALSHI_PRIVATE_KEY`. Balance, fills,
    positions, and order reconciliation remain the canonical owner's separate
@@ -27,15 +30,22 @@
    Market titles are not independent news verification for culture, politics,
    elections, or mentions.
 7. **Workflow persistence:** the dispatch/push workflow writes only its session
-   paths on `arena/1191d303-savehumanity`, but a push race can still lose a bot
-   commit if all retries fail. It uploads a backup and exits nonzero rather
-   than silently claiming durable persistence. Canonical fleet consolidation
-   remains issue #71/#297 scope.
+   paths on `arena/1191d303-savehumanity`. Its retry overlay preserves existing
+   destination files and merges indexes instead of replacing the capture
+   directory. A push race can still lose a bot commit if all retries fail; the
+   workflow uploads a backup and exits nonzero rather than silently claiming
+   durable persistence. Canonical fleet consolidation remains #71/#297 scope.
 8. **Retention:** compressed raw snapshots are intentionally preserved rather
    than deleted. Repository size/retention policy must be reviewed as daily or
    frequent captures accumulate; no temporary workflow storage is the only
    copy when the commit succeeds.
-9. **No realized ROI yet:** the initial pack captures current/open/settled
-   market rows and event states. It does not join outcomes to frozen signals or
-   calculate fee-adjusted strategy ROI. That requires the separate verified
-   settlement and out-of-sample research increment.
+9. **No realized ROI yet:** the pack captures current/open/settled market rows
+   and event states. It does not join outcomes to frozen signals or calculate
+   fee-adjusted strategy ROI. That requires the separate verified settlement
+   and out-of-sample research increment.
+10. **Generic CI is separately red:** the pre-existing
+    `test_pipeline_seed_fallback_skipped_when_real_rows_exist` test allows live
+    ESPN Tier-B rows into a database where it expects only one sentinel row.
+    This is visible in the base commit's `data/ci-tests.txt` and is not changed
+    by this capture pack. Fixing that canonical test/network interaction is
+    separate scope; no claim of generic CI resolution is made.
