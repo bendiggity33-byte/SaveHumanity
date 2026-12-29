@@ -119,3 +119,10 @@ recorded here. Nothing enters the gate policy on vibes.
 | S34 | Regenerate `file_registry.json` — committed registry was stale (8 tracked files unregistered incl. injuries 20261229T053110Z + trade_analysis_report_20261229_sh23c06cc66c8c1.md) | test `test_registry_current_except_volatile_run_outputs` failed pre-session; clean after regen (2416 files, 0 collisions) | **Implemented & tested** |
 | S35 | Adopt `roi_rank --check` into the canonical daily workflow (path-scoped standalone workflow added this session) | `.github/workflows/roi-reproduce__sh6cae3694.yml` | **Queued — canonical workflow owner (avoid scope overlap)** |
 | S36 | DB drift vs frozen replay hash (`dd56cf…` at session start, `23fed693…` after merging main) vs frozen `58b8d3c2…`: frozen artifacts must not be rewritten; new report pins current hashes instead (regenerated post-merge) | `reports/ROI_ANALYSIS.md §9`; this session's flagged-limitations entry L-6c1 | **Documented; frozen spec untouched** |
+
+## 2026-12-29 arena/62939d7f — ROI front page + reproduce gate
+- Implemented: README top tables (generated, `savehumanity/roi_front_page.py`); ROI gate
+  no longer fails on live-DB file hashes (`input_sha256` added). Details:
+  `reports/SESSION_2026-12-29__arena62939d7f__ROI_FRONT.md`.
+- Proposed next: freeze a signal-input snapshot so CI can gate deterministically between
+  regenerations; extend settled outcomes beyond NBA before ranking other categories.

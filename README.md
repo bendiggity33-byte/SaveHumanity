@@ -1,5 +1,101 @@
 # SaveHumanity — self-improving gated research & trading system
 
+<!-- ROI-FRONT:START -->
+## ROI at a glance (start here)
+
+Kalshi **demo** only — no real money. Every table below is generated from one reproducible run over the committed databases (`payload e239178121ac…`, generated 2026-12-29T15:49:14Z). Reproduce it yourself with **one command**:
+
+```bash
+python3 -m savehumanity.roi_rank__sh6cae3694          # recompute + write all ROI artifacts
+python3 -m savehumanity.roi_rank__sh6cae3694 --check  # exit 0 = committed numbers match
+python3 -m savehumanity.roi_front_page                # refresh the tables in this README
+```
+
+> **Bottom line:** no signal, strategy, gate count or category is statistically significant yet. The sample is 16 settled games. ROI below is *what would have happened*, not a forecast. Read the `n` column first.
+
+### 1. Which ROI? (four numbers, never mixed)
+
+| Measure | n | Cost | Net P&L | ROI |
+|:---|---|---|---|---|
+| Recorded demo trades (closed, PnL stored) | 5 | $14.71 | +$5.95 | +40.5% |
+| Hold-to-settlement of those trades (counterfactual) | 12 | — | +$8.52 | see note |
+| Signals the system BET, replayed at settlement (1-unit ladder) | 12 | $30.91 | +$8.57 | +27.7% |
+| All settled signals, same ladder | 24 | $61.73 | +$7.34 | +11.9% |
+| Baseline: 1 contract per settled signal | 63 | — | -$1.65 | n/a |
+
+_Fee is ASSUMED at 7% × price × (1 − price) per contract. Model-implied (hypothesis) numbers live in `reports/STRATEGY_LEADERBOARD__sh4b843912.md` and are not profit._
+
+### 2. Best strategies by ROI
+
+| # | Strategy | n | Bets | Win% | Net P&L | ROI | Sample |
+|:---|---|---|---|---|---|---|---|
+| 1 | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 4 | 2 | 50.0% | +$3.82 | +39.4% | too few (n<10) |
+| 2 | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 59 | 22 | 49.1% | +$3.52 | +6.8% | ok |
+
+### 3. Validation gates passed — performance by gate count
+
+| # | Gates passed | n | Bets | Win% | Net P&L | ROI | Sample |
+|:---|---|---|---|---|---|---|---|
+| 1 | 6/10 | 10 | 1 | 70.0% | +$1.61 | +69.5% | ok |
+| 2 | 9/10 | 8 | 8 | 50.0% | +$10.38 | +48.2% | too few (n<10) |
+| 3 | 7/10 | 28 | 5 | 50.0% | -$0.01 | -0.1% | ok |
+| 4 | 8/10 | 16 | 9 | 37.5% | -$2.08 | -8.7% | ok |
+| 5 | 10/10 | 1 | 1 | 0.0% | -$2.56 | -104.1% | too few (n<10) |
+
+Configuration grid: **144 frozen configs**, 144 with bets, **0 STABLE**, **0 Bonferroni-significant** (α=0.000347). Top configs by net P&L:
+
+| # | Config | Bets | Win% | Net P&L | ROI | p | Stable |
+|:---|---|---|---|---|---|---|---|
+| 1 | `k5\|prov+risk\|ev0.0\|disNone\|px0.1` | 11 | 45.5% | +$11.25 | +39.6% | 0.578 | no |
+| 2 | `k5\|prov+risk\|ev0.03\|disNone\|px0.1` | 11 | 45.5% | +$11.25 | +39.6% | 0.578 | no |
+| 3 | `k6\|prov+risk\|ev0.0\|disNone\|px0.1` | 11 | 45.5% | +$11.25 | +39.6% | 0.578 | no |
+| 4 | `k6\|prov+risk\|ev0.03\|disNone\|px0.1` | 11 | 45.5% | +$11.25 | +39.6% | 0.578 | no |
+| 5 | `k7\|prov+risk\|ev0.0\|disNone\|px0.1` | 11 | 45.5% | +$11.25 | +39.6% | 0.578 | no |
+| 6 | `k7\|prov+risk\|ev0.03\|disNone\|px0.1` | 11 | 45.5% | +$11.25 | +39.6% | 0.578 | no |
+| 7 | `k8\|prov+risk\|ev0.0\|disNone\|px0.1` | 11 | 45.5% | +$11.25 | +39.6% | 0.578 | no |
+| 8 | `k8\|prov+risk\|ev0.03\|disNone\|px0.1` | 11 | 45.5% | +$11.25 | +39.6% | 0.578 | no |
+| 9 | `k5\|market-hard\|ev0.0\|disNone\|px0.1` | 11 | 45.5% | +$11.25 | +39.6% | 0.578 | no |
+| 10 | `k5\|market-hard\|ev0.03\|disNone\|px0.1` | 11 | 45.5% | +$11.25 | +39.6% | 0.578 | no |
+
+### 4. Performance by category (sport / market)
+
+| # | Category | n | Bets | Win% | Net P&L | ROI | Sample |
+|:---|---|---|---|---|---|---|---|
+| 1 | NBA | 63 | 24 | 49.2% | +$7.34 | +11.9% | ok |
+
+_Only NBA moneylines have settled so far. NFL, NCAA football, NCAA basketball, weather, crypto, economics, politics and mentions are collected but not yet settled — see `reports/ROI_ANALYSIS.md` and FLAGGED FOR REVIEW._
+
+### 5. Top 10 individual signals by ROI (BET decisions)
+
+| Rank | Signal | Date | Ticker | Side | Gates | Price | Contracts | Cost | Net P&L | ROI | Result |
+|:---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 106 | 2026-12-26 | `KXNBAGAME-26DEC27OKCHOU-OKC` | yes | 8/10 | $0.29 | 8 | $2.32 | +$5.56 | +239.9% | WIN |
+| 2 | 202 | 2026-12-28 | `KXNBAGAME-26DEC28MINDEN-MIN` | yes | 9/10 | $0.35 | 14 | $4.90 | +$8.88 | +181.2% | WIN |
+| 3 | 103 | 2026-12-26 | `KXNBAGAME-26DEC27CHAMIA-CHA` | yes | 9/10 | $0.35 | 7 | $2.45 | +$4.44 | +181.2% | WIN |
+| 4 | 88 | 2026-12-26 | `KXNBAGAME-26DEC26CHAATL-CHA` | yes | 9/10 | $0.37 | 6 | $2.22 | +$3.68 | +165.9% | WIN |
+| 5 | 82 | 2026-12-26 | `KXNBAGAME-26DEC25OKCMIN-OKC` | yes | 9/10 | $0.39 | 6 | $2.34 | +$3.56 | +152.1% | WIN |
+| 6 | 140 | 2026-12-26 | `KXNBAGAME-26DEC26TORORL-TOR` | yes | 10/10 | $0.41 | 6 | $2.46 | -$2.56 | -104.1% | loss |
+| 7 | 84 | 2026-12-26 | `KXNBAGAME-26DEC26PHXDAL-PHX` | yes | 8/10 | $0.36 | 6 | $2.16 | -$2.26 | -104.5% | loss |
+| 8 | 101 | 2026-12-26 | `KXNBAGAME-26DEC27PHILAC-LAC` | yes | 9/10 | $0.29 | 8 | $2.32 | -$2.44 | -105.0% | loss |
+| 9 | 105 | 2026-12-26 | `KXNBAGAME-26DEC27MILORL-MIL` | yes | 8/10 | $0.27 | 9 | $2.43 | -$2.55 | -105.1% | loss |
+| 10 | 87 | 2026-12-26 | `KXNBAGAME-26DEC26MEMLAC-LAC` | yes | 9/10 | $0.25 | 10 | $2.50 | -$2.63 | -105.2% | loss |
+
+Ranked by ladder ROI (net ÷ cost, hold-to-settlement, verified outcomes). Rows with tiny cost show extreme ROI% — read Cost before trusting a line. Full list with REJECT rows: `data/signal_roi_rankings__sh6cae3694.csv`.
+
+### 6. Where everything lives
+
+| What | File |
+|---|---|
+| Plain-English ROI report (this data, longer) | `reports/ROI_ANALYSIS.md` |
+| Every signal ranked, machine-readable | `data/signal_roi_rankings__sh6cae3694.csv` |
+| Full payload with fingerprints | `data/roi_rankings__sh6cae3694.json` |
+| Reproduction gate (CI) | `.github/workflows/roi-reproduce__sh6cae3694.yml` |
+| Strategy comparison & research log | `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md` |
+| Improvements & suggestions | `SUGGESTIONS_AND_CHANGES.md` |
+| Open issues, unverified claims | `LIMITATIONS_AND_FLAGGED_REVIEW.md` |
+
+<!-- ROI-FRONT:END -->
+
 A research-first system that turns full-game Monte Carlo simulations into
 **gated, logged, demo-only** Kalshi trades — and learns from every accept
 *and* every rejection. The main output is not predictions; it is the

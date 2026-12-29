@@ -15,6 +15,9 @@ echo
 echo "== recompute + compare committed artifacts =="
 python3 -m savehumanity.roi_rank__sh6cae3694 --check
 echo
+echo "== README front-page tables match payload =="
+python3 -m savehumanity.roi_front_page --check
+echo
 echo "== unit + invariant tests =="
 if python3 -c "import pytest" 2>/dev/null; then
   python3 -m pytest tests/test_roi_rank__sh6cae3694.py -q
