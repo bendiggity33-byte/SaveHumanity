@@ -1,0 +1,98 @@
+{
+  "checkpoint_schema": "sh24f09b77-resume-v1",
+  "session": "arena/24f09b77-savehumanity",
+  "branch": "arena/24f09b77-savehumanity",
+  "base_commit": "013891099f5f35b22238417342eac4e5cc3d3cc1",
+  "claim_issue": 312,
+  "status": "local_validation_complete_ready_for_commit_integration_pending",
+  "scope": {
+    "edited_existing": [
+      "src/core_engine_sh2869bdc8f33819f97.py",
+      "src/core_sports_data_sh2affa59498d889357.py"
+    ],
+    "canonical_modules_edited": false,
+    "canonical_db_edited": false,
+    "shared_ledger_edited": false,
+    "workflows_edited_or_dispatched": false,
+    "network_auth_or_data_collection_performed": false,
+    "real_or_demo_orders_performed": false,
+    "offline_fake_client_test_only": true
+  },
+  "verified_results": {
+    "focused_tests_passed": 41,
+    "original_prefix_expected_failures": 11,
+    "hardening_prefix_expected_failures": 4,
+    "snapshot_sha256": "475b3d7b54822d7f5388f3a4deb40854553796423935f7db5bcaab7243261ded",
+    "snapshot_result_rows": 48,
+    "snapshot_league_mismatches": 48,
+    "actual_mislabeled_leagues": {"NCAAF": 29, "NFL": 15, "NCAAWB": 4},
+    "shared_abbreviations": 19,
+    "market_rows": 37472,
+    "market_valid_book_shapes": 1805,
+    "market_valid_shape_future_close_at_audit": 938,
+    "full_game_rows": 924,
+    "full_game_linked_rows": 70,
+    "simulation_rows": 56,
+    "simulation_games": 4,
+    "simulation_full_payload_distinct": 16,
+    "simulation_full_payload_excess": 40,
+    "simulation_numeric_payload_distinct": 8,
+    "simulation_numeric_payload_excess": 48,
+    "simulation_group_sizes_per_game": [13, 1],
+    "simulation_games_with_numeric_conflicts": 4
+  },
+  "validation": {
+    "initial_full_suite": "completed with only two intentional registry-currency failures; no behavioral failure",
+    "final_full_pytest": {
+      "exit_code": 0,
+      "passed": 1567,
+      "skipped": 1,
+      "xfailed": 4,
+      "xpassed": 5,
+      "seconds": 117.73
+    },
+    "final_unittest_discovery": {
+      "exit_code": 0,
+      "ran": 136,
+      "seconds": 1.351,
+      "resource_warnings": "pre-existing warnings in other files; no failures"
+    },
+    "registry_at_full_suite": {"count": 2408, "collisions": 0},
+    "final_targeted_registry_secret_and_focused_tests": {
+      "exit_code": 0,
+      "passed": 57,
+      "xfailed": 2,
+      "seconds": 4.17
+    },
+    "actions_root_cause": "unknown; job log blob downloads failed with EOF",
+    "actions_jobs_checked": [162203298787, 162202239116],
+    "live_read_only_verification": "pending integration; not performed"
+  },
+  "artifacts": [
+    "reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh24f09b77.md",
+    "reports/SUGGESTIONS_AND_IMPROVEMENTS__sh24f09b77.md",
+    "reports/LIMITATIONS_AND_FLAGGED_FOR_REVIEW__sh24f09b77.md",
+    "SUPREME_MASTER_RESEARCH_LINKS__sh24f09b77.md",
+    "SESSION_LOG__sh24f09b77.md",
+    "data/checkpoint__sh24f09b77.json",
+    "data/league_identity_audit__sh24f09b77.json",
+    "data/league_identity_results__sh24f09b77.json",
+    "data/market_book_audit__sh24f09b77.json",
+    "data/simulation_duplicate_audit__sh24f09b77.json"
+  ],
+  "resume_commands": [
+    ".venv/bin/python -m pytest -o addopts='' -q tests/test_league_identity__sh24f09b77.py tests/test_research_audits__sh24f09b77.py",
+    ".venv/bin/python scripts/league_identity_audit__sh24f09b77.py",
+    ".venv/bin/python scripts/market_book_audit__sh24f09b77.py",
+    ".venv/bin/python scripts/simulation_duplicate_audit__sh24f09b77.py",
+    ".venv/bin/python -c \"from pathlib import Path; from savehumanity.ids import write_registry; write_registry(Path('.'))\"",
+    "SH_CONNECTION_LOG=/tmp/sh24f09b77-final-connection.jsonl .venv/bin/python -m pytest -o addopts='' -q tests/",
+    "SH_CONNECTION_LOG=/tmp/sh24f09b77-final-unittest-connection.jsonl .venv/bin/python -m unittest discover -s tests"
+  ],
+  "next_steps": [
+    "Commit and push only arena/24f09b77-savehumanity; open an isolated PR.",
+    "Comment read-only handoffs on #277/#293 and relevant coverage owners; do not edit their scopes.",
+    "After integration review only, perform read-only auth and dry-run live verification with zero orders.",
+    "Keep all order placement and workflow dispatch prohibited during this audit."
+  ]
+}
