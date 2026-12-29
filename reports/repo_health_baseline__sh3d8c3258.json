@@ -1,0 +1,24 @@
+{
+  "generated_by": "scripts/repo_health__sh3d8c3258.py",
+  "metrics": {
+    "cron_entries": 56,
+    "distinct_crons": 39,
+    "duplicate_groups": 23,
+    "duplicate_redundant_bytes": 19849325,
+    "large_file_bytes": 279664757,
+    "large_files": 15,
+    "markdown_files": 555,
+    "python_files": 561,
+    "root_markdown_files": 71,
+    "scheduled_runs_per_day": 2007,
+    "secret_hits": 0,
+    "top_level_dirs": 43,
+    "tracked_bytes": 396061967,
+    "tracked_files": 2633,
+    "unknown_top_level_dirs": 24,
+    "workflow_files": 88,
+    "workflows_with_write": 57,
+    "workflows_without_concurrency": 0
+  },
+  "note": "Ratchet only: lower is better. Regenerate only when a metric improved, never to hide a regression."
+}

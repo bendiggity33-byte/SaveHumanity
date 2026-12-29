@@ -64,3 +64,10 @@ jobs:
               done
             fi
           fi
+
+# --- added by scripts/add_workflow_concurrency__sh3d8c3258.py ---
+# This workflow can push (permissions: contents: write) and had no
+# concurrency group, so two runs could race on main. Serialize them.
+concurrency:
+  group: h9d1a4e7c260__source_probe-write
+  cancel-in-progress: false

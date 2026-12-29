@@ -37,3 +37,10 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data docs reports strategies_prereg SUPREME_MASTER_RESEARCH_LINKS.md || true
           if git diff --cached --quiet; then echo "No changes"; else git commit -m "live-tracker: price-time ticks refresh [skip ci]" && git push; fi
+
+# --- added by scripts/add_workflow_concurrency__sh3d8c3258.py ---
+# This workflow can push (permissions: contents: write) and had no
+# concurrency group, so two runs could race on main. Serialize them.
+concurrency:
+  group: live-tracker-write
+  cancel-in-progress: false

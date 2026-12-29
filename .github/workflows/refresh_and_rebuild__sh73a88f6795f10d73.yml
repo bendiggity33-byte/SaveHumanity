@@ -32,3 +32,10 @@ jobs:
           git add data reports dashboard || true
           git diff --cached --quiet || git commit -m "refresh: official data + rebuild $(date -u +%FT%TZ) [skip ci]"
           git push || true
+
+# --- added by scripts/add_workflow_concurrency__sh3d8c3258.py ---
+# This workflow can push (permissions: contents: write) and had no
+# concurrency group, so two runs could race on main. Serialize them.
+concurrency:
+  group: refresh_and_rebuild__sh73a88f6795f10d73-write
+  cancel-in-progress: false

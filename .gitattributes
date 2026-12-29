@@ -1,6 +1,22 @@
-# Generated artefacts are rewritten on every cycle, so a merge driver that keeps
-# the current branch's copy avoids line-level corruption of JSON/HTML/MD.
-# Enable it locally with:  git config merge.ours.driver true
+# Generated artefacts are rewritten on every cycle, and several sessions write
+# them at once, so a merge driver that keeps the current branch's copy would
+# avoid line-level corruption of JSON/HTML/MD — *if the driver existed*.
+#
+# READ THIS BEFORE TRUSTING IT (verified 2026-12-29, session arena/3d8c3258):
+# `merge=ours` only applies where the driver is defined, and git deliberately
+# refuses to read driver definitions from the repository itself. On a fresh
+# clone, in CI, and in GitHub's merge queue the driver is undefined, so a
+# conflicting `reports/*.md` merge is a plain conflict with markers:
+#
+#     $ git merge other-session
+#     Auto-merging reports/LIMITATIONS.md
+#     CONFLICT (content): Merge conflict in reports/LIMITATIONS.md
+#
+# Enable it locally with:   git config merge.ours.driver true
+# (and know that this does nothing for GitHub-side merges). The durable fix is
+# in the repo, not here: one writer per artifact + a `concurrency:` group on
+# every workflow that can push. See
+# reports/REPO_REVIEW_AND_RECOMMENDATIONS__sh3d8c3258.md.
 data/*.json      merge=ours
 docs/*.html      merge=ours
 docs/*.json      merge=ours

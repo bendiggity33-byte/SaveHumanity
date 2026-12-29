@@ -53,3 +53,10 @@ jobs:
           if git diff --cached --quiet; then echo "no tick changes"; exit 0; fi
           git commit -m "live-tracking: price-time ticks [skip ci]"
           git push || echo "push skipped"
+
+# --- added by scripts/add_workflow_concurrency__sh3d8c3258.py ---
+# This workflow can push (permissions: contents: write) and had no
+# concurrency group, so two runs could race on main. Serialize them.
+concurrency:
+  group: live-tracking-write
+  cancel-in-progress: false

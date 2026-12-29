@@ -49,3 +49,10 @@ jobs:
               git push && break || echo "push retry $attempt failed"
             done
           fi
+
+# --- added by scripts/add_workflow_concurrency__sh3d8c3258.py ---
+# This workflow can push (permissions: contents: write) and had no
+# concurrency group, so two runs could race on main. Serialize them.
+concurrency:
+  group: sh-14e309be-reverify__840e4c428cb8-write
+  cancel-in-progress: false
