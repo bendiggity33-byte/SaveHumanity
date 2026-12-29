@@ -5,7 +5,11 @@ name: DIAG pytest failures sh5b82e809 (temporary)
 # workflow runs the suite exactly like ci.yml and commits back a sanitized
 # failure summary (test ids + short tracebacks only, no env/secrets).
 on:
-  workflow_dispatch:
+  # workflow_dispatch cannot target a workflow that only exists on a
+  # non-default branch (API 404); push on this branch is the trigger.
+  # The commit-back below uses GITHUB_TOKEN, which does not retrigger.
+  push:
+    branches: ["arena/5b82e809-savehumanity"]
 permissions:
   contents: write
 concurrency:
