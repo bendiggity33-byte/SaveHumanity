@@ -1,19 +1,22 @@
 # RANKINGS — BEST TRADES & BEST EVENT TYPES
 
-_Generated 2026-12-29 03:25:17Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC', 'espn_scoreboard_tierb']._
+_Generated 2026-12-29 06:27:43Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC', 'espn_scoreboard_tierb']._
 
-> **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **19 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).
+> **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **26 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).
 
 ## Best performing trades (by realized PnL)
 | # | Ticker | Category | Contracts | Entry $ | Status | Outcome | PnL $ | ROI % |
 |---|---|---|---|---|---|---|---|---|
+| 11 | KXNBAGAME-26DEC28MINDEN-MIN | NBA | 14 | 0.35 | closed | — (exited) | 8.96 | 182.9 |
 | 2 | KXNBAGAME-26DEC25OKCMIN-OKC | NBA | 6 | 0.39 | closed | — (exited) | 0.66 | 28.2 |
+| 21 | KXNBAGAME-26DEC31ORLIND-IND | NBA | 5 | 0.5 | closed | — (exited) | -0.08 | -3.2 |
 | 1 | KXNBAGAME-26DEC25PHILAL-LAL | NBA | 125 | 0.02 | closed | — (exited) | -1.25 | -50.0 |
+| 24 | KXNBAGAME-26DEC28MINDEN-DEN | NBA | 13 | 0.19 | closed | — (exited) | -2.34 | -94.7 |
 
 ## Best performing event types (small-n flagged)
 | Event type | Realized trades | Wins (settled) | Exited | Win rate (settled) | PnL $ | ROI % | Reliable (n>=5)? |
 |---|---|---|---|---|---|---|---|
-| NBA | 2 | 0 | 2 | 0.0 | -0.59 | -12.2 | NO — small n, do not trust |
+| NBA | 5 | 0 | 5 | 0.0 | 5.95 | 40.4 | yes |
 
 ## Signal quality ranking (by EV at decision time)
 | Signal | Ticker | Strategy | Model p | Price $ | EV $/ctr | Units | Decision |
@@ -33,46 +36,46 @@ _Generated 2026-12-29 03:25:17Z UTC. Source labels in DB: ['kalshi_demo_event_ti
 | 182 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.775 | 0.51 | 0.247 | 0.25 | REJECT |
 | 190 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.775 | 0.51 | 0.247 | 0.25 | REJECT |
 | 248 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.775 | 0.51 | 0.247 | 0.25 | REJECT |
+| 302 | KXNRA-SEEDP026-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.775 | 0.51 | 0.247 | 0.25 | REJECT |
 | 81 | KXNBAGAME-26DEC25PHILAL-LAL | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.261 | 0.02 | 0.239 | 0.25 | BET |
 | 220 | KXNBAGAME-26DEC29LACIND-LAC | SH-STRAT-005-market-slate-neutral-fullgame-v2 | 0.435 | 0.25 | 0.172 | 1 | BET |
+| 320 | KXNBAGAME-26DEC29LACIND-LAC | SH-STRAT-005-market-slate-neutral-fullgame-v2 | 0.46 | 0.29 | 0.156 | 1 | REJECT |
 | 266 | KXNBAGAME-26DEC29LACIND-LAC | SH-STRAT-005-market-slate-neutral-fullgame-v2 | 0.465 | 0.3 | 0.151 | 1 | REJECT |
 | 137 | KXNBAGAME-26DEC26MEMLAC-LAC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.411 | 0.25 | 0.148 | 0.25 | REJECT |
 | 87 | KXNBAGAME-26DEC26MEMLAC-LAC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.401 | 0.25 | 0.138 | 0.25 | BET |
 | 106 | KXNBAGAME-26DEC27OKCHOU-OKC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.424 | 0.29 | 0.12 | 0.25 | BET |
 | 176 | KXNBAGAME-26DEC29LACIND-LAC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.448 | 0.32 | 0.112 | 0.25 | BET |
 | 196 | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z-v2 | 0.639 | 0.51 | 0.111 | 0.25 | REJECT |
-| 156 | KXNBAGAME-26DEC27OKCHOU-OKC | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0.424 | 0.3 | 0.109 | 0.25 | REJECT |
-| 3 | KXNRA-SEEDP002-PROP | SH-STRAT-002-player-prop-edge-z | 0.631 | 0.51 | 0.104 | 4 | REJECT |
 
 ## Event-type ranking from signals (used while settled n = 0)
 Trades cannot be ranked by ROI before the first settlement, so the ranking below uses the signal layer instead: how often each event type clears gates, and what EV it claims. This is a *selection* ranking, not a profit ranking — it becomes a profit ranking only after settlements exist.
 | Event type | Signals | Median gates passed | Mean EV $/ctr | Bets allowed | Statistically stable? |
 |---|---|---|---|---|---|
-| NBA | 267 | 7/10 | -0.0529 | 21 | yes |
-| NCAA Men's Basketball | 15 | 7/10 | 0.0081 | 0 | NO — small n |
-| NFL | 15 | 5/10 | -0.0747 | 0 | NO — small n |
+| NBA | 319 | 7/10 | -0.0516 | 23 | yes |
+| NCAA Men's Basketball | 16 | 7/10 | 0.0118 | 0 | NO — small n |
+| NFL | 16 | 5/10 | -0.0747 | 0 | NO — small n |
 
 ## Gate funnel — how close signals come to the 8-of-10 bar
 | Gates passed (of 10) | Signals |
 |---|---|
 | 4 | 1 |
-| 5 | 23 |
-| 6 | 95 |
-| 7 | 108 |
-| 8 | 58 |
+| 5 | 27 |
+| 6 | 105 |
+| 7 | 134 |
+| 8 | 70 |
 | 9 | 9 |
-| 10 | 3 |
+| 10 | 5 |
 
-Signals on file: 297. Bets allowed: 21. Hard gates: PROVENANCE, RISK_LIMITS (both must pass even at 9/10).
+Signals on file: 351. Bets allowed: 23. Hard gates: PROVENANCE, RISK_LIMITS (both must pass even at 9/10).
 
 ## Hard-gate block counts (safety gates — reported, never repaired)
 A hard gate failing is a *block*, not a bug to repair. PROVENANCE blocks are an ingestion problem (fixable data); RISK_LIMITS blocks are the execution/risk conditions (demo-only confirmation, unit caps, duplicate-order guards) doing their job. Loosening either one to raise trade count is the failure mode they exist to prevent.
 | Hard gate | Signals blocked |
 |---|---|
-| PROVENANCE | 120 |
-| RISK_LIMITS | 239 |
+| PROVENANCE | 128 |
+| RISK_LIMITS | 287 |
 
-Signals already allowed to bet: 21 of 297. Signals with an incomplete gate list (cannot bet by construction): 0.
+Signals already allowed to bet: 23 of 351. Signals with an incomplete gate list (cannot bet by construction): 0.
 
 ## Single-gate repair counterfactual — which fix buys the most tradeable signals
 Each row = 'if this one gate had passed and nothing else changed'. A data-pipeline gate (ingestion/provenance/liquidity/freshness) can legitimately be repaired; an edge gate must never be loosened to force volume.
@@ -92,14 +95,14 @@ Each row = 'if this one gate had passed and nothing else changed'. A data-pipeli
 ## Two-gate repair scenarios (PROVENANCE + one other)
 | Repair | Signals that would clear 8/10 with both hard gates |
 |---|---|
-| PROVENANCE + AGREEMENT | 37 |
-| PROVENANCE + FRESHNESS | 37 |
-| PROVENANCE + SAMPLE_MC | 37 |
-| PROVENANCE + CONCENTRATION | 36 |
-| PROVENANCE + EDGE_EV | 36 |
-| PROVENANCE + INJURY_RISK | 36 |
-| PROVENANCE + LIQUIDITY | 36 |
-| PROVENANCE + LUCK_BAND | 36 |
+| PROVENANCE + AGREEMENT | 41 |
+| PROVENANCE + FRESHNESS | 41 |
+| PROVENANCE + SAMPLE_MC | 41 |
+| PROVENANCE + CONCENTRATION | 40 |
+| PROVENANCE + EDGE_EV | 40 |
+| PROVENANCE + INJURY_RISK | 40 |
+| PROVENANCE + LIQUIDITY | 40 |
+| PROVENANCE + LUCK_BAND | 40 |
 | PROVENANCE + EDGE_VS_MARKET | 0 |
 | PROVENANCE + EVENT_INTEGRITY | 0 |
 
