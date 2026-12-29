@@ -1,0 +1,42 @@
+name: ROI summary — front-door reproduce check (shb91ce7fa)
+# Gate for reports/ROI.md + the README ROI block: fails if any committed
+# number no longer matches a recompute from the committed databases.
+# The fingerprint covers numbers only, so price-tick ingestion does not
+# break it; a changed ranked number does. Read-only; no credentials/network.
+on:
+  push:
+    paths:
+      - "savehumanity/roi_summary.py"
+      - "savehumanity/signal_roi.py"
+      - "savehumanity/roi_rank__sh6cae3694.py"
+      - "savehumanity/settlement_replay__sh5b82e809.py"
+      - "savehumanity/gate_tournament.py"
+      - "savehumanity/staking.py"
+      - "reports/ROI.md"
+      - "data/roi/roi_summary_latest.json"
+      - "data/roi/roi_summary_signals.csv"
+      - "data/savehumanity.db"
+      - "data/savehumanity.sqlite3"
+      - "README.md"
+      - "tests/test_roi_summary.py"
+      - ".github/workflows/roi-summary-check__shb91ce7fa.yml"
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Recompute and compare committed ROI front door
+        run: python -m savehumanity.roi_summary --check
+      - name: Cross-check 1-contract engine fingerprint
+        run: python -m savehumanity.signal_roi --verify
+      - name: ROI summary tests
+        run: python -m pytest tests/test_roi_summary.py -q
