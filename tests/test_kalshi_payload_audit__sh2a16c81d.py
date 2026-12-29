@@ -11,8 +11,8 @@ already pinned by tests/test_canonical__sh98297a21.py; this file pins the
 parts that audit added: the official fee-schedule numbers, client_order_id
 spec compliance (docs: <=64 chars, letters/digits and ``_ - : + = /``),
 flat V2 response normalization, verified-live series categorization, and
-two known defects handed off to the kalshi_client/gates owner (#63, PR #77)
-as xfails so they turn green automatically once fixed.
+regression pins for the two defects found there (#63 lookalike demo hosts,
+#81 KXLOWE categorization) — both fixed 2026-12-29.
 """
 import json
 import re
@@ -117,18 +117,38 @@ def test_bare_weather_prefixes_do_not_exist_as_series():
     assert categorize_series("KXHIGHNY", cfg) == "Weather"
 
 
-@pytest.mark.xfail(strict=False, reason=(
-    "Known collision (audit #81): bare KXLOW is Lowe's KPI (Companies) on the "
-    "live demo catalogue, so KXLOWE* tickers miscategorize as Weather. "
-    "Handoff to config owner; xpass expected after fix."))
 def test_lowes_kpi_not_miscategorized_as_weather():
+    # Audit #81 (fixed 2026-12-29): "KXLOWE" -> Companies is in
+    # Config.series_categories and matching is longest-prefix-first, so
+    # Lowe's KPI tickers no longer fall into the KXLOW weather prefix.
+    # DB-verified: every KXLOW* series in data/savehumanity.db is
+    # KXLOWC*/KXLOWT* weather — none starts with KXLOWE.
     assert categorize_series("KXLOWE-26DEC31", Config()) == "Companies"
+    assert categorize_series("KXLOWCRJTT", Config()) == "Weather"
+    assert categorize_series("KXLOWTATL", Config()) == "Weather"
 
 
-@pytest.mark.xfail(strict=False, reason=(
-    "Known defect (see #63/PR #77): demo-host check is a substring test, so "
-    "lookalike hosts containing 'demo' pass. Handoff to kalshi_client owner."))
 def test_lookalike_non_demo_host_refused():
-    with pytest.raises(KalshiError):
-        KalshiClient(base_url="https://external-api.demo.kalshi.co.evil.example/trade-api/v2",
-                     transport=MockKalshiTransport())
+    # Defect #63 (fixed): the demo-host check is an exact-match allowlist
+    # with parsed-component validation — never a substring/prefix test.
+    # Every lookalike below must fail closed at client construction.
+    for bad in [
+        "https://external-api.demo.kalshi.co.evil.example/trade-api/v2",
+        "https://demo-api.kalshi.co.evil.example/trade-api/v2",
+        "https://external-api.demo.kalshi.co@evil.example/trade-api/v2",
+        "https://sub.external-api.demo.kalshi.co/trade-api/v2",
+        "http://external-api.demo.kalshi.co/trade-api/v2",
+        "https://external-api.demo.kalshi.co:8443/trade-api/v2",
+        "https://external-api.demo.kalshi.co/trade-api/v2?x=1",
+        "https://external-api-read.kalshi.com/trade-api/v2",
+        "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
+    ]:
+        with pytest.raises(KalshiError):
+            KalshiClient(base_url=bad, transport=MockKalshiTransport())
+    # ...and the three real demo bases still construct cleanly.
+    for good in [
+        "https://external-api.demo.kalshi.co/trade-api/v2",
+        "https://external-api-read.demo.kalshi.co/trade-api/v2",
+        "https://demo-api.kalshi.co/trade-api/v2",
+    ]:
+        KalshiClient(base_url=good, transport=MockKalshiTransport())
