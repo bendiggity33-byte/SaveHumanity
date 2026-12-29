@@ -1,0 +1,93 @@
+{
+  "anchor_rule": "db close_time if present else archive detected_at; ticks strictly after anchor-30s excluded",
+  "baselines": [
+    "ALWAYS_YES",
+    "ALWAYS_NO",
+    "FAVORITE",
+    "UNDERDOG"
+  ],
+  "execution": "YES at ask, NO at 1-bid; skip if relevant spread>0.12 or tick mid unusable",
+  "family": "price-time level/momentum on Kalshi resolved tickers",
+  "fee": "taker 0.07*P*(1-P) per contract (unrounded expectation; order-level rounding in kalshi_fees)",
+  "horizons_seconds": {
+    "T-15m": 900,
+    "T-1h": 3600,
+    "T-24h": 86400,
+    "T-6h": 21600
+  },
+  "level_grid": [
+    {
+      "band": [
+        0.02,
+        0.2
+      ]
+    },
+    {
+      "band": [
+        0.2,
+        0.4
+      ]
+    },
+    {
+      "band": [
+        0.4,
+        0.6
+      ]
+    },
+    {
+      "band": [
+        0.6,
+        0.8
+      ]
+    },
+    {
+      "band": [
+        0.8,
+        0.98
+      ]
+    },
+    {
+      "band": [
+        0.02,
+        0.98
+      ]
+    }
+  ],
+  "momentum_grid": [
+    {
+      "lookback": [
+        "T-6h",
+        "T-1h"
+      ],
+      "mode": "follow",
+      "threshold": 0.1
+    },
+    {
+      "lookback": [
+        "T-6h",
+        "T-1h"
+      ],
+      "mode": "fade",
+      "threshold": 0.1
+    },
+    {
+      "lookback": [
+        "T-24h",
+        "T-6h"
+      ],
+      "mode": "follow",
+      "threshold": 0.1
+    },
+    {
+      "lookback": [
+        "T-24h",
+        "T-6h"
+      ],
+      "mode": "fade",
+      "threshold": 0.1
+    }
+  ],
+  "selection_rule": "per family per horizon: max train ROI_net with train n_bets>=20; no promotion on test-half results computed in this session",
+  "session": "sh0c8e5cc2",
+  "split": "walk-forward: train = earliest 50% of tickers by anchor, test = latest 50%; selection on train only, frozen selections scored on test"
+}

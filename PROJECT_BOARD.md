@@ -135,3 +135,12 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Files: `savehumanity/sim_coverage__shc90b98dd.py`, `scripts/sim_coverage__shc90b98dd.py`, `tests/test_sim_coverage__shc90b98dd.py`, `reports/SESSION_2026-12-28__shc90b98dd__SIM_COVERAGE.md`, `data/sh_c90b98dd__sim_coverage_payload.json`, `file_registry.json` (regenerated), `SESSION_LOG__shc90b98dd.md`.
 - Defect filed: #277 (simulations table not idempotent + slate sims never persisted).
 - Baseline suite green; 9 new tests pass; fresh-seed reproducibility verified bitwise (20000 sims x 4 games).
+
+## Session sh0c8e5cc2 (2026-12-29, branch arena/0c8e5cc2-savehumanity, claim #298) — DONE pending PR
+- Union resolutions 600+686=1286 disjoint -> realized settlement trades 1-9 (net +$2.75 fee-adj, ROI +13.0%); ESPN feeds 50 finals linked 14 games (9 via pair_pm2d demo-shift tier, agreement 14/14 vs Kalshi winners).
+- Gate tournament 864 configs on REAL outcomes (n=51): 0 walk-forward stable; current-guards replica n=1 (-104%); loose k3-8 n=9 ROI +22.7% (unstable legs, hypothesis only). Stored v1 BETs realized ROI +9% cf.
+- Price-time v5 (strict mids, freshness windows, LGT anchors, sign-bug fixed): all baselines/level bands lose after spread+fees; >=10c momentum continuation 9/9 jumps but only 8 executable bets. Prereg v1-v5 frozen with hashes; v1-v4 superseded payloads preserved.
+- Fixes: cycle__sh9531e0ea duplicate_open_order=False (trades 18/19 same-event triple) -> has_open_event_position(); exits.py fee annotation in ledger (stored pnl unchanged).
+- Estimator replay n=25 lookahead-flagged: A/B/C Brier ~0.22, market_last 0.203.
+- New: savehumanity/kalshi40_0c8e5cc2.py, tests/test_kalshi40_sh0c8e5cc2.py (14 tests), workflow kalshi40-cycle (dispatch+6h, read-only DB), reports TRADE_ANALYSIS/LEADERBOARD __sh0c8e5cc2, dashboard docs/sh0c8e5cc2__dashboard.html.
+- Open follow-ups: prospective holdout for loose-gate + momentum hypotheses; persist slate sims (#277/#296); ingest ESPN finals at source so games.verified>0; union poll archives into market_resolutions ingest.

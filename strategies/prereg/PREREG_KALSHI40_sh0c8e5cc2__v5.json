@@ -1,0 +1,106 @@
+{
+  "anchor_rule": "db close_time else archive detected_at; ticks > anchor-30s excluded",
+  "anchor_rule_v3": "effective anchor = DB close_time when present; for archive-anchored tickers, effective anchor = last genuine (strict-mid, pre-truncation) tick ts. Archive detected_at lags true close by hours (poll sweeps), which made v2 T-1h/T-15m windows fall entirely after settlement (n=15/7). LGT-anchored horizons use only ticks <= LGT-h, so no lookahead is introduced; anchor_lag_hours is reported per dataset.",
+  "baselines": [
+    "ALWAYS_YES",
+    "ALWAYS_NO",
+    "FAVORITE",
+    "UNDERDOG"
+  ],
+  "bugfix": "net_per_contract NO branch inverted side-win semantics; pinned by unit tests against net_binary_pnl for all four (side x outcome) combinations. All v1-v3 NO-side backtest figures are sign-flipped superseded artefacts.",
+  "execution": "YES at ask, NO at 1-bid; skip spread>0.12 or unusable tick",
+  "family": "price-time level/momentum on Kalshi resolved tickers",
+  "fee": "taker 0.07*P*(1-P) per contract (unrounded expectation)",
+  "freshness_windows_seconds": {
+    "T-15m": 3600,
+    "T-1h": 7200,
+    "T-24h": 21600,
+    "T-6h": 21600
+  },
+  "honesty_note": "v1-v4 test aggregates observed before this freeze. v5 is the first run matching its own spec; still exploratory-confirmatory.",
+  "horizons_seconds": {
+    "T-15m": 900,
+    "T-1h": 3600,
+    "T-24h": 86400,
+    "T-6h": 21600
+  },
+  "level_grid": [
+    {
+      "band": [
+        0.02,
+        0.2
+      ]
+    },
+    {
+      "band": [
+        0.2,
+        0.4
+      ]
+    },
+    {
+      "band": [
+        0.4,
+        0.6
+      ]
+    },
+    {
+      "band": [
+        0.6,
+        0.8
+      ]
+    },
+    {
+      "band": [
+        0.8,
+        0.98
+      ]
+    },
+    {
+      "band": [
+        0.02,
+        0.98
+      ]
+    }
+  ],
+  "momentum_grid": [
+    {
+      "lookback": [
+        "T-6h",
+        "T-1h"
+      ],
+      "mode": "follow",
+      "threshold": 0.1
+    },
+    {
+      "lookback": [
+        "T-6h",
+        "T-1h"
+      ],
+      "mode": "fade",
+      "threshold": 0.1
+    },
+    {
+      "lookback": [
+        "T-24h",
+        "T-6h"
+      ],
+      "mode": "follow",
+      "threshold": 0.1
+    },
+    {
+      "lookback": [
+        "T-24h",
+        "T-6h"
+      ],
+      "mode": "fade",
+      "threshold": 0.1
+    }
+  ],
+  "price_rule": "live two-sided book mid; else trade-channel/REST last strictly in (0,1); settled-placeholder truncation at last>=0.999 or <=0.001",
+  "price_rule_v5": "_strict_mid: live two-sided book mid; else trade-channel/REST last strictly in (0,1); settled-placeholder truncation. Verified by tests/test_kalshi40_sh0c8e5cc2.py::test_strict_mid_*.",
+  "selection_rule": "per family per horizon: max train ROI_net with train n_bets>=20",
+  "session": "sh0c8e5cc2",
+  "split": "per-dataset walk-forward: train earliest 50% by anchor, test latest 50%; selection on train only",
+  "supersedes": "v4 (strict-mid loader was never actually applied in v2-v4 runs: a parallel-edit loss reverted load_tick_histories to usable_yes_price mids, while truncation/freshness/anchor fixes WERE active)",
+  "version": 5
+}

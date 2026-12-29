@@ -1,0 +1,54 @@
+# Kalshi 4.0 realized-ROI cycle (session sh0c8e5cc2, claim #298).
+# Read-only analysis + demo auth check FIRST; never places orders.
+# Runs the offline union/ESPN/price-time analysis on the committed DB and
+# commits refreshed reports/payload/dashboard. Live refresh of the DB
+# itself remains the canonical v4 workflow's job (single-writer there);
+# this workflow deliberately does NOT write data/savehumanity.db.
+name: kalshi40-cycle
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: sh-kalshi40-cycle
+  cancel-in-progress: false
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Unit tests (session + canonical safety subsets)
+        run: |
+          python -m pytest tests/test_kalshi40_sh0c8e5cc2.py tests/test_gates.py tests/test_staking.py -q
+      - name: Read-only demo auth check (no orders, ever)
+        env:
+          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+        run: python -m savehumanity --mode auth-check || echo "auth-check unavailable (secrets absent or demo unreachable); analysis continues offline"
+      - name: Kalshi 4.0 realized-ROI analysis (read-only on DB)
+        run: python -m savehumanity.kalshi40_0c8e5cc2
+      - name: Commit refreshed artefacts
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/kalshi40_sh0c8e5cc2__payload.json \
+                  reports/TRADE_ANALYSIS_STRATEGY_RESEARCH__sh0c8e5cc2.md \
+                  reports/STRATEGY_LEADERBOARD__sh0c8e5cc2.md \
+                  docs/sh0c8e5cc2__dashboard.html \
+                  strategies/prereg/PREREG_KALSHI40_sh0c8e5cc2__v*.json* || true
+          git diff --cached --quiet || git commit -m "kalshi40: refreshed realized-ROI artefacts [skip ci]"
+          pushed=0
+          for attempt in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin HEAD:"${GITHUB_REF_NAME}"; then pushed=1; break; fi
+            echo "push attempt $attempt failed; retrying"; sleep $((attempt * 10))
+          done
+          test "$pushed" = 1 || { echo "::warning::kalshi40 push failed after retries"; exit 1; }
