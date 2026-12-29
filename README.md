@@ -14,6 +14,8 @@ decision, ROI by event type, correlations, lessons, and open questions.
 The ask was to make the ROI analysis simple to understand, reproducible, and to rank the
 best signals by ROI. Three new artefacts do exactly that (nothing existing was replaced):
 
+- **`reports/ROI_BOTTOM_LINE.md`** — the same answer in ~20 lines (bottom line, top
+  strategies, top signals, the one next step, the command to verify it).
 - **`reports/SIGNAL_ROI_RANKING.md`** — one page that opens with a plain-English bottom line,
   then ranks strategies, gate counts, the BET/REJECT filter, categories, price bands and
   individual signals by **one identical rule**: one contract at the recorded price, held to

@@ -2,7 +2,7 @@
 
 **Bottom line.** Across 51 signals with a verified outcome, one contract each held to settlement lost **$1.33** on **$26.33** staked — ROI **-5.1%** (win rate 49.0%, p=0.690335). No strategy has both ≥30 settled signals and a positive, statistically significant ROI — so there is no defensible "best strategy" yet, only directional hints ranked below. 126 more signal(s) are pending settlement and will enter this ranking automatically.
 
-_Generated 2026-12-29T06:22:19Z by `savehumanity/roi_rank.py` (roi-rank-v1). Inputs: `/home/user/SaveHumanity/data/savehumanity.db` SHA-256 `3750d27bb5aa96f5…`, opened **read-only (mode=ro)**. Result fingerprint `4e11426accbd6b23…`._
+_Generated 2026-12-29T06:27:14Z by `savehumanity/roi_rank.py` (roi-rank-v1). Inputs: `/home/user/SaveHumanity/data/savehumanity.db` SHA-256 `568ccd42dcd8a679…`, opened **read-only (mode=ro)**. Result fingerprint `4e11426accbd6b23…`._
 
 ## 1. How to read this in 60 seconds
 
@@ -33,6 +33,8 @@ _The model's probability and the market's probability, both scored against what 
 | Resolved n | Mean model prob | Mean market prob | Realized win rate | Edge vs market | Brier model | Brier market | Log-loss model | Log-loss market | Model beat market? |
 |---|---|---|---|---|---|---|---|---|---|
 | 51 | 49.0% | 48.0% | 49.0% | +1.0 pts | 0.2048 | 0.2138 | 0.6001 | 0.6146 | YES |
+
+> Too long? `reports/ROI_BOTTOM_LINE.md` is the same answer in 20 lines.
 
 ## 3. Strategies ranked by ROI
 
@@ -222,7 +224,7 @@ Every number below can be re-derived by hand from `data/roi/signal_roi_latest.cs
 
 - Input fingerprint: `cad6094857f5468ba568b23eb6ce8cbfdd743e928b4ebe28c35042a653d1119d`
 - Result fingerprint: `4e11426accbd6b23c198c0e4adebdad826e15f552dc5b2b0feff2385f8a7ab1c`
-- DB SHA-256: `3750d27bb5aa96f51230282495fb937af1191f3c5ac98ec5ce23743dde4135b3`
+- DB SHA-256: `568ccd42dcd8a6791421092e58ad19293d13d2b015ec3f7093146da073203102`
 - Resolution sources in force: `resolutions, finals`
 - The analysis opens the DB **read-only**, uses no network, and has no random component, so the same signals always yield the same fingerprints.
 - `--verify` compares the two **fingerprints** (pass/fail). The DB file hash is reported too but is informational: the canonical DB gains price ticks and ledger rows between runs, so its bytes change while the ranked signals do not.

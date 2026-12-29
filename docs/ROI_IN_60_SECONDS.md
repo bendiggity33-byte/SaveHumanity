@@ -164,6 +164,7 @@ fingerprint, so an unchanged result never duplicates and the trend survives rest
 
 | Artefact | What it is |
 |---|---|
+| `reports/ROI_BOTTOM_LINE.md` | The whole answer in ~20 lines, if that is all you want |
 | `reports/SIGNAL_ROI_RANKING.md` | The page this document explains |
 | `data/roi/signal_roi_latest.json` | Machine-readable payload incl. both fingerprints |
 | `data/roi/signal_roi_latest.csv` | Every resolved signal as a spreadsheet row |

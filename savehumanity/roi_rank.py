@@ -82,6 +82,7 @@ DEFAULT_DB = ROOT / "data" / "savehumanity.db"
 DEFAULT_FINALS_DB = ROOT / "data" / "savehumanity.sqlite3"
 OUT_JSON = ROOT / "data" / "roi" / "signal_roi_latest.json"
 OUT_MD = ROOT / "reports" / "SIGNAL_ROI_RANKING.md"
+OUT_BRIEF = ROOT / "reports" / "ROI_BOTTOM_LINE.md"
 HISTORY = ROOT / "data" / "roi" / "signal_roi_history.jsonl"
 
 MIN_N_DIRECTIONAL = 10   # below this a group is NO EVIDENCE
@@ -1052,6 +1053,8 @@ def render_markdown(payload: dict, trend: dict | None = None) -> str:
               "YES" if c.get("model_beat_market") else
               ("NO" if c.get("model_beat_market") is not None else "—")]])
     lines += [
+        "> Too long? `reports/ROI_BOTTOM_LINE.md` is the same answer in 20 lines.",
+        "",
         "## 3. Strategies ranked by ROI",
         "",
         "_Ranked rows first (n ≥ 30). Everything else is a hint, not a ranking._",
@@ -1345,6 +1348,70 @@ def write_csv(payload: dict, path: str | Path) -> dict:
             "result_fingerprint": payload["reproduce"]["result_fingerprint"]}
 
 
+def render_brief(payload: dict) -> str:
+    """The 20-line version: the answer, the top rows, one next step, one command.
+
+    Written for someone who will not read a 15-section report. Every number here
+    is identical to the full page — this is a projection of the same payload, not
+    a second analysis.
+    """
+    t = payload["totals"]
+    lines = [
+        "# ROI — bottom line",
+        "",
+        payload["headline"],
+        "",
+        f"| Resolved | Pending | Excluded (synth/lookahead/bad) | Net P&L | Staked | ROI | p | Verdict |",
+        f"|---|---|---|---|---|---|---|---|",
+        f"| {t['resolved']} | {t['pending']} | {t['excluded_synthetic']}/"
+        f"{t['excluded_lookahead']}/{t['excluded_bad_data']} | {_money(t['pnl_usd'])} | "
+        f"{_usd(t['staked_usd'])} | {_pct(t['roi'])} | {_num(t['p_value'])} | "
+        f"{t['verdict']} |",
+        "",
+        "## Strategies by ROI",
+        "",
+    ]
+    strat = payload["rankings"]["strategies"][:5]
+    if strat:
+        lines += ["| # | Strategy | n | ROI | Verdict |", "|---|---|---|---|---|"]
+        lines += [f"| {r['rank']} | `{r['group']}` | {r['n']} | {_pct(r['roi'])} | {r['verdict']} |"
+                  for r in strat]
+    else:
+        lines.append("_No strategy has a verified outcome yet._")
+    lines += ["", "## Best individual signals (per-dollar ROI)", "",
+              "| Signal | Ticker | Entry | Outcome | Net P&L | ROI |",
+              "|---|---|---|---|---|---|"]
+    sigs = payload["rankings"]["signals"][:5]
+    if sigs:
+        lines += [f"| #{r['signal_id']} | `{r['ticker']}` | ${r['price_usd']:.2f} | "
+                  f"{'WIN' if r['won'] else 'LOSS'} | {_money(r['pnl_usd'])} | {_pct(r['roi'])} |"
+                  for r in sigs]
+    else:
+        lines.append("| — | _no resolved signals_ | — | — | — | — |")
+    lines += ["", "## The single most important next step", ""]
+    recs = payload.get("recommendations") or []
+    if recs:
+        lines.append(f"**{recs[0]['rule']}** — {recs[0]['finding']}  \n"
+                     f"_Proposed:_ {recs[0]['proposal']} ({recs[0]['evidence_strength']}, "
+                     "nothing changed)")
+    lines += [
+        "",
+        "## Verify it yourself",
+        "",
+        "```bash",
+        "python3 -m savehumanity.roi_rank --verify        # RECOMPUTES and compares",
+        "python3 -m savehumanity.roi_rank --explain <id>  # trace one row by hand",
+        "```",
+        "",
+        f"_Full method, every table and the exclusions: `reports/SIGNAL_ROI_RANKING.md`. "
+        f"Result fingerprint `{payload['reproduce']['result_fingerprint'][:16]}…`. "
+        f"Rule: 1 contract at the recorded price, held to verified settlement, net of the "
+        f"published taker fee._",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 # ---------------------------------------------------------------------------
 # persistence + verify
 # ---------------------------------------------------------------------------
@@ -1392,7 +1459,8 @@ def append_history(payload: dict, path: Path | None = None) -> bool:
 
 def write_outputs(payload: dict, json_path: str | Path = OUT_JSON,
                   md_path: str | Path = OUT_MD,
-                  history_path: str | Path | None = None) -> dict:
+                  history_path: str | Path | None = None,
+                  brief_path: str | Path | None = OUT_BRIEF) -> dict:
     json_path, md_path = Path(json_path), Path(md_path)
     # History lives next to the payload unless told otherwise. This keeps a test
     # or a dry run that writes to a temp directory from appending to the repo's
@@ -1404,8 +1472,14 @@ def write_outputs(payload: dict, json_path: str | Path = OUT_JSON,
     trend = trend_vs_previous(payload, history)
     json_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     md_path.write_text(render_markdown(payload, trend), encoding="utf-8")
+    brief = None
+    if brief_path is not None:
+        bp = Path(brief_path)
+        bp.parent.mkdir(parents=True, exist_ok=True)
+        bp.write_text(render_brief(payload), encoding="utf-8")
+        brief = str(bp)
     appended = append_history(payload, history)
-    return {"json": str(json_path), "markdown": str(md_path),
+    return {"json": str(json_path), "markdown": str(md_path), "brief": brief,
             "history_appended": appended}
 
 
@@ -1463,6 +1537,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--md", default=str(OUT_MD), help="markdown report output path")
     ap.add_argument("--history", default=None,
                     help="snapshot log path (default: alongside --json)")
+    ap.add_argument("--brief", default=str(OUT_BRIEF),
+                    help="20-line bottom-line page ('' to skip)")
     ap.add_argument("--top", type=int, default=15, help="individual signals per table")
     ap.add_argument("--no-finals", action="store_true",
                     help="recompute with exchange resolutions only (S1)")
@@ -1495,7 +1571,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.print_md:
         print(render_markdown(payload, trend_vs_previous(payload)))
         return 0
-    written = write_outputs(payload, args.json, args.md, args.history)
+    written = write_outputs(payload, args.json, args.md, args.history,
+                            args.brief or None)
     # The spreadsheet view ships by default next to the payload: same rows, same
     # fingerprints, openable without a Python install.
     csv_path = args.csv if args.csv else str(Path(args.json).with_suffix(".csv"))

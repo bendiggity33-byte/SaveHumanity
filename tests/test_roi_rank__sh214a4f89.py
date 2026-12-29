@@ -473,3 +473,19 @@ def test_synthetic_finals_rows_can_never_settle_a_signal(tmp_path):
     payload = rr.build(path, finals_db, sources=("resolutions", "finals"))
     assert payload["totals"]["resolved"] == 0
     assert payload["totals"]["pending"] == 1
+
+
+def test_brief_is_short_and_self_contained(tmp_path):
+    """The bottom-line page must stay short, and still carry the command to check it."""
+    signals = [{"id": i, "ticker": f"KX-{i}", "strategy_id": "S"} for i in (1, 2, 3)]
+    path = _mk_db(tmp_path, signals,
+                  resolutions={"KX-1": "yes", "KX-2": "no", "KX-3": "yes"})
+    payload = rr.build(path, finals_db_path=None, sources=("resolutions",))
+    brief = rr.render_brief(payload)
+    assert len(brief.splitlines()) <= 45
+    assert "--verify" in brief and "--explain" in brief
+    assert payload["headline"] in brief
+    assert "no verified outcome" not in brief.lower()
+    out = rr.write_outputs(payload, tmp_path / "p.json", tmp_path / "p.md",
+                          brief_path=tmp_path / "brief.md")
+    assert out["brief"].endswith("brief.md")
