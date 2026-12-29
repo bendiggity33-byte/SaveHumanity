@@ -149,7 +149,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: ROI ranking tests (arithmetic, universe rules, reproducibility)
-        run: python -m pytest tests/test_roi_rank__sh214a4f89.py -q
+        run: python -m pytest tests/test_roi_rank__sh214a4f89.py tests/test_roi_front_page__arena_ac4a8df1.py -q
 
       - name: Regenerate the ROI ranking
         run: python scripts/h8c1d4f7a92b__roi_rank.py
@@ -174,11 +174,15 @@ jobs:
       - name: Reproduce the published numbers (fails the build on drift)
         run: python scripts/h8c1d4f7a92b__roi_rank.py --verify
 
+      - name: Refresh the front page (00_START_HERE_ROI.md + README top tables)
+        # Pure rendering of data/roi/signal_roi_latest.json — no recomputation, no network.
+        run: python -m savehumanity.roi_front_page
+
       - name: Commit ranking + history snapshot
         run: |
           git config user.name "savehumanity-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -A data/roi reports/SIGNAL_ROI_RANKING.md
+          git add -A data/roi reports/SIGNAL_ROI_RANKING.md 00_START_HERE_ROI.md README.md
           if git diff --cached --quiet; then
             echo "no ranking change"
           else

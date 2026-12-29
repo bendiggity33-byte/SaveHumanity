@@ -119,3 +119,17 @@ recorded here. Nothing enters the gate policy on vibes.
 | S34 | Regenerate `file_registry.json` — committed registry was stale (8 tracked files unregistered incl. injuries 20261229T053110Z + trade_analysis_report_20261229_sh23c06cc66c8c1.md) | test `test_registry_current_except_volatile_run_outputs` failed pre-session; clean after regen (2416 files, 0 collisions) | **Implemented & tested** |
 | S35 | Adopt `roi_rank --check` into the canonical daily workflow (path-scoped standalone workflow added this session) | `.github/workflows/roi-reproduce__sh6cae3694.yml` | **Queued — canonical workflow owner (avoid scope overlap)** |
 | S36 | DB drift vs frozen replay hash (`dd56cf…` at session start, `23fed693…` after merging main) vs frozen `58b8d3c2…`: frozen artifacts must not be rewritten; new report pins current hashes instead (regenerated post-merge) | `reports/ROI_ANALYSIS.md §9`; this session's flagged-limitations entry L-6c1 | **Documented; frozen spec untouched** |
+
+## Session arena/ac4a8df1-savehumanity (2026-12-29) — "Kalshi github 4.0": ROI tables at the front of the repo
+
+| ID | Suggestion | Evidence | Status |
+|----|-----------|----------|--------|
+| S37 | The ROI answer should be the first thing a reader sees: put the ranked tables at the top of the repo, not 800 lines down | `00_START_HERE_ROI.md` (root) + marked block at the top of `README.md`, both rendered by `savehumanity/roi_front_page.py` from `data/roi/signal_roi_latest.json` (no recomputation) | **Implemented & tested** (`tests/test_roi_front_page__arena_ac4a8df1.py`, 11 tests) |
+| S38 | Group tables must answer "what ranks best by ROI" without letting tiny samples win | `ROI rank` column ordered by evidence tier (n≥30 → n≥10 → n<10), then ROI. A test pins that a lucky n=3 group cannot outrank a n=40 group. Gate-count tables keep numeric order (the test is monotonicity) | **Implemented & tested** |
+| S39 | Front page must not drift from the verified numbers | `python3 -m savehumanity.roi_front_page --check` fails when stale; the ROI workflow regenerates and commits the page after `--verify` passes | **Implemented**; CI step added to `h2f9a7c3d15__roi_ranking.yml` |
+| S40 | Re-running the splice must be a byte-for-byte no-op (first version added a blank line each run) | Test `test_readme_splice_is_idempotent_and_under_title` caught it | **Fixed** |
+| S41 | Reproduce with one command: `python3 -m savehumanity.signal_roi --verify` | Ran this session: `REPRODUCTION MATCH`, exit 0; input and result fingerprints both match | **Verified** |
+| S42 | Live Kalshi demo collection and new category data (weather/politics/mentions) from this sandbox | Sandbox egress allowlist does not include Kalshi API hosts; cannot be done here. Scheduled workflows already cover it | **Blocked by environment — flagged** |
+
+Result of this session (unchanged by the work, shown plainly): 63 settled signals, net −$1.65 on $32.65 staked,
+ROI −5.1%, p = 0.654. No strategy has ≥30 settled signals with a significant positive ROI, so no strategy is promoted.
