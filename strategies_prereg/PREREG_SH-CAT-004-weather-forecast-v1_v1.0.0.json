@@ -1,0 +1,42 @@
+{
+  "account": "Kalshi DEMO only; research runner execution_ready=False (no orders)",
+  "family": "WEATHER",
+  "frozen_at": "2026-12-29T02:49:04.550072+00:00",
+  "gates": [
+    "FRESHNESS",
+    "PROVENANCE",
+    "EDGE_VS_MARKET",
+    "EDGE_EV",
+    "AGREEMENT",
+    "SAMPLE_MC",
+    "LIQUIDITY",
+    "EVENT_INTEGRITY",
+    "CONCENTRATION",
+    "RISK_LIMITS"
+  ],
+  "hard_gates": [
+    "PROVENANCE",
+    "RISK_LIMITS",
+    "EDGE_VS_MARKET",
+    "EDGE_EV"
+  ],
+  "hypothesis": "Forecast-distribution threshold probability: latest stored forecast revision vs parsed title threshold; tight vs wide sigma estimators, disagreement gates confidence.",
+  "min_gate_fraction": 0.75,
+  "preregistration_sha256": "e3d9c37f08b13084d5d6655978477fb525ebe35d8068476864e0a1b783353a50",
+  "session": "sh_dc830b0c (arena/dc830b0c-savehumanity)",
+  "settlement_rule": "Kalshi official settlement of the weather contract; research settlement joined from market_resolutions + NWS/Open-Meteo actuals where stored. Booked settlement follows owner policy flag settle_from_kalshi_resolutions.",
+  "signal": "category_models estimator blend (p_final) vs executable ask; 10-gate market profile",
+  "staking": "standardized 1-unit tiers (High 1.0 / Medium 0.5 / Low 0.25 / None 0); 1 unit = 1% bankroll; Kelly cross-check only",
+  "strategy_id": "SH-CAT-004-weather-forecast-v1",
+  "thresholds": {
+    "clip": [
+      0.02,
+      0.98
+    ],
+    "fahrenheit_scale": 1.8,
+    "sigma_tight_c": "1.2 + 0.8*lead_days",
+    "sigma_wide_c": "2.6 + 1.6*lead_days"
+  },
+  "universe": "Kalshi Weather markets with parsable titles (weather.parse_weather_title), stored forecast revisions, live book.",
+  "version": "1.0.0"
+}

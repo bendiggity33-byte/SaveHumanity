@@ -1,6 +1,6 @@
 # PRICE × TIME RESEARCH (futures/forex/contracts/perps-style series)
 
-_Generated 2026-12-28 21:08:22Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
+_Generated 2026-12-29 02:50:29Z UTC. Source labels in DB: ['kalshi_demo_event_ticker', 'SEED_SYNTHETIC']._
 
 > **DATA PROVENANCE: MIXED** — `SEED_SYNTHETIC` games below are fictional (projections only; seed rows never authorize orders). **19 demo trade(s) are `kalshi_demo`-sourced** and are identified by ticker/strategy in the tables (SH-STRAT-005 market slate, Kalshi DEMO only).
 
@@ -1825,25 +1825,25 @@ Grouped by series + from/to price + class, so a thousand identical listing artif
 ### Tick-store book-quality audit (the deeper root cause)
 | Metric | Ticks | Share |
 |---|---|---|
-| Total ticks stored | 36774 | 100.0% |
-| Live two-sided book (0 < bid <= ask < 1) | 6503 | 17.7% |
-| Empty book reported as bid 0 / ask 0 | 20702 | 56.3% |
-| Empty book reported as bid 0 / ask 100 | 6161 | 16.8% |
-| Stored with no mid (post-fix behaviour) | 30271 | 82.3% |
+| Total ticks stored | 39966 | 100.0% |
+| Live two-sided book (0 < bid <= ask < 1) | 9695 | 24.3% |
+| Empty book reported as bid 0 / ask 0 | 20702 | 51.8% |
+| Empty book reported as bid 0 / ask 100 | 6161 | 15.4% |
+| Stored with no mid (post-fix behaviour) | 30271 | 75.7% |
 
-30271 of 36774 ticks (82.3%) came from a book with no real quote. Averaging an empty book produced $0.00 and $0.50 prices that never traded. Two changes land with this report: (1) `record_tick` now stores a mid only when 0 < bid <= ask < 1, and (2) the collector ticks only markets with a live book, counting the rest as a liquidity statistic instead of writing them as prices. Historical ticks are preserved; every analysis below ignores dead-book rows.
+30271 of 39966 ticks (75.7%) came from a book with no real quote. Averaging an empty book produced $0.00 and $0.50 prices that never traded. Two changes land with this report: (1) `record_tick` now stores a mid only when 0 < bid <= ask < 1, and (2) the collector ticks only markets with a live book, counting the rest as a liquidity statistic instead of writing them as prices. Historical ticks are preserved; every analysis below ignores dead-book rows.
 
 ## Time-to-close volatility (the price-vs-time question)
 Per-hour absolute mid-price movement, bucketed by hours remaining before contract close. Empty-book ticks (mid exactly $0.00, i.e. no bid and no ask) are counted, never averaged in as prices.
 | Bucket | Hours to close (lo–hi) | Obs | Mean |Δmid|/h | Median |Δmid|/h | Mean tick gap (h) |
 |---|---|---|---|---|---|
-| 1 | -5.2–61.5 | 907 | 0.1235 | 0.0168 | 1.2 |
-| 2 | 61.5–65.6 | 907 | 0.0125 | 0.0072 | 0.92 |
-| 3 | 65.6–84.6 | 907 | 0.0124 | 0.0072 | 1.3 |
-| 4 | 84.6–202.8 | 907 | 0.0171 | 0.0088 | 2.5 |
-| 5 | 202.8–404.8 | 910 | 0.0058 | 0.0 | 3.33 |
+| 1 | -24.5–50.8 | 1546 | 0.0547 | 0.0 | 2.19 |
+| 2 | 50.8–65.8 | 1546 | 0.0258 | 0.0072 | 1.56 |
+| 3 | 65.8–145.1 | 1546 | 0.0147 | 0.0086 | 1.88 |
+| 4 | 145.3–187.6 | 1546 | 0.0019 | 0.0 | 1.06 |
+| 5 | 187.6–404.8 | 1546 | 0.0034 | 0.0 | 5.37 |
 
-Ticks examined: 36774; of those with a zero-empty book: 30271. A monotone rise in |Δmid|/h as hours-to-close fall supports the convergence hypothesis; flat or falling volatility near expiry supports the opposite (prices already resolved, or illiquid noise). One collect sample is not enough to conclude — the table is regenerated every run so the slope becomes testable.
+Ticks examined: 39966; of those with a zero-empty book: 30271. A monotone rise in |Δmid|/h as hours-to-close fall supports the convergence hypothesis; flat or falling volatility near expiry supports the opposite (prices already resolved, or illiquid noise). One collect sample is not enough to conclude — the table is regenerated every run so the slope becomes testable.
 
 ## Per-contract time-price summaries (sample)
 | Ticker | Ticks | First $ | Last $ | Range $ |

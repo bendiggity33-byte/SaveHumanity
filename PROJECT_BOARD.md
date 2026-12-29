@@ -135,3 +135,8 @@ project scope is available, coordination runs on **Issues** with these labels:
 - Files: `savehumanity/sim_coverage__shc90b98dd.py`, `scripts/sim_coverage__shc90b98dd.py`, `tests/test_sim_coverage__shc90b98dd.py`, `reports/SESSION_2026-12-28__shc90b98dd__SIM_COVERAGE.md`, `data/sh_c90b98dd__sim_coverage_payload.json`, `file_registry.json` (regenerated), `SESSION_LOG__shc90b98dd.md`.
 - Defect filed: #277 (simulations table not idempotent + slate sims never persisted).
 - Baseline suite green; 9 new tests pass; fresh-seed reproducibility verified bitwise (20000 sims x 4 games).
+
+## Session sh_dc830b0c (2026-12-29) — category models + research cycle
+- Scope: weather/culture/elections/politics/mentions/crypto/economics/finance/commodities/companies/tech estimators, frozen preregs SH-CAT-004..009, category research runner (coverage, walk-forward, gate sweep), drift-estimator fix, daily-rain parser, weekly workflow, leaderboard/tournament/report refresh.
+- Files: `savehumanity/category_models.py`, `savehumanity/category_research.py`, `savehumanity/weather.py` (parser only), `strategies_prereg/PREREG_SH-CAT-*_v1.0.0.json` (+.sha256), `tests/test_category_models__shdc830b0c.py`, `.github/workflows/category-research__shdc830b0c.yml`, `reports/CATEGORY_RESEARCH__sh-dc830b0c.md`, `data/category_research__sh-dc830b0c.json`.
+- Status: needs-review on PR. Research-only (execution_ready=False); zero category projections emitted this session because live inputs (≥12–20 ticks, forecast revisions, polls, settlements) are absent in stored DB — measured, not assumed. Live accumulation pending Actions runs (sandbox egress blocked to Kalshi/NWS/Open-Meteo; secrets are Actions-only).

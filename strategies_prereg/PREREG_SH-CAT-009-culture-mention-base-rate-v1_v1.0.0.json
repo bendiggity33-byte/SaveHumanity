@@ -1,0 +1,37 @@
+{
+  "account": "Kalshi DEMO only; research runner execution_ready=False (no orders)",
+  "family": "CULTURE/MENTIONS",
+  "frozen_at": "2026-12-29T02:49:04.550072+00:00",
+  "gates": [
+    "FRESHNESS",
+    "PROVENANCE",
+    "EDGE_VS_MARKET",
+    "EDGE_EV",
+    "AGREEMENT",
+    "SAMPLE_MC",
+    "LIQUIDITY",
+    "EVENT_INTEGRITY",
+    "CONCENTRATION",
+    "RISK_LIMITS"
+  ],
+  "hard_gates": [
+    "PROVENANCE",
+    "RISK_LIMITS",
+    "EDGE_VS_MARKET",
+    "EDGE_EV"
+  ],
+  "hypothesis": "Series Laplace-smoothed YES base rate (A, needs >=20 settlements) vs category base rate (B) from verified market_resolutions.",
+  "min_gate_fraction": 0.75,
+  "preregistration_sha256": "0712d80579cefa6366af5fc8d930203e000be4ec0c3cd1e9d689603a6c5932b9",
+  "session": "sh_dc830b0c (arena/dc830b0c-savehumanity)",
+  "settlement_rule": "Kalshi official settlement (market_resolutions).",
+  "signal": "category_models estimator blend (p_final) vs executable ask; 10-gate market profile",
+  "staking": "standardized 1-unit tiers (High 1.0 / Medium 0.5 / Low 0.25 / None 0); 1 unit = 1% bankroll; Kelly cross-check only",
+  "strategy_id": "SH-CAT-009-culture-mention-base-rate-v1",
+  "thresholds": {
+    "laplace_alpha": 1,
+    "min_series_settlements": 20
+  },
+  "universe": "Culture/Mentions live-book markets whose series has stored settlements.",
+  "version": "1.0.0"
+}

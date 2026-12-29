@@ -1,0 +1,79 @@
+name: Category research cycle (sh_dc830b0c)
+# Weekly + manual: read-only Kalshi DEMO auth check, live collect refresh,
+# category research (weather/crypto/econ/finance/politics/culture/mentions
+# estimators + coverage/backtest/gate sweep), leaderboard + tournament
+# refresh, tests, commit-back. RESEARCH ONLY for category signals:
+# category_research evaluates gates with execution_ready=False and can never
+# place an order. DEMO ONLY: secrets are the demo keypair; the client
+# hard-refuses non-demo hosts. Does not delete/replace any existing workflow.
+on:
+  schedule:
+    - cron: "30 13 * * 1"   # Mondays 13:30 UTC
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auth-check | research"
+        required: true
+        default: "research"
+        type: choice
+        options: [auth-check, research]
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  category-research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Read-only Kalshi DEMO auth check (never trades)
+        run: python -m savehumanity.pipeline --mode auth-check | tee auth_check_summary.json
+      - name: Live collect refresh (demo markets + ticks; demo-only client)
+        if: github.event.inputs.mode != 'auth-check'
+        run: python -m savehumanity.pipeline --mode collect | tee collect_summary.json
+      - name: Category research (estimators, coverage, walk-forward, gate sweep)
+        if: github.event.inputs.mode != 'auth-check'
+        run: |
+          python -m savehumanity.category_research \
+            --db data/savehumanity.db \
+            --out-md reports/CATEGORY_RESEARCH__sh-dc830b0c.md \
+            --out-json data/category_research__sh-dc830b0c.json | tee category_research.log
+      - name: Leaderboard + gate tournament refresh
+        if: github.event.inputs.mode != 'auth-check'
+        run: |
+          python -m savehumanity.leaderboard --db data/savehumanity.db --out-dir reports
+          python -m savehumanity.gate_tournament \
+            --db data/savehumanity.db \
+            --out-md reports/STRATEGY_LEADERBOARD__sh4b843912.md \
+            --out-json data/strategy_leaderboard__sh4b843912.json
+      - name: Unit tests
+        if: github.event.inputs.mode != 'auth-check'
+        run: python -m pytest tests/ -q
+      - name: Commit back (rebase-retry; demo-only artifacts)
+        if: github.event.inputs.mode != 'auth-check'
+        run: |
+          git config user.name "savehumanity-bot"
+          git config user.email "savehumanity-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Category research cycle $(date -u +%FT%TZ) [demo-only, research signals]"
+          if git push; then exit 0; fi
+          for attempt in 1 2 3 4 5; do
+            sleep 10
+            git pull --no-rebase --no-edit -X ours origin "${GITHUB_REF_NAME}" || true
+            git push && exit 0 || echo "push retry $attempt failed"
+          done
+          exit 1

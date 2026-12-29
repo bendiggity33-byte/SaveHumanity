@@ -1,0 +1,39 @@
+{
+  "account": "Kalshi DEMO only; research runner execution_ready=False (no orders)",
+  "family": "CRYPTO",
+  "frozen_at": "2026-12-29T02:49:04.550072+00:00",
+  "gates": [
+    "FRESHNESS",
+    "PROVENANCE",
+    "EDGE_VS_MARKET",
+    "EDGE_EV",
+    "AGREEMENT",
+    "SAMPLE_MC",
+    "LIQUIDITY",
+    "EVENT_INTEGRITY",
+    "CONCENTRATION",
+    "RISK_LIMITS"
+  ],
+  "hard_gates": [
+    "PROVENANCE",
+    "RISK_LIMITS",
+    "EDGE_VS_MARKET",
+    "EDGE_EV"
+  ],
+  "hypothesis": "YES-price drift (A) vs mean-reversion (B) Monte Carlo to close from stored ticks; terminal-price mean as P(YES). Weak baseline family judged walk-forward vs persistence.",
+  "min_gate_fraction": 0.75,
+  "preregistration_sha256": "9205990ce9aaca9bec1b98e6b0080bcbd3a77ecbda7d9594cfc778391d82610c",
+  "session": "sh_dc830b0c (arena/dc830b0c-savehumanity)",
+  "settlement_rule": "Kalshi official settlement (market_resolutions); counterfactual research joins only, no booked ROI until ticks-before-resolution coverage exists.",
+  "signal": "category_models estimator blend (p_final) vs executable ask; 10-gate market profile",
+  "staking": "standardized 1-unit tiers (High 1.0 / Medium 0.5 / Low 0.25 / None 0); 1 unit = 1% bankroll; Kelly cross-check only",
+  "strategy_id": "SH-CAT-005-crypto-price-dynamics-v1",
+  "thresholds": {
+    "kappa_mean_rev_per_step": 0.02,
+    "mc_paths": 2000,
+    "min_ticks": 20,
+    "steps": 100
+  },
+  "universe": "Kalshi Crypto and Perps/Futures live-book markets with >=20 usable ticks.",
+  "version": "1.0.0"
+}

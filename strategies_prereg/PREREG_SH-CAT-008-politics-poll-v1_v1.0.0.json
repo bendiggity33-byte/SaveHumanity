@@ -1,0 +1,37 @@
+{
+  "account": "Kalshi DEMO only; research runner execution_ready=False (no orders)",
+  "family": "ELECTIONS/POLITICS",
+  "frozen_at": "2026-12-29T02:49:04.550072+00:00",
+  "gates": [
+    "FRESHNESS",
+    "PROVENANCE",
+    "EDGE_VS_MARKET",
+    "EDGE_EV",
+    "AGREEMENT",
+    "SAMPLE_MC",
+    "LIQUIDITY",
+    "EVENT_INTEGRITY",
+    "CONCENTRATION",
+    "RISK_LIMITS"
+  ],
+  "hard_gates": [
+    "PROVENANCE",
+    "RISK_LIMITS",
+    "EDGE_VS_MARKET",
+    "EDGE_EV"
+  ],
+  "hypothesis": "Poll-average threshold probability with tight (sampling sd) vs wide (house-effect-inflated sd) estimators. NO poll feed stored yet: strategy emits nothing until a sourced poll ingestion exists.",
+  "min_gate_fraction": 0.75,
+  "preregistration_sha256": "3864aba934a0fee9ed09c21e0e00fe8e3090cf5010e12e8072d7dc50d211ec1c",
+  "session": "sh_dc830b0c (arena/dc830b0c-savehumanity)",
+  "settlement_rule": "Kalshi official settlement (market_resolutions / official results per contract rules).",
+  "signal": "category_models estimator blend (p_final) vs executable ask; 10-gate market profile",
+  "staking": "standardized 1-unit tiers (High 1.0 / Medium 0.5 / Low 0.25 / None 0); 1 unit = 1% bankroll; Kelly cross-check only",
+  "strategy_id": "SH-CAT-008-politics-poll-v1",
+  "thresholds": {
+    "min_sd": 0.3,
+    "sd_b_multiplier": "1.5 + 0.15*days_to_close"
+  },
+  "universe": "Politics/Elections-Politics approval/threshold markets with a stored poll average input.",
+  "version": "1.0.0"
+}

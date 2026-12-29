@@ -2190,3 +2190,16 @@ Gate-count ablation (0–10) + strategy leaderboard + full-game MC rerun + price
 | Canonical v4 workflow | [.github/workflows/savehumanity-v4-cycle__sh4b843912.yml](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/4b843912-savehumanity/.github/workflows/savehumanity-v4-cycle__sh4b843912.yml) |
 | Tests (20 new) | [tests/test_gate_tournament_deadbook__sh4b843912.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/4b843912-savehumanity/tests/test_gate_tournament_deadbook__sh4b843912.py) · [tests/test_multileague_resolution_weather__sh4b843912.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/4b843912-savehumanity/tests/test_multileague_resolution_weather__sh4b843912.py) |
 | Refreshed main report / price-time / rankings | [TRADE_ANALYSIS_STRATEGY_RESEARCH.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) · [PRICE_TIME_RESEARCH.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/PRICE_TIME_RESEARCH.md) · [RANKINGS.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/main/reports/RANKINGS.md) |
+
+---
+
+## Session sh_dc830b0c (2026-12-29) — category expansion (weather/culture/politics/mentions/crypto/economics/finance/commodities)
+| Resource | Link |
+|---|---|
+| Category research report | [reports/CATEGORY_RESEARCH__sh-dc830b0c.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc830b0c-savehumanity/reports/CATEGORY_RESEARCH__sh-dc830b0c.md) · [data/category_research__sh-dc830b0c.json](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc830b0c-savehumanity/data/category_research__sh-dc830b0c.json) |
+| Category estimators | [savehumanity/category_models.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc830b0c-savehumanity/savehumanity/category_models.py) |
+| Category research runner | [savehumanity/category_research.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc830b0c-savehumanity/savehumanity/category_research.py) |
+| Pre-registrations SH-CAT-004..009 | [strategies_prereg/](https://github.com/bendiggity33-byte/SaveHumanity/tree/arena/dc830b0c-savehumanity/strategies_prereg) |
+| Weekly category workflow | [.github/workflows/category-research__shdc830b0c.yml](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc830b0c-savehumanity/.github/workflows/category-research__shdc830b0c.yml) |
+| Session log + checkpoint | [SESSION_LOG__shdc830b0c.md](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc830b0c-savehumanity/SESSION_LOG__shdc830b0c.md) |
+| Tests | [tests/test_category_models__shdc830b0c.py](https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc830b0c-savehumanity/tests/test_category_models__shdc830b0c.py) |

@@ -192,6 +192,12 @@ _BETWEEN_RE = _re.compile(
 _HOURLY_RE = _re.compile(
     r"temp in (.+?) be above (-?[\d.]+)° on ([A-Z][a-z]{2} \d{1,2}, \d{4})")
 _RAIN_RE = _re.compile(r"Rain in (.+?) in ([A-Z][a-z]{2} \d{4})")
+# Daily shape observed in the demo ingest 2026-12-29 (35 live KXRAINSHARD2
+# markets): "Will it rain in West Palm Beach on Dec 27, 2026?" — added with
+# the same conservative no-guess discipline (session sh_dc830b0c). Precip
+# contracts still carry no threshold/forecast value here; parsing enables
+# event creation/coverage only, never a probability.
+_RAIN_DAILY_RE = _re.compile(r"rain in (.+?) on ([A-Z][a-z]{2} \d{1,2}, \d{4})", _re.IGNORECASE)
 
 
 def parse_weather_title(title: str | None) -> dict | None:
@@ -225,6 +231,11 @@ def parse_weather_title(title: str | None) -> dict | None:
         return {"city": m.group(1).strip(), "kind": "precip", "direction": None,
                 "threshold": None, "threshold_hi": None,
                 "event_date_iso": None, "unit": None}
+    m = _RAIN_DAILY_RE.search(t)
+    if m:
+        return {"city": m.group(1).strip(), "kind": "precip", "direction": None,
+                "threshold": None, "threshold_hi": None,
+                "event_date_iso": _iso_date(m.group(2)), "unit": None}
     return None
 
 

@@ -1,0 +1,785 @@
+{
+ "generated_at": "2026-12-29T02:50:22Z",
+ "db": "data/savehumanity.db",
+ "coverage": {
+  "NBA": {
+   "category": "NBA",
+   "n_markets": 13793,
+   "live_book": 835,
+   "dead_book": 12958,
+   "n_with_ticks": 9953,
+   "ticks": 17231,
+   "open_interest_sum": 909299,
+   "resolutions": 12,
+   "resolution_yes_rate": 0.1667,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0605
+  },
+  "NFL": {
+   "category": "NFL",
+   "n_markets": 5529,
+   "live_book": 444,
+   "dead_book": 5085,
+   "n_with_ticks": 4905,
+   "ticks": 8269,
+   "open_interest_sum": 1496205,
+   "resolutions": 16,
+   "resolution_yes_rate": 0.0,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0803
+  },
+  "Crypto": {
+   "category": "Crypto",
+   "n_markets": 3822,
+   "live_book": 1,
+   "dead_book": 3821,
+   "n_with_ticks": 3723,
+   "ticks": 3731,
+   "open_interest_sum": 0,
+   "resolutions": 46,
+   "resolution_yes_rate": 0.0,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0003
+  },
+  "Finance": {
+   "category": "Finance",
+   "n_markets": 2792,
+   "live_book": 99,
+   "dead_book": 2693,
+   "n_with_ticks": 99,
+   "ticks": 693,
+   "open_interest_sum": 0,
+   "resolutions": 0,
+   "resolution_yes_rate": null,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0355
+  },
+  "Multivariate (MVE)": {
+   "category": "Multivariate (MVE)",
+   "n_markets": 1959,
+   "live_book": 0,
+   "dead_book": 1959,
+   "n_with_ticks": 1959,
+   "ticks": 1959,
+   "open_interest_sum": 177714,
+   "resolutions": 0,
+   "resolution_yes_rate": null,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0
+  },
+  "Esports": {
+   "category": "Esports",
+   "n_markets": 1593,
+   "live_book": 24,
+   "dead_book": 1569,
+   "n_with_ticks": 1260,
+   "ticks": 2337,
+   "open_interest_sum": 2255,
+   "resolutions": 66,
+   "resolution_yes_rate": 0.3636,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0151
+  },
+  "Soccer": {
+   "category": "Soccer",
+   "n_markets": 1339,
+   "live_book": 18,
+   "dead_book": 1321,
+   "n_with_ticks": 1288,
+   "ticks": 1350,
+   "open_interest_sum": 4472,
+   "resolutions": 0,
+   "resolution_yes_rate": null,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0134
+  },
+  "Economics": {
+   "category": "Economics",
+   "n_markets": 1070,
+   "live_book": 1,
+   "dead_book": 1069,
+   "n_with_ticks": 120,
+   "ticks": 120,
+   "open_interest_sum": 18,
+   "resolutions": 0,
+   "resolution_yes_rate": null,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0009
+  },
+  "Intl Basketball": {
+   "category": "Intl Basketball",
+   "n_markets": 883,
+   "live_book": 6,
+   "dead_book": 877,
+   "n_with_ticks": 701,
+   "ticks": 1088,
+   "open_interest_sum": 0,
+   "resolutions": 0,
+   "resolution_yes_rate": null,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0068
+  },
+  "NHL": {
+   "category": "NHL",
+   "n_markets": 775,
+   "live_book": 0,
+   "dead_book": 775,
+   "n_with_ticks": 353,
+   "ticks": 353,
+   "open_interest_sum": 0,
+   "resolutions": 3,
+   "resolution_yes_rate": 0.0,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0
+  },
+  "Weather": {
+   "category": "Weather",
+   "n_markets": 687,
+   "live_book": 36,
+   "dead_book": 651,
+   "n_with_ticks": 608,
+   "ticks": 655,
+   "open_interest_sum": 3582,
+   "resolutions": 0,
+   "resolution_yes_rate": null,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0524
+  },
+  "NCAA Men's Basketball": {
+   "category": "NCAA Men's Basketball",
+   "n_markets": 664,
+   "live_book": 6,
+   "dead_book": 658,
+   "n_with_ticks": 335,
+   "ticks": 386,
+   "open_interest_sum": 133799,
+   "resolutions": 0,
+   "resolution_yes_rate": null,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.009
+  },
+  "NCAA Football": {
+   "category": "NCAA Football",
+   "n_markets": 633,
+   "live_book": 17,
+   "dead_book": 616,
+   "n_with_ticks": 368,
+   "ticks": 533,
+   "open_interest_sum": 213538,
+   "resolutions": 0,
+   "resolution_yes_rate": null,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0269
+  },
+  "NCAA Women's Basketball": {
+   "category": "NCAA Women's Basketball",
+   "n_markets": 631,
+   "live_book": 0,
+   "dead_book": 631,
+   "n_with_ticks": 100,
+   "ticks": 100,
+   "open_interest_sum": 0,
+   "resolutions": 0,
+   "resolution_yes_rate": null,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0
+  },
+  "Culture": {
+   "category": "Culture",
+   "n_markets": 336,
+   "live_book": 0,
+   "dead_book": 336,
+   "n_with_ticks": 283,
+   "ticks": 284,
+   "open_interest_sum": 0,
+   "resolutions": 0,
+   "resolution_yes_rate": null,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0
+  },
+  "Commodities": {
+   "category": "Commodities",
+   "n_markets": 330,
+   "live_book": 9,
+   "dead_book": 321,
+   "n_with_ticks": 315,
+   "ticks": 342,
+   "open_interest_sum": 1206,
+   "resolutions": 0,
+   "resolution_yes_rate": null,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0273
+  },
+  "Other": {
+   "category": "Other",
+   "n_markets": 171,
+   "live_book": 63,
+   "dead_book": 108,
+   "n_with_ticks": 139,
+   "ticks": 148,
+   "open_interest_sum": 2655,
+   "resolutions": 454,
+   "resolution_yes_rate": 0.467,
+   "resolutions_with_ticks": 2,
+   "live_fraction": 0.3684
+  },
+  "Baseball": {
+   "category": "Baseball",
+   "n_markets": 133,
+   "live_book": 0,
+   "dead_book": 133,
+   "n_with_ticks": 70,
+   "ticks": 70,
+   "open_interest_sum": 0,
+   "resolutions": 0,
+   "resolution_yes_rate": null,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0
+  },
+  "Intl Hockey": {
+   "category": "Intl Hockey",
+   "n_markets": 96,
+   "live_book": 0,
+   "dead_book": 96,
+   "n_with_ticks": 46,
+   "ticks": 52,
+   "open_interest_sum": 0,
+   "resolutions": 0,
+   "resolution_yes_rate": null,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0
+  },
+  "Tennis": {
+   "category": "Tennis",
+   "n_markets": 80,
+   "live_book": 0,
+   "dead_book": 80,
+   "n_with_ticks": 80,
+   "ticks": 98,
+   "open_interest_sum": 63,
+   "resolutions": 0,
+   "resolution_yes_rate": null,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0
+  },
+  "Cricket": {
+   "category": "Cricket",
+   "n_markets": 54,
+   "live_book": 0,
+   "dead_book": 54,
+   "n_with_ticks": 36,
+   "ticks": 36,
+   "open_interest_sum": 0,
+   "resolutions": 0,
+   "resolution_yes_rate": null,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0
+  },
+  "Politics": {
+   "category": "Politics",
+   "n_markets": 47,
+   "live_book": 6,
+   "dead_book": 41,
+   "n_with_ticks": 47,
+   "ticks": 47,
+   "open_interest_sum": 142,
+   "resolutions": 0,
+   "resolution_yes_rate": null,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.1277
+  },
+  "Mentions": {
+   "category": "Mentions",
+   "n_markets": 29,
+   "live_book": 6,
+   "dead_book": 23,
+   "n_with_ticks": 23,
+   "ticks": 41,
+   "open_interest_sum": 13,
+   "resolutions": 0,
+   "resolution_yes_rate": null,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.2069
+  },
+  "Perps/Futures": {
+   "category": "Perps/Futures",
+   "n_markets": 17,
+   "live_book": 2,
+   "dead_book": 15,
+   "n_with_ticks": 15,
+   "ticks": 28,
+   "open_interest_sum": 154,
+   "resolutions": 3,
+   "resolution_yes_rate": 0.3333,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.1176
+  },
+  "Tech/Science": {
+   "category": "Tech/Science",
+   "n_markets": 9,
+   "live_book": 0,
+   "dead_book": 9,
+   "n_with_ticks": 9,
+   "ticks": 9,
+   "open_interest_sum": 2,
+   "resolutions": 0,
+   "resolution_yes_rate": null,
+   "resolutions_with_ticks": 0,
+   "live_fraction": 0.0
+  }
+ },
+ "skip_reasons": {
+  "sport_or_unmapped_category": 28333,
+  "dead_book": 8979,
+  "price_dyn_no_estimate": 112,
+  "base_rate_no_estimate": 6,
+  "poll_no_poll_input": 6,
+  "weather_no_forecast_revision": 36
+ },
+ "n_projections": 0,
+ "projections": [],
+ "gate_sweep": {
+  "required_passes": {
+   ">=5/10": {
+    "n_qualifying_cf": 0,
+    "mean_model_implied_ev": null,
+    "total_model_implied_ev_per_contract": null,
+    "by_category": {}
+   },
+   ">=6/10": {
+    "n_qualifying_cf": 0,
+    "mean_model_implied_ev": null,
+    "total_model_implied_ev_per_contract": null,
+    "by_category": {}
+   },
+   ">=7/10": {
+    "n_qualifying_cf": 0,
+    "mean_model_implied_ev": null,
+    "total_model_implied_ev_per_contract": null,
+    "by_category": {}
+   },
+   ">=8/10": {
+    "n_qualifying_cf": 0,
+    "mean_model_implied_ev": null,
+    "total_model_implied_ev_per_contract": null,
+    "by_category": {}
+   },
+   ">=9/10": {
+    "n_qualifying_cf": 0,
+    "mean_model_implied_ev": null,
+    "total_model_implied_ev_per_contract": null,
+    "by_category": {}
+   },
+   ">=10/10": {
+    "n_qualifying_cf": 0,
+    "mean_model_implied_ev": null,
+    "total_model_implied_ev_per_contract": null,
+    "by_category": {}
+   }
+  },
+  "by_category": {}
+ },
+ "price_backtest": {
+  "per_category": {
+   "NBA": {
+    "n_tickers": 21,
+    "mae_persistence": 0.0483,
+    "mae_window_mean": 0.0472,
+    "mae_blend": 0.0703,
+    "mae_drift_a": 0.0968,
+    "mae_meanrev_b": 0.0463
+   },
+   "NCAA Football": {
+    "n_tickers": 6,
+    "mae_persistence": 0.0042,
+    "mae_window_mean": 0.0033,
+    "mae_blend": 0.0042,
+    "mae_drift_a": 0.0051,
+    "mae_meanrev_b": 0.0035
+   },
+   "NCAA Men's Basketball": {
+    "n_tickers": 2,
+    "mae_persistence": 0.0,
+    "mae_window_mean": 0.0006,
+    "mae_blend": 0.0084,
+    "mae_drift_a": 0.0117,
+    "mae_meanrev_b": 0.005
+   },
+   "NFL": {
+    "n_tickers": 11,
+    "mae_persistence": 0.0018,
+    "mae_window_mean": 0.004,
+    "mae_blend": 0.0041,
+    "mae_drift_a": 0.0059,
+    "mae_meanrev_b": 0.0035
+   }
+  },
+  "rows": [
+   {
+    "ticker": "KXNBAGAME-26DEC26MEMLAC-MEM",
+    "category": "NBA",
+    "n_train": 8,
+    "final_price": 0.755,
+    "p_a": 0.7397877445367353,
+    "p_b": 0.755993766965665,
+    "p_final": 0.7478907557512002
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC27ATLSAS-SAS",
+    "category": "NBA",
+    "n_train": 8,
+    "final_price": 0.775,
+    "p_a": 0.7584467971950118,
+    "p_b": 0.7614966112248982,
+    "p_final": 0.759971704209955
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC27INDDEN-IND",
+    "category": "NBA",
+    "n_train": 8,
+    "final_price": 0.115,
+    "p_a": 0.7758853450969446,
+    "p_b": 0.4066131635400222,
+    "p_final": 0.5912492543184834
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC28CLEBOS-BOS",
+    "category": "NBA",
+    "n_train": 9,
+    "final_price": 0.765,
+    "p_a": 0.691349564424556,
+    "p_b": 0.7725480101739407,
+    "p_final": 0.7319487872992483
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+    "category": "NBA",
+    "n_train": 9,
+    "final_price": 0.235,
+    "p_a": 0.27834724001715305,
+    "p_b": 0.2228025438545078,
+    "p_final": 0.25057489193583043
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC28GSWPHX-GSW",
+    "category": "NBA",
+    "n_train": 9,
+    "final_price": 0.235,
+    "p_a": 0.5086379467648741,
+    "p_b": 0.523282818115461,
+    "p_final": 0.5159603824401675
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC28NOPTOR-TOR",
+    "category": "NBA",
+    "n_train": 8,
+    "final_price": 0.625,
+    "p_a": 0.6241722363389666,
+    "p_b": 0.6218128003513236,
+    "p_final": 0.622992518345145
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC29BKNPOR-BKN",
+    "category": "NBA",
+    "n_train": 9,
+    "final_price": 0.315,
+    "p_a": 0.31318457620390966,
+    "p_b": 0.3168081590378877,
+    "p_final": 0.31499636762089867
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC29BKNPOR-POR",
+    "category": "NBA",
+    "n_train": 13,
+    "final_price": 0.695,
+    "p_a": 0.6621640448279781,
+    "p_b": 0.677958488847847,
+    "p_final": 0.6700612668379126
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC29CHIATL-CHI",
+    "category": "NBA",
+    "n_train": 9,
+    "final_price": 0.335,
+    "p_a": 0.33184945098916635,
+    "p_b": 0.3426170624593754,
+    "p_final": 0.33723325672427085
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC29HOULAL-HOU",
+    "category": "NBA",
+    "n_train": 14,
+    "final_price": 0.52,
+    "p_a": 0.8111252109311671,
+    "p_b": 0.5320876434695061,
+    "p_final": 0.6716064272003366
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC29HOULAL-LAL",
+    "category": "NBA",
+    "n_train": 12,
+    "final_price": 0.49,
+    "p_a": 0.15709110351611344,
+    "p_b": 0.47363141705376316,
+    "p_final": 0.31536126028493827
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC29MILOKC-OKC",
+    "category": "NBA",
+    "n_train": 8,
+    "final_price": 0.775,
+    "p_a": 0.7330011508157885,
+    "p_b": 0.7462024272734386,
+    "p_final": 0.7396017890446136
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC29ORLCHA-CHA",
+    "category": "NBA",
+    "n_train": 14,
+    "final_price": 0.565,
+    "p_a": 0.4907142587535053,
+    "p_b": 0.5180404781840912,
+    "p_final": 0.5043773684687982
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC29ORLCHA-ORL",
+    "category": "NBA",
+    "n_train": 13,
+    "final_price": 0.445,
+    "p_a": 0.4768672528646966,
+    "p_b": 0.46512837710821864,
+    "p_final": 0.47099781498645765
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC29SASMEM-MEM",
+    "category": "NBA",
+    "n_train": 8,
+    "final_price": 0.43,
+    "p_a": 0.4026325277249526,
+    "p_b": 0.3738723999585798,
+    "p_final": 0.3882524638417662
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC29SASMEM-SAS",
+    "category": "NBA",
+    "n_train": 9,
+    "final_price": 0.58,
+    "p_a": 0.580360317994712,
+    "p_b": 0.6238875890857468,
+    "p_final": 0.6021239535402294
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC30NOPDET-NOP",
+    "category": "NBA",
+    "n_train": 9,
+    "final_price": 0.27,
+    "p_a": 0.31354961015621435,
+    "p_b": 0.3179445629569518,
+    "p_final": 0.31574708655658307
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC30NYKUTA-UTA",
+    "category": "NBA",
+    "n_train": 11,
+    "final_price": 0.37,
+    "p_a": 0.3571265271924925,
+    "p_b": 0.3472694611271682,
+    "p_final": 0.35219799415983033
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC30WASTOR-TOR",
+    "category": "NBA",
+    "n_train": 12,
+    "final_price": 0.62,
+    "p_a": 0.591062769150917,
+    "p_b": 0.6115853976350523,
+    "p_final": 0.6013240833929847
+   },
+   {
+    "ticker": "KXNBAGAME-26DEC30WASTOR-WAS",
+    "category": "NBA",
+    "n_train": 8,
+    "final_price": 0.38,
+    "p_a": 0.40480826080027155,
+    "p_b": 0.40565161654541226,
+    "p_final": 0.4052299386728419
+   },
+   {
+    "ticker": "KXNCAAFGAME-26DEC26UVANW-NW",
+    "category": "NCAA Football",
+    "n_train": 10,
+    "final_price": 0.57,
+    "p_a": 0.5687159810004643,
+    "p_b": 0.570812748528689,
+    "p_final": 0.5697643647645767
+   },
+   {
+    "ticker": "KXNCAAFGAME-26DEC26UVANW-UVA",
+    "category": "NCAA Football",
+    "n_train": 8,
+    "final_price": 0.43,
+    "p_a": 0.4349999999999788,
+    "p_b": 0.4349999999999788,
+    "p_final": 0.4349999999999788
+   },
+   {
+    "ticker": "KXNCAAFGAME-26DEC30MIAUTAH-MIA",
+    "category": "NCAA Football",
+    "n_train": 8,
+    "final_price": 0.505,
+    "p_a": 0.5149999999999888,
+    "p_b": 0.5149999999999888,
+    "p_final": 0.5149999999999888
+   },
+   {
+    "ticker": "KXNCAAFGAME-26DEC30MIAUTAH-UTAH",
+    "category": "NCAA Football",
+    "n_train": 8,
+    "final_price": 0.495,
+    "p_a": 0.48118756973718907,
+    "p_b": 0.4908982300025878,
+    "p_final": 0.48604289986988847
+   },
+   {
+    "ticker": "KXNCAAFGAME-27JAN01BYUUGA-BYU",
+    "category": "NCAA Football",
+    "n_train": 11,
+    "final_price": 0.135,
+    "p_a": 0.13571642985086554,
+    "p_b": 0.13588666379759104,
+    "p_final": 0.1358015468242283
+   },
+   {
+    "ticker": "KXNCAAFGAME-27JAN01BYUUGA-UGA",
+    "category": "NCAA Football",
+    "n_train": 9,
+    "final_price": 0.865,
+    "p_a": 0.8650000000000082,
+    "p_b": 0.8650000000000082,
+    "p_final": 0.8650000000000082
+   },
+   {
+    "ticker": "KXNCAAMBGAME-26DEC28FITFGCU-FGCU",
+    "category": "NCAA Men's Basketball",
+    "n_train": 8,
+    "final_price": 0.985,
+    "p_a": 0.9672527821583726,
+    "p_b": 0.98,
+    "p_final": 0.9736263910791862
+   },
+   {
+    "ticker": "KXNCAAMBGAME-26DEC28FITFGCU-FIT",
+    "category": "NCAA Men's Basketball",
+    "n_train": 8,
+    "final_price": 0.015,
+    "p_a": 0.020696354177453597,
+    "p_b": 0.02,
+    "p_final": 0.0203481770887268
+   },
+   {
+    "ticker": "KXNFLGAME-26DEC26CININD-CIN",
+    "category": "NFL",
+    "n_train": 8,
+    "final_price": 0.795,
+    "p_a": 0.7923407733523681,
+    "p_b": 0.78711816322427,
+    "p_final": 0.789729468288319
+   },
+   {
+    "ticker": "KXNFLGAME-26DEC26CININD-IND",
+    "category": "NFL",
+    "n_train": 8,
+    "final_price": 0.205,
+    "p_a": 0.19986344993873792,
+    "p_b": 0.20929911270979112,
+    "p_final": 0.2045812813242645
+   },
+   {
+    "ticker": "KXNFLGAME-26DEC27CARPIT-PIT",
+    "category": "NFL",
+    "n_train": 8,
+    "final_price": 0.405,
+    "p_a": 0.40422236842877607,
+    "p_b": 0.40391361535585574,
+    "p_final": 0.4040679918923159
+   },
+   {
+    "ticker": "KXNFLGAME-26DEC27CLEBAL-BAL",
+    "category": "NFL",
+    "n_train": 8,
+    "final_price": 0.605,
+    "p_a": 0.6050000000000133,
+    "p_b": 0.6050000000000133,
+    "p_final": 0.6050000000000133
+   },
+   {
+    "ticker": "KXNFLGAME-26DEC27CLEBAL-CLE",
+    "category": "NFL",
+    "n_train": 9,
+    "final_price": 0.385,
+    "p_a": 0.38434723985631075,
+    "p_b": 0.39076864828856744,
+    "p_final": 0.3875579440724391
+   },
+   {
+    "ticker": "KXNFLGAME-26DEC27NENYJ-NE",
+    "category": "NFL",
+    "n_train": 9,
+    "final_price": 0.42,
+    "p_a": 0.4191790705532488,
+    "p_b": 0.42480471961713256,
+    "p_final": 0.4219918950851907
+   },
+   {
+    "ticker": "KXNFLGAME-26DEC27NENYJ-NYJ",
+    "category": "NFL",
+    "n_train": 10,
+    "final_price": 0.57,
+    "p_a": 0.5690949638866656,
+    "p_b": 0.5703984459704408,
+    "p_final": 0.5697467049285532
+   },
+   {
+    "ticker": "KXNFLGAME-26DEC27SFKC-SF",
+    "category": "NFL",
+    "n_train": 8,
+    "final_price": 0.595,
+    "p_a": 0.6046186271958175,
+    "p_b": 0.603903857627856,
+    "p_final": 0.6042612424118368
+   },
+   {
+    "ticker": "KXNFLGAME-26DEC27TBATL-ATL",
+    "category": "NFL",
+    "n_train": 8,
+    "final_price": 0.39,
+    "p_a": 0.3896002141980504,
+    "p_b": 0.3927026596592138,
+    "p_final": 0.3911514369286321
+   },
+   {
+    "ticker": "KXNFLGAME-26DEC27TBATL-TB",
+    "category": "NFL",
+    "n_train": 8,
+    "final_price": 0.61,
+    "p_a": 0.6091665217277499,
+    "p_b": 0.6083424128991962,
+    "p_final": 0.608754467313473
+   },
+   {
+    "ticker": "KXNFLGAME-27JAN03BUFMIA-MIA",
+    "category": "NFL",
+    "n_train": 12,
+    "final_price": 0.095,
+    "p_a": 0.05216499477832642,
+    "p_b": 0.09386456715366433,
+    "p_final": 0.07301478096599537
+   }
+  ]
+ },
+ "emit": {
+  "inserted": 0,
+  "skipped_dedup": 0
+ },
+ "note": "Research-only: execution_ready=False for emitted signals; cf_* is counterfactual."
+}

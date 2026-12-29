@@ -1,0 +1,39 @@
+{
+  "account": "Kalshi DEMO only; research runner execution_ready=False (no orders)",
+  "family": "ECONOMICS",
+  "frozen_at": "2026-12-29T02:49:04.550072+00:00",
+  "gates": [
+    "FRESHNESS",
+    "PROVENANCE",
+    "EDGE_VS_MARKET",
+    "EDGE_EV",
+    "AGREEMENT",
+    "SAMPLE_MC",
+    "LIQUIDITY",
+    "EVENT_INTEGRITY",
+    "CONCENTRATION",
+    "RISK_LIMITS"
+  ],
+  "hard_gates": [
+    "PROVENANCE",
+    "RISK_LIMITS",
+    "EDGE_VS_MARKET",
+    "EDGE_EV"
+  ],
+  "hypothesis": "Same price-dynamics family fitted on Economics threshold markets.",
+  "min_gate_fraction": 0.75,
+  "preregistration_sha256": "39a8c966f50d8eef36404defa946610c2973833573c6e9342dc0cbd6cb9f1bb0",
+  "session": "sh_dc830b0c (arena/dc830b0c-savehumanity)",
+  "settlement_rule": "Kalshi official settlement (market_resolutions), counterfactual joins only.",
+  "signal": "category_models estimator blend (p_final) vs executable ask; 10-gate market profile",
+  "staking": "standardized 1-unit tiers (High 1.0 / Medium 0.5 / Low 0.25 / None 0); 1 unit = 1% bankroll; Kelly cross-check only",
+  "strategy_id": "SH-CAT-007-economics-threshold-dynamics-v1",
+  "thresholds": {
+    "kappa_mean_rev_per_step": 0.02,
+    "mc_paths": 2000,
+    "min_ticks": 20,
+    "steps": 100
+  },
+  "universe": "Live-book Economics markets with >=20 usable ticks.",
+  "version": "1.0.0"
+}
