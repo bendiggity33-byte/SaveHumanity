@@ -89,3 +89,13 @@ recorded here. Nothing enters the gate policy on vibes.
 | S-5b3 | Frozen-spec realized settlement replay (v1 S1-only → v2 multi-source) joining all stored signals to verified outcomes with ladder staking, 144-config grid, Bonferroni + walk-forward flags | Specs sha256 b0d26f05…/822066b5…; `reports/SETTLEMENT_REPLAY__sh5b82e809.md`; 17 settled = 5 games, stored-BET +$8.46 (p=0.37), 0 STABLE / 0 significant | **Implemented & tested** (20 tests); re-run as settlements accumulate (target ≥30 distinct games) |
 | S-5b4 | ISO-timestamp-safe settlement evidence handling (`_to_epoch`) for all resolution consumers | `market_resolutions.settlement_ts` is ISO text; v1 float() latent crash | **Implemented in replay module**; audit `resolution_settlement.py` queued |
 | S-5b5 | Effective-sample disclosure in replay report (distinct games/tickers alongside signal n) | 17 signals = 5 games; calibration buckets are paired-leg noise | **Implemented** in report rendering |
+
+## shc9be2d49 (2026-12-29) — ROI ranking
+
+| # | Suggestion | Test | Verdict |
+|---|---|---|---|
+| R1 | One reproducible command that ranks signal groups by realized ROI | `savehumanity/roi_ranking__shc9be2d49.py` + 13 offline tests; reruns give identical SHA-256 | **Implemented** (`scripts/reproduce_roi.sh`, `reports/ROI_RANKING__shc9be2d49.md`) |
+| R2 | De-duplicate by market alone | Tried. It hid v2 strategies entirely behind v1 emissions on shared markets | **Rejected**. Replaced by per-(strategy, market) primary sample |
+| R3 | Rank groups below 5 markets | Would promote a single lucky group to #1 (BET NBA at n=9 already has CI −58% to +134%) | **Implemented** as "listed, not ranked" |
+| R4 | Report gate value as BET vs REJECT ROI | BET +27.4% (n=10) vs REJECT −9.8% (n=25), p=0.26 | **Implemented, flagged as not significant** |
+| R5 | Make gross ROI the default ranking | Not done. Fee is an assumption; gross is shown beside net | **Deferred**. Needs a confirmed fee schedule |

@@ -9,6 +9,34 @@ decision, ROI by event type, correlations, lessons, and open questions.
 > **Kalshi DEMO only.** Real-money trading is hard-disabled in code
 > (`ALLOW_REAL_MONEY = False`, non-demo hosts refused). Never put real keys here.
 
+## ROI ranking — simple, reproducible, ranked by ROI (session shc9be2d49)
+
+One command turns the stored signals and Kalshi resolutions into a ranked ROI
+report. Stdlib only, read-only DB, no network, no keys.
+
+```bash
+scripts/reproduce_roi.sh            # or: python -m savehumanity.roi_ranking__shc9be2d49
+python -m pytest tests/test_roi_ranking__shc9be2d49.py -q
+```
+
+- **Report:** [`reports/ROI_RANKING__shc9be2d49.md`](reports/ROI_RANKING__shc9be2d49.md) — start here
+- **Machine-readable:** [`data/roi_ranking__shc9be2d49.json`](data/roi_ranking__shc9be2d49.json)
+- **Code:** [`savehumanity/roi_ranking__shc9be2d49.py`](savehumanity/roi_ranking__shc9be2d49.py), tests: [`tests/test_roi_ranking__shc9be2d49.py`](tests/test_roi_ranking__shc9be2d49.py)
+
+What is measured: buy 1 YES contract at each stored signal's price, settle at the
+Kalshi resolution, deduct an **assumed** fee `0.07·p·(1−p)`. ROI = net ÷ cash at risk.
+Each strategy keeps one independent sample per market (repeat emissions do not
+inflate n). Groups need ≥5 markets before they are ranked. Every report prints the
+DB sha256 and code sha256, so a rerun on the same data gives identical bytes.
+
+**Current read (2026-12-29, 51 of 297 signals settled):**
+- BET signals: ROI **+27.4%** on 10 markets (95% CI −67% to +117%, p=0.26).
+- REJECT signals: ROI **−9.8%** on 25 markets (CI −44% to +24%).
+- The gate direction is right, but the difference is **not statistically significant**.
+  Treat it as a hypothesis, not a finding.
+- The v2 strategies have 88 signals and **0 settled**. Their markets close in January 2027.
+- Model Brier 0.205 vs market 0.214 on all settled signals: the model is slightly better calibrated, but this n is small.
+
 ## 2026-12-29 session sh5b82e809 — Kalshi host-split fix + realized settlement replay
 
 - **P0: every Kalshi GET was HTTP 410 `read_endpoint_moved`** (Kalshi split demo

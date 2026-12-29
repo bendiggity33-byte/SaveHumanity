@@ -1,0 +1,749 @@
+{
+  "coverage": {
+    "by_strategy": {
+      "SH-STRAT-005-market-slate-neutral-fullgame-v1": {
+        "pending": 38,
+        "settled": 51,
+        "signals": 89
+      },
+      "SH-STRAT-005-market-slate-neutral-fullgame-v2": {
+        "pending": 88,
+        "settled": 0,
+        "signals": 88
+      }
+    },
+    "excluded_bad_side_or_price": 0,
+    "excluded_synthetic_seed": 120,
+    "settled": 51,
+    "signals_total": 297,
+    "unsettled_no_resolution": 126
+  },
+  "fingerprint": {
+    "code_sha256": "52da067eb14eae674307d25285494dd0c59f58d65a360e4e204bf1b948b5948e",
+    "db_path": "data/savehumanity.db",
+    "db_sha256": "dd56cf124df0bd120a28f2bedb849831054994aa1612ae94c5e2eb269fb3a24c",
+    "params": {
+      "bootstrap_iters": 2000,
+      "bootstrap_seed": 20261229,
+      "fee_rate": 0.07,
+      "min_n_tickers": 5
+    },
+    "row_counts": {
+      "market_resolutions": 4160,
+      "markets": 42845,
+      "signals": 297,
+      "trades": 24
+    },
+    "signal_ts_range": [
+      1798233078.810804,
+      1798514713.8669357
+    ]
+  },
+  "gate_view": {
+    "ALL": {
+      "all_signals": {
+        "brier_market": 0.21383333333333338,
+        "brier_model": 0.20478995948529413,
+        "max_drawdown_usd": 2.487428,
+        "mean_ev_claimed": -0.02637621568627451,
+        "mean_price": 0.5009803921568626,
+        "n": 51,
+        "p_mean_net_le_0": 0.656671664167916,
+        "roi_ci95": [
+          -0.2989375749479548,
+          0.2013595786351414
+        ],
+        "roi_gross": -0.021526418786692765,
+        "roi_net": -0.05036438088486821,
+        "tickers": 27,
+        "total_cost_usd": 26.325886999999998,
+        "total_fee_usd": 0.7758870000000004,
+        "total_gross_usd": -0.55,
+        "total_net_usd": -1.3258870000000003,
+        "win_rate": 0.49019607843137253,
+        "win_rate_ci95": [
+          0.3585748579832304,
+          0.6231907620349295
+        ],
+        "wins": 25
+      },
+      "first_per_ticker": {
+        "brier_market": 0.21377037037037036,
+        "brier_model": 0.20321166298611107,
+        "max_drawdown_usd": 1.837506,
+        "mean_ev_claimed": -0.02309522222222222,
+        "mean_price": 0.49333333333333323,
+        "n": 27,
+        "p_mean_net_le_0": 0.6291854072963519,
+        "roi_ci95": [
+          -0.3826213465460596,
+          0.2961334395298665
+        ],
+        "roi_gross": -0.024024024024024027,
+        "roi_net": -0.052929994187904235,
+        "tickers": 27,
+        "total_cost_usd": 13.726546000000003,
+        "total_fee_usd": 0.40654600000000013,
+        "total_gross_usd": -0.31999999999999995,
+        "total_net_usd": -0.7265460000000002,
+        "win_rate": 0.48148148148148145,
+        "win_rate_ci95": [
+          0.307432268576025,
+          0.6601438437003481
+        ],
+        "wins": 13
+      }
+    },
+    "BET": {
+      "all_signals": {
+        "brier_market": 0.22123000000000004,
+        "brier_model": 0.2146837405,
+        "max_drawdown_usd": 0.639253,
+        "mean_ev_claimed": 0.0944674,
+        "mean_price": 0.30000000000000004,
+        "n": 10,
+        "p_mean_net_le_0": 0.26186906546726635,
+        "roi_ci95": [
+          -0.6728583673015395,
+          1.1663235107067447
+        ],
+        "roi_gross": 0.33333333333333326,
+        "roi_net": 0.2742603237385778,
+        "tickers": 10,
+        "total_cost_usd": 3.1390759999999998,
+        "total_fee_usd": 0.13907599999999998,
+        "total_gross_usd": 1.0,
+        "total_net_usd": 0.8609239999999998,
+        "win_rate": 0.4,
+        "win_rate_ci95": [
+          0.1681803285264069,
+          0.6873262320788047
+        ],
+        "wins": 4
+      },
+      "first_per_ticker": {
+        "brier_market": 0.22123000000000004,
+        "brier_model": 0.2146837405,
+        "max_drawdown_usd": 0.639253,
+        "mean_ev_claimed": 0.0944674,
+        "mean_price": 0.30000000000000004,
+        "n": 10,
+        "p_mean_net_le_0": 0.26186906546726635,
+        "roi_ci95": [
+          -0.6728583673015395,
+          1.1663235107067447
+        ],
+        "roi_gross": 0.33333333333333326,
+        "roi_net": 0.2742603237385778,
+        "tickers": 10,
+        "total_cost_usd": 3.1390759999999998,
+        "total_fee_usd": 0.13907599999999998,
+        "total_gross_usd": 1.0,
+        "total_net_usd": 0.8609239999999998,
+        "win_rate": 0.4,
+        "win_rate_ci95": [
+          0.1681803285264069,
+          0.6873262320788047
+        ],
+        "wins": 4
+      }
+    },
+    "REJECT": {
+      "all_signals": {
+        "brier_market": 0.21202926829268295,
+        "brier_model": 0.2023768421646342,
+        "max_drawdown_usd": 2.776377,
+        "mean_ev_claimed": -0.05585026829268291,
+        "mean_price": 0.55,
+        "n": 41,
+        "p_mean_net_le_0": 0.7801099450274862,
+        "roi_ci95": [
+          -0.3367237656119748,
+          0.14662573624397518
+        ],
+        "roi_gross": -0.06873614190687362,
+        "roi_net": -0.09431271079063012,
+        "tickers": 25,
+        "total_cost_usd": 23.18681099999999,
+        "total_fee_usd": 0.6368110000000002,
+        "total_gross_usd": -1.55,
+        "total_net_usd": -2.1868110000000005,
+        "win_rate": 0.5121951219512195,
+        "win_rate_ci95": [
+          0.3648450854451409,
+          0.6574557054958319
+        ],
+        "wins": 21
+      },
+      "first_per_ticker": {
+        "brier_market": 0.220808,
+        "brier_model": 0.208934763425,
+        "max_drawdown_usd": 2.724685,
+        "mean_ev_claimed": -0.03764179999999998,
+        "mean_price": 0.5168,
+        "n": 25,
+        "p_mean_net_le_0": 0.6936531734132934,
+        "roi_ci95": [
+          -0.43916633196914523,
+          0.23456332877779457
+        ],
+        "roi_gross": -0.07120743034055729,
+        "roi_net": -0.09830165115995977,
+        "tickers": 25,
+        "total_cost_usd": 13.30822,
+        "total_fee_usd": 0.38822000000000007,
+        "total_gross_usd": -0.9200000000000004,
+        "total_net_usd": -1.30822,
+        "win_rate": 0.48,
+        "win_rate_ci95": [
+          0.3003128583305077,
+          0.6650148317799079
+        ],
+        "wins": 12
+      }
+    }
+  },
+  "ranking_by_decision": [
+    {
+      "brier_market": 0.22803333333333337,
+      "brier_model": 0.21479581583333332,
+      "key": "BET",
+      "max_drawdown_usd": 0.639253,
+      "mean_ev_claimed": 0.10103966666666667,
+      "mean_price": 0.2877777777777778,
+      "n": 9,
+      "p_mean_net_le_0": 0.15792103948025987,
+      "rank": 1,
+      "rankable": true,
+      "roi_ci95": [
+        -0.5812584690474635,
+        1.3412742853552904
+      ],
+      "roi_gross": 0.5444015444015443,
+      "roi_net": 0.4748484869713728,
+      "tickers": 9,
+      "total_cost_usd": 2.7121429999999997,
+      "total_fee_usd": 0.12214299999999999,
+      "total_gross_usd": 1.41,
+      "total_net_usd": 1.2878569999999998,
+      "win_rate": 0.4444444444444444,
+      "win_rate_ci95": [
+        0.18877851977054566,
+        0.7333487081991259
+      ],
+      "wins": 4
+    },
+    {
+      "brier_market": 0.2066388888888889,
+      "brier_model": 0.19741958656250003,
+      "key": "REJECT",
+      "max_drawdown_usd": 2.014403,
+      "mean_ev_claimed": -0.08516266666666665,
+      "mean_price": 0.5961111111111113,
+      "n": 18,
+      "p_mean_net_le_0": 0.8465767116441779,
+      "rank": 2,
+      "rankable": true,
+      "roi_ci95": [
+        -0.5394423844725763,
+        0.1429537036052013
+      ],
+      "roi_gross": -0.16123019571295433,
+      "roi_net": -0.18288807845509197,
+      "tickers": 18,
+      "total_cost_usd": 11.014402999999998,
+      "total_fee_usd": 0.2844030000000001,
+      "total_gross_usd": -1.7300000000000002,
+      "total_net_usd": -2.014403,
+      "win_rate": 0.5,
+      "win_rate_ci95": [
+        0.2903102136885988,
+        0.7096897863114012
+      ],
+      "wins": 9
+    }
+  ],
+  "ranking_by_league": [
+    {
+      "brier_market": 0.21377037037037036,
+      "brier_model": 0.20321166298611107,
+      "key": "NBA",
+      "max_drawdown_usd": 1.837506,
+      "mean_ev_claimed": -0.02309522222222222,
+      "mean_price": 0.49333333333333323,
+      "n": 27,
+      "p_mean_net_le_0": 0.6291854072963519,
+      "rank": 1,
+      "rankable": true,
+      "roi_ci95": [
+        -0.3826213465460596,
+        0.2961334395298665
+      ],
+      "roi_gross": -0.024024024024024027,
+      "roi_net": -0.052929994187904235,
+      "tickers": 27,
+      "total_cost_usd": 13.726546000000003,
+      "total_fee_usd": 0.40654600000000013,
+      "total_gross_usd": -0.31999999999999995,
+      "total_net_usd": -0.7265460000000002,
+      "win_rate": 0.48148148148148145,
+      "win_rate_ci95": [
+        0.307432268576025,
+        0.6601438437003481
+      ],
+      "wins": 13
+    }
+  ],
+  "ranking_by_strategy": [
+    {
+      "brier_market": 0.21377037037037036,
+      "brier_model": 0.20321166298611107,
+      "key": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "max_drawdown_usd": 1.837506,
+      "mean_ev_claimed": -0.02309522222222222,
+      "mean_price": 0.49333333333333323,
+      "n": 27,
+      "p_mean_net_le_0": 0.6291854072963519,
+      "rank": 1,
+      "rankable": true,
+      "roi_ci95": [
+        -0.3826213465460596,
+        0.2961334395298665
+      ],
+      "roi_gross": -0.024024024024024027,
+      "roi_net": -0.052929994187904235,
+      "tickers": 27,
+      "total_cost_usd": 13.726546000000003,
+      "total_fee_usd": 0.40654600000000013,
+      "total_gross_usd": -0.31999999999999995,
+      "total_net_usd": -0.7265460000000002,
+      "win_rate": 0.48148148148148145,
+      "win_rate_ci95": [
+        0.307432268576025,
+        0.6601438437003481
+      ],
+      "wins": 13
+    }
+  ],
+  "ranking_strategy_decision_league": [
+    {
+      "brier_market": 0.22803333333333337,
+      "brier_model": 0.21479581583333332,
+      "key": [
+        "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "BET",
+        "NBA"
+      ],
+      "max_drawdown_usd": 0.639253,
+      "mean_ev_claimed": 0.10103966666666667,
+      "mean_price": 0.2877777777777778,
+      "n": 9,
+      "p_mean_net_le_0": 0.15792103948025987,
+      "rank": 1,
+      "rankable": true,
+      "roi_ci95": [
+        -0.5812584690474635,
+        1.3412742853552904
+      ],
+      "roi_gross": 0.5444015444015443,
+      "roi_net": 0.4748484869713728,
+      "tickers": 9,
+      "total_cost_usd": 2.7121429999999997,
+      "total_fee_usd": 0.12214299999999999,
+      "total_gross_usd": 1.41,
+      "total_net_usd": 1.2878569999999998,
+      "win_rate": 0.4444444444444444,
+      "win_rate_ci95": [
+        0.18877851977054566,
+        0.7333487081991259
+      ],
+      "wins": 4
+    },
+    {
+      "brier_market": 0.2066388888888889,
+      "brier_model": 0.19741958656250003,
+      "key": [
+        "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "REJECT",
+        "NBA"
+      ],
+      "max_drawdown_usd": 2.014403,
+      "mean_ev_claimed": -0.08516266666666665,
+      "mean_price": 0.5961111111111113,
+      "n": 18,
+      "p_mean_net_le_0": 0.8465767116441779,
+      "rank": 2,
+      "rankable": true,
+      "roi_ci95": [
+        -0.5394423844725763,
+        0.1429537036052013
+      ],
+      "roi_gross": -0.16123019571295433,
+      "roi_net": -0.18288807845509197,
+      "tickers": 18,
+      "total_cost_usd": 11.014402999999998,
+      "total_fee_usd": 0.2844030000000001,
+      "total_gross_usd": -1.7300000000000002,
+      "total_net_usd": -2.014403,
+      "win_rate": 0.5,
+      "win_rate_ci95": [
+        0.2903102136885988,
+        0.7096897863114012
+      ],
+      "wins": 9
+    }
+  ],
+  "signals_ranked": [
+    {
+      "decision": "BET",
+      "model_prob": 0.42412500000000003,
+      "net_usd": 0.695587,
+      "price": 0.29,
+      "result": "yes",
+      "roi_net": 2.2850108241106653,
+      "signal_id": 106,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+      "ts": 1798245921.8201892,
+      "win": true
+    },
+    {
+      "decision": "BET",
+      "model_prob": 0.429025,
+      "net_usd": 0.634075,
+      "price": 0.35,
+      "result": "yes",
+      "roi_net": 1.73280043724807,
+      "signal_id": 103,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+      "ts": 1798245921.7691622,
+      "win": true
+    },
+    {
+      "decision": "BET",
+      "model_prob": 0.443525,
+      "net_usd": 0.613683,
+      "price": 0.37,
+      "result": "yes",
+      "roi_net": 1.5885477470574683,
+      "signal_id": 88,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+      "ts": 1798245921.613326,
+      "win": true
+    },
+    {
+      "decision": "BET",
+      "model_prob": 0.48505,
+      "net_usd": 0.593347,
+      "price": 0.39,
+      "result": "yes",
+      "roi_net": 1.4590990352954483,
+      "signal_id": 82,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+      "ts": 1798245921.5187292,
+      "win": true
+    },
+    {
+      "decision": "REJECT",
+      "model_prob": 0.60595,
+      "net_usd": 0.40294800000000003,
+      "price": 0.58,
+      "result": "yes",
+      "roi_net": 0.6748959889590858,
+      "signal_id": 92,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC26DETCHI-DET",
+      "ts": 1798245921.663043,
+      "win": true
+    },
+    {
+      "decision": "REJECT",
+      "model_prob": 0.578925,
+      "net_usd": 0.40294800000000003,
+      "price": 0.58,
+      "result": "yes",
+      "roi_net": 0.6748959889590858,
+      "signal_id": 97,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC27PORDET-DET",
+      "ts": 1798245921.705013,
+      "win": true
+    },
+    {
+      "decision": "REJECT",
+      "model_prob": 0.5217750000000001,
+      "net_usd": 0.39306700000000006,
+      "price": 0.59,
+      "result": "yes",
+      "roi_net": 0.6476283214127426,
+      "signal_id": 91,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC26TORORL-ORL",
+      "ts": 1798245921.6542118,
+      "win": true
+    },
+    {
+      "decision": "REJECT",
+      "model_prob": 0.579975,
+      "net_usd": 0.363508,
+      "price": 0.62,
+      "result": "yes",
+      "roi_net": 0.5711116557631518,
+      "signal_id": 99,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC27MEMLAL-LAL",
+      "ts": 1798245921.720687,
+      "win": true
+    },
+    {
+      "decision": "REJECT",
+      "model_prob": 0.5296000000000001,
+      "net_usd": 0.33407499999999996,
+      "price": 0.65,
+      "result": "yes",
+      "roi_net": 0.5016706085520141,
+      "signal_id": 85,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC26PHXDAL-DAL",
+      "ts": 1798245921.5746253,
+      "win": true
+    },
+    {
+      "decision": "REJECT",
+      "model_prob": 0.640125,
+      "net_usd": 0.32429199999999997,
+      "price": 0.66,
+      "result": "yes",
+      "roi_net": 0.47992920018706303,
+      "signal_id": 95,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC27INDDEN-DEN",
+      "ts": 1798245921.6878164,
+      "win": true
+    },
+    {
+      "decision": "REJECT",
+      "model_prob": 0.5966,
+      "net_usd": 0.236875,
+      "price": 0.75,
+      "result": "yes",
+      "roi_net": 0.31040131040131036,
+      "signal_id": 100,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC27PHILAC-PHI",
+      "ts": 1798245921.7297893,
+      "win": true
+    },
+    {
+      "decision": "REJECT",
+      "model_prob": 0.654525,
+      "net_usd": 0.227232,
+      "price": 0.76,
+      "result": "yes",
+      "roi_net": 0.2940494430411197,
+      "signal_id": 104,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC27MILORL-ORL",
+      "ts": 1798245921.7907517,
+      "win": true
+    },
+    {
+      "decision": "REJECT",
+      "model_prob": 0.583525,
+      "net_usd": 0.20798799999999998,
+      "price": 0.78,
+      "result": "yes",
+      "roi_net": 0.2626071322151684,
+      "signal_id": 86,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC26MEMLAC-MEM",
+      "ts": 1798245921.58312,
+      "win": true
+    },
+    {
+      "decision": "BET",
+      "model_prob": 0.26075,
+      "net_usd": -0.021372000000000002,
+      "price": 0.02,
+      "result": "no",
+      "roi_net": -1.0,
+      "signal_id": 81,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+      "ts": 1798245921.4824436,
+      "win": false
+    },
+    {
+      "decision": "REJECT",
+      "model_prob": 0.50945,
+      "net_usd": -0.636492,
+      "price": 0.62,
+      "result": "no",
+      "roi_net": -1.0,
+      "signal_id": 83,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC25OKCMIN-MIN",
+      "ts": 1798245921.5427284,
+      "win": false
+    },
+    {
+      "decision": "BET",
+      "model_prob": 0.465425,
+      "net_usd": -0.37612799999999996,
+      "price": 0.36,
+      "result": "no",
+      "roi_net": -1.0,
+      "signal_id": 84,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+      "ts": 1798245921.5513737,
+      "win": false
+    },
+    {
+      "decision": "BET",
+      "model_prob": 0.4013,
+      "net_usd": -0.263125,
+      "price": 0.25,
+      "result": "no",
+      "roi_net": -1.0,
+      "signal_id": 87,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+      "ts": 1798245921.59068,
+      "win": false
+    },
+    {
+      "decision": "REJECT",
+      "model_prob": 0.5503,
+      "net_usd": -0.656128,
+      "price": 0.64,
+      "result": "no",
+      "roi_net": -1.0,
+      "signal_id": 89,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC26CHAATL-ATL",
+      "ts": 1798245921.637865,
+      "win": false
+    },
+    {
+      "decision": "REJECT",
+      "model_prob": 0.46725,
+      "net_usd": -0.44715699999999997,
+      "price": 0.43,
+      "result": "no",
+      "roi_net": -1.0,
+      "signal_id": 90,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC26TORORL-TOR",
+      "ts": 1798245921.6469355,
+      "win": false
+    },
+    {
+      "decision": "REJECT",
+      "model_prob": 0.383475,
+      "net_usd": -0.457248,
+      "price": 0.44,
+      "result": "no",
+      "roi_net": -1.0,
+      "signal_id": 93,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC26DETCHI-CHI",
+      "ts": 1798245921.6710596,
+      "win": false
+    },
+    {
+      "decision": "REJECT",
+      "model_prob": 0.3449,
+      "net_usd": -0.386317,
+      "price": 0.37,
+      "result": "no",
+      "roi_net": -1.0,
+      "signal_id": 94,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC27INDDEN-IND",
+      "ts": 1798245921.680129,
+      "win": false
+    },
+    {
+      "decision": "REJECT",
+      "model_prob": 0.410175,
+      "net_usd": -0.457248,
+      "price": 0.44,
+      "result": "no",
+      "roi_net": -1.0,
+      "signal_id": 96,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC27PORDET-POR",
+      "ts": 1798245921.6969504,
+      "win": false
+    },
+    {
+      "decision": "REJECT",
+      "model_prob": 0.3946,
+      "net_usd": -0.44715699999999997,
+      "price": 0.43,
+      "result": "no",
+      "roi_net": -1.0,
+      "signal_id": 98,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC27MEMLAL-MEM",
+      "ts": 1798245921.713164,
+      "win": false
+    },
+    {
+      "decision": "BET",
+      "model_prob": 0.38205,
+      "net_usd": -0.304413,
+      "price": 0.29,
+      "result": "no",
+      "roi_net": -1.0,
+      "signal_id": 101,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+      "ts": 1798245921.7375124,
+      "win": false
+    },
+    {
+      "decision": "REJECT",
+      "model_prob": 0.5597,
+      "net_usd": -0.685477,
+      "price": 0.67,
+      "result": "no",
+      "roi_net": -1.0,
+      "signal_id": 102,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC27CHAMIA-MIA",
+      "ts": 1798245921.7609544,
+      "win": false
+    },
+    {
+      "decision": "BET",
+      "model_prob": 0.33025,
+      "net_usd": -0.283797,
+      "price": 0.27,
+      "result": "no",
+      "roi_net": -1.0,
+      "signal_id": 105,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+      "ts": 1798245921.7979655,
+      "win": false
+    },
+    {
+      "decision": "REJECT",
+      "model_prob": 0.5706249999999999,
+      "net_usd": -0.734112,
+      "price": 0.72,
+      "result": "no",
+      "roi_net": -1.0,
+      "signal_id": 107,
+      "strategy": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "ticker": "KXNBAGAME-26DEC27OKCHOU-HOU",
+      "ts": 1798245921.8432288,
+      "win": false
+    }
+  ]
+}

@@ -224,3 +224,14 @@ vs pre-registered Tier-A provenance policy (Issue #97 — no unilateral change m
 | L37 | **Live US weather market spreads & `LIQUIDITY` gate**: Across `68` live `KXHIGH*`/`KXLOW*` contracts scored on 2026-12-28, `21` cleared `market_slate` `BET`, but `20/21` passed `9/10` failing `LIQUIDITY` (DEMO book spreads `$0.07–$0.08` > `$0.06` guard), while `KXHIGHMIA-26DEC28-B73.5` cleared all `10/10` (`EV=+$0.1164`). Flagged: widen weather `max_market_spread_usd` only via preregistered `SH-STRAT-004` amendment after settled calibration `n>=30`. | `reports/SH_05E83428_WEATHER_AND_NONSPORTS_REPORT.md` | OPEN — preregistered gate guard preserved |
 | L38 | **PDF `BT...ET` literal `(ET)` trap & duplicate `"NCAWB"` key fixed**: Fixed line-bounded `BT`/`ET` regex in `savehumanity/sports_data.py` (verified `34/34` on `h9c39773c33328dad__injury-report-20261225t225327-0000.pdf` and `14/14` live on `ak-static.cms.nba.com` 2026-12-28) and removed duplicate `"NCAWB"` key in `collectors.py:SPORT_MAP` (`91` games across 5 ESPN leagues). | `savehumanity/{sports_data,collectors}.py`, `tests/test_sh05e83428_canonical_and_research.py` | FIXED & live-verified |
 | L39 | **H5 `<1h` & `1-6h` near-close resolution sample sparsity**: `68` finalized markets matched live two-sided ticks (`overall Brier=0.1789`), but `42` are `>72h`, `38` `24-72h`, `0` in `1-6h`/`6-24h`, and only `2` `<1h`. `1-6h`/`6-24h` tick-decay & horizon calibration require continuous 15m tick capture across game day (e.g. `KXHIGH*`, `KXBTC*`, NBA live close). | `reports/SH_05E83428_MASTER_RESEARCH_REPORT.md` | OPEN — monitor ongoing Actions tick capture |
+
+## FLAGGED FOR REVIEW — shc9be2d49 (2026-12-29)
+
+| # | Item | Evidence | Status |
+|---|---|---|---|
+| F1 | The sandbox has no route to Kalshi, ESPN, NBA, injury or weather sources. Only GitHub, npm and PyPI are reachable. | Egress allowlist in the session setup | Open. Collection continues in GitHub Actions cycles that hold the secrets. |
+| F2 | Weather, culture, elections, politics and mentions categories are not built. | Directive asks for them; no data source reachable from here | Open. Needs data sources and a session with network access. |
+| F3 | The v2 strategies have 0 settled markets. Their markets close January 2027. | `reports/ROI_RANKING__shc9be2d49.md`, by-strategy table | Open. Re-run the ROI script once they resolve. |
+| F4 | ROI is 1 flat contract with an **assumed** fee (0.07·p·(1−p)). It is not the ladder staking used in the settlement replay. | `savehumanity/roi_ranking__shc9be2d49.py` FEE_RATE | Open. Confirm the fee schedule and reconcile the two staking methods. |
+| F5 | Sample size is too small for any gate claim. BET vs REJECT p=0.26. Many groups are compared without correction. | Report, Gate section | Open. Treat as hypothesis until out-of-sample. |
+| F6 | All 297 signals are on the YES side, so NO-side edge is untested. | DB `side` column | Open. |
