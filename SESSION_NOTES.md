@@ -2,6 +2,21 @@
 
 _Newest session first. `scripts/build_master_links.py` injects this file verbatim into SUPREME_MASTER_RESEARCH_LINKS.md, so session write-ups survive regeneration._
 
+## Session arena/0683412f — settlement-consistency audit of verified resolutions (2026-12-29)
+
+- Claim: [#299](https://github.com/bendiggity33-byte/SaveHumanity/issues/299) · branch `arena/0683412f-savehumanity` (base `013891099f5f35b22238417342eac4e5cc3d3cc1`).
+- **No orders, no network, no secrets, no DB writes.** Audit opens `data/savehumanity.db` with `mode=ro`; mtime unchanged (asserted in tests).
+- Code: [`savehumanity/settlement_audit__sh0683412f.py`](./savehumanity/settlement_audit__sh0683412f.py) · tests: [`tests/test_settlement_audit__sh0683412f.py`](./tests/test_settlement_audit__sh0683412f.py) (23 offline tests) · report: [`reports/SETTLEMENT_CONSISTENCY__sh0683412f.md`](./reports/SETTLEMENT_CONSISTENCY__sh0683412f.md) · artifact: [`data/settlement_audit/settlement_consistency__sh0683412f.json`](./data/settlement_audit/settlement_consistency__sh0683412f.json).
+- Findings:
+  - 600 `market_resolutions`: 239 yes / 361 no, all valid, 0 settlement-before-close.
+  - Strike-ladder monotonicity: 21 ladders, 2,387 pairs, **0 violations**.
+  - **85 of 600 (14.2%) are demo or placeholder markets** (`KXQUICKSETTLE`, `KXDEMOFUTHOURLY`, `KXESOCCERGAME`, placeholder-name `KXE*GAME`). Any research universe must exclude them.
+  - **0 of 515 non-demo settled markets have a pre-close price** in `price_ticks`. Calibration, time-price and ROI tests on these outcomes are not possible from this DB. This is the binding data gap.
+- Not done, on purpose: the walk-forward price-time backtest (claimed by #298) and the #89 harness (claim stale since 2026-12-25, no branch; not taken over). Did not touch #296 or #298 files.
+- Post-run classifier fixes, disclosed in the report: added the `weather` family for `KXTEMP*` and the `demo_placeholder_game` family. Neither changed the ladder or coverage numbers.
+- Files for the integration agent (not in `file_registry.json`; not regenerated here): the three new files above plus `data/settlement_audit/`.
+- Not verified: the 478k-row `gz` tick archive claimed in #298 was not located or checked in this session.
+
 ## Session arena/41d75d7f — Kalshi category universe probe + reachability analysis (2026-12-28)
 
 - Claim: [#206](https://github.com/bendiggity33-byte/SaveHumanity/issues/206) · PR (merged): [#218](https://github.com/bendiggity33-byte/SaveHumanity/pull/218) · fixes on branch `arena/41d75d7f-savehumanity`
