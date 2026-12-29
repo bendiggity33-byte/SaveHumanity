@@ -1,46 +1,32 @@
-"""Read-only Kalshi demo authentication check (safe first run).
+"""Compatibility entry point for the canonical READ-ONLY Kalshi DEMO check.
 
-Usage (locally or in GitHub Actions with secrets set):
-    KALSHI_KEY_ID=... KALSHI_PRIVATE_KEY='-----BEGIN PRIVATE KEY-----...' \\
-        python3 -m savehumanity.auth_check
+Historically this module imported classes from an older, removed client API.
+It now delegates to the canonical pipeline so every caller gets the same
+read/write host routing, Ed25519 signing, provenance logging, and demo-only
+safety boundary.  It never places an order.
 
-Makes ONLY GET balance + GET positions calls. No orders are ever placed by
-this module. Exit code 0 = authenticated; 2 = no credentials; 1 = API/auth
-error (details printed, nothing retried).
+Usage (locally or in GitHub Actions with secrets set)::
+
+    python -m savehumanity.auth_check
+
+Exit code 0 means the signed read-only balance check succeeded.  Missing
+credentials or an API/network failure returns non-zero and is logged; callers
+that want best-effort research can continue after that status.
 """
 from __future__ import annotations
 
 import json
-import sys
 
-from .config import KalshiConfig
-from .kalshi_client import KalshiDemoClient
+from .pipeline import run_pipeline
 
 
 def main() -> int:
-    cfg = KalshiConfig.from_env()
-    print(f"demo_rest_base={cfg.rest_base}")
-    print(f"demo_ws_url={cfg.ws_url}")
-    print(f"live_demo_orders_enabled={cfg.live_demo}")
-    if cfg.private_key_pem:
-        from .signing import pem_header
-        print(f"key_pem_header={pem_header(cfg.private_key_pem)} "
-              f"(framing only; never the key material)")
-    if not cfg.has_credentials:
-        print("RESULT: NO_CREDENTIALS — set KALSHI_KEY_ID and KALSHI_PRIVATE_KEY "
-              "(GitHub Actions secrets). Read-only check cannot run; this is expected "
-              "before secrets are configured and is NOT an error in the system design.")
-        return 2
-    try:
-        client = KalshiDemoClient(cfg)
-        result = client.auth_check()
-    except Exception as exc:
-        print(f"RESULT: AUTH_OR_API_ERROR — {type(exc).__name__}: {exc}")
-        return 1
-    print("RESULT: AUTHENTICATED (read-only check passed)")
-    print(json.dumps(result, indent=2, default=str)[:4000])
-    return 0
+    result = run_pipeline(mode="auth-check")
+    # The pipeline includes the balance payload for compatibility with older
+    # callers.  It is account data, not a credential; do not print key material.
+    print(json.dumps(result, indent=2, default=str))
+    return 0 if result.get("authenticated") is True else 2
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

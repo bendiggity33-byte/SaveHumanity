@@ -6,10 +6,22 @@ import os
 from dataclasses import dataclass, field
 
 # --- Kalshi (DEMO ONLY — real-money trading is hard-disabled) ---
-KALSHI_DEMO_BASE_URLS = [
+# Kalshi split its dedicated REST hosts in December 2026.  Reads (including
+# authenticated account reads) belong on the read host; writes belong on the
+# trading host.  The shared host accepts both and remains a supported fallback.
+# Keep the old name as a write/configured-host alias for callers that predate
+# the split, but new code should use the explicit names below.
+KALSHI_DEMO_READ_BASE_URLS = [
+    "https://external-api-read.demo.kalshi.co/trade-api/v2",
+    "https://demo-api.kalshi.co/trade-api/v2",
+]
+KALSHI_DEMO_WRITE_BASE_URLS = [
     "https://external-api.demo.kalshi.co/trade-api/v2",
     "https://demo-api.kalshi.co/trade-api/v2",
 ]
+KALSHI_DEMO_BASE_URLS = KALSHI_DEMO_WRITE_BASE_URLS
+KALSHI_DEMO_ALL_BASE_URLS = list(dict.fromkeys(
+    KALSHI_DEMO_READ_BASE_URLS + KALSHI_DEMO_WRITE_BASE_URLS))
 KALSHI_DEMO_WS_URLS = [
     "wss://external-api-ws.demo.kalshi.co/trade-api/ws/v2",
     "wss://demo-api.kalshi.co/trade-api/ws/v2",

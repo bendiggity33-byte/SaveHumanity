@@ -32,7 +32,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from urllib.parse import quote
 
-from .config import KALSHI_DEMO_BASE_URLS
+from .config import KALSHI_DEMO_READ_BASE_URLS
 from .kalshi_client import KalshiClient, KalshiError
 
 RESULT_PATH = os.path.join("data", "category_probe", "category_probe__sh41d75d7f.json")
@@ -292,7 +292,8 @@ def run_probe(client: KalshiClient, now_s: float | None = None) -> dict:
     summary["mve_markets_excluded_by_request"] = True
     summary["requests_made"] = len(guard.calls)
     summary["request_paths_sample"] = guard.calls[:3]
-    summary["base_url"] = client.base_url
+    summary["base_url"] = getattr(client, "read_base_url", None) or client.base_url
+    summary["write_base_url"] = getattr(client, "write_base_url", None)
     return summary
 
 
@@ -371,7 +372,8 @@ def _append_history(result: dict, path: str) -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--base-url", default=KALSHI_DEMO_BASE_URLS[0])
+    ap.add_argument("--base-url", default=KALSHI_DEMO_READ_BASE_URLS[0],
+                    help="Demo REST base; GETs are routed to the dedicated read host")
     ap.add_argument("--out", default=RESULT_PATH)
     ap.add_argument("--history", default=HISTORY_PATH)
     ap.add_argument("--report", default=REPORT_PATH)

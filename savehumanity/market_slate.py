@@ -646,7 +646,9 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
     if kalshi_client is not None:
         try:
             from .kalshi_client import _assert_demo_base_url
-            _assert_demo_base_url(getattr(kalshi_client, "base_url", None))
+            _assert_demo_base_url(
+                getattr(kalshi_client, "write_base_url", None)
+                or getattr(kalshi_client, "base_url", None), purpose="write")
         except Exception:
             execution_ready = False
 

@@ -9,7 +9,10 @@ secrets) and are never logged.
 
 Transport is injectable so the whole order path is unit-testable offline
 with a mock; live mode degrades gracefully (structured errors, no crash)
-when the demo hosts are unreachable.
+when the demo hosts are unreachable.  Since the December 2026 API split,
+all GET/HEAD requests use ``read_base_url`` (including authenticated account
+reads), while POST/PUT/PATCH/DELETE use ``write_base_url``.  The shared demo
+host remains supported as a fallback for either purpose.
 """
 from __future__ import annotations
 
@@ -21,17 +24,26 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlparse
 
-from .config import ALLOW_REAL_MONEY, KALSHI_DEMO_BASE_URLS
+from .config import (ALLOW_REAL_MONEY, KALSHI_DEMO_ALL_BASE_URLS,
+                     KALSHI_DEMO_READ_BASE_URLS, KALSHI_DEMO_WRITE_BASE_URLS)
 
 
-def _assert_demo_base_url(base_url: str) -> str:
-    """Return a normalized URL only when it is an exact demo API base.
+def _assert_demo_base_url(base_url: str, *, purpose: str = "any") -> str:
+    """Return a normalized URL only for an exact, allowed demo API base.
+
+    ``purpose`` is a security boundary, not just documentation: ``read``
+    permits the dedicated read host and the shared host, while ``write``
+    permits the dedicated trading host and the shared host.  In particular a
+    read URL can never be used for an order, and a trading URL can never be
+    used for a REST read after the December 2026 endpoint migration.
 
     A substring check is not a security boundary: names such as
     ``demo-api.kalshi.co.evil.invalid`` contain ``demo`` but are not Kalshi.
     Compare the complete normalized URL and validate its parsed components so
     userinfo, query strings, non-HTTPS schemes and lookalike hosts fail closed.
     """
+    if purpose not in {"any", "read", "write"}:
+        raise KalshiError("invalid Kalshi URL purpose")
     if not isinstance(base_url, str) or not base_url.strip():
         raise KalshiError("Kalshi demo base URL is empty")
     normalized = base_url.strip().rstrip("/")
@@ -40,18 +52,29 @@ def _assert_demo_base_url(base_url: str) -> str:
         port = parsed.port
     except (TypeError, ValueError) as exc:
         raise KalshiError("invalid Kalshi demo base URL") from exc
-    allowed = {item.rstrip("/") for item in KALSHI_DEMO_BASE_URLS}
+    read_allowed = {item.rstrip("/") for item in KALSHI_DEMO_READ_BASE_URLS}
+    write_allowed = {item.rstrip("/") for item in KALSHI_DEMO_WRITE_BASE_URLS}
+    if purpose == "read":
+        allowed = read_allowed
+    elif purpose == "write":
+        allowed = write_allowed
+    else:
+        allowed = {item.rstrip("/") for item in KALSHI_DEMO_ALL_BASE_URLS}
     valid = (
         normalized in allowed
         and parsed.scheme == "https"
-        and parsed.hostname in {"external-api.demo.kalshi.co", "demo-api.kalshi.co"}
+        and parsed.hostname in {
+            "external-api-read.demo.kalshi.co", "external-api.demo.kalshi.co",
+            "demo-api.kalshi.co",
+        }
         and parsed.path.rstrip("/") == "/trade-api/v2"
         and not parsed.query and not parsed.fragment
         and parsed.username is None and parsed.password is None
         and port in (None, 443)
     )
     if not valid:
-        raise KalshiError("refusing non-allowlisted Kalshi URL; demo hosts only")
+        raise KalshiError(
+            f"refusing non-allowlisted Kalshi URL for {purpose}; demo hosts only")
     return normalized
 
 
@@ -200,31 +223,53 @@ def load_signer(private_key_pem: str):
 
 class KalshiClient:
     def __init__(self, *, key_id=None, private_key_pem=None, base_url=None,
-                 timeout_s: float = 15.0, transport=None, allow_live_trading=False):
+                 read_base_url=None, timeout_s: float = 15.0, transport=None,
+                 allow_live_trading=False):
         self.key_id = key_id
-        self.base_url = _assert_demo_base_url(base_url or KALSHI_DEMO_BASE_URLS[0])
+        # ``base_url`` remains the configured/compatibility URL.  For a
+        # dedicated read URL supplied as ``base_url``, infer the read route
+        # while retaining a safe dedicated write route for order methods.
+        configured = base_url or KALSHI_DEMO_WRITE_BASE_URLS[0]
+        self.base_url = _assert_demo_base_url(configured)
+        configured_normalized = configured.strip().rstrip("/")
+        read_only = {item.rstrip("/") for item in KALSHI_DEMO_READ_BASE_URLS} - {
+            item.rstrip("/") for item in KALSHI_DEMO_WRITE_BASE_URLS}
+        if configured_normalized in read_only:
+            inferred_read = configured_normalized
+            write_candidate = KALSHI_DEMO_WRITE_BASE_URLS[0]
+        else:
+            inferred_read = None
+            write_candidate = configured
+        self.write_base_url = _assert_demo_base_url(
+            write_candidate, purpose="write")
+        self.read_base_url = _assert_demo_base_url(
+            read_base_url or inferred_read or KALSHI_DEMO_READ_BASE_URLS[0],
+            purpose="read")
         self.timeout_s = timeout_s
         self.transport = transport  # callable(method, url, headers, body_bytes)->(status, dict)
         self._signer = load_signer(private_key_pem) if private_key_pem else None
         self.allow_live_trading = allow_live_trading
 
     # -- low level -----------------------------------------------------
-    def _sign_path(self, path: str) -> str:
+    def _sign_path(self, path: str, base_url: str | None = None) -> str:
         """Kalshi signs the FULL request path, including the API prefix
         (e.g. /trade-api/v2/portfolio/balance), without the query string.
-        Signing only the endpoint-relative path yields 401 on every signed call."""
+        Signing only the endpoint-relative path yields 401 on every signed call.
+        The hostname is deliberately excluded when moving between read/write
+        hosts; the path and query handling are identical for both routes.
+        """
         from urllib.parse import urlparse
-        prefix = urlparse(self.base_url).path.rstrip("/")  # "/trade-api/v2"
+        prefix = urlparse(base_url or self.base_url).path.rstrip("/")  # /trade-api/v2
         clean = path.split("?", 1)[0]
         if prefix and not clean.startswith(prefix):
             clean = prefix + clean
         return clean
 
-    def _headers(self, method: str, path: str) -> dict:
+    def _headers(self, method: str, path: str, base_url: str | None = None) -> dict:
         h = {"Accept": "application/json", "Content-Type": "application/json"}
         if self.key_id and self._signer:
             ts = str(int(time.time() * 1000))
-            msg = f"{ts}{method.upper()}{self._sign_path(path)}".encode()
+            msg = f"{ts}{method.upper()}{self._sign_path(path, base_url)}".encode()
             h["KALSHI-ACCESS-KEY"] = self.key_id
             h["KALSHI-ACCESS-TIMESTAMP"] = ts
             h["KALSHI-ACCESS-SIGNATURE"] = self._signer(msg)
@@ -239,11 +284,32 @@ class KalshiClient:
     _MAX_GET_ATTEMPTS = 4
     _BACKOFF_BASE_S = 1.0
 
+    def _route(self, method: str) -> tuple[str, str]:
+        """Validate and return ``(method, base_url)`` for this HTTP verb.
+
+        Routing is centralized here so direct ``request('GET', ...)`` calls
+        used by research scripts receive the same migration fix as the typed
+        endpoint helpers.  Writes never fall back to the read host.
+        """
+        method = method.upper()
+        # Revalidate the compatibility URL on every request.  This preserves
+        # the existing fail-closed behavior if a caller mutates base_url.
+        self.base_url = _assert_demo_base_url(self.base_url)
+        if method in {"GET", "HEAD"}:
+            self.read_base_url = _assert_demo_base_url(
+                self.read_base_url, purpose="read")
+            return method, self.read_base_url
+        if method in {"POST", "PUT", "PATCH", "DELETE"}:
+            self.write_base_url = _assert_demo_base_url(
+                self.write_base_url, purpose="write")
+            return method, self.write_base_url
+        raise KalshiError(f"unsupported Kalshi HTTP method: {method}")
+
     def request(self, method: str, path: str, body: dict | None = None, signed: bool = True) -> dict:
         # Revalidate on every request, not only at construction/order time.
         # This also protects read-only calls after a caller mutates base_url.
-        self.base_url = _assert_demo_base_url(self.base_url)
-        attempts = self._MAX_GET_ATTEMPTS if method.upper() == "GET" else 1
+        method, _base_url = self._route(method)
+        attempts = self._MAX_GET_ATTEMPTS if method == "GET" else 1
         last_exc: Exception | None = None
         for attempt in range(attempts):
             try:
@@ -255,35 +321,56 @@ class KalshiClient:
                 time.sleep(self._BACKOFF_BASE_S * (2 ** attempt))
         raise last_exc  # unreachable; keeps type-checkers happy
 
+    @staticmethod
+    def _read_endpoint_moved(status: int, payload) -> bool:
+        if status != 410:
+            return False
+        text = json.dumps(payload or {}, default=str).lower()
+        return "read_endpoint_moved" in text or "use" in text and "read" in text and "host" in text
+
     def _request_once(self, method: str, path: str, body: dict | None = None, signed: bool = True) -> dict:
-        # Keep the demo boundary on each individual attempt as well as on the
-        # public request method, including direct private-helper callers.
-        self.base_url = _assert_demo_base_url(self.base_url)
-        url = f"{self.base_url}{path}"
-        headers = self._headers(method, path) if signed else {"Accept": "application/json"}
+        # Keep the demo boundary and verb routing on each individual attempt,
+        # including direct private-helper callers.
+        method, base_url = self._route(method)
+        url = f"{base_url}{path}"
+        headers = self._headers(method, path, base_url) if signed else {"Accept": "application/json"}
         data = json.dumps(body).encode() if body is not None else None
         if self.transport is not None:
             status, payload = self.transport(method, url, headers, data)
             if status >= 400:
                 if is_geo_restriction(status, payload):
                     raise GeoRestrictedError(f"HTTP {status} {method} {path} (geo-restricted)", status, payload)
+                if self._read_endpoint_moved(status, payload):
+                    raise KalshiError(
+                        f"HTTP {status} {method} {path}: read endpoint moved; "
+                        "configure KalshiClient(read_base_url=...)", status, payload)
                 raise KalshiError(f"HTTP {status} {method} {path}", status, payload)
             return payload or {}
-        req = urllib.request.Request(url, data=data, headers=headers, method=method.upper())
+        req = urllib.request.Request(url, data=data, headers=headers, method=method)
         try:
             opener = urllib.request.build_opener(_NoDemoRedirect())
             with opener.open(req, timeout=self.timeout_s) as resp:
                 # A custom transport/server must not be able to turn an allowed
                 # demo URL into a production/lookalike request through redirect.
                 final = urlparse(resp.geturl())
-                base = urlparse(self.base_url)
+                base = urlparse(base_url)
                 if (final.scheme, final.netloc) != (base.scheme, base.netloc):
                     raise KalshiError("refusing non-demo response origin")
                 raw = resp.read().decode()
                 return json.loads(raw) if raw else {}
         except urllib.error.HTTPError as e:
             body_txt = e.read().decode(errors="replace")[:500]
-            raise KalshiError(f"HTTP {e.code} {method} {path}: {body_txt}", e.code) from e
+            try:
+                payload = json.loads(body_txt)
+            except (ValueError, TypeError):
+                payload = body_txt
+            if self._read_endpoint_moved(e.code, payload):
+                raise KalshiError(
+                    f"HTTP {e.code} {method} {path}: read endpoint moved; "
+                    f"response={body_txt}", e.code, payload) from e
+            raise KalshiError(f"HTTP {e.code} {method} {path}: {body_txt}", e.code, payload) from e
+        except KalshiError:
+            raise
         except Exception as e:  # network/TLS/DNS — caller logs + continues
             raise KalshiError(f"network failure {method} {path}: {e}") from e
 
@@ -355,6 +442,10 @@ class KalshiClient:
         # protects callers that mutate a client or reuse it after configuration
         # changes; no order can be sent to a lookalike or production host.
         _assert_demo_base_url(self.base_url)
+        # A read-only URL is never a valid order destination, even if a
+        # caller supplied it as ``base_url`` during client construction.
+        self.write_base_url = _assert_demo_base_url(
+            self.write_base_url, purpose="write")
         if action not in ("buy", "sell") or side not in ("yes", "no"):
             raise KalshiError(f"invalid action/side: {action}/{side}")
         if yes_price_dollars is not None:
