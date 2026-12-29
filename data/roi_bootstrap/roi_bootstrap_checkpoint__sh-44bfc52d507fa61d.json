@@ -1,0 +1,55 @@
+{
+  "counts": {
+    "groups": 386,
+    "orders_placed": 0,
+    "position_rows": 1552
+  },
+  "execution_policy": "PAPER_RESEARCH_ONLY_NO_ORDERS",
+  "generated_at": "2026-12-29T02:59:31.961810Z",
+  "hashes": {
+    "report_sha256": "56d5b772698083d003befc2b98a7886061aa6e53e4a491b2e78e4b1852b09a06",
+    "rows_sha256": "9faa6023bac1464bb3e43524867c4d8a9a6ad55d375fc77943079fa9661452a9",
+    "run_sha256": "e73d93b079394debe6e40c87fbe9a379b27b12a06b79d5318a6090f18e6d712d"
+  },
+  "outputs": {
+    "report": "ROI_BOOTSTRAP.md",
+    "report_snapshot": "reports/snapshots/ROI_BOOTSTRAP__sh-56d5b772698083d0.md",
+    "rows": "data/roi_bootstrap/roi_bootstrap_rows__sh-9faa6023bac1464b.jsonl",
+    "run": "data/roi_bootstrap/roi_bootstrap__sh-e73d93b079394deb.json"
+  },
+  "preregistration": {
+    "config": {
+      "execution_policy": "PAPER_RESEARCH_ONLY_NO_ORDERS",
+      "iterations": 2000,
+      "orders_placed": 0,
+      "outcome_policy": "use only existing settled paper-ledger outcomes; no synthetic outcomes and no new positions",
+      "registration": "written before the first bootstrap execution in this session",
+      "resampling_unit": "settled position row within run, scope, strategy, and category; ALL is an overlapping rollup",
+      "schema": "roi.bootstrap.preregistration.v1",
+      "seed": 20261228,
+      "source_positions_sha256": "29e52f3d041ce8ec69ee53d2133112a7c85e7c890463da7b428d53c83b00056d",
+      "source_run_id": "ec038bc622af0c43",
+      "source_run_sha256": "41423375f664d163d66a44a5baf0f1ff0f7221f91b920cfdb44e6ed0e7685286",
+      "strategy_change": "none; this is a nonparametric uncertainty simulation of existing paper positions"
+    },
+    "path": "data/roi_bootstrap/preregistration.json",
+    "sha256": "86618341edc2a0c87ff9f37538f5482885ae8c85deea04e78a2b87d97003e835"
+  },
+  "schema": "roi.bootstrap.checkpoint.v1",
+  "source": {
+    "dataset": "category4_expanded",
+    "position_rows": 1552,
+    "positions_path": "data/category4/replay/category4_position_audit__sh-29e52f3d041ce8ec.jsonl",
+    "positions_sha256": "29e52f3d041ce8ec69ee53d2133112a7c85e7c890463da7b428d53c83b00056d",
+    "run_id": "ec038bc622af0c43",
+    "run_path": "data/category4/replay/category4_replay__sh-41423375f664d163.json",
+    "run_sha256": "41423375f664d163d66a44a5baf0f1ff0f7221f91b920cfdb44e6ed0e7685286"
+  },
+  "verification": {
+    "groups": 386,
+    "mismatches": [],
+    "orders_placed": 0,
+    "source_metric_matches": 386,
+    "status": "ok"
+  }
+}

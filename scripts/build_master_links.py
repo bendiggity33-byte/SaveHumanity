@@ -84,6 +84,7 @@ def main():
         "## Key entry points",
         "- Reproducible ROI leaderboard: `ROI_LEADERBOARD.md` (historical paper research; regenerate with `python -m savehumanity.roi_report`)",
         "- ROI audit checkpoint: `data/roi/checkpoint.json` (source/output hashes and exact run inputs)",
+        "- Independent ROI bootstrap: `ROI_BOOTSTRAP.md` (pre-registered uncertainty simulation; `python -m savehumanity.roi_bootstrap`)",
         "- Trade analysis (main focus): `reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md`",
         "- Suggestions and improvements: `reports/SUGGESTIONS_AND_CHANGES.md`",
         "- Rankings (best trades / best event types): `reports/RANKINGS.md`",

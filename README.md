@@ -14,6 +14,7 @@ decision, ROI by event type, correlations, lessons, and open questions.
 - **[ROI_LEADERBOARD.md](ROI_LEADERBOARD.md)** — permanent root leaderboard with holdout/development sample sizes, cumulative paper PnL and ROI, win rate and Wilson intervals, EV/significance, drawdown/risk-reward, gate/category drill-downs, matched-ticker comparisons, entry/exit prices, timing, and price movements.
 - **Reproduce offline from the repository root:** `python -m savehumanity.roi_report` (the command auto-discovers the expanded replay and frozen v2 checkpoints). The full command and content-addressed JSON/JSONL outputs are linked from the report.
 - **Audit trail:** [`data/roi/checkpoint.json`](data/roi/checkpoint.json) records source hashes, output hashes, row counts, and the optional position-ledger hash. These are historical paper results, not realized exchange or live-demo ROI.
+- **Independent uncertainty simulation:** [ROI_BOOTSTRAP.md](ROI_BOOTSTRAP.md) — pre-registered 2,000-iteration bootstrap by strategy/category/scope; reproduce with `python -m savehumanity.roi_bootstrap`. It resamples existing paper rows and places no orders.
 - **Dedicated documents:** [trade analysis](reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md) · [suggestions and improvements](reports/SUGGESTIONS_AND_CHANGES.md) · [master research links](SUPREME_MASTER_RESEARCH_LINKS.md).
 - **Focused regression test:** `.venv/bin/python -m pytest -q tests/test_roi_report.py`.
 

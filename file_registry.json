@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2190,
+  "count": 2208,
   "files": [
     {
       "bytes": 359,
@@ -633,11 +633,11 @@
       "unique_id": "sh-86026fd580f6e644"
     },
     {
-      "bytes": 44039,
+      "bytes": 44301,
       "logical_name": "README.md",
       "path": "README.md",
-      "sha256": "8c7b6ba9fddfe5f8cf36ce24c15db865a52856853da9cda33361dc38e8f6c702",
-      "unique_id": "sh-8c7b6ba9fddfe5f8"
+      "sha256": "7ba189a7e60ecd531ebfb9c7678a16b5943b6ff6cc5cbaeef10ade98413461d3",
+      "unique_id": "sh-7ba189a7e60ecd53"
     },
     {
       "bytes": 3591,
@@ -654,11 +654,18 @@
       "unique_id": "sh-843f8bb9924e763d"
     },
     {
-      "bytes": 21777,
+      "bytes": 5594,
+      "logical_name": "ROI_BOOTSTRAP.md",
+      "path": "ROI_BOOTSTRAP.md",
+      "sha256": "bc078623d9529bd1f7442eb10660361d4d17953599008bee803ff963b39748f9",
+      "unique_id": "sh-bc078623d9529bd1"
+    },
+    {
+      "bytes": 21909,
       "logical_name": "ROI_LEADERBOARD.md",
       "path": "ROI_LEADERBOARD.md",
-      "sha256": "c4712a7a926f94a7f96fbe638aee5918ae622c0bdb304291512931ae55fe3688",
-      "unique_id": "sh-c4712a7a926f94a7"
+      "sha256": "c5eabc18f1c881b5d4e2d6582e72ce724a2a27a4dcfc143aaf29aa9d4a46cb7c",
+      "unique_id": "sh-c5eabc18f1c881b5"
     },
     {
       "bytes": 3168,
@@ -843,11 +850,11 @@
       "unique_id": "sh-a4d9036c7cb16cd8"
     },
     {
-      "bytes": 343926,
+      "bytes": 344107,
       "logical_name": "SUPREME_MASTER_RESEARCH_LINKS.md",
       "path": "SUPREME_MASTER_RESEARCH_LINKS.md",
-      "sha256": "ec9cf06ab95c6c923234176755be5de214195aac2ea6544dd36f209d981a38d6",
-      "unique_id": "sh-ec9cf06ab95c6c92"
+      "sha256": "a7e575942739b43ab77c445c46693e45d61eff032cdfb60cc7cc0e80a62bb514",
+      "unique_id": "sh-a7e575942739b43a"
     },
     {
       "bytes": 5332,
@@ -6670,8 +6677,8 @@
       "bytes": 2708,
       "logical_name": "data/roi/checkpoint.json",
       "path": "data/roi/checkpoint.json",
-      "sha256": "8762f325bf0d9025ffd9885f7116d657426fec0be7af8deec1d1ab5a557a0557",
-      "unique_id": "sh-8762f325bf0d9025"
+      "sha256": "2ef8a0869b8692f450e3a83597baf2677fe925f4e89b2b37da533d1a0d395d6c",
+      "unique_id": "sh-2ef8a0869b8692f4"
     },
     {
       "bytes": 2257,
@@ -6679,6 +6686,13 @@
       "path": "data/roi/roi_checkpoint__sh-08960d1921e24edd.json",
       "sha256": "08960d1921e24edd6a7f053db1ba3ce46c6978f9750363343c048b3f9027b77b",
       "unique_id": "sh-08960d1921e24edd"
+    },
+    {
+      "bytes": 2708,
+      "logical_name": "data/roi/roi_checkpoint__sh-2ef8a0869b8692f4.json",
+      "path": "data/roi/roi_checkpoint__sh-2ef8a0869b8692f4.json",
+      "sha256": "2ef8a0869b8692f450e3a83597baf2677fe925f4e89b2b37da533d1a0d395d6c",
+      "unique_id": "sh-2ef8a0869b8692f4"
     },
     {
       "bytes": 2708,
@@ -6763,6 +6777,76 @@
       "path": "data/roi/roi_leaderboard_rows__sh-d6ce60c3534aa1e5.jsonl",
       "sha256": "d6ce60c3534aa1e590faed714ced0767393c7cba6744a67d63e3eb85e1d62436",
       "unique_id": "sh-d6ce60c3534aa1e5"
+    },
+    {
+      "bytes": 850,
+      "logical_name": "data/roi_bootstrap/README.md",
+      "path": "data/roi_bootstrap/README.md",
+      "sha256": "abfa5705f5ebabddb1eba825758c1825c35a920f9de8a8bf9a9b3573386580a0",
+      "unique_id": "sh-abfa5705f5ebabdd"
+    },
+    {
+      "bytes": 2473,
+      "logical_name": "data/roi_bootstrap/checkpoint.json",
+      "path": "data/roi_bootstrap/checkpoint.json",
+      "sha256": "f4f7aaf3029495eeeba41c6ca2338de8e43f3698ccc5bc6dcd28643053274148",
+      "unique_id": "sh-f4f7aaf3029495ee"
+    },
+    {
+      "bytes": 816,
+      "logical_name": "data/roi_bootstrap/preregistration.json",
+      "path": "data/roi_bootstrap/preregistration.json",
+      "sha256": "86618341edc2a0c87ff9f37538f5482885ae8c85deea04e78a2b87d97003e835",
+      "unique_id": "sh-86618341edc2a0c8"
+    },
+    {
+      "bytes": 720643,
+      "logical_name": "data/roi_bootstrap/roi_bootstrap__sh-e73d93b079394deb.json",
+      "path": "data/roi_bootstrap/roi_bootstrap__sh-e73d93b079394deb.json",
+      "sha256": "e73d93b079394debe6e40c87fbe9a379b27b12a06b79d5318a6090f18e6d712d",
+      "unique_id": "sh-e73d93b079394deb"
+    },
+    {
+      "bytes": 739521,
+      "logical_name": "data/roi_bootstrap/roi_bootstrap__sh-f5ce1d0e0793d040.json",
+      "path": "data/roi_bootstrap/roi_bootstrap__sh-f5ce1d0e0793d040.json",
+      "sha256": "f5ce1d0e0793d0400b05ef164d100b4cb22cabbc1d87021471d7ef9f1b399537",
+      "unique_id": "sh-f5ce1d0e0793d040"
+    },
+    {
+      "bytes": 2473,
+      "logical_name": "data/roi_bootstrap/roi_bootstrap_checkpoint__sh-44bfc52d507fa61d.json",
+      "path": "data/roi_bootstrap/roi_bootstrap_checkpoint__sh-44bfc52d507fa61d.json",
+      "sha256": "44bfc52d507fa61dfd783c3c0bd85d601e691cb1fd483d883796dd2ad1aa9a30",
+      "unique_id": "sh-44bfc52d507fa61d"
+    },
+    {
+      "bytes": 2473,
+      "logical_name": "data/roi_bootstrap/roi_bootstrap_checkpoint__sh-9ae98adfd5332e81.json",
+      "path": "data/roi_bootstrap/roi_bootstrap_checkpoint__sh-9ae98adfd5332e81.json",
+      "sha256": "9ae98adfd5332e81882386c388dd0a3525a678aa6befe76d3e5186c81580fb40",
+      "unique_id": "sh-9ae98adfd5332e81"
+    },
+    {
+      "bytes": 2473,
+      "logical_name": "data/roi_bootstrap/roi_bootstrap_checkpoint__sh-f4f7aaf3029495ee.json",
+      "path": "data/roi_bootstrap/roi_bootstrap_checkpoint__sh-f4f7aaf3029495ee.json",
+      "sha256": "f4f7aaf3029495eeeba41c6ca2338de8e43f3698ccc5bc6dcd28643053274148",
+      "unique_id": "sh-f4f7aaf3029495ee"
+    },
+    {
+      "bytes": 550086,
+      "logical_name": "data/roi_bootstrap/roi_bootstrap_rows__sh-1fc1029d2144ca45.jsonl",
+      "path": "data/roi_bootstrap/roi_bootstrap_rows__sh-1fc1029d2144ca45.jsonl",
+      "sha256": "1fc1029d2144ca452054c4e789d9ab067981fa656625f85ac670b2a27ccd767a",
+      "unique_id": "sh-1fc1029d2144ca45"
+    },
+    {
+      "bytes": 534296,
+      "logical_name": "data/roi_bootstrap/roi_bootstrap_rows__sh-9faa6023bac1464b.jsonl",
+      "path": "data/roi_bootstrap/roi_bootstrap_rows__sh-9faa6023bac1464b.jsonl",
+      "sha256": "9faa6023bac1464bb3e43524867c4d8a9a6ad55d375fc77943079fa9661452a9",
+      "unique_id": "sh-9faa6023bac1464b"
     },
     {
       "bytes": 3520,
@@ -8151,11 +8235,11 @@
       "unique_id": "sh-cc82302dec03b78b"
     },
     {
-      "bytes": 8398,
+      "bytes": 8684,
       "logical_name": "reports/SUGGESTIONS_AND_CHANGES.md",
       "path": "reports/SUGGESTIONS_AND_CHANGES.md",
-      "sha256": "7d1c12b304ecc3b9e648e2f751ccfa6e437bdc5f76e2ce7970d06b3671e4e0e6",
-      "unique_id": "sh-7d1c12b304ecc3b9"
+      "sha256": "64bff8b0ec828c66f9ba9074c7d7edfbfedd160523e3aa3ac7752fba03e78be6",
+      "unique_id": "sh-64bff8b0ec828c66"
     },
     {
       "bytes": 239033,
@@ -8179,11 +8263,11 @@
       "unique_id": "sh-02d0ea2d10932ffc"
     },
     {
-      "bytes": 54193,
+      "bytes": 54375,
       "logical_name": "reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md",
       "path": "reports/TRADE_ANALYSIS_STRATEGY_RESEARCH.md",
-      "sha256": "ac90c0eaa5b90f317bf983e7e5a190a941432373d7dc9c2057cd52343a2bb93f",
-      "unique_id": "sh-ac90c0eaa5b90f31"
+      "sha256": "da62c80a4f19fcab2de528f9ecdc26675afd2fbe702c9e893631ec1927d6bb3f",
+      "unique_id": "sh-da62c80a4f19fcab"
     },
     {
       "bytes": 18452,
@@ -8942,6 +9026,27 @@
       "unique_id": "sh-d71f451842fe24b0"
     },
     {
+      "bytes": 4751,
+      "logical_name": "reports/snapshots/ROI_BOOTSTRAP__sh-56d5b772698083d0.md",
+      "path": "reports/snapshots/ROI_BOOTSTRAP__sh-56d5b772698083d0.md",
+      "sha256": "56d5b772698083d003befc2b98a7886061aa6e53e4a491b2e78e4b1852b09a06",
+      "unique_id": "sh-56d5b772698083d0"
+    },
+    {
+      "bytes": 5455,
+      "logical_name": "reports/snapshots/ROI_BOOTSTRAP__sh-9931ebfe6d7fc69e.md",
+      "path": "reports/snapshots/ROI_BOOTSTRAP__sh-9931ebfe6d7fc69e.md",
+      "sha256": "9931ebfe6d7fc69e58c8563755b0958c8c57e3ca7b3e56b6978b70412d8b3695",
+      "unique_id": "sh-9931ebfe6d7fc69e"
+    },
+    {
+      "bytes": 5594,
+      "logical_name": "reports/snapshots/ROI_BOOTSTRAP__sh-bc078623d9529bd1.md",
+      "path": "reports/snapshots/ROI_BOOTSTRAP__sh-bc078623d9529bd1.md",
+      "sha256": "bc078623d9529bd1f7442eb10660361d4d17953599008bee803ff963b39748f9",
+      "unique_id": "sh-bc078623d9529bd1"
+    },
+    {
       "bytes": 18148,
       "logical_name": "reports/snapshots/ROI_LEADERBOARD__sh-9034114bca92fab9.md",
       "path": "reports/snapshots/ROI_LEADERBOARD__sh-9034114bca92fab9.md",
@@ -8961,6 +9066,13 @@
       "path": "reports/snapshots/ROI_LEADERBOARD__sh-c4712a7a926f94a7.md",
       "sha256": "c4712a7a926f94a7f96fbe638aee5918ae622c0bdb304291512931ae55fe3688",
       "unique_id": "sh-c4712a7a926f94a7"
+    },
+    {
+      "bytes": 21909,
+      "logical_name": "reports/snapshots/ROI_LEADERBOARD__sh-c5eabc18f1c881b5.md",
+      "path": "reports/snapshots/ROI_LEADERBOARD__sh-c5eabc18f1c881b5.md",
+      "sha256": "c5eabc18f1c881b5d4e2d6582e72ce724a2a27a4dcfc143aaf29aa9d4a46cb7c",
+      "unique_id": "sh-c5eabc18f1c881b5"
     },
     {
       "bytes": 20056,
@@ -10496,11 +10608,18 @@
       "unique_id": "sh-2b66b25bb4f11105"
     },
     {
-      "bytes": 49566,
+      "bytes": 22064,
+      "logical_name": "savehumanity/roi_bootstrap.py",
+      "path": "savehumanity/roi_bootstrap.py",
+      "sha256": "34eac5fea63a3fe05e3d67dc3805a61896e43519553aeedcb8b32ed1e6e83b85",
+      "unique_id": "sh-34eac5fea63a3fe0"
+    },
+    {
+      "bytes": 49709,
       "logical_name": "savehumanity/roi_report.py",
       "path": "savehumanity/roi_report.py",
-      "sha256": "59ee2c8f69c7e47ab803cb2b9a1e8e70592bca678bacef503c7fb80e1a681262",
-      "unique_id": "sh-59ee2c8f69c7e47a"
+      "sha256": "4da9e5413cedb4d8a7ed96dc5b4500b64d832ee0ec8d6e4085d0042fb5f1b4b4",
+      "unique_id": "sh-4da9e5413cedb4d8"
     },
     {
       "bytes": 7015,
@@ -10846,11 +10965,11 @@
       "unique_id": "sh-5030c45835b8ec23"
     },
     {
-      "bytes": 7122,
+      "bytes": 7261,
       "logical_name": "scripts/build_master_links.py",
       "path": "scripts/build_master_links.py",
-      "sha256": "9a04b3e3fd43808191af0d4d8acc25cef08657d32ff8f5d2c12bf23bf1ed33b3",
-      "unique_id": "sh-9a04b3e3fd438081"
+      "sha256": "07eead3daa3518a72ba8635ef11ab3011be9bac4dc1045207df2273a5e670661",
+      "unique_id": "sh-07eead3daa3518a7"
     },
     {
       "bytes": 3194,
@@ -15074,6 +15193,13 @@
       "unique_id": "sh-c06a77cff86363d6"
     },
     {
+      "bytes": 6982,
+      "logical_name": "tests/test_roi_bootstrap.py",
+      "path": "tests/test_roi_bootstrap.py",
+      "sha256": "8d0feb5a45d7d7878575a7fc88e2673bce5d3011acc86eb7bb37215bda65b1c8",
+      "unique_id": "sh-8d0feb5a45d7d787"
+    },
+    {
       "bytes": 10837,
       "logical_name": "tests/test_roi_report.py",
       "path": "tests/test_roi_report.py",
@@ -15386,9 +15512,16 @@
     {
       "paths": [
         "data/roi/checkpoint.json",
-        "data/roi/roi_checkpoint__sh-8762f325bf0d9025.json"
+        "data/roi/roi_checkpoint__sh-2ef8a0869b8692f4.json"
       ],
-      "unique_id": "sh-8762f325bf0d9025"
+      "unique_id": "sh-2ef8a0869b8692f4"
+    },
+    {
+      "paths": [
+        "data/roi_bootstrap/checkpoint.json",
+        "data/roi_bootstrap/roi_bootstrap_checkpoint__sh-f4f7aaf3029495ee.json"
+      ],
+      "unique_id": "sh-f4f7aaf3029495ee"
     },
     {
       "paths": [
@@ -15455,10 +15588,17 @@
     },
     {
       "paths": [
-        "ROI_LEADERBOARD.md",
-        "reports/snapshots/ROI_LEADERBOARD__sh-c4712a7a926f94a7.md"
+        "ROI_BOOTSTRAP.md",
+        "reports/snapshots/ROI_BOOTSTRAP__sh-bc078623d9529bd1.md"
       ],
-      "unique_id": "sh-c4712a7a926f94a7"
+      "unique_id": "sh-bc078623d9529bd1"
+    },
+    {
+      "paths": [
+        "ROI_LEADERBOARD.md",
+        "reports/snapshots/ROI_LEADERBOARD__sh-c5eabc18f1c881b5.md"
+      ],
+      "unique_id": "sh-c5eabc18f1c881b5"
     },
     {
       "paths": [

@@ -1,0 +1,14 @@
+{
+  "schema": "roi.bootstrap.preregistration.v1",
+  "registration": "written before the first bootstrap execution in this session",
+  "strategy_change": "none; this is a nonparametric uncertainty simulation of existing paper positions",
+  "source_run_id": "ec038bc622af0c43",
+  "source_run_sha256": "41423375f664d163d66a44a5baf0f1ff0f7221f91b920cfdb44e6ed0e7685286",
+  "source_positions_sha256": "29e52f3d041ce8ec69ee53d2133112a7c85e7c890463da7b428d53c83b00056d",
+  "iterations": 2000,
+  "seed": 20261228,
+  "resampling_unit": "settled position row within run, scope, strategy, and category; ALL is an overlapping rollup",
+  "outcome_policy": "use only existing settled paper-ledger outcomes; no synthetic outcomes and no new positions",
+  "orders_placed": 0,
+  "execution_policy": "PAPER_RESEARCH_ONLY_NO_ORDERS"
+}

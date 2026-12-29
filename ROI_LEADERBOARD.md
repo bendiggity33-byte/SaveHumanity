@@ -243,6 +243,7 @@ python -m savehumanity.roi_report --run data/category4/replay/category4_replay__
 
 - Full machine-readable rows: `data/roi/roi_leaderboard_rows__sh-3571fa6dd9c390ff.jsonl`
 - Full run leaderboard JSON: `data/roi/roi_leaderboard__sh-fee29584871f1feb.json`
+- Independent pre-registered uncertainty simulation: [ROI_BOOTSTRAP.md](ROI_BOOTSTRAP.md) · `python -m savehumanity.roi_bootstrap`
 - The generator reads only the cited run JSON and optional position JSONL; it makes no network requests.
 
 ## Limitations / review

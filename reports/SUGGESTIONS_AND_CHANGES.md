@@ -6,7 +6,7 @@ _Generated 2026-12-26 21:49:28Z UTC. Source labels in DB: ['kalshi_demo_event_ti
 
 ## ROI research suggestions — proposed, not promoted
 
-The [root ROI leaderboard](../ROI_LEADERBOARD.md) is the evidence source for these follow-ups. They are research proposals only: **no orders, parameter changes, or live trades are authorized by this section**.
+The [root ROI leaderboard](../ROI_LEADERBOARD.md) and its [pre-registered bootstrap](../ROI_BOOTSTRAP.md) are the evidence sources for these follow-ups. They are research proposals only: **no orders, parameter changes, or live trades are authorized by this section**.
 
 | ID | Proposed improvement | Evidence / falsification criterion | Status |
 |---|---|---|---|
@@ -15,6 +15,7 @@ The [root ROI leaderboard](../ROI_LEADERBOARD.md) is the evidence source for the
 | ROI-3 | Expand verified coverage for categories with no holdout entries, especially Crypto, without reusing development outcomes for tuning. | Preserve a new independent split and verify each resolution; `n/a` must remain `n/a`, never be converted to zero ROI. | proposed |
 | ROI-4 | Retain matched-ticker and YES-only sensitivity checks as mandatory ablations. | Compare strategies on identical tickers, retain ticker-match hashes, and require the conclusion to survive the YES-only sensitivity where available. | proposed |
 | ROI-5 | Seek settled, independently verified DEMO evidence before making any live-execution claim. | The historical replay is not a live fill ledger; require a separate demo settlement audit with source timestamps and duplicate-order checks. | proposed |
+| ROI-6 | Treat bootstrap intervals as uncertainty diagnostics, not proof of edge. | The frozen bootstrap retains wide intervals and degenerate small-n groups; require a larger independent holdout before promotion. | proposed |
 
 Implemented improvements are pre-registered per strategy; rejected ideas stay here with their experiment result so they are not re-tried blindly.
 | ID | Suggestion | Rationale | Status | Experiment result |

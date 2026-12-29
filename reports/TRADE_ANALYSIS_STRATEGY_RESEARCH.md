@@ -10,6 +10,7 @@ _Generated 2026-12-26 21:49:28Z UTC. Source labels in DB: ['kalshi_demo_event_ti
 - Its ROI is **historical paper PnL / settled paper cost**, not realized exchange ROI or live-demo ROI. The portfolio table below still reports zero settled trades in this DEMO report; no live settled ROI is inferred from the historical replay.
 - The expanded replay includes matched-ticker comparisons and an entry/exit ledger cross-check. Small samples, implied-NO complement assumptions, approximate fees, and missing independent physical/index verification remain **FLAGGED FOR REVIEW**.
 - Reproduce offline with `python -m savehumanity.roi_report`; source and output hashes are in [`data/roi/checkpoint.json`](../data/roi/checkpoint.json).
+- The separate [ROI bootstrap](../ROI_BOOTSTRAP.md) applies a frozen-seed uncertainty simulation to the existing paper ledger; it does not create independent outcomes or live fills.
 
 ## Portfolio summary (Kalshi DEMO)
 | Metric | Value |

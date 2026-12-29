@@ -1,0 +1,73 @@
+{
+  "counts": {
+    "paired_comparisons": 5112,
+    "position_rows": 1552,
+    "rows": 680,
+    "sources": 2
+  },
+  "execution_policy": "PAPER_RESEARCH_ONLY_NO_ORDERS",
+  "generated_at": "2026-12-29T02:59:31.961810Z",
+  "hashes": {
+    "report_sha256": "c5eabc18f1c881b5d4e2d6582e72ce724a2a27a4dcfc143aaf29aa9d4a46cb7c",
+    "rows_sha256": "3571fa6dd9c390ff47c0870cdcc31b0c255ba361fd457bd5df002957731a270f",
+    "run_sha256": "fee29584871f1febf44b0ff792ca5f49fafd596efe48c251f21604b404cfe68e"
+  },
+  "outputs": {
+    "report": "ROI_LEADERBOARD.md",
+    "report_snapshot": "reports/snapshots/ROI_LEADERBOARD__sh-c5eabc18f1c881b5.md",
+    "rows": "data/roi/roi_leaderboard_rows__sh-3571fa6dd9c390ff.jsonl",
+    "run": "data/roi/roi_leaderboard__sh-fee29584871f1feb.json"
+  },
+  "positions": {
+    "dataset": "category4_expanded",
+    "path": "data/category4/replay/category4_position_audit__sh-29e52f3d041ce8ec.jsonl",
+    "rows": 1552,
+    "run_id": "ec038bc622af0c43",
+    "sha256": "29e52f3d041ce8ec69ee53d2133112a7c85e7c890463da7b428d53c83b00056d"
+  },
+  "schema": "roi.checkpoint.v1",
+  "sources": [
+    {
+      "archive_sha256": "7e86b98498dae546e1f9ec0b15567bf39d73f63e5fd59eb15d3df904793b5fce",
+      "dataset": "category4_expanded",
+      "development_markets": 260,
+      "generated_at": "2026-12-29T02:59:31.961810Z",
+      "holdout_markets": 112,
+      "path": "data/category4/replay/category4_replay__sh-41423375f664d163.json",
+      "resolutions_sha256": "089c355973921cc164bf084030325080b3ea7e900287f5825067527d1eb41ee8",
+      "resolved_markets": 372,
+      "run_id": "ec038bc622af0c43",
+      "sha256": "41423375f664d163d66a44a5baf0f1ff0f7221f91b920cfdb44e6ed0e7685286"
+    },
+    {
+      "archive_sha256": "7e86b98498dae546e1f9ec0b15567bf39d73f63e5fd59eb15d3df904793b5fce",
+      "dataset": "strategy_lab_v2_frozen",
+      "development_markets": 40,
+      "generated_at": "2026-12-28T21:12:24.531780Z",
+      "holdout_markets": 18,
+      "path": "data/strategy_lab_v2/strategy_lab_v2_run__sh-406dbd6da4fcf9da.json",
+      "resolutions_sha256": "f43b58a343e07deb94fe3de6a48e289324d571356f27afaf79e1ed9fbc02cf99",
+      "resolved_markets": 58,
+      "run_id": "0d7db9a19e44b34d",
+      "sha256": "89868fe7b1e417632330e805c9be0fa6306b8b33f0ee2605174667f05a460ae8"
+    }
+  ],
+  "verification": {
+    "all_linked_crosschecks_ok": true,
+    "crosscheck_mismatches": [],
+    "crosschecked_metric_rows": 386,
+    "formula_fields": [
+      "settled",
+      "cost_basis_usd",
+      "pnl_usd",
+      "wins",
+      "losses",
+      "roi_on_settled_cost",
+      "win_rate"
+    ],
+    "ledger_linked_metric_rows": 386,
+    "paired_comparison_rows": 5112,
+    "position_rows": 1552,
+    "status": "ok"
+  }
+}

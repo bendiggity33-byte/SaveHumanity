@@ -7,6 +7,7 @@ Central index for **SaveHumanity** — every repository file, report, dataset, w
 ## Strategy Lab research — arena/30057116-savehumanity
 - **[Reproducible ROI leaderboard](ROI_LEADERBOARD.md)** — root entry point for development/holdout rankings, risk and significance metrics, category/gate drill-downs, matched-event comparisons, and entry/exit evidence. Historical paper research only; no orders.
 - [ROI audit checkpoint and exact reproduction command](data/roi/checkpoint.json) · content-addressed JSON/JSONL outputs and source hashes
+- [Independent ROI bootstrap](ROI_BOOTSTRAP.md) · [preregistration and simulation checkpoint](data/roi_bootstrap/checkpoint.json) · 2,000 iterations, seed `20261228`, zero orders
 - [V2 gate-count ablation research](reports/STRATEGY_LAB_V2_ABLATION.md) · run `0d7db9a19e44b34d` · read-only paper research
 - [V2 validation-gate and ROI leaderboard](reports/STRATEGY_LAB_V2_LEADERBOARD.md)
 - [Point-in-time Strategy Lab calibration](reports/STRATEGY_LAB_CALIBRATION.md)
