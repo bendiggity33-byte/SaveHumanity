@@ -1,0 +1,47 @@
+{
+  "strategy_id": "SH-STRAT-TIERB-DEMO-RESEARCH-v1-sh_a46ec4f9",
+  "version": "v1-research-only",
+  "frozen_at_date_utc": "2026-12-28",
+  "frozen_before_counterfactual_run": true,
+  "status": "FROZEN_PROPOSAL_NOT_AUTHORIZED",
+  "emitting": false,
+  "execution": {
+    "enabled": false,
+    "venue": "Kalshi DEMO only",
+    "real_money": "hard-disabled",
+    "orders_placed_by_this_analysis": 0,
+    "activation": "Requires a separate owner-approved, emitting preregistration after out-of-sample validation; this file never authorizes an order."
+  },
+  "hypothesis": "A separately versioned DEMO research profile can use hash-linked ESPN Tier-B team ratings without weakening the existing official Tier-A sports path or the market-slate profile.",
+  "scope": {
+    "applies_to": "Proposed future sports full-game research only; existing market-slate signals are audited separately and are not re-defined by this proposal.",
+    "sports_universe": ["NBA", "NFL", "NCAA Football", "NCAA Men's Basketball", "NCAA Women's Basketball"],
+    "non_sports_universe": "No non-sports execution or settlement rule is changed by this proposal.",
+    "synthetic_data": "Excluded from every eligible input and from every performance claim."
+  },
+  "signal": "A new research signal may use only a complete, fresh, hash-linked input set. ESPN Tier-B team ratings may be considered only when source URL, payload SHA-256, retrieval timestamp, and exact ingestion batch are present. Missing advanced statistics, player logs, injury evidence, official schedule, or verified market linkage remains a blocking condition rather than a silently omitted gate.",
+  "provenance_policy": {
+    "tier_a": "Unchanged: official schedule and official statistics/player/injury batches are required by the existing sports path.",
+    "tier_b_demo_research": "ESPN partner fallback may be evaluated only in this non-emitting research profile when every required input is hashed and linked to an exact ingestion; ESPN standings alone is insufficient for a full-game signal.",
+    "demo_exchange_quotes": "Kalshi demo quotes require an exact hashed demo ingestion and are not treated as official sports schedule/statistics evidence.",
+    "freshness_sla_hours": {"schedule": 24.0, "stats": 168.0, "injuries": 12.0, "market": 1.0},
+    "missing_inputs": "Block the signal; never drop a required input to improve the gate fraction.",
+    "stake_cap_units": 0.25,
+    "read_only_auth_check_before_execution": true,
+    "duplicate_order_prevention": true
+  },
+  "gate_rule": {
+    "weighted_gates": 10,
+    "min_pass_fraction": 0.75,
+    "hard_gates": ["PROVENANCE", "RISK_LIMITS"],
+    "note": "The proposal does not alter existing gate rows or historical decisions. Any future emitting version must freeze its own complete gate roster and thresholds before testing."
+  },
+  "settlement_rule": "Only verified official finals or verified Kalshi finalized results may settle a future position. Synthetic finals and unverified scores never settle or enter ROI.",
+  "validation_plan": {
+    "identical_events": true,
+    "out_of_sample_required": true,
+    "minimum_settled_trades_before_performance_claim": 30,
+    "metrics": ["ROI", "cumulative profitability", "win rate", "prediction accuracy", "EV", "statistical significance", "max drawdown", "risk-reward", "gate count/configuration", "sport/category", "entry/exit prices", "timing", "price moves >= $0.10"],
+    "preserve_unsuccessful_experiments": true
+  }
+}
