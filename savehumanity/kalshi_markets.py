@@ -24,6 +24,10 @@ LEAGUE_PREFIXES = {
     "KXNCAAF": "NCAA-FB",
     "KXNCAAMB": "NCAA-MB",
     "KXNCAAWB": "NCAA-WB",
+    # Session arena/6a0f7ee3 (claim #388): KXNHLGAME/KXNHL* titles verified
+    # in the tracked DB ("Nashville wins" pairs). Other new sports keep
+    # league=None (category-only) until a league feed exists — never guessed.
+    "KXNHL": "NHL",
 }
 
 
@@ -137,7 +141,14 @@ def fetch_open_markets(client, *, max_pages: int = 20, page_size: int = 200, exc
 # the official Kalshi series list before relying on it for a new league —
 # a wrong name returns zero rows, never wrong rows.
 SPORTS_FULLGAME_SERIES = ("KXNBAGAME", "KXNFLGAME", "KXNCAAFGAME",
-                          "KXNCAAMBGAME", "KXNCAAWBGAME")
+                          "KXNCAAMBGAME", "KXNCAAWBGAME",
+                          # Session arena/6a0f7ee3 (claim #388): KXNHLGAME is
+                          # a binary two-leg full-game series (verified pairs
+                          # in the tracked DB), so it gets the same
+                          # anti-crowding per-series fetch + resolution sweep.
+                          # Soccer GAME series are 3-way (incl. TIE) and are
+                          # deliberately NOT listed here.
+                          "KXNHLGAME")
 
 # Verified live US weather series + active non-sports research series
 # (category_probe__sh41d75d7f.json, 2026-12-28T00:57Z).

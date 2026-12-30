@@ -21,10 +21,22 @@ import math
 # Typical margin standard deviations (points) by league — calibration inputs,
 # recorded in pre-registrations; re-estimate from official results when live.
 MARGIN_SD = {"NBA": 12.0, "NFL": 13.5, "NCAA Football": 17.0,
-             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0}
+             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0,
+             # Session arena/6a0f7ee3 (claim #388) VERIFY priors — re-fit on
+             # verified finals before any emitting strategy uses them:
+             # NHL margin SD in GOALS (~sqrt(3.1+3.1) at ~6.2 total goals);
+             # Rugby (union) margin SD in POINTS (lumpy try scoring).
+             # Soccer/Cricket/Tennis/Golf/MMA/Boxing deliberately have NO
+             # entry: the margin model does not apply (draws/sets/field/
+             # fights) — see sport_coverage__sh6a0f7ee3 for their models.
+             "NHL": 2.5, "Rugby": 14.0}
 # Pythagorean exponents (literature values; flagged VERIFY in limitations log).
 PYTH_EXPONENT = {"NBA": 13.91, "NFL": 2.37, "NCAA Football": 2.36,
-                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0}
+                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0,
+                 # NHL goals exponent: literature-scale prior (VERIFY; the
+                 # calibration harness judges it out-of-sample). Research-only
+                 # until a frozen NHL strategy exists.
+                 "NHL": 2.0}
 INJURY_MINUTES_FACTOR = {"OUT": 0.0, "DOUBTFUL": 0.25, "QUESTIONABLE": 0.70,
                          "PROBABLE": 0.95, "ACTIVE": 1.0, "": 1.0}
 

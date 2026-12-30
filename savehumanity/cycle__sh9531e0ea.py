@@ -13,8 +13,13 @@ One pass, in order, never crashing on a failed connection:
      (``staking.confidence_tier_units`` / ``order_plan``); Kelly is a
      cross-check flag only, never the sizer.
   5. Place DEMO orders only when credentials authenticated, the decision is
-     BET, and the deterministic ``client_order_id`` is not already in the
-     trades table (idempotency: a repeated signal can never double-order).
+     BET, the order correlates to a stored BET signal with matching
+     ticker+side (BET-only: a REJECT/NO-BET signal, or a side flip away from
+     the signal's side, can never produce an order), and neither the
+     deterministic ``client_order_id`` nor an open position on the same
+     EVENT already exists (idempotency: a repeated signal can never
+     double-order, and the two legs of one event can never both be bought —
+     that is a hedge, which is out of policy).
      Every order, rejection, entry/exit reason is appended to the
      tamper-evident ledger (``ledger.append_entry`` hash chain).
   6. Evaluate exits for open trades (``exits.evaluate_exit``) and settle
@@ -168,6 +173,47 @@ def evaluate_candidate(cfg: Config, *, market: dict, model_prob: float,
     return {"side": side, "entry_price_usd": entry, "p_final": p_final,
             "edge_prob": edge_prob, "ev_usd": ev, "sizing": sizing,
             "gates": gates, "decision": decision, "order_plan": plan}
+
+
+def _open_event_position(conn, event_ticker: str | None) -> bool:
+    """Open trade on EITHER leg of this event, whatever strategy placed it."""
+    if not event_ticker:
+        return False
+    from .db import OPEN_TRADE_STATUSES, open_status_sql
+    return conn.execute(
+        "SELECT 1 FROM trades t JOIN markets m ON m.ticker = t.ticker "
+        "WHERE m.event_ticker = ? AND " + open_status_sql(column="t.status")
+        + " LIMIT 1", (event_ticker, *OPEN_TRADE_STATUSES)).fetchone() is not None
+
+
+def _open_exposure_fraction(conn, cfg: Config) -> float:
+    from .db import OPEN_TRADE_STATUSES, open_status_sql
+    row = conn.execute(
+        "SELECT COALESCE(SUM(contracts*price_usd),0) AS e FROM trades WHERE "
+        + open_status_sql(), OPEN_TRADE_STATUSES).fetchone()
+    value = float((row["e"] if hasattr(row, "keys") else row[0]) or 0.0)
+    return value / cfg.bankroll_usd if cfg.bankroll_usd else 0.0
+
+
+def _stored_event_integrity(conn, ticker: str) -> tuple[bool, str]:
+    """Correlating position check: the market row exists and its event holds
+    at least two stored legs (a priceable counterparty exists). Anything
+    else fails closed (no order). Prop events hold one leg per player, so
+    the test is >= 2 legs, not exactly 2."""
+    row = conn.execute(
+        "SELECT event_ticker FROM markets WHERE ticker=?", (ticker,)).fetchone()
+    if row is None:
+        return (False, "no stored market row for ticker")
+    event_ticker = row[0] if not hasattr(row, "keys") else row["event_ticker"]
+    if not event_ticker:
+        return (False, "market row has no event_ticker")
+    legs = conn.execute(
+        "SELECT count(*) FROM markets WHERE event_ticker=?",
+        (event_ticker,)).fetchone()[0]
+    if legs < 2:
+        return (False, f"event {event_ticker} has {legs} stored leg(s); "
+                       "no correlating counterparty")
+    return (True, f"stored event with {legs} leg(s) ({event_ticker})")
 
 
 def _md_table(headers: list[str], rows: list[list]) -> str:
@@ -440,7 +486,7 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
     execution_ready = summary["auth"]["verdict"] == "AUTHENTICATED"
     units_used = 0.0
     candidates = dbmod.rows(conn, """SELECT s.id signal_id, s.ticker, s.model_prob, s.side,
-                                      s.market_prob, sim.disagreement, sim.n_sims,
+                                      s.decision signal_decision, sim.disagreement, sim.n_sims,
                                       sim.estimator_a_home_win, sim.estimator_b_home_win,
                                       m.yes_bid, m.yes_ask, m.open_interest, m.close_time,
                                       m.retrieved_at, m.source market_source
@@ -455,24 +501,66 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
             continue
         done_tickers.add(ticker)
         summary["candidates_evaluated"] += 1
+        # BET-only (owner directive, session 6a0f7ee3): a signal that did not
+        # decide BET can never produce an order, however well it scores here.
+        if str(c.get("signal_decision") or "").upper() != "BET":
+            summary["rejections"].append({"ticker": ticker,
+                "reason": f"signal decision {c.get('signal_decision')!r} is not BET"})
+            summary["rejections_logged"] += 1
+            continue
         market = {"yes_bid": c["yes_bid"], "yes_ask": c["yes_ask"],
                   "open_interest": c["open_interest"]}
         m_age = max(0.0, (now_ts - float(c["retrieved_at"])) / 3600.0) if c.get("retrieved_at") else 999.0
         prov_ok = bool(c.get("market_source")) and "sample" not in str(c.get("market_source")).lower() \
             and "seed" not in str(c.get("market_source")).lower()
+        coid = client_order_id(STRATEGY_ID, ticker)
+        event_ticker = conn.execute(
+            "SELECT event_ticker FROM markets WHERE ticker=?", (ticker,)).fetchone()
+        event_ticker = event_ticker[0] if event_ticker else None
+        # Duplicate = same deterministic order id OR any open position on the
+        # event (either leg, any strategy). Event-level dedup is what stops
+        # the two-leg hedge that #377 found in this cycle's paired trades.
+        dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?",
+                           (coid,)).fetchone() is not None \
+            or _open_event_position(conn, event_ticker)
+        integrity = _stored_event_integrity(conn, ticker)
+        exposure_after = _open_exposure_fraction(conn, cfg) or 0.0
         evd = evaluate_candidate(
             cfg, market=market, model_prob=float(c["model_prob"]),
             disagreement=float(c["disagreement"] or 0.15), n_sims=int(c["n_sims"] or 0),
             mc_stderr=0.0035, market_age_hours=m_age, ratings_age_hours=m_age,
             provenance_ok=prov_ok,
             provenance_reasons=[] if prov_ok else ["market source missing/sample"],
-            exposure_after_fraction=0.0, units_used_today=units_used,
-            duplicate_open_order=False, execution_ready=execution_ready,
-            event_integrity=(True, "stored two-leg market row"))
+            exposure_after_fraction=exposure_after, units_used_today=units_used,
+            duplicate_open_order=dup, execution_ready=execution_ready,
+            event_integrity=integrity)
+        # Exposure gate must see the position this order would ADD, not just
+        # what is open now (market_slate does the same). Sizing does not
+        # depend on the gates, so one re-evaluation with the prospective
+        # exposure is exact rather than circular.
+        units_planned = float(evd["sizing"].get("units") or 0.0)
+        entry = evd.get("entry_price_usd")
+        if units_planned > 0 and entry and cfg.bankroll_usd:
+            exposure_plus = exposure_after + (
+                units_planned * cfg.unit_usd * float(entry) / cfg.bankroll_usd)
+            evd = evaluate_candidate(
+                cfg, market=market, model_prob=float(c["model_prob"]),
+                disagreement=float(c["disagreement"] or 0.15),
+                n_sims=int(c["n_sims"] or 0), mc_stderr=0.0035,
+                market_age_hours=m_age, ratings_age_hours=m_age,
+                provenance_ok=prov_ok,
+                provenance_reasons=[] if prov_ok else ["market source missing/sample"],
+                exposure_after_fraction=exposure_plus, units_used_today=units_used,
+                duplicate_open_order=dup, execution_ready=execution_ready,
+                event_integrity=integrity)
         dec = evd["decision"]
-        coid = client_order_id(STRATEGY_ID, ticker)
-        dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", (coid,)).fetchone() is not None
-        if dec["decision"] == "BET" and not dup:
+        # Side correlation: the order must buy the side the signal named.
+        # evaluate_candidate derives side from model_prob; a disagreement is
+        # a side flip (#377: 5 of 7 REJECT-linked trades were flipped) and
+        # must never reach the exchange.
+        signal_side = str(c.get("side") or "").lower()
+        side_ok = signal_side in ("yes", "no") and signal_side == evd["side"]
+        if dec["decision"] == "BET" and not dup and side_ok and integrity[0]:
             summary["bet_decisions"] += 1
             units_used += float(evd["sizing"]["units"])
             if execute and execution_ready and client is not None:
@@ -505,7 +593,14 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
                     "reason": f"BET {dec['reason']} but not executed (execute={execute}, "
                               f"auth={summary['auth']['verdict']})"})
         else:
-            reason = dec["reason"] + ("; duplicate client_order_id" if dup else "")
+            reason = dec["reason"]
+            if dup:
+                reason += "; duplicate open order/position on event"
+            if not side_ok:
+                reason += (f"; side flip refused (signal side={signal_side or 'missing'}, "
+                           f"model side={evd['side']})")
+            if not integrity[0]:
+                reason += f"; position correlation failed ({integrity[1]})"
             summary["rejections"].append({"ticker": ticker, "reason": reason})
             summary["rejections_logged"] += 1
         try:

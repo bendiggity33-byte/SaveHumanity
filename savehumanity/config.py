@@ -265,6 +265,16 @@ class Config:
         "KXTRUMPENDORSEMENTS": "Politics", "KXMAMDANIEO": "Politics",
         "KXTRUMPVH": "Politics", "KXCOPPERD": "Commodities",
         "KXNORTHSTARSNOW": "Weather", "KXISRNLGAME": "Soccer",
+        # Sixth wave (session arena/6a0f7ee3, claim #388, 2026-12-30; every
+        # title below verified in the tracked demo DB):
+        #   KXPGATOUR "Masters Tournament: Brooks Koepka wins" (golf outright)
+        #   KXPREMMATCH "Northampton Saints wins"/"Harlequin FC wins"
+        #     (Premiership Rugby — NOT MMA; see sport_coverage registry)
+        #   KXBOXING "Jean Carlos Vargas wins"/"Daiya Kira wins"
+        #   KXWODIMATCH "Uttarakhand Women wins" (women's ODI cricket)
+        #   KXSIXKINGSMATCH "Alexander Zverev wins"/"Novak Djokovic wins"
+        "KXPGATOUR": "Golf", "KXPREMMATCH": "Rugby", "KXBOXING": "Boxing",
+        "KXWODIMATCH": "Cricket", "KXSIXKINGSMATCH": "Tennis",
     })
 
     @classmethod
@@ -304,6 +314,17 @@ _TOKEN_CATEGORIES = (
     ({"EARNINGS", "IPO", "COMPANY", "STOCK", "STOCKS"}, "Companies"),
     ({"OSCARS", "GRAMMY", "GRAMMYS", "EMMY", "EMMYS", "MOVIE", "BOXOFFICE",
       "SUPERBOWL", "WORLDUP"}, "Culture"),
+    # Combat / field sports (session arena/6a0f7ee3, claim #388): token-only
+    # so future tickers classify without inventing series names. MMA has no
+    # evidenced series in the demo DB yet — these tokens match only if such
+    # a ticker actually appears (a wrong guess returns zero rows, never
+    # wrong rows). BOXING/RUGBY/GOLF tokens back the evidenced prefixes.
+    # glued series forms (KXUFCFIGHT -> token UFCFIGHT) are covered too; a
+    # token that matches nothing costs nothing, a wrong category would not.
+    ({"UFC", "MMA", "UFCFIGHT", "UFCMATCH"}, "MMA"),
+    ({"BOXING"}, "Boxing"),
+    ({"RUGBY"}, "Rugby"),
+    ({"GOLF", "PGA"}, "Golf"),
 )
 
 
