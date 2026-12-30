@@ -698,8 +698,20 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
                                   disagreement=disagreement, ev_usd=ev, cfg=cfg)
     units = float(stake["units"]) if ev >= cfg.min_ev_per_contract_usd else 0.0
     exposure_after = _open_exposure(conn, cfg) + (units * cfg.unit_usd * price / cfg.bankroll_usd if units and price else 0.0)
-    dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", 
+    dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?",
                        (client_order_id(strategy_id, f"{ticker}|{game['game_id']}|{side}"),)).fetchone() is not None
+    # Event-direction guard (session b682dfa8, #377): client_order_id is keyed
+    # by strategy+ticker+side, so another strategy/cycle could stack the same
+    # underlying outcome via the paired ticker (YES-A ≡ NO-B) or hedge it.
+    # market_slate.py already blocked on any open position in the event; this
+    # path now applies the same invariant (one correlating position per
+    # signal/event direction; never hedge). Fail-closed like execution_ready.
+    if not dup:
+        try:
+            from .position_guard_b682dfa8 import event_direction_blocked
+            dup = event_direction_blocked(conn, ticker, side)
+        except Exception:
+            dup = True
     # A gate-passing model is not sufficient to execute.  Require an explicit
     # mock/live mode, an available client, successful live authentication, and
     # an exact demo base URL.  Otherwise RISK_LIMITS fails closed and no local
