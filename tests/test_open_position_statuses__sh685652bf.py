@@ -67,21 +67,34 @@ def test_status_lists_are_disjoint_and_complete():
     assert open_status_sql().count("?") == len(OPEN_TRADE_STATUSES)
 
 
-@pytest.mark.parametrize("status", LIVE_STATUSES)
-def test_accepted_and_siblings_are_settled_and_counted(conn, status):
-    if status == "placed_local":
-        pytest.skip("placed_local = never sent to Kalshi; covered by test_unsent_position_never_settles (issue #109)")
+# Session be3d297b: only EXCHANGE-CONFIRMED executed quantity settles. A status such
+# as 'accepted'/'resting'/'open' is an exchange answer, not a fill, so it must count as
+# exposure but never settle (directive P1: never treat accepted/submitted as executed).
+@pytest.mark.parametrize("status", ["executed", "filled"])
+def test_confirmed_fill_statuses_are_settled_and_counted(conn, status):
     tid = _setup(conn, status)
     assert _open_exposure(conn, Config()) == pytest.approx(10 * 0.60 / 1000.0), \
         "an unclosed position must count toward exposure before it settles"
     settled = settle_ready_trades(conn)
     assert [s["trade_id"] for s in settled] == [tid], f"status {status} was skipped by settlement"
-    row = conn.execute("SELECT status,outcome,pnl_usd FROM trades WHERE id=?", (tid,)).fetchone()
+    row = conn.execute("SELECT status,outcome,pnl_usd,filled_contracts FROM trades WHERE id=?", (tid,)).fetchone()
     assert row["status"] == "settled" and row["outcome"] == "win"
-    assert row["pnl_usd"] == pytest.approx(10 * (1.0 - 0.60))
+    # 10 contracts @0.60 won: gross $4.00 minus published taker fee 0.07*10*0.6*0.4 = $0.168 (centicent round-up) -> $3.832
+    assert row["filled_contracts"] == 10
+    assert row["pnl_usd"] == pytest.approx(4.00 - 0.168, abs=1e-4)
     # settled => no longer exposure, and settlement is idempotent
     assert _open_exposure(conn, Config()) == pytest.approx(0.0)
     assert settle_ready_trades(conn) == []
+
+
+@pytest.mark.parametrize("status", ["pending", "accepted", "open", "resting", "matched", "placed"])
+def test_unconfirmed_statuses_count_as_exposure_but_never_settle(conn, status):
+    tid = _setup(conn, status)
+    assert _open_exposure(conn, Config()) == pytest.approx(10 * 0.60 / 1000.0)
+    assert settle_ready_trades(conn) == [], f"status {status} has no confirmed fill; must not settle"
+    row = conn.execute("SELECT status,pnl_usd,settled_at FROM trades WHERE id=?", (tid,)).fetchone()
+    assert row["status"] == status and row["pnl_usd"] is None and row["settled_at"] is None
+    assert conn.execute("SELECT COUNT(*) FROM settlements").fetchone()[0] == 0
 
 
 @pytest.mark.parametrize("status", ["settled", "closed", "cancelled", "rejected", "expired"])
@@ -94,10 +107,11 @@ def test_terminal_statuses_are_never_resurrected(conn, status):
     assert evaluate_open_exits(conn, Config(), client=None, mode="live") == []
 
 
-def test_exit_engine_acts_on_an_accepted_position(conn):
-    """Hard stop: held-side price <= 50% of entry must fire even when the
-    exchange only ever answered 'accepted'."""
-    tid = _setup(conn, "accepted", gstatus="scheduled", verified=0, yes_ask=0.25)
+def test_exit_engine_acts_on_an_executed_position(conn):
+    """Hard stop: held-side price <= 50% of entry must fire on a confirmed fill.
+    (Session be3d297b: an 'accepted' order with no fill is NOT a held position; see
+    test_accepted_order_is_not_sold_or_closed in test_order_lifecycle_be3d297b.py.)"""
+    tid = _setup(conn, "executed", gstatus="scheduled", verified=0, yes_ask=0.25)
     out = evaluate_open_exits(conn, Config(), client=None, mode="live")
     reasons = [o for o in out if o.get("trade_id") == tid]
     assert reasons, f"accepted position skipped by the exiter: {out}"
@@ -107,10 +121,10 @@ def test_exit_engine_acts_on_an_accepted_position(conn):
 
 
 def test_reports_count_every_live_status(conn):
-    _setup(conn, "accepted")
+    _setup(conn, "executed")
     stats = _trade_stats(conn)
     assert stats["open"] == 1, "dashboard/report must show the position as open"
     settle_ready_trades(conn)
     stats = _trade_stats(conn)
     assert stats["open"] == 0 and stats["settled"] == 1
-    assert stats["pnl"] == pytest.approx(4.0)
+    assert stats["pnl"] == pytest.approx(4.0 - 0.168, abs=1e-4)  # net of the taker fee

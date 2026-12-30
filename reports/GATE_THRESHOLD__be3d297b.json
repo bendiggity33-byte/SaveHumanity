@@ -1,0 +1,359 @@
+{
+  "alt_100pct": {
+    "min_gates": 10,
+    "n": 1,
+    "p_value": null,
+    "pnl_usd": -0.427,
+    "roi": -1.0,
+    "staked_usd": 0.427,
+    "verdict": "NO EVIDENCE",
+    "wins": 0
+  },
+  "alt_50pct": {
+    "min_gates": 5,
+    "n": 63,
+    "p_value": 0.653766,
+    "pnl_usd": -1.6524,
+    "roi": -0.0506,
+    "staked_usd": 32.6524,
+    "verdict": "RANKED (not significant)",
+    "wins": 31
+  },
+  "chronological_split": {
+    "boundary_signal_ts": "1798272476.3107371",
+    "early_n": 31,
+    "late_n": 32
+  },
+  "configured_rule": {
+    "min_gate_fraction": 0.75,
+    "min_gates": 8,
+    "n": 25,
+    "p_value": 0.824903,
+    "pnl_usd": 0.5204,
+    "roi": 0.0549,
+    "staked_usd": 9.4796,
+    "verdict": "DIRECTIONAL (small n)",
+    "wins": 10
+  },
+  "cutoffs": [
+    {
+      "all": {
+        "n": 63,
+        "p_value": 0.653766,
+        "pnl_usd": -1.6524,
+        "roi": -0.0506,
+        "staked_usd": 32.6524,
+        "verdict": "RANKED (not significant)",
+        "wins": 31
+      },
+      "early_half": {
+        "n": 31,
+        "p_value": 0.74077,
+        "pnl_usd": -0.8552,
+        "roi": -0.0539,
+        "staked_usd": 15.8552,
+        "verdict": "RANKED (not significant)",
+        "wins": 15
+      },
+      "fraction": 0.1,
+      "late_half": {
+        "n": 32,
+        "p_value": 0.764989,
+        "pnl_usd": -0.7972,
+        "roi": -0.0475,
+        "staked_usd": 16.7972,
+        "verdict": "RANKED (not significant)",
+        "wins": 16
+      },
+      "min_gates": 1
+    },
+    {
+      "all": {
+        "n": 63,
+        "p_value": 0.653766,
+        "pnl_usd": -1.6524,
+        "roi": -0.0506,
+        "staked_usd": 32.6524,
+        "verdict": "RANKED (not significant)",
+        "wins": 31
+      },
+      "early_half": {
+        "n": 31,
+        "p_value": 0.74077,
+        "pnl_usd": -0.8552,
+        "roi": -0.0539,
+        "staked_usd": 15.8552,
+        "verdict": "RANKED (not significant)",
+        "wins": 15
+      },
+      "fraction": 0.2,
+      "late_half": {
+        "n": 32,
+        "p_value": 0.764989,
+        "pnl_usd": -0.7972,
+        "roi": -0.0475,
+        "staked_usd": 16.7972,
+        "verdict": "RANKED (not significant)",
+        "wins": 16
+      },
+      "min_gates": 2
+    },
+    {
+      "all": {
+        "n": 63,
+        "p_value": 0.653766,
+        "pnl_usd": -1.6524,
+        "roi": -0.0506,
+        "staked_usd": 32.6524,
+        "verdict": "RANKED (not significant)",
+        "wins": 31
+      },
+      "early_half": {
+        "n": 31,
+        "p_value": 0.74077,
+        "pnl_usd": -0.8552,
+        "roi": -0.0539,
+        "staked_usd": 15.8552,
+        "verdict": "RANKED (not significant)",
+        "wins": 15
+      },
+      "fraction": 0.3,
+      "late_half": {
+        "n": 32,
+        "p_value": 0.764989,
+        "pnl_usd": -0.7972,
+        "roi": -0.0475,
+        "staked_usd": 16.7972,
+        "verdict": "RANKED (not significant)",
+        "wins": 16
+      },
+      "min_gates": 3
+    },
+    {
+      "all": {
+        "n": 63,
+        "p_value": 0.653766,
+        "pnl_usd": -1.6524,
+        "roi": -0.0506,
+        "staked_usd": 32.6524,
+        "verdict": "RANKED (not significant)",
+        "wins": 31
+      },
+      "early_half": {
+        "n": 31,
+        "p_value": 0.74077,
+        "pnl_usd": -0.8552,
+        "roi": -0.0539,
+        "staked_usd": 15.8552,
+        "verdict": "RANKED (not significant)",
+        "wins": 15
+      },
+      "fraction": 0.4,
+      "late_half": {
+        "n": 32,
+        "p_value": 0.764989,
+        "pnl_usd": -0.7972,
+        "roi": -0.0475,
+        "staked_usd": 16.7972,
+        "verdict": "RANKED (not significant)",
+        "wins": 16
+      },
+      "min_gates": 4
+    },
+    {
+      "all": {
+        "n": 63,
+        "p_value": 0.653766,
+        "pnl_usd": -1.6524,
+        "roi": -0.0506,
+        "staked_usd": 32.6524,
+        "verdict": "RANKED (not significant)",
+        "wins": 31
+      },
+      "early_half": {
+        "n": 31,
+        "p_value": 0.74077,
+        "pnl_usd": -0.8552,
+        "roi": -0.0539,
+        "staked_usd": 15.8552,
+        "verdict": "RANKED (not significant)",
+        "wins": 15
+      },
+      "fraction": 0.5,
+      "late_half": {
+        "n": 32,
+        "p_value": 0.764989,
+        "pnl_usd": -0.7972,
+        "roi": -0.0475,
+        "staked_usd": 16.7972,
+        "verdict": "RANKED (not significant)",
+        "wins": 16
+      },
+      "min_gates": 5
+    },
+    {
+      "all": {
+        "n": 63,
+        "p_value": 0.653766,
+        "pnl_usd": -1.6524,
+        "roi": -0.0506,
+        "staked_usd": 32.6524,
+        "verdict": "RANKED (not significant)",
+        "wins": 31
+      },
+      "early_half": {
+        "n": 31,
+        "p_value": 0.74077,
+        "pnl_usd": -0.8552,
+        "roi": -0.0539,
+        "staked_usd": 15.8552,
+        "verdict": "RANKED (not significant)",
+        "wins": 15
+      },
+      "fraction": 0.6,
+      "late_half": {
+        "n": 32,
+        "p_value": 0.764989,
+        "pnl_usd": -0.7972,
+        "roi": -0.0475,
+        "staked_usd": 16.7972,
+        "verdict": "RANKED (not significant)",
+        "wins": 16
+      },
+      "min_gates": 6
+    },
+    {
+      "all": {
+        "n": 53,
+        "p_value": 0.532633,
+        "pnl_usd": -2.1067,
+        "roi": -0.0807,
+        "staked_usd": 26.1067,
+        "verdict": "RANKED (not significant)",
+        "wins": 24
+      },
+      "early_half": {
+        "n": 25,
+        "p_value": 0.658227,
+        "pnl_usd": -1.0307,
+        "roi": -0.0857,
+        "staked_usd": 12.0307,
+        "verdict": "DIRECTIONAL (small n)",
+        "wins": 11
+      },
+      "fraction": 0.7,
+      "late_half": {
+        "n": 28,
+        "p_value": 0.665463,
+        "pnl_usd": -1.076,
+        "roi": -0.0764,
+        "staked_usd": 14.076,
+        "verdict": "DIRECTIONAL (small n)",
+        "wins": 13
+      },
+      "min_gates": 7
+    },
+    {
+      "all": {
+        "n": 25,
+        "p_value": 0.824903,
+        "pnl_usd": 0.5204,
+        "roi": 0.0549,
+        "staked_usd": 9.4796,
+        "verdict": "DIRECTIONAL (small n)",
+        "wins": 10
+      },
+      "early_half": {
+        "n": 13,
+        "p_value": 0.822792,
+        "pnl_usd": 0.3848,
+        "roi": 0.0834,
+        "staked_usd": 4.6152,
+        "verdict": "DIRECTIONAL (small n)",
+        "wins": 5
+      },
+      "fraction": 0.8,
+      "late_half": {
+        "n": 12,
+        "p_value": 0.935632,
+        "pnl_usd": 0.1356,
+        "roi": 0.0279,
+        "staked_usd": 4.8644,
+        "verdict": "DIRECTIONAL (small n)",
+        "wins": 5
+      },
+      "min_gates": 8
+    },
+    {
+      "all": {
+        "n": 9,
+        "p_value": 0.378809,
+        "pnl_usd": 1.2371,
+        "roi": 0.4478,
+        "staked_usd": 2.7629,
+        "verdict": "NO EVIDENCE",
+        "wins": 4
+      },
+      "early_half": {
+        "n": 7,
+        "p_value": 0.382082,
+        "pnl_usd": 1.0301,
+        "roi": 0.5229,
+        "staked_usd": 1.9699,
+        "verdict": "NO EVIDENCE",
+        "wins": 3
+      },
+      "fraction": 0.9,
+      "late_half": {
+        "n": 2,
+        "p_value": 0.845315,
+        "pnl_usd": 0.207,
+        "roi": 0.261,
+        "staked_usd": 0.793,
+        "verdict": "NO EVIDENCE",
+        "wins": 1
+      },
+      "min_gates": 9
+    },
+    {
+      "all": {
+        "n": 1,
+        "p_value": null,
+        "pnl_usd": -0.427,
+        "roi": -1.0,
+        "staked_usd": 0.427,
+        "verdict": "NO EVIDENCE",
+        "wins": 0
+      },
+      "early_half": {
+        "n": 0,
+        "p_value": null,
+        "pnl_usd": 0.0,
+        "roi": null,
+        "staked_usd": 0.0,
+        "verdict": "NO DATA",
+        "wins": 0
+      },
+      "fraction": 1.0,
+      "late_half": {
+        "n": 1,
+        "p_value": null,
+        "pnl_usd": -0.427,
+        "roi": -1.0,
+        "staked_usd": 0.427,
+        "verdict": "NO EVIDENCE",
+        "wins": 0
+      },
+      "min_gates": 10
+    }
+  ],
+  "gates_total": 10,
+  "input_result_fingerprint": "21c2dc8ea498d416dfcd902448f0b2422dfc35a0aa18f81f4335a601de9d920d",
+  "limits": [
+    "In-sample only: the resolved sample is too small for a true out-of-sample test.",
+    "The early/late split is a temporal pseudo-holdout, not validation evidence.",
+    "Counterfactual, held-to-settlement, net of taker fee; not executed trades."
+  ],
+  "n_resolved": 63,
+  "payload_sha256": "8091cc419f388473d16b6ee8a23ebcdf53604ff913256a2cacbe002a65bb9669"
+}

@@ -90,7 +90,7 @@ def test_exit_hold_and_no_price():
 
 # ---------------------------------------------------------------- exits (applied)
 def _open_trade(conn, tmp_path, *, ticker="KXTEST-1", entry=0.60, contracts=20,
-                side="yes", status="resting", game_id="G1", final_verified=False,
+                side="yes", status="executed", game_id="G1", final_verified=False,
                 market_price=0.60, kind="moneyline", line=None, side_team=None):
     conn.execute(
         "INSERT INTO games(game_id,league,date,away_team,home_team,status,away_score,home_score,source,verified) "
@@ -122,7 +122,9 @@ def test_apply_exit_closes_once_and_realizes_pnl(tmp_path):
     trade = conn.execute("SELECT * FROM trades WHERE id=?", (tid,)).fetchone()
     dec = evaluate_exit(entry_price=0.60, current_price=0.49, model_prob_now=0.55, cfg=CFG)
     applied = apply_exit(conn, trade, dec, current_held_price=0.49, mode="seed")
-    assert applied["action"] == "EXIT" and applied["realized_pnl_usd"] == pytest.approx(-2.20)
+    # Session be3d297b: realized P&L is NET of the published taker fees on entry and exit.
+    # gross (0.49-0.60)*20 = -2.20; entry fee 0.07*20*.60*.40 = 0.3360; exit fee 0.07*20*.49*.51 = 0.34986 -> 0.3499
+    assert applied["action"] == "EXIT" and applied["realized_pnl_usd"] == pytest.approx(-2.20 - 0.336 - 0.3499, abs=1e-4)
     row = conn.execute("SELECT status, pnl_usd, exit_reason FROM trades WHERE id=?", (tid,)).fetchone()
     assert row["status"] == "closed" and "STOP_LOSS" in row["exit_reason"]
     # idempotent: second apply is a no-op
@@ -140,7 +142,10 @@ def test_apply_exit_live_sell_via_mock_and_failure_keeps_open(tmp_path):
     dec = evaluate_exit(entry_price=0.40, current_price=0.72, model_prob_now=0.80, cfg=CFG)
     client = KalshiClient(transport=MockKalshiTransport())
     applied = apply_exit(conn, trade, dec, current_held_price=0.72, client=client, mode="live")
-    assert applied["action"] == "EXIT"
+    # Session be3d297b: a live SELL is only SUBMITTED; no realized P&L until the fill is confirmed.
+    assert applied["action"] == "EXIT_SUBMITTED"
+    row = conn.execute("SELECT status, pnl_usd FROM trades WHERE id=?", (tid,)).fetchone()
+    assert row["status"] == "exit_submitted" and row["pnl_usd"] is None
     sells = [json.loads(b.decode()) for (_m, _u, _h, b) in client.transport.calls if b]
     # CreateOrder V2 (session sh98297a21): legacy action/side body removed by
     # Kalshi June 2026 — sell YES is book side "ask" at a dollar-string price.
@@ -163,7 +168,7 @@ def test_evaluate_open_exits_skips_final_verified(tmp_path):
                       final_verified=True, game_id="GF")
     out = evaluate_open_exits(conn, CFG, mode="seed")
     assert out == []
-    assert conn.execute("SELECT status FROM trades WHERE id=?", (tid,)).fetchone()[0] == "resting"
+    assert conn.execute("SELECT status FROM trades WHERE id=?", (tid,)).fetchone()[0] == "executed"
     conn.close()
 
 
@@ -252,7 +257,7 @@ def test_totals_settlement_over_loses_below_line(tmp_path):
                 kind="total", line=219.5, side_team="over", final_verified=True, game_id="GT")
     out = settle_ready_trades(conn)
     assert len(out) == 1 and out[0]["outcome"] == "loss"  # 110+100=210 < 219.5: over loses
-    assert out[0]["pnl_usd"] == pytest.approx(-5.0)
+    assert out[0]["pnl_usd"] == pytest.approx(-5.0 - 0.175)  # -(10*0.50) less taker fee 0.175
     conn.close()
 
 def test_totals_over_actually_wins_and_push_waits(tmp_path):

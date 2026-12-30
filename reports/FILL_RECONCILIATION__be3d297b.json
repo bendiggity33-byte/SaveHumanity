@@ -1,0 +1,634 @@
+{
+  "changes": [
+    {
+      "diff": {
+        "entry_fee_usd": {
+          "from": null,
+          "to": 0.0867
+        },
+        "fill_basis": {
+          "from": null,
+          "to": "exchange_fills"
+        },
+        "fill_price_usd": {
+          "from": null,
+          "to": 0.01
+        },
+        "filled_contracts": {
+          "from": null,
+          "to": 125
+        },
+        "lifecycle_state": {
+          "from": null,
+          "to": "filled"
+        }
+      },
+      "exchange_state": "filled",
+      "order_id": "01a2afcf-30e8-789f-b2f1-be0806be0863",
+      "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+      "trade_id": 1
+    },
+    {
+      "diff": {
+        "entry_fee_usd": {
+          "from": null,
+          "to": 0.1
+        },
+        "fill_basis": {
+          "from": null,
+          "to": "exchange_fills"
+        },
+        "fill_price_usd": {
+          "from": null,
+          "to": 0.39
+        },
+        "filled_contracts": {
+          "from": null,
+          "to": 6
+        },
+        "lifecycle_state": {
+          "from": null,
+          "to": "filled"
+        }
+      },
+      "exchange_state": "filled",
+      "order_id": "01a2afcf-30e8-7d64-9403-a2857c637592",
+      "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+      "trade_id": 2
+    },
+    {
+      "diff": {
+        "entry_fee_usd": {
+          "from": null,
+          "to": 0.0968
+        },
+        "fill_basis": {
+          "from": null,
+          "to": "exchange_fills"
+        },
+        "fill_price_usd": {
+          "from": null,
+          "to": 0.36
+        },
+        "filled_contracts": {
+          "from": null,
+          "to": 6
+        },
+        "lifecycle_state": {
+          "from": null,
+          "to": "filled"
+        }
+      },
+      "exchange_state": "filled",
+      "order_id": "01a2afcf-30e8-7550-a24e-027982ff1c8e",
+      "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+      "trade_id": 3
+    },
+    {
+      "diff": {
+        "entry_fee_usd": {
+          "from": null,
+          "to": 0.1313
+        },
+        "fill_basis": {
+          "from": null,
+          "to": "exchange_fills"
+        },
+        "fill_price_usd": {
+          "from": null,
+          "to": 0.25
+        },
+        "filled_contracts": {
+          "from": null,
+          "to": 10
+        },
+        "lifecycle_state": {
+          "from": null,
+          "to": "filled"
+        }
+      },
+      "exchange_state": "filled",
+      "order_id": "01a2afcf-30e8-76ab-90c1-b37d380d7f03",
+      "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+      "trade_id": 4
+    },
+    {
+      "diff": {
+        "entry_fee_usd": {
+          "from": null,
+          "to": 0.098
+        },
+        "fill_basis": {
+          "from": null,
+          "to": "exchange_fills"
+        },
+        "fill_price_usd": {
+          "from": null,
+          "to": 0.37
+        },
+        "filled_contracts": {
+          "from": null,
+          "to": 6
+        },
+        "lifecycle_state": {
+          "from": null,
+          "to": "filled"
+        }
+      },
+      "exchange_state": "filled",
+      "order_id": "01a2afcf-30e8-7bfc-8b08-1c29b31fa0c2",
+      "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+      "trade_id": 5
+    },
+    {
+      "diff": {
+        "entry_fee_usd": {
+          "from": null,
+          "to": 0.1154
+        },
+        "fill_basis": {
+          "from": null,
+          "to": "exchange_fills"
+        },
+        "fill_price_usd": {
+          "from": null,
+          "to": 0.29
+        },
+        "filled_contracts": {
+          "from": null,
+          "to": 8
+        },
+        "lifecycle_state": {
+          "from": null,
+          "to": "filled"
+        }
+      },
+      "exchange_state": "filled",
+      "order_id": "01a2afcf-30e8-7cef-b25c-723c5dc9e442",
+      "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+      "trade_id": 6
+    },
+    {
+      "diff": {
+        "entry_fee_usd": {
+          "from": null,
+          "to": 0.1115
+        },
+        "fill_basis": {
+          "from": null,
+          "to": "exchange_fills"
+        },
+        "fill_price_usd": {
+          "from": null,
+          "to": 0.35
+        },
+        "filled_contracts": {
+          "from": null,
+          "to": 7
+        },
+        "lifecycle_state": {
+          "from": null,
+          "to": "filled"
+        }
+      },
+      "exchange_state": "filled",
+      "order_id": "01a2afcf-30e8-7e94-8007-39a9caa6a790",
+      "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+      "trade_id": 7
+    },
+    {
+      "diff": {
+        "entry_fee_usd": {
+          "from": null,
+          "to": 0.1242
+        },
+        "fill_basis": {
+          "from": null,
+          "to": "exchange_fills"
+        },
+        "fill_price_usd": {
+          "from": null,
+          "to": 0.27
+        },
+        "filled_contracts": {
+          "from": null,
+          "to": 9
+        },
+        "lifecycle_state": {
+          "from": null,
+          "to": "filled"
+        }
+      },
+      "exchange_state": "filled",
+      "order_id": "01a2afcf-30e8-791f-957d-695e76ff02b6",
+      "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+      "trade_id": 8
+    },
+    {
+      "diff": {
+        "entry_fee_usd": {
+          "from": null,
+          "to": 0.1154
+        },
+        "fill_basis": {
+          "from": null,
+          "to": "exchange_fills"
+        },
+        "fill_price_usd": {
+          "from": null,
+          "to": 0.29
+        },
+        "filled_contracts": {
+          "from": null,
+          "to": 8
+        },
+        "lifecycle_state": {
+          "from": null,
+          "to": "filled"
+        }
+      },
+      "exchange_state": "filled",
+      "order_id": "01a2afcf-30e8-73d9-bade-be3ef2181605",
+      "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+      "trade_id": 9
+    },
+    {
+      "diff": {
+        "entry_fee_usd": {
+          "from": null,
+          "to": 0.1278
+        },
+        "fill_basis": {
+          "from": null,
+          "to": "exchange_fills"
+        },
+        "fill_price_usd": {
+          "from": null,
+          "to": 0.21
+        },
+        "filled_contracts": {
+          "from": null,
+          "to": 11
+        },
+        "lifecycle_state": {
+          "from": null,
+          "to": "filled"
+        }
+      },
+      "exchange_state": "filled",
+      "order_id": "01a2afcf-30e8-73b0-8d33-0147394c8039",
+      "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+      "trade_id": 10
+    },
+    {
+      "diff": {
+        "entry_fee_usd": {
+          "from": null,
+          "to": 0.223
+        },
+        "fill_basis": {
+          "from": null,
+          "to": "exchange_fills"
+        },
+        "fill_price_usd": {
+          "from": null,
+          "to": 0.35
+        },
+        "filled_contracts": {
+          "from": null,
+          "to": 14
+        },
+        "lifecycle_state": {
+          "from": null,
+          "to": "filled"
+        }
+      },
+      "exchange_state": "filled",
+      "order_id": "01a2bb7e-2480-7cb5-842c-9fb283ca0a92",
+      "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+      "trade_id": 11
+    },
+    {
+      "diff": {
+        "entry_fee_usd": {
+          "from": null,
+          "to": 0.1744
+        },
+        "fill_basis": {
+          "from": null,
+          "to": "exchange_fills"
+        },
+        "fill_price_usd": {
+          "from": null,
+          "to": 0.47
+        },
+        "filled_contracts": {
+          "from": null,
+          "to": 10
+        },
+        "lifecycle_state": {
+          "from": null,
+          "to": "filled"
+        }
+      },
+      "exchange_state": "filled",
+      "order_id": "01a2bb7e-2480-7e37-a4a0-8f8fb29d4cd6",
+      "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+      "trade_id": 12
+    },
+    {
+      "diff": {
+        "entry_fee_usd": {
+          "from": null,
+          "to": 0.2554
+        },
+        "fill_basis": {
+          "from": null,
+          "to": "exchange_fills"
+        },
+        "fill_price_usd": {
+          "from": null,
+          "to": 0.24
+        },
+        "filled_contracts": {
+          "from": null,
+          "to": 20
+        },
+        "lifecycle_state": {
+          "from": null,
+          "to": "filled"
+        }
+      },
+      "exchange_state": "filled",
+      "order_id": "01a2bb7e-2480-74be-8964-5154239822d2",
+      "ticker": "KXNBAGAME-26DEC29PHISAC-SAC",
+      "trade_id": 13
+    },
+    {
+      "diff": {
+        "entry_fee_usd": {
+          "from": null,
+          "to": 0.525
+        },
+        "fill_basis": {
+          "from": null,
+          "to": "exchange_fills"
+        },
+        "fill_price_usd": {
+          "from": null,
+          "to": 0.25
+        },
+        "filled_contracts": {
+          "from": null,
+          "to": 40
+        },
+        "lifecycle_state": {
+          "from": null,
+          "to": "filled"
+        }
+      },
+      "exchange_state": "filled",
+      "order_id": "01a2bb7e-2480-7eac-91ac-6ed456261d2a",
+      "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+      "trade_id": 14
+    },
+    {
+      "diff": {
+        "entry_fee_usd": {
+          "from": null,
+          "to": 0.24
+        },
+        "fill_basis": {
+          "from": null,
+          "to": "exchange_fills"
+        },
+        "fill_price_usd": {
+          "from": null,
+          "to": 0.28
+        },
+        "filled_contracts": {
+          "from": null,
+          "to": 17
+        },
+        "lifecycle_state": {
+          "from": null,
+          "to": "filled"
+        }
+      },
+      "exchange_state": "filled",
+      "order_id": "01a2bb7e-2480-796d-97ec-dab2d6071b5d",
+      "ticker": "KXNBAGAME-26DEC31MILATL-MIL",
+      "trade_id": 15
+    },
+    {
+      "diff": {
+        "entry_fee_usd": {
+          "from": null,
+          "to": 0.175
+        },
+        "fill_basis": {
+          "from": null,
+          "to": "exchange_fills"
+        },
+        "fill_price_usd": {
+          "from": null,
+          "to": 0.5
+        },
+        "filled_contracts": {
+          "from": null,
+          "to": 10
+        },
+        "lifecycle_state": {
+          "from": null,
+          "to": "filled"
+        }
+      },
+      "exchange_state": "filled",
+      "order_id": "01a2bb7e-2480-7667-ac5b-29e92b36a812",
+      "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
+      "trade_id": 16
+    },
+    {
+      "diff": {
+        "entry_fee_usd": {
+          "from": null,
+          "to": 0.525
+        },
+        "fill_basis": {
+          "from": null,
+          "to": "exchange_fills"
+        },
+        "fill_price_usd": {
+          "from": null,
+          "to": 0.25
+        },
+        "filled_contracts": {
+          "from": null,
+          "to": 40
+        },
+        "lifecycle_state": {
+          "from": null,
+          "to": "filled"
+        }
+      },
+      "exchange_state": "filled",
+      "order_id": "01a2bb7e-2868-7314-8d6b-4d49363b3684",
+      "ticker": "KXNBAGAME-26DEC31LACCLE-LAC",
+      "trade_id": 17
+    }
+  ],
+  "closed_without_evidence": [
+    {
+      "db_pnl_usd": 0.66,
+      "note": "closed with realized P&L but no exit order or sell fill found for this ticker",
+      "status": "closed",
+      "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+      "trade_id": 2
+    },
+    {
+      "db_pnl_usd": 8.96,
+      "note": "closed with realized P&L but no exit order or sell fill found for this ticker",
+      "status": "closed",
+      "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+      "trade_id": 11
+    },
+    {
+      "db_pnl_usd": -0.08,
+      "note": "closed with realized P&L but no exit order or sell fill found for this ticker",
+      "status": "closed",
+      "ticker": "KXNBAGAME-26DEC31ORLIND-IND",
+      "trade_id": 21
+    }
+  ],
+  "db": "data/savehumanity.db",
+  "discrepancies": [
+    {
+      "exchange_state": "filled",
+      "issues": [
+        "db price differs from exchange fill price (db stores limit)"
+      ],
+      "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+      "trade_id": 1
+    }
+  ],
+  "evidence": "research/arena-22b68fa5/fills_fee_check/fills_fee_check__sh22b68fa5.json",
+  "schema": "fill_reconciliation.be3d297b.v1",
+  "summary": {
+    "dry_run": true,
+    "input_fingerprint": "61920a646992811d7d9c83226b580c3c4072ac02f2bfa9db99a28cca562df228",
+    "n_changes": 17,
+    "n_closed_without_evidence": 3,
+    "n_discrepancies": 1,
+    "n_fills": 1302,
+    "n_orders": 0,
+    "n_trades_with_order": 32,
+    "n_unchanged": 15
+  },
+  "unchanged": [
+    {
+      "db_status": "resting",
+      "issues": [],
+      "lifecycle_state": "unverified",
+      "ticker": "KXNBAGAME-26DEC29MIADAL-DAL",
+      "trade_id": 18
+    },
+    {
+      "db_status": "resting",
+      "issues": [],
+      "lifecycle_state": "unverified",
+      "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+      "trade_id": 19
+    },
+    {
+      "db_status": "resting",
+      "issues": [],
+      "lifecycle_state": "unverified",
+      "ticker": "KXNBAGAME-27JAN03MEMORL-MEM",
+      "trade_id": 20
+    },
+    {
+      "db_status": "closed",
+      "issues": [],
+      "lifecycle_state": "unverified",
+      "ticker": "KXNBAGAME-26DEC31ORLIND-IND",
+      "trade_id": 21
+    },
+    {
+      "db_status": "executed",
+      "issues": [],
+      "lifecycle_state": "unverified",
+      "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
+      "trade_id": 22
+    },
+    {
+      "db_status": "resting",
+      "issues": [],
+      "lifecycle_state": "unverified",
+      "ticker": "KXNBAGAME-26DEC31MIAOKC-MIA",
+      "trade_id": 23
+    },
+    {
+      "db_status": "closed",
+      "issues": [],
+      "lifecycle_state": "unverified",
+      "ticker": "KXNBAGAME-26DEC28MINDEN-DEN",
+      "trade_id": 24
+    },
+    {
+      "db_status": "executed",
+      "issues": [],
+      "lifecycle_state": "unverified",
+      "ticker": "KXNBAGAME-26DEC29MILOKC-MIL",
+      "trade_id": 25
+    },
+    {
+      "db_status": "executed",
+      "issues": [],
+      "lifecycle_state": "unverified",
+      "ticker": "KXNBAGAME-26DEC30BOSCHI-CHI",
+      "trade_id": 26
+    },
+    {
+      "db_status": "resting",
+      "issues": [],
+      "lifecycle_state": "unverified",
+      "ticker": "KXNBAGAME-26DEC30PHIPHX-PHI",
+      "trade_id": 27
+    },
+    {
+      "db_status": "resting",
+      "issues": [],
+      "lifecycle_state": "unverified",
+      "ticker": "KXNBAGAME-26DEC29HOULAL-HOU",
+      "trade_id": 28
+    },
+    {
+      "db_status": "resting",
+      "issues": [],
+      "lifecycle_state": "unverified",
+      "ticker": "KXNBAGAME-26DEC29LACIND-IND",
+      "trade_id": 29
+    },
+    {
+      "db_status": "resting",
+      "issues": [],
+      "lifecycle_state": "unverified",
+      "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+      "trade_id": 30
+    },
+    {
+      "db_status": "resting",
+      "issues": [],
+      "lifecycle_state": "unverified",
+      "ticker": "KXNBAGAME-26DEC29CHIATL-ATL",
+      "trade_id": 31
+    },
+    {
+      "db_status": "resting",
+      "issues": [],
+      "lifecycle_state": "unverified",
+      "ticker": "KXNBAGAME-26DEC29CHIATL-CHI",
+      "trade_id": 32
+    }
+  ]
+}

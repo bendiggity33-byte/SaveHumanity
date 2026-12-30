@@ -18,7 +18,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: daily-pipeline
+  group: savehumanity-write
   cancel-in-progress: false
 
 jobs:

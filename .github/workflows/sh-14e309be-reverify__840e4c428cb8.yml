@@ -12,6 +12,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   reverify:
     runs-on: ubuntu-latest

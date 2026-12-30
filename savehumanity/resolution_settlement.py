@@ -25,8 +25,8 @@ from __future__ import annotations
 import time
 from datetime import datetime, timezone
 
-from .ledger import append_entry
-from .settlement import was_order_sent
+from .order_lifecycle import confirmed_fill
+from .settlement import already_settled, book_settlement, was_order_sent
 
 
 def _evidence_epoch(v) -> float | None:
@@ -79,16 +79,25 @@ def _plan_rows(conn, now_ts: float) -> list[dict]:
                          "action": "SKIP_PREDATES_ORDER",
                          "evidence_ts": ev_ts, "placed_at": placed})
             continue
+        if already_settled(conn, t["id"]):
+            plan.append({"trade_id": t["id"], "ticker": t["ticker"], "action": "SKIP_ALREADY_SETTLED"})
+            continue
+        # Only CONFIRMED executed quantity settles (session be3d297b). A resting or
+        # unknown-status row has no confirmed position: wait for the fill reconciliation.
+        fill = confirmed_fill(t)
+        if int(fill["qty"]) <= 0:
+            plan.append({"trade_id": t["id"], "ticker": t["ticker"],
+                         "action": "SKIP_UNCONFIRMED", "basis": fill["basis"]})
+            continue
         result = str(t["result"]).lower()
         side = (t["side"] or "yes").lower()
         won = (result == "yes") == (side == "yes")
-        contracts = int(t["contracts"] or 0)
-        price = float(t["price_usd"] or 0)
-        pnl = ((1.0 - price) * contracts) if won else (-price * contracts)
+        # Fee-aware economics come from book_settlement (single choke point); this
+        # planner reports the intended outcome only.
         plan.append({"trade_id": t["id"], "ticker": t["ticker"], "action": "SETTLE",
                      "result": result, "side": side, "won": won,
                      "outcome": "win" if won else "loss",
-                     "pnl_usd": round(pnl, 2),
+                     "confirmed_qty": int(fill["qty"]), "fill_basis": fill["basis"],
                      "settlement_ts": t["settlement_ts"]})
     return plan
 
@@ -108,22 +117,19 @@ def settle_from_resolutions(conn, *, dry_run: bool = True,
         for item in plan:
             if item["action"] != "SETTLE":
                 continue
-            conn.execute(
-                "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
-                "exit_reason=? WHERE id=?",
-                (now_ts, item["outcome"], item["pnl_usd"],
-                 f"settled from Kalshi demo resolution result={item['result']} "
-                 f"(exchange-settled; official-final settlement unchanged)", item["trade_id"]))
-            conn.execute(
-                "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) "
-                "VALUES(?,?,?,?,?,?)",
-                (item["trade_id"], None, now_ts, "kalshi_demo_resolution",
-                 item["outcome"], item["pnl_usd"]))
-            append_entry(conn, "resolution_settlement",
-                         {"trade_id": item["trade_id"], "ticker": item["ticker"],
-                          "result": item["result"], "outcome": item["outcome"],
-                          "pnl_usd": item["pnl_usd"],
-                          "verified_source": "kalshi_demo_resolution"}, ts=now_ts)
-            settled.append(item)
+            trade = conn.execute("SELECT * FROM trades WHERE id=?", (item["trade_id"],)).fetchone()
+            if trade is None:
+                continue
+            rec = book_settlement(
+                conn, trade, won=bool(item["won"]), now_ts=now_ts,
+                verified_source="kalshi_demo_resolution",
+                reason=(f"settled from Kalshi demo resolution result={item['result']} "
+                        f"(exchange-settled; official-final settlement unchanged)"),
+                ledger_kind="resolution_settlement")
+            if rec is not None:
+                item["pnl_usd"] = rec["pnl_usd"]
+                item["qty"] = rec["qty"]
+                item["fees_usd"] = rec["fees_usd"]
+                settled.append(item)
         conn.commit()
     return {"dry_run": dry_run, "planned": plan, "settled": settled}

@@ -85,9 +85,17 @@ def test_settle_only_if_sent_blocks_local_only_live_row(tmp_path):
     assert conn.execute("SELECT COUNT(*) FROM limitations_log WHERE area='settlement'").fetchone()[0] == 1
 
 
-def test_sent_live_and_mock_rows_still_settle(tmp_path):
+def test_resting_sent_row_does_not_settle_until_fill_confirmed(tmp_path):
+    # Session be3d297b: a sent order that is still resting has no confirmed fill.
     conn, tid = _settled_trade_fixture(
         tmp_path, source="kalshi_demo", status="resting", order_id="abc-123")
+    assert settle_ready_trades(conn) == []
+    assert conn.execute("SELECT status FROM trades WHERE id=?", (tid,)).fetchone()[0] == "resting"
+
+
+def test_sent_live_and_mock_rows_still_settle(tmp_path):
+    conn, tid = _settled_trade_fixture(
+        tmp_path, source="kalshi_demo", status="executed", order_id="abc-123")
     out = settle_ready_trades(conn)
     assert [o["outcome"] for o in out] == ["win"]
     conn2, tid2 = _settled_trade_fixture(

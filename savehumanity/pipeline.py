@@ -228,6 +228,20 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     except Exception as e:
         summary["errors"].append(f"move detection: {e}")
 
+    # 4a) demo fill reconciliation (session be3d297b): record the exchange's own executed
+    # quantity, fill price and fee on each trade BEFORE exits/settlement read them.
+    # GET-only against the demo API; writes a hash-chained ledger entry when it changes rows.
+    if mode == "live" and kalshi_client is not None:
+        try:
+            from .fill_reconciliation import reconcile_live
+            _fr = reconcile_live(conn, kalshi_client, dry_run=False)
+            summary["fill_reconciliation"] = _fr["summary"]
+        except Exception as e:
+            summary["errors"].append(f"fill reconciliation: {e}")
+            log_limitation(conn, "reconciliation", f"fill reconciliation failed: {e}",
+                           "trades keep their stored (unconfirmed) quantities; settlement skips unconfirmed rows",
+                           "see run summary; GET /portfolio/fills must paginate fully", status="open")
+
     # 4b) exit discipline: evaluate pre-registered exit rules for every open
     # position (demo SELL in live mode; logged locally otherwise). Runs
     # BEFORE settlement; positions on final+verified games are skipped by
@@ -809,14 +823,20 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
             summary["errors"].append(f"order {ticker}: {e}")
             return
     mkt = conn.execute("SELECT category, league FROM markets WHERE ticker=?", (ticker,)).fetchone()
+    # Lifecycle at placement (session be3d297b): what the exchange answered, classified.
+    # 'submitted' = request sent, no answer recorded; 'paper' = mock transport, never an exchange position.
+    from .order_lifecycle import SUBMITTED, classify_order
+    order_obj = ((order_resp or {}).get("order") or {}) if mode == "live" else {}
+    lifecycle = classify_order(order_obj) if order_obj else (SUBMITTED if mode == "live" else "paper")
     conn.execute("INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,strategy_id,"
-                 "category,league,status,entry_reason,placed_at,kalshi_order_id,source) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                 "category,league,status,entry_reason,placed_at,kalshi_order_id,source,lifecycle_state) "
+                 "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                  (sid, coid, ticker, side, contracts, limit_px, units, strategy_id,
                   mkt["category"] if mkt else categorize_series(ticker, cfg),
                   mkt["league"] if mkt else game["league"], status,
                   f"gates {dec['n_pass']}/10; limit {plan['limit_cents']}c x {contracts} = "
                   f"${plan['cost_usd']:.2f} (cap ${plan['stake_cap_usd']:.2f}); {reason}", placed_at, kalshi_oid,
-                  "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
+                  "kalshi_demo" if mode == "live" else "mock_kalshi_demo", lifecycle))
     conn.commit()
     append_entry(conn, "demo_order", {"ticker": ticker, "contracts": contracts, "price_usd": limit_px,
                                       "cost_usd": plan["cost_usd"],

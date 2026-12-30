@@ -139,13 +139,48 @@ CREATE INDEX IF NOT EXISTS idx_resolutions_result ON market_resolutions(result);
 OPEN_TRADE_STATUSES: tuple[str, ...] = (
     "pending", "accepted", "open", "resting", "matched", "executed",
     "filled", "placed", "placed_local",
+    # Exit SELL submitted to the exchange; the entry position is still held
+    # until the exit fill is confirmed (session be3d297b, exits.py).
+    "exit_submitted",
 )
-CLOSED_TRADE_STATUSES: tuple[str, ...] = ("closed", "settled", "cancelled", "rejected", "expired")
+# "canceled" is the spelling refresh_open_order_statuses has always written; it must be
+# terminal too, or a cancelled order would be neither open nor closed.
+CLOSED_TRADE_STATUSES: tuple[str, ...] = ("closed", "settled", "cancelled", "canceled", "rejected", "expired")
 
 
 def open_status_sql(column: str = "status") -> str:
     """``status IN (?,?,...)`` for :data:`OPEN_TRADE_STATUSES`."""
     return f"{column} IN ({','.join('?' * len(OPEN_TRADE_STATUSES))})"
+
+
+#: Additive order-lifecycle / accounting columns (session be3d297b). Nullable on
+#: purpose: a NULL means "not yet reconciled with the exchange", never zero.
+TRADE_LIFECYCLE_COLUMNS: tuple[tuple[str, str], ...] = (
+    ("filled_contracts", "REAL"),        # exchange-confirmed executed quantity
+    ("fill_price_usd", "REAL"),          # avg exchange fill price (dollars)
+    ("fill_basis", "TEXT"),              # exchange_fills | exchange_order_payload | ...
+    ("entry_fee_usd", "REAL"),           # fees reported on the entry fills
+    ("lifecycle_state", "TEXT"),         # order_lifecycle state name
+    ("exit_order_id", "TEXT"),           # Kalshi order id of the exit SELL
+    ("exit_client_order_id", "TEXT"),
+    ("exit_status", "TEXT"),             # submitted | filled | cancelled_unfilled | ...
+    ("exit_fill_price_usd", "REAL"),
+    ("exit_fee_usd", "REAL"),
+    ("exit_filled_contracts", "REAL"),
+    ("exit_attempts", "INTEGER"),        # exit SELL attempts (new client id per attempt)
+)
+SETTLEMENT_ACCOUNTING_COLUMNS: tuple[tuple[str, str], ...] = (
+    ("filled_contracts", "REAL"),        # quantity that was actually settled
+    ("gross_pnl_usd", "REAL"),
+    ("fees_usd", "REAL"),
+    ("price_basis", "TEXT"),             # exchange_fills | limit_unconfirmed | ...
+)
+
+
+def _add_column_if_missing(conn, table: str, column: str, decl: str) -> None:
+    cols = {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}
+    if cols and column not in cols:
+        conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {decl}")
 
 
 def _migrate(conn) -> None:
@@ -156,6 +191,18 @@ def _migrate(conn) -> None:
     sim_cols = {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}
     if sim_cols and "estimator_c_home_win" not in sim_cols:
         conn.execute("ALTER TABLE simulations ADD COLUMN estimator_c_home_win REAL")
+    for col, decl in TRADE_LIFECYCLE_COLUMNS:
+        _add_column_if_missing(conn, "trades", col, decl)
+    for col, decl in SETTLEMENT_ACCOUNTING_COLUMNS:
+        _add_column_if_missing(conn, "settlements", col, decl)
+    # One settlement per trade, ever. Duplicate settlement rows already present
+    # in an old DB make this index impossible; the settlement code guards by a
+    # SELECT as well, so the index is best-effort rather than load-bearing.
+    try:
+        conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS ux_settlements_trade "
+                     "ON settlements(trade_id) WHERE trade_id IS NOT NULL")
+    except sqlite3.OperationalError:
+        pass
 
 
 def connect(db_path: str | Path) -> sqlite3.Connection:

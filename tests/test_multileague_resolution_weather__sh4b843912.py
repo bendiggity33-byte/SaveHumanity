@@ -122,7 +122,7 @@ def test_link_espn_finals_to_slate_games_orientation(tmp_path):
 # ---------------------------------------------------------------- resolutions
 def _open_trade(conn, tid, ticker, side, contracts=10, price=0.40, oid="oid-1"):
     conn.execute("INSERT INTO trades(id,ticker,side,contracts,price_usd,units,strategy_id,status,placed_at,kalshi_order_id,source) "
-                 "VALUES(?,?,?,?,?,0.25,'SH-STRAT-005-market-slate-neutral-fullgame-v1','resting',1798000000,?,'kalshi_demo')",
+                 "VALUES(?,?,?,?,?,0.25,'SH-STRAT-005-market-slate-neutral-fullgame-v1','executed',1798000000,?,'kalshi_demo')",
                  (tid, ticker, side, contracts, price, oid))
 
 def test_resolution_settlement_dry_run_then_apply(tmp_path):
@@ -137,13 +137,14 @@ def test_resolution_settlement_dry_run_then_apply(tmp_path):
     conn.commit()
     plan = settle_from_resolutions(conn, dry_run=True, now_ts=1799000000.0)
     assert plan["dry_run"] and len([p for p in plan["planned"] if p["action"] == "SETTLE"]) == 2
-    assert conn.execute("SELECT status FROM trades WHERE id=1").fetchone()[0] == "resting"  # no writes
+    assert conn.execute("SELECT status FROM trades WHERE id=1").fetchone()[0] == "executed"  # no writes
     applied = settle_from_resolutions(conn, dry_run=False, now_ts=1799000000.0)
     assert len(applied["settled"]) == 2
     t1 = conn.execute("SELECT status, outcome, pnl_usd FROM trades WHERE id=1").fetchone()
-    assert t1[0] == "settled" and t1[1] == "win" and t1[2] == pytest.approx(6.0)     # (1-.4)*10
+    # Session be3d297b: P&L is net of the published taker fee (0.07*10*p*(1-p), centicent round-up)
+    assert t1[0] == "settled" and t1[1] == "win" and t1[2] == pytest.approx(6.0 - 0.168)     # (1-.4)*10
     t2 = conn.execute("SELECT outcome, pnl_usd FROM trades WHERE id=2").fetchone()
-    assert t2[0] == "win" and t2[1] == pytest.approx(4.0)                            # NO side, result no -> win
+    assert t2[0] == "win" and t2[1] == pytest.approx(4.0 - 0.168)                    # NO side, result no -> win
     assert conn.execute("SELECT status FROM trades WHERE id=3").fetchone()[0] == "placed_local"  # unsent blocked
     src = conn.execute("SELECT verified_source FROM settlements WHERE trade_id=1").fetchone()[0]
     assert src == "kalshi_demo_resolution"

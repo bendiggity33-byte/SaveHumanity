@@ -6,6 +6,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   canary:
     runs-on: ubuntu-latest

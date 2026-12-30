@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   backtest:
     runs-on: ubuntu-latest
