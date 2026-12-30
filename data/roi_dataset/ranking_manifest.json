@@ -1,8 +1,8 @@
 {
-  "family_size": 26,
+  "family_size": 36,
   "min_n": 10,
-  "ranking_csv_sha256": "3a53f9a0928b636cd4f1a0578a7aefb08237ccae504743c1110ff935ab33167f",
-  "ranking_json_sha256": "8a89fef4c10b0346432e1538a493591263f8dabddaee029ae9b973adf7f6e05b",
-  "snapshot_sha256": "c0f4c1a12ddfbdce9718946ea7145eaeb85d7b3812cd68ab8ede449bee1f26e8",
+  "ranking_csv_sha256": "ba49c235e916f91066d230783a37a5ce1ea3687877ef9f8fb7eaaf4883c52323",
+  "ranking_json_sha256": "641dfbf7427045db78d5fb25473407c50540b4bd47977d653ac8476019f1a857",
+  "snapshot_sha256": "e764f7c61310e54c9441745bc3b5fcf6c0c1600128fd92b738df3109afc97440",
   "spec": "ROI_RANK_v1"
 }
