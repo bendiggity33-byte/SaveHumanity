@@ -265,6 +265,23 @@ class Config:
         "KXTRUMPENDORSEMENTS": "Politics", "KXMAMDANIEO": "Politics",
         "KXTRUMPVH": "Politics", "KXCOPPERD": "Commodities",
         "KXNORTHSTARSNOW": "Weather", "KXISRNLGAME": "Soccer",
+        # Sixth wave — sports expansion (sessions arena/145520e3 +
+        # sh59258a41, 2026-12-30; every title verified in the stored demo
+        # DB audit): PGA Tour outrights ("Masters Tournament: Brooks
+        # Koepka wins"), boxing head-to-heads ("Kazuto Ioka wins"),
+        # Premiership Rugby winners ("Bristol Bears wins"), Serie C
+        # soccer ("Albinoleffe wins" / "Tie is the result" -TIE legs,
+        # 45 rows previously "Other"; KXSERIEC prefix subsumes the
+        # narrower KXSERIECGAME), women's ITF tennis spelled out (KXITF
+        # already covered it by prefix; explicit for clarity), Six Kings
+        # tennis ("Alexander Zverev wins"), women's ODI cricket
+        # ("Uttarakhand Women wins"). MMA has NO stored series yet
+        # (0 rows, no UFC/MMA titles) — no prefix invented for it; the
+        # UFC/MMA token heuristic below covers future series. KXGOLD
+        # stays Commodities (longest-prefix + token GOLD unchanged).
+        "KXPGATOUR": "Golf", "KXBOXING": "Boxing",
+        "KXPREMMATCH": "Rugby", "KXSERIEC": "Soccer", "KXITFW": "Tennis",
+        "KXSIXKINGSMATCH": "Tennis", "KXWODIMATCH": "Cricket",
     })
 
     @classmethod
@@ -304,6 +321,21 @@ _TOKEN_CATEGORIES = (
     ({"EARNINGS", "IPO", "COMPANY", "STOCK", "STOCKS"}, "Companies"),
     ({"OSCARS", "GRAMMY", "GRAMMYS", "EMMY", "EMMYS", "MOVIE", "BOXOFFICE",
       "SUPERBOWL", "WORLDUP"}, "Culture"),
+    # Sports tokens (sessions arena/145520e3 + sh59258a41): UFC/MMA is the
+    # one requested sport with no title-verified prefix yet, so its label
+    # comes from the token heuristic until a live series title wave
+    # verifies an exact prefix. BOXING/GOLF/RUGBY tokens backstop future
+    # series naming. Whole '-'-segment tokens only (series-glued tokens
+    # like KXUFCMATCH deliberately do NOT match), so GOLD (Commodities,
+    # above) can never be stolen by the GOLF token.
+    ({"UFC", "MMA"}, "MMA"),
+    ({"BOXING"}, "Boxing"),
+    ({"GOLF", "PGA"}, "Golf"),
+    ({"RUGBY"}, "Rugby"),
+    ({"ATP", "WTA"}, "Tennis"),
+    ({"NHL"}, "NHL"),
+    ({"SOCCER"}, "Soccer"),
+    ({"CRICKET"}, "Cricket"),
 )
 
 

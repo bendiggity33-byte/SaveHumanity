@@ -65,6 +65,12 @@ GAME_SERIES_LEAGUE = {
     "KXNCAAGAME": "NCAA Men's Basketball",
     "KXNCAAWGAME": "NCAA Women's Basketball",
     "KXNCAAFGAME": "NCAA Football",
+    # Expansion (arena/145520e3): NHL is the only new slate-shaped series
+    # (verified exactly 2 complementary legs/event). Soccer *GAME series
+    # are three-way incl. TIE and tennis/cricket/golf/MMA/boxing/rugby
+    # lack sourced ratings today — all research-collect only, never
+    # silently forced through this 2-leg path (sports_coverage registry).
+    "KXNHLGAME": "NHL",
 }
 SLATE_SOURCE = "kalshi_demo_event_ticker"
 from .strategies import (STRATEGY_ID_MARKET_SLATE_V2 as STRATEGY_ID)  # 005-v2 emits; v1/006 frozen history
@@ -132,7 +138,8 @@ def espn_teams_map(payload) -> dict[str, str]:
 CODE_FEED_SPORT = {"NBA": "NBA", "NFL": "NFL",
                    "NCAA Men's Basketball": "NCAAMB",
                    "NCAA Women's Basketball": "NCAWB",
-                   "NCAA Football": "NCAAF"}
+                   "NCAA Football": "NCAAF",
+                   "NHL": "NHL"}  # expansion (arena/145520e3): hockey/nhl codes
 #: a half-populated map makes ticker-code splits ambiguous (see split_codes)
 MIN_CODES_FOR_SLATE = 8
 
@@ -630,6 +637,13 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
     coid = client_order_id(STRATEGY_ID, f"{leg['ticker']}|{game['game_id']}|yes")
     dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", (coid,)).fetchone() is not None
     dup = dup or _open_position_in_event(conn, leg.get("event_ticker") or game["game_id"])
+    # Cross-agent guard (arena/145520e3): any open trade on this event from
+    # ANY path/agent blocks a new order — one open position per event, no
+    # correlated doubling and no hedging. The ticker-base fallback in
+    # position_block_reason also correlates trades whose market row was
+    # never linked to an event_ticker by the placing path.
+    from .sports_coverage import position_block_reason
+    dup = dup or position_block_reason(conn, leg["ticker"], "yes") is not None
     exposure_after = _open_exposure_fraction(conn, cfg) + (
         units * cfg.unit_usd * ask / cfg.bankroll_usd if units else 0.0)
     market_ok, market_reasons = market_provenance(conn, {**leg, "source": leg.get("source") or "kalshi_demo"})
