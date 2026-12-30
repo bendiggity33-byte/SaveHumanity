@@ -9,6 +9,9 @@ on:
     - cron: "23 */2 * * *"
 permissions:
   contents: write
+concurrency:
+  group: "refresh_and_rebuild__sh73a88f6795f10d73-write"
+  cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest

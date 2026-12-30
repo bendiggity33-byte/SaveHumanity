@@ -6,6 +6,9 @@ on:
     - cron: "41 8 * * 1"
 permissions:
   contents: write
+concurrency:
+  group: "self_improve_weekly__shac34367ccdffc2cb-write"
+  cancel-in-progress: false
 jobs:
   improve:
     runs-on: ubuntu-latest

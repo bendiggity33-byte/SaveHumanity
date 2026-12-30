@@ -258,11 +258,15 @@ def _trade_report(conn, cfg):
                              (s["id"],)).fetchall()
         n_pass = sum(g["passed"] for g in gates)
         failed = ", ".join(g["gate_name"] for g in gates if not g["passed"]) or "none"
-        srows.append([s["id"], s["game_id"], s["ticker"], s["strategy_id"], f"{s['model_prob']:.3f}" if s["model_prob"] else "—",
+        srows.append([s["id"], s["game_id"], s["ticker"], s["strategy_id"], f"{(s.get('independent_prob') if s.get('independent_prob') is not None else s['model_prob']):.3f}" if (s.get("independent_prob") is not None or s["model_prob"]) else "—",
                       s["price_usd"], f"{s['ev_per_contract']:.3f}" if s["ev_per_contract"] is not None else "—",
                       s["units"], s["decision"], f"{n_pass}/10", failed])
-    lines.append(_md_table(["Signal", "Game", "Ticker", "Strategy", "Model p", "Price $", "EV $/ctr",
+    lines.append(_md_table(["Signal", "Game", "Ticker", "Strategy", "Model p*", "Price $", "EV $/ctr",
                             "Units", "Decision", "Gates", "Failed gates"], srows))
+    lines.append("\n*Model p* = independent pre-blend estimate when recorded (schema v2, "
+                 "`independent_prob`); legacy rows fall back to `model_prob`, which on "
+                 "moneyline/slate signals is the MARKET-ANCHORED BLEND — not an independent "
+                 "prediction. See `reports/PROBABILITY_AUDIT.md`.\n")
     lines.append("\n## Standardized 1-unit staking (v2 tiers)\n")
     lines.append("Every v2 signal is sized by the same confidence ladder (1 unit = 1% of bankroll; "
                  "never more than 1 unit): High 1.0u when estimator disagreement <= 0.03 and EV >= $0.05/contract; "
@@ -376,8 +380,8 @@ def _rankings_report(conn, cfg):
                              round(c["roi_pct"], 1), c["reliable"]] for c in _category_ranking(conn)]))
     lines.append("\n## Signal quality ranking (by EV at decision time)\n")
     sigs = rows(conn, "SELECT * FROM signals ORDER BY ev_per_contract DESC LIMIT 25")
-    lines.append(_md_table(["Signal", "Ticker", "Strategy", "Model p", "Price $", "EV $/ctr", "Units", "Decision"],
-                           [[s["id"], s["ticker"], s["strategy_id"], round(s["model_prob"], 3) if s["model_prob"] else "—",
+    lines.append(_md_table(["Signal", "Ticker", "Strategy", "Model p*", "Price $", "EV $/ctr", "Units", "Decision"],
+                           [[s["id"], s["ticker"], s["strategy_id"], round(s.get("independent_prob") if s.get("independent_prob") is not None else s["model_prob"], 3) if (s.get("independent_prob") is not None or s["model_prob"]) else "—",
                              s["price_usd"], round(s["ev_per_contract"], 3) if s["ev_per_contract"] is not None else "—",
                              s["units"], s["decision"]] for s in sigs]))
 

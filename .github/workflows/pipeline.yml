@@ -67,7 +67,7 @@ jobs:
             echo "::warning::push attempt $attempt failed, retrying"
             sleep $((attempt * 5))
           done
-          [ "$ok" = "1" ] || echo "::warning::artefacts committed locally but not pushed after 4 attempts"
+          [ "$ok" = "1" ] || { echo "::error::artefacts committed locally but NOT pushed after 4 attempts — failing loud (2026-12-30) instead of silently losing the cycle"; exit 1; }
 
       - name: Upload artefacts
         if: always()

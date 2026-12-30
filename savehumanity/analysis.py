@@ -113,20 +113,32 @@ def analyse_trades(records: list[dict]) -> dict:
     corr_gate = pearson([g["pass_fraction"] for g in gate_rows],
                         [g["won"] for g in gate_rows])
 
-    # Calibration: predicted prob vs realised frequency (settled TRADE rows)
-    calib = {"n": 0}
+    # Calibration: predicted prob vs realised frequency (settled TRADE rows).
+    # Prefer the INDEPENDENT pre-blend probability (v2); legacy model_prob on
+    # moneyline/slate rows is the market-anchored blend and would partly
+    # score the market against itself (2026-12-30 audit). Source is counted
+    # so the label travels with the number.
+    calib = {"n": 0, "prob_source": "none"}
     probs, outs = [], []
+    source_counts: dict[str, int] = {}
     for r in settled:
-        if r.get("model_prob") is not None and r.get("outcome_yes") is not None:
-            # model_prob is the *side* probability; convert back to P(home/YES)
+        raw = r.get("independent_prob")
+        source = "independent_prob"
+        if raw is None:
+            raw = r.get("model_prob")
+            source = "legacy_model_prob_blended_CONTAMINATED"
+        if raw is not None and r.get("outcome_yes") is not None:
+            # prob is the *side* probability; convert back to P(home/YES)
             # before pairing with outcome_yes (NO-side rows would invert otherwise).
-            p_home = r["model_prob"] if r.get("side") == "yes" else 1 - r["model_prob"]
+            p_home = raw if r.get("side") == "yes" else 1 - raw
             probs.append(p_home); outs.append(1 if r["outcome_yes"] else 0)
+            source_counts[source] = source_counts.get(source, 0) + 1
     if probs:
         calib = {"n": len(probs), "log_loss": round(log_loss(probs, outs), 4),
                  "mean_predicted": round(statistics.mean(probs), 4),
                  "mean_outcome": round(statistics.mean(outs), 4),
-                 "mean_error": round(statistics.mean(probs) - statistics.mean(outs), 4)}
+                 "mean_error": round(statistics.mean(probs) - statistics.mean(outs), 4),
+                 "prob_source_counts": source_counts}
 
     # Edge calibration: realised edge per contract vs predicted EV
     edge_corr = pearson([r.get("ev_per_contract") or 0.0 for r in settled],

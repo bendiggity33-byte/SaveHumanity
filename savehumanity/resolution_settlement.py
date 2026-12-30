@@ -108,12 +108,24 @@ def settle_from_resolutions(conn, *, dry_run: bool = True,
         for item in plan:
             if item["action"] != "SETTLE":
                 continue
-            conn.execute(
-                "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
-                "exit_reason=? WHERE id=?",
-                (now_ts, item["outcome"], item["pnl_usd"],
+            # Idempotency guard (2026-12-30): only a still-open, unsettled
+            # trade can be booked; a racing cycle sees rowcount 0 and no
+            # duplicate settlement/ledger row is written. Fee estimate is
+            # recomputed from the plan row (price/contracts) — gross
+            # pnl_usd semantics unchanged, fee_usd recorded separately.
+            from .settlement import _has_fee_col, _settlement_fee
+            _row = conn.execute("SELECT price_usd, contracts FROM trades WHERE id=?",
+                                (item["trade_id"],)).fetchone()
+            _fee = (_settlement_fee(float(_row["price_usd"] or 0), int(_row["contracts"] or 0))
+                    if _row is not None and _has_fee_col(conn) else None)
+            cur = conn.execute(
+                "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, fee_usd=?, "
+                "exit_reason=? WHERE id=? AND pnl_usd IS NULL",
+                (now_ts, item["outcome"], item["pnl_usd"], _fee,
                  f"settled from Kalshi demo resolution result={item['result']} "
                  f"(exchange-settled; official-final settlement unchanged)", item["trade_id"]))
+            if cur.rowcount != 1:
+                continue
             conn.execute(
                 "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) "
                 "VALUES(?,?,?,?,?,?)",

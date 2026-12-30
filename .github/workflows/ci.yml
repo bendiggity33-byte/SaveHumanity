@@ -1,15 +1,19 @@
 name: CI — tests (no Kalshi/secrets needed)
 on:
-  # Push-only (no pull_request): GitHub tests PRs on a synthetic merge-ref
-  # tree, and `main` here moves every few minutes via bot data commits
-  # (committed DB + ROI artefacts). Merge-ref runs therefore recompute ROI
-  # artifacts against a DB this branch never contained and fail spuriously
-  # (observed 2026-12-29 on PR #368). Push events run this workflow from the
-  # branch tree as-is and still show as PR checks for same-repo branches.
+  # PRs ARE gated (2026-12-30, arena/5a241b77): previously push-only because
+  # GitHub's synthetic merge-ref tree recomputes ROI artifacts against a DB
+  # the branch never contained (PR #368). The checkout step below pins
+  # pull_request.head.sha, so PR runs test the branch tree exactly as-is —
+  # the same tree push events test — and the spurious merge-ref failures
+  # cannot occur. Fork PRs get no secrets, which is fine: this job needs none.
   push:
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -20,6 +24,10 @@ jobs:
         python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Branch tree as-is (see header comment): on PRs this is the head
+          # SHA, NOT the synthetic merge ref.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}

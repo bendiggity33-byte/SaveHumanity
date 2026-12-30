@@ -39,6 +39,18 @@ the per-session cycles into a few canonical workflows is the top follow-up
 (see the review doc) but must be done cycle-by-cycle with the DB-commit
 behaviour preserved, not in one sweep.
 
+2026-12-30 hardening (arena/5a241b77): every workflow's binary-DB push
+retry is now rebase-or-fail-loud — the former `git pull -X ours` shortcut
+silently discarded the remote side's commits (lost ledger/research
+updates) and is gone from all 88 files; conflicting cycles fail visibly
+and the next scheduled run redoes the work from the latest DB.
+Per-workflow concurrency groups (cancel-in-progress: false) now cover all
+`contents: write` workflows, so a workflow never overlaps itself
+(cross-workflow serialization intentionally not imposed: one shared group
+under */15 crons can silently drop pending runs). `ci.yml` gates PRs via
+head-SHA checkout (push-only merge-ref failures solved) — see
+`docs/CHECKPOINT_2026-12-30_arena5a241b77.md`.
+
 ## Size honesty
 
 The repo is large (~426 MB, 2,600+ tracked files) because generated data

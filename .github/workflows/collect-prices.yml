@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   schedule: [{cron: "*/5 * * * *"}]  # GitHub minimum cadence; NOT a persistent socket (see limitations)
 permissions: {contents: write}
+concurrency:
+  group: "collect-prices-write"
+  cancel-in-progress: false
 jobs:
   collect:
     runs-on: ubuntu-latest

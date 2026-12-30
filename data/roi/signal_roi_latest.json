@@ -226,13 +226,13 @@
       "price_ticks": 71276
     },
     "opened": "read-only (mode=ro)",
-    "path": "/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db",
+    "path": "data/savehumanity.db",
     "sha256": "a831d04885894e46a8997da6d400a35683bbedbdf9dbcc4332b1bb5a6da47d29"
   },
   "exclusions": {
     "synthetic fixture ticker (-SEED-); never settles": 128
   },
-  "finals_db_used": "/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.sqlite3",
+  "finals_db_used": "/home/user/SaveHumanity/data/savehumanity.sqlite3",
   "gate_diagnostics": [
     {
       "failed": {
@@ -705,7 +705,7 @@
       "roi_edge_when_passed": null
     }
   ],
-  "generated_at": "2026-12-30T06:38:55Z",
+  "generated_at": "2026-12-30T07:21:49Z",
   "headline": "Across 63 signals with a verified outcome, one contract each held to settlement lost **$1.65** on **$32.65** staked \u2014 ROI **-5.1%** (win rate 49.2%, p=0.653766). No strategy has both \u226530 settled signals and a positive, statistically significant ROI \u2014 so there is no defensible \"best strategy\" yet, only directional hints ranked below. 160 more signal(s) are pending settlement and will enter this ranking automatically.",
   "method": {
     "metric": "1 contract at the recorded signal price, held to verified settlement, net of the published Kalshi taker fee",
@@ -3409,7 +3409,7 @@
   "reproduce": {
     "command": "python3 -m savehumanity.signal_roi --verify",
     "input_fingerprint": "935eb82c83516a5ab3fcc7d8593bbb61e4c6c122312524d348cb9793394af2ba",
-    "result_fingerprint": "21c2dc8ea498d416dfcd902448f0b2422dfc35a0aa18f81f4335a601de9d920d"
+    "result_fingerprint": "5dd3279e6855d8a9c5e9d25057d4051883d9fdd4cf20145bdfa063ea16b988e0"
   },
   "resolution_sources": [
     "resolutions",
@@ -3426,7 +3426,11 @@
       "mean_market_prob": 0.4813,
       "mean_model_prob": 0.4905,
       "model_beat_market": true,
+      "model_prob_contaminated": true,
       "n": 63,
+      "prob_source_counts": {
+        "legacy_model_prob_blended_CONTAMINATED": 63
+      },
       "realized_win_rate": 0.4921
     },
     "category_coverage": [

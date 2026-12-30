@@ -169,12 +169,12 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
              "Real-money trading is disabled; Kalshi DEMO only.</p>")
     written["index.html"] = _page("SaveHumanity — Headline", body)
     written["projections.html"] = _page("Projections", "<h1>Projections</h1>" + _table(
-        ["Signal", "Game", "Ticker", "Model p", "Price $", "Decision", "Reason"],
-        [[s["id"], s["game_id"], s["ticker"], round(s["model_prob"], 3) if s["model_prob"] else "—",
+        ["Signal", "Game", "Ticker", "Model p*", "Price $", "Decision", "Reason"],
+        [[s["id"], s["game_id"], s["ticker"], round(s.get("independent_prob") if s.get("independent_prob") is not None else s["model_prob"], 3) if (s.get("independent_prob") is not None or s["model_prob"]) else "—",
           s["price_usd"], s["decision"], (s["decision_reason"] or "")[:120]] for s in projs]), surface="projection")
-    written["bets.html"] = _page("Bets (gated)", "<h1>Gated bets</h1>" + _table(
-        ["Signal", "Ticker", "Strategy", "Model p", "Price $", "Units", "Reason"],
-        [[s["id"], s["ticker"], s["strategy_id"], round(s["model_prob"], 3) if s["model_prob"] else "—",
+    written["bets.html"] = _page("Bets (gated)", "<h1>Gated bets</h1><p>*Model p = INDEPENDENT pre-blend estimate when recorded (schema v2); legacy rows show the market-anchored blend in model_prob and are NOT independent predictions. See reports/PROBABILITY_AUDIT.md.</p>" + _table(
+        ["Signal", "Ticker", "Strategy", "Model p*", "Price $", "Units", "Reason"],
+        [[s["id"], s["ticker"], s["strategy_id"], round(s.get("independent_prob") if s.get("independent_prob") is not None else s["model_prob"], 3) if (s.get("independent_prob") is not None or s["model_prob"]) else "—",
           s["price_usd"], s["units"], (s["decision_reason"] or "")[:140]] for s in bets]) +
         "<h2>Demo trades placed</h2>" + _table(
         ["ID", "Ticker", "Contracts", "Price $", "Units", "Status", "Outcome", "PnL $", "Settled stamp (UTC)"],

@@ -9,6 +9,9 @@ on:
     - cron: "0 12 * * *"  # daily 12:00 UTC
 permissions:
   contents: write
+concurrency:
+  group: "sh8b3f2a9c_97594786_daily-research-write"
+  cancel-in-progress: false
 jobs:
   daily:
     runs-on: ubuntu-latest

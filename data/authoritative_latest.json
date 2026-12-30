@@ -1,0 +1,1698 @@
+{
+  "coverage": [
+    {
+      "category": "NBA",
+      "markets": 26725,
+      "resolutions": 83,
+      "resolved_events": 16,
+      "resolved_signals": 63,
+      "signals": 319,
+      "status": "DIRECTIONAL"
+    },
+    {
+      "category": "Baseball",
+      "markets": 151,
+      "resolutions": 0,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "Commodities",
+      "markets": 1086,
+      "resolutions": 0,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "Cricket",
+      "markets": 70,
+      "resolutions": 0,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "Crypto",
+      "markets": 6916,
+      "resolutions": 0,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "Culture",
+      "markets": 381,
+      "resolutions": 0,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "Economics",
+      "markets": 7940,
+      "resolutions": 360,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "Esports",
+      "markets": 3507,
+      "resolutions": 62,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "Finance",
+      "markets": 6018,
+      "resolutions": 0,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "Intl Basketball",
+      "markets": 1563,
+      "resolutions": 0,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "Intl Hockey",
+      "markets": 104,
+      "resolutions": 0,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "Mentions",
+      "markets": 45,
+      "resolutions": 0,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "Multivariate (MVE)",
+      "markets": 1959,
+      "resolutions": 0,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "NCAA Football",
+      "markets": 2059,
+      "resolutions": 14,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "NCAA Men's Basketball",
+      "markets": 4884,
+      "resolutions": 48,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 16,
+      "status": "INSUFFICIENT_DATA"
+    },
+    {
+      "category": "NCAA Women's Basketball",
+      "markets": 2440,
+      "resolutions": 48,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "NFL",
+      "markets": 13631,
+      "resolutions": 45,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 16,
+      "status": "INSUFFICIENT_DATA"
+    },
+    {
+      "category": "NHL",
+      "markets": 3643,
+      "resolutions": 4,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "Other",
+      "markets": 5274,
+      "resolutions": 6,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "Perps/Futures",
+      "markets": 39,
+      "resolutions": 3,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "Politics",
+      "markets": 57,
+      "resolutions": 0,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "Soccer",
+      "markets": 2379,
+      "resolutions": 0,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "Tech/Science",
+      "markets": 18,
+      "resolutions": 0,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "Tennis",
+      "markets": 218,
+      "resolutions": 0,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    },
+    {
+      "category": "Weather",
+      "markets": 1329,
+      "resolutions": 0,
+      "resolved_events": 0,
+      "resolved_signals": 0,
+      "signals": 0,
+      "status": "NO_MODEL_SIGNALS"
+    }
+  ],
+  "gate_tournament_realized": [
+    {
+      "config": "k>=1|prov+risk (current)",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 1,
+      "max_drawdown_usd": 0.6487,
+      "n_bets": 12,
+      "n_events": 12,
+      "net_pnl_usd": 1.2726,
+      "oos_n_bets": 6,
+      "oos_n_events": 6,
+      "oos_rank": 1,
+      "oos_roi_net": 0.6247,
+      "oos_sufficient": true,
+      "rank_eligible": true,
+      "roi_ci_high": 1.119243,
+      "roi_ci_low": -0.46408,
+      "roi_net": 0.3414,
+      "stake_usd": 3.7274,
+      "win_rate": 0.4167
+    },
+    {
+      "config": "k>=2|prov+risk (current)",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 2,
+      "max_drawdown_usd": 0.6487,
+      "n_bets": 12,
+      "n_events": 12,
+      "net_pnl_usd": 1.2726,
+      "oos_n_bets": 6,
+      "oos_n_events": 6,
+      "oos_rank": 2,
+      "oos_roi_net": 0.6247,
+      "oos_sufficient": true,
+      "rank_eligible": true,
+      "roi_ci_high": 1.119243,
+      "roi_ci_low": -0.46408,
+      "roi_net": 0.3414,
+      "stake_usd": 3.7274,
+      "win_rate": 0.4167
+    },
+    {
+      "config": "k>=3|prov+risk (current)",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 3,
+      "max_drawdown_usd": 0.6487,
+      "n_bets": 12,
+      "n_events": 12,
+      "net_pnl_usd": 1.2726,
+      "oos_n_bets": 6,
+      "oos_n_events": 6,
+      "oos_rank": 3,
+      "oos_roi_net": 0.6247,
+      "oos_sufficient": true,
+      "rank_eligible": true,
+      "roi_ci_high": 1.119243,
+      "roi_ci_low": -0.46408,
+      "roi_net": 0.3414,
+      "stake_usd": 3.7274,
+      "win_rate": 0.4167
+    },
+    {
+      "config": "k>=4|prov+risk (current)",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 4,
+      "max_drawdown_usd": 0.6487,
+      "n_bets": 12,
+      "n_events": 12,
+      "net_pnl_usd": 1.2726,
+      "oos_n_bets": 6,
+      "oos_n_events": 6,
+      "oos_rank": 4,
+      "oos_roi_net": 0.6247,
+      "oos_sufficient": true,
+      "rank_eligible": true,
+      "roi_ci_high": 1.119243,
+      "roi_ci_low": -0.46408,
+      "roi_net": 0.3414,
+      "stake_usd": 3.7274,
+      "win_rate": 0.4167
+    },
+    {
+      "config": "k>=5|prov+risk (current)",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 5,
+      "max_drawdown_usd": 0.6487,
+      "n_bets": 12,
+      "n_events": 12,
+      "net_pnl_usd": 1.2726,
+      "oos_n_bets": 6,
+      "oos_n_events": 6,
+      "oos_rank": 5,
+      "oos_roi_net": 0.6247,
+      "oos_sufficient": true,
+      "rank_eligible": true,
+      "roi_ci_high": 1.119243,
+      "roi_ci_low": -0.46408,
+      "roi_net": 0.3414,
+      "stake_usd": 3.7274,
+      "win_rate": 0.4167
+    },
+    {
+      "config": "k>=6|prov+risk (current)",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 6,
+      "max_drawdown_usd": 0.6487,
+      "n_bets": 12,
+      "n_events": 12,
+      "net_pnl_usd": 1.2726,
+      "oos_n_bets": 6,
+      "oos_n_events": 6,
+      "oos_rank": 6,
+      "oos_roi_net": 0.6247,
+      "oos_sufficient": true,
+      "rank_eligible": true,
+      "roi_ci_high": 1.119243,
+      "roi_ci_low": -0.46408,
+      "roi_net": 0.3414,
+      "stake_usd": 3.7274,
+      "win_rate": 0.4167
+    },
+    {
+      "config": "k>=7|prov+risk (current)",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 7,
+      "max_drawdown_usd": 0.6487,
+      "n_bets": 12,
+      "n_events": 12,
+      "net_pnl_usd": 1.2726,
+      "oos_n_bets": 6,
+      "oos_n_events": 6,
+      "oos_rank": 7,
+      "oos_roi_net": 0.6247,
+      "oos_sufficient": true,
+      "rank_eligible": true,
+      "roi_ci_high": 1.119243,
+      "roi_ci_low": -0.46408,
+      "roi_net": 0.3414,
+      "stake_usd": 3.7274,
+      "win_rate": 0.4167
+    },
+    {
+      "config": "k>=8|prov+risk (current)",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 8,
+      "max_drawdown_usd": 0.6487,
+      "n_bets": 12,
+      "n_events": 12,
+      "net_pnl_usd": 1.2726,
+      "oos_n_bets": 6,
+      "oos_n_events": 6,
+      "oos_rank": 8,
+      "oos_roi_net": 0.6247,
+      "oos_sufficient": true,
+      "rank_eligible": true,
+      "roi_ci_high": 1.119243,
+      "roi_ci_low": -0.46408,
+      "roi_net": 0.3414,
+      "stake_usd": 3.7274,
+      "win_rate": 0.4167
+    },
+    {
+      "config": "ablation drop agreement (k>=8 prov+risk)",
+      "drop_gates": [
+        "agreement"
+      ],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 8,
+      "max_drawdown_usd": 0.6487,
+      "n_bets": 12,
+      "n_events": 12,
+      "net_pnl_usd": 1.2726,
+      "oos_n_bets": 6,
+      "oos_n_events": 6,
+      "oos_rank": 9,
+      "oos_roi_net": 0.6247,
+      "oos_sufficient": true,
+      "rank_eligible": true,
+      "roi_ci_high": 1.119243,
+      "roi_ci_low": -0.46408,
+      "roi_net": 0.3414,
+      "stake_usd": 3.7274,
+      "win_rate": 0.4167
+    },
+    {
+      "config": "ablation drop liquidity (k>=8 prov+risk)",
+      "drop_gates": [
+        "liquidity"
+      ],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 8,
+      "max_drawdown_usd": 0.6487,
+      "n_bets": 12,
+      "n_events": 12,
+      "net_pnl_usd": 1.2726,
+      "oos_n_bets": 6,
+      "oos_n_events": 6,
+      "oos_rank": 10,
+      "oos_roi_net": 0.6247,
+      "oos_sufficient": true,
+      "rank_eligible": true,
+      "roi_ci_high": 1.119243,
+      "roi_ci_low": -0.46408,
+      "roi_net": 0.3414,
+      "stake_usd": 3.7274,
+      "win_rate": 0.4167
+    },
+    {
+      "config": "k>=8|none (research)",
+      "drop_gates": [],
+      "hard_gates": [],
+      "k": 8,
+      "max_drawdown_usd": 1.082,
+      "n_bets": 25,
+      "n_events": 14,
+      "net_pnl_usd": 0.5204,
+      "oos_n_bets": 15,
+      "oos_n_events": 7,
+      "oos_rank": 11,
+      "oos_roi_net": 0.0125,
+      "oos_sufficient": true,
+      "rank_eligible": true,
+      "roi_ci_high": 0.654533,
+      "roi_ci_low": -0.460458,
+      "roi_net": 0.0549,
+      "stake_usd": 9.4796,
+      "win_rate": 0.4
+    },
+    {
+      "config": "k>=7|none (research)",
+      "drop_gates": [],
+      "hard_gates": [],
+      "k": 7,
+      "max_drawdown_usd": 3.5687,
+      "n_bets": 53,
+      "n_events": 16,
+      "net_pnl_usd": -2.1067,
+      "oos_n_bets": 29,
+      "oos_n_events": 8,
+      "oos_rank": 12,
+      "oos_roi_net": -0.0238,
+      "oos_sufficient": true,
+      "rank_eligible": true,
+      "roi_ci_high": 0.080489,
+      "roi_ci_low": -0.219687,
+      "roi_net": -0.0807,
+      "stake_usd": 26.1067,
+      "win_rate": 0.4528
+    },
+    {
+      "config": "k>=1|none (research)",
+      "drop_gates": [],
+      "hard_gates": [],
+      "k": 1,
+      "max_drawdown_usd": 2.617,
+      "n_bets": 63,
+      "n_events": 16,
+      "net_pnl_usd": -1.6524,
+      "oos_n_bets": 36,
+      "oos_n_events": 8,
+      "oos_rank": 13,
+      "oos_roi_net": -0.053,
+      "oos_sufficient": true,
+      "rank_eligible": true,
+      "roi_ci_high": -0.046068,
+      "roi_ci_low": -0.055402,
+      "roi_net": -0.0506,
+      "stake_usd": 32.6524,
+      "win_rate": 0.4921
+    },
+    {
+      "config": "k>=2|none (research)",
+      "drop_gates": [],
+      "hard_gates": [],
+      "k": 2,
+      "max_drawdown_usd": 2.617,
+      "n_bets": 63,
+      "n_events": 16,
+      "net_pnl_usd": -1.6524,
+      "oos_n_bets": 36,
+      "oos_n_events": 8,
+      "oos_rank": 14,
+      "oos_roi_net": -0.053,
+      "oos_sufficient": true,
+      "rank_eligible": true,
+      "roi_ci_high": -0.046068,
+      "roi_ci_low": -0.055402,
+      "roi_net": -0.0506,
+      "stake_usd": 32.6524,
+      "win_rate": 0.4921
+    },
+    {
+      "config": "k>=3|none (research)",
+      "drop_gates": [],
+      "hard_gates": [],
+      "k": 3,
+      "max_drawdown_usd": 2.617,
+      "n_bets": 63,
+      "n_events": 16,
+      "net_pnl_usd": -1.6524,
+      "oos_n_bets": 36,
+      "oos_n_events": 8,
+      "oos_rank": 15,
+      "oos_roi_net": -0.053,
+      "oos_sufficient": true,
+      "rank_eligible": true,
+      "roi_ci_high": -0.046068,
+      "roi_ci_low": -0.055402,
+      "roi_net": -0.0506,
+      "stake_usd": 32.6524,
+      "win_rate": 0.4921
+    },
+    {
+      "config": "k>=4|none (research)",
+      "drop_gates": [],
+      "hard_gates": [],
+      "k": 4,
+      "max_drawdown_usd": 2.617,
+      "n_bets": 63,
+      "n_events": 16,
+      "net_pnl_usd": -1.6524,
+      "oos_n_bets": 36,
+      "oos_n_events": 8,
+      "oos_rank": 16,
+      "oos_roi_net": -0.053,
+      "oos_sufficient": true,
+      "rank_eligible": true,
+      "roi_ci_high": -0.046068,
+      "roi_ci_low": -0.055402,
+      "roi_net": -0.0506,
+      "stake_usd": 32.6524,
+      "win_rate": 0.4921
+    },
+    {
+      "config": "k>=5|none (research)",
+      "drop_gates": [],
+      "hard_gates": [],
+      "k": 5,
+      "max_drawdown_usd": 2.617,
+      "n_bets": 63,
+      "n_events": 16,
+      "net_pnl_usd": -1.6524,
+      "oos_n_bets": 36,
+      "oos_n_events": 8,
+      "oos_rank": 17,
+      "oos_roi_net": -0.053,
+      "oos_sufficient": true,
+      "rank_eligible": true,
+      "roi_ci_high": -0.046068,
+      "roi_ci_low": -0.055402,
+      "roi_net": -0.0506,
+      "stake_usd": 32.6524,
+      "win_rate": 0.4921
+    },
+    {
+      "config": "k>=6|none (research)",
+      "drop_gates": [],
+      "hard_gates": [],
+      "k": 6,
+      "max_drawdown_usd": 2.617,
+      "n_bets": 63,
+      "n_events": 16,
+      "net_pnl_usd": -1.6524,
+      "oos_n_bets": 36,
+      "oos_n_events": 8,
+      "oos_rank": 18,
+      "oos_roi_net": -0.053,
+      "oos_sufficient": true,
+      "rank_eligible": true,
+      "roi_ci_high": -0.046068,
+      "roi_ci_low": -0.055402,
+      "roi_net": -0.0506,
+      "stake_usd": 32.6524,
+      "win_rate": 0.4921
+    },
+    {
+      "config": "k>=1|prov+risk+agreement",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits",
+        "agreement"
+      ],
+      "k": 1,
+      "max_drawdown_usd": 0.427,
+      "n_bets": 2,
+      "n_events": 2,
+      "net_pnl_usd": 0.207,
+      "oos_n_bets": 1,
+      "oos_n_events": 1,
+      "oos_rank": null,
+      "oos_roi_net": 1.7322,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": 1.73224,
+      "roi_ci_low": -1.0,
+      "roi_net": 0.261,
+      "stake_usd": 0.793,
+      "win_rate": 0.5
+    },
+    {
+      "config": "k>=2|prov+risk+agreement",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits",
+        "agreement"
+      ],
+      "k": 2,
+      "max_drawdown_usd": 0.427,
+      "n_bets": 2,
+      "n_events": 2,
+      "net_pnl_usd": 0.207,
+      "oos_n_bets": 1,
+      "oos_n_events": 1,
+      "oos_rank": null,
+      "oos_roi_net": 1.7322,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": 1.73224,
+      "roi_ci_low": -1.0,
+      "roi_net": 0.261,
+      "stake_usd": 0.793,
+      "win_rate": 0.5
+    },
+    {
+      "config": "k>=3|prov+risk+agreement",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits",
+        "agreement"
+      ],
+      "k": 3,
+      "max_drawdown_usd": 0.427,
+      "n_bets": 2,
+      "n_events": 2,
+      "net_pnl_usd": 0.207,
+      "oos_n_bets": 1,
+      "oos_n_events": 1,
+      "oos_rank": null,
+      "oos_roi_net": 1.7322,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": 1.73224,
+      "roi_ci_low": -1.0,
+      "roi_net": 0.261,
+      "stake_usd": 0.793,
+      "win_rate": 0.5
+    },
+    {
+      "config": "k>=4|prov+risk+agreement",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits",
+        "agreement"
+      ],
+      "k": 4,
+      "max_drawdown_usd": 0.427,
+      "n_bets": 2,
+      "n_events": 2,
+      "net_pnl_usd": 0.207,
+      "oos_n_bets": 1,
+      "oos_n_events": 1,
+      "oos_rank": null,
+      "oos_roi_net": 1.7322,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": 1.73224,
+      "roi_ci_low": -1.0,
+      "roi_net": 0.261,
+      "stake_usd": 0.793,
+      "win_rate": 0.5
+    },
+    {
+      "config": "k>=5|prov+risk+agreement",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits",
+        "agreement"
+      ],
+      "k": 5,
+      "max_drawdown_usd": 0.427,
+      "n_bets": 2,
+      "n_events": 2,
+      "net_pnl_usd": 0.207,
+      "oos_n_bets": 1,
+      "oos_n_events": 1,
+      "oos_rank": null,
+      "oos_roi_net": 1.7322,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": 1.73224,
+      "roi_ci_low": -1.0,
+      "roi_net": 0.261,
+      "stake_usd": 0.793,
+      "win_rate": 0.5
+    },
+    {
+      "config": "k>=6|prov+risk+agreement",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits",
+        "agreement"
+      ],
+      "k": 6,
+      "max_drawdown_usd": 0.427,
+      "n_bets": 2,
+      "n_events": 2,
+      "net_pnl_usd": 0.207,
+      "oos_n_bets": 1,
+      "oos_n_events": 1,
+      "oos_rank": null,
+      "oos_roi_net": 1.7322,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": 1.73224,
+      "roi_ci_low": -1.0,
+      "roi_net": 0.261,
+      "stake_usd": 0.793,
+      "win_rate": 0.5
+    },
+    {
+      "config": "k>=7|prov+risk+agreement",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits",
+        "agreement"
+      ],
+      "k": 7,
+      "max_drawdown_usd": 0.427,
+      "n_bets": 2,
+      "n_events": 2,
+      "net_pnl_usd": 0.207,
+      "oos_n_bets": 1,
+      "oos_n_events": 1,
+      "oos_rank": null,
+      "oos_roi_net": 1.7322,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": 1.73224,
+      "roi_ci_low": -1.0,
+      "roi_net": 0.261,
+      "stake_usd": 0.793,
+      "win_rate": 0.5
+    },
+    {
+      "config": "k>=8|prov+risk+agreement",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits",
+        "agreement"
+      ],
+      "k": 8,
+      "max_drawdown_usd": 0.427,
+      "n_bets": 2,
+      "n_events": 2,
+      "net_pnl_usd": 0.207,
+      "oos_n_bets": 1,
+      "oos_n_events": 1,
+      "oos_rank": null,
+      "oos_roi_net": 1.7322,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": 1.73224,
+      "roi_ci_low": -1.0,
+      "roi_net": 0.261,
+      "stake_usd": 0.793,
+      "win_rate": 0.5
+    },
+    {
+      "config": "k>=9|prov+risk+agreement",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits",
+        "agreement"
+      ],
+      "k": 9,
+      "max_drawdown_usd": 0.427,
+      "n_bets": 2,
+      "n_events": 2,
+      "net_pnl_usd": 0.207,
+      "oos_n_bets": 1,
+      "oos_n_events": 1,
+      "oos_rank": null,
+      "oos_roi_net": 1.7322,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": 1.73224,
+      "roi_ci_low": -1.0,
+      "roi_net": 0.261,
+      "stake_usd": 0.793,
+      "win_rate": 0.5
+    },
+    {
+      "config": "EMITTING(k>=8,prov+risk,EV>=0.03,dis<=0.15)",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 8,
+      "max_drawdown_usd": 0.427,
+      "n_bets": 2,
+      "n_events": 2,
+      "net_pnl_usd": 0.207,
+      "oos_n_bets": 1,
+      "oos_n_events": 1,
+      "oos_rank": null,
+      "oos_roi_net": 1.7322,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": 1.73224,
+      "roi_ci_low": -1.0,
+      "roi_net": 0.261,
+      "stake_usd": 0.793,
+      "win_rate": 0.5
+    },
+    {
+      "config": "k>=9|prov+risk (current)",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 9,
+      "max_drawdown_usd": 0.6487,
+      "n_bets": 9,
+      "n_events": 9,
+      "net_pnl_usd": 1.2371,
+      "oos_n_bets": 4,
+      "oos_n_events": 4,
+      "oos_rank": null,
+      "oos_roi_net": 0.5896,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": 1.286411,
+      "roi_ci_low": -0.535877,
+      "roi_net": 0.4478,
+      "stake_usd": 2.7629,
+      "win_rate": 0.4444
+    },
+    {
+      "config": "k>=9|none (research)",
+      "drop_gates": [],
+      "hard_gates": [],
+      "k": 9,
+      "max_drawdown_usd": 0.6487,
+      "n_bets": 9,
+      "n_events": 9,
+      "net_pnl_usd": 1.2371,
+      "oos_n_bets": 4,
+      "oos_n_events": 4,
+      "oos_rank": null,
+      "oos_roi_net": 0.5896,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": 1.286411,
+      "roi_ci_low": -0.535877,
+      "roi_net": 0.4478,
+      "stake_usd": 2.7629,
+      "win_rate": 0.4444
+    },
+    {
+      "config": "ablation drop concentration (k>=8 prov+risk)",
+      "drop_gates": [
+        "concentration"
+      ],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 8,
+      "max_drawdown_usd": 0.6487,
+      "n_bets": 9,
+      "n_events": 9,
+      "net_pnl_usd": 1.2371,
+      "oos_n_bets": 4,
+      "oos_n_events": 4,
+      "oos_rank": null,
+      "oos_roi_net": 0.5896,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": 1.286411,
+      "roi_ci_low": -0.535877,
+      "roi_net": 0.4478,
+      "stake_usd": 2.7629,
+      "win_rate": 0.4444
+    },
+    {
+      "config": "ablation drop edge_ev (k>=8 prov+risk)",
+      "drop_gates": [
+        "edge_ev"
+      ],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 8,
+      "max_drawdown_usd": 0.6487,
+      "n_bets": 9,
+      "n_events": 9,
+      "net_pnl_usd": 1.2371,
+      "oos_n_bets": 4,
+      "oos_n_events": 4,
+      "oos_rank": null,
+      "oos_roi_net": 0.5896,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": 1.286411,
+      "roi_ci_low": -0.535877,
+      "roi_net": 0.4478,
+      "stake_usd": 2.7629,
+      "win_rate": 0.4444
+    },
+    {
+      "config": "ablation drop edge_vs_market (k>=8 prov+risk)",
+      "drop_gates": [
+        "edge_vs_market"
+      ],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 8,
+      "max_drawdown_usd": 0.6487,
+      "n_bets": 9,
+      "n_events": 9,
+      "net_pnl_usd": 1.2371,
+      "oos_n_bets": 4,
+      "oos_n_events": 4,
+      "oos_rank": null,
+      "oos_roi_net": 0.5896,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": 1.286411,
+      "roi_ci_low": -0.535877,
+      "roi_net": 0.4478,
+      "stake_usd": 2.7629,
+      "win_rate": 0.4444
+    },
+    {
+      "config": "ablation drop event_integrity (k>=8 prov+risk)",
+      "drop_gates": [
+        "event_integrity"
+      ],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 8,
+      "max_drawdown_usd": 0.6487,
+      "n_bets": 9,
+      "n_events": 9,
+      "net_pnl_usd": 1.2371,
+      "oos_n_bets": 4,
+      "oos_n_events": 4,
+      "oos_rank": null,
+      "oos_roi_net": 0.5896,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": 1.286411,
+      "roi_ci_low": -0.535877,
+      "roi_net": 0.4478,
+      "stake_usd": 2.7629,
+      "win_rate": 0.4444
+    },
+    {
+      "config": "ablation drop freshness (k>=8 prov+risk)",
+      "drop_gates": [
+        "freshness"
+      ],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 8,
+      "max_drawdown_usd": 0.6487,
+      "n_bets": 9,
+      "n_events": 9,
+      "net_pnl_usd": 1.2371,
+      "oos_n_bets": 4,
+      "oos_n_events": 4,
+      "oos_rank": null,
+      "oos_roi_net": 0.5896,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": 1.286411,
+      "roi_ci_low": -0.535877,
+      "roi_net": 0.4478,
+      "stake_usd": 2.7629,
+      "win_rate": 0.4444
+    },
+    {
+      "config": "ablation drop sample_mc (k>=8 prov+risk)",
+      "drop_gates": [
+        "sample_mc"
+      ],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 8,
+      "max_drawdown_usd": 0.6487,
+      "n_bets": 9,
+      "n_events": 9,
+      "net_pnl_usd": 1.2371,
+      "oos_n_bets": 4,
+      "oos_n_events": 4,
+      "oos_rank": null,
+      "oos_roi_net": 0.5896,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": 1.286411,
+      "roi_ci_low": -0.535877,
+      "roi_net": 0.4478,
+      "stake_usd": 2.7629,
+      "win_rate": 0.4444
+    },
+    {
+      "config": "k>=10|prov+risk (current)",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 10,
+      "max_drawdown_usd": 0.427,
+      "n_bets": 1,
+      "n_events": 1,
+      "net_pnl_usd": -0.427,
+      "oos_n_bets": 0,
+      "oos_n_events": 0,
+      "oos_rank": null,
+      "oos_roi_net": null,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": null,
+      "roi_ci_low": null,
+      "roi_net": -1.0,
+      "stake_usd": 0.427,
+      "win_rate": 0.0
+    },
+    {
+      "config": "k>=10|prov+risk+agreement",
+      "drop_gates": [],
+      "hard_gates": [
+        "provenance",
+        "risk_limits",
+        "agreement"
+      ],
+      "k": 10,
+      "max_drawdown_usd": 0.427,
+      "n_bets": 1,
+      "n_events": 1,
+      "net_pnl_usd": -0.427,
+      "oos_n_bets": 0,
+      "oos_n_events": 0,
+      "oos_rank": null,
+      "oos_roi_net": null,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": null,
+      "roi_ci_low": null,
+      "roi_net": -1.0,
+      "stake_usd": 0.427,
+      "win_rate": 0.0
+    },
+    {
+      "config": "k>=10|none (research)",
+      "drop_gates": [],
+      "hard_gates": [],
+      "k": 10,
+      "max_drawdown_usd": 0.427,
+      "n_bets": 1,
+      "n_events": 1,
+      "net_pnl_usd": -0.427,
+      "oos_n_bets": 0,
+      "oos_n_events": 0,
+      "oos_rank": null,
+      "oos_roi_net": null,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": null,
+      "roi_ci_low": null,
+      "roi_net": -1.0,
+      "stake_usd": 0.427,
+      "win_rate": 0.0
+    },
+    {
+      "config": "ablation drop provenance (k>=8 prov+risk)",
+      "drop_gates": [
+        "provenance"
+      ],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 8,
+      "max_drawdown_usd": 0.0,
+      "n_bets": 0,
+      "n_events": 0,
+      "net_pnl_usd": 0,
+      "oos_n_bets": 0,
+      "oos_n_events": 0,
+      "oos_rank": null,
+      "oos_roi_net": null,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": null,
+      "roi_ci_low": null,
+      "roi_net": null,
+      "stake_usd": 0,
+      "win_rate": null
+    },
+    {
+      "config": "ablation drop risk_limits (k>=8 prov+risk)",
+      "drop_gates": [
+        "risk_limits"
+      ],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "k": 8,
+      "max_drawdown_usd": 0.0,
+      "n_bets": 0,
+      "n_events": 0,
+      "net_pnl_usd": 0,
+      "oos_n_bets": 0,
+      "oos_n_events": 0,
+      "oos_rank": null,
+      "oos_roi_net": null,
+      "oos_sufficient": false,
+      "rank_eligible": false,
+      "roi_ci_high": null,
+      "roi_ci_low": null,
+      "roi_net": null,
+      "stake_usd": 0,
+      "win_rate": null
+    }
+  ],
+  "generated_from": "data/savehumanity.db",
+  "probability_audit": {
+    "by_category": [
+      {
+        "category": "NBA",
+        "independent": {
+          "accuracy": null,
+          "brier": null,
+          "ece": null,
+          "logloss": null,
+          "mean_pred": null,
+          "n": 0,
+          "n_events": 0,
+          "realized": null,
+          "source": "independent_model"
+        },
+        "market": {
+          "accuracy": 0.6825,
+          "bins": [
+            {
+              "hi": 0.1,
+              "lo": 0.0,
+              "mean_pred": 0.0,
+              "n": 1,
+              "obs_rate": 0.0
+            },
+            {
+              "hi": 0.2,
+              "lo": 0.1,
+              "mean_pred": 0.19,
+              "n": 1,
+              "obs_rate": 0.0
+            },
+            {
+              "hi": 0.3,
+              "lo": 0.2,
+              "mean_pred": 0.2509,
+              "n": 11,
+              "obs_rate": 0.2727
+            },
+            {
+              "hi": 0.4,
+              "lo": 0.3,
+              "mean_pred": 0.351,
+              "n": 10,
+              "obs_rate": 0.5
+            },
+            {
+              "hi": 0.5,
+              "lo": 0.4,
+              "mean_pred": 0.4089,
+              "n": 9,
+              "obs_rate": 0.2222
+            },
+            {
+              "hi": 0.6,
+              "lo": 0.5,
+              "mean_pred": 0.566,
+              "n": 10,
+              "obs_rate": 0.8
+            },
+            {
+              "hi": 0.7,
+              "lo": 0.6,
+              "mean_pred": 0.6367,
+              "n": 9,
+              "obs_rate": 0.4444
+            },
+            {
+              "hi": 0.8,
+              "lo": 0.7,
+              "mean_pred": 0.7325,
+              "n": 12,
+              "obs_rate": 0.75
+            }
+          ],
+          "brier": 0.21207,
+          "ece": 0.12508,
+          "logloss": 0.60891,
+          "mean_pred": 0.4813,
+          "n": 63,
+          "n_events": 16,
+          "realized": 0.4921,
+          "source": "market_prob"
+        },
+        "n": 63,
+        "n_events": 16
+      }
+    ],
+    "counters": {
+      "lookahead_excluded": 0,
+      "no_resolution": 288,
+      "signals_total": 351,
+      "sim_after_signal_only": 0,
+      "sim_asof_missing": 63,
+      "unparseable_evidence_ts_kept": 0
+    },
+    "generated_from": "data/savehumanity.db",
+    "has_v2_columns": false,
+    "independent_brier_cluster_summary": {
+      "cluster_se": null,
+      "design_effect": null,
+      "effective_n": 0,
+      "mean": null,
+      "n": 0,
+      "n_clusters": 0,
+      "naive_se": null
+    },
+    "n_resolved_signals": 63,
+    "n_unique_events": 16,
+    "paired_vs_market": {
+      "blended_final": {
+        "beats_market_ci_excludes_zero": false,
+        "ci_high": 0.03392,
+        "ci_low": -0.050143,
+        "mean_brier_diff": -0.005196,
+        "n": 63,
+        "n_events": 16,
+        "source": "blended_final"
+      },
+      "estimator_a": {
+        "beats_market_ci_excludes_zero": null,
+        "ci_high": null,
+        "ci_low": null,
+        "mean_brier_diff": null,
+        "n": 0,
+        "n_events": 0,
+        "source": "estimator_a"
+      },
+      "estimator_b": {
+        "beats_market_ci_excludes_zero": null,
+        "ci_high": null,
+        "ci_low": null,
+        "mean_brier_diff": null,
+        "n": 0,
+        "n_events": 0,
+        "source": "estimator_b"
+      },
+      "estimator_c": {
+        "beats_market_ci_excludes_zero": null,
+        "ci_high": null,
+        "ci_low": null,
+        "mean_brier_diff": null,
+        "n": 0,
+        "n_events": 0,
+        "source": "estimator_c"
+      },
+      "independent_model": {
+        "beats_market_ci_excludes_zero": null,
+        "ci_high": null,
+        "ci_low": null,
+        "mean_brier_diff": null,
+        "n": 0,
+        "n_events": 0,
+        "source": "independent_model"
+      }
+    },
+    "scores": {
+      "blended_final": {
+        "accuracy": 0.6667,
+        "bins": [
+          {
+            "hi": 0.3,
+            "lo": 0.2,
+            "mean_pred": 0.2607,
+            "n": 1,
+            "obs_rate": 0.0
+          },
+          {
+            "hi": 0.4,
+            "lo": 0.3,
+            "mean_pred": 0.3586,
+            "n": 13,
+            "obs_rate": 0.0
+          },
+          {
+            "hi": 0.5,
+            "lo": 0.4,
+            "mean_pred": 0.4394,
+            "n": 19,
+            "obs_rate": 0.5789
+          },
+          {
+            "hi": 0.6,
+            "lo": 0.5,
+            "mean_pred": 0.5634,
+            "n": 21,
+            "obs_rate": 0.5238
+          },
+          {
+            "hi": 0.7,
+            "lo": 0.6,
+            "mean_pred": 0.6442,
+            "n": 9,
+            "obs_rate": 1.0
+          }
+        ],
+        "brier": 0.20688,
+        "ece": 0.18426,
+        "logloss": 0.60409,
+        "mean_pred": 0.4905,
+        "n": 63,
+        "n_events": 16,
+        "realized": 0.4921,
+        "source": "blended_final"
+      },
+      "estimator_a": {
+        "accuracy": null,
+        "brier": null,
+        "ece": null,
+        "logloss": null,
+        "mean_pred": null,
+        "n": 0,
+        "n_events": 0,
+        "realized": null,
+        "source": "estimator_a"
+      },
+      "estimator_b": {
+        "accuracy": null,
+        "brier": null,
+        "ece": null,
+        "logloss": null,
+        "mean_pred": null,
+        "n": 0,
+        "n_events": 0,
+        "realized": null,
+        "source": "estimator_b"
+      },
+      "estimator_c": {
+        "accuracy": null,
+        "brier": null,
+        "ece": null,
+        "logloss": null,
+        "mean_pred": null,
+        "n": 0,
+        "n_events": 0,
+        "realized": null,
+        "source": "estimator_c"
+      },
+      "independent_model": {
+        "accuracy": null,
+        "brier": null,
+        "ece": null,
+        "logloss": null,
+        "mean_pred": null,
+        "n": 0,
+        "n_events": 0,
+        "realized": null,
+        "source": "independent_model"
+      },
+      "market_prob": {
+        "accuracy": 0.6825,
+        "bins": [
+          {
+            "hi": 0.1,
+            "lo": 0.0,
+            "mean_pred": 0.0,
+            "n": 1,
+            "obs_rate": 0.0
+          },
+          {
+            "hi": 0.2,
+            "lo": 0.1,
+            "mean_pred": 0.19,
+            "n": 1,
+            "obs_rate": 0.0
+          },
+          {
+            "hi": 0.3,
+            "lo": 0.2,
+            "mean_pred": 0.2509,
+            "n": 11,
+            "obs_rate": 0.2727
+          },
+          {
+            "hi": 0.4,
+            "lo": 0.3,
+            "mean_pred": 0.351,
+            "n": 10,
+            "obs_rate": 0.5
+          },
+          {
+            "hi": 0.5,
+            "lo": 0.4,
+            "mean_pred": 0.4089,
+            "n": 9,
+            "obs_rate": 0.2222
+          },
+          {
+            "hi": 0.6,
+            "lo": 0.5,
+            "mean_pred": 0.566,
+            "n": 10,
+            "obs_rate": 0.8
+          },
+          {
+            "hi": 0.7,
+            "lo": 0.6,
+            "mean_pred": 0.6367,
+            "n": 9,
+            "obs_rate": 0.4444
+          },
+          {
+            "hi": 0.8,
+            "lo": 0.7,
+            "mean_pred": 0.7325,
+            "n": 12,
+            "obs_rate": 0.75
+          }
+        ],
+        "brier": 0.21207,
+        "ece": 0.12508,
+        "logloss": 0.60891,
+        "mean_pred": 0.4813,
+        "n": 63,
+        "n_events": 16,
+        "realized": 0.4921,
+        "source": "market_prob"
+      }
+    }
+  },
+  "reconciliation": {
+    "backtest_book": {
+      "emitting_config": {
+        "config": "EMITTING(k>=8,prov+risk,EV>=0.03,dis<=0.15)",
+        "drop_gates": [],
+        "hard_gates": [
+          "provenance",
+          "risk_limits"
+        ],
+        "k": 8,
+        "max_drawdown_usd": 0.427,
+        "n_bets": 2,
+        "n_events": 2,
+        "net_pnl_usd": 0.207,
+        "oos_n_bets": 1,
+        "oos_n_events": 1,
+        "oos_rank": null,
+        "oos_roi_net": 1.7322,
+        "oos_sufficient": false,
+        "rank_eligible": false,
+        "roi_ci_high": 1.73224,
+        "roi_ci_low": -1.0,
+        "roi_net": 0.261,
+        "stake_usd": 0.793,
+        "win_rate": 0.5
+      },
+      "n_configs_evaluated": 41,
+      "n_rank_eligible_oos": 18,
+      "note": "realized-outcome tournament (authoritative_report); see RESEARCH_LOG for verdicts"
+    },
+    "bucket_trade_ids": {
+      "open_filled_assumed": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        22,
+        25,
+        26
+      ],
+      "open_resting": [
+        18,
+        19,
+        20,
+        23,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "settled_realized": [
+        1,
+        2,
+        11,
+        21,
+        24
+      ]
+    },
+    "buckets": {
+      "open_filled_assumed": 17,
+      "open_resting": 10,
+      "settled_realized": 5
+    },
+    "counterfactual_signal_book": {
+      "method": "1 contract at recorded price to resolution, net published fee (signal_roi rule); hypothetical \u2014 no order implied",
+      "n_events": 16,
+      "n_signals": 63,
+      "net_pnl_usd": -1.6524,
+      "roi_net": -0.0506,
+      "stake_usd": 32.6524,
+      "wins": 31
+    },
+    "demo_account_book": {
+      "fee_source_counts": {
+        "estimated_no_record": 5,
+        "recorded_fee_usd": 0
+      },
+      "fee_usd_total": 0.75,
+      "fill_verification": "UNVERIFIED_LOCAL_LIMIT_PRICE (fills API unreachable from sandbox)",
+      "gross_pnl_usd": 5.95,
+      "max_drawdown_usd": 2.42,
+      "n_events": 4,
+      "n_trades": 5,
+      "net_pnl_usd": 5.2,
+      "roi_gross": 0.4045,
+      "roi_net": 0.3535,
+      "stake_usd": 14.71,
+      "wins": 2
+    },
+    "discrepancies": [
+      {
+        "detail": "KXNBAGAME-26DEC29MIADAL-MIA side=yes trades [12, 19]",
+        "kind": "duplicate_open_same_ticker_side"
+      },
+      {
+        "detail": "KXNBAGAME-26DEC31ORLIND-ORL side=yes trades [16, 22]",
+        "kind": "duplicate_open_same_ticker_side"
+      },
+      {
+        "detail": "event KXNBAGAME-26DEC29CHIATL open both sides: no=[32]; yes=[31]",
+        "kind": "hedged_event_both_sides_open"
+      },
+      {
+        "detail": "event KXNBAGAME-26DEC29LACIND open both sides: no=[30]; yes=[14, 29]",
+        "kind": "hedged_event_both_sides_open"
+      },
+      {
+        "detail": "event KXNBAGAME-26DEC29MIADAL open both sides: no=[18]; yes=[12, 19]",
+        "kind": "hedged_event_both_sides_open"
+      },
+      {
+        "detail": "trade 3 KXNBAGAME-26DEC26PHXDAL-PHX status=executed bucket=open_filled_assumed but market resolved (result in market_resolutions) \u2014 unsettled past resolution",
+        "kind": "open_after_resolution"
+      },
+      {
+        "detail": "trade 4 KXNBAGAME-26DEC26MEMLAC-LAC status=executed bucket=open_filled_assumed but market resolved (result in market_resolutions) \u2014 unsettled past resolution",
+        "kind": "open_after_resolution"
+      },
+      {
+        "detail": "trade 5 KXNBAGAME-26DEC26CHAATL-CHA status=executed bucket=open_filled_assumed but market resolved (result in market_resolutions) \u2014 unsettled past resolution",
+        "kind": "open_after_resolution"
+      },
+      {
+        "detail": "trade 6 KXNBAGAME-26DEC27PHILAC-LAC status=executed bucket=open_filled_assumed but market resolved (result in market_resolutions) \u2014 unsettled past resolution",
+        "kind": "open_after_resolution"
+      },
+      {
+        "detail": "trade 7 KXNBAGAME-26DEC27CHAMIA-CHA status=executed bucket=open_filled_assumed but market resolved (result in market_resolutions) \u2014 unsettled past resolution",
+        "kind": "open_after_resolution"
+      },
+      {
+        "detail": "trade 8 KXNBAGAME-26DEC27MILORL-MIL status=executed bucket=open_filled_assumed but market resolved (result in market_resolutions) \u2014 unsettled past resolution",
+        "kind": "open_after_resolution"
+      },
+      {
+        "detail": "trade 9 KXNBAGAME-26DEC27OKCHOU-OKC status=executed bucket=open_filled_assumed but market resolved (result in market_resolutions) \u2014 unsettled past resolution",
+        "kind": "open_after_resolution"
+      },
+      {
+        "detail": "trade 10 KXNBAGAME-26DEC28CLEBOS-CLE status=executed bucket=open_filled_assumed but market resolved (result in market_resolutions) \u2014 unsettled past resolution",
+        "kind": "open_after_resolution"
+      }
+    ],
+    "generated_from": "data/savehumanity.db",
+    "n_discrepancies": 13,
+    "n_settlements_rows": 0,
+    "n_trades_total": 32,
+    "n_trades_with_multiple_settlements": 0,
+    "open_exposure_usd_sent_only": 92.22
+  }
+}

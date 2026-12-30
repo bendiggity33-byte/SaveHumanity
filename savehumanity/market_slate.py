@@ -52,7 +52,7 @@ from .db import log_limitation, rows
 from .estimators import MARGIN_SD, norm_cdf
 from .sports_data import parse_event_ticker, split_codes
 from .ledger import append_entry, publish_pick_hash
-from .simulation import blend_with_market
+from .simulation import blend_with_market, derive_game_seed
 from .staking import (client_order_id, confidence_tier_units, order_plan,
                       ev_per_contract, kelly_fraction)
 from .validation import decision_from_gates, evaluate_market_gates, market_provenance
@@ -604,7 +604,10 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
         return
 
     sim = simulate_margin_mc(home_ratings, away_ratings, game["league"],
-                             n_sims=cfg.n_simulations, seed=cfg.rng_seed)
+                             # Per-event seed (2026-12-30): independent MC
+                             # streams per game instead of one shared stream.
+                             n_sims=cfg.n_simulations,
+                             seed=derive_game_seed(cfg.rng_seed, game["game_id"]))
     p_a = sim["p_home_model"]  # Estimator A: P(team wins); team is the "home" slot here
     # Estimator B (v2): win/loss record only — independent of the market AND
     # of estimator A's point-differential input. Headline disagreement is
@@ -681,21 +684,60 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
               f"neutral-venue slate (HCA=0); "
               + ("ratings verified" if ratings_ok else "ratings unverified")
               + ("" if closes is None else f"; closes in {max(0, int(closes - time.time()))}s"))
+    # Probability independence (2026-12-30): p_model = 0.5*(A+B) is the
+    # INDEPENDENT estimate (no market input); p_final is the market-anchored
+    # blend used for EV/gates. Persist both — historically only the blend
+    # landed in model_prob and was later scored as if independent.
     cur = conn.execute(
         "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
-        "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        "ev_per_contract,units,decision,decision_reason,created_at,"
+        "independent_prob,blended_prob,prob_kind) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         (time.time(), game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_final, p_market_opp,
-         ask, ev, units, dec["decision"], reason, time.time()))
+         ask, ev, units, dec["decision"], reason, time.time(),
+         float(p_model), float(p_final), "slate_market_anchored"))
     sid = cur.lastrowid
     for g in gates:
         conn.execute("INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail) "
                      "VALUES(?,?,?,?,?)", (sid, g["gate_name"], 1 if g["passed"] else 0,
                                            g["value"], g["detail"]))
     conn.commit()
+    # Structured simulation persistence (2026-12-30): slate signals formerly
+    # left NO simulations row, so estimators A/B for the (dominant) resolved
+    # slate sample could never be scored independently after the fact — the
+    # independent probs existed only inside decision_reason free text.
+    # Values are converted from the slate "team slot" scale to the slate
+    # game's HOME scale to match the simulations-table convention the
+    # probability audit joins on. Deduped like pipeline._process_game.
+    _team_is_home = (str(team) == str(game.get("home_team")))
+    def _to_home(p):
+        return None if p is None else (float(p) if _team_is_home else 1.0 - float(p))
+    _sim_dup = conn.execute(
+        "SELECT 1 FROM simulations WHERE game_id=? AND n_sims=? "
+        "AND abs(estimator_a_home_win-?)<1e-12 AND abs(estimator_b_home_win-?)<1e-12 "
+        "AND abs(final_home_win-?)<1e-12 LIMIT 1",
+        (game["game_id"], sim["n_sims"], _to_home(p_a), _to_home(p_b), _to_home(p_final))).fetchone()
+    if _sim_dup is None:
+        conn.execute(
+            "INSERT INTO simulations(game_id,ts,estimator_a_home_win,estimator_b_home_win,"
+            "estimator_c_home_win,disagreement,blended_home_win,market_home_win,final_home_win,"
+            "n_sims,inj_swing,notes) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+            (game["game_id"], time.time(), _to_home(p_a), _to_home(p_b), None,
+             float(disagreement), _to_home(p_model),
+             _to_home(p_market_opp) if p_market_opp is not None else None,
+             _to_home(p_final), sim["n_sims"], None,
+             json.dumps({"prob_scale": "home_converted_from_slate_team_slot",
+                         "ticker": leg["ticker"], "yes_team": team,
+                         "prob_kind": "slate_market_anchored",
+                         "estimator_b_method": est_b.get("method")})))
+        conn.commit()
     summary["signals"] += 1
     publish_pick_hash(conn, {"signal_id": sid, "ticker": leg["ticker"], "game_id": game["game_id"],
                              "strategy_id": STRATEGY_ID, "side": "yes", "price_usd": ask,
-                             "model_prob": round(p_final, 4), "decision": dec["decision"],
+                             "model_prob": round(p_final, 4),
+                             "independent_prob": round(float(p_model), 4),
+                             "blended_prob": round(float(p_final), 4),
+                             "prob_kind": "slate_market_anchored",
+                             "decision": dec["decision"],
                              "gates_passed": dec["n_pass"],
                              "estimator_a": round(p_a, 4), "estimator_b": round(p_b, 4),
                              "estimator_b_method": est_b["method"],

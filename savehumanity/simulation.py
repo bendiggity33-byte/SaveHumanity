@@ -11,6 +11,14 @@ model estimate with the market probability with weights proportional to
 inverse out-of-sample log-loss, measured per source. Disagreement between
 the two independent estimators is published as the headline confidence
 signal; the blend is printed underneath it.
+
+Probability independence (2026-12-30): the pre-blend model estimate, the
+market probability and the blended final are THREE separate quantities.
+Callers must persist all three distinctly (signals.independent_prob /
+market_prob / blended_prob; simulations.estimator_*_home_win /
+blended_home_win / market_home_win / final_home_win) and must never
+present the market-anchored final as an independent model prediction.
+``probability_audit`` evaluates each against identical resolved outcomes.
 """
 from __future__ import annotations
 
@@ -40,6 +48,40 @@ def blend_with_market(model_p: float, market_p: float | None,
     w = inverse_logloss_weights({"model": model_logloss, "market": market_logloss})
     final = w["model"] * model_p + w["market"] * market_p
     return {"final_prob": min(max(final, 0.001), 0.999), "weights": w}
+
+
+def derive_game_seed(base_seed: int, game_id: str) -> int:
+    """Reproducible PER-EVENT seed (2026-12-30, arena/5a241b77).
+
+    Previously every game in every run used the single ``cfg.rng_seed``
+    (20261225): the pace-factor/injury streams were bit-identical across
+    games, so Monte Carlo error was perfectly correlated across the slate
+    and a "more games" sample did not average MC noise down the way
+    independent streams do. Deriving the seed from (base_seed, game_id)
+    keeps a run bit-reproducible for the same event while giving distinct
+    events independent streams. Deterministic across runs/machines
+    (SHA-256, not Python's salted ``hash()``).
+    """
+    import hashlib
+    digest = hashlib.sha256(f"{int(base_seed)}|{game_id}".encode("utf-8")).hexdigest()
+    return int(digest[:8], 16)
+
+
+def mc_standard_error(p: float, n_sims: int) -> float:
+    """Binomial standard error of a Monte Carlo probability estimate."""
+    if n_sims <= 0:
+        return float("inf")
+    p = min(max(float(p), 0.0), 1.0)
+    return math.sqrt(p * (1.0 - p) / n_sims)
+
+
+def required_sims_for_stderr(p: float, target_stderr: float) -> int:
+    """Sims needed for ``target_stderr`` at probability ``p`` (worst case
+    p=0.5 unless a better planning value is supplied)."""
+    if target_stderr <= 0:
+        raise ValueError("target_stderr must be positive")
+    p = min(max(float(p), 0.0), 1.0)
+    return int(math.ceil(p * (1.0 - p) / (target_stderr ** 2)))
 
 
 def simulate_game(*, league: str, home_players: list[dict], away_players: list[dict],
@@ -152,7 +194,8 @@ def simulate_game(*, league: str, home_players: list[dict], away_players: list[d
         "margin_mean": statistics.fmean(margins) if margins else 0.0,
         "margin_sd": statistics.pstdev(margins) if len(margins) > 1 else sd,
         "n_sims": n_sims,
-        "mc_stderr": math.sqrt(max(p_b_final * (1 - p_b_final), 0.0) / n_sims) if n_sims else 1.0,
+        "seed": seed,
+        "mc_stderr": mc_standard_error(p_b_final, n_sims) if n_sims else 1.0,
         "props": props,
         "parlay": None,
     }

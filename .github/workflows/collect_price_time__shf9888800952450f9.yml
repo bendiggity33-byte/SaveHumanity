@@ -6,6 +6,9 @@ on:
     - cron: "*/15 * * * *"
 permissions:
   contents: write
+concurrency:
+  group: "collect_price_time__shf9888800952450f9-write"
+  cancel-in-progress: false
 jobs:
   collect:
     runs-on: ubuntu-latest

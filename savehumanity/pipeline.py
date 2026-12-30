@@ -29,7 +29,7 @@ from .estimators import (estimator_a, estimator_c_winpct_logit,
                           luck_zscore, rest_profile, three_way_disagreement)
 from .ledger import append_entry, publish_pick_hash, verify_chain
 from .market_slate import SLATE_SOURCE
-from .simulation import blend_with_market, simulate_game
+from .simulation import blend_with_market, derive_game_seed, simulate_game
 from .staking import (client_order_id, confidence_tier_units,
                       ev_per_contract, kelly_fraction, order_plan)
 from .sports_data import load_arena_coords, load_seed_slate, seed_into_db, arena_travel_miles
@@ -461,7 +461,10 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
         exp_margin_a=est_a["expected_home_margin"], injuries=injuries,
         home_rest=home_rest, away_rest=away_rest,
         home_travel_miles=home_travel, away_travel_miles=away_travel,
-        n_sims=cfg.n_simulations, seed=cfg.rng_seed, pace_sd=cfg.pace_sd,
+        # Per-event seed (2026-12-30): reproducible for this game, independent
+        # across games — the old single cfg.rng_seed stream was shared by the
+        # whole slate, correlating MC error across events.
+        n_sims=cfg.n_simulations, seed=derive_game_seed(cfg.rng_seed, game["game_id"]), pace_sd=cfg.pace_sd,
         prop_lines=prop_lines, parlay_leg_ids=parlay_leg_ids)
 
     # Select a moneyline without ever treating an away-YES price as P(home).
@@ -590,6 +593,11 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
             conn, cfg, game=game, ticker=moneyline["ticker"],
             strategy_id="SH-STRAT-001-fullgame-dual-estimator-v2", side="yes",
             p_final=final_prob, market_p=market_p, price=float(price),
+            # Independent (pre-market-blend) estimate on the traded YES side:
+            # blended_model lives on the HOME scale; final_prob already
+            # converted the market-anchored blend back to the YES side.
+            p_independent=(blended_model if is_home_market else 1.0 - blended_model),
+            prob_kind="moneyline_market_anchored",
             disagreement=sim["disagreement"], luck_z=relied_z, n_sims=sim["n_sims"],
             mc_stderr=sim["mc_stderr"], injury_swing=sim["injury_swing_home_win"],
             relied_out=relied_out,
@@ -637,6 +645,11 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
         _emit_signal(
             conn, cfg, game=game, ticker=pm["ticker"], strategy_id="SH-STRAT-002-player-prop-edge-z-v2",
             side="yes", p_final=pinfo["prob"], market_p=float(p_price), price=float(p_price),
+            # Prop probabilities come straight from the joint simulation and
+            # are NEVER market-blended: independent == final here, and the
+            # prob_kind label keeps that distinct from moneyline semantics
+            # in the same model_prob column historically.
+            p_independent=pinfo["prob"], prob_kind="prop_simulation_no_market_blend",
             disagreement=sim["disagreement"], luck_z=relied_z, n_sims=sim["n_sims"],
             mc_stderr=sim["mc_stderr"], injury_swing=sim["injury_swing_home_win"],
             relied_out=relied_out,
@@ -678,7 +691,20 @@ def _num(s):
 def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_p, price,
                  disagreement, luck_z, n_sims, mc_stderr, injury_swing, relied_out,
                  spread, open_interest, freshness, provenance_ok, kalshi_client,
-                 summary, mode, sim, extra_reason=""):
+                 summary, mode, sim, extra_reason="", p_independent=None,
+                 prob_kind=""):
+    # Probability independence (2026-12-30): p_final is the market-anchored
+    # blend used for EV/gates/decisions; p_independent is the pre-blend
+    # model estimate on the same side. Both are persisted (signals.blended_
+    # prob / independent_prob) so calibration can never mistake the blend
+    # for an independent prediction. Legacy callers that pass only p_final
+    # get independent := p_final and prob_kind 'legacy_p_final_only' —
+    # explicitly labelled, never silently upgraded.
+    if p_independent is None:
+        p_independent = p_final
+        prob_kind = prob_kind or "legacy_p_final_only"
+    elif not prob_kind:
+        prob_kind = "unspecified"
     # Idempotency (sh292edc48, Issue #275; merged round 2 by sh_4b843912):
     # identical re-emissions inside the market-SLA window (same
     # ticker/strategy/side/model/price) inflate per-signal statistics.
@@ -731,12 +757,17 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
         execution_ready=execution_ready)
     dec = decision_from_gates(gates, cfg)
     reason = (dec["reason"] + f"; EV=${ev:.3f}/contract; tier={stake['tier']} {stake['reason']}; "
-              f"kelly={kelly_fraction(p_final, price):.3f}. " + extra_reason +
+              f"kelly={kelly_fraction(p_final, price):.3f}. "
+              f"indep_prob={float(p_independent):.3f} ({prob_kind}); "
+              f"blended_prob={float(p_final):.3f} (market-anchored, used for EV/gates). "
+              + extra_reason +
               (f" {stake['kelly_flag']}." if stake.get("kelly_flag") else ""))
     cur = conn.execute("INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
-                       "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       "ev_per_contract,units,decision,decision_reason,created_at,"
+                       "independent_prob,blended_prob,prob_kind) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                        (time.time(), game["game_id"], ticker, strategy_id, side, p_final, market_p,
-                        price, ev, units, dec["decision"], reason, time.time()))
+                        price, ev, units, dec["decision"], reason, time.time(),
+                        float(p_independent), float(p_final), prob_kind))
     sid = cur.lastrowid
     for g in gates:
         conn.execute("INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail) VALUES(?,?,?,?,?)",
@@ -745,6 +776,8 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
     summary["signals"] += 1
     pick = {"signal_id": sid, "ticker": ticker, "game_id": game["game_id"], "strategy_id": strategy_id,
             "side": side, "price_usd": price, "model_prob": round(p_final, 4),
+            "independent_prob": round(float(p_independent), 4),
+            "blended_prob": round(float(p_final), 4), "prob_kind": prob_kind,
             "decision": dec["decision"], "gates_passed": dec["n_pass"]}
     publish_pick_hash(conn, pick)  # hashed BEFORE tip (signal created pre-game)
 

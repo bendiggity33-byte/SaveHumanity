@@ -9,7 +9,9 @@ import sqlite3
 import time
 from pathlib import Path
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2  # v2 (2026-12-30, arena/5a241b77): probability-independence
+# columns on signals (independent_prob / blended_prob / prob_kind) and
+# trades.fee_usd. v1 columns are unchanged; see _migrate().
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
@@ -74,7 +76,16 @@ CREATE TABLE IF NOT EXISTS signals (
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, game_id TEXT, ticker TEXT,
   strategy_id TEXT, side TEXT, model_prob REAL, market_prob REAL,
   price_usd REAL, ev_per_contract REAL, units INTEGER,
-  decision TEXT NOT NULL, decision_reason TEXT, created_at REAL);
+  decision TEXT NOT NULL, decision_reason TEXT, created_at REAL,
+  -- Probability independence (v2): independent_prob is the model estimate
+  -- BEFORE any market anchoring (side-adjusted to the traded YES side);
+  -- blended_prob is the market-anchored final actually used for EV/gates;
+  -- prob_kind labels the provenance ('moneyline_market_anchored',
+  -- 'slate_market_anchored', 'prop_simulation_no_market_blend',
+  -- 'legacy_p_final_only'). model_prob is retained for backward
+  -- compatibility and historically holds the BLENDED value on moneyline/
+  -- slate signals — never present it as an independent prediction.
+  independent_prob REAL, blended_prob REAL, prob_kind TEXT);
 CREATE TABLE IF NOT EXISTS validation_gates (
   id INTEGER PRIMARY KEY AUTOINCREMENT, signal_id INTEGER, gate_name TEXT,
   passed INTEGER NOT NULL, value TEXT, detail TEXT,
@@ -85,7 +96,11 @@ CREATE TABLE IF NOT EXISTS trades (
   strategy_id TEXT, category TEXT, league TEXT,
   status TEXT, entry_reason TEXT, exit_reason TEXT,
   placed_at REAL, settled_at REAL, outcome TEXT, pnl_usd REAL,
-  kalshi_order_id TEXT, source TEXT DEFAULT 'kalshi_demo');
+  kalshi_order_id TEXT, source TEXT DEFAULT 'kalshi_demo',
+  -- Estimated taker fee charged at settlement (v2). pnl_usd remains the
+  -- gross settlement value for backward compatibility; net demo PnL is
+  -- pnl_usd - fee_usd. NULL on rows settled before v2 (fee unrecorded).
+  fee_usd REAL);
 CREATE TABLE IF NOT EXISTS ledger (
   seq INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL NOT NULL, kind TEXT NOT NULL,
   payload TEXT NOT NULL, prev_hash TEXT NOT NULL, entry_hash TEXT NOT NULL UNIQUE);
@@ -156,6 +171,39 @@ def _migrate(conn) -> None:
     sim_cols = {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}
     if sim_cols and "estimator_c_home_win" not in sim_cols:
         conn.execute("ALTER TABLE simulations ADD COLUMN estimator_c_home_win REAL")
+    # v2 (2026-12-30): probability-independence + fee columns. Additive and
+    # nullable only — existing rows keep NULL independence fields and are
+    # labelled legacy_p_final_only by consumers, never back-filled with
+    # invented values. Read-only consumers must probe via table_columns().
+    sig_cols = {r[1] for r in conn.execute("PRAGMA table_info(signals)")}
+    for col, ddl in (("independent_prob", "REAL"), ("blended_prob", "REAL"),
+                     ("prob_kind", "TEXT")):
+        if sig_cols and col not in sig_cols:
+            conn.execute(f"ALTER TABLE signals ADD COLUMN {col} {ddl}")
+    tr_cols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
+    if tr_cols and "fee_usd" not in tr_cols:
+        conn.execute("ALTER TABLE trades ADD COLUMN fee_usd REAL")
+    # Settlement idempotency backstop: at most one settlements row per trade.
+    # Creation fails (and is skipped, not fatal) on a legacy DB that already
+    # contains duplicate settlement rows — reconciliation reports those
+    # instead of connect() crashing on them.
+    try:
+        conn.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_settlements_trade_id "
+            "ON settlements(trade_id)")
+    except sqlite3.Error:
+        pass
+
+
+def table_columns(conn, table: str) -> set[str]:
+    """Column names of ``table`` (empty set if the table does not exist).
+
+    Read-only consumers use this to probe for v2 columns before SELECTing
+    them, so reporting against a pre-v2 committed DB snapshot (opened
+    ``mode=ro``, never migrated) degrades to the legacy columns instead of
+    raising OperationalError.
+    """
+    return {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}
 
 
 def connect(db_path: str | Path) -> sqlite3.Connection:

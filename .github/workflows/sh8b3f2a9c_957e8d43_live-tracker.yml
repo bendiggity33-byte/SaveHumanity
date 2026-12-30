@@ -5,6 +5,9 @@ on:
     - cron: "*/15 * * * *"  # every 15 min (GitHub minimum granularity)
 permissions:
   contents: write
+concurrency:
+  group: "sh8b3f2a9c_957e8d43_live-tracker-write"
+  cancel-in-progress: false
 jobs:
   track:
     runs-on: ubuntu-latest

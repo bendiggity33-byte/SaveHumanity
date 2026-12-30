@@ -9,6 +9,23 @@ import time
 from .ledger import append_entry
 
 
+def _settlement_fee(price: float, contracts: int) -> float:
+    """Estimated Kalshi taker fee (ceil to whole cents, published schedule
+    shape) recorded at settlement. ESTIMATE: the exchange-charged fee on a
+    filled demo order can only be confirmed from the fills API, which the
+    sandbox cannot reach — reconciliation labels it as such."""
+    import math as _math
+    if price <= 0 or price >= 1 or contracts <= 0:
+        return 0.0
+    raw = 0.07 * contracts * price * (1.0 - price)
+    return round(_math.ceil(raw * 100.0) / 100.0, 2) if raw > 0 else 0.0
+
+
+def _has_fee_col(conn) -> bool:
+    from .db import table_columns
+    return "fee_usd" in table_columns(conn, "trades")
+
+
 def was_order_sent(trade) -> bool:
     """Settle-only-if-sent (#109, defense in depth).
 
@@ -75,14 +92,25 @@ def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
             continue
         contracts = int(t["contracts"] or 0)
         price = float(t["price_usd"] or 0)
-        # payout: $1/contract if won; cost basis = price*contracts
+        # payout: $1/contract if won; cost basis = price*contracts.
+        # pnl_usd stays GROSS (backward compat); the estimated taker fee is
+        # recorded separately in fee_usd so net demo ROI is computable
+        # without rewriting settled history (2026-12-30 accounting fix).
         pnl = ((1.0 - price) * contracts) if won else (-price * contracts)
         outcome = "win" if won else "loss"
-        conn.execute("UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
-                     "exit_reason=? WHERE id=?",
-                     (now_ts, outcome, round(pnl, 2),
-                      f"settled from verified final {g['away_team']} {g['away_score']} @ {g['home_team']} {g['home_score']}",
-                      t["id"]))
+        fee_usd = _settlement_fee(price, contracts)
+        # Idempotency guard (P2): the UPDATE only lands while the trade is
+        # still open/unsettled. A racing cycle that already settled this
+        # trade makes rowcount 0 and we insert NO settlement/ledger row —
+        # previously two overlapping cycles could double-book one trade.
+        cur = conn.execute(
+            "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, fee_usd=?, "
+            "exit_reason=? WHERE id=? AND pnl_usd IS NULL AND " + open_status_sql("status"),
+            (now_ts, outcome, round(pnl, 2), fee_usd if _has_fee_col(conn) else None,
+             f"settled from verified final {g['away_team']} {g['away_score']} @ {g['home_team']} {g['home_score']}",
+             t["id"], *OPEN_TRADE_STATUSES))
+        if cur.rowcount != 1:
+            continue
         conn.execute("INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) "
                      "VALUES(?,?,?,?,?,?)",
                      (t["id"], game_id, now_ts, g["source"], outcome, round(pnl, 2)))
@@ -218,11 +246,17 @@ def reconcile_resolved_markets(conn, *, settle_weather: bool = False,
             wx_res = "yes" if wx_eval["outcome_yes"] else "no"
             if wx_res == res:
                 outcome = "win" if won else "loss"
-                conn.execute(
-                    "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, exit_reason=? WHERE id=?",
+                # Same idempotency guard as settle_ready_trades: only an
+                # still-open, unsettled trade can be booked here.
+                _cur = conn.execute(
+                    "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, fee_usd=?, exit_reason=? "
+                    "WHERE id=? AND pnl_usd IS NULL",
                     (now_ts, outcome, cf_pnl,
+                     _settlement_fee(price, contracts) if _has_fee_col(conn) else None,
                      f"settled from Kalshi resolution={res} + Tier-A weather actual={wx_eval['actual_value']} ({wx_eval['actual_source']})",
                      t["id"]))
+                if _cur.rowcount != 1:
+                    continue
                 conn.execute(
                     "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) VALUES(?,?,?,?,?,?)",
                     (t["id"], None, now_ts, f"kalshi+{wx_eval['actual_source']}", outcome, cf_pnl))

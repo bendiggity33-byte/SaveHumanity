@@ -15,6 +15,38 @@ frozen session packs, and why the DB is committed), [`SECURITY.md`](SECURITY.md)
 [`CONTRIBUTING.md`](CONTRIBUTING.md) (run the suite, regenerate ROI artefacts
 on drift). Latest review: [`docs/REVIEW_2026-12-29_arena99fbdecd.md`](docs/REVIEW_2026-12-29_arena99fbdecd.md).
 
+## 2026-12-30 session arena/5a241b77 — **probability independence, three ROI books, clustered stats**
+
+**Start here for current numbers:** [`reports/AUTHORITATIVE_RESEARCH.md`](reports/AUTHORITATIVE_RESEARCH.md)
+(one read-only recompute from the canonical DB; older session figures below
+are dated history). [`docs/CHECKPOINT_2026-12-30_arena5a241b77.md`](docs/CHECKPOINT_2026-12-30_arena5a241b77.md)
+has the full audit trail. Verified on the committed DB:
+
+- **Three ROI books, never blended** (`savehumanity/reconciliation.py`): ACTUAL
+  demo account **+$5.20 net on $14.71 (n=5 trades, 4 events — no statistical
+  meaning)**; COUNTERFACTUAL signals **−$1.65 on $32.65, ROI −5.1% (63 signals,
+  only 16 unique events)**; BACKTEST emitting config n=2. 13 discrepancies
+  enumerated: 8 trades open after resolution, 3 hedged events, 2 duplicate
+  opens; open sent exposure $92.22.
+- **Probability independence** (`savehumanity/probability_audit.py`, schema v2):
+  `signals.model_prob` historically stored the market-anchored *blend* while
+  being scored as an independent prediction. Emitters now persist
+  `independent_prob` / `blended_prob` / `prob_kind` separately (legacy rows
+  labelled contaminated, never back-filled). On identical resolved outcomes
+  the blended final's paired ΔBrier vs market is −0.005 with event-cluster
+  95% CI [−0.050, +0.034] — **includes zero: no demonstrated edge**. Estimators
+  A/B/C score n=0 on legacy data (slate signals never persisted structured
+  sims; fixed going forward).
+- **Event-clustered inference** (`savehumanity/stats_cluster.py`): 63 resolved
+  signals = 16 events, so per-signal tests overstate precision ~4×. The
+  realized gate tournament (k=1..10, scored on outcomes — not model-implied
+  EV) finds gate count does not discriminate on this sample; the 75%
+  threshold is unchanged pending more resolved events. Slate signals buy
+  both legs of each game, so counterfactual ROI ≈ −(fees+spread).
+- **Automation:** `-X ours` DB-merge shortcuts removed from all workflows
+  (rebase-or-fail-loud), per-workflow concurrency added where missing, and
+  `ci.yml` now gates pull requests via head-SHA checkout.
+
 ## 2026-12-29 session arena/214a4f89 — **ROI you can read in 60 seconds, and reproduce**
 
 The ask was to make the ROI analysis simple to understand, reproducible, and to rank the

@@ -343,36 +343,67 @@ def category_readiness(conn) -> list[dict]:
     return sorted(out.values(), key=lambda c: (-c["settled_markets"], c["category"]))
 
 
+def _model_prob_for_calibration(row: dict):
+    """(prob, source) for calibration: the INDEPENDENT pre-blend estimate
+    when the row carries one (v2 columns), else legacy model_prob.
+
+    Legacy model_prob on moneyline/slate rows is the market-anchored BLEND
+    (2026-12-30 audit): scoring it as "the model" partly compares the
+    market to itself. Rows without independent_prob are therefore labelled
+    source='legacy_model_prob_blended_CONTAMINATED' so every printed
+    calibration number carries its provenance.
+    """
+    if row.get("independent_prob") is not None:
+        return float(row["independent_prob"]), "independent_prob"
+    if row.get("model_prob") is not None:
+        return float(row["model_prob"]), "legacy_model_prob_blended_CONTAMINATED"
+    return None, None
+
+
 def calibration(rows: list[dict]) -> dict:
     """Did the model beat the price? Model vs market vs what actually happened.
 
     ``edge_vs_market`` is the honest bottom line: realized win rate minus the
     mean market-implied probability at signal time. Positive means the model
     found real disagreement with the price and was right about it.
+
+    The model side uses ``independent_prob`` when present (v2); legacy rows
+    fall back to blended ``model_prob`` and are counted in
+    ``prob_source_counts`` as contaminated — on a snapshot DB with no v2
+    rows the numbers are unchanged, only honestly labelled.
     """
-    usable = [r for r in rows if r.get("model_prob") is not None and r.get("won") is not None]
+    usable = [r for r in rows if r.get("won") is not None
+              and _model_prob_for_calibration(r)[0] is not None]
     if not usable:
         return {"n": 0, "mean_model_prob": None, "mean_market_prob": None,
                 "realized_win_rate": None, "brier_model": None, "brier_market": None,
                 "logloss_model": None, "logloss_market": None, "edge_vs_market": None,
-                "model_beat_market": None}
+                "model_beat_market": None, "prob_source_counts": {}}
     ys = [1.0 if r["won"] else 0.0 for r in usable]
+    model_ps = [_model_prob_for_calibration(r)[0] for r in usable]
+    source_counts: dict[str, int] = {}
+    for r in usable:
+        source_counts[_model_prob_for_calibration(r)[1]] = \
+            source_counts.get(_model_prob_for_calibration(r)[1], 0) + 1
     mp = [min(0.999, max(0.001, float(r["market_prob"]))) if r.get("market_prob") is not None
           else None for r in usable]
-    paired = [(float(r["model_prob"]), m, y) for r, m, y in zip(usable, mp, ys)
+    paired = [(p, m, y) for p, m, y in zip(model_ps, mp, ys)
               if m is not None]
     n = len(usable)
-    mean_model = sum(float(r["model_prob"]) for r in usable) / n
+    mean_model = sum(model_ps) / n
     realized = sum(ys) / n
-    brier_model = sum((float(r["model_prob"]) - y) ** 2 for r, y in zip(usable, ys)) / n
-    ll_model = -sum(y * math.log(min(0.999, max(0.001, float(r["model_prob"]))))
-                    + (1 - y) * math.log(1 - min(0.999, max(0.001, float(r["model_prob"]))))
-                    for r, y in zip(usable, ys)) / n
+    brier_model = sum((p - y) ** 2 for p, y in zip(model_ps, ys)) / n
+    ll_model = -sum(y * math.log(min(0.999, max(0.001, p)))
+                   + (1 - y) * math.log(1 - min(0.999, max(0.001, p)))
+                   for p, y in zip(model_ps, ys)) / n
     out = {"n": n, "mean_model_prob": round(mean_model, 4),
            "mean_market_prob": None, "realized_win_rate": round(realized, 4),
            "brier_model": round(brier_model, 4), "brier_market": None,
            "logloss_model": round(ll_model, 4), "logloss_market": None,
-           "edge_vs_market": None, "model_beat_market": None}
+           "edge_vs_market": None, "model_beat_market": None,
+           "prob_source_counts": source_counts,
+           "model_prob_contaminated": source_counts.get(
+               "legacy_model_prob_blended_CONTAMINATED", 0) > 0}
     if not paired:
         return out
     k = len(paired)
@@ -397,10 +428,11 @@ def load_universe(conn) -> list[dict]:
     """Every stored signal with canonical gates, category and league."""
     sigs = load_signals(conn)
     market_meta = {}
-    for r in conn.execute("SELECT ticker, category, series_ticker, close_time FROM markets"):
+    for r in conn.execute("SELECT ticker, category, series_ticker, close_time, event_ticker FROM markets"):
         market_meta[r["ticker"]] = {"category": r["category"],
                                     "series_ticker": r["series_ticker"],
-                                    "close_time": r["close_time"]}
+                                    "close_time": r["close_time"],
+                                    "event_ticker": r["event_ticker"]}
     game_league = {}
     for r in conn.execute("SELECT game_id, league, source FROM games"):
         game_league[r["game_id"]] = {"league": r["league"], "game_source": r["source"]}
@@ -412,6 +444,7 @@ def load_universe(conn) -> list[dict]:
         row = dict(s)
         row.update({
             "category": meta.get("category") or game.get("league") or "UNKNOWN",
+            "event_ticker": meta.get("event_ticker"),
             "series_ticker": meta.get("series_ticker"),
             "close_time": meta.get("close_time"),
             "league": game.get("league"),

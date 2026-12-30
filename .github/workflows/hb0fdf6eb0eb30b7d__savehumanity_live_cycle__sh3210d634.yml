@@ -102,7 +102,11 @@ jobs:
             if git push; then echo "pushed"; else
               for attempt in 1 2 3 4 5; do
                 sleep 10
-                git pull --no-rebase --no-edit -X ours origin "${GITHUB_REF_NAME}" || true
+                if ! git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; then
+                  git rebase --abort 2>/dev/null || true
+                  echo "::error::rebase conflict (binary DB) — failing loud instead of discarding remote commits via an ours-merge shortcut (removed 2026-12-30, arena/5a241b77). The next scheduled cycle redoes this work from the latest DB; no research update is silently lost."
+                  exit 1
+                fi
                 git push && break || echo "push retry $attempt failed"
               done
             fi

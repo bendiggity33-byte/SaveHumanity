@@ -1,0 +1,320 @@
+{
+  "by_category": [
+    {
+      "category": "NBA",
+      "independent": {
+        "accuracy": null,
+        "brier": null,
+        "ece": null,
+        "logloss": null,
+        "mean_pred": null,
+        "n": 0,
+        "n_events": 0,
+        "realized": null,
+        "source": "independent_model"
+      },
+      "market": {
+        "accuracy": 0.6825,
+        "bins": [
+          {
+            "hi": 0.1,
+            "lo": 0.0,
+            "mean_pred": 0.0,
+            "n": 1,
+            "obs_rate": 0.0
+          },
+          {
+            "hi": 0.2,
+            "lo": 0.1,
+            "mean_pred": 0.19,
+            "n": 1,
+            "obs_rate": 0.0
+          },
+          {
+            "hi": 0.3,
+            "lo": 0.2,
+            "mean_pred": 0.2509,
+            "n": 11,
+            "obs_rate": 0.2727
+          },
+          {
+            "hi": 0.4,
+            "lo": 0.3,
+            "mean_pred": 0.351,
+            "n": 10,
+            "obs_rate": 0.5
+          },
+          {
+            "hi": 0.5,
+            "lo": 0.4,
+            "mean_pred": 0.4089,
+            "n": 9,
+            "obs_rate": 0.2222
+          },
+          {
+            "hi": 0.6,
+            "lo": 0.5,
+            "mean_pred": 0.566,
+            "n": 10,
+            "obs_rate": 0.8
+          },
+          {
+            "hi": 0.7,
+            "lo": 0.6,
+            "mean_pred": 0.6367,
+            "n": 9,
+            "obs_rate": 0.4444
+          },
+          {
+            "hi": 0.8,
+            "lo": 0.7,
+            "mean_pred": 0.7325,
+            "n": 12,
+            "obs_rate": 0.75
+          }
+        ],
+        "brier": 0.21207,
+        "ece": 0.12508,
+        "logloss": 0.60891,
+        "mean_pred": 0.4813,
+        "n": 63,
+        "n_events": 16,
+        "realized": 0.4921,
+        "source": "market_prob"
+      },
+      "n": 63,
+      "n_events": 16
+    }
+  ],
+  "counters": {
+    "lookahead_excluded": 0,
+    "no_resolution": 288,
+    "signals_total": 351,
+    "sim_after_signal_only": 0,
+    "sim_asof_missing": 63,
+    "unparseable_evidence_ts_kept": 0
+  },
+  "generated_from": "data/savehumanity.db",
+  "has_v2_columns": false,
+  "independent_brier_cluster_summary": {
+    "cluster_se": null,
+    "design_effect": null,
+    "effective_n": 0,
+    "mean": null,
+    "n": 0,
+    "n_clusters": 0,
+    "naive_se": null
+  },
+  "n_resolved_signals": 63,
+  "n_unique_events": 16,
+  "paired_vs_market": {
+    "blended_final": {
+      "beats_market_ci_excludes_zero": false,
+      "ci_high": 0.03392,
+      "ci_low": -0.050143,
+      "mean_brier_diff": -0.005196,
+      "n": 63,
+      "n_events": 16,
+      "source": "blended_final"
+    },
+    "estimator_a": {
+      "beats_market_ci_excludes_zero": null,
+      "ci_high": null,
+      "ci_low": null,
+      "mean_brier_diff": null,
+      "n": 0,
+      "n_events": 0,
+      "source": "estimator_a"
+    },
+    "estimator_b": {
+      "beats_market_ci_excludes_zero": null,
+      "ci_high": null,
+      "ci_low": null,
+      "mean_brier_diff": null,
+      "n": 0,
+      "n_events": 0,
+      "source": "estimator_b"
+    },
+    "estimator_c": {
+      "beats_market_ci_excludes_zero": null,
+      "ci_high": null,
+      "ci_low": null,
+      "mean_brier_diff": null,
+      "n": 0,
+      "n_events": 0,
+      "source": "estimator_c"
+    },
+    "independent_model": {
+      "beats_market_ci_excludes_zero": null,
+      "ci_high": null,
+      "ci_low": null,
+      "mean_brier_diff": null,
+      "n": 0,
+      "n_events": 0,
+      "source": "independent_model"
+    }
+  },
+  "scores": {
+    "blended_final": {
+      "accuracy": 0.6667,
+      "bins": [
+        {
+          "hi": 0.3,
+          "lo": 0.2,
+          "mean_pred": 0.2607,
+          "n": 1,
+          "obs_rate": 0.0
+        },
+        {
+          "hi": 0.4,
+          "lo": 0.3,
+          "mean_pred": 0.3586,
+          "n": 13,
+          "obs_rate": 0.0
+        },
+        {
+          "hi": 0.5,
+          "lo": 0.4,
+          "mean_pred": 0.4394,
+          "n": 19,
+          "obs_rate": 0.5789
+        },
+        {
+          "hi": 0.6,
+          "lo": 0.5,
+          "mean_pred": 0.5634,
+          "n": 21,
+          "obs_rate": 0.5238
+        },
+        {
+          "hi": 0.7,
+          "lo": 0.6,
+          "mean_pred": 0.6442,
+          "n": 9,
+          "obs_rate": 1.0
+        }
+      ],
+      "brier": 0.20688,
+      "ece": 0.18426,
+      "logloss": 0.60409,
+      "mean_pred": 0.4905,
+      "n": 63,
+      "n_events": 16,
+      "realized": 0.4921,
+      "source": "blended_final"
+    },
+    "estimator_a": {
+      "accuracy": null,
+      "brier": null,
+      "ece": null,
+      "logloss": null,
+      "mean_pred": null,
+      "n": 0,
+      "n_events": 0,
+      "realized": null,
+      "source": "estimator_a"
+    },
+    "estimator_b": {
+      "accuracy": null,
+      "brier": null,
+      "ece": null,
+      "logloss": null,
+      "mean_pred": null,
+      "n": 0,
+      "n_events": 0,
+      "realized": null,
+      "source": "estimator_b"
+    },
+    "estimator_c": {
+      "accuracy": null,
+      "brier": null,
+      "ece": null,
+      "logloss": null,
+      "mean_pred": null,
+      "n": 0,
+      "n_events": 0,
+      "realized": null,
+      "source": "estimator_c"
+    },
+    "independent_model": {
+      "accuracy": null,
+      "brier": null,
+      "ece": null,
+      "logloss": null,
+      "mean_pred": null,
+      "n": 0,
+      "n_events": 0,
+      "realized": null,
+      "source": "independent_model"
+    },
+    "market_prob": {
+      "accuracy": 0.6825,
+      "bins": [
+        {
+          "hi": 0.1,
+          "lo": 0.0,
+          "mean_pred": 0.0,
+          "n": 1,
+          "obs_rate": 0.0
+        },
+        {
+          "hi": 0.2,
+          "lo": 0.1,
+          "mean_pred": 0.19,
+          "n": 1,
+          "obs_rate": 0.0
+        },
+        {
+          "hi": 0.3,
+          "lo": 0.2,
+          "mean_pred": 0.2509,
+          "n": 11,
+          "obs_rate": 0.2727
+        },
+        {
+          "hi": 0.4,
+          "lo": 0.3,
+          "mean_pred": 0.351,
+          "n": 10,
+          "obs_rate": 0.5
+        },
+        {
+          "hi": 0.5,
+          "lo": 0.4,
+          "mean_pred": 0.4089,
+          "n": 9,
+          "obs_rate": 0.2222
+        },
+        {
+          "hi": 0.6,
+          "lo": 0.5,
+          "mean_pred": 0.566,
+          "n": 10,
+          "obs_rate": 0.8
+        },
+        {
+          "hi": 0.7,
+          "lo": 0.6,
+          "mean_pred": 0.6367,
+          "n": 9,
+          "obs_rate": 0.4444
+        },
+        {
+          "hi": 0.8,
+          "lo": 0.7,
+          "mean_pred": 0.7325,
+          "n": 12,
+          "obs_rate": 0.75
+        }
+      ],
+      "brier": 0.21207,
+      "ece": 0.12508,
+      "logloss": 0.60891,
+      "mean_pred": 0.4813,
+      "n": 63,
+      "n_events": 16,
+      "realized": 0.4921,
+      "source": "market_prob"
+    }
+  }
+}

@@ -223,10 +223,15 @@ def load_signals(conn) -> list[dict]:
     disagreement (simulations join preferred, gate value fallback), and a
     mark-to-market held-side price from the latest usable market quote."""
     from .price_tracker import usable_yes_price
+    # v2 independence columns are probed, not assumed: reporting against a
+    # pre-v2 snapshot DB (mode=ro, never migrated) must degrade gracefully.
+    from .db import table_columns
+    _cols = table_columns(conn, "signals")
+    _extra = ", independent_prob, blended_prob, prob_kind" if "independent_prob" in _cols else ""
     sigs = conn.execute(
         "SELECT id, ts, game_id, ticker, strategy_id, side, model_prob, "
-        "market_prob, price_usd, ev_per_contract, units, decision FROM signals "
-        "ORDER BY id").fetchall()
+        "market_prob, price_usd, ev_per_contract, units, decision" + _extra +
+        " FROM signals ORDER BY id").fetchall()
     markets = {r["ticker"]: r for r in conn.execute(
         "SELECT ticker, yes_bid, yes_ask, yes_mid, last_price FROM markets").fetchall()}
     sims: dict[str, list] = {}

@@ -6,6 +6,9 @@ on:
     - cron: "17 6 * * *"
 permissions:
   contents: write
+concurrency:
+  group: "kalshi_demo_auth_check__she802f936cbd607fd-write"
+  cancel-in-progress: false
 jobs:
   auth-check:
     runs-on: ubuntu-latest

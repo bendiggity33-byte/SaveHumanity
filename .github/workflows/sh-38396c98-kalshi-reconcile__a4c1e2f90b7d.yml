@@ -14,6 +14,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: "sh-38396c98-kalshi-reconcile__a4c1e2f90b7d-write"
+  cancel-in-progress: false
 jobs:
   reconcile:
     runs-on: ubuntu-latest
