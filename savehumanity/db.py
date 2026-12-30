@@ -302,13 +302,69 @@ def checkpoint_db(db_path: str | Path, dest_path: str | Path) -> dict:
 
 
 def connect(db_path: str | Path) -> sqlite3.Connection:
-    conn = sqlite3.connect(str(db_path))
+    """Open a read-write connection with concurrency-safe settings.
+
+    busy_timeout=30s — a concurrent writer makes the connection WAIT
+    instead of raising SQLITE_BUSY instantly (the documented push-race
+    issue made reads fail when a scheduled writer held the lock).
+    Default isolation level is preserved for backward compatibility;
+    new multi-statement write paths should use :func:`immediate_tx`.
+    """
+    conn = sqlite3.connect(str(db_path), timeout=30)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA busy_timeout=30000")
     conn.executescript(SCHEMA)
     _migrate(conn)
     conn.execute("INSERT OR REPLACE INTO meta(key,value) VALUES('schema_version',?)",
                  (str(SCHEMA_VERSION),))
     conn.commit()
+    return conn
+
+
+from contextlib import contextmanager  # noqa: E402  (kept near connect for discoverability)
+
+
+@contextmanager
+def immediate_tx(conn: sqlite3.Connection):
+    """Explicit write transaction with BEGIN IMMEDIATE (opt-in for new code).
+
+    Acquires the SQLite write lock UPFRONT (not at first write), so two
+    concurrent writers cannot both read-then-write and deadlock on lock
+    upgrade. All statements inside the block run in one atomic transaction;
+    any exception rolls back.
+
+    NOTE: requires a connection opened with ``isolation_level=None``
+    (autocommit). For connections opened by :func:`connect` (default
+    isolation), use the existing ``conn.commit()`` pattern or open a
+    dedicated autocommit connection via :func:`connect_autocommit`.
+
+    Usage::
+
+        conn = connect_autocommit(db_path)
+        with immediate_tx(conn):
+            conn.execute("UPDATE trades SET status='settled' WHERE id=?", (tid,))
+            conn.execute("INSERT INTO settlements(...) VALUES(...)")
+    """
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        yield conn
+    except Exception:
+        conn.execute("ROLLBACK")
+        raise
+    else:
+        conn.execute("COMMIT")
+
+
+def connect_autocommit(db_path: str | Path) -> sqlite3.Connection:
+    """Open an autocommit connection for use with :func:`immediate_tx`.
+
+    Use this for new multi-statement write paths that need BEGIN IMMEDIATE
+    semantics. Existing code using :func:`connect` keeps its default
+    isolation level and explicit ``conn.commit()`` calls.
+    """
+    conn = sqlite3.connect(str(db_path), isolation_level=None, timeout=30)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA busy_timeout=30000")
     return conn
 
 
