@@ -1,4 +1,4 @@
 # sh_dcdc714b — persistent WS tracker dependencies
 websockets>=13
 cryptography>=42
-pytest>=8.0
+pytest>=9.2.0
