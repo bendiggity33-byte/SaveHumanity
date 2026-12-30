@@ -572,18 +572,29 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
                             count=plan["contracts"],
                             yes_price_cents=plan["limit_cents"], client_order_id=coid)
                         oid = (resp.get("order") or {}).get("order_id", "")
+                        # Priority 1: this path hardcoded status='resting'
+                        # and discarded the exchange answer — record the
+                        # real status and confirmed fill quantity instead.
+                        from .order_lifecycle import order_fill_contracts as _ofc3
+                        _ord = (resp.get("order") or {})
+                        _st = str(_ord.get("status") or "resting").lower()
+                        _filled = _ofc3(resp)
+                        if _filled is None and _st in ("executed", "filled"):
+                            _filled = float(plan["contracts"])
                         conn.execute(
                             """INSERT INTO trades (signal_id, client_order_id, ticker, side,
                                contracts, price_usd, units, strategy_id, category, status,
-                               entry_reason, placed_at, kalshi_order_id, source)
-                               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                               entry_reason, placed_at, kalshi_order_id, source,
+                               filled_contracts, avg_fill_price_usd)
+                               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                             (c["signal_id"], coid, ticker, evd["side"], plan["contracts"],
                              plan["limit_price_usd"], evd["sizing"]["units"], STRATEGY_ID,
-                             categorize(ticker, cfg), "resting",
+                             categorize(ticker, cfg), _st,
                              f"gates {dec['n_pass']}/10; {dec['reason']}; "
                              f"EV=${evd['ev_usd']:.4f}/contract; {evd['sizing']['reason']}; "
                              f"seconds_to_close={seconds_to_close(c.get('close_time'), now_ts)}",
-                             now_ts, oid, "kalshi_demo"))
+                             now_ts, oid, "kalshi_demo",
+                             _filled, plan["limit_price_usd"] if _filled else None))
                         conn.commit()
                         summary["orders_placed"] += 1
                     except Exception as exc:  # noqa: BLE001

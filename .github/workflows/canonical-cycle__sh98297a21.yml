@@ -53,7 +53,11 @@ jobs:
         run: pip install --no-cache-dir -r requirements.txt
 
       - name: Tests (canonical suite, offline)
-        run: python3 -m pytest tests -q 2>&1 | tail -5
+        # Priority 3 (session arena/3cc2740c): pipefail so a failing pytest
+        # cannot hide behind `tail`'s exit code 0 (was silently green).
+        run: |
+          set -o pipefail
+          python3 -m pytest tests -q 2>&1 | tail -5
 
       - name: Read-only Kalshi DEMO auth check (never trades)
         continue-on-error: true
