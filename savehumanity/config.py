@@ -265,6 +265,17 @@ class Config:
         "KXTRUMPENDORSEMENTS": "Politics", "KXMAMDANIEO": "Politics",
         "KXTRUMPVH": "Politics", "KXCOPPERD": "Commodities",
         "KXNORTHSTARSNOW": "Weather", "KXISRNLGAME": "Soccer",
+        # Sixth wave — sports expansion (session arena/145520e3, 2026-12-30;
+        # every title verified in the stored demo DB audit): PGA Tour
+        # outrights ("Masters Tournament: Brooks Koepka wins"), boxing
+        # head-to-heads ("Kazuto Ioka wins"), Premiership Rugby match
+        # winners ("Bristol Bears wins"), Serie C soccer ("Albinoleffe
+        # wins", 45 rows previously "Other"), women's ITF tennis spelled
+        # out (KXITF already covered it by prefix; explicit for clarity).
+        # MMA has NO stored series yet — it enters via Sports discovery
+        # and the UFC/MMA token heuristic in _TOKEN_CATEGORIES below.
+        "KXPGATOUR": "Golf", "KXBOXING": "Boxing",
+        "KXPREMMATCH": "Rugby", "KXSERIEC": "Soccer", "KXITFW": "Tennis",
     })
 
     @classmethod
@@ -304,6 +315,14 @@ _TOKEN_CATEGORIES = (
     ({"EARNINGS", "IPO", "COMPANY", "STOCK", "STOCKS"}, "Companies"),
     ({"OSCARS", "GRAMMY", "GRAMMYS", "EMMY", "EMMYS", "MOVIE", "BOXOFFICE",
       "SUPERBOWL", "WORLDUP"}, "Culture"),
+    # Sports tokens (session arena/145520e3): UFC/MMA is the one requested
+    # sport with no title-verified prefix yet, so its label comes from the
+    # token heuristic until a live series title wave verifies an exact
+    # prefix. BOXING/GOLF/RUGBY tokens backstop future series naming.
+    ({"UFC", "MMA"}, "MMA"),
+    ({"BOXING"}, "Boxing"),
+    ({"GOLF"}, "Golf"),
+    ({"RUGBY"}, "Rugby"),
 )
 
 
