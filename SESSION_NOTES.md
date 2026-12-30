@@ -2,6 +2,15 @@
 
 _Newest session first. `scripts/build_master_links.py` injects this file verbatim into SUPREME_MASTER_RESEARCH_LINKS.md, so session write-ups survive regeneration._
 
+## Session arena/cf88b81b-savehumanity — Non-sports category research layer (2026-12-29)
+
+- Claim: [#302](https://github.com/bendiggity33-byte/SaveHumanity/issues/302). Branch `arena/cf88b81b-savehumanity`. No orders placed; read-only DB; public GET only. Sports out of scope.
+- **Scope correction.** The claim lists companies and tech/science as in scope. Entertainment (Rotten Tomatoes ladders, KXRT) is not named and is treated as out-of-claim until the board decides. The v2 collection ran before the scope was narrowed, so its Entertainment rows are labelled out-of-claim.
+- **Overlap.** #299 lists per-category base rates with Wilson CIs. The reliability bins here use the same Wilson method. This layer measures entry-quote calibration, not base rates. Both sessions should know about this.
+- v1 (listing frame, frozen 02:43:31Z) and v2 (series frame, frozen 02:49:52Z) are both RESEARCH_ONLY in every category. Eligible: none.
+- **Diagnostics added after the v2 run (non-binding; frozen verdicts unchanged).** Rows cluster in events. Cluster bootstrap by event; zero-volume share. Entertainment's band is almost all KXRT (40 of 44 rows); its cluster CI for yes minus mid is [+0.19, +0.59], which is the opposite of longshot bias. Mentions' H-C5 falls to [-0.094, +0.035] under clustering. Companies is effectively n=2 events. About half or more of "two-sided" entries have zero traded volume.
+- **v3 prereg frozen, not run:** `strategies_prereg/PREREG_cf88b81b_category_calibration_v3_census_cluster.json`. It supersedes v1 and v2. It adds a census with no volume cap, cluster bootstrap, a traded-volume eligibility rule, and H-C6. The census and cluster rules are not implemented yet. No v3 collection before that.
+- The v1 source run ID in an earlier label was unverified and has been removed from the stored output.
 ## Session arena/2d33ae93 — ROI analysis made simple + reproducible ranking (2026-12-29)
 
 - Scope from the directive: turn the ROI analysis into something simple to understand, reproducible, and ranked by ROI. Code: [`savehumanity/roi_rank.py`](./savehumanity/roi_rank.py) · tests: [`tests/test_roi_rank.py`](./tests/test_roi_rank.py) (14 offline tests, including an export→rank→check round trip on a synthetic DB) · CI: [`.github/workflows/roi-ranking-check.yml`](./.github/workflows/roi-ranking-check.yml).

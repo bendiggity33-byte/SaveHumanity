@@ -1,0 +1,40 @@
+{
+  "prereg_id": "PREREG_cf88b81b_category_calibration_v2_series_frame",
+  "supersedes_frame_of": "PREREG_cf88b81b_category_calibration",
+  "session": "arena/cf88b81b-savehumanity",
+  "issue": "https://github.com/bendiggity33-byte/SaveHumanity/issues/302",
+  "frozen_at_utc": "2026-12-29T02:49:52Z",
+  "status": "FROZEN BEFORE THE SERIES-SCOPED COLLECTION RUN. Constants, hypotheses, eligibility rule and entry/outcome rules are IDENTICAL to v1 (PREREG_cf88b81b_category_calibration). Only the sampling frame changes. Do not edit after the first run; a new frame needs a new file.",
+  "why_v2": "v1 found 0 settled outcomes for Elections and Mentions and 4 usable Politics entries. The #280 listing is capped at 1,000,000 markets (markets_truncated=true, run log 2026-12-28) and sorted by settled volume, so Elections/Mentions series may sit beyond the cap. v2 lists settled markets per series for the non-sports categories that v1 could not evaluate.",
+  "data_sources": {
+    "series_frame": {
+      "origin": "data/category_probe/category_probe__sh41d75d7f.json (public GET snapshot, run 52198597542, 2026-12-28): top_series (up to 25 per category) for Politics, Elections, Mentions, Entertainment, Science and Technology, Companies. The Climate and Weather, Economics, Crypto, Financials and Commodities frames are NOT re-collected here (covered by v1 / #280).",
+      "limitation": "The probe keeps only the top 25 series per category, so the frame covers the largest series, not every series."
+    },
+    "listing": "GET /markets?status=settled&series_ticker={S}&limit=1000 with cursor pagination (public, unsigned).",
+    "candles": "GET /series/{S}/markets/{T}/candlesticks (then /historical/markets/{T}/candlesticks on refusal), one request per settled market with volume > 0. Period 1 min when market life <= 3.4 days, else 60 min. Entry candle = last candle ending at or before close minus horizon (15, 60, 1440 min).",
+    "candle_request_cap": 800,
+    "candle_order": "volume descending (largest settled volume first); cap and any unfetched remainder are recorded, never silently dropped",
+    "outputs": [
+      "data/category_research/nonsports_entries__cf88b81b.jsonl.gz (same schema as #280 entries file)",
+      "data/category_research/nonsports_markets__cf88b81b.jsonl.gz (same schema as #280 settled_markets file)",
+      "data/category_research/nonsports_run_log__cf88b81b.jsonl (append-only provenance: page hashes, counts, errors, truncation)"
+    ]
+  },
+  "constants_inherited_from_v1": true,
+  "hypotheses_inherited_from_v1": [
+    "H-C1",
+    "H-C2",
+    "H-C3",
+    "H-C4",
+    "H-C5"
+  ],
+  "decision_rules_inherited_from_v1": true,
+  "known_limitations": [
+    "Demo venue: demo prices may not reflect production price formation.",
+    "Top-25-series frame per category; not a census of all non-sports series.",
+    "Candle cap (800) means the largest-volume markets are sampled first; the sample is not random and survivorship is unknown.",
+    "Candle granularity differs by market life (1-min vs 60-min); H-C3 horizon comparisons are reported with granularity.",
+    "Gross of fees; Kalshi fee schedule not verified here."
+  ]
+}
