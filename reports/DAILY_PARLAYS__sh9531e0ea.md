@@ -1,6 +1,6 @@
 # DAILY PARLAYS — CLEARED LINE IN 9 OF LAST 10 — sh9531e0ea
 
-_Generated 2026-12-30T00:14:21.767437+00:00 from `players.last10_over_counts`. 60 player rows carry sample/seed provenance and are labeled below; synthetic rows can never pass the PROVENANCE hard gate, so no parlay leg from them is bet automatically._
+_Generated 2026-12-30T01:18:53.034645+00:00 from `players.last10_over_counts`. 60 player rows carry sample/seed provenance and are labeled below; synthetic rows can never pass the PROVENANCE hard gate, so no parlay leg from them is bet automatically._
 
 | League | Team | Player | Cleared >=9/10 lines | Provenance |
 |---|---|---|---|---|

@@ -2,7 +2,7 @@
 
 **Bottom line.** Across 63 signals with a verified outcome, one contract each held to settlement lost **$1.65** on **$32.65** staked — ROI **-5.1%** (win rate 49.2%, p=0.653766). No strategy has both ≥30 settled signals and a positive, statistically significant ROI — so there is no defensible "best strategy" yet, only directional hints ranked below. 160 more signal(s) are pending settlement and will enter this ranking automatically.
 
-_Generated 2026-12-30T00:59:38Z by `savehumanity/signal_roi.py` (signal-roi-v1). Inputs: `/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db` SHA-256 `de3efb5122e9cf6b…`, opened **read-only (mode=ro)**. Result fingerprint `21c2dc8ea498d416…`._
+_Generated 2026-12-30T01:18:56Z by `savehumanity/signal_roi.py` (signal-roi-v1). Inputs: `/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db` SHA-256 `4ce21e05bf26fff3…`, opened **read-only (mode=ro)**. Result fingerprint `21c2dc8ea498d416…`._
 
 ## 1. How to read this in 60 seconds
 
@@ -236,7 +236,7 @@ Every number below can be re-derived by hand from `data/roi/signal_roi_latest.cs
 
 - Input fingerprint: `935eb82c83516a5ab3fcc7d8593bbb61e4c6c122312524d348cb9793394af2ba`
 - Result fingerprint: `21c2dc8ea498d416dfcd902448f0b2422dfc35a0aa18f81f4335a601de9d920d`
-- DB SHA-256: `de3efb5122e9cf6b4c7d6898e11787bf908274755d086652cbd7a1c9fe2014f9`
+- DB SHA-256: `4ce21e05bf26fff3378a6d9eccd5ffde5451b659baa1f68b8851358614cd3e39`
 - Resolution sources in force: `resolutions, finals`
 - The analysis opens the DB **read-only**, uses no network, and has no random component, so the same signals always yield the same fingerprints.
 - `--verify` compares the two **fingerprints** (pass/fail). The DB file hash is reported too but is informational: the canonical DB gains price ticks and ledger rows between runs, so its bytes change while the ranked signals do not.
