@@ -2123,7 +2123,7 @@
     "method": "Identical resolved opportunities replayed at required-passes 1..10 of 10 (75% threshold = passes>=8 for 10-gate signals). Ranking key: second-half (out-of-sample) realized ROI when both halves have n>=10; otherwise INSUFFICIENT_OOS_SAMPLE and no config is promoted. Event-clustered bootstrap CI on mean per-signal PnL.",
     "n_resolved_signals": 141
   },
-  "generated_at": "2026-12-30T16:01:53Z",
+  "generated_at": "2026-12-30T16:14:59Z",
   "independent_vs_market_simulations": {
     "excluded_simulations_on_or_after_game_day": 0,
     "method": "Latest pre-game-day simulation per game; every probability column scored against the same resolved outcome; independent_model is the pre-market A+B blend and market_anchored is the market-blended final \u2014 reported side by side, never substituted.",
