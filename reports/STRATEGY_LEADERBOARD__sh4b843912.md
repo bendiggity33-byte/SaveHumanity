@@ -1,6 +1,6 @@
 # STRATEGY LEADERBOARD — gate-configuration tournament
 
-_Generated 2026-12-29T06:27:45Z UTC from 351 stored signals (settled demo trades: 0)._
+_Generated 2026-12-30T16:43:28Z UTC from 351 stored signals (settled demo trades: 0)._
 
 > **How to read ROI here:** with settled_n=0, counterfactual ROI is 
 > **model-implied expected ROI** at frozen model probabilities (plus a
@@ -22,31 +22,31 @@ _Generated 2026-12-29T06:27:45Z UTC from 351 stored signals (settled demo trades
 
 | Config | Bets | Stake | Model ROI | Model PnL | Mean EV/ct | MTM ROI (n) | WF |
 |---|---:|---:|---:|---:|---:|---:|:---:|
-| k5|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | 10.0% (12) | STABLE |
-| k6|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | 10.0% (12) | STABLE |
-| k7|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | 10.0% (12) | STABLE |
-| k8|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | 10.0% (12) | STABLE |
-| k9|prov+risk|ev0.0|disNone|px0.0 | 14 | $48.19 | 81.0% | $39.04 | $0.072 | 23.8% (14) | STABLE |
-| k9|prov+risk|ev0.02|disNone|px0.0 | 14 | $48.19 | 81.0% | $39.04 | $0.072 | 23.8% (14) | STABLE |
-| k9|prov+risk|ev0.03|disNone|px0.0 | 14 | $48.19 | 81.0% | $39.04 | $0.072 | 23.8% (14) | STABLE |
-| k9|none-research|ev0.0|disNone|px0.0 | 14 | $48.19 | 81.0% | $39.04 | $0.072 | 23.8% (14) | STABLE |
-| k9|none-research|ev0.02|disNone|px0.0 | 14 | $48.19 | 81.0% | $39.04 | $0.072 | 23.8% (14) | STABLE |
-| k9|none-research|ev0.03|disNone|px0.0 | 14 | $48.19 | 81.0% | $39.04 | $0.072 | 23.8% (14) | STABLE |
-| k5|prov+risk|ev0.0|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | 10.4% (23) | STABLE |
-| k5|prov+risk|ev0.02|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | 10.4% (23) | STABLE |
-| k5|prov+risk|ev0.03|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | 10.4% (23) | STABLE |
-| k6|prov+risk|ev0.0|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | 10.4% (23) | STABLE |
-| k6|prov+risk|ev0.02|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | 10.4% (23) | STABLE |
-| k6|prov+risk|ev0.03|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | 10.4% (23) | STABLE |
-| k7|prov+risk|ev0.0|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | 10.4% (23) | STABLE |
-| k7|prov+risk|ev0.02|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | 10.4% (23) | STABLE |
-| k7|prov+risk|ev0.03|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | 10.4% (23) | STABLE |
-| k8|prov+risk|ev0.0|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | 10.4% (23) | STABLE |
-| k8|prov+risk|ev0.02|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | 10.4% (23) | STABLE |
-| k8|prov+risk|ev0.03|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | 10.4% (23) | STABLE |
-| k8|none-research|ev0.05|disNone|px0.0 | 50 | $159.53 | 53.9% | $85.96 | $0.126 | 0.4% (50) | STABLE |
-| k7|none-research|ev0.05|disNone|px0.0 | 70 | $202.20 | 48.1% | $97.17 | $0.127 | -0.8% (70) | STABLE |
-| k5|none-research|ev0.05|disNone|px0.0 | 74 | $211.60 | 46.4% | $98.19 | $0.123 | -0.8% (74) | STABLE |
+| k1|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | -23.5% (12) | STABLE |
+| k2|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | -23.5% (12) | STABLE |
+| k3|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | -23.5% (12) | STABLE |
+| k4|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | -23.5% (12) | STABLE |
+| k5|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | -23.5% (12) | STABLE |
+| k6|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | -23.5% (12) | STABLE |
+| k7|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | -23.5% (12) | STABLE |
+| k8|prov+risk|ev0.05|disNone|px0.0 | 12 | $43.36 | 107.6% | $46.66 | $0.111 | -23.5% (12) | STABLE |
+| k9|prov+risk|ev0.0|disNone|px0.0 | 14 | $48.19 | 81.0% | $39.04 | $0.072 | -4.9% (14) | STABLE |
+| k9|prov+risk|ev0.02|disNone|px0.0 | 14 | $48.19 | 81.0% | $39.04 | $0.072 | -4.9% (14) | STABLE |
+| k9|prov+risk|ev0.03|disNone|px0.0 | 14 | $48.19 | 81.0% | $39.04 | $0.072 | -4.9% (14) | STABLE |
+| k9|none-research|ev0.0|disNone|px0.0 | 14 | $48.19 | 81.0% | $39.04 | $0.072 | -4.9% (14) | STABLE |
+| k9|none-research|ev0.02|disNone|px0.0 | 14 | $48.19 | 81.0% | $39.04 | $0.072 | -4.9% (14) | STABLE |
+| k9|none-research|ev0.03|disNone|px0.0 | 14 | $48.19 | 81.0% | $39.04 | $0.072 | -4.9% (14) | STABLE |
+| k1|prov+risk|ev0.0|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | -27.3% (23) | STABLE |
+| k1|prov+risk|ev0.02|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | -27.3% (23) | STABLE |
+| k1|prov+risk|ev0.03|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | -27.3% (23) | STABLE |
+| k2|prov+risk|ev0.0|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | -27.3% (23) | STABLE |
+| k2|prov+risk|ev0.02|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | -27.3% (23) | STABLE |
+| k2|prov+risk|ev0.03|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | -27.3% (23) | STABLE |
+| k3|prov+risk|ev0.0|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | -27.3% (23) | STABLE |
+| k3|prov+risk|ev0.02|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | -27.3% (23) | STABLE |
+| k3|prov+risk|ev0.03|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | -27.3% (23) | STABLE |
+| k4|prov+risk|ev0.0|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | -27.3% (23) | STABLE |
+| k4|prov+risk|ev0.02|disNone|px0.0 | 23 | $91.90 | 58.4% | $53.66 | $0.076 | -27.3% (23) | STABLE |
 
 ## Gate funnel (stored pass rates)
 
@@ -88,8 +88,8 @@ looser threshold — see gate_counterfactual repairs in validation.py.
 
 | Strategy | Settled | Closed | Resting/Exec | Realized cost $ | Realized PnL $ | Realized ROI |
 |---|---:|---:|---:|---:|---:|---:|
-| SH-STRAT-005-market-slate-neutral-fullgame-v2 | 0 | 1 | 8 | 4.90 | 8.96 | 182.9% |
-| SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0 | 2 | 8 | 4.84 | -0.59 | -12.2% |
-| SH-9531E0EA-integrated-cycle-v1 | 0 | 2 | 5 | 4.97 | -2.42 | -48.7% |
+| SH-STRAT-005-market-slate-neutral-fullgame-v2 | 0 | 1 | 8 | 5.12 | 8.74 | 170.7% |
+| SH-STRAT-005-market-slate-neutral-fullgame-v1 | 0 | 2 | 8 | 5.11 | -0.86 | -16.8% |
+| SH-9531E0EA-integrated-cycle-v1 | 0 | 2 | 11 | 5.20 | -2.65 | -51.0% |
 
 _Counterfactual replay of stored signals under candidate gate configurations with real 1-unit staking. Ranking ROI is MODEL-IMPLIED expected ROI (frozen model probs), not realized; settled_n is reported separately and is the only ground truth._

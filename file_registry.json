@@ -647,11 +647,11 @@
       "unique_id": "sh-8985439d0367c448"
     },
     {
-      "bytes": 2413,
+      "bytes": 5211,
       "logical_name": "AGENT_COORDINATION.md",
       "path": "AGENT_COORDINATION.md",
-      "sha256": "ec16f9d65ac3a9a935df9fa78433324eaddf38162ddf42f73aa0e9f1262834bd",
-      "unique_id": "sh-ec16f9d65ac3a9a9"
+      "sha256": "7d490097a149fdf2a6311048d83757c791a4e3985f1a3b071324c59c80c29c40",
+      "unique_id": "sh-7d490097a149fdf2"
     },
     {
       "bytes": 1966,
@@ -11042,11 +11042,11 @@
       "unique_id": "sh-5e4c1f4b09ab3b5f"
     },
     {
-      "bytes": 380842,
+      "bytes": 629973,
       "logical_name": "data/strategy_leaderboard__sh4b843912.json",
       "path": "data/strategy_leaderboard__sh4b843912.json",
-      "sha256": "91f503a3d7d4abe1dfee447b4895aa67d9eeac75f9be0c7afdc864f556815806",
-      "unique_id": "sh-91f503a3d7d4abe1"
+      "sha256": "08748f66b89236622c501025e087cc922dbe9cad398c7d1f4d70c4e570c0d92c",
+      "unique_id": "sh-08748f66b8923662"
     },
     {
       "bytes": 401,
@@ -12162,11 +12162,11 @@
       "unique_id": "sh-e594752d45a83245"
     },
     {
-      "bytes": 5815,
+      "bytes": 5825,
       "logical_name": "reports/STRATEGY_LEADERBOARD__sh4b843912.md",
       "path": "reports/STRATEGY_LEADERBOARD__sh4b843912.md",
-      "sha256": "477aba605fc5352e25639875c460dd5794469c9581fb12e18e70123fa86545d1",
-      "unique_id": "sh-477aba605fc5352e"
+      "sha256": "ae5039ca0a3201b754c2c1541b32b5cafe90c35032debe1bb8e478e621942575",
+      "unique_id": "sh-ae5039ca0a3201b7"
     },
     {
       "bytes": 7129,
@@ -14738,11 +14738,11 @@
       "unique_id": "sh-9f2d0d8b67c1cb2c"
     },
     {
-      "bytes": 23787,
+      "bytes": 24298,
       "logical_name": "savehumanity/gate_tournament.py",
       "path": "savehumanity/gate_tournament.py",
-      "sha256": "060b71e5cfde4153cffb52cb3a3a02f99986948f26c2d691bfae9ece9e9c18e0",
-      "unique_id": "sh-060b71e5cfde4153"
+      "sha256": "2545e0440cf6bce105dc1b26dba68338918a8b95151663f962e32142465ea552",
+      "unique_id": "sh-2545e0440cf6bce1"
     },
     {
       "bytes": 13533,
@@ -19526,11 +19526,11 @@
       "unique_id": "sh-87fd087da81d89b4"
     },
     {
-      "bytes": 9409,
+      "bytes": 9672,
       "logical_name": "tests/test_gate_tournament_deadbook__sh4b843912.py",
       "path": "tests/test_gate_tournament_deadbook__sh4b843912.py",
-      "sha256": "96099b3ed76bad4a84842ed0d3a977e79343c886ed2ae070b771f47fde71bc63",
-      "unique_id": "sh-96099b3ed76bad4a"
+      "sha256": "23f2da32a39fd994c01d964b561ba67ae66f295bd98722f8414ad981582483c9",
+      "unique_id": "sh-23f2da32a39fd994"
     },
     {
       "bytes": 5657,

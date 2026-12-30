@@ -169,14 +169,23 @@ def evaluate_config(signals: list[dict], cfg: GateConfig, base: Config) -> dict:
 
 
 def sweep_grid() -> list[GateConfig]:
-    """The full research grid: gate counts 5..10 x hard variants x EV floors
-    x disagreement caps x entry-price floors (432 configs), plus the current
-    emitting configuration named explicitly for comparison."""
+    """The full research grid: gate counts 1..10 x hard variants x EV floors
+    x disagreement caps x entry-price floors (720 configs), plus the current
+    emitting configuration named explicitly for comparison.
+
+    2026-12-30 (Priority 8): the directive requires comparing 1-10 validation
+    gates on identical opportunities; the grid previously started at k=5,
+    so the low-gate end of the curve (where every gate's marginal
+    contribution shows) was never measured. Low-k configs are RESEARCH
+    ONLY — they can never become emitting configurations unless they clear
+    the same STABLE + n>=10 eligibility as everything else, and hard gates
+    (provenance, risk_limits) stay non-droppable in the emitting path.
+    """
     grid = []
     for hard_name, hard in (("prov+risk", HARD_DEFAULT),
                             ("prov+risk+agr", HARD_WITH_AGREEMENT),
                             ("none-research", ())):
-        for k in (5, 6, 7, 8, 9, 10):
+        for k in range(1, 11):
             for min_ev in (0.0, 0.02, 0.03, 0.05):
                 for max_dis in (0.08, 0.15, None):
                     for min_px in (0.0, 0.10):

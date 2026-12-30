@@ -41,3 +41,48 @@ GitHub Projects (classic) is deprecated and this environment's `gh` has no
   is PR #29; integration owner should compare parallel implementations and merge
   one core deliberately (see comment on central board #25). Owner setup: #20.
   Live-verification tasks: #17, #23.
+
+## Session integration log (2026-12-30)
+
+- **arena/beff2644-savehumanity** (engineering+integration session, branch
+  `arena/beff2644-savehumanity`, based on main `70fdbff`): integrated the
+  three overlapping open PRs into one canonical implementation by 3-way patch
+  extraction + hand resolution (their histories share no merge-base with
+  main, so `git merge` was impossible):
+  - #416 (read-only fail-closed exchange reconciliation) — new files only;
+    its branch otherwise carried stale deletions/DB regressions and was
+    deliberately NOT taken wholesale.
+  - #420 (fill-confirmed accounting, authoritative ROI, writer
+    serialization) — applied clean; canonical decisions below.
+  - #421 (probability-basis honesty, event-clustered stats, fee-net
+    accounting, authoritative reporting) — 33 hand-resolved conflicts.
+  - Canonical decisions where the PRs differed: `pnl_usd` is NET of the
+    taker fee everywhere with gross/fees kept in v2 columns;
+    `order_lifecycle.classify_order` is the single fill-confirmation
+    authority; `event_seed(rng_seed, game_id)` is the canonical per-event
+    simulation seed (`derived_seed` kept for compatibility); `_oos_evaluation`
+    applies BOTH the look-ahead guard (#420) and per-event dedup (#421).
+  - P1: fixed the live-tracker null-`pnl` crash (runs 52781712007 /
+    52772505490) with regression tests; all five failed runs of 2026-12-30
+    traced to two root causes (the other being six stale ROI constants, now
+    pinned to an immutable fixture).
+  - P4/P5: unmasked failures in cycle.yml / refresh-official-data.yml /
+    live-tracker.yml; all 60 contents:write workflows verified serialized
+    under `savehumanity-write` (workflow audit ok=true, no `-X ours`
+    shortcuts).
+  - P8: gate-tournament sweep extended to gate counts 1..10 (720 configs);
+    regenerated leaderboard/ROI/authoritative artifacts read-only from the
+    committed DB.
+  - Verification: full pytest suite (2079 tests) green on the combined state
+    after each integration step; `ruff check savehumanity/` clean;
+    `python -m savehumanity.roi_rank__sh6cae3694 --check` passes; exchange
+    reconciliation exercised read-only (INCONCLUSIVE/SECRETS_ABSENT in
+    sandbox — exchange-side check requires Actions secrets).
+  - Owned files this session: savehumanity/{roi_rank__sh6cae3694,analysis,
+    db,settlement,resolution_settlement,exits,pipeline,market_slate,
+    simulation,actual_roi,order_lifecycle,trade_accounting,research_stats,
+    authoritative_report,workflow_audit,gate_tournament}.py,
+    savehumanity_534a81c9/pipeline.py, tests/ (7 new/updated modules),
+    .github/workflows/{cycle,refresh-official-data,live-tracker}.yml + 56
+    concurrency-group updates, data/roi/fixtures/, regenerated artifacts +
+    file_registry.json.

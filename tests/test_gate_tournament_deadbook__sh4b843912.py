@@ -128,7 +128,12 @@ def test_evaluate_config_staking_and_stability():
 
 def test_sweep_shape_and_ablation_never_drops_hard_gates():
     grid = sweep_grid()
-    assert len(grid) == 432
+    # Priority 8 (2026-12-30): the grid now covers gate counts 1..10 (was
+    # 5..10 / 432) — 10 counts x 3 hard variants x 4 EV floors x 3
+    # disagreement caps x 2 price floors.
+    assert len(grid) == 720
+    ks = {c.required_passes for c in grid}
+    assert ks == set(range(1, 11))
     assert emitting_config(CFG).required_passes == 8
     for c in ablation_configs():
         assert "provenance" not in c.drop_gates and "risk_limits" not in c.drop_gates
