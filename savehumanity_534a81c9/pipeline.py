@@ -21,6 +21,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -43,6 +44,18 @@ from .strategies import (DEFAULT_STRATEGIES, build_daily_parlays,
 from .collectors import google_news_search_url
 from .tracking import detect_jumps, poll_market_once, read_series, series_path
 from .unique_names import write_registry
+
+
+def _pnl(record) -> dict:
+    """Return the record's pnl dict; a missing OR null pnl becomes {}.
+
+    ``r.get("pnl", {})`` only defaults when the key is absent. Ledger rows
+    written before settlement carry an explicit ``"pnl": null``, and calling
+    ``.get`` on that None crashed the live tracker (2026-12-30 run 52781712007).
+    """
+    p = record.get("pnl") if isinstance(record, dict) else None
+    return p if isinstance(p, dict) else {}
+
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -739,7 +752,7 @@ def settle_from_feed(ledger: Ledger, settings: Settings, feed_rows: list[dict],
             "source": "official_results_feed", "source_url": row.get("source_url", ""),
             "retrieved_at": row.get("retrieved_at", ""), "sha256": row.get("sha256", ""),
             "verified_final": True}, client=client)
-        if settled.get("settlement_eligible") and settled.get("pnl", {}).get("settled"):
+        if settled.get("settlement_eligible") and _pnl(settled).get("settled"):
             n += 1
     return n
 
@@ -1094,6 +1107,45 @@ def live_props(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
     return props_out, parlays, records, daily_units
 
 
+EXIT_OK = 0
+EXIT_BAD_INPUT = 2          # malformed --tickers: refuse before any API call
+EXIT_NO_TICKERS_POLLED = 3  # live mode produced zero successful ticker polls
+
+_TICKER_RE = re.compile(r"^[A-Z0-9][A-Z0-9._-]{0,127}$")
+
+
+def normalize_tickers(raw: list[str] | None) -> list[str]:
+    """Split, trim, de-duplicate and validate Kalshi tickers.
+
+    Empty tokens (e.g. an unset ``${{ vars.TRACKED_TICKERS }}`` expanding to
+    nothing, or stray commas/whitespace) are dropped and return ``[]`` so the
+    caller falls back to discovery. Malformed tokens raise ``ValueError`` so
+    that no request is ever built from bad input.
+    """
+    out: list[str] = []
+    for chunk in raw or []:
+        for tok in re.split(r"[\s,]+", str(chunk)):
+            tok = tok.strip()
+            if not tok:
+                continue
+            if not _TICKER_RE.match(tok):
+                raise ValueError(f"invalid Kalshi ticker {tok!r}: expected [A-Z0-9._-], max 128 chars")
+            if tok not in out:
+                out.append(tok)
+    return out
+
+
+def poll_exit_code(requested: int, ok: int) -> int:
+    """Exit status for a live run.  Zero successful polls is a failure, never a
+    silent success; partial success still exits 0 (outputs are written) and is
+    surfaced through the ::warning:: annotation printed by main()."""
+    if requested > 0 and ok == 0:
+        return EXIT_NO_TICKERS_POLLED
+    if requested == 0:
+        return EXIT_NO_TICKERS_POLLED
+    return EXIT_OK
+
+
 def run_live(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
              tickers: list[str], limitations: list[str], flagged: list[str]) -> dict:
     now = datetime.now(timezone.utc)
@@ -1115,12 +1167,20 @@ def run_live(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
                            "read-only auth check skipped; public demo markets still collected. "
                            "Set repo secrets (see README) to enable authenticated checks/orders.")
 
+    discovered = False
     if not tickers:
         tickers = discover_tickers(client, ledger)
+        discovered = True
+        if not tickers:
+            limitations.append("No Kalshi tickers configured (TRACKED_TICKERS empty) and discovery "
+                               "returned none; no market polls were made this run.")
     tracking_summary: dict[str, Any] = {}
+    poll_ok = 0
+    poll_failed: list[str] = []
     for ticker in tickers:
         try:
             res = poll_market_once(client, ticker, PROCESSED)
+            poll_ok += 1
             jumps = enrich_jump_news(detect_jumps(read_series(series_path(PROCESSED, ticker))))
             tracking_summary[ticker] = {"stats": res["stats"], "jumps": jumps,
                                         "resolved": res["resolved"], "resolution": res["resolution"],
@@ -1140,6 +1200,7 @@ def run_live(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
                                            "ticker": ticker, "resolution": res["resolution"],
                                            "verified_final": True}, client=client)
         except Exception as exc:
+            poll_failed.append(ticker)
             ledger.append("TRACKING_ERROR", {"ticker": ticker, "error": str(exc)})
             limitations.append(f"Live poll failed for {ticker}: {exc}. Logged; continuing.")
 
@@ -1188,7 +1249,9 @@ def run_live(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
             "injuries": injuries,
             "weather_markdown": weather_md + "\n\n" + weather_markdown_live(tracking_summary),
             "weather": weather, "tracking": tracking_summary,
-            "portfolio": portfolio, "espn_fetches": fetches}
+            "portfolio": portfolio, "espn_fetches": fetches,
+            "poll_status": {"requested": len(tickers), "ok": poll_ok, "failed": poll_failed,
+                            "discovered": discovered}}
 
 
 def append_finals_to_feed(sport: str, data: Any, prov: dict, feed_path: Path) -> int:
@@ -1297,6 +1360,24 @@ def _kalshi_game_quote(client: KalshiDemoClient, sport: str, home_abbr: str,
     return None
 
 
+def _settled_calibration_rows(merged: list[dict]) -> tuple[list[float], list[float], list[int]]:
+    """(model, market, outcome) triples for settled rows with complete inputs.
+
+    Rows whose ``pnl`` is absent or null (unsettled / legacy) are skipped via
+    ``_pnl`` instead of raising AttributeError, which crashed the live tracker.
+    """
+    mp: list[float] = []
+    kp: list[float] = []
+    oc: list[int] = []
+    for r in merged:
+        if _pnl(r).get("settled") and r.get("model_prob") is not None \
+                and r.get("outcome_yes") is not None and r.get("market_prob") is not None:
+            mp.append(r["model_prob"] if r.get("side") == "yes" else 1 - r["model_prob"])
+            kp.append(r["market_prob"] if r.get("side") == "yes" else 1 - r["market_prob"])
+            oc.append(1 if r["outcome_yes"] else 0)
+    return mp, kp, oc
+
+
 def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
                        scoreboards: dict, injuries: dict,
                        limitations: list[str]) -> tuple[list[dict], list[dict]]:
@@ -1338,13 +1419,7 @@ def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoCli
     # Market-anchored prior weights from measured out-of-sample log-loss.
     from .models import logloss_blend_weights as _llw
     _merged = _merged_records(ledger, settings)
-    _mp, _kp, _oc = [], [], []
-    for _r in _merged:
-        if _r.get("pnl", {}).get("settled") and _r.get("model_prob") is not None \
-                and _r.get("outcome_yes") is not None and _r.get("market_prob") is not None:
-            _mp.append(_r["model_prob"] if _r.get("side") == "yes" else 1 - _r["model_prob"])
-            _kp.append(_r["market_prob"] if _r.get("side") == "yes" else 1 - _r["market_prob"])
-            _oc.append(1 if _r["outcome_yes"] else 0)
+    _mp, _kp, _oc = _settled_calibration_rows(_merged)
     if len(_oc) >= 10:
         anchored_weights = _llw(_mp, _kp, _oc)
         anchored_weights["method"] = f"measured out-of-sample log-loss (n={len(_oc)} settled)"
@@ -1578,6 +1653,11 @@ def main(argv: list[str] | None = None) -> int:
                     help="Kalshi demo tickers to poll (live mode)")
     ap.add_argument("--branch", default="main", help="Branch used in master links")
     args = ap.parse_args(argv)
+    try:
+        args.tickers = normalize_tickers(args.tickers)
+    except ValueError as exc:
+        print(f"live_status=BAD_INPUT error={exc}", file=sys.stderr)
+        return EXIT_BAD_INPUT
 
     settings = Settings.from_env()
     ledger = Ledger(DATA_DIR)
@@ -1637,7 +1717,22 @@ def main(argv: list[str] | None = None) -> int:
     print(f"trade_log_csv={csv_path.relative_to(ROOT) if csv_path else 'n/a'}")
     print(f"registry={registry.relative_to(ROOT)}")
     print(f"master_links={master.relative_to(ROOT)}")
-    return 0
+    if args.mode == "live":
+        ps = run_out.get("poll_status", {})
+        requested, ok = ps.get("requested", 0), ps.get("ok", 0)
+        code = poll_exit_code(requested, ok)
+        if code != EXIT_OK:
+            print(f"live_status=NO_TICKERS_POLLED requested={requested} ok={ok} "
+                  f"failed={','.join(ps.get('failed', [])) or '-'}")
+            print("::error title=live tracker::no Kalshi ticker was polled successfully")
+        elif ps.get("failed"):
+            print(f"live_status=PARTIAL requested={requested} ok={ok} "
+                  f"failed={','.join(ps['failed'])}")
+            print(f"::warning title=live tracker::{len(ps['failed'])} of {requested} ticker polls failed")
+        else:
+            print(f"live_status=OK requested={requested} ok={ok}")
+        return code
+    return EXIT_OK
 
 
 def merged_records_for_csv(ledger: Ledger, settings: Settings) -> list[dict]:

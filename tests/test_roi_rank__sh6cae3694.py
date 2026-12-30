@@ -13,17 +13,21 @@ from __future__ import annotations
 
 import copy
 import csv
+import gzip
+import hashlib
 import json
+import shutil
 import sqlite3
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from savehumanity import roi_rank__sh6cae3694 as roi_rank
 from savehumanity.config import Config
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / "data" / "savehumanity.db"
-FINALS = ROOT / "data" / "savehumanity.sqlite3"
+SNAPSHOT_DIR = ROOT / "tests" / "fixtures" / "roi_snapshot__sh6cae3694"
 
 
 class PureHelpers(unittest.TestCase):
@@ -115,36 +119,66 @@ def _tiny_payload():
     return {"settled_signals": rows}
 
 
-@unittest.skipUnless(DB.exists(), "committed DB not present")
+@unittest.skipUnless((SNAPSHOT_DIR / "MANIFEST.json").exists(), "ROI snapshot fixture not present")
+def materialise_snapshot(dest: Path) -> tuple[Path, Path]:
+    """Extract the immutable DB snapshot and verify every SHA-256 in MANIFEST.
+
+    The invariants below pin numbers computed from *this* snapshot, not from
+    data/savehumanity.db, which routine cycle commits keep rewriting. The old
+    pins (63 settled, etc.) had gone stale against the committed artifact.
+    """
+    manifest = json.loads((SNAPSHOT_DIR / "MANIFEST.json").read_text(encoding="utf-8"))
+    out = {}
+    for name, meta in manifest["files"].items():
+        target = dest / name
+        with gzip.open(SNAPSHOT_DIR / meta["gz_file"], "rb") as fi, open(target, "wb") as fo:
+            shutil.copyfileobj(fi, fo)
+        digest = hashlib.sha256(target.read_bytes()).hexdigest()
+        if digest != meta["raw_sha256"]:
+            raise AssertionError(f"snapshot {name} sha256 {digest} != manifest {meta['raw_sha256']}")
+        out[name] = target
+    return out["savehumanity.db"], out["savehumanity.sqlite3"]
+
+
 class CommittedDatabaseInvariants(unittest.TestCase):
-    """Fixtures are the committed databases; a failure here means either the
-    code drifted or the DB changed without regenerating artifacts."""
+    """Pinned to the immutable snapshot in tests/fixtures (SHA-256 verified).
+
+    A failure means the code changed the numbers. If the snapshot itself is
+    intentionally regenerated, update MANIFEST.json, these pins, and the
+    committed ROI artifacts together in the same change.
+    """
 
     @classmethod
     def setUpClass(cls):
-        cls.payload = roi_rank.compute(DB, FINALS)
+        cls._tmp = tempfile.TemporaryDirectory(prefix="roi_snap_")
+        cls.db, cls.finals = materialise_snapshot(Path(cls._tmp.name))
+        cls.payload = roi_rank.compute(cls.db, cls.finals)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmp.cleanup()
 
     def test_counts(self):
         c = self.payload["counts"]
         self.assertEqual(c["signals_total"], 351)
-        self.assertEqual(c["settled"], 63)
+        self.assertEqual(c["settled"], 141)
         self.assertEqual(c["seed_excluded"], 128)
 
     def test_settled_spread(self):
-        self.assertEqual(self.payload["distinct_settled_games"], 16)
-        self.assertEqual(self.payload["distinct_settled_tickers"], 31)
-        self.assertEqual(self.payload["wins"], 31)
+        self.assertEqual(self.payload["distinct_settled_games"], 24)
+        self.assertEqual(self.payload["distinct_settled_tickers"], 47)
+        self.assertEqual(self.payload["wins"], 70)
 
     def test_stored_bet_matches_frozen_replay(self):
         sb = self.payload["headline"]["stored_bet"]
-        self.assertEqual(sb["staked"], 12)
-        self.assertAlmostEqual(sb["net_pnl_usd"], 8.57, places=2)
-        self.assertAlmostEqual(sb["cost_usd"], 30.91, places=2)
+        self.assertEqual(sb["staked"], 18)
+        self.assertAlmostEqual(sb["net_pnl_usd"], -24.62, places=2)
+        self.assertAlmostEqual(sb["cost_usd"], 62.47, places=2)
 
     def test_all_settled_ladder(self):
         al = self.payload["headline"]["all_settled_ladder"]
-        self.assertEqual(al["staked"], 24)
-        self.assertAlmostEqual(al["net_pnl_usd"], 7.34, places=2)
+        self.assertEqual(al["staked"], 43)
+        self.assertAlmostEqual(al["net_pnl_usd"], -70.63, places=2)
 
     def test_grid_guardrails_unchanged(self):
         g = self.payload["gate_grid"]
@@ -161,13 +195,16 @@ class CommittedDatabaseInvariants(unittest.TestCase):
                          "and commit the refreshed artifacts in the same change.")
 
     def test_check_entrypoint_passes(self):
-        rc = roi_rank.main(["--check"])
+        db, finals = self.db, self.finals
+        with mock.patch.object(roi_rank, "DEFAULT_DB", db), \
+                mock.patch.object(roi_rank, "DEFAULT_FINALS", finals):
+            rc = roi_rank.main(["--check", "--db", str(db), "--finals", str(finals)])
         self.assertEqual(rc, 0)
 
     def test_csv_has_all_settled_rows(self):
         committed = json.loads((ROOT / "data" / "roi_rankings__sh6cae3694.json")
                                .read_text(encoding="utf-8"))
-        self.assertEqual(len(committed["settled_signals"]), 63)
+        self.assertEqual(len(committed["settled_signals"]), 141)
         self.assertEqual(committed["settled_signals"][0]["rank"], 1)
 
 

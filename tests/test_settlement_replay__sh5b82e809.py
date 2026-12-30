@@ -234,3 +234,31 @@ def test_resolutions_only_mode_matches_v1_semantics():
     status, _ = resolve_signal(_rsig(ticker="KXNRA-SEED-X"), ctx,
                                sources=("resolutions",), seed_exclude=False)
     assert status == "no_resolution"
+
+
+# --- regression: degenerate-sample significance (2026-12-30) -----------------
+# 24 of 144 grid configs were flagged Bonferroni-significant on n=3 identical
+# losing bets (t = -187.49 from a ~1e-17 standard deviation). A test on so few
+# bets must not produce a p-value at all.
+
+def test_identical_returns_produce_no_p_value():
+    cfg = Config()
+    bets = [stake_bet(_sig(id=i + 1, ts=100.0 + i), False, cfg) for i in range(3)]
+    summ = summarize_bets(bets, median_ts=None, settlement_ts_by_id={})
+    assert summ["n_bets"] == 3
+    assert summ["t_stat"] is None and summ["p_value"] is None
+
+
+def test_small_n_has_no_p_value_even_with_variance():
+    from savehumanity.settlement_replay__sh5b82e809 import MIN_BETS_FOR_P_VALUE
+    cfg = Config()
+    bets = [stake_bet(_sig(id=i + 1, ts=100.0 + i), i % 2 == 0, cfg)
+            for i in range(MIN_BETS_FOR_P_VALUE - 1)]
+    assert summarize_bets(bets, median_ts=None, settlement_ts_by_id={})["p_value"] is None
+
+
+def test_adequate_sample_with_variance_still_gets_p_value():
+    cfg = Config()
+    bets = [stake_bet(_sig(id=i + 1, ts=100.0 + i), i % 3 != 0, cfg) for i in range(12)]
+    summ = summarize_bets(bets, median_ts=None, settlement_ts_by_id={})
+    assert summ["p_value"] is not None and summ["t_stat"] is not None

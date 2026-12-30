@@ -319,6 +319,10 @@ def max_drawdown(ordered_pnl: list[float]) -> float:
     return round(worst, 4)
 
 
+MIN_BETS_FOR_P_VALUE = 10
+DEGENERATE_SD = 1e-9
+
+
 def summarize_bets(bets: list[dict], median_ts: float | None,
                    settlement_ts_by_id: dict) -> dict:
     """Frozen metrics for one config's realized bets."""
@@ -335,9 +339,13 @@ def summarize_bets(bets: list[dict], median_ts: float | None,
     cost = sum(b["cost_usd"] for b in bets)
     rets = [b["net_pnl_usd"] / b["cost_usd"] for b in bets if b["cost_usd"] > 0]
     t_stat, p_val = None, None
-    if len(rets) >= 2:
+    # A t-test on a handful of bets is meaningless, and identical returns give a
+    # floating-point sd of ~1e-17 (not 0), which produced t ~ -187 and spurious
+    # "Bonferroni-significant" configs (2026-12-30: 24/144 configs, all n=3).
+    # No p-value below MIN_BETS_FOR_P_VALUE or for a degenerate sd.
+    if len(rets) >= MIN_BETS_FOR_P_VALUE:
         sd = statistics.stdev(rets)
-        if sd > 0:
+        if sd > DEGENERATE_SD:
             t_stat = round(statistics.fmean(rets) / (sd / math.sqrt(len(rets))), 4)
             p_val = t_two_sided_p(t_stat, len(rets) - 1)
     ordered = sorted(bets, key=lambda b: (settlement_ts_by_id.get(b["signal_id"]) or 0,

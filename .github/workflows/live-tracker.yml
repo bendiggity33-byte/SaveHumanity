@@ -2,8 +2,10 @@ name: Live tracker — price × time polling (24/7-capable, best-effort cron)
 
 # Polls configured Kalshi DEMO tickers, appends (price USD, epoch-seconds)
 # ticks, flags >=$0.10 jumps, settles resolved picks from the same poll.
-# Set repository variable TRACKED_TICKERS (space-separated tickers) in
-# Settings -> Secrets and variables -> Actions -> Variables.
+# Set repository variable TRACKED_TICKERS (space- or comma-separated tickers)
+# in Settings -> Secrets and variables -> Actions -> Variables. If unset, the
+# pipeline discovers open demo markets; if nothing can be polled the job FAILS
+# (exit 3) instead of reporting success.
 # NOTE: GitHub cron is best-effort (delays/drops). For continuous streaming
 # run the same pipeline on a persistent host instead. See limitations log.
 
@@ -15,9 +17,16 @@ on:
 permissions:
   contents: write
 
+# Shared writer lock: every workflow that commits data/ or reports/ joins this
+# group so two runs can never interleave commits on the same tree.
+concurrency:
+  group: savehumanity-data-writer
+  cancel-in-progress: false
+
 jobs:
   poll:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,10 +39,28 @@ jobs:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
           KALSHI_DEMO_LIVE: "0"
-        run: python3 -m savehumanity_534a81c9.pipeline --mode live --tickers ${{ vars.TRACKED_TICKERS }} --branch ${{ github.ref_name }}
+          TRACKED_TICKERS: ${{ vars.TRACKED_TICKERS }}
+          BRANCH_NAME: ${{ github.ref_name }}
+        # No `|| true`: a non-zero exit (bad ticker input, no ticker polled,
+        # crash) fails this job and is visible in the run list.
+        run: |
+          python3 -m savehumanity_534a81c9.pipeline --mode live --tickers $TRACKED_TICKERS --branch "$BRANCH_NAME"
       - name: Commit refreshed tracking data and reports
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
         run: |
           git config user.name "savehumanity-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add data docs reports strategies_prereg SUPREME_MASTER_RESEARCH_LINKS.md || true
-          if git diff --cached --quiet; then echo "No changes"; else git commit -m "live-tracker: price-time ticks refresh [skip ci]" && git push; fi
+          # Scoped staging: only the artifact roots this job owns, and only the
+          # ones that exist. Missing roots are skipped explicitly, not masked.
+          paths=""
+          for p in data docs reports strategies_prereg SUPREME_MASTER_RESEARCH_LINKS.md; do
+            if [ -e "$p" ]; then paths="$paths $p"; fi
+          done
+          git add -- $paths
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "live-tracker: price-time ticks refresh [skip ci]"
+            git push origin "HEAD:$BRANCH_NAME"
+          fi

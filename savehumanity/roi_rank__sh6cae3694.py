@@ -70,7 +70,24 @@ DEFAULT_CSV = ROOT / "data" / "signal_roi_rankings__sh6cae3694.csv"
 DEFAULT_JSON = ROOT / "data" / "roi_rankings__sh6cae3694.json"
 
 # Fields excluded from the content-addressed payload hash (wall-clock only).
-VOLATILE_KEYS = ("ran_at_epoch", "ran_at_iso")
+# Wall-clock fields AND input *location labels* are excluded from the fingerprint.
+# Content identity is carried by db_sha256 / finals_sha256; the path strings
+# would otherwise make the same bytes hash differently when checked out elsewhere
+# (e.g. an immutable test snapshot under tests/fixtures/).
+VOLATILE_KEYS = ("ran_at_epoch", "ran_at_iso", "db_path", "finals_path")
+
+
+def _input_label(path: Path | None) -> str | None:
+    """Repo-relative label for an input file, or its bare name when outside the repo."""
+    if path is None:
+        return None
+    path = Path(path)
+    if not path.is_absolute():
+        return str(path)
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return path.name
 
 FEE_RATE = 0.07  # ASSUMED (project frozen assumption); labeled in outputs
 
@@ -391,9 +408,9 @@ def compute(db_path: Path, finals_path: Path | None, base: Config | None = None)
         "ran_at_iso": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "fee_rate_assumed": FEE_RATE,
         "fee_label": "ASSUMED (price*(1-price) per contract); not verified vs live fee schedule",
-        "db_path": str(db_path.relative_to(ROOT)) if db_path.is_absolute() else str(db_path),
+        "db_path": _input_label(db_path),
         "db_sha256": db_sha,
-        "finals_path": str(finals_path.relative_to(ROOT)) if finals_path and Path(finals_path).is_absolute() else (str(finals_path) if finals_path else None),
+        "finals_path": _input_label(finals_path),
         "finals_sha256": finals_sha,
         "sources": list(sources),
         "counts": counts,
