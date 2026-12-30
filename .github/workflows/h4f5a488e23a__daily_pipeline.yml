@@ -17,8 +17,11 @@ permissions:
   contents: write
   actions: read
 
+# Priority 3 (session arena/3cc2740c): every contents:write workflow shares
+# the savehumanity-write group (cancel-in-progress: false) so scheduled
+# writers can never commit the shared SQLite DB/ledgers concurrently.
 concurrency:
-  group: daily-pipeline
+  group: savehumanity-write
   cancel-in-progress: false
 
 jobs:
@@ -47,8 +50,9 @@ jobs:
         run: python -c "import sys; sys.path.insert(0,'src'); import h3ddd1ed648b__config, he0fa0164e29__pipeline, hd7f59291f03__dashboard_data; print('imports ok')"
 
       - name: Unit tests
+        # Priority 3 (session arena/3cc2740c): tests BLOCK this scheduled
+        # writer — continue-on-error removed (was silently green on red).
         run: python -m pytest -q
-        continue-on-error: true
 
       - name: Read-only Kalshi demo auth check (never trades)
         run: python scripts/ha7435206100__auth_check.py

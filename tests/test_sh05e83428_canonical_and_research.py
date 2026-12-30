@@ -302,10 +302,12 @@ def test_exits_cancels_expired_resting_and_reconciles_readonly(tmp_path):
 
 def test_settlement_reconcile_resolved_markets_and_weather(tmp_path):
     conn = connect(tmp_path / "st.db")
+    # Priority-1 (session arena/3cc2740c): filled_contracts=10 — a resting
+    # (unfilled) order no longer weather-settles; only confirmed fills do.
     conn.execute(
         "INSERT INTO trades(client_order_id,ticker,side,contracts,price_usd,units,"
-        "strategy_id,status,entry_reason,placed_at,kalshi_order_id,source) "
-        "VALUES('sh-w1','KXHIGHNY-26DEC26-T45','yes',10,0.40,0.25,'SH-STRAT-004','resting','wx',1,'oid-w1','kalshi_demo')"
+        "strategy_id,status,entry_reason,placed_at,kalshi_order_id,source,filled_contracts) "
+        "VALUES('sh-w1','KXHIGHNY-26DEC26-T45','yes',10,0.40,0.25,'SH-STRAT-004','resting','wx',1,'oid-w1','kalshi_demo',10)"
     )
     conn.execute(
         "INSERT INTO market_resolutions(ticker,series_ticker,category,title,result,source,retrieved_at) "

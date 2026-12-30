@@ -67,7 +67,14 @@ jobs:
             echo "::warning::push attempt $attempt failed, retrying"
             sleep $((attempt * 5))
           done
-          [ "$ok" = "1" ] || echo "::warning::artefacts committed locally but not pushed after 4 attempts"
+          # Priority 3 (session arena/3cc2740c): a push that never lands
+          # means this run's DB/ledger updates are LOST. Fail loud (red run)
+          # instead of the old warn-only path that silently dropped them
+          # while reporting success. Mirrors canonical-cycle's commit step.
+          if [ "$ok" != "1" ]; then
+            echo "::error::artefacts committed locally but NOT pushed after 4 attempts — this run's updates are lost; re-run the workflow"
+            exit 1
+          fi
 
       - name: Upload artefacts
         if: always()
