@@ -21,10 +21,26 @@ import math
 # Typical margin standard deviations (points) by league — calibration inputs,
 # recorded in pre-registrations; re-estimate from official results when live.
 MARGIN_SD = {"NBA": 12.0, "NFL": 13.5, "NCAA Football": 17.0,
-             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0}
+             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0,
+             # Expanded-sport priors (session arena/473b08cd; VERIFY — these
+             # are calibration priors, NOT fitted values, and no games /
+             # team_stats rows exist for these leagues yet, so nothing may
+             # emit on them. Units are each sport's own margin unit:
+             # NHL goals (~1.9: ~6-goal games, OT/shootout decides ties),
+             # Soccer goals (~1.6: with continuity correction this implies
+             # ~25% draws at a zero mean, matching the observed draw rate),
+             # Rugby Union points (~11), Cricket runs by FORMAT (T20 games
+             # are far lower-scoring than ODIs — never pool the two).
+             "NHL": 1.9, "Soccer": 1.6, "Rugby Union": 11.0,
+             "Cricket T20": 28.0, "Cricket ODI": 45.0}
 # Pythagorean exponents (literature values; flagged VERIFY in limitations log).
 PYTH_EXPONENT = {"NBA": 13.91, "NFL": 2.37, "NCAA Football": 2.36,
-                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0}
+                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0,
+                 # Goals-based exponents are an order of magnitude below
+                 # basketball's (points) exponents — VERIFY against official
+                 # results before any use beyond projection labelling.
+                 "NHL": 2.0, "Soccer": 1.4, "Rugby Union": 2.5,
+                 "Cricket T20": 2.0, "Cricket ODI": 2.0}
 INJURY_MINUTES_FACTOR = {"OUT": 0.0, "DOUBTFUL": 0.25, "QUESTIONABLE": 0.70,
                          "PROBABLE": 0.95, "ACTIVE": 1.0, "": 1.0}
 

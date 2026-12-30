@@ -698,8 +698,28 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
                                   disagreement=disagreement, ev_usd=ev, cfg=cfg)
     units = float(stake["units"]) if ev >= cfg.min_ev_per_contract_usd else 0.0
     exposure_after = _open_exposure(conn, cfg) + (units * cfg.unit_usd * price / cfg.bankroll_usd if units and price else 0.0)
-    dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", 
+    dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?",
                        (client_order_id(strategy_id, f"{ticker}|{game['game_id']}|{side}"),)).fetchone() is not None
+    if not dup:
+        # Event-level guard (session arena/473b08cd, issue #401; mirrors
+        # market_slate._open_position_in_event and the #377 guard lane):
+        # the client_order_id check above is keyed by strategy, so another
+        # strategy/cycle holding ANY open position in this event — same
+        # direction (stacking) or opposite direction (a hedge, which this
+        # system never places) — must block a second position here. One
+        # correlating position per event. Unknown event_ticker (seed rows
+        # without a markets row) keeps the pre-existing check only.
+        _ev_row = conn.execute(
+            "SELECT event_ticker FROM markets WHERE ticker=?", (ticker,)).fetchone()
+        _ev = None
+        if _ev_row is not None:
+            try:
+                _ev = _ev_row["event_ticker"]
+            except Exception:
+                _ev = _ev_row[0]
+        if _ev:
+            from .market_slate import _open_position_in_event
+            dup = _open_position_in_event(conn, _ev)
     # A gate-passing model is not sufficient to execute.  Require an explicit
     # mock/live mode, an available client, successful live authentication, and
     # an exact demo base URL.  Otherwise RISK_LIMITS fails closed and no local

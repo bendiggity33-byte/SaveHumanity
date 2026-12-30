@@ -94,6 +94,24 @@ SPORT_MAP = {  # project sport -> (espn sport segment, league segment)
     "NCAAF": ("football", "college-football"),
     "NCAAMB": ("basketball", "mens-college-basketball"),
     "NCAWB": ("basketball", "womens-college-basketball"),
+    # Expanded sports (session arena/473b08cd, 2026-12-30): Tier-B ESPN
+    # segments VERIFY-on-next-Actions-cycle (sandbox egress cannot reach
+    # ESPN; every fetch below is fail-soft — an error dict, never invented
+    # rows). These keys are NOT added to sports_data.ESPN_TIERB_LEAGUES:
+    # the live Tier-B ingest loop stays on the five verified leagues until
+    # the ESPN stat shapes for these sports are confirmed live, so no
+    # goals-as-points rows can enter team_stats by guess. Boxing, rugby
+    # and cricket deliberately have NO segment (no verified ESPN path).
+    "NHL": ("hockey", "nhl"),
+    "EPL": ("soccer", "eng.1"),
+    "BUNDESLIGA": ("soccer", "ger.1"),
+    "SERIEA": ("soccer", "ita.1"),
+    "LALIGA": ("soccer", "esp.1"),
+    "MLS": ("soccer", "usa.1"),
+    "ATP": ("tennis", "atp"),
+    "WTA": ("tennis", "wta"),
+    "PGA": ("golf", "pga"),
+    "UFC": ("mma", "ufc"),
 }
 
 
@@ -358,6 +376,7 @@ def parse_espn_team_lines(standings: dict, sport: str) -> dict[str, dict]:
         entries = (standings or {}).get("entries") or \
             (((standings or {}).get("standings") or {}).get("entries") or [])
     is_football = sport.upper() in ("NFL", "NCAAF")
+    is_basketball = sport.upper() in ("NBA", "NCAAMB", "NCAWB")
     for e in entries:
         team = (e.get("team") or {})
         name = team.get("displayName") or team.get("shortDisplayName")
@@ -386,9 +405,13 @@ def parse_espn_team_lines(standings: dict, sport: str) -> dict[str, dict]:
             line.update({"drives_per_game": 11.0,
                          "p_td_per_drive": max(0.02, min(0.5, pf / 11.0 / 7.0 * 0.85)),
                          "p_fg_per_drive": 0.16})
-        else:
+        elif is_basketball:
             # Shooting-profile defaults consistent with pf are NOT measured
             # splits; Estimator B then approximates possessions. Flagged.
+            # Basketball ONLY (session arena/473b08cd): stamping 2PT/3PT
+            # shooting defaults on an NHL/soccer/tennis line would fabricate
+            # a basketball possession profile for a non-basketball sport —
+            # other sports get no shooting keys (TeamSeason defaults 0.0).
             line.update({"p_two_pt_make": 0.36, "p_three_pt_make": 0.13,
                          "p_free_throw_trip_pts": 0.18, "possessions_per_game": 100.0,
                          "shooting_profile_source": "DEFAULT_APPROX_FLAGGED (replace with official splits)"})

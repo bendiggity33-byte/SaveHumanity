@@ -120,6 +120,14 @@ def _side_won(trade, game, conn=None) -> bool | None:
 
     Conventions (seed + live linkage):
       moneyline: side_team = backed team, or None meaning YES == home win.
+                 Draw-aware (session arena/473b08cd): on a drawn final a
+                 team leg pays YES only on a strict win (i.e. loses), and
+                 only an explicit Draw/Tie side_team pays YES. The old
+                 binary logic paid the AWAY leg on any draw — fabricating
+                 away wins in soccer/rugby/boxing-style 3-way markets
+                 (verified DB shape: KX*GAME events carry a '-TIE' leg
+                 titled "Tie is the result"). Non-draw US-league finals
+                 (OT/shootout decided) are unchanged.
       total:     side_team = 'over'|'under'; line from markets.line;
                  total == line (push) -> None.
       player_prop: side_team = player_id; points from verified
@@ -155,12 +163,22 @@ def _side_won(trade, game, conn=None) -> bool | None:
         yes_won = (total > float(line)) if side_team == "over" else (total < float(line))
         return (not yes_won) if t_side == "no" else yes_won
     if kind in ("moneyline", "game", ""):
-        home_won = game["home_score"] > game["away_score"]
-        if side_team:
-            backed_home = side_team == game["home_team"]
+        hs, as_ = game["home_score"], game["away_score"]
+        is_draw_leg = bool(side_team) and str(side_team).strip().lower() in (
+            "draw", "tie", "tied")
+        if hs == as_:
+            # Drawn final: no team won. A team leg (or the YES==home-win
+            # seed convention) loses; only an explicit Draw/Tie leg wins.
+            yes_won = is_draw_leg
+        elif is_draw_leg:
+            yes_won = False  # decisive final: the draw leg always loses
         else:
-            backed_home = True  # yes == home win by seed/pipeline convention
-        yes_won = (backed_home and home_won) or ((not backed_home) and (not home_won))
+            home_won = hs > as_
+            if side_team:
+                backed_home = side_team == game["home_team"]
+            else:
+                backed_home = True  # yes == home win by seed/pipeline convention
+            yes_won = (backed_home and home_won) or ((not backed_home) and (not home_won))
     else:
         return None
     if t_side in ("no",):

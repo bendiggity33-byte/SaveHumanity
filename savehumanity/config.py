@@ -265,6 +265,26 @@ class Config:
         "KXTRUMPENDORSEMENTS": "Politics", "KXMAMDANIEO": "Politics",
         "KXTRUMPVH": "Politics", "KXCOPPERD": "Commodities",
         "KXNORTHSTARSNOW": "Weather", "KXISRNLGAME": "Soccer",
+        # Sixth wave (session arena/473b08cd, 2026-12-30; every title below
+        # verified against rows in the tracked demo DB, mode=ro audit):
+        #   KXPGATOUR      "Masters Tournament: Brooks Koepka wins" (1 row)
+        #   KXPREMMATCH    "Northampton Saints wins" / "Harlequin FC wins" (4)
+        #   KXBOXING       "Jean Carlos Vargas wins" ... (8)
+        #   KXSIXKINGSMATCH "Alexander Zverev wins" / "Novak Djokovic wins" (2)
+        #   KXWODIMATCH    "Uttarakhand Women wins" ... (2)
+        #   KXSERIECGAME   "... wins" + "-TIE Tie is the result" legs (45)
+        #   KXMYSLGAME / KXINDSLGAME / KXHKPLGAME — same 3-leg *-TIE shape
+        #     (9 / 6 / 6 rows). KXEPLGAME deliberately NOT mapped: zero rows
+        #     in the DB (unevidenced ticker — never invent one).
+        # MMA: no evidenced series in the DB at all -> no prefix invented;
+        # the token heuristic below classifies a future KXUFC/KXMMA series.
+        # Frozen guards unchanged: KXGOLD -> Commodities (NOT Golf; the
+        # token sets are distinct), KXWT20 -> Cricket (prefix, above),
+        # KXQUICKSETTLE -> Other (frozen mystery-series decision).
+        "KXPGATOUR": "Golf", "KXPREMMATCH": "Rugby", "KXBOXING": "Boxing",
+        "KXSIXKINGSMATCH": "Tennis", "KXWODIMATCH": "Cricket",
+        "KXSERIEC": "Soccer", "KXMYSL": "Soccer", "KXINDSLGAME": "Soccer",
+        "KXHKPLGAME": "Soccer",
     })
 
     @classmethod
@@ -304,6 +324,18 @@ _TOKEN_CATEGORIES = (
     ({"EARNINGS", "IPO", "COMPANY", "STOCK", "STOCKS"}, "Companies"),
     ({"OSCARS", "GRAMMY", "GRAMMYS", "EMMY", "EMMYS", "MOVIE", "BOXOFFICE",
       "SUPERBOWL", "WORLDUP"}, "Culture"),
+    # Expanded sports (session arena/473b08cd): EXACT '-'-segment tokens
+    # only. GOLF is deliberately distinct from GOLD (Commodities, above —
+    # checked first, and the sets share no token); WT20 is deliberately
+    # absent (KXWT20 is a Cricket prefix, not a WTA token).
+    ({"UFC", "MMA"}, "MMA"),
+    ({"BOXING"}, "Boxing"),
+    ({"RUGBY"}, "Rugby"),
+    ({"GOLF", "PGA"}, "Golf"),
+    ({"ATP", "WTA", "TENNIS"}, "Tennis"),
+    ({"NHL", "HOCKEY"}, "NHL"),
+    ({"SOCCER"}, "Soccer"),
+    ({"CRICKET"}, "Cricket"),
 )
 
 

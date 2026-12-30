@@ -24,6 +24,26 @@ LEAGUE_PREFIXES = {
     "KXNCAAF": "NCAA-FB",
     "KXNCAAMB": "NCAA-MB",
     "KXNCAAWB": "NCAA-WB",
+    # Expanded sports (session arena/473b08cd, 2026-12-30): every prefix
+    # below is evidenced by series_ticker values already in the tracked
+    # demo DB with matching titles (mode=ro audit). Metadata only — this
+    # does NOT route any of these sports onto an order path (that routing
+    # is market_slate.GAME_SERIES_LEAGUE, deliberately unchanged).
+    # KXINDSLGAME is listed in full, never as KXINDS: KXINDSNOWM is a
+    # weather series (Indianapolis snow) and must not become "Soccer".
+    "KXNHL": "NHL",
+    "KXEPL": "Soccer", "KXBUNDESLIGA": "Soccer", "KXLALIGA": "Soccer",
+    "KXSERIEA": "Soccer", "KXSERIEB": "Soccer", "KXSERIEC": "Soccer",
+    "KXSCOTTISHPREM": "Soccer", "KXMYSL": "Soccer",
+    "KXINDSLGAME": "Soccer", "KXHKPLGAME": "Soccer",
+    "KXISRNLGAME": "Soccer", "KXENGNL": "Soccer",
+    "KXITF": "Tennis (ITF)", "KXSIXKINGSMATCH": "Tennis",
+    "KXT20MATCH": "Cricket", "KXWT20MATCH": "Cricket",
+    "KXODIMATCH": "Cricket", "KXWODIMATCH": "Cricket",
+    "KXPGATOUR": "PGA Tour", "KXPREMMATCH": "Premiership Rugby",
+    "KXBOXING": "Boxing",
+    # MMA: NO prefix — zero evidenced series in the DB; inventing one
+    # would mislabel whatever series happened to match later.
 }
 
 
@@ -137,7 +157,27 @@ def fetch_open_markets(client, *, max_pages: int = 20, page_size: int = 200, exc
 # the official Kalshi series list before relying on it for a new league —
 # a wrong name returns zero rows, never wrong rows.
 SPORTS_FULLGAME_SERIES = ("KXNBAGAME", "KXNFLGAME", "KXNCAAFGAME",
-                          "KXNCAAMBGAME", "KXNCAAWBGAME")
+                          "KXNCAAMBGAME", "KXNCAAWBGAME",
+                          # Expanded full-game series (session
+                          # arena/473b08cd): rows already in the tracked DB,
+                          # titles verified — KXNHLGAME is 2-leg ("<Team>
+                          # wins", 44 rows); the soccer series are 3-leg
+                          # incl. a "-TIE" leg titled "Tie is the result"
+                          # (KXBUNDESLIGAGAME 30, KXSERIECGAME 45,
+                          # KXSERIEAGAME 15, KXLALIGAGAME 12,
+                          # KXSCOTTISHPREMGAME 12, KXMYSLGAME 9,
+                          # KXINDSLGAME 6, KXHKPLGAME 6, KXISRNLGAME 15).
+                          # Effect of listing: per-series market fetch +
+                          # resolution sweep (RESEARCH_RESOLUTION_SERIES).
+                          # NOT slate/order routing — GAME_SERIES_LEAGUE in
+                          # market_slate.py is deliberately unchanged.
+                          # KXEPLGAME deliberately absent: 0 DB rows
+                          # (unevidenced; a wrong name returns 0 rows, but
+                          # there is no reason to poll for it).
+                          "KXNHLGAME", "KXBUNDESLIGAGAME", "KXSERIECGAME",
+                          "KXSERIEAGAME", "KXLALIGAGAME", "KXSCOTTISHPREMGAME",
+                          "KXMYSLGAME", "KXINDSLGAME", "KXHKPLGAME",
+                          "KXISRNLGAME")
 
 # Verified live US weather series + active non-sports research series
 # (category_probe__sh41d75d7f.json, 2026-12-28T00:57Z).
