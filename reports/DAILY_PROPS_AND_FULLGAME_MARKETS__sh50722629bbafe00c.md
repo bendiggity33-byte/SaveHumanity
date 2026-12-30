@@ -1,4 +1,4 @@
-# DAILY PLAYER PROPS & FULL-GAME MARKETS — 2026-12-30T19:27:38.073363+00:00
+# DAILY PLAYER PROPS & FULL-GAME MARKETS — 2026-12-30T20:16:57.941070+00:00
 
 Price = USD per contract (Kalshi demo where available; `—` = no tradable demo price yet). Time = seconds since market open (or since creation) at retrieval.
 
