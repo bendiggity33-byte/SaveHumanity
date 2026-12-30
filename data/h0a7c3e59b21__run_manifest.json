@@ -193674,6 +193674,45 @@
       "backtest_trades": 12,
       "backtest_pnl_usd": 38.25,
       "backtest_roi": 0.674
+    },
+    {
+      "finished_at": 1798589241.143344,
+      "session_id": "arena/b6744936-savehumanity",
+      "started_at": 1798589152.3269813,
+      "games_evaluated": 6,
+      "trades_placed_this_run": 0,
+      "trades_total": 22,
+      "trades_settled": 18,
+      "realized_pnl_usd": -12.87,
+      "gates_passed_avg": 6.5,
+      "jumps_detected": 468,
+      "parlay_legs": 2,
+      "suggestions": 2,
+      "ledger_ok": true,
+      "ledger_records": 62,
+      "auth_check": {
+        "authenticated": false,
+        "simulated": false,
+        "balance": {
+          "ok": false,
+          "error": "HTTPError: 410 Client Error: Gone for url: https://external-api.demo.kalshi.co/trade-api/v2/portfolio/balance",
+          "http_status": 410,
+          "response_body": "{\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
+        },
+        "positions": {
+          "ok": false,
+          "error": "HTTPError: 410 Client Error: Gone for url: https://external-api.demo.kalshi.co/trade-api/v2/portfolio/positions",
+          "http_status": 410,
+          "response_body": "{\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
+        },
+        "checked_at": 1798589233.1771836
+      },
+      "limitations_logged": 3,
+      "time_price_events": 572,
+      "backtest_games": 26,
+      "backtest_trades": 12,
+      "backtest_pnl_usd": 38.25,
+      "backtest_roi": 0.674
     }
   ]
 }
