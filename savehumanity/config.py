@@ -265,6 +265,17 @@ class Config:
         "KXTRUMPENDORSEMENTS": "Politics", "KXMAMDANIEO": "Politics",
         "KXTRUMPVH": "Politics", "KXCOPPERD": "Commodities",
         "KXNORTHSTARSNOW": "Weather", "KXISRNLGAME": "Soccer",
+        # Sixth wave (session e7850d07, Issue #397, 2026-12-30; every title
+        # verified in tracked DB @568d324): remaining expanded-sport series
+        # still falling into Other — PGA Tour field winner, Premiership
+        # Rugby match winners, boxing winners, Six Kings tennis match
+        # winners, women's ODI cricket, the three still-Other soccer *GAME
+        # series (their events carry explicit -TIE legs), and NCAA hockey
+        # game winners (Michigan State/Lindenwood/Wisconsin titles).
+        "KXPGATOUR": "Golf", "KXPREMMATCH": "Rugby", "KXBOXING": "Boxing",
+        "KXSIXKINGSMATCH": "Tennis", "KXWODIMATCH": "Cricket",
+        "KXSERIECGAME": "Soccer", "KXMYSLGAME": "Soccer",
+        "KXINDSLGAME": "Soccer", "KXNCAAHGAME": "NCAA Hockey",
     })
 
     @classmethod
@@ -304,6 +315,18 @@ _TOKEN_CATEGORIES = (
     ({"EARNINGS", "IPO", "COMPANY", "STOCK", "STOCKS"}, "Companies"),
     ({"OSCARS", "GRAMMY", "GRAMMYS", "EMMY", "EMMYS", "MOVIE", "BOXOFFICE",
       "SUPERBOWL", "WORLDUP"}, "Culture"),
+    # Expanded-sports tokens (session e7850d07, #397). Deliberately exact
+    # tokens only: GOLF must never swallow GOLD (Commodities, above) and
+    # MMA/UFC classify future series without inventing any ticker. No MMA
+    # series is evidenced in the tracked DB yet — taxonomy only.
+    ({"UFC", "MMA"}, "MMA"),
+    ({"BOXING"}, "Boxing"),
+    ({"RUGBY"}, "Rugby"),
+    ({"ATP", "WTA", "TENNIS"}, "Tennis"),
+    ({"PGA", "GOLF"}, "Golf"),
+    ({"CRICKET"}, "Cricket"),
+    ({"NHL"}, "NHL"),
+    ({"SOCCER"}, "Soccer"),
 )
 
 

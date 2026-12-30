@@ -94,6 +94,16 @@ SPORT_MAP = {  # project sport -> (espn sport segment, league segment)
     "NCAAF": ("football", "college-football"),
     "NCAAMB": ("basketball", "mens-college-basketball"),
     "NCAWB": ("basketball", "womens-college-basketball"),
+    # Expanded sports (session e7850d07, #397): team-scoreboard segments
+    # only. These keys make the Tier-B fetchers callable; they are NOT
+    # wired into sports_data.ESPN_TIERB_LEAGUES (the live ingest loop)
+    # until the parsers are verified against captured payloads in Actions
+    # egress (sandbox cannot reach ESPN). Tennis/golf/MMA/cricket/boxing/
+    # rugby are deliberately absent: individual/field scoreboard shapes
+    # do not fit the team scoreboard parser, and no segment is guessed.
+    "NHL": ("hockey", "nhl"),
+    "EPL": ("soccer", "eng.1"),
+    "MLS": ("soccer", "usa.1"),
 }
 
 
@@ -358,6 +368,7 @@ def parse_espn_team_lines(standings: dict, sport: str) -> dict[str, dict]:
         entries = (standings or {}).get("entries") or \
             (((standings or {}).get("standings") or {}).get("entries") or [])
     is_football = sport.upper() in ("NFL", "NCAAF")
+    is_basketball = sport.upper() in ("NBA", "NCAAMB", "NCAWB")
     for e in entries:
         team = (e.get("team") or {})
         name = team.get("displayName") or team.get("shortDisplayName")
@@ -371,12 +382,15 @@ def parse_espn_team_lines(standings: dict, sport: str) -> dict[str, dict]:
             games = (_stat_value(stats, "wins") or 0) + (_stat_value(stats, "losses") or 0) \
                 + (_stat_value(stats, "ties") or 0)
         pf = _stat_value(stats, "avgPointsFor", "pointsForPerGame", "avgScoreFor",
-                         "pointsForAverage")
+                         "pointsForAverage", "avgGoalsFor", "goalsForPerGame")
         pa = _stat_value(stats, "avgPointsAgainst", "pointsAgainstPerGame",
-                         "avgScoreAgainst", "pointsAgainstAverage")
+                         "avgScoreAgainst", "pointsAgainstAverage",
+                         "avgGoalsAgainst", "goalsAgainstPerGame")
         if pf is None or pa is None:
-            total_pf = _stat_value(stats, "pointsFor", "totalPointsFor")
-            total_pa = _stat_value(stats, "pointsAgainst", "totalPointsAgainst")
+            total_pf = _stat_value(stats, "pointsFor", "totalPointsFor",
+                                   "goalsFor", "totalGoalsFor")
+            total_pa = _stat_value(stats, "pointsAgainst", "totalPointsAgainst",
+                                   "goalsAgainst", "totalGoalsAgainst")
             if games and total_pf is not None and total_pa is not None:
                 pf, pa = total_pf / games, total_pa / games
         if pf is None or pa is None or not games:
@@ -386,12 +400,19 @@ def parse_espn_team_lines(standings: dict, sport: str) -> dict[str, dict]:
             line.update({"drives_per_game": 11.0,
                          "p_td_per_drive": max(0.02, min(0.5, pf / 11.0 / 7.0 * 0.85)),
                          "p_fg_per_drive": 0.16})
-        else:
+        elif is_basketball:
             # Shooting-profile defaults consistent with pf are NOT measured
             # splits; Estimator B then approximates possessions. Flagged.
             line.update({"p_two_pt_make": 0.36, "p_three_pt_make": 0.13,
                          "p_free_throw_trip_pts": 0.18, "possessions_per_game": 100.0,
                          "shooting_profile_source": "DEFAULT_APPROX_FLAGGED (replace with official splits)"})
+        else:
+            # Non-basketball team sports (NHL/soccer, session e7850d07):
+            # never stamp basketball shooting/possession defaults on goals
+            # data. pf/pa stay goals-per-game; downstream estimators for
+            # these leagues use the Poisson/margin models instead.
+            line.update({"scoring_unit": "goals_per_game",
+                         "stat_profile_source": "TIERB_PF_PA_ONLY_NO_DEFAULT_PROFILE"})
         out[name] = line
     return out
 
@@ -631,6 +652,7 @@ def parse_espn_scoreboard_games(payload: dict, sport: str) -> list[dict]:
     league_label = {
         "NBA": "NBA", "NFL": "NFL", "NCAAF": "NCAA-FB",
         "NCAAMB": "NCAA-MB", "NCAWB": "NCAA-WB",
+        "NHL": "NHL", "EPL": "Soccer", "MLS": "Soccer",
     }.get(sport.upper(), sport.upper())
     for ev in (payload or {}).get("events") or []:
         comp = (ev.get("competitions") or [{}])[0]
@@ -702,6 +724,7 @@ def parse_espn_boxscore_logs(payload: dict, sport: str) -> list[dict]:
     league_label = {
         "NBA": "NBA", "NFL": "NFL", "NCAAF": "NCAA-FB",
         "NCAAMB": "NCAA-MB", "NCAWB": "NCAA-WB",
+        "NHL": "NHL", "EPL": "Soccer", "MLS": "Soccer",
     }.get(sport.upper(), sport.upper())
     by_player: dict[tuple[str, str], dict] = {}
     for team_block in (((payload or {}).get("boxscore") or {}).get("players") or []):

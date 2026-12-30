@@ -32,6 +32,60 @@
       "name": "NCAA men's basketball",
       "season_source": "https://stats.ncaa.org",
       "injuries": "https://stats.ncaa.org"
+    },
+    {
+      "code": "NHL",
+      "name": "NHL",
+      "season_source": "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl (Tier B, parser unverified)",
+      "registry": "savehumanity/sport_coverage_e7850d07.py (session e7850d07, #397)"
+    },
+    {
+      "code": "SOCCER",
+      "name": "Soccer (EPL/MLS Tier-B keys; Kalshi *GAME series evidenced)",
+      "season_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1 (Tier B, parser unverified per league)",
+      "registry": "savehumanity/sport_coverage_e7850d07.py (session e7850d07, #397)"
+    },
+    {
+      "code": "TENNIS",
+      "name": "Tennis (ITF/Six Kings Kalshi series evidenced)",
+      "season_source": "ESPN tennis segments NOT wired (individual-sport shape)",
+      "registry": "savehumanity/sport_coverage_e7850d07.py (session e7850d07, #397)"
+    },
+    {
+      "code": "GOLF",
+      "name": "Golf (PGA Tour Kalshi field-winner series evidenced)",
+      "season_source": "ESPN golf leaderboard NOT wired (not a team scoreboard)",
+      "registry": "savehumanity/sport_coverage_e7850d07.py (session e7850d07, #397)"
+    },
+    {
+      "code": "MMA",
+      "name": "MMA (no evidenced Kalshi series in tracked DB 2026-12-30)",
+      "season_source": "none evidenced; ESPN mma/ufc unverified, not wired",
+      "registry": "savehumanity/sport_coverage_e7850d07.py (session e7850d07, #397)"
+    },
+    {
+      "code": "CRICKET",
+      "name": "Cricket (T20/ODI/WT20/WODI Kalshi series evidenced)",
+      "season_source": "no verified ESPN segment in this repo; do not guess",
+      "registry": "savehumanity/sport_coverage_e7850d07.py (session e7850d07, #397)"
+    },
+    {
+      "code": "BOXING",
+      "name": "Boxing (Kalshi KXBOXING series evidenced)",
+      "season_source": "ESPN boxing segment unverified, not wired",
+      "registry": "savehumanity/sport_coverage_e7850d07.py (session e7850d07, #397)"
+    },
+    {
+      "code": "RUGBY",
+      "name": "Rugby (Premiership Rugby Kalshi series evidenced)",
+      "season_source": "ESPN rugby segment unverified, not wired",
+      "registry": "savehumanity/sport_coverage_e7850d07.py (session e7850d07, #397)"
+    },
+    {
+      "code": "NCAA_HOCKEY",
+      "name": "NCAA hockey (adjacent evidenced finding, KXNCAAHGAME)",
+      "season_source": "ESPN college-hockey segment unverified, not wired",
+      "registry": "savehumanity/sport_coverage_e7850d07.py (session e7850d07, #397)"
     }
   ],
   "kalshi_categories": [

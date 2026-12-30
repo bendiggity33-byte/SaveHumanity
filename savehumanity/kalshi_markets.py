@@ -24,6 +24,19 @@ LEAGUE_PREFIXES = {
     "KXNCAAF": "NCAA-FB",
     "KXNCAAMB": "NCAA-MB",
     "KXNCAAWB": "NCAA-WB",
+    # Expanded sports (session e7850d07, #397; series evidenced in tracked
+    # DB @568d324, titles verified). KXNHL covers KXNHLGAME + props family.
+    # MMA: deliberately absent — zero evidenced MMA series in the DB.
+    "KXNHL": "NHL",
+    "KXPGATOUR": "Golf",
+    "KXPREMMATCH": "Rugby",
+    "KXBOXING": "Boxing",
+    "KXSIXKINGSMATCH": "Tennis",
+    "KXWODIMATCH": "Cricket",
+    "KXSERIECGAME": "Soccer",
+    "KXMYSLGAME": "Soccer",
+    "KXINDSLGAME": "Soccer",
+    "KXNCAAHGAME": "NCAA-Hockey",
 }
 
 
@@ -201,6 +214,29 @@ RESEARCH_RESOLUTION_SERIES = (
     + MENTIONS_RESEARCH_SERIES
     + CULTURE_RESEARCH_SERIES
 )
+# Expanded-sports full-game/match-winner series swept by the default
+# resolution ingest (session e7850d07, #397). Every series below is
+# evidenced in tracked DB @568d324; before this, NHL/soccer/tennis/cricket
+# stored 3,578/2,368/218/70 markets with resolutions tracked only for the
+# frozen five (NHL had 35 via other sweeps; soccer/tennis/cricket had 0).
+# A wrong/absent series name returns zero rows, never wrong rows. MMA has
+# NO evidenced series and is excluded by design (no ticker invented).
+# NOTE: this list feeds settlement *tracking* only — it does NOT extend
+# SPORTS_FULLGAME_SERIES or market_slate.GAME_SERIES_LEAGUE, because the
+# frozen slate assumes binary two-leg events and soccer events carry an
+# explicit -TIE leg (three-way). Emitting strategies for the new sports
+# require their own pre-registration (see sport_coverage_e7850d07.py).
+EXPANDED_SPORTS_RESOLUTION_SERIES = (
+    "KXNHLGAME",
+    "KXBUNDESLIGAGAME", "KXEFLL2GAME", "KXUAEPLGAME", "KXLIGAMXGAME",
+    "KXLALIGA2GAME", "KXSERIEAGAME", "KXBOTOLAGAME", "KXISRPLGAME",
+    "KXSCOTTISHPREMGAME", "KXSERIECGAME", "KXMYSLGAME", "KXINDSLGAME",
+    "KXISRNLGAME",
+    "KXITFMATCH", "KXITFWMATCH", "KXSIXKINGSMATCH",
+    "KXT20MATCH", "KXODIMATCH", "KXWT20MATCH", "KXWODIMATCH",
+    "KXPREMMATCH", "KXBOXING", "KXPGATOUR", "KXNCAAHGAME",
+)
+RESEARCH_RESOLUTION_SERIES = RESEARCH_RESOLUTION_SERIES + EXPANDED_SPORTS_RESOLUTION_SERIES
 SPORTS_PROP_SERIES = (
     "KXNBAPTS", "KXNBAREB", "KXNBAAST", "KXNBA3PT",
     "KXNBASPREAD", "KXNBATOTAL",
