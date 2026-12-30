@@ -1,27 +1,37 @@
 {
- "fetched_at": 1798550912.1689398,
+ "fetched_at": 1798637140.460533,
  "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261229",
- "sha256": "d1bff63d859daf6f8d1ed77d7c72d50df18b5219584bb5e27209e2fce56b9fec",
+ "sha256": "535e6ae028522db1a3fab729c8517f5aaa757d36e6cb08d78057e2aab4176af9",
  "games": [
   {
-   "game_id": "401921856",
+   "game_id": "401921857",
    "date": "2026-12-29",
    "home": {
-    "team": "Illinois Fighting Illini",
-    "abbrev": "ILL",
-    "score": 0,
-    "linescores": [],
+    "team": "Michigan Wolverines",
+    "abbrev": "MICH",
+    "score": 89,
+    "linescores": [
+     19.0,
+     22.0,
+     29.0,
+     19.0
+    ],
     "record": "13-0"
    },
    "away": {
-    "team": "Iowa Hawkeyes",
-    "abbrev": "IOWA",
-    "score": 0,
-    "linescores": [],
-    "record": "12-1"
+    "team": "Michigan State Spartans",
+    "abbrev": "MSU",
+    "score": 78,
+    "linescores": [
+     31.0,
+     11.0,
+     14.0,
+     22.0
+    ],
+    "record": "12-2"
    },
-   "status": "STATUS_SCHEDULED",
-   "name": "Iowa Hawkeyes at Illinois Fighting Illini"
+   "status": "STATUS_FINAL",
+   "name": "Michigan State Spartans at Michigan Wolverines"
   },
   {
    "game_id": "401922062",
@@ -29,59 +39,59 @@
    "home": {
     "team": "Wisconsin Badgers",
     "abbrev": "WIS",
-    "score": 0,
-    "linescores": [],
-    "record": "10-4"
+    "score": 55,
+    "linescores": [
+     15.0,
+     8.0,
+     12.0,
+     20.0
+    ],
+    "record": "10-5"
    },
    "away": {
     "team": "USC Trojans",
     "abbrev": "USC",
-    "score": 0,
-    "linescores": [],
-    "record": "13-1"
+    "score": 79,
+    "linescores": [
+     16.0,
+     22.0,
+     22.0,
+     19.0
+    ],
+    "record": "14-1"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "USC Trojans at Wisconsin Badgers"
   },
   {
-   "game_id": "401921857",
+   "game_id": "401921856",
    "date": "2026-12-29",
    "home": {
-    "team": "Michigan Wolverines",
-    "abbrev": "MICH",
-    "score": 0,
-    "linescores": [],
-    "record": "12-0"
+    "team": "Illinois Fighting Illini",
+    "abbrev": "ILL",
+    "score": 61,
+    "linescores": [
+     17.0,
+     16.0,
+     13.0,
+     15.0
+    ],
+    "record": "13-1"
    },
    "away": {
-    "team": "Michigan State Spartans",
-    "abbrev": "MSU",
-    "score": 0,
-    "linescores": [],
-    "record": "12-1"
+    "team": "Iowa Hawkeyes",
+    "abbrev": "IOWA",
+    "score": 85,
+    "linescores": [
+     20.0,
+     20.0,
+     19.0,
+     26.0
+    ],
+    "record": "13-1"
    },
-   "status": "STATUS_SCHEDULED",
-   "name": "Michigan State Spartans at Michigan Wolverines"
-  },
-  {
-   "game_id": "401921858",
-   "date": "2026-12-29",
-   "home": {
-    "team": "Ohio State Buckeyes",
-    "abbrev": "OSU",
-    "score": 0,
-    "linescores": [],
-    "record": "12-2"
-   },
-   "away": {
-    "team": "Oregon Ducks",
-    "abbrev": "ORE",
-    "score": 0,
-    "linescores": [],
-    "record": "10-5"
-   },
-   "status": "STATUS_SCHEDULED",
-   "name": "Oregon Ducks at Ohio State Buckeyes"
+   "status": "STATUS_FINAL",
+   "name": "Iowa Hawkeyes at Illinois Fighting Illini"
   },
   {
    "game_id": "401922063",
@@ -89,19 +99,59 @@
    "home": {
     "team": "Nebraska Cornhuskers",
     "abbrev": "NEB",
-    "score": 0,
-    "linescores": [],
-    "record": "11-1"
+    "score": 73,
+    "linescores": [
+     15.0,
+     14.0,
+     23.0,
+     21.0
+    ],
+    "record": "11-2"
    },
    "away": {
     "team": "Washington Huskies",
     "abbrev": "WASH",
-    "score": 0,
-    "linescores": [],
-    "record": "12-1"
+    "score": 75,
+    "linescores": [
+     28.0,
+     16.0,
+     4.0,
+     27.0
+    ],
+    "record": "13-1"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Washington Huskies at Nebraska Cornhuskers"
+  },
+  {
+   "game_id": "401921858",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Ohio State Buckeyes",
+    "abbrev": "OSU",
+    "score": 81,
+    "linescores": [
+     24.0,
+     13.0,
+     17.0,
+     27.0
+    ],
+    "record": "13-2"
+   },
+   "away": {
+    "team": "Oregon Ducks",
+    "abbrev": "ORE",
+    "score": 43,
+    "linescores": [
+     9.0,
+     11.0,
+     14.0,
+     9.0
+    ],
+    "record": "10-6"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Oregon Ducks at Ohio State Buckeyes"
   }
  ]
 }

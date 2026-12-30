@@ -1,26 +1,66 @@
 {
- "fetched_at": 1798550911.5639303,
+ "fetched_at": 1798637140.122191,
  "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261229",
- "sha256": "9f93b1d1b5c012d8f8c7ec066c05f182cc78fd605897edcdeddd70216f2e7ddb",
+ "sha256": "5aea60237312f2be94554c5a1523b5671ea7436e6ee72d68c68bb368ee51d52e",
  "games": [
+  {
+   "game_id": "401874426",
+   "date": "2026-12-30",
+   "home": {
+    "team": "Oregon Ducks",
+    "abbrev": "ORE",
+    "score": 38,
+    "linescores": [
+     10.0,
+     7.0,
+     7.0,
+     14.0
+    ],
+    "record": "9-4"
+   },
+   "away": {
+    "team": "Houston Cougars",
+    "abbrev": "HOU",
+    "score": 16,
+    "linescores": [
+     3.0,
+     7.0,
+     3.0,
+     3.0
+    ],
+    "record": "9-4"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Houston Cougars at Oregon Ducks"
+  },
   {
    "game_id": "401874424",
    "date": "2026-12-29",
    "home": {
     "team": "South Carolina Gamecocks",
     "abbrev": "SC",
-    "score": 0,
-    "linescores": [],
-    "record": "6-6"
+    "score": 35,
+    "linescores": [
+     7.0,
+     14.0,
+     0.0,
+     14.0
+    ],
+    "record": "7-6"
    },
    "away": {
     "team": "East Carolina Pirates",
     "abbrev": "ECU",
-    "score": 0,
-    "linescores": [],
-    "record": "7-5"
+    "score": 27,
+    "linescores": [
+     21.0,
+     3.0,
+     3.0,
+     0.0
+    ],
+    "record": "7-6"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "East Carolina Pirates at South Carolina Gamecocks"
   },
   {
@@ -29,39 +69,29 @@
    "home": {
     "team": "Clemson Tigers",
     "abbrev": "CLEM",
-    "score": 0,
-    "linescores": [],
-    "record": "8-4"
+    "score": 21,
+    "linescores": [
+     0.0,
+     10.0,
+     3.0,
+     8.0
+    ],
+    "record": "8-5"
    },
    "away": {
     "team": "Oklahoma State Cowboys",
     "abbrev": "OKST",
-    "score": 0,
-    "linescores": [],
-    "record": "8-4"
+    "score": 44,
+    "linescores": [
+     7.0,
+     17.0,
+     10.0,
+     10.0
+    ],
+    "record": "9-4"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Oklahoma State Cowboys at Clemson Tigers"
-  },
-  {
-   "game_id": "401874426",
-   "date": "2026-12-30",
-   "home": {
-    "team": "Oregon Ducks",
-    "abbrev": "ORE",
-    "score": 0,
-    "linescores": [],
-    "record": "8-4"
-   },
-   "away": {
-    "team": "Houston Cougars",
-    "abbrev": "HOU",
-    "score": 0,
-    "linescores": [],
-    "record": "9-3"
-   },
-   "status": "STATUS_SCHEDULED",
-   "name": "Houston Cougars at Oregon Ducks"
   }
  ]
 }

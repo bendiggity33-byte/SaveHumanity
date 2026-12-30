@@ -1,0 +1,67 @@
+{
+ "fetched_at": 1798637140.8797052,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261230",
+ "sha256": "2818e1311f69b463659316df448b81dfe356903fc5cc4c56d51afa976903d64b",
+ "games": [
+  {
+   "game_id": "401874427",
+   "date": "2026-12-30",
+   "home": {
+    "team": "Auburn Tigers",
+    "abbrev": "AUB",
+    "score": 0,
+    "linescores": [],
+    "record": "8-4"
+   },
+   "away": {
+    "team": "Louisville Cardinals",
+    "abbrev": "LOU",
+    "score": 0,
+    "linescores": [],
+    "record": "8-4"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Louisville Cardinals at Auburn Tigers"
+  },
+  {
+   "game_id": "401874428",
+   "date": "2026-12-30",
+   "home": {
+    "team": "Kentucky Wildcats",
+    "abbrev": "UK",
+    "score": 0,
+    "linescores": [],
+    "record": "8-4"
+   },
+   "away": {
+    "team": "Penn State Nittany Lions",
+    "abbrev": "PSU",
+    "score": 0,
+    "linescores": [],
+    "record": "7-5"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Penn State Nittany Lions at Kentucky Wildcats"
+  },
+  {
+   "game_id": "401874299",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Utah Utes",
+    "abbrev": "UTAH",
+    "score": 0,
+    "linescores": [],
+    "record": "13-0"
+   },
+   "away": {
+    "team": "Miami Hurricanes",
+    "abbrev": "MIA",
+    "score": 0,
+    "linescores": [],
+    "record": "12-2"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Miami Hurricanes at Utah Utes"
+  }
+ ]
+}

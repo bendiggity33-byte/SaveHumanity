@@ -1,0 +1,87 @@
+{
+ "fetched_at": 1798637141.2094588,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261230",
+ "sha256": "795f38060c4caed8fc298a2d6e10e80b4b8b321d45ce38743d352039969ab824",
+ "games": [
+  {
+   "game_id": "401926066",
+   "date": "2026-12-30",
+   "home": {
+    "team": "Nebraska Cornhuskers",
+    "abbrev": "NEB",
+    "score": 0,
+    "linescores": [],
+    "record": "12-1"
+   },
+   "away": {
+    "team": "New Haven Chargers",
+    "abbrev": "NHVN",
+    "score": 0,
+    "linescores": [],
+    "record": "6-8"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "New Haven Chargers at Nebraska Cornhuskers"
+  },
+  {
+   "game_id": "401920581",
+   "date": "2026-12-30",
+   "home": {
+    "team": "Providence Friars",
+    "abbrev": "PROV",
+    "score": 0,
+    "linescores": [],
+    "record": "8-6"
+   },
+   "away": {
+    "team": "St. John's Red Storm",
+    "abbrev": "SJU",
+    "score": 0,
+    "linescores": [],
+    "record": "12-2"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "St. John's Red Storm at Providence Friars"
+  },
+  {
+   "game_id": "401921892",
+   "date": "2026-12-30",
+   "home": {
+    "team": "Purdue Boilermakers",
+    "abbrev": "PUR",
+    "score": 0,
+    "linescores": [],
+    "record": "8-6"
+   },
+   "away": {
+    "team": "USC Trojans",
+    "abbrev": "USC",
+    "score": 0,
+    "linescores": [],
+    "record": "13-1"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "USC Trojans at Purdue Boilermakers"
+  },
+  {
+   "game_id": "401918098",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Georgia Tech Yellow Jackets",
+    "abbrev": "GT",
+    "score": 0,
+    "linescores": [],
+    "record": "8-6"
+   },
+   "away": {
+    "team": "Duke Blue Devils",
+    "abbrev": "DUKE",
+    "score": 0,
+    "linescores": [],
+    "record": "11-2"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Duke Blue Devils at Georgia Tech Yellow Jackets"
+  }
+ ]
+}

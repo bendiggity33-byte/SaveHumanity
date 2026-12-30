@@ -1,107 +1,33 @@
 {
- "fetched_at": 1798550911.7386467,
+ "fetched_at": 1798637140.2779062,
  "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261229",
- "sha256": "adfe5a7e40b35e8467b7d6bd0bdace9a1f437dace67767fad340afa930ecdf53",
+ "sha256": "1dd6f2a027ebc8e368a67ffc2aa3628ea10d8dd4941c5b6f682ab332abd7e3f8",
  "games": [
-  {
-   "game_id": "401918095",
-   "date": "2026-12-29",
-   "home": {
-    "team": "Clemson Tigers",
-    "abbrev": "CLEM",
-    "score": 0,
-    "linescores": [],
-    "record": "7-7"
-   },
-   "away": {
-    "team": "Virginia Cavaliers",
-    "abbrev": "UVA",
-    "score": 0,
-    "linescores": [],
-    "record": "12-1"
-   },
-   "status": "STATUS_SCHEDULED",
-   "name": "Virginia Cavaliers at Clemson Tigers"
-  },
-  {
-   "game_id": "401925102",
-   "date": "2026-12-29",
-   "home": {
-    "team": "Houston Cougars",
-    "abbrev": "HOU",
-    "score": 0,
-    "linescores": [],
-    "record": "12-1"
-   },
-   "away": {
-    "team": "Texas A&M-Corpus Christi Islanders",
-    "abbrev": "AMCC",
-    "score": 0,
-    "linescores": [],
-    "record": "7-6"
-   },
-   "status": "STATUS_SCHEDULED",
-   "name": "Texas A&M-Corpus Christi Islanders at Houston Cougars"
-  },
-  {
-   "game_id": "401906778",
-   "date": "2026-12-29",
-   "home": {
-    "team": "Florida Gators",
-    "abbrev": "FLA",
-    "score": 0,
-    "linescores": [],
-    "record": "11-2"
-   },
-   "away": {
-    "team": "Long Island University Sharks",
-    "abbrev": "LIU",
-    "score": 0,
-    "linescores": [],
-    "record": "2-12"
-   },
-   "status": "STATUS_SCHEDULED",
-   "name": "Long Island University Sharks at Florida Gators"
-  },
   {
    "game_id": "401913534",
    "date": "2026-12-30",
    "home": {
     "team": "Illinois Fighting Illini",
     "abbrev": "ILL",
-    "score": 0,
-    "linescores": [],
-    "record": "11-1"
+    "score": 99,
+    "linescores": [
+     51.0,
+     48.0
+    ],
+    "record": "12-1"
    },
    "away": {
     "team": "Seattle U Redhawks",
     "abbrev": "SEA",
-    "score": 0,
-    "linescores": [],
-    "record": "11-3"
+    "score": 76,
+    "linescores": [
+     28.0,
+     48.0
+    ],
+    "record": "11-4"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Seattle U Redhawks at Illinois Fighting Illini"
-  },
-  {
-   "game_id": "401906859",
-   "date": "2026-12-30",
-   "home": {
-    "team": "Tennessee Volunteers",
-    "abbrev": "TENN",
-    "score": 0,
-    "linescores": [],
-    "record": "10-3"
-   },
-   "away": {
-    "team": "Norfolk State Spartans",
-    "abbrev": "NORF",
-    "score": 0,
-    "linescores": [],
-    "record": "5-12"
-   },
-   "status": "STATUS_SCHEDULED",
-   "name": "Norfolk State Spartans at Tennessee Volunteers"
   },
   {
    "game_id": "401906875",
@@ -109,19 +35,51 @@
    "home": {
     "team": "Texas Longhorns",
     "abbrev": "TEX",
-    "score": 0,
-    "linescores": [],
-    "record": "13-0"
+    "score": 97,
+    "linescores": [
+     53.0,
+     44.0
+    ],
+    "record": "14-0"
    },
    "away": {
     "team": "East Texas A&M Lions",
     "abbrev": "ETAM",
-    "score": 0,
-    "linescores": [],
-    "record": "4-9"
+    "score": 66,
+    "linescores": [
+     44.0,
+     22.0
+    ],
+    "record": "4-10"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "East Texas A&M Lions at Texas Longhorns"
+  },
+  {
+   "game_id": "401925102",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Houston Cougars",
+    "abbrev": "HOU",
+    "score": 95,
+    "linescores": [
+     47.0,
+     48.0
+    ],
+    "record": "13-1"
+   },
+   "away": {
+    "team": "Texas A&M-Corpus Christi Islanders",
+    "abbrev": "AMCC",
+    "score": 58,
+    "linescores": [
+     26.0,
+     32.0
+    ],
+    "record": "7-7"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Texas A&M-Corpus Christi Islanders at Houston Cougars"
   },
   {
    "game_id": "401921190",
@@ -129,19 +87,77 @@
    "home": {
     "team": "Michigan State Spartans",
     "abbrev": "MSU",
-    "score": 0,
-    "linescores": [],
-    "record": "12-1"
+    "score": 110,
+    "linescores": [
+     61.0,
+     49.0
+    ],
+    "record": "13-1"
    },
    "away": {
     "team": "Pennsylvania Quakers",
     "abbrev": "PENN",
-    "score": 0,
-    "linescores": [],
-    "record": "10-4"
+    "score": 65,
+    "linescores": [
+     30.0,
+     35.0
+    ],
+    "record": "10-5"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Pennsylvania Quakers at Michigan State Spartans"
+  },
+  {
+   "game_id": "401918095",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Clemson Tigers",
+    "abbrev": "CLEM",
+    "score": 65,
+    "linescores": [
+     36.0,
+     29.0
+    ],
+    "record": "7-8"
+   },
+   "away": {
+    "team": "Virginia Cavaliers",
+    "abbrev": "UVA",
+    "score": 74,
+    "linescores": [
+     32.0,
+     42.0
+    ],
+    "record": "13-1"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Virginia Cavaliers at Clemson Tigers"
+  },
+  {
+   "game_id": "401906778",
+   "date": "2026-12-29",
+   "home": {
+    "team": "Florida Gators",
+    "abbrev": "FLA",
+    "score": 77,
+    "linescores": [
+     37.0,
+     40.0
+    ],
+    "record": "12-2"
+   },
+   "away": {
+    "team": "Long Island University Sharks",
+    "abbrev": "LIU",
+    "score": 48,
+    "linescores": [
+     17.0,
+     31.0
+    ],
+    "record": "2-13"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Long Island University Sharks at Florida Gators"
   },
   {
    "game_id": "401921830",
@@ -149,19 +165,51 @@
    "home": {
     "team": "Vanderbilt Commodores",
     "abbrev": "VAN",
-    "score": 0,
-    "linescores": [],
-    "record": "13-0"
+    "score": 106,
+    "linescores": [
+     55.0,
+     51.0
+    ],
+    "record": "14-0"
    },
    "away": {
     "team": "Alcorn State Braves",
     "abbrev": "ALCN",
-    "score": 0,
-    "linescores": [],
-    "record": "0-13"
+    "score": 71,
+    "linescores": [
+     21.0,
+     50.0
+    ],
+    "record": "0-14"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Alcorn State Braves at Vanderbilt Commodores"
+  },
+  {
+   "game_id": "401926140",
+   "date": "2026-12-30",
+   "home": {
+    "team": "UCLA Bruins",
+    "abbrev": "UCLA",
+    "score": 85,
+    "linescores": [
+     41.0,
+     44.0
+    ],
+    "record": "13-1"
+   },
+   "away": {
+    "team": "San Diego State Aztecs",
+    "abbrev": "SDSU",
+    "score": 84,
+    "linescores": [
+     39.0,
+     45.0
+    ],
+    "record": "10-3"
+   },
+   "status": "STATUS_FINAL",
+   "name": "San Diego State Aztecs at UCLA Bruins"
   },
   {
    "game_id": "401909795",
@@ -169,19 +217,51 @@
    "home": {
     "team": "Kansas Jayhawks",
     "abbrev": "KU",
-    "score": 0,
-    "linescores": [],
-    "record": "11-2"
+    "score": 93,
+    "linescores": [
+     47.0,
+     46.0
+    ],
+    "record": "12-2"
    },
    "away": {
     "team": "LSU New Orleans Privateers",
     "abbrev": "NOLA",
-    "score": 0,
-    "linescores": [],
-    "record": "3-10"
+    "score": 58,
+    "linescores": [
+     20.0,
+     38.0
+    ],
+    "record": "3-11"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "LSU New Orleans Privateers at Kansas Jayhawks"
+  },
+  {
+   "game_id": "401917592",
+   "date": "2026-12-30",
+   "home": {
+    "team": "Utah State Aggies",
+    "abbrev": "USU",
+    "score": 81,
+    "linescores": [
+     31.0,
+     50.0
+    ],
+    "record": "12-2"
+   },
+   "away": {
+    "team": "Pacific Tigers",
+    "abbrev": "PAC",
+    "score": 53,
+    "linescores": [
+     16.0,
+     37.0
+    ],
+    "record": "10-6"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Pacific Tigers at Utah State Aggies"
   },
   {
    "game_id": "401918094",
@@ -189,18 +269,24 @@
    "home": {
     "team": "Miami Hurricanes",
     "abbrev": "MIA",
-    "score": 0,
-    "linescores": [],
-    "record": "11-3"
+    "score": 85,
+    "linescores": [
+     39.0,
+     46.0
+    ],
+    "record": "12-3"
    },
    "away": {
     "team": "NC State Wolfpack",
     "abbrev": "NCSU",
-    "score": 0,
-    "linescores": [],
-    "record": "10-4"
+    "score": 75,
+    "linescores": [
+     37.0,
+     38.0
+    ],
+    "record": "10-5"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "NC State Wolfpack at Miami Hurricanes"
   },
   {
@@ -209,59 +295,51 @@
    "home": {
     "team": "Texas A&M Aggies",
     "abbrev": "TA&M",
-    "score": 0,
-    "linescores": [],
-    "record": "12-1"
+    "score": 120,
+    "linescores": [
+     65.0,
+     55.0
+    ],
+    "record": "13-1"
    },
    "away": {
     "team": "Prairie View A&M Panthers",
     "abbrev": "PV",
-    "score": 0,
-    "linescores": [],
-    "record": "4-9"
+    "score": 70,
+    "linescores": [
+     34.0,
+     36.0
+    ],
+    "record": "4-10"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Prairie View A&M Panthers at Texas A&M Aggies"
   },
   {
-   "game_id": "401917592",
+   "game_id": "401906859",
    "date": "2026-12-30",
    "home": {
-    "team": "Utah State Aggies",
-    "abbrev": "USU",
-    "score": 0,
-    "linescores": [],
-    "record": "11-2"
+    "team": "Tennessee Volunteers",
+    "abbrev": "TENN",
+    "score": 80,
+    "linescores": [
+     38.0,
+     42.0
+    ],
+    "record": "11-3"
    },
    "away": {
-    "team": "Pacific Tigers",
-    "abbrev": "PAC",
-    "score": 0,
-    "linescores": [],
-    "record": "10-5"
+    "team": "Norfolk State Spartans",
+    "abbrev": "NORF",
+    "score": 62,
+    "linescores": [
+     44.0,
+     18.0
+    ],
+    "record": "5-13"
    },
-   "status": "STATUS_SCHEDULED",
-   "name": "Pacific Tigers at Utah State Aggies"
-  },
-  {
-   "game_id": "401926140",
-   "date": "2026-12-30",
-   "home": {
-    "team": "UCLA Bruins",
-    "abbrev": "UCLA",
-    "score": 0,
-    "linescores": [],
-    "record": "12-1"
-   },
-   "away": {
-    "team": "San Diego State Aztecs",
-    "abbrev": "SDSU",
-    "score": 0,
-    "linescores": [],
-    "record": "10-2"
-   },
-   "status": "STATUS_SCHEDULED",
-   "name": "San Diego State Aztecs at UCLA Bruins"
+   "status": "STATUS_FINAL",
+   "name": "Norfolk State Spartans at Tennessee Volunteers"
   }
  ]
 }

@@ -1,0 +1,127 @@
+{
+ "fetched_at": 1798637140.6051342,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261230",
+ "sha256": "e6fc7e458397e55e948bcd732050a0cee2361319d9c4629d83bbbc8a5536a843",
+ "games": [
+  {
+   "game_id": "401910220",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Detroit Pistons",
+    "abbrev": "DET",
+    "score": 0,
+    "linescores": [],
+    "record": "19-13"
+   },
+   "away": {
+    "team": "New Orleans Pelicans",
+    "abbrev": "NO",
+    "score": 0,
+    "linescores": [],
+    "record": "8-26"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "New Orleans Pelicans at Detroit Pistons"
+  },
+  {
+   "game_id": "401910221",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Toronto Raptors",
+    "abbrev": "TOR",
+    "score": 0,
+    "linescores": [],
+    "record": "13-19"
+   },
+   "away": {
+    "team": "Washington Wizards",
+    "abbrev": "WSH",
+    "score": 0,
+    "linescores": [],
+    "record": "12-21"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Washington Wizards at Toronto Raptors"
+  },
+  {
+   "game_id": "401910222",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Chicago Bulls",
+    "abbrev": "CHI",
+    "score": 0,
+    "linescores": [],
+    "record": "13-19"
+   },
+   "away": {
+    "team": "Boston Celtics",
+    "abbrev": "BOS",
+    "score": 0,
+    "linescores": [],
+    "record": "24-8"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Boston Celtics at Chicago Bulls"
+  },
+  {
+   "game_id": "401910223",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Phoenix Suns",
+    "abbrev": "PHX",
+    "score": 0,
+    "linescores": [],
+    "record": "16-16"
+   },
+   "away": {
+    "team": "Philadelphia 76ers",
+    "abbrev": "PHI",
+    "score": 0,
+    "linescores": [],
+    "record": "22-11"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Philadelphia 76ers at Phoenix Suns"
+  },
+  {
+   "game_id": "401910224",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Utah Jazz",
+    "abbrev": "UTAH",
+    "score": 0,
+    "linescores": [],
+    "record": "9-24"
+   },
+   "away": {
+    "team": "New York Knicks",
+    "abbrev": "NY",
+    "score": 0,
+    "linescores": [],
+    "record": "16-16"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "New York Knicks at Utah Jazz"
+  },
+  {
+   "game_id": "401910225",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Golden State Warriors",
+    "abbrev": "GS",
+    "score": 0,
+    "linescores": [],
+    "record": "16-17"
+   },
+   "away": {
+    "team": "Houston Rockets",
+    "abbrev": "HOU",
+    "score": 0,
+    "linescores": [],
+    "record": "22-10"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Houston Rockets at Golden State Warriors"
+  }
+ ]
+}

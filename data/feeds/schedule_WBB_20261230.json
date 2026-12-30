@@ -1,0 +1,107 @@
+{
+ "fetched_at": 1798637141.3882287,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261230",
+ "sha256": "8bee020545940cdee9f89af3b157959301e6a0c938c9e6add36d48c5f136ed52",
+ "games": [
+  {
+   "game_id": "401922064",
+   "date": "2026-12-30",
+   "home": {
+    "team": "Maryland Terrapins",
+    "abbrev": "MD",
+    "score": 0,
+    "linescores": [],
+    "record": "10-3"
+   },
+   "away": {
+    "team": "Minnesota Golden Gophers",
+    "abbrev": "MINN",
+    "score": 0,
+    "linescores": [],
+    "record": "14-0"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Minnesota Golden Gophers at Maryland Terrapins"
+  },
+  {
+   "game_id": "401922868",
+   "date": "2026-12-31",
+   "home": {
+    "team": "West Virginia Mountaineers",
+    "abbrev": "WVU",
+    "score": 0,
+    "linescores": [],
+    "record": "12-1"
+   },
+   "away": {
+    "team": "Kansas Jayhawks",
+    "abbrev": "KU",
+    "score": 0,
+    "linescores": [],
+    "record": "9-5"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Kansas Jayhawks at West Virginia Mountaineers"
+  },
+  {
+   "game_id": "401922870",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Iowa State Cyclones",
+    "abbrev": "ISU",
+    "score": 0,
+    "linescores": [],
+    "record": "11-3"
+   },
+   "away": {
+    "team": "TCU Horned Frogs",
+    "abbrev": "TCU",
+    "score": 0,
+    "linescores": [],
+    "record": "14-1"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "TCU Horned Frogs at Iowa State Cyclones"
+  },
+  {
+   "game_id": "401922865",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Colorado Buffaloes",
+    "abbrev": "COLO",
+    "score": 0,
+    "linescores": [],
+    "record": "12-1"
+   },
+   "away": {
+    "team": "Arizona State Sun Devils",
+    "abbrev": "ASU",
+    "score": 0,
+    "linescores": [],
+    "record": "15-0"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Arizona State Sun Devils at Colorado Buffaloes"
+  },
+  {
+   "game_id": "401922065",
+   "date": "2026-12-31",
+   "home": {
+    "team": "UCLA Bruins",
+    "abbrev": "UCLA",
+    "score": 0,
+    "linescores": [],
+    "record": "10-3"
+   },
+   "away": {
+    "team": "Northwestern Wildcats",
+    "abbrev": "NU",
+    "score": 0,
+    "linescores": [],
+    "record": "10-5"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Northwestern Wildcats at UCLA Bruins"
+  }
+ ]
+}
