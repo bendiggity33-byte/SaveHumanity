@@ -739,7 +739,7 @@ def settle_from_feed(ledger: Ledger, settings: Settings, feed_rows: list[dict],
             "source": "official_results_feed", "source_url": row.get("source_url", ""),
             "retrieved_at": row.get("retrieved_at", ""), "sha256": row.get("sha256", ""),
             "verified_final": True}, client=client)
-        if settled.get("settlement_eligible") and settled.get("pnl", {}).get("settled"):
+        if settled.get("settlement_eligible") and (settled.get("pnl") or {}).get("settled"):
             n += 1
     return n
 
@@ -1116,7 +1116,12 @@ def run_live(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
                            "Set repo secrets (see README) to enable authenticated checks/orders.")
 
     if not tickers:
-        tickers = discover_tickers(client, ledger)
+        # Explicit empty input is not a request to make 7 speculative API calls
+        # and report a hollow success. Callers pass --require-tickers to fail
+        # closed; either way no invalid/speculative market request is issued.
+        ledger.append("FINDING", {"no_tickers_configured": True,
+                                  "note": "TRACKED_TICKERS empty; no market polls performed"})
+        limitations.append("No TRACKED_TICKERS configured — no price polls performed.")
     tracking_summary: dict[str, Any] = {}
     for ticker in tickers:
         try:
@@ -1340,7 +1345,7 @@ def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoCli
     _merged = _merged_records(ledger, settings)
     _mp, _kp, _oc = [], [], []
     for _r in _merged:
-        if _r.get("pnl", {}).get("settled") and _r.get("model_prob") is not None \
+        if (_r.get("pnl") or {}).get("settled") and _r.get("model_prob") is not None \
                 and _r.get("outcome_yes") is not None and _r.get("market_prob") is not None:
             _mp.append(_r["model_prob"] if _r.get("side") == "yes" else 1 - _r["model_prob"])
             _kp.append(_r["market_prob"] if _r.get("side") == "yes" else 1 - _r["market_prob"])
@@ -1576,8 +1581,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--mode", choices=["sample", "live"], default="sample")
     ap.add_argument("--tickers", nargs="*", default=[],
                     help="Kalshi demo tickers to poll (live mode)")
+    ap.add_argument("--require-tickers", action="store_true",
+                    help="fail closed when no non-empty tickers are supplied (live mode)")
     ap.add_argument("--branch", default="main", help="Branch used in master links")
     args = ap.parse_args(argv)
+
+    # Empty / whitespace-only ticker tokens must never reach the API or produce
+    # a misleading successful run with zero polls.
+    args.tickers = [t.strip() for t in args.tickers if t and t.strip()]
+    if args.mode == "live" and args.require_tickers and not args.tickers:
+        print("ERROR: TRACKED_TICKERS is empty; refusing to poll with no configured tickers.",
+              file=sys.stderr)
+        return 2
 
     settings = Settings.from_env()
     ledger = Ledger(DATA_DIR)
