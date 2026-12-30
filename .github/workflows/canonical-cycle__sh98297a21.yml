@@ -53,15 +53,17 @@ jobs:
         run: pip install --no-cache-dir -r requirements.txt
 
       - name: Tests (canonical suite, offline)
-        run: python3 -m pytest tests -q 2>&1 | tail -5
+        # Blocking gate: no pipe, no continue-on-error — a red suite fails
+        # the cycle before any collection/trading runs.
+        run: python3 -m pytest tests -q
 
-      - name: Read-only Kalshi DEMO auth check (never trades)
-        continue-on-error: true
+      - name: Read-only Kalshi DEMO auth check (never trades, fail-closed)
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
-          python3 -m savehumanity --mode auth-check | tee auth-check.log || true
+          set -o pipefail
+          python3 -m savehumanity --mode auth-check | tee auth-check.log
 
       - name: Canonical cycle
         env:
@@ -79,13 +81,19 @@ jobs:
           echo "Running canonical pipeline mode=$MODE"
           python3 -m savehumanity --mode "$MODE" | tee cycle.log
 
+      - name: Regenerate ROI artifacts from the updated DB (atomic with DB commit)
+        # The DB and its derived ROI artifacts must land in ONE commit, or
+        # the fingerprint drift detector (roi_rank --check) fails on the
+        # next run. Read-only on the DBs; writes only the three artifacts.
+        run: python3 -m savehumanity.roi_rank__sh6cae3694
+
       - name: Commit artifacts (db, ledger, ticks, reports, dashboard)
         if: always()
         run: |
           set -uo pipefail
           git config user.name "savehumanity-canonical[bot]"
           git config user.email "actions@users.noreply.github.com"
-          git add data/savehumanity.db data/LEDGER.jsonl reports docs file_registry.json SUPREME_MASTER_RESEARCH_LINKS.md 2>/dev/null || true
+          git add data/savehumanity.db data/LEDGER.jsonl data/roi_rankings__sh6cae3694.json data/signal_roi_rankings__sh6cae3694.csv reports docs file_registry.json SUPREME_MASTER_RESEARCH_LINKS.md 2>/dev/null || true
           if git diff --cached --quiet; then echo "no artifact changes"; exit 0; fi
           git commit -m "canonical cycle $(date -u +%FT%TZ): artifacts [demo-only, sh98297a21] [skip ci]"
           BR="${GITHUB_REF_NAME}"

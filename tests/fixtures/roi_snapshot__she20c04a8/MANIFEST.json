@@ -1,0 +1,19 @@
+{
+  "snapshot": "roi_snapshot__she20c04a8",
+  "created_for": "Immutable fixture for tests/test_roi_rank__sh6cae3694.py CommittedDatabaseInvariants \u2014 production data/savehumanity.db changes every canonical cycle and must not invalidate historical assertions (directive Priority 4).",
+  "source_production_db_sha256_at_snapshot": "fb58ff409023e507ae4011bae70933f8448de2b81178aa1e387708b8d36b1652",
+  "source_finals_db_sha256_at_snapshot": "48212422659a5637455484ee3ff2545273267aa8cf9fb12c349cccb821ebbecb",
+  "fixture_db_sha256": "41a30828ff0bca5b9ac55a0210d09f3c693eee44d0672881ba51d7afe5576239",
+  "fixture_finals_sha256": "6b0febb2968015e6f82941d5b48a62f9cff3deaaef9baa7cff36809195668cf9",
+  "row_counts": {
+    "signals": 351,
+    "validation_gates": 3510,
+    "simulations": 99,
+    "trades": 32,
+    "market_resolutions": 4793,
+    "games": 94,
+    "markets": 85,
+    "finals": 102
+  },
+  "notes": "markets table filtered to tickers referenced by signals/trades (the only rows roi_rank.compute() can observe); all other tables copied in full. Regenerate only intentionally, with the new expected values, and update the manifest hashes in the same change."
+}
