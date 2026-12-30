@@ -25,6 +25,21 @@ MARGIN_SD = {"NBA": 12.0, "NFL": 13.5, "NCAA Football": 17.0,
 # Pythagorean exponents (literature values; flagged VERIFY in limitations log).
 PYTH_EXPONENT = {"NBA": 13.91, "NFL": 2.37, "NCAA Football": 2.36,
                  "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0}
+
+# Expansion leagues (session ffb9decc): margin s.d. / Pythagorean priors
+# for NHL + the slate soccer competitions + Premiership Rugby are defined
+# ONCE in sport_leagues (single source of truth) and merged here without
+# overriding the legacy literals above. Tennis/MMA/Boxing/Golf/Cricket
+# deliberately get NO margin entries: they are not points-margin team
+# sports in this schema (Elo-pair / field / runs models live in
+# sport_models), and a silent default here would misprice them.
+from .sport_leagues import ALL_SPECS as _ALL_LEAGUE_SPECS  # noqa: E402
+for _spec in _ALL_LEAGUE_SPECS:
+    if _spec.margin_sd is not None:
+        MARGIN_SD.setdefault(_spec.league, _spec.margin_sd)
+    if _spec.pyth_exponent is not None:
+        PYTH_EXPONENT.setdefault(_spec.league, _spec.pyth_exponent)
+del _spec
 INJURY_MINUTES_FACTOR = {"OUT": 0.0, "DOUBTFUL": 0.25, "QUESTIONABLE": 0.70,
                          "PROBABLE": 0.95, "ACTIVE": 1.0, "": 1.0}
 

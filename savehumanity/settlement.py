@@ -7,6 +7,7 @@ from __future__ import annotations
 import time
 
 from .ledger import append_entry
+from .sport_leagues import DRAW_CAPABLE_LEAGUES, DRAW_SIDE_TEAM
 
 
 def was_order_sent(trade) -> bool:
@@ -120,6 +121,9 @@ def _side_won(trade, game, conn=None) -> bool | None:
 
     Conventions (seed + live linkage):
       moneyline: side_team = backed team, or None meaning YES == home win.
+                 In draw-capable leagues (sport_leagues): side_team =
+                 'Draw' pays YES only on a draw; a team leg pays YES only
+                 on a strict win (draw -> NO); None is ambiguous -> None.
       total:     side_team = 'over'|'under'; line from markets.line;
                  total == line (push) -> None.
       player_prop: side_team = player_id; points from verified
@@ -155,12 +159,34 @@ def _side_won(trade, game, conn=None) -> bool | None:
         yes_won = (total > float(line)) if side_team == "over" else (total < float(line))
         return (not yes_won) if t_side == "no" else yes_won
     if kind in ("moneyline", "game", ""):
-        home_won = game["home_score"] > game["away_score"]
-        if side_team:
-            backed_home = side_team == game["home_team"]
+        # Draw-capable leagues (session ffb9decc: soccer competitions,
+        # Premiership Rugby, cricket; sport_leagues.DRAW_CAPABLE_LEAGUES):
+        # a Kalshi "<Team> wins" binary pays YES only on a strict win —
+        # a draw settles NO on BOTH team legs (the old binary logic would
+        # have paid the away leg on a draw, fabricating a win). A dedicated
+        # draw leg (side_team='Draw', Kalshi '-TIE' markets titled "Tie is
+        # the result") pays YES only on a draw. With no side_team the YES
+        # semantics are unknowable in a 3-way league -> None (wait, never
+        # guess). Legacy 2-way leagues keep the seed convention exactly.
+        league = game["league"] if "league" in game.keys() else None
+        if side_team and str(side_team).lower() == DRAW_SIDE_TEAM.lower():
+            yes_won = game["home_score"] == game["away_score"]
+        elif league in DRAW_CAPABLE_LEAGUES:
+            if not side_team:
+                return None
+            if side_team == game["home_team"]:
+                yes_won = game["home_score"] > game["away_score"]
+            elif side_team == game["away_team"]:
+                yes_won = game["away_score"] > game["home_score"]
+            else:
+                return None
         else:
-            backed_home = True  # yes == home win by seed/pipeline convention
-        yes_won = (backed_home and home_won) or ((not backed_home) and (not home_won))
+            home_won = game["home_score"] > game["away_score"]
+            if side_team:
+                backed_home = side_team == game["home_team"]
+            else:
+                backed_home = True  # yes == home win by seed/pipeline convention
+            yes_won = (backed_home and home_won) or ((not backed_home) and (not home_won))
     else:
         return None
     if t_side in ("no",):

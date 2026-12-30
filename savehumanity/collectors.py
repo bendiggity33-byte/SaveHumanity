@@ -88,13 +88,10 @@ ESPN_SCOREBOARD = ESPN_BASE + "/{sport}/{league}/scoreboard?dates={yyyymmdd}"
 ESPN_TEAMS = ESPN_BASE + "/{sport}/{league}/teams?limit=100"
 ESPN_STANDINGS = "https://site.api.espn.com/apis/v2/sports/{sport}/{league}/standings?season={season}"
 
-SPORT_MAP = {  # project sport -> (espn sport segment, league segment)
-    "NBA": ("basketball", "nba"),
-    "NFL": ("football", "nfl"),
-    "NCAAF": ("football", "college-football"),
-    "NCAAMB": ("basketball", "mens-college-basketball"),
-    "NCAWB": ("basketball", "womens-college-basketball"),
-}
+# Derived from the league registry (session ffb9decc) so the ESPN segment
+# mapping can never drift from sports_data/market_slate again. Legacy five
+# entries are unchanged; expansion adds NHL + five soccer competitions.
+from .sport_leagues import SPORT_MAP  # noqa: E402,F401
 
 
 def espn_scoreboard(sport: str, date_yyyymmdd: str) -> tuple[Any | None, dict]:
@@ -357,38 +354,67 @@ def parse_espn_team_lines(standings: dict, sport: str) -> dict[str, dict]:
     if not entries:  # flatter shapes
         entries = (standings or {}).get("entries") or \
             (((standings or {}).get("standings") or {}).get("entries") or [])
-    is_football = sport.upper() in ("NFL", "NCAAF")
+    # Sport family from the ESPN segment (registry-driven), so the
+    # basketball shooting-profile defaults below are never stamped onto
+    # hockey/soccer lines (session ffb9decc). Unknown keys fall back to
+    # the legacy NFL/NCAAF name check.
+    _segment = SPORT_MAP.get((sport or "").upper())
+    seg_sport = _segment[0] if _segment else ""
+    is_football = seg_sport == "football" or sport.upper() in ("NFL", "NCAAF")
+    is_basketball = seg_sport == "basketball"
     for e in entries:
         team = (e.get("team") or {})
         name = team.get("displayName") or team.get("shortDisplayName")
         if not name:
             continue
         stats = e.get("stats") or []
-        games = _stat_value(stats, "gamesPlayed", "games", "gp") or 0
+        games = _stat_value(stats, "gamesPlayed", "games", "gp",
+                            "matchesPlayed", "played") or 0
         if not games:
             # ESPN standings carry wins/losses (verified live 2026-12-25),
             # not gamesPlayed — derive the denominator from W+L(+ties).
+            # Soccer standings use draws instead of ties; both read.
             games = (_stat_value(stats, "wins") or 0) + (_stat_value(stats, "losses") or 0) \
-                + (_stat_value(stats, "ties") or 0)
+                + (_stat_value(stats, "ties", "draws") or 0)
+        # Per-game scoring candidates per sport family (session ffb9decc):
+        # basketball/NFL legacy names first, then hockey goals, soccer goals,
+        # rugby points. All are VERIFY-against-live-payload candidates —
+        # a missing name yields no line, never an invented number.
         pf = _stat_value(stats, "avgPointsFor", "pointsForPerGame", "avgScoreFor",
-                         "pointsForAverage")
+                         "pointsForAverage", "goalsFor", "avgGoalsFor",
+                         "goalsForAverage", "avgGoals")
         pa = _stat_value(stats, "avgPointsAgainst", "pointsAgainstPerGame",
-                         "avgScoreAgainst", "pointsAgainstAverage")
+                         "avgScoreAgainst", "pointsAgainstAverage", "goalsAgainst",
+                         "avgGoalsAgainst", "goalsAgainstAverage", "avgGoalsAgainst")
         if pf is None or pa is None:
-            total_pf = _stat_value(stats, "pointsFor", "totalPointsFor")
-            total_pa = _stat_value(stats, "pointsAgainst", "totalPointsAgainst")
+            total_pf = _stat_value(stats, "pointsFor", "totalPointsFor",
+                                   "totalGoalsFor", "goalsScored")
+            total_pa = _stat_value(stats, "pointsAgainst", "totalPointsAgainst",
+                                   "totalGoalsAgainst", "goalsConceded")
             if games and total_pf is not None and total_pa is not None:
                 pf, pa = total_pf / games, total_pa / games
+        # Plausibility guard (session ffb9decc): a "goalsFor" candidate may
+        # carry a SEASON TOTAL in some payload shapes. >8 goals/game is
+        # impossible in soccer/hockey, so reclassify as a total over the
+        # known games denominator instead of storing pf=198 "per game".
+        if games and seg_sport in ("soccer", "hockey") and pf is not None and pa is not None:
+            if pf > 8.0 or pa > 8.0:
+                pf, pa = pf / games, pa / games
         if pf is None or pa is None or not games:
             continue
         line = {"name": name, "games": int(games), "pf": pf, "pa": pa, "team_id": str(team.get("id", ""))}
+        draws = _stat_value(stats, "draws", "ties")
+        if draws is not None:
+            line["draws"] = int(draws)
         if is_football:
             line.update({"drives_per_game": 11.0,
                          "p_td_per_drive": max(0.02, min(0.5, pf / 11.0 / 7.0 * 0.85)),
                          "p_fg_per_drive": 0.16})
-        else:
+        elif is_basketball:
             # Shooting-profile defaults consistent with pf are NOT measured
             # splits; Estimator B then approximates possessions. Flagged.
+            # (Basketball only — stamping these on hockey/soccer lines was
+            # meaningless; Tier-B upserts ignore them either way.)
             line.update({"p_two_pt_make": 0.36, "p_three_pt_make": 0.13,
                          "p_free_throw_trip_pts": 0.18, "possessions_per_game": 100.0,
                          "shooting_profile_source": "DEFAULT_APPROX_FLAGGED (replace with official splits)"})

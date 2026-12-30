@@ -29,6 +29,7 @@ from .estimators import (estimator_a, estimator_c_winpct_logit,
                           luck_zscore, rest_profile, three_way_disagreement)
 from .ledger import append_entry, publish_pick_hash, verify_chain
 from .market_slate import SLATE_SOURCE
+from .position_audit import audit_open_positions, ticker_has_open_event_position
 from .simulation import blend_with_market, simulate_game
 from .staking import (client_order_id, confidence_tier_units,
                       ev_per_contract, kelly_fraction, order_plan)
@@ -265,6 +266,46 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
         log_limitation(conn, "settlement", f"resolution settlement planner failed: {e}",
                        "open trades remain open; official-final path unaffected",
                        "see traceback in run summary", status="open")
+
+    # 5c) Position correlation / no-hedge audit (session ffb9decc):
+    # read-only check that every open trade correlates to a sent order +
+    # signal + market, and that no event carries open trades on two legs
+    # (a hedge placed by any agent/strategy). In live mode with an
+    # authenticated demo client the audit also merges the exchange
+    # snapshot (exits.reconcile_demo_orders, read-only GETs) so trades
+    # with no matching exchange order/position are flagged. Findings log
+    # a limitation; the audit never places/cancels/mutates a trade.
+    try:
+        _exchange = None
+        if mode == "live" and kalshi_client is not None and summary.get("kalshi_authenticated"):
+            try:
+                from .exits import reconcile_demo_orders as _reconcile_demo
+                _exchange = _reconcile_demo(conn, kalshi_client)
+            except Exception as _ex_exc:  # noqa: BLE001 - local audit still runs
+                summary["errors"].append(f"position audit exchange snapshot: {_ex_exc}")
+        _pa = audit_open_positions(conn, exchange=_exchange)
+        summary["position_audit"] = {
+            "open_trades": _pa["open_trades"],
+            "finding_counts": _pa["finding_counts"],
+            "ok": _pa["ok"],
+            "hedged_events": _pa["hedged_events"][:10],
+            "orphan_unsent": _pa["orphan_unsent"][:10],
+            "uncorrelated_exchange": _pa["uncorrelated_exchange"][:10],
+            "exchange_checked": _exchange is not None,
+        }
+        if not _pa["ok"] and mode == "live":
+            log_limitation(
+                conn, "position_audit",
+                f"open-position audit findings: {_pa['finding_counts']} "
+                f"(hedged events: {[h['event_ticker'] for h in _pa['hedged_events'][:5]]})",
+                "affected trades lack a correlating sent position or hedge an event; "
+                "no new order is blocked by this audit itself (order paths guard "
+                "placement), but findings need owner/agent review",
+                "run: python -m savehumanity.position_audit; do not add a second "
+                "leg to hedge — exit or settle the existing position instead",
+                status="open")
+    except Exception as e:
+        summary["errors"].append(f"position audit: {e}")
 
     # 6) suggestions from OOS performance
     suggest_strategy_changes(conn, eval_state)
@@ -698,8 +739,14 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
                                   disagreement=disagreement, ev_usd=ev, cfg=cfg)
     units = float(stake["units"]) if ev >= cfg.min_ev_per_contract_usd else 0.0
     exposure_after = _open_exposure(conn, cfg) + (units * cfg.unit_usd * price / cfg.bankroll_usd if units and price else 0.0)
-    dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", 
+    dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?",
                        (client_order_id(strategy_id, f"{ticker}|{game['game_id']}|{side}"),)).fetchone() is not None
+    # No-hedge event guard (session ffb9decc): client_order_id dedup is
+    # strategy-scoped, so a second agent/strategy could otherwise buy the
+    # complementary leg of an event we already hold — cancelling the edge
+    # to "reduce risk". Any open position on this event (any leg, side, or
+    # strategy) fails RISK_LIMITS via duplicate_open_order instead.
+    dup = dup or ticker_has_open_event_position(conn, ticker)
     # A gate-passing model is not sufficient to execute.  Require an explicit
     # mock/live mode, an available client, successful live authentication, and
     # an exact demo base URL.  Otherwise RISK_LIMITS fails closed and no local

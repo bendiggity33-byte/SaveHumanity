@@ -1,0 +1,24 @@
+{
+  "strategy_id": "SH-STRAT-007-sport-expansion-slate-v1",
+  "version": "1.0.0",
+  "hypothesis": "For NHL and soccer-competition moneylines, a league-appropriate model probability (NHL: Normal goal-margin MC + market-free winpct logistic; soccer: bivariate-Poisson 1X2 with Dixon-Coles correction + shrunk W/D/L record rates) disagrees with the executable Kalshi DEMO ask systematically enough that gated 1-unit confidence staking has positive expected value out-of-sample, under the same provenance/dedup/decided-market discipline as SH-STRAT-005-v2.",
+  "universe": "Market-derived slate only (games.source='kalshi_demo_event_ticker'): NHL (KXNHLGAME, 2-leg) and Premier League/Bundesliga/Serie A/La Liga/Scottish Premiership (3-leg incl. draw). Research-tier leagues (cricket, ITF tennis, MMA, boxing, golf, Premiership Rugby) are NOT in this universe and have no order path.",
+  "signal": "Per-leg model prob = mean(Estimator A, Estimator B) for that leg's outcome, blended with the market prior (binary: opposite-leg implied; soccer: vig-normalized implied 1X2 from asks), priced on the executable ASK. Headline disagreement: NHL |pA-pB|; soccer max across home/draw/away outcomes.",
+  "thresholds": {
+    "min_ev_usd": 0.03,
+    "min_edge_prob": 0.03,
+    "max_disagreement": 0.15,
+    "tier_high": [1.0, 0.03, 0.05],
+    "tier_medium": [0.5, 0.08, 0.02],
+    "tier_low": [0.25],
+    "slate_decided_price_usd": 0.95,
+    "soccer_rho": -0.03,
+    "soccer_home_goal_factor_neutral_venue": 1.0
+  },
+  "settlement_rule": "Verified official final only (status=final AND verified=1), draw-aware: '<Team> wins' YES pays only on a strict win (draw settles NO on both team legs); the '-TIE'/'Draw' leg pays YES only on a draw. Tier-B ESPN finals (verified=0) feed exits/calibration only, never settlement. Unresolved positions exit via the pre-registered v3 ladder at live prices.",
+  "sport_or_family": "SPORTS_EXPANSION_SLATE",
+  "gate_policy": "Ten market-profile gates (validation.evaluate_market_gates); >=75% passed AND all hard gates (PROVENANCE, RISK_LIMITS, EDGE_VS_MARKET, EDGE_EV, AGREEMENT) required. One open position per event across all strategies/agents (no hedging by adding a second leg).",
+  "frozen_at": "2026-12-30T00:00:00Z",
+  "session": "ffb9decc (branch arena/ffb9decc-savehumanity)",
+  "authority": "Canonical freeze is the DB preregistrations row written by strategies.freeze_all (ledger hash chain); this file is the human-readable mirror. Frozen before the first SH-STRAT-007 signal; changing universe/model/thresholds requires a new strategy id."
+}

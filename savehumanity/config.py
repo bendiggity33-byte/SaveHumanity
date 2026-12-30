@@ -265,6 +265,13 @@ class Config:
         "KXTRUMPENDORSEMENTS": "Politics", "KXMAMDANIEO": "Politics",
         "KXTRUMPVH": "Politics", "KXCOPPERD": "Commodities",
         "KXNORTHSTARSNOW": "Weather", "KXISRNLGAME": "Soccer",
+        # Sixth wave (session ffb9decc, 2026-12-30; every title verified
+        # in the stored demo DB): boxing (<Fighter> wins), golf outright
+        # ("Masters Tournament: Brooks Koepka wins"), Premiership Rugby
+        # (Northampton Saints/Harlequin FC wins), women's ODI cricket.
+        # KXWT20/KXT20MATCH/KXODIMATCH/KXITF already mapped above.
+        "KXBOXING": "Boxing", "KXPGATOUR": "Golf",
+        "KXPREMMATCH": "Rugby", "KXWODIMATCH": "Cricket",
     })
 
     @classmethod
@@ -304,6 +311,13 @@ _TOKEN_CATEGORIES = (
     ({"EARNINGS", "IPO", "COMPANY", "STOCK", "STOCKS"}, "Companies"),
     ({"OSCARS", "GRAMMY", "GRAMMYS", "EMMY", "EMMYS", "MOVIE", "BOXOFFICE",
       "SUPERBOWL", "WORLDUP"}, "Culture"),
+    # Expansion-sport tokens (session ffb9decc): only consulted when no
+    # series prefix matches, so an unverified future series (e.g. a UFC
+    # listing) categorizes by its own ticker token instead of "Other".
+    ({"UFC", "MMA"}, "MMA"),
+    ({"BOXING"}, "Boxing"),
+    ({"GOLF", "PGA"}, "Golf"),
+    ({"RUGBY", "NRL"}, "Rugby"),
 )
 
 

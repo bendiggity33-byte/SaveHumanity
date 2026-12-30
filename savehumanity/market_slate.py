@@ -58,16 +58,21 @@ from .staking import (client_order_id, confidence_tier_units, order_plan,
 from .validation import decision_from_gates, evaluate_market_gates, market_provenance
 
 # Series that represent a single game between exactly two clubs, with one
-# complementary YES market per club. Values are the leagues the slate may use.
-GAME_SERIES_LEAGUE = {
-    "KXNBAGAME": "NBA",
-    "KXNFLGAME": "NFL",
-    "KXNCAAGAME": "NCAA Men's Basketball",
-    "KXNCAAWGAME": "NCAA Women's Basketball",
-    "KXNCAAFGAME": "NCAA Football",
-}
+# complementary YES market per club (plus a draw leg in 3-way soccer
+# competitions, session ffb9decc). Values are the leagues the slate may
+# use. Derived from the league registry — the legacy five-league mapping
+# is preserved verbatim, expansion series join it there, not here.
+from .sport_leagues import (  # noqa: E402
+    CODE_FEED_SPORT as _CODE_FEED_SPORT_DERIVED,
+    GAME_SERIES_LEAGUE as _GAME_SERIES_LEAGUE_DERIVED,
+    DRAW_SIDE_TEAM,
+    DRAW_SUFFIXES,
+    spec_for_league,
+)
+GAME_SERIES_LEAGUE = dict(_GAME_SERIES_LEAGUE_DERIVED)
 SLATE_SOURCE = "kalshi_demo_event_ticker"
-from .strategies import (STRATEGY_ID_MARKET_SLATE_V2 as STRATEGY_ID)  # 005-v2 emits; v1/006 frozen history
+from .strategies import STRATEGY_ID_MARKET_SLATE_V2 as STRATEGY_ID  # noqa: F401  legacy alias kept for frozen-pack importers; emitting id routes per-league via slate_strategy_id_for_league
+from .strategies import slate_strategy_id_for_league  # noqa: E402
 
 
 # ---------------------------------------------------------------------------
@@ -129,10 +134,7 @@ def espn_teams_map(payload) -> dict[str, str]:
 # previous "NCAAB"/"NCAAW" values matched no SPORT_MAP entry, so NCAA club
 # codes could never be fetched ("No ESPN mapping") and the NCAA slates
 # stayed empty by construction.
-CODE_FEED_SPORT = {"NBA": "NBA", "NFL": "NFL",
-                   "NCAA Men's Basketball": "NCAAMB",
-                   "NCAA Women's Basketball": "NCAWB",
-                   "NCAA Football": "NCAAF"}
+CODE_FEED_SPORT = dict(_CODE_FEED_SPORT_DERIVED)
 #: a half-populated map makes ticker-code splits ambiguous (see split_codes)
 MIN_CODES_FOR_SLATE = 8
 
@@ -253,23 +255,41 @@ def build_market_slate(conn, cfg: Config | None = None, *, fetch_codes: bool = F
             skip("club codes ambiguous or unknown")
             continue
         names = {c: abbrevs[c] for c in codes}
-        # every leg must resolve to one of the two clubs, by its own suffix
+        # Every leg must resolve by its own suffix: team legs to one of the
+        # two clubs; in 3-way competitions (soccer, outcomes=3) a draw leg
+        # ('-TIE', evidenced titles "Tie is the result") is also required
+        # and stored with side_team='Draw'. A duplicate suffix, a draw leg
+        # in a 2-way league, or a missing draw leg in a 3-way league all
+        # refuse the event rather than guessing its outcome set.
+        _spec = spec_for_league(league)
+        _outcomes = _spec.outcomes if _spec else 2
         sides = {}
+        draw_leg = None
         bad = False
         for leg in legs:
             code = _leg_code(leg["ticker"], event_ticker)
-            if code not in codes:
+            if code in DRAW_SUFFIXES and _outcomes == 3:
+                if draw_leg is not None:
+                    bad = True
+                    break
+                draw_leg = leg
+                continue
+            if code not in codes or code in sides:
                 bad = True
                 break
             sides[code] = leg
-        if bad or len(sides) != 2:
-            skip("leg ticker suffix does not identify one of the two clubs")
+        if bad or len(sides) != 2 or (_outcomes == 3 and draw_leg is None):
+            skip("leg ticker suffix does not identify the event outcomes")
             continue
-        if any(sides[c].get("yes_ask") is None or sides[c].get("yes_bid") is None
-               for c in codes):
+        all_legs = [sides[c] for c in codes] + ([draw_leg] if draw_leg else [])
+        if len(all_legs) != len(legs):
+            skip("leg ticker suffix does not identify the event outcomes")
+            continue
+        if any(leg.get("yes_ask") is None or leg.get("yes_bid") is None
+               for leg in all_legs):
             skip("a leg has no two-sided quote")
             continue
-        closes = {sides[c].get("close_time") for c in codes}
+        closes = {leg.get("close_time") for leg in all_legs}
         if len(closes) != 1 or not next(iter(closes)):
             skip("legs do not share one close_time")
             continue
@@ -283,7 +303,7 @@ def build_market_slate(conn, cfg: Config | None = None, *, fetch_codes: bool = F
         if event_date_is_past(parsed["date"], cfg):
             skip("event date already past")
             continue
-        why = decided_reason([sides[c] for c in codes], cfg)
+        why = decided_reason(all_legs, cfg)
         if why:
             skip("event already decided on the book")
             continue
@@ -297,7 +317,7 @@ def build_market_slate(conn, cfg: Config | None = None, *, fetch_codes: bool = F
             "INSERT OR IGNORE INTO games(game_id,league,date,tip_time,away_team,home_team,"
             "status,source,verified,retrieved_at) VALUES(?,?,?,?,?,?,'scheduled',?,?,?)",
             (game_id, league, parsed["date"], None, names[codes[0]], names[codes[1]],
-             SLATE_SOURCE, 0, min(sides[c]["retrieved_at"] for c in codes)))
+             SLATE_SOURCE, 0, min(leg["retrieved_at"] for leg in all_legs)))
         if not conn.execute("SELECT 1 FROM games WHERE game_id=?", (game_id,)).fetchone():
             skip("insert did not land")
             continue
@@ -307,6 +327,9 @@ def build_market_slate(conn, cfg: Config | None = None, *, fetch_codes: bool = F
         for code in codes:
             conn.execute("UPDATE markets SET game_id=?, market_kind='moneyline', side_team=? "
                          "WHERE ticker=?", (game_id, names[code], sides[code]["ticker"]))
+        if draw_leg is not None:
+            conn.execute("UPDATE markets SET game_id=?, market_kind='moneyline', side_team=? "
+                         "WHERE ticker=?", (game_id, DRAW_SIDE_TEAM, draw_leg["ticker"]))
         conn.commit()
         created += 1
     return {"created": created, "skipped": skipped, "reasons": reasons}
@@ -510,8 +533,15 @@ def evaluate_market_slate(conn, cfg: Config | None = None, *, kalshi_client=None
     for game in games:
         legs = rows(conn, "SELECT * FROM markets WHERE game_id=? AND market_kind='moneyline'",
                     (game["game_id"],))
-        if len(legs) != 2:
-            summary["errors"].append(f"{game['game_id']}: slate event lost a leg")
+        # Expected leg count comes from the league registry: 2 for binary
+        # leagues, 3 (incl. the draw leg) for soccer competitions. Any
+        # other count means a leg was lost/relinked — refuse the event.
+        _spec = spec_for_league(game["league"])
+        _expected_legs = _spec.outcomes if _spec else 2
+        if len(legs) != _expected_legs:
+            summary["errors"].append(
+                f"{game['game_id']}: slate event leg count {len(legs)} "
+                f"!= expected {_expected_legs} (lost a leg?)")
             continue
         # Re-check the CURRENT quotes: a game row created before a guard
         # existed (or before the event decided) must not be ordered now.
@@ -523,22 +553,45 @@ def evaluate_market_slate(conn, cfg: Config | None = None, *, kalshi_client=None
             continue
         names = {game["away_team"], game["home_team"]}
         ratings_ok, ratings_reasons, ratings_age = _ratings_provenance(conn, sorted(names))
+        team_legs = {l.get("side_team"): l for l in legs
+                     if l.get("side_team") != DRAW_SIDE_TEAM}
+        draw_row = next((l for l in legs if l.get("side_team") == DRAW_SIDE_TEAM), None)
+        team_leg_asks = None
+        if draw_row is not None:
+            def _ask_for(team_name):
+                row = team_legs.get(team_name)
+                return row.get("yes_ask") if row else None
+            team_leg_asks = {"home": _ask_for(game["home_team"]),
+                             "away": _ask_for(game["away_team"]),
+                             "draw": draw_row.get("yes_ask")}
         for leg in legs:
-            team = leg.get("side_team") or _title_team(leg.get("title"), names)
-            if team not in names:
-                summary["rejections"] += 1
-                log_limitation(
-                    conn, "market_slate", f"{leg['ticker']}: YES side unresolvable",
-                    "no signal emitted", "capture club codes from the sourced payload",
-                    status="open")
-                continue
-            other = next(l for l in legs if l["ticker"] != leg["ticker"])
+            if leg.get("side_team") == DRAW_SIDE_TEAM:
+                # Draw leg: no club to resolve; `other` is the home leg for
+                # the shared event-integrity checks, opp_team the away club.
+                team = DRAW_SIDE_TEAM
+                other = team_legs.get(game["home_team"]) or next(iter(team_legs.values()))
+                opp_team = game["away_team"]
+            else:
+                team = leg.get("side_team") or _title_team(leg.get("title"), names)
+                if team not in names:
+                    summary["rejections"] += 1
+                    log_limitation(
+                        conn, "market_slate", f"{leg['ticker']}: YES side unresolvable",
+                        "no signal emitted", "capture club codes from the sourced payload",
+                        status="open")
+                    continue
+                other = next(l for l in legs
+                             if l["ticker"] != leg["ticker"]
+                             and l.get("side_team") != DRAW_SIDE_TEAM)
+                opp_team = (other.get("side_team") or _title_team(other.get("title"), names)
+                            or (names - {team}).pop())
             emit_signal(conn, cfg, game=game, leg=leg, other=leg_to_quote(other), team=team,
-                        opp_team=(other.get("side_team") or _title_team(other.get("title"), names)
-                                  or (names - {team}).pop()),
+                        opp_team=opp_team,
                         ratings_ok=ratings_ok, ratings_reasons=ratings_reasons,
                         ratings_age=ratings_age, kalshi_client=kalshi_client,
-                        mode=mode, summary=summary, model_ll=model_ll, market_ll=market_ll)
+                        mode=mode, summary=summary, model_ll=model_ll, market_ll=market_ll,
+                        draw_leg=leg_to_quote(draw_row) if draw_row else None,
+                        team_leg_asks=team_leg_asks)
     return summary
 
 
@@ -576,10 +629,22 @@ def _title_team(title, names) -> str | None:
 
 def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_ok,
                 ratings_reasons, ratings_age, kalshi_client, mode, summary,
-                model_ll=None, market_ll=None) -> None:
-    """One market-slate signal: simulate, blend, gate, (maybe) order."""
+                model_ll=None, market_ll=None, draw_leg=None,
+                team_leg_asks=None) -> None:
+    """One market-slate signal: simulate, blend, gate, (maybe) order.
+
+    Binary leagues price exactly as 005-v2. When ``draw_leg`` is supplied
+    (3-way soccer competitions, session ffb9decc) pricing switches to the
+    Poisson 1X2 family: estimator A = analytic bivariate-Poisson (with
+    seeded MC twin for SAMPLE_MC), estimator B = shrunk W/D/L record
+    rates, headline disagreement = max across outcomes, market prior =
+    vig-normalized implied 1X2 from the three asks. The leg's outcome is
+    its team (or the draw); strategy id routes via
+    strategies.slate_strategy_id_for_league (007 for expansion leagues).
+    """
     # slate-only hard gates (AGREEMENT added); the sports profile is untouched
     cfg = replace(cfg, hard_gates=slate_hard_gates(cfg))
+    strategy_id = slate_strategy_id_for_league(game["league"])
     ask = leg.get("yes_ask")
     bid = leg.get("yes_bid")
     if ask is None or not 0.0 < float(ask) < 1.0:
@@ -588,30 +653,77 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
     ask = float(ask)
     spread = (ask - float(bid)) if bid is not None else None
 
-    home_ratings = _ratings(conn, team)
-    away_ratings = _ratings(conn, opp_team)
+    if draw_leg is not None:
+        # 3-way orientation is anchored on the game's home slot (ticker
+        # order), not on this leg — the draw leg itself has no ratings row.
+        home_ratings = _ratings(conn, game["home_team"])
+        away_ratings = _ratings(conn, game["away_team"])
+    else:
+        home_ratings = _ratings(conn, team)
+        away_ratings = _ratings(conn, opp_team)
     if not home_ratings or not away_ratings:
         summary["rejections"] += 1
         log_limitation(conn, "market_slate", f"{leg['ticker']}: ratings missing for {team!r}/{opp_team!r}",
                        "no signal emitted", "refresh the team-ratings feed", status="open")
         return
 
-    sim = simulate_margin_mc(home_ratings, away_ratings, game["league"],
-                             n_sims=cfg.n_simulations, seed=cfg.rng_seed)
-    p_a = sim["p_home_model"]  # Estimator A: P(team wins); team is the "home" slot here
-    # Estimator B (v2): win/loss record only — independent of the market AND
-    # of estimator A's point-differential input. Headline disagreement is
-    # |pA - pB| (model-form uncertainty). The opposite-leg quote below is
-    # demoted to what it is: the market prior for blending and the reference
-    # for EDGE_VS_MARKET. (v1 used that quote AS estimator B, so v1
-    # disagreement == edge magnitude and AGREEMENT failed on 11/12 BETs.)
-    est_b = estimator_b_winpct(home_ratings, away_ratings,
-                               sim["expected_home_margin"], game["league"])
-    p_b = float(est_b["p_team"])
-    p_model = 0.5 * (p_a + p_b)
-    other_ask = other.get("yes_ask")
-    p_market_opp = (1.0 - float(other_ask)) if other_ask is not None else None
-    disagreement = abs(p_a - p_b)
+    struct_note = ""
+    if draw_leg is not None:
+        from .sport_models import (market_implied_3way, match_lambdas,
+                                   poisson_1x2, record_three_way,
+                                   simulate_poisson_1x2, three_way_disagreement)
+        lam = match_lambdas(home_ratings, away_ratings, home_goal_factor=1.0)
+        analytic = (poisson_1x2(lam["home_lambda"], lam["away_lambda"])
+                    if lam else None)
+        mc = (simulate_poisson_1x2(lam["home_lambda"], lam["away_lambda"],
+                                   n_sims=cfg.n_simulations, seed=cfg.rng_seed)
+              if lam else None)
+        est_b = record_three_way(home_ratings, away_ratings) if lam else None
+        if analytic is None or mc is None or est_b is None:
+            summary["rejections"] += 1
+            log_limitation(conn, "market_slate",
+                           f"{leg['ticker']}: soccer model inputs unusable "
+                           f"(lambdas/record missing for {game['home_team']!r}/"
+                           f"{game['away_team']!r})",
+                           "no signal emitted", "refresh goals/record ratings feed",
+                           status="open")
+            return
+        if team == DRAW_SIDE_TEAM:
+            okey, se_key = "p_draw", "mc_stderr_draw"
+        elif team == game["home_team"]:
+            okey, se_key = "p_home", "mc_stderr_home"
+        else:
+            okey, se_key = "p_away", "mc_stderr_away"
+        p_a = float(analytic[okey])
+        p_b = float(est_b[okey])
+        p_model = 0.5 * (p_a + p_b)
+        disagreement = three_way_disagreement(analytic, est_b)["max"]
+        sim = {"n_sims": mc["n_sims"], "mc_stderr": mc[se_key]}
+        asks = team_leg_asks or {}
+        implied = market_implied_3way(asks.get("home"), asks.get("away"),
+                                      asks.get("draw"))
+        p_market_opp = float(implied[okey]) if implied else None
+        struct_note = (f"; 3-way Poisson A={analytic[okey]:.3f} "
+                       f"(lam {lam['home_lambda']:.2f}/{lam['away_lambda']:.2f}, "
+                       f"draw={analytic['p_draw']:.3f}) "
+                       f"market_prior={implied['method'] if implied else 'none'}")
+    else:
+        sim = simulate_margin_mc(home_ratings, away_ratings, game["league"],
+                                 n_sims=cfg.n_simulations, seed=cfg.rng_seed)
+        p_a = sim["p_home_model"]  # Estimator A: P(team wins); team is the "home" slot here
+        # Estimator B (v2): win/loss record only — independent of the market AND
+        # of estimator A's point-differential input. Headline disagreement is
+        # |pA - pB| (model-form uncertainty). The opposite-leg quote below is
+        # demoted to what it is: the market prior for blending and the reference
+        # for EDGE_VS_MARKET. (v1 used that quote AS estimator B, so v1
+        # disagreement == edge magnitude and AGREEMENT failed on 11/12 BETs.)
+        est_b = estimator_b_winpct(home_ratings, away_ratings,
+                                   sim["expected_home_margin"], game["league"])
+        p_b = float(est_b["p_team"])
+        p_model = 0.5 * (p_a + p_b)
+        other_ask = other.get("yes_ask")
+        p_market_opp = (1.0 - float(other_ask)) if other_ask is not None else None
+        disagreement = abs(p_a - p_b)
     # blend_with_market needs finite log-loss weights. When the cycle has no
     # out-of-sample evaluation yet (first run, or a slate with no history),
     # fall back to equal weights rather than skipping the blend silently.
@@ -627,7 +739,7 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
     stake = confidence_tier_units(p_final=p_final, price_usd=ask, disagreement=disagreement,
                                   ev_usd=ev, cfg=cfg)
     units = float(stake["units"]) if ev >= cfg.min_ev_per_contract_usd else 0.0
-    coid = client_order_id(STRATEGY_ID, f"{leg['ticker']}|{game['game_id']}|yes")
+    coid = client_order_id(strategy_id, f"{leg['ticker']}|{game['game_id']}|yes")
     dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", (coid,)).fetchone() is not None
     dup = dup or _open_position_in_event(conn, leg.get("event_ticker") or game["game_id"])
     exposure_after = _open_exposure_fraction(conn, cfg) + (
@@ -664,13 +776,13 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
               f"{stake['reason']}; kelly={kelly_fraction(p_final, ask):.3f}; MC n={sim['n_sims']} "
               f"stderr={sim['mc_stderr']:.4f}; estA={p_a:.3f} estB={p_b:.3f} ({est_b['method']}) "
               f"disagreement={disagreement:.3f} edge_vs_mkt={(p_final - ask) if p_market_opp is not None else float('nan'):+.3f}; "
-              f"neutral-venue slate (HCA=0); "
+              f"neutral-venue slate (HCA=0){struct_note}; "
               + ("ratings verified" if ratings_ok else "ratings unverified")
               + ("" if closes is None else f"; closes in {max(0, int(closes - time.time()))}s"))
     cur = conn.execute(
         "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
         "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        (time.time(), game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_final, p_market_opp,
+        (time.time(), game["game_id"], leg["ticker"], strategy_id, "yes", p_final, p_market_opp,
          ask, ev, units, dec["decision"], reason, time.time()))
     sid = cur.lastrowid
     for g in gates:
@@ -680,7 +792,7 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
     conn.commit()
     summary["signals"] += 1
     publish_pick_hash(conn, {"signal_id": sid, "ticker": leg["ticker"], "game_id": game["game_id"],
-                             "strategy_id": STRATEGY_ID, "side": "yes", "price_usd": ask,
+                             "strategy_id": strategy_id, "side": "yes", "price_usd": ask,
                              "model_prob": round(p_final, 4), "decision": dec["decision"],
                              "gates_passed": dec["n_pass"],
                              "estimator_a": round(p_a, 4), "estimator_b": round(p_b, 4),
@@ -721,14 +833,14 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
         "INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,"
         "strategy_id,category,league,status,entry_reason,placed_at,kalshi_order_id,source) "
         "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        (sid, coid, leg["ticker"], "yes", contracts, ask, units, STRATEGY_ID,
+        (sid, coid, leg["ticker"], "yes", contracts, ask, units, strategy_id,
          game["league"], game["league"], status,
          f"gates {dec['n_pass']}/10; {reason}", placed_at, kalshi_oid,
          "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
     conn.commit()
     append_entry(conn, "demo_order", {"ticker": leg["ticker"], "contracts": contracts,
                                       "price_usd": ask, "client_order_id": coid,
-                                      "kalshi_order_id": kalshi_oid, "strategy_id": STRATEGY_ID})
+                                      "kalshi_order_id": kalshi_oid, "strategy_id": strategy_id})
     summary["bets"] += 1
 
 

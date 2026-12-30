@@ -1110,10 +1110,13 @@ def compute_last10_over_counts(player_logs: list[dict], *, stat_key: str = "PTS"
 # PROVENANCE hard gate still fails (official league source required), so
 # Tier-B data drives projections/calibration only, never orders/settlement.
 # ---------------------------------------------------------------------------
-ESPN_TIERB_LEAGUES = {  # project league label -> collectors SPORT_MAP key
-    "NBA": "NBA", "NFL": "NFL", "NCAA Football": "NCAAF",
-    "NCAA Men's Basketball": "NCAAMB", "NCAA Women's Basketball": "NCAWB",
-}
+# Derived from the league registry (session ffb9decc): legacy five plus
+# NHL and the five slate soccer competitions whose ESPN segments are
+# verified-shape (hockey/nhl, soccer eng.1/ger.1/ita.1/esp.1/sco.1).
+# Research-tier leagues (cricket/tennis/MMA/boxing/golf/rugby) have no
+# verified standings segment and are deliberately absent — Tier-B ingest
+# on a guessed segment would store garbage with a hash on it.
+from .sport_leagues import ESPN_TIERB_LEAGUES  # noqa: E402,F401
 ESPN_TIERB_SOURCE = "site.api.espn.com (Tier B)"
 
 

@@ -32,11 +32,16 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 # Categories (stored DB labels) whose DEMO trading is documented geo-blocked.
+# Expansion sports Boxing/Golf/MMA/Rugby added session ffb9decc: the block
+# names "Sports" as a class (LIMITATIONS L18), so new sport categories join
+# the existing ones; research mode still evaluates projections with
+# actionable=False, trade mode fails closed.
 GEO_BLOCKED_CATEGORIES = frozenset({
     "Elections/Politics", "Politics", "Culture", "Mentions", "Tech/Science",
     "NBA", "NFL", "NCAA Football", "NCAA Men's Basketball",
     "NCAA Women's Basketball", "NHL", "Soccer", "Intl Basketball",
     "Intl Hockey", "Baseball", "Tennis", "Cricket", "Esports",
+    "Boxing", "Golf", "MMA", "Rugby",
 })
 
 # Shared roster keys (stable across categories for sweep aggregation).

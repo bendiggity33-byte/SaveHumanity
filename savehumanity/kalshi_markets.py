@@ -17,14 +17,13 @@ import time
 from .config import Config, KALSHI_DEMO_BASE_URLS, categorize_series
 
 # Series-prefix -> league. Conservative: anything not listed stays None (unclassified).
-# TODO(verify): confirm each prefix against the official Kalshi series list before relying on it.
-LEAGUE_PREFIXES = {
-    "KXNBA": "NBA",
-    "KXNFL": "NFL",
-    "KXNCAAF": "NCAA-FB",
-    "KXNCAAMB": "NCAA-MB",
-    "KXNCAAWB": "NCAA-WB",
-}
+# Derived from the league registry (session ffb9decc); legacy labels
+# preserved verbatim (incl. NCAA-FB/MB/WB). Expansion prefixes are
+# title-verified in the demo DB except KXEPL (the EPL props series are
+# DB-verified; the KXEPLGAME full-game series itself is pattern-evidenced,
+# see sport_leagues).
+# TODO(verify): confirm each new prefix against the official Kalshi series list.
+from .sport_leagues import LEAGUE_PREFIXES  # noqa: E402,F401
 
 
 def _dollars(v):
@@ -136,8 +135,16 @@ def fetch_open_markets(client, *, max_pages: int = 20, page_size: int = 200, exc
 # KXNCAAFGAME appears in stored price-series artefacts. VERIFY each against
 # the official Kalshi series list before relying on it for a new league —
 # a wrong name returns zero rows, never wrong rows.
-SPORTS_FULLGAME_SERIES = ("KXNBAGAME", "KXNFLGAME", "KXNCAAFGAME",
-                          "KXNCAAMBGAME", "KXNCAAWBGAME")
+# Session ffb9decc: derived from sport_leagues (legacy five first, in the
+# original order), adding KXNHLGAME + the five soccer GAME series
+# evidenced in the demo DB (KXEPLGAME pattern-evidenced, VERIFY there).
+from .sport_leagues import SPORTS_FULLGAME_SERIES  # noqa: E402,F401
+
+# Research-tier expansion series (cricket/tennis/boxing/golf/rugby match &
+# outright series, all title-verified in the demo DB 2026-12-30): fetched
+# per-series and swept for resolutions, but with NO slate/order path —
+# see sport_leagues support levels. MMA has no evidenced series yet.
+from .sport_leagues import RESEARCH_SERIES as EXPANSION_RESEARCH_SERIES  # noqa: E402,F401
 
 # Verified live US weather series + active non-sports research series
 # (category_probe__sh41d75d7f.json, 2026-12-28T00:57Z).
@@ -195,6 +202,7 @@ DISCOVERY_CATEGORY_LABELS = (
 # Bounded subset of the weather city list to keep the hourly sweep sane.
 RESEARCH_RESOLUTION_SERIES = (
     SPORTS_FULLGAME_SERIES
+    + EXPANSION_RESEARCH_SERIES
     + WEATHER_RESEARCH_SERIES[:14]
     + NON_SPORTS_RESEARCH_SERIES
     + POLITICS_RESEARCH_SERIES
@@ -403,7 +411,8 @@ def ingest_research_markets(conn, client, cfg: Config, summary: dict, *, max_pag
     from .db import log_limitation
     extra = (WEATHER_RESEARCH_SERIES + NON_SPORTS_RESEARCH_SERIES
              + SPORTS_PROP_SERIES + POLITICS_RESEARCH_SERIES
-             + MENTIONS_RESEARCH_SERIES + CULTURE_RESEARCH_SERIES)
+             + MENTIONS_RESEARCH_SERIES + CULTURE_RESEARCH_SERIES
+             + EXPANSION_RESEARCH_SERIES)
     if discover:
         try:
             found = discover_category_series(client, max_pages=discovery_max_pages)

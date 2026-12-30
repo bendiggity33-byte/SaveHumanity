@@ -34,6 +34,26 @@ from .simulation import inverse_logloss_weights, log_loss
 STRATEGY_ID_SLATE_V1 = "SH-STRAT-005-market-slate-neutral-fullgame-v1"
 STRATEGY_ID_MARKET_SLATE_V2 = "SH-STRAT-005-market-slate-neutral-fullgame-v2"
 STRATEGY_ID_MARKET_SLATE = "SH-STRAT-006-market-slate-neutral-fullgame-v2"
+# SH-STRAT-007 (session ffb9decc): the sport-expansion slate. A changed
+# universe/model REQUIRES a new strategy id under the freeze rule — the
+# 005-v2 spec (Normal-margin binary slate over NBA/NFL/NCAA) is frozen
+# history for ITS universe and is not stretched over soccer's 3-way
+# Poisson pricing or the NHL. Routing lives in slate_strategy_id_for_league.
+STRATEGY_ID_SPORT_EXPANSION_SLATE = "SH-STRAT-007-sport-expansion-slate-v1"
+
+_LEGACY_SLATE_LEAGUES = frozenset({
+    "NBA", "NFL", "NCAA Football",
+    "NCAA Men's Basketball", "NCAA Women's Basketball",
+})
+
+
+def slate_strategy_id_for_league(league: str | None) -> str:
+    """Emitting slate strategy id for a league: legacy five keep the
+    frozen SH-STRAT-005-v2; expansion slate leagues (NHL + soccer
+    competitions, sport_leagues.SLATE_LEAGUES beyond the legacy set)
+    emit under SH-STRAT-007."""
+    return (STRATEGY_ID_MARKET_SLATE_V2 if league in _LEGACY_SLATE_LEAGUES
+            else STRATEGY_ID_SPORT_EXPANSION_SLATE)
 
 
 def default_strategies(cfg: Config) -> list[dict]:
@@ -216,6 +236,70 @@ def default_strategies(cfg: Config) -> list[dict]:
         "thresholds": {**slate_v1["thresholds"],
                        "slate_decided_price_usd": cfg.slate_decided_price_usd,
                        "slate_allow_past_event_dates": cfg.slate_allow_past_event_dates},
+    })
+    # SH-STRAT-007 (session ffb9decc, frozen BEFORE its first bet): the
+    # sport-expansion slate. Same provenance/dedup/decided-market discipline
+    # as 005-v2; different universe and estimators per league family:
+    #   NHL    — Normal goal-margin MC (estimator A) + winpct logistic (B)
+    #   soccer — bivariate-Poisson 1X2 with Dixon-Coles correction (A,
+    #            analytic + seeded MC) + shrunk W/D/L record rates (B);
+    #            headline disagreement is the max across the 3 outcomes;
+    #            the market prior is the vig-normalized implied 1X2.
+    # Research-tier leagues (cricket/tennis/MMA/boxing/golf/rugby) are NOT
+    # in this universe: they have models + fetch/resolution coverage only
+    # (sport_leagues) and no order path under any strategy id.
+    from .sport_leagues import SLATE_LEAGUES as _SLATE_LEAGUES
+    specs.append({
+        "strategy_id": STRATEGY_ID_SPORT_EXPANSION_SLATE,
+        "signal": ("Per-league-family slate pricing on the executable ASK: NHL = Normal "
+                   "goal-margin Monte Carlo (sigma=MARGIN_SD[league]) vs market-free "
+                   "win-rate logistic; soccer competitions = bivariate-Poisson 1X2 "
+                   "(attack/defense lambdas, Dixon-Coles rho frozen in sport_models) "
+                   "vs shrunk W/D/L record rates, headline disagreement = max outcome "
+                   "disagreement, market prior = vig-normalized implied 1X2. Model prob "
+                   "= mean(A, B) for the leg's outcome, then market-anchored blend"),
+        "universe": [lg for lg in _SLATE_LEAGUES if lg not in _LEGACY_SLATE_LEAGUES],
+        "market_kinds": ["moneyline_market_slate"],
+        "provenance": ("identical to SH-STRAT-005-v2: hashed kalshi_demo batch + hashed, "
+                       "timed, non-synthetic Tier-B team_stats for both clubs + sourced "
+                       "club codes (never hand-written); games.source="
+                       "'kalshi_demo_event_ticker', neutral venue (HCA/home-goal factor = 0/1.0)"),
+        "venue": ("home side not derivable from market data: HCA pinned to 0 (soccer "
+                  "home_goal_factor 1.0) exactly as 005-v2"),
+        "thresholds": {"min_ev_usd": cfg.min_ev_per_contract_usd,
+                       "min_edge_prob": cfg.min_edge_prob,
+                       "max_disagreement": cfg.max_estimator_disagreement,
+                       "max_market_spread_usd": cfg.max_market_spread_usd,
+                       "min_market_open_interest": cfg.min_market_open_interest,
+                       "max_event_exposure_fraction": cfg.max_event_exposure_fraction,
+                       "sla_market_h": cfg.sla_market_h, "sla_stats_h": cfg.sla_stats_h,
+                       "slate_decided_price_usd": cfg.slate_decided_price_usd,
+                       "slate_allow_past_event_dates": cfg.slate_allow_past_event_dates,
+                       "soccer_rho": -0.03,
+                       **tiers},
+        "decided_market": ("refused before any signal when any leg has yes_bid >= "
+                           "slate_decided_price_usd (0.95) or yes_ask <= 0.05 "
+                           "(005-v2/006 carry-over, all legs incl. the soccer draw leg)"),
+        "event_date": ("refused when the event-ticker date is before today (UTC) "
+                       "unless slate_allow_past_event_dates is set (False)"),
+        "dedup": ("one open position per event across ALL strategy ids and agents "
+                  "(event-level, every leg incl. draw/complement); never place a "
+                  "second leg to hedge — enforced by market_slate event check and "
+                  "position_audit.ticker_has_open_event_position on the sports path"),
+        "gates": ("ten market-profile gates (validation.evaluate_market_gates) as "
+                  "005-v2: >=75% of ten AND every hard gate in the union "
+                  "(PROVENANCE, RISK_LIMITS, EDGE_VS_MARKET, EDGE_EV, AGREEMENT)"),
+        "staking": ("standardized 1-unit confidence tiers identical to 005-v2 "
+                    "(High 1.0u / Medium 0.5u / Low 0.25u); Kelly cross-check only"),
+        "exits": ("pre-registered exit rules v3 (exits.py) as 005-v2; resting/unfilled "
+                  "orders deferred until exchange fill confirmed; every exit logged"),
+        "settlement": ("verified official final only (games.verified=1, status=final), "
+                       "DRAW-AWARE (settlement._side_won): in soccer/rugby/cricket a "
+                       "'<Team> wins' YES pays only on a strict win and a draw settles "
+                       "NO on both team legs; the '-TIE'/'Draw' leg pays YES only on a "
+                       "draw. Unresolved slate positions exit via the v3 ladder at live "
+                       "prices; outcomes are never back-filled from Tier-B/ESPN scores."),
+        "account": "Kalshi DEMO only",
     })
     return specs
 
