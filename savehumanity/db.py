@@ -9,7 +9,7 @@ import sqlite3
 import time
 from pathlib import Path
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2  # v2: independent-probability columns, order lifecycle columns, order_events
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
@@ -122,6 +122,16 @@ CREATE TABLE IF NOT EXISTS market_resolutions (
   result TEXT NOT NULL, close_time TEXT, settlement_ts TEXT,
   source TEXT DEFAULT 'kalshi_demo', retrieved_at REAL);
 CREATE INDEX IF NOT EXISTS idx_resolutions_result ON market_resolutions(result);
+CREATE TABLE IF NOT EXISTS order_events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, trade_id INTEGER NOT NULL, ts REAL NOT NULL,
+  source TEXT NOT NULL, kalshi_order_id TEXT, raw_status TEXT, canonical_state TEXT NOT NULL,
+  requested_contracts REAL, filled_contracts REAL, remaining_contracts REAL,
+  avg_fill_price_usd REAL, fees_usd REAL, payload_sha256 TEXT);
+CREATE INDEX IF NOT EXISTS idx_order_events_trade ON order_events(trade_id, ts);
+CREATE TRIGGER IF NOT EXISTS order_events_no_update BEFORE UPDATE ON order_events
+BEGIN SELECT RAISE(ABORT, 'order_events is append-only'); END;
+CREATE TRIGGER IF NOT EXISTS order_events_no_delete BEFORE DELETE ON order_events
+BEGIN SELECT RAISE(ABORT, 'order_events is append-only'); END;
 """
 
 
@@ -139,6 +149,10 @@ CREATE INDEX IF NOT EXISTS idx_resolutions_result ON market_resolutions(result);
 OPEN_TRADE_STATUSES: tuple[str, ...] = (
     "pending", "accepted", "open", "resting", "matched", "executed",
     "filled", "placed", "placed_local",
+    # Added v2: a resting order that has been partly filled is a live position
+    # for the part that filled. Without this status, exits and exposure could
+    # not see it. No existing row carries this value, so the change is additive.
+    "partially_filled",
 )
 CLOSED_TRADE_STATUSES: tuple[str, ...] = ("closed", "settled", "cancelled", "rejected", "expired")
 
@@ -156,6 +170,33 @@ def _migrate(conn) -> None:
     sim_cols = {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}
     if sim_cols and "estimator_c_home_win" not in sim_cols:
         conn.execute("ALTER TABLE simulations ADD COLUMN estimator_c_home_win REAL")
+    # v2 independence columns on signals (see savehumanity/prob_audit.py).
+    # model_prob keeps its legacy meaning (market-anchored blend) for backward
+    # compatibility; the new columns separate the independent model output,
+    # the executable market price and the blend so no report has to guess.
+    sig_cols = {r[1] for r in conn.execute("PRAGMA table_info(signals)")}
+    if sig_cols:
+        for col, typ in (("model_prob_independent", "REAL"), ("estimator_a", "REAL"),
+                         ("estimator_b", "REAL"), ("market_price_yes", "REAL"),
+                         ("blend_prob_market_anchored", "REAL"),
+                         ("prob_schema_version", "INTEGER")):
+            if col not in sig_cols:
+                conn.execute(f"ALTER TABLE signals ADD COLUMN {col} {typ}")
+    # v2 order-lifecycle columns on trades (see savehumanity/order_lifecycle.py).
+    # ``status`` keeps its legacy meaning; ``canonical_state`` and the fill
+    # columns are written only from exchange order snapshots.
+    tr_cols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
+    if tr_cols:
+        for col, typ in (("canonical_state", "TEXT"), ("filled_contracts", "REAL"),
+                         ("remaining_contracts", "REAL"), ("avg_fill_price_usd", "REAL"),
+                         ("fees_usd", "REAL"), ("fill_checked_at", "REAL")):
+            if col not in tr_cols:
+                conn.execute(f"ALTER TABLE trades ADD COLUMN {col} {typ}")
+    # One settlement row per trade: a repeated settle pass must never double P&L.
+    try:
+        conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS ux_settlements_trade ON settlements(trade_id)")
+    except sqlite3.IntegrityError:
+        pass  # pre-existing duplicate rows: left for the audit to report, not silently deleted
 
 
 def connect(db_path: str | Path) -> sqlite3.Connection:

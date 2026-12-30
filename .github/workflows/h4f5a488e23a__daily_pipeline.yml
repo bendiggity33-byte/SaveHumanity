@@ -48,7 +48,6 @@ jobs:
 
       - name: Unit tests
         run: python -m pytest -q
-        continue-on-error: true
 
       - name: Read-only Kalshi demo auth check (never trades)
         run: python scripts/ha7435206100__auth_check.py
@@ -78,7 +77,7 @@ jobs:
             if git push; then echo "pushed"; else
               for attempt in 1 2 3 4 5; do
                 sleep 10
-                git pull --no-rebase --no-edit -X ours origin "${GITHUB_REF_NAME}" || true
+                bash scripts/safe_sync.sh "${GITHUB_REF_NAME}"
                 git push && break || echo "push retry $attempt failed"
               done
             fi

@@ -681,11 +681,18 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
               f"neutral-venue slate (HCA=0); "
               + ("ratings verified" if ratings_ok else "ratings unverified")
               + ("" if closes is None else f"; closes in {max(0, int(closes - time.time()))}s"))
+    # v2 separation (prob_audit). model_prob keeps the legacy value (the
+    # market-anchored blend) so existing readers and the frozen SH-STRAT-005
+    # decision rule are unchanged. The independent estimator average, the
+    # estimator pair and the executable YES price are stored separately.
     cur = conn.execute(
         "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
-        "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        "ev_per_contract,units,decision,decision_reason,created_at,"
+        "model_prob_independent,estimator_a,estimator_b,market_price_yes,"
+        "blend_prob_market_anchored,prob_schema_version) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         (time.time(), game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_final, p_market_opp,
-         ask, ev, units, dec["decision"], reason, time.time()))
+         ask, ev, units, dec["decision"], reason, time.time(),
+         p_model, p_a, p_b, ask, p_final, 2))
     sid = cur.lastrowid
     for g in gates:
         conn.execute("INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail) "

@@ -424,3 +424,26 @@ def test_ensure_club_codes_is_offline_safe(tmp_path):
     assert conn.execute("SELECT COUNT(*) c FROM team_abbreviations").fetchone()["c"] == 0
     logged = conn.execute("SELECT * FROM limitations_log WHERE area='market_slate'").fetchall()
     assert logged and "club-code feed failed" in logged[0]["issue"]
+
+
+def test_signal_row_stores_independent_estimator_average_separately(conn):
+    """arena/5094e14e: the independent model output must not be the blend.
+
+    Every emitted row carries the estimator average (A+B)/2 in its own column,
+    the estimator pair, the executable YES price, and the market-anchored blend
+    in both the legacy ``model_prob`` and the explicit blend column.
+    """
+    _live_setup(conn)
+    summary = {"signals": 0, "bets": 0, "rejections": 0, "errors": [],
+               "kalshi_authenticated": True}
+    evaluate_market_slate(conn, _cfg(), kalshi_client=None, mode="live", summary=summary)
+    rows = conn.execute("SELECT * FROM signals").fetchall()
+    assert rows, "expected at least one emitted signal"
+    for r in rows:
+        assert r["prob_schema_version"] == 2
+        assert r["estimator_a"] is not None and r["estimator_b"] is not None
+        assert r["model_prob_independent"] == pytest.approx((r["estimator_a"] + r["estimator_b"]) / 2, abs=1e-9)
+        assert r["blend_prob_market_anchored"] == pytest.approx(r["model_prob"], abs=1e-9)
+        assert r["market_price_yes"] == pytest.approx(r["price_usd"], abs=1e-9)
+        # the blend is pulled toward the market, so it is generally not the independent value
+        assert r["model_prob_independent"] != r["blend_prob_market_anchored"] or r["market_prob"] is None

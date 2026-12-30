@@ -3,6 +3,12 @@ on:
   workflow_dispatch:
   schedule: [{cron: "31 6 * * *"}, {cron: "31 11 * * *"}]  # twice daily; settlement after game days end (ET mornings)
 permissions: {contents: write}
+# arena/5094e14e: serialise git writers per branch. cancel-in-progress is false so a
+# running publish is never killed mid-push; queued writers wait instead of racing.
+concurrency:
+  group: savehumanity-git-writes-${{ github.ref_name }}
+  cancel-in-progress: false
+
 jobs:
   pipeline:
     runs-on: ubuntu-latest

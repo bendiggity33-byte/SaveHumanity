@@ -6,6 +6,12 @@ on:
     - cron: "11 7 * * *"   # daily after US game windows
 permissions:
   contents: write
+# arena/5094e14e: serialise git writers per branch. cancel-in-progress is false so a
+# running publish is never killed mid-push; queued writers wait instead of racing.
+concurrency:
+  group: savehumanity-git-writes-${{ github.ref_name }}
+  cancel-in-progress: false
+
 jobs:
   settle:
     runs-on: ubuntu-latest

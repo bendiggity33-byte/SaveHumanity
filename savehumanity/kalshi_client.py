@@ -380,6 +380,15 @@ class KalshiClient:
     def get_orders(self, *, status="resting") -> dict:
         return self.request("GET", f"/portfolio/orders?status={status}")
 
+    def get_order(self, order_id: str) -> dict:
+        """GET /portfolio/orders/{order_id} — read-only, demo host enforced by request()."""
+        if not order_id or not str(order_id).strip():
+            raise KalshiError("get_order needs a non-empty order_id")
+        resp = self.request("GET", f"/portfolio/orders/{order_id}")
+        if isinstance(resp, dict) and isinstance(resp.get("order"), dict):
+            return resp["order"]
+        return resp if isinstance(resp, dict) else {}
+
     # CreateOrder V2 book-side mapping (verified against the official Kalshi
     # API docs, 2026-12-25 session sh98297a21): the legacy
     # POST /portfolio/orders endpoint (action/side/count/yes_price cents) was

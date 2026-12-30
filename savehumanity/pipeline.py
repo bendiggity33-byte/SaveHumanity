@@ -598,6 +598,12 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
             open_interest=moneyline["open_interest"], freshness=moneyline_freshness,
             provenance_ok=bool(game_provenance_ok and moneyline_market_ok),
             kalshi_client=kalshi_client, summary=summary, mode=mode, sim=sim,
+            # final_prob is already on the YES side (see above); convert the
+            # independent home-scale estimator average the same way.
+            p_independent=(blended_model if (moneyline_team is None or is_home_market)
+                           else 1.0 - blended_model),
+            estimator_a=sim["estimator_a_home_win"], estimator_b=sim["estimator_b_home_win"],
+            p_blend=final_prob,
             extra_reason=(f"moneyline YES={moneyline_team}; "
                           + ("; ".join(moneyline_reasons) if moneyline_reasons else "side verified")))
     elif moneyline:
@@ -645,6 +651,9 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
             open_interest=pm["open_interest"], freshness=prop_freshness,
             provenance_ok=bool(game_provenance_ok and market_ok),
             kalshi_client=kalshi_client, summary=summary, mode=mode, sim=sim,
+            # Props are simulated directly; there is no market blend, so the
+            # simulation output IS the independent model probability.
+            p_independent=pinfo["prob"], estimator_a=None, estimator_b=None, p_blend=None,
             extra_reason=(f"prop {player_name_by_id.get(pid, pid)} side={side} "
                           f"edge_z={pinfo['edge_z']:.2f} sim_mean={pinfo['sim_mean']:.1f} "
                           f"line={pinfo['line']}; " + ("; ".join(market_reasons) if market_reasons else "side verified")))
@@ -678,7 +687,8 @@ def _num(s):
 def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_p, price,
                  disagreement, luck_z, n_sims, mc_stderr, injury_swing, relied_out,
                  spread, open_interest, freshness, provenance_ok, kalshi_client,
-                 summary, mode, sim, extra_reason=""):
+                 summary, mode, sim, extra_reason="", p_independent=None,
+                 estimator_a=None, estimator_b=None, p_blend=None):
     # Idempotency (sh292edc48, Issue #275; merged round 2 by sh_4b843912):
     # identical re-emissions inside the market-SLA window (same
     # ticker/strategy/side/model/price) inflate per-signal statistics.
@@ -733,10 +743,16 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
     reason = (dec["reason"] + f"; EV=${ev:.3f}/contract; tier={stake['tier']} {stake['reason']}; "
               f"kelly={kelly_fraction(p_final, price):.3f}. " + extra_reason +
               (f" {stake['kelly_flag']}." if stake.get("kelly_flag") else ""))
+    # v2 separation (prob_audit): model_prob keeps the legacy value (= p_final);
+    # the independent output is stored in its own column, never inferred later.
     cur = conn.execute("INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
-                       "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       "ev_per_contract,units,decision,decision_reason,created_at,"
+                       "model_prob_independent,estimator_a,estimator_b,market_price_yes,"
+                       "blend_prob_market_anchored,prob_schema_version) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                        (time.time(), game["game_id"], ticker, strategy_id, side, p_final, market_p,
-                        price, ev, units, dec["decision"], reason, time.time()))
+                        price, ev, units, dec["decision"], reason, time.time(),
+                        p_independent if p_independent is not None else p_final,
+                        estimator_a, estimator_b, price, p_blend, 2))
     sid = cur.lastrowid
     for g in gates:
         conn.execute("INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail) VALUES(?,?,?,?,?)",

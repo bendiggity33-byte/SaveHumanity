@@ -1,0 +1,265 @@
+{
+  "conflicts": [
+    {
+      "distinct_tickers": 2,
+      "duplicate_ticker": true,
+      "event_key": "KXNBAGAME-26DEC29MIADAL",
+      "n_open_trades": 3,
+      "opposite_sides": true,
+      "trade_ids": [
+        12,
+        18,
+        19
+      ]
+    },
+    {
+      "distinct_tickers": 2,
+      "duplicate_ticker": false,
+      "event_key": "KXNBAGAME-26DEC29LACIND",
+      "n_open_trades": 3,
+      "opposite_sides": true,
+      "trade_ids": [
+        14,
+        29,
+        30
+      ]
+    },
+    {
+      "distinct_tickers": 1,
+      "duplicate_ticker": true,
+      "event_key": "KXNBAGAME-26DEC31ORLIND",
+      "n_open_trades": 2,
+      "opposite_sides": false,
+      "trade_ids": [
+        16,
+        22
+      ]
+    },
+    {
+      "distinct_tickers": 2,
+      "duplicate_ticker": false,
+      "event_key": "KXNBAGAME-26DEC29CHIATL",
+      "n_open_trades": 2,
+      "opposite_sides": true,
+      "trade_ids": [
+        31,
+        32
+      ]
+    }
+  ],
+  "linkage": [
+    {
+      "reasons": [
+        "side differs from signal",
+        "signal decision is REJECT",
+        "strategy differs from signal"
+      ],
+      "side": "no",
+      "signal_id": 213,
+      "ticker": "KXNBAGAME-26DEC29MIADAL-DAL",
+      "trade_id": 18,
+      "trade_price": 0.45,
+      "trade_strategy": "SH-9531E0EA-integrated-cycle-v1"
+    },
+    {
+      "reasons": [
+        "strategy differs from signal"
+      ],
+      "side": "yes",
+      "signal_id": 212,
+      "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+      "trade_id": 19,
+      "trade_price": 0.47,
+      "trade_strategy": "SH-9531E0EA-integrated-cycle-v1"
+    },
+    {
+      "reasons": [
+        "side differs from signal",
+        "signal decision is REJECT",
+        "strategy differs from signal"
+      ],
+      "side": "no",
+      "signal_id": 297,
+      "ticker": "KXNBAGAME-27JAN03MEMORL-MEM",
+      "trade_id": 20,
+      "trade_price": 0.55,
+      "trade_strategy": "SH-9531E0EA-integrated-cycle-v1"
+    },
+    {
+      "reasons": [
+        "side differs from signal",
+        "signal decision is REJECT",
+        "strategy differs from signal"
+      ],
+      "side": "no",
+      "signal_id": 279,
+      "ticker": "KXNBAGAME-26DEC31ORLIND-IND",
+      "trade_id": 21,
+      "trade_price": 0.5,
+      "trade_strategy": "SH-9531E0EA-integrated-cycle-v1"
+    },
+    {
+      "reasons": [
+        "signal decision is REJECT",
+        "strategy differs from signal"
+      ],
+      "side": "yes",
+      "signal_id": 278,
+      "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
+      "trade_id": 22,
+      "trade_price": 0.5,
+      "trade_strategy": "SH-9531E0EA-integrated-cycle-v1"
+    },
+    {
+      "reasons": [
+        "side differs from signal",
+        "signal decision is REJECT",
+        "strategy differs from signal"
+      ],
+      "side": "no",
+      "signal_id": 273,
+      "ticker": "KXNBAGAME-26DEC31MIAOKC-MIA",
+      "trade_id": 23,
+      "trade_price": 0.52,
+      "trade_strategy": "SH-9531E0EA-integrated-cycle-v1"
+    },
+    {
+      "reasons": [
+        "signal decision is REJECT",
+        "price differs from signal by more than 1c",
+        "strategy differs from signal"
+      ],
+      "side": "yes",
+      "signal_id": 203,
+      "ticker": "KXNBAGAME-26DEC28MINDEN-DEN",
+      "trade_id": 24,
+      "trade_price": 0.19,
+      "trade_strategy": "SH-9531E0EA-integrated-cycle-v1"
+    },
+    {
+      "reasons": [
+        "side differs from signal",
+        "signal decision is REJECT",
+        "strategy differs from signal"
+      ],
+      "side": "no",
+      "signal_id": 323,
+      "ticker": "KXNBAGAME-26DEC30PHIPHX-PHI",
+      "trade_id": 27,
+      "trade_price": 0.51,
+      "trade_strategy": "SH-9531E0EA-integrated-cycle-v1"
+    },
+    {
+      "reasons": [
+        "signal decision is REJECT",
+        "price differs from signal by more than 1c",
+        "strategy differs from signal"
+      ],
+      "side": "yes",
+      "signal_id": 309,
+      "ticker": "KXNBAGAME-26DEC29HOULAL-HOU",
+      "trade_id": 28,
+      "trade_price": 0.51,
+      "trade_strategy": "SH-9531E0EA-integrated-cycle-v1"
+    },
+    {
+      "reasons": [
+        "signal decision is REJECT",
+        "price differs from signal by more than 1c",
+        "strategy differs from signal"
+      ],
+      "side": "yes",
+      "signal_id": 321,
+      "ticker": "KXNBAGAME-26DEC29LACIND-IND",
+      "trade_id": 29,
+      "trade_price": 0.26,
+      "trade_strategy": "SH-9531E0EA-integrated-cycle-v1"
+    },
+    {
+      "reasons": [
+        "side differs from signal",
+        "signal decision is REJECT",
+        "strategy differs from signal"
+      ],
+      "side": "no",
+      "signal_id": 320,
+      "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+      "trade_id": 30,
+      "trade_price": 0.26,
+      "trade_strategy": "SH-9531E0EA-integrated-cycle-v1"
+    },
+    {
+      "reasons": [
+        "signal decision is REJECT",
+        "price differs from signal by more than 1c",
+        "strategy differs from signal"
+      ],
+      "side": "yes",
+      "signal_id": 311,
+      "ticker": "KXNBAGAME-26DEC29CHIATL-ATL",
+      "trade_id": 31,
+      "trade_price": 0.54,
+      "trade_strategy": "SH-9531E0EA-integrated-cycle-v1"
+    },
+    {
+      "reasons": [
+        "side differs from signal",
+        "signal decision is REJECT",
+        "strategy differs from signal"
+      ],
+      "side": "no",
+      "signal_id": 310,
+      "ticker": "KXNBAGAME-26DEC29CHIATL-CHI",
+      "trade_id": 32,
+      "trade_price": 0.54,
+      "trade_strategy": "SH-9531E0EA-integrated-cycle-v1"
+    }
+  ],
+  "summary": {
+    "actual_demo": {
+      "by_canonical_state": {
+        "legacy:closed": 5,
+        "legacy:executed": 17,
+        "legacy:resting": 10
+      },
+      "cost_basis_usd": 9.74,
+      "description": "Demo-account trades. Settled P&L is gross of exit fees and assumes the requested size filled unless a fill snapshot says otherwise.",
+      "entry_fees_usd": 0.4945,
+      "gross_pnl_usd": 8.37,
+      "max_drawdown_usd": 1.4215,
+      "net_pnl_fill_confirmed_usd": 0,
+      "net_pnl_unconfirmed_settled_usd": 7.8755,
+      "net_pnl_usd": 7.8755,
+      "net_roi_all_settled": 0.8086,
+      "net_roi_fill_confirmed": null,
+      "net_roi_unconfirmed_settled_not_actual": 0.8086,
+      "note": "Fill-confirmed ROI is None until a fill snapshot backs a settled trade. Open cost basis is the REQUESTED size at the limit price, not confirmed exposure, until reconcile_trades has run.",
+      "open_cost_basis_unconfirmed_usd": 67.76,
+      "section": "actual_demo",
+      "settled_fill_confirmed_n": 0,
+      "settled_fill_unconfirmed_n": 3,
+      "settled_n": 3,
+      "trades_excluded_linkage": 13,
+      "trades_total": 32
+    },
+    "backtest_reference": {
+      "description": "Backtest ROI is NOT recomputed here. See reports/ROI_ANALYSIS.md and data/backtest_tournament__*.json. Never compare it to actual demo ROI without the caveats in those reports.",
+      "section": "backtest_reference"
+    },
+    "counterfactual_signals": {
+      "description": "Hypothetical: each resolved BET signal at 1 contract, taker fee included, no slippage, no fill risk.",
+      "events_n": 12,
+      "net_pnl_per_contract_usd": 1.2726,
+      "note": "Mean per-bet return is equal-weighted across signals; the CI resamples events.",
+      "per_bet_return_ci95": [
+        -0.600191,
+        0.966118
+      ],
+      "per_bet_return_mean": 0.152892,
+      "roi_flat": 0.3575,
+      "section": "counterfactual_signals",
+      "signals_n": 12,
+      "wins": 5
+    }
+  }
+}
