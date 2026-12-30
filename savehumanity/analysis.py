@@ -72,9 +72,8 @@ def _safe_pnl(record: dict) -> dict:
     Records merged from raw ledger rows can have a missing, None, or
     non-dict ``pnl`` field. Direct ``record.get("pnl", {}).get(...)``
     chains crash with ``AttributeError`` when ``pnl`` is explicitly
-    ``None`` (``None.get`` does not exist). This helper normalizes any
-    malformed/missing PnL to a safe unsettled dict so analysis never
-    crashes on bad data.
+    ``None``. This helper normalizes any malformed/missing PnL to a safe
+    unsettled dict so analysis never crashes on bad data.
     """
     pnl = record.get("pnl")
     if not isinstance(pnl, dict):
@@ -96,9 +95,7 @@ def analyse_trades(records: list[dict]) -> dict:
     Synthetic fixture records (#108) are split out FIRST: all aggregates
     below (ROI by strategy/event, calibration, rankings, suggestions)
     are computed on real records only; fixtures appear solely in the
-    ``synthetic_excluded`` summary. Rows with a missing/None/non-dict
-    ``pnl`` field are treated as unsettled (never crash the analysis).
-    """
+    ``synthetic_excluded`` summary."""
     synthetic = [r for r in records if is_synthetic_record(r)]
     records = [r for r in records if not is_synthetic_record(r)]
     settled = [r for r in records if _is_settled(r)]
@@ -139,20 +136,67 @@ def analyse_trades(records: list[dict]) -> dict:
     corr_gate = pearson([g["pass_fraction"] for g in gate_rows],
                         [g["won"] for g in gate_rows])
 
-    # Calibration: predicted prob vs realised frequency (settled TRADE rows)
-    calib = {"n": 0}
-    probs, outs = [], []
+    # Calibration by probability BASIS (arena/0b42067a). Legacy
+    # `model_prob` on blended strategies is the MARKET-ANCHORED final
+    # probability; calibrating it as "the model" partly compares the
+    # market to itself. Records now carry independent_model_prob +
+    # probability_basis: those form the independent calibration. Records
+    # with basis='independent_simulation' have model_prob == independent.
+    # Records with NO basis information (legacy rows / hand fixtures) are
+    # reported separately as legacy_unknown and must not be described as
+    # independent-model calibration. The headline `calibration` key is
+    # the independent block when available, else the legacy block (with
+    # its basis labelled) for backward compatibility.
+    def _side_to_home(prob, r):
+        return prob if r.get("side") == "yes" else 1 - prob
+
+    def _calib_block(pairs):
+        if not pairs:
+            return {"n": 0}
+        ps = [p for p, _ in pairs]
+        ys = [y for _, y in pairs]
+        return {"n": len(ps), "log_loss": round(log_loss(ps, ys), 4),
+                "brier": round(statistics.mean([(p - y) ** 2 for p, y in pairs]), 4),
+                "mean_predicted": round(statistics.mean(ps), 4),
+                "mean_outcome": round(statistics.mean(ys), 4),
+                "mean_error": round(statistics.mean(ps) - statistics.mean(ys), 4)}
+
+    _by_basis: dict[str, list] = {"independent": [], "market_anchored": [], "legacy_unknown": []}
+    _by_basis_events: dict[str, set] = {k: set() for k in _by_basis}
     for r in settled:
-        if r.get("model_prob") is not None and r.get("outcome_yes") is not None:
-            # model_prob is the *side* probability; convert back to P(home/YES)
-            # before pairing with outcome_yes (NO-side rows would invert otherwise).
-            p_home = r["model_prob"] if r.get("side") == "yes" else 1 - r["model_prob"]
-            probs.append(p_home); outs.append(1 if r["outcome_yes"] else 0)
-    if probs:
-        calib = {"n": len(probs), "log_loss": round(log_loss(probs, outs), 4),
-                 "mean_predicted": round(statistics.mean(probs), 4),
-                 "mean_outcome": round(statistics.mean(outs), 4),
-                 "mean_error": round(statistics.mean(probs) - statistics.mean(outs), 4)}
+        if r.get("outcome_yes") is None:
+            continue
+        y = 1 if r["outcome_yes"] else 0
+        basis = r.get("probability_basis")
+        indep = r.get("independent_model_prob")
+        if indep is not None:
+            _by_basis["independent"].append((_side_to_home(indep, r), y))
+            _by_basis_events["independent"].add(str(r.get("game_id") or r.get("ticker")))
+        elif basis == "independent_simulation" and r.get("model_prob") is not None:
+            _by_basis["independent"].append((_side_to_home(r["model_prob"], r), y))
+            _by_basis_events["independent"].add(str(r.get("game_id") or r.get("ticker")))
+        elif basis == "market_anchored_blend" and r.get("model_prob") is not None:
+            _by_basis["market_anchored"].append((_side_to_home(r["model_prob"], r), y))
+            _by_basis_events["market_anchored"].add(str(r.get("game_id") or r.get("ticker")))
+        elif r.get("model_prob") is not None:
+            # No basis declared: unknown. Kept for continuity, never
+            # presented as independent calibration.
+            _by_basis["legacy_unknown"].append((_side_to_home(r["model_prob"], r), y))
+            _by_basis_events["legacy_unknown"].add(str(r.get("game_id") or r.get("ticker")))
+    calibration_by_basis = {}
+    for _k, _pairs in _by_basis.items():
+        _b = _calib_block(_pairs)
+        if _pairs:
+            _b["n_unique_events"] = len(_by_basis_events[_k])
+        calibration_by_basis[_k] = _b
+    if _by_basis["independent"]:
+        calib = {**calibration_by_basis["independent"], "basis": "independent"}
+    elif _by_basis["legacy_unknown"]:
+        calib = {**calibration_by_basis["legacy_unknown"], "basis": "legacy_unknown"}
+    elif _by_basis["market_anchored"]:
+        calib = {**calibration_by_basis["market_anchored"], "basis": "market_anchored_blend"}
+    else:
+        calib = {"n": 0, "basis": "none"}
 
     # Edge calibration: realised edge per contract vs predicted EV
     edge_corr = pearson([r.get("ev_per_contract") or 0.0 for r in settled],
@@ -183,7 +227,9 @@ def analyse_trades(records: list[dict]) -> dict:
              "event_family": r.get("event_family"), "side": r.get("side"),
              "price_dollars": r.get("price_dollars"), "contracts": r.get("contracts"),
              "pnl_dollars": _safe_pnl(r)["pnl_dollars"], "roi": _safe_pnl(r)["roi"],
-             "model_prob": r.get("model_prob"), "outcome_yes": r.get("outcome_yes")}
+             "model_prob": r.get("model_prob"), "outcome_yes": r.get("outcome_yes"),
+             "independent_model_prob": r.get("independent_model_prob"),
+             "probability_basis": r.get("probability_basis")}
             for r in ranked_trades],
         "event_type_ranking": [{"event_family": k, **v} for k, v in rank_event],
         "strategy_ranking": [{"strategy_id": k, **v} for k, v in rank_strategy],
@@ -192,6 +238,12 @@ def analyse_trades(records: list[dict]) -> dict:
             "Positive correlation = higher gate pass-fraction actually predicts wins; "
             "near-zero/negative = gates are not discriminating and must be redesigned."),
         "calibration": calib,
+        "calibration_by_basis": calibration_by_basis,
+        "calibration_note": (
+            "calibration is the INDEPENDENT (pre-market) probability when "
+            "basis-labelled records exist; market_anchored records are "
+            "reported separately and must never be described as "
+            "independent-model calibration (arena/0b42067a)."),
         "ev_vs_realised_correlation": edge_corr,
     }
 

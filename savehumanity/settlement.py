@@ -35,6 +35,21 @@ def was_order_sent(trade) -> bool:
     return trade["placed_at"] is not None
 
 
+def _already_settled(conn, trade_id) -> bool:
+    """True when a settlements row already exists (idempotency guard, PR #421).
+
+    The trades.status transition alone prevented double-settlement in
+    the common path, but a status reset/replay could book the same
+    trade twice. The settlements row is the financial record; never
+    write a second one for the same trade.
+    """
+    try:
+        return conn.execute(
+            "SELECT 1 FROM settlements WHERE trade_id=? LIMIT 1", (trade_id,)).fetchone() is not None
+    except Exception:
+        return False
+
+
 def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
     """Settle every open trade whose game has a verified final.
 
@@ -44,8 +59,8 @@ def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
     is cancelled by the exchange at expiry) and the block is audit-logged
     once. A partially filled order settles its filled portion only; the
     unfilled remainder is explicitly recorded as never settled. The claim
-    is atomic (UPDATE ... WHERE status=<as-read>) so two concurrent
-    writers cannot both insert a settlement row for the same trade.
+    is atomic (UPDATE ... WHERE status=<as-read>) plus an _already_settled
+    guard (PR #421), so two concurrent writers cannot double-settle.
     """
     now_ts = time.time() if now_ts is None else now_ts
     from .db import OPEN_TRADE_STATUSES, open_status_sql
@@ -120,6 +135,8 @@ def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
             (game_id,)).fetchone()
         if not g:
             continue
+        if _already_settled(conn, t["id"]):
+            continue  # never book the same trade twice (PR #421 guard)
         won = _side_won(t, g, conn=conn)
         if won is None:
             continue

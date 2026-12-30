@@ -223,10 +223,16 @@ def load_signals(conn) -> list[dict]:
     disagreement (simulations join preferred, gate value fallback), and a
     mark-to-market held-side price from the latest usable market quote."""
     from .price_tracker import usable_yes_price
+    # v2 probability-basis columns when present (arena/0b42067a); pre-v2
+    # DBs lack them and rows simply carry no independent probability.
+    _cols = {r[1] for r in conn.execute("PRAGMA table_info(signals)")}
+    _extra = (", independent_model_prob, estimator_a_prob, estimator_b_prob, "
+              "estimator_c_prob, market_anchored_prob, probability_basis"
+              if "probability_basis" in _cols else "")
     sigs = conn.execute(
         "SELECT id, ts, game_id, ticker, strategy_id, side, model_prob, "
-        "market_prob, price_usd, ev_per_contract, units, decision FROM signals "
-        "ORDER BY id").fetchall()
+        "market_prob, price_usd, ev_per_contract, units, decision" + _extra +
+        " FROM signals ORDER BY id").fetchall()
     markets = {r["ticker"]: r for r in conn.execute(
         "SELECT ticker, yes_bid, yes_ask, yes_mid, last_price FROM markets").fetchall()}
     sims: dict[str, list] = {}
@@ -268,23 +274,61 @@ def load_signals(conn) -> list[dict]:
 
 
 def realized_by_strategy(conn) -> list[dict]:
-    """Actual demo-ledger outcomes per strategy (the only REALIZED ROI)."""
-    rows = conn.execute(
-        "SELECT strategy_id, status, COUNT(*) n, "
-        "COALESCE(SUM(CASE WHEN status IN ('settled','closed') THEN contracts*price_usd ELSE 0 END),0) realized_cost, "
-        "COALESCE(SUM(CASE WHEN status IN ('settled','closed') THEN pnl_usd ELSE 0 END),0) realized_pnl "
-        "FROM trades GROUP BY strategy_id, status ORDER BY strategy_id").fetchall()
+    """Actual demo-ledger outcomes per strategy (the only REALIZED ROI).
+
+    Fee-inclusive (arena/0b42067a): realized cost = contracts*price +
+    taker fees actually charged to the stake; realized PnL is NET.
+    Post-fix rows carry explicit fees_usd/net pnl; legacy settled rows
+    stored gross PnL and are restated here in the REPORT layer (the DB
+    is never rewritten by a report) by recomputing the published fee
+    from price/contracts/outcome. Legacy closed-by-exit rows subtract
+    the entry fee only (exit fill fee unknowable from the trade row)
+    and are flagged in ``legacy_closed_fee_note``.
+    """
+    from .trade_accounting import settlement_economics, taker_fee
+    _cols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
+    _fee_sel = ", fees_usd" if "fees_usd" in _cols else ", NULL AS fees_usd"
+    _out_sel = ", outcome" if "outcome" in _cols else ", NULL AS outcome"
     agg: dict[str, dict] = {}
-    for r in rows:
-        a = agg.setdefault(r["strategy_id"], {"strategy_id": r["strategy_id"], "settled": 0,
-                                              "closed": 0, "resting": 0, "executed": 0,
-                                              "realized_cost_usd": 0.0, "realized_pnl_usd": 0.0})
+
+    def _bucket(sid):
+        return agg.setdefault(sid, {"strategy_id": sid, "settled": 0,
+                                    "closed": 0, "resting": 0, "executed": 0,
+                                    "realized_cost_usd": 0.0, "realized_pnl_usd": 0.0,
+                                    "realized_fees_usd": 0.0,
+                                    "legacy_closed_fee_note": False})
+
+    for r in conn.execute("SELECT strategy_id, status, COUNT(*) n FROM trades "
+                          "GROUP BY strategy_id, status ORDER BY strategy_id"):
+        a = _bucket(r["strategy_id"])
         a[r["status"]] = a.get(r["status"], 0) + int(r["n"] or 0)
-        a["realized_cost_usd"] += float(r["realized_cost"] or 0)
-        a["realized_pnl_usd"] += float(r["realized_pnl"] or 0)
+    for t in conn.execute(
+            "SELECT strategy_id, status, contracts, price_usd, pnl_usd" + _fee_sel + _out_sel +
+            " FROM trades WHERE status IN ('settled','closed')"):
+        a = _bucket(t["strategy_id"])
+        contracts = float(t["contracts"] or 0)
+        price = float(t["price_usd"] or 0)
+        stored_pnl = float(t["pnl_usd"] or 0)
+        fee = float(t["fees_usd"]) if t["fees_usd"] is not None else None
+        if fee is None and t["status"] == "settled" and t["outcome"] in ("win", "loss"):
+            econ = settlement_economics(price=price, contracts=contracts,
+                                        won=(t["outcome"] == "win"))
+            fee = econ["fees_usd"]
+            net_pnl = econ["net_pnl_usd"]
+        elif fee is None and t["status"] == "closed":
+            fee = taker_fee(price, contracts)
+            net_pnl = stored_pnl - fee
+            a["legacy_closed_fee_note"] = True
+        else:
+            fee = fee or 0.0
+            net_pnl = stored_pnl
+        a["realized_cost_usd"] += contracts * price + fee
+        a["realized_pnl_usd"] += net_pnl
+        a["realized_fees_usd"] += fee
     for a in agg.values():
         a["realized_cost_usd"] = round(a["realized_cost_usd"], 2)
         a["realized_pnl_usd"] = round(a["realized_pnl_usd"], 2)
+        a["realized_fees_usd"] = round(a["realized_fees_usd"], 4)
         a["realized_roi_pct"] = (round(100 * a["realized_pnl_usd"] / a["realized_cost_usd"], 2)
                                  if a["realized_cost_usd"] > 0 else None)
     return sorted(agg.values(), key=lambda a: -(a["realized_pnl_usd"]))
