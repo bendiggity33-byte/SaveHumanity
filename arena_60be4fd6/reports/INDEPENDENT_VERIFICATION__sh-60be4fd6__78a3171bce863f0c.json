@@ -1,0 +1,189 @@
+{
+  "all_match": true,
+  "artifact_type": "independent_read_only_verification",
+  "checks": [
+    {
+      "actual": 30,
+      "expected": 30,
+      "match": true,
+      "name": "counts.games"
+    },
+    {
+      "actual": 26227,
+      "expected": 26227,
+      "match": true,
+      "name": "counts.markets"
+    },
+    {
+      "actual": 193,
+      "expected": 193,
+      "match": true,
+      "name": "counts.signals"
+    },
+    {
+      "actual": 1930,
+      "expected": 1930,
+      "match": true,
+      "name": "counts.validation_gates"
+    },
+    {
+      "actual": 52,
+      "expected": 52,
+      "match": true,
+      "name": "counts.simulations"
+    },
+    {
+      "actual": 10,
+      "expected": 10,
+      "match": true,
+      "name": "counts.trades"
+    },
+    {
+      "actual": 8,
+      "expected": 8,
+      "match": true,
+      "name": "counts.open_order_records"
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "match": true,
+      "name": "counts.closed_trades"
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "match": true,
+      "name": "counts.settled_trades"
+    },
+    {
+      "actual": 12,
+      "expected": 12,
+      "match": true,
+      "name": "counts.bet_signals"
+    },
+    {
+      "actual": 58,
+      "expected": 58,
+      "match": true,
+      "name": "counts.duplicate_signal_groups"
+    },
+    {
+      "actual": 89,
+      "expected": 89,
+      "match": true,
+      "name": "counts.signals_without_simulation"
+    },
+    {
+      "actual": 12,
+      "expected": 12,
+      "match": true,
+      "name": "counts.bet_signals_without_simulation"
+    },
+    {
+      "actual": 10,
+      "expected": 10,
+      "match": true,
+      "name": "counts.traded_signals_without_simulation"
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "match": true,
+      "name": "counts.realized_non_synthetic_trades"
+    },
+    {
+      "actual": 8,
+      "expected": 8,
+      "match": true,
+      "name": "counts.unconfirmed_open_records"
+    },
+    {
+      "actual": 18.71,
+      "expected": 18.71,
+      "match": true,
+      "name": "counts.recorded_unconfirmed_notional_usd"
+    },
+    {
+      "actual": 7,
+      "expected": 7,
+      "match": true,
+      "name": "findings.past_event_open"
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "match": true,
+      "name": "findings.v2_staking"
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "match": true,
+      "name": "findings.duplicate_exchange_ids"
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "match": true,
+      "name": "findings.settled_missing_pnl"
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "match": true,
+      "name": "findings.settled_without_order_id"
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "match": true,
+      "name": "findings.tick_coverage"
+    },
+    {
+      "actual": -0.59,
+      "expected": -0.59,
+      "match": true,
+      "name": "rankings.realized_pnl_total"
+    },
+    {
+      "actual": [
+        2,
+        1
+      ],
+      "expected": [
+        2,
+        1
+      ],
+      "match": true,
+      "name": "rankings.trade_ids"
+    },
+    {
+      "actual": 27.313,
+      "expected": 27.313,
+      "match": true,
+      "name": "freshness.market_age_hours"
+    },
+    {
+      "actual": 27.333,
+      "expected": 27.333,
+      "match": true,
+      "name": "freshness.tick_age_hours"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "match": true,
+      "name": "source.hash_unchanged"
+    }
+  ],
+  "generated_at": "2026-12-28T05:40:09.818362Z",
+  "method": "separate read-only SQLite queries and Python calculations; analyzer not invoked",
+  "reference_report": "arena_60be4fd6/reports/INTEGRITY_AUDIT__sh-60be4fd6__9d0a5d3ebae610f7.json",
+  "session_id": "arena/60be4fd6-savehumanity",
+  "source": {
+    "path": "data/savehumanity.db",
+    "sha256_after": "bc3412df77acd961e7a7930c3b9e5354100b7900c51bac6ef37b05602367c9fc",
+    "sha256_before": "bc3412df77acd961e7a7930c3b9e5354100b7900c51bac6ef37b05602367c9fc"
+  }
+}
