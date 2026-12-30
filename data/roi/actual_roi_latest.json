@@ -1,0 +1,263 @@
+{
+  "actual_confirmed": {
+    "cost_usd": 0,
+    "fee_est_usd": 0,
+    "n": 0,
+    "net_est_usd": 0,
+    "recorded_pnl_usd": 0,
+    "roi_pct_on_cost": null,
+    "trades": []
+  },
+  "actual_uncertain_legacy": {
+    "n": 3,
+    "note": "realised kalshi_demo rows with NO confirmed-fill evidence; PnL may be fictitious \u2014 audit against exchange fills before trusting",
+    "recorded_pnl_usd_excluded_from_actual": 8.37,
+    "trades": [
+      {
+        "contracts": 125,
+        "fee_basis": "ASSUMED_0.07",
+        "fee_est_usd": 0.0,
+        "fill_basis": "no_fill_evidence:closed",
+        "filled_contracts": 0.0,
+        "price_usd": 0.02,
+        "recorded_pnl_usd": -1.25,
+        "signal_decision": "BET",
+        "signal_id": 81,
+        "status": "closed",
+        "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+        "trade_id": 1
+      },
+      {
+        "contracts": 6,
+        "fee_basis": "ASSUMED_0.07",
+        "fee_est_usd": 0.0,
+        "fill_basis": "no_fill_evidence:closed",
+        "filled_contracts": 0.0,
+        "price_usd": 0.39,
+        "recorded_pnl_usd": 0.66,
+        "signal_decision": "BET",
+        "signal_id": 82,
+        "status": "closed",
+        "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+        "trade_id": 2
+      },
+      {
+        "contracts": 14,
+        "fee_basis": "ASSUMED_0.07",
+        "fee_est_usd": 0.0,
+        "fill_basis": "no_fill_evidence:closed",
+        "filled_contracts": 0.0,
+        "price_usd": 0.35,
+        "recorded_pnl_usd": 8.96,
+        "signal_decision": "BET",
+        "signal_id": 202,
+        "status": "closed",
+        "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+        "trade_id": 11
+      }
+    ]
+  },
+  "anomalies": {
+    "demo_trades_without_order_id": [],
+    "duplicate_settlements": [],
+    "mock_or_seed_trades_excluded": 0,
+    "reject_linked_realised": {
+      "n": 2,
+      "recorded_pnl_usd": -2.42,
+      "trades": [
+        {
+          "contracts": 5,
+          "fee_basis": "ASSUMED_0.07",
+          "fee_est_usd": 0.0,
+          "fill_basis": "no_fill_evidence:closed",
+          "filled_contracts": 0.0,
+          "price_usd": 0.5,
+          "recorded_pnl_usd": -0.08,
+          "signal_decision": "REJECT",
+          "signal_id": 279,
+          "status": "closed",
+          "ticker": "KXNBAGAME-26DEC31ORLIND-IND",
+          "trade_id": 21
+        },
+        {
+          "contracts": 13,
+          "fee_basis": "ASSUMED_0.07",
+          "fee_est_usd": 0.0,
+          "fill_basis": "no_fill_evidence:closed",
+          "filled_contracts": 0.0,
+          "price_usd": 0.19,
+          "recorded_pnl_usd": -2.34,
+          "signal_decision": "REJECT",
+          "signal_id": 203,
+          "status": "closed",
+          "ticker": "KXNBAGAME-26DEC28MINDEN-DEN",
+          "trade_id": 24
+        }
+      ]
+    }
+  },
+  "counterfactual_accepted_BET": {
+    "gross_usd_1ct_each": 0.88,
+    "label": "HYPOTHETICAL counterfactual \u2014 not demo-account results",
+    "n_tickers": 11,
+    "net_est_usd_1ct_each": 0.73,
+    "wins": 4
+  },
+  "counterfactual_rejected_REJECT": {
+    "gross_usd_1ct_each": -1.73,
+    "label": "HYPOTHETICAL counterfactual \u2014 not demo-account results",
+    "n_tickers": 36,
+    "net_est_usd_1ct_each": -2.3,
+    "wins": 19
+  },
+  "db_path": "/home/user/SaveHumanity/data/savehumanity.db",
+  "fee_assumption": "ASSUMED 0.07 * p * (1-p) per contract unless captured fee evidence exists",
+  "open_unfilled": {
+    "n": 10,
+    "note": "open demo orders with zero confirmed fill \u2014 NOT positions, zero PnL",
+    "trades": [
+      {
+        "contracts": 5,
+        "fee_basis": "ASSUMED_0.07",
+        "fee_est_usd": 0.0,
+        "fill_basis": "no_fill_evidence:resting",
+        "filled_contracts": 0.0,
+        "price_usd": 0.45,
+        "recorded_pnl_usd": null,
+        "signal_decision": "REJECT",
+        "signal_id": 213,
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC29MIADAL-DAL",
+        "trade_id": 18
+      },
+      {
+        "contracts": 5,
+        "fee_basis": "ASSUMED_0.07",
+        "fee_est_usd": 0.0,
+        "fill_basis": "no_fill_evidence:resting",
+        "filled_contracts": 0.0,
+        "price_usd": 0.47,
+        "recorded_pnl_usd": null,
+        "signal_decision": "BET",
+        "signal_id": 212,
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+        "trade_id": 19
+      },
+      {
+        "contracts": 4,
+        "fee_basis": "ASSUMED_0.07",
+        "fee_est_usd": 0.0,
+        "fill_basis": "no_fill_evidence:resting",
+        "filled_contracts": 0.0,
+        "price_usd": 0.55,
+        "recorded_pnl_usd": null,
+        "signal_decision": "REJECT",
+        "signal_id": 297,
+        "status": "resting",
+        "ticker": "KXNBAGAME-27JAN03MEMORL-MEM",
+        "trade_id": 20
+      },
+      {
+        "contracts": 4,
+        "fee_basis": "ASSUMED_0.07",
+        "fee_est_usd": 0.0,
+        "fill_basis": "no_fill_evidence:resting",
+        "filled_contracts": 0.0,
+        "price_usd": 0.52,
+        "recorded_pnl_usd": null,
+        "signal_decision": "REJECT",
+        "signal_id": 273,
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC31MIAOKC-MIA",
+        "trade_id": 23
+      },
+      {
+        "contracts": 4,
+        "fee_basis": "ASSUMED_0.07",
+        "fee_est_usd": 0.0,
+        "fill_basis": "no_fill_evidence:resting",
+        "filled_contracts": 0.0,
+        "price_usd": 0.51,
+        "recorded_pnl_usd": null,
+        "signal_decision": "REJECT",
+        "signal_id": 323,
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC30PHIPHX-PHI",
+        "trade_id": 27
+      },
+      {
+        "contracts": 4,
+        "fee_basis": "ASSUMED_0.07",
+        "fee_est_usd": 0.0,
+        "fill_basis": "no_fill_evidence:resting",
+        "filled_contracts": 0.0,
+        "price_usd": 0.51,
+        "recorded_pnl_usd": null,
+        "signal_decision": "REJECT",
+        "signal_id": 309,
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC29HOULAL-HOU",
+        "trade_id": 28
+      },
+      {
+        "contracts": 9,
+        "fee_basis": "ASSUMED_0.07",
+        "fee_est_usd": 0.0,
+        "fill_basis": "no_fill_evidence:resting",
+        "filled_contracts": 0.0,
+        "price_usd": 0.26,
+        "recorded_pnl_usd": null,
+        "signal_decision": "REJECT",
+        "signal_id": 321,
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC29LACIND-IND",
+        "trade_id": 29
+      },
+      {
+        "contracts": 9,
+        "fee_basis": "ASSUMED_0.07",
+        "fee_est_usd": 0.0,
+        "fill_basis": "no_fill_evidence:resting",
+        "filled_contracts": 0.0,
+        "price_usd": 0.26,
+        "recorded_pnl_usd": null,
+        "signal_decision": "REJECT",
+        "signal_id": 320,
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+        "trade_id": 30
+      },
+      {
+        "contracts": 4,
+        "fee_basis": "ASSUMED_0.07",
+        "fee_est_usd": 0.0,
+        "fill_basis": "no_fill_evidence:resting",
+        "filled_contracts": 0.0,
+        "price_usd": 0.54,
+        "recorded_pnl_usd": null,
+        "signal_decision": "REJECT",
+        "signal_id": 311,
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC29CHIATL-ATL",
+        "trade_id": 31
+      },
+      {
+        "contracts": 4,
+        "fee_basis": "ASSUMED_0.07",
+        "fee_est_usd": 0.0,
+        "fill_basis": "no_fill_evidence:resting",
+        "filled_contracts": 0.0,
+        "price_usd": 0.54,
+        "recorded_pnl_usd": null,
+        "signal_decision": "REJECT",
+        "signal_id": 310,
+        "status": "resting",
+        "ticker": "KXNBAGAME-26DEC29CHIATL-CHI",
+        "trade_id": 32
+      }
+    ]
+  },
+  "report": "ACTUAL_ROI",
+  "verdict": "NO EVIDENCE \u2014 fewer than 10 confirmed actual trades; no edge claim is supported"
+}

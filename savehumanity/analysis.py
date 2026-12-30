@@ -75,7 +75,7 @@ def analyse_trades(records: list[dict]) -> dict:
     ``synthetic_excluded`` summary."""
     synthetic = [r for r in records if is_synthetic_record(r)]
     records = [r for r in records if not is_synthetic_record(r)]
-    settled = [r for r in records if r.get("pnl", {}).get("settled")]
+    settled = [r for r in records if (r.get("pnl") or {}).get("settled")]
     by_strategy: dict[str, dict] = {}
     by_event: dict[str, dict] = {}
 
@@ -83,7 +83,7 @@ def analyse_trades(records: list[dict]) -> dict:
         b = store.setdefault(key, {"n": 0, "settled": 0, "wins": 0, "pnl": 0.0,
                                    "stake": 0.0, "ev_sum": 0.0})
         b["n"] += 1
-        if r.get("pnl", {}).get("settled"):
+        if (r.get("pnl") or {}).get("settled"):
             b["settled"] += 1
             b["pnl"] += r["pnl"]["pnl_dollars"]
             b["stake"] += (r.get("contracts") or 0) * (r.get("price_dollars") or 0)
@@ -142,9 +142,9 @@ def analyse_trades(records: list[dict]) -> dict:
     return {
         "synthetic_excluded": {
             "n": len(synthetic),
-            "settled": sum(1 for r in synthetic if r.get("pnl", {}).get("settled")),
+            "settled": sum(1 for r in synthetic if (r.get("pnl") or {}).get("settled")),
             "pnl_dollars": round(sum(r["pnl"]["pnl_dollars"] for r in synthetic
-                                     if r.get("pnl", {}).get("settled")), 4),
+                                     if (r.get("pnl") or {}).get("settled")), 4),
         },
         "total_evaluations": len(records),
         "trades_placed": sum(1 for r in records if r.get("decision") == "TRADE"),
@@ -216,7 +216,7 @@ def generate_suggestions(analysis: dict, records: list[dict]) -> list[dict]:
     disagree_rows = [r for r in records if r.get("estimator_disagreement") is not None]
     if len(disagree_rows) >= 15:
         hi = [r for r in disagree_rows if (r["estimator_disagreement"] or 0) > 0.15]
-        settled_hi = [r for r in hi if r.get("pnl", {}).get("settled")]
+        settled_hi = [r for r in hi if (r.get("pnl") or {}).get("settled")]
         if settled_hi:
             winrate_hi = sum(1 for r in settled_hi if r["pnl"]["pnl_dollars"] > 0) / len(settled_hi)
             add("Tighten estimator-agreement gate if disagreement predicts losses",

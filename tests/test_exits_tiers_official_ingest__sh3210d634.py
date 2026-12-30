@@ -90,7 +90,10 @@ def test_exit_hold_and_no_price():
 
 # ---------------------------------------------------------------- exits (applied)
 def _open_trade(conn, tmp_path, *, ticker="KXTEST-1", entry=0.60, contracts=20,
-                side="yes", status="resting", game_id="G1", final_verified=False,
+                # Default is a HELD (filled) position: resting/unfilled
+                # orders no longer settle or exit (fill-confirmed contract,
+                # 2026-12-30). Tests that need resting pass it explicitly.
+                side="yes", status="executed", game_id="G1", final_verified=False,
                 market_price=0.60, kind="moneyline", line=None, side_team=None):
     conn.execute(
         "INSERT INTO games(game_id,league,date,away_team,home_team,status,away_score,home_score,source,verified) "
@@ -163,7 +166,8 @@ def test_evaluate_open_exits_skips_final_verified(tmp_path):
                       final_verified=True, game_id="GF")
     out = evaluate_open_exits(conn, CFG, mode="seed")
     assert out == []
-    assert conn.execute("SELECT status FROM trades WHERE id=?", (tid,)).fetchone()[0] == "resting"
+    # left open for settlement (fixture default is now the held 'executed')
+    assert conn.execute("SELECT status FROM trades WHERE id=?", (tid,)).fetchone()[0] == "executed"
     conn.close()
 
 

@@ -12,8 +12,11 @@ on:
         default: false
 permissions:
   contents: write
+# Serialized with every other canonical writer (shared DB/artifacts).
+# Was its own `sh2-cycle` group, which let this legacy src/ pipeline race
+# the canonical cycle's commits (2026-12-30 audit).
 concurrency:
-  group: sh2-cycle
+  group: savehumanity-write
   cancel-in-progress: false
 jobs:
   cycle:
@@ -46,15 +49,20 @@ jobs:
         run: |
           git config user.name "sh2-automation[bot]"
           git config user.email "sh2-automation@users.noreply.github.com"
-          git add data reports docs strategies SUPREME_MASTER_RESEARCH_LINKS.md || true
+          # Scoped artifact commit (no git add -A, no masking || true):
+          git add data reports docs strategies SUPREME_MASTER_RESEARCH_LINKS.md
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "SH2 cycle $(date -u +%FT%TZ): ledger/ticks/report/dashboard [demo-only]"
-          if git push; then echo "pushed"; else
-            for attempt in 1 2 3 4 5; do
-              sleep 10
-              git pull --no-rebase --no-edit -X ours origin "${GITHUB_REF_NAME}" || true
-              git push && break || echo "push retry $attempt failed"
-            done
+          # No `-X ours` conflict shortcut (2026-12-30): force-resolving in
+          # our favour silently overwrites newer canonical artifacts. The
+          # savehumanity-write concurrency group serializes writers, so a
+          # push failure here is a real anomaly — fail loudly and let the
+          # next run retry from fresh origin.
+          if git push; then
+            echo "pushed"
+          else
+            echo "::error::SH2 cycle push failed — artifacts NOT published (no -X ours overwrite); next scheduled run retries from fresh origin"
+            exit 1
           fi
       - name: Upload cycle log
         if: always()

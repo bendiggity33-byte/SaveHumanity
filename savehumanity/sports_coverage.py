@@ -451,16 +451,25 @@ def position_block_reason(conn, ticker: str, side: str = "yes") -> str | None:
     try:
         mk = conn.execute("SELECT event_ticker FROM markets WHERE ticker=?",
                           (ticker,)).fetchone()
-    except Exception:
-        mk = None
+    except Exception as exc:
+        # Fail closed (Priority 3): an unreadable markets table means event
+        # correlation is unknown — block the new order instead of treating
+        # the event as unheld.
+        return (f"position-protection check FAILED CLOSED: markets lookup failed "
+                f"({exc.__class__.__name__}) for {ticker}; new order blocked until "
+                f"the DB is readable")
     event_ticker = (mk["event_ticker"] if mk else None) or event
     sql = ("SELECT t.id, t.ticker, t.side, t.status, t.strategy_id, "
            "m.event_ticker FROM trades t LEFT JOIN markets m "
            "ON m.ticker = t.ticker WHERE " + open_status_sql(column="t.status"))
     try:
         rows = [dict(r) for r in conn.execute(sql, OPEN_TRADE_STATUSES).fetchall()]
-    except Exception:
-        return None  # no trades table readable: callers keep their own guards
+    except Exception as exc:
+        # Fail closed (was: return None = "not blocked", letting orders
+        # through exactly when exposure was unknown).
+        return (f"position-protection check FAILED CLOSED: open-trades query "
+                f"failed ({exc.__class__.__name__}); new order on {ticker} blocked "
+                f"until exposure is readable")
     return block_reason_for_new_trade(rows, ticker=ticker, side=side,
                                       event_ticker=event_ticker)
 

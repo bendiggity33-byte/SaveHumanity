@@ -49,6 +49,52 @@ DATA_DIR = ROOT / "data"
 PROCESSED = DATA_DIR / "processed"
 
 
+def pnl_dict(record: Any) -> dict:
+    """Record's pnl payload as a dict — ``{}`` when it is None/missing/not a
+    dict. Live ledger rows written before settlement carry ``pnl=None``
+    explicitly, so ``record.get("pnl", {})`` is NOT safe (the default only
+    applies when the key is absent): it crashed the live tracker with
+    ``AttributeError: 'NoneType' object has no attribute 'get'`` whenever a
+    freshly settled/blocked record with ``pnl=None`` was re-read
+    (2026-12-30 incident, Priority 1)."""
+    if isinstance(record, dict):
+        pnl = record.get("pnl")
+        return pnl if isinstance(pnl, dict) else {}
+    return {}
+
+
+def pnl_is_settled(record: Any) -> bool:
+    return bool(pnl_dict(record).get("settled"))
+
+
+def normalize_tickers(tickers: Any) -> list[str]:
+    """Normalize a ticker configuration value to a clean list.
+
+    Accepts None, a whitespace/comma-separated string (the
+    ``TRACKED_TICKERS`` repo variable arrives that way), or an iterable.
+    Empty/blank entries are dropped and duplicates removed (order kept),
+    so an unset/empty ``TRACKED_TICKERS`` can never produce a poll of the
+    empty-string ticker or a malformed API request.
+    """
+    items: list[Any] = []
+    if tickers is None:
+        items = []
+    elif isinstance(tickers, str):
+        items = tickers.replace(",", " ").split()
+    else:
+        for t in tickers:
+            if isinstance(t, str):
+                items.extend(t.replace(",", " ").split())
+            elif t is not None:
+                items.append(t)
+    out: list[str] = []
+    for t in items:
+        s = str(t).strip()
+        if s and s not in out:
+            out.append(s)
+    return out
+
+
 def _iso(ts_s: int) -> str:
     return datetime.fromtimestamp(ts_s, timezone.utc).isoformat()
 
@@ -739,7 +785,7 @@ def settle_from_feed(ledger: Ledger, settings: Settings, feed_rows: list[dict],
             "source": "official_results_feed", "source_url": row.get("source_url", ""),
             "retrieved_at": row.get("retrieved_at", ""), "sha256": row.get("sha256", ""),
             "verified_final": True}, client=client)
-        if settled.get("settlement_eligible") and settled.get("pnl", {}).get("settled"):
+        if settled.get("settlement_eligible") and pnl_is_settled(settled):
             n += 1
     return n
 
@@ -1115,8 +1161,21 @@ def run_live(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
                            "read-only auth check skipped; public demo markets still collected. "
                            "Set repo secrets (see README) to enable authenticated checks/orders.")
 
+    # Empty/missing TRACKED_TICKERS (Priority 1): normalize first so a blank
+    # or whitespace-only configuration can never become a poll of "" (an
+    # invalid API request). Auto-discovery is the documented fallback; if it
+    # also finds nothing, say so explicitly in limitations instead of
+    # reporting a clean run that polled nothing.
+    tickers = normalize_tickers(tickers)
     if not tickers:
-        tickers = discover_tickers(client, ledger)
+        tickers = normalize_tickers(discover_tickers(client, ledger))
+        if tickers:
+            limitations.append("TRACKED_TICKERS was empty/unset; tickers were auto-discovered "
+                               "from open demo markets (see FINDING ledger entry).")
+    if not tickers:
+        limitations.append("No TRACKED_TICKERS configured and auto-discovery found no pollable "
+                           "Kalshi demo tickers: NO market polling was performed this run. "
+                           "This is an empty collection result, not a successful poll.")
     tracking_summary: dict[str, Any] = {}
     for ticker in tickers:
         try:
@@ -1188,6 +1247,7 @@ def run_live(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
             "injuries": injuries,
             "weather_markdown": weather_md + "\n\n" + weather_markdown_live(tracking_summary),
             "weather": weather, "tracking": tracking_summary,
+            "tickers_polled": len(tracking_summary), "tickers_configured": tickers,
             "portfolio": portfolio, "espn_fetches": fetches}
 
 
@@ -1340,7 +1400,7 @@ def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoCli
     _merged = _merged_records(ledger, settings)
     _mp, _kp, _oc = [], [], []
     for _r in _merged:
-        if _r.get("pnl", {}).get("settled") and _r.get("model_prob") is not None \
+        if pnl_is_settled(_r) and _r.get("model_prob") is not None \
                 and _r.get("outcome_yes") is not None and _r.get("market_prob") is not None:
             _mp.append(_r["model_prob"] if _r.get("side") == "yes" else 1 - _r["model_prob"])
             _kp.append(_r["market_prob"] if _r.get("side") == "yes" else 1 - _r["market_prob"])
@@ -1630,6 +1690,10 @@ def main(argv: list[str] | None = None) -> int:
 
     print(f"mode={args.mode} evaluations={ctx['analysis']['total_evaluations']} "
           f"trades={ctx['analysis']['trades_placed']} settled={ctx['analysis']['settled']}")
+    if args.mode == "live":
+        # Never report an empty-ticker run as a successful poll (Priority 1).
+        print(f"tickers_polled={run_out.get('tickers_polled', 0)} "
+              f"tickers_configured={','.join(run_out.get('tickers_configured') or []) or '(none)' }")
     print(f"ledger_ok={ctx['ledger_verify']['ok']} entries={ctx['ledger_verify']['entries']}")
     for k, p in paths.items():
         print(f"report[{k}]={p.relative_to(ROOT)}")

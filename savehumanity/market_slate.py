@@ -44,6 +44,7 @@ from __future__ import annotations
 import json
 import math
 import random
+import sqlite3
 import time
 from dataclasses import replace
 
@@ -731,17 +732,31 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
                            "signal logged; no position taken", "retry next cycle", status="open")
             summary["errors"].append(f"market_slate order {leg['ticker']}: {exc}")
             return
-    conn.execute(
-        "INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,"
-        "strategy_id,category,league,status,entry_reason,placed_at,kalshi_order_id,source) "
-        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        (sid, coid, leg["ticker"], "yes", contracts, ask, units, STRATEGY_ID,
-         game["league"], game["league"], status,
-         f"gates {dec['n_pass']}/10; {reason}", placed_at, kalshi_oid,
-         "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
+    try:
+        _tcur = conn.execute(
+            "INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,"
+            "strategy_id,category,league,status,entry_reason,placed_at,kalshi_order_id,source) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (sid, coid, leg["ticker"], "yes", contracts, ask, units, STRATEGY_ID,
+             game["league"], game["league"], status,
+             f"gates {dec['n_pass']}/10; {reason}", placed_at, kalshi_oid,
+             "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
+    except sqlite3.IntegrityError:
+        # Concurrent writer won the client_order_id race — never duplicate.
+        conn.rollback()
+        log_limitation(conn, "kalshi",
+                       f"duplicate market-slate order prevented for {leg['ticker']} (client_order_id={coid})",
+                       "no second order sent or recorded",
+                       "concurrent-agent dedup is enforced by trades.client_order_id UNIQUE", status="open")
+        return
+    if mode == "live" and kalshi_client is not None and order_resp:
+        from .order_lifecycle import record_order_response
+        record_order_response(conn, _tcur.lastrowid, order_resp,
+                              ticker=leg["ticker"], client_order_id=coid, contracts=contracts)
     conn.commit()
     append_entry(conn, "demo_order", {"ticker": leg["ticker"], "contracts": contracts,
                                       "price_usd": ask, "client_order_id": coid,
+                                      "order_status": status,
                                       "kalshi_order_id": kalshi_oid, "strategy_id": STRATEGY_ID})
     summary["bets"] += 1
 
