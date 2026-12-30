@@ -1,0 +1,1041 @@
+{
+  "coverage": {
+    "NHL": {
+      "markets_by_category": 3578,
+      "markets_by_series": {
+        "KXNHLGAME": 44
+      },
+      "markets": 3578,
+      "games": 0,
+      "team_stats": 0,
+      "status": "MARKETS_ONLY_NO_MODEL_INPUTS"
+    },
+    "Soccer": {
+      "markets_by_category": 2368,
+      "markets_by_series": {
+        "KXBUNDESLIGAGAME": 30,
+        "KXSERIEAGAME": 15,
+        "KXLALIGAGAME": 12,
+        "KXSCOTTISHPREMGAME": 12,
+        "KXUAEPLGAME": 21
+      },
+      "markets": 2368,
+      "games": 0,
+      "team_stats": 0,
+      "status": "MARKETS_ONLY_NO_MODEL_INPUTS"
+    },
+    "Tennis": {
+      "markets_by_category": 218,
+      "markets_by_series": {
+        "KXITFMATCH": 80,
+        "KXITFWMATCH": 58,
+        "KXSIXKINGSMATCH": 2
+      },
+      "markets": 218,
+      "games": 0,
+      "team_stats": 0,
+      "status": "MARKETS_ONLY_NO_MODEL_INPUTS"
+    },
+    "Golf": {
+      "markets_by_category": 0,
+      "markets_by_series": {
+        "KXPGATOUR": 1
+      },
+      "markets": 1,
+      "games": 0,
+      "team_stats": 0,
+      "status": "MARKETS_ONLY_NO_MODEL_INPUTS"
+    },
+    "MMA": {
+      "markets_by_category": 0,
+      "markets_by_series": {},
+      "markets": 0,
+      "games": 0,
+      "team_stats": 0,
+      "status": "NO_EVIDENCED_MARKETS"
+    },
+    "Cricket": {
+      "markets_by_category": 70,
+      "markets_by_series": {
+        "KXT20MATCH": 36,
+        "KXODIMATCH": 22,
+        "KXWT20MATCH": 12,
+        "KXWODIMATCH": 2
+      },
+      "markets": 72,
+      "games": 0,
+      "team_stats": 0,
+      "status": "MARKETS_ONLY_NO_MODEL_INPUTS"
+    },
+    "Boxing": {
+      "markets_by_category": 0,
+      "markets_by_series": {
+        "KXBOXING": 8
+      },
+      "markets": 8,
+      "games": 0,
+      "team_stats": 0,
+      "status": "MARKETS_ONLY_NO_MODEL_INPUTS"
+    },
+    "Rugby": {
+      "markets_by_category": 0,
+      "markets_by_series": {
+        "KXPREMMATCH": 4
+      },
+      "markets": 4,
+      "games": 0,
+      "team_stats": 0,
+      "status": "MARKETS_ONLY_NO_MODEL_INPUTS"
+    }
+  },
+  "positions": {
+    "open_trades": 27,
+    "events_with_open_positions": 21,
+    "trades": [
+      {
+        "trade_id": 3,
+        "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "signal_id": 84,
+        "correlating": true,
+        "flags": []
+      },
+      {
+        "trade_id": 4,
+        "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "signal_id": 87,
+        "correlating": true,
+        "flags": []
+      },
+      {
+        "trade_id": 5,
+        "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "signal_id": 88,
+        "correlating": true,
+        "flags": []
+      },
+      {
+        "trade_id": 6,
+        "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "signal_id": 101,
+        "correlating": true,
+        "flags": []
+      },
+      {
+        "trade_id": 7,
+        "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "signal_id": 103,
+        "correlating": true,
+        "flags": []
+      },
+      {
+        "trade_id": 8,
+        "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "signal_id": 105,
+        "correlating": true,
+        "flags": []
+      },
+      {
+        "trade_id": 9,
+        "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "signal_id": 106,
+        "correlating": true,
+        "flags": []
+      },
+      {
+        "trade_id": 10,
+        "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "signal_id": 110,
+        "correlating": true,
+        "flags": []
+      },
+      {
+        "trade_id": 12,
+        "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "signal_id": 212,
+        "correlating": true,
+        "flags": []
+      },
+      {
+        "trade_id": 13,
+        "ticker": "KXNBAGAME-26DEC29PHISAC-SAC",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "signal_id": 218,
+        "correlating": true,
+        "flags": []
+      },
+      {
+        "trade_id": 14,
+        "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "signal_id": 220,
+        "correlating": true,
+        "flags": []
+      },
+      {
+        "trade_id": 15,
+        "ticker": "KXNBAGAME-26DEC31MILATL-MIL",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "signal_id": 230,
+        "correlating": true,
+        "flags": []
+      },
+      {
+        "trade_id": 16,
+        "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "signal_id": 232,
+        "correlating": true,
+        "flags": []
+      },
+      {
+        "trade_id": 17,
+        "ticker": "KXNBAGAME-26DEC31LACCLE-LAC",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "signal_id": 236,
+        "correlating": true,
+        "flags": []
+      },
+      {
+        "trade_id": 18,
+        "ticker": "KXNBAGAME-26DEC29MIADAL-DAL",
+        "side": "no",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 213,
+        "correlating": false,
+        "flags": [
+          "REJECT_LINKED",
+          "SIDE_FLIP"
+        ]
+      },
+      {
+        "trade_id": 19,
+        "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+        "side": "yes",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 212,
+        "correlating": true,
+        "flags": []
+      },
+      {
+        "trade_id": 20,
+        "ticker": "KXNBAGAME-27JAN03MEMORL-MEM",
+        "side": "no",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 297,
+        "correlating": false,
+        "flags": [
+          "REJECT_LINKED",
+          "SIDE_FLIP"
+        ]
+      },
+      {
+        "trade_id": 22,
+        "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 278,
+        "correlating": false,
+        "flags": [
+          "REJECT_LINKED"
+        ]
+      },
+      {
+        "trade_id": 23,
+        "ticker": "KXNBAGAME-26DEC31MIAOKC-MIA",
+        "side": "no",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 273,
+        "correlating": false,
+        "flags": [
+          "REJECT_LINKED",
+          "SIDE_FLIP"
+        ]
+      },
+      {
+        "trade_id": 25,
+        "ticker": "KXNBAGAME-26DEC29MILOKC-MIL",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "signal_id": 307,
+        "correlating": true,
+        "flags": []
+      },
+      {
+        "trade_id": 26,
+        "ticker": "KXNBAGAME-26DEC30BOSCHI-CHI",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "signal_id": 324,
+        "correlating": true,
+        "flags": []
+      },
+      {
+        "trade_id": 27,
+        "ticker": "KXNBAGAME-26DEC30PHIPHX-PHI",
+        "side": "no",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 323,
+        "correlating": false,
+        "flags": [
+          "REJECT_LINKED",
+          "SIDE_FLIP"
+        ]
+      },
+      {
+        "trade_id": 28,
+        "ticker": "KXNBAGAME-26DEC29HOULAL-HOU",
+        "side": "yes",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 309,
+        "correlating": false,
+        "flags": [
+          "REJECT_LINKED"
+        ]
+      },
+      {
+        "trade_id": 29,
+        "ticker": "KXNBAGAME-26DEC29LACIND-IND",
+        "side": "yes",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 321,
+        "correlating": false,
+        "flags": [
+          "REJECT_LINKED"
+        ]
+      },
+      {
+        "trade_id": 30,
+        "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+        "side": "no",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 320,
+        "correlating": false,
+        "flags": [
+          "REJECT_LINKED",
+          "SIDE_FLIP"
+        ]
+      },
+      {
+        "trade_id": 31,
+        "ticker": "KXNBAGAME-26DEC29CHIATL-ATL",
+        "side": "yes",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 311,
+        "correlating": false,
+        "flags": [
+          "REJECT_LINKED"
+        ]
+      },
+      {
+        "trade_id": 32,
+        "ticker": "KXNBAGAME-26DEC29CHIATL-CHI",
+        "side": "no",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 310,
+        "correlating": false,
+        "flags": [
+          "REJECT_LINKED",
+          "SIDE_FLIP"
+        ]
+      }
+    ],
+    "flag_counts": {
+      "REJECT_LINKED": 10,
+      "SIDE_FLIP": 6
+    },
+    "pair_relation_counts": {
+      "OPPOSING_EXPOSURE": 2,
+      "PARTIAL_OVERLAP_REVIEW": 0,
+      "UNRESOLVED": 0,
+      "SAME_DIRECTION": 6
+    },
+    "events": [
+      {
+        "event_ticker": "KXNBAGAME-26DEC26CHAATL",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Atlanta Hawks",
+          "Charlotte Hornets"
+        ],
+        "trade_ids": [
+          5
+        ],
+        "legs": [
+          {
+            "trade_id": 5,
+            "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+            "side": "yes",
+            "contracts": 6,
+            "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+            "payoff": [
+              "CHARLOTTE HORNETS"
+            ]
+          }
+        ],
+        "pair_relations": []
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC26MEMLAC",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "LA Clippers",
+          "Memphis Grizzlies"
+        ],
+        "trade_ids": [
+          4
+        ],
+        "legs": [
+          {
+            "trade_id": 4,
+            "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+            "side": "yes",
+            "contracts": 10,
+            "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+            "payoff": [
+              "LA CLIPPERS"
+            ]
+          }
+        ],
+        "pair_relations": []
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC26PHXDAL",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Dallas Mavericks",
+          "Phoenix Suns"
+        ],
+        "trade_ids": [
+          3
+        ],
+        "legs": [
+          {
+            "trade_id": 3,
+            "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+            "side": "yes",
+            "contracts": 6,
+            "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+            "payoff": [
+              "PHOENIX SUNS"
+            ]
+          }
+        ],
+        "pair_relations": []
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC27CHAMIA",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Charlotte Hornets",
+          "Miami Heat"
+        ],
+        "trade_ids": [
+          7
+        ],
+        "legs": [
+          {
+            "trade_id": 7,
+            "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+            "side": "yes",
+            "contracts": 7,
+            "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+            "payoff": [
+              "CHARLOTTE HORNETS"
+            ]
+          }
+        ],
+        "pair_relations": []
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC27MILORL",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Milwaukee Bucks",
+          "Orlando Magic"
+        ],
+        "trade_ids": [
+          8
+        ],
+        "legs": [
+          {
+            "trade_id": 8,
+            "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+            "side": "yes",
+            "contracts": 9,
+            "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+            "payoff": [
+              "MILWAUKEE BUCKS"
+            ]
+          }
+        ],
+        "pair_relations": []
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC27OKCHOU",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Houston Rockets",
+          "Oklahoma City Thunder"
+        ],
+        "trade_ids": [
+          9
+        ],
+        "legs": [
+          {
+            "trade_id": 9,
+            "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+            "side": "yes",
+            "contracts": 8,
+            "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+            "payoff": [
+              "OKLAHOMA CITY THUNDER"
+            ]
+          }
+        ],
+        "pair_relations": []
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC27PHILAC",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "LA Clippers",
+          "Philadelphia 76ers"
+        ],
+        "trade_ids": [
+          6
+        ],
+        "legs": [
+          {
+            "trade_id": 6,
+            "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+            "side": "yes",
+            "contracts": 8,
+            "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+            "payoff": [
+              "LA CLIPPERS"
+            ]
+          }
+        ],
+        "pair_relations": []
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC28CLEBOS",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Boston Celtics",
+          "Cleveland Cavaliers"
+        ],
+        "trade_ids": [
+          10
+        ],
+        "legs": [
+          {
+            "trade_id": 10,
+            "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+            "side": "yes",
+            "contracts": 11,
+            "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+            "payoff": [
+              "CLEVELAND CAVALIERS"
+            ]
+          }
+        ],
+        "pair_relations": []
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC29CHIATL",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Atlanta Hawks",
+          "Chicago Bulls"
+        ],
+        "trade_ids": [
+          31,
+          32
+        ],
+        "legs": [
+          {
+            "trade_id": 31,
+            "ticker": "KXNBAGAME-26DEC29CHIATL-ATL",
+            "side": "yes",
+            "contracts": 4,
+            "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+            "payoff": [
+              "ATLANTA HAWKS"
+            ]
+          },
+          {
+            "trade_id": 32,
+            "ticker": "KXNBAGAME-26DEC29CHIATL-CHI",
+            "side": "no",
+            "contracts": 4,
+            "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+            "payoff": [
+              "ATLANTA HAWKS"
+            ]
+          }
+        ],
+        "pair_relations": [
+          {
+            "trade_ids": [
+              31,
+              32
+            ],
+            "relation": "SAME_DIRECTION"
+          }
+        ]
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC29HOULAL",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Houston Rockets",
+          "Los Angeles Lakers"
+        ],
+        "trade_ids": [
+          28
+        ],
+        "legs": [
+          {
+            "trade_id": 28,
+            "ticker": "KXNBAGAME-26DEC29HOULAL-HOU",
+            "side": "yes",
+            "contracts": 4,
+            "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+            "payoff": [
+              "HOUSTON ROCKETS"
+            ]
+          }
+        ],
+        "pair_relations": []
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC29LACIND",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Indiana Pacers",
+          "LA Clippers"
+        ],
+        "trade_ids": [
+          14,
+          29,
+          30
+        ],
+        "legs": [
+          {
+            "trade_id": 14,
+            "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+            "side": "yes",
+            "contracts": 40,
+            "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+            "payoff": [
+              "LA CLIPPERS"
+            ]
+          },
+          {
+            "trade_id": 29,
+            "ticker": "KXNBAGAME-26DEC29LACIND-IND",
+            "side": "yes",
+            "contracts": 9,
+            "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+            "payoff": [
+              "INDIANA PACERS"
+            ]
+          },
+          {
+            "trade_id": 30,
+            "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+            "side": "no",
+            "contracts": 9,
+            "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+            "payoff": [
+              "INDIANA PACERS"
+            ]
+          }
+        ],
+        "pair_relations": [
+          {
+            "trade_ids": [
+              14,
+              29
+            ],
+            "relation": "OPPOSING_EXPOSURE"
+          },
+          {
+            "trade_ids": [
+              14,
+              30
+            ],
+            "relation": "OPPOSING_EXPOSURE"
+          },
+          {
+            "trade_ids": [
+              29,
+              30
+            ],
+            "relation": "SAME_DIRECTION"
+          }
+        ]
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC29MIADAL",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Dallas Mavericks",
+          "Miami Heat"
+        ],
+        "trade_ids": [
+          12,
+          18,
+          19
+        ],
+        "legs": [
+          {
+            "trade_id": 12,
+            "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+            "side": "yes",
+            "contracts": 10,
+            "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+            "payoff": [
+              "MIAMI HEAT"
+            ]
+          },
+          {
+            "trade_id": 18,
+            "ticker": "KXNBAGAME-26DEC29MIADAL-DAL",
+            "side": "no",
+            "contracts": 5,
+            "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+            "payoff": [
+              "MIAMI HEAT"
+            ]
+          },
+          {
+            "trade_id": 19,
+            "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+            "side": "yes",
+            "contracts": 5,
+            "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+            "payoff": [
+              "MIAMI HEAT"
+            ]
+          }
+        ],
+        "pair_relations": [
+          {
+            "trade_ids": [
+              12,
+              18
+            ],
+            "relation": "SAME_DIRECTION"
+          },
+          {
+            "trade_ids": [
+              12,
+              19
+            ],
+            "relation": "SAME_DIRECTION"
+          },
+          {
+            "trade_ids": [
+              18,
+              19
+            ],
+            "relation": "SAME_DIRECTION"
+          }
+        ]
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC29MILOKC",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Milwaukee Bucks",
+          "Oklahoma City Thunder"
+        ],
+        "trade_ids": [
+          25
+        ],
+        "legs": [
+          {
+            "trade_id": 25,
+            "ticker": "KXNBAGAME-26DEC29MILOKC-MIL",
+            "side": "yes",
+            "contracts": 31,
+            "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+            "payoff": [
+              "MILWAUKEE BUCKS"
+            ]
+          }
+        ],
+        "pair_relations": []
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC29PHISAC",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Philadelphia 76ers",
+          "Sacramento Kings"
+        ],
+        "trade_ids": [
+          13
+        ],
+        "legs": [
+          {
+            "trade_id": 13,
+            "ticker": "KXNBAGAME-26DEC29PHISAC-SAC",
+            "side": "yes",
+            "contracts": 20,
+            "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+            "payoff": [
+              "SACRAMENTO KINGS"
+            ]
+          }
+        ],
+        "pair_relations": []
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC30BOSCHI",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Boston Celtics",
+          "Chicago Bulls"
+        ],
+        "trade_ids": [
+          26
+        ],
+        "legs": [
+          {
+            "trade_id": 26,
+            "ticker": "KXNBAGAME-26DEC30BOSCHI-CHI",
+            "side": "yes",
+            "contracts": 23,
+            "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+            "payoff": [
+              "CHICAGO BULLS"
+            ]
+          }
+        ],
+        "pair_relations": []
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC30PHIPHX",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Philadelphia 76ers",
+          "Phoenix Suns"
+        ],
+        "trade_ids": [
+          27
+        ],
+        "legs": [
+          {
+            "trade_id": 27,
+            "ticker": "KXNBAGAME-26DEC30PHIPHX-PHI",
+            "side": "no",
+            "contracts": 4,
+            "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+            "payoff": [
+              "PHOENIX SUNS"
+            ]
+          }
+        ],
+        "pair_relations": []
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC31LACCLE",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Cleveland Cavaliers",
+          "LA Clippers"
+        ],
+        "trade_ids": [
+          17
+        ],
+        "legs": [
+          {
+            "trade_id": 17,
+            "ticker": "KXNBAGAME-26DEC31LACCLE-LAC",
+            "side": "yes",
+            "contracts": 40,
+            "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+            "payoff": [
+              "LA CLIPPERS"
+            ]
+          }
+        ],
+        "pair_relations": []
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC31MIAOKC",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Miami Heat",
+          "Oklahoma City Thunder"
+        ],
+        "trade_ids": [
+          23
+        ],
+        "legs": [
+          {
+            "trade_id": 23,
+            "ticker": "KXNBAGAME-26DEC31MIAOKC-MIA",
+            "side": "no",
+            "contracts": 4,
+            "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+            "payoff": [
+              "OKLAHOMA CITY THUNDER"
+            ]
+          }
+        ],
+        "pair_relations": []
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC31MILATL",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Atlanta Hawks",
+          "Milwaukee Bucks"
+        ],
+        "trade_ids": [
+          15
+        ],
+        "legs": [
+          {
+            "trade_id": 15,
+            "ticker": "KXNBAGAME-26DEC31MILATL-MIL",
+            "side": "yes",
+            "contracts": 17,
+            "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+            "payoff": [
+              "MILWAUKEE BUCKS"
+            ]
+          }
+        ],
+        "pair_relations": []
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC31ORLIND",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Indiana Pacers",
+          "Orlando Magic"
+        ],
+        "trade_ids": [
+          16,
+          22
+        ],
+        "legs": [
+          {
+            "trade_id": 16,
+            "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
+            "side": "yes",
+            "contracts": 10,
+            "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+            "payoff": [
+              "ORLANDO MAGIC"
+            ]
+          },
+          {
+            "trade_id": 22,
+            "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
+            "side": "yes",
+            "contracts": 5,
+            "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+            "payoff": [
+              "ORLANDO MAGIC"
+            ]
+          }
+        ],
+        "pair_relations": [
+          {
+            "trade_ids": [
+              16,
+              22
+            ],
+            "relation": "SAME_DIRECTION"
+          }
+        ]
+      },
+      {
+        "event_ticker": "KXNBAGAME-27JAN03MEMORL",
+        "structure": "BINARY_PAIR",
+        "outcomes": [
+          "Memphis Grizzlies",
+          "Orlando Magic"
+        ],
+        "trade_ids": [
+          20
+        ],
+        "legs": [
+          {
+            "trade_id": 20,
+            "ticker": "KXNBAGAME-27JAN03MEMORL-MEM",
+            "side": "no",
+            "contracts": 4,
+            "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+            "payoff": [
+              "ORLANDO MAGIC"
+            ]
+          }
+        ],
+        "pair_relations": []
+      }
+    ],
+    "critical_findings": true,
+    "hedge_orders_emitted": 0,
+    "action": "REVIEW_ONLY_NO_AUTOMATIC_HEDGE"
+  },
+  "db_sha256_before": "82bd6e7099ef21e066d29b6de9823f66f6869a71b9b0afe1944b433c16818275",
+  "db_sha256_after": "82bd6e7099ef21e066d29b6de9823f66f6869a71b9b0afe1944b433c16818275",
+  "db_unchanged": true
+}

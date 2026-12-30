@@ -94,13 +94,15 @@ SPORT_MAP = {  # project sport -> (espn sport segment, league segment)
     "NCAAF": ("football", "college-football"),
     "NCAAMB": ("basketball", "mens-college-basketball"),
     "NCAWB": ("basketball", "womens-college-basketball"),
-    # Session arena/6a0f7ee3 (claim #388): NHL is the only new sport whose
-    # team-stats shape fits the Tier-B ingest (goals for/against per game).
-    # Soccer is multi-league (eng.1/esp.1/... — no single key), tennis/golf
-    # are player/field structures, cricket uses ESPNcricinfo, and MMA/boxing/
-    # rugby have no verified single ESPN segment here — all stay
-    # research-only (see sport_coverage__sh6a0f7ee3.SPORT_REGISTRY).
+    # Expansion (arena/145520e3, 2026-12-30): NHL + EPL Tier-B segments.
+    # Deliberately NOT mapped: tennis/golf/MMA/cricket/boxing/rugby —
+    # their ESPN payloads are leaderboards, fight cards or player
+    # scoreboards, not the standings/scoreboard shapes the Tier-B
+    # parsers below consume; mapping them would store garbage rows.
+    # They are covered by Kalshi ingest + research models instead
+    # (sports_coverage.SPORTS_COVERAGE documents each case).
     "NHL": ("hockey", "nhl"),
+    "EPL": ("soccer", "eng.1"),
 }
 
 
@@ -377,24 +379,32 @@ def parse_espn_team_lines(standings: dict, sport: str) -> dict[str, dict]:
             # not gamesPlayed — derive the denominator from W+L(+ties).
             games = (_stat_value(stats, "wins") or 0) + (_stat_value(stats, "losses") or 0) \
                 + (_stat_value(stats, "ties") or 0)
-        # NHL (session arena/6a0f7ee3): ESPN hockey standings carry goals,
-        # not points. Goal names are looked up after the points names so
-        # existing sports are unaffected (they carry no goal stat names).
         pf = _stat_value(stats, "avgPointsFor", "pointsForPerGame", "avgScoreFor",
-                         "pointsForAverage", "avgGoalsFor", "goalsForPerGame")
+                         "pointsForAverage",
+                         # Expansion (arena/145520e3): NHL/soccer standings
+                         # carry GOALS under these names. VERIFY against a
+                         # live payload from Actions egress — a miss simply
+                         # skips the line (never invents numbers).
+                         "avgGoalsFor", "goalsForPerGame", "goalsForAverage")
         pa = _stat_value(stats, "avgPointsAgainst", "pointsAgainstPerGame",
                          "avgScoreAgainst", "pointsAgainstAverage",
-                         "avgGoalsAgainst", "goalsAgainstPerGame")
+                         "avgGoalsAgainst", "goalsAgainstPerGame",
+                         "goalsAgainstAverage")
         if pf is None or pa is None:
             total_pf = _stat_value(stats, "pointsFor", "totalPointsFor",
-                                   "goalsFor")
+                                   "goalsFor", "totalGoalsFor")
             total_pa = _stat_value(stats, "pointsAgainst", "totalPointsAgainst",
-                                   "goalsAgainst")
+                                   "goalsAgainst", "totalGoalsAgainst")
             if games and total_pf is not None and total_pa is not None:
                 pf, pa = total_pf / games, total_pa / games
         if pf is None or pa is None or not games:
             continue
         line = {"name": name, "games": int(games), "pf": pf, "pa": pa, "team_id": str(team.get("id", ""))}
+        if sport.upper() in ("NHL", "EPL"):
+            # Goals-based standings: no basketball shooting-profile defaults
+            # (a fabricated possessions split would poison estimator B).
+            out[name] = line
+            continue
         if is_football:
             line.update({"drives_per_game": 11.0,
                          "p_td_per_drive": max(0.02, min(0.5, pf / 11.0 / 7.0 * 0.85)),

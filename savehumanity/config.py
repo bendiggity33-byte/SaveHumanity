@@ -265,15 +265,22 @@ class Config:
         "KXTRUMPENDORSEMENTS": "Politics", "KXMAMDANIEO": "Politics",
         "KXTRUMPVH": "Politics", "KXCOPPERD": "Commodities",
         "KXNORTHSTARSNOW": "Weather", "KXISRNLGAME": "Soccer",
-        # Sixth wave (session arena/6a0f7ee3, claim #388, 2026-12-30; every
-        # title below verified in the tracked demo DB):
-        #   KXPGATOUR "Masters Tournament: Brooks Koepka wins" (golf outright)
-        #   KXPREMMATCH "Northampton Saints wins"/"Harlequin FC wins"
-        #     (Premiership Rugby — NOT MMA; see sport_coverage registry)
-        #   KXBOXING "Jean Carlos Vargas wins"/"Daiya Kira wins"
-        #   KXWODIMATCH "Uttarakhand Women wins" (women's ODI cricket)
-        #   KXSIXKINGSMATCH "Alexander Zverev wins"/"Novak Djokovic wins"
-        "KXPGATOUR": "Golf", "KXPREMMATCH": "Rugby", "KXBOXING": "Boxing",
+        # Sixth wave — sports expansion (session arena/145520e3, 2026-12-30;
+        # every title verified in the stored demo DB audit): PGA Tour
+        # outrights ("Masters Tournament: Brooks Koepka wins"), boxing
+        # head-to-heads ("Kazuto Ioka wins"), Premiership Rugby match
+        # winners ("Bristol Bears wins"), Serie C soccer ("Albinoleffe
+        # wins", 45 rows previously "Other"), women's ITF tennis spelled
+        # out (KXITF already covered it by prefix; explicit for clarity).
+        # MMA has NO stored series yet — it enters via Sports discovery
+        # and the UFC/MMA token heuristic in _TOKEN_CATEGORIES below.
+        "KXPGATOUR": "Golf", "KXBOXING": "Boxing",
+        "KXPREMMATCH": "Rugby", "KXSERIEC": "Soccer", "KXITFW": "Tennis",
+        # Two series the a7c2e08f/145520e3 wave did not name, verified in the
+        # tracked DB (session arena/6a0f7ee3, claim #388): KXWODIMATCH
+        # "Uttarakhand Women wins" (women's ODI cricket) and
+        # KXSIXKINGSMATCH "Alexander Zverev wins"/"Novak Djokovic wins".
+        # Both were stored as category 'Other' before this line.
         "KXWODIMATCH": "Cricket", "KXSIXKINGSMATCH": "Tennis",
     })
 
@@ -314,17 +321,14 @@ _TOKEN_CATEGORIES = (
     ({"EARNINGS", "IPO", "COMPANY", "STOCK", "STOCKS"}, "Companies"),
     ({"OSCARS", "GRAMMY", "GRAMMYS", "EMMY", "EMMYS", "MOVIE", "BOXOFFICE",
       "SUPERBOWL", "WORLDUP"}, "Culture"),
-    # Combat / field sports (session arena/6a0f7ee3, claim #388): token-only
-    # so future tickers classify without inventing series names. MMA has no
-    # evidenced series in the demo DB yet — these tokens match only if such
-    # a ticker actually appears (a wrong guess returns zero rows, never
-    # wrong rows). BOXING/RUGBY/GOLF tokens back the evidenced prefixes.
-    # glued series forms (KXUFCFIGHT -> token UFCFIGHT) are covered too; a
-    # token that matches nothing costs nothing, a wrong category would not.
-    ({"UFC", "MMA", "UFCFIGHT", "UFCMATCH"}, "MMA"),
+    # Sports tokens (session arena/145520e3): UFC/MMA is the one requested
+    # sport with no title-verified prefix yet, so its label comes from the
+    # token heuristic until a live series title wave verifies an exact
+    # prefix. BOXING/GOLF/RUGBY tokens backstop future series naming.
+    ({"UFC", "MMA"}, "MMA"),
     ({"BOXING"}, "Boxing"),
+    ({"GOLF"}, "Golf"),
     ({"RUGBY"}, "Rugby"),
-    ({"GOLF", "PGA"}, "Golf"),
 )
 
 

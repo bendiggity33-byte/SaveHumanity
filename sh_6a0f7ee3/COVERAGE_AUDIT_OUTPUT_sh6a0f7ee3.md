@@ -1,28 +1,17 @@
-# Coverage audit — data/savehumanity.db
+# 8-sport evidence + position audit — data/savehumanity.db
 
-| sport | status | markets(cat) | markets(series) | two-sided | resolutions | games | stats | signals | trades |
-|---|---|---|---|---|---|---|---|---|---|
-| NHL | ingest_wired | 3465 | 2674 | 0.1% | 35 | 0 | 0 | 0 | 0 |
-| Soccer | model_ready | 2357 | 2142 | 2.8% | 0 | 0 | 0 | 0 | 0 |
-| Tennis | model_ready | 218 | 220 | 1.8% | 0 | 0 | 0 | 0 | 0 |
-| Golf | research_only | 0 | 1 | n/a | 0 | 0 | 0 | 0 | 0 |
-| MMA | research_only | 0 | 0 | n/a | 0 | 0 | 0 | 0 | 0 |
-| Cricket | research_only | 70 | 72 | 0.0% | 0 | 0 | 0 | 0 | 0 |
-| Boxing | research_only | 0 | 8 | n/a | 0 | 0 | 0 | 0 | 0 |
-| Rugby | research_only | 0 | 4 | n/a | 0 | 0 | 0 | 0 | 0 |
+| sport | tier | structure | markets | two-sided | signals | trades |
+|---|---|---|---|---|---|---|
+| NHL | slate | two_leg_moneyline | 2157 | 0.1% | 0 | 0 |
+| Soccer | research | three_way_incl_tie | 556 | 10.8% | 0 | 0 |
+| Tennis | research | two_leg_match_winner | 138 | 2.9% | 0 | 0 |
+| Golf | research | outright_field | 1 | 100.0% | 0 | 0 |
+| MMA | research | two_leg_head_to_head | 0 | n/a | 0 | 0 |
+| Cricket | research | two_leg_match_winner | 70 | 0.0% | 0 | 0 |
+| Boxing | research | two_leg_head_to_head | 8 | 0.0% | 0 | 0 |
+| Rugby | research | two_leg_moneyline_observed | 4 | 0.0% | 0 | 0 |
 
-## Betting gates (nothing below is order-enabled)
-
-- **NHL**: requires frozen SH-STRAT-007 (NHL) spec; SH-STRAT-005 universe does not include NHL
-- **Soccer**: requires 3-way slate support + frozen spec; binary slate must never price soccer
-- **Tennis**: requires player-rating store + frozen spec
-- **Golf**: requires field model calibration + frozen spec
-- **MMA**: blocked on evidenced series + rating store + frozen spec
-- **Cricket**: requires format-specific calibration + frozen spec
-- **Boxing**: requires rating store + frozen spec
-- **Rugby**: requires league feed + calibration + frozen spec
-
-## Trade/position integrity
+## Trades <-> signals correlation
 
 - trades: 32, open: 27
 - findings by level: {'WARN': 11, 'ERROR': 13, 'INFO': 1}
@@ -51,3 +40,13 @@
 - [WARN] DUPLICATE_EXPOSURE: event KXNBAGAME-26DEC29MIADAL: 3 open trades back MIA (trades [12, 18, 19], 1.00 units) — same outcome stacked
 - [WARN] DUPLICATE_EXPOSURE: event KXNBAGAME-26DEC31ORLIND: 2 open trades back ORL (trades [16, 22], 0.75 units) — same outcome stacked
 - [INFO] BET_WITHOUT_TRADE: 4 BET signal(s) have no correlating trade (expected on failed/geo-blocked order attempts; verify each has a limitations_log entry): [(140, 'KXNBAGAME-26DEC26TORORL-TOR'), (176, 'KXNBAGAME-26DEC29LACIND-LAC'), (253, 'KXNBAGAME-26DEC29MILOKC-MIL'), (270, 'KXNBAGAME-26DEC30BOSCHI-CHI')]
+
+## Open-book clustering (sports_coverage.audit_open_positions)
+
+- open trades: 27, events: 21, hedges_found: True
+- [correlated_duplicate] KXNBAGAME-26DEC29CHIATL: trades [31, 32]
+- [hedge_or_offset] KXNBAGAME-26DEC29LACIND: trades [14, 29, 30]
+- [duplicate_same_position] KXNBAGAME-26DEC29MIADAL: trades [12, 18, 19]
+- [correlated_duplicate] KXNBAGAME-26DEC29MIADAL: trades [12, 18, 19]
+- [duplicate_same_position] KXNBAGAME-26DEC31ORLIND: trades [16, 22]
+- [correlated_duplicate] KXNBAGAME-26DEC31ORLIND: trades [16, 22]

@@ -1113,11 +1113,13 @@ def compute_last10_over_counts(player_logs: list[dict], *, stat_key: str = "PTS"
 ESPN_TIERB_LEAGUES = {  # project league label -> collectors SPORT_MAP key
     "NBA": "NBA", "NFL": "NFL", "NCAA Football": "NCAAF",
     "NCAA Men's Basketball": "NCAAMB", "NCAA Women's Basketball": "NCAWB",
-    # Session arena/6a0f7ee3 (claim #388): NHL Tier-B (goals for/against).
-    # Tier-B stays verified=0 / projections-only; the sports PROVENANCE
-    # hard gate still requires the official league source, so this cannot
-    # produce orders or settlement by itself.
-    "NHL": "NHL",
+    # Expansion (arena/145520e3): NHL + EPL Tier-B standings/scoreboards for
+    # projections + calibration research (verified=0 always; PROVENANCE
+    # still requires the official league source, so no orders/settlement).
+    # Caveat recorded in sports_coverage: for soccer the binary margin
+    # estimators ignore draw mass — EPL projections are research-labelled
+    # and gate-blocked by PROVENANCE regardless.
+    "NHL": "NHL", "EPL": "EPL",
 }
 ESPN_TIERB_SOURCE = "site.api.espn.com (Tier B)"
 
