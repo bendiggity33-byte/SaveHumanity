@@ -34,6 +34,13 @@ from .simulation import inverse_logloss_weights, log_loss
 STRATEGY_ID_SLATE_V1 = "SH-STRAT-005-market-slate-neutral-fullgame-v1"
 STRATEGY_ID_MARKET_SLATE_V2 = "SH-STRAT-005-market-slate-neutral-fullgame-v2"
 STRATEGY_ID_MARKET_SLATE = "SH-STRAT-006-market-slate-neutral-fullgame-v2"
+# SH-STRAT-007 (session arena/ff526c15, 2026-12-30): the 8-sport expansion
+# made KXNHLGAME slate-eligible (sports_coverage registry, tier="slate"),
+# but SH-STRAT-005-v2 freezes universe=[NBA, NFL, NCAA Men's/Women's
+# Basketball, NCAA Football]. Emitting NHL outcomes under it would change a
+# frozen spec without a new id, so NHL rides its own frozen spec below,
+# created before its first bet (zero NHL signals exist as of 2026-12-30).
+STRATEGY_ID_NHL_SLATE_V1 = "SH-STRAT-007-market-slate-nhl-fullgame-v1"
 
 
 def default_strategies(cfg: Config) -> list[dict]:
@@ -187,6 +194,27 @@ def default_strategies(cfg: Config) -> list[dict]:
          "supersedes": STRATEGY_ID_SLATE_V1,
          "account": "Kalshi DEMO only"},
     ]
+    # SH-STRAT-007 (session arena/ff526c15): NHL slate spec. Byte-equivalent
+    # to SH-STRAT-005-v2 except for id/universe and the NHL notes below; the
+    # freeze rule forbids widening the v2 universe in place. Frozen BEFORE its
+    # first bet: no NHL signal, game row or team_stats row exists yet, so this
+    # changes nothing until an ESPN NHL Tier-B club-code feed and non-synthetic
+    # NHL team ratings are stored and the existing hard gates (PROVENANCE*
+    # included) let a signal through. Tier-B ratings carry provenance hashes
+    # but are research-labelled; PROVENANCE still demands non-synthetic rows.
+    v2_spec = next(s for s in specs if s["strategy_id"] == STRATEGY_ID_MARKET_SLATE_V2)
+    specs.append({
+        **v2_spec,
+        "strategy_id": STRATEGY_ID_NHL_SLATE_V1,
+        "universe": ["NHL"],
+        "nhl_evidence": ("KXNHLGAME verified in the stored demo universe: 106 rows = 53 "
+                        "events x 2 complementary legs (titles match team names). 3,578 "
+                        "stored KXNHL* prop rows; 35 NHL prop resolutions stored. Goal-margin "
+                        "sigma is estimators.MARGIN_SD['NHL']=2.9 (VERIFY vs ESPN finals)."),
+        "note": ("Frozen before first bet (2026-12-30). NHL emits under this id only; "
+                 "SH-STRAT-005-v2's universe stays the original five leagues."),
+        "supersedes": None,
+    })
     # SH-STRAT-006 (session 0a49a1c5, 2026-12-26): same signal and staking as
     # 005, stricter entry preconditions. Frozen BEFORE its first bet, under a
     # new id, because changing a frozen spec is refused by the freeze rule.

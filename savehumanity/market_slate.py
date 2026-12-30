@@ -73,7 +73,16 @@ GAME_SERIES_LEAGUE = {
     "KXNHLGAME": "NHL",
 }
 SLATE_SOURCE = "kalshi_demo_event_ticker"
-from .strategies import (STRATEGY_ID_MARKET_SLATE_V2 as STRATEGY_ID)  # 005-v2 emits; v1/006 frozen history
+from .strategies import (STRATEGY_ID_MARKET_SLATE_V2 as STRATEGY_ID,
+                         STRATEGY_ID_NHL_SLATE_V1)  # 005-v2 emits; v1/006 frozen history
+# SH-STRAT-005-v2 freezes universe=[NBA, NFL, NCAA Men's/Women's Basketball,
+# NCAA Football]; NHL (slate-tier per sports_coverage) rides its own frozen spec
+# SH-STRAT-007 — emitting NHL under v2 would violate the pre-registration freeze rule.
+SLATE_STRATEGY_BY_LEAGUE = {"NHL": STRATEGY_ID_NHL_SLATE_V1}
+
+
+def _slate_strategy_id(league):
+    return SLATE_STRATEGY_BY_LEAGUE.get(league or "", STRATEGY_ID)
 
 
 # ---------------------------------------------------------------------------
@@ -634,7 +643,8 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
     stake = confidence_tier_units(p_final=p_final, price_usd=ask, disagreement=disagreement,
                                   ev_usd=ev, cfg=cfg)
     units = float(stake["units"]) if ev >= cfg.min_ev_per_contract_usd else 0.0
-    coid = client_order_id(STRATEGY_ID, f"{leg['ticker']}|{game['game_id']}|yes")
+    strategy_id = _slate_strategy_id(game.get("league"))
+    coid = client_order_id(strategy_id, f"{leg['ticker']}|{game['game_id']}|yes")
     dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", (coid,)).fetchone() is not None
     dup = dup or _open_position_in_event(conn, leg.get("event_ticker") or game["game_id"])
     # Cross-agent guard (arena/145520e3): any open trade on this event from
@@ -684,7 +694,7 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
     cur = conn.execute(
         "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
         "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        (time.time(), game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_final, p_market_opp,
+        (time.time(), game["game_id"], leg["ticker"], strategy_id, "yes", p_final, p_market_opp,
          ask, ev, units, dec["decision"], reason, time.time()))
     sid = cur.lastrowid
     for g in gates:
@@ -694,7 +704,7 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
     conn.commit()
     summary["signals"] += 1
     publish_pick_hash(conn, {"signal_id": sid, "ticker": leg["ticker"], "game_id": game["game_id"],
-                             "strategy_id": STRATEGY_ID, "side": "yes", "price_usd": ask,
+                             "strategy_id": strategy_id, "side": "yes", "price_usd": ask,
                              "model_prob": round(p_final, 4), "decision": dec["decision"],
                              "gates_passed": dec["n_pass"],
                              "estimator_a": round(p_a, 4), "estimator_b": round(p_b, 4),
@@ -735,14 +745,14 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
         "INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,"
         "strategy_id,category,league,status,entry_reason,placed_at,kalshi_order_id,source) "
         "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        (sid, coid, leg["ticker"], "yes", contracts, ask, units, STRATEGY_ID,
+        (sid, coid, leg["ticker"], "yes", contracts, ask, units, strategy_id,
          game["league"], game["league"], status,
          f"gates {dec['n_pass']}/10; {reason}", placed_at, kalshi_oid,
          "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
     conn.commit()
     append_entry(conn, "demo_order", {"ticker": leg["ticker"], "contracts": contracts,
                                       "price_usd": ask, "client_order_id": coid,
-                                      "kalshi_order_id": kalshi_oid, "strategy_id": STRATEGY_ID})
+                                      "kalshi_order_id": kalshi_oid, "strategy_id": strategy_id})
     summary["bets"] += 1
 
 
