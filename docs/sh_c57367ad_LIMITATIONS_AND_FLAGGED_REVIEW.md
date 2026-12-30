@@ -1,6 +1,6 @@
 # Limitations & Flagged-for-Review — sh_c57367ad
 
-Generated 2026-12-30T07:53:28Z. Items here do NOT block research; they need human/tooling review.
+Generated 2026-12-30T07:35:58Z. Items here do NOT block research; they need human/tooling review.
 
 | # | Limitation | Evidence | Workaround / owner |
 |---|-----------|----------|--------------------|

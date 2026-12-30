@@ -1,7 +1,7 @@
 {
   "spec": "ROI_RANK_v1",
-  "generated_at_utc": "2026-12-30T07:40:09Z",
-  "git_head": "da9e5c2cdb895ec921b5f88a59b4291ed3c57286",
+  "generated_at_utc": "2026-12-30T07:56:03Z",
+  "git_head": "e0ded8710196f1fd7ee109e522a18a80642d7a2c",
   "db_path": "/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db",
   "db_sha256": "7f410700d0d990dd1f97ff0fe82a991b886c02c4c02e794ac9b3fb5d1d4a3710",
   "finals_db_sha256": "70d71bed6952aa241b824a3dcc5c1d15f7500bcc918d6a1ab6380d289177295c",
