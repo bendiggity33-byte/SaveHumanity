@@ -137,8 +137,16 @@ def evaluate_candidate(cfg: Config, *, market: dict, model_prob: float,
                        provenance_ok: bool, provenance_reasons: list[str],
                        exposure_after_fraction: float, units_used_today: float,
                        duplicate_open_order: bool, execution_ready: bool,
-                       event_integrity: tuple[bool, str]) -> dict:
-    """10-gate evaluation for one market candidate -> decision + sizing."""
+                       event_integrity: tuple[bool, str],
+                       stored_side: str | None = None) -> dict:
+    """10-gate evaluation for one market candidate -> decision + sizing.
+
+    ``model_prob`` is P(YES) for the ticker. ``stored_side`` (session
+    e7850d07, defect #389): when the linked stored signal's side differs
+    from the side derived here, EVENT_INTEGRITY is forced to fail — the
+    cycle must never flip a signal's side to manufacture an order.
+    Canonical emitters store side='yes' with model_prob=P(YES); any
+    other stored side is unproven semantics and fails closed."""
     yes_ask = _f(market.get("yes_ask"))
     yes_bid = _f(market.get("yes_bid"))
     side = "yes" if model_prob >= 0.5 else "no"
@@ -161,6 +169,12 @@ def evaluate_candidate(cfg: Config, *, market: dict, model_prob: float,
         units_planned=sizing["units"], units_used_today=units_used_today,
         duplicate_open_order=duplicate_open_order, demo_only=True,
         execution_ready=execution_ready, entry_price_usd=entry)
+    if stored_side is not None and str(stored_side).lower() != side:
+        for _g in gates:
+            if _g.get("gate_name") == "EVENT_INTEGRITY":
+                _g["passed"] = False
+                _g["detail"] = (f"stored-side mismatch: signal side={stored_side} "
+                                f"derived={side} (fail closed, never flip)")
     decision = decision_from_gates(gates, cfg, profile="market_slate")
     plan = order_plan(sizing["units"], cfg.unit_usd, entry,
                       max_units=cfg.max_units_per_trade,
@@ -440,9 +454,11 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
     execution_ready = summary["auth"]["verdict"] == "AUTHENTICATED"
     units_used = 0.0
     candidates = dbmod.rows(conn, """SELECT s.id signal_id, s.ticker, s.model_prob, s.side,
+                                      s.decision AS signal_decision,
                                       s.market_prob, sim.disagreement, sim.n_sims,
                                       sim.estimator_a_home_win, sim.estimator_b_home_win,
                                       m.yes_bid, m.yes_ask, m.open_interest, m.close_time,
+                                      m.event_ticker, m.series_ticker,
                                       m.retrieved_at, m.source market_source
                                      FROM signals s
                                      LEFT JOIN markets m ON m.ticker = s.ticker
@@ -454,25 +470,64 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
         if ticker in done_tickers or c.get("yes_ask") is None or c.get("model_prob") is None:
             continue
         done_tickers.add(ticker)
+        # BET-only correlation (session e7850d07, defect #389): a trade may
+        # only ever be placed against a stored BET signal, on that signal's
+        # own ticker+side. REJECT signals are projections — re-gating them
+        # here previously manufactured orders (11 open trades on the
+        # tracked DB, several side-flipped). Newest signal per ticker wins:
+        # if it is not BET, the ticker is exhausted this cycle.
+        if (c.get("signal_decision") or "").upper() != "BET":
+            summary["skipped_non_bet_signals"] = summary.get("skipped_non_bet_signals", 0) + 1
+            continue
+        if (c.get("side") or "").lower() != "yes":
+            # Canonical emitters store side='yes' (model_prob=P(YES)). Any
+            # other stored side has unproven prob semantics -> fail closed.
+            summary["skipped_noncanonical_side"] = summary.get("skipped_noncanonical_side", 0) + 1
+            continue
         summary["candidates_evaluated"] += 1
         market = {"yes_bid": c["yes_bid"], "yes_ask": c["yes_ask"],
                   "open_interest": c["open_interest"]}
         m_age = max(0.0, (now_ts - float(c["retrieved_at"])) / 3600.0) if c.get("retrieved_at") else 999.0
         prov_ok = bool(c.get("market_source")) and "sample" not in str(c.get("market_source")).lower() \
             and "seed" not in str(c.get("market_source")).lower()
+        # Honest guard inputs (session e7850d07, defect #389) — previously
+        # duplicate_open_order=False, event_integrity=(True, ...) and
+        # exposure 0.0 were hardcoded, so stacking/opposing orders passed.
+        from .sport_coverage_e7850d07 import (candidate_conflict,
+                                              classify_event_structure,
+                                              parse_event_leg)
+        coid = client_order_id(STRATEGY_ID, ticker)
+        _event = c.get("event_ticker") or parse_event_leg(ticker)[0]
+        _legs = []
+        if _event:
+            _legs = [parse_event_leg(r["ticker"])[1] for r in dbmod.rows(
+                conn, "SELECT ticker FROM markets WHERE event_ticker=?", (_event,))]
+        _structure = classify_event_structure(_legs, c.get("series_ticker"))
+        _integrity_ok = _structure == "BINARY_NO_DRAW"
+        _integrity_detail = (f"event structure={_structure} "
+                             f"legs={sorted(x for x in _legs if x)} "
+                             f"series={c.get('series_ticker')}")
+        dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?",
+                           (coid,)).fetchone() is not None
+        if _event:
+            dup = dup or bool(candidate_conflict(conn, ticker, c["side"])["blocked"])
+        from .db import OPEN_TRADE_STATUSES as _OPEN_ST, open_status_sql as _open_sql
+        _open_usd = float(conn.execute(
+            "SELECT COALESCE(SUM(contracts*price_usd),0) FROM trades WHERE "
+            + _open_sql(), _OPEN_ST).fetchone()[0] or 0.0)
+        _exposure = (_open_usd / cfg.bankroll_usd) if cfg.bankroll_usd else 0.0
         evd = evaluate_candidate(
             cfg, market=market, model_prob=float(c["model_prob"]),
             disagreement=float(c["disagreement"] or 0.15), n_sims=int(c["n_sims"] or 0),
             mc_stderr=0.0035, market_age_hours=m_age, ratings_age_hours=m_age,
             provenance_ok=prov_ok,
             provenance_reasons=[] if prov_ok else ["market source missing/sample"],
-            exposure_after_fraction=0.0, units_used_today=units_used,
-            duplicate_open_order=False, execution_ready=execution_ready,
-            event_integrity=(True, "stored two-leg market row"))
+            exposure_after_fraction=_exposure, units_used_today=units_used,
+            duplicate_open_order=dup, execution_ready=execution_ready,
+            event_integrity=(_integrity_ok, _integrity_detail),
+            stored_side=c.get("side"))
         dec = evd["decision"]
-        coid = client_order_id(STRATEGY_ID, ticker)
-        dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", (coid,)).fetchone() is not None
-        if dec["decision"] == "BET" and not dup:
+        if dec["decision"] == "BET" and not dup and evd["side"] == c["side"]:
             summary["bet_decisions"] += 1
             units_used += float(evd["sizing"]["units"])
             if execute and execution_ready and client is not None:

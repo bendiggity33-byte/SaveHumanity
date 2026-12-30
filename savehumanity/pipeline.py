@@ -698,8 +698,21 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
                                   disagreement=disagreement, ev_usd=ev, cfg=cfg)
     units = float(stake["units"]) if ev >= cfg.min_ev_per_contract_usd else 0.0
     exposure_after = _open_exposure(conn, cfg) + (units * cfg.unit_usd * price / cfg.bankroll_usd if units and price else 0.0)
-    dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", 
+    dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?",
                        (client_order_id(strategy_id, f"{ticker}|{game['game_id']}|{side}"),)).fetchone() is not None
+    if not dup:
+        # Event-level duplicate guard (session e7850d07, #397; mirrors
+        # #377's unmerged hunk and market_slate._open_position_in_event):
+        # the coid check alone let a second strategy stack onto the same
+        # event (and the legacy cycle place opposing exposure, #389).
+        # Any open trade in this event — any strategy, either leg —
+        # marks the candidate duplicate so RISK_LIMITS fails and NO order
+        # is placed. Read-only; never hedges an existing position.
+        try:
+            from .sport_coverage_e7850d07 import candidate_conflict as _conflict
+            dup = bool(_conflict(conn, ticker, side)["blocked"])
+        except Exception:
+            dup = True  # fail closed: unprovable -> no new exposure
     # A gate-passing model is not sufficient to execute.  Require an explicit
     # mock/live mode, an available client, successful live authentication, and
     # an exact demo base URL.  Otherwise RISK_LIMITS fails closed and no local

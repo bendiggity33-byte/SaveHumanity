@@ -21,10 +21,17 @@ import math
 # Typical margin standard deviations (points) by league — calibration inputs,
 # recorded in pre-registrations; re-estimate from official results when live.
 MARGIN_SD = {"NBA": 12.0, "NFL": 13.5, "NCAA Football": 17.0,
-             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0}
+             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0,
+             # Expanded sports (session e7850d07, #397) — VERIFY priors in
+             # scoring units, NOT yet calibrated from ingested finals (no
+             # games are stored for these leagues yet): NHL/Soccer goal
+             # margins, Rugby points margins, Cricket run margins.
+             "NHL": 1.9, "Soccer": 1.6, "Rugby": 13.5, "Cricket": 45.0}
 # Pythagorean exponents (literature values; flagged VERIFY in limitations log).
 PYTH_EXPONENT = {"NBA": 13.91, "NFL": 2.37, "NCAA Football": 2.36,
-                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0}
+                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0,
+                 # VERIFY priors on goals/runs/points (session e7850d07):
+                 "NHL": 2.0, "Soccer": 1.3, "Rugby": 1.9, "Cricket": 1.5}
 INJURY_MINUTES_FACTOR = {"OUT": 0.0, "DOUBTFUL": 0.25, "QUESTIONABLE": 0.70,
                          "PROBABLE": 0.95, "ACTIVE": 1.0, "": 1.0}
 

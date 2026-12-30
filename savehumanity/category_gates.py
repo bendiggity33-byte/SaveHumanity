@@ -37,6 +37,11 @@ GEO_BLOCKED_CATEGORIES = frozenset({
     "NBA", "NFL", "NCAA Football", "NCAA Men's Basketball",
     "NCAA Women's Basketball", "NHL", "Soccer", "Intl Basketball",
     "Intl Hockey", "Baseball", "Tennis", "Cricket", "Esports",
+    # Expanded sports (session e7850d07, #397): fail-closed research-only
+    # until a frozen strategy + demo eligibility are evidenced. Golf/
+    # Boxing/MMA/Rugby labels are new in config wave six; NCAA Hockey is
+    # the evidenced adjacent finding (KXNCAAHGAME).
+    "Golf", "Boxing", "MMA", "Rugby", "NCAA Hockey",
 })
 
 # Shared roster keys (stable across categories for sweep aggregation).

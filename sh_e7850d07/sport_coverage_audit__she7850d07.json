@@ -1,0 +1,754 @@
+{
+  "sports": {
+    "NHL": {
+      "category": "NHL",
+      "market_structure": "binary_no_draw_ot_decides",
+      "model_family": "nhl_game_probs (Poisson goals + OT split)",
+      "evidenced_series": [
+        "KXNHLGAME"
+      ],
+      "markets_by_series_prefix": 3578,
+      "markets_by_category": 3578,
+      "markets_total": 3578,
+      "resolutions_by_evidenced_series": 0,
+      "games_stored": 0,
+      "signals_linked": 0,
+      "trades_linked": 0,
+      "espn_tierb": {
+        "segment": "hockey/nhl",
+        "sport_key": "NHL",
+        "status": "SPORT_MAP_ONLY_PARSER_UNVERIFIED"
+      },
+      "readiness": "MARKETS_ONLY_NO_RESOLUTIONS_NO_GAMES"
+    },
+    "Soccer": {
+      "category": "Soccer",
+      "market_structure": "three_way_draw_explicit_tie_leg",
+      "model_family": "soccer_three_way (Poisson + Dixon-Coles tau)",
+      "evidenced_series": [
+        "KXBUNDESLIGAGAME",
+        "KXEFLL2GAME",
+        "KXUAEPLGAME",
+        "KXLIGAMXGAME",
+        "KXLALIGA2GAME",
+        "KXSERIEAGAME",
+        "KXBOTOLAGAME",
+        "KXISRPLGAME",
+        "KXSCOTTISHPREMGAME",
+        "KXSERIECGAME",
+        "KXMYSLGAME",
+        "KXINDSLGAME",
+        "KXISRNLGAME"
+      ],
+      "markets_by_series_prefix": 1645,
+      "markets_by_category": 2368,
+      "markets_total": 2368,
+      "resolutions_by_evidenced_series": 0,
+      "games_stored": 0,
+      "signals_linked": 0,
+      "trades_linked": 0,
+      "espn_tierb": {
+        "segment": "soccer/eng.1 (EPL), soccer/usa.1 (MLS)",
+        "sport_key": "EPL/MLS",
+        "status": "SPORT_MAP_ONLY_PARSER_UNVERIFIED_PER_LEAGUE"
+      },
+      "readiness": "MARKETS_ONLY_NO_RESOLUTIONS_NO_GAMES"
+    },
+    "Tennis": {
+      "category": "Tennis",
+      "market_structure": "binary_no_draw_match_winner",
+      "model_family": "tennis_match_prob (point->game->set->match)",
+      "evidenced_series": [
+        "KXITFMATCH",
+        "KXITFWMATCH",
+        "KXSIXKINGSMATCH"
+      ],
+      "markets_by_series_prefix": 218,
+      "markets_by_category": 218,
+      "markets_total": 218,
+      "resolutions_by_evidenced_series": 0,
+      "games_stored": 0,
+      "signals_linked": 0,
+      "trades_linked": 0,
+      "espn_tierb": {
+        "segment": "tennis/atp, tennis/wta",
+        "sport_key": null,
+        "status": "INDIVIDUAL_SPORT_NOT_WIRED_TO_TEAM_PARSER"
+      },
+      "readiness": "MARKETS_ONLY_NO_RESOLUTIONS_NO_GAMES"
+    },
+    "Golf": {
+      "category": "Golf",
+      "market_structure": "field_many_competitors",
+      "model_family": "golf_field_probs (softmax over field strengths)",
+      "evidenced_series": [
+        "KXPGATOUR"
+      ],
+      "markets_by_series_prefix": 1,
+      "markets_by_category": 0,
+      "markets_total": 1,
+      "resolutions_by_evidenced_series": 0,
+      "games_stored": 0,
+      "signals_linked": 0,
+      "trades_linked": 0,
+      "espn_tierb": {
+        "segment": "golf/pga (leaderboard shape)",
+        "sport_key": null,
+        "status": "LEADERBOARD_SHAPE_NOT_SCOREBOARD_PARSER"
+      },
+      "readiness": "MARKETS_ONLY_NO_RESOLUTIONS_NO_GAMES"
+    },
+    "MMA": {
+      "category": "MMA",
+      "market_structure": "binary_draw_possible_no_evidenced_series",
+      "model_family": "logistic_duel (rating logistic + draw mass)",
+      "evidenced_series": [],
+      "markets_by_series_prefix": 0,
+      "markets_by_category": 0,
+      "markets_total": 0,
+      "resolutions_by_evidenced_series": 0,
+      "games_stored": 0,
+      "signals_linked": 0,
+      "trades_linked": 0,
+      "espn_tierb": {
+        "segment": "mma/ufc",
+        "sport_key": null,
+        "status": "UNVERIFIED_NOT_WIRED"
+      },
+      "readiness": "NO_EVIDENCED_MARKETS"
+    },
+    "Cricket": {
+      "category": "Cricket",
+      "market_structure": "binary_draw_possible_tie_no_result",
+      "model_family": "cricket_match_prob (Normal run margin + tie band)",
+      "evidenced_series": [
+        "KXT20MATCH",
+        "KXODIMATCH",
+        "KXWT20MATCH",
+        "KXWODIMATCH"
+      ],
+      "markets_by_series_prefix": 70,
+      "markets_by_category": 70,
+      "markets_total": 70,
+      "resolutions_by_evidenced_series": 0,
+      "games_stored": 0,
+      "signals_linked": 0,
+      "trades_linked": 0,
+      "espn_tierb": {
+        "segment": null,
+        "sport_key": null,
+        "status": "NO_VERIFIED_SEGMENT_DO_NOT_GUESS"
+      },
+      "readiness": "MARKETS_ONLY_NO_RESOLUTIONS_NO_GAMES"
+    },
+    "Boxing": {
+      "category": "Boxing",
+      "market_structure": "binary_draw_possible",
+      "model_family": "logistic_duel (rating logistic + draw mass)",
+      "evidenced_series": [
+        "KXBOXING"
+      ],
+      "markets_by_series_prefix": 8,
+      "markets_by_category": 0,
+      "markets_total": 8,
+      "resolutions_by_evidenced_series": 0,
+      "games_stored": 0,
+      "signals_linked": 0,
+      "trades_linked": 0,
+      "espn_tierb": {
+        "segment": "boxing",
+        "sport_key": null,
+        "status": "UNVERIFIED_NOT_WIRED"
+      },
+      "readiness": "MARKETS_ONLY_NO_RESOLUTIONS_NO_GAMES"
+    },
+    "Rugby": {
+      "category": "Rugby",
+      "market_structure": "binary_draw_possible_premiership",
+      "model_family": "rugby_three_way (Normal points margin + draw band)",
+      "evidenced_series": [
+        "KXPREMMATCH"
+      ],
+      "markets_by_series_prefix": 4,
+      "markets_by_category": 0,
+      "markets_total": 4,
+      "resolutions_by_evidenced_series": 0,
+      "games_stored": 0,
+      "signals_linked": 0,
+      "trades_linked": 0,
+      "espn_tierb": {
+        "segment": "rugby",
+        "sport_key": null,
+        "status": "UNVERIFIED_NOT_WIRED"
+      },
+      "readiness": "MARKETS_ONLY_NO_RESOLUTIONS_NO_GAMES"
+    },
+    "NCAA Hockey": {
+      "category": "NCAA Hockey",
+      "market_structure": "binary_no_draw_ot_decides",
+      "model_family": "nhl_game_probs (Poisson goals + OT split)",
+      "evidenced_series": [
+        "KXNCAAHGAME"
+      ],
+      "markets_by_series_prefix": 16,
+      "markets_by_category": 0,
+      "markets_total": 16,
+      "resolutions_by_evidenced_series": 0,
+      "games_stored": 0,
+      "signals_linked": 0,
+      "trades_linked": 0,
+      "espn_tierb": {
+        "segment": "hockey/college-hockey (unverified)",
+        "sport_key": null,
+        "status": "UNVERIFIED_NOT_WIRED"
+      },
+      "readiness": "MARKETS_ONLY_NO_RESOLUTIONS_NO_GAMES"
+    }
+  },
+  "trades_positions": {
+    "trades_total": 32,
+    "trades_open": 27,
+    "orphan_no_signal": 0,
+    "signal_not_bet": 12,
+    "signal_side_mismatch": 7,
+    "signal_ticker_mismatch": 0,
+    "no_market_row": 0,
+    "no_event_ticker": 0,
+    "events_multiple_open": 4,
+    "events_opposite_direction_review": 1,
+    "per_trade": [
+      {
+        "trade_id": 1,
+        "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+        "side": "yes",
+        "status": "closed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "signal_id": 81,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC25PHILAL",
+        "flags": []
+      },
+      {
+        "trade_id": 2,
+        "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+        "side": "yes",
+        "status": "closed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "signal_id": 82,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC25OKCMIN",
+        "flags": []
+      },
+      {
+        "trade_id": 3,
+        "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "signal_id": 84,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC26PHXDAL",
+        "flags": []
+      },
+      {
+        "trade_id": 4,
+        "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "signal_id": 87,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC26MEMLAC",
+        "flags": []
+      },
+      {
+        "trade_id": 5,
+        "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "signal_id": 88,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC26CHAATL",
+        "flags": []
+      },
+      {
+        "trade_id": 6,
+        "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "signal_id": 101,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC27PHILAC",
+        "flags": []
+      },
+      {
+        "trade_id": 7,
+        "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "signal_id": 103,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC27CHAMIA",
+        "flags": []
+      },
+      {
+        "trade_id": 8,
+        "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "signal_id": 105,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC27MILORL",
+        "flags": []
+      },
+      {
+        "trade_id": 9,
+        "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "signal_id": 106,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC27OKCHOU",
+        "flags": []
+      },
+      {
+        "trade_id": 10,
+        "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "signal_id": 110,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC28CLEBOS",
+        "flags": []
+      },
+      {
+        "trade_id": 11,
+        "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+        "side": "yes",
+        "status": "closed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "signal_id": 202,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC28MINDEN",
+        "flags": []
+      },
+      {
+        "trade_id": 12,
+        "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "signal_id": 212,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC29MIADAL",
+        "flags": []
+      },
+      {
+        "trade_id": 13,
+        "ticker": "KXNBAGAME-26DEC29PHISAC-SAC",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "signal_id": 218,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC29PHISAC",
+        "flags": []
+      },
+      {
+        "trade_id": 14,
+        "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "signal_id": 220,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC29LACIND",
+        "flags": []
+      },
+      {
+        "trade_id": 15,
+        "ticker": "KXNBAGAME-26DEC31MILATL-MIL",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "signal_id": 230,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC31MILATL",
+        "flags": []
+      },
+      {
+        "trade_id": 16,
+        "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "signal_id": 232,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC31ORLIND",
+        "flags": []
+      },
+      {
+        "trade_id": 17,
+        "ticker": "KXNBAGAME-26DEC31LACCLE-LAC",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "signal_id": 236,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC31LACCLE",
+        "flags": []
+      },
+      {
+        "trade_id": 18,
+        "ticker": "KXNBAGAME-26DEC29MIADAL-DAL",
+        "side": "no",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 213,
+        "has_signal": true,
+        "signal_decision": "REJECT",
+        "event_ticker": "KXNBAGAME-26DEC29MIADAL",
+        "flags": [
+          "SIGNAL_NOT_BET:REJECT",
+          "SIGNAL_SIDE_MISMATCH",
+          "SIGNAL_STRATEGY_DIFFERS"
+        ]
+      },
+      {
+        "trade_id": 19,
+        "ticker": "KXNBAGAME-26DEC29MIADAL-MIA",
+        "side": "yes",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 212,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC29MIADAL",
+        "flags": [
+          "SIGNAL_STRATEGY_DIFFERS"
+        ]
+      },
+      {
+        "trade_id": 20,
+        "ticker": "KXNBAGAME-27JAN03MEMORL-MEM",
+        "side": "no",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 297,
+        "has_signal": true,
+        "signal_decision": "REJECT",
+        "event_ticker": "KXNBAGAME-27JAN03MEMORL",
+        "flags": [
+          "SIGNAL_NOT_BET:REJECT",
+          "SIGNAL_SIDE_MISMATCH",
+          "SIGNAL_STRATEGY_DIFFERS"
+        ]
+      },
+      {
+        "trade_id": 21,
+        "ticker": "KXNBAGAME-26DEC31ORLIND-IND",
+        "side": "no",
+        "status": "closed",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 279,
+        "has_signal": true,
+        "signal_decision": "REJECT",
+        "event_ticker": "KXNBAGAME-26DEC31ORLIND",
+        "flags": [
+          "SIGNAL_NOT_BET:REJECT",
+          "SIGNAL_SIDE_MISMATCH",
+          "SIGNAL_STRATEGY_DIFFERS"
+        ]
+      },
+      {
+        "trade_id": 22,
+        "ticker": "KXNBAGAME-26DEC31ORLIND-ORL",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 278,
+        "has_signal": true,
+        "signal_decision": "REJECT",
+        "event_ticker": "KXNBAGAME-26DEC31ORLIND",
+        "flags": [
+          "SIGNAL_NOT_BET:REJECT",
+          "SIGNAL_STRATEGY_DIFFERS"
+        ]
+      },
+      {
+        "trade_id": 23,
+        "ticker": "KXNBAGAME-26DEC31MIAOKC-MIA",
+        "side": "no",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 273,
+        "has_signal": true,
+        "signal_decision": "REJECT",
+        "event_ticker": "KXNBAGAME-26DEC31MIAOKC",
+        "flags": [
+          "SIGNAL_NOT_BET:REJECT",
+          "SIGNAL_SIDE_MISMATCH",
+          "SIGNAL_STRATEGY_DIFFERS"
+        ]
+      },
+      {
+        "trade_id": 24,
+        "ticker": "KXNBAGAME-26DEC28MINDEN-DEN",
+        "side": "yes",
+        "status": "closed",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 203,
+        "has_signal": true,
+        "signal_decision": "REJECT",
+        "event_ticker": "KXNBAGAME-26DEC28MINDEN",
+        "flags": [
+          "SIGNAL_NOT_BET:REJECT",
+          "SIGNAL_STRATEGY_DIFFERS"
+        ]
+      },
+      {
+        "trade_id": 25,
+        "ticker": "KXNBAGAME-26DEC29MILOKC-MIL",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "signal_id": 307,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC29MILOKC",
+        "flags": []
+      },
+      {
+        "trade_id": 26,
+        "ticker": "KXNBAGAME-26DEC30BOSCHI-CHI",
+        "side": "yes",
+        "status": "executed",
+        "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "signal_id": 324,
+        "has_signal": true,
+        "signal_decision": "BET",
+        "event_ticker": "KXNBAGAME-26DEC30BOSCHI",
+        "flags": []
+      },
+      {
+        "trade_id": 27,
+        "ticker": "KXNBAGAME-26DEC30PHIPHX-PHI",
+        "side": "no",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 323,
+        "has_signal": true,
+        "signal_decision": "REJECT",
+        "event_ticker": "KXNBAGAME-26DEC30PHIPHX",
+        "flags": [
+          "SIGNAL_NOT_BET:REJECT",
+          "SIGNAL_SIDE_MISMATCH",
+          "SIGNAL_STRATEGY_DIFFERS"
+        ]
+      },
+      {
+        "trade_id": 28,
+        "ticker": "KXNBAGAME-26DEC29HOULAL-HOU",
+        "side": "yes",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 309,
+        "has_signal": true,
+        "signal_decision": "REJECT",
+        "event_ticker": "KXNBAGAME-26DEC29HOULAL",
+        "flags": [
+          "SIGNAL_NOT_BET:REJECT",
+          "SIGNAL_STRATEGY_DIFFERS"
+        ]
+      },
+      {
+        "trade_id": 29,
+        "ticker": "KXNBAGAME-26DEC29LACIND-IND",
+        "side": "yes",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 321,
+        "has_signal": true,
+        "signal_decision": "REJECT",
+        "event_ticker": "KXNBAGAME-26DEC29LACIND",
+        "flags": [
+          "SIGNAL_NOT_BET:REJECT",
+          "SIGNAL_STRATEGY_DIFFERS"
+        ]
+      },
+      {
+        "trade_id": 30,
+        "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+        "side": "no",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 320,
+        "has_signal": true,
+        "signal_decision": "REJECT",
+        "event_ticker": "KXNBAGAME-26DEC29LACIND",
+        "flags": [
+          "SIGNAL_NOT_BET:REJECT",
+          "SIGNAL_SIDE_MISMATCH",
+          "SIGNAL_STRATEGY_DIFFERS"
+        ]
+      },
+      {
+        "trade_id": 31,
+        "ticker": "KXNBAGAME-26DEC29CHIATL-ATL",
+        "side": "yes",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 311,
+        "has_signal": true,
+        "signal_decision": "REJECT",
+        "event_ticker": "KXNBAGAME-26DEC29CHIATL",
+        "flags": [
+          "SIGNAL_NOT_BET:REJECT",
+          "SIGNAL_STRATEGY_DIFFERS"
+        ]
+      },
+      {
+        "trade_id": 32,
+        "ticker": "KXNBAGAME-26DEC29CHIATL-CHI",
+        "side": "no",
+        "status": "resting",
+        "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+        "signal_id": 310,
+        "has_signal": true,
+        "signal_decision": "REJECT",
+        "event_ticker": "KXNBAGAME-26DEC29CHIATL",
+        "flags": [
+          "SIGNAL_NOT_BET:REJECT",
+          "SIGNAL_SIDE_MISMATCH",
+          "SIGNAL_STRATEGY_DIFFERS"
+        ]
+      }
+    ],
+    "event_findings": [
+      {
+        "event_ticker": "KXNBAGAME-26DEC29CHIATL",
+        "series_ticker": "KXNBAGAME",
+        "structure": "BINARY_NO_DRAW",
+        "classification": "DUPLICATE_SAME_DIRECTION_EXPOSURE",
+        "trade_ids": [
+          31,
+          32
+        ],
+        "directions": [
+          [
+            "KXNBAGAME-26DEC29CHIATL",
+            "ATL"
+          ],
+          [
+            "KXNBAGAME-26DEC29CHIATL",
+            "ATL"
+          ]
+        ],
+        "action_taken": "NONE_REVIEW_ONLY_NO_HEDGE_EMITTED"
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC29LACIND",
+        "series_ticker": "KXNBAGAME",
+        "structure": "BINARY_NO_DRAW",
+        "classification": "OPPOSITE_DIRECTION_REVIEW_ONLY",
+        "trade_ids": [
+          14,
+          29,
+          30
+        ],
+        "directions": [
+          [
+            "KXNBAGAME-26DEC29LACIND",
+            "LAC"
+          ],
+          [
+            "KXNBAGAME-26DEC29LACIND",
+            "IND"
+          ],
+          [
+            "KXNBAGAME-26DEC29LACIND",
+            "IND"
+          ]
+        ],
+        "action_taken": "NONE_REVIEW_ONLY_NO_HEDGE_EMITTED"
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC29MIADAL",
+        "series_ticker": "KXNBAGAME",
+        "structure": "BINARY_NO_DRAW",
+        "classification": "DUPLICATE_SAME_DIRECTION_EXPOSURE",
+        "trade_ids": [
+          12,
+          18,
+          19
+        ],
+        "directions": [
+          [
+            "KXNBAGAME-26DEC29MIADAL",
+            "MIA"
+          ],
+          [
+            "KXNBAGAME-26DEC29MIADAL",
+            "MIA"
+          ],
+          [
+            "KXNBAGAME-26DEC29MIADAL",
+            "MIA"
+          ]
+        ],
+        "action_taken": "NONE_REVIEW_ONLY_NO_HEDGE_EMITTED"
+      },
+      {
+        "event_ticker": "KXNBAGAME-26DEC31ORLIND",
+        "series_ticker": "KXNBAGAME",
+        "structure": "BINARY_NO_DRAW",
+        "classification": "DUPLICATE_SAME_DIRECTION_EXPOSURE",
+        "trade_ids": [
+          16,
+          22
+        ],
+        "directions": [
+          [
+            "KXNBAGAME-26DEC31ORLIND",
+            "ORL"
+          ],
+          [
+            "KXNBAGAME-26DEC31ORLIND",
+            "ORL"
+          ]
+        ],
+        "action_taken": "NONE_REVIEW_ONLY_NO_HEDGE_EMITTED"
+      }
+    ],
+    "hedge_orders_emitted": 0,
+    "orders_placed": 0,
+    "orders_cancelled": 0
+  },
+  "hedge_orders_emitted": 0,
+  "orders_placed": 0,
+  "credentials_read": false,
+  "writes_performed": false
+}
