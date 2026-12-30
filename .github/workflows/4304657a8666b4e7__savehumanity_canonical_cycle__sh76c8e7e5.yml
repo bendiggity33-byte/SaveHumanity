@@ -87,6 +87,12 @@ jobs:
           except Exception:
               pass
           json.dump(rec, open('data/auth_checks/latest_auth_check.json', 'w'), indent=2)
+          try:
+              import os as _os
+              with open(_os.environ.get("GITHUB_STEP_SUMMARY", "/dev/null"), "a") as _sf:
+                  _sf.write(f"\nauth-check: authenticated={rec['authenticated']} errors={rec['errors']}\n")
+          except Exception:
+              pass
           print("authenticated:", rec["authenticated"], "errors:", rec["errors"])
           PYEOF
       - name: Canonical cycle (collect */15; full live refresh hourly on :00 or on dispatch)
@@ -210,7 +216,7 @@ jobs:
             if [ "$1" = "with-db" ]; then
               cp -f /tmp/artifacts/data/savehumanity.db data/ 2>/dev/null || true
               bash scripts/regenerate_derived_artifacts.sh >/tmp/derive.log 2>&1 \
-                || echo "::warning::derived ROI artifacts failed to regenerate; committing DB+reports as-is"
+                || { echo "::error::derived artifact regeneration FAILED — refusing to commit the DB without its artifacts (see derive log above)"; cat /tmp/derive.log; exit 1; }
               tail -5 /tmp/derive.log || true
             fi
           }
@@ -218,7 +224,7 @@ jobs:
             git fetch origin "$BR" || { sleep $((attempt * 5)); continue; }
             git reset --hard "origin/$BR" >/dev/null 2>&1 || true
             overlay with-db
-            git add -A reports docs file_registry.json data/savehumanity.db data/roi_rankings__sh6cae3694.json data/signal_roi_rankings__sh6cae3694.csv data/roi data/roi_dataset data/ledger_export.jsonl data/injury_reports data/auth_checks || true
+            git add reports docs file_registry.json data/savehumanity.db data/roi_rankings__sh6cae3694.json data/signal_roi_rankings__sh6cae3694.csv data/roi data/roi_dataset data/ledger_export.jsonl data/injury_reports data/auth_checks || true
             if git diff --cached --quiet; then echo "No changes to commit."; exit 0; fi
             git commit -q -m "chore: canonical cycle $(date -u +%Y-%m-%dT%H:%M:%SZ) [demo-only, sh76c8e7e5] [skip ci]" || true
             if git push origin "HEAD:$BR"; then echo "pushed (attempt $attempt)"; exit 0; fi
@@ -230,13 +236,14 @@ jobs:
             git fetch origin "$BR" || { sleep $((attempt * 5)); continue; }
             git reset --hard "origin/$BR" >/dev/null 2>&1 || true
             overlay text-only
-            git add -A reports docs file_registry.json data/ledger_export.jsonl data/injury_reports data/auth_checks || true
+            git add reports docs file_registry.json data/ledger_export.jsonl data/injury_reports data/auth_checks || true
             if git diff --cached --quiet; then echo "No text changes to commit."; exit 0; fi
             git commit -q -m "chore: canonical cycle TEXT-ONLY fallback $(date -u +%Y-%m-%dT%H:%M:%SZ) [demo-only, #182] [skip ci]" || true
             if git push origin "HEAD:$BR"; then echo "text-only fallback pushed"; exit 0; fi
             sleep $((attempt * 5))
           done
-          echo "::warning::ALL pushes failed; DB + text artifacts retained as workflow artifacts (see Upload step)"
+          echo "::error::ALL pushes failed; DB + text artifacts retained ONLY as workflow artifacts (see Upload step) — publication FAILED"
+          exit 1
       - name: "Upload run summary + DB snapshot (#182)"
         uses: actions/upload-artifact@v4
         if: always()

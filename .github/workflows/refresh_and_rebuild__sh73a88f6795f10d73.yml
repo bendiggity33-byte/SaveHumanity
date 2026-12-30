@@ -41,4 +41,4 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add data reports dashboard || true
           git diff --cached --quiet || git commit -m "refresh: official data + rebuild $(date -u +%FT%TZ) [skip ci]"
-          git push || true
+          git push

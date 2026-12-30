@@ -39,6 +39,9 @@ TOUCHED=(
   data/roi
   reports/SIGNAL_ROI_RANKING.md
   reports/ROI_BOTTOM_LINE.md
+  reports/ACTUAL_ROI.md
+  reports/AUTHORITATIVE_RESEARCH_DASHBOARD.md
+  data/research
 )
 
 if [[ "${1:-}" == "--check" ]]; then
@@ -58,6 +61,12 @@ echo "== regenerate: frozen snapshot ranking (roi_rank) =="
 
 echo "== regenerate: signal ROI leaderboard (signal_roi) =="
 "$PY" -m savehumanity.signal_roi
+
+echo "== regenerate: authoritative actual ROI (actual_roi, fill-confirmed) =="
+"$PY" -m savehumanity.actual_roi --json data/roi/actual_roi_latest.json --md reports/ACTUAL_ROI.md
+
+echo "== regenerate: authoritative research dashboard =="
+"$PY" -m savehumanity.authoritative_report
 
 echo "== verify all gates =="
 "$PY" -m savehumanity.roi_rank__sh6cae3694 --check

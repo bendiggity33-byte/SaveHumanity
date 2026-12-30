@@ -86,7 +86,7 @@ jobs:
         # The DB and its derived ROI artifacts must land in ONE commit, or
         # the fingerprint drift detector (roi_rank --check) fails on the
         # next run. Read-only on the DBs; writes only the three artifacts.
-        run: python3 -m savehumanity.roi_rank__sh6cae3694
+        run: bash scripts/regenerate_derived_artifacts.sh
 
       - name: Commit artifacts (db, ledger, ticks, reports, dashboard)
         if: always()
