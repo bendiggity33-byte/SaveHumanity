@@ -21,10 +21,23 @@ import math
 # Typical margin standard deviations (points) by league — calibration inputs,
 # recorded in pre-registrations; re-estimate from official results when live.
 MARGIN_SD = {"NBA": 12.0, "NFL": 13.5, "NCAA Football": 17.0,
-             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0}
+             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0,
+             # Expansion (arena/145520e3): GOAL-margin SDs. Without these
+             # NHL/EPL would fall back to the basketball default 12.0 and
+             # every win probability would squash to ~0.50. Values are
+             # literature-scale starting points (Poisson goal-diff scale
+             # sqrt(lambda_h+lambda_a) ~ 2.4-2.9 for hockey, ~1.6-1.9 for
+             # soccer) — flagged VERIFY: measure from stored ESPN finals
+             # before treating any NHL/EPL projection as calibrated.
+             # Soccer caveat: binary estimators ignore draw mass (see
+             # sports_coverage); these SDs serve research projections only.
+             "NHL": 2.9, "EPL": 1.9}
 # Pythagorean exponents (literature values; flagged VERIFY in limitations log).
 PYTH_EXPONENT = {"NBA": 13.91, "NFL": 2.37, "NCAA Football": 2.36,
-                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0}
+                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0,
+                 # Expansion (arena/145520e3): goal-based exponents,
+                 # literature-scale, flagged VERIFY as above.
+                 "NHL": 2.37, "EPL": 1.9}
 INJURY_MINUTES_FACTOR = {"OUT": 0.0, "DOUBTFUL": 0.25, "QUESTIONABLE": 0.70,
                          "PROBABLE": 0.95, "ACTIVE": 1.0, "": 1.0}
 
