@@ -1,0 +1,27 @@
+{
+  "collect": [
+    "Per run: one NWS forecast snapshot per KXHIGH city with retrieval time and sha256",
+    "Per run: quote snapshot (ticker, yes_bid, yes_ask, close_time, retrieved_at) for every open KXHIGH market",
+    "After each local day: settled outcome per market from Kalshi result field and official observation"
+  ],
+  "decision_ref": "D3 (reports/CATEGORY_REACHABILITY_ANALYSIS__sh41d75d7f.md section 6); owner instruction 'make all decisions recommended'",
+  "frozen_at": "2026-12-28T05:30:19.667431+00:00",
+  "hypothesis": "NWS daily high forecasts carry information about KXHIGH* threshold contract prices that is not yet reflected in the two-sided book. This is an untested hypothesis; this registration only collects data.",
+  "never_edit": "This file. Any change to thresholds or universe is a new strategy_id.",
+  "phase": "COLLECT_ONLY",
+  "phase_gate": "No order may be placed under this registration. Phase 2 (signal and thresholds) requires a NEW registration with a new strategy_id, written after at least 100 settled city-days with both forecast and quote snapshots, and after the eligibility canary for KXHIGH passes.",
+  "provenance": {
+    "forecast_source": "National Weather Service api.weather.gov forecast (official), stored with retrieval timestamp and payload sha256",
+    "market_source": "Kalshi public GET /markets (no credentials)",
+    "settlement_truth": "Series settlement source as printed in the Kalshi market rules (verify per series before use)"
+  },
+  "strategy_id": "SH-WX-KXHIGH-NWS-COLLECT-001",
+  "universe": {
+    "eligibility": "NOT VERIFIED - requires SH-CANARY-ELIG-KXINXU-001 style canary for this category before any order",
+    "open_markets_per_series_observed": 12,
+    "series_found_in_probe": 26,
+    "series_prefix": "KXHIGH",
+    "two_sided_share_observed": "119 of 366 in the KXHIGH family (run 52198597542)"
+  },
+  "version": "1.0.0"
+}

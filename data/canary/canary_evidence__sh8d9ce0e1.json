@@ -1,0 +1,51 @@
+{
+  "runs": [
+    {
+      "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+      "exchange": {
+        "exchange_active": true,
+        "trading_active": true
+      },
+      "finished_utc": "2026-12-28T05:34:17Z",
+      "ledger_events_before": 0,
+      "markets_listed": 200,
+      "mode": "dry-run",
+      "note": "preflight passed; no order sent",
+      "order_plan": {
+        "action": "buy",
+        "client_order_id": "sh8d9ce0e1-canary-1e76b423f8f2",
+        "count": 1,
+        "side": "yes",
+        "time_in_force": "good_till_canceled",
+        "yes_price_dollars": "0.5500"
+      },
+      "resting_orders_total": 4,
+      "run_id": "3510695afbda",
+      "seal": {
+        "prereg_sha256": "23fdec774cd381345f6099819ec5670d98617c0548f69a66bd0f11f25c8d92a8",
+        "strategy_id": "SH-CANARY-ELIG-KXINXU-001"
+      },
+      "started_utc": "2026-12-28T05:34:16Z",
+      "status": "dry_run_ok",
+      "strategy_id": "SH-CANARY-ELIG-KXINXU-001",
+      "target": {
+        "candidates_considered": 1,
+        "close_time": "2026-12-28T16:00:00Z",
+        "price_ranges": [
+          {
+            "end": "1.0000",
+            "start": "0.0000",
+            "step": "0.0100"
+          }
+        ],
+        "series": "KXINXU",
+        "ticker": "KXINXU-26DEC28H1100-T7414.9999",
+        "title": "Will the S&P 500 be above 7414.9999 on Dec 28, 2026 at 11am EST?",
+        "yes_ask_dollars": "0.5800",
+        "yes_bid_dollars": "0.5500"
+      }
+    }
+  ],
+  "schema": "canary_evidence.v1",
+  "strategy_id": "SH-CANARY-ELIG-KXINXU-001"
+}
