@@ -24,7 +24,7 @@ def _trade(conn, gid, side="yes"):
     # A settled position must have a SENT order (Kalshi order id) — issue #109.
     cur = conn.execute("INSERT INTO trades(client_order_id,ticker,side,contracts,price_usd,units,status,source,"
                        "kalshi_order_id) VALUES(?,?,?,?,?,?,?,?,?)",
-                       (f"c-{gid}-{side}", f"MK-{gid}", side, 10, 0.50, 1, "filled", "test", f"KOID-{gid}-{side}"))
+                       (f"c-{gid}-{side}", f"MK-{gid}", side, 10, 0.50, 1, "executed", "test", f"KOID-{gid}-{side}"))
     conn.commit()
     return cur.lastrowid
 
@@ -40,7 +40,7 @@ def test_settles_only_verified_finals(tmp_path):
     row = conn.execute("SELECT outcome,pnl_usd FROM trades WHERE id=?", (t1,)).fetchone()
     assert row["outcome"] == "win" and row["pnl_usd"] == pytest.approx(5.0)  # 10*(1-.5)
     row2 = conn.execute("SELECT status FROM trades WHERE id=?", (t2,)).fetchone()
-    assert row2["status"] == "filled"
+    assert row2["status"] == "executed"
 
 
 def test_no_side_loss_settles_negative(tmp_path):

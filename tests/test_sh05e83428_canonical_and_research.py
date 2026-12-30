@@ -305,7 +305,7 @@ def test_settlement_reconcile_resolved_markets_and_weather(tmp_path):
     conn.execute(
         "INSERT INTO trades(client_order_id,ticker,side,contracts,price_usd,units,"
         "strategy_id,status,entry_reason,placed_at,kalshi_order_id,source) "
-        "VALUES('sh-w1','KXHIGHNY-26DEC26-T45','yes',10,0.40,0.25,'SH-STRAT-004','resting','wx',1,'oid-w1','kalshi_demo')"
+        "VALUES('sh-w1','KXHIGHNY-26DEC26-T45','yes',10,0.40,0.25,'SH-STRAT-004','executed','wx',1,'oid-w1','kalshi_demo')"
     )
     conn.execute(
         "INSERT INTO market_resolutions(ticker,series_ticker,category,title,result,source,retrieved_at) "

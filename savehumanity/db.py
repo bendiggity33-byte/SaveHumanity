@@ -9,7 +9,7 @@ import sqlite3
 import time
 from pathlib import Path
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2  # 2: trade_fills (confirmed fill/exit accounting, session arena/d141beb3)
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
@@ -86,6 +86,13 @@ CREATE TABLE IF NOT EXISTS trades (
   status TEXT, entry_reason TEXT, exit_reason TEXT,
   placed_at REAL, settled_at REAL, outcome TEXT, pnl_usd REAL,
   kalshi_order_id TEXT, source TEXT DEFAULT 'kalshi_demo');
+CREATE TABLE IF NOT EXISTS trade_fills (
+  trade_id INTEGER PRIMARY KEY, exchange_order_id TEXT, initial_contracts INTEGER,
+  filled_contracts INTEGER NOT NULL DEFAULT 0, remaining_contracts INTEGER,
+  avg_fill_price_usd REAL, fees_usd REAL, exchange_status TEXT, fill_basis TEXT,
+  exit_order_id TEXT, exit_requested_contracts INTEGER,
+  exit_filled_contracts INTEGER NOT NULL DEFAULT 0, exit_avg_price_usd REAL,
+  exit_fees_usd REAL, exit_status TEXT, exit_realized_usd REAL, updated_at REAL);
 CREATE TABLE IF NOT EXISTS ledger (
   seq INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL NOT NULL, kind TEXT NOT NULL,
   payload TEXT NOT NULL, prev_hash TEXT NOT NULL, entry_hash TEXT NOT NULL UNIQUE);
@@ -139,6 +146,9 @@ CREATE INDEX IF NOT EXISTS idx_resolutions_result ON market_resolutions(result);
 OPEN_TRADE_STATUSES: tuple[str, ...] = (
     "pending", "accepted", "open", "resting", "matched", "executed",
     "filled", "placed", "placed_local",
+    # Session arena/d141beb3: partial fills hold real exposure; an exit order
+    # in flight keeps the position open until the sell is confirmed.
+    "partially_filled", "partial_canceled", "exit_pending",
 )
 CLOSED_TRADE_STATUSES: tuple[str, ...] = ("closed", "settled", "cancelled", "rejected", "expired")
 

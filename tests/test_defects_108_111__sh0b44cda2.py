@@ -86,8 +86,10 @@ def test_settle_only_if_sent_blocks_local_only_live_row(tmp_path):
 
 
 def test_sent_live_and_mock_rows_still_settle(tmp_path):
+    # Session arena/d141beb3: a CONFIRMED fill is required. A resting order
+    # with a sent id but no fills must not settle (see the unconfirmed test).
     conn, tid = _settled_trade_fixture(
-        tmp_path, source="kalshi_demo", status="resting", order_id="abc-123")
+        tmp_path, source="kalshi_demo", status="executed", order_id="abc-123")
     out = settle_ready_trades(conn)
     assert [o["outcome"] for o in out] == ["win"]
     conn2, tid2 = _settled_trade_fixture(

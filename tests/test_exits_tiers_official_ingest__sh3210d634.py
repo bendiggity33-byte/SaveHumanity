@@ -140,7 +140,10 @@ def test_apply_exit_live_sell_via_mock_and_failure_keeps_open(tmp_path):
     dec = evaluate_exit(entry_price=0.40, current_price=0.72, model_prob_now=0.80, cfg=CFG)
     client = KalshiClient(transport=MockKalshiTransport())
     applied = apply_exit(conn, trade, dec, current_held_price=0.72, client=client, mode="live")
-    assert applied["action"] == "EXIT"
+    # Session arena/d141beb3: the mock sell is ACCEPTED ('resting', no fills),
+    # so it is a submitted exit, NOT a realized one, until a fill is confirmed.
+    assert applied["action"] == "EXIT_SUBMITTED"
+    assert conn.execute("SELECT status, pnl_usd FROM trades WHERE id=?", (tid,)).fetchone()[0] == "exit_pending"
     sells = [json.loads(b.decode()) for (_m, _u, _h, b) in client.transport.calls if b]
     # CreateOrder V2 (session sh98297a21): legacy action/side body removed by
     # Kalshi June 2026 — sell YES is book side "ask" at a dollar-string price.
@@ -248,7 +251,8 @@ def test_fetch_official_nba_offline_fetcher(tmp_path):
 # ---------------------------------------------------------------- settlement
 def test_totals_settlement_over_loses_below_line(tmp_path):
     conn = dbmod.connect(tmp_path / "x.db")
-    _open_trade(conn, tmp_path, ticker="KXTOT-1", entry=0.50, contracts=10,
+    # status="executed": settlement requires a CONFIRMED fill (session d141beb3)
+    _open_trade(conn, tmp_path, ticker="KXTOT-1", entry=0.50, contracts=10, status="executed",
                 kind="total", line=219.5, side_team="over", final_verified=True, game_id="GT")
     out = settle_ready_trades(conn)
     assert len(out) == 1 and out[0]["outcome"] == "loss"  # 110+100=210 < 219.5: over loses
@@ -257,21 +261,21 @@ def test_totals_settlement_over_loses_below_line(tmp_path):
 
 def test_totals_over_actually_wins_and_push_waits(tmp_path):
     conn = dbmod.connect(tmp_path / "x.db")
-    _open_trade(conn, tmp_path, ticker="KXTOT-2", entry=0.50, contracts=10,
+    _open_trade(conn, tmp_path, ticker="KXTOT-2", entry=0.50, contracts=10, status="executed",
                 kind="total", line=209.5, side_team="over", final_verified=True, game_id="GT2")
     out = settle_ready_trades(conn)
     assert out and out[0]["outcome"] == "win"  # 210 > 209.5
     conn.close()
 
     conn = dbmod.connect(tmp_path / "z.db")
-    _open_trade(conn, tmp_path, ticker="KXTOT-3", entry=0.50, contracts=10,
+    _open_trade(conn, tmp_path, ticker="KXTOT-3", entry=0.50, contracts=10, status="executed",
                 kind="total", line=210.0, side_team="over", final_verified=True, game_id="GT3")
     assert settle_ready_trades(conn) == []  # push: stays open, never guessed
     conn.close()
 
 def test_prop_settlement_requires_verified_boxscore(tmp_path):
     conn = dbmod.connect(tmp_path / "x.db")
-    _open_trade(conn, tmp_path, ticker="KXPROP-1", entry=0.51, contracts=10,
+    _open_trade(conn, tmp_path, ticker="KXPROP-1", entry=0.51, contracts=10, status="executed",
                 kind="player_prop", line=24.5, side_team="NBA-1628369",
                 final_verified=True, game_id="GP1")
     # unverified box score must NOT settle

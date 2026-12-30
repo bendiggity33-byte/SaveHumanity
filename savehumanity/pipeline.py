@@ -28,6 +28,8 @@ from .db import (connect, log_limitation, rows)
 from .estimators import (estimator_a, estimator_c_winpct_logit,
                           luck_zscore, rest_profile, three_way_disagreement)
 from .ledger import append_entry, publish_pick_hash, verify_chain
+from .order_lifecycle import (CANCELED, REJECTED, normalize_order, record_placement,
+                              target_status)
 from .market_slate import SLATE_SOURCE
 from .simulation import blend_with_market, simulate_game
 from .staking import (client_order_id, confidence_tier_units,
@@ -773,6 +775,7 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
         return  # duplicate prevented
     placed_at = time.time()
     order_resp, status, kalshi_oid = {}, "placed_local", None
+    placement_norm = None
     if mode == "live" and kalshi_client is not None:
         # ORDER_ATTEMPT is recorded BEFORE the request, so the audit trail shows every send.
         append_entry(conn, "order_attempt", {"ticker": ticker, "signal_id": sid, "side": side,
@@ -786,9 +789,11 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
             kalshi_oid = order.get("order_id")
             if not kalshi_oid:
                 raise ValueError("demo order response did not include an order_id")
-            status = order.get("status") or "resting"
-            if status in {"rejected", "cancelled", "expired"}:
-                raise ValueError(f"demo order was not accepted: {status}")
+            # Session arena/d141beb3: the stored state is the exchange's state
+            # as reported at placement (resting / partially_filled / executed /
+            # canceled / rejected) with CONFIRMED fills, never an assumed fill.
+            placement_norm = normalize_order(order, contracts)
+            status = target_status(placement_norm)
         except Exception as e:
             from .kalshi_client import GeoRestrictedError
             if isinstance(e, GeoRestrictedError) or getattr(e, "status", None) == 403:
@@ -809,18 +814,30 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
             summary["errors"].append(f"order {ticker}: {e}")
             return
     mkt = conn.execute("SELECT category, league FROM markets WHERE ticker=?", (ticker,)).fetchone()
-    conn.execute("INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,strategy_id,"
-                 "category,league,status,entry_reason,placed_at,kalshi_order_id,source) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                 (sid, coid, ticker, side, contracts, limit_px, units, strategy_id,
-                  mkt["category"] if mkt else categorize_series(ticker, cfg),
-                  mkt["league"] if mkt else game["league"], status,
-                  f"gates {dec['n_pass']}/10; limit {plan['limit_cents']}c x {contracts} = "
-                  f"${plan['cost_usd']:.2f} (cap ${plan['stake_cap_usd']:.2f}); {reason}", placed_at, kalshi_oid,
-                  "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
+    unaccepted = bool(placement_norm is not None and status in (REJECTED, CANCELED)
+                      and placement_norm["filled_contracts"] == 0)
+    terminal_outcome = {REJECTED: "rejected", CANCELED: "unfilled_canceled"}.get(status) if unaccepted else None
+    cur = conn.execute("INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,strategy_id,"
+                       "category,league,status,entry_reason,placed_at,kalshi_order_id,source,outcome,pnl_usd,settled_at) "
+                       "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       (sid, coid, ticker, side, contracts, limit_px, units, strategy_id,
+                        mkt["category"] if mkt else categorize_series(ticker, cfg),
+                        mkt["league"] if mkt else game["league"], status,
+                        f"gates {dec['n_pass']}/10; limit {plan['limit_cents']}c x {contracts} = "
+                        f"${plan['cost_usd']:.2f} (cap ${plan['stake_cap_usd']:.2f}); {reason}", placed_at, kalshi_oid,
+                        "kalshi_demo" if mode == "live" else "mock_kalshi_demo",
+                        terminal_outcome, 0.0 if terminal_outcome else None, placed_at if terminal_outcome else None))
+    trade_id = cur.lastrowid
+    if placement_norm is not None:
+        record_placement(conn, trade_id, placement_norm, requested=contracts)
     conn.commit()
     append_entry(conn, "demo_order", {"ticker": ticker, "contracts": contracts, "price_usd": limit_px,
-                                      "cost_usd": plan["cost_usd"],
+                                      "cost_usd": plan["cost_usd"], "status": status,
+                                      "filled_contracts": placement_norm["filled_contracts"] if placement_norm else None,
                                       "client_order_id": coid, "kalshi_order_id": kalshi_oid})
+    if unaccepted:
+        summary["unaccepted"] = summary.get("unaccepted", 0) + 1
+        return  # recorded (audit + no retry under the same client_order_id), no bet
     summary["bets"] += 1
 
 

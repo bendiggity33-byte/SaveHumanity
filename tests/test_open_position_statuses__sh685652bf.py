@@ -67,10 +67,24 @@ def test_status_lists_are_disjoint_and_complete():
     assert open_status_sql().count("?") == len(OPEN_TRADE_STATUSES)
 
 
-@pytest.mark.parametrize("status", LIVE_STATUSES)
-def test_accepted_and_siblings_are_settled_and_counted(conn, status):
-    if status == "placed_local":
-        pytest.skip("placed_local = never sent to Kalshi; covered by test_unsent_position_never_settles (issue #109)")
+# Session arena/d141beb3: only CONFIRMED fills settle. 'executed'/'filled'
+# are full-fill statuses; the rest are unconfirmed (no fill quantity proven).
+CONFIRMED_FILL_STATUSES = ["executed", "filled"]
+UNCONFIRMED_STATUSES = ["pending", "accepted", "open", "resting", "matched", "placed"]
+
+
+@pytest.mark.parametrize("status", UNCONFIRMED_STATUSES)
+def test_unconfirmed_orders_count_as_exposure_but_never_settle(conn, status):
+    tid = _setup(conn, status)
+    assert _open_exposure(conn, Config()) == pytest.approx(10 * 0.60 / 1000.0), \
+        "an unclosed order must still count toward exposure"
+    assert settle_ready_trades(conn) == [], f"unconfirmed status {status} must never settle"
+    row = conn.execute("SELECT status,outcome,pnl_usd FROM trades WHERE id=?", (tid,)).fetchone()
+    assert row["status"] == status and row["pnl_usd"] is None
+
+
+@pytest.mark.parametrize("status", CONFIRMED_FILL_STATUSES)
+def test_confirmed_fill_statuses_are_settled_and_counted(conn, status):
     tid = _setup(conn, status)
     assert _open_exposure(conn, Config()) == pytest.approx(10 * 0.60 / 1000.0), \
         "an unclosed position must count toward exposure before it settles"
@@ -94,10 +108,10 @@ def test_terminal_statuses_are_never_resurrected(conn, status):
     assert evaluate_open_exits(conn, Config(), client=None, mode="live") == []
 
 
-def test_exit_engine_acts_on_an_accepted_position(conn):
-    """Hard stop: held-side price <= 50% of entry must fire even when the
-    exchange only ever answered 'accepted'."""
-    tid = _setup(conn, "accepted", gstatus="scheduled", verified=0, yes_ask=0.25)
+def test_exit_engine_acts_on_a_filled_position(conn):
+    """Hard stop: held-side price <= 50% of entry must fire on a confirmed
+    fill (session arena/d141beb3: an unfilled 'accepted' order is not held)."""
+    tid = _setup(conn, "executed", gstatus="scheduled", verified=0, yes_ask=0.25)
     out = evaluate_open_exits(conn, Config(), client=None, mode="live")
     reasons = [o for o in out if o.get("trade_id") == tid]
     assert reasons, f"accepted position skipped by the exiter: {out}"
@@ -107,7 +121,7 @@ def test_exit_engine_acts_on_an_accepted_position(conn):
 
 
 def test_reports_count_every_live_status(conn):
-    _setup(conn, "accepted")
+    _setup(conn, "executed")
     stats = _trade_stats(conn)
     assert stats["open"] == 1, "dashboard/report must show the position as open"
     settle_ready_trades(conn)
