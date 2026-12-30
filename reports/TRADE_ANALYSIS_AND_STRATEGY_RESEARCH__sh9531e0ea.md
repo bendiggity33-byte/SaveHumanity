@@ -1,11 +1,11 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2026-12-30T21:48:22.028894+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2026-12-30T22:30:44.634257+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
-- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3019020, 'balance_breakdown': [{'balance': '30098.2325', 'exchange_index')
-- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 0
+- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3021501, 'balance_breakdown': [{'balance': '30109.0425', 'exchange_index')
+- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 2
 - Candidates evaluated: 54; BET decisions: 0; demo orders placed: 0; rejections logged: 54
 - Open trades exit-evaluated: 10; settled this cycle: 0
 
@@ -393,7 +393,7 @@ _Generated 2026-12-30T21:48:22.028894+00:00 by `savehumanity/cycle__sh9531e0ea.p
 - `KXNBAGAME-26DEC31MIAOKC-MIA` — signal decision 'REJECT' is not BET
 - `KXNBAGAME-26DEC31MIAOKC-OKC` — signal decision 'REJECT' is not BET
 - `KXNBAGAME-26DEC30BOSCHI-BOS` — signal decision 'REJECT' is not BET
-- `KXNBAGAME-26DEC30BOSCHI-CHI` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]; duplicate open order/position on event; side flip refused (signal side=yes, model side=no)
+- `KXNBAGAME-26DEC30BOSCHI-CHI` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]; duplicate open order/position on event; side flip refused (signal side=yes, model side=no)
 - `KXNBAGAME-26DEC30PHIPHX-PHI` — signal decision 'REJECT' is not BET
 - `KXNBAGAME-26DEC30PHIPHX-PHX` — signal decision 'REJECT' is not BET
 - `KXNBAGAME-26DEC29LACIND-IND` — signal decision 'REJECT' is not BET
@@ -421,20 +421,21 @@ _Generated 2026-12-30T21:48:22.028894+00:00 by `savehumanity/cycle__sh9531e0ea.p
 
 | Ticker | Ticks | Span (s) | Price range $ |
 |---|---|---|---|
-| KXNFLGAME-27JAN03BUFMIA-MIA | 58 | 414512 | 0.02 |
-| KXBTCMAXH-BTC-26DEC2721-4970000 | 56 | 241328 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF10 | 56 | 241329 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF11 | 56 | 241329 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF14 | 56 | 241329 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF15 | 56 | 241329 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF18 | 56 | 241329 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF2 | 56 | 241329 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF21 | 56 | 241329 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF24 | 56 | 241329 | 0.0 |
+| KXNFLGAME-27JAN03BUFMIA-MIA | 59 | 421197 | 0.02 |
+| KXBTCMAXH-BTC-26DEC2721-4970000 | 57 | 246596 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF10 | 57 | 246596 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF11 | 57 | 246596 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF14 | 57 | 246596 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF15 | 57 | 246596 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF18 | 57 | 246596 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF2 | 57 | 246596 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF21 | 57 | 246596 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF24 | 57 | 246596 | 0.0 |
 
 ## Jumps >= $0.10 this cycle (news links)
 
-- No >= $0.10 moves between consecutive recorded ticks this cycle.
+- `KXUSDSGDAD-26DEC31-1.3010` +0.10 (0.405 -> 0.505): [market](https://kalshi.com/markets/kxusdsgdad-26dec31-1.3010) · [news search](https://news.google.com/search?q=Will+USD%2FSGD+be+above+1.3010+at+6%3A00+AM+Singapore+Standard+Time+on+January+1%2C+2027%3F+Kalshi+KXUSDSGDAD-26DEC31-1.3010)
+- `KXUSDSGDAH-26DEC302300-1.3030` +0.10 (0.405 -> 0.505): [market](https://kalshi.com/markets/kxusdsgdah-26dec302300-1.3030) · [news search](https://news.google.com/search?q=Will+USD%2FSGD+be+above+1.3030+at+6%3A00+PM+ET+on+December+30%2C+2026%3F+Kalshi+KXUSDSGDAH-26DEC302300-1.3030)
 
 ## Weather markets
 
