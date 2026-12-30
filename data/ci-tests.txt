@@ -1,130 +1,67 @@
 ........................................................................ [  3%]
-........................................................................ [  7%]
-........................................................................ [ 11%]
-........................................................................ [ 14%]
-........................................................................ [ 18%]
-........................................................................ [ 22%]
-........................................................................ [ 25%]
-........................................................................ [ 29%]
-........................................................................ [ 33%]
-........................................................................ [ 36%]
-........................................................................ [ 40%]
+........................................................................ [  6%]
+........................................................................ [ 10%]
+........................................................................ [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 24%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 41%]
 ........................................................................ [ 44%]
-...........................s............................................ [ 47%]
+........................................................................ [ 48%]
 ........................................................................ [ 51%]
 ........................................................................ [ 55%]
 ........................................................................ [ 58%]
-........................................................................ [ 62%]
-........................................................................ [ 66%]
-........................................................................ [ 69%]
-........................................................................ [ 73%]
-..............................FFFFFFFF.................................. [ 77%]
-........................................................................ [ 80%]
-....................................x................................... [ 84%]
-........................................................................ [ 88%]
-........................................................................ [ 91%]
-........................F............................................... [ 95%]
-........................................................................ [ 99%]
-...........FF....                                                        [100%]
+........................................................................ [ 61%]
+........................................................................ [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+.......................................................FF............... [ 75%]
+........................................................................ [ 79%]
+.............................................................x.......... [ 82%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+.....................................................F.................. [ 92%]
+........................................................................ [ 96%]
+......................................................................FF [ 99%]
+....                                                                     [100%]
 =================================== FAILURES ===================================
-_____________ CommittedDatabaseInvariants.test_all_settled_ladder ______________
+__________ ProductionArtifactConsistency.test_check_entrypoint_passes __________
 
-self = <test_roi_rank__sh6cae3694.CommittedDatabaseInvariants testMethod=test_all_settled_ladder>
-
-    def test_all_settled_ladder(self):
-        al = self.payload["headline"]["all_settled_ladder"]
->       self.assertEqual(al["staked"], 24)
-E       AssertionError: 43 != 24
-
-tests/test_roi_rank__sh6cae3694.py:146: AssertionError
-___________ CommittedDatabaseInvariants.test_check_entrypoint_passes ___________
-
-self = <test_roi_rank__sh6cae3694.CommittedDatabaseInvariants testMethod=test_check_entrypoint_passes>
+self = <test_roi_rank__sh6cae3694.ProductionArtifactConsistency testMethod=test_check_entrypoint_passes>
 
     def test_check_entrypoint_passes(self):
         rc = roi_rank.main(["--check"])
 >       self.assertEqual(rc, 0)
 E       AssertionError: 1 != 0
 
-tests/test_roi_rank__sh6cae3694.py:165: AssertionError
+tests/test_roi_rank__sh6cae3694.py:244: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-db sha256    : ef3dff30b9bfce6f6d21ca01c25a934fa9758ac04d3fc48589fd409aef857728
-finals sha256: 72295fc67b2dcdd3faff0c9223441d2748d7089e1231e5a7621993f3b39dbb1f
-payload sha256 (numbers only): d281820676fe47a00f0401a5fad532867cb206136332791b047ab4bc08afc00f
+db sha256    : 461eb0e2ff5b1a2bc397215747bfaadd588288875add23195653b36f276b8fb6
+finals sha256: ab1e5d6a51c549dfb91cdf12e5f19dd8bb27d66e4d11b7e783f6d2e1d4b00bfa
+payload sha256 (numbers only): a8d314437f75c1f98168e8b91f6caa5b513d7e6a674402a812a30203fe80f7d7
 REPRODUCE FAILED:
-  - payload sha256 mismatch: committed 16c3af419b19a8c21f7866a675d318a3ded5a09d456c756e36cf21028718f4f4 != recomputed d281820676fe47a00f0401a5fad532867cb206136332791b047ab4bc08afc00f
+  - payload sha256 mismatch: committed 4ca3974b6aa620e1dcd3a72de27d7d1ea4c86f37940537762fadd158fbbae6a9 != recomputed a8d314437f75c1f98168e8b91f6caa5b513d7e6a674402a812a30203fe80f7d7
   - Markdown mismatch: /home/runner/work/SaveHumanity/SaveHumanity/reports/ROI_ANALYSIS.md
 Regenerate with `python3 -m savehumanity.roi_rank__sh6cae3694` and commit the refreshed artifacts in the same change.
-_____ CommittedDatabaseInvariants.test_committed_artifacts_match_recompute _____
+____ ProductionArtifactConsistency.test_committed_artifacts_match_recompute ____
 
-self = <test_roi_rank__sh6cae3694.CommittedDatabaseInvariants testMethod=test_committed_artifacts_match_recompute>
+self = <test_roi_rank__sh6cae3694.ProductionArtifactConsistency testMethod=test_committed_artifacts_match_recompute>
 
     def test_committed_artifacts_match_recompute(self):
-        committed = json.loads((ROOT / "data" / "roi_rankings__sh6cae3694.json")
-                               .read_text(encoding="utf-8"))
->       self.assertEqual(committed["payload_sha256"],
+>       self.assertEqual(self.committed["payload_sha256"],
                          self.payload["payload_sha256"],
                          "DB or code drift — run `python3 -m savehumanity.roi_rank__sh6cae3694` "
-                         "and commit the refreshed artifacts in the same change.")
-E       AssertionError: '16c3af419b19a8c21f7866a675d318a3ded5a09d456c756e36cf21028718f4f4' != 'd281820676fe47a00f0401a5fad532867cb206136332791b047ab4bc08afc00f'
-E       - 16c3af419b19a8c21f7866a675d318a3ded5a09d456c756e36cf21028718f4f4
-E       + d281820676fe47a00f0401a5fad532867cb206136332791b047ab4bc08afc00f
-E        : DB or code drift — run `python3 -m savehumanity.roi_rank__sh6cae3694` and commit the refreshed artifacts in the same change.
+                         "and commit the regenerated artifacts in the same change.")
+E       AssertionError: '4ca3974b6aa620e1dcd3a72de27d7d1ea4c86f37940537762fadd158fbbae6a9' != 'a8d314437f75c1f98168e8b91f6caa5b513d7e6a674402a812a30203fe80f7d7'
+E       - 4ca3974b6aa620e1dcd3a72de27d7d1ea4c86f37940537762fadd158fbbae6a9
+E       + a8d314437f75c1f98168e8b91f6caa5b513d7e6a674402a812a30203fe80f7d7
+E        : DB or code drift — run `python3 -m savehumanity.roi_rank__sh6cae3694` and commit the regenerated artifacts in the same change.
 
-tests/test_roi_rank__sh6cae3694.py:158: AssertionError
-___________________ CommittedDatabaseInvariants.test_counts ____________________
-
-self = <test_roi_rank__sh6cae3694.CommittedDatabaseInvariants testMethod=test_counts>
-
-    def test_counts(self):
-        c = self.payload["counts"]
-        self.assertEqual(c["signals_total"], 351)
->       self.assertEqual(c["settled"], 63)
-E       AssertionError: 141 != 63
-
-tests/test_roi_rank__sh6cae3694.py:130: AssertionError
-__________ CommittedDatabaseInvariants.test_csv_has_all_settled_rows ___________
-
-self = <test_roi_rank__sh6cae3694.CommittedDatabaseInvariants testMethod=test_csv_has_all_settled_rows>
-
-    def test_csv_has_all_settled_rows(self):
-        committed = json.loads((ROOT / "data" / "roi_rankings__sh6cae3694.json")
-                               .read_text(encoding="utf-8"))
->       self.assertEqual(len(committed["settled_signals"]), 63)
-E       AssertionError: 141 != 63
-
-tests/test_roi_rank__sh6cae3694.py:170: AssertionError
-__________ CommittedDatabaseInvariants.test_grid_guardrails_unchanged __________
-
-self = <test_roi_rank__sh6cae3694.CommittedDatabaseInvariants testMethod=test_grid_guardrails_unchanged>
-
-    def test_grid_guardrails_unchanged(self):
-        g = self.payload["gate_grid"]
-        self.assertEqual(g["n_configs"], 144)
-        self.assertEqual(g["n_stable"], 0)
->       self.assertEqual(g["n_bonferroni_significant"], 0)
-E       AssertionError: 24 != 0
-
-tests/test_roi_rank__sh6cae3694.py:153: AssertionError
-_______________ CommittedDatabaseInvariants.test_settled_spread ________________
-
-self = <test_roi_rank__sh6cae3694.CommittedDatabaseInvariants testMethod=test_settled_spread>
-
-    def test_settled_spread(self):
->       self.assertEqual(self.payload["distinct_settled_games"], 16)
-E       AssertionError: 24 != 16
-
-tests/test_roi_rank__sh6cae3694.py:134: AssertionError
-______ CommittedDatabaseInvariants.test_stored_bet_matches_frozen_replay _______
-
-self = <test_roi_rank__sh6cae3694.CommittedDatabaseInvariants testMethod=test_stored_bet_matches_frozen_replay>
-
-    def test_stored_bet_matches_frozen_replay(self):
-        sb = self.payload["headline"]["stored_bet"]
->       self.assertEqual(sb["staked"], 12)
-E       AssertionError: 18 != 12
-
-tests/test_roi_rank__sh6cae3694.py:140: AssertionError
+tests/test_roi_rank__sh6cae3694.py:237: AssertionError
 ________________________ test_post_to_read_host_refused ________________________
 
     def test_post_to_read_host_refused():
@@ -260,17 +197,11 @@ E       ModuleNotFoundError: No module named 'websockets'
 
 tests/test_ws_tracker_ad912669__1afeb983e02f.py:130: ModuleNotFoundError
 =========================== short test summary info ============================
-FAILED tests/test_roi_rank__sh6cae3694.py::CommittedDatabaseInvariants::test_all_settled_ladder - AssertionError: 43 != 24
-FAILED tests/test_roi_rank__sh6cae3694.py::CommittedDatabaseInvariants::test_check_entrypoint_passes - AssertionError: 1 != 0
-FAILED tests/test_roi_rank__sh6cae3694.py::CommittedDatabaseInvariants::test_committed_artifacts_match_recompute - AssertionError: '16c3af419b19a8c21f7866a675d318a3ded5a09d456c756e36cf21028718f4f4' != 'd281820676fe47a00f0401a5fad532867cb206136332791b047ab4bc08afc00f'
-- 16c3af419b19a8c21f7866a675d318a3ded5a09d456c756e36cf21028718f4f4
-+ d281820676fe47a00f0401a5fad532867cb206136332791b047ab4bc08afc00f
- : DB or code drift — run `python3 -m savehumanity.roi_rank__sh6cae3694` and commit the refreshed artifacts in the same change.
-FAILED tests/test_roi_rank__sh6cae3694.py::CommittedDatabaseInvariants::test_counts - AssertionError: 141 != 63
-FAILED tests/test_roi_rank__sh6cae3694.py::CommittedDatabaseInvariants::test_csv_has_all_settled_rows - AssertionError: 141 != 63
-FAILED tests/test_roi_rank__sh6cae3694.py::CommittedDatabaseInvariants::test_grid_guardrails_unchanged - AssertionError: 24 != 0
-FAILED tests/test_roi_rank__sh6cae3694.py::CommittedDatabaseInvariants::test_settled_spread - AssertionError: 24 != 16
-FAILED tests/test_roi_rank__sh6cae3694.py::CommittedDatabaseInvariants::test_stored_bet_matches_frozen_replay - AssertionError: 18 != 12
+FAILED tests/test_roi_rank__sh6cae3694.py::ProductionArtifactConsistency::test_check_entrypoint_passes - AssertionError: 1 != 0
+FAILED tests/test_roi_rank__sh6cae3694.py::ProductionArtifactConsistency::test_committed_artifacts_match_recompute - AssertionError: '4ca3974b6aa620e1dcd3a72de27d7d1ea4c86f37940537762fadd158fbbae6a9' != 'a8d314437f75c1f98168e8b91f6caa5b513d7e6a674402a812a30203fe80f7d7'
+- 4ca3974b6aa620e1dcd3a72de27d7d1ea4c86f37940537762fadd158fbbae6a9
++ a8d314437f75c1f98168e8b91f6caa5b513d7e6a674402a812a30203fe80f7d7
+ : DB or code drift — run `python3 -m savehumanity.roi_rank__sh6cae3694` and commit the regenerated artifacts in the same change.
 FAILED tests/test_src_read_routing__sh73ffd36c.py::test_post_to_read_host_refused - RuntimeError: requests library required for live demo calls
 FAILED tests/test_ws_tracker_ad912669__1afeb983e02f.py::test_stream_captures_raw_frames_and_persists_them - ModuleNotFoundError: No module named 'websockets'
 FAILED tests/test_ws_tracker_ad912669__1afeb983e02f.py::test_sequence_gap_is_flagged_without_dropping_the_frame - ModuleNotFoundError: No module named 'websockets'
