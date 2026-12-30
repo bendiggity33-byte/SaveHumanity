@@ -33,4 +33,4 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add data/prices data/processed reports dashboard data/finals data/injuries || true
           git diff --cached --quiet || git commit -m "collect: price-time snapshot $(date -u +%FT%TZ) [skip ci]"
-          git push || true
+          if ! git push; then echo "::error::push failed — run data exists only in this run; investigate"; exit 1; fi

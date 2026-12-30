@@ -38,7 +38,7 @@ jobs:
 
       - name: Re-cut official inputs and replay the hypothesis
         run: |
-          python scripts/h15856c230f3__refresh_official.py || true
+          python scripts/h15856c230f3__refresh_official.py   # unmasked (P4): a failing cycle must fail the step
           python scripts/h7d6de3ea1a5__run_pipeline.py --sims 12000 --no-trades
 
       - name: Research notes snapshot

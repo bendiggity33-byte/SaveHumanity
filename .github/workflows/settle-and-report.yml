@@ -27,7 +27,7 @@ jobs:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
-          python -m savehumanity.pipeline --mode live > /tmp/settle-summary.json || true
+          python -m savehumanity.pipeline --mode live > /tmp/settle-summary.json  # unmasked (P4)
           python - << 'PYEOF'
           import json
           from savehumanity.db import connect

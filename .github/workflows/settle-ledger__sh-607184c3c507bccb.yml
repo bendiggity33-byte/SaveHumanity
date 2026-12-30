@@ -28,7 +28,7 @@ jobs:
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           python -m sh8c4f2a9e1b7d6c.cli settle
-          python run-cycle__sh-01c313618e7ea4c5.py --offline || true
+          python run-cycle__sh-01c313618e7ea4c5.py --offline   # unmasked (P4): a failing cycle must fail the step
       - name: Commit settlements
         run: |
           git config user.name "savehumanity-bot"

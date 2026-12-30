@@ -36,7 +36,7 @@ jobs:
         run: |
           Y=$(date -u -d yesterday +%Y%m%d); T=$(date -u +%Y%m%d)
           for D in $Y $T; do for S in NBA NFL NCAAF MBB WBB; do
-            python3 -m savehumanity.arena_d6aa.cli refresh-feeds --sport $S --date $D || true
+            python3 -m savehumanity.arena_d6aa.cli refresh-feeds --sport $S --date $D   # unmasked (P4): a failing cycle must fail the step
           done; done
       - name: Collect Kalshi demo market prices (price-time ticks)
         env:
@@ -44,7 +44,7 @@ jobs:
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           for SER in KXNBAGAME KXNFLGAME KXNCAAFGAME KXBTCD KXETHD; do
-            python3 -m savehumanity.arena_d6aa.cli markets --series $SER --limit 100 || true
+            python3 -m savehumanity.arena_d6aa.cli markets --series $SER --limit 100   # unmasked (P4): a failing cycle must fail the step
           done
       - name: Live slate — simulate, gate, (optionally execute on demo)
         env:
@@ -52,17 +52,17 @@ jobs:
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
         run: |
           if [ "${{ inputs.execute }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
-            python3 -m savehumanity.arena_d6aa.cli live-slate --execute || true
+            python3 -m savehumanity.arena_d6aa.cli live-slate --execute   # unmasked (P4): a failing cycle must fail the step
           else
-            python3 -m savehumanity.arena_d6aa.cli live-slate || true
+            python3 -m savehumanity.arena_d6aa.cli live-slate   # unmasked (P4): a failing cycle must fail the step
           fi
       - name: Settle from verified finals only
-        run: python3 -m savehumanity.arena_d6aa.cli settle || true
+        run: python3 -m savehumanity.arena_d6aa.cli settle  # unmasked (P4)
       - name: Rebuild report + dashboard + master links + ledger verify
         run: |
-          python3 -m savehumanity.arena_d6aa.cli report || true
-          python3 -m savehumanity.arena_d6aa.cli master-links || true
-          python3 -m savehumanity.arena_d6aa.cli verify-ledger || true
+          python3 -m savehumanity.arena_d6aa.cli report   # unmasked (P4): a failing cycle must fail the step
+          python3 -m savehumanity.arena_d6aa.cli master-links   # unmasked (P4): a failing cycle must fail the step
+          python3 -m savehumanity.arena_d6aa.cli verify-ledger   # unmasked (P4): a failing cycle must fail the step
       - name: Commit refreshed data/report/dashboard
         run: |
           git config user.name "savehumanity-actions[bot]"

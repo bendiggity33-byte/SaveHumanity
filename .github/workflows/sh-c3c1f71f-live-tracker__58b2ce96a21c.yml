@@ -41,9 +41,9 @@ jobs:
             BACKEND=mock
             echo "::warning::Secrets absent — tracker sweep runs on the mock exchange and is clearly stamped."
           fi
-          python -m sh_c3c1f71f cycle --backend "$BACKEND" || true
-          python -m sh_c3c1f71f settle --backend "$BACKEND" || true
-          python -m sh_c3c1f71f report --backend "$BACKEND" || true
+          python -m sh_c3c1f71f cycle --backend "$BACKEND"   # unmasked (P4): a failing cycle must fail the step
+          python -m sh_c3c1f71f settle --backend "$BACKEND"   # unmasked (P4): a failing cycle must fail the step
+          python -m sh_c3c1f71f report --backend "$BACKEND"   # unmasked (P4): a failing cycle must fail the step
       - name: Commit tracking series, settlements, reports
         run: |
           git config user.name "sh-c3c1f71f-agent"

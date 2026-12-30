@@ -32,4 +32,4 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add reports/kalshi_auth_check_latest.json || true
           git diff --cached --quiet || git commit -m "auth-check: demo read-only status [skip ci]"
-          git push || true
+          if ! git push; then echo "::error::push failed — run data exists only in this run; investigate"; exit 1; fi
