@@ -343,7 +343,19 @@ def build_report(db_path: str | Path, *, generated_at: str | None = None) -> dic
             if status == "settled" and outcome in ("win", "loss"):
                 won = outcome == "win"
                 actual_gross = settlement_pnl(price, filled, won)
+                # v2 columns carry the stored gross/fee decomposition
+                # (authoritative when present — the settler wrote it at
+                # settlement time); the recomputed estimate above is the
+                # fallback for legacy rows written before the columns.
+                if t.get("gross_pnl_usd") is not None:
+                    actual_gross = float(t["gross_pnl_usd"])
+            elif t.get("gross_pnl_usd") is not None:
+                # v2 closed row: gross stored explicitly; pnl_usd is NET.
+                actual_gross = float(t["gross_pnl_usd"])
+                won = actual_gross > 0 if status == "closed" else None
             elif t.get("pnl_usd") is not None:
+                # Legacy closed row (pre-v2): pnl_usd was written GROSS by
+                # the pre-2026-12-30 exit path, so it is the gross figure.
                 actual_gross = float(t["pnl_usd"])
                 won = actual_gross > 0 if status == "closed" else None
                 if status == "settled" and outcome in ("win", "loss"):
@@ -353,10 +365,16 @@ def build_report(db_path: str | Path, *, generated_at: str | None = None) -> dic
         entry_fee = None
         exit_fee = None
         if filled > 0 and actual_gross is not None:
-            entry_fee = float(t["entry_fee_usd"]) if t.get("entry_fee_usd") is not None \
-                else taker_fee_estimate(price, filled)
-            if status == "closed" and exit_payload and exit_payload.get("exit_price") is not None:
-                exit_fee = taker_fee_estimate(float(exit_payload["exit_price"]), filled)
+            if t.get("fees_usd") is not None:
+                # Stored whole-trade fee (entry+exit for closes, settlement
+                # taker fee for expires) — never re-estimated on top.
+                entry_fee = float(t["fees_usd"])
+                exit_fee = 0.0
+            else:
+                entry_fee = float(t["entry_fee_usd"]) if t.get("entry_fee_usd") is not None \
+                    else taker_fee_estimate(price, filled)
+                if status == "closed" and exit_payload and exit_payload.get("exit_price") is not None:
+                    exit_fee = taker_fee_estimate(float(exit_payload["exit_price"]), filled)
         fees = (entry_fee or 0.0) + (exit_fee or 0.0) if actual_gross is not None else 0.0
         trade_recs.append({
             "trade_id": t["id"], "ticker": t.get("ticker"),

@@ -321,7 +321,7 @@ def test_settlement_reconcile_resolved_markets_and_weather(tmp_path):
     conn.commit()
     out = reconcile_resolved_markets(conn, settle_weather=True)
     assert len(out["weather_settled"]) == 1
-    assert out["weather_settled"][0]["pnl_usd"] == pytest.approx(6.0)
+    assert out["weather_settled"][0]["pnl_usd"] == pytest.approx(5.83)  # NET of taker fee (arena/0b42067a): gross 6.0 - 0.168, stored 2dp
     conn.close()
 
 

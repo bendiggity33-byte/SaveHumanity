@@ -1,6 +1,6 @@
 # SaveHumanity authoritative ROI — actual vs counterfactual (never blended)
 
-Generated: `2026-12-30T16:18:20.003546+00:00` · DB sha256 `fb58ff409023e507ae4011bae70933f8448de2b81178aa1e387708b8d36b1652` · fill columns present: **False**
+Generated: `2026-12-30T16:34:23.579063+00:00` · DB sha256 `fb58ff409023e507ae4011bae70933f8448de2b81178aa1e387708b8d36b1652` · fill columns present: **False**
 
 > ⚠️ DB predates filled_contracts/fill-price/fee columns: fills for legacy executed/filled/settled/closed rows are INFERRED from status (basis flagged per trade); unfilled statuses count as zero fills.
 

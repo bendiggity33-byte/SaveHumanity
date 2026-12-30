@@ -88,7 +88,7 @@ def test_filled_statuses_settle_and_count(conn, status):
     assert [s["trade_id"] for s in settled] == [tid], f"status {status} was skipped by settlement"
     row = conn.execute("SELECT status,outcome,pnl_usd FROM trades WHERE id=?", (tid,)).fetchone()
     assert row["status"] == "settled" and row["outcome"] == "win"
-    assert row["pnl_usd"] == pytest.approx(10 * (1.0 - 0.60))
+    assert row["pnl_usd"] == pytest.approx(3.83)  # NET: 10*(1-.6) - taker fee 0.168 (arena/0b42067a)
     # settled => no longer exposure, and settlement is idempotent (no dupes)
     assert _open_exposure(conn, Config()) == pytest.approx(0.0)
     assert settle_ready_trades(conn) == []
@@ -121,7 +121,7 @@ def test_partial_fill_settles_only_the_filled_quantity(conn):
     assert len(settled) == 1
     assert settled[0]["filled_contracts"] == 4 and settled[0]["ordered_contracts"] == 10
     row = conn.execute("SELECT pnl_usd FROM trades WHERE id=?", (tid,)).fetchone()
-    assert row["pnl_usd"] == pytest.approx(4 * (1.0 - 0.60))  # NOT 10 contracts
+    assert row["pnl_usd"] == pytest.approx(1.53)  # NET: 4*(1-0.60) - 0.0672 taker fee — NOT 10 contracts
 
 
 @pytest.mark.parametrize("status", ["settled", "closed", "cancelled", "canceled", "rejected", "expired"])
@@ -161,4 +161,4 @@ def test_reports_count_every_live_status(conn):
     settle_ready_trades(conn)
     stats = _trade_stats(conn)
     assert stats["open"] == 0 and stats["settled"] == 1
-    assert stats["pnl"] == pytest.approx(4.0)
+    assert stats["pnl"] == pytest.approx(3.83)  # NET of taker fee (arena/0b42067a)

@@ -607,13 +607,13 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
                        "no signal emitted", "refresh the team-ratings feed", status="open")
         return
 
-    # Priority 4: per-event derived seed (independent MC stream per event,
+    # Priority 4/7: per-event seed (independent MC stream per event,
     # reproducible from cfg.rng_seed + event identity) — not one shared
     # stream replayed for every slate game.
-    from .simulation import derived_seed as _derived_seed
+    from .simulation import event_seed as _event_seed
     sim = simulate_margin_mc(home_ratings, away_ratings, game["league"],
                              n_sims=cfg.n_simulations,
-                             seed=_derived_seed(cfg.rng_seed, game["league"], game["game_id"]))
+                             seed=_event_seed(cfg.rng_seed, game["game_id"]))
     p_a = sim["p_home_model"]  # Estimator A: P(team wins); team is the "home" slot here
     # Estimator B (v2): win/loss record only — independent of the market AND
     # of estimator A's point-differential input. Headline disagreement is
@@ -690,11 +690,30 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
               f"neutral-venue slate (HCA=0); "
               + ("ratings verified" if ratings_ok else "ratings unverified")
               + ("" if closes is None else f"; closes in {max(0, int(closes - time.time()))}s"))
-    cur = conn.execute(
-        "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
-        "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        (time.time(), game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_final, p_market_opp,
-         ask, ev, units, dec["decision"], reason, time.time()))
+    # Probability bases (arena/0b42067a): model_prob keeps the legacy
+    # decision probability (market-anchored blend); the INDEPENDENT
+    # pre-market probability and estimators A/B are stored separately
+    # under explicit names with probability_basis='market_anchored_blend'
+    # (or 'independent_simulation' when no opposite-leg quote exists and
+    # p_final == p_model).
+    _basis = "market_anchored_blend" if p_market_opp is not None else "independent_simulation"
+    _sig_cols = {r[1] for r in conn.execute("PRAGMA table_info(signals)")}
+    if "probability_basis" in _sig_cols:
+        cur = conn.execute(
+            "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
+            "ev_per_contract,units,decision,decision_reason,created_at,"
+            "independent_model_prob,estimator_a_prob,estimator_b_prob,estimator_c_prob,"
+            "market_anchored_prob,probability_basis) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (time.time(), game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_final, p_market_opp,
+             ask, ev, units, dec["decision"], reason, time.time(),
+             p_model, p_a, p_b, None,
+             p_final if _basis == "market_anchored_blend" else None, _basis))
+    else:  # pre-v2 DB without migration (defensive)
+        cur = conn.execute(
+            "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
+            "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (time.time(), game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_final, p_market_opp,
+             ask, ev, units, dec["decision"], reason, time.time()))
     sid = cur.lastrowid
     for g in gates:
         conn.execute("INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail) "

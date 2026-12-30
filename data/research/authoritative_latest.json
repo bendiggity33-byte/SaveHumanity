@@ -1,0 +1,2525 @@
+{
+  "actual_demo_account": {
+    "actual_demo": {
+      "by_category": {
+        "NBA": {
+          "cost_incl_fees_usd": 15.4321,
+          "n": 5,
+          "net_pnl_usd": 5.2279,
+          "roi_net": 0.3388,
+          "win_rate": 0.0,
+          "wins": 0
+        }
+      },
+      "by_strategy": {
+        "SH-9531E0EA-integrated-cycle-v1": {
+          "cost_incl_fees_usd": 5.1976,
+          "n": 2,
+          "net_pnl_usd": -2.6476,
+          "roi_net": -0.5094,
+          "win_rate": 0.0,
+          "wins": 0
+        },
+        "SH-STRAT-005-market-slate-neutral-fullgame-v1": {
+          "cost_incl_fees_usd": 5.1115,
+          "n": 2,
+          "net_pnl_usd": -0.8615,
+          "roi_net": -0.1685,
+          "win_rate": 0.0,
+          "wins": 0
+        },
+        "SH-STRAT-005-market-slate-neutral-fullgame-v2": {
+          "cost_incl_fees_usd": 5.123,
+          "n": 1,
+          "net_pnl_usd": 8.737,
+          "roi_net": 1.7054,
+          "win_rate": 0.0,
+          "wins": 0
+        }
+      },
+      "confirmed_fill_trades": 0,
+      "cost_incl_fees_usd": 15.43,
+      "fees_usd": 0.7221,
+      "gross_pnl_usd": 5.95,
+      "max_drawdown_usd": 2.65,
+      "n_trades": 5,
+      "n_unique_tickers": 5,
+      "net_pnl_usd": 5.23,
+      "order_id_only_trades": 5,
+      "roi_net": 0.3388,
+      "win_rate": 0.0
+    },
+    "method": "source='kalshi_demo' only; pnl NET of published taker fee (legacy gross rows restated by recomputation, flagged in reconciliation); cost basis includes fees; mock rows are a separate book and never enter actual ROI.",
+    "mock_book_NOT_actual": {
+      "by_category": {},
+      "by_strategy": {},
+      "cost_incl_fees_usd": 0.0,
+      "fees_usd": 0.0,
+      "gross_pnl_usd": 0.0,
+      "max_drawdown_usd": 0.0,
+      "n_trades": 0,
+      "n_unique_tickers": 0,
+      "net_pnl_usd": 0.0,
+      "roi_net": null,
+      "win_rate": null
+    },
+    "open_positions": {
+      "confirmed_fill": 17,
+      "exposure_usd_at_limit_price": 92.22,
+      "n": 27,
+      "working_orders_no_fill_evidence": 10
+    },
+    "reconciliation": {
+      "by_book": {
+        "actual_demo": 32
+      },
+      "by_lifecycle": {
+        "accepted": 0,
+        "cancelled": 0,
+        "closed_exited": 5,
+        "expired": 0,
+        "filled": 17,
+        "partially_filled": 0,
+        "rejected": 0,
+        "resting": 10,
+        "settled": 0,
+        "submitted": 0,
+        "unknown": 0
+      },
+      "discrepancies": [
+        {
+          "fill_evidence": "order_id_only",
+          "kind": "realized_actual_without_fill_evidence",
+          "note": "settled/closed with an order id only; fill must be confirmed from exchange fills before this PnL is called confirmed",
+          "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+          "trade_id": 1
+        },
+        {
+          "fill_evidence": "order_id_only",
+          "kind": "realized_actual_without_fill_evidence",
+          "note": "settled/closed with an order id only; fill must be confirmed from exchange fills before this PnL is called confirmed",
+          "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+          "trade_id": 2
+        },
+        {
+          "fill_evidence": "order_id_only",
+          "kind": "realized_actual_without_fill_evidence",
+          "note": "settled/closed with an order id only; fill must be confirmed from exchange fills before this PnL is called confirmed",
+          "ticker": "KXNBAGAME-26DEC28MINDEN-MIN",
+          "trade_id": 11
+        },
+        {
+          "fill_evidence": "order_id_only",
+          "kind": "realized_actual_without_fill_evidence",
+          "note": "settled/closed with an order id only; fill must be confirmed from exchange fills before this PnL is called confirmed",
+          "ticker": "KXNBAGAME-26DEC31ORLIND-IND",
+          "trade_id": 21
+        },
+        {
+          "fill_evidence": "order_id_only",
+          "kind": "realized_actual_without_fill_evidence",
+          "note": "settled/closed with an order id only; fill must be confirmed from exchange fills before this PnL is called confirmed",
+          "ticker": "KXNBAGAME-26DEC28MINDEN-DEN",
+          "trade_id": 24
+        }
+      ],
+      "n_settlements": 0,
+      "n_trades": 32,
+      "open_exposure_by_book_usd": {
+        "actual_demo": 21.96
+      },
+      "summary": {
+        "duplicate_client_order_ids": 0,
+        "duplicate_settlement_trades": 0,
+        "mock_realized_rows": 0,
+        "pnl_mismatches": 0,
+        "realized_actual_without_fill_evidence": 5,
+        "settled_trades_without_settlement_row": 0
+      }
+    }
+  },
+  "books_never_blended": [
+    "actual_demo",
+    "counterfactual_signal",
+    "model_implied_backtest"
+  ],
+  "counterfactual_signal_roi": {
+    "best_strategies": [
+      {
+        "avg_entry_price": 0.5071,
+        "ev_per_contract": -0.022167,
+        "group": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "losses": 26,
+        "max_drawdown_usd": 1.8245,
+        "n": 52,
+        "n_unique_events": 10,
+        "p_value": 0.685119,
+        "p_value_clustered": 0.0,
+        "pnl_usd": -1.1527,
+        "profit_factor": 0.886,
+        "q_value": 0.685119,
+        "rank": 1,
+        "rankable": false,
+        "roi": -0.0425,
+        "se_clustered": 0.001183,
+        "significant_fdr": false,
+        "staked_usd": 27.1527,
+        "t_stat": -0.405,
+        "t_stat_clustered": -18.7449,
+        "verdict": "RANKED (not significant)",
+        "win_rate": 0.5,
+        "win_rate_ci": [
+          0.3689,
+          0.6311
+        ],
+        "wins": 26
+      },
+      {
+        "avg_entry_price": 0.5102,
+        "ev_per_contract": -0.031199,
+        "group": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "losses": 45,
+        "max_drawdown_usd": 3.3582,
+        "n": 89,
+        "n_unique_events": 24,
+        "p_value": 0.503779,
+        "p_value_clustered": 0.0,
+        "pnl_usd": -2.7767,
+        "profit_factor": 0.859,
+        "q_value": 0.685119,
+        "rank": 2,
+        "rankable": false,
+        "roi": -0.0594,
+        "se_clustered": 0.001932,
+        "significant_fdr": false,
+        "staked_usd": 46.7767,
+        "t_stat": -0.669,
+        "t_stat_clustered": -16.1469,
+        "verdict": "RANKED (not significant)",
+        "win_rate": 0.4944,
+        "win_rate_ci": [
+          0.3929,
+          0.5963
+        ],
+        "wins": 44
+      }
+    ],
+    "by_category": [
+      {
+        "avg_entry_price": 0.5091,
+        "ev_per_contract": -0.027868,
+        "group": "NBA",
+        "losses": 71,
+        "max_drawdown_usd": 4.5013,
+        "n": 141,
+        "n_unique_events": 24,
+        "p_value": 0.433432,
+        "p_value_clustered": 0.0,
+        "pnl_usd": -3.9294,
+        "profit_factor": 0.868,
+        "q_value": 0.433432,
+        "rank": 1,
+        "rankable": false,
+        "roi": -0.0532,
+        "se_clustered": 0.001204,
+        "significant_fdr": false,
+        "staked_usd": 73.9294,
+        "t_stat": -0.783,
+        "t_stat_clustered": -23.1371,
+        "verdict": "RANKED (not significant)",
+        "win_rate": 0.4965,
+        "win_rate_ci": [
+          0.4151,
+          0.578
+        ],
+        "wins": 70
+      }
+    ],
+    "by_gate_count": [
+      {
+        "avg_entry_price": 0.5363,
+        "ev_per_contract": -0.020881,
+        "group": "6/10",
+        "losses": 15,
+        "max_drawdown_usd": 2.8622,
+        "n": 32,
+        "n_unique_events": 13,
+        "p_value": 0.791007,
+        "p_value_clustered": 0.806998,
+        "pnl_usd": -0.6682,
+        "profit_factor": 0.905,
+        "q_value": 0.791007,
+        "rank": 1,
+        "rankable": false,
+        "roi": -0.0378,
+        "se_clustered": 0.085465,
+        "significant_fdr": false,
+        "staked_usd": 17.6682,
+        "t_stat": -0.265,
+        "t_stat_clustered": -0.2443,
+        "verdict": "RANKED (not significant)",
+        "win_rate": 0.5312,
+        "win_rate_ci": [
+          0.3645,
+          0.6913
+        ],
+        "wins": 17
+      },
+      {
+        "avg_entry_price": 0.5717,
+        "ev_per_contract": -0.027814,
+        "group": "7/10",
+        "losses": 26,
+        "max_drawdown_usd": 4.0945,
+        "n": 59,
+        "n_unique_events": 23,
+        "p_value": 0.611582,
+        "p_value_clustered": 0.634217,
+        "pnl_usd": -1.641,
+        "profit_factor": 0.868,
+        "q_value": 0.791007,
+        "rank": 2,
+        "rankable": false,
+        "roi": -0.0474,
+        "se_clustered": 0.058459,
+        "significant_fdr": false,
+        "staked_usd": 34.641,
+        "t_stat": -0.508,
+        "t_stat_clustered": -0.4758,
+        "verdict": "RANKED (not significant)",
+        "win_rate": 0.5593,
+        "win_rate_ci": [
+          0.4329,
+          0.6785
+        ],
+        "wins": 33
+      },
+      {
+        "avg_entry_price": 0.4532,
+        "ev_per_contract": -0.0487,
+        "group": "8/10",
+        "losses": 18,
+        "max_drawdown_usd": 3.051,
+        "n": 31,
+        "n_unique_events": 17,
+        "p_value": 0.512957,
+        "p_value_clustered": 0.516468,
+        "pnl_usd": -1.5097,
+        "profit_factor": 0.773,
+        "q_value": 0.791007,
+        "rank": 3,
+        "rankable": false,
+        "roi": -0.104,
+        "se_clustered": 0.075067,
+        "significant_fdr": false,
+        "staked_usd": 14.5097,
+        "t_stat": -0.654,
+        "t_stat_clustered": -0.6488,
+        "verdict": "RANKED (not significant)",
+        "win_rate": 0.4194,
+        "win_rate_ci": [
+          0.2642,
+          0.5923
+        ],
+        "wins": 13
+      },
+      {
+        "avg_entry_price": 0.3,
+        "ev_per_contract": 0.130733,
+        "group": "9/10",
+        "losses": 5,
+        "max_drawdown_usd": 0.5262,
+        "n": 9,
+        "n_unique_events": 9,
+        "p_value": 0.411928,
+        "p_value_clustered": 0.411931,
+        "pnl_usd": 1.1766,
+        "profit_factor": 1.906,
+        "q_value": 0.791007,
+        "rank": 4,
+        "rankable": false,
+        "roi": 0.4167,
+        "se_clustered": 0.159333,
+        "significant_fdr": false,
+        "staked_usd": 2.8234,
+        "t_stat": 0.821,
+        "t_stat_clustered": 0.8205,
+        "verdict": "NO EVIDENCE",
+        "win_rate": 0.4444,
+        "win_rate_ci": [
+          0.1888,
+          0.7333
+        ],
+        "wins": 4
+      },
+      {
+        "avg_entry_price": 0.4843,
+        "ev_per_contract": -0.071457,
+        "group": "5/10",
+        "losses": 4,
+        "max_drawdown_usd": 1.0656,
+        "n": 7,
+        "n_unique_events": 5,
+        "p_value": 0.661459,
+        "p_value_clustered": 0.326001,
+        "pnl_usd": -0.5002,
+        "profit_factor": 0.69,
+        "q_value": 0.791007,
+        "rank": 5,
+        "rankable": false,
+        "roi": -0.1429,
+        "se_clustered": 0.072755,
+        "significant_fdr": false,
+        "staked_usd": 3.5002,
+        "t_stat": -0.438,
+        "t_stat_clustered": -0.9822,
+        "verdict": "NO EVIDENCE",
+        "win_rate": 0.4286,
+        "win_rate_ci": [
+          0.1582,
+          0.7495
+        ],
+        "wins": 3
+      },
+      {
+        "avg_entry_price": 0.25,
+        "ev_per_contract": -0.2623,
+        "group": "10/10",
+        "losses": 3,
+        "max_drawdown_usd": 0.7869,
+        "n": 3,
+        "n_unique_events": 2,
+        "p_value": 0.00149,
+        "p_value_clustered": 0.016899,
+        "pnl_usd": -0.7869,
+        "profit_factor": 0.0,
+        "q_value": 0.00894,
+        "rank": 6,
+        "rankable": false,
+        "roi": -1.0,
+        "se_clustered": 0.1098,
+        "significant_fdr": true,
+        "staked_usd": 0.7869,
+        "t_stat": -3.177,
+        "t_stat_clustered": -2.3889,
+        "verdict": "NO EVIDENCE",
+        "win_rate": 0.0,
+        "win_rate_ci": [
+          0.0,
+          0.5615
+        ],
+        "wins": 0
+      }
+    ],
+    "by_price_band": [
+      {
+        "avg_entry_price": 0.02,
+        "ev_per_contract": -0.0214,
+        "group": "a. <$0.10 (longshot)",
+        "losses": 1,
+        "max_drawdown_usd": 0.0214,
+        "n": 1,
+        "n_unique_events": 1,
+        "p_value": null,
+        "p_value_clustered": null,
+        "pnl_usd": -0.0214,
+        "profit_factor": 0.0,
+        "q_value": null,
+        "roi": -1.0,
+        "se_clustered": null,
+        "significant_fdr": false,
+        "staked_usd": 0.0214,
+        "t_stat": null,
+        "t_stat_clustered": null,
+        "verdict": "NO EVIDENCE",
+        "win_rate": 0.0,
+        "win_rate_ci": [
+          0.0,
+          0.7935
+        ],
+        "wins": 0
+      },
+      {
+        "avg_entry_price": 0.2514,
+        "ev_per_contract": -0.216962,
+        "group": "b. $0.10-0.30",
+        "losses": 20,
+        "max_drawdown_usd": 4.7253,
+        "n": 21,
+        "n_unique_events": 8,
+        "p_value": 3e-06,
+        "p_value_clustered": 1.5e-05,
+        "pnl_usd": -4.5562,
+        "profit_factor": 0.132,
+        "q_value": 1.2e-05,
+        "roi": -0.82,
+        "se_clustered": 0.050148,
+        "significant_fdr": true,
+        "staked_usd": 5.5562,
+        "t_stat": -4.691,
+        "t_stat_clustered": -4.3265,
+        "verdict": "DIRECTIONAL (small n, negative)",
+        "win_rate": 0.0476,
+        "win_rate_ci": [
+          0.0085,
+          0.2267
+        ],
+        "wins": 1
+      },
+      {
+        "avg_entry_price": 0.39,
+        "ev_per_contract": -0.073143,
+        "group": "c. $0.30-0.50",
+        "losses": 28,
+        "max_drawdown_usd": 6.4807,
+        "n": 42,
+        "n_unique_events": 18,
+        "p_value": 0.313048,
+        "p_value_clustered": 0.510281,
+        "pnl_usd": -3.072,
+        "profit_factor": 0.725,
+        "q_value": 0.417397,
+        "roi": -0.1799,
+        "se_clustered": 0.111094,
+        "significant_fdr": false,
+        "staked_usd": 17.072,
+        "t_stat": -1.009,
+        "t_stat_clustered": -0.6584,
+        "verdict": "RANKED (not significant)",
+        "win_rate": 0.3333,
+        "win_rate_ci": [
+          0.2101,
+          0.4845
+        ],
+        "wins": 14
+      },
+      {
+        "avg_entry_price": 0.5866,
+        "ev_per_contract": -0.007632,
+        "group": "d. $0.50-0.70",
+        "losses": 19,
+        "max_drawdown_usd": 2.7219,
+        "n": 47,
+        "n_unique_events": 15,
+        "p_value": 0.914137,
+        "p_value_clustered": 0.932738,
+        "pnl_usd": -0.3587,
+        "profit_factor": 0.968,
+        "q_value": 0.914137,
+        "roi": -0.0126,
+        "se_clustered": 0.090398,
+        "significant_fdr": false,
+        "staked_usd": 28.3587,
+        "t_stat": -0.108,
+        "t_stat_clustered": -0.0844,
+        "verdict": "RANKED (not significant)",
+        "win_rate": 0.5957,
+        "win_rate_ci": [
+          0.4534,
+          0.7236
+        ],
+        "wins": 28
+      },
+      {
+        "avg_entry_price": 0.751,
+        "ev_per_contract": 0.135963,
+        "group": "e. $0.70-0.90",
+        "losses": 3,
+        "max_drawdown_usd": 1.7289,
+        "n": 30,
+        "n_unique_events": 10,
+        "p_value": 0.011875,
+        "p_value_clustered": 0.077783,
+        "pnl_usd": 4.0789,
+        "profit_factor": 2.86,
+        "q_value": 0.02375,
+        "roi": 0.178,
+        "se_clustered": 0.07709,
+        "significant_fdr": true,
+        "staked_usd": 22.9211,
+        "t_stat": 2.516,
+        "t_stat_clustered": 1.7637,
+        "verdict": "RANKED (profitable, significant)",
+        "win_rate": 0.9,
+        "win_rate_ci": [
+          0.7438,
+          0.9654
+        ],
+        "wins": 27
+      }
+    ],
+    "calibration": {
+      "basis": "legacy_unknown",
+      "brier_diff_cluster_ci": {
+        "a_better_ci_excludes_zero": false,
+        "ci_hi": 0.03712,
+        "ci_lo": -0.012011,
+        "mean_diff": 0.014117,
+        "n": 141,
+        "n_boot": 1000,
+        "n_clusters": 24,
+        "prob_a": "p_model",
+        "prob_b": "p_market",
+        "score": "brier"
+      },
+      "brier_market": 0.1772,
+      "brier_model": 0.1914,
+      "brier_model_paired": 0.1914,
+      "edge_vs_market": 0.0125,
+      "logloss_diff_cluster_ci": {
+        "a_better_ci_excludes_zero": false,
+        "ci_hi": 0.084788,
+        "ci_lo": -0.024113,
+        "mean_diff": 0.034697,
+        "n": 141,
+        "n_boot": 1000,
+        "n_clusters": 24,
+        "prob_a": "p_model",
+        "prob_b": "p_market",
+        "score": "logloss"
+      },
+      "logloss_market": 0.5358,
+      "logloss_model": 0.5705,
+      "logloss_model_paired": 0.5705,
+      "mean_market_prob": 0.484,
+      "mean_model_prob": 0.4918,
+      "model_beat_market": false,
+      "n": 141,
+      "n_independent": 0,
+      "n_legacy_unknown": 141,
+      "n_market_anchored_excluded": 0,
+      "n_unique_events": 24,
+      "realized_win_rate": 0.4965
+    },
+    "gate_diagnostics": [
+      {
+        "failed": {
+          "avg_entry_price": 0.466,
+          "ev_per_contract": -0.037851,
+          "losses": 25,
+          "max_drawdown_usd": 3.7414,
+          "n": 45,
+          "n_unique_events": 13,
+          "p_value": 0.547371,
+          "p_value_clustered": 0.557472,
+          "pnl_usd": -1.7033,
+          "profit_factor": 0.83,
+          "roi": -0.0785,
+          "se_clustered": 0.064531,
+          "staked_usd": 21.7033,
+          "t_stat": -0.602,
+          "t_stat_clustered": -0.5866,
+          "verdict": "DIRECTIONAL (small n)",
+          "win_rate": 0.4444,
+          "win_rate_ci": [
+            0.3094,
+            0.5882
+          ],
+          "wins": 20
+        },
+        "gate": "edge_vs_market",
+        "n_failed": 45,
+        "n_passed": 96,
+        "note": "indistinguishable: adds no measurable information",
+        "passed": {
+          "avg_entry_price": 0.5293,
+          "ev_per_contract": -0.023189,
+          "losses": 46,
+          "max_drawdown_usd": 3.8844,
+          "n": 96,
+          "n_unique_events": 23,
+          "p_value": 0.592753,
+          "p_value_clustered": 0.440292,
+          "pnl_usd": -2.2261,
+          "profit_factor": 0.887,
+          "roi": -0.0426,
+          "se_clustered": 0.030048,
+          "staked_usd": 52.2261,
+          "t_stat": -0.535,
+          "t_stat_clustered": -0.7717,
+          "verdict": "DIRECTIONAL (small n)",
+          "win_rate": 0.5208,
+          "win_rate_ci": [
+            0.422,
+            0.618
+          ],
+          "wins": 50
+        },
+        "roi_edge_when_passed": 0.0359
+      },
+      {
+        "failed": {
+          "avg_entry_price": 0.515,
+          "ev_per_contract": -0.030669,
+          "losses": 37,
+          "max_drawdown_usd": 2.7502,
+          "n": 74,
+          "n_unique_events": 14,
+          "p_value": 0.531627,
+          "p_value_clustered": 0.0,
+          "pnl_usd": -2.2695,
+          "profit_factor": 0.857,
+          "roi": -0.0578,
+          "se_clustered": 0.00169,
+          "staked_usd": 39.2695,
+          "t_stat": -0.626,
+          "t_stat_clustered": -18.142,
+          "verdict": "DIRECTIONAL (small n, negative)",
+          "win_rate": 0.5,
+          "win_rate_ci": [
+            0.3889,
+            0.6111
+          ],
+          "wins": 37
+        },
+        "gate": "liquidity",
+        "n_failed": 74,
+        "n_passed": 67,
+        "note": "indistinguishable: adds no measurable information",
+        "passed": {
+          "avg_entry_price": 0.5025,
+          "ev_per_contract": -0.024775,
+          "losses": 34,
+          "max_drawdown_usd": 2.4494,
+          "n": 67,
+          "n_unique_events": 17,
+          "p_value": 0.634338,
+          "p_value_clustered": 0.0,
+          "pnl_usd": -1.6599,
+          "profit_factor": 0.88,
+          "roi": -0.0479,
+          "se_clustered": 0.001528,
+          "staked_usd": 34.6599,
+          "t_stat": -0.476,
+          "t_stat_clustered": -16.2119,
+          "verdict": "DIRECTIONAL (small n, negative)",
+          "win_rate": 0.4925,
+          "win_rate_ci": [
+            0.3765,
+            0.6094
+          ],
+          "wins": 33
+        },
+        "roi_edge_when_passed": 0.0099
+      },
+      {
+        "failed": {
+          "avg_entry_price": 0.497,
+          "ev_per_contract": -0.024641,
+          "losses": 19,
+          "max_drawdown_usd": 1.8856,
+          "n": 37,
+          "n_unique_events": 11,
+          "p_value": 0.75179,
+          "p_value_clustered": 0.0,
+          "pnl_usd": -0.9117,
+          "profit_factor": 0.889,
+          "roi": -0.0482,
+          "se_clustered": 0.001312,
+          "staked_usd": 18.9117,
+          "t_stat": -0.316,
+          "t_stat_clustered": -18.7751,
+          "verdict": "DIRECTIONAL (small n, negative)",
+          "win_rate": 0.4865,
+          "win_rate_ci": [
+            0.3345,
+            0.6411
+          ],
+          "wins": 18
+        },
+        "gate": "agreement",
+        "n_failed": 37,
+        "n_passed": 104,
+        "note": "indistinguishable: adds no measurable information",
+        "passed": {
+          "avg_entry_price": 0.5134,
+          "ev_per_contract": -0.029016,
+          "losses": 52,
+          "max_drawdown_usd": 3.3226,
+          "n": 104,
+          "n_unique_events": 15,
+          "p_value": 0.46506,
+          "p_value_clustered": 0.0,
+          "pnl_usd": -3.0177,
+          "profit_factor": 0.86,
+          "roi": -0.0548,
+          "se_clustered": 0.001459,
+          "staked_usd": 55.0177,
+          "t_stat": -0.731,
+          "t_stat_clustered": -19.8889,
+          "verdict": "DIRECTIONAL (small n, negative)",
+          "win_rate": 0.5,
+          "win_rate_ci": [
+            0.4056,
+            0.5944
+          ],
+          "wins": 52
+        },
+        "roi_edge_when_passed": -0.0066
+      },
+      {
+        "failed": {
+          "avg_entry_price": 0.509,
+          "ev_per_contract": -0.02389,
+          "losses": 10,
+          "max_drawdown_usd": 1.2936,
+          "n": 20,
+          "n_unique_events": 10,
+          "p_value": 0.789373,
+          "p_value_clustered": 0.0,
+          "pnl_usd": -0.4778,
+          "profit_factor": 0.877,
+          "roi": -0.0456,
+          "se_clustered": 0.001812,
+          "staked_usd": 10.4778,
+          "t_stat": -0.267,
+          "t_stat_clustered": -13.184,
+          "verdict": "DIRECTIONAL (small n, negative)",
+          "win_rate": 0.5,
+          "win_rate_ci": [
+            0.2993,
+            0.7007
+          ],
+          "wins": 10
+        },
+        "gate": "sample_mc",
+        "n_failed": 20,
+        "n_passed": 121,
+        "note": "indistinguishable: adds no measurable information",
+        "passed": {
+          "avg_entry_price": 0.5091,
+          "ev_per_contract": -0.028526,
+          "losses": 61,
+          "max_drawdown_usd": 4.0235,
+          "n": 121,
+          "n_unique_events": 24,
+          "p_value": 0.463096,
+          "p_value_clustered": 0.0,
+          "pnl_usd": -3.4516,
+          "profit_factor": 0.867,
+          "roi": -0.0544,
+          "se_clustered": 0.001258,
+          "staked_usd": 63.4516,
+          "t_stat": -0.734,
+          "t_stat_clustered": -22.6741,
+          "verdict": "DIRECTIONAL (small n, negative)",
+          "win_rate": 0.4959,
+          "win_rate_ci": [
+            0.4083,
+            0.5837
+          ],
+          "wins": 60
+        },
+        "roi_edge_when_passed": -0.0088
+      },
+      {
+        "failed": {
+          "avg_entry_price": 0.5415,
+          "ev_per_contract": -0.028482,
+          "losses": 58,
+          "max_drawdown_usd": 3.6928,
+          "n": 123,
+          "n_unique_events": 23,
+          "p_value": 0.455044,
+          "p_value_clustered": 0.06307,
+          "pnl_usd": -3.5033,
+          "profit_factor": 0.866,
+          "roi": -0.0511,
+          "se_clustered": 0.015324,
+          "staked_usd": 68.5033,
+          "t_stat": -0.747,
+          "t_stat_clustered": -1.8587,
+          "verdict": "DIRECTIONAL (small n)",
+          "win_rate": 0.5285,
+          "win_rate_ci": [
+            0.4407,
+            0.6145
+          ],
+          "wins": 65
+        },
+        "gate": "risk_limits",
+        "n_failed": 123,
+        "n_passed": 18,
+        "note": "indistinguishable: adds no measurable information",
+        "passed": {
+          "avg_entry_price": 0.2878,
+          "ev_per_contract": -0.023672,
+          "losses": 13,
+          "max_drawdown_usd": 1.6987,
+          "n": 18,
+          "n_unique_events": 16,
+          "p_value": 0.816097,
+          "p_value_clustered": 0.822135,
+          "pnl_usd": -0.4261,
+          "profit_factor": 0.882,
+          "roi": -0.0785,
+          "se_clustered": 0.105303,
+          "staked_usd": 5.4261,
+          "t_stat": -0.233,
+          "t_stat_clustered": -0.2248,
+          "verdict": "DIRECTIONAL (small n)",
+          "win_rate": 0.2778,
+          "win_rate_ci": [
+            0.125,
+            0.5087
+          ],
+          "wins": 5
+        },
+        "roi_edge_when_passed": -0.0274
+      },
+      {
+        "failed": {
+          "avg_entry_price": 0.5654,
+          "ev_per_contract": -0.027446,
+          "losses": 50,
+          "max_drawdown_usd": 3.8827,
+          "n": 112,
+          "n_unique_events": 23,
+          "p_value": 0.490745,
+          "p_value_clustered": 0.34257,
+          "pnl_usd": -3.074,
+          "profit_factor": 0.871,
+          "roi": -0.0472,
+          "se_clustered": 0.028918,
+          "staked_usd": 65.074,
+          "t_stat": -0.689,
+          "t_stat_clustered": -0.9491,
+          "verdict": "DIRECTIONAL (small n)",
+          "win_rate": 0.5536,
+          "win_rate_ci": [
+            0.4613,
+            0.6423
+          ],
+          "wins": 62
+        },
+        "gate": "edge_ev",
+        "n_failed": 112,
+        "n_passed": 29,
+        "note": "indistinguishable: adds no measurable information",
+        "passed": {
+          "avg_entry_price": 0.2914,
+          "ev_per_contract": -0.029497,
+          "losses": 21,
+          "max_drawdown_usd": 3.0306,
+          "n": 29,
+          "n_unique_events": 16,
+          "p_value": 0.714103,
+          "p_value_clustered": 0.793476,
+          "pnl_usd": -0.8554,
+          "profit_factor": 0.858,
+          "roi": -0.0966,
+          "se_clustered": 0.112682,
+          "staked_usd": 8.8554,
+          "t_stat": -0.366,
+          "t_stat_clustered": -0.2618,
+          "verdict": "DIRECTIONAL (small n)",
+          "win_rate": 0.2759,
+          "win_rate_ci": [
+            0.147,
+            0.4572
+          ],
+          "wins": 8
+        },
+        "roi_edge_when_passed": -0.0494
+      },
+      {
+        "failed": {
+          "avg_entry_price": null,
+          "ev_per_contract": null,
+          "losses": 0,
+          "max_drawdown_usd": null,
+          "n": 0,
+          "n_unique_events": 0,
+          "p_value": null,
+          "p_value_clustered": null,
+          "pnl_usd": null,
+          "profit_factor": null,
+          "roi": null,
+          "staked_usd": null,
+          "t_stat": null,
+          "t_stat_clustered": null,
+          "verdict": "NO DATA",
+          "win_rate": null,
+          "win_rate_ci": [
+            null,
+            null
+          ],
+          "wins": 0
+        },
+        "gate": "concentration",
+        "n_failed": 0,
+        "n_passed": 141,
+        "note": "never failed on resolved signals \u2014 untested by this sample",
+        "passed": {
+          "avg_entry_price": 0.5091,
+          "ev_per_contract": -0.027868,
+          "losses": 71,
+          "max_drawdown_usd": 4.5013,
+          "n": 141,
+          "n_unique_events": 24,
+          "p_value": 0.433432,
+          "p_value_clustered": 0.0,
+          "pnl_usd": -3.9294,
+          "profit_factor": 0.868,
+          "roi": -0.0532,
+          "se_clustered": 0.001204,
+          "staked_usd": 73.9294,
+          "t_stat": -0.783,
+          "t_stat_clustered": -23.1371,
+          "verdict": "DIRECTIONAL (small n, negative)",
+          "win_rate": 0.4965,
+          "win_rate_ci": [
+            0.4151,
+            0.578
+          ],
+          "wins": 70
+        },
+        "roi_edge_when_passed": null
+      },
+      {
+        "failed": {
+          "avg_entry_price": null,
+          "ev_per_contract": null,
+          "losses": 0,
+          "max_drawdown_usd": null,
+          "n": 0,
+          "n_unique_events": 0,
+          "p_value": null,
+          "p_value_clustered": null,
+          "pnl_usd": null,
+          "profit_factor": null,
+          "roi": null,
+          "staked_usd": null,
+          "t_stat": null,
+          "t_stat_clustered": null,
+          "verdict": "NO DATA",
+          "win_rate": null,
+          "win_rate_ci": [
+            null,
+            null
+          ],
+          "wins": 0
+        },
+        "gate": "event_integrity",
+        "n_failed": 0,
+        "n_passed": 141,
+        "note": "never failed on resolved signals \u2014 untested by this sample",
+        "passed": {
+          "avg_entry_price": 0.5091,
+          "ev_per_contract": -0.027868,
+          "losses": 71,
+          "max_drawdown_usd": 4.5013,
+          "n": 141,
+          "n_unique_events": 24,
+          "p_value": 0.433432,
+          "p_value_clustered": 0.0,
+          "pnl_usd": -3.9294,
+          "profit_factor": 0.868,
+          "roi": -0.0532,
+          "se_clustered": 0.001204,
+          "staked_usd": 73.9294,
+          "t_stat": -0.783,
+          "t_stat_clustered": -23.1371,
+          "verdict": "DIRECTIONAL (small n, negative)",
+          "win_rate": 0.4965,
+          "win_rate_ci": [
+            0.4151,
+            0.578
+          ],
+          "wins": 70
+        },
+        "roi_edge_when_passed": null
+      },
+      {
+        "failed": {
+          "avg_entry_price": null,
+          "ev_per_contract": null,
+          "losses": 0,
+          "max_drawdown_usd": null,
+          "n": 0,
+          "n_unique_events": 0,
+          "p_value": null,
+          "p_value_clustered": null,
+          "pnl_usd": null,
+          "profit_factor": null,
+          "roi": null,
+          "staked_usd": null,
+          "t_stat": null,
+          "t_stat_clustered": null,
+          "verdict": "NO DATA",
+          "win_rate": null,
+          "win_rate_ci": [
+            null,
+            null
+          ],
+          "wins": 0
+        },
+        "gate": "freshness",
+        "n_failed": 0,
+        "n_passed": 141,
+        "note": "never failed on resolved signals \u2014 untested by this sample",
+        "passed": {
+          "avg_entry_price": 0.5091,
+          "ev_per_contract": -0.027868,
+          "losses": 71,
+          "max_drawdown_usd": 4.5013,
+          "n": 141,
+          "n_unique_events": 24,
+          "p_value": 0.433432,
+          "p_value_clustered": 0.0,
+          "pnl_usd": -3.9294,
+          "profit_factor": 0.868,
+          "roi": -0.0532,
+          "se_clustered": 0.001204,
+          "staked_usd": 73.9294,
+          "t_stat": -0.783,
+          "t_stat_clustered": -23.1371,
+          "verdict": "DIRECTIONAL (small n, negative)",
+          "win_rate": 0.4965,
+          "win_rate_ci": [
+            0.4151,
+            0.578
+          ],
+          "wins": 70
+        },
+        "roi_edge_when_passed": null
+      },
+      {
+        "failed": {
+          "avg_entry_price": null,
+          "ev_per_contract": null,
+          "losses": 0,
+          "max_drawdown_usd": null,
+          "n": 0,
+          "n_unique_events": 0,
+          "p_value": null,
+          "p_value_clustered": null,
+          "pnl_usd": null,
+          "profit_factor": null,
+          "roi": null,
+          "staked_usd": null,
+          "t_stat": null,
+          "t_stat_clustered": null,
+          "verdict": "NO DATA",
+          "win_rate": null,
+          "win_rate_ci": [
+            null,
+            null
+          ],
+          "wins": 0
+        },
+        "gate": "provenance",
+        "n_failed": 0,
+        "n_passed": 141,
+        "note": "never failed on resolved signals \u2014 untested by this sample",
+        "passed": {
+          "avg_entry_price": 0.5091,
+          "ev_per_contract": -0.027868,
+          "losses": 71,
+          "max_drawdown_usd": 4.5013,
+          "n": 141,
+          "n_unique_events": 24,
+          "p_value": 0.433432,
+          "p_value_clustered": 0.0,
+          "pnl_usd": -3.9294,
+          "profit_factor": 0.868,
+          "roi": -0.0532,
+          "se_clustered": 0.001204,
+          "staked_usd": 73.9294,
+          "t_stat": -0.783,
+          "t_stat_clustered": -23.1371,
+          "verdict": "DIRECTIONAL (small n, negative)",
+          "win_rate": 0.4965,
+          "win_rate_ci": [
+            0.4151,
+            0.578
+          ],
+          "wins": 70
+        },
+        "roi_edge_when_passed": null
+      }
+    ],
+    "headline": "Across 141 signals with a verified outcome, one contract each held to settlement lost **$3.93** on **$73.93** staked \u2014 ROI **-5.3%** (win rate 49.6%, p=0.433432). No strategy has both \u226530 settled signals and a positive, statistically significant ROI \u2014 so there is no defensible \"best strategy\" yet, only directional hints ranked below. 82 more signal(s) are pending settlement and will enter this ranking automatically.",
+    "label": "COUNTERFACTUAL 1-contract signal ROI, net fee, resolved signals only",
+    "reproduce": {
+      "command": "python3 -m savehumanity.signal_roi --verify",
+      "input_fingerprint": "0f5d1f5e60dd8f6ee8d2814acfe206ca0e44224dfac6e811800170c21f913d76",
+      "result_fingerprint": "e53a2d9daaf56f8721b2b37dfb86cd57e3d9a1fd1f815089a08a55c8dc2af34f"
+    },
+    "totals": {
+      "avg_entry_price": 0.5091,
+      "calibration": {
+        "basis": "legacy_unknown",
+        "brier_diff_cluster_ci": {
+          "a_better_ci_excludes_zero": false,
+          "ci_hi": 0.03712,
+          "ci_lo": -0.012011,
+          "mean_diff": 0.014117,
+          "n": 141,
+          "n_boot": 1000,
+          "n_clusters": 24,
+          "prob_a": "p_model",
+          "prob_b": "p_market",
+          "score": "brier"
+        },
+        "brier_market": 0.1772,
+        "brier_model": 0.1914,
+        "brier_model_paired": 0.1914,
+        "edge_vs_market": 0.0125,
+        "logloss_diff_cluster_ci": {
+          "a_better_ci_excludes_zero": false,
+          "ci_hi": 0.084788,
+          "ci_lo": -0.024113,
+          "mean_diff": 0.034697,
+          "n": 141,
+          "n_boot": 1000,
+          "n_clusters": 24,
+          "prob_a": "p_model",
+          "prob_b": "p_market",
+          "score": "logloss"
+        },
+        "logloss_market": 0.5358,
+        "logloss_model": 0.5705,
+        "logloss_model_paired": 0.5705,
+        "mean_market_prob": 0.484,
+        "mean_model_prob": 0.4918,
+        "model_beat_market": false,
+        "n": 141,
+        "n_independent": 0,
+        "n_legacy_unknown": 141,
+        "n_market_anchored_excluded": 0,
+        "n_unique_events": 24,
+        "realized_win_rate": 0.4965
+      },
+      "category_coverage": [
+        {
+          "category": "Economics",
+          "coverage_gap": "no signals",
+          "excluded": 0,
+          "pending": 0,
+          "resolved": 0,
+          "settled_markets_in_db": 868,
+          "signals": 0
+        },
+        {
+          "category": "NBA",
+          "coverage_gap": "scored",
+          "excluded": 96,
+          "pending": 82,
+          "resolved": 141,
+          "settled_markets_in_db": 665,
+          "signals": 319
+        },
+        {
+          "category": "NFL",
+          "coverage_gap": "excluded only",
+          "excluded": 16,
+          "pending": 0,
+          "resolved": 0,
+          "settled_markets_in_db": 635,
+          "signals": 16
+        },
+        {
+          "category": "NCAA Women's Basketball",
+          "coverage_gap": "no signals",
+          "excluded": 0,
+          "pending": 0,
+          "resolved": 0,
+          "settled_markets_in_db": 634,
+          "signals": 0
+        },
+        {
+          "category": "NCAA Men's Basketball",
+          "coverage_gap": "excluded only",
+          "excluded": 16,
+          "pending": 0,
+          "resolved": 0,
+          "settled_markets_in_db": 622,
+          "signals": 16
+        },
+        {
+          "category": "NCAA Football",
+          "coverage_gap": "no signals",
+          "excluded": 0,
+          "pending": 0,
+          "resolved": 0,
+          "settled_markets_in_db": 565,
+          "signals": 0
+        },
+        {
+          "category": "Other",
+          "coverage_gap": "no signals",
+          "excluded": 0,
+          "pending": 0,
+          "resolved": 0,
+          "settled_markets_in_db": 494,
+          "signals": 0
+        },
+        {
+          "category": "Crypto",
+          "coverage_gap": "no signals",
+          "excluded": 0,
+          "pending": 0,
+          "resolved": 0,
+          "settled_markets_in_db": 137,
+          "signals": 0
+        },
+        {
+          "category": "Esports",
+          "coverage_gap": "no signals",
+          "excluded": 0,
+          "pending": 0,
+          "resolved": 0,
+          "settled_markets_in_db": 89,
+          "signals": 0
+        },
+        {
+          "category": "Weather",
+          "coverage_gap": "no signals",
+          "excluded": 0,
+          "pending": 0,
+          "resolved": 0,
+          "settled_markets_in_db": 40,
+          "signals": 0
+        },
+        {
+          "category": "NHL",
+          "coverage_gap": "no signals",
+          "excluded": 0,
+          "pending": 0,
+          "resolved": 0,
+          "settled_markets_in_db": 35,
+          "signals": 0
+        },
+        {
+          "category": "Perps/Futures",
+          "coverage_gap": "no signals",
+          "excluded": 0,
+          "pending": 0,
+          "resolved": 0,
+          "settled_markets_in_db": 9,
+          "signals": 0
+        }
+      ],
+      "ev_per_contract": -0.027868,
+      "excluded_bad_data": 0,
+      "excluded_lookahead": 0,
+      "excluded_synthetic": 128,
+      "losses": 71,
+      "max_drawdown_usd": 4.5013,
+      "n": 141,
+      "n_unique_events": 24,
+      "p_value": 0.433432,
+      "p_value_clustered": 0.0,
+      "pending": 82,
+      "pnl_usd": -3.9294,
+      "profit_factor": 0.868,
+      "resolved": 141,
+      "resolved_pct_of_eligible": 63.23,
+      "roi": -0.0532,
+      "se_clustered": 0.001204,
+      "signals_total": 351,
+      "staked_usd": 73.9294,
+      "t_stat": -0.783,
+      "t_stat_clustered": -23.1371,
+      "verdict": "DIRECTIONAL (small n, negative)",
+      "win_rate": 0.4965,
+      "win_rate_ci": [
+        0.4151,
+        0.578
+      ],
+      "wins": 70
+    },
+    "worst_strategies": [
+      {
+        "avg_entry_price": 0.5102,
+        "ev_per_contract": -0.031199,
+        "group": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "losses": 45,
+        "max_drawdown_usd": 3.3582,
+        "n": 89,
+        "n_unique_events": 24,
+        "p_value": 0.503779,
+        "p_value_clustered": 0.0,
+        "pnl_usd": -2.7767,
+        "profit_factor": 0.859,
+        "q_value": 0.685119,
+        "rank": 2,
+        "rankable": false,
+        "roi": -0.0594,
+        "se_clustered": 0.001932,
+        "significant_fdr": false,
+        "staked_usd": 46.7767,
+        "t_stat": -0.669,
+        "t_stat_clustered": -16.1469,
+        "verdict": "RANKED (not significant)",
+        "win_rate": 0.4944,
+        "win_rate_ci": [
+          0.3929,
+          0.5963
+        ],
+        "wins": 44
+      },
+      {
+        "avg_entry_price": 0.5071,
+        "ev_per_contract": -0.022167,
+        "group": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "losses": 26,
+        "max_drawdown_usd": 1.8245,
+        "n": 52,
+        "n_unique_events": 10,
+        "p_value": 0.685119,
+        "p_value_clustered": 0.0,
+        "pnl_usd": -1.1527,
+        "profit_factor": 0.886,
+        "q_value": 0.685119,
+        "rank": 1,
+        "rankable": false,
+        "roi": -0.0425,
+        "se_clustered": 0.001183,
+        "significant_fdr": false,
+        "staked_usd": 27.1527,
+        "t_stat": -0.405,
+        "t_stat_clustered": -18.7449,
+        "verdict": "RANKED (not significant)",
+        "win_rate": 0.5,
+        "win_rate_ci": [
+          0.3689,
+          0.6311
+        ],
+        "wins": 26
+      }
+    ]
+  },
+  "data_coverage": {
+    "categories": [
+      {
+        "category": "NBA",
+        "classification": "MARGINAL",
+        "markets_rows": 29666,
+        "note": "",
+        "settled_markets": 665,
+        "settled_with_preclose_tick": 75,
+        "settled_with_usable_snapshot_quote": 32,
+        "tickers_with_ticks": 10668
+      },
+      {
+        "category": "NFL",
+        "classification": "MARGINAL",
+        "markets_rows": 14053,
+        "note": "",
+        "settled_markets": 635,
+        "settled_with_preclose_tick": 30,
+        "settled_with_usable_snapshot_quote": 22,
+        "tickers_with_ticks": 5016
+      },
+      {
+        "category": "NCAA Football",
+        "classification": "INSUFFICIENT",
+        "markets_rows": 2059,
+        "note": "",
+        "settled_markets": 565,
+        "settled_with_preclose_tick": 14,
+        "settled_with_usable_snapshot_quote": 10,
+        "tickers_with_ticks": 392
+      },
+      {
+        "category": "NCAA Men's Basketball",
+        "classification": "MARGINAL",
+        "markets_rows": 4896,
+        "note": "",
+        "settled_markets": 622,
+        "settled_with_preclose_tick": 48,
+        "settled_with_usable_snapshot_quote": 3,
+        "tickers_with_ticks": 467
+      },
+      {
+        "category": "NCAA Women's Basketball",
+        "classification": "MARGINAL",
+        "markets_rows": 2512,
+        "note": "",
+        "settled_markets": 634,
+        "settled_with_preclose_tick": 48,
+        "settled_with_usable_snapshot_quote": 0,
+        "tickers_with_ticks": 103
+      },
+      {
+        "category": "Weather",
+        "classification": "INSUFFICIENT",
+        "markets_rows": 1864,
+        "note": "",
+        "settled_markets": 40,
+        "settled_with_preclose_tick": 0,
+        "settled_with_usable_snapshot_quote": 0,
+        "tickers_with_ticks": 724
+      },
+      {
+        "category": "Culture",
+        "classification": "NO_USABLE_INPUTS",
+        "markets_rows": 387,
+        "note": "",
+        "settled_markets": 0,
+        "settled_with_preclose_tick": 0,
+        "settled_with_usable_snapshot_quote": 0,
+        "tickers_with_ticks": 283
+      },
+      {
+        "category": "Politics",
+        "classification": "NO_USABLE_INPUTS",
+        "markets_rows": 57,
+        "note": "",
+        "settled_markets": 0,
+        "settled_with_preclose_tick": 0,
+        "settled_with_usable_snapshot_quote": 0,
+        "tickers_with_ticks": 48
+      },
+      {
+        "category": "Mentions",
+        "classification": "NO_USABLE_INPUTS",
+        "markets_rows": 45,
+        "note": "",
+        "settled_markets": 0,
+        "settled_with_preclose_tick": 0,
+        "settled_with_usable_snapshot_quote": 0,
+        "tickers_with_ticks": 25
+      },
+      {
+        "category": "Economics",
+        "classification": "INSUFFICIENT",
+        "markets_rows": 10311,
+        "note": "",
+        "settled_markets": 868,
+        "settled_with_preclose_tick": 1,
+        "settled_with_usable_snapshot_quote": 1,
+        "tickers_with_ticks": 158
+      },
+      {
+        "category": "Crypto",
+        "classification": "INSUFFICIENT",
+        "markets_rows": 8270,
+        "note": "",
+        "settled_markets": 137,
+        "settled_with_preclose_tick": 0,
+        "settled_with_usable_snapshot_quote": 0,
+        "tickers_with_ticks": 3724
+      },
+      {
+        "category": "Finance",
+        "classification": "NO_USABLE_INPUTS",
+        "markets_rows": 6018,
+        "note": "",
+        "settled_markets": 0,
+        "settled_with_preclose_tick": 0,
+        "settled_with_usable_snapshot_quote": 0,
+        "tickers_with_ticks": 281
+      },
+      {
+        "category": "Commodities",
+        "classification": "NO_USABLE_INPUTS",
+        "markets_rows": 1774,
+        "note": "",
+        "settled_markets": 0,
+        "settled_with_preclose_tick": 0,
+        "settled_with_usable_snapshot_quote": 0,
+        "tickers_with_ticks": 498
+      },
+      {
+        "category": "Companies",
+        "classification": "NO_USABLE_INPUTS",
+        "markets_rows": 0,
+        "note": "No DB category named Companies exists; no usable historical inputs are claimed for it.",
+        "settled_markets": 0,
+        "settled_with_preclose_tick": 0,
+        "settled_with_usable_snapshot_quote": 0,
+        "tickers_with_ticks": 0
+      },
+      {
+        "category": "Esports",
+        "classification": "INSUFFICIENT",
+        "markets_rows": 4045,
+        "note": "",
+        "settled_markets": 89,
+        "settled_with_preclose_tick": 0,
+        "settled_with_usable_snapshot_quote": 0,
+        "tickers_with_ticks": 1611
+      },
+      {
+        "category": "NHL",
+        "classification": "INSUFFICIENT",
+        "markets_rows": 4147,
+        "note": "",
+        "settled_markets": 35,
+        "settled_with_preclose_tick": 0,
+        "settled_with_usable_snapshot_quote": 0,
+        "tickers_with_ticks": 376
+      },
+      {
+        "category": "Soccer",
+        "classification": "NO_USABLE_INPUTS",
+        "markets_rows": 2479,
+        "note": "",
+        "settled_markets": 0,
+        "settled_with_preclose_tick": 0,
+        "settled_with_usable_snapshot_quote": 0,
+        "tickers_with_ticks": 1339
+      },
+      {
+        "category": "Other",
+        "classification": "INSUFFICIENT",
+        "markets_rows": 7799,
+        "note": "",
+        "settled_markets": 494,
+        "settled_with_preclose_tick": 6,
+        "settled_with_usable_snapshot_quote": 6,
+        "tickers_with_ticks": 304
+      }
+    ],
+    "league_games": {
+      "NBA": {
+        "final": 6,
+        "scheduled": 50
+      },
+      "NCAA Football": {
+        "final": 2,
+        "scheduled": 3
+      },
+      "NCAA Men's Basketball": {
+        "final": 5,
+        "scheduled": 14
+      },
+      "NCAA Women's Basketball": {
+        "final": 7,
+        "scheduled": 5
+      },
+      "NFL": {
+        "final": 1,
+        "scheduled": 1
+      }
+    },
+    "method": "Pre-close evidence = a price_tick for the ticker strictly before its settlement/close timestamp. Snapshot quotes are current-state rows and are NOT historical evidence.",
+    "network_note": "This environment cannot reach the Kalshi demo API; no new historical observations were collected in this session and none are fabricated. Coverage above is the exact state of the committed DB."
+  },
+  "db": {
+    "opened": "read-only (mode=ro)",
+    "path": "/home/user/SaveHumanity/data/savehumanity.db",
+    "sha256": "fb58ff409023e507ae4011bae70933f8448de2b81178aa1e387708b8d36b1652"
+  },
+  "gate_tournament_realized": {
+    "book_label": "COUNTERFACTUAL signal ROI (1 contract, net fee) \u2014 NOT actual demo PnL",
+    "configs_by_required_passes": [
+      {
+        "config": "passes>=1/10",
+        "mean_pnl_cluster_ci": {
+          "ci_hi": -0.02549,
+          "ci_lo": -0.030068,
+          "mean": -0.027868,
+          "n": 141,
+          "n_boot": 1000,
+          "n_clusters": 24
+        },
+        "n_signals": 141,
+        "n_unique_events": 24,
+        "oos_sufficient": true,
+        "pnl_usd": -3.9294,
+        "roi": -0.0532,
+        "stake_usd": 73.9294,
+        "verdict": "OOS-EVALUABLE",
+        "walk_forward_halves": [
+          {
+            "fold": 0,
+            "n": 43,
+            "n_unique_events": 12,
+            "pnl_usd": -1.1374,
+            "roi": -0.0514,
+            "stake_usd": 22.1374
+          },
+          {
+            "fold": 1,
+            "n": 98,
+            "n_unique_events": 12,
+            "pnl_usd": -2.792,
+            "roi": -0.0539,
+            "stake_usd": 51.792
+          }
+        ],
+        "win_rate": 0.4965
+      },
+      {
+        "config": "passes>=2/10",
+        "mean_pnl_cluster_ci": {
+          "ci_hi": -0.02549,
+          "ci_lo": -0.030068,
+          "mean": -0.027868,
+          "n": 141,
+          "n_boot": 1000,
+          "n_clusters": 24
+        },
+        "n_signals": 141,
+        "n_unique_events": 24,
+        "oos_sufficient": true,
+        "pnl_usd": -3.9294,
+        "roi": -0.0532,
+        "stake_usd": 73.9294,
+        "verdict": "OOS-EVALUABLE",
+        "walk_forward_halves": [
+          {
+            "fold": 0,
+            "n": 43,
+            "n_unique_events": 12,
+            "pnl_usd": -1.1374,
+            "roi": -0.0514,
+            "stake_usd": 22.1374
+          },
+          {
+            "fold": 1,
+            "n": 98,
+            "n_unique_events": 12,
+            "pnl_usd": -2.792,
+            "roi": -0.0539,
+            "stake_usd": 51.792
+          }
+        ],
+        "win_rate": 0.4965
+      },
+      {
+        "config": "passes>=3/10",
+        "mean_pnl_cluster_ci": {
+          "ci_hi": -0.02549,
+          "ci_lo": -0.030068,
+          "mean": -0.027868,
+          "n": 141,
+          "n_boot": 1000,
+          "n_clusters": 24
+        },
+        "n_signals": 141,
+        "n_unique_events": 24,
+        "oos_sufficient": true,
+        "pnl_usd": -3.9294,
+        "roi": -0.0532,
+        "stake_usd": 73.9294,
+        "verdict": "OOS-EVALUABLE",
+        "walk_forward_halves": [
+          {
+            "fold": 0,
+            "n": 43,
+            "n_unique_events": 12,
+            "pnl_usd": -1.1374,
+            "roi": -0.0514,
+            "stake_usd": 22.1374
+          },
+          {
+            "fold": 1,
+            "n": 98,
+            "n_unique_events": 12,
+            "pnl_usd": -2.792,
+            "roi": -0.0539,
+            "stake_usd": 51.792
+          }
+        ],
+        "win_rate": 0.4965
+      },
+      {
+        "config": "passes>=4/10",
+        "mean_pnl_cluster_ci": {
+          "ci_hi": -0.02549,
+          "ci_lo": -0.030068,
+          "mean": -0.027868,
+          "n": 141,
+          "n_boot": 1000,
+          "n_clusters": 24
+        },
+        "n_signals": 141,
+        "n_unique_events": 24,
+        "oos_sufficient": true,
+        "pnl_usd": -3.9294,
+        "roi": -0.0532,
+        "stake_usd": 73.9294,
+        "verdict": "OOS-EVALUABLE",
+        "walk_forward_halves": [
+          {
+            "fold": 0,
+            "n": 43,
+            "n_unique_events": 12,
+            "pnl_usd": -1.1374,
+            "roi": -0.0514,
+            "stake_usd": 22.1374
+          },
+          {
+            "fold": 1,
+            "n": 98,
+            "n_unique_events": 12,
+            "pnl_usd": -2.792,
+            "roi": -0.0539,
+            "stake_usd": 51.792
+          }
+        ],
+        "win_rate": 0.4965
+      },
+      {
+        "config": "passes>=5/10",
+        "mean_pnl_cluster_ci": {
+          "ci_hi": -0.02549,
+          "ci_lo": -0.030068,
+          "mean": -0.027868,
+          "n": 141,
+          "n_boot": 1000,
+          "n_clusters": 24
+        },
+        "n_signals": 141,
+        "n_unique_events": 24,
+        "oos_sufficient": true,
+        "pnl_usd": -3.9294,
+        "roi": -0.0532,
+        "stake_usd": 73.9294,
+        "verdict": "OOS-EVALUABLE",
+        "walk_forward_halves": [
+          {
+            "fold": 0,
+            "n": 43,
+            "n_unique_events": 12,
+            "pnl_usd": -1.1374,
+            "roi": -0.0514,
+            "stake_usd": 22.1374
+          },
+          {
+            "fold": 1,
+            "n": 98,
+            "n_unique_events": 12,
+            "pnl_usd": -2.792,
+            "roi": -0.0539,
+            "stake_usd": 51.792
+          }
+        ],
+        "win_rate": 0.4965
+      },
+      {
+        "config": "passes>=6/10",
+        "mean_pnl_cluster_ci": {
+          "ci_hi": -0.018027,
+          "ci_lo": -0.032592,
+          "mean": -0.025591,
+          "n": 134,
+          "n_boot": 1000,
+          "n_clusters": 24
+        },
+        "n_signals": 134,
+        "n_unique_events": 24,
+        "oos_sufficient": true,
+        "pnl_usd": -3.4292,
+        "roi": -0.0487,
+        "stake_usd": 70.4292,
+        "verdict": "OOS-EVALUABLE",
+        "walk_forward_halves": [
+          {
+            "fold": 0,
+            "n": 43,
+            "n_unique_events": 12,
+            "pnl_usd": -1.1374,
+            "roi": -0.0514,
+            "stake_usd": 22.1374
+          },
+          {
+            "fold": 1,
+            "n": 91,
+            "n_unique_events": 12,
+            "pnl_usd": -2.2918,
+            "roi": -0.0475,
+            "stake_usd": 48.2918
+          }
+        ],
+        "win_rate": 0.5
+      },
+      {
+        "config": "passes>=7/10",
+        "mean_pnl_cluster_ci": {
+          "ci_hi": 0.023364,
+          "ci_lo": -0.085924,
+          "mean": -0.027069,
+          "n": 102,
+          "n_boot": 1000,
+          "n_clusters": 24
+        },
+        "n_signals": 102,
+        "n_unique_events": 24,
+        "oos_sufficient": true,
+        "pnl_usd": -2.761,
+        "roi": -0.0523,
+        "stake_usd": 52.761,
+        "verdict": "OOS-EVALUABLE",
+        "walk_forward_halves": [
+          {
+            "fold": 0,
+            "n": 38,
+            "n_unique_events": 12,
+            "pnl_usd": -2.7064,
+            "roi": -0.1447,
+            "stake_usd": 18.7064
+          },
+          {
+            "fold": 1,
+            "n": 64,
+            "n_unique_events": 12,
+            "pnl_usd": -0.0546,
+            "roi": -0.0016,
+            "stake_usd": 34.0546
+          }
+        ],
+        "win_rate": 0.4902
+      },
+      {
+        "config": "passes>=8/10",
+        "mean_pnl_cluster_ci": {
+          "ci_hi": 0.126383,
+          "ci_lo": -0.139738,
+          "mean": -0.026047,
+          "n": 43,
+          "n_boot": 1000,
+          "n_clusters": 19
+        },
+        "n_signals": 43,
+        "n_unique_events": 19,
+        "oos_sufficient": true,
+        "pnl_usd": -1.12,
+        "roi": -0.0618,
+        "stake_usd": 18.12,
+        "verdict": "OOS-EVALUABLE",
+        "walk_forward_halves": [
+          {
+            "fold": 0,
+            "n": 16,
+            "n_unique_events": 10,
+            "pnl_usd": 2.3088,
+            "roi": 0.4057,
+            "stake_usd": 5.6912
+          },
+          {
+            "fold": 1,
+            "n": 27,
+            "n_unique_events": 9,
+            "pnl_usd": -3.4288,
+            "roi": -0.2759,
+            "stake_usd": 12.4288
+          }
+        ],
+        "win_rate": 0.3953
+      },
+      {
+        "config": "passes>=9/10",
+        "mean_pnl_cluster_ci": {
+          "ci_hi": 0.298245,
+          "ci_lo": -0.188985,
+          "mean": 0.032475,
+          "n": 12,
+          "n_boot": 1000,
+          "n_clusters": 11
+        },
+        "n_signals": 12,
+        "n_unique_events": 11,
+        "oos_sufficient": false,
+        "pnl_usd": 0.3897,
+        "roi": 0.1079,
+        "stake_usd": 3.6103,
+        "verdict": "INSUFFICIENT_OOS_SAMPLE",
+        "walk_forward_halves": [
+          {
+            "fold": 0,
+            "n": 6,
+            "n_unique_events": 6,
+            "pnl_usd": 1.2518,
+            "roi": 0.7161,
+            "stake_usd": 1.7482
+          },
+          {
+            "fold": 1,
+            "n": 6,
+            "n_unique_events": 5,
+            "pnl_usd": -0.8621,
+            "roi": -0.463,
+            "stake_usd": 1.8621
+          }
+        ],
+        "win_rate": 0.3333
+      },
+      {
+        "config": "passes>=10/10",
+        "mean_pnl_cluster_ci": {
+          "ci_hi": -0.17995,
+          "ci_lo": -0.427,
+          "mean": -0.2623,
+          "n": 3,
+          "n_boot": 1000,
+          "n_clusters": 2
+        },
+        "n_signals": 3,
+        "n_unique_events": 2,
+        "oos_sufficient": false,
+        "pnl_usd": -0.7869,
+        "roi": -1.0,
+        "stake_usd": 0.7869,
+        "verdict": "INSUFFICIENT_OOS_SAMPLE",
+        "walk_forward_halves": [
+          {
+            "fold": 0,
+            "n": 1,
+            "n_unique_events": 1,
+            "pnl_usd": -0.427,
+            "roi": -1.0,
+            "stake_usd": 0.427
+          },
+          {
+            "fold": 1,
+            "n": 2,
+            "n_unique_events": 1,
+            "pnl_usd": -0.3599,
+            "roi": -1.0,
+            "stake_usd": 0.3599
+          }
+        ],
+        "win_rate": 0.0
+      },
+      {
+        "config": "EMITTING decision=BET",
+        "mean_pnl_cluster_ci": {
+          "ci_hi": 0.187653,
+          "ci_lo": -0.209294,
+          "mean": -0.023672,
+          "n": 18,
+          "n_boot": 1000,
+          "n_clusters": 16
+        },
+        "n_signals": 18,
+        "n_unique_events": 16,
+        "oos_sufficient": false,
+        "pnl_usd": -0.4261,
+        "roi": -0.0785,
+        "stake_usd": 5.4261,
+        "verdict": "INSUFFICIENT_OOS_SAMPLE",
+        "walk_forward_halves": [
+          {
+            "fold": 0,
+            "n": 8,
+            "n_unique_events": 8,
+            "pnl_usd": 0.5918,
+            "roi": 0.2457,
+            "stake_usd": 2.4082
+          },
+          {
+            "fold": 1,
+            "n": 10,
+            "n_unique_events": 8,
+            "pnl_usd": -1.0179,
+            "roi": -0.3373,
+            "stake_usd": 3.0179
+          }
+        ],
+        "win_rate": 0.2778
+      }
+    ],
+    "emitting_by_price_band": {
+      "a. <$0.10 (longshot)": {
+        "config": "BET price band a. <$0.10 (longshot)",
+        "mean_pnl_cluster_ci": {
+          "ci_hi": -0.0214,
+          "ci_lo": -0.0214,
+          "mean": -0.0214,
+          "n": 1,
+          "n_boot": 0,
+          "n_clusters": 1
+        },
+        "n_signals": 1,
+        "n_unique_events": 1,
+        "oos_sufficient": false,
+        "pnl_usd": -0.0214,
+        "roi": -1.0,
+        "stake_usd": 0.0214,
+        "verdict": "INSUFFICIENT_OOS_SAMPLE",
+        "walk_forward_halves": [
+          {
+            "fold": 0,
+            "n": 1,
+            "n_unique_events": 1,
+            "pnl_usd": -0.0214,
+            "roi": -1.0,
+            "stake_usd": 0.0214
+          }
+        ],
+        "win_rate": 0.0
+      },
+      "b. $0.10-0.30": {
+        "config": "BET price band b. $0.10-0.30",
+        "mean_pnl_cluster_ci": {
+          "ci_hi": 0.09895,
+          "ci_lo": -0.272188,
+          "mean": -0.139289,
+          "n": 9,
+          "n_boot": 1000,
+          "n_clusters": 8
+        },
+        "n_signals": 9,
+        "n_unique_events": 8,
+        "oos_sufficient": false,
+        "pnl_usd": -1.2536,
+        "roi": -0.5563,
+        "stake_usd": 2.2536,
+        "verdict": "INSUFFICIENT_OOS_SAMPLE",
+        "walk_forward_halves": [
+          {
+            "fold": 0,
+            "n": 4,
+            "n_unique_events": 4,
+            "pnl_usd": -0.156,
+            "roi": -0.1349,
+            "stake_usd": 1.156
+          },
+          {
+            "fold": 1,
+            "n": 5,
+            "n_unique_events": 4,
+            "pnl_usd": -1.0976,
+            "roi": -1.0,
+            "stake_usd": 1.0976
+          }
+        ],
+        "win_rate": 0.1111
+      },
+      "c. $0.30-0.50": {
+        "config": "BET price band c. $0.30-0.50",
+        "mean_pnl_cluster_ci": {
+          "ci_hi": 0.481012,
+          "ci_lo": -0.27385,
+          "mean": 0.106113,
+          "n": 8,
+          "n_boot": 1000,
+          "n_clusters": 8
+        },
+        "n_signals": 8,
+        "n_unique_events": 8,
+        "oos_sufficient": false,
+        "pnl_usd": 0.8489,
+        "roi": 0.2694,
+        "stake_usd": 3.1511,
+        "verdict": "INSUFFICIENT_OOS_SAMPLE",
+        "walk_forward_halves": [
+          {
+            "fold": 0,
+            "n": 4,
+            "n_unique_events": 4,
+            "pnl_usd": 1.4647,
+            "roi": 0.954,
+            "stake_usd": 1.5353
+          },
+          {
+            "fold": 1,
+            "n": 4,
+            "n_unique_events": 4,
+            "pnl_usd": -0.6158,
+            "roi": -0.3811,
+            "stake_usd": 1.6158
+          }
+        ],
+        "win_rate": 0.5
+      }
+    },
+    "method": "Identical resolved opportunities replayed at required-passes 1..10 of 10 (75% threshold = passes>=8 for 10-gate signals). Ranking key: second-half (out-of-sample) realized ROI when both halves have n>=10; otherwise INSUFFICIENT_OOS_SAMPLE and no config is promoted. Event-clustered bootstrap CI on mean per-signal PnL.",
+    "n_resolved_signals": 141
+  },
+  "generated_at": "2026-12-30T16:34:08Z",
+  "independent_vs_market_simulations": {
+    "excluded_simulations_on_or_after_game_day": 0,
+    "method": "Latest pre-game-day simulation per game; every probability column scored against the same resolved outcome; independent_model is the pre-market A+B blend and market_anchored is the market-blended final \u2014 reported side by side, never substituted.",
+    "n_simulations_without_final_game": 98,
+    "simulation_gaps": [
+      "Margin distributions (sim margin_mean/margin_sd) are not persisted in the simulations table, so score-distribution calibration cannot be audited from the DB; only win probabilities are stored.",
+      "n_sims and disagreement are stored; batch-convergence diagnostics are computed at simulation time (simulation.mc_stderr_batch) but not persisted historically."
+    ],
+    "unverified_finals_exploratory": {
+      "by_league": {
+        "NBA": {
+          "n_games": 1,
+          "scores": {
+            "estimator_a": {
+              "accuracy": 0.0,
+              "brier": 0.38311,
+              "ece": 0.618959,
+              "logloss": 0.964849,
+              "mean_pred": 0.618959,
+              "mean_signals_per_event": 1.0,
+              "n": 1,
+              "n_unique_events": 1,
+              "obs_rate": 0.0
+            },
+            "estimator_b": {
+              "accuracy": 1.0,
+              "brier": 0.090319,
+              "ece": 0.300531,
+              "logloss": 0.357434,
+              "mean_pred": 0.300531,
+              "mean_signals_per_event": 1.0,
+              "n": 1,
+              "n_unique_events": 1,
+              "obs_rate": 0.0
+            },
+            "estimator_c": {
+              "accuracy": 0.0,
+              "brier": 0.388775,
+              "ece": 0.623518,
+              "logloss": 0.976886,
+              "mean_pred": 0.623518,
+              "mean_signals_per_event": 1.0,
+              "n": 1,
+              "n_unique_events": 1,
+              "obs_rate": 0.0
+            },
+            "independent_model": {
+              "accuracy": 1.0,
+              "brier": 0.211366,
+              "ece": 0.459745,
+              "logloss": 0.615714,
+              "mean_pred": 0.459745,
+              "mean_signals_per_event": 1.0,
+              "n": 1,
+              "n_unique_events": 1,
+              "obs_rate": 0.0
+            },
+            "market": {
+              "accuracy": null,
+              "brier": null,
+              "ece": null,
+              "logloss": null,
+              "mean_pred": null,
+              "mean_signals_per_event": null,
+              "n": 0,
+              "n_unique_events": 0,
+              "obs_rate": null
+            },
+            "market_anchored": {
+              "accuracy": 1.0,
+              "brier": 0.211366,
+              "ece": 0.459745,
+              "logloss": 0.615714,
+              "mean_pred": 0.459745,
+              "mean_signals_per_event": 1.0,
+              "n": 1,
+              "n_unique_events": 1,
+              "obs_rate": 0.0
+            }
+          }
+        }
+      },
+      "independent_vs_market": {},
+      "n_simulations_raw": 1,
+      "n_unique_events": 1,
+      "population": "UNVERIFIED finals (exploratory only; never headline evidence)",
+      "scores": {
+        "estimator_a": {
+          "accuracy": 0.0,
+          "brier": 0.38311,
+          "ece": 0.618959,
+          "logloss": 0.964849,
+          "mean_pred": 0.618959,
+          "mean_signals_per_event": 1.0,
+          "n": 1,
+          "n_unique_events": 1,
+          "obs_rate": 0.0
+        },
+        "estimator_b": {
+          "accuracy": 1.0,
+          "brier": 0.090319,
+          "ece": 0.300531,
+          "logloss": 0.357434,
+          "mean_pred": 0.300531,
+          "mean_signals_per_event": 1.0,
+          "n": 1,
+          "n_unique_events": 1,
+          "obs_rate": 0.0
+        },
+        "estimator_c": {
+          "accuracy": 0.0,
+          "brier": 0.388775,
+          "ece": 0.623518,
+          "logloss": 0.976886,
+          "mean_pred": 0.623518,
+          "mean_signals_per_event": 1.0,
+          "n": 1,
+          "n_unique_events": 1,
+          "obs_rate": 0.0
+        },
+        "independent_model": {
+          "accuracy": 1.0,
+          "brier": 0.211366,
+          "ece": 0.459745,
+          "logloss": 0.615714,
+          "mean_pred": 0.459745,
+          "mean_signals_per_event": 1.0,
+          "n": 1,
+          "n_unique_events": 1,
+          "obs_rate": 0.0
+        },
+        "market": {
+          "accuracy": null,
+          "brier": null,
+          "ece": null,
+          "logloss": null,
+          "mean_pred": null,
+          "mean_signals_per_event": null,
+          "n": 0,
+          "n_unique_events": 0,
+          "obs_rate": null
+        },
+        "market_anchored": {
+          "accuracy": 1.0,
+          "brier": 0.211366,
+          "ece": 0.459745,
+          "logloss": 0.615714,
+          "mean_pred": 0.459745,
+          "mean_signals_per_event": 1.0,
+          "n": 1,
+          "n_unique_events": 1,
+          "obs_rate": 0.0
+        }
+      },
+      "walk_forward_halves": [
+        {
+          "fold": 0,
+          "n": 1,
+          "n_unique_events": 1,
+          "scores": {
+            "estimator_a": {
+              "accuracy": 0.0,
+              "brier": 0.38311,
+              "ece": 0.618959,
+              "logloss": 0.964849,
+              "mean_pred": 0.618959,
+              "mean_signals_per_event": 1.0,
+              "n": 1,
+              "n_unique_events": 1,
+              "obs_rate": 0.0
+            },
+            "estimator_b": {
+              "accuracy": 1.0,
+              "brier": 0.090319,
+              "ece": 0.300531,
+              "logloss": 0.357434,
+              "mean_pred": 0.300531,
+              "mean_signals_per_event": 1.0,
+              "n": 1,
+              "n_unique_events": 1,
+              "obs_rate": 0.0
+            },
+            "estimator_c": {
+              "accuracy": 0.0,
+              "brier": 0.388775,
+              "ece": 0.623518,
+              "logloss": 0.976886,
+              "mean_pred": 0.623518,
+              "mean_signals_per_event": 1.0,
+              "n": 1,
+              "n_unique_events": 1,
+              "obs_rate": 0.0
+            },
+            "independent_model": {
+              "accuracy": 1.0,
+              "brier": 0.211366,
+              "ece": 0.459745,
+              "logloss": 0.615714,
+              "mean_pred": 0.459745,
+              "mean_signals_per_event": 1.0,
+              "n": 1,
+              "n_unique_events": 1,
+              "obs_rate": 0.0
+            },
+            "market": {
+              "accuracy": null,
+              "brier": null,
+              "ece": null,
+              "logloss": null,
+              "mean_pred": null,
+              "mean_signals_per_event": null,
+              "n": 0,
+              "n_unique_events": 0,
+              "obs_rate": null
+            },
+            "market_anchored": {
+              "accuracy": 1.0,
+              "brier": 0.211366,
+              "ece": 0.459745,
+              "logloss": 0.615714,
+              "mean_pred": 0.459745,
+              "mean_signals_per_event": 1.0,
+              "n": 1,
+              "n_unique_events": 1,
+              "obs_rate": 0.0
+            }
+          },
+          "ts_max": 1798514711.3904977,
+          "ts_min": 1798514711.3904977
+        }
+      ],
+      "warning": "These finals carry verified=0 (e.g. Tier-B scoreboard). Scores here are diagnostics, not out-of-sample evidence."
+    },
+    "verified_finals": {
+      "by_league": {},
+      "independent_vs_market": {},
+      "n_simulations_raw": 0,
+      "n_unique_events": 0,
+      "population": "VERIFIED finals only (headline population)",
+      "scores": {
+        "estimator_a": {
+          "accuracy": null,
+          "brier": null,
+          "ece": null,
+          "logloss": null,
+          "mean_pred": null,
+          "mean_signals_per_event": null,
+          "n": 0,
+          "n_unique_events": 0,
+          "obs_rate": null
+        },
+        "estimator_b": {
+          "accuracy": null,
+          "brier": null,
+          "ece": null,
+          "logloss": null,
+          "mean_pred": null,
+          "mean_signals_per_event": null,
+          "n": 0,
+          "n_unique_events": 0,
+          "obs_rate": null
+        },
+        "estimator_c": {
+          "accuracy": null,
+          "brier": null,
+          "ece": null,
+          "logloss": null,
+          "mean_pred": null,
+          "mean_signals_per_event": null,
+          "n": 0,
+          "n_unique_events": 0,
+          "obs_rate": null
+        },
+        "independent_model": {
+          "accuracy": null,
+          "brier": null,
+          "ece": null,
+          "logloss": null,
+          "mean_pred": null,
+          "mean_signals_per_event": null,
+          "n": 0,
+          "n_unique_events": 0,
+          "obs_rate": null
+        },
+        "market": {
+          "accuracy": null,
+          "brier": null,
+          "ece": null,
+          "logloss": null,
+          "mean_pred": null,
+          "mean_signals_per_event": null,
+          "n": 0,
+          "n_unique_events": 0,
+          "obs_rate": null
+        },
+        "market_anchored": {
+          "accuracy": null,
+          "brier": null,
+          "ece": null,
+          "logloss": null,
+          "mean_pred": null,
+          "mean_signals_per_event": null,
+          "n": 0,
+          "n_unique_events": 0,
+          "obs_rate": null
+        }
+      },
+      "walk_forward_halves": []
+    }
+  },
+  "model_implied_backtest": {
+    "emitting": {
+      "config": "EMITTING(current)",
+      "description": "k>=8/10 hard[provenance+risk_limits] EV>=0.03 dis<=0.15 px>=0.1",
+      "drop_gates": [],
+      "halves": [
+        {
+          "mean_ev": 0.06,
+          "n": 6
+        },
+        {
+          "mean_ev": 0.0437,
+          "n": 6
+        }
+      ],
+      "hard_gates": [
+        "provenance",
+        "risk_limits"
+      ],
+      "max_disagreement": 0.15,
+      "mean_ev_per_contract": 0.0518,
+      "min_entry_price_usd": 0.1,
+      "min_ev_usd": 0.03,
+      "model_implied_pnl_usd": 16.66,
+      "model_implied_roi_pct": 25.2,
+      "mtm_n": 12,
+      "mtm_pnl_usd": -24.39,
+      "mtm_roi_pct": -36.9,
+      "n_bets": 12,
+      "required_passes": 8,
+      "skipped_no_contracts": 0,
+      "stable": true,
+      "total_stake_usd": 66.11,
+      "worst_bet_model_pnl_usd": 0.21
+    },
+    "label": "MODEL-IMPLIED expected ROI at frozen probabilities \u2014 NOT realized profit",
+    "method": "Counterfactual replay of stored signals under candidate gate configurations with real 1-unit staking. Ranking ROI is MODEL-IMPLIED expected ROI (frozen model probs), not realized; settled_n is reported separately and is the only ground truth.",
+    "n_signals": 351,
+    "settled_trades": 0,
+    "top5": [
+      {
+        "config": "k5|prov+risk|ev0.05|disNone|px0.0",
+        "eligible": true,
+        "model_implied_pnl_usd": 46.66,
+        "model_implied_roi_pct": 107.61,
+        "n_bets": 12,
+        "stable": true
+      },
+      {
+        "config": "k6|prov+risk|ev0.05|disNone|px0.0",
+        "eligible": true,
+        "model_implied_pnl_usd": 46.66,
+        "model_implied_roi_pct": 107.61,
+        "n_bets": 12,
+        "stable": true
+      },
+      {
+        "config": "k7|prov+risk|ev0.05|disNone|px0.0",
+        "eligible": true,
+        "model_implied_pnl_usd": 46.66,
+        "model_implied_roi_pct": 107.61,
+        "n_bets": 12,
+        "stable": true
+      },
+      {
+        "config": "k8|prov+risk|ev0.05|disNone|px0.0",
+        "eligible": true,
+        "model_implied_pnl_usd": 46.66,
+        "model_implied_roi_pct": 107.61,
+        "n_bets": 12,
+        "stable": true
+      },
+      {
+        "config": "k9|prov+risk|ev0.0|disNone|px0.0",
+        "eligible": true,
+        "model_implied_pnl_usd": 39.04,
+        "model_implied_roi_pct": 81.02,
+        "n_bets": 14,
+        "stable": true
+      }
+    ]
+  },
+  "module": "authoritative-research-v1",
+  "signal_roi_fingerprint": {
+    "command": "python3 -m savehumanity.signal_roi --verify",
+    "input_fingerprint": "0f5d1f5e60dd8f6ee8d2814acfe206ca0e44224dfac6e811800170c21f913d76",
+    "result_fingerprint": "e53a2d9daaf56f8721b2b37dfb86cd57e3d9a1fd1f815089a08a55c8dc2af34f"
+  }
+}
