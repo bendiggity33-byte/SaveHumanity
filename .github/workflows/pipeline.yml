@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: savehumanity-write       # shared across workflows: one writer at a time
+  group: savehumanity-write
   cancel-in-progress: false
 
 jobs:
@@ -54,7 +54,7 @@ jobs:
           set -euo pipefail
           git config user.name  "savehumanity-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A reports data dashboard FILE_MANIFEST_sh_arena8804f45e.md MASTER_LINKS_sh_arena8804f45e.md docs data/ci-tests.txt 2>/dev/null || true
+          git add reports data dashboard FILE_MANIFEST_sh_arena8804f45e.md MASTER_LINKS_sh_arena8804f45e.md docs data/ci-tests.txt
           git diff --cached --quiet || git commit -m "chore(pipeline): refresh reports, ledger and dashboard [skip ci]"
           BR="${GITHUB_REF_NAME}"
           ok=0
@@ -67,7 +67,14 @@ jobs:
             echo "::warning::push attempt $attempt failed, retrying"
             sleep $((attempt * 5))
           done
-          [ "$ok" = "1" ] || echo "::warning::artefacts committed locally but not pushed after 4 attempts"
+          # Priority 3 (session arena/3cc2740c): a push that never lands
+          # means this run's DB/ledger updates are LOST. Fail loud (red run)
+          # instead of the old warn-only path that silently dropped them
+          # while reporting success. Mirrors canonical-cycle's commit step.
+          if [ "$ok" != "1" ]; then
+            echo "::error::artefacts committed locally but NOT pushed after 4 attempts — this run's updates are lost; re-run the workflow"
+            exit 1
+          fi
 
       - name: Upload artefacts
         if: always()

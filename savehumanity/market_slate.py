@@ -52,7 +52,7 @@ from .db import log_limitation, rows
 from .estimators import MARGIN_SD, norm_cdf
 from .sports_data import parse_event_ticker, split_codes
 from .ledger import append_entry, publish_pick_hash
-from .simulation import blend_with_market
+from .simulation import blend_with_market, event_seed
 from .staking import (client_order_id, confidence_tier_units, order_plan,
                       ev_per_contract, kelly_fraction)
 from .validation import decision_from_gates, evaluate_market_gates, market_provenance
@@ -394,6 +394,10 @@ def simulate_margin_mc(home_ratings: dict, away_ratings: dict, league: str,
     No free HCA fit: ``hca_points`` defaults to 0 (neutral venue) and callers
     must pass a *measured* rate when a schedule proves the venue.
     """
+    if n_sims is None or int(n_sims) < 1:
+        raise ValueError(f"simulate_margin_mc requires n_sims >= 1, got {n_sims!r}")
+    n_sims = int(n_sims)
+
     def per_game(t, k):
         gp = t.get("games_played") or 0
         return float(t.get(k) or 0) / float(gp) if gp else float(t.get(k) or 0)
@@ -405,17 +409,34 @@ def simulate_margin_mc(home_ratings: dict, away_ratings: dict, league: str,
     rng = random.Random(seed)
     mu = sd  # margin s.d. directly (see docstring; v1's sd*sqrt(2) was inconsistent)
     wins = 0
-    sq = 0.0
-    for _ in range(n_sims):
+    # Batch means for an honest Monte Carlo standard error (Priority 7):
+    # 10 sequential batches over the same seeded stream.
+    n_batches = 10 if n_sims >= 10 else 1
+    _bw = [0] * n_batches
+    _bc = [0] * n_batches
+    for i in range(n_sims):
         m = rng.gauss(exp_margin, mu)
         hit = 1 if m > 0 else 0
         wins += hit
-        sq += hit
+        if n_sims:
+            b = min(i * n_batches // n_sims, n_batches - 1)
+            _bw[b] += hit
+            _bc[b] += 1
     p = wins / n_sims if n_sims else 0.0
     stderr = math.sqrt(max(p * (1 - p) / n_sims, 0.0)) if n_sims else float("inf")
+    _means = [w / c for w, c in zip(_bw, _bc) if c]
+    if len(_means) >= 2:
+        _avg = sum(_means) / len(_means)
+        _var = sum((x - _avg) ** 2 for x in _means) / (len(_means) - 1)
+        stderr_batch = math.sqrt(_var) / math.sqrt(len(_means))
+    else:
+        stderr_batch = None
     return {"expected_home_margin": round(exp_margin, 4), "sd": sd, "sigma_margin": round(mu, 4),
             "p_home_model": p, "p_home_closed_form": norm_cdf(exp_margin / mu),
-            "n_sims": n_sims, "mc_stderr": stderr, "hca_points_used": hca_points}
+            "n_sims": n_sims, "mc_stderr": stderr, "hca_points_used": hca_points,
+            "seed": seed, "margin_mean": round(exp_margin, 4), "margin_sd": round(mu, 4),
+            "mc_stderr_batch": stderr_batch, "mc_batches": len(_means),
+            "mc_converged": bool(stderr_batch is not None and stderr_batch <= 0.01)}
 
 
 def estimator_b_winpct(team_ratings: dict, opp_ratings: dict, exp_margin: float,
@@ -603,8 +624,12 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
                        "no signal emitted", "refresh the team-ratings feed", status="open")
         return
 
+    # Priority 4: per-event derived seed (independent MC stream per event,
+    # reproducible from cfg.rng_seed + event identity) — not one shared
+    # stream replayed for every slate game.
     sim = simulate_margin_mc(home_ratings, away_ratings, game["league"],
-                             n_sims=cfg.n_simulations, seed=cfg.rng_seed)
+                             n_sims=cfg.n_simulations,
+                             seed=event_seed(cfg.rng_seed, game["game_id"]))
     p_a = sim["p_home_model"]  # Estimator A: P(team wins); team is the "home" slot here
     # Estimator B (v2): win/loss record only — independent of the market AND
     # of estimator A's point-differential input. Headline disagreement is
@@ -629,6 +654,63 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
     else:
         blend = blend_with_market(p_model, p_market_opp, ll_model, ll_market)
         p_final = blend.get("final_prob", p_model) if isinstance(blend, dict) else p_model
+
+    # Persist the simulation (Priority 7): estimators, blended/market/final
+    # probabilities, the event-specific seed and Monte Carlo diagnostics —
+    # market-slate simulations previously drove signals but were never
+    # stored, so those decisions were not reproducible after the fact.
+    # Deduped on exact numeric identity (mirrors the pipeline path);
+    # persistence failures are logged as limitations, never silent.
+    try:
+        _sim_cols = {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}
+        _dup_sim = conn.execute(
+            "SELECT 1 FROM simulations WHERE game_id=? AND n_sims=? "
+            "AND abs(estimator_a_home_win-?)<1e-12 AND abs(estimator_b_home_win-?)<1e-12 "
+            "AND abs(disagreement-?)<1e-12 AND abs(final_home_win-?)<1e-12 LIMIT 1",
+            (game["game_id"], sim["n_sims"], p_a, p_b, disagreement, p_final)).fetchone()
+        if _dup_sim is None and _sim_cols:
+            _home_mkt = (1.0 - p_market_opp) if p_market_opp is not None else None
+            _sim_notes = json.dumps({
+                "seed": sim.get("seed"), "mc_stderr": sim.get("mc_stderr"),
+                "mc_stderr_batch": sim.get("mc_stderr_batch"),
+                "mc_batches": sim.get("mc_batches"),
+                "mc_converged": sim.get("mc_converged"),
+                "margin_mean": sim.get("margin_mean"), "margin_sd": sim.get("margin_sd"),
+                "expected_home_points": sim.get("expected_home_points"),
+                "expected_away_points": sim.get("expected_away_points"),
+                "source": "market_slate"})
+            if "independent_model_home_win" in _sim_cols and "seed" in _sim_cols:
+                conn.execute(
+                    "INSERT INTO simulations(game_id,ts,estimator_a_home_win,estimator_b_home_win,"
+                    "disagreement,blended_home_win,market_home_win,final_home_win,n_sims,inj_swing,notes,"
+                    "independent_model_home_win,market_anchored_home_win,seed,mc_stderr,mc_stderr_batch,"
+                    "mc_batches,mc_converged) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (game["game_id"], time.time(), p_a, p_b, disagreement, p_model, _home_mkt,
+                     p_final, sim["n_sims"], sim.get("injury_swing_home_win"), _sim_notes,
+                     p_model, p_final, sim.get("seed"), sim.get("mc_stderr"),
+                     sim.get("mc_stderr_batch"), sim.get("mc_batches"),
+                     int(bool(sim.get("mc_converged")))))
+            elif "independent_model_home_win" in _sim_cols:
+                conn.execute(
+                    "INSERT INTO simulations(game_id,ts,estimator_a_home_win,estimator_b_home_win,"
+                    "disagreement,blended_home_win,market_home_win,final_home_win,n_sims,inj_swing,notes,"
+                    "independent_model_home_win,market_anchored_home_win) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (game["game_id"], time.time(), p_a, p_b, disagreement, p_model, _home_mkt,
+                     p_final, sim["n_sims"], sim.get("injury_swing_home_win"), _sim_notes,
+                     p_model, p_final))
+            else:
+                conn.execute(
+                    "INSERT INTO simulations(game_id,ts,estimator_a_home_win,estimator_b_home_win,"
+                    "disagreement,blended_home_win,market_home_win,final_home_win,n_sims,inj_swing,notes) "
+                    "VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                    (game["game_id"], time.time(), p_a, p_b, disagreement, p_model, _home_mkt,
+                     p_final, sim["n_sims"], sim.get("injury_swing_home_win"), _sim_notes))
+            conn.commit()
+    except Exception as _sim_err:
+        log_limitation(conn, "market_slate",
+                       f"simulation persistence failed for {game['game_id']}: {_sim_err}",
+                       "this event's signal is not reproducible from stored inputs",
+                       "check simulations table/schema", status="open")
 
     ev = ev_per_contract(p_final, ask, cfg.fee_rate)
     stake = confidence_tier_units(p_final=p_final, price_usd=ask, disagreement=disagreement,
@@ -681,11 +763,30 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
               f"neutral-venue slate (HCA=0); "
               + ("ratings verified" if ratings_ok else "ratings unverified")
               + ("" if closes is None else f"; closes in {max(0, int(closes - time.time()))}s"))
-    cur = conn.execute(
-        "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
-        "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        (time.time(), game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_final, p_market_opp,
-         ask, ev, units, dec["decision"], reason, time.time()))
+    # Probability bases (arena/0b42067a): model_prob keeps the legacy
+    # decision probability (market-anchored blend); the INDEPENDENT
+    # pre-market probability and estimators A/B are stored separately
+    # under explicit names with probability_basis='market_anchored_blend'
+    # (or 'independent_simulation' when no opposite-leg quote exists and
+    # p_final == p_model).
+    _basis = "market_anchored_blend" if p_market_opp is not None else "independent_simulation"
+    _sig_cols = {r[1] for r in conn.execute("PRAGMA table_info(signals)")}
+    if "probability_basis" in _sig_cols:
+        cur = conn.execute(
+            "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
+            "ev_per_contract,units,decision,decision_reason,created_at,"
+            "independent_model_prob,estimator_a_prob,estimator_b_prob,estimator_c_prob,"
+            "market_anchored_prob,probability_basis) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (time.time(), game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_final, p_market_opp,
+             ask, ev, units, dec["decision"], reason, time.time(),
+             p_model, p_a, p_b, None,
+             p_final if _basis == "market_anchored_blend" else None, _basis))
+    else:  # pre-v2 DB without migration (defensive)
+        cur = conn.execute(
+            "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
+            "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (time.time(), game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_final, p_market_opp,
+             ask, ev, units, dec["decision"], reason, time.time()))
     sid = cur.lastrowid
     for g in gates:
         conn.execute("INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail) "
@@ -731,19 +832,40 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
                            "signal logged; no position taken", "retry next cycle", status="open")
             summary["errors"].append(f"market_slate order {leg['ticker']}: {exc}")
             return
-    conn.execute(
-        "INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,"
-        "strategy_id,category,league,status,entry_reason,placed_at,kalshi_order_id,source) "
-        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        (sid, coid, leg["ticker"], "yes", contracts, ask, units, STRATEGY_ID,
-         game["league"], game["league"], status,
-         f"gates {dec['n_pass']}/10; {reason}", placed_at, kalshi_oid,
-         "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
+    # Priority 1: record confirmed fill separately from ordered quantity.
+    from .order_lifecycle import order_fill_contracts as _ofc2
+    _filled = _ofc2(order_resp) if order_resp else None
+    if _filled is None and str(status).lower() in ("executed", "filled"):
+        _filled = float(contracts)
+    try:
+        conn.execute(
+            "INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,"
+            "strategy_id,category,league,status,entry_reason,placed_at,kalshi_order_id,source,"
+            "filled_contracts,avg_fill_price_usd) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (sid, coid, leg["ticker"], "yes", contracts, ask, units, STRATEGY_ID,
+             game["league"], game["league"], status,
+             f"gates {dec['n_pass']}/10; {reason}", placed_at, kalshi_oid,
+             "kalshi_demo" if mode == "live" else "mock_kalshi_demo",
+             _filled, ask if _filled else None))
+    except Exception:
+        conn.rollback()
+        if conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", (coid,)).fetchone():
+            summary["duplicate_orders_prevented"] = summary.get("duplicate_orders_prevented", 0) + 1
+            return
+        raise
     conn.commit()
     append_entry(conn, "demo_order", {"ticker": leg["ticker"], "contracts": contracts,
                                       "price_usd": ask, "client_order_id": coid,
-                                      "kalshi_order_id": kalshi_oid, "strategy_id": STRATEGY_ID})
-    summary["bets"] += 1
+                                      "kalshi_order_id": kalshi_oid, "strategy_id": STRATEGY_ID,
+                                      "exchange_status": status, "filled_contracts": _filled})
+    summary["bets"] += 1  # submitted/accepted, not necessarily filled
+    if _filled and _filled >= contracts:
+        summary["bets_filled"] = summary.get("bets_filled", 0) + 1
+    elif _filled:
+        summary["bets_partially_filled"] = summary.get("bets_partially_filled", 0) + 1
+    else:
+        summary["orders_unfilled_at_placement"] = summary.get("orders_unfilled_at_placement", 0) + 1
 
 
 def _ratings(conn, team: str) -> dict | None:

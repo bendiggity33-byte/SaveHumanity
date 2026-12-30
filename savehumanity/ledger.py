@@ -23,12 +23,28 @@ def _entry_hash(prev_hash: str, ts: float, kind: str, payload: str) -> str:
 def append_entry(conn, kind: str, payload_obj, ts: float | None = None) -> dict:
     ts = time.time() if ts is None else ts
     payload = json.dumps(payload_obj, sort_keys=True, default=str)
-    last = conn.execute("SELECT entry_hash FROM ledger ORDER BY seq DESC LIMIT 1").fetchone()
-    prev = last["entry_hash"] if last else GENESIS
-    h = _entry_hash(prev, ts, kind, payload)
-    cur = conn.execute(
-        "INSERT INTO ledger(ts,kind,payload,prev_hash,entry_hash) VALUES(?,?,?,?,?)",
-        (ts, kind, payload, prev, h))
+    # Serialize chain appends across concurrent writers (15+ agents /
+    # overlapping workflows): without holding the write lock between
+    # reading the chain tip and inserting, two writers can both read the
+    # same prev_hash and fork the tamper-evident chain. BEGIN IMMEDIATE
+    # takes the reserved lock up front; busy_timeout makes rivals wait.
+    # If the caller already holds a transaction (their earlier writes in
+    # this call stack hold the reserved lock), we join it and preserve the
+    # historical commit-at-end behavior.
+    _own_txn = getattr(conn, "in_transaction", True) is False
+    if _own_txn:
+        conn.execute("BEGIN IMMEDIATE")
+    try:
+        last = conn.execute("SELECT entry_hash FROM ledger ORDER BY seq DESC LIMIT 1").fetchone()
+        prev = last["entry_hash"] if last else GENESIS
+        h = _entry_hash(prev, ts, kind, payload)
+        cur = conn.execute(
+            "INSERT INTO ledger(ts,kind,payload,prev_hash,entry_hash) VALUES(?,?,?,?,?)",
+            (ts, kind, payload, prev, h))
+    except Exception:
+        if _own_txn:
+            conn.rollback()
+        raise
     conn.commit()
     return {"seq": cur.lastrowid, "ts": ts, "kind": kind, "payload": payload,
             "prev_hash": prev, "entry_hash": h}

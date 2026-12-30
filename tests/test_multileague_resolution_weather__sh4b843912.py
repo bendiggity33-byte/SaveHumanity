@@ -131,6 +131,10 @@ def test_resolution_settlement_dry_run_then_apply(tmp_path):
     _open_trade(conn, 2, "KXNBAGAME-B-BBB", "no", 10, 0.60)
     _open_trade(conn, 3, "KXNBAGAME-C-CCC", "yes", 10, 0.50, oid=None)
     conn.execute("UPDATE trades SET status='placed_local', placed_at=NULL WHERE id=3")  # unsent signature
+    # Priority-1 (session arena/3cc2740c): trades 1-2 are CONFIRMED FILLED
+    # positions (resting alone would now plan SKIP_UNFILLED, not SETTLE).
+    conn.execute("UPDATE trades SET filled_contracts=contracts WHERE id IN (1,2)")
+    conn.commit()
     for tk, res in (("KXNBAGAME-A-AAA", "yes"), ("KXNBAGAME-B-BBB", "no"), ("KXNBAGAME-C-CCC", "yes")):
         conn.execute("INSERT INTO market_resolutions(ticker,result,source,retrieved_at) VALUES(?,?,?,?)",
                      (tk, res, "kalshi_demo", 1798000000))
@@ -141,9 +145,9 @@ def test_resolution_settlement_dry_run_then_apply(tmp_path):
     applied = settle_from_resolutions(conn, dry_run=False, now_ts=1799000000.0)
     assert len(applied["settled"]) == 2
     t1 = conn.execute("SELECT status, outcome, pnl_usd FROM trades WHERE id=1").fetchone()
-    assert t1[0] == "settled" and t1[1] == "win" and t1[2] == pytest.approx(6.0)     # (1-.4)*10
+    assert t1[0] == "settled" and t1[1] == "win" and t1[2] == pytest.approx(5.83)     # NET: gross (1-.4)*10=6.0 minus 0.168 taker fee, stored 2dp (arena/0b42067a)
     t2 = conn.execute("SELECT outcome, pnl_usd FROM trades WHERE id=2").fetchone()
-    assert t2[0] == "win" and t2[1] == pytest.approx(4.0)                            # NO side, result no -> win
+    assert t2[0] == "win" and t2[1] == pytest.approx(3.83)                           # NET: gross (1-.6)*10=4.0 - 0.168 fee (arena/0b42067a)
     assert conn.execute("SELECT status FROM trades WHERE id=3").fetchone()[0] == "placed_local"  # unsent blocked
     src = conn.execute("SELECT verified_source FROM settlements WHERE trade_id=1").fetchone()[0]
     assert src == "kalshi_demo_resolution"

@@ -166,7 +166,9 @@ def _report_db(tmp_path):
                  "VALUES('G-SEED','NBA','2026-12-26','H','A','scheduled','SEED_SYNTHETIC',0)")
     conn.execute("INSERT INTO games(game_id,league,date,home_team,away_team,status,source,verified) "
                  "VALUES('MK-EVT','NBA','2026-12-26','H','A','scheduled','kalshi_demo_event_ticker',0)")
-    for tid, status, pnl, outcome in [(1, "closed", -1.25, None), (2, "settled", 2.50, "win")]:
+    # Settled row stores LEGACY GROSS pnl consistent with price/contracts:
+    # (1-0.25)*10 = 7.50 — report layer restates it net of the taker fee.
+    for tid, status, pnl, outcome in [(1, "closed", -1.25, None), (2, "settled", 7.50, "win")]:
         conn.execute(
             "INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,"
             "strategy_id,category,league,status,entry_reason,placed_at,pnl_usd,outcome,source) "
@@ -185,7 +187,8 @@ def test_report_header_mixed_provenance_not_synthetic(tmp_path):
     assert "**DATA PROVENANCE: SYNTHETIC SEED**" not in h
     st = _trade_stats(conn)
     assert st["settled"] == 1 and st["exited"] == 1
-    assert st["realized_pnl"] == pytest.approx(1.25)  # -1.25 exit + 2.50 settled
+    # NET (arena/0b42067a): settled 7.50-0.1313 fee + closed -1.25-0.1313 entry fee
+    assert st["realized_pnl"] == pytest.approx(5.9874)
     rk = _category_ranking(conn)
     assert rk[0]["n"] == 2 and rk[0]["wins"] == 1 and rk[0]["exited"] == 1
     assert rk[0]["win_rate"] == pytest.approx(1.0)  # settled-only denominator
@@ -204,7 +207,7 @@ def test_dashboard_sparkline_and_realized_summary(tmp_path):
     assert _sparkline_svg(conn, "NOPE") == "—"
     out = generate_dashboard(conn, Config(), tmp_path / "docs")
     html = (tmp_path / "docs" / "trades.html").read_text()
-    assert "<svg" in html and "Realized (settled+exited): $1.25" in html
+    assert "<svg" in html and "Realized (settled+exited): $5.99" in html  # NET of fees (arena/0b42067a)
     conn.close()
 
 

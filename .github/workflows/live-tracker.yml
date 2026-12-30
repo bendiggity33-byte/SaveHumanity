@@ -15,6 +15,15 @@ on:
 permissions:
   contents: write
 
+# Priority 3 (session arena/3cc2740c): every contents:write workflow shares
+# the savehumanity-write group (cancel-in-progress: false) so scheduled
+# writers can never commit the shared SQLite DB/ledgers concurrently.
+# Serialize against every other workflow that commits data/reports to this
+# branch, so polls never race another writer's push.
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   poll:
     runs-on: ubuntu-latest
@@ -30,7 +39,18 @@ jobs:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
           KALSHI_DEMO_LIVE: "0"
-        run: python3 -m savehumanity_534a81c9.pipeline --mode live --tickers ${{ vars.TRACKED_TICKERS }} --branch ${{ github.ref_name }}
+          TRACKED_TICKERS: ${{ vars.TRACKED_TICKERS }}
+        run: |
+          if [ -z "$(printf '%s' "$TRACKED_TICKERS" | tr -d '[:space:]')" ]; then
+            echo "::warning::TRACKED_TICKERS is empty/unset — skipping poll. No API requests were made; this run is a visible no-op, NOT a successful poll."
+            {
+              echo "## Live tracker — skipped (no tickers configured)"
+              echo "The TRACKED_TICKERS repository variable is empty/unset, so no Kalshi API requests were made and no ticks were collected. Set it under Settings -> Secrets and variables -> Actions -> Variables to enable polling."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          read -r -a TICKERS <<< "$TRACKED_TICKERS"
+          python3 -m savehumanity_534a81c9.pipeline --mode live --tickers "${TICKERS[@]}" --branch "${{ github.ref_name }}"
       - name: Commit refreshed tracking data and reports
         run: |
           git config user.name "savehumanity-actions"

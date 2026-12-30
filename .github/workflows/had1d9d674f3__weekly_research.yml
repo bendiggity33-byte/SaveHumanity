@@ -9,8 +9,11 @@ permissions:
   contents: write
   issues: write
 
+# Priority 3 (session arena/3cc2740c): every contents:write workflow shares
+# the savehumanity-write group (cancel-in-progress: false) so scheduled
+# writers can never commit the shared SQLite DB/ledgers concurrently.
 concurrency:
-  group: weekly-research
+  group: savehumanity-write
   cancel-in-progress: false
 
 jobs:
@@ -80,5 +83,5 @@ jobs:
         run: |
           git config user.name "savehumanity-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -A data reports docs
+          git add data reports docs
           git diff --cached --quiet || (git commit -m "research(weekly): review $(date -u +%Y-%m-%d)" && git push)

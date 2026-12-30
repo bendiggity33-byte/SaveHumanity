@@ -6,6 +6,13 @@ on:
     - cron: "11 7 * * *"   # daily after US game windows
 permissions:
   contents: write
+# Priority 3 (session arena/3cc2740c): every contents:write workflow shares
+# the savehumanity-write group (cancel-in-progress: false) so scheduled
+# writers can never commit the shared SQLite DB/ledgers concurrently.
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   settle:
     runs-on: ubuntu-latest
@@ -22,4 +29,4 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add data/finals data/ledger data/processed reports dashboard || true
           git diff --cached --quiet || git commit -m "settle: official finals + ledger settlement [skip ci]"
-          git push || true
+          git push

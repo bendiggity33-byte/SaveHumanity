@@ -80,7 +80,7 @@ jobs:
         run: |
           git config user.name "savehumanity-bot"
           git config user.email "savehumanity-bot@users.noreply.github.com"
-          git add -A
+          git add data reports docs file_registry.json
           if git diff --cached --quiet; then
             echo "nothing to commit"; exit 0
           fi

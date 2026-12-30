@@ -1,4 +1,4 @@
 # Lint-only deps on top of the runtime set (pytest is in requirements.txt
 # for workflow compatibility — see the note there).
 -r requirements.txt
-ruff>=0.8.0
+ruff>=0.8.0,<1

@@ -16,8 +16,11 @@ permissions:
   contents: write
   pages: write
   id-token: write
+# Priority 3 (session arena/3cc2740c): every contents:write workflow shares
+# the savehumanity-write group (cancel-in-progress: false) so scheduled
+# writers can never commit the shared SQLite DB/ledgers concurrently.
 concurrency:
-  group: sh-c57367ad-cycle
+  group: savehumanity-write
   cancel-in-progress: false
 jobs:
   cycle:
@@ -61,7 +64,7 @@ jobs:
                   strategies/prereg_sh_c57367ad_sim_edge_1unit.json || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "sh_c57367ad cycle $(date -u +%FT%TZ) [demo-only]"
-          git push || { sleep 10; git pull --no-rebase --no-edit -X ours origin "${GITHUB_REF_NAME}" || true; git push; }
+          git push || { sleep 10; git pull --no-rebase --no-edit origin "${GITHUB_REF_NAME}"; git push; }  # ours-strategy shortcut removed (arena/0b42067a)
       - name: Upload cycle logs
         if: always()
         uses: actions/upload-artifact@v4

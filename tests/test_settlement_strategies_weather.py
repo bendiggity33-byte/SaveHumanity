@@ -38,7 +38,7 @@ def test_settles_only_verified_finals(tmp_path):
     settled = settle_ready_trades(conn)
     assert [s["trade_id"] for s in settled] == [t1]
     row = conn.execute("SELECT outcome,pnl_usd FROM trades WHERE id=?", (t1,)).fetchone()
-    assert row["outcome"] == "win" and row["pnl_usd"] == pytest.approx(5.0)  # 10*(1-.5)
+    assert row["outcome"] == "win" and row["pnl_usd"] == pytest.approx(4.83)  # NET: 10*(1-.5) - taker fee 0.175 (arena/0b42067a)
     row2 = conn.execute("SELECT status FROM trades WHERE id=?", (t2,)).fetchone()
     assert row2["status"] == "filled"
 
@@ -49,7 +49,7 @@ def test_no_side_loss_settles_negative(tmp_path):
     t = _trade(conn, "G1")
     settle_ready_trades(conn)
     row = conn.execute("SELECT outcome,pnl_usd FROM trades WHERE id=?", (t,)).fetchone()
-    assert row["outcome"] == "loss" and row["pnl_usd"] == pytest.approx(-5.0)
+    assert row["outcome"] == "loss" and row["pnl_usd"] == pytest.approx(-5.17)  # NET: -10*.5 - fee 0.175 (arena/0b42067a)
 
 
 def test_preregistrations_freeze(tmp_path):

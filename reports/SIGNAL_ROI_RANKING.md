@@ -2,7 +2,7 @@
 
 **Bottom line.** Across 141 signals with a verified outcome, one contract each held to settlement lost **$3.93** on **$73.93** staked — ROI **-5.3%** (win rate 49.6%, p=0.433432). No strategy has both ≥30 settled signals and a positive, statistically significant ROI — so there is no defensible "best strategy" yet, only directional hints ranked below. 82 more signal(s) are pending settlement and will enter this ranking automatically.
 
-_Generated 2026-12-30T16:19:54Z by `savehumanity/signal_roi.py` (signal-roi-v1). Inputs: `/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db` SHA-256 `fea3b95bd7891aae…`, opened **read-only (mode=ro)**. Result fingerprint `17f406d014e3129b…`._
+_Generated 2026-12-30T16:20:35Z by `savehumanity/signal_roi.py` (signal-roi-v1). Inputs: `/home/user/SaveHumanity/data/savehumanity.db` SHA-256 `fea3b95bd7891aae…`, opened **read-only (mode=ro)**. Result fingerprint `e53a2d9daaf56f87…`._
 
 ## 1. How to read this in 60 seconds
 
@@ -22,7 +22,7 @@ One-line intuition: **a win pays `1 − price`, a loss costs `price`, and the fe
 
 | Resolved signals | W / L | Win rate | Net P&L | Staked | ROI | p | Max drawdown | Verdict |
 |---|---|---|---|---|---|---|---|---|
-| 141 | 70/71 | 49.6% | $-3.93 | $73.93 | -5.3% | 0.433 | $4.50 | RANKED (not significant) |
+| 141 | 70/71 | 49.6% | $-3.93 | $73.93 | -5.3% | 0.433 | $4.50 | DIRECTIONAL (small n, negative) |
 
 Universe: **351 stored signals** → **141 resolved** (scored), **82 pending** (waiting on events), **128 excluded as synthetic fixtures**, **0 excluded for lookahead**, **0 excluded for bad data**.
 
@@ -216,14 +216,14 @@ _A category ROI study needs two things per settled market: the verified result *
 
 ## 13.1 Change since the previous snapshot
 
-_Previous snapshot 2026-12-29T06:47:00Z._
+_Previous snapshot 2026-12-30T07:27:34Z._
 
 | Metric | Previous | Now | Change |
 |---|---|---|---|
-| Resolved signals | 57 | 141 | +84 |
-| Net P&L | $-1.45 | $-3.93 | $-2.48 |
-| ROI | -4.9% | -5.3% | -0.4% |
-| Win rate | 49.1% | 49.6% | — |
+| Resolved signals | 63 | 141 | +78 |
+| Net P&L | $-1.65 | $-3.93 | $-2.28 |
+| ROI | -5.1% | -5.3% | -0.3% |
+| Win rate | 49.2% | 49.6% | — |
 
 ## 14. Reproduce these exact numbers
 
@@ -236,7 +236,7 @@ python3 -m savehumanity.signal_roi --explain <ID>   # trace one row's arithmetic
 Every number below can be re-derived by hand from `data/roi/signal_roi_latest.csv` with the formula in §1 and the fee table.
 
 - Input fingerprint: `12e62af4f526beafdc5214d076fc0989d6afb6af14916a76c0902f69704b2510`
-- Result fingerprint: `17f406d014e3129bddcab18f2498d270c26b27737c49c7e9c00e659bb560667e`
+- Result fingerprint: `e53a2d9daaf56f8721b2b37dfb86cd57e3d9a1fd1f815089a08a55c8dc2af34f`
 - DB SHA-256: `fea3b95bd7891aae2f610516df26a62e6cca591b964fccce1794a412df8c2890`
 - Resolution sources in force: `resolutions, finals`
 - The analysis opens the DB **read-only**, uses no network, and has no random component, so the same signals always yield the same fingerprints.
