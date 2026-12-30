@@ -1,0 +1,161 @@
+{
+  "A_exchange_confirmed": {
+    "contracts_filled": 0,
+    "fees_usd": null,
+    "note": "trade_fills table absent: schema predates the order/fill layer. No exchange-confirmed P&L can be stated.",
+    "realized_pnl_usd": null,
+    "realized_trades": 0,
+    "roi": null,
+    "source": "trade_fills (exchange-confirmed)",
+    "trades_with_fill_record": 0
+  },
+  "B_accepted_counterfactual_hypothetical": {
+    "losses": 7,
+    "n": 12,
+    "p_value": 0.440688,
+    "pnl_usd": 1.2726,
+    "roi": 0.3414,
+    "staked_usd": 3.7274,
+    "verdict": "DIRECTIONAL (small n)",
+    "win_rate": 0.4167,
+    "win_rate_ci": [
+      0.1933,
+      0.6805
+    ],
+    "wins": 5
+  },
+  "C_rejected_counterfactual_hypothetical": {
+    "losses": 25,
+    "n": 51,
+    "p_value": 0.373698,
+    "pnl_usd": -2.925,
+    "roi": -0.1011,
+    "staked_usd": 28.925,
+    "verdict": "RANKED (not significant)",
+    "win_rate": 0.5098,
+    "win_rate_ci": [
+      0.3768,
+      0.6414
+    ],
+    "wins": 26
+  },
+  "D_pending": {
+    "count": 160,
+    "note": "unsettled; no P&L stated"
+  },
+  "E_synthetic_excluded": {
+    "count": 128,
+    "note": "fixture tickers (-SEED-); never settle; not evidence"
+  },
+  "breakdowns": {
+    "by_category_accepted": [
+      {
+        "group": "NBA",
+        "n": 12,
+        "pnl_usd": 1.2726,
+        "roi": 0.3414,
+        "verdict": "DIRECTIONAL (small n)"
+      }
+    ],
+    "by_entry_price_accepted": [
+      {
+        "group": "0.0-0.1",
+        "n": 1,
+        "pnl_usd": -0.0214,
+        "roi": -1.0,
+        "verdict": "NO EVIDENCE"
+      },
+      {
+        "group": "0.2-0.3",
+        "n": 5,
+        "pnl_usd": -0.3777,
+        "roi": -0.2742,
+        "verdict": "NO EVIDENCE"
+      },
+      {
+        "group": "0.3-0.4",
+        "n": 5,
+        "pnl_usd": 2.0987,
+        "roi": 1.1038,
+        "verdict": "NO EVIDENCE"
+      },
+      {
+        "group": "0.4-0.5",
+        "n": 1,
+        "pnl_usd": -0.427,
+        "roi": -1.0,
+        "verdict": "NO EVIDENCE"
+      }
+    ],
+    "by_gate_count_accepted": [
+      {
+        "group": "10/10",
+        "n": 1,
+        "pnl_usd": -0.427,
+        "roi": -1.0,
+        "verdict": "NO EVIDENCE"
+      },
+      {
+        "group": "8/10",
+        "n": 3,
+        "pnl_usd": 0.0355,
+        "roi": 0.0368,
+        "verdict": "NO EVIDENCE"
+      },
+      {
+        "group": "9/10",
+        "n": 8,
+        "pnl_usd": 1.6641,
+        "roi": 0.7124,
+        "verdict": "NO EVIDENCE"
+      }
+    ],
+    "by_strategy_accepted": [
+      {
+        "group": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+        "n": 11,
+        "pnl_usd": 0.6386,
+        "roi": 0.19,
+        "verdict": "DIRECTIONAL (small n)"
+      },
+      {
+        "group": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+        "n": 1,
+        "pnl_usd": 0.634,
+        "roi": 1.7322,
+        "verdict": "NO EVIDENCE"
+      }
+    ]
+  },
+  "db": "savehumanity.db",
+  "generated_at": "2026-12-30T07:00:08Z",
+  "order_lifecycle": {
+    "by_status": {
+      "closed": 5,
+      "executed": 17,
+      "resting": 10
+    },
+    "source": "trades.status",
+    "total_trades": 32
+  },
+  "reconciliation": {
+    "accepted_plus_rejected_equals_resolved": true,
+    "accepted_resolved": 12,
+    "excluded_bad_data": 0,
+    "excluded_lookahead": 0,
+    "excluded_synthetic": 128,
+    "pending": 160,
+    "rejected_resolved": 51,
+    "resolved": 63,
+    "signals_total": 351,
+    "sums_to_total": true
+  },
+  "schema": "roi-authoritative-v1",
+  "sources_used": [
+    "resolutions"
+  ],
+  "warnings": [
+    "Sections B and C are HYPOTHETICAL counterfactuals at 1 contract per signal. They are not exchange-confirmed and must not be added to section A.",
+    "Section A is empty until trade_fills is populated from a read-only exchange pull."
+  ]
+}
