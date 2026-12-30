@@ -115,7 +115,8 @@ def _units_used_today(conn):
 
 def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
                  cfg: Config | None = None, kalshi_client=None,
-                 artifact_root: str | Path | None = None) -> dict:
+                 artifact_root: str | Path | None = None,
+                 tickers: list[str] | None = None) -> dict:
     """artifact_root: where reports/, docs/ and file_registry.json are
     written (default: repo ROOT, the live/Actions behavior). Tests MUST pass
     a tmp dir here: previously a seed run against a tmp DB still rewrote the
@@ -157,7 +158,8 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     elif mode == "auth-check":
         return _auth_check(conn, cfg, kalshi_client)
     elif mode == "collect":
-        return _collect(conn, cfg, kalshi_client, summary, artifact_root=artifact_root)
+        return _collect(conn, cfg, kalshi_client, summary, artifact_root=artifact_root,
+                        tickers=tickers)
     elif mode == "live":
         ok = _live_ingest(conn, cfg, kalshi_client, summary)
         summary["provenance_ok"] = ok
@@ -362,7 +364,38 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     return summary
 
 
-def _collect(conn, cfg, kalshi_client, summary, artifact_root=None) -> dict:
+def _poll_focus_tickers(conn, client, summary, tickers: list[str]) -> dict:
+    """Poll exactly the requested demo tickers once and record one tick each.
+
+    Fail-soft per ticker (a single delisted ticker must not abort the run) but
+    never silent: every failure is counted and named in the summary, and an
+    empty list performs no request at all.
+    """
+    from .price_tracker import is_live_book, record_tick
+    clean = [str(t).strip() for t in (tickers or []) if str(t or "").strip()]
+    out = {"requested": len(clean), "ticked": 0, "skipped_no_book": 0, "errors": []}
+    for ticker in clean:
+        try:
+            resp = client.get_market(ticker) if client is not None else None
+            m = (resp or {}).get("market") or (resp or {})
+            if not m:
+                out["errors"].append(f"{ticker}: empty market payload")
+                continue
+            if not is_live_book(m.get("yes_bid"), m.get("yes_ask")):
+                out["skipped_no_book"] += 1
+                continue
+            record_tick(conn, ticker, yes_bid=m.get("yes_bid"), yes_ask=m.get("yes_ask"),
+                        last_price=m.get("last_price"), close_time=m.get("close_time"),
+                        source="kalshi_demo")
+            out["ticked"] += 1
+        except Exception as exc:  # noqa: BLE001 - one bad ticker must not stop the poll
+            out["errors"].append(f"{ticker}: {exc}")
+    summary["focus_tickers"] = out
+    return out
+
+
+def _collect(conn, cfg, kalshi_client, summary, artifact_root=None,
+             tickers: list[str] | None = None) -> dict:
     """Lightweight poller: Kalshi DEMO markets -> price_ticks -> >=$0.10
     move detection with news links. No simulations, no orders. Designed for
     the */15 GitHub Actions schedule; the daily refresh does full modeling.
@@ -374,6 +407,8 @@ def _collect(conn, cfg, kalshi_client, summary, artifact_root=None) -> dict:
         from .kalshi_markets import ingest_kalshi_markets
         fetched = ingest_kalshi_markets(conn, client, cfg, summary)
     _record_price_ticks(conn, client, summary)
+    if tickers:
+        _poll_focus_tickers(conn, client, summary, tickers)
     from .price_tracker import detect_moves, google_news_rss
     try:
         move_diag: dict = {}
@@ -1273,9 +1308,13 @@ def main():
     ap.add_argument("--db", default=None)
     ap.add_argument("--artifact-root", default=None,
                     help="reports/docs/registry output root (default: repo root; tests use tmp)")
+    ap.add_argument("--tickers", nargs="*", default=None,
+                    help="collect mode: poll exactly these demo tickers (whitespace-trimmed; "
+                         "empty entries are dropped, never turned into requests)")
     args = ap.parse_args()
     cfg = Config.from_env()
-    result = run_pipeline(mode=args.mode, db_path=args.db, cfg=cfg, artifact_root=args.artifact_root)
+    result = run_pipeline(mode=args.mode, db_path=args.db, cfg=cfg,
+                          artifact_root=args.artifact_root, tickers=args.tickers)
     print(json.dumps(result, indent=2, default=str))
 
 

@@ -4,8 +4,6 @@ name: cycle__sh9531e0ea (integrated 10-gate demo cycle)
 # 10-gate/75% evaluation, 1-unit sizing, demo orders only on BET,
 # exit evaluation, verified-final settlement, reports. DEMO ONLY.
 on:
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -16,6 +14,28 @@ on:
         description: "Max markets to fetch"
         type: string
         default: "100"
+
+# ---------------------------------------------------------------------------
+# CONSOLIDATION (2026-12-30, session arena/d814528d, Priority 5).
+# The scheduled trigger was REMOVED from this workflow: it duplicated the
+# canonical cycle and (in most cases) raced it on the same SQLite database and
+# generated artifacts. It remains fully runnable via workflow_dispatch, and no
+# code, history or output was deleted.
+# Responsibility now lives in: 4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml
+# See docs/WORKFLOW_CONSOLIDATION__shd814528d.md for the full register
+# (what each retired workflow did, and where that job lives now).
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# CONSOLIDATION (2026-12-30, session arena/d814528d, Priority 5).
+# The scheduled trigger was REMOVED from this workflow: it duplicated the
+# canonical cycle and (in most cases) raced it on the same SQLite database and
+# generated artifacts. It remains fully runnable via workflow_dispatch, and no
+# code, history or output was deleted.
+# Responsibility now lives in: 4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml
+# See docs/WORKFLOW_CONSOLIDATION__shd814528d.md for the full register
+# (what each retired workflow did, and where that job lives now).
+# ---------------------------------------------------------------------------
 
 permissions:
   contents: write

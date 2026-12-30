@@ -7,16 +7,29 @@ name: SH 38396c98 Tier-B rolling monitor
 # savehumanity/pipeline.py, sh_9ff923da/, or any canonical file.
 
 on:
-  schedule:
-    - cron: "33 13 * * *"  # daily 13:33 UTC: refresh snapshot after the 9ff923da 13:00 agreement run
-    # Hourly at :23 — registry-heal cadence (claim #207). Evidence workflows
-    # still commit without registry rebuilds; the daily-only heal left main
-    # red for up to 24h and blocked the consolidated canonical cycle's
-    # unit-test step (12+ failed runs 2026-12-27). Hourly always-heal bounds
-    # the red window to <=1h. The monitor snapshot itself is deterministic —
-    # identical evidence commits nothing.
-    - cron: "23 * * * *"
   workflow_dispatch:
+
+# ---------------------------------------------------------------------------
+# CONSOLIDATION (2026-12-30, session arena/d814528d, Priority 5).
+# The scheduled trigger was REMOVED from this workflow: it duplicated the
+# canonical cycle and (in most cases) raced it on the same SQLite database and
+# generated artifacts. It remains fully runnable via workflow_dispatch, and no
+# code, history or output was deleted.
+# Responsibility now lives in: 4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml
+# See docs/WORKFLOW_CONSOLIDATION__shd814528d.md for the full register
+# (what each retired workflow did, and where that job lives now).
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# CONSOLIDATION (2026-12-30, session arena/d814528d, Priority 5).
+# The scheduled trigger was REMOVED from this workflow: it duplicated the
+# canonical cycle and (in most cases) raced it on the same SQLite database and
+# generated artifacts. It remains fully runnable via workflow_dispatch, and no
+# code, history or output was deleted.
+# Responsibility now lives in: 4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml
+# See docs/WORKFLOW_CONSOLIDATION__shd814528d.md for the full register
+# (what each retired workflow did, and where that job lives now).
+# ---------------------------------------------------------------------------
 
 permissions:
   contents: write

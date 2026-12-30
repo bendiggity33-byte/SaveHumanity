@@ -3,8 +3,17 @@ name: sh-c3c1f71f auth-check (read-only Kalshi demo)
 # secrets KALSHI_KEY_ID / KALSHI_PRIVATE_KEY (Ed25519 PEM). No orders.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17 12 * * *"   # daily, read-only
+
+# ---------------------------------------------------------------------------
+# CONSOLIDATION (2026-12-30, session arena/d814528d, Priority 5).
+# The scheduled trigger was REMOVED from this workflow: it duplicated the
+# canonical cycle and (in most cases) raced it on the same SQLite database and
+# generated artifacts. It remains fully runnable via workflow_dispatch, and no
+# code, history or output was deleted.
+# Responsibility now lives in: 4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml
+# See docs/WORKFLOW_CONSOLIDATION__shd814528d.md for the full register
+# (what each retired workflow did, and where that job lives now).
+# ---------------------------------------------------------------------------
 
 permissions:
   contents: read

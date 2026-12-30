@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2897,
+  "count": 2900,
   "files": [
     {
       "bytes": 576,
@@ -24,11 +24,11 @@
       "unique_id": "sh-be1a954bae019b97"
     },
     {
-      "bytes": 13948,
+      "bytes": 19814,
       "logical_name": ".github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml",
       "path": ".github/workflows/4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml",
-      "sha256": "b96d12eb6d7320c4599bf0695da7186ea5b96ab1630ef3e78c49cbd3a1b7a00b",
-      "unique_id": "sh-b96d12eb6d7320c4"
+      "sha256": "8138b5c0103b5d9f7c112b8c7d311e4093e3015a71025b25d74102a8c7954543",
+      "unique_id": "sh-8138b5c0103b5d9f"
     },
     {
       "bytes": 2994,
@@ -38,11 +38,11 @@
       "unique_id": "sh-73a1bff0d5255cd0"
     },
     {
-      "bytes": 3035,
+      "bytes": 3723,
       "logical_name": ".github/workflows/arena_11840982_read_only_auth__09eadf35c719.yml",
       "path": ".github/workflows/arena_11840982_read_only_auth__09eadf35c719.yml",
-      "sha256": "52b2da9fdaa383e2c8c89bb8ea4bfd9b452bd1f825c1797400c79777d3db3f7a",
-      "unique_id": "sh-52b2da9fdaa383e2"
+      "sha256": "c5600cf63e25282265a3581ec5cd24eb54be5762daba1206093d525467aeb36f",
+      "unique_id": "sh-c5600cf63e252822"
     },
     {
       "bytes": 4154,
@@ -66,11 +66,11 @@
       "unique_id": "sh-d1f61658c7303f71"
     },
     {
-      "bytes": 4771,
+      "bytes": 6123,
       "logical_name": ".github/workflows/category-expansion__sh2f20767d.yml",
       "path": ".github/workflows/category-expansion__sh2f20767d.yml",
-      "sha256": "95145885759fcd9ec89f2030949ccb7c82a92a56d2bef7aa695c1cf86ca60dee",
-      "unique_id": "sh-95145885759fcd9e"
+      "sha256": "e27ab0298f37d16075a4fdb6a7443ddd005fc78b11d263c2df967477fb00982d",
+      "unique_id": "sh-e27ab0298f37d160"
     },
     {
       "bytes": 3272,
@@ -94,46 +94,46 @@
       "unique_id": "sh-7f4e8236ec73bb12"
     },
     {
-      "bytes": 4552,
+      "bytes": 5082,
       "logical_name": ".github/workflows/collect-prices.yml",
       "path": ".github/workflows/collect-prices.yml",
-      "sha256": "5d0e07ccfade78a9dc2b96d88c65ed87bbd0210f37cde00c3e7e749d941326f6",
-      "unique_id": "sh-5d0e07ccfade78a9"
+      "sha256": "2b15bd5853a065b1dc46111b6c8cf817eff16737b39fb6ed8c4d7cee3dfa7e2c",
+      "unique_id": "sh-2b15bd5853a065b1"
     },
     {
-      "bytes": 1475,
+      "bytes": 2161,
       "logical_name": ".github/workflows/collect_price_time__shf9888800952450f9.yml",
       "path": ".github/workflows/collect_price_time__shf9888800952450f9.yml",
-      "sha256": "9c3261e0697e058518404a0740e20d43863aa790e5d954f81ec9c459f3b48568",
-      "unique_id": "sh-9c3261e0697e0585"
+      "sha256": "1fae70c9f203e9886cdd3ba54b523e6768ae10762c204f09403420d1ad5478b3",
+      "unique_id": "sh-1fae70c9f203e988"
     },
     {
-      "bytes": 2849,
+      "bytes": 4260,
       "logical_name": ".github/workflows/cycle.yml",
       "path": ".github/workflows/cycle.yml",
-      "sha256": "b5ff185c83fb48cbec287d733bd6ff40bb46b67d4a9921ccccd64c7fd8094e88",
-      "unique_id": "sh-b5ff185c83fb48cb"
+      "sha256": "729d3a98ea155f34f7a0be6d229d9b6556522f3fd6bbd35fa40fb0fc5ae3f9a7",
+      "unique_id": "sh-729d3a98ea155f34"
     },
     {
-      "bytes": 3251,
+      "bytes": 4662,
       "logical_name": ".github/workflows/cycle__sh9531e0ea.yml",
       "path": ".github/workflows/cycle__sh9531e0ea.yml",
-      "sha256": "33a269be0ec95be79d09b8ab3b5c88d31d545b26d2e05d0309bba274bca36e0a",
-      "unique_id": "sh-33a269be0ec95be7"
+      "sha256": "2c04c34be391b47b74759371efa9f9340fbcdc5db08859e76f31d7e2def269eb",
+      "unique_id": "sh-2c04c34be391b47b"
     },
     {
-      "bytes": 2626,
+      "bytes": 3313,
       "logical_name": ".github/workflows/daily-cycle__sh-0c5b9b16dc22f8a9.yml",
       "path": ".github/workflows/daily-cycle__sh-0c5b9b16dc22f8a9.yml",
-      "sha256": "a141ef8dbd04de0e0d4f71f30a5129173b22c8a917cdabb3cea547fbf0dd45f7",
-      "unique_id": "sh-a141ef8dbd04de0e"
+      "sha256": "f522e607279bc12ad170ddeaf2170d534a2cd525f8f806a4a6b9474e856c2984",
+      "unique_id": "sh-f522e607279bc12a"
     },
     {
-      "bytes": 2641,
+      "bytes": 4012,
       "logical_name": ".github/workflows/daily-settle-and-pages.yml",
       "path": ".github/workflows/daily-settle-and-pages.yml",
-      "sha256": "402b56c56a86f93123123900ba7344016e7ce15d930b9ec80963f44ab65f7a49",
-      "unique_id": "sh-402b56c56a86f931"
+      "sha256": "c7840f98abdeb3b5e43ecf7d3d6b12f90f56a6d1fda466481c0ef7deba149397",
+      "unique_id": "sh-c7840f98abdeb3b5"
     },
     {
       "bytes": 3353,
@@ -143,11 +143,11 @@
       "unique_id": "sh-40c4ae02fd3a07ec"
     },
     {
-      "bytes": 3325,
+      "bytes": 3993,
       "logical_name": ".github/workflows/daily-slate.yml",
       "path": ".github/workflows/daily-slate.yml",
-      "sha256": "90c689587a397a4c3339ab055e627cce8f1b4840e306e07822960e208be19e43",
-      "unique_id": "sh-90c689587a397a4c"
+      "sha256": "eb84f52d147689ac4f7c902066af0f325545eb1f11697e26f18501f8bf3e945b",
+      "unique_id": "sh-eb84f52d147689ac"
     },
     {
       "bytes": 2238,
@@ -164,39 +164,39 @@
       "unique_id": "sh-c206035c92ddea62"
     },
     {
-      "bytes": 8279,
+      "bytes": 9637,
       "logical_name": ".github/workflows/h2f9a7c3d15__roi_ranking.yml",
       "path": ".github/workflows/h2f9a7c3d15__roi_ranking.yml",
-      "sha256": "70f7fbc919149a72546fdbee9ff35f132b01a78fd74cdb884588939cb7ede329",
-      "unique_id": "sh-70f7fbc919149a72"
+      "sha256": "032c24b6a7719f21f5285fb5a080009e1972ab129b74ddc31a9dee0d033d1623",
+      "unique_id": "sh-032c24b6a7719f21"
     },
     {
-      "bytes": 3453,
+      "bytes": 4827,
       "logical_name": ".github/workflows/h4f5a488e23a__daily_pipeline.yml",
       "path": ".github/workflows/h4f5a488e23a__daily_pipeline.yml",
-      "sha256": "3ba4959350004369f14481ec3c6363a4a9cc94ddbaeba1247a95cd456553f916",
-      "unique_id": "sh-3ba4959350004369"
+      "sha256": "9984a0ce5278486c1114f80807e7d6f19bfe5b067a6d81e1e7e215ca6feef851",
+      "unique_id": "sh-9984a0ce5278486c"
     },
     {
-      "bytes": 1915,
+      "bytes": 3326,
       "logical_name": ".github/workflows/h7a644a53057__live_tracker_workflow.yml",
       "path": ".github/workflows/h7a644a53057__live_tracker_workflow.yml",
-      "sha256": "d729da61bb7b20567cd0177a2983a869dba93c85fa7b295d820b8496935c06dd",
-      "unique_id": "sh-d729da61bb7b2056"
+      "sha256": "8069258139e22f3eac07155598d58e35eb3b17f0eb0a7f7482bb0abef566a922",
+      "unique_id": "sh-8069258139e22f3e"
     },
     {
-      "bytes": 3202,
+      "bytes": 3891,
       "logical_name": ".github/workflows/h9d1a4e7c260__source_probe.yml",
       "path": ".github/workflows/h9d1a4e7c260__source_probe.yml",
-      "sha256": "460ce96232c92bdbbedcd82938b11431a91513ab7bc4430c58ef1a64ecd42cf8",
-      "unique_id": "sh-460ce96232c92bdb"
+      "sha256": "89c42c7597087807fe5a293db1a4113280595278280df64ba783aee42963b3ba",
+      "unique_id": "sh-89c42c7597087807"
     },
     {
-      "bytes": 3259,
+      "bytes": 4651,
       "logical_name": ".github/workflows/had1d9d674f3__weekly_research.yml",
       "path": ".github/workflows/had1d9d674f3__weekly_research.yml",
-      "sha256": "80b48b3fadc25c103cbc00709ced499d6c9383d18d76d06f46cf5b16ffb0896a",
-      "unique_id": "sh-80b48b3fadc25c10"
+      "sha256": "766354c48e15655dc7c3b9cb97db129aaaadf032aa4647e3280194995545cd83",
+      "unique_id": "sh-766354c48e15655d"
     },
     {
       "bytes": 5286,
@@ -220,18 +220,18 @@
       "unique_id": "sh-b55708a22ac06f55"
     },
     {
-      "bytes": 1140,
+      "bytes": 1807,
       "logical_name": ".github/workflows/kalshi-auth-check.yml",
       "path": ".github/workflows/kalshi-auth-check.yml",
-      "sha256": "ab6931148fd1b36fd6de38abe12ab4eefd273b573766e9456239848473283ed3",
-      "unique_id": "sh-ab6931148fd1b36f"
+      "sha256": "164dda25fc3629192f2832aa7e5f66761cae911e4c8b57a1c0a6a512d124daa0",
+      "unique_id": "sh-164dda25fc362919"
     },
     {
-      "bytes": 1044,
+      "bytes": 1732,
       "logical_name": ".github/workflows/kalshi-auth-check__sh-cb187fa33d1eea4b.yml",
       "path": ".github/workflows/kalshi-auth-check__sh-cb187fa33d1eea4b.yml",
-      "sha256": "af4ceeb9c3b09fc7db7eb0903724c542e9dab6099475b52e0e9196b64bb1fd8a",
-      "unique_id": "sh-af4ceeb9c3b09fc7"
+      "sha256": "c25ec3e044861c712ca48801070038ea4318e051285665a76a987bee0ca9bbb9",
+      "unique_id": "sh-c25ec3e044861c71"
     },
     {
       "bytes": 5621,
@@ -248,25 +248,25 @@
       "unique_id": "sh-a108f865769c5b1b"
     },
     {
-      "bytes": 1335,
+      "bytes": 2023,
       "logical_name": ".github/workflows/kalshi_demo_auth_check__she802f936cbd607fd.yml",
       "path": ".github/workflows/kalshi_demo_auth_check__she802f936cbd607fd.yml",
-      "sha256": "1777b487d34a13ba51315b4018163b989bf589ff58a601f3667f7ad5fe30b6dc",
-      "unique_id": "sh-1777b487d34a13ba"
+      "sha256": "4e67da54d9de5e852d82eb20803544d121e2eac7074eb4bd8a711c4adee9fd88",
+      "unique_id": "sh-4e67da54d9de5e85"
     },
     {
-      "bytes": 3341,
+      "bytes": 4752,
       "logical_name": ".github/workflows/live-tracker.yml",
       "path": ".github/workflows/live-tracker.yml",
-      "sha256": "c127d0952b0d7efe1071aa6f2266e46c0ca68a3468c00ab4b4c8192981eec400",
-      "unique_id": "sh-c127d0952b0d7efe"
+      "sha256": "10856ab7c327579eaebfd847f7ff7d719e0f37583ca12cdedfddfad2206af23f",
+      "unique_id": "sh-10856ab7c327579e"
     },
     {
-      "bytes": 2715,
+      "bytes": 3402,
       "logical_name": ".github/workflows/live-tracking.yml",
       "path": ".github/workflows/live-tracking.yml",
-      "sha256": "c695f11652339c27b11b8a3380879efc686724504cecdd01883fa92c56de37a6",
-      "unique_id": "sh-c695f11652339c27"
+      "sha256": "a2f3a10cc08d8ac08d7b1003a46ae0fd83c8d08fbee300c00b0558d7e2fd32d9",
+      "unique_id": "sh-a2f3a10cc08d8ac0"
     },
     {
       "bytes": 2371,
@@ -283,18 +283,18 @@
       "unique_id": "sh-cc67ce9a57bff356"
     },
     {
-      "bytes": 1822,
+      "bytes": 2338,
       "logical_name": ".github/workflows/pipeline-and-settle.yml",
       "path": ".github/workflows/pipeline-and-settle.yml",
-      "sha256": "2242d8de164502883cbad32371d4020d76221614c9bbb88808ce032c43dd3832",
-      "unique_id": "sh-2242d8de16450288"
+      "sha256": "413d83dd1a2275e36d87c4b4c82b13c518f483aac1fdf5de20d33a9c6aa36568",
+      "unique_id": "sh-413d83dd1a2275e3"
     },
     {
-      "bytes": 3241,
+      "bytes": 4652,
       "logical_name": ".github/workflows/pipeline.yml",
       "path": ".github/workflows/pipeline.yml",
-      "sha256": "982e70dcce1722d5bc87fb1e981802bd64830a9052de4eba93b3647a84ffb685",
-      "unique_id": "sh-982e70dcce1722d5"
+      "sha256": "866ccd55268374500b8b3744b01db54a1189e4bcb01b25c6b7f1b3ea8695d80a",
+      "unique_id": "sh-866ccd5526837450"
     },
     {
       "bytes": 3913,
@@ -304,11 +304,11 @@
       "unique_id": "sh-d096cc2519a46b7d"
     },
     {
-      "bytes": 1536,
+      "bytes": 2223,
       "logical_name": ".github/workflows/price-tracker__sh-60165116c233c250.yml",
       "path": ".github/workflows/price-tracker__sh-60165116c233c250.yml",
-      "sha256": "c9f249bfd29057013b5f9a712e7114138979dda7286b4a7772e2955a5c0119be",
-      "unique_id": "sh-c9f249bfd2905701"
+      "sha256": "403c34eae73bf45cd3ba832ec59c5e2115fa6ac91bc583d9ef7533677a9f422e",
+      "unique_id": "sh-403c34eae73bf45c"
     },
     {
       "bytes": 1844,
@@ -339,25 +339,25 @@
       "unique_id": "sh-36fbe2ad68447e14"
     },
     {
-      "bytes": 3248,
+      "bytes": 3812,
       "logical_name": ".github/workflows/refresh-official-data.yml",
       "path": ".github/workflows/refresh-official-data.yml",
-      "sha256": "1b851023dc934cdc067d010b58b1f59129e20cc8eaaaecc34ca214c0015976ee",
-      "unique_id": "sh-1b851023dc934cdc"
+      "sha256": "f584c8593fd7cce0107e4223d8d7988eddd874035389d79b0b97152b8cdb8f16",
+      "unique_id": "sh-f584c8593fd7cce0"
     },
     {
-      "bytes": 1723,
+      "bytes": 2411,
       "logical_name": ".github/workflows/refresh-slate__sh-edce1acb176c7ab6.yml",
       "path": ".github/workflows/refresh-slate__sh-edce1acb176c7ab6.yml",
-      "sha256": "da3bae7c42abb8e7e05c7f448d0f295a82d6ff3ced93778f654896f2efa25892",
-      "unique_id": "sh-da3bae7c42abb8e7"
+      "sha256": "445b52cc63e9b34aec07ca585411b9896f19dac56bc8f2accb7c29af7cec4ed0",
+      "unique_id": "sh-445b52cc63e9b34a"
     },
     {
-      "bytes": 1893,
+      "bytes": 2579,
       "logical_name": ".github/workflows/refresh_and_rebuild__sh73a88f6795f10d73.yml",
       "path": ".github/workflows/refresh_and_rebuild__sh73a88f6795f10d73.yml",
-      "sha256": "b107b23118692f2e6fb8fa903f1c13b59cef790d330ca0e421bfe43b54d83080",
-      "unique_id": "sh-b107b23118692f2e"
+      "sha256": "b79ae37f224bfe7ee5b08ac012ebd8ebe39664d273b9cb9c7f20ce7f287e9557",
+      "unique_id": "sh-b79ae37f224bfe7e"
     },
     {
       "bytes": 1360,
@@ -374,18 +374,18 @@
       "unique_id": "sh-4dfad9966aac5a8a"
     },
     {
-      "bytes": 4125,
+      "bytes": 5709,
       "logical_name": ".github/workflows/savehumanity-v4-cycle__sh4b843912.yml",
       "path": ".github/workflows/savehumanity-v4-cycle__sh4b843912.yml",
-      "sha256": "c535b7999da212ae6dac821139f4383815c6e1bc733e87ba4f3200819a9f15d7",
-      "unique_id": "sh-c535b7999da212ae"
+      "sha256": "d378e237038f931fed3cde6e52a3d7af7bd1289f45d85f54ddca3138dd8ea191",
+      "unique_id": "sh-d378e237038f931f"
     },
     {
-      "bytes": 1224,
+      "bytes": 1912,
       "logical_name": ".github/workflows/self_improve_weekly__shac34367ccdffc2cb.yml",
       "path": ".github/workflows/self_improve_weekly__shac34367ccdffc2cb.yml",
-      "sha256": "09c7ddd60906211c2c306d22ebea52044d6539d628bd706889708b8671e99ef0",
-      "unique_id": "sh-09c7ddd60906211c"
+      "sha256": "cf65525364e4c44f65e36906b0454ea4b6418f02b436a37a3cd43e6b2d5ce176",
+      "unique_id": "sh-cf65525364e4c44f"
     },
     {
       "bytes": 2695,
@@ -395,18 +395,18 @@
       "unique_id": "sh-85ffe7aa2dc782be"
     },
     {
-      "bytes": 1646,
+      "bytes": 2335,
       "logical_name": ".github/workflows/settle-ledger__sh-607184c3c507bccb.yml",
       "path": ".github/workflows/settle-ledger__sh-607184c3c507bccb.yml",
-      "sha256": "c0580be34b072d0f07f1578142361497aca4aca3f36cf9078a484fb18cfbde80",
-      "unique_id": "sh-c0580be34b072d0f"
+      "sha256": "c1b27354e33c5b85a7dcc39855c784e4da6d03c83fa81579641c6c2dc01abce7",
+      "unique_id": "sh-c1b27354e33c5b85"
     },
     {
-      "bytes": 1310,
+      "bytes": 1966,
       "logical_name": ".github/workflows/settle_finals__sh903b00adbe80e00c.yml",
       "path": ".github/workflows/settle_finals__sh903b00adbe80e00c.yml",
-      "sha256": "b099044bc9ca7bb82a3dddaf57f89e50b6ff889c13202730fe4b7c5da3083854",
-      "unique_id": "sh-b099044bc9ca7bb8"
+      "sha256": "f48c81110b756a329faaf70ac8aa8ce1f3571fcc66f685f1b92fec93986dbbec",
+      "unique_id": "sh-f48c81110b756a32"
     },
     {
       "bytes": 4114,
@@ -416,11 +416,11 @@
       "unique_id": "sh-e1dab9beb79777e3"
     },
     {
-      "bytes": 2494,
+      "bytes": 3160,
       "logical_name": ".github/workflows/sh-14e309be-reverify__840e4c428cb8.yml",
       "path": ".github/workflows/sh-14e309be-reverify__840e4c428cb8.yml",
-      "sha256": "79e7fae64f19d89058b2c951f63feeb6a40fa429230aeb00220a8fdc1fc42637",
-      "unique_id": "sh-79e7fae64f19d890"
+      "sha256": "f3015420eebfed077ab35eb4ea5720e17480f3731b56edb74055669d014297c4",
+      "unique_id": "sh-f3015420eebfed07"
     },
     {
       "bytes": 3836,
@@ -430,39 +430,39 @@
       "unique_id": "sh-107bd4f065eade5a"
     },
     {
-      "bytes": 3300,
+      "bytes": 4187,
       "logical_name": ".github/workflows/sh-38396c98-tierb-monitor__b2dd9b4698d7.yml",
       "path": ".github/workflows/sh-38396c98-tierb-monitor__b2dd9b4698d7.yml",
-      "sha256": "cb25d40b03755963dfafd7e316934e426d374f76db05531f422e349c6fe381d3",
-      "unique_id": "sh-cb25d40b03755963"
+      "sha256": "ef435c3d36740a91c5fc25d6ac5a61ce013f44454e7c8d7c989993f37c5dea2e",
+      "unique_id": "sh-ef435c3d36740a91"
     },
     {
-      "bytes": 2991,
+      "bytes": 4404,
       "logical_name": ".github/workflows/sh-9ff923da-agreement__a352bbc68658.yml",
       "path": ".github/workflows/sh-9ff923da-agreement__a352bbc68658.yml",
-      "sha256": "9253ee99a8af1ce38fd4e930378acb410ce187a30369c9369d58aa7ac1c9f783",
-      "unique_id": "sh-9253ee99a8af1ce3"
+      "sha256": "3bdaca9e8dfecde854ba8b25c2fed5b0cf90d7307820519ed78e80ec4f56916a",
+      "unique_id": "sh-3bdaca9e8dfecde8"
     },
     {
-      "bytes": 2137,
+      "bytes": 2823,
       "logical_name": ".github/workflows/sh-c1e62bc3_cycle__shc1e62bc3.yml",
       "path": ".github/workflows/sh-c1e62bc3_cycle__shc1e62bc3.yml",
-      "sha256": "dfd8ad89191b2f62e3c06dc65f3ff0526f96e145a75cfc07595287879bc818b1",
-      "unique_id": "sh-dfd8ad89191b2f62"
+      "sha256": "7c687d66f5cb303450c64bbc9d3fea6f15a65627821bda40431a29dda608e335",
+      "unique_id": "sh-7c687d66f5cb3034"
     },
     {
-      "bytes": 1329,
+      "bytes": 1995,
       "logical_name": ".github/workflows/sh-c3c1f71f-auth-check__4a88356e2cd0.yml",
       "path": ".github/workflows/sh-c3c1f71f-auth-check__4a88356e2cd0.yml",
-      "sha256": "51451354aa4d62e243e3b865cfdc21bb8358d77b721ac89900e6a27978c19844",
-      "unique_id": "sh-51451354aa4d62e2"
+      "sha256": "fd564d6c03aa2f7832d6c6f284226203972bbeccd4dbf684408c61e1b84c5576",
+      "unique_id": "sh-fd564d6c03aa2f78"
     },
     {
-      "bytes": 2001,
+      "bytes": 2667,
       "logical_name": ".github/workflows/sh-c3c1f71f-backtest-selfimprove__7abf74e26a00.yml",
       "path": ".github/workflows/sh-c3c1f71f-backtest-selfimprove__7abf74e26a00.yml",
-      "sha256": "13724fa3663c5111963088db6a39c4e61c03237e9c5f15cde5e1d91c38adf9d9",
-      "unique_id": "sh-13724fa3663c5111"
+      "sha256": "c1c4bfb4f8525936df8f3e0a40087ff3d4a4afa9472bae16e0e0bf24fb6f653b",
+      "unique_id": "sh-c1c4bfb4f8525936"
     },
     {
       "bytes": 868,
@@ -472,18 +472,18 @@
       "unique_id": "sh-54c1366b5cf36c77"
     },
     {
-      "bytes": 4847,
+      "bytes": 5515,
       "logical_name": ".github/workflows/sh-c3c1f71f-data-refresh__23e30eed5ed2.yml",
       "path": ".github/workflows/sh-c3c1f71f-data-refresh__23e30eed5ed2.yml",
-      "sha256": "e7f876363f506f0eaff2f28832e2e3086d284c83a3b4c2f78cd4f9c95a3e02ce",
-      "unique_id": "sh-e7f876363f506f0e"
+      "sha256": "f867b2db9e1d774afc9626ecada3ddd231717b84997f3ced39e892442f59b6fb",
+      "unique_id": "sh-f867b2db9e1d774a"
     },
     {
-      "bytes": 2431,
+      "bytes": 3117,
       "logical_name": ".github/workflows/sh-c3c1f71f-live-tracker__58b2ce96a21c.yml",
       "path": ".github/workflows/sh-c3c1f71f-live-tracker__58b2ce96a21c.yml",
-      "sha256": "1370bfcd5dd09da1e54c1869a75dc86964a50b718cf309263b4c44f2d03fb17e",
-      "unique_id": "sh-1370bfcd5dd09da1"
+      "sha256": "2ff3a374ed3379eebb11512d5a6dbcd061b36ff9baf358eed8234b258655266e",
+      "unique_id": "sh-2ff3a374ed3379ee"
     },
     {
       "bytes": 3383,
@@ -493,18 +493,18 @@
       "unique_id": "sh-86d054fd555b2167"
     },
     {
-      "bytes": 3010,
+      "bytes": 3690,
       "logical_name": ".github/workflows/sh-c3c1f71f-research-cycle__fb27b0c3240b.yml",
       "path": ".github/workflows/sh-c3c1f71f-research-cycle__fb27b0c3240b.yml",
-      "sha256": "38b2f18cb85c9892413f90cc673ec51b841c7b60b518bcc9ee695a35c81fd70d",
-      "unique_id": "sh-38b2f18cb85c9892"
+      "sha256": "9d5a6b0eb2546241947a3f3dd7a8e1901adc70b0a6b7ae99d74c834bb7fb147a",
+      "unique_id": "sh-9d5a6b0eb2546241"
     },
     {
-      "bytes": 2744,
+      "bytes": 3396,
       "logical_name": ".github/workflows/sh-dcdc714b-ws-tracker__1f618829c736.yml",
       "path": ".github/workflows/sh-dcdc714b-ws-tracker__1f618829c736.yml",
-      "sha256": "20afba757cf898e4a139f875c34ce24fa2b16f6051866617e8a4a0a3c0103693",
-      "unique_id": "sh-20afba757cf898e4"
+      "sha256": "8a4e1ee8ac580894a433d49b09c86c73a8473ed34dbeec2a24ffcf500ed6573b",
+      "unique_id": "sh-8a4e1ee8ac580894"
     },
     {
       "bytes": 5901,
@@ -521,11 +521,11 @@
       "unique_id": "sh-71fd8b8f2a4f43e0"
     },
     {
-      "bytes": 1706,
+      "bytes": 2373,
       "logical_name": ".github/workflows/sh292edc48_research_cycle.yml",
       "path": ".github/workflows/sh292edc48_research_cycle.yml",
-      "sha256": "3a80de27abd0c2475fe7c1df6b6a31f3e30ce59a328a1ae0c416274d3427e511",
-      "unique_id": "sh-3a80de27abd0c247"
+      "sha256": "7a63db1c544202c5f60f43cb9177380662c49fee4c5e9e7f8eca9f0f46404702",
+      "unique_id": "sh-7a63db1c544202c5"
     },
     {
       "bytes": 841,
@@ -542,39 +542,39 @@
       "unique_id": "sh-29888e791a1859e7"
     },
     {
-      "bytes": 1690,
+      "bytes": 2332,
       "logical_name": ".github/workflows/sh8b3f2a9c_3caa907f_settle-and-report.yml",
       "path": ".github/workflows/sh8b3f2a9c_3caa907f_settle-and-report.yml",
-      "sha256": "4fe5b57bf12e3db13a9b226d4f635f966207861184ff9e9fd3121f94364ed17a",
-      "unique_id": "sh-4fe5b57bf12e3db1"
+      "sha256": "2a5a114c8d0ebb34a5d4baeb0bc99bb5af04196cca697c351995d0a23b4fe13e",
+      "unique_id": "sh-2a5a114c8d0ebb34"
     },
     {
-      "bytes": 1338,
+      "bytes": 2006,
       "logical_name": ".github/workflows/sh8b3f2a9c_71f5ce97_kalshi-auth-check.yml",
       "path": ".github/workflows/sh8b3f2a9c_71f5ce97_kalshi-auth-check.yml",
-      "sha256": "7b5c5e0ea3c5ec371d536721e051ddc704423b499fc6704f811019125835e8ab",
-      "unique_id": "sh-7b5c5e0ea3c5ec37"
+      "sha256": "d5143230649131b561418d1a39da6e84778bf59281500b2f8e8cc4e72df63139",
+      "unique_id": "sh-d5143230649131b5"
     },
     {
-      "bytes": 1671,
+      "bytes": 2312,
       "logical_name": ".github/workflows/sh8b3f2a9c_957e8d43_live-tracker.yml",
       "path": ".github/workflows/sh8b3f2a9c_957e8d43_live-tracker.yml",
-      "sha256": "7977781471386a91d352dd8d9989b10ad2323de4971679424fa375822774fbcd",
-      "unique_id": "sh-7977781471386a91"
+      "sha256": "85bfc0ed666a95b467ea6db092f60486384799d947ac7d1741ed88dfbb82d343",
+      "unique_id": "sh-85bfc0ed666a95b4"
     },
     {
-      "bytes": 2526,
+      "bytes": 3195,
       "logical_name": ".github/workflows/sh8b3f2a9c_97594786_daily-research.yml",
       "path": ".github/workflows/sh8b3f2a9c_97594786_daily-research.yml",
-      "sha256": "565e67a0b358cd3585038fb488616a9b04dc7931d1021fdd1da53366566c94a8",
-      "unique_id": "sh-565e67a0b358cd35"
+      "sha256": "f90a4ca9329482bc1dc26ae5739d4ed9d6b1f43f2f39dc3c5f355e73d4ef4401",
+      "unique_id": "sh-f90a4ca9329482bc"
     },
     {
-      "bytes": 1782,
+      "bytes": 2328,
       "logical_name": ".github/workflows/sh8b476043__daily_slate_gates_audit__9f2c41a7.yml",
       "path": ".github/workflows/sh8b476043__daily_slate_gates_audit__9f2c41a7.yml",
-      "sha256": "ce98ba3f988d84e3cfff4cbbd701d9d62141f700e1278b4a570b1d7b3dd4178c",
-      "unique_id": "sh-ce98ba3f988d84e3"
+      "sha256": "8cfa66435dc5b585def61596f5f5b60e16df322e295daffb1e610cd5a404ba90",
+      "unique_id": "sh-8cfa66435dc5b585"
     },
     {
       "bytes": 1742,
@@ -584,18 +584,18 @@
       "unique_id": "sh-816b706144f3c35a"
     },
     {
-      "bytes": 2130,
+      "bytes": 2816,
       "logical_name": ".github/workflows/sh_3dcf8352_kalshi_demo_readonly_auth.yml",
       "path": ".github/workflows/sh_3dcf8352_kalshi_demo_readonly_auth.yml",
-      "sha256": "150fa1fe5ef8b34caa1cff2855784e9fa8c19e2b1de83e6e4a550232014cb765",
-      "unique_id": "sh-150fa1fe5ef8b34c"
+      "sha256": "074288aa38b44ec6bea8eb3e691e6fae46ddb793f4adfe32cccc41bcd3e99c7f",
+      "unique_id": "sh-074288aa38b44ec6"
     },
     {
-      "bytes": 3120,
+      "bytes": 3755,
       "logical_name": ".github/workflows/sh_3dcf8352_rolling_refresh_and_settle.yml",
       "path": ".github/workflows/sh_3dcf8352_rolling_refresh_and_settle.yml",
-      "sha256": "579ab3fe1673b3ec07a02fafce0461f05681e2da9e08d5e934c2ea54f309dd02",
-      "unique_id": "sh-579ab3fe1673b3ec"
+      "sha256": "35c7a34a858a3584fbe9fa71f529d52fab0eb610d539079cec5d5ae6a1355167",
+      "unique_id": "sh-35c7a34a858a3584"
     },
     {
       "bytes": 1318,
@@ -612,18 +612,18 @@
       "unique_id": "sh-335c60d748dd7fe7"
     },
     {
-      "bytes": 3538,
+      "bytes": 4818,
       "logical_name": ".github/workflows/sh_c57367ad_daily_cycle.yml",
       "path": ".github/workflows/sh_c57367ad_daily_cycle.yml",
-      "sha256": "a27146f6f5267826aef88cf7cd7767552fc8414ea6aa2ad64f72879375747feb",
-      "unique_id": "sh-a27146f6f5267826"
+      "sha256": "6e4488850297511225787cde56e359c98b1e121c26ccc0a78ada63506b20b105",
+      "unique_id": "sh-6e44888502975112"
     },
     {
-      "bytes": 2736,
+      "bytes": 4071,
       "logical_name": ".github/workflows/sh_e7bad6cb__daily_cycle.yml",
       "path": ".github/workflows/sh_e7bad6cb__daily_cycle.yml",
-      "sha256": "e6586653dbcb498b3b2f654bf35a8e44180914d6a86a46b2d4d9511efc646cce",
-      "unique_id": "sh-e6586653dbcb498b"
+      "sha256": "17bcd921991f84af34451df3e246de91604fe4b5876fbb97c3480c34fdeac873",
+      "unique_id": "sh-17bcd921991f84af"
     },
     {
       "bytes": 923,
@@ -633,11 +633,11 @@
       "unique_id": "sh-dea6a67bbf4acb9e"
     },
     {
-      "bytes": 2320,
+      "bytes": 3006,
       "logical_name": ".github/workflows/ws-tracker__sh-411b692f6e42df65.yml",
       "path": ".github/workflows/ws-tracker__sh-411b692f6e42df65.yml",
-      "sha256": "6f1cfcb194a8ac743510995458578573282535971760487f08c0374310383d41",
-      "unique_id": "sh-6f1cfcb194a8ac74"
+      "sha256": "942535d4faf58271b18aca9783e0858bbf541c9cf0a0df0a458e617e50bcc757",
+      "unique_id": "sh-942535d4faf58271"
     },
     {
       "bytes": 1087,
@@ -11224,6 +11224,13 @@
       "unique_id": "sh-055d7ee36f75b9c6"
     },
     {
+      "bytes": 20817,
+      "logical_name": "docs/WORKFLOW_CONSOLIDATION__shd814528d.md",
+      "path": "docs/WORKFLOW_CONSOLIDATION__shd814528d.md",
+      "sha256": "b89e7a50ec6ebb4e47cf8cfa1ded86de72fd5455f5a07e7e0a788da6bb6bacbc",
+      "unique_id": "sh-b89e7a50ec6ebb4e"
+    },
+    {
       "bytes": 8627,
       "logical_name": "docs/a0e84508_edge_sanity_audit.md",
       "path": "docs/a0e84508_edge_sanity_audit.md",
@@ -11670,6 +11677,13 @@
       "path": "docs/weather_markets_protocol__sh074d7c02ac4ca233.md",
       "sha256": "7e6ebf8549278190f00283ff4fb9f39d7326a2d00e2d1a35d28d851227123a61",
       "unique_id": "sh-7e6ebf8549278190"
+    },
+    {
+      "bytes": 2331,
+      "logical_name": "docs/workflow_consolidation__shd814528d.retired.json",
+      "path": "docs/workflow_consolidation__shd814528d.retired.json",
+      "sha256": "f4d49f5929542acc779f62c146f7dcc798f95e6892553ad6bae8e71d09b3f35b",
+      "unique_id": "sh-f4d49f5929542acc"
     },
     {
       "bytes": 1110,
@@ -14857,11 +14871,11 @@
       "unique_id": "sh-b5c7c317cd779649"
     },
     {
-      "bytes": 73313,
+      "bytes": 75273,
       "logical_name": "savehumanity/pipeline.py",
       "path": "savehumanity/pipeline.py",
-      "sha256": "a76b270c6e8f6b4bb315a7e0b43f60dce7d249d271029d8598106fe743a868e8",
-      "unique_id": "sh-a76b270c6e8f6b4b"
+      "sha256": "c11a8391edf68ddbe3c6f20c5dd4fd8c92fbd69be96f0e233ecabec156638a54",
+      "unique_id": "sh-c11a8391edf68ddb"
     },
     {
       "bytes": 17618,
@@ -20196,6 +20210,13 @@
       "path": "tests/test_workflow_audit_arena0b42067a.py",
       "sha256": "16eb093f13463968e11998949c145609e02bd8e0da873fa0a6a022fc1dfb2abb",
       "unique_id": "sh-16eb093f13463968"
+    },
+    {
+      "bytes": 7711,
+      "logical_name": "tests/test_workflow_consolidation__shd814528d.py",
+      "path": "tests/test_workflow_consolidation__shd814528d.py",
+      "sha256": "13ed2ef2ae0ddb9d8ad7de96b7db6103ba338c2cd359bf30ee3264e244f00ab0",
+      "unique_id": "sh-13ed2ef2ae0ddb9d"
     },
     {
       "bytes": 4528,

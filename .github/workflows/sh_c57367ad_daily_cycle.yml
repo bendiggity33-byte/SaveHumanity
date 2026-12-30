@@ -3,15 +3,34 @@ name: SH c57367ad — Kalshi Demo Cycle (auth-first, gates, research)
 # the canonical client hard-rejects production hosts. A failed connection
 # is logged and the cycle continues (paper/research), never stops.
 on:
-  schedule:
-    - cron: "23 */6 * * *"   # every 6 hours: auth check -> collect -> gates -> report
-    - cron: "47 6 * * *"     # daily: overlapped settle/report rebuild
   workflow_dispatch:
     inputs:
       auth_only:
         description: "Run read-only auth check only"
         type: boolean
         default: false
+# ---------------------------------------------------------------------------
+# CONSOLIDATION (2026-12-30, session arena/d814528d, Priority 5).
+# The scheduled trigger was REMOVED from this workflow: it duplicated the
+# canonical cycle and (in most cases) raced it on the same SQLite database and
+# generated artifacts. It remains fully runnable via workflow_dispatch, and no
+# code, history or output was deleted.
+# Responsibility now lives in: 4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml
+# See docs/WORKFLOW_CONSOLIDATION__shd814528d.md for the full register
+# (what each retired workflow did, and where that job lives now).
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# CONSOLIDATION (2026-12-30, session arena/d814528d, Priority 5).
+# The scheduled trigger was REMOVED from this workflow: it duplicated the
+# canonical cycle and (in most cases) raced it on the same SQLite database and
+# generated artifacts. It remains fully runnable via workflow_dispatch, and no
+# code, history or output was deleted.
+# Responsibility now lives in: 4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml
+# See docs/WORKFLOW_CONSOLIDATION__shd814528d.md for the full register
+# (what each retired workflow did, and where that job lives now).
+# ---------------------------------------------------------------------------
+
 permissions:
   contents: write
   pages: write

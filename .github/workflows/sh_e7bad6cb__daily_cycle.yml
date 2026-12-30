@@ -4,9 +4,29 @@ name: "sh_e7bad6cb deep-analysis cycle (auth -> collect -> gates -> report)"
 # refresh, then the gated cycle, then deep analysis + dashboard rebuild.
 # Demo only: real-money hosts are never called (guarded client asserts demo host).
 on:
-  schedule:
-    - cron: "15 */2 * * *"   # every 2h; the 30-min main pipeline remains the high-frequency collector
   workflow_dispatch:
+# ---------------------------------------------------------------------------
+# CONSOLIDATION (2026-12-30, session arena/d814528d, Priority 5).
+# The scheduled trigger was REMOVED from this workflow: it duplicated the
+# canonical cycle and (in most cases) raced it on the same SQLite database and
+# generated artifacts. It remains fully runnable via workflow_dispatch, and no
+# code, history or output was deleted.
+# Responsibility now lives in: 4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml
+# See docs/WORKFLOW_CONSOLIDATION__shd814528d.md for the full register
+# (what each retired workflow did, and where that job lives now).
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# CONSOLIDATION (2026-12-30, session arena/d814528d, Priority 5).
+# The scheduled trigger was REMOVED from this workflow: it duplicated the
+# canonical cycle and (in most cases) raced it on the same SQLite database and
+# generated artifacts. It remains fully runnable via workflow_dispatch, and no
+# code, history or output was deleted.
+# Responsibility now lives in: 4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml
+# See docs/WORKFLOW_CONSOLIDATION__shd814528d.md for the full register
+# (what each retired workflow did, and where that job lives now).
+# ---------------------------------------------------------------------------
+
 permissions:
   contents: write
   actions: read

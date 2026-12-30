@@ -9,9 +9,6 @@ name: SaveHumanity v4 cycle (sh_4b843912)
 # replacement and does not delete any existing workflow).
 # DEMO ONLY: secrets are the demo keypair; the client hard-refuses non-demo hosts.
 on:
-  schedule:
-    - cron: "*/15 * * * *"   # collect: ticks + >=$0.10 move alerts
-    - cron: "0 12 * * *"     # daily: full live pipeline + tournament + reports
   workflow_dispatch:
     inputs:
       mode:
@@ -23,6 +20,28 @@ on:
 concurrency:
   group: savehumanity-write
   cancel-in-progress: false
+# ---------------------------------------------------------------------------
+# CONSOLIDATION (2026-12-30, session arena/d814528d, Priority 5).
+# The scheduled trigger was REMOVED from this workflow: it duplicated the
+# canonical cycle and (in most cases) raced it on the same SQLite database and
+# generated artifacts. It remains fully runnable via workflow_dispatch, and no
+# code, history or output was deleted.
+# Responsibility now lives in: 4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml
+# See docs/WORKFLOW_CONSOLIDATION__shd814528d.md for the full register
+# (what each retired workflow did, and where that job lives now).
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# CONSOLIDATION (2026-12-30, session arena/d814528d, Priority 5).
+# The scheduled trigger was REMOVED from this workflow: it duplicated the
+# canonical cycle and (in most cases) raced it on the same SQLite database and
+# generated artifacts. It remains fully runnable via workflow_dispatch, and no
+# code, history or output was deleted.
+# Responsibility now lives in: 4304657a8666b4e7__savehumanity_canonical_cycle__sh76c8e7e5.yml
+# See docs/WORKFLOW_CONSOLIDATION__shd814528d.md for the full register
+# (what each retired workflow did, and where that job lives now).
+# ---------------------------------------------------------------------------
+
 permissions:
   contents: write
 jobs:
@@ -80,7 +99,11 @@ jobs:
         run: |
           git config user.name "savehumanity-bot"
           git config user.email "savehumanity-bot@users.noreply.github.com"
-          git add -A
+          # Explicit paths only: a bare `git add -A` can sweep in unrelated
+          # agents' work. Stage just the artifacts this cycle owns.
+          for artifact in data/savehumanity.db data/ledger_export.jsonl docs reports; do
+            if [ -e "$artifact" ]; then git add -- "$artifact"; fi
+          done
           if git diff --cached --quiet; then
             echo "nothing to commit"; exit 0
           fi

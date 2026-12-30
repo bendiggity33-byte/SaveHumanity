@@ -51,6 +51,9 @@ jobs:
       KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
       KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
       SH_N_SIMULATIONS: "6000"
+      # Optional focus list for the collect leg (space separated demo tickers).
+      # Empty is legal: the collect leg still sweeps every ingested market.
+      TRACKED_TICKERS: ${{ vars.TRACKED_TICKERS }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -99,7 +102,27 @@ jobs:
             MODE="collect"
           fi
           echo "Running canonical pipeline mode=$MODE"
-          python -m savehumanity.pipeline --mode "$MODE" > /tmp/run-summary.json 2>/tmp/run.err || echo "pipeline reported errors; limitations logged in DB, continuing to artifact commit"
+          # Ticker focus is normalised here so an unset repo variable can never
+          # become a dangling CLI flag, and blank entries never become requests.
+          TICKERS="$(printf '%s' "${TRACKED_TICKERS:-}" | tr -s '[:space:]' ' ' | sed -e 's/^ *//' -e 's/ *$//')"
+          args=(--mode "$MODE")
+          if [ -n "$TICKERS" ]; then
+            # shellcheck disable=SC2206  # intended word splitting
+            args+=(--tickers ${TICKERS})
+          fi
+          # A failing pipeline must be VISIBLE. The step is allowed to continue
+          # so artifacts (and the audit trail of what did run) are still
+          # committed, but the status is recorded and the job fails at the end
+          # with a clear annotation - never a green run over a crashed cycle.
+          set +e
+          python -m savehumanity.pipeline "${args[@]}" > /tmp/run-summary.json 2>/tmp/run.err
+          rc=$?
+          set -e
+          echo "$rc" > /tmp/pipeline_rc
+          if [ "$rc" -ne 0 ]; then
+            echo "::error title=canonical pipeline failed::pipeline exited $rc; see /tmp/run.err (tail below)"
+            tail -40 /tmp/run.err || true
+          fi
           python3 - << 'PYEOF'
           import json
           try:
@@ -119,8 +142,12 @@ jobs:
           from savehumanity.db import connect
           from savehumanity.ledger import verify_chain, export_ledger_jsonl
           conn = connect("data/savehumanity.db")
+          import json
           v = verify_chain(conn)
           print("ledger:", v)
+          # Machine-readable result for the failure gate below: a broken chain
+          # must fail the run, not just print a line in the log.
+          open("/tmp/ledger_verify.txt", "w").write(json.dumps(v))
           assert v["ok"], "LEDGER CHAIN BROKEN — investigate before publishing"
           # Text mirror survives even if the binary-DB push below fails:
           # the audit trail is never again dependent on one rebase succeeding.
@@ -168,6 +195,87 @@ jobs:
           os.makedirs("data/auth_checks", exist_ok=True)
           json.dump(rec, open("data/auth_checks/reconcile_latest.json", "w"), indent=2)
           PYEOF
+      - name: "Cycle completion report (always written, always committed)"
+        if: always()
+        run: |
+          python3 - << 'PYEOF'
+          import datetime, json, pathlib, subprocess, os
+          ROOT = pathlib.Path(".")
+          def _read(p):
+              try:
+                  return json.loads(pathlib.Path(p).read_text())
+              except Exception:
+                  return {}
+          summary = _read("/tmp/run-summary.json")
+          try:
+              rc = int(pathlib.Path("/tmp/pipeline_rc").read_text().strip())
+          except Exception:
+              rc = None
+          stderr_tail = ""
+          try:
+              stderr_tail = pathlib.Path("/tmp/run.err").read_text()[-2000:]
+          except Exception:
+              pass
+          from savehumanity.db import connect
+          conn = connect("data/savehumanity.db")
+          from savehumanity.db import OPEN_TRADE_STATUSES, open_status_sql
+          counts = {}
+          for tbl in ("signals", "trades", "settlements", "price_ticks", "market_resolutions"):
+              try:
+                  counts[tbl] = conn.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()[0]
+              except Exception as e:
+                  counts[tbl] = f"error: {e}"
+          open_trades = conn.execute("SELECT COUNT(*) FROM trades WHERE " + open_status_sql(),
+                                     OPEN_TRADE_STATUSES).fetchone()[0]
+          settled_pnl = conn.execute("SELECT COALESCE(SUM(pnl_usd),0) FROM trades WHERE status='settled'").fetchone()[0]
+          try:
+              integrity = subprocess.run(["python3", "-c",
+                  "from savehumanity.ledger import verify_chain; from savehumanity.db import connect;"
+                  "print(verify_chain(connect('data/savehumanity.db'))['ok'])"],
+                  capture_output=True, text=True, timeout=120).stdout.strip()
+          except Exception as e:
+              integrity = f"error: {e}"
+          conn.close()
+          run_id = os.environ.get("GITHUB_RUN_ID", "local")
+          now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          ok = (rc == 0) and integrity == "True"
+          lines = [
+              "# Canonical cycle completion report",
+              "",
+              f"- run: `{run_id}` at {now}",
+              f"- pipeline mode: `{summary.get('mode', 'unknown')}` · exit status: {rc}",
+              f"- overall: **{'OK' if ok else 'ATTENTION REQUIRED'}**",
+              f"- ledger hash chain intact: {integrity}",
+              "",
+              "## What this cycle did",
+              "",
+              f"- signals emitted: {summary.get('signals')} · bets submitted: {summary.get('bets')}"
+              f" · rejections: {summary.get('rejections')} · settled: {summary.get('settled')}",
+              f"- price moves flagged (>= $0.10): {summary.get('price_moves_flagged')}"
+              f" · provenance ok: {summary.get('provenance_ok')}",
+              f"- open positions: {open_trades} · realized PnL on settled trades: {settled_pnl}",
+              "",
+              "## Database totals (canonical DB)",
+              "",
+              "| table | rows |",
+              "|---|---:|",
+          ] + [f"| {k} | {v} |" for k, v in counts.items()] + [
+              "",
+              "## Errors reported by the run",
+              "",
+              "```",
+              (json.dumps(summary.get("errors"), indent=2) if summary.get("errors") else "none"),
+              "```",
+              "",
+          ]
+          if stderr_tail.strip():
+              lines += ["## Pipeline stderr tail", "", "```", stderr_tail, "```", ""]
+          out = ROOT / "reports" / "CYCLE_COMPLETION.md"
+          out.parent.mkdir(parents=True, exist_ok=True)
+          out.write_text("\n".join(lines))
+          print("wrote", out)
+          PYEOF
+
       - name: "Commit regenerated research outputs [skip ci] (#182 fix: fresh commit on latest origin)"
         if: always()
         run: |
@@ -237,6 +345,20 @@ jobs:
             sleep $((attempt * 5))
           done
           echo "::warning::ALL pushes failed; DB + text artifacts retained as workflow artifacts (see Upload step)"
+      - name: "Fail the cycle if the pipeline or the ledger failed"
+        if: always()
+        run: |
+          rc="$(cat /tmp/pipeline_rc 2>/dev/null || echo 0)"
+          if [ "$rc" != "0" ]; then
+            echo "::error title=canonical cycle failed::pipeline exited $rc — see the completion report and the uploaded stderr"
+            exit 1
+          fi
+          if grep -q '"ok": false' /tmp/ledger_verify.txt 2>/dev/null; then
+            echo "::error title=ledger chain broken::ledger verification failed this cycle"
+            exit 1
+          fi
+          echo "canonical cycle completed with pipeline status 0"
+
       - name: "Upload run summary + DB snapshot (#182)"
         uses: actions/upload-artifact@v4
         if: always()
