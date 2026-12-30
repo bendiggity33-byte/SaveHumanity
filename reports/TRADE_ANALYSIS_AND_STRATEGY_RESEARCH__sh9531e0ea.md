@@ -1,11 +1,11 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2026-12-30T22:30:44.634257+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2026-12-30T23:09:11.788195+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
-- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3021501, 'balance_breakdown': [{'balance': '30109.0425', 'exchange_index')
-- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 2
+- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3021601, 'balance_breakdown': [{'balance': '30110.0425', 'exchange_index')
+- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 0
 - Candidates evaluated: 54; BET decisions: 0; demo orders placed: 0; rejections logged: 54
 - Open trades exit-evaluated: 10; settled this cycle: 0
 
@@ -434,8 +434,7 @@ _Generated 2026-12-30T22:30:44.634257+00:00 by `savehumanity/cycle__sh9531e0ea.p
 
 ## Jumps >= $0.10 this cycle (news links)
 
-- `KXUSDSGDAD-26DEC31-1.3010` +0.10 (0.405 -> 0.505): [market](https://kalshi.com/markets/kxusdsgdad-26dec31-1.3010) · [news search](https://news.google.com/search?q=Will+USD%2FSGD+be+above+1.3010+at+6%3A00+AM+Singapore+Standard+Time+on+January+1%2C+2027%3F+Kalshi+KXUSDSGDAD-26DEC31-1.3010)
-- `KXUSDSGDAH-26DEC302300-1.3030` +0.10 (0.405 -> 0.505): [market](https://kalshi.com/markets/kxusdsgdah-26dec302300-1.3030) · [news search](https://news.google.com/search?q=Will+USD%2FSGD+be+above+1.3030+at+6%3A00+PM+ET+on+December+30%2C+2026%3F+Kalshi+KXUSDSGDAH-26DEC302300-1.3030)
+- No >= $0.10 moves between consecutive recorded ticks this cycle.
 
 ## Weather markets
 
