@@ -68,6 +68,13 @@ DEFAULT_FINALS = ROOT / "data" / "savehumanity.sqlite3"
 DEFAULT_MD = ROOT / "reports" / "ROI_ANALYSIS.md"
 DEFAULT_CSV = ROOT / "data" / "signal_roi_rankings__sh6cae3694.csv"
 DEFAULT_JSON = ROOT / "data" / "roi_rankings__sh6cae3694.json"
+# Immutable regression fixture: the historical settled-signal snapshot the
+# invariant tests pin. The live data/savehumanity.db grows every settlement
+# cycle, so exact-count assertions against it are invalidated by routine
+# production writes (Priority 4). The fixture is content-addressed and only
+# refreshed explicitly (`--write-fixture`) when the derivation code changes.
+DEFAULT_FIXTURE = ROOT / "data" / "roi" / "fixtures" / "roi_fixture.json"
+FIXTURE_VERSION = 1
 
 # Fields excluded from the content-addressed payload hash (wall-clock only).
 VOLATILE_KEYS = ("ran_at_epoch", "ran_at_iso")
@@ -97,6 +104,64 @@ def payload_fingerprint(payload: dict) -> str:
     blob = json.dumps(scrubbed, sort_keys=True, separators=(",", ":"),
                       default=str)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+# ---------------------------------------------------------------------------
+# immutable historical fixture (Priority 4: decouple tests from live DB growth)
+# ---------------------------------------------------------------------------
+
+def build_fixture(payload: dict) -> dict:
+    """Extract the historical, code-derived snapshot from a computed payload.
+
+    Only fields that depend on the settled signal set and the frozen fee/grid
+    assumptions are kept; wall-clock fields are excluded so the fixture is
+    stable across regeneration.
+    """
+    return {
+        "fixture_version": FIXTURE_VERSION,
+        "generator": payload["generator"],
+        "fee_rate_assumed": payload["fee_rate_assumed"],
+        "db_sha256": payload["db_sha256"],
+        "finals_sha256": payload["finals_sha256"],
+        "counts": payload["counts"],
+        "distinct_settled_games": payload["distinct_settled_games"],
+        "distinct_settled_tickers": payload["distinct_settled_tickers"],
+        "wins": payload["wins"],
+        "headline": payload["headline"],
+        "gate_grid": payload["gate_grid"],
+        "settled_signals": payload["settled_signals"],
+    }
+
+
+def fixture_sha256(fixture: dict) -> str:
+    """Content address of a fixture, excluding the stored digest itself."""
+    body = {k: v for k, v in fixture.items() if k != "fixture_sha256"}
+    blob = json.dumps(body, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def write_fixture(payload: dict, path: Path | None = None) -> dict:
+    """Freeze *payload* as the immutable regression fixture (explicit only)."""
+    path = Path(path) if path is not None else DEFAULT_FIXTURE
+    fixture = build_fixture(payload)
+    fixture["fixture_sha256"] = fixture_sha256(fixture)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(fixture, indent=2, sort_keys=True,
+                               default=str) + "\n", encoding="utf-8")
+    return fixture
+
+
+def load_fixture(path: Path | None = None) -> dict:
+    """Load and verify the immutable fixture; raise on tamper/drift."""
+    path = Path(path) if path is not None else DEFAULT_FIXTURE
+    fixture = json.loads(path.read_text(encoding="utf-8"))
+    expected = fixture.get("fixture_sha256")
+    actual = fixture_sha256(fixture)
+    if expected != actual:
+        raise ValueError(
+            f"fixture {path} sha256 mismatch: stored {expected} != computed {actual}. "
+            "Regenerate deliberately with --write-fixture.")
+    return fixture
 
 
 def roi_pct(net_pnl: float, cost: float) -> float | None:
@@ -837,6 +902,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out-json", type=Path, default=DEFAULT_JSON)
     ap.add_argument("--check", action="store_true",
                     help="verify committed artifacts match recomputation; exit 1 on drift")
+    ap.add_argument("--write-fixture", action="store_true",
+                    help="freeze the historical settled-signal snapshot used by "
+                         "regression tests (explicit; only when derivation changes)")
     args = ap.parse_args(argv)
 
     if args.check:
@@ -844,6 +912,10 @@ def main(argv: list[str] | None = None) -> int:
 
     payload = compute(args.db, args.finals)
     _write_all(payload, args.out_md, args.out_csv, args.out_json)
+    if args.write_fixture:
+        fixture = write_fixture(payload)
+        print(f"wrote {DEFAULT_FIXTURE.relative_to(ROOT)} "
+              f"fixture_sha256={fixture['fixture_sha256']}")
     counts = payload["counts"]
     print(f"wrote {args.out_md.relative_to(ROOT) if args.out_md.is_absolute() else args.out_md}")
     print(f"wrote {args.out_csv.relative_to(ROOT) if args.out_csv.is_absolute() else args.out_csv}")

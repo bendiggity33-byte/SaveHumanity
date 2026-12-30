@@ -739,7 +739,7 @@ def settle_from_feed(ledger: Ledger, settings: Settings, feed_rows: list[dict],
             "source": "official_results_feed", "source_url": row.get("source_url", ""),
             "retrieved_at": row.get("retrieved_at", ""), "sha256": row.get("sha256", ""),
             "verified_final": True}, client=client)
-        if settled.get("settlement_eligible") and settled.get("pnl", {}).get("settled"):
+        if settled.get("settlement_eligible") and (settled.get("pnl") or {}).get("settled"):
             n += 1
     return n
 
@@ -1297,6 +1297,33 @@ def _kalshi_game_quote(client: KalshiDemoClient, sport: str, home_abbr: str,
     return None
 
 
+def _anchored_prior_weights(records: list[dict], min_n: int = 10) -> dict:
+    """Market-anchored prior weights from measured out-of-sample log-loss.
+
+    Regression (2026-12-30 live-tracker crash, runs 52781712007/52772505490):
+    merged records can carry ``pnl = None`` (unfilled/NO_TRADE rows and legacy
+    settlements store no pnl object), so ``_r.get("pnl", {}).get("settled")``
+    raised AttributeError on the first such row and killed every poll cycle.
+    Records with null/missing pnl are simply not settled and are skipped.
+    """
+    from .models import logloss_blend_weights as _llw
+    _mp, _kp, _oc = [], [], []
+    for _r in records:
+        if (_r.get("pnl") or {}).get("settled") and _r.get("model_prob") is not None \
+                and _r.get("outcome_yes") is not None and _r.get("market_prob") is not None:
+            _mp.append(_r["model_prob"] if _r.get("side") == "yes" else 1 - _r["model_prob"])
+            _kp.append(_r["market_prob"] if _r.get("side") == "yes" else 1 - _r["market_prob"])
+            _oc.append(1 if _r["outcome_yes"] else 0)
+    if len(_oc) >= min_n:
+        anchored_weights = _llw(_mp, _kp, _oc)
+        anchored_weights["method"] = f"measured out-of-sample log-loss (n={len(_oc)} settled)"
+    else:
+        anchored_weights = {"w_model": 0.5, "w_market": 0.5,
+                            "method": f"DEFAULT 50/50 prior (only n={len(_oc)} settled; "
+                                      "replaced by measured log-loss weights at n>=10)"}
+    return anchored_weights
+
+
 def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
                        scoreboards: dict, injuries: dict,
                        limitations: list[str]) -> tuple[list[dict], list[dict]]:
@@ -1336,22 +1363,7 @@ def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoCli
         return schedule_cache[tid]
 
     # Market-anchored prior weights from measured out-of-sample log-loss.
-    from .models import logloss_blend_weights as _llw
-    _merged = _merged_records(ledger, settings)
-    _mp, _kp, _oc = [], [], []
-    for _r in _merged:
-        if _r.get("pnl", {}).get("settled") and _r.get("model_prob") is not None \
-                and _r.get("outcome_yes") is not None and _r.get("market_prob") is not None:
-            _mp.append(_r["model_prob"] if _r.get("side") == "yes" else 1 - _r["model_prob"])
-            _kp.append(_r["market_prob"] if _r.get("side") == "yes" else 1 - _r["market_prob"])
-            _oc.append(1 if _r["outcome_yes"] else 0)
-    if len(_oc) >= 10:
-        anchored_weights = _llw(_mp, _kp, _oc)
-        anchored_weights["method"] = f"measured out-of-sample log-loss (n={len(_oc)} settled)"
-    else:
-        anchored_weights = {"w_model": 0.5, "w_market": 0.5,
-                            "method": f"DEFAULT 50/50 prior (only n={len(_oc)} settled; "
-                                      "replaced by measured log-loss weights at n>=10)"}
+    anchored_weights = _anchored_prior_weights(_merged_records(ledger, settings))
     retrieved_iso = now.isoformat()
     season = now.year if now.month >= 7 else now.year - 1
 

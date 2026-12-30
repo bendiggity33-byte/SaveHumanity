@@ -3,11 +3,14 @@
 Two layers:
 
 * pure unit tests (fee/ROI/fingerprint/dedup/slice math) — no DB needed;
-* invariant tests on the committed databases (``data/savehumanity.db``).
-  The DB is immutable in git, so these are stable fixtures. If they fail
-  after a legitimate data refresh, run ``python3 -m savehumanity.roi_rank__sh6cae3694``
-  and commit the regenerated artifacts in the same change — the failure
-  message says so explicitly.
+* exact historical invariants on the immutable fixture
+  (``data/roi/fixtures/roi_fixture.json``) — stable regardless of live DB
+  growth, refreshed only with ``--write-fixture``;
+* structural invariants on the committed/live database (``data/savehumanity.db``)
+  that must hold as it grows, plus the ``--check`` reproducibility gate.
+  If the ``--check`` tests fail after a legitimate data refresh, run
+  ``python3 -m savehumanity.roi_rank__sh6cae3694`` and commit the regenerated
+  artifacts in the same change — the failure message says so explicitly.
 """
 from __future__ import annotations
 
@@ -115,42 +118,104 @@ def _tiny_payload():
     return {"settled_signals": rows}
 
 
+@unittest.skipUnless(roi_rank.DEFAULT_FIXTURE.exists(),
+                     "immutable ROI fixture not present")
+class FrozenFixtureInvariants(unittest.TestCase):
+    """Exact historical assertions against the immutable fixture.
+
+    The live ``data/savehumanity.db`` grows every settlement cycle, so exact
+    counts asserted against it were invalidated by routine production writes
+    (the 2026-12-30 ROI-test failures: 63 -> 141 settled). The fixture is a
+    content-addressed snapshot; it changes only when the derivation code
+    changes, via ``python3 -m savehumanity.roi_rank__sh6cae3694
+    --write-fixture``.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fixture = roi_rank.load_fixture()
+        cls.rows = cls.fixture["settled_signals"]
+
+    def test_fixture_digest_and_self_consistency(self):
+        f = self.fixture
+        self.assertEqual(f["fixture_version"], roi_rank.FIXTURE_VERSION)
+        self.assertRegex(f["fixture_sha256"], r"^[0-9a-f]{64}$")
+        self.assertEqual(f["counts"]["settled"], len(self.rows))
+        self.assertEqual(f["wins"], sum(1 for r in self.rows if r["win"]))
+        self.assertEqual(f["distinct_settled_tickers"],
+                         len({r["ticker"] for r in self.rows if r.get("ticker")}))
+
+    def test_counts(self):
+        c = self.fixture["counts"]
+        self.assertEqual(c["signals_total"], 351)
+        self.assertEqual(c["settled"], 141)
+        self.assertEqual(c["seed_excluded"], 128)
+
+    def test_settled_spread(self):
+        f = self.fixture
+        self.assertEqual(f["distinct_settled_games"], 24)
+        self.assertEqual(f["distinct_settled_tickers"], 47)
+        self.assertEqual(f["wins"], 70)
+
+    def test_stored_bet_matches_frozen_replay(self):
+        sb = self.fixture["headline"]["stored_bet"]
+        self.assertEqual(sb["staked"], 18)
+        self.assertAlmostEqual(sb["net_pnl_usd"], -24.62, places=2)
+        self.assertAlmostEqual(sb["cost_usd"], 62.47, places=2)
+
+    def test_all_settled_ladder(self):
+        al = self.fixture["headline"]["all_settled_ladder"]
+        self.assertEqual(al["staked"], 43)
+        self.assertAlmostEqual(al["net_pnl_usd"], -70.63, places=2)
+
+    def test_grid_guardrails_unchanged(self):
+        g = self.fixture["gate_grid"]
+        self.assertEqual(g["n_configs"], 144)
+        self.assertEqual(g["n_stable"], 0)
+        self.assertEqual(g["n_bonferroni_significant"], 24)
+
+    def test_fixture_rows_ranked_and_categorical(self):
+        self.assertEqual(self.rows[0]["rank"], 1)
+        self.assertEqual([r["rank"] for r in self.rows],
+                         list(range(1, len(self.rows) + 1)))
+        self.assertIn("category", self.rows[0])
+
+
 @unittest.skipUnless(DB.exists(), "committed DB not present")
-class CommittedDatabaseInvariants(unittest.TestCase):
-    """Fixtures are the committed databases; a failure here means either the
-    code drifted or the DB changed without regenerating artifacts."""
+class LiveDatabaseInvariants(unittest.TestCase):
+    """Structural invariants on the live DB that must hold regardless of growth.
+
+    These deliberately avoid exact counts: the live DB is appended to by every
+    settlement cycle. Growth may only add settled signals, never remove or
+    rewrite historical ones.
+    """
 
     @classmethod
     def setUpClass(cls):
         cls.payload = roi_rank.compute(DB, FINALS)
+        cls.fixture = roi_rank.load_fixture(roi_rank.DEFAULT_FIXTURE)
 
-    def test_counts(self):
-        c = self.payload["counts"]
-        self.assertEqual(c["signals_total"], 351)
-        self.assertEqual(c["settled"], 63)
-        self.assertEqual(c["seed_excluded"], 128)
+    def test_live_grew_monotonically_from_fixture(self):
+        live, frozen = self.payload, self.fixture
+        self.assertGreaterEqual(live["counts"]["settled"],
+                                frozen["counts"]["settled"])
+        self.assertGreaterEqual(live["distinct_settled_games"],
+                                frozen["distinct_settled_games"])
+        self.assertGreaterEqual(live["distinct_settled_tickers"],
+                                frozen["distinct_settled_tickers"])
+        self.assertGreaterEqual(live["wins"], frozen["wins"])
+        self.assertEqual(live["gate_grid"]["n_configs"], 144)
 
-    def test_settled_spread(self):
-        self.assertEqual(self.payload["distinct_settled_games"], 16)
-        self.assertEqual(self.payload["distinct_settled_tickers"], 31)
-        self.assertEqual(self.payload["wins"], 31)
+    def test_fixture_history_preserved_in_live_db(self):
+        live_ids = {r["signal_id"] for r in self.payload["settled_signals"]}
+        frozen_ids = {r["signal_id"] for r in self.fixture["settled_signals"]}
+        self.assertTrue(frozen_ids <= live_ids,
+                        f"historical settled signals missing from live DB: "
+                        f"{sorted(frozen_ids - live_ids)[:5]}")
 
-    def test_stored_bet_matches_frozen_replay(self):
-        sb = self.payload["headline"]["stored_bet"]
-        self.assertEqual(sb["staked"], 12)
-        self.assertAlmostEqual(sb["net_pnl_usd"], 8.57, places=2)
-        self.assertAlmostEqual(sb["cost_usd"], 30.91, places=2)
-
-    def test_all_settled_ladder(self):
-        al = self.payload["headline"]["all_settled_ladder"]
-        self.assertEqual(al["staked"], 24)
-        self.assertAlmostEqual(al["net_pnl_usd"], 7.34, places=2)
-
-    def test_grid_guardrails_unchanged(self):
-        g = self.payload["gate_grid"]
-        self.assertEqual(g["n_configs"], 144)
-        self.assertEqual(g["n_stable"], 0)
-        self.assertEqual(g["n_bonferroni_significant"], 0)
+    def test_no_duplicate_settled_signal_ids(self):
+        ids = [r["signal_id"] for r in self.payload["settled_signals"]]
+        self.assertEqual(len(ids), len(set(ids)))
 
     def test_committed_artifacts_match_recompute(self):
         committed = json.loads((ROOT / "data" / "roi_rankings__sh6cae3694.json")
@@ -167,7 +232,8 @@ class CommittedDatabaseInvariants(unittest.TestCase):
     def test_csv_has_all_settled_rows(self):
         committed = json.loads((ROOT / "data" / "roi_rankings__sh6cae3694.json")
                                .read_text(encoding="utf-8"))
-        self.assertEqual(len(committed["settled_signals"]), 63)
+        self.assertEqual(len(committed["settled_signals"]),
+                         self.payload["counts"]["settled"])
         self.assertEqual(committed["settled_signals"][0]["rank"], 1)
 
 
