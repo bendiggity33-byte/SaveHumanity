@@ -2436,6 +2436,27 @@
         "ok",
         "response_body"
       ]
+    },
+    {
+      "base_url": "https://external-api.demo.kalshi.co/trade-api/v2",
+      "demo_only": true,
+      "key_id_present": true,
+      "private_key_present": true,
+      "key_id_suffix": "974f",
+      "authenticated": false,
+      "simulated": false,
+      "balance_response_keys": [
+        "error",
+        "http_status",
+        "ok",
+        "response_body"
+      ],
+      "positions_response_keys": [
+        "error",
+        "http_status",
+        "ok",
+        "response_body"
+      ]
     }
   ]
 }
