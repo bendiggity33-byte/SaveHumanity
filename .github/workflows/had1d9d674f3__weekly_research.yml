@@ -10,7 +10,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: weekly-research
+  group: savehumanity-write
   cancel-in-progress: false
 
 jobs:

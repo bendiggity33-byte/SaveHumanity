@@ -3,6 +3,13 @@ on:
   workflow_dispatch:
   schedule: [{cron: "31 6 * * *"}, {cron: "31 11 * * *"}]  # twice daily; settlement after game days end (ET mornings)
 permissions: {contents: write}
+# Session arena/d141beb3 (P3): every workflow that pushes to git shares ONE
+# write lock, so overlapping runs cannot overwrite each other's DB/ledger.
+# cancel-in-progress is false: a running commit is never killed mid-write.
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   pipeline:
     runs-on: ubuntu-latest

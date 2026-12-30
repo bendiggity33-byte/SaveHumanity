@@ -30,7 +30,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: roi-ranking
+  group: savehumanity-write
   cancel-in-progress: false
 
 jobs:
@@ -62,9 +62,10 @@ jobs:
         # data/savehumanity.db is one mutable binary file committed by several
         # automation jobs, so an overlapping push can carry a DB without another
         # job's rows. Append-only tables must never shrink. Non-blocking: we want
-        # this loud in the summary, not to stop the ranking from being published.
-        continue-on-error: true
+        # this loud in the summary. BLOCKING since session arena/d141beb3: a shrunk
+        # append-only table must fail the run, not pass silently.
         run: |
+          set -o pipefail
           python scripts/h1d5c3e8a96__db_continuity.py check \
             --against "HEAD~1:data/savehumanity.db" --db data/savehumanity.db \
             | tee -a "$GITHUB_STEP_SUMMARY"

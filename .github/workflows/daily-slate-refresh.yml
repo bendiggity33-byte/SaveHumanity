@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write  # commit regenerated reports/dashboard/DB back to the branch
 concurrency:
-  group: daily-refresh
+  group: savehumanity-write
   cancel-in-progress: false
 jobs:
   refresh:

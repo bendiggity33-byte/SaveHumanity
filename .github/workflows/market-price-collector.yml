@@ -7,8 +7,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: price-collector
-  cancel-in-progress: true  # collector runs are disposable; newest wins
+  group: savehumanity-write
+  cancel-in-progress: false
 jobs:
   collect:
     runs-on: ubuntu-latest

@@ -6,6 +6,13 @@ on:
     - cron: "17 6 * * *"
 permissions:
   contents: write
+# Session arena/d141beb3 (P3): every workflow that pushes to git shares ONE
+# write lock, so overlapping runs cannot overwrite each other's DB/ledger.
+# cancel-in-progress is false: a running commit is never killed mid-write.
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   auth-check:
     runs-on: ubuntu-latest

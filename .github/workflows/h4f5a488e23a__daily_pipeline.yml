@@ -18,7 +18,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: daily-pipeline
+  group: savehumanity-write
   cancel-in-progress: false
 
 jobs:
@@ -46,9 +46,10 @@ jobs:
       - name: Lint-free import check
         run: python -c "import sys; sys.path.insert(0,'src'); import h3ddd1ed648b__config, he0fa0164e29__pipeline, hd7f59291f03__dashboard_data; print('imports ok')"
 
-      - name: Unit tests
-        run: python -m pytest -q
-        continue-on-error: true
+      - name: Unit tests (blocking; session arena/d141beb3)
+        run: |
+          set -o pipefail
+          python -m pytest -q
 
       - name: Read-only Kalshi demo auth check (never trades)
         run: python scripts/ha7435206100__auth_check.py
