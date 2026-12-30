@@ -51,6 +51,26 @@ def pearson(xs: list[float], ys: list[float]) -> float | None:
 _SYN_TOKEN = re.compile(r"(?<![A-Z0-9])SYN(?![A-Z0-9])")
 
 
+def _pnl_dict(r: dict) -> dict:
+    """Null-safe access to a record's settlement PnL payload.
+
+    A record may carry ``pnl=None`` explicitly (e.g. an evaluation that was
+    never settled), in which case ``r.get("pnl", {})`` returns ``None`` and a
+    naive ``.get("settled")`` raises ``AttributeError``. Callers use this
+    helper so a missing/null settlement is treated as *not settled* instead of
+    crashing the whole analysis.
+    """
+    pnl = r.get("pnl")
+    if isinstance(pnl, dict):
+        return pnl
+    return {}
+
+
+def _settled_pnl(r: dict) -> bool:
+    """True only when the record has a settled, real settlement payload."""
+    return bool(_pnl_dict(r).get("settled"))
+
+
 def is_synthetic_record(r: dict) -> bool:
     """Fictional-fixture record (#108): seed tickers/labels or an explicit
     synthetic flag. Such records are counted separately and excluded from
@@ -75,7 +95,7 @@ def analyse_trades(records: list[dict]) -> dict:
     ``synthetic_excluded`` summary."""
     synthetic = [r for r in records if is_synthetic_record(r)]
     records = [r for r in records if not is_synthetic_record(r)]
-    settled = [r for r in records if r.get("pnl", {}).get("settled")]
+    settled = [r for r in records if _settled_pnl(r)]
     by_strategy: dict[str, dict] = {}
     by_event: dict[str, dict] = {}
 
@@ -83,11 +103,12 @@ def analyse_trades(records: list[dict]) -> dict:
         b = store.setdefault(key, {"n": 0, "settled": 0, "wins": 0, "pnl": 0.0,
                                    "stake": 0.0, "ev_sum": 0.0})
         b["n"] += 1
-        if r.get("pnl", {}).get("settled"):
+        if _settled_pnl(r):
+            pnl = _pnl_dict(r)
             b["settled"] += 1
-            b["pnl"] += r["pnl"]["pnl_dollars"]
+            b["pnl"] += pnl["pnl_dollars"]
             b["stake"] += (r.get("contracts") or 0) * (r.get("price_dollars") or 0)
-            if r["pnl"]["pnl_dollars"] > 0:
+            if pnl["pnl_dollars"] > 0:
                 b["wins"] += 1
         b["ev_sum"] += r.get("ev_per_contract") or 0.0
 
@@ -109,7 +130,7 @@ def analyse_trades(records: list[dict]) -> dict:
     gate_rows = []
     for r in settled:
         gate_rows.append({"pass_fraction": r.get("gate_pass_fraction") or 0.0,
-                          "won": 1 if r["pnl"]["pnl_dollars"] > 0 else 0})
+                          "won": 1 if _pnl_dict(r)["pnl_dollars"] > 0 else 0})
     corr_gate = pearson([g["pass_fraction"] for g in gate_rows],
                         [g["won"] for g in gate_rows])
 
@@ -130,10 +151,11 @@ def analyse_trades(records: list[dict]) -> dict:
 
     # Edge calibration: realised edge per contract vs predicted EV
     edge_corr = pearson([r.get("ev_per_contract") or 0.0 for r in settled],
-                        [r["pnl"]["pnl_dollars"] / max(r.get("contracts") or 1, 1) for r in settled])
+                        [_pnl_dict(r)["pnl_dollars"] / max(r.get("contracts") or 1, 1)
+                         for r in settled])
 
     ranked_trades = sorted(
-        settled, key=lambda r: (r["pnl"]["roi"] if r["pnl"]["roi"] is not None else -9), reverse=True)
+        settled, key=lambda r: (_pnl_dict(r)["roi"] if _pnl_dict(r).get("roi") is not None else -9), reverse=True)
     rank_event = sorted(finalise(by_event).items(),
                         key=lambda kv: (kv[1]["roi"] is None, -(kv[1]["roi"] or 0)))
     rank_strategy = sorted(finalise(by_strategy).items(),
@@ -142,9 +164,9 @@ def analyse_trades(records: list[dict]) -> dict:
     return {
         "synthetic_excluded": {
             "n": len(synthetic),
-            "settled": sum(1 for r in synthetic if r.get("pnl", {}).get("settled")),
-            "pnl_dollars": round(sum(r["pnl"]["pnl_dollars"] for r in synthetic
-                                     if r.get("pnl", {}).get("settled")), 4),
+            "settled": sum(1 for r in synthetic if _settled_pnl(r)),
+            "pnl_dollars": round(sum(_pnl_dict(r)["pnl_dollars"] for r in synthetic
+                                     if _settled_pnl(r)), 4),
         },
         "total_evaluations": len(records),
         "trades_placed": sum(1 for r in records if r.get("decision") == "TRADE"),
@@ -153,10 +175,10 @@ def analyse_trades(records: list[dict]) -> dict:
         "by_strategy": finalise(by_strategy),
         "by_event_type": finalise(by_event),
         "ranked_trades_best_first": [
-            {"event_label": r.get("event_label"), "strategy_id": r.get("strategy_id"),
+             {"event_label": r.get("event_label"), "strategy_id": r.get("strategy_id"),
              "event_family": r.get("event_family"), "side": r.get("side"),
              "price_dollars": r.get("price_dollars"), "contracts": r.get("contracts"),
-             "pnl_dollars": r["pnl"]["pnl_dollars"], "roi": r["pnl"]["roi"],
+             "pnl_dollars": _pnl_dict(r)["pnl_dollars"], "roi": _pnl_dict(r).get("roi"),
              "model_prob": r.get("model_prob"), "outcome_yes": r.get("outcome_yes")}
             for r in ranked_trades],
         "event_type_ranking": [{"event_family": k, **v} for k, v in rank_event],
@@ -216,9 +238,10 @@ def generate_suggestions(analysis: dict, records: list[dict]) -> list[dict]:
     disagree_rows = [r for r in records if r.get("estimator_disagreement") is not None]
     if len(disagree_rows) >= 15:
         hi = [r for r in disagree_rows if (r["estimator_disagreement"] or 0) > 0.15]
-        settled_hi = [r for r in hi if r.get("pnl", {}).get("settled")]
+        settled_hi = [r for r in hi if _settled_pnl(r)]
         if settled_hi:
-            winrate_hi = sum(1 for r in settled_hi if r["pnl"]["pnl_dollars"] > 0) / len(settled_hi)
+            winrate_hi = sum(1 for r in settled_hi
+                             if _pnl_dict(r)["pnl_dollars"] > 0) / len(settled_hi)
             add("Tighten estimator-agreement gate if disagreement predicts losses",
                 f"{len(settled_hi)} settled trades with disagreement>0.15, win rate {winrate_hi:.0%}.",
                 "If win rate trails overall by >10pts, cut max disagreement 0.15 -> 0.10 "

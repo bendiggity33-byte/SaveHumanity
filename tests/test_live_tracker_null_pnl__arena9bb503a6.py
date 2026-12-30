@@ -159,5 +159,58 @@ class EmptyTickersRegression(unittest.TestCase):
             temp.cleanup()
 
 
+class CanonicalAnalysisNullPnlRegression(unittest.TestCase):
+    """Canonical `savehumanity/analysis.py` must survive null pnl payloads.
+
+    Same defect class as the live-tracker crash: an evaluation with an
+    explicit `pnl=None` used to crash `analyse_trades` with AttributeError on
+    `.get("settled")`, taking down the whole self-improvement analysis.
+    """
+
+    def _record(self, **kw):
+        r = {
+            "ticker": "KXNBAGAME-1", "event_label": "A @ B",
+            "strategy_id": "SH-STRAT-001", "event_family": "NBA_FULL_GAME",
+            "side": "yes", "decision": "TRADE", "contracts": 2.0,
+            "price_dollars": 0.5, "model_prob": 0.6, "outcome_yes": True,
+            "gate_pass_fraction": 0.8, "ev_per_contract": 0.05,
+        }
+        r.update(kw)
+        return r
+
+    def test_null_pnl_records_do_not_crash(self):
+        from savehumanity.analysis import analyse_trades
+        records = [
+            self._record(pnl=None),                    # explicit null settlement
+            self._record(pnl=None, decision="NO_TRADE"),
+            self._record(pnl={"settled": True, "pnl_dollars": 0.9, "roi": 0.9,
+                              "fees_estimate": 0.07}),  # a real settled trade
+            self._record(pnl={}),                      # empty payload
+            self._record(pnl={"settled": False, "pnl_dollars": 0.0, "roi": None}),
+        ]
+        out = analyse_trades(records)
+        self.assertEqual(out["settled"], 1)
+        self.assertEqual(out["total_evaluations"], 5)
+        self.assertEqual(out["synthetic_excluded"]["n"], 0)
+        # The one settled trade is ranked first with its real pnl.
+        self.assertEqual(out["ranked_trades_best_first"][0]["pnl_dollars"], 0.9)
+
+    def test_all_null_pnl_records_are_safe(self):
+        from savehumanity.analysis import analyse_trades
+        records = [self._record(pnl=None) for _ in range(3)]
+        out = analyse_trades(records)
+        self.assertEqual(out["settled"], 0)
+        self.assertEqual(out["by_strategy"]["SH-STRAT-001"]["settled"], 0)
+
+    def test_synthetic_null_pnl_records_do_not_crash(self):
+        from savehumanity.analysis import analyse_trades
+        records = [self._record(pnl=None, ticker="SYN-TEST-1", synthetic=True),
+                   self._record(pnl=None)]
+        out = analyse_trades(records)
+        self.assertEqual(out["synthetic_excluded"]["n"], 1)
+        self.assertEqual(out["synthetic_excluded"]["settled"], 0)
+        self.assertEqual(out["synthetic_excluded"]["pnl_dollars"], 0.0)
+
+
 if __name__ == "__main__":
     unittest.main()
