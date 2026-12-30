@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2762,
+  "count": 2765,
   "files": [
     {
       "bytes": 576,
@@ -13982,11 +13982,11 @@
       "unique_id": "sh-6c20ab33dcfb81c7"
     },
     {
-      "bytes": 17004,
+      "bytes": 17257,
       "logical_name": "savehumanity/category_gates.py",
       "path": "savehumanity/category_gates.py",
-      "sha256": "4933b57ad3d8a0b46ef7b8ea8363e732247a2502b044e7c9426a5f56e515d3e9",
-      "unique_id": "sh-4933b57ad3d8a0b4"
+      "sha256": "c447cff6d4bb379606f6524cf77be7cbe4393c65e9d699b827d4934a2a3bbeae",
+      "unique_id": "sh-c447cff6d4bb3796"
     },
     {
       "bytes": 22724,
@@ -14024,11 +14024,11 @@
       "unique_id": "sh-e371c95344183b59"
     },
     {
-      "bytes": 18797,
+      "bytes": 20337,
       "logical_name": "savehumanity/config.py",
       "path": "savehumanity/config.py",
-      "sha256": "c39705c4c16a08953a6be98cf241b41a0604d625f7e5c89e0af6835bcbb55122",
-      "unique_id": "sh-c39705c4c16a0895"
+      "sha256": "ea350123ebc0a38ba808e1b811462f5904e7b39129faaebb3fb06ff98e9aee46",
+      "unique_id": "sh-ea350123ebc0a38b"
     },
     {
       "bytes": 10000,
@@ -14344,6 +14344,13 @@
       "path": "savehumanity/simulator.py",
       "sha256": "02db572febb27cf0957859d78aa2ba8f6111288f04790979792c8e7f937a86d0",
       "unique_id": "sh-02db572febb27cf0"
+    },
+    {
+      "bytes": 24330,
+      "logical_name": "savehumanity/sport_expansion_audit__sh59258a41.py",
+      "path": "savehumanity/sport_expansion_audit__sh59258a41.py",
+      "sha256": "886440fbe2bf088708fc25b54d5992cf77aa21da9fb241dbf86a0e9340694312",
+      "unique_id": "sh-886440fbe2bf0887"
     },
     {
       "bytes": 66153,
@@ -15961,6 +15968,13 @@
       "path": "sh_4262360a/walkforward.py",
       "sha256": "e881efca5078f1534b5011a849149202be09d72b127a1ae3317c201d9799e1c7",
       "unique_id": "sh-e881efca5078f153"
+    },
+    {
+      "bytes": 12840,
+      "logical_name": "sh_59258a41/SPORT_EXPANSION_AUDIT__sh59258a41.md",
+      "path": "sh_59258a41/SPORT_EXPANSION_AUDIT__sh59258a41.md",
+      "sha256": "69c82d1ee08daaa61a444f6590470d7bce5d49d0a843966f8892af58ad2110b7",
+      "unique_id": "sh-69c82d1ee08daaa6"
     },
     {
       "bytes": 27789,
@@ -19209,6 +19223,13 @@
       "path": "tests/test_slate_v2_exits_reports__sh20e0bddf.py",
       "sha256": "b802aebc2dc5fc5221a53cd8578337dd4363fa3858dd9f04caa3472836831125",
       "unique_id": "sh-b802aebc2dc5fc52"
+    },
+    {
+      "bytes": 16668,
+      "logical_name": "tests/test_sport_expansion_audit__sh59258a41.py",
+      "path": "tests/test_sport_expansion_audit__sh59258a41.py",
+      "sha256": "c7c1e9fd9fc8b00c599bc70af71bac4b97a87cb431d41ae6854da1aae58ed78e",
+      "unique_id": "sh-c7c1e9fd9fc8b00c"
     },
     {
       "bytes": 2318,

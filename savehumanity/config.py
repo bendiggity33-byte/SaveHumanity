@@ -265,6 +265,20 @@ class Config:
         "KXTRUMPENDORSEMENTS": "Politics", "KXMAMDANIEO": "Politics",
         "KXTRUMPVH": "Politics", "KXCOPPERD": "Commodities",
         "KXNORTHSTARSNOW": "Weather", "KXISRNLGAME": "Soccer",
+        # Sixth wave (session sh59258a41, 2026-12-30; every title below
+        # verified in the stored demo DB audit): PGA Tour outright
+        # ("Masters Tournament: Brooks Koepka wins"), Premiership Rugby
+        # ("Northampton Saints wins"), boxing bouts ("Jean Carlos Vargas
+        # wins"), Six Kings tennis ("Alexander Zverev wins"), women's ODI
+        # cricket ("Uttarakhand Women wins"), and Serie C soccer 3-leg
+        # GAME markets ("Tie is the result" -TIE legs verified). MMA has
+        # NO evidenced series in the DB (0 rows, no UFC/MMA titles) — no
+        # prefix invented for it; the UFC/MMA token heuristic below covers
+        # future series without guessing a ticker. KXGOLD stays
+        # Commodities (longest-prefix + token GOLD unchanged).
+        "KXPGATOUR": "Golf", "KXPREMMATCH": "Rugby", "KXBOXING": "Boxing",
+        "KXSIXKINGSMATCH": "Tennis", "KXWODIMATCH": "Cricket",
+        "KXSERIECGAME": "Soccer",
     })
 
     @classmethod
@@ -304,6 +318,19 @@ _TOKEN_CATEGORIES = (
     ({"EARNINGS", "IPO", "COMPANY", "STOCK", "STOCKS"}, "Companies"),
     ({"OSCARS", "GRAMMY", "GRAMMYS", "EMMY", "EMMYS", "MOVIE", "BOXOFFICE",
       "SUPERBOWL", "WORLDUP"}, "Culture"),
+    # Expanded sports (session sh59258a41): whole '-'-segment tokens only,
+    # so e.g. GOLD (Commodities, above) and WT20 (Cricket prefix) can never
+    # be stolen by these heuristics. Series-glued tokens (KXUFCMATCH)
+    # deliberately do NOT match — evidenced series prefixes live in
+    # series_categories; tokens cover event tickers with true segments.
+    ({"UFC", "MMA"}, "MMA"),
+    ({"BOXING"}, "Boxing"),
+    ({"RUGBY"}, "Rugby"),
+    ({"GOLF", "PGA"}, "Golf"),
+    ({"ATP", "WTA"}, "Tennis"),
+    ({"NHL"}, "NHL"),
+    ({"SOCCER"}, "Soccer"),
+    ({"CRICKET"}, "Cricket"),
 )
 
 
