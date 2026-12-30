@@ -722,6 +722,43 @@ def match_final_outcome(label: str, feed_rows: list[dict]) -> bool | None:
     return float(row["home_score"]) > float(row["away_score"])
 
 
+def _pnl_dict(record: dict | None) -> dict:
+    """Return a record's ``pnl`` mapping, or ``{}`` when absent/null/invalid.
+
+    Merged evaluation records explicitly carry ``pnl=None`` for evaluations
+    without a settlement payload (``_merged_records``).  ``record.get("pnl", {})``
+    returns ``None`` for those rows and crashes on ``.get("settled")``.
+    """
+    pnl = record.get("pnl") if isinstance(record, dict) else None
+    return pnl if isinstance(pnl, dict) else {}
+
+
+def parse_tickers(raw) -> list[str]:
+    """Normalize ticker arguments from CLI tokens / TRACKED_TICKERS strings.
+
+    Accepts space- or comma-separated tickers; strips blanks and deduplicates
+    deterministically.  Never synthesizes tickers when the input is empty.
+    """
+    import re
+    tokens: list[str] = []
+    for item in (raw or []):
+        if item is None:
+            continue
+        tokens.extend(re.split(r"[\s,]+", str(item)))
+    out: list[str] = []
+    for tok in tokens:
+        t = tok.strip()
+        if not t:
+            continue
+        # Fail closed on malformed input (shell metacharacters, path fragments)
+        # rather than silently dropping part of a TRACKED_TICKERS value.
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", t):
+            return []
+        if t not in out:
+            out.append(t)
+    return out
+
+
 def settle_from_feed(ledger: Ledger, settings: Settings, feed_rows: list[dict],
                      client: KalshiDemoClient | None = None) -> int:
     """Settle eligible picks only from provenance-bearing verified finals."""
@@ -739,7 +776,7 @@ def settle_from_feed(ledger: Ledger, settings: Settings, feed_rows: list[dict],
             "source": "official_results_feed", "source_url": row.get("source_url", ""),
             "retrieved_at": row.get("retrieved_at", ""), "sha256": row.get("sha256", ""),
             "verified_final": True}, client=client)
-        if settled.get("settlement_eligible") and settled.get("pnl", {}).get("settled"):
+        if settled.get("settlement_eligible") and _pnl_dict(settled).get("settled"):
             n += 1
     return n
 
@@ -1095,7 +1132,8 @@ def live_props(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
 
 
 def run_live(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
-             tickers: list[str], limitations: list[str], flagged: list[str]) -> dict:
+             tickers: list[str], limitations: list[str], flagged: list[str],
+             *, allow_discovery: bool = False) -> dict:
     now = datetime.now(timezone.utc)
     portfolio: dict[str, Any] = {"status": "not_checked"}
     if settings.kalshi.has_credentials:
@@ -1115,8 +1153,12 @@ def run_live(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
                            "read-only auth check skipped; public demo markets still collected. "
                            "Set repo secrets (see README) to enable authenticated checks/orders.")
 
-    if not tickers:
+    tickers = parse_tickers(tickers)
+    if not tickers and allow_discovery:
         tickers = discover_tickers(client, ledger)
+    if not tickers:
+        limitations.append("TRACKED_TICKERS is empty or unset; no tickers polled and "
+                           "no Kalshi market API requests were made.")
     tracking_summary: dict[str, Any] = {}
     for ticker in tickers:
         try:
@@ -1340,7 +1382,7 @@ def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoCli
     _merged = _merged_records(ledger, settings)
     _mp, _kp, _oc = [], [], []
     for _r in _merged:
-        if _r.get("pnl", {}).get("settled") and _r.get("model_prob") is not None \
+        if _pnl_dict(_r).get("settled") and _r.get("model_prob") is not None \
                 and _r.get("outcome_yes") is not None and _r.get("market_prob") is not None:
             _mp.append(_r["model_prob"] if _r.get("side") == "yes" else 1 - _r["model_prob"])
             _kp.append(_r["market_prob"] if _r.get("side") == "yes" else 1 - _r["market_prob"])
@@ -1575,9 +1617,18 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="SaveHumanity end-to-end pipeline")
     ap.add_argument("--mode", choices=["sample", "live"], default="sample")
     ap.add_argument("--tickers", nargs="*", default=[],
-                    help="Kalshi demo tickers to poll (live mode)")
+                    help="Kalshi demo tickers to poll (live mode); space/comma separated")
     ap.add_argument("--branch", default="main", help="Branch used in master links")
     args = ap.parse_args(argv)
+
+    tickers = parse_tickers(args.tickers)
+    if args.mode == "live" and not tickers:
+        # Fail closed on empty TRACKED_TICKERS: no invalid API requests, no
+        # misleading 'mode=live ...' success report, no report overwrite.
+        print("status=NO_TICKERS_CONFIGURED tickers_polled=0 "
+              "reason=TRACKED_TICKERS empty or unset; no Kalshi API requests made",
+              file=sys.stderr)
+        return 2
 
     settings = Settings.from_env()
     ledger = Ledger(DATA_DIR)
@@ -1616,7 +1667,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.mode == "sample":
         run_out = run_sample(settings, ledger, client, limitations, flagged)
     else:
-        run_out = run_live(settings, ledger, client, args.tickers, limitations, flagged)
+        run_out = run_live(settings, ledger, client, tickers, limitations, flagged)
 
     ctx = build_context(settings, ledger, args.mode, run_out, limitations, flagged)
     paths = write_reports(ctx, ROOT)
