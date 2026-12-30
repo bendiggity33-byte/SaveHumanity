@@ -62,7 +62,7 @@ jobs:
           PY
 
       - name: Open an issue with the weekly review
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
