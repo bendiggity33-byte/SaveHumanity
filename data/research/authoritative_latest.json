@@ -1602,7 +1602,7 @@
   "db": {
     "opened": "read-only (mode=ro)",
     "path": "/home/user/SaveHumanity/data/savehumanity.db",
-    "sha256": "fb58ff409023e507ae4011bae70933f8448de2b81178aa1e387708b8d36b1652"
+    "sha256": "fea3b95bd7891aae2f610516df26a62e6cca591b964fccce1794a412df8c2890"
   },
   "gate_tournament_realized": {
     "book_label": "COUNTERFACTUAL signal ROI (1 contract, net fee) \u2014 NOT actual demo PnL",
@@ -2123,7 +2123,7 @@
     "method": "Identical resolved opportunities replayed at required-passes 1..10 of 10 (75% threshold = passes>=8 for 10-gate signals). Ranking key: second-half (out-of-sample) realized ROI when both halves have n>=10; otherwise INSUFFICIENT_OOS_SAMPLE and no config is promoted. Event-clustered bootstrap CI on mean per-signal PnL.",
     "n_resolved_signals": 141
   },
-  "generated_at": "2026-12-30T16:14:59Z",
+  "generated_at": "2026-12-30T16:20:38Z",
   "independent_vs_market_simulations": {
     "excluded_simulations_on_or_after_game_day": 0,
     "method": "Latest pre-game-day simulation per game; every probability column scored against the same resolved outcome; independent_model is the pre-market A+B blend and market_anchored is the market-blended final \u2014 reported side by side, never substituted.",
