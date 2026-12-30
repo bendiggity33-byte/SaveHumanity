@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2895,
+  "count": 2896,
   "files": [
     {
       "bytes": 576,
@@ -14675,11 +14675,11 @@
       "unique_id": "sh-2dd7b29dc04e8c73"
     },
     {
-      "bytes": 19844,
+      "bytes": 20166,
       "logical_name": "savehumanity/db.py",
       "path": "savehumanity/db.py",
-      "sha256": "dd04459015b55526c2fd0c5fd14a47293219038da6b82bd4220df6ea2bf0abec",
-      "unique_id": "sh-dd04459015b55526"
+      "sha256": "f34299858e12ec73d3b5e35f83f54f5e056a2c5d16c734373dfdb745f8a2ee44",
+      "unique_id": "sh-f34299858e12ec73"
     },
     {
       "bytes": 31629,
@@ -14829,11 +14829,11 @@
       "unique_id": "sh-910304e9482476c0"
     },
     {
-      "bytes": 42698,
+      "bytes": 47540,
       "logical_name": "savehumanity/market_slate.py",
       "path": "savehumanity/market_slate.py",
-      "sha256": "15e6d3abeb604ca274924fb0d7c5f81e53c50e16f33859116de67e205a3eb13c",
-      "unique_id": "sh-15e6d3abeb604ca2"
+      "sha256": "13b53b120f33611b5e4085d03794309fbdf74b4624ce149aa2e6b75d86ff28f2",
+      "unique_id": "sh-13b53b120f33611b"
     },
     {
       "bytes": 70844,
@@ -14857,11 +14857,11 @@
       "unique_id": "sh-e7bbec65caa5b663"
     },
     {
-      "bytes": 72332,
+      "bytes": 74242,
       "logical_name": "savehumanity/pipeline.py",
       "path": "savehumanity/pipeline.py",
-      "sha256": "defa7ef4f35a2e323844a35c547b40c11597ee59efc2dfeb9d782b796f36b452",
-      "unique_id": "sh-defa7ef4f35a2e32"
+      "sha256": "c3388650433a0ccb07a2efb418ffd888ec9e16d68f096b67de41d92f6dbbc49b",
+      "unique_id": "sh-c3388650433a0ccb"
     },
     {
       "bytes": 17618,
@@ -20077,6 +20077,13 @@
       "path": "tests/test_simulation.py",
       "sha256": "e445a65c6e148217530903374f6e25a285aa4a0a5724579536fcb62cc209bf51",
       "unique_id": "sh-e445a65c6e148217"
+    },
+    {
+      "bytes": 4583,
+      "logical_name": "tests/test_simulation_persistence__she20c04a8.py",
+      "path": "tests/test_simulation_persistence__she20c04a8.py",
+      "sha256": "de5cd217743c490c6d700fa216a658704b4b959fd7a34e40613f8c38ff8f390a",
+      "unique_id": "sh-de5cd217743c490c"
     },
     {
       "bytes": 1805,

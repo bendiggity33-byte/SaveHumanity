@@ -589,9 +589,33 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
         "AND abs(disagreement-?)<1e-12 AND abs(final_home_win-?)<1e-12 LIMIT 1",
         (game["game_id"], sim["n_sims"], sim["estimator_a_home_win"],
          sim["estimator_b_home_win"], sim["disagreement"], blend["final_prob"])).fetchone()
+    _sim_cols = {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}
     if _sim_dup is not None:
         summary["duplicate_simulations_skipped"] = summary.get("duplicate_simulations_skipped", 0) + 1
-    elif "independent_model_home_win" not in {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}:
+    elif "seed" in _sim_cols and "independent_model_home_win" in _sim_cols:
+        # v3 persistence: event-specific seed + Monte Carlo diagnostics
+        # alongside the v2 bases, so the run is exactly reproducible.
+        conn.execute("INSERT INTO simulations(game_id,ts,estimator_a_home_win,estimator_b_home_win,estimator_c_home_win,disagreement,"
+                 "blended_home_win,market_home_win,final_home_win,n_sims,inj_swing,notes,"
+                 "independent_model_home_win,market_anchored_home_win,seed,mc_stderr,mc_stderr_batch,mc_batches,mc_converged) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                 (game["game_id"], time.time(), sim["estimator_a_home_win"], sim["estimator_b_home_win"],
+                  est_c["home_win_prob"],
+                  sim["disagreement"], blended_model, home_market_p, blend["final_prob"], sim["n_sims"],
+                  sim["injury_swing_home_win"], json.dumps({
+                      "weights": blend["weights"], "hca_pinned": est_a["hca_points_pinned"],
+                      "estimator_c": est_c, "disagreement_3way": dis3,
+                      "game_provenance_ok": game_provenance_ok,
+                      "game_provenance_reasons": game_reasons,
+                      "moneyline_yes_team": moneyline_team,
+                       "injury_flow": sim.get("injury_flow"),
+                       "parlay_subset": sim.get("parlay_subset"),
+                       "seed": sim.get("seed"), "mc_stderr": sim.get("mc_stderr"),
+                       "mc_stderr_batch": sim.get("mc_stderr_batch"),
+                       "mc_batches": sim.get("mc_batches"), "mc_converged": sim.get("mc_converged")}),
+                  blended_model, blend["final_prob"], sim.get("seed"), sim.get("mc_stderr"),
+                  sim.get("mc_stderr_batch"), sim.get("mc_batches"),
+                  int(bool(sim.get("mc_converged")))))
+    elif "independent_model_home_win" not in _sim_cols:
         conn.execute("INSERT INTO simulations(game_id,ts,estimator_a_home_win,estimator_b_home_win,estimator_c_home_win,disagreement,"
                  "blended_home_win,market_home_win,final_home_win,n_sims,inj_swing,notes) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
                  (game["game_id"], time.time(), sim["estimator_a_home_win"], sim["estimator_b_home_win"],

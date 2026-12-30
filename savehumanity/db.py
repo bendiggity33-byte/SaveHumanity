@@ -73,7 +73,9 @@ CREATE TABLE IF NOT EXISTS simulations (
   estimator_a_home_win REAL, estimator_b_home_win REAL, estimator_c_home_win REAL,
   disagreement REAL, blended_home_win REAL, market_home_win REAL,
   final_home_win REAL, n_sims INTEGER, inj_swing REAL, notes TEXT,
-  independent_model_home_win REAL, market_anchored_home_win REAL);
+  independent_model_home_win REAL, market_anchored_home_win REAL,
+  seed INTEGER, mc_stderr REAL, mc_stderr_batch REAL, mc_batches INTEGER,
+  mc_converged INTEGER);
 CREATE TABLE IF NOT EXISTS signals (
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, game_id TEXT, ticker TEXT,
   strategy_id TEXT, side TEXT, model_prob REAL, market_prob REAL,
@@ -163,6 +165,11 @@ def open_status_sql(column: str = "status") -> str:
 _V2_COLUMNS = (
     ("simulations", "independent_model_home_win", "REAL"),
     ("simulations", "market_anchored_home_win", "REAL"),
+    ("simulations", "seed", "INTEGER"),
+    ("simulations", "mc_stderr", "REAL"),
+    ("simulations", "mc_stderr_batch", "REAL"),
+    ("simulations", "mc_batches", "INTEGER"),
+    ("simulations", "mc_converged", "INTEGER"),
     ("signals", "independent_model_prob", "REAL"),
     ("signals", "estimator_a_prob", "REAL"),
     ("signals", "estimator_b_prob", "REAL"),
