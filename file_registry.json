@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2883,
+  "count": 2884,
   "files": [
     {
       "bytes": 576,
@@ -11145,6 +11145,13 @@
       "path": "docs/AGENT_TASK_REGISTRY.md",
       "sha256": "490707f49fb4b890cde158840f61259483db1d81d35d88a90156b26bb08e03b5",
       "unique_id": "sh-490707f49fb4b890"
+    },
+    {
+      "bytes": 18498,
+      "logical_name": "docs/END_OF_SESSION_REPORT_2026-12-30.md",
+      "path": "docs/END_OF_SESSION_REPORT_2026-12-30.md",
+      "sha256": "014af3878e4a9e11010bffbd3d3c5989ad00660c79de1796920d27c6b9eb9ed9",
+      "unique_id": "sh-014af3878e4a9e11"
     },
     {
       "bytes": 3390,
