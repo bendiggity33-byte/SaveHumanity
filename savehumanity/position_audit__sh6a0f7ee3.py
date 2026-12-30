@@ -35,7 +35,7 @@ import math
 import sqlite3
 import time
 
-from .db import OPEN_TRADE_STATUSES, open_status_sql
+from .db import OPEN_TRADE_STATUSES
 from .sports_coverage import SPORTS_COVERAGE
 
 
