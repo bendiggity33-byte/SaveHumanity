@@ -231,7 +231,16 @@ def freeze_all(conn, cfg: Config) -> list[dict]:
 def evaluate_predictions(preds: list[dict]) -> dict:
     """Out-of-sample scorer. preds: [{p_model, p_market, y}] -> log-losses,
     Brier scores, and the inverse-logloss blend weights for the NEXT slate.
-    This is the market-anchored prior calibration loop."""
+    This is the market-anchored prior calibration loop.
+
+    ``p_model`` MUST be an independent (pre-market) probability — passing
+    a market-anchored blend here compares the market to itself
+    (arena/0b42067a). Preds may carry ``event_id``; when they do, the
+    result adds ``n_unique_events`` and event-clustered bootstrap CIs for
+    the paired (model - market) Brier/log-loss differences, so repeated
+    predictions on one event cannot inflate significance. Legacy preds
+    without event ids keep the exact pre-2026-12-30 keys/behaviour.
+    """
     if not preds:
         return {"n": 0, "model_logloss": None, "market_logloss": None,
                 "model_brier": None, "market_brier": None, "weights": {"model": 1.0, "market": 0.0}}
@@ -241,10 +250,21 @@ def evaluate_predictions(preds: list[dict]) -> dict:
         return ll, br
     m_ll, m_br = agg("p_model")
     k_ll, k_br = agg("p_market")
-    return {"n": len(preds), "model_logloss": m_ll, "market_logloss": k_ll,
+    out = {"n": len(preds), "model_logloss": m_ll, "market_logloss": k_ll,
             "model_brier": m_br, "market_brier": k_br,
             "weights": inverse_logloss_weights({"model": m_ll, "market": k_ll}),
             "model_beats_market_logloss": m_ll < k_ll}
+    events = [p.get("event_id") for p in preds]
+    if any(e is not None for e in events):
+        from .research_stats import paired_diff_cluster_ci
+        recs = [{"p_model": p["p_model"], "p_market": p["p_market"], "y": p["y"],
+                 "event_id": p.get("event_id")} for p in preds]
+        out["n_unique_events"] = len({str(e) for e in events if e is not None})
+        out["clustered_brier_diff"] = paired_diff_cluster_ci(
+            recs, "p_model", "p_market", score="brier")
+        out["clustered_logloss_diff"] = paired_diff_cluster_ci(
+            recs, "p_model", "p_market", score="logloss")
+    return out
 
 
 def calibration_table(preds: list[dict], key: str = "p_model", buckets=5) -> list[dict]:

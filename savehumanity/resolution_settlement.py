@@ -61,14 +61,16 @@ def _plan_rows(conn, now_ts: float) -> list[dict]:
     # db.connect()'s migration (read-only planner used on raw files).
     _cols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
     _fill_sql = ", t.filled_contracts" if "filled_contracts" in _cols else ", NULL AS filled_contracts"
+    _status_where = "(" + open_status_sql("t.status") + ")"
+    if "filled_contracts" in _cols:
+        _status_where += (" OR (t.status IN ('canceled','cancelled','expired') "
+                          "AND COALESCE(t.filled_contracts,0) > 0)")
     rows = conn.execute(
         "SELECT t.id, t.ticker, t.side, t.contracts, t.price_usd, t.source, "
         "t.kalshi_order_id, t.status, t.placed_at, r.result, r.settlement_ts"
         + _fill_sql +
         " FROM trades t JOIN market_resolutions r ON r.ticker = t.ticker "
-        "WHERE (" + open_status_sql("t.status") +
-        " OR (t.status IN ('canceled','cancelled','expired') "
-        "AND COALESCE(t.filled_contracts,0) > 0)) AND r.result IN ('yes','no')",
+        "WHERE " + _status_where + " AND r.result IN ('yes','no')",
         OPEN_TRADE_STATUSES).fetchall()
     plan = []
     for t in rows:
@@ -105,11 +107,14 @@ def _plan_rows(conn, now_ts: float) -> list[dict]:
         # full-order counterfactual is derivable from ordered_contracts.
         filled_qty = _cls["filled_contracts"]
         price = float(t["price_usd"] or 0)
-        pnl = settlement_pnl(price, filled_qty, won)
+        from .trade_accounting import settlement_economics as _econ
+        _e = _econ(price=price, contracts=filled_qty, won=won)
         plan.append({"trade_id": t["id"], "ticker": t["ticker"], "action": "SETTLE",
                      "result": result, "side": side, "won": won,
                      "outcome": "win" if won else "loss",
-                     "pnl_usd": pnl,
+                     "pnl_usd": round(_e["net_pnl_usd"], 2),
+                     "gross_pnl_usd": _e["gross_pnl_usd"],
+                     "fees_usd": _e["fees_usd"],
                      "filled_contracts": filled_qty,
                      "ordered_contracts": _cls["ordered_contracts"],
                      "fill_basis": _cls["fill_basis"],
@@ -131,31 +136,54 @@ def settle_from_resolutions(conn, *, dry_run: bool = True,
     plan = _plan_rows(conn, now_ts)
     settled = []
     if not dry_run:
+        from .settlement import _already_settled
+        _tcols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
+        _scols = {r[1] for r in conn.execute("PRAGMA table_info(settlements)")}
         for item in plan:
             if item["action"] != "SETTLE":
                 continue
+            if _already_settled(conn, item["trade_id"]):
+                continue  # never book the same trade twice
             # Atomic claim on the as-read status: a concurrent writer that
             # already settled this trade wins; we never insert a duplicate.
-            cur = conn.execute(
-                "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
-                "exit_reason=? WHERE id=? AND status=?",
-                (now_ts, item["outcome"], item["pnl_usd"],
-                 f"settled from Kalshi demo resolution result={item['result']} "
-                 f"(exchange-settled; official-final settlement unchanged); "
-                 f"filled {item['filled_contracts']:g}/{item['ordered_contracts']:g} "
-                 f"({item['fill_basis']})" + ("; PARTIAL fill" if item["partial_fill"] else ""),
-                 item["trade_id"], item["status"]))
+            _reason = (f"settled from Kalshi demo resolution result={item['result']} "
+                       f"(exchange-settled; official-final settlement unchanged); "
+                       f"filled {item['filled_contracts']:g}/{item['ordered_contracts']:g} "
+                       f"({item['fill_basis']})" + ("; PARTIAL fill" if item["partial_fill"] else ""))
+            if "fees_usd" in _tcols:
+                cur = conn.execute(
+                    "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
+                    "exit_reason=?, gross_pnl_usd=?, fees_usd=? WHERE id=? AND status=?",
+                    (now_ts, item["outcome"], item["pnl_usd"], _reason,
+                     item.get("gross_pnl_usd"), item.get("fees_usd"),
+                     item["trade_id"], item["status"]))
+            else:
+                cur = conn.execute(
+                    "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
+                    "exit_reason=? WHERE id=? AND status=?",
+                    (now_ts, item["outcome"], item["pnl_usd"], _reason,
+                     item["trade_id"], item["status"]))
             if cur.rowcount != 1:
                 continue
-            conn.execute(
-                "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) "
-                "VALUES(?,?,?,?,?,?)",
-                (item["trade_id"], None, now_ts, "kalshi_demo_resolution",
-                 item["outcome"], item["pnl_usd"]))
+            if "fees_usd" in _scols:
+                conn.execute(
+                    "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,"
+                    "outcome,pnl_usd,gross_pnl_usd,fees_usd) VALUES(?,?,?,?,?,?,?,?)",
+                    (item["trade_id"], None, now_ts, "kalshi_demo_resolution",
+                     item["outcome"], item["pnl_usd"], item.get("gross_pnl_usd"),
+                     item.get("fees_usd")))
+            else:
+                conn.execute(
+                    "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,"
+                    "outcome,pnl_usd) VALUES(?,?,?,?,?,?)",
+                    (item["trade_id"], None, now_ts, "kalshi_demo_resolution",
+                     item["outcome"], item["pnl_usd"]))
             append_entry(conn, "resolution_settlement",
                          {"trade_id": item["trade_id"], "ticker": item["ticker"],
                           "result": item["result"], "outcome": item["outcome"],
                           "pnl_usd": item["pnl_usd"],
+                          "gross_pnl_usd": item.get("gross_pnl_usd"),
+                          "fees_usd": item.get("fees_usd"),
                           "filled_contracts": item["filled_contracts"],
                           "ordered_contracts": item["ordered_contracts"],
                           "fill_basis": item["fill_basis"],

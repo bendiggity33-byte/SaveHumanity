@@ -145,9 +145,9 @@ def test_resolution_settlement_dry_run_then_apply(tmp_path):
     applied = settle_from_resolutions(conn, dry_run=False, now_ts=1799000000.0)
     assert len(applied["settled"]) == 2
     t1 = conn.execute("SELECT status, outcome, pnl_usd FROM trades WHERE id=1").fetchone()
-    assert t1[0] == "settled" and t1[1] == "win" and t1[2] == pytest.approx(6.0)     # (1-.4)*10
+    assert t1[0] == "settled" and t1[1] == "win" and t1[2] == pytest.approx(5.83)     # NET: gross (1-.4)*10=6.0 minus 0.168 taker fee, stored 2dp (arena/0b42067a)
     t2 = conn.execute("SELECT outcome, pnl_usd FROM trades WHERE id=2").fetchone()
-    assert t2[0] == "win" and t2[1] == pytest.approx(4.0)                            # NO side, result no -> win
+    assert t2[0] == "win" and t2[1] == pytest.approx(3.83)                           # NET: gross (1-.6)*10=4.0 - 0.168 fee (arena/0b42067a)
     assert conn.execute("SELECT status FROM trades WHERE id=3").fetchone()[0] == "placed_local"  # unsent blocked
     src = conn.execute("SELECT verified_source FROM settlements WHERE trade_id=1").fetchone()[0]
     assert src == "kalshi_demo_resolution"

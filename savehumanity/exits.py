@@ -207,31 +207,43 @@ def apply_exit(conn, trade, decision: dict, *, current_held_price: float,
                 "reason": f"kalshi_demo trade cannot exit locally in mode={mode!r}; deferred"}
     else:
         simulated = True  # mock-source local close: the mock IS the exchange
-    # Held-side convention: realized PnL = (exit - entry) * filled contracts.
-    # pnl_usd stays GROSS (frozen-spec semantics); estimated taker fees are
-    # recorded here and in the ledger so net reporting never hides them.
-    realized = round((current_held_price - entry) * contracts, 2)
-    _entry_fee = taker_fee_estimate(entry, contracts)
-    _exit_fee = taker_fee_estimate(current_held_price, contracts)
+    # Held-side convention: realized PnL = (exit - entry) * filled contracts,
+    # NET of entry+exit taker fees (2026-12-30 accounting fix, arena/0b42067a).
+    from .trade_accounting import classify_trade as _ct, exit_economics as _xe
+    _econ = _xe(entry_price=entry, exit_price=float(current_held_price),
+                contracts=contracts)
+    realized = round(_econ["net_pnl_usd"], 2)
+    _ev = _ct(fresh)["fill_evidence"]
     now = time.time()
     _sim_tag = " [SIMULATED mock exit — no exchange sell]" if simulated else ""
-    conn.execute("UPDATE trades SET status='closed', exit_reason=?, pnl_usd=?, settled_at=? WHERE id=?",
-                 (decision["reason"] + f" [exit_coid={exit_coid}]{_sim_tag}", realized, now, fresh["id"]))
+    _tcols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
+    if "fees_usd" in _tcols:
+        conn.execute(
+            "UPDATE trades SET status='closed', exit_reason=?, pnl_usd=?, settled_at=?, "
+            "gross_pnl_usd=?, fees_usd=?, fill_evidence=COALESCE(fill_evidence,?) WHERE id=?",
+            (decision["reason"] + f" [exit_coid={exit_coid}]{_sim_tag}", realized, now,
+             _econ["gross_pnl_usd"], _econ["fees_usd"], _ev, fresh["id"]))
+    else:
+        conn.execute(
+            "UPDATE trades SET status='closed', exit_reason=?, pnl_usd=?, settled_at=? WHERE id=?",
+            (decision["reason"] + f" [exit_coid={exit_coid}]{_sim_tag}", realized, now, fresh["id"]))
     conn.commit()
     append_entry(conn, "exit", {"trade_id": fresh["id"], "ticker": fresh["ticker"],
                                 "rule": decision["rule"], "exit_price": round(current_held_price, 4),
                                 "entry_price": entry, "contracts": contracts,
                                 "ordered_contracts": _cls["ordered_contracts"],
                                 "fill_basis": _cls["fill_basis"],
+                                "fill_evidence": _ev,
                                 "realized_pnl_usd": realized,
-                                "entry_fee_est_usd": _entry_fee, "exit_fee_est_usd": _exit_fee,
-                                "net_pnl_est_usd": round(realized - _entry_fee - _exit_fee, 4),
+                                "gross_pnl_usd": _econ["gross_pnl_usd"],
+                                "fees_usd": _econ["fees_usd"],
+                                "net_pnl_est_usd": realized,
                                 "simulated": simulated,
                                 "client_order_id": exit_coid,
                                 "kalshi_order_id": kalshi_oid}, ts=now)
     return {"trade_id": fresh["id"], "action": "EXIT", "rule": decision["rule"],
             "exit_price": round(current_held_price, 4), "realized_pnl_usd": realized,
-            "entry_fee_est_usd": _entry_fee, "exit_fee_est_usd": _exit_fee,
+            "gross_pnl_usd": _econ["gross_pnl_usd"], "fees_usd": _econ["fees_usd"],
             "simulated": simulated,
             "exit_client_order_id": exit_coid, "kalshi_order_id": kalshi_oid}
 
@@ -294,14 +306,17 @@ def refresh_open_order_statuses(conn, *, client=None, mode: str = "seed") -> lis
         oid = t["kalshi_order_id"]
         _ordered = float(t["contracts"] or 0)
         if oid in exec_by_id:
-            _fill = _ofc(exec_by_id[oid])
+            _raw_fill = _ofc(exec_by_id[oid])
+            _fill = _raw_fill
             if _fill is None:
                 _fill = _ordered  # Kalshi 'executed' with no counters = full fill
             _fill = min(max(0.0, _fill), _ordered)
             _to = "executed" if _fill >= _ordered else t["status"]
+            _ev = "recorded_fill" if _raw_fill is not None else "exchange_filled_status"
             conn.execute(
-                "UPDATE trades SET status=?, filled_contracts=? WHERE id=?",
-                (_to, _fill, t["id"]))
+                "UPDATE trades SET status=?, filled_contracts=?, "
+                "fill_evidence=COALESCE(fill_evidence,?) WHERE id=?",
+                (_to, _fill, _ev, t["id"]))
             changed.append({"trade_id": t["id"], "ticker": t["ticker"],
                             "from": t["status"], "to": _to,
                             "filled_contracts": _fill, "ordered_contracts": _ordered})
@@ -315,7 +330,8 @@ def refresh_open_order_statuses(conn, *, client=None, mode: str = "seed") -> lis
                 _fill = min(_fill, _ordered)
                 conn.execute(
                     "UPDATE trades SET status='canceled', filled_contracts=?, "
-                    "outcome=NULL, pnl_usd=NULL, exit_reason=? WHERE id=?",
+                    "fill_evidence='recorded_fill', outcome=NULL, pnl_usd=NULL, "
+                    "exit_reason=? WHERE id=?",
                     (_fill, f"exchange reported {ex_st} with {_fill:g}/{_ordered:g} "
                             "filled; filled portion remains a settleable position", t["id"]))
                 changed.append({"trade_id": t["id"], "ticker": t["ticker"],

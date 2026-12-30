@@ -106,11 +106,32 @@ def _synthetic_settled_summary(conn):
 
 
 def _trade_stats(conn):
+    """Realized summary on NET-of-fee economics (arena/0b42067a).
+
+    Cost basis includes the taker fee actually charged to the stake and
+    PnL is net (post-fix rows store net; legacy gross rows are restated
+    by recomputation in trade_accounting.realized_row_economics). The
+    pre-fix version divided gross PnL by fee-exclusive cost.
+    """
+    from .trade_accounting import realized_row_economics
+
+    def _econ_sum(rows_):
+        cost = pnl = fees = 0.0
+        for t in rows_:
+            e = realized_row_economics(t)
+            if e is None:
+                cost += (t["contracts"] or 0) * (t["price_usd"] or 0)
+                pnl += t["pnl_usd"] or 0
+            else:
+                cost += e["cost_incl_fees_usd"]
+                pnl += e["net_pnl_usd"]
+                fees += e["fees_usd"]
+        return cost, pnl, fees
+
     settled = _real_settled_trades(conn)
-    cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in settled)
-    pnl = sum(t["pnl_usd"] or 0 for t in settled)
+    cost, pnl, fees = _econ_sum(settled)
     wins = sum(1 for t in settled if t["outcome"] == "win")
-    stats = {"settled": len(settled), "cost": cost, "pnl": pnl,
+    stats = {"settled": len(settled), "cost": cost, "pnl": pnl, "fees_usd": fees,
              "roi_pct": (pnl / cost * 100 if cost else 0.0),
              "win_rate": (wins / len(settled) if settled else 0.0),
              "synthetic_excluded": _synthetic_settled_summary(conn),
@@ -121,11 +142,11 @@ def _trade_stats(conn):
     # so the first demo exit (-$1.25) vanished from every headline number.
     # Synthetic fixtures excluded from realized too (#108, sh0b44cda2).
     realized = _real_realized_trades(conn)
-    r_cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in realized)
-    r_pnl = sum(t["pnl_usd"] or 0 for t in realized)
+    r_cost, r_pnl, r_fees = _econ_sum(realized)
     stats.update({
         "exited": sum(1 for t in realized if t["status"] == "closed"),
         "realized_n": len(realized), "realized_cost": r_cost, "realized_pnl": r_pnl,
+        "realized_fees_usd": r_fees,
         "realized_roi_pct": (r_pnl / r_cost * 100 if r_cost else 0.0),
     })
     return stats
@@ -137,6 +158,7 @@ def _category_ranking(conn):
     # exit) — both are realized cash; exited trades keep outcome=None and are
     # counted in n/exited, never as wins (fix, session sh20e0bddf).
     # Synthetic fixtures excluded (#108, sh0b44cda2).
+    from .trade_accounting import realized_row_economics
     for t in [r for r in rows(conn, "SELECT * FROM trades WHERE status IN ('settled','closed')")
               if not is_synthetic_trade(r)]:
         a = agg.setdefault(t["category"] or "Other",
@@ -144,8 +166,13 @@ def _category_ranking(conn):
         a["n"] += 1
         a["wins"] += 1 if t["outcome"] == "win" else 0
         a["exited"] += 1 if t["status"] == "closed" else 0
-        a["pnl"] += t["pnl_usd"] or 0
-        a["cost"] += (t["contracts"] or 0) * (t["price_usd"] or 0)
+        _e = realized_row_economics(t)
+        if _e is not None:
+            a["pnl"] += _e["net_pnl_usd"]
+            a["cost"] += _e["cost_incl_fees_usd"]
+        else:
+            a["pnl"] += t["pnl_usd"] or 0
+            a["cost"] += (t["contracts"] or 0) * (t["price_usd"] or 0)
     out = [{"category": k, **v, "roi_pct": (v["pnl"] / v["cost"] * 100 if v["cost"] else 0.0),
             # win rate is over SETTLED trades only; exits are not wins/losses
             "win_rate": (v["wins"] / (v["n"] - v["exited"]) if (v["n"] - v["exited"]) else 0.0),
@@ -261,8 +288,16 @@ def _trade_report(conn, cfg):
         srows.append([s["id"], s["game_id"], s["ticker"], s["strategy_id"], f"{s['model_prob']:.3f}" if s["model_prob"] else "—",
                       s["price_usd"], f"{s['ev_per_contract']:.3f}" if s["ev_per_contract"] is not None else "—",
                       s["units"], s["decision"], f"{n_pass}/10", failed])
-    lines.append(_md_table(["Signal", "Game", "Ticker", "Strategy", "Model p", "Price $", "EV $/ctr",
+    lines.append(_md_table(["Signal", "Game", "Ticker", "Strategy", "Final p*", "Price $", "EV $/ctr",
                             "Units", "Decision", "Gates", "Failed gates"], srows))
+    lines.append("* `Final p` is the DECISION probability stored in legacy "
+                 "`signals.model_prob`. Its basis is stored per row "
+                 "(`probability_basis`): `market_anchored_blend` for "
+                 "full-game strategies (the independent pre-market "
+                 "probability is in `independent_model_prob`), "
+                 "`independent_simulation` for player props. Calibration "
+                 "against the market uses the independent probability "
+                 "only (arena/0b42067a).\n")
     lines.append("\n## Standardized 1-unit staking (v2 tiers)\n")
     lines.append("Every v2 signal is sized by the same confidence ladder (1 unit = 1% of bankroll; "
                  "never more than 1 unit): High 1.0u when estimator disagreement <= 0.03 and EV >= $0.05/contract; "
@@ -287,14 +322,16 @@ def _trade_report(conn, cfg):
                  if closed else "No positions have exited early yet (open positions show HOLD reasoning in the ledger `exit_evaluation` entries).\n")
     lines.append("\n## Signal strength\n")
     sims = rows(conn, "SELECT * FROM simulations ORDER BY id DESC LIMIT 50")
-    lines.append(_md_table(["Game", "Est A", "Est B", "Disagreement (headline)", "Blend", "Market", "Final", "Injury swing"],
+    lines.append(_md_table(["Game", "Est A", "Est B", "Disagreement (headline)", "Independent A+B (pre-market)", "Market", "Market-anchored final", "Injury swing"],
                            [[s["game_id"], round(s["estimator_a_home_win"], 3), round(s["estimator_b_home_win"], 3),
                              round(s["disagreement"], 3), round(s["blended_home_win"], 3),
                              round(s["market_home_win"], 3) if s["market_home_win"] is not None else "—",
                              round(s["final_home_win"], 3), round(s["inj_swing"] or 0, 3)] for s in sims]))
     lines.append("Reading: disagreement is the headline confidence signal. When A and B disagree, "
-                 "the 1-unit ladder automatically stakes less (see staking.py). The blended/final "
-                 "probability is printed underneath, never as the headline.\n")
+                 "the 1-unit ladder automatically stakes less (see staking.py). The independent "
+                 "pre-market A+B blend and the market-anchored final (which contains the market "
+                 "by design) are printed underneath, never as the headline, and never "
+                 "substituted for the independent probability in calibration.\n")
     lines.append("\n## Injury flow — minutes & production redistribution, win-prob swings\n")
     lines.append("From the latest simulations (`simulations.notes.injury_flow`): per-player expected-points "
                  "delta after minutes redistribution (injured players produce at their status factor; healthy "
