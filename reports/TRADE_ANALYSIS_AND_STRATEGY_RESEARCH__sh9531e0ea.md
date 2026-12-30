@@ -1,10 +1,10 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2026-12-30T08:34:32.670618+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2026-12-30T09:29:09.255581+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
-- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3016284, 'balance_breakdown': [{'balance': '30088.8670', 'exchange_index')
+- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3016452, 'balance_breakdown': [{'balance': '30089.5470', 'exchange_index')
 - Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 0
 - Candidates evaluated: 54; BET decisions: 0; demo orders placed: 0; rejections logged: 54
 - Open trades exit-evaluated: 10; settled this cycle: 0
@@ -393,7 +393,7 @@ _Generated 2026-12-30T08:34:32.670618+00:00 by `savehumanity/cycle__sh9531e0ea.p
 - `KXNBAGAME-26DEC31MIAOKC-MIA` — signal decision 'REJECT' is not BET
 - `KXNBAGAME-26DEC31MIAOKC-OKC` — signal decision 'REJECT' is not BET
 - `KXNBAGAME-26DEC30BOSCHI-BOS` — signal decision 'REJECT' is not BET
-- `KXNBAGAME-26DEC30BOSCHI-CHI` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]; duplicate open order/position on event; side flip refused (signal side=yes, model side=no)
+- `KXNBAGAME-26DEC30BOSCHI-CHI` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]; duplicate open order/position on event; side flip refused (signal side=yes, model side=no)
 - `KXNBAGAME-26DEC30PHIPHX-PHI` — signal decision 'REJECT' is not BET
 - `KXNBAGAME-26DEC30PHIPHX-PHX` — signal decision 'REJECT' is not BET
 - `KXNBAGAME-26DEC29LACIND-IND` — signal decision 'REJECT' is not BET
