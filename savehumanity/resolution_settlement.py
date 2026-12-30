@@ -84,11 +84,16 @@ def _plan_rows(conn, now_ts: float) -> list[dict]:
         won = (result == "yes") == (side == "yes")
         contracts = int(t["contracts"] or 0)
         price = float(t["price_usd"] or 0)
-        pnl = ((1.0 - price) * contracts) if won else (-price * contracts)
+        # NET of taker fee (2026-12-30 accounting fix): stored pnl_usd is
+        # the realized cash PnL; gross/fees travel alongside.
+        from .trade_accounting import settlement_economics as _econ
+        _e = _econ(price=price, contracts=contracts, won=won)
         plan.append({"trade_id": t["id"], "ticker": t["ticker"], "action": "SETTLE",
                      "result": result, "side": side, "won": won,
                      "outcome": "win" if won else "loss",
-                     "pnl_usd": round(pnl, 2),
+                     "pnl_usd": round(_e["net_pnl_usd"], 2),
+                     "gross_pnl_usd": _e["gross_pnl_usd"],
+                     "fees_usd": _e["fees_usd"],
                      "settlement_ts": t["settlement_ts"]})
     return plan
 
@@ -105,20 +110,41 @@ def settle_from_resolutions(conn, *, dry_run: bool = True,
     plan = _plan_rows(conn, now_ts)
     settled = []
     if not dry_run:
+        from .settlement import _already_settled
+        _tcols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
+        _scols = {r[1] for r in conn.execute("PRAGMA table_info(settlements)")}
         for item in plan:
             if item["action"] != "SETTLE":
                 continue
-            conn.execute(
-                "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
-                "exit_reason=? WHERE id=?",
-                (now_ts, item["outcome"], item["pnl_usd"],
-                 f"settled from Kalshi demo resolution result={item['result']} "
-                 f"(exchange-settled; official-final settlement unchanged)", item["trade_id"]))
-            conn.execute(
-                "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) "
-                "VALUES(?,?,?,?,?,?)",
-                (item["trade_id"], None, now_ts, "kalshi_demo_resolution",
-                 item["outcome"], item["pnl_usd"]))
+            if _already_settled(conn, item["trade_id"]):
+                continue  # never book the same trade twice
+            if "fees_usd" in _tcols:
+                conn.execute(
+                    "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
+                    "exit_reason=?, gross_pnl_usd=?, fees_usd=? WHERE id=?",
+                    (now_ts, item["outcome"], item["pnl_usd"],
+                     f"settled from Kalshi demo resolution result={item['result']} "
+                     f"(exchange-settled; official-final settlement unchanged)",
+                     item.get("gross_pnl_usd"), item.get("fees_usd"), item["trade_id"]))
+            else:
+                conn.execute(
+                    "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
+                    "exit_reason=? WHERE id=?",
+                    (now_ts, item["outcome"], item["pnl_usd"],
+                     f"settled from Kalshi demo resolution result={item['result']} "
+                     f"(exchange-settled; official-final settlement unchanged)", item["trade_id"]))
+            if "fees_usd" in _scols:
+                conn.execute(
+                    "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd,gross_pnl_usd,fees_usd) "
+                    "VALUES(?,?,?,?,?,?,?,?)",
+                    (item["trade_id"], None, now_ts, "kalshi_demo_resolution",
+                     item["outcome"], item["pnl_usd"], item.get("gross_pnl_usd"), item.get("fees_usd")))
+            else:
+                conn.execute(
+                    "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) "
+                    "VALUES(?,?,?,?,?,?)",
+                    (item["trade_id"], None, now_ts, "kalshi_demo_resolution",
+                     item["outcome"], item["pnl_usd"]))
             append_entry(conn, "resolution_settlement",
                          {"trade_id": item["trade_id"], "ticker": item["ticker"],
                           "result": item["result"], "outcome": item["outcome"],

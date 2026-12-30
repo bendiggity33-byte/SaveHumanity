@@ -30,7 +30,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: roi-ranking
+  group: savehumanity-write
   cancel-in-progress: false
 
 jobs:

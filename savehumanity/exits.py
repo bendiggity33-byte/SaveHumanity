@@ -157,16 +157,31 @@ def apply_exit(conn, trade, decision: dict, *, current_held_price: float,
                            status="open")
             return {"trade_id": fresh["id"], "action": "EXIT_FAILED", "rule": decision["rule"],
                     "reason": f"sell failed: {e}; trade left open for retry"}
-    # Held-side convention: realized PnL = (exit - entry) * contracts either side.
-    realized = round((current_held_price - entry) * contracts, 2)
+    # Held-side convention: realized PnL = (exit - entry) * contracts either
+    # side, NET of entry+exit taker fees (2026-12-30 accounting fix; the
+    # pre-fix realized PnL was gross while ROI consumers read it as net).
+    from .trade_accounting import exit_economics
+    _econ = exit_economics(entry_price=entry, exit_price=float(current_held_price),
+                           contracts=contracts)
+    realized = round(_econ["net_pnl_usd"], 2)
     now = time.time()
-    conn.execute("UPDATE trades SET status='closed', exit_reason=?, pnl_usd=?, settled_at=? WHERE id=?",
-                 (decision["reason"] + f" [exit_coid={exit_coid}]", realized, now, fresh["id"]))
+    _tcols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
+    if "fees_usd" in _tcols:
+        conn.execute("UPDATE trades SET status='closed', exit_reason=?, pnl_usd=?, settled_at=?, "
+                     "gross_pnl_usd=?, fees_usd=? WHERE id=?",
+                     (decision["reason"] + f" [exit_coid={exit_coid}]", realized, now,
+                      _econ["gross_pnl_usd"], _econ["fees_usd"], fresh["id"]))
+    else:
+        conn.execute("UPDATE trades SET status='closed', exit_reason=?, pnl_usd=?, settled_at=? WHERE id=?",
+                     (decision["reason"] + f" [exit_coid={exit_coid}]", realized, now, fresh["id"]))
     conn.commit()
     append_entry(conn, "exit", {"trade_id": fresh["id"], "ticker": fresh["ticker"],
                                 "rule": decision["rule"], "exit_price": round(current_held_price, 4),
                                 "entry_price": entry, "contracts": contracts,
-                                "realized_pnl_usd": realized, "client_order_id": exit_coid,
+                                "realized_pnl_usd": realized,
+                                "gross_pnl_usd": _econ["gross_pnl_usd"],
+                                "fees_usd": _econ["fees_usd"],
+                                "client_order_id": exit_coid,
                                 "kalshi_order_id": kalshi_oid}, ts=now)
     return {"trade_id": fresh["id"], "action": "EXIT", "rule": decision["rule"],
             "exit_price": round(current_held_price, 4), "realized_pnl_usd": realized,
@@ -234,6 +249,21 @@ def refresh_open_order_statuses(conn, *, client=None, mode: str = "seed") -> lis
                 (now, f"exchange reported {ex_st} while resting/unfilled", t["id"]))
             changed.append({"trade_id": t["id"], "ticker": t["ticker"],
                             "from": "resting", "to": "canceled", "exchange_status": ex_st})
+    # Record fill quantities from the exchange payloads (arena/0b42067a):
+    # an executed order's filled_contracts is evidence a position exists;
+    # fill fields on a still-resting order record partial fills honestly.
+    _tcols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
+    if "filled_contracts" in _tcols:
+        from .trade_accounting import fill_contracts_from_order
+        for oid, o in list(exec_by_id.items()) + list(canc_by_id.items()):
+            fc = fill_contracts_from_order(o)
+            if fc is None and oid in exec_by_id:
+                fc = None  # full-fill implied by executed status; contracts column is the quantity
+            if fc is not None:
+                conn.execute("UPDATE trades SET filled_contracts=?, fill_evidence='recorded_fill' "
+                             "WHERE kalshi_order_id=? AND status='resting'", (fc, oid))
+        conn.execute("UPDATE trades SET fill_evidence='exchange_filled_status' "
+                     "WHERE status='executed' AND fill_evidence IS NULL")
     if changed:
         conn.commit()
         append_entry(conn, "order_status_refresh", {

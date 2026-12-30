@@ -6,6 +6,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: write  # only to commit the SANITIZED auth result file (no keys, no balances)
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   auth-check:
     runs-on: ubuntu-latest

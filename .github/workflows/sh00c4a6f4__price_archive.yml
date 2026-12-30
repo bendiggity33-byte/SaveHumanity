@@ -35,7 +35,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: sh00c4a6f4-price-archive
+  group: savehumanity-write
   cancel-in-progress: false
 
 jobs:

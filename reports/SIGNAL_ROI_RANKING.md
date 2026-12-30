@@ -2,7 +2,7 @@
 
 **Bottom line.** Across 63 signals with a verified outcome, one contract each held to settlement lost **$1.65** on **$32.65** staked — ROI **-5.1%** (win rate 49.2%, p=0.653766). No strategy has both ≥30 settled signals and a positive, statistically significant ROI — so there is no defensible "best strategy" yet, only directional hints ranked below. 160 more signal(s) are pending settlement and will enter this ranking automatically.
 
-_Generated 2026-12-30T06:38:55Z by `savehumanity/signal_roi.py` (signal-roi-v1). Inputs: `/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db` SHA-256 `a831d04885894e46…`, opened **read-only (mode=ro)**. Result fingerprint `21c2dc8ea498d416…`._
+_Generated 2026-12-30T07:27:34Z by `savehumanity/signal_roi.py` (signal-roi-v1). Inputs: `/home/user/SaveHumanity/data/savehumanity.db` SHA-256 `a831d04885894e46…`, opened **read-only (mode=ro)**. Result fingerprint `0a4e9814f1051f80…`._
 
 ## 1. How to read this in 60 seconds
 
@@ -22,7 +22,7 @@ One-line intuition: **a win pays `1 − price`, a loss costs `price`, and the fe
 
 | Resolved signals | W / L | Win rate | Net P&L | Staked | ROI | p | Max drawdown | Verdict |
 |---|---|---|---|---|---|---|---|---|
-| 63 | 31/32 | 49.2% | $-1.65 | $32.65 | -5.1% | 0.654 | $2.24 | RANKED (not significant) |
+| 63 | 31/32 | 49.2% | $-1.65 | $32.65 | -5.1% | 0.654 | $2.24 | DIRECTIONAL (small n, negative) |
 
 Universe: **351 stored signals** → **63 resolved** (scored), **160 pending** (waiting on events), **128 excluded as synthetic fixtures**, **0 excluded for lookahead**, **0 excluded for bad data**.
 
@@ -51,10 +51,10 @@ _If gates work, ROI should rise with the number passed. This table is the test._
 
 | Rank | Gates passed | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | q (FDR) | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `6/10` | 10 | 7/3 | 70.0% | [40–89%] | $+0.45 | $6.55 | +6.9% | 0.767 | 0.767 | DIRECTIONAL (small n) |
-| 2 | `8/10` | 16 | 6/10 | 37.5% | [18–61%] | $-0.72 | $6.72 | -10.7% | 0.705 | 0.767 | DIRECTIONAL (small n) |
-| 3 | `7/10` | 28 | 14/14 | 50.0% | [33–67%] | $-2.63 | $16.63 | -15.8% | 0.28 | 0.56 | DIRECTIONAL (small n) |
-| 4 | `9/10` | 8 | 4/4 | 50.0% | [22–78%] | $+1.66 | $2.34 | +71.2% | 0.188 | 0.56 | NO EVIDENCE |
+| 1 | `8/10` | 16 | 6/10 | 37.5% | [18–61%] | $-0.72 | $6.72 | -10.7% | 0.705 | 0.767 | DIRECTIONAL (small n) |
+| 2 | `7/10` | 28 | 14/14 | 50.0% | [33–67%] | $-2.63 | $16.63 | -15.8% | 0.28 | 0.56 | DIRECTIONAL (small n) |
+| 3 | `9/10` | 8 | 4/4 | 50.0% | [22–78%] | $+1.66 | $2.34 | +71.2% | 0.188 | 0.56 | NO EVIDENCE |
+| 4 | `6/10` | 10 | 7/3 | 70.0% | [40–89%] | $+0.45 | $6.55 | +6.9% | 0.767 | 0.767 | DIRECTIONAL (small n) |
 | 5 | `10/10` | 1 | 0/1 | 0.0% | [0–79%] | $-0.43 | $0.43 | -100.0% | — | — | NO EVIDENCE |
 
 ## 5. Did the trade/no-trade filter make the right calls?
@@ -63,8 +63,8 @@ _`BET` rows are signals the system acted on; `REJECT` rows are the ones it decli
 
 | Rank | Decision | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | q (FDR) | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `REJECT` | 51 | 26/25 | 51.0% | [38–64%] | $-2.92 | $28.93 | -10.1% | 0.374 | 0.441 | RANKED (not significant) |
-| 2 | `BET` | 12 | 5/7 | 41.7% | [19–68%] | $+1.27 | $3.73 | +34.1% | 0.441 | 0.441 | DIRECTIONAL (small n) |
+| 1 | `BET` | 12 | 5/7 | 41.7% | [19–68%] | $+1.27 | $3.73 | +34.1% | 0.441 | 0.441 | DIRECTIONAL (small n) |
+| 2 | `REJECT` | 51 | 26/25 | 51.0% | [38–64%] | $-2.92 | $28.93 | -10.1% | 0.374 | 0.441 | RANKED (not significant) |
 
 ## 6. By category
 
@@ -235,7 +235,7 @@ python3 -m savehumanity.signal_roi --explain <ID>   # trace one row's arithmetic
 Every number below can be re-derived by hand from `data/roi/signal_roi_latest.csv` with the formula in §1 and the fee table.
 
 - Input fingerprint: `935eb82c83516a5ab3fcc7d8593bbb61e4c6c122312524d348cb9793394af2ba`
-- Result fingerprint: `21c2dc8ea498d416dfcd902448f0b2422dfc35a0aa18f81f4335a601de9d920d`
+- Result fingerprint: `0a4e9814f1051f8054273eb31b2e4511a47c3197d28e5f1c72c630349cf124dd`
 - DB SHA-256: `a831d04885894e46a8997da6d400a35683bbedbdf9dbcc4332b1bb5a6da47d29`
 - Resolution sources in force: `resolutions, finals`
 - The analysis opens the DB **read-only**, uses no network, and has no random component, so the same signals always yield the same fingerprints.

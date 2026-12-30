@@ -35,10 +35,38 @@ def was_order_sent(trade) -> bool:
     return trade["placed_at"] is not None
 
 
+def _already_settled(conn, trade_id) -> bool:
+    """True when a settlements row already exists (idempotency guard).
+
+    The trades.status transition alone prevented double-settlement in
+    the common path, but a status reset/replay could book the same
+    trade twice. The settlements row is the financial record; never
+    write a second one for the same trade (the v2 partial unique index
+    enforces this at the schema layer where creatable).
+    """
+    try:
+        return conn.execute(
+            "SELECT 1 FROM settlements WHERE trade_id=? LIMIT 1", (trade_id,)).fetchone() is not None
+    except Exception:
+        return False
+
+
 def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
-    """Settle every open trade whose game has a verified final."""
+    """Settle every open trade whose game has a verified final.
+
+    PnL stored on the trade and the settlements row is NET of the
+    published Kalshi taker fee (2026-12-30 fix, arena/0b42067a): the
+    pre-fix settler stored gross PnL while every ROI consumer treated
+    ``pnl_usd`` as net, overstating realized demo ROI by the fee on
+    every settlement. Gross and fee are stored alongside (v2 columns)
+    so the decomposition stays auditable. Fill evidence at settlement
+    time is recorded via trade_accounting.classify_trade — a resting
+    order settled on its order id alone is labelled ``order_id_only``,
+    never upgraded to a confirmed fill after the fact.
+    """
     now_ts = time.time() if now_ts is None else now_ts
     from .db import OPEN_TRADE_STATUSES, open_status_sql
+    from .trade_accounting import classify_trade, settlement_economics
     open_trades = conn.execute(
         "SELECT t.*, m.game_id AS m_game_id, m.market_kind, m.side_team, m.line AS market_line FROM trades t "
         "JOIN markets m ON m.ticker=t.ticker WHERE " + open_status_sql("t.status"),
@@ -70,27 +98,48 @@ def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
             (game_id,)).fetchone()
         if not g:
             continue
+        if _already_settled(conn, t["id"]):
+            continue  # never book the same trade twice
         won = _side_won(t, g, conn=conn)
         if won is None:
             continue
         contracts = int(t["contracts"] or 0)
         price = float(t["price_usd"] or 0)
-        # payout: $1/contract if won; cost basis = price*contracts
-        pnl = ((1.0 - price) * contracts) if won else (-price * contracts)
+        econ = settlement_economics(price=price, contracts=contracts, won=won)
+        pnl = econ["net_pnl_usd"]
         outcome = "win" if won else "loss"
-        conn.execute("UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
-                     "exit_reason=? WHERE id=?",
-                     (now_ts, outcome, round(pnl, 2),
-                      f"settled from verified final {g['away_team']} {g['away_score']} @ {g['home_team']} {g['home_score']}",
-                      t["id"]))
-        conn.execute("INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) "
-                     "VALUES(?,?,?,?,?,?)",
-                     (t["id"], game_id, now_ts, g["source"], outcome, round(pnl, 2)))
+        evidence = classify_trade(t)["fill_evidence"]
+        _cols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
+        if "fill_evidence" in _cols:
+            conn.execute("UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
+                         "exit_reason=?, gross_pnl_usd=?, fees_usd=?, fill_evidence=? WHERE id=?",
+                         (now_ts, outcome, round(pnl, 2),
+                          f"settled from verified final {g['away_team']} {g['away_score']} @ {g['home_team']} {g['home_score']}",
+                          econ["gross_pnl_usd"], econ["fees_usd"], evidence, t["id"]))
+        else:  # pre-v2 DB opened without migration (defensive; connect() migrates)
+            conn.execute("UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
+                         "exit_reason=? WHERE id=?",
+                         (now_ts, outcome, round(pnl, 2),
+                          f"settled from verified final {g['away_team']} {g['away_score']} @ {g['home_team']} {g['home_score']}",
+                          t["id"]))
+        _scols = {r[1] for r in conn.execute("PRAGMA table_info(settlements)")}
+        if "fees_usd" in _scols:
+            conn.execute("INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd,gross_pnl_usd,fees_usd) "
+                         "VALUES(?,?,?,?,?,?,?,?)",
+                         (t["id"], game_id, now_ts, g["source"], outcome, round(pnl, 2),
+                          econ["gross_pnl_usd"], econ["fees_usd"]))
+        else:
+            conn.execute("INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) "
+                         "VALUES(?,?,?,?,?,?)",
+                         (t["id"], game_id, now_ts, g["source"], outcome, round(pnl, 2)))
         append_entry(conn, "settlement",
                      {"trade_id": t["id"], "ticker": t["ticker"], "game_id": game_id,
-                      "outcome": outcome, "pnl_usd": round(pnl, 2)}, ts=now_ts)
+                      "outcome": outcome, "pnl_usd": round(pnl, 2),
+                      "gross_pnl_usd": econ["gross_pnl_usd"], "fees_usd": econ["fees_usd"],
+                      "fill_evidence": evidence}, ts=now_ts)
         settled.append({"trade_id": t["id"], "ticker": t["ticker"], "outcome": outcome,
-                        "pnl_usd": round(pnl, 2)})
+                        "pnl_usd": round(pnl, 2), "gross_pnl_usd": econ["gross_pnl_usd"],
+                        "fees_usd": econ["fees_usd"]})
     conn.commit()
     return settled
 
@@ -199,7 +248,11 @@ def reconcile_resolved_markets(conn, *, settle_weather: bool = False,
         won = (side == res)
         contracts = int(t["contracts"] or 0)
         price = float(t["price_usd"] or 0.0)
-        cf_pnl = round(((1.0 - price) * contracts) if won else (-price * contracts), 2)
+        # Counterfactuals are reported NET of the taker fee (same basis
+        # as settled PnL since 2026-12-30); gross is kept alongside.
+        from .trade_accounting import settlement_economics as _econ
+        _e = _econ(price=price, contracts=contracts, won=won)
+        cf_pnl = round(_e["net_pnl_usd"], 2)
         wx_eval = None
         is_wx = str(t["ticker"] or "").upper().startswith(("KXHIGH", "KXLOW", "KXRAIN"))
         if is_wx:
@@ -209,12 +262,15 @@ def reconcile_resolved_markets(conn, *, settle_weather: bool = False,
             "side": side, "contracts": contracts, "price_usd": price,
             "market_result": res, "would_win": won,
             "counterfactual_pnl_usd": cf_pnl, "db_pnl_usd": t["pnl_usd"],
+            "counterfactual_gross_pnl_usd": _e["gross_pnl_usd"],
+            "counterfactual_fees_usd": _e["fees_usd"],
             "weather_actual": wx_eval,
         }
         trade_audits.append(rec)
 
         if (settle_weather and is_wx and t["status"] in OPEN_TRADE_STATUSES
-                and was_order_sent(t) and wx_eval is not None):
+                and was_order_sent(t) and wx_eval is not None
+                and not _already_settled(conn, t["id"])):
             wx_res = "yes" if wx_eval["outcome_yes"] else "no"
             if wx_res == res:
                 outcome = "win" if won else "loss"
@@ -248,14 +304,27 @@ def reconcile_resolved_markets(conn, *, settle_weather: bool = False,
         mp = s["model_prob"]
         kp = s["market_prob"]
         price = float(s["price_usd"] or (kp if kp is not None else 0.5))
+        # Probability bases (arena/0b42067a): legacy model_prob is the
+        # market-anchored final for blended strategies; the independent
+        # probability is reported under its own name and is the only one
+        # that may be calibrated against the market. unit_pnl is net of
+        # the per-contract taker fee, matching signal_roi.
+        from .trade_accounting import taker_fee as _tf
+        _unit_fee = _tf(price, 1) if 0.0 < price < 1.0 else 0.0
+        _skeys = s.keys() if hasattr(s, "keys") else []
         signal_audits.append({
             "signal_id": s["id"], "ticker": s["ticker"], "strategy_id": s["strategy_id"],
             "decision": s["decision"], "side": side,
             "model_prob": float(mp) if mp is not None else None,
+            "independent_model_prob": float(s["independent_model_prob"]) if "independent_model_prob" in _skeys and s["independent_model_prob"] is not None else None,
+            "market_anchored_prob": float(s["market_anchored_prob"]) if "market_anchored_prob" in _skeys and s["market_anchored_prob"] is not None else None,
+            "probability_basis": s["probability_basis"] if "probability_basis" in _skeys else None,
             "market_prob": float(kp) if kp is not None else None,
             "price_usd": price, "market_result": res, "y_yes": y_yes,
             "held_won": held_won,
-            "unit_pnl_usd": round((1.0 - price) if held_won else -price, 4),
+            "unit_pnl_usd": round(((1.0 - price) if held_won else -price) - _unit_fee, 4),
+            "unit_gross_pnl_usd": round((1.0 - price) if held_won else -price, 4),
+            "unit_fee_usd": _unit_fee,
         })
 
     return {

@@ -15,6 +15,10 @@ on:
     - cron: "23 12 * * *"  # daily 12:23 UTC
 permissions:
   contents: write
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   slate:
     runs-on: ubuntu-latest

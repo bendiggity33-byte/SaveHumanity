@@ -10,7 +10,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: sh-settle-ledger
+  group: savehumanity-write
   cancel-in-progress: false
 jobs:
   settle:

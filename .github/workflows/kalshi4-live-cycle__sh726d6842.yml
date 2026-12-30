@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: kalshi4-live-cycle
+  group: savehumanity-write
   cancel-in-progress: false
 
 jobs:
