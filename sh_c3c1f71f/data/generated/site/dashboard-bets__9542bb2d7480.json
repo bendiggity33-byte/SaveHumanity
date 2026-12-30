@@ -84,7 +84,7 @@
   }
  ],
  "gate_stats": [],
- "generated_at_s": 1798614674,
+ "generated_at_s": 1798635562,
  "jumps": [
   {
    "attribution_status": "pending-news-review",
@@ -224,7 +224,7 @@
     "settle": 5
    }
   },
-  "stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-30T07:11:14Z",
+  "stamp": "SETTLEMENT STAMP: ledger verified tamper-free, head 0b17938a8d4fad49... at 2026-12-30T12:59:22Z",
   "verify": {
    "breaks": [],
    "chain_ok": true,
@@ -232,7 +232,7 @@
    "records": 18,
    "sealed_before_close_violations": [],
    "tamper_free": true,
-   "verified_at_s": 1798614674
+   "verified_at_s": 1798635562
   }
  },
  "limitations": [
@@ -390,7 +390,7 @@
  "portfolio": {
   "balance_dollars": 9995.05,
   "environment": "mock",
-  "fetched_at_s": 1798614674,
+  "fetched_at_s": 1798635562,
   "n_filled": 5,
   "n_orders": 5,
   "n_settled": 5,
@@ -438,8 +438,8 @@
   "Does the 9-of-10 clearance rule survive a base-rate correction (players near .900 true rates regress; check the shrinkage-adjusted EV)?",
   "NBA has the worst OOS Brier (0.2538) over 58 games \u2014 which input (pace, injuries, rest, travel) is mis-specified there?",
   "NCAAW has the worst OOS Brier (0.2411) over 29 games \u2014 which input (pace, injuries, rest, travel) is mis-specified there?",
-  "Gated strategy ROI in NCAAW is -35.33% over 5 trades \u2014 is the edge positive before fees (check edge_c distribution)?",
-  "Gated strategy ROI in NFL is -3.18% over 7 trades \u2014 is the edge positive before fees (check edge_c distribution)?"
+  "Gated strategy ROI in NFL is -3.18% over 7 trades \u2014 is the edge positive before fees (check edge_c distribution)?",
+  "Gated strategy ROI in NCAAW is -35.33% over 5 trades \u2014 is the edge positive before fees (check edge_c distribution)?"
  ],
  "rejections": [],
  "selfimprove": {
