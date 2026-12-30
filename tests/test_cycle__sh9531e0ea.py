@@ -109,3 +109,91 @@ def test_categorize_glued_prefixes():
     assert categorize("KXTEMPMIAH-26DEC2802-T62.99", cfg) == "Weather"
     assert categorize("KXNBAGAME-26DEC28CLEBOS-CLE", cfg) == "NBA"
     assert categorize("KXNCAAM-26DEC28-X", cfg) == "NCAA Basketball (Men)"
+
+
+# ---------------------------------------------------------------------------
+# Placement guards (session arena/6a0f7ee3, claim #388): BET-only, side
+# correlation, event-level duplicate/hedge refusal. A refused candidate must
+# never reach the exchange, whatever the gates say.
+# ---------------------------------------------------------------------------
+def _set_signal(root, **kw):
+    conn = dbmod.connect(root / "data" / "savehumanity.db")
+    cols = ", ".join(f"{k}=?" for k in kw)
+    conn.execute(f"UPDATE signals SET {cols} WHERE id=1", tuple(kw.values()))
+    conn.commit(); conn.close()
+
+
+def _place(root, now_ts=1798700000.0):
+    ft = FakeTransport()
+    client = KalshiClient(key_id="test-key", transport=ft, private_key_pem=None)
+    summary = run_cycle(root, client=client, execute=True, now_ts=now_ts,
+                        cfg=Config())
+    return ft, summary
+
+
+def test_cycle_never_orders_a_non_bet_signal(tmp_path):
+    root = _seed_db(tmp_path)
+    _set_signal(root, decision="REJECT", decision_reason="edge below floor")
+    ft, summary = _place(root)
+    assert ft.orders == []
+    assert any("not BET" in r["reason"] for r in summary["rejections"])
+
+
+def test_cycle_never_flips_the_signal_side(tmp_path):
+    root = _seed_db(tmp_path)
+    # Signal says NO but the model probability (0.25 => side yes? no: <0.5
+    # => 'no') - force a genuine mismatch by keeping side='no' and a model
+    # prob whose derived side is 'yes'.
+    _set_signal(root, side="no", model_prob=0.75)
+    ft, summary = _place(root)
+    assert ft.orders == []
+    reasons = " ".join(r["reason"] for r in summary["rejections"])
+    assert "side flip refused" in reasons
+
+
+_SECOND_LEG = ("INSERT INTO markets (ticker,event_ticker,series_ticker,title,"
+               "category,league,yes_bid,yes_ask,yes_mid,last_price,"
+               "open_interest,volume,close_time,game_id,market_kind,side_team,"
+               "line,source,retrieved_at,price_ranges) VALUES (?,?,'KXNBA',"
+               "'Test game','NBA','NBA',0.40,0.42,0.41,0.41,500,100,"
+               "'2026-12-29T00:00:00Z','g1','fullgame',?,NULL,"
+               "'https://external-api.demo.kalshi.co/trade-api/v2/markets',"
+               "1798700000,NULL)")
+
+
+def _add_leg(root, ticker, event="E", team="AAA"):
+    conn = dbmod.connect(root / "data" / "savehumanity.db")
+    conn.execute(_SECOND_LEG, (ticker, event, team))
+    conn.commit(); conn.close()
+
+
+def test_cycle_requires_a_stored_counterparty_leg(tmp_path):
+    # A lone market row (no sibling leg) has no correlating counterparty:
+    # fail closed rather than price a position nobody can hold against.
+    root = _seed_db(tmp_path)
+    ft, summary = _place(root)
+    assert ft.orders == []
+    reasons = " ".join(r["reason"] for r in summary["rejections"])
+    assert "position correlation failed" in reasons
+
+
+def test_cycle_refuses_second_order_on_same_event(tmp_path):
+    root = _seed_db(tmp_path)
+    _add_leg(root, "KXTEST-2")  # sibling leg -> event 'E' is now priceable
+    ft1, s1 = _place(root)
+    n_first = len(ft1.orders)
+    # The same event can never be entered twice, whatever the ticker: a
+    # fresh client_order_id would pass the old dedup, so exposure must be
+    # refused at the event level (this is what produced #377's paired dups).
+    conn = dbmod.connect(root / "data" / "savehumanity.db")
+    conn.execute("INSERT INTO signals (id,ts,game_id,ticker,strategy_id,side,"
+                 "model_prob,market_prob,price_usd,ev_per_contract,units,"
+                 "decision,decision_reason,created_at) VALUES (2,1700000000,"
+                 "'g1','KXTEST-2','s','yes',0.75,0.41,0.42,0.30,1.0,'BET',"
+                 "'seed',1700000000)")
+    conn.commit(); conn.close()
+    ft2, s2 = _place(root)
+    assert len(ft2.orders) == 0  # event 'E' already held -> refused
+    assert any("duplicate open order/position on event" in r["reason"]
+               for r in s2["rejections"])
+    assert n_first <= 1
