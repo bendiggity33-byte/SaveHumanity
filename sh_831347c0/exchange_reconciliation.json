@@ -1,0 +1,16 @@
+{
+  "cancel_orders_emitted": 0,
+  "db_writes": 0,
+  "findings": [
+    {
+      "code": "SECRETS_ABSENT",
+      "message": "KALSHI_KEY_ID/KALSHI_PRIVATE_KEY are not both set; no exchange request was made",
+      "severity": "inconclusive"
+    }
+  ],
+  "hedge_orders_emitted": 0,
+  "orders_emitted": 0,
+  "read_only": true,
+  "schema": "exchange_reconciliation__sh831347c0.v1",
+  "status": "INCONCLUSIVE"
+}
