@@ -2,7 +2,8 @@ name: Pipeline, gates ledger & settlement
 on:
   workflow_dispatch:
   schedule: [{cron: "31 6 * * *"}, {cron: "31 11 * * *"}]  # twice daily; settlement after game days end (ET mornings)
-permissions: {contents: write}
+permissions:
+  contents: write
 concurrency:
   group: savehumanity-write
   cancel-in-progress: false
@@ -10,25 +11,43 @@ concurrency:
 jobs:
   pipeline:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
+      KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: "3.11"}
-      - run: pip install cryptography
-      - name: Freeze preregistrations (tamper-evident index)
-        run: python3 tools/freeze_prereg.py
-      - name: Run pipeline (files mode if official games present, else sample-labelled)
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Canonical pipeline (ingest -> simulate -> gates -> demo orders -> settle -> reports)
         run: |
-          if [ -s data/official/games.csv ] && [ $(wc -l < data/official/games.csv) -gt 1 ]; then MODE=files; else MODE=sample; fi
-          echo "MODE=$MODE"
-          PYTHONPATH=src python -m savehumanity_ea3c7a92.pipeline --mode $MODE --out-dir out
-      - name: Tests
-        run: PYTHONPATH=src python -m unittest discover -s tests_ea3c7a92 -v  # isolated: tests/ belongs to main root package
-      - uses: actions/upload-artifact@v4
-        with: {name: pipeline-out, path: "out/**"}
-      - name: Commit generated report/dashboard (bot)
+          set -euo pipefail
+          # Canonical code replaces the frozen savehumanity_ea3c7a92 pipeline.
+          # Official sources are ingested; if no official rows exist the run
+          # stays provenance-gated (seed fallback only for computation, no bets).
+          python3 -m savehumanity.pipeline --mode live
+      - name: Tests (canonical package)
         run: |
-          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports dashboard strategies/prereg 2>/dev/null || true
-          git diff --cached --quiet || git commit -m "chore: pipeline report + ledger [skip ci]"
-          git push || echo "push skipped"
+          set -euo pipefail
+          python3 -m pytest tests/test_pipeline.py tests/test_ledger.py tests/test_gates.py \
+            tests/test_settlement_strategies_weather.py tests/test_trade_accounting_arena0b42067a.py -q
+      - name: Refresh derived ROI artifacts (keeps committed artifacts == DB)
+        run: |
+          set -euo pipefail
+          bash scripts/regenerate_derived_artifacts.sh
+      - name: Commit generated report/dashboard (scoped)
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/savehumanity.db data docs reports \
+            data/roi_rankings__sh6cae3694.json data/signal_roi_rankings__sh6cae3694.csv \
+            data/roi data/roi_dataset file_registry.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore: canonical pipeline + settlement [skip ci]"
+            git push
+          fi

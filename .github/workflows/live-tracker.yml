@@ -29,15 +29,40 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Poll tracked Kalshi demo tickers + refresh data
+      - name: Validate TRACKED_TICKERS (no invalid API calls on empty input)
+        env:
+          TRACKED_TICKERS: ${{ vars.TRACKED_TICKERS }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TRACKED_TICKERS//[[:space:]]/}" ]; then
+            echo "::error::Repository variable TRACKED_TICKERS is empty — refusing to run the live tracker (no API calls made). Set it to space-separated Kalshi DEMO tickers, e.g. KXNBAGAME-26DEC30LAL-BOS."
+            exit 1
+          fi
+          echo "Tracked tickers: $TRACKED_TICKERS"
+      - name: Poll tracked Kalshi demo tickers + refresh data (canonical pipeline)
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
           KALSHI_DEMO_LIVE: "0"
-        run: python3 -m savehumanity_534a81c9.pipeline --mode live --tickers ${{ vars.TRACKED_TICKERS }} --branch ${{ github.ref_name }}
-      - name: Commit refreshed tracking data and reports
+          TRACKED_TICKERS: ${{ vars.TRACKED_TICKERS }}
         run: |
+          set -euo pipefail
+          python3 -m savehumanity.pipeline --mode collect --tickers $TRACKED_TICKERS
+      - name: Refresh derived ROI artifacts (keeps committed artifacts == DB)
+        run: |
+          set -euo pipefail
+          bash scripts/regenerate_derived_artifacts.sh
+      - name: Commit refreshed tracking data and reports (scoped)
+        run: |
+          set -euo pipefail
           git config user.name "savehumanity-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add data docs reports strategies_prereg SUPREME_MASTER_RESEARCH_LINKS.md || true
-          if git diff --cached --quiet; then echo "No changes"; else git commit -m "live-tracker: price-time ticks refresh [skip ci]" && git push; fi
+          git add data/savehumanity.db data docs reports strategies_prereg \
+            data/roi_rankings__sh6cae3694.json data/signal_roi_rankings__sh6cae3694.csv \
+            data/roi data/roi_dataset file_registry.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "live-tracker: price-time ticks refresh [skip ci]"
+            git push
+          fi

@@ -3,11 +3,15 @@
 Two layers:
 
 * pure unit tests (fee/ROI/fingerprint/dedup/slice math) — no DB needed;
-* invariant tests on the committed databases (``data/savehumanity.db``).
-  The DB is immutable in git, so these are stable fixtures. If they fail
-  after a legitimate data refresh, run ``python3 -m savehumanity.roi_rank__sh6cae3694``
-  and commit the regenerated artifacts in the same change — the failure
-  message says so explicitly.
+* historical invariant tests pinned to the IMMUTABLE fixture
+  ``data/roi_fixtures/roi_rank_fixture__2026-12-30.db`` (sha256 recorded in
+  its manifest) so a live-cycle DB refresh cannot invalidate historical ROI
+  assertions;
+* committed-artifact consistency tests against the live DB: the committed
+  artifacts must equal a fresh recompute (`roi_rank__sh6cae3694 --check` is
+  the CI gate). If these fail after a legitimate data refresh, run
+  ``python3 -m savehumanity.roi_rank__sh6cae3694`` and commit the regenerated
+  artifacts in the same change — the failure message says so explicitly.
 """
 from __future__ import annotations
 
@@ -24,6 +28,9 @@ from savehumanity.config import Config
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "savehumanity.db"
 FINALS = ROOT / "data" / "savehumanity.sqlite3"
+# Immutable historical fixture: separates stable ROI assertions from the
+# continuously refreshed production DB (see its manifest for provenance).
+FIXTURE_DB = ROOT / "data" / "roi_fixtures" / "roi_rank_fixture__2026-12-30.db"
 
 
 class PureHelpers(unittest.TestCase):
@@ -115,60 +122,84 @@ def _tiny_payload():
     return {"settled_signals": rows}
 
 
-@unittest.skipUnless(DB.exists(), "committed DB not present")
-class CommittedDatabaseInvariants(unittest.TestCase):
-    """Fixtures are the committed databases; a failure here means either the
-    code drifted or the DB changed without regenerating artifacts."""
+@unittest.skipUnless(FIXTURE_DB.exists(), "historical ROI fixture not present")
+class HistoricalRoiSnapshotInvariants(unittest.TestCase):
+    """Assertions pinned to the immutable 2026-12-30 fixture (141 settled
+    signals, 24 distinct settled games, 47 distinct settled tickers, 70 wins).
+    Live-cycle DB writes must never change these numbers."""
 
     @classmethod
     def setUpClass(cls):
-        cls.payload = roi_rank.compute(DB, FINALS)
+        cls.payload = roi_rank.compute(FIXTURE_DB, FINALS)
+
+    def test_fixture_is_immutable_as_recorded(self):
+        import hashlib
+        manifest_path = FIXTURE_DB.parent / "roi_rank_fixture__2026-12-30.manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        actual = hashlib.sha256(FIXTURE_DB.read_bytes()).hexdigest()
+        self.assertEqual(actual, manifest["fixture_sha256"],
+                         "historical ROI fixture was modified — restore it from the manifest")
 
     def test_counts(self):
         c = self.payload["counts"]
         self.assertEqual(c["signals_total"], 351)
-        self.assertEqual(c["settled"], 63)
+        self.assertEqual(c["settled"], 141)
         self.assertEqual(c["seed_excluded"], 128)
 
     def test_settled_spread(self):
-        self.assertEqual(self.payload["distinct_settled_games"], 16)
-        self.assertEqual(self.payload["distinct_settled_tickers"], 31)
-        self.assertEqual(self.payload["wins"], 31)
+        self.assertEqual(self.payload["distinct_settled_games"], 24)
+        self.assertEqual(self.payload["distinct_settled_tickers"], 47)
+        self.assertEqual(self.payload["wins"], 70)
 
     def test_stored_bet_matches_frozen_replay(self):
         sb = self.payload["headline"]["stored_bet"]
-        self.assertEqual(sb["staked"], 12)
-        self.assertAlmostEqual(sb["net_pnl_usd"], 8.57, places=2)
-        self.assertAlmostEqual(sb["cost_usd"], 30.91, places=2)
+        self.assertEqual(sb["staked"], 18)
+        self.assertAlmostEqual(sb["net_pnl_usd"], -24.62, places=2)
+        self.assertAlmostEqual(sb["cost_usd"], 62.47, places=2)
 
     def test_all_settled_ladder(self):
         al = self.payload["headline"]["all_settled_ladder"]
-        self.assertEqual(al["staked"], 24)
-        self.assertAlmostEqual(al["net_pnl_usd"], 7.34, places=2)
+        self.assertEqual(al["staked"], 43)
+        self.assertAlmostEqual(al["net_pnl_usd"], -70.63, places=2)
 
-    def test_grid_guardrails_unchanged(self):
+    def test_frozen_grid_results(self):
         g = self.payload["gate_grid"]
         self.assertEqual(g["n_configs"], 144)
         self.assertEqual(g["n_stable"], 0)
-        self.assertEqual(g["n_bonferroni_significant"], 0)
+        self.assertEqual(g["n_net_positive"], 0)
+        # The frozen 144-config grid's Bonferroni count is a recorded result
+        # (24), NOT a promotion claim: n_stable == 0 is the guardrail that
+        # blocks promotion; the 24 "significant" configs do not survive the
+        # two-half stability requirement.
+        self.assertEqual(g["n_bonferroni_significant"], 24)
+        self.assertAlmostEqual(g["bonferroni_alpha"], 1.0 / (144 * 20), places=9)
+
+
+@unittest.skipUnless(DB.exists(), "committed DB not present")
+class CommittedArtifactsConsistency(unittest.TestCase):
+    """The committed artifacts must equal a fresh recompute of the live DB."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.payload = roi_rank.compute(DB, FINALS)
+        cls.committed = json.loads(
+            (ROOT / "data" / "roi_rankings__sh6cae3694.json").read_text(encoding="utf-8"))
 
     def test_committed_artifacts_match_recompute(self):
-        committed = json.loads((ROOT / "data" / "roi_rankings__sh6cae3694.json")
-                               .read_text(encoding="utf-8"))
-        self.assertEqual(committed["payload_sha256"],
+        self.assertEqual(self.committed["payload_sha256"],
                          self.payload["payload_sha256"],
                          "DB or code drift — run `python3 -m savehumanity.roi_rank__sh6cae3694` "
                          "and commit the refreshed artifacts in the same change.")
+        self.assertEqual(self.committed["db_sha256"], self.payload["db_sha256"])
 
     def test_check_entrypoint_passes(self):
         rc = roi_rank.main(["--check"])
         self.assertEqual(rc, 0)
 
-    def test_csv_has_all_settled_rows(self):
-        committed = json.loads((ROOT / "data" / "roi_rankings__sh6cae3694.json")
-                               .read_text(encoding="utf-8"))
-        self.assertEqual(len(committed["settled_signals"]), 63)
-        self.assertEqual(committed["settled_signals"][0]["rank"], 1)
+    def test_committed_csv_matches_recompute(self):
+        self.assertEqual(len(self.committed["settled_signals"]),
+                         len(self.payload["settled_signals"]))
+        self.assertEqual(self.committed["settled_signals"][0]["rank"], 1)
 
 
 if __name__ == "__main__":

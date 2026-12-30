@@ -131,7 +131,7 @@ def apply_exit(conn, trade, decision: dict, *, current_held_price: float,
         +$0.66 booked with kalshi_order_id NULL on the exit).
     """
     from .order_lifecycle import (classify_order, order_fill_contracts,
-                                  normalize_status, taker_fee_estimate)
+                                  normalize_status)
     fresh = conn.execute("SELECT * FROM trades WHERE id=?", (trade["id"],)).fetchone()
     if fresh is None or fresh["status"] not in OPEN_TRADE_STATUSES:
         return None  # already closed/settled — never double-sell

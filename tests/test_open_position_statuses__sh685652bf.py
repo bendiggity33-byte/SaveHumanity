@@ -121,8 +121,9 @@ def test_partial_fill_settles_only_the_filled_quantity(conn):
     assert len(settled) == 1
     assert settled[0]["filled_contracts"] == 4 and settled[0]["ordered_contracts"] == 10
     row = conn.execute("SELECT pnl_usd FROM trades WHERE id=?", (tid,)).fetchone()
-    # NET of the taker fee on the CONFIRMED FILLED quantity only (not 10).
-    assert row["pnl_usd"] == pytest.approx(4 * (1.0 - 0.60) - 0.0672)
+    # NET of the taker fee on the CONFIRMED FILLED quantity only (not 10):
+    # 4*(1-.6) - 0.0672 = 1.5328, stored at 2dp = 1.53.
+    assert row["pnl_usd"] == pytest.approx(4 * (1.0 - 0.60) - 0.0672, abs=0.0051)
 
 
 @pytest.mark.parametrize("status", ["settled", "closed", "cancelled", "canceled", "rejected", "expired"])

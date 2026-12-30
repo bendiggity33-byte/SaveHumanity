@@ -10,6 +10,9 @@ Modes:
             deterministic client_order_id. Any connection failure is logged
             to limitations_log and the pipeline continues with what worked.
   auth-check  read-only: GET /portfolio/balance only. No orders, ever.
+  official    read-only official-source refresh (NBA schedule/team stats/
+              injuries -> canonical DB). No orders; exits non-zero when
+              official provenance is unavailable.
 
 Every run: freeze/verify pre-registrations -> ingest -> simulate ->
 10-gate evaluation per signal -> (live+pass) demo order -> price ticks ->
@@ -20,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -29,7 +33,7 @@ from .estimators import (estimator_a, estimator_c_winpct_logit,
                           luck_zscore, rest_profile, three_way_disagreement)
 from .ledger import append_entry, publish_pick_hash, verify_chain
 from .market_slate import SLATE_SOURCE
-from .simulation import blend_with_market, derived_seed, event_seed, simulate_game
+from .simulation import blend_with_market, derived_seed, simulate_game
 from .staking import (client_order_id, confidence_tier_units,
                       ev_per_contract, kelly_fraction, order_plan)
 from .sports_data import load_arena_coords, load_seed_slate, seed_into_db, arena_travel_miles
@@ -115,7 +119,8 @@ def _units_used_today(conn):
 
 def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
                  cfg: Config | None = None, kalshi_client=None,
-                 artifact_root: str | Path | None = None) -> dict:
+                 artifact_root: str | Path | None = None,
+                 tickers: list[str] | None = None) -> dict:
     """artifact_root: where reports/, docs/ and file_registry.json are
     written (default: repo ROOT, the live/Actions behavior). Tests MUST pass
     a tmp dir here: previously a seed run against a tmp DB still rewrote the
@@ -124,6 +129,10 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     (limitation S7, 2026-12-25). Input fixtures (seed slate, arena coords)
     are always read from the repo ROOT regardless."""
     cfg = cfg or Config.from_env()
+    if tickers is not None:
+        tickers = [str(t).strip() for t in tickers if str(t or "").strip()]
+        if not tickers:
+            raise ValueError("--tickers was supplied but contains no non-blank ticker")
     artifact_root = Path(artifact_root) if artifact_root else ROOT
     db_path = db_path or (ROOT / "data" / "savehumanity.db")
     conn = connect(db_path)
@@ -156,8 +165,11 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
             kalshi_client = KalshiClient(transport=MockKalshiTransport(markets=seed_markets))
     elif mode == "auth-check":
         return _auth_check(conn, cfg, kalshi_client)
+    elif mode == "official":
+        return _official_refresh(conn, cfg, summary, artifact_root=artifact_root)
     elif mode == "collect":
-        return _collect(conn, cfg, kalshi_client, summary, artifact_root=artifact_root)
+        return _collect(conn, cfg, kalshi_client, summary, artifact_root=artifact_root,
+                        tickers=tickers)
     elif mode == "live":
         ok = _live_ingest(conn, cfg, kalshi_client, summary)
         summary["provenance_ok"] = ok
@@ -362,17 +374,58 @@ def run_pipeline(mode: str = "seed", db_path: str | Path | None = None,
     return summary
 
 
-def _collect(conn, cfg, kalshi_client, summary, artifact_root=None) -> dict:
+def _official_refresh(conn, cfg, summary, artifact_root=None) -> dict:
+    """Read-only official-source refresh: NBA schedule, team stats, players,
+    injuries, scoreboard Tier-B and market linkage -> canonical DB.
+
+    Canonical replacement for the legacy `savehumanity_ea3c7a92` official
+    refresh workflow. Never places orders. Returns the summary with
+    ``provenance_ok`` set from the official fetch; CLI exits non-zero when
+    it is False so failed collection is visible instead of silent."""
+    from .sports_data import fetch_official_nba, link_markets_to_games
+    try:
+        res = fetch_official_nba(conn)
+    except Exception as e:
+        summary.setdefault("errors", []).append(f"official refresh: {e}")
+        log_limitation(conn, "sports_data", f"official refresh failed: {e}",
+                       "official provenance unavailable this run",
+                       "check stats.nba.com / ESPN reachability from Actions", status="open")
+        res = {"ok": False, "errors": [str(e)]}
+    summary["official_nba"] = res
+    summary["provenance_ok"] = bool(res.get("ok"))
+    summary["freshness_hours"] = _freshness_hours(conn)
+    try:
+        summary["markets_linked_to_games"] = link_markets_to_games(conn)
+    except Exception as e:
+        summary.setdefault("errors", []).append(f"market linkage: {e}")
+    append_entry(conn, "official_refresh",
+                 {"ok": summary["provenance_ok"], "errors": summary.get("errors", []),
+                  "freshness_hours": summary.get("freshness_hours")})
+    from .ids import write_registry
+    write_registry(Path(artifact_root) if artifact_root else ROOT)
+    conn.close()
+    return summary
+
+
+def _collect(conn, cfg, kalshi_client, summary, artifact_root=None,
+             tickers: list[str] | None = None) -> dict:
     """Lightweight poller: Kalshi DEMO markets -> price_ticks -> >=$0.10
     move detection with news links. No simulations, no orders. Designed for
     the */15 GitHub Actions schedule; the daily refresh does full modeling.
     Auth is read-only first (balance); failures are logged and ticking
-    continues from last-known markets."""
+    continues from last-known markets.
+
+    ``tickers`` (canonical live-tracker mode): poll ONLY those explicit
+    DEMO tickers (one GET per ticker, failure-isolated) instead of the full
+    paged listing. An empty list is refused loudly with no API calls."""
     client = kalshi_client or _client_from_env(summary, conn)
     fetched = 0
     if client is not None:
-        from .kalshi_markets import ingest_kalshi_markets
-        fetched = ingest_kalshi_markets(conn, client, cfg, summary)
+        from .kalshi_markets import ingest_kalshi_markets, ingest_tracked_markets
+        if tickers is not None:
+            fetched = ingest_tracked_markets(conn, client, cfg, tickers, summary)
+        else:
+            fetched = ingest_kalshi_markets(conn, client, cfg, summary)
     _record_price_ticks(conn, client, summary)
     from .price_tracker import detect_moves, google_news_rss
     try:
@@ -1250,15 +1303,29 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
 
 def main():
     ap = argparse.ArgumentParser(description="SaveHumanity pipeline (Kalshi DEMO only)")
-    ap.add_argument("--mode", choices=["seed", "mock", "live", "auth-check", "collect"], default="seed")
+    ap.add_argument("--mode", choices=["seed", "mock", "live", "auth-check", "collect",
+                                       "official"], default="seed")
     ap.add_argument("--db", default=None)
     ap.add_argument("--artifact-root", default=None,
                     help="reports/docs/registry output root (default: repo root; tests use tmp)")
+    ap.add_argument("--tickers", nargs="*", default=None,
+                    help="explicit Kalshi DEMO tickers to poll (collect mode); "
+                         "empty list is rejected with a non-zero exit")
     args = ap.parse_args()
     cfg = Config.from_env()
-    result = run_pipeline(mode=args.mode, db_path=args.db, cfg=cfg, artifact_root=args.artifact_root)
+    if args.tickers is not None and not any(str(t).strip() for t in args.tickers):
+        print("::error::--tickers was supplied but no non-blank ticker was provided; "
+              "no API calls made", file=sys.stderr)
+        return 2
+    result = run_pipeline(mode=args.mode, db_path=args.db, cfg=cfg,
+                          artifact_root=args.artifact_root, tickers=args.tickers)
     print(json.dumps(result, indent=2, default=str))
+    if args.mode == "official" and not result.get("provenance_ok"):
+        print("::error::official refresh failed provenance gate (see errors above)",
+              file=sys.stderr)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -52,7 +52,7 @@ from .db import log_limitation, rows
 from .estimators import MARGIN_SD, norm_cdf
 from .sports_data import parse_event_ticker, split_codes
 from .ledger import append_entry, publish_pick_hash
-from .simulation import blend_with_market, event_seed
+from .simulation import blend_with_market
 from .staking import (client_order_id, confidence_tier_units, order_plan,
                       ev_per_contract, kelly_fraction)
 from .validation import decision_from_gates, evaluate_market_gates, market_provenance

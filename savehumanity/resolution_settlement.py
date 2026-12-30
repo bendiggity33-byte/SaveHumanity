@@ -56,7 +56,7 @@ def _evidence_epoch(v) -> float | None:
 
 def _plan_rows(conn, now_ts: float) -> list[dict]:
     from .db import OPEN_TRADE_STATUSES, open_status_sql
-    from .order_lifecycle import classify_order, settlement_pnl
+    from .order_lifecycle import classify_order
     # Explicit fill columns may not exist on a DB that has not been through
     # db.connect()'s migration (read-only planner used on raw files).
     _cols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}

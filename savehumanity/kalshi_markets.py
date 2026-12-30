@@ -295,6 +295,109 @@ def discover_category_series(client, *, categories=DISCOVERY_CATEGORY_LABELS,
     return found
 
 
+def upsert_market_rows(conn, raw: list[dict], cfg: Config,
+                       retrieved_at: float | None = None) -> int:
+    """Upsert raw Kalshi market payloads into `markets` (link-preserving).
+
+    Shared by the paged listing ingest and targeted ticker polling so both
+    paths write identical rows through one code path. Returns the number of
+    rows written.
+    """
+    ts = time.time() if retrieved_at is None else retrieved_at
+    n = 0
+    for m in raw:
+        r = row_from_market(m, cfg, ts)
+        if r is None:
+            continue
+        existing = conn.execute(
+            "SELECT m.game_id,m.market_kind,m.side_team,m.line,m.source,m.league,"
+            "g.source AS game_source FROM markets m "
+            "LEFT JOIN games g ON g.game_id=m.game_id WHERE m.ticker=?",
+            (r["ticker"],)).fetchone()
+        # Never carry synthetic or orphaned linkage into a live row. Use an
+        # UPSERT rather than INSERT OR REPLACE so verified linkage can survive
+        # a refresh without being deleted and recreated implicitly.
+        preserve = bool(existing and existing["source"] == "kalshi_demo"
+                        and existing["game_id"] is not None
+                        and existing["game_source"] not in (None, "SEED_SYNTHETIC"))
+        conn.execute(
+            "INSERT INTO markets(ticker,event_ticker,series_ticker,title,category,league,"
+            "yes_bid,yes_ask,yes_mid,last_price,open_interest,volume,close_time,game_id,market_kind,"
+            "side_team,line,source,retrieved_at,price_ranges) "
+            "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+            "ON CONFLICT(ticker) DO UPDATE SET "
+            "event_ticker=excluded.event_ticker, series_ticker=excluded.series_ticker, "
+            "title=excluded.title, category=excluded.category, "
+            "league=COALESCE(excluded.league, markets.league), "
+            "yes_bid=excluded.yes_bid, yes_ask=excluded.yes_ask, yes_mid=excluded.yes_mid, "
+            "last_price=excluded.last_price, open_interest=excluded.open_interest, "
+            "volume=excluded.volume, close_time=excluded.close_time, "
+            "game_id=excluded.game_id, market_kind=excluded.market_kind, "
+            "side_team=excluded.side_team, line=excluded.line, "
+            "source=excluded.source, retrieved_at=excluded.retrieved_at, "
+            "price_ranges=COALESCE(excluded.price_ranges, markets.price_ranges)",
+            (r["ticker"], r["event_ticker"], r["series_ticker"], r["title"], r["category"],
+             existing["league"] if preserve and existing["league"] else r["league"],
+             r["yes_bid"], r["yes_ask"], r["yes_mid"], r["last_price"], r["open_interest"], r["volume"],
+             r["close_time"], existing["game_id"] if preserve else None,
+             existing["market_kind"] if preserve else None,
+             existing["side_team"] if preserve else None,
+             existing["line"] if preserve else None, r["source"], r["retrieved_at"],
+             r.get("price_ranges")))
+        n += 1
+    conn.commit()
+    return n
+
+
+def ingest_tracked_markets(conn, client, cfg: Config, tickers, summary: dict) -> int:
+    """Poll an explicit list of Kalshi DEMO tickers and upsert live quotes.
+
+    Canonical replacement for the frozen legacy `savehumanity_534a81c9`
+    ticker poller: demo-host guard, per-ticker failure isolation (logged to
+    limitations, never raises), and the same link-preserving upsert as the
+    paged listing ingest. An empty/blank ticker list is refused (no API
+    calls) and recorded in ``summary`` so callers can surface it loudly.
+    """
+    from .db import log_limitation
+    base_url = getattr(client, "base_url", None)
+    if base_url is not None:
+        try:
+            from .kalshi_client import _assert_demo_base_url
+            base_url = _assert_demo_base_url(base_url)
+        except Exception as e:
+            summary.setdefault("errors", []).append(f"refused non-demo market client: {e}")
+            log_limitation(conn, "kalshi", f"non-demo market client refused: {e}",
+                           "no tracked-ticker fetch performed", "use an exact Kalshi demo base URL",
+                           status="open")
+            return 0
+    clean = [str(t).strip() for t in (tickers or ()) if str(t or "").strip()]
+    summary["tracked_tickers_requested"] = len(clean)
+    if not clean:
+        msg = "tracked ticker list is empty — no API calls made"
+        summary.setdefault("errors", []).append(msg)
+        log_limitation(conn, "kalshi", msg, "no price ticks recorded this run",
+                       "set TRACKED_TICKERS to one or more demo tickers", status="open")
+        return 0
+    ts = time.time()
+    raw: list[dict] = []
+    for ticker in dict.fromkeys(clean):
+        try:
+            resp = client.get_market(ticker) or {}
+            m = resp.get("market") if isinstance(resp, dict) and "market" in resp else resp
+            if isinstance(m, dict) and m.get("ticker"):
+                raw.append(m)
+            else:
+                summary.setdefault("errors", []).append(f"tracked ticker {ticker}: empty response")
+        except Exception as e:
+            summary.setdefault("errors", []).append(f"tracked ticker {ticker}: {e}")
+            log_limitation(conn, "kalshi", f"tracked ticker poll failed ({ticker}): {e}",
+                           "that ticker's price series is stale this run",
+                           "verify ticker id / demo host reachability", status="open")
+    n = upsert_market_rows(conn, raw, cfg, ts)
+    summary["tracked_tickers_fetched"] = n
+    return n
+
+
 def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: int = 20,
                           sports_series=SPORTS_FULLGAME_SERIES, series_max_pages: int = 10,
                           extra_series: tuple[str, ...] = (), include_global: bool = True) -> int:
@@ -382,48 +485,7 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
         "kalshi_demo_markets", len(raw), f"pages={pages};truncated={truncated}",
         retrieved_at=ts)
     summary["kalshi_market_payload_sha256"] = ingestion["sha256"]
-    n = 0
-    for m in raw:
-        r = row_from_market(m, cfg, ts)
-        if r is None:
-            continue
-        existing = conn.execute(
-            "SELECT m.game_id,m.market_kind,m.side_team,m.line,m.source,m.league,"
-            "g.source AS game_source FROM markets m "
-            "LEFT JOIN games g ON g.game_id=m.game_id WHERE m.ticker=?",
-            (r["ticker"],)).fetchone()
-        # Never carry synthetic or orphaned linkage into a live row. Use an
-        # UPSERT rather than INSERT OR REPLACE so verified linkage can survive
-        # a refresh without being deleted and recreated implicitly.
-        preserve = bool(existing and existing["source"] == "kalshi_demo"
-                        and existing["game_id"] is not None
-                        and existing["game_source"] not in (None, "SEED_SYNTHETIC"))
-        conn.execute(
-            "INSERT INTO markets(ticker,event_ticker,series_ticker,title,category,league,"
-            "yes_bid,yes_ask,yes_mid,last_price,open_interest,volume,close_time,game_id,market_kind,"
-            "side_team,line,source,retrieved_at,price_ranges) "
-            "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
-            "ON CONFLICT(ticker) DO UPDATE SET "
-            "event_ticker=excluded.event_ticker, series_ticker=excluded.series_ticker, "
-            "title=excluded.title, category=excluded.category, "
-            "league=COALESCE(excluded.league, markets.league), "
-            "yes_bid=excluded.yes_bid, yes_ask=excluded.yes_ask, yes_mid=excluded.yes_mid, "
-            "last_price=excluded.last_price, open_interest=excluded.open_interest, "
-            "volume=excluded.volume, close_time=excluded.close_time, "
-            "game_id=excluded.game_id, market_kind=excluded.market_kind, "
-            "side_team=excluded.side_team, line=excluded.line, "
-            "source=excluded.source, retrieved_at=excluded.retrieved_at, "
-            "price_ranges=COALESCE(excluded.price_ranges, markets.price_ranges)",
-            (r["ticker"], r["event_ticker"], r["series_ticker"], r["title"], r["category"],
-             existing["league"] if preserve and existing["league"] else r["league"],
-             r["yes_bid"], r["yes_ask"], r["yes_mid"], r["last_price"], r["open_interest"], r["volume"],
-             r["close_time"], existing["game_id"] if preserve else None,
-             existing["market_kind"] if preserve else None,
-             existing["side_team"] if preserve else None,
-             existing["line"] if preserve else None, r["source"], r["retrieved_at"],
-             r.get("price_ranges")))
-        n += 1
-    conn.commit()
+    n = upsert_market_rows(conn, raw, cfg, ts)
     summary["kalshi_markets_fetched"] = n
     summary["kalshi_market_pages"] = pages
     if truncated:
