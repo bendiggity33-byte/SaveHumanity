@@ -3,6 +3,12 @@ on:
   workflow_dispatch:
   schedule: [{cron: "31 6 * * *"}, {cron: "31 11 * * *"}]  # twice daily; settlement after game days end (ET mornings)
 permissions: {contents: write}
+concurrency:
+  # Serialize with every other repo writer (directive P3): overlapping runs
+  # cause lost-update on the binary DB. Queue, never cancel mid-write.
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   pipeline:
     runs-on: ubuntu-latest

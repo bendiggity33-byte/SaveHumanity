@@ -28,6 +28,7 @@ from .db import (connect, log_limitation, rows)
 from .estimators import (estimator_a, estimator_c_winpct_logit,
                           luck_zscore, rest_profile, three_way_disagreement)
 from .ledger import append_entry, publish_pick_hash, verify_chain
+from .order_lifecycle import REJECTED, SUBMIT_UNKNOWN, classify_exchange_order, legacy_status
 from .market_slate import SLATE_SOURCE
 from .simulation import blend_with_market, simulate_game
 from .staking import (client_order_id, confidence_tier_units,
@@ -773,6 +774,7 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
         return  # duplicate prevented
     placed_at = time.time()
     order_resp, status, kalshi_oid = {}, "placed_local", None
+    lifecycle, cls = None, None
     if mode == "live" and kalshi_client is not None:
         # ORDER_ATTEMPT is recorded BEFORE the request, so the audit trail shows every send.
         append_entry(conn, "order_attempt", {"ticker": ticker, "signal_id": sid, "side": side,
@@ -786,9 +788,11 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
             kalshi_oid = order.get("order_id")
             if not kalshi_oid:
                 raise ValueError("demo order response did not include an order_id")
-            status = order.get("status") or "resting"
-            if status in {"rejected", "cancelled", "expired"}:
-                raise ValueError(f"demo order was not accepted: {status}")
+            # Lifecycle (directive P1): the exchange answer is classified from
+            # its fill quantity, never from the status word alone.
+            cls = classify_exchange_order(order, contracts)
+            lifecycle = cls["state"]
+            status = legacy_status(lifecycle)
         except Exception as e:
             from .kalshi_client import GeoRestrictedError
             if isinstance(e, GeoRestrictedError) or getattr(e, "status", None) == 403:
@@ -804,24 +808,61 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
                 else:
                     summary["geo_skipped"] = summary.get("geo_skipped", 0) + 1
                 return
-            log_limitation(conn, "kalshi", f"order failed for {ticker}: {e}",
-                           "signal logged; no position taken", "retry next run; check demo balance/limits", status="open")
+            # A definitive 4xx refusal means the exchange did not accept the
+            # order. Anything else (timeout, 5xx, missing order_id) is UNKNOWN:
+            # the POST may have reached Kalshi, so the row is written as
+            # submit_unknown and the same client_order_id blocks any re-send
+            # until reconcile_submit_unknown() finds the real order.
+            if _definitive_refusal(e):
+                lifecycle, status = REJECTED, legacy_status(REJECTED)
+                summary["orders_rejected"] = summary.get("orders_rejected", 0) + 1
+            else:
+                lifecycle, status = SUBMIT_UNKNOWN, legacy_status(SUBMIT_UNKNOWN)
+                summary["orders_unknown"] = summary.get("orders_unknown", 0) + 1
+            log_limitation(conn, "kalshi", f"order {lifecycle} for {ticker}: {e}",
+                           "no position assumed; P&L excluded until exchange fills are confirmed",
+                           "reconcile_submit_unknown() matches client_order_id on the next cycle; do not re-send",
+                           status="open")
             summary["errors"].append(f"order {ticker}: {e}")
-            return
     mkt = conn.execute("SELECT category, league FROM markets WHERE ticker=?", (ticker,)).fetchone()
-    conn.execute("INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,strategy_id,"
-                 "category,league,status,entry_reason,placed_at,kalshi_order_id,source) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                 (sid, coid, ticker, side, contracts, limit_px, units, strategy_id,
-                  mkt["category"] if mkt else categorize_series(ticker, cfg),
-                  mkt["league"] if mkt else game["league"], status,
-                  f"gates {dec['n_pass']}/10; limit {plan['limit_cents']}c x {contracts} = "
-                  f"${plan['cost_usd']:.2f} (cap ${plan['stake_cap_usd']:.2f}); {reason}", placed_at, kalshi_oid,
-                  "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
+    filled_q = cls["filled"] if cls else None
+    remaining_q = cls["remaining"] if cls else None
+    avg_px = cls["avg_fill_price_usd"] if cls else None
+    fees = cls["fees_usd"] if cls else None
+    cur = conn.execute("INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,strategy_id,"
+                       "category,league,status,entry_reason,placed_at,kalshi_order_id,source,lifecycle_state,"
+                       "state_updated_at,filled_contracts,remaining_contracts,avg_fill_price_usd,fill_fees_usd) "
+                       "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       (sid, coid, ticker, side, contracts, limit_px, units, strategy_id,
+                        mkt["category"] if mkt else categorize_series(ticker, cfg),
+                        mkt["league"] if mkt else game["league"], status,
+                        f"gates {dec['n_pass']}/10; limit {plan['limit_cents']}c x {contracts} = "
+                        f"${plan['cost_usd']:.2f} (cap ${plan['stake_cap_usd']:.2f}); {reason}", placed_at, kalshi_oid,
+                        "kalshi_demo" if mode == "live" else "mock_kalshi_demo",
+                        lifecycle, time.time() if lifecycle else None, filled_q, remaining_q, avg_px, fees))
     conn.commit()
+    if lifecycle:
+        # Initial state is recorded as an audit event (from=legacy/none).
+        conn.execute("INSERT INTO order_events(trade_id,ts,from_state,to_state,source,detail) VALUES(?,?,?,?,?,?)",
+                     (cur.lastrowid, time.time(), None, lifecycle, "pipeline_submit",
+                      f"exchange={(cls or {}).get('exchange_status')} filled={filled_q}/{contracts}"))
+        conn.commit()
     append_entry(conn, "demo_order", {"ticker": ticker, "contracts": contracts, "price_usd": limit_px,
-                                      "cost_usd": plan["cost_usd"],
+                                      "cost_usd": plan["cost_usd"], "lifecycle_state": lifecycle,
+                                      "filled_contracts": filled_q,
                                       "client_order_id": coid, "kalshi_order_id": kalshi_oid})
-    summary["bets"] += 1
+    if lifecycle not in (REJECTED, SUBMIT_UNKNOWN):
+        summary["bets"] += 1
+
+
+def _definitive_refusal(exc) -> bool:
+    """True only for a 4xx refusal that proves the exchange did NOT accept the order.
+
+    408/425/429 are retryable (the order may still have been processed), so
+    they are treated as unknown, as are network errors and 5xx responses.
+    """
+    status = getattr(exc, "status", None)
+    return isinstance(status, int) and 400 <= status < 500 and status not in (408, 425, 429)
 
 
 def _seed_weather_demo(conn, seed):

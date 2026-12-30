@@ -14,6 +14,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  # Serialize with every other repo writer (directive P3): overlapping runs
+  # cause lost-update on the binary DB. Queue, never cancel mid-write.
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   reconcile:
     runs-on: ubuntu-latest

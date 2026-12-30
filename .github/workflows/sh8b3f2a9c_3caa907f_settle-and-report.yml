@@ -8,6 +8,12 @@ on:
     - cron: "0 6 * * *"  # daily 06:00 UTC, after US evening games end
 permissions:
   contents: write
+concurrency:
+  # Serialize with every other repo writer (directive P3): overlapping runs
+  # cause lost-update on the binary DB. Queue, never cancel mid-write.
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   settle:
     runs-on: ubuntu-latest

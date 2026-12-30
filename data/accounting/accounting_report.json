@@ -1,0 +1,399 @@
+{
+  "calibration": {
+    "brier_diff_bootstrap_ci95": [
+      -0.0276,
+      0.0148
+    ],
+    "brier_market_at_signal": 0.2121,
+    "brier_model": 0.2069,
+    "brier_model_minus_market": -0.0052,
+    "caveat": "Signals on the same game are correlated; n overstates independent evidence.",
+    "n": 63,
+    "reading": "negative = model beats the market-implied probability on these resolved signals; the interval spans zero at this sample size, so no superiority is claimed."
+  },
+  "coverage": {
+    "games_settleable_verified_final": 0,
+    "games_status_verified": {
+      "final/0": 21,
+      "scheduled/0": 73
+    },
+    "market_resolutions_total": 4777,
+    "seed_rule": {
+      "rule": "ticker contains -SEED- OR game.source == SEED_SYNTHETIC (canonical)",
+      "seed_by_ticker_only": 64,
+      "seed_by_ticker_or_game_source": 128,
+      "signals_total": 351
+    },
+    "signals_columns_present": [
+      "decision",
+      "market_prob",
+      "model_prob",
+      "price_usd",
+      "side"
+    ],
+    "signals_real_pending_resolution": 160,
+    "signals_real_resolved_on_kalshi": 63,
+    "signals_real_ticker": 223,
+    "signals_seed_synthetic": 128,
+    "signals_total": 351
+  },
+  "db_name": "savehumanity.db",
+  "db_sha256": "a831d04885894e46a8997da6d400a35683bbedbdf9dbcc4332b1bb5a6da47d29",
+  "published_claims_reconciled": [
+    {
+      "claim": "Actual closed demo trades: +$5.95 on $14.71 (+40.5% ROI)",
+      "method": "sum of trades.pnl_usd for status=closed, no fill check, no fee on exit",
+      "report": "reports/ROI_ANALYSIS.md"
+    },
+    {
+      "claim": "Signals emitted as BET, ladder replay: +$8.57 on $30.91 (+27.7%)",
+      "method": "staking ladder sized from bankroll; not a fill-based result",
+      "report": "reports/ROI_ANALYSIS.md"
+    },
+    {
+      "claim": "ALL settled signals ladder replay: +$7.34 on $61.73 (+11.9%)",
+      "method": "ladder replay over all settled signals; fee model Config.fee_rate",
+      "report": "reports/ROI_ANALYSIS.md"
+    },
+    {
+      "claim": "63 settled signals, one-contract ROI -5.2% on $31.70",
+      "method": "one contract, fee = Config.fee_rate*p*(1-p) (assumed)",
+      "report": "reports/ROI_RANKING.md"
+    },
+    {
+      "claim": "63 resolved signals, ROI -5.1% on $32.65, 160 pending",
+      "method": "one contract, published Kalshi taker schedule, resolution = verified final",
+      "report": "reports/SIGNAL_ROI_RANKING.md"
+    },
+    {
+      "claim": "128 excluded as synthetic fixtures (351 total)",
+      "method": "reproduced exactly by the canonical rule (ticker OR game.source=SEED_SYNTHETIC); ticker-only gives 64",
+      "report": "reports/SIGNAL_ROI_RANKING.md"
+    },
+    {
+      "claim": "Same 63 signals: -5.2% (ROI_RANKING) vs -5.1% (SIGNAL_ROI). Same net P&L of -$1.65 in both.",
+      "method": "Denominator differs: ROI_RANKING divides by price-only cost ($31.70); SIGNAL_ROI divides by price plus fee ($32.65, cash actually at risk). Fee models agree to $0.003 on this set (published schedule vs Config.fee_rate*p*(1-p)). Authoritative: cash-at-risk denominator.",
+      "report": "reports/ROI_RANKING.md vs reports/SIGNAL_ROI_RANKING.md"
+    },
+    {
+      "claim": "Recorded demo trades closed with stored PnL: 5 trades, +$5.95 (+40.5%)",
+      "method": "NOT exchange-confirmed: all 5 lack fill evidence (no fill quantity; exit order ids absent or unverified). Excluded from section A.",
+      "report": "reports/ROI_ANALYSIS.md"
+    }
+  ],
+  "schema": "accounting-report-v1",
+  "signal_sections": {
+    "D_by_strategy": {
+      "SH-STRAT-005-market-slate-neutral-fullgame-v1": {
+        "BET": {
+          "mean_price": 0.2918,
+          "n": 11,
+          "net_pnl_usd": 0.6386,
+          "roi": 0.19,
+          "roi_bootstrap_ci95": [
+            -0.7647,
+            0.8146
+          ],
+          "staked_usd": 3.3614,
+          "win_rate": 0.3636,
+          "win_rate_ci95": [
+            0.1517,
+            0.6462
+          ],
+          "wins": 4
+        },
+        "REJECT": {
+          "mean_price": 0.5515,
+          "n": 48,
+          "net_pnl_usd": -2.214,
+          "roi": -0.0814,
+          "roi_bootstrap_ci95": [
+            -0.3675,
+            0.1506
+          ],
+          "staked_usd": 27.214,
+          "win_rate": 0.5208,
+          "win_rate_ci95": [
+            0.3833,
+            0.6553
+          ],
+          "wins": 25
+        }
+      },
+      "SH-STRAT-005-market-slate-neutral-fullgame-v2": {
+        "BET": {
+          "mean_price": 0.35,
+          "n": 1,
+          "net_pnl_usd": 0.634,
+          "roi": 1.7322,
+          "roi_bootstrap_ci95": [
+            null,
+            null
+          ],
+          "staked_usd": 0.366,
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.2065,
+            1.0
+          ],
+          "wins": 1
+        },
+        "REJECT": {
+          "mean_price": 0.5567,
+          "n": 3,
+          "net_pnl_usd": -0.711,
+          "roi": -0.4155,
+          "roi_bootstrap_ci95": [
+            -1.0,
+            0.2781
+          ],
+          "staked_usd": 1.711,
+          "win_rate": 0.3333,
+          "win_rate_ci95": [
+            0.0615,
+            0.7923
+          ],
+          "wins": 1
+        }
+      }
+    },
+    "D_counterfactual_BET_accepted": {
+      "all_rows": {
+        "mean_price": 0.2967,
+        "n": 12,
+        "net_pnl_usd": 1.2726,
+        "roi": 0.3414,
+        "roi_bootstrap_ci95": [
+          -0.5674,
+          0.9474
+        ],
+        "staked_usd": 3.7274,
+        "win_rate": 0.4167,
+        "win_rate_ci95": [
+          0.1933,
+          0.6805
+        ],
+        "wins": 5
+      },
+      "first_per_ticker_strategy_side": {
+        "mean_price": 0.2967,
+        "n": 12,
+        "net_pnl_usd": 1.2726,
+        "roi": 0.3414,
+        "roi_bootstrap_ci95": [
+          -0.5674,
+          0.9474
+        ],
+        "staked_usd": 3.7274,
+        "win_rate": 0.4167,
+        "win_rate_ci95": [
+          0.1933,
+          0.6805
+        ],
+        "wins": 5
+      }
+    },
+    "D_counterfactual_REJECT_refused": {
+      "all_rows": {
+        "mean_price": 0.5518,
+        "n": 51,
+        "net_pnl_usd": -2.925,
+        "roi": -0.1011,
+        "roi_bootstrap_ci95": [
+          -0.3821,
+          0.1311
+        ],
+        "staked_usd": 28.925,
+        "win_rate": 0.5098,
+        "win_rate_ci95": [
+          0.3768,
+          0.6414
+        ],
+        "wins": 26
+      },
+      "first_per_ticker_strategy_side": {
+        "mean_price": 0.5219,
+        "n": 32,
+        "net_pnl_usd": -2.1891,
+        "roi": -0.1274,
+        "roi_bootstrap_ci95": [
+          -0.4819,
+          0.1995
+        ],
+        "staked_usd": 17.1891,
+        "win_rate": 0.4688,
+        "win_rate_ci95": [
+          0.3087,
+          0.6355
+        ],
+        "wins": 15
+      }
+    },
+    "D_definition": "One contract at the recorded signal price, held to the Kalshi resolution (market_resolutions.result). Fee = published taker schedule (ASSUMED taker). Counterfactual only: no fill, slippage or spread is observed."
+  },
+  "trade_sections": {
+    "A_exchange_confirmed": {
+      "note": "Realized = fill-confirmed exits/settlements, net of fees. Open exposure split by evidence: 'status_only_executed' rows carry the exchange status 'executed' but no fill quantity, so their quantity is the requested size (flagged, not verified).",
+      "open_by_evidence": {
+        "fill_quantity_confirmed": {
+          "confirmed_contracts": 0,
+          "cost_usd": 0,
+          "n": 0
+        },
+        "status_only_executed_no_fill_fields": {
+          "confirmed_contracts": 261,
+          "cost_usd": 70.26,
+          "n": 17
+        }
+      },
+      "open_confirmed_exposure": {
+        "confirmed_contracts": 261,
+        "cost_usd": 70.26,
+        "limit_notional_usd": 70.26,
+        "n": 17,
+        "pnl_usd": 0.0,
+        "requested_contracts": 261
+      },
+      "realized": {
+        "confirmed_contracts": 0,
+        "cost_usd": 0,
+        "limit_notional_usd": 0,
+        "n": 0,
+        "pnl_usd": 0,
+        "requested_contracts": 0
+      },
+      "realized_roi": null
+    },
+    "B_paper_simulated_SYNTHETIC": {
+      "closed": {
+        "confirmed_contracts": 0,
+        "cost_usd": 0,
+        "limit_notional_usd": 0,
+        "n": 0,
+        "pnl_usd": 0,
+        "requested_contracts": 0
+      },
+      "note": "Mock-transport fills. Not evidence of market performance.",
+      "open": {
+        "confirmed_contracts": 0,
+        "cost_usd": 0,
+        "limit_notional_usd": 0,
+        "n": 0,
+        "pnl_usd": 0,
+        "requested_contracts": 0
+      }
+    },
+    "C_unexecuted_never_valued": {
+      "cancelled_unfilled": {
+        "confirmed_contracts": 0,
+        "cost_usd": 0,
+        "limit_notional_usd": 0,
+        "n": 0,
+        "pnl_usd": 0,
+        "requested_contracts": 0
+      },
+      "note": "No fill evidence. Reported for count and exposure only; excluded from every P&L.",
+      "rejected": {
+        "confirmed_contracts": 0,
+        "cost_usd": 0,
+        "limit_notional_usd": 0,
+        "n": 0,
+        "pnl_usd": 0,
+        "requested_contracts": 0
+      },
+      "submit_unknown": {
+        "confirmed_contracts": 0,
+        "cost_usd": 0,
+        "limit_notional_usd": 0,
+        "n": 0,
+        "pnl_usd": 0,
+        "requested_contracts": 0
+      },
+      "submitted_unfilled": {
+        "confirmed_contracts": 0,
+        "cost_usd": 0.0,
+        "limit_notional_usd": 21.96,
+        "n": 10,
+        "pnl_usd": 0.0,
+        "requested_contracts": 52
+      }
+    },
+    "X_integrity_flags": {
+      "closed_without_fill_evidence": {
+        "confirmed_contracts": 0,
+        "cost_usd": 0.0,
+        "limit_notional_usd": 14.71,
+        "n": 5,
+        "pnl_usd": 5.95,
+        "requested_contracts": 163
+      },
+      "detail": [
+        {
+          "basis": "none",
+          "confirmed_qty": 0,
+          "contracts": 125,
+          "id": 1,
+          "lifecycle_state": null,
+          "pnl_usd": -1.25,
+          "price_usd": 0.02,
+          "source": "kalshi_demo",
+          "status": "closed",
+          "ticker": "KXNBAGAME-26DEC25PHILAL-LAL"
+        },
+        {
+          "basis": "none",
+          "confirmed_qty": 0,
+          "contracts": 6,
+          "id": 2,
+          "lifecycle_state": null,
+          "pnl_usd": 0.66,
+          "price_usd": 0.39,
+          "source": "kalshi_demo",
+          "status": "closed",
+          "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC"
+        },
+        {
+          "basis": "none",
+          "confirmed_qty": 0,
+          "contracts": 14,
+          "id": 11,
+          "lifecycle_state": null,
+          "pnl_usd": 8.96,
+          "price_usd": 0.35,
+          "source": "kalshi_demo",
+          "status": "closed",
+          "ticker": "KXNBAGAME-26DEC28MINDEN-MIN"
+        },
+        {
+          "basis": "none",
+          "confirmed_qty": 0,
+          "contracts": 5,
+          "id": 21,
+          "lifecycle_state": null,
+          "pnl_usd": -0.08,
+          "price_usd": 0.5,
+          "source": "kalshi_demo",
+          "status": "closed",
+          "ticker": "KXNBAGAME-26DEC31ORLIND-IND"
+        },
+        {
+          "basis": "none",
+          "confirmed_qty": 0,
+          "contracts": 13,
+          "id": 24,
+          "lifecycle_state": null,
+          "pnl_usd": -2.34,
+          "price_usd": 0.19,
+          "source": "kalshi_demo",
+          "status": "closed",
+          "ticker": "KXNBAGAME-26DEC28MINDEN-DEN"
+        }
+      ],
+      "flag_counts": {
+        "pnl_without_fill_evidence": 5
+      }
+    }
+  },
+  "trades_columns_migrated": [],
+  "trades_total": 32
+}

@@ -154,7 +154,9 @@ def test_order_status_refresh_promotes_executed(tmp_path):
             return {"orders": [{"order_id": "order-123", "status": "executed"}]}
 
     changed = refresh_open_order_statuses(conn, client=FakeClient(), mode="live")
-    assert len(changed) == 1 and changed[0]["to"] == "executed"
+    # Lifecycle name 'filled' (status-only fill: no fill_count reported, so the
+    # confirmed quantity is the requested size, flagged reason=status_only_filled).
+    assert len(changed) == 1 and changed[0]["to"] == "filled"
     assert conn.execute("SELECT status FROM trades").fetchone()[0] == "executed"
     conn.close()
 

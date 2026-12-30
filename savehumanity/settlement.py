@@ -7,6 +7,7 @@ from __future__ import annotations
 import time
 
 from .ledger import append_entry
+from .order_lifecycle import confirmed_quantity, record_transition
 
 
 def was_order_sent(trade) -> bool:
@@ -73,11 +74,18 @@ def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
         won = _side_won(t, g, conn=conn)
         if won is None:
             continue
-        contracts = int(t["contracts"] or 0)
-        price = float(t["price_usd"] or 0)
-        # payout: $1/contract if won; cost basis = price*contracts
-        pnl = ((1.0 - price) * contracts) if won else (-price * contracts)
+        # Only CONFIRMED contracts settle (directive P1): an unfilled, resting,
+        # cancelled or unknown order has zero confirmed quantity and is skipped.
+        contracts = confirmed_quantity(t)
+        if contracts <= 0:
+            continue
+        from .order_lifecycle import SETTLED, can_transition
+        if not can_transition(t["lifecycle_state"], SETTLED):
+            continue  # inconsistent lifecycle row: leave for review, never guess
+        pnl = _settled_pnl(t, contracts, won)
         outcome = "win" if won else "loss"
+        if conn.execute("SELECT 1 FROM settlements WHERE trade_id=? LIMIT 1", (t["id"],)).fetchone():
+            continue  # idempotent: a trade is settled at most once
         conn.execute("UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
                      "exit_reason=? WHERE id=?",
                      (now_ts, outcome, round(pnl, 2),
@@ -86,6 +94,8 @@ def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
         conn.execute("INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) "
                      "VALUES(?,?,?,?,?,?)",
                      (t["id"], game_id, now_ts, g["source"], outcome, round(pnl, 2)))
+        record_transition(conn, t["id"], SETTLED, source="settlement", ts=now_ts,
+                          detail=f"verified final, {contracts} confirmed contracts, {outcome}")
         append_entry(conn, "settlement",
                      {"trade_id": t["id"], "ticker": t["ticker"], "game_id": game_id,
                       "outcome": outcome, "pnl_usd": round(pnl, 2)}, ts=now_ts)
@@ -93,6 +103,26 @@ def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
                         "pnl_usd": round(pnl, 2)})
     conn.commit()
     return settled
+
+
+def _settled_pnl(trade, contracts: int, won: bool) -> float:
+    """Net settled P&L for ``contracts`` confirmed contracts.
+
+    Gross = (1 - price) * n if won else -price * n. Entry fee is the exchange
+    reported fee share when present, otherwise the published taker estimate.
+    Kalshi charges no settlement fee (kalshi_fees module).
+    """
+    from .kalshi_fees__sh22b68fa5 import taker_fee_usd
+    price = float(trade["price_usd"] or 0)
+    gross = ((1.0 - price) * contracts) if won else (-price * contracts)
+    held = int(trade["contracts"] or 0) or contracts
+    if trade["fill_fees_usd"] is not None and held:
+        fee = float(trade["fill_fees_usd"]) * contracts / held
+    elif 0 < price < 1 and contracts > 0:
+        fee = float(taker_fee_usd(price, contracts))
+    else:
+        fee = 0.0
+    return round(gross - fee, 2)
 
 
 def verify_final_consistency(game) -> bool:
@@ -204,8 +234,10 @@ def reconcile_resolved_markets(conn, *, settle_weather: bool = False,
         is_wx = str(t["ticker"] or "").upper().startswith(("KXHIGH", "KXLOW", "KXRAIN"))
         if is_wx:
             wx_eval = evaluate_actual(conn, t["ticker"])
+        from .order_lifecycle import execution_basis
         rec = {
             "trade_id": t["id"], "ticker": t["ticker"], "db_status": t["status"],
+            "execution_basis": execution_basis(t), "confirmed_contracts": confirmed_quantity(t),
             "side": side, "contracts": contracts, "price_usd": price,
             "market_result": res, "would_win": won,
             "counterfactual_pnl_usd": cf_pnl, "db_pnl_usd": t["pnl_usd"],
@@ -214,24 +246,25 @@ def reconcile_resolved_markets(conn, *, settle_weather: bool = False,
         trade_audits.append(rec)
 
         if (settle_weather and is_wx and t["status"] in OPEN_TRADE_STATUSES
-                and was_order_sent(t) and wx_eval is not None):
+                and was_order_sent(t) and wx_eval is not None and confirmed_quantity(t) > 0):
             wx_res = "yes" if wx_eval["outcome_yes"] else "no"
             if wx_res == res:
                 outcome = "win" if won else "loss"
+                wx_pnl = _settled_pnl(t, confirmed_quantity(t), won)
                 conn.execute(
                     "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, exit_reason=? WHERE id=?",
-                    (now_ts, outcome, cf_pnl,
+                    (now_ts, outcome, wx_pnl,
                      f"settled from Kalshi resolution={res} + Tier-A weather actual={wx_eval['actual_value']} ({wx_eval['actual_source']})",
                      t["id"]))
                 conn.execute(
                     "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) VALUES(?,?,?,?,?,?)",
-                    (t["id"], None, now_ts, f"kalshi+{wx_eval['actual_source']}", outcome, cf_pnl))
+                    (t["id"], None, now_ts, f"kalshi+{wx_eval['actual_source']}", outcome, wx_pnl))
                 append_entry(conn, "weather_settlement", {
                     "trade_id": t["id"], "ticker": t["ticker"], "outcome": outcome,
-                    "pnl_usd": cf_pnl, "actual_value": wx_eval["actual_value"],
+                    "pnl_usd": wx_pnl, "actual_value": wx_eval["actual_value"],
                 }, ts=now_ts)
                 weather_settled.append({"trade_id": t["id"], "ticker": t["ticker"],
-                                        "outcome": outcome, "pnl_usd": cf_pnl})
+                                        "outcome": outcome, "pnl_usd": wx_pnl})
 
     if weather_settled:
         conn.commit()

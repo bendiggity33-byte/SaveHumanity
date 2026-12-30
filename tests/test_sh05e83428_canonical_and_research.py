@@ -294,7 +294,10 @@ def test_exits_cancels_expired_resting_and_reconciles_readonly(tmp_path):
 
     changed = refresh_open_order_statuses(conn, client=MixedOrderClient(), mode="live")
     by_to = {c["trade_id"]: c["to"] for c in changed}
-    assert by_to == {1: "canceled", 2: "executed"}
+    # Canonical lifecycle names (order_lifecycle): cancelled / filled. The legacy
+    # DB status is still 'canceled' / 'executed' (checked below).
+    assert by_to == {1: "cancelled", 2: "filled"}
+    assert conn.execute("SELECT status FROM trades WHERE id=2").fetchone()[0] == "executed"
     row1 = conn.execute("SELECT status, outcome, pnl_usd FROM trades WHERE id=1").fetchone()
     assert tuple(row1) == ("canceled", "unfilled_canceled", 0.0)
     conn.close()
@@ -305,7 +308,7 @@ def test_settlement_reconcile_resolved_markets_and_weather(tmp_path):
     conn.execute(
         "INSERT INTO trades(client_order_id,ticker,side,contracts,price_usd,units,"
         "strategy_id,status,entry_reason,placed_at,kalshi_order_id,source) "
-        "VALUES('sh-w1','KXHIGHNY-26DEC26-T45','yes',10,0.40,0.25,'SH-STRAT-004','resting','wx',1,'oid-w1','kalshi_demo')"
+        "VALUES('sh-w1','KXHIGHNY-26DEC26-T45','yes',10,0.40,0.25,'SH-STRAT-004','executed','wx',1,'oid-w1','kalshi_demo')"
     )
     conn.execute(
         "INSERT INTO market_resolutions(ticker,series_ticker,category,title,result,source,retrieved_at) "
@@ -319,7 +322,9 @@ def test_settlement_reconcile_resolved_markets_and_weather(tmp_path):
     conn.commit()
     out = reconcile_resolved_markets(conn, settle_weather=True)
     assert len(out["weather_settled"]) == 1
-    assert out["weather_settled"][0]["pnl_usd"] == pytest.approx(6.0)
+    # 2026-12-30: net of the published taker entry fee on the 10 confirmed contracts.
+    from savehumanity.kalshi_fees__sh22b68fa5 import taker_fee_usd
+    assert out["weather_settled"][0]["pnl_usd"] == pytest.approx(round(6.0 - float(taker_fee_usd(0.40, 10)), 2))
     conn.close()
 
 

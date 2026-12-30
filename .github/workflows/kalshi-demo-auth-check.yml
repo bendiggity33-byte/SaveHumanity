@@ -6,6 +6,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: write  # only to commit the SANITIZED auth result file (no keys, no balances)
+concurrency:
+  # Serialize with every other repo writer (directive P3): overlapping runs
+  # cause lost-update on the binary DB. Queue, never cancel mid-write.
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   auth-check:
     runs-on: ubuntu-latest

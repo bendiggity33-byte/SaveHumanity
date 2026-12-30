@@ -2,3 +2,6 @@
 # for workflow compatibility — see the note there).
 -r requirements.txt
 ruff>=0.8.0
+
+# YAML parsing for the workflow-safety guard test (tests/test_workflow_write_safety.py).
+pyyaml>=6

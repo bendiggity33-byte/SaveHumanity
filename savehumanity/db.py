@@ -122,7 +122,29 @@ CREATE TABLE IF NOT EXISTS market_resolutions (
   result TEXT NOT NULL, close_time TEXT, settlement_ts TEXT,
   source TEXT DEFAULT 'kalshi_demo', retrieved_at REAL);
 CREATE INDEX IF NOT EXISTS idx_resolutions_result ON market_resolutions(result);
+CREATE TABLE IF NOT EXISTS order_events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, trade_id INTEGER NOT NULL, ts REAL NOT NULL,
+  from_state TEXT, to_state TEXT NOT NULL, source TEXT, detail TEXT);
+CREATE INDEX IF NOT EXISTS idx_order_events_trade ON order_events(trade_id, id);
 """
+
+#: Lifecycle / fill-accounting columns added to ``trades`` (directive P1,
+#: 2026-12-30). Added by ``_migrate`` so existing committed DBs upgrade in
+#: place with ALTER TABLE ADD COLUMN (additive only, never a rewrite).
+TRADE_EXTRA_COLUMNS: tuple[tuple[str, str], ...] = (
+    ("lifecycle_state", "TEXT"),
+    ("state_updated_at", "REAL"),
+    ("filled_contracts", "INTEGER"),
+    ("remaining_contracts", "INTEGER"),
+    ("avg_fill_price_usd", "REAL"),
+    ("fill_fees_usd", "REAL"),
+    ("exit_order_id", "TEXT"),
+    ("exit_client_order_id", "TEXT"),
+    ("exit_submitted_at", "REAL"),
+    ("exit_filled_contracts", "INTEGER"),
+    ("exit_avg_price_usd", "REAL"),
+    ("exit_fees_usd", "REAL"),
+)
 
 
 #: Order statuses that still represent a LIVE position.
@@ -139,6 +161,9 @@ CREATE INDEX IF NOT EXISTS idx_resolutions_result ON market_resolutions(result);
 OPEN_TRADE_STATUSES: tuple[str, ...] = (
     "pending", "accepted", "open", "resting", "matched", "executed",
     "filled", "placed", "placed_local",
+    # Lifecycle additions (2026-12-30): an unknown submit may already be a live
+    # order, and a partial fill is a live position. Both count as exposure.
+    "submit_unknown", "partially_filled",
 )
 CLOSED_TRADE_STATUSES: tuple[str, ...] = ("closed", "settled", "cancelled", "rejected", "expired")
 
@@ -153,6 +178,11 @@ def _migrate(conn) -> None:
     cols = {r[1] for r in conn.execute("PRAGMA table_info(markets)")}
     if cols and "price_ranges" not in cols:
         conn.execute("ALTER TABLE markets ADD COLUMN price_ranges TEXT")
+    trade_cols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
+    if trade_cols:
+        for col, typ in TRADE_EXTRA_COLUMNS:
+            if col not in trade_cols:
+                conn.execute(f"ALTER TABLE trades ADD COLUMN {col} {typ}")
     sim_cols = {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}
     if sim_cols and "estimator_c_home_win" not in sim_cols:
         conn.execute("ALTER TABLE simulations ADD COLUMN estimator_c_home_win REAL")

@@ -38,9 +38,11 @@ def test_settles_only_verified_finals(tmp_path):
     settled = settle_ready_trades(conn)
     assert [s["trade_id"] for s in settled] == [t1]
     row = conn.execute("SELECT outcome,pnl_usd FROM trades WHERE id=?", (t1,)).fetchone()
-    assert row["outcome"] == "win" and row["pnl_usd"] == pytest.approx(5.0)  # 10*(1-.5)
+    # 10*(1-.5) gross, net of the published taker entry fee (2026-12-30 accounting).
+    from savehumanity.kalshi_fees__sh22b68fa5 import taker_fee_usd
+    assert row["outcome"] == "win" and row["pnl_usd"] == pytest.approx(round(5.0 - float(taker_fee_usd(0.5, 10)), 2))
     row2 = conn.execute("SELECT status FROM trades WHERE id=?", (t2,)).fetchone()
-    assert row2["status"] == "filled"
+    assert row2["status"] == "filled"  # confirmed-but-unverified: never settles
 
 
 def test_no_side_loss_settles_negative(tmp_path):
@@ -49,7 +51,8 @@ def test_no_side_loss_settles_negative(tmp_path):
     t = _trade(conn, "G1")
     settle_ready_trades(conn)
     row = conn.execute("SELECT outcome,pnl_usd FROM trades WHERE id=?", (t,)).fetchone()
-    assert row["outcome"] == "loss" and row["pnl_usd"] == pytest.approx(-5.0)
+    from savehumanity.kalshi_fees__sh22b68fa5 import taker_fee_usd
+    assert row["outcome"] == "loss" and row["pnl_usd"] == pytest.approx(round(-5.0 - float(taker_fee_usd(0.5, 10)), 2))
 
 
 def test_preregistrations_freeze(tmp_path):

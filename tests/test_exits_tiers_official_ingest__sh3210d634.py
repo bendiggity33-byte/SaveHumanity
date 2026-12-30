@@ -119,10 +119,16 @@ def _open_trade(conn, tmp_path, *, ticker="KXTEST-1", entry=0.60, contracts=20,
 def test_apply_exit_closes_once_and_realizes_pnl(tmp_path):
     conn = dbmod.connect(tmp_path / "x.db")
     tid = _open_trade(conn, tmp_path, entry=0.60, contracts=20)
+    # Paper closes are only legal for simulated rows (2026-12-30 accounting fix):
+    # an exchange-backed trade in seed mode is refused, see the blocked test below.
+    conn.execute("UPDATE trades SET source='mock_kalshi_demo' WHERE id=?", (tid,))
+    conn.commit()
     trade = conn.execute("SELECT * FROM trades WHERE id=?", (tid,)).fetchone()
     dec = evaluate_exit(entry_price=0.60, current_price=0.49, model_prob_now=0.55, cfg=CFG)
     applied = apply_exit(conn, trade, dec, current_held_price=0.49, mode="seed")
-    assert applied["action"] == "EXIT" and applied["realized_pnl_usd"] == pytest.approx(-2.20)
+    from savehumanity.kalshi_fees__sh22b68fa5 import taker_fee_usd
+    expected = round(-2.20 - float(taker_fee_usd(0.60, 20)) - float(taker_fee_usd(0.49, 20)), 2)
+    assert applied["action"] == "EXIT" and applied["realized_pnl_usd"] == pytest.approx(expected)
     row = conn.execute("SELECT status, pnl_usd, exit_reason FROM trades WHERE id=?", (tid,)).fetchone()
     assert row["status"] == "closed" and "STOP_LOSS" in row["exit_reason"]
     # idempotent: second apply is a no-op
@@ -140,7 +146,11 @@ def test_apply_exit_live_sell_via_mock_and_failure_keeps_open(tmp_path):
     dec = evaluate_exit(entry_price=0.40, current_price=0.72, model_prob_now=0.80, cfg=CFG)
     client = KalshiClient(transport=MockKalshiTransport())
     applied = apply_exit(conn, trade, dec, current_held_price=0.72, client=client, mode="live")
-    assert applied["action"] == "EXIT"
+    # Accounting (2026-12-30): the mock sell answers 'resting' (unfilled), so the
+    # trade is exit_submitted and NO realized P&L is booked from the quote.
+    assert applied["action"] == "EXIT_SUBMITTED"
+    row = conn.execute("SELECT lifecycle_state, pnl_usd, exit_order_id FROM trades WHERE id=?", (tid,)).fetchone()
+    assert row["lifecycle_state"] == "exit_submitted" and row["pnl_usd"] is None and row["exit_order_id"]
     sells = [json.loads(b.decode()) for (_m, _u, _h, b) in client.transport.calls if b]
     # CreateOrder V2 (session sh98297a21): legacy action/side body removed by
     # Kalshi June 2026 — sell YES is book side "ask" at a dollar-string price.
@@ -248,30 +258,32 @@ def test_fetch_official_nba_offline_fetcher(tmp_path):
 # ---------------------------------------------------------------- settlement
 def test_totals_settlement_over_loses_below_line(tmp_path):
     conn = dbmod.connect(tmp_path / "x.db")
-    _open_trade(conn, tmp_path, ticker="KXTOT-1", entry=0.50, contracts=10,
+    _open_trade(conn, tmp_path, status="executed", ticker="KXTOT-1", entry=0.50, contracts=10,
                 kind="total", line=219.5, side_team="over", final_verified=True, game_id="GT")
     out = settle_ready_trades(conn)
     assert len(out) == 1 and out[0]["outcome"] == "loss"  # 110+100=210 < 219.5: over loses
-    assert out[0]["pnl_usd"] == pytest.approx(-5.0)
+    # 2026-12-30: settled P&L is net of the published taker entry fee.
+    from savehumanity.kalshi_fees__sh22b68fa5 import taker_fee_usd
+    assert out[0]["pnl_usd"] == pytest.approx(round(-5.0 - float(taker_fee_usd(0.50, 10)), 2))
     conn.close()
 
 def test_totals_over_actually_wins_and_push_waits(tmp_path):
     conn = dbmod.connect(tmp_path / "x.db")
-    _open_trade(conn, tmp_path, ticker="KXTOT-2", entry=0.50, contracts=10,
+    _open_trade(conn, tmp_path, status="executed", ticker="KXTOT-2", entry=0.50, contracts=10,
                 kind="total", line=209.5, side_team="over", final_verified=True, game_id="GT2")
     out = settle_ready_trades(conn)
     assert out and out[0]["outcome"] == "win"  # 210 > 209.5
     conn.close()
 
     conn = dbmod.connect(tmp_path / "z.db")
-    _open_trade(conn, tmp_path, ticker="KXTOT-3", entry=0.50, contracts=10,
+    _open_trade(conn, tmp_path, status="executed", ticker="KXTOT-3", entry=0.50, contracts=10,
                 kind="total", line=210.0, side_team="over", final_verified=True, game_id="GT3")
     assert settle_ready_trades(conn) == []  # push: stays open, never guessed
     conn.close()
 
 def test_prop_settlement_requires_verified_boxscore(tmp_path):
     conn = dbmod.connect(tmp_path / "x.db")
-    _open_trade(conn, tmp_path, ticker="KXPROP-1", entry=0.51, contracts=10,
+    _open_trade(conn, tmp_path, status="executed", ticker="KXPROP-1", entry=0.51, contracts=10,
                 kind="player_prop", line=24.5, side_team="NBA-1628369",
                 final_verified=True, game_id="GP1")
     # unverified box score must NOT settle

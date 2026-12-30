@@ -15,6 +15,12 @@ on:
     - cron: "23 12 * * *"  # daily 12:23 UTC
 permissions:
   contents: write
+concurrency:
+  # Serialize with every other repo writer (directive P3): overlapping runs
+  # cause lost-update on the binary DB. Queue, never cancel mid-write.
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   slate:
     runs-on: ubuntu-latest

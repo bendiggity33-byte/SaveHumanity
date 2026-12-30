@@ -42,6 +42,7 @@ from pathlib import Path
 from urllib.parse import quote_plus
 
 from . import db as dbmod
+from .order_lifecycle import REJECTED, RESTING, SUBMIT_UNKNOWN, legacy_status, record_transition
 from .config import Config, categorize_series
 from .staking import (client_order_id, confidence_tier_units, ev_per_contract,
                       order_plan)
@@ -76,6 +77,35 @@ _CATEGORY_HINTS = (
     (("OSCARS", "GRAMMY", "EMMY", "SUPERBOWL"), "Culture"),
 )
 
+
+
+def _record_order_state(conn, ticker: str, client_order_id: str, state: str, source: str) -> None:
+    """Attach the lifecycle state and audit event to the row written for this order."""
+    row = conn.execute("SELECT id FROM trades WHERE client_order_id=? ORDER BY id DESC LIMIT 1",
+                       (client_order_id,)).fetchone()
+    if row is None:
+        return
+    # record_transition writes both the trades row and the audit event (from=legacy).
+    record_transition(conn, row[0], state, source=source, detail=f"{ticker} via cycle__sh9531e0ea")
+
+
+def _record_failed_submit(conn, c, evd, plan, coid, ticker, exc, cfg) -> None:
+    """Same rule as pipeline._emit_signal: only a definitive 4xx refusal proves the
+    exchange did not accept the order. Anything else may have reached Kalshi, so it is
+    stored as submit_unknown under the same client_order_id, which blocks re-sends."""
+    from .pipeline import _definitive_refusal
+    state = REJECTED if _definitive_refusal(exc) else SUBMIT_UNKNOWN
+    conn.execute(
+        "INSERT INTO trades (signal_id, client_order_id, ticker, side, contracts, price_usd, units, "
+        "strategy_id, category, status, entry_reason, placed_at, kalshi_order_id, source) "
+        "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        (c["signal_id"], coid, ticker, evd["side"], plan["contracts"], plan["limit_price_usd"],
+         evd["sizing"]["units"], STRATEGY_ID, categorize(ticker, cfg), legacy_status(state),
+         f"{state}: {exc}", time.time(), None, "kalshi_demo"))
+    conn.commit()
+    row = conn.execute("SELECT id FROM trades WHERE client_order_id=? ORDER BY id DESC LIMIT 1",
+                       (coid,)).fetchone()
+    record_transition(conn, row[0], state, source="cycle_submit_error", detail=f"{ticker}: {exc}")
 
 def categorize(ticker: str, cfg: Config) -> str:
     """Canonical categorize_series plus glued-prefix hints (KXTEMPMIAH...)."""
@@ -572,6 +602,8 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
                             count=plan["contracts"],
                             yes_price_cents=plan["limit_cents"], client_order_id=coid)
                         oid = (resp.get("order") or {}).get("order_id", "")
+                        if not oid:
+                            raise ValueError("demo order response did not include an order_id")
                         conn.execute(
                             """INSERT INTO trades (signal_id, client_order_id, ticker, side,
                                contracts, price_usd, units, strategy_id, category, status,
@@ -585,8 +617,10 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
                              f"seconds_to_close={seconds_to_close(c.get('close_time'), now_ts)}",
                              now_ts, oid, "kalshi_demo"))
                         conn.commit()
+                        _record_order_state(conn, ticker, coid, RESTING, "cycle_submit")
                         summary["orders_placed"] += 1
                     except Exception as exc:  # noqa: BLE001
+                        _record_failed_submit(conn, c, evd, plan, coid, ticker, exc, cfg)
                         summary["errors"].append(f"order {ticker}: {exc}")
             else:
                 summary["rejections"].append({"ticker": ticker,
