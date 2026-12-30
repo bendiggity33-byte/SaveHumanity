@@ -35,6 +35,40 @@ def was_order_sent(trade) -> bool:
     return trade["placed_at"] is not None
 
 
+
+
+def _settlement_exists(conn, trade_id) -> bool:
+    """True when a settlement row already exists for this trade.
+
+    Duplicate settlements double-counted PnL in every downstream report.
+    Schema v2 also enforces this with a partial unique index; this guard
+    keeps pre-v2 DBs (and the append_entry ledger write) safe regardless.
+    """
+    if trade_id is None:
+        return False
+    return conn.execute(
+        "SELECT 1 FROM settlements WHERE trade_id=? LIMIT 1", (trade_id,)).fetchone() is not None
+
+
+def _taker_fee_estimate(price, contracts) -> float:
+    """Estimated entry taker fee (published schedule) for a settled trade.
+
+    Recorded alongside gross PnL in trades.fees_usd so reports can show
+    gross AND fee-estimated-net instead of presenting gross as net. The
+    maker/taker basis at fill time is unknown without fill records
+    (order_fills, schema v2); this is labelled an estimate wherever used.
+    """
+    try:
+        from .kalshi_fees__sh22b68fa5 import taker_fee_usd
+        return float(taker_fee_usd(round(float(price), 4), int(contracts)))
+    except Exception:
+        return 0.0
+
+
+def _has_fees_column(conn) -> bool:
+    return "fees_usd" in {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
+
+
 def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
     """Settle every open trade whose game has a verified final."""
     now_ts = time.time() if now_ts is None else now_ts
@@ -73,16 +107,29 @@ def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
         won = _side_won(t, g, conn=conn)
         if won is None:
             continue
+        if _settlement_exists(conn, t["id"]):
+            continue  # duplicate settlement prevented (schema v2 also enforces)
         contracts = int(t["contracts"] or 0)
         price = float(t["price_usd"] or 0)
-        # payout: $1/contract if won; cost basis = price*contracts
+        # payout: $1/contract if won; cost basis = price*contracts.
+        # pnl_usd stays GROSS (the frozen settlement convention); the
+        # estimated taker fee is recorded in fees_usd so net economics are
+        # never hidden (see trade_accounting.actual_demo_accounting).
         pnl = ((1.0 - price) * contracts) if won else (-price * contracts)
         outcome = "win" if won else "loss"
-        conn.execute("UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
-                     "exit_reason=? WHERE id=?",
-                     (now_ts, outcome, round(pnl, 2),
-                      f"settled from verified final {g['away_team']} {g['away_score']} @ {g['home_team']} {g['home_score']}",
-                      t["id"]))
+        fee_usd = _taker_fee_estimate(price, contracts)
+        if _has_fees_column(conn):
+            conn.execute("UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
+                         "fees_usd=?, exit_reason=? WHERE id=?",
+                         (now_ts, outcome, round(pnl, 2), round(fee_usd, 4),
+                          f"settled from verified final {g['away_team']} {g['away_score']} @ {g['home_team']} {g['home_score']}",
+                          t["id"]))
+        else:
+            conn.execute("UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
+                         "exit_reason=? WHERE id=?",
+                         (now_ts, outcome, round(pnl, 2),
+                          f"settled from verified final {g['away_team']} {g['away_score']} @ {g['home_team']} {g['home_score']}",
+                          t["id"]))
         conn.execute("INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) "
                      "VALUES(?,?,?,?,?,?)",
                      (t["id"], game_id, now_ts, g["source"], outcome, round(pnl, 2)))
@@ -216,7 +263,7 @@ def reconcile_resolved_markets(conn, *, settle_weather: bool = False,
         if (settle_weather and is_wx and t["status"] in OPEN_TRADE_STATUSES
                 and was_order_sent(t) and wx_eval is not None):
             wx_res = "yes" if wx_eval["outcome_yes"] else "no"
-            if wx_res == res:
+            if wx_res == res and not _settlement_exists(conn, t["id"]):
                 outcome = "win" if won else "loss"
                 conn.execute(
                     "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, exit_reason=? WHERE id=?",

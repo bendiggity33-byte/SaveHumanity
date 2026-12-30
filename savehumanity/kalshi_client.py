@@ -380,6 +380,22 @@ class KalshiClient:
     def get_orders(self, *, status="resting") -> dict:
         return self.request("GET", f"/portfolio/orders?status={status}")
 
+    def get_fills(self, *, limit=100, cursor=None, ticker=None) -> dict:
+        """Read-only confirmed-fill list (2026-12-30).
+
+        Until now nothing in the canonical client could read fills, so the
+        DB recorded order LIMIT prices as if they were fill prices and
+        resting/executed statuses were indistinguishable from proven
+        fills. This is a signed GET on the read host (request() routing);
+        it places no orders.
+        """
+        q = f"?limit={limit}"
+        if cursor:
+            q += f"&cursor={cursor}"
+        if ticker:
+            q += f"&ticker={ticker}"
+        return self.request("GET", f"/portfolio/fills{q}")
+
     # CreateOrder V2 book-side mapping (verified against the official Kalshi
     # API docs, 2026-12-25 session sh98297a21): the legacy
     # POST /portfolio/orders endpoint (action/side/count/yes_price cents) was

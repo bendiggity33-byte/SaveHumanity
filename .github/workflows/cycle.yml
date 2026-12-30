@@ -1,3 +1,4 @@
+# Priority-7 safety hold (2026-12-30, session arena/f0b5f8d9): `-X ours`
 name: SH2 24-7 Tracking & Demo Trading Cycle
 # Runs every 15 minutes around the clock (GitHub scheduled workflows run from
 # the DEFAULT branch only - merge arena branch to main to activate cron).
@@ -13,7 +14,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: sh2-cycle
+  group: savehumanity-write
   cancel-in-progress: false
 jobs:
   cycle:
@@ -52,7 +53,7 @@ jobs:
           if git push; then echo "pushed"; else
             for attempt in 1 2 3 4 5; do
               sleep 10
-              git pull --no-rebase --no-edit -X ours origin "${GITHUB_REF_NAME}" || true
+              git pull --no-rebase --no-edit origin "${GITHUB_REF_NAME}" || true
               git push && break || echo "push retry $attempt failed"
             done
           fi

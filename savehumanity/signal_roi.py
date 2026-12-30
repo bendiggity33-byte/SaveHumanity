@@ -343,36 +343,81 @@ def category_readiness(conn) -> list[dict]:
     return sorted(out.values(), key=lambda c: (-c["settled_markets"], c["category"]))
 
 
-def calibration(rows: list[dict]) -> dict:
-    """Did the model beat the price? Model vs market vs what actually happened.
+def _independent_prob(row: dict):
+    """The market-free probability for a resolved row, or None.
 
-    ``edge_vs_market`` is the honest bottom line: realized win rate minus the
-    mean market-implied probability at signal time. Positive means the model
-    found real disagreement with the price and was right about it.
+    2026-12-30 fix: legacy ``model_prob`` stored the MARKET-ANCHORED BLEND,
+    so scoring it against the market compared the market partly to itself
+    (the old "model beats market" Brier claim was circular). Schema v2
+    stores independent / estimator A / blend separately; prefer those.
+    Rows that were never decomposed (prob_kind empty / legacy_mark*)
+    contribute nothing to the independent score and are counted, not
+    silently blended.
     """
-    usable = [r for r in rows if r.get("model_prob") is not None and r.get("won") is not None]
+    kind = str(row.get("prob_kind") or "")
+    if row.get("independent_model_prob") is not None:
+        return float(row["independent_model_prob"])
+    if row.get("estimator_a_prob") is not None:
+        return float(row["estimator_a_prob"])
+    if kind == "prop_identity" and row.get("model_prob") is not None:
+        return float(row["model_prob"])
+    return None
+
+
+def calibration(rows: list[dict]) -> dict:
+    """Did the INDEPENDENT model beat the price? (2026-12-30: was circular.)
+
+    Scores only rows with a market-free probability (independent_model_prob
+    / estimator_a_prob / prop_identity). Legacy blended rows are reported
+    separately under ``blended_*`` for continuity and are NOT the model.
+    ``edge_vs_market`` is realized win rate minus the mean market-implied
+    probability on the SAME paired rows.
+    """
+    paired_rows = [r for r in rows
+                   if _independent_prob(r) is not None and r.get("won") is not None
+                   and r.get("market_prob") is not None]
+    usable = paired_rows
+    if not usable:
+        n_blended = sum(1 for r in rows if r.get("model_prob") is not None)
+        return {"n": 0, "n_blended_not_independent": n_blended,
+                "mean_model_prob": None, "mean_market_prob": None,
+                "realized_win_rate": None, "brier_model": None, "brier_market": None,
+                "logloss_model": None, "logloss_market": None, "edge_vs_market": None,
+                "model_beat_market": None,
+                "brier_blended_legacy": None,
+                "note": "no market-free probability on any resolved row; "
+                        "legacy model_prob was the market-anchored blend and "
+                        "is not scored as the model"}
     if not usable:
         return {"n": 0, "mean_model_prob": None, "mean_market_prob": None,
                 "realized_win_rate": None, "brier_model": None, "brier_market": None,
                 "logloss_model": None, "logloss_market": None, "edge_vs_market": None,
                 "model_beat_market": None}
     ys = [1.0 if r["won"] else 0.0 for r in usable]
+    indep = [_independent_prob(r) for r in usable]
     mp = [min(0.999, max(0.001, float(r["market_prob"]))) if r.get("market_prob") is not None
           else None for r in usable]
-    paired = [(float(r["model_prob"]), m, y) for r, m, y in zip(usable, mp, ys)
-              if m is not None]
+    paired = [(p, m, y) for p, m, y in zip(indep, mp, ys) if m is not None]
     n = len(usable)
-    mean_model = sum(float(r["model_prob"]) for r in usable) / n
+    mean_model = sum(p for p in indep) / n
     realized = sum(ys) / n
-    brier_model = sum((float(r["model_prob"]) - y) ** 2 for r, y in zip(usable, ys)) / n
-    ll_model = -sum(y * math.log(min(0.999, max(0.001, float(r["model_prob"]))))
-                    + (1 - y) * math.log(1 - min(0.999, max(0.001, float(r["model_prob"]))))
-                    for r, y in zip(usable, ys)) / n
+    brier_model = sum((p - y) ** 2 for p, y in zip(indep, ys)) / n
+    ll_model = -sum(y * math.log(min(0.999, max(0.001, float(p))))
+                    + (1 - y) * math.log(1 - min(0.999, max(0.001, float(p))))
+                    for p, y in zip(indep, ys)) / n
+    # Legacy blend score, reported for continuity only -- NOT the model.
+    blended_rows = [r for r in rows if r.get("model_prob") is not None
+                    and r.get("won") is not None]
+    brier_blended = (round(sum((float(r["model_prob"]) - (1.0 if r["won"] else 0.0)) ** 2
+                               for r in blended_rows) / len(blended_rows), 4)
+                     if blended_rows else None)
     out = {"n": n, "mean_model_prob": round(mean_model, 4),
            "mean_market_prob": None, "realized_win_rate": round(realized, 4),
            "brier_model": round(brier_model, 4), "brier_market": None,
            "logloss_model": round(ll_model, 4), "logloss_market": None,
-           "edge_vs_market": None, "model_beat_market": None}
+           "edge_vs_market": None, "model_beat_market": None,
+           "brier_blended_legacy": brier_blended,
+           "n_blended_not_independent": len(blended_rows) - n}
     if not paired:
         return out
     k = len(paired)

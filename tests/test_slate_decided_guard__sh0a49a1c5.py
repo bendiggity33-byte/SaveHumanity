@@ -245,8 +245,12 @@ def test_slate_strategy_is_a_new_preregistered_id_and_v1_is_frozen_history():
 
 
 def _forced_bet_cfg():
+    # max_model_market_gap widened: EDGE_VS_MARKET now measures the
+    # INDEPENDENT edge (2026-12-30), and this fixture's independent gap
+    # is legitimately above the 0.20 production sanity cap.
     cfg = _cfg(min_ev_per_contract_usd=0.0, min_edge_prob=0.0,
-               max_estimator_disagreement=0.99, max_market_spread_usd=0.5)
+               max_estimator_disagreement=0.99, max_market_spread_usd=0.5,
+               max_model_market_gap=0.99)
     return cfg
 
 

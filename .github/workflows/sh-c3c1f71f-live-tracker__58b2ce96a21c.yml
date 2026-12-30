@@ -1,3 +1,4 @@
+# Priority-7 safety hold (2026-12-30, session arena/f0b5f8d9): `-X ours`
 name: sh-c3c1f71f live tracker (price x time, jumps, settlement)
 # 24/7 tracking: every 15 minutes records price (USD cents) and epoch time
 # for every open tracked market, detects >= $0.10 jumps (news links for
@@ -10,6 +11,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
 
 jobs:
   track:
@@ -46,7 +51,7 @@ jobs:
           if git push; then echo "pushed"; else
             for attempt in 1 2 3 4 5; do
               sleep 10
-              git pull --no-rebase --no-edit -X ours origin "${GITHUB_REF_NAME}" || true
+              git pull --no-rebase --no-edit origin "${GITHUB_REF_NAME}" || true
               git push && break || echo "push retry $attempt failed"
             done
           fi

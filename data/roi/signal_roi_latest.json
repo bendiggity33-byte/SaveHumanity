@@ -226,13 +226,13 @@
       "price_ticks": 71276
     },
     "opened": "read-only (mode=ro)",
-    "path": "/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db",
-    "sha256": "a831d04885894e46a8997da6d400a35683bbedbdf9dbcc4332b1bb5a6da47d29"
+    "path": "/home/user/SaveHumanity/data/savehumanity.db",
+    "sha256": "ddaf573887c846227e0c762c2120ede7ccf5a555b88f5887907453ceb28f442c"
   },
   "exclusions": {
     "synthetic fixture ticker (-SEED-); never settles": 128
   },
-  "finals_db_used": "/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.sqlite3",
+  "finals_db_used": "/home/user/SaveHumanity/data/savehumanity.sqlite3",
   "gate_diagnostics": [
     {
       "failed": {
@@ -705,7 +705,7 @@
       "roi_edge_when_passed": null
     }
   ],
-  "generated_at": "2026-12-30T06:38:55Z",
+  "generated_at": "2026-12-30T06:52:44Z",
   "headline": "Across 63 signals with a verified outcome, one contract each held to settlement lost **$1.65** on **$32.65** staked \u2014 ROI **-5.1%** (win rate 49.2%, p=0.653766). No strategy has both \u226530 settled signals and a positive, statistically significant ROI \u2014 so there is no defensible \"best strategy\" yet, only directional hints ranked below. 160 more signal(s) are pending settlement and will enter this ranking automatically.",
   "method": {
     "metric": "1 contract at the recorded signal price, held to verified settlement, net of the published Kalshi taker fee",
@@ -3329,13 +3329,6 @@
       "status": "PROPOSED (nothing changed)"
     },
     {
-      "evidence_strength": "strong",
-      "finding": "The model beats the market on Brier (0.2069 vs 0.2121) and log-loss (0.6041 vs 0.6089), yet net ROI is -5.1%.",
-      "proposal": "Test an entry rule that pays no more than the model's fair value (limit below the ask) instead of crossing the spread; measure with the same 1-contract metric before changing any pre-registration.",
-      "rule": "edge_eaten_by_cost",
-      "status": "PROPOSED (nothing changed)"
-    },
-    {
       "evidence_strength": "directional",
       "finding": "`risk_limits` shows a +44.2 pt ROI edge across 12 passes / 51 fails.",
       "proposal": "Keep `risk_limits` as a hard requirement and re-measure at n>=100; if the edge survives, tighten its threshold under a new strategy id.",
@@ -3409,7 +3402,7 @@
   "reproduce": {
     "command": "python3 -m savehumanity.signal_roi --verify",
     "input_fingerprint": "935eb82c83516a5ab3fcc7d8593bbb61e4c6c122312524d348cb9793394af2ba",
-    "result_fingerprint": "21c2dc8ea498d416dfcd902448f0b2422dfc35a0aa18f81f4335a601de9d920d"
+    "result_fingerprint": "ce06d96ff2a7cf5a8c0c50674e90a31fe7fce395c53e0412dea6f7f85b907610"
   },
   "resolution_sources": [
     "resolutions",
@@ -3418,15 +3411,17 @@
   "totals": {
     "avg_entry_price": 0.5032,
     "calibration": {
+      "brier_blended_legacy": 0.2069,
       "brier_market": 0.2121,
-      "brier_model": 0.2069,
+      "brier_model": 0.2208,
       "edge_vs_market": 0.0108,
       "logloss_market": 0.6089,
-      "logloss_model": 0.6041,
+      "logloss_model": 0.6335,
       "mean_market_prob": 0.4813,
-      "mean_model_prob": 0.4905,
-      "model_beat_market": true,
+      "mean_model_prob": 0.4997,
+      "model_beat_market": false,
       "n": 63,
+      "n_blended_not_independent": 0,
       "realized_win_rate": 0.4921
     },
     "category_coverage": [

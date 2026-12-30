@@ -29,7 +29,7 @@ from .estimators import (estimator_a, estimator_c_winpct_logit,
                           luck_zscore, rest_profile, three_way_disagreement)
 from .ledger import append_entry, publish_pick_hash, verify_chain
 from .market_slate import SLATE_SOURCE
-from .simulation import blend_with_market, simulate_game
+from .simulation import blend_with_market, event_seed, simulate_game
 from .staking import (client_order_id, confidence_tier_units,
                       ev_per_contract, kelly_fraction, order_plan)
 from .sports_data import load_arena_coords, load_seed_slate, seed_into_db, arena_travel_miles
@@ -461,7 +461,12 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
         exp_margin_a=est_a["expected_home_margin"], injuries=injuries,
         home_rest=home_rest, away_rest=away_rest,
         home_travel_miles=home_travel, away_travel_miles=away_travel,
-        n_sims=cfg.n_simulations, seed=cfg.rng_seed, pace_sd=cfg.pace_sd,
+        # Per-event seed (2026-12-30): the global cfg seed made every game's
+        # Monte Carlo draw from the same RNG stream. event_seed is a
+        # deterministic hash of (base seed, game_id) — reproducible per
+        # event, independent across events.
+        n_sims=cfg.n_simulations, seed=event_seed(cfg.rng_seed, game["game_id"]),
+        pace_sd=cfg.pace_sd,
         prop_lines=prop_lines, parlay_leg_ids=parlay_leg_ids)
 
     # Select a moneyline without ever treating an away-YES price as P(home).
@@ -535,12 +540,21 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
     home_market_p = None
     if market_p is not None:
         home_market_p = market_p if is_home_market else 1.0 - market_p
+    # blended_model is the INDEPENDENT (pre-market) A+B mean on the home
+    # scale. final_prob is the market-anchored DECISION probability. They
+    # are stored separately from schema v2 on (probability_independence.py);
+    # pre-v2 rows stored only the blend in signals.model_prob, which made
+    # every downstream model-vs-market score circular.
     blended_model = 0.5 * (sim["estimator_a_home_win"] + sim["estimator_b_home_win"])
     blend = blend_with_market(blended_model, home_market_p, model_ll, market_ll)
     if moneyline_team is None or is_home_market:
         final_prob = blend["final_prob"]
+        independent_side_prob = blended_model
     else:
         final_prob = 1.0 - blend["final_prob"]
+        independent_side_prob = 1.0 - blended_model
+    def _to_side(p_home):
+        return p_home if (moneyline_team is None or is_home_market) else 1.0 - p_home
 
     # Estimator C (winpct-logit) logged for calibration research only; the
     # emitting A/B blend above is unchanged (sh_4b843912). three-way
@@ -562,7 +576,8 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
         summary["duplicate_simulations_skipped"] = summary.get("duplicate_simulations_skipped", 0) + 1
     else:
         conn.execute("INSERT INTO simulations(game_id,ts,estimator_a_home_win,estimator_b_home_win,estimator_c_home_win,disagreement,"
-                 "blended_home_win,market_home_win,final_home_win,n_sims,inj_swing,notes) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                 "blended_home_win,market_home_win,final_home_win,n_sims,inj_swing,notes,"
+                 "independent_model_home_win,market_anchored_home_win) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                  (game["game_id"], time.time(), sim["estimator_a_home_win"], sim["estimator_b_home_win"],
                   est_c["home_win_prob"],
                   sim["disagreement"], blended_model, home_market_p, blend["final_prob"], sim["n_sims"],
@@ -573,7 +588,9 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
                       "game_provenance_reasons": game_reasons,
                       "moneyline_yes_team": moneyline_team,
                        "injury_flow": sim.get("injury_flow"),
-                       "parlay_subset": sim.get("parlay_subset")})))
+                       "parlay_subset": sim.get("parlay_subset")}),
+                  # v2 explicit columns (same values, honest names)
+                  blended_model, blend["final_prob"]))
     conn.commit()
 
     z_home = abs(luck_zscore(home_stats, league))
@@ -590,6 +607,10 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
             conn, cfg, game=game, ticker=moneyline["ticker"],
             strategy_id="SH-STRAT-001-fullgame-dual-estimator-v2", side="yes",
             p_final=final_prob, market_p=market_p, price=float(price),
+            p_independent=independent_side_prob,
+            estimator_a_prob=_to_side(sim["estimator_a_home_win"]),
+            estimator_b_prob=_to_side(sim["estimator_b_home_win"]),
+            estimator_c_prob=_to_side(est_c["home_win_prob"]),
             disagreement=sim["disagreement"], luck_z=relied_z, n_sims=sim["n_sims"],
             mc_stderr=sim["mc_stderr"], injury_swing=sim["injury_swing_home_win"],
             relied_out=relied_out,
@@ -637,6 +658,7 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
         _emit_signal(
             conn, cfg, game=game, ticker=pm["ticker"], strategy_id="SH-STRAT-002-player-prop-edge-z-v2",
             side="yes", p_final=pinfo["prob"], market_p=float(p_price), price=float(p_price),
+            p_independent=pinfo["prob"],
             disagreement=sim["disagreement"], luck_z=relied_z, n_sims=sim["n_sims"],
             mc_stderr=sim["mc_stderr"], injury_swing=sim["injury_swing_home_win"],
             relied_out=relied_out,
@@ -678,15 +700,25 @@ def _num(s):
 def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_p, price,
                  disagreement, luck_z, n_sims, mc_stderr, injury_swing, relied_out,
                  spread, open_interest, freshness, provenance_ok, kalshi_client,
-                 summary, mode, sim, extra_reason=""):
+                 summary, mode, sim, extra_reason="",
+                 p_independent=None, estimator_a_prob=None, estimator_b_prob=None,
+                 estimator_c_prob=None):
+    # Probability independence (schema v2, 2026-12-30): p_final remains the
+    # market-anchored DECISION probability used for EV/staking/gates (the
+    # frozen betting rule is unchanged), but signals.model_prob now stores
+    # the INDEPENDENT model probability and blended_prob stores p_final.
+    # Pre-v2 rows stored the blend in model_prob; see
+    # probability_independence.reconstruct_legacy_components.
+    stored_model_prob = p_final if p_independent is None else float(p_independent)
+    blended_prob = float(p_final)
     # Idempotency (sh292edc48, Issue #275; merged round 2 by sh_4b843912):
     # identical re-emissions inside the market-SLA window (same
     # ticker/strategy/side/model/price) inflate per-signal statistics.
     # Skip them; genuine re-evaluations after the window still emit.
     _dup_sig = conn.execute(
         "SELECT id FROM signals WHERE ticker=? AND strategy_id=? AND side=? "
-        "AND abs(model_prob-?)<1e-9 AND abs(price_usd-?)<1e-9 AND ts>=? ORDER BY id DESC LIMIT 1",
-        (ticker, strategy_id, side, p_final, price,
+        "AND abs(model_prob-?)<1e-9 AND abs(blended_prob-?)<1e-9 AND abs(price_usd-?)<1e-9 AND ts>=? ORDER BY id DESC LIMIT 1",
+        (ticker, strategy_id, side, stored_model_prob, blended_prob, price,
          time.time() - float(getattr(cfg, "sla_market_h", 1.0)) * 3600.0)).fetchone()
     if _dup_sig is not None:
         summary["duplicate_signals_skipped"] = summary.get("duplicate_signals_skipped", 0) + 1
@@ -733,10 +765,18 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
     reason = (dec["reason"] + f"; EV=${ev:.3f}/contract; tier={stake['tier']} {stake['reason']}; "
               f"kelly={kelly_fraction(p_final, price):.3f}. " + extra_reason +
               (f" {stake['kelly_flag']}." if stake.get("kelly_flag") else ""))
+    if p_independent is not None and abs(float(p_independent) - float(p_final)) > 1e-12:
+        reason += (f"; independent_model={float(p_independent):.4f} "
+                   f"market_anchored_blend={float(p_final):.4f} (decision prob)")
     cur = conn.execute("INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
-                       "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                       (time.time(), game["game_id"], ticker, strategy_id, side, p_final, market_p,
-                        price, ev, units, dec["decision"], reason, time.time()))
+                       "ev_per_contract,units,decision,decision_reason,created_at,"
+                       "independent_model_prob,blended_prob,estimator_a_prob,estimator_b_prob,"
+                       "estimator_c_prob,prob_kind) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       (time.time(), game["game_id"], ticker, strategy_id, side, stored_model_prob, market_p,
+                        price, ev, units, dec["decision"], reason, time.time(),
+                        float(p_independent) if p_independent is not None else None,
+                        blended_prob, estimator_a_prob, estimator_b_prob, estimator_c_prob,
+                        "emitted_v2" if p_independent is not None else "legacy_undecomposed"))
     sid = cur.lastrowid
     for g in gates:
         conn.execute("INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail) VALUES(?,?,?,?,?)",
@@ -744,7 +784,8 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
     conn.commit()
     summary["signals"] += 1
     pick = {"signal_id": sid, "ticker": ticker, "game_id": game["game_id"], "strategy_id": strategy_id,
-            "side": side, "price_usd": price, "model_prob": round(p_final, 4),
+            "side": side, "price_usd": price, "model_prob": round(stored_model_prob, 4),
+            "blended_prob": round(blended_prob, 4),
             "decision": dec["decision"], "gates_passed": dec["n_pass"]}
     publish_pick_hash(conn, pick)  # hashed BEFORE tip (signal created pre-game)
 
@@ -873,21 +914,87 @@ def _record_price_ticks(conn, kalshi_client, summary):
 
 
 def _oos_evaluation(conn, cfg):
-    """Build OOS predictions from settled/simulated-vs-final history."""
-    preds = []
-    # p_model = simulations.blended_home_win (pre-market blend of estimators
-    # A+B). Using signals.model_prob here would be circular: it is already
-    # the market-anchored final prob, so "model vs market" log-loss would
-    # partly compare the market to itself (fixed session sh76c8e7e5).
-    for s in rows(conn, """SELECT sim.blended_home_win AS p_model, sim.market_home_win AS p_market,
-                                  g.home_score, g.away_score
-                            FROM simulations sim JOIN games g ON g.game_id=sim.game_id
-                            WHERE g.status='final' AND g.verified=1
-                              AND sim.blended_home_win IS NOT NULL AND sim.market_home_win IS NOT NULL"""):
-        y = 1 if s["home_score"] > s["away_score"] else 0
-        preds.append({"p_model": s["p_model"], "p_market": s["p_market"], "y": y})
-    return evaluate_predictions(preds)
+    """Build OOS predictions from settled/simulated-vs-final history.
 
+    Independence + leakage discipline (2026-12-30):
+    * p_model is the INDEPENDENT pre-market estimator mean
+      (simulations.independent_model_home_win, i.e. legacy
+      blended_home_win) — never signals.model_prob and never the
+      market-anchored final. The market-anchored blend is scored
+      separately and labelled as such.
+    * ONE prediction per game: the latest simulation strictly before tip
+      (tip_time when parseable, else end-of-date UTC). Repeated sims of
+      the same game are one event, not twelve independent observations;
+      the old scorer counted every sim row, inflating n and significance.
+    * Sims at/after tip are leakage for a pre-game forecast and excluded.
+    * Only verified finals score (unchanged): on the canonical DB that is
+      currently ZERO games, so this returns n=0 and callers fall back to
+      equal blend weights — reported, never silently "calibrated".
+    """
+    from datetime import datetime, timezone
+    def _tip_epoch(g):
+        for raw in (g.get("tip_time"), g.get("date")):
+            if not raw:
+                continue
+            try:
+                dt = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+                if raw == g.get("date"):  # date-only: use END of that UTC day
+                    from datetime import timedelta
+                    dt = dt + timedelta(days=1)
+            return dt.timestamp()
+        return None
+    sim_cols = {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}
+    indep_col = ("independent_model_home_win" if "independent_model_home_win" in sim_cols
+                 else "blended_home_win")
+    by_game: dict[str, dict] = {}
+    for g in rows(conn, "SELECT * FROM games WHERE status='final' AND verified=1"):
+        by_game[g["game_id"]] = g
+    if not by_game:
+        out = evaluate_predictions([])
+        out.update({"n_events": 0, "n_simulations_seen": 0,
+                    "n_excluded_at_or_after_tip": 0,
+                    "note": "no verified finals in DB: OOS blend weights uncalibrated"})
+        return out
+    placeholders = ",".join("?" * len(by_game))
+    sim_rows = rows(conn, f"SELECT sim.*, g.home_score, g.away_score, g.tip_time, g.date "
+                          f"FROM simulations sim JOIN games g ON g.game_id=sim.game_id "
+                          f"WHERE g.game_id IN ({placeholders}) ORDER BY sim.ts",
+                    tuple(by_game))
+    chosen: dict[str, dict] = {}
+    excluded_after_tip = 0
+    for s in sim_rows:
+        # Rows written by pre-v2 code (or legacy inserts) may carry only the
+        # legacy blended_home_win; it IS the independent A+B mean.
+        if s.get(indep_col) is None and s.get("blended_home_win") is not None:
+            s = {**s, indep_col: s["blended_home_win"]}
+        if s.get(indep_col) is None or s.get("market_home_win") is None:
+            continue
+        tip = _tip_epoch(s)
+        if tip is not None and s.get("ts") is not None and float(s["ts"]) >= tip:
+            excluded_after_tip += 1
+            continue
+        chosen[s["game_id"]] = s  # rows ordered by ts: latest pre-tip wins
+    preds = []
+    for gid, s in chosen.items():
+        y = 1 if s["home_score"] > s["away_score"] else 0
+        preds.append({"p_model": s[indep_col], "p_market": s["market_home_win"],
+                      "p_blended": s.get("market_anchored_home_win") or s.get("final_home_win"),
+                      "y": y})
+    out = evaluate_predictions(preds)
+    out["n_events"] = len(preds)
+    out["n_simulations_seen"] = len(sim_rows)
+    out["n_excluded_at_or_after_tip"] = excluded_after_tip
+    if preds:
+        from .probability_independence import score_source
+        out["blended_scores"] = score_source(
+            [(float(pr["p_blended"]), pr["y"]) for pr in preds if pr.get("p_blended") is not None])
+        out["note"] = ("one pre-tip prediction per verified-final game; "
+                       "p_model is INDEPENDENT (pre-market), p_blended is market-anchored")
+    return out
 
 def _client_from_env(summary, conn):
     import os

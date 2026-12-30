@@ -201,13 +201,31 @@ def signal_strategies(conn) -> list[dict]:
 # 3. Calibration
 # ---------------------------------------------------------------------------
 def calibration(conn) -> dict:
-    """Predicted (side prob) vs realised win for settled trades joined to signals."""
+    """Predicted (side prob) vs realised win for settled trades joined to signals.
+
+    2026-12-30 fix: the probability scored is the INDEPENDENT one
+    (``independent_model_prob`` / ``estimator_a_prob`` / prop_identity),
+    never the legacy market-anchored blend stored in ``model_prob``.
+    Trades whose signal has no market-free probability are counted under
+    ``n_blended_excluded`` instead of being scored circularly.
+    """
+    have_v2 = any(r[1] == "independent_model_prob"
+                  for r in conn.execute("PRAGMA table_info(signals)"))
+    prob_expr = ("COALESCE(s.independent_model_prob, s.estimator_a_prob)"
+                 if have_v2 else "NULL")
     pairs = []
-    for t in _rows(conn, "SELECT s.model_prob, s.side, t.outcome FROM trades t "
+    n_blended = 0
+    for t in _rows(conn, f"SELECT {prob_expr} AS p_indep, s.model_prob, s.side,"
+                         " s.prob_kind, t.outcome FROM trades t "
                          "JOIN signals s ON s.id = t.signal_id "
-                         "WHERE t.status='settled' AND t.outcome IN ('win','loss') "
-                         "AND s.model_prob IS NOT NULL"):
-        pairs.append((t["model_prob"], 1 if t["outcome"] == "win" else 0))
+                         "WHERE t.status='settled' AND t.outcome IN ('win','loss')"):
+        p = t["p_indep"]
+        if p is None and (t.get("prob_kind") or "") == "prop_identity":
+            p = t["model_prob"]
+        if p is None:
+            n_blended += 1
+            continue
+        pairs.append((float(p), 1 if t["outcome"] == "win" else 0))
     if not pairs:
         return {"n": 0, "status": "INSUFFICIENT_DATA",
                 "note": "No settled trades with linked model probabilities yet; "
@@ -224,7 +242,8 @@ def calibration(conn) -> dict:
         bins.append({"bin": f"{lo:.1f}-{hi:.1f}", "n": len(cell),
                      "mean_predicted": round(statistics.fmean(p for p, _ in cell), 4) if cell else None,
                      "realised_rate": round(statistics.fmean(y for _, y in cell), 4) if cell else None})
-    return {"n": len(pairs), "status": "OK", "log_loss": round(ll, 4),
+    return {"n": len(pairs), "n_blended_excluded": n_blended, "status": "OK",
+            "log_loss": round(ll, 4),
             "brier": round(brier, 4), "bins": bins,
             "mean_predicted": round(statistics.fmean(p for p, _ in pairs), 4),
             "mean_realised": round(statistics.fmean(y for _, y in pairs), 4)}

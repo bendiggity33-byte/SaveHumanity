@@ -1,0 +1,1147 @@
+{
+ "ablation_at_k8": [
+  {
+   "drop_from_roster_research_only": {
+    "n": 12,
+    "n_unique_events": 12,
+    "pnl_net_usd": 1.2726,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.3414,
+    "stake_usd": 3.7274,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4167,
+    "wins": 5
+   },
+   "gate": "agreement",
+   "is_hard_gate": false,
+   "require_on_top_of_k8": {
+    "n": 2,
+    "n_unique_events": 2,
+    "pnl_net_usd": 0.207,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.261,
+    "stake_usd": 0.793,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.5,
+    "wins": 1
+   }
+  },
+  {
+   "drop_from_roster_research_only": {
+    "n": 12,
+    "n_unique_events": 12,
+    "pnl_net_usd": 1.2726,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.3414,
+    "stake_usd": 3.7274,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4167,
+    "wins": 5
+   },
+   "gate": "concentration",
+   "is_hard_gate": false,
+   "require_on_top_of_k8": {
+    "n": 12,
+    "n_unique_events": 12,
+    "pnl_net_usd": 1.2726,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.3414,
+    "stake_usd": 3.7274,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4167,
+    "wins": 5
+   }
+  },
+  {
+   "drop_from_roster_research_only": {
+    "n": 12,
+    "n_unique_events": 12,
+    "pnl_net_usd": 1.2726,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.3414,
+    "stake_usd": 3.7274,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4167,
+    "wins": 5
+   },
+   "gate": "edge_ev",
+   "is_hard_gate": false,
+   "require_on_top_of_k8": {
+    "n": 12,
+    "n_unique_events": 12,
+    "pnl_net_usd": 1.2726,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.3414,
+    "stake_usd": 3.7274,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4167,
+    "wins": 5
+   }
+  },
+  {
+   "drop_from_roster_research_only": {
+    "n": 12,
+    "n_unique_events": 12,
+    "pnl_net_usd": 1.2726,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.3414,
+    "stake_usd": 3.7274,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4167,
+    "wins": 5
+   },
+   "gate": "edge_vs_market",
+   "is_hard_gate": false,
+   "require_on_top_of_k8": {
+    "n": 12,
+    "n_unique_events": 12,
+    "pnl_net_usd": 1.2726,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.3414,
+    "stake_usd": 3.7274,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4167,
+    "wins": 5
+   }
+  },
+  {
+   "drop_from_roster_research_only": {
+    "n": 12,
+    "n_unique_events": 12,
+    "pnl_net_usd": 1.2726,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.3414,
+    "stake_usd": 3.7274,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4167,
+    "wins": 5
+   },
+   "gate": "event_integrity",
+   "is_hard_gate": false,
+   "require_on_top_of_k8": {
+    "n": 12,
+    "n_unique_events": 12,
+    "pnl_net_usd": 1.2726,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.3414,
+    "stake_usd": 3.7274,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4167,
+    "wins": 5
+   }
+  },
+  {
+   "drop_from_roster_research_only": {
+    "n": 12,
+    "n_unique_events": 12,
+    "pnl_net_usd": 1.2726,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.3414,
+    "stake_usd": 3.7274,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4167,
+    "wins": 5
+   },
+   "gate": "freshness",
+   "is_hard_gate": false,
+   "require_on_top_of_k8": {
+    "n": 12,
+    "n_unique_events": 12,
+    "pnl_net_usd": 1.2726,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.3414,
+    "stake_usd": 3.7274,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4167,
+    "wins": 5
+   }
+  },
+  {
+   "drop_from_roster_research_only": {
+    "n": 12,
+    "n_unique_events": 12,
+    "pnl_net_usd": 1.2726,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.3414,
+    "stake_usd": 3.7274,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4167,
+    "wins": 5
+   },
+   "gate": "liquidity",
+   "is_hard_gate": false,
+   "require_on_top_of_k8": {
+    "n": 9,
+    "n_unique_events": 9,
+    "pnl_net_usd": 1.2371,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.4478,
+    "stake_usd": 2.7629,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4444,
+    "wins": 4
+   }
+  },
+  {
+   "drop_from_roster_research_only": {
+    "n": 12,
+    "n_unique_events": 12,
+    "pnl_net_usd": 1.2726,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.3414,
+    "stake_usd": 3.7274,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4167,
+    "wins": 5
+   },
+   "gate": "provenance",
+   "is_hard_gate": true,
+   "require_on_top_of_k8": {
+    "n": 12,
+    "n_unique_events": 12,
+    "pnl_net_usd": 1.2726,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.3414,
+    "stake_usd": 3.7274,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4167,
+    "wins": 5
+   }
+  },
+  {
+   "drop_from_roster_research_only": {
+    "n": 53,
+    "n_unique_events": 16,
+    "pnl_net_usd": -2.1067,
+    "roi_cluster_ci95": null,
+    "roi_net": -0.0807,
+    "stake_usd": 26.1067,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4528,
+    "wins": 24
+   },
+   "gate": "risk_limits",
+   "is_hard_gate": true,
+   "require_on_top_of_k8": {
+    "n": 12,
+    "n_unique_events": 12,
+    "pnl_net_usd": 1.2726,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.3414,
+    "stake_usd": 3.7274,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4167,
+    "wins": 5
+   }
+  },
+  {
+   "drop_from_roster_research_only": {
+    "n": 12,
+    "n_unique_events": 12,
+    "pnl_net_usd": 1.2726,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.3414,
+    "stake_usd": 3.7274,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4167,
+    "wins": 5
+   },
+   "gate": "sample_mc",
+   "is_hard_gate": false,
+   "require_on_top_of_k8": {
+    "n": 11,
+    "n_unique_events": 11,
+    "pnl_net_usd": 0.6386,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.19,
+    "stake_usd": 3.3614,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.3636,
+    "wins": 4
+   }
+  }
+ ],
+ "breakdown_at_k8_by_category": [
+  {
+   "group": "NBA",
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_cluster_ci95": null,
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4167,
+   "wins": 5
+  }
+ ],
+ "breakdown_at_k8_by_price_band": [
+  {
+   "group": "$0.10-0.30",
+   "n": 5,
+   "n_unique_events": 5,
+   "pnl_net_usd": -0.3777,
+   "roi_cluster_ci95": null,
+   "roi_net": -0.2742,
+   "stake_usd": 1.3777,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.2,
+   "wins": 1
+  },
+  {
+   "group": "$0.30-0.50",
+   "n": 6,
+   "n_unique_events": 6,
+   "pnl_net_usd": 1.6717,
+   "roi_cluster_ci95": null,
+   "roi_net": 0.718,
+   "stake_usd": 2.3283,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.6667,
+   "wins": 4
+  },
+  {
+   "group": "<$0.10",
+   "n": 1,
+   "n_unique_events": 1,
+   "pnl_net_usd": -0.0214,
+   "roi_cluster_ci95": null,
+   "roi_net": -1.0,
+   "stake_usd": 0.0214,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.0,
+   "wins": 0
+  }
+ ],
+ "breakdown_at_k8_by_strategy": [
+  {
+   "group": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+   "n": 11,
+   "n_unique_events": 11,
+   "pnl_net_usd": 0.6386,
+   "roi_cluster_ci95": null,
+   "roi_net": 0.19,
+   "stake_usd": 3.3614,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.3636,
+   "wins": 4
+  },
+  {
+   "group": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+   "n": 1,
+   "n_unique_events": 1,
+   "pnl_net_usd": 0.634,
+   "roi_cluster_ci95": null,
+   "roi_net": 1.7322,
+   "stake_usd": 0.366,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 1.0,
+   "wins": 1
+  }
+ ],
+ "caveats": [
+  "Recorded EDGE_EV/EDGE_VS_MARKET outcomes for legacy SH-STRAT-001/005 rows were computed from the market-blended probability; the independent-EV variant recomputes EDGE_EV from the reconstructed independent probability where one exists.",
+  "Gate pass/fail was recorded at signal time under the rules then in force; the tournament measures those recorded gates, it does not re-simulate signals that were never emitted.",
+  "Selecting the best k on this same settled sample would overfit; k is reported, not tuned. Any adopted change needs a fresh out-of-sample window.",
+  "Counterfactual PnL assumes a fill at the recorded price on every qualifying signal (no spread/slippage beyond the recorded ask, no unfilled orders). Actual demo-account results are reported separately by trade_accounting.",
+  "RISK_LIMITS passing is partly a selection effect (an authenticated execution-ready client existed that cycle), so its pass-vs-fail ROI gap must not be read as the causal value of the gate.",
+  "On the canonical DB the hard gates alone restrict the k sweep to a handful of rows; the no-hard sweep exists to measure the count effect, not as a candidate emitting configuration."
+ ],
+ "independent_ev_rows_known": 63,
+ "k_sweep_independent_ev_variant": [
+  {
+   "fraction": 0.1,
+   "k": 1,
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_cluster_ci95": [
+    -0.46408,
+    1.12734
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4167,
+   "wins": 5
+  },
+  {
+   "fraction": 0.2,
+   "k": 2,
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_cluster_ci95": [
+    -0.46408,
+    1.12734
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4167,
+   "wins": 5
+  },
+  {
+   "fraction": 0.3,
+   "k": 3,
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_cluster_ci95": [
+    -0.46408,
+    1.12734
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4167,
+   "wins": 5
+  },
+  {
+   "fraction": 0.4,
+   "k": 4,
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_cluster_ci95": [
+    -0.46408,
+    1.12734
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4167,
+   "wins": 5
+  },
+  {
+   "fraction": 0.5,
+   "k": 5,
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_cluster_ci95": [
+    -0.46408,
+    1.12734
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4167,
+   "wins": 5
+  },
+  {
+   "fraction": 0.6,
+   "k": 6,
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_cluster_ci95": [
+    -0.46408,
+    1.12734
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4167,
+   "wins": 5
+  },
+  {
+   "fraction": 0.7,
+   "k": 7,
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_cluster_ci95": [
+    -0.46408,
+    1.12734
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4167,
+   "wins": 5
+  },
+  {
+   "fraction": 0.8,
+   "k": 8,
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_cluster_ci95": [
+    -0.46408,
+    1.12734
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4167,
+   "wins": 5
+  },
+  {
+   "fraction": 0.9,
+   "k": 9,
+   "n": 9,
+   "n_unique_events": 9,
+   "pnl_net_usd": 1.2371,
+   "roi_cluster_ci95": [
+    -0.53588,
+    1.2865
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.4478,
+   "stake_usd": 2.7629,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4444,
+   "wins": 4
+  },
+  {
+   "fraction": 1.0,
+   "k": 10,
+   "n": 1,
+   "n_unique_events": 1,
+   "pnl_net_usd": -0.427,
+   "roi_cluster_ci95": null,
+   "roi_cluster_ci_note": "fewer than 2 independent events: cluster CI undefined; report descriptively only, never as significant",
+   "roi_net": -1.0,
+   "stake_usd": 0.427,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.0,
+   "wins": 0
+  }
+ ],
+ "k_sweep_no_hard_required_research_only": [
+  {
+   "fraction": 0.1,
+   "k": 1,
+   "n": 63,
+   "n_unique_events": 16,
+   "pnl_net_usd": -1.6524,
+   "roi_cluster_ci95": [
+    -0.0554,
+    -0.04606
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": -0.0506,
+   "stake_usd": 32.6524,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4921,
+   "wins": 31
+  },
+  {
+   "fraction": 0.2,
+   "k": 2,
+   "n": 63,
+   "n_unique_events": 16,
+   "pnl_net_usd": -1.6524,
+   "roi_cluster_ci95": [
+    -0.0554,
+    -0.04606
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": -0.0506,
+   "stake_usd": 32.6524,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4921,
+   "wins": 31
+  },
+  {
+   "fraction": 0.3,
+   "k": 3,
+   "n": 63,
+   "n_unique_events": 16,
+   "pnl_net_usd": -1.6524,
+   "roi_cluster_ci95": [
+    -0.0554,
+    -0.04606
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": -0.0506,
+   "stake_usd": 32.6524,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4921,
+   "wins": 31
+  },
+  {
+   "fraction": 0.4,
+   "k": 4,
+   "n": 63,
+   "n_unique_events": 16,
+   "pnl_net_usd": -1.6524,
+   "roi_cluster_ci95": [
+    -0.0554,
+    -0.04606
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": -0.0506,
+   "stake_usd": 32.6524,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4921,
+   "wins": 31
+  },
+  {
+   "fraction": 0.5,
+   "k": 5,
+   "n": 63,
+   "n_unique_events": 16,
+   "pnl_net_usd": -1.6524,
+   "roi_cluster_ci95": [
+    -0.0554,
+    -0.04606
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": -0.0506,
+   "stake_usd": 32.6524,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4921,
+   "wins": 31
+  },
+  {
+   "fraction": 0.6,
+   "k": 6,
+   "n": 63,
+   "n_unique_events": 16,
+   "pnl_net_usd": -1.6524,
+   "roi_cluster_ci95": [
+    -0.0554,
+    -0.04606
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": -0.0506,
+   "stake_usd": 32.6524,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4921,
+   "wins": 31
+  },
+  {
+   "fraction": 0.7,
+   "k": 7,
+   "n": 53,
+   "n_unique_events": 16,
+   "pnl_net_usd": -2.1067,
+   "roi_cluster_ci95": [
+    -0.21969,
+    0.08198
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": -0.0807,
+   "stake_usd": 26.1067,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4528,
+   "wins": 24
+  },
+  {
+   "fraction": 0.8,
+   "k": 8,
+   "n": 25,
+   "n_unique_events": 14,
+   "pnl_net_usd": 0.5204,
+   "roi_cluster_ci95": [
+    -0.46046,
+    0.66016
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.0549,
+   "stake_usd": 9.4796,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4,
+   "wins": 10
+  },
+  {
+   "fraction": 0.9,
+   "k": 9,
+   "n": 9,
+   "n_unique_events": 9,
+   "pnl_net_usd": 1.2371,
+   "roi_cluster_ci95": [
+    -0.53588,
+    1.2865
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.4478,
+   "stake_usd": 2.7629,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4444,
+   "wins": 4
+  },
+  {
+   "fraction": 1.0,
+   "k": 10,
+   "n": 1,
+   "n_unique_events": 1,
+   "pnl_net_usd": -0.427,
+   "roi_cluster_ci95": null,
+   "roi_cluster_ci_note": "fewer than 2 independent events: cluster CI undefined; report descriptively only, never as significant",
+   "roi_net": -1.0,
+   "stake_usd": 0.427,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.0,
+   "wins": 0
+  }
+ ],
+ "k_sweep_recorded_gates_hard_required": [
+  {
+   "fraction": 0.1,
+   "k": 1,
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_cluster_ci95": [
+    -0.46408,
+    1.12734
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4167,
+   "wins": 5
+  },
+  {
+   "fraction": 0.2,
+   "k": 2,
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_cluster_ci95": [
+    -0.46408,
+    1.12734
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4167,
+   "wins": 5
+  },
+  {
+   "fraction": 0.3,
+   "k": 3,
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_cluster_ci95": [
+    -0.46408,
+    1.12734
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4167,
+   "wins": 5
+  },
+  {
+   "fraction": 0.4,
+   "k": 4,
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_cluster_ci95": [
+    -0.46408,
+    1.12734
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4167,
+   "wins": 5
+  },
+  {
+   "fraction": 0.5,
+   "k": 5,
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_cluster_ci95": [
+    -0.46408,
+    1.12734
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4167,
+   "wins": 5
+  },
+  {
+   "fraction": 0.6,
+   "k": 6,
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_cluster_ci95": [
+    -0.46408,
+    1.12734
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4167,
+   "wins": 5
+  },
+  {
+   "fraction": 0.7,
+   "k": 7,
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_cluster_ci95": [
+    -0.46408,
+    1.12734
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4167,
+   "wins": 5
+  },
+  {
+   "fraction": 0.8,
+   "k": 8,
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_cluster_ci95": [
+    -0.46408,
+    1.12734
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4167,
+   "wins": 5
+  },
+  {
+   "fraction": 0.9,
+   "k": 9,
+   "n": 9,
+   "n_unique_events": 9,
+   "pnl_net_usd": 1.2371,
+   "roi_cluster_ci95": [
+    -0.53588,
+    1.2865
+   ],
+   "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+   "roi_net": 0.4478,
+   "stake_usd": 2.7629,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4444,
+   "wins": 4
+  },
+  {
+   "fraction": 1.0,
+   "k": 10,
+   "n": 1,
+   "n_unique_events": 1,
+   "pnl_net_usd": -0.427,
+   "roi_cluster_ci95": null,
+   "roi_cluster_ci_note": "fewer than 2 independent events: cluster CI undefined; report descriptively only, never as significant",
+   "roi_net": -1.0,
+   "stake_usd": 0.427,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.0,
+   "wins": 0
+  }
+ ],
+ "method": "identical settled universe; recorded gates; counterfactual 1-contract net-of-taker-fee PnL; event-cluster bootstrap CIs",
+ "n_unique_events_universe": 16,
+ "payload_sha256": "a7dccbb5a5054d077ac9e228754daebd239e417e93db90230e54e6e626cad921",
+ "production_rule": {
+  "fraction": 0.8,
+  "fraction_of_10": 0.8,
+  "k": 8,
+  "n": 12,
+  "n_unique_events": 12,
+  "note": "Config.min_gate_fraction=0.75 requires >=8/10 with hard gates provenance+risk_limits",
+  "pnl_net_usd": 1.2726,
+  "roi_cluster_ci95": [
+   -0.46408,
+   1.12734
+  ],
+  "roi_cluster_ci_note": "percentile CI over event-cluster resamples (1000 valid bootstraps)",
+  "roi_net": 0.3414,
+  "stake_usd": 3.7274,
+  "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+  "win_rate": 0.4167,
+  "wins": 5
+ },
+ "single_gate_discrimination": [
+  {
+   "fail": {
+    "n": 35,
+    "n_unique_events": 10,
+    "pnl_net_usd": -0.8519,
+    "roi_cluster_ci95": null,
+    "roi_net": -0.0477,
+    "stake_usd": 17.8519,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4857,
+    "wins": 17
+   },
+   "gate": "agreement",
+   "pass": {
+    "n": 28,
+    "n_unique_events": 7,
+    "pnl_net_usd": -0.8005,
+    "roi_cluster_ci95": null,
+    "roi_net": -0.0541,
+    "stake_usd": 14.8005,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.5,
+    "wins": 14
+   },
+   "roi_edge_pp_pass_minus_fail": -0.6
+  },
+  {
+   "fail": {
+    "n": 0,
+    "n_unique_events": 0,
+    "pnl_net_usd": 0,
+    "roi_cluster_ci95": null,
+    "roi_net": null,
+    "stake_usd": 0,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": null,
+    "wins": 0
+   },
+   "gate": "concentration",
+   "pass": {
+    "n": 63,
+    "n_unique_events": 16,
+    "pnl_net_usd": -1.6524,
+    "roi_cluster_ci95": null,
+    "roi_net": -0.0506,
+    "stake_usd": 32.6524,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4921,
+    "wins": 31
+   },
+   "roi_edge_pp_pass_minus_fail": null
+  },
+  {
+   "fail": {
+    "n": 42,
+    "n_unique_events": 15,
+    "pnl_net_usd": -3.1149,
+    "roi_cluster_ci95": null,
+    "roi_net": -0.1193,
+    "stake_usd": 26.1149,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.5476,
+    "wins": 23
+   },
+   "gate": "edge_ev",
+   "pass": {
+    "n": 21,
+    "n_unique_events": 12,
+    "pnl_net_usd": 1.4625,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.2237,
+    "stake_usd": 6.5375,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.381,
+    "wins": 8
+   },
+   "roi_edge_pp_pass_minus_fail": 34.3
+  },
+  {
+   "fail": {
+    "n": 12,
+    "n_unique_events": 5,
+    "pnl_net_usd": 1.6601,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.2618,
+    "stake_usd": 6.3399,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.6667,
+    "wins": 8
+   },
+   "gate": "edge_vs_market",
+   "pass": {
+    "n": 51,
+    "n_unique_events": 15,
+    "pnl_net_usd": -3.3125,
+    "roi_cluster_ci95": null,
+    "roi_net": -0.1259,
+    "stake_usd": 26.3125,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.451,
+    "wins": 23
+   },
+   "roi_edge_pp_pass_minus_fail": -38.8
+  },
+  {
+   "fail": {
+    "n": 0,
+    "n_unique_events": 0,
+    "pnl_net_usd": 0,
+    "roi_cluster_ci95": null,
+    "roi_net": null,
+    "stake_usd": 0,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": null,
+    "wins": 0
+   },
+   "gate": "event_integrity",
+   "pass": {
+    "n": 63,
+    "n_unique_events": 16,
+    "pnl_net_usd": -1.6524,
+    "roi_cluster_ci95": null,
+    "roi_net": -0.0506,
+    "stake_usd": 32.6524,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4921,
+    "wins": 31
+   },
+   "roi_edge_pp_pass_minus_fail": null
+  },
+  {
+   "fail": {
+    "n": 0,
+    "n_unique_events": 0,
+    "pnl_net_usd": 0,
+    "roi_cluster_ci95": null,
+    "roi_net": null,
+    "stake_usd": 0,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": null,
+    "wins": 0
+   },
+   "gate": "freshness",
+   "pass": {
+    "n": 63,
+    "n_unique_events": 16,
+    "pnl_net_usd": -1.6524,
+    "roi_cluster_ci95": null,
+    "roi_net": -0.0506,
+    "stake_usd": 32.6524,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4921,
+    "wins": 31
+   },
+   "roi_edge_pp_pass_minus_fail": null
+  },
+  {
+   "fail": {
+    "n": 20,
+    "n_unique_events": 6,
+    "pnl_net_usd": -0.5247,
+    "roi_cluster_ci95": null,
+    "roi_net": -0.0499,
+    "stake_usd": 10.5247,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.5,
+    "wins": 10
+   },
+   "gate": "liquidity",
+   "pass": {
+    "n": 43,
+    "n_unique_events": 12,
+    "pnl_net_usd": -1.1277,
+    "roi_cluster_ci95": null,
+    "roi_net": -0.051,
+    "stake_usd": 22.1277,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4884,
+    "wins": 21
+   },
+   "roi_edge_pp_pass_minus_fail": -0.1
+  },
+  {
+   "fail": {
+    "n": 0,
+    "n_unique_events": 0,
+    "pnl_net_usd": 0,
+    "roi_cluster_ci95": null,
+    "roi_net": null,
+    "stake_usd": 0,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": null,
+    "wins": 0
+   },
+   "gate": "provenance",
+   "pass": {
+    "n": 63,
+    "n_unique_events": 16,
+    "pnl_net_usd": -1.6524,
+    "roi_cluster_ci95": null,
+    "roi_net": -0.0506,
+    "stake_usd": 32.6524,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4921,
+    "wins": 31
+   },
+   "roi_edge_pp_pass_minus_fail": null
+  },
+  {
+   "fail": {
+    "n": 51,
+    "n_unique_events": 15,
+    "pnl_net_usd": -2.925,
+    "roi_cluster_ci95": null,
+    "roi_net": -0.1011,
+    "stake_usd": 28.925,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.5098,
+    "wins": 26
+   },
+   "gate": "risk_limits",
+   "pass": {
+    "n": 12,
+    "n_unique_events": 12,
+    "pnl_net_usd": 1.2726,
+    "roi_cluster_ci95": null,
+    "roi_net": 0.3414,
+    "stake_usd": 3.7274,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4167,
+    "wins": 5
+   },
+   "roi_edge_pp_pass_minus_fail": 44.2
+  },
+  {
+   "fail": {
+    "n": 4,
+    "n_unique_events": 2,
+    "pnl_net_usd": -0.077,
+    "roi_cluster_ci95": null,
+    "roi_net": -0.0371,
+    "stake_usd": 2.077,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.5,
+    "wins": 2
+   },
+   "gate": "sample_mc",
+   "pass": {
+    "n": 59,
+    "n_unique_events": 16,
+    "pnl_net_usd": -1.5754,
+    "roi_cluster_ci95": null,
+    "roi_net": -0.0515,
+    "stake_usd": 30.5754,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+    "win_rate": 0.4915,
+    "wins": 29
+   },
+   "roi_edge_pp_pass_minus_fail": -1.4
+  }
+ ],
+ "universe": {
+  "n_excluded_non_resolved": 288,
+  "n_resolved": 63,
+  "n_signals_total": 351
+ }
+}
