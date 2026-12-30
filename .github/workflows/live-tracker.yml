@@ -4,6 +4,8 @@ name: Live tracker — price × time polling (24/7-capable, best-effort cron)
 # ticks, flags >=$0.10 jumps, settles resolved picks from the same poll.
 # Set repository variable TRACKED_TICKERS (space-separated tickers) in
 # Settings -> Secrets and variables -> Actions -> Variables.
+# Empty/missing TRACKED_TICKERS => the poll is SKIPPED with a warning (no API
+# requests, no success report). Malformed values fail the job.
 # NOTE: GitHub cron is best-effort (delays/drops). For continuous streaming
 # run the same pipeline on a persistent host instead. See limitations log.
 
@@ -15,6 +17,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   poll:
     runs-on: ubuntu-latest
@@ -25,15 +31,29 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name: Validate TRACKED_TICKERS
+        id: tickers
+        env:
+          TRACKED_TICKERS_RAW: ${{ vars.TRACKED_TICKERS }}
+        run: python3 -m savehumanity.tracked_tickers --github-output "$GITHUB_OUTPUT"
       - name: Poll tracked Kalshi demo tickers + refresh data
+        if: steps.tickers.outputs.count != '0'
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
           KALSHI_DEMO_LIVE: "0"
-        run: python3 -m savehumanity_534a81c9.pipeline --mode live --tickers ${{ vars.TRACKED_TICKERS }} --branch ${{ github.ref_name }}
-      - name: Commit refreshed tracking data and reports
+          TRACKED_TICKERS: ${{ steps.tickers.outputs.tickers }}
+          BRANCH_NAME: ${{ github.ref_name }}
         run: |
+          set -euo pipefail
+          # Validated tickers only (savehumanity.tracked_tickers); word-split intentionally.
+          # shellcheck disable=SC2086
+          python3 -m savehumanity_534a81c9.pipeline --mode live --tickers $TRACKED_TICKERS --branch "$BRANCH_NAME"
+      - name: Commit refreshed tracking data and reports
+        if: steps.tickers.outputs.count != '0'
+        run: |
+          set -euo pipefail
           git config user.name "savehumanity-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add data docs reports strategies_prereg SUPREME_MASTER_RESEARCH_LINKS.md || true
+          git add -- data docs reports strategies_prereg SUPREME_MASTER_RESEARCH_LINKS.md
           if git diff --cached --quiet; then echo "No changes"; else git commit -m "live-tracker: price-time ticks refresh [skip ci]" && git push; fi
