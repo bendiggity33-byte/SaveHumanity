@@ -29,6 +29,7 @@ from savehumanity.order_lifecycle import (classify_order, confirmed_fill_contrac
                                           taker_fee_estimate)
 from savehumanity.resolution_settlement import settle_from_resolutions
 from savehumanity.settlement import settle_ready_trades
+from savehumanity.trade_accounting import exit_economics, settlement_economics
 from savehumanity.simulation import derived_seed, simulate_game
 
 
@@ -136,7 +137,12 @@ def test_partial_fill_settles_partial_only_and_never_duplicates(conn):
     tid = _world(conn, status="accepted", filled=4)
     out = settle_ready_trades(conn)
     assert len(out) == 1 and out[0]["filled_contracts"] == 4
-    assert out[0]["pnl_usd"] == pytest.approx(4 * 0.40)
+    # Canonical fee-net storage (arena/0b42067a integration): pnl_usd is
+    # NET of the taker fee; the gross amount is preserved in gross_pnl_usd.
+    _econ = settlement_economics(price=0.60, contracts=4, won=True)
+    assert out[0]["pnl_usd"] == pytest.approx(round(_econ["net_pnl_usd"], 2))
+    assert out[0]["gross_pnl_usd"] == pytest.approx(4 * 0.40)
+    assert out[0]["fees_usd"] == pytest.approx(_econ["fees_usd"])
     assert settle_ready_trades(conn) == []  # idempotent
     assert conn.execute(
         "SELECT COUNT(*) FROM settlements WHERE trade_id=?", (tid,)).fetchone()[0] == 1
@@ -160,7 +166,9 @@ def test_resolution_settlement_skips_unfilled_and_settles_partial(conn):
     out = settle_from_resolutions(conn, dry_run=False)
     settled = out["settled"]
     assert len(settled) == 1 and settled[0]["filled_contracts"] == 3
-    assert settled[0]["pnl_usd"] == pytest.approx(3 * 0.40)
+    _econ = settlement_economics(price=0.60, contracts=3, won=True)
+    assert settled[0]["pnl_usd"] == pytest.approx(round(_econ["net_pnl_usd"], 2))
+    assert settled[0]["gross_pnl_usd"] == pytest.approx(3 * 0.40)
     assert settle_from_resolutions(conn, dry_run=False)["settled"] == []  # no dupes
 
 
@@ -207,7 +215,13 @@ def test_live_sell_must_confirm_fill_before_pnl(conn):
     res = apply_exit(conn, trade, _exit_decision(), current_held_price=0.49,
                      client=filled_client, mode="live")
     assert res["action"] == "EXIT" and res["kalshi_order_id"]
-    assert res["realized_pnl_usd"] == pytest.approx((0.49 - 0.60) * 10)
+    _econ = exit_economics(entry_price=0.60, exit_price=0.49, contracts=10)
+    assert res["realized_pnl_usd"] == pytest.approx(round(_econ["net_pnl_usd"], 2))
+    _row = conn.execute("SELECT pnl_usd,gross_pnl_usd,fees_usd FROM trades WHERE id=?",
+                        (tid,)).fetchone()
+    assert _row["pnl_usd"] == pytest.approx(round(_econ["net_pnl_usd"], 2))
+    assert _row["gross_pnl_usd"] == pytest.approx((0.49 - 0.60) * 10)
+    assert _row["fees_usd"] == pytest.approx(_econ["fees_usd"])
 
 
 class _StubOrdersClient:

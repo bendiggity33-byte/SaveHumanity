@@ -4,7 +4,7 @@ Across 141 signals with a verified outcome, one contract each held to settlement
 
 | Resolved | Pending | Excluded (synth/lookahead/bad) | Net P&L | Staked | ROI | p | Verdict |
 |---|---|---|---|---|---|---|---|
-| 141 | 82 | 128/0/0 | $-3.93 | $73.93 | -5.3% | 0.433 | RANKED (not significant) |
+| 141 | 82 | 128/0/0 | $-3.93 | $73.93 | -5.3% | 0.433 | DIRECTIONAL (small n, negative) |
 
 ## Strategies by ROI
 
@@ -35,4 +35,4 @@ python3 -m savehumanity.signal_roi --verify        # RECOMPUTES and compares
 python3 -m savehumanity.signal_roi --explain <id>  # trace one row by hand
 ```
 
-_Full method, every table and the exclusions: `reports/SIGNAL_ROI_RANKING.md`. Result fingerprint `17f406d014e3129b…`. Rule: 1 contract at the recorded price, held to verified settlement, net of the published taker fee._
+_Full method, every table and the exclusions: `reports/SIGNAL_ROI_RANKING.md`. Result fingerprint `e53a2d9daaf56f87…`. Rule: 1 contract at the recorded price, held to verified settlement, net of the published taker fee._

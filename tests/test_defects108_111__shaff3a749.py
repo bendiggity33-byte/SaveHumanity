@@ -62,7 +62,7 @@ def test_trade_stats_exclude_prefix_token_synthetic(tmp_path):
     conn.commit()
     stats = _trade_stats(conn)
     assert stats["settled"] == 1
-    assert stats["pnl"] == -1.25
+    assert stats["pnl"] == pytest.approx(-5.175)  # NET restated from price/contracts/outcome: -5.0 gross - 0.175 fee (arena/0b42067a)
     conn.close()
 
 
@@ -75,7 +75,9 @@ def test_dashboard_aggregates_exclude_synthetic(tmp_path):
     generate_dashboard(conn, Config(), out)
     page = (out / "trades.html").read_text()
     assert "Synthetic fixtures excluded from aggregates: 1" in page
-    assert "Realized (settled+exited): $-1.25" in page
+    # NET restated (arena/0b42067a): stored -1.25 is legacy gross-era fixture
+    # pnl; dashboard restates settled loss 10@0.50 -> -5.0 gross - 0.175 fee.
+    assert "Realized (settled+exited): $-5.17" in page
     assert "SYN-T †" in page  # fixture still listed, marked, never aggregated
     conn.close()
 

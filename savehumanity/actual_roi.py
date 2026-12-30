@@ -344,7 +344,16 @@ def build_report(db_path: str | Path, *, generated_at: str | None = None) -> dic
                 won = outcome == "win"
                 actual_gross = settlement_pnl(price, filled, won)
             elif t.get("pnl_usd") is not None:
-                actual_gross = float(t["pnl_usd"])
+                # Canonical storage (arena/0b42067a fee-net fix): post-fix
+                # rows store pnl_usd NET with gross/fees recorded alongside;
+                # legacy rows store pnl_usd GROSS. Read gross accordingly —
+                # never double-count the fee by treating net as gross.
+                if t.get("gross_pnl_usd") is not None:
+                    actual_gross = float(t["gross_pnl_usd"])
+                elif t.get("fees_usd") is not None:
+                    actual_gross = float(t["pnl_usd"]) + float(t["fees_usd"])
+                else:
+                    actual_gross = float(t["pnl_usd"])
                 won = actual_gross > 0 if status == "closed" else None
                 if status == "settled" and outcome in ("win", "loss"):
                     won = outcome == "win"
@@ -352,12 +361,18 @@ def build_report(db_path: str | Path, *, generated_at: str | None = None) -> dic
                 flags.add("MISSING_PNL")
         entry_fee = None
         exit_fee = None
-        if filled > 0 and actual_gross is not None:
+        if filled > 0 and actual_gross is not None and t.get("fees_usd") is not None:
+            # Post-fix row: recorded fees are canonical (entry+exit for a
+            # closed trade; settlement taker fee for a settled trade).
+            fees = float(t["fees_usd"])
+        elif filled > 0 and actual_gross is not None:
             entry_fee = float(t["entry_fee_usd"]) if t.get("entry_fee_usd") is not None \
                 else taker_fee_estimate(price, filled)
             if status == "closed" and exit_payload and exit_payload.get("exit_price") is not None:
                 exit_fee = taker_fee_estimate(float(exit_payload["exit_price"]), filled)
-        fees = (entry_fee or 0.0) + (exit_fee or 0.0) if actual_gross is not None else 0.0
+            fees = (entry_fee or 0.0) + (exit_fee or 0.0)
+        else:
+            fees = 0.0
         trade_recs.append({
             "trade_id": t["id"], "ticker": t.get("ticker"),
             "signal_id": t.get("signal_id"),

@@ -49,7 +49,14 @@ First measured result on the canonical DB (2026-12-29): **63 resolved / 114 pend
 p=0.65**, i.e. indistinguishable from zero. The honest read is the interesting part: the
 model *did* beat the price on calibration (Brier 0.2048 vs 0.2138, log-loss 0.6001 vs 0.6146
 on the 51-signal sample; realized 49.2% vs market), and the fees plus paying above the model's edge still turned
-the book negative. Gate diagnostics say `edge_ev` (+42.7 pts ROI edge) and `risk_limits`
+the book negative. **Correction (2026-12-30, arena/0b42067a):** that calibration claim is
+superseded. The stored `model_prob` on legacy rows is a market-anchored blend for some
+strategies, so the comparison partly compared the market to itself; the 63 resolved signals
+also span only **16 unique events**. Re-scored basis-honestly on the paired sample
+(Brier 0.2069 model vs 0.2121 market, point estimate only), the event-clustered 95% CI for
+the difference is [−0.048, +0.035] — it includes zero, so **no statistically supported model
+edge yet**. Signals now store independent/A/B/C/market-anchored probabilities separately
+(`probability_basis`); see `reports/AUTHORITATIVE_RESEARCH_DASHBOARD.md`. Gate diagnostics say `edge_ev` (+42.7 pts ROI edge) and `risk_limits`
 (+36.8) carry the signal while `edge_vs_market` (−20.4) is currently counter-productive —
 each labelled with how much sample stands behind it. Growing the sample from 51 to 63 (the
 scheduled backfill) immediately deflated one of those hints: the `$0.50–0.70` band went from
