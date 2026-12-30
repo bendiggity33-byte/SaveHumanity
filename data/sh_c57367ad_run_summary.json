@@ -1,15 +1,15 @@
 {
   "session": "sh_c57367ad",
-  "generated_at": "2026-12-30T07:35:58Z",
+  "generated_at": "2026-12-30T07:53:28Z",
   "auth": {
-    "checked_at": "2026-12-30T07:35:51Z",
+    "checked_at": "2026-12-30T07:53:21Z",
     "venue": "Kalshi DEMO",
     "mode": "read_only_auth_check",
     "credentials_present": true,
     "public_probe": {
       "url": "https://external-api-read.demo.kalshi.co/trade-api/v2/markets?limit=1",
       "http_status": 200,
-      "body_preview": "{\"cursor\":\"CgsIyejS2QYQiN_gOxIyS1hNVkVDUk9TU0NBVEVHT1JZLVMyMDI2NEFMNVdGNkozRU4ySk5RQy1RNDVYN1IyUlg\",\"markets\":[{\"allowed_leg_misses\":0,\"can_close_early\":true,\"close_time\":\"2026-12-30T07:45:00Z\",\"created_time\":\"2026-12-30T07:35:37.125317Z\",\"custom_strike\":{\"Associated Events\":\"KXXRP15M-26DEC300245,KX"
+      "body_preview": "{\"cursor\":\"CgwI3fDS2QYQoL2ZlQMSLEtYTVZFT05FTUlTUy1TMjAyNkFFQ1BBSUFYRFVUS0RDR0QtRVRVNEQ3RjdL\",\"markets\":[{\"allowed_leg_misses\":2,\"can_close_early\":true,\"close_time\":\"2027-01-04T22:00:00Z\",\"created_time\":\"2026-12-30T07:53:01.849764Z\",\"custom_strike\":{\"Associated Events\":\"KXEPLGAME-27JAN02BRIMUN,KXNCAA"
     },
     "signed_check": {
       "authenticated": true,
@@ -38,9 +38,9 @@
           }
         ],
         "balance_dollars": "30154.2343",
-        "portfolio_value": 349059,
-        "portfolio_value_dollars": "3490.5975",
-        "updated_ts": 1798616153
+        "portfolio_value": 348206,
+        "portfolio_value_dollars": "3482.0605",
+        "updated_ts": 1798617203
       }
     },
     "verdict": "PUBLIC_DEMO_OK_BUT_NO_SIGNED_CREDENTIALS -> paper mode for orders"
@@ -3516,8 +3516,8 @@
   ],
   "ledger": {
     "ok": true,
-    "entries": 124,
-    "head": "8228bbc15843748d35c0f993eb4cd2de746a12591c45a3848f866a2fade42514"
+    "entries": 130,
+    "head": "eca6ca1bff477175c00552085a0bb0a8d0118b7986641e3a16e20daa173921d6"
   },
   "open_questions": [
     "Does the momentum sharp-move replay (n=7982, mean PnL/contract $-0.1768) survive out-of-sample on the NEXT 30 days of demo archive data, or is it an in-sample artifact of Dec 25-26?",
