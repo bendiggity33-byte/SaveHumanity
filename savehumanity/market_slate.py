@@ -394,6 +394,10 @@ def simulate_margin_mc(home_ratings: dict, away_ratings: dict, league: str,
     No free HCA fit: ``hca_points`` defaults to 0 (neutral venue) and callers
     must pass a *measured* rate when a schedule proves the venue.
     """
+    if n_sims is None or int(n_sims) < 1:
+        raise ValueError(f"simulate_margin_mc requires n_sims >= 1, got {n_sims!r}")
+    n_sims = int(n_sims)
+
     def per_game(t, k):
         gp = t.get("games_played") or 0
         return float(t.get(k) or 0) / float(gp) if gp else float(t.get(k) or 0)
@@ -603,8 +607,13 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
                        "no signal emitted", "refresh the team-ratings feed", status="open")
         return
 
+    # Priority 4: per-event derived seed (independent MC stream per event,
+    # reproducible from cfg.rng_seed + event identity) — not one shared
+    # stream replayed for every slate game.
+    from .simulation import derived_seed as _derived_seed
     sim = simulate_margin_mc(home_ratings, away_ratings, game["league"],
-                             n_sims=cfg.n_simulations, seed=cfg.rng_seed)
+                             n_sims=cfg.n_simulations,
+                             seed=_derived_seed(cfg.rng_seed, game["league"], game["game_id"]))
     p_a = sim["p_home_model"]  # Estimator A: P(team wins); team is the "home" slot here
     # Estimator B (v2): win/loss record only — independent of the market AND
     # of estimator A's point-differential input. Headline disagreement is
@@ -731,19 +740,40 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
                            "signal logged; no position taken", "retry next cycle", status="open")
             summary["errors"].append(f"market_slate order {leg['ticker']}: {exc}")
             return
-    conn.execute(
-        "INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,"
-        "strategy_id,category,league,status,entry_reason,placed_at,kalshi_order_id,source) "
-        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        (sid, coid, leg["ticker"], "yes", contracts, ask, units, STRATEGY_ID,
-         game["league"], game["league"], status,
-         f"gates {dec['n_pass']}/10; {reason}", placed_at, kalshi_oid,
-         "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
+    # Priority 1: record confirmed fill separately from ordered quantity.
+    from .order_lifecycle import order_fill_contracts as _ofc2
+    _filled = _ofc2(order_resp) if order_resp else None
+    if _filled is None and str(status).lower() in ("executed", "filled"):
+        _filled = float(contracts)
+    try:
+        conn.execute(
+            "INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,"
+            "strategy_id,category,league,status,entry_reason,placed_at,kalshi_order_id,source,"
+            "filled_contracts,avg_fill_price_usd) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (sid, coid, leg["ticker"], "yes", contracts, ask, units, STRATEGY_ID,
+             game["league"], game["league"], status,
+             f"gates {dec['n_pass']}/10; {reason}", placed_at, kalshi_oid,
+             "kalshi_demo" if mode == "live" else "mock_kalshi_demo",
+             _filled, ask if _filled else None))
+    except Exception:
+        conn.rollback()
+        if conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", (coid,)).fetchone():
+            summary["duplicate_orders_prevented"] = summary.get("duplicate_orders_prevented", 0) + 1
+            return
+        raise
     conn.commit()
     append_entry(conn, "demo_order", {"ticker": leg["ticker"], "contracts": contracts,
                                       "price_usd": ask, "client_order_id": coid,
-                                      "kalshi_order_id": kalshi_oid, "strategy_id": STRATEGY_ID})
-    summary["bets"] += 1
+                                      "kalshi_order_id": kalshi_oid, "strategy_id": STRATEGY_ID,
+                                      "exchange_status": status, "filled_contracts": _filled})
+    summary["bets"] += 1  # submitted/accepted, not necessarily filled
+    if _filled and _filled >= contracts:
+        summary["bets_filled"] = summary.get("bets_filled", 0) + 1
+    elif _filled:
+        summary["bets_partially_filled"] = summary.get("bets_partially_filled", 0) + 1
+    else:
+        summary["orders_unfilled_at_placement"] = summary.get("orders_unfilled_at_placement", 0) + 1
 
 
 def _ratings(conn, team: str) -> dict | None:

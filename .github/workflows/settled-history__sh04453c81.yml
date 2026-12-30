@@ -27,8 +27,11 @@ on:
 permissions:
   contents: write  # commits only data/settled_history/ and the sh04453c81 reports
 
+# Priority 3 (session arena/3cc2740c): every contents:write workflow shares
+# the savehumanity-write group (cancel-in-progress: false) so scheduled
+# writers can never commit the shared SQLite DB/ledgers concurrently.
 concurrency:
-  group: settled-history-sh04453c81
+  group: savehumanity-write
   cancel-in-progress: false
 
 jobs:
