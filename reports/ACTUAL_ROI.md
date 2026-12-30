@@ -1,8 +1,7 @@
 # SaveHumanity authoritative ROI — actual vs counterfactual (never blended)
 
-Generated: `2026-12-30T16:20:36.653646+00:00` · DB sha256 `fea3b95bd7891aae2f610516df26a62e6cca591b964fccce1794a412df8c2890` · fill columns present: **False**
+Generated: `2026-12-30T16:48:10.170791+00:00` · DB sha256 `0e733156d933241924743d4d7515f83dac8a4569d473749dd2e808a0d49b49b4` · fill columns present: **True**
 
-> ⚠️ DB predates filled_contracts/fill-price/fee columns: fills for legacy executed/filled/settled/closed rows are INFERRED from status (basis flagged per trade); unfilled statuses count as zero fills.
 
 > **Separation rule:** ACTUAL (exchange-confirmed fills) and COUNTERFACTUAL (hypothetical full-fill) figures are reported in separate sections and are never combined into one profitability number.
 

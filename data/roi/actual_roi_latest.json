@@ -1087,18 +1087,18 @@
   "reconciliation": {
     "actual_clean_gross_usd": 7.71,
     "db_file": "data/savehumanity.db",
-    "db_sha256": "fea3b95bd7891aae2f610516df26a62e6cca591b964fccce1794a412df8c2890",
+    "db_sha256": "0e733156d933241924743d4d7515f83dac8a4569d473749dd2e808a0d49b49b4",
     "duplicate_settlement_trade_ids": {},
     "exit_no_exchange_order_trade_ids": [
       2
     ],
-    "fill_columns_present": false,
+    "fill_columns_present": true,
     "flag_counts_real_trades": {
       "EXIT_NO_EXCHANGE_ORDER": 1,
       "LEGACY_INFERRED_FILL": 22,
       "REJECT_LINKED": 12
     },
-    "generated_at": "2026-12-30T16:20:36.653646+00:00",
+    "generated_at": "2026-12-30T16:48:10.170791+00:00",
     "lifecycle_counts_real_trades": {
       "EXITED_CLOSED": 5,
       "FILLED_OPEN": 17,
@@ -1236,9 +1236,7 @@
     "stored_realized_gross_fill_confirmed_usd": 5.95,
     "trades_synthetic_excluded": 0,
     "trades_total": 32,
-    "warnings": [
-      "DB predates filled_contracts/fill-price/fee columns: fills for legacy executed/filled/settled/closed rows are INFERRED from status (basis flagged per trade); unfilled statuses count as zero fills."
-    ]
+    "warnings": []
   },
   "title": "SaveHumanity authoritative ROI \u2014 actual vs counterfactual (never blended)"
 }
