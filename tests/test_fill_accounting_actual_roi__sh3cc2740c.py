@@ -24,6 +24,7 @@ from savehumanity.config import Config
 from savehumanity.db import checkpoint_db
 from savehumanity.exits import apply_exit, evaluate_exit, refresh_open_order_statuses
 from savehumanity.kalshi_client import KalshiClient, MockKalshiTransport
+from savehumanity.trade_accounting import exit_economics, settlement_economics
 from savehumanity.order_lifecycle import (classify_order, confirmed_fill_contracts,
                                           order_fill_contracts, settlement_pnl,
                                           taker_fee_estimate)
@@ -136,7 +137,15 @@ def test_partial_fill_settles_partial_only_and_never_duplicates(conn):
     tid = _world(conn, status="accepted", filled=4)
     out = settle_ready_trades(conn)
     assert len(out) == 1 and out[0]["filled_contracts"] == 4
-    assert out[0]["pnl_usd"] == pytest.approx(4 * 0.40)
+    # Canonical accounting (merged #420+#421): pnl_usd is NET of the taker fee
+    # on the CONFIRMED FILLED quantity; the gross component is stored beside
+    # it. Expectations are derived from the shared economics helper so the
+    # fee model lives in exactly one place.
+    _econ = settlement_economics(price=0.60, contracts=4, won=True)
+    assert out[0]["gross_pnl_usd"] == pytest.approx(_econ["gross_pnl_usd"])
+    assert out[0]["fees_usd"] == pytest.approx(_econ["fees_usd"])
+    assert out[0]["pnl_usd"] == pytest.approx(round(_econ["net_pnl_usd"], 2))
+    assert out[0]["pnl_usd"] < out[0]["gross_pnl_usd"]  # fees are never hidden
     assert settle_ready_trades(conn) == []  # idempotent
     assert conn.execute(
         "SELECT COUNT(*) FROM settlements WHERE trade_id=?", (tid,)).fetchone()[0] == 1
@@ -160,7 +169,9 @@ def test_resolution_settlement_skips_unfilled_and_settles_partial(conn):
     out = settle_from_resolutions(conn, dry_run=False)
     settled = out["settled"]
     assert len(settled) == 1 and settled[0]["filled_contracts"] == 3
-    assert settled[0]["pnl_usd"] == pytest.approx(3 * 0.40)
+    _econ = settlement_economics(price=0.60, contracts=3, won=True)
+    assert settled[0]["gross_pnl_usd"] == pytest.approx(_econ["gross_pnl_usd"])
+    assert settled[0]["pnl_usd"] == pytest.approx(round(_econ["net_pnl_usd"], 2))
     assert settle_from_resolutions(conn, dry_run=False)["settled"] == []  # no dupes
 
 
@@ -207,7 +218,9 @@ def test_live_sell_must_confirm_fill_before_pnl(conn):
     res = apply_exit(conn, trade, _exit_decision(), current_held_price=0.49,
                      client=filled_client, mode="live")
     assert res["action"] == "EXIT" and res["kalshi_order_id"]
-    assert res["realized_pnl_usd"] == pytest.approx((0.49 - 0.60) * 10)
+    _econ = exit_economics(entry_price=0.60, exit_price=0.49, contracts=10)
+    assert res["realized_pnl_usd"] == pytest.approx(round(_econ["net_pnl_usd"], 2))
+    assert res["realized_pnl_usd"] < _econ["gross_pnl_usd"]  # round-trip fees applied
 
 
 class _StubOrdersClient:

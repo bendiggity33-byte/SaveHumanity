@@ -169,12 +169,14 @@ def exit_economics(*, entry_price: float, exit_price: float,
     """
     p, q, c = float(entry_price or 0.0), float(exit_price or 0.0), float(contracts or 0.0)
     gross = (q - p) * c
-    fees = (taker_fee(p, c) if c > 0 and 0.0 < p < 1.0 else 0.0) \
-        + (taker_fee(q, c) if c > 0 and 0.0 < q < 1.0 else 0.0)
+    entry_fee = taker_fee(p, c) if c > 0 and 0.0 < p < 1.0 else 0.0
+    exit_fee = taker_fee(q, c) if c > 0 and 0.0 < q < 1.0 else 0.0
+    fees = entry_fee + exit_fee
     return {"gross_pnl_usd": round(gross, 4), "fees_usd": round(fees, 4),
             "net_pnl_usd": round(gross - fees, 4),
+            "entry_fee_usd": round(entry_fee, 4), "exit_fee_usd": round(exit_fee, 4),
             "cost_usd": round(p * c, 4),
-            "stake_incl_fees_usd": round(p * c + (taker_fee(p, c) if c > 0 and 0.0 < p < 1.0 else 0.0), 4)}
+            "stake_incl_fees_usd": round(p * c + entry_fee, 4)}
 
 
 def _row_get(row, key, default=None):

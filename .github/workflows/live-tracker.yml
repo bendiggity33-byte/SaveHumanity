@@ -32,12 +32,43 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name: Resolve ticker list (empty is legal, never a dangling flag)
+        id: tickers
+        env:
+          TRACKED_TICKERS: ${{ vars.TRACKED_TICKERS }}
+        run: |
+          set -euo pipefail
+          # An unset repository variable interpolates to "", which used to be
+          # passed straight onto the command line as `--tickers --branch ...`
+          # — a dangling flag whose meaning depends on argparse. Normalise it
+          # here: whitespace-trimmed, and reported explicitly when empty so a
+          # silent no-op cycle cannot masquerade as a successful poll.
+          clean="$(printf '%s' "${TRACKED_TICKERS:-}" | tr -s '[:space:]' ' ' | sed -e 's/^ *//' -e 's/ *$//')"
+          {
+            echo "list<<EOF"
+            echo "$clean"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+          if [ -z "$clean" ]; then
+            echo "::warning title=TRACKED_TICKERS unset::No tickers configured; the pipeline will auto-discover open demo markets and will report exactly what it polled."
+          else
+            echo "Tracking: $clean"
+          fi
+
       - name: Poll tracked Kalshi demo tickers + refresh data
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
           KALSHI_DEMO_LIVE: "0"
-        run: python3 -m savehumanity_534a81c9.pipeline --mode live --tickers ${{ vars.TRACKED_TICKERS }} --branch ${{ github.ref_name }}
+          TRACKED_TICKERS_LIST: ${{ steps.tickers.outputs.list }}
+        run: |
+          set -euo pipefail
+          # shellcheck disable=SC2086  # word-splitting the ticker list is intended
+          args=(--mode live --branch "${GITHUB_REF_NAME}")
+          if [ -n "${TRACKED_TICKERS_LIST}" ]; then
+            args+=(--tickers ${TRACKED_TICKERS_LIST})
+          fi
+          python3 -m savehumanity_534a81c9.pipeline "${args[@]}"
       - name: Commit refreshed tracking data and reports
         run: |
           git config user.name "savehumanity-actions"

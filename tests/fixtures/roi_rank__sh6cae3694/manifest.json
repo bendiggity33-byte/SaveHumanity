@@ -1,0 +1,173 @@
+{
+  "expected": {
+    "all_settled_ladder": {
+      "cost_usd": 140.82,
+      "n": 141,
+      "n_bets": 43,
+      "net_pnl_usd": -70.63,
+      "roi_pct": -50.16,
+      "staked": 43,
+      "win_rate": 0.4965
+    },
+    "counts": {
+      "seed_excluded": 128,
+      "settled": 141,
+      "signals_total": 351,
+      "unresolved_no_evidence": 82
+    },
+    "distinct_settled_games": 24,
+    "distinct_settled_tickers": 47,
+    "gate_grid": {
+      "bonferroni_alpha": 0.00034722222222222224,
+      "n_bonferroni_significant": 24,
+      "n_bonferroni_significant_flat": 0,
+      "n_bonferroni_significant_negative": 24,
+      "n_bonferroni_significant_positive": 0,
+      "n_configs": 144,
+      "n_net_positive": 0,
+      "n_promotable_significant_and_stable_positive": 0,
+      "n_stable": 0,
+      "n_with_bets": 144,
+      "top10": [
+        {
+          "config": "k9|prov+risk|ev0.0|disNone|px0.1",
+          "max_drawdown_usd": 15.265,
+          "n_bets": 11,
+          "net_pnl_usd": -4.77,
+          "p_value": 0.907632,
+          "roi_pct": -13.25,
+          "stable": false,
+          "win_rate": 0.3636
+        },
+        {
+          "config": "k9|prov+risk|ev0.03|disNone|px0.1",
+          "max_drawdown_usd": 15.265,
+          "n_bets": 11,
+          "net_pnl_usd": -4.77,
+          "p_value": 0.907632,
+          "roi_pct": -13.25,
+          "stable": false,
+          "win_rate": 0.3636
+        },
+        {
+          "config": "k9|market-hard|ev0.0|disNone|px0.1",
+          "max_drawdown_usd": 15.265,
+          "n_bets": 11,
+          "net_pnl_usd": -4.77,
+          "p_value": 0.907632,
+          "roi_pct": -13.25,
+          "stable": false,
+          "win_rate": 0.3636
+        },
+        {
+          "config": "k9|market-hard|ev0.03|disNone|px0.1",
+          "max_drawdown_usd": 15.265,
+          "n_bets": 11,
+          "net_pnl_usd": -4.77,
+          "p_value": 0.907632,
+          "roi_pct": -13.25,
+          "stable": false,
+          "win_rate": 0.3636
+        },
+        {
+          "config": "k9|prov+risk|ev0.0|disNone|px0.0",
+          "max_drawdown_usd": 15.265,
+          "n_bets": 12,
+          "net_pnl_usd": -7.44,
+          "p_value": 0.737405,
+          "roi_pct": -19.33,
+          "stable": false,
+          "win_rate": 0.3333
+        },
+        {
+          "config": "k9|prov+risk|ev0.03|disNone|px0.0",
+          "max_drawdown_usd": 15.265,
+          "n_bets": 12,
+          "net_pnl_usd": -7.44,
+          "p_value": 0.737405,
+          "roi_pct": -19.33,
+          "stable": false,
+          "win_rate": 0.3333
+        },
+        {
+          "config": "k9|market-hard|ev0.0|disNone|px0.0",
+          "max_drawdown_usd": 15.265,
+          "n_bets": 12,
+          "net_pnl_usd": -7.44,
+          "p_value": 0.737405,
+          "roi_pct": -19.33,
+          "stable": false,
+          "win_rate": 0.3333
+        },
+        {
+          "config": "k9|market-hard|ev0.03|disNone|px0.0",
+          "max_drawdown_usd": 15.265,
+          "n_bets": 12,
+          "net_pnl_usd": -7.44,
+          "p_value": 0.737405,
+          "roi_pct": -19.33,
+          "stable": false,
+          "win_rate": 0.3333
+        },
+        {
+          "config": "k9|prov+risk|ev0.0|dis0.15|px0.0",
+          "max_drawdown_usd": 15.265,
+          "n_bets": 5,
+          "net_pnl_usd": -8.95,
+          "p_value": 0.451642,
+          "roi_pct": -40.9,
+          "stable": false,
+          "win_rate": 0.2
+        },
+        {
+          "config": "k9|prov+risk|ev0.0|dis0.15|px0.1",
+          "max_drawdown_usd": 15.265,
+          "n_bets": 5,
+          "net_pnl_usd": -8.95,
+          "p_value": 0.451642,
+          "roi_pct": -40.9,
+          "stable": false,
+          "win_rate": 0.2
+        }
+      ]
+    },
+    "n_settled_signals": 141,
+    "stored_bet": {
+      "cost_usd": 62.47,
+      "n": 18,
+      "n_bets": 18,
+      "net_pnl_usd": -24.62,
+      "roi_pct": -39.41,
+      "staked": 18,
+      "win_rate": 0.2778
+    },
+    "wins": 70
+  },
+  "expected_payload_sha256": "dd6d6d2852c7f310708e543271181c3d57150c0f1801bfc7f270410a6bad3803",
+  "fixture_db": "tests/fixtures/roi_rank__sh6cae3694/savehumanity.db",
+  "fixture_db_sha256": "ba96066da3bbc93efe71d386d9510f9b53774f49a2e3b8b134cd46c22fe03c2f",
+  "fixture_finals_sha256": "ed86e1e065175fc02c81c5b706e0d94a90505f526a8db5b8b4656056a4e793e9",
+  "generated_at": "2026-12-30T16:10:02Z",
+  "notes": [
+    "Immutable fixture: do NOT regenerate to make a failing test pass.",
+    "Regenerate only when the ROI computation intentionally changes; the",
+    "diff then shows exactly which numbers moved and why.",
+    "Live-DB currency is checked by scripts/check_roi_currency__sh6cae3694.py",
+    "in the ROI publication workflow, not by unit tests."
+  ],
+  "row_counts": {
+    "finals": 102,
+    "games": 94,
+    "market_resolutions": 4793,
+    "markets": 85,
+    "settlements": 0,
+    "signals": 351,
+    "simulations": 99,
+    "trades": 32,
+    "validation_gates": 3510
+  },
+  "source_commit": "86bc99a990cf8491397ed1b832102af31b4e54d0",
+  "source_db": "data/savehumanity.db",
+  "source_db_sha256": "fb58ff409023e507ae4011bae70933f8448de2b81178aa1e387708b8d36b1652",
+  "source_finals_sha256": "48212422659a5637455484ee3ff2545273267aa8cf9fb12c349cccb821ebbecb"
+}

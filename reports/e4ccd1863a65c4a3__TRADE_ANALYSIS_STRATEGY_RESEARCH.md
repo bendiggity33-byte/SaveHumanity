@@ -1,9 +1,10 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
-- Generated: 2026-12-28T00:19:19.048970+00:00
+- Generated: 2026-12-30T16:10:35.744513+00:00
 - Run mode: **LIVE**  (Live demo collection. Orders only if KALSHI_DEMO_LIVE=1 with credentials.)
-- Ledger entries: 14251 · tip hash `5fb96f97393524f0…` · chain verification: **OK**
-- Evaluations: 2025 · trades (gate-passing): 597 · rejections: 1428 · settled: 86
+- Ledger entries: 14264 · tip hash `b860f9bd404174a0…` · chain verification: **OK**
+- Evaluations: 2025 · trades (gate-passing): 597 · rejections: 1428 · realized settled: 0 · audit-only settled excluded: 86 · synthetic fixtures: 10
+- Performance basis: verified-final + matching SENT order + verified order id + full fill; synthetic/invalid PnL excluded
 
 > **How to read this report.** Every evaluated opportunity appears below — accepted (gates passed ≥75%) and rejected — with the full gate table as reasoning. Projections (model probabilities) and Bets (gated decisions) are reported in separate sections and are never mixed. Unrealised rows are labelled; nothing here is presented as settled unless a verified final exists.
 
@@ -11,45 +12,29 @@
 
 | Strategy | Evals | Settled | Win rate | Stake $ | PnL $ | ROI | Mean EV |
 |---|---|---|---|---|---|---|---|
-| SH-FULLGAME-FADE-BLEND-V1 | 750 | 86 | 0.86 | 962.93 | 3589.81 | 3.728 | 0.1472 |
+| SH-FULLGAME-FADE-BLEND-V1 | 750 | 0 | n/a | 0.00 | 0.00 | n/a | 0.1477 |
 | SH-PROP-9OF10-V1 | 1275 | 0 | n/a | 0.00 | 0.00 | n/a | 0.2083 |
 
 ## 2. Event-type ranking (measured performance)
 
 | Event family | Evals | Settled | Win rate | PnL $ | ROI |
 |---|---|---|---|---|---|
-| NBA_FULL_GAME | 456 | 54 | 0.96 | 3123.80 | 4.796 |
-| NCAAF_FULL_GAME | 61 | 28 | 0.71 | 438.65 | 1.581 |
-| NCAAMB_FULL_GAME | 2 | 1 | 1.00 | 21.58 | 1.458 |
-| NFL_FULL_GAME | 195 | 3 | 0.33 | 5.78 | 0.298 |
+| NBA_FULL_GAME | 456 | 0 | n/a | 0.00 | n/a |
+| NFL_FULL_GAME | 195 | 0 | n/a | 0.00 | n/a |
+| NCAAMB_FULL_GAME | 2 | 0 | n/a | 0.00 | n/a |
 | NBA_PLAYER_PROP | 1275 | 0 | n/a | 0.00 | n/a |
+| NCAAF_FULL_GAME | 61 | 0 | n/a | 0.00 | n/a |
 | NCAWB_FULL_GAME | 36 | 0 | n/a | 0.00 | n/a |
 
 ## 3. Best trades (settled, ranked by ROI)
 
-| Event | Strategy | Side | Price $ | Contracts | Model P | Outcome YES? | PnL $ | ROI |
-|---|---|---|---|---|---|---|---|---|
-| NBA: Oklahoma City Thunder @ Houston Rockets (2026-12-27) | SH-FULLGAME-FADE-BLEND-V1 | no | 0.09 | 166 | 0.497 | False | 150.11 | 10.047 |
-| NBA: Oklahoma City Thunder @ Houston Rockets (2026-12-27) | SH-FULLGAME-FADE-BLEND-V1 | no | 0.10 | 157 | 0.497 | False | 141.14 | 9.463 |
-| NBA: Oklahoma City Thunder @ Houston Rockets (2026-12-27) | SH-FULLGAME-FADE-BLEND-V1 | no | 0.10 | 157 | 0.497 | False | 141.14 | 9.463 |
-| NBA: Oklahoma City Thunder @ Houston Rockets (2026-12-27) | SH-FULLGAME-FADE-BLEND-V1 | no | 0.10 | 157 | 0.497 | False | 141.14 | 9.463 |
-| NBA: Oklahoma City Thunder @ Houston Rockets (2026-12-27) | SH-FULLGAME-FADE-BLEND-V1 | no | 0.10 | 157 | 0.497 | False | 141.14 | 9.463 |
-| NBA: Oklahoma City Thunder @ Houston Rockets (2026-12-27) | SH-FULLGAME-FADE-BLEND-V1 | no | 0.10 | 157 | 0.497 | False | 141.14 | 9.463 |
-| NBA: Oklahoma City Thunder @ Houston Rockets (2026-12-27) | SH-FULLGAME-FADE-BLEND-V1 | no | 0.10 | 142 | 0.497 | False | 126.16 | 8.461 |
-| NBA: Oklahoma City Thunder @ Houston Rockets (2026-12-27) | SH-FULLGAME-FADE-BLEND-V1 | no | 0.10 | 142 | 0.497 | False | 126.16 | 8.461 |
-| NBA: Oklahoma City Thunder @ Houston Rockets (2026-12-27) | SH-FULLGAME-FADE-BLEND-V1 | no | 0.10 | 142 | 0.497 | False | 126.16 | 8.461 |
-| NBA: Oklahoma City Thunder @ Houston Rockets (2026-12-27) | SH-FULLGAME-FADE-BLEND-V1 | no | 0.10 | 142 | 0.497 | False | 126.16 | 8.461 |
-| NBA: Oklahoma City Thunder @ Houston Rockets (2026-12-27) | SH-FULLGAME-FADE-BLEND-V1 | no | 0.10 | 142 | 0.497 | False | 126.16 | 8.461 |
-| NBA: Oklahoma City Thunder @ Houston Rockets (2026-12-27) | SH-FULLGAME-FADE-BLEND-V1 | no | 0.10 | 142 | 0.497 | False | 126.16 | 8.461 |
-| NBA: Oklahoma City Thunder @ Houston Rockets (2026-12-27) | SH-FULLGAME-FADE-BLEND-V1 | no | 0.10 | 142 | 0.497 | False | 126.16 | 8.461 |
-| NBA: Oklahoma City Thunder @ Houston Rockets (2026-12-27) | SH-FULLGAME-FADE-BLEND-V1 | no | 0.10 | 142 | 0.497 | False | 126.16 | 8.461 |
-| NBA: Oklahoma City Thunder @ Houston Rockets (2026-12-27) | SH-FULLGAME-FADE-BLEND-V1 | no | 0.10 | 142 | 0.497 | False | 126.16 | 8.461 |
+_No settled trades yet — rankings activate after verified settlement._
 
 ## 4. Signal strength, calibration & correlations
 
-- Calibration: n=86, mean predicted=0.561, mean outcome=0.058, mean error=0.503, log-loss=0.7849
-- Pearson(gate pass-fraction, win) = 0.901 — Positive correlation = higher gate pass-fraction actually predicts wins; near-zero/negative = gates are not discriminating and must be redesigned.
-- Pearson(predicted EV, realised PnL/contract) = 0.474
+- Calibration: n=0, mean predicted=n/a, mean outcome=n/a, mean error=n/a, log-loss=n/a
+- Pearson(gate pass-fraction, win) = n/a — Positive correlation = higher gate pass-fraction actually predicts wins; near-zero/negative = gates are not discriminating and must be redesigned.
+- Pearson(predicted EV, realised PnL/contract) = n/a
 - Signal strength per strategy is the ROI/win-rate table above **discounted by settled n**; with small samples all rankings are provisional (see Limitations).
 
 ## 5. Every evaluation — entry reasoning, exit reasoning, rejections
@@ -74,7 +59,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 500.0, 'spread': 0.04} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (10/10 applicable)
-- **Settled:** outcome_yes=True, PnL $6.8501, ROI 0.695 (fees estimated $0.2899).
+- **Audit only — excluded from realized performance:** outcome_yes=True, historical PnL $6.8501; AUDIT_ONLY_SYNTHETIC_FIXTURE. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `4b477b39-96e8-5ac0-88e1-4b75d618b4fd`)
 
 ### 5.2 Boston (SYN) @ New York (SYN) (2026-12-23, SYNTHETIC settled history) — **TRADE**
@@ -95,7 +80,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 500.0, 'spread': 0.04} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (10/10 applicable)
-- **Settled:** outcome_yes=False, PnL $-15.4217, ROI -1.038 (fees estimated $0.5717).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $-15.4217; AUDIT_ONLY_SYNTHETIC_FIXTURE. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `93129a45-77cd-59b6-9c57-e01671845cd7`)
 
 ### 5.3 Chicago (SYN) @ Los Angeles (SYN) (2026-12-22, SYNTHETIC settled history) — **TRADE**
@@ -116,7 +101,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 500.0, 'spread': 0.04} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (10/10 applicable)
-- **Settled:** outcome_yes=False, PnL $15.6912, ROI 1.588 (fees estimated $0.4288).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $15.6912; AUDIT_ONLY_SYNTHETIC_FIXTURE. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `11cbe2f8-5b10-5a87-8d6b-4f1a366dce5c`)
 
 ### 5.4 Los Angeles (SYN) @ Chicago (SYN) (2026-12-21, SYNTHETIC settled history) — **TRADE**
@@ -137,7 +122,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 500.0, 'spread': 0.04} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (10/10 applicable)
-- **Settled:** outcome_yes=True, PnL $21.5784, ROI 1.458 (fees estimated $0.6216).
+- **Audit only — excluded from realized performance:** outcome_yes=True, historical PnL $21.5784; AUDIT_ONLY_SYNTHETIC_FIXTURE. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `dfd04f7c-a090-5acf-ac35-92dfc05dc6e2`)
 
 ### 5.5 Miami (SYN) @ Denver (SYN) (2026-12-20, SYNTHETIC settled history) — **TRADE**
@@ -158,7 +143,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 500.0, 'spread': 0.04} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (10/10 applicable)
-- **Settled:** outcome_yes=True, PnL $7.7881, ROI 0.787 (fees estimated $0.3119).
+- **Audit only — excluded from realized performance:** outcome_yes=True, historical PnL $7.7881; AUDIT_ONLY_SYNTHETIC_FIXTURE. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `c9eeb0c5-3952-5a7f-bb43-030bd304910b`)
 
 ### 5.6 Denver (SYN) @ Miami (SYN) (2026-12-19, SYNTHETIC settled history) — **TRADE**
@@ -179,7 +164,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 500.0, 'spread': 0.04} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (10/10 applicable)
-- **Settled:** outcome_yes=True, PnL $18.4536, ROI 1.234 (fees estimated $0.5864).
+- **Audit only — excluded from realized performance:** outcome_yes=True, historical PnL $18.4536; AUDIT_ONLY_SYNTHETIC_FIXTURE. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `b8d7d1f2-c764-5953-b085-d3459bf74cf7`)
 
 ### 5.7 NBA: New York @ Boston (synthetic fixture) — **TRADE**
@@ -405,7 +390,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 37104.64, 'spread': 0.01} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=True, PnL $-16.0448, ROI -1.070 (fees estimated $1.0448).
+- **Audit only — excluded from realized performance:** outcome_yes=True, historical PnL $-16.0448; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `bdf76b98-a437-5e2a-b4f8-74c7f5446d96`)
 
 ### 5.18 NBA: Philadelphia 76ers @ Los Angeles Lakers (2026-12-25) — **TRADE**
@@ -2952,7 +2937,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 364.25, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $16.7069, ROI 1.695 (fees estimated $0.4381).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $16.7069; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `f9bc8423-0981-52fd-81ec-7760a95b6d85`)
 
 ### 5.143 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -3099,7 +3084,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | FAIL | {'open_interest': 5.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
-- **Settled:** outcome_yes=False, PnL $-10.35, ROI -1.035 (fees estimated $0.35).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $-10.35; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `6817b83a-d271-517c-9acd-50e8574e2859`)
 
 ### 5.150 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -3141,7 +3126,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 370.25, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $16.7069, ROI 1.695 (fees estimated $0.4381).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $16.7069; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `f9bc8423-0981-52fd-81ec-7760a95b6d85`)
 
 ### 5.152 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -3288,7 +3273,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | FAIL | {'open_interest': 5.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
-- **Settled:** outcome_yes=False, PnL $-10.35, ROI -1.035 (fees estimated $0.35).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $-10.35; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `6817b83a-d271-517c-9acd-50e8574e2859`)
 
 ### 5.159 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -3330,7 +3315,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 370.25, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $16.7069, ROI 1.695 (fees estimated $0.4381).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $16.7069; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `f9bc8423-0981-52fd-81ec-7760a95b6d85`)
 
 ### 5.161 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -3477,7 +3462,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | FAIL | {'open_interest': 5.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
-- **Settled:** outcome_yes=False, PnL $-10.35, ROI -1.035 (fees estimated $0.35).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $-10.35; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `6817b83a-d271-517c-9acd-50e8574e2859`)
 
 ### 5.168 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -3519,7 +3504,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 370.25, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $16.7069, ROI 1.695 (fees estimated $0.4381).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $16.7069; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `f9bc8423-0981-52fd-81ec-7760a95b6d85`)
 
 ### 5.170 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -3666,7 +3651,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | FAIL | {'open_interest': 5.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
-- **Settled:** outcome_yes=False, PnL $-10.35, ROI -1.035 (fees estimated $0.35).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $-10.35; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `6817b83a-d271-517c-9acd-50e8574e2859`)
 
 ### 5.177 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -3708,7 +3693,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 370.25, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $16.7069, ROI 1.695 (fees estimated $0.4381).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $16.7069; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `f9bc8423-0981-52fd-81ec-7760a95b6d85`)
 
 ### 5.179 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -3855,7 +3840,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | FAIL | {'open_interest': 5.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
-- **Settled:** outcome_yes=False, PnL $-10.35, ROI -1.035 (fees estimated $0.35).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $-10.35; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `6817b83a-d271-517c-9acd-50e8574e2859`)
 
 ### 5.186 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -3897,7 +3882,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 399.25, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $17.6112, ROI 1.772 (fees estimated $0.4488).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $17.6112; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `29ced03b-029d-5741-ba4b-f14b586fd1c7`)
 
 ### 5.188 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -4044,7 +4029,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | FAIL | {'open_interest': 5.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
-- **Settled:** outcome_yes=False, PnL $-10.35, ROI -1.035 (fees estimated $0.35).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $-10.35; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `6817b83a-d271-517c-9acd-50e8574e2859`)
 
 ### 5.195 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -4448,7 +4433,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 399.25, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $17.6112, ROI 1.772 (fees estimated $0.4488).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $17.6112; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `29ced03b-029d-5741-ba4b-f14b586fd1c7`)
 
 ### 5.215 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -4595,7 +4580,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | FAIL | {'open_interest': 5.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
-- **Settled:** outcome_yes=False, PnL $-10.35, ROI -1.035 (fees estimated $0.35).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $-10.35; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `6817b83a-d271-517c-9acd-50e8574e2859`)
 
 ### 5.222 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -5119,7 +5104,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 399.25, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $17.6112, ROI 1.772 (fees estimated $0.4488).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $17.6112; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `29ced03b-029d-5741-ba4b-f14b586fd1c7`)
 
 ### 5.248 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -5266,7 +5251,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | FAIL | {'open_interest': 5.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
-- **Settled:** outcome_yes=False, PnL $-10.35, ROI -1.035 (fees estimated $0.35).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $-10.35; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `6817b83a-d271-517c-9acd-50e8574e2859`)
 
 ### 5.255 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -5789,7 +5774,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 399.25, 'spread': 0.009999999999999953} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $17.8971, ROI 1.853 (fees estimated $0.4429).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $17.8971; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `d3f42799-c3f1-5c04-9809-b2cace315754`)
 
 ### 5.281 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -5935,7 +5920,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 5.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $25.5976, ROI 2.586 (fees estimated $0.5024).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $25.5976; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `d350a504-80f8-578a-be75-aed3c375b47c`)
 
 ### 5.288 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -6459,7 +6444,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 399.25, 'spread': 0.009999999999999953} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $17.8971, ROI 1.853 (fees estimated $0.4429).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $17.8971; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d3f42799-c3f1-5c04-9809-b2cace315754`)
 
 ### 5.314 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -6605,7 +6590,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 5.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $25.5976, ROI 2.586 (fees estimated $0.5024).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $25.5976; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d350a504-80f8-578a-be75-aed3c375b47c`)
 
 ### 5.321 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -7130,7 +7115,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 399.25, 'spread': 0.009999999999999953} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $17.8971, ROI 1.853 (fees estimated $0.4429).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $17.8971; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d3f42799-c3f1-5c04-9809-b2cace315754`)
 
 ### 5.347 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -7276,7 +7261,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 5.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $25.5976, ROI 2.586 (fees estimated $0.5024).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $25.5976; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d350a504-80f8-578a-be75-aed3c375b47c`)
 
 ### 5.354 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -7800,7 +7785,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 399.25, 'spread': 0.009999999999999953} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $17.8971, ROI 1.853 (fees estimated $0.4429).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $17.8971; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d3f42799-c3f1-5c04-9809-b2cace315754`)
 
 ### 5.380 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -7946,7 +7931,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 5.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $25.5976, ROI 2.586 (fees estimated $0.5024).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $25.5976; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d350a504-80f8-578a-be75-aed3c375b47c`)
 
 ### 5.387 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -8470,7 +8455,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 399.25, 'spread': 0.009999999999999953} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $17.8971, ROI 1.853 (fees estimated $0.4429).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $17.8971; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d3f42799-c3f1-5c04-9809-b2cace315754`)
 
 ### 5.413 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -8617,7 +8602,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 5.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $25.5976, ROI 2.586 (fees estimated $0.5024).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $25.5976; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d350a504-80f8-578a-be75-aed3c375b47c`)
 
 ### 5.420 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -9140,7 +9125,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 399.25, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $18.8328, ROI 1.938 (fees estimated $0.4522).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $18.8328; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `dbee7602-b348-5946-9b6b-9068a03fa696`)
 
 ### 5.446 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -9287,7 +9272,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 15.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $25.5976, ROI 2.586 (fees estimated $0.5024).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $25.5976; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d350a504-80f8-578a-be75-aed3c375b47c`)
 
 ### 5.453 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -9810,7 +9795,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 399.25, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $18.8328, ROI 1.938 (fees estimated $0.4522).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $18.8328; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `dbee7602-b348-5946-9b6b-9068a03fa696`)
 
 ### 5.479 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -9957,7 +9942,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 15.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $25.5976, ROI 2.586 (fees estimated $0.5024).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $25.5976; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d350a504-80f8-578a-be75-aed3c375b47c`)
 
 ### 5.486 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -10480,7 +10465,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 402.25, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $18.8328, ROI 1.938 (fees estimated $0.4522).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $18.8328; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `dbee7602-b348-5946-9b6b-9068a03fa696`)
 
 ### 5.512 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -10627,7 +10612,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 15.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $25.5976, ROI 2.586 (fees estimated $0.5024).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $25.5976; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d350a504-80f8-578a-be75-aed3c375b47c`)
 
 ### 5.519 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -11150,7 +11135,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 402.25, 'spread': 0.009999999999999953} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $17.8971, ROI 1.853 (fees estimated $0.4429).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $17.8971; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d3f42799-c3f1-5c04-9809-b2cace315754`)
 
 ### 5.545 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -11297,7 +11282,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 5.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $25.5976, ROI 2.586 (fees estimated $0.5024).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $25.5976; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d350a504-80f8-578a-be75-aed3c375b47c`)
 
 ### 5.552 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -11820,7 +11805,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 402.25, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $18.8328, ROI 1.938 (fees estimated $0.4522).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $18.8328; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `dbee7602-b348-5946-9b6b-9068a03fa696`)
 
 ### 5.578 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -11967,7 +11952,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 5.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $25.5976, ROI 2.586 (fees estimated $0.5024).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $25.5976; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d350a504-80f8-578a-be75-aed3c375b47c`)
 
 ### 5.585 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -12490,7 +12475,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 402.25, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $18.8328, ROI 1.938 (fees estimated $0.4522).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $18.8328; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `dbee7602-b348-5946-9b6b-9068a03fa696`)
 
 ### 5.611 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -12636,7 +12621,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 5.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $25.5976, ROI 2.586 (fees estimated $0.5024).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $25.5976; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d350a504-80f8-578a-be75-aed3c375b47c`)
 
 ### 5.618 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -13159,7 +13144,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 402.25, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $18.8328, ROI 1.938 (fees estimated $0.4522).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $18.8328; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `dbee7602-b348-5946-9b6b-9068a03fa696`)
 
 ### 5.644 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -13306,7 +13291,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 5.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $25.5976, ROI 2.586 (fees estimated $0.5024).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $25.5976; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d350a504-80f8-578a-be75-aed3c375b47c`)
 
 ### 5.651 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -13829,7 +13814,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 402.25, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $18.8328, ROI 1.938 (fees estimated $0.4522).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $18.8328; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `dbee7602-b348-5946-9b6b-9068a03fa696`)
 
 ### 5.677 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -13976,7 +13961,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 5.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $25.5976, ROI 2.586 (fees estimated $0.5024).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $25.5976; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d350a504-80f8-578a-be75-aed3c375b47c`)
 
 ### 5.684 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -14499,7 +14484,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 402.25, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $18.8328, ROI 1.938 (fees estimated $0.4522).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $18.8328; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `dbee7602-b348-5946-9b6b-9068a03fa696`)
 
 ### 5.710 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -14646,7 +14631,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 5.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $26.6905, ROI 2.722 (fees estimated $0.5045).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $26.6905; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `60db3137-a6ff-534e-aad4-c86888d9f796`)
 
 ### 5.717 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **TRADE**
@@ -15169,7 +15154,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 491.06, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $18.8328, ROI 1.938 (fees estimated $0.4522).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $18.8328; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `dbee7602-b348-5946-9b6b-9068a03fa696`)
 
 ### 5.743 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -15316,7 +15301,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 212.08, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $26.6905, ROI 2.722 (fees estimated $0.5045).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $26.6905; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `60db3137-a6ff-534e-aad4-c86888d9f796`)
 
 ### 5.750 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **NO_TRADE**
@@ -15839,7 +15824,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 773.14, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $18.8328, ROI 1.938 (fees estimated $0.4522).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $18.8328; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `dbee7602-b348-5946-9b6b-9068a03fa696`)
 
 ### 5.776 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -15986,7 +15971,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 861.52, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $26.6905, ROI 2.722 (fees estimated $0.5045).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $26.6905; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `60db3137-a6ff-534e-aad4-c86888d9f796`)
 
 ### 5.783 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **NO_TRADE**
@@ -16509,7 +16494,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 1435.35, 'spread': 0.009999999999999953} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $17.8971, ROI 1.853 (fees estimated $0.4429).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $17.8971; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d3f42799-c3f1-5c04-9809-b2cace315754`)
 
 ### 5.809 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -16656,7 +16641,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 964.77, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $26.6905, ROI 2.722 (fees estimated $0.5045).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $26.6905; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `60db3137-a6ff-534e-aad4-c86888d9f796`)
 
 ### 5.816 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **NO_TRADE**
@@ -17179,7 +17164,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 1277.56, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $18.8328, ROI 1.938 (fees estimated $0.4522).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $18.8328; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `dbee7602-b348-5946-9b6b-9068a03fa696`)
 
 ### 5.842 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -17326,7 +17311,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 956.92, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $26.6905, ROI 2.722 (fees estimated $0.5045).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $26.6905; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `60db3137-a6ff-534e-aad4-c86888d9f796`)
 
 ### 5.849 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **NO_TRADE**
@@ -17849,7 +17834,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 1507.74, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $18.8328, ROI 1.938 (fees estimated $0.4522).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $18.8328; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `dbee7602-b348-5946-9b6b-9068a03fa696`)
 
 ### 5.875 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -17996,7 +17981,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 543.5, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $26.6905, ROI 2.722 (fees estimated $0.5045).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $26.6905; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `60db3137-a6ff-534e-aad4-c86888d9f796`)
 
 ### 5.882 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **NO_TRADE**
@@ -18519,7 +18504,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 1546.98, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $18.8328, ROI 1.938 (fees estimated $0.4522).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $18.8328; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `dbee7602-b348-5946-9b6b-9068a03fa696`)
 
 ### 5.908 NBA: New Orleans Pelicans @ Brooklyn Nets (2026-12-26) — **TRADE**
@@ -18666,7 +18651,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 510.93, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
-- **Settled:** outcome_yes=False, PnL $28.5364, ROI 2.869 (fees estimated $0.5186).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $28.5364; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `269d0a11-7a4f-5fec-bf3d-1cb86f839bfd`)
 
 ### 5.915 NCAAF: Minnesota Golden Gophers @ UCF Knights (2026-12-27) — **NO_TRADE**
@@ -21018,7 +21003,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 975.51, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $104.0812, ROI 6.939 (fees estimated $0.9188).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $104.0812; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `3cae7d82-5f52-5f2f-9fa3-3b95fc4b6aec`)
 
 ### 5.1031 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -21907,7 +21892,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 1231.5, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $104.0812, ROI 6.939 (fees estimated $0.9188).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $104.0812; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `3cae7d82-5f52-5f2f-9fa3-3b95fc4b6aec`)
 
 ### 5.1075 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -22796,7 +22781,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 965.63, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $104.0812, ROI 6.939 (fees estimated $0.9188).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $104.0812; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `3cae7d82-5f52-5f2f-9fa3-3b95fc4b6aec`)
 
 ### 5.1119 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -23685,7 +23670,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 6173.82, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $104.0812, ROI 6.939 (fees estimated $0.9188).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $104.0812; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `3cae7d82-5f52-5f2f-9fa3-3b95fc4b6aec`)
 
 ### 5.1163 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -24574,7 +24559,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 12167.74, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $104.0812, ROI 6.939 (fees estimated $0.9188).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $104.0812; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `3cae7d82-5f52-5f2f-9fa3-3b95fc4b6aec`)
 
 ### 5.1207 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -25463,7 +25448,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 15688.65, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $104.0812, ROI 6.939 (fees estimated $0.9188).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $104.0812; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `3cae7d82-5f52-5f2f-9fa3-3b95fc4b6aec`)
 
 ### 5.1251 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -26352,7 +26337,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 20346.2, 'spread': 0.009999999999999995} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $126.1559, ROI 8.461 (fees estimated $0.9341).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $126.1559; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `59f70d60-4607-5eac-be40-013ecaa4c42a`)
 
 ### 5.1295 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -26821,7 +26806,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 22860.47, 'spread': 0.009999999999999995} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $126.1559, ROI 8.461 (fees estimated $0.9341).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $126.1559; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `59f70d60-4607-5eac-be40-013ecaa4c42a`)
 
 ### 5.1318 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -27290,7 +27275,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 25433.84, 'spread': 0.009999999999999995} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $126.1559, ROI 8.461 (fees estimated $0.9341).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $126.1559; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `59f70d60-4607-5eac-be40-013ecaa4c42a`)
 
 ### 5.1341 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -28079,7 +28064,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 28610.41, 'spread': 0.009999999999999995} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $126.1559, ROI 8.461 (fees estimated $0.9341).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $126.1559; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `59f70d60-4607-5eac-be40-013ecaa4c42a`)
 
 ### 5.1380 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -28968,7 +28953,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 31028.38, 'spread': 0.009999999999999995} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $126.1559, ROI 8.461 (fees estimated $0.9341).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $126.1559; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `59f70d60-4607-5eac-be40-013ecaa4c42a`)
 
 ### 5.1424 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -29857,7 +29842,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 34305.56, 'spread': 0.009999999999999995} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $126.1559, ROI 8.461 (fees estimated $0.9341).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $126.1559; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `59f70d60-4607-5eac-be40-013ecaa4c42a`)
 
 ### 5.1468 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -30746,7 +30731,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 35894.93, 'spread': 0.009999999999999995} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $126.1559, ROI 8.461 (fees estimated $0.9341).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $126.1559; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `59f70d60-4607-5eac-be40-013ecaa4c42a`)
 
 ### 5.1512 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -31635,7 +31620,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 38322.59, 'spread': 0.009999999999999995} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $126.1559, ROI 8.461 (fees estimated $0.9341).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $126.1559; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `59f70d60-4607-5eac-be40-013ecaa4c42a`)
 
 ### 5.1556 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -32524,7 +32509,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 39267.3, 'spread': 0.009999999999999995} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $126.1559, ROI 8.461 (fees estimated $0.9341).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $126.1559; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `59f70d60-4607-5eac-be40-013ecaa4c42a`)
 
 ### 5.1600 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -33413,7 +33398,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 43724.43, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $141.1401, ROI 9.463 (fees estimated $0.9449).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $141.1401; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `d239b101-742b-5daa-9201-13ad1e51a1e9`)
 
 ### 5.1644 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -34302,7 +34287,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 47632.11, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $141.1401, ROI 9.463 (fees estimated $0.9449).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $141.1401; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d239b101-742b-5daa-9201-13ad1e51a1e9`)
 
 ### 5.1688 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -34590,7 +34575,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 38604.36, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
-- **Settled:** outcome_yes=False, PnL $-4.8189, ROI -1.043 (fees estimated $0.1989).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $-4.8189; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `336a393a-4123-545d-8751-0e0ceca908e7`)
 
 ### 5.1702 NFL: Cleveland Browns @ Baltimore Ravens (2026-12-27) — **NO_TRADE**
@@ -35191,7 +35176,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 52106.7, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $141.1401, ROI 9.463 (fees estimated $0.9449).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $141.1401; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d239b101-742b-5daa-9201-13ad1e51a1e9`)
 
 ### 5.1732 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -35479,7 +35464,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 43974.42, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
-- **Settled:** outcome_yes=False, PnL $-5.0883, ROI -1.044 (fees estimated $0.2133).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $-5.0883; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `d959750a-a51e-5afe-a395-78d905e6723a`)
 
 ### 5.1746 NFL: Cleveland Browns @ Baltimore Ravens (2026-12-27) — **NO_TRADE**
@@ -36080,7 +36065,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 53313.38, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $141.1401, ROI 9.463 (fees estimated $0.9449).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $141.1401; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d239b101-742b-5daa-9201-13ad1e51a1e9`)
 
 ### 5.1776 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -36809,7 +36794,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 54087.6, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $141.1401, ROI 9.463 (fees estimated $0.9449).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $141.1401; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DUPLICATE_PREVENTED (client_order_id `d239b101-742b-5daa-9201-13ad1e51a1e9`)
 
 ### 5.1812 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -37538,7 +37523,7 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G09 | LIQUIDITY | PASS | {'open_interest': 53890.41, 'spread': 0.020000000000000004} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
 | G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
-- **Settled:** outcome_yes=False, PnL $150.1083, ROI 10.047 (fees estimated $0.9517).
+- **Audit only — excluded from realized performance:** outcome_yes=False, historical PnL $150.1083; AUDIT_ONLY_INVALID_SETTLEMENT. Reason: verified final outcome provenance is missing or invalid.
 - Order: DRY_RUN (client_order_id `e3b76866-fd61-5993-96f9-846d9b91351d`)
 
 ### 5.1848 NBA: Charlotte Hornets @ Miami Heat (2026-12-27) — **TRADE**
@@ -40859,8 +40844,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': -1, 'travel_miles_diff': 0.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 366.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 366.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DRY_RUN (client_order_id `399d5493-54be-5375-a150-28b7dc3e90a0`)
@@ -40880,8 +40865,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | PASS | 0.008 | \|z\|<=2.0 | Worst \|luck z\| = 0.01; refuse to lean on teams outside the noise band. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 2, 'travel_miles_diff': -549.2} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.01999999999999999, 'open_interest': 319.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 319.0, 'spread': 0.01999999999999999} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (9/9 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DRY_RUN (client_order_id `d4b64d9f-fc43-5c06-b84f-5c58cc38c6f6`)
@@ -40901,8 +40886,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 1, 'travel_miles_diff': 232.1} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 28.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 28.0, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DRY_RUN (client_order_id `2be1b13f-15e1-547f-a222-8f356177f1a2`)
@@ -40922,8 +40907,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': 0, 'travel_miles_diff': -944.8} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.030000000000000027, 'open_interest': 15.0} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 15.0, 'spread': 0.030000000000000027} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DRY_RUN (client_order_id `5affdc74-a103-5fe8-9fce-d6d73f9b4fae`)
@@ -40943,8 +40928,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | PASS | {'rest_diff_days': -1, 'travel_miles_diff': 0.0} | no extreme deficit | Rest diff / travel diff within modelled tolerance. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.019999999999999962, 'open_interest': 1093.61} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 1093.61, 'spread': 0.019999999999999962} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (8/8 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DRY_RUN (client_order_id `fb6016a4-499c-5473-80d4-b9a3f6e696cd`)
@@ -40964,8 +40949,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.009999999999999953, 'open_interest': 986.85} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 986.85, 'spread': 0.009999999999999953} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DRY_RUN (client_order_id `c2d3fb17-eceb-56c4-a3e7-338eb6c9bb38`)
@@ -40985,8 +40970,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | PASS | {'spread': 0.010000000000000009, 'open_interest': 585.15} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | PASS | {'open_interest': 585.15, 'spread': 0.010000000000000009} | spread<=0.1 & OI>0 | Spread/OI acceptable for exit. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 1.00 (7/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DRY_RUN (client_order_id `238fa9a1-79c4-5b13-8e1c-334dfc332331`)
@@ -41006,8 +40991,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DRY_RUN (client_order_id `83e3dfa6-1ef6-5d08-9350-df46dcf946a2`)
@@ -41027,8 +41012,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -41047,8 +41032,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.71 (5/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -41067,8 +41052,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.71 (5/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -41087,8 +41072,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -41107,8 +41092,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -41127,8 +41112,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 
@@ -41147,8 +41132,8 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 | G06 | LUCK_WITHIN_NOISE_BAND | NA | None | \|z\|<=2.0 | No luck z-scores supplied. |
 | G07 | INJURY_STATUS_KNOWN | NA | None | True | No injury-report status supplied for relevant players. |
 | G08 | REST_AND_TRAVEL_COMPUTED | NA | None | computed | Rest/travel not computed from official schedule + arena table. |
-| G09 | LIQUIDITY | FAIL | {'spread': 1.0, 'open_interest': 0.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
-| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'demo_only': True, 'duplicate': False, 'daily_risk_units_af | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
+| G09 | LIQUIDITY | FAIL | {'open_interest': 0.0, 'spread': 1.0} | spread<=0.1 & OI>0 | Spread too wide or no open interest. |
+| G10 | RISK_LIMITS_DEMO_ONLY_NO_DUPLICATES | PASS | {'daily_risk_units_after': None, 'demo_only': True, 'duplica | demo_only & !duplicate & daily<=10.0u | Demo-only confirmed; no duplicate client_order_id; daily risk within cap. |
 - Pass fraction: 0.86 (6/7 applicable)
 - Settled: **pending** (no verified final/resolution matched yet).
 - Order: DRY_RUN (client_order_id `e87084eb-1a14-5e9f-a819-5013016c9072`)
@@ -41158,71 +41143,21 @@ Entry rule for every row: trade only if ≥75% of applicable gates pass and G10 
 Live weather study — NWS forecast (api.weather.gov, Tier A) vs Kalshi demo bracket prices. Settlement follows each contract's rules_primary (quoted below).
 
 ### New York (KXHIGHNY)
-- NWS forecast high: 50°F (retrieved 2026-12-28T00:19:17.410634+00:00, https://api.weather.gov/gridpoints/OKX/33,42/forecast)
-- `KXHIGHNY-26DEC28-T55` Will the maximum temperature be >55° on Dec 28, 2026?: $0.07500000000000001
-- `KXHIGHNY-26DEC28-T48` Will the maximum temperature be <48° on Dec 28, 2026?: $0.5349999999999999
-- `KXHIGHNY-26DEC28-B54.5` Will the maximum temperature be 54-55° on Dec 28, 2026?: $0.055
-- `KXHIGHNY-26DEC28-B52.5` Will the maximum temperature be 52-53° on Dec 28, 2026?: $0.06
-- `KXHIGHNY-26DEC28-B50.5` Will the maximum temperature be 50-51° on Dec 28, 2026?: $0.11499999999999999
-- `KXHIGHNY-26DEC28-B48.5` Will the maximum temperature be 48-49° on Dec 28, 2026?: $0.26
-- `KXHIGHNY-26DEC27-T53` Will the maximum temperature be >53° on Dec 27, 2026?: $0.41
-- `KXHIGHNY-26DEC27-T46` Will the maximum temperature be <46° on Dec 27, 2026?: $0.055
-- `KXHIGHNY-26DEC27-B52.5` Will the maximum temperature be 52-53° on Dec 27, 2026?: $0.5
-- `KXHIGHNY-26DEC27-B50.5` Will the maximum temperature be 50-51° on Dec 27, 2026?: $0.034999999999999996
-- `KXHIGHNY-26DEC27-B48.5` Will the maximum temperature be 48-49° on Dec 27, 2026?: $0.125
-- `KXHIGHNY-26DEC27-B46.5` Will the maximum temperature be 46-47° on Dec 27, 2026?: $0.595
-- Rules (first bracket): If the maximum temperature recorded at New York City (CLINYC) for Dec 28, 2026, is greater than 55° fahrenheit according to The Weather Company, then the market resolves to Yes.
+- NWS forecast high: None°F (retrieved 2026-12-30T16:10:35.466230+00:00, https://api.weather.gov/points/40.7128,-74.0060)
 
 ### Chicago (KXHIGHCHI)
-- NWS forecast high: 48°F (retrieved 2026-12-28T00:19:17.992480+00:00, https://api.weather.gov/gridpoints/LOT/76,73/forecast)
-- `KXHIGHCHI-26DEC28-T48` Will the maximum temperature be >48° on Dec 28, 2026?: $0.505
-- `KXHIGHCHI-26DEC28-T41` Will the maximum temperature be <41° on Dec 28, 2026?: $0.22999999999999998
-- `KXHIGHCHI-26DEC28-B47.5` Will the maximum temperature be 47-48° on Dec 28, 2026?: $0.065
-- `KXHIGHCHI-26DEC28-B45.5` Will the maximum temperature be 45-46° on Dec 28, 2026?: $0.05
-- `KXHIGHCHI-26DEC28-B43.5` Will the maximum temperature be 43-44° on Dec 28, 2026?: $0.245
-- `KXHIGHCHI-26DEC28-B41.5` Will the maximum temperature be 41-42° on Dec 28, 2026?: $0.625
-- `KXHIGHCHI-26DEC27-T49` Will the maximum temperature be >49° on Dec 27, 2026?: $0.1
-- `KXHIGHCHI-26DEC27-T42` Will the maximum temperature be <42° on Dec 27, 2026?: $0.175
-- `KXHIGHCHI-26DEC27-B48.5` Will the maximum temperature be 48-49° on Dec 27, 2026?: $0.05
-- `KXHIGHCHI-26DEC27-B46.5` Will the maximum temperature be 46-47° on Dec 27, 2026?: $0.325
-- `KXHIGHCHI-26DEC27-B44.5` Will the maximum temperature be 44-45° on Dec 27, 2026?: $0.24
-- `KXHIGHCHI-26DEC27-B42.5` Will the maximum temperature be 42-43° on Dec 27, 2026?: $0.045
-- Rules (first bracket): If the maximum temperature recorded at Chicago (CLIMDW) for Dec 28, 2026, is greater than 48° fahrenheit according to The Weather Company, then the market resolves to Yes.
+- NWS forecast high: None°F (retrieved 2026-12-30T16:10:35.538281+00:00, https://api.weather.gov/points/41.8781,-87.6298)
 
 ### Denver (KXHIGHDEN)
-- NWS forecast high: 59°F (retrieved 2026-12-28T00:19:18.564779+00:00, https://api.weather.gov/gridpoints/BOU/63,62/forecast)
-- `KXHIGHDEN-26DEC28-T52` Will the maximum temperature be >52° on Dec 28, 2026?: $0.48
-- `KXHIGHDEN-26DEC28-T45` Will the maximum temperature be <45° on Dec 28, 2026?: $0.5
-- `KXHIGHDEN-26DEC28-B51.5` Will the maximum temperature be 51-52° on Dec 28, 2026?: $0.535
-- `KXHIGHDEN-26DEC28-B49.5` Will the maximum temperature be 49-50° on Dec 28, 2026?: $0.35
-- `KXHIGHDEN-26DEC28-B47.5` Will the maximum temperature be 47-48° on Dec 28, 2026?: $0.33499999999999996
-- `KXHIGHDEN-26DEC28-B45.5` Will the maximum temperature be 45-46° on Dec 28, 2026?: $0.5
-- `KXHIGHDEN-26DEC27-T54` Will the maximum temperature be >54° on Dec 27, 2026?: $0.15
-- `KXHIGHDEN-26DEC27-T47` Will the maximum temperature be <47° on Dec 27, 2026?: $0.095
-- `KXHIGHDEN-26DEC27-B53.5` Will the maximum temperature be 53-54° on Dec 27, 2026?: $0.5
-- `KXHIGHDEN-26DEC27-B51.5` Will the maximum temperature be 51-52° on Dec 27, 2026?: $0.030000000000000002
-- `KXHIGHDEN-26DEC27-B49.5` Will the maximum temperature be 49-50° on Dec 27, 2026?: $0.495
-- `KXHIGHDEN-26DEC27-B47.5` Will the maximum temperature be 47-48° on Dec 27, 2026?: $0.02
-- Rules (first bracket): If the maximum temperature recorded at Denver (CLIDEN) for Dec 28, 2026, is greater than 52° fahrenheit according to The Weather Company, then the market resolves to Yes.
+- NWS forecast high: None°F (retrieved 2026-12-30T16:10:35.612984+00:00, https://api.weather.gov/points/39.7392,-104.9903)
 
 
 Live weather study accumulates: NWS forecasts per issue (api.weather.gov), settlement actuals, and Kalshi demo price ticks in data/processed/.
-Tracked tickers this run: KXNBAGAME-26DEC27ATLSAS-ATL, KXNBAGAME-26DEC27ATLSAS-SAS, KXNBAGAME-26DEC27BKNNYK-BKN, KXNFLGAME-26DEC27SFKC-KC, KXNFLGAME-26DEC27JACDAL-DAL, KXNCAAFGAME-27JAN01BYUUGA-BYU, KXNCAAFGAME-27JAN01BYUUGA-UGA, KXNCAAFGAME-27JAN01IOWAND-IOWA, KXHIGHNY-26DEC27-B46.5, KXHIGHNY-26DEC27-T46, KXNBAPTS-26DEC27MILORL-ORLKPORTER7-20, KXNBAPTS-26DEC27WASCLE-WASTJOHNSON12-15.
+Tracked tickers this run: (none configured).
 
 ## 7. Price-vs-time & live-event tracking
 
-- `KXNBAGAME-26DEC27ATLSAS-ATL`: ticks=11, span=148884s, net change=0.06, mean |tick move|=0.028, lag-1 autocorr of changes=-0.0402 (near zero=>tick changes look ~unpredictable at this sampling), resolved=False (open). Jumps flagged: 0.
-- `KXNBAGAME-26DEC27ATLSAS-SAS`: ticks=1, span=Nones, net change=None, mean |tick move|=None, lag-1 autocorr of changes=None (None), resolved=False (open). Jumps flagged: 0.
-- `KXNBAGAME-26DEC27BKNNYK-BKN`: ticks=1, span=Nones, net change=None, mean |tick move|=None, lag-1 autocorr of changes=None (None), resolved=False (open). Jumps flagged: 0.
-- `KXNFLGAME-26DEC27SFKC-KC`: ticks=61, span=183225s, net change=0.59, mean |tick move|=0.0172, lag-1 autocorr of changes=0.4078 (positive=>changes tend to persist (momentum-like)), resolved=False (open). Jumps flagged: 0.
-- `KXNFLGAME-26DEC27JACDAL-DAL`: ticks=24, span=167720s, net change=0.05, mean |tick move|=0.003, lag-1 autocorr of changes=-0.0346 (near zero=>tick changes look ~unpredictable at this sampling), resolved=False (open). Jumps flagged: 0.
-- `KXNCAAFGAME-27JAN01BYUUGA-BYU`: ticks=61, span=183225s, net change=0.01, mean |tick move|=0.0052, lag-1 autocorr of changes=-0.5426 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
-- `KXNCAAFGAME-27JAN01BYUUGA-UGA`: ticks=61, span=183226s, net change=0.01, mean |tick move|=0.0042, lag-1 autocorr of changes=-0.4797 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
-- `KXNCAAFGAME-27JAN01IOWAND-IOWA`: ticks=30, span=154371s, net change=-0.01, mean |tick move|=0.0059, lag-1 autocorr of changes=-0.4746 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
-- `KXHIGHNY-26DEC27-B46.5`: ticks=20, span=67461s, net change=0.25, mean |tick move|=0.0489, lag-1 autocorr of changes=-0.4582 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
-- `KXHIGHNY-26DEC27-T46`: ticks=21, span=64932s, net change=-0.21, mean |tick move|=0.0215, lag-1 autocorr of changes=-0.314 (negative=>changes tend to revert (mean-reversion-like)), resolved=False (open). Jumps flagged: 0.
-- `KXNBAPTS-26DEC27MILORL-ORLKPORTER7-20`: ticks=1, span=Nones, net change=None, mean |tick move|=None, lag-1 autocorr of changes=None (None), resolved=False (open). Jumps flagged: 0.
-- `KXNBAPTS-26DEC27WASCLE-WASTJOHNSON12-15`: ticks=1, span=Nones, net change=None, mean |tick move|=None, lag-1 autocorr of changes=None (None), resolved=False (open). Jumps flagged: 0.
+Sample mode: no live polls executed. Live mode polls configured Kalshi demo tickers, appends (price, epoch-seconds) ticks, flags ≥$0.10 moves within 15 minutes, and attaches news-search links to each jump.
 
 ## 8. Lessons learned (accumulated, evidence-based)
 
@@ -41230,13 +41165,11 @@ Tracked tickers this run: KXNBAGAME-26DEC27ATLSAS-ATL, KXNBAGAME-26DEC27ATLSAS-S
 - Rejections are logged with full gate reasoning — tomorrow's strategy data comes from today's NO_TRADEs.
 - Any strategy change requires a new pre-registration version; frozen files are never edited.
 - Estimator disagreement (not a blended rating) is the headline confidence signal.
-- Gate pass-fraction vs win correlation is currently 0.9008 — gates must keep earning their keep.
 
 ## 9. Suggestions & implemented changes (self-improvement log)
 
-- **SUG-001 [PROPOSED] Scale up SH-FULLGAME-FADE-BLEND-V1 within risk caps** — Evidence: 86 settled trades, ROI 372.8%. Action: Prefer this strategy when multiple opportunities compete for daily risk budget.
-- **SUG-002 [PROPOSED] Recalibrate model probabilities** — Evidence: Mean predicted 0.5607 vs mean outcome 0.0581 (error +0.503, log-loss 0.7849). Action: Apply isotonic/Platt recalibration fitted out-of-sample; re-measure log-loss before any threshold change is trusted.
-- **SUG-003 [PROPOSED] Tighten estimator-agreement gate if disagreement predicts losses** — Evidence: 2 settled trades with disagreement>0.15, win rate 0%. Action: If win rate trails overall by >10pts, cut max disagreement 0.15 -> 0.10 (auto_safe_candidate: bounded threshold nudge).
+- **SUG-001 [PROPOSED] Collect more settled trades before structural changes** — Evidence: Only 0 settled trades so far; evidence base is thin. Action: Keep placing gate-passing demo trades, settle from verified finals, and re-run this analysis daily. No threshold changes until n>=30 settled per strategy.
+- **SUG-002 [PROPOSED] Insufficient sample — prioritise data collection over tuning** — Evidence: settled=0. ROI rankings are noise-dominated at this n. Action: Run live tracking + demo trading to accumulate settled samples; treat all rankings as provisional (labelled as such in reports).
 
 ## 10. Open questions to answer (performance research agenda)
 
@@ -41252,9 +41185,7 @@ Tracked tickers this run: KXNBAGAME-26DEC27ATLSAS-ATL, KXNBAGAME-26DEC27ATLSAS-S
 - What minimum settled-sample size per strategy makes ROI rankings statistically meaningful (power analysis)?
 - Does the 75% gate threshold beat 100% (all gates) and 50% on out-of-sample ROI?
 - How do Kalshi fees + spread at execution hour change realised EV vs quoted mid?
-- Gate pass-fraction correlates 0.9008 with winning — which individual gates drive that, and which are noise?
-- Calibration error is 0.5026 (n=86) — is the bias sport-specific or a global overconfidence pattern?
-- SH-FULLGAME-FADE-BLEND-V1 ROI=3.728 on 86 settled — what sample size is needed before this is distinguishable from luck?
+- SH-FULLGAME-FADE-BLEND-V1 ROI=None on 0 settled — what sample size is needed before this is distinguishable from luck?
 - SH-PROP-9OF10-V1 ROI=None on 0 settled — what sample size is needed before this is distinguishable from luck?
 
 ## 11. Limitations & flagged-for-review
@@ -41268,6 +41199,8 @@ Tracked tickers this run: KXNBAGAME-26DEC27ATLSAS-ATL, KXNBAGAME-26DEC27ATLSAS-S
 - Unique (<sha256-16>__name>) filenames apply to all content artifacts; tool-required entry-point names (index.html, workflow YAML, __init__.py) stay stable but are UID-registered in data/<uid>__FILE_REGISTRY.json.
 - Live Estimator-B shooting splits default to a documented approximation when official splits are unavailable (flagged per-projection); football drive profile is derived from points/game.
 - Kalshi demo order placement is runner-jurisdiction dependent: GitHub runners geolocated in Washington receive HTTP 403 (Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports...) while other runners fill identical orders (verified live 2026-12-25: 3 SENT, then a WA-runner run fully blocked). Logged as JURISDICTION_BLOCKED_LOGGED; no retry is attempted.
+- KALSHI_KEY_ID/KALSHI_PRIVATE_KEY not set in this environment — read-only auth check skipped; public demo markets still collected. Set repo secrets (see README) to enable authenticated checks/orders.
 - NBA official injury PDF unavailable: NBA_INJURY_PDF_URL not configured; official injury PDF URL rotates daily and must be set by the refresh workflow.. Injuries surface will show the retrieval banner with this failure rather than stale/guessed statuses (gate G07 -> NA/FAIL).
+- NBA props: no rosters fetched (scoreboard had no NBA teams) — prop sims skipped this run.
 
 _Full limitation detail: LIMITATIONS_AND_FLAGGED_FOR_REVIEW report + dashboard 'Limitations' surface._

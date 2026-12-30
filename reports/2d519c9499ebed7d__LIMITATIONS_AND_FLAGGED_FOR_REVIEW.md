@@ -1,6 +1,6 @@
 # LIMITATIONS LOG & FLAGGED-FOR-REVIEW
 
-- Generated: 2026-12-28T00:19:19.048970+00:00
+- Generated: 2026-12-30T16:10:35.744513+00:00
 
 Anything unverified is listed here, never silently dropped. Items do not block the dashboard/report publication; they block *trading claims* until resolved.
 
@@ -14,7 +14,9 @@ Anything unverified is listed here, never silently dropped. Items do not block t
 - Unique (<sha256-16>__name>) filenames apply to all content artifacts; tool-required entry-point names (index.html, workflow YAML, __init__.py) stay stable but are UID-registered in data/<uid>__FILE_REGISTRY.json.
 - Live Estimator-B shooting splits default to a documented approximation when official splits are unavailable (flagged per-projection); football drive profile is derived from points/game.
 - Kalshi demo order placement is runner-jurisdiction dependent: GitHub runners geolocated in Washington receive HTTP 403 (Trading_is_not_currently_allowed_in_Washington_on_markets_in_Sports...) while other runners fill identical orders (verified live 2026-12-25: 3 SENT, then a WA-runner run fully blocked). Logged as JURISDICTION_BLOCKED_LOGGED; no retry is attempted.
+- KALSHI_KEY_ID/KALSHI_PRIVATE_KEY not set in this environment — read-only auth check skipped; public demo markets still collected. Set repo secrets (see README) to enable authenticated checks/orders.
 - NBA official injury PDF unavailable: NBA_INJURY_PDF_URL not configured; official injury PDF URL rotates daily and must be set by the refresh workflow.. Injuries surface will show the retrieval banner with this failure rather than stale/guessed statuses (gate G07 -> NA/FAIL).
+- NBA props: no rosters fetched (scoreboard had no NBA teams) — prop sims skipped this run.
 
 ## Flagged for manual review
 - Arena coordinates table (data/arena_coords.csv) uses approximate public-address geocodes — verify each arena before using travel gates for real stakes.

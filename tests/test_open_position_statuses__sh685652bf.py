@@ -121,7 +121,10 @@ def test_partial_fill_settles_only_the_filled_quantity(conn):
     assert len(settled) == 1
     assert settled[0]["filled_contracts"] == 4 and settled[0]["ordered_contracts"] == 10
     row = conn.execute("SELECT pnl_usd FROM trades WHERE id=?", (tid,)).fetchone()
-    assert row["pnl_usd"] == pytest.approx(4 * (1.0 - 0.60))  # NOT 10 contracts
+    from savehumanity.trade_accounting import settlement_economics
+    _econ = settlement_economics(price=0.60, contracts=4, won=True)
+    assert row["pnl_usd"] == pytest.approx(round(_econ["net_pnl_usd"], 2))
+    assert row["pnl_usd"] != pytest.approx(10 * (1.0 - 0.60))  # never the ordered qty
 
 
 @pytest.mark.parametrize("status", ["settled", "closed", "cancelled", "canceled", "rejected", "expired"])

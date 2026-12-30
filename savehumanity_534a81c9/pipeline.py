@@ -28,7 +28,8 @@ from pathlib import Path
 from typing import Any
 
 from . import collectors, sample_data
-from .analysis import analyse_trades, data_driven_questions, generate_suggestions, trade_pnl
+from .analysis import (analyse_trades, data_driven_questions, generate_suggestions,
+                       is_settled_record, trade_pnl)
 from .config import Settings
 from .gates import evaluate_gates, fee_estimate
 from .kalshi_client import KalshiDemoClient
@@ -739,7 +740,7 @@ def settle_from_feed(ledger: Ledger, settings: Settings, feed_rows: list[dict],
             "source": "official_results_feed", "source_url": row.get("source_url", ""),
             "retrieved_at": row.get("retrieved_at", ""), "sha256": row.get("sha256", ""),
             "verified_final": True}, client=client)
-        if settled.get("settlement_eligible") and settled.get("pnl", {}).get("settled"):
+        if settled.get("settlement_eligible") and is_settled_record(settled):
             n += 1
     return n
 
@@ -1340,7 +1341,7 @@ def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoCli
     _merged = _merged_records(ledger, settings)
     _mp, _kp, _oc = [], [], []
     for _r in _merged:
-        if _r.get("pnl", {}).get("settled") and _r.get("model_prob") is not None \
+        if is_settled_record(_r) and _r.get("model_prob") is not None \
                 and _r.get("outcome_yes") is not None and _r.get("market_prob") is not None:
             _mp.append(_r["model_prob"] if _r.get("side") == "yes" else 1 - _r["model_prob"])
             _kp.append(_r["market_prob"] if _r.get("side") == "yes" else 1 - _r["market_prob"])

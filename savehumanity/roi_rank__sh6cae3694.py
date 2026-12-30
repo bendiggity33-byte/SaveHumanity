@@ -358,8 +358,18 @@ def compute(db_path: Path, finals_path: Path | None, base: Config | None = None)
     n_stable = sum(1 for g in grid_rows if g["stable"])
     n_net_positive = sum(1 for g in grid_rows if (g["total_net_pnl_usd"] or 0) > 0)
     alpha = 0.05 / 144
-    n_bonf = sum(1 for g in grid_rows
-                 if g["p_value"] is not None and g["p_value"] < alpha)
+    # Significance must be reported with its DIRECTION. The two-sided test
+    # here asks "is this config's mean net return different from zero", so a
+    # config can be Bonferroni-significant while losing money — that is
+    # evidence AGAINST the strategy, never a promotion signal. Reporting a
+    # single undirected count let "N significant" read as "N promising"
+    # (the frozen sample: every significant config is significantly NEGATIVE).
+    _sig = [g for g in grid_rows if g["p_value"] is not None and g["p_value"] < alpha]
+    n_bonf = len(_sig)
+    n_bonf_pos = sum(1 for g in _sig if (g["total_net_pnl_usd"] or 0) > 0)
+    n_bonf_neg = sum(1 for g in _sig if (g["total_net_pnl_usd"] or 0) < 0)
+    n_bonf_flat = n_bonf - n_bonf_pos - n_bonf_neg
+    n_promotable = sum(1 for g in _sig if (g["total_net_pnl_usd"] or 0) > 0 and g["stable"])
 
     # slices of the settled set (ladder replay economics + raw win rate)
     by_gates = [(f"{k}/10", _slice_stats(v)) for k, v in _group_by(
@@ -432,6 +442,10 @@ def compute(db_path: Path, finals_path: Path | None, base: Config | None = None)
             "n_net_positive": n_net_positive,
             "bonferroni_alpha": alpha,
             "n_bonferroni_significant": n_bonf,
+            "n_bonferroni_significant_positive": n_bonf_pos,
+            "n_bonferroni_significant_negative": n_bonf_neg,
+            "n_bonferroni_significant_flat": n_bonf_flat,
+            "n_promotable_significant_and_stable_positive": n_promotable,
             "top10": [{
                 "config": g["config"], "n_bets": g["n_bets"],
                 "win_rate": g["win_rate"],
@@ -636,9 +650,15 @@ def render_markdown(payload: dict) -> str:
     A("")
     A("Same frozen grid as `strategies_prereg/SH-5B82E809-SETTLEMENT-REPLAY-v2.json` — "
       "600 grid points searched would be p-hacking; 144 was frozen before outcomes were "
-      "joined. Ranked STABLE-first, then net PnL. **Zero configs are STABLE; "
-      f"{g['n_bonferroni_significant']} are Bonferroni-significant "
-      f"(α={g['bonferroni_alpha']:.6f}).** Top 10 of {g['n_with_bets']} with-bet configs:")
+      "joined. Ranked STABLE-first, then net PnL. "
+      f"**{g['n_stable']} configs are STABLE; of the {g['n_bonferroni_significant']} "
+      f"Bonferroni-significant configs (α={g['bonferroni_alpha']:.6f}), "
+      f"{g['n_bonferroni_significant_positive']} are net-POSITIVE and "
+      f"{g['n_bonferroni_significant_negative']} are net-NEGATIVE — a two-sided "
+      f"test flags loss-making configs too, so significance is never a promotion "
+      f"signal. Promotable (significant AND stable AND net-positive): "
+      f"{g['n_promotable_significant_and_stable_positive']}.** "
+      f"Top 10 of {g['n_with_bets']} with-bet configs:")
     A("")
     A("| # | config | n | win% | net $ | ROI | maxDD $ | p | stable |")
     A("|---:|---|---:|---:|---:|---:|---:|---:|:--:|")

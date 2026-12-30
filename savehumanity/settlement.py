@@ -329,10 +329,14 @@ def reconcile_resolved_markets(conn, *, settle_weather: bool = False,
         # Priority 1: counterfactual (full ordered qty, hypothetical) and
         # settleable (confirmed filled qty only) are DIFFERENT numbers and
         # are now reported in separate fields — never conflated.
-        from .order_lifecycle import classify_order as _classify, settlement_pnl as _spnl
+        from .order_lifecycle import classify_order as _classify
         _cls = _classify(t)
-        _settle_pnl = _spnl(price, _cls["filled_contracts"], won) \
+        # Settleable PnL is NET of the taker fee on the CONFIRMED FILLED
+        # quantity (2026-12-30): gross is reported separately, never blended.
+        from .trade_accounting import settlement_economics as _wecon
+        _w = _wecon(price=price, contracts=_cls["filled_contracts"], won=won) \
             if _cls["filled_contracts"] > 0 else None
+        _settle_pnl = round(_w["net_pnl_usd"], 2) if _w else None
         rec = {
             "trade_id": t["id"], "ticker": t["ticker"], "db_status": t["status"],
             "side": side, "contracts": contracts, "price_usd": price,
@@ -341,6 +345,8 @@ def reconcile_resolved_markets(conn, *, settle_weather: bool = False,
             "filled_contracts": _cls["filled_contracts"],
             "fill_basis": _cls["fill_basis"], "lifecycle": _cls["lifecycle"],
             "settlement_pnl_usd": _settle_pnl,
+            "settlement_gross_pnl_usd": _w["gross_pnl_usd"] if _w else None,
+            "settlement_fees_usd": _w["fees_usd"] if _w else None,
             "counterfactual_gross_pnl_usd": _e["gross_pnl_usd"],
             "counterfactual_fees_usd": _e["fees_usd"],
             "settlement_pnl_basis": "net of taker fee on confirmed filled quantity",
@@ -355,25 +361,47 @@ def reconcile_resolved_markets(conn, *, settle_weather: bool = False,
             wx_res = "yes" if wx_eval["outcome_yes"] else "no"
             if wx_res == res:
                 outcome = "win" if won else "loss"
-                cur = conn.execute(
-                    "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, exit_reason=? "
-                    "WHERE id=? AND status=?",
-                    (now_ts, outcome, _settle_pnl,
-                     f"settled from Kalshi resolution={res} + Tier-A weather actual={wx_eval['actual_value']} ({wx_eval['actual_source']}); "
-                     f"filled {_cls['filled_contracts']:g}/{contracts:g} ({_cls['fill_basis']})",
-                     t["id"], t["status"]))
+                _wtcols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
+                _wexit = (f"settled from Kalshi resolution={res} + Tier-A weather actual="
+                          f"{wx_eval['actual_value']} ({wx_eval['actual_source']}); "
+                          f"filled {_cls['filled_contracts']:g}/{contracts:g} "
+                          f"({_cls['fill_basis']})")
+                if {"gross_pnl_usd", "fees_usd"} <= _wtcols:
+                    cur = conn.execute(
+                        "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
+                        "exit_reason=?, gross_pnl_usd=?, fees_usd=? WHERE id=? AND status=?",
+                        (now_ts, outcome, _settle_pnl, _wexit, _w["gross_pnl_usd"],
+                         _w["fees_usd"], t["id"], t["status"]))
+                else:
+                    cur = conn.execute(
+                        "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
+                        "exit_reason=? WHERE id=? AND status=?",
+                        (now_ts, outcome, _settle_pnl, _wexit, t["id"], t["status"]))
                 if cur.rowcount != 1:
                     continue  # claimed by a concurrent writer; never duplicate
-                conn.execute(
-                    "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) VALUES(?,?,?,?,?,?)",
-                    (t["id"], None, now_ts, f"kalshi+{wx_eval['actual_source']}", outcome, _settle_pnl))
+                _wscols = {r[1] for r in conn.execute("PRAGMA table_info(settlements)")}
+                if {"gross_pnl_usd", "fees_usd"} <= _wscols:
+                    conn.execute(
+                        "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,"
+                        "outcome,pnl_usd,gross_pnl_usd,fees_usd) VALUES(?,?,?,?,?,?,?,?)",
+                        (t["id"], None, now_ts, f"kalshi+{wx_eval['actual_source']}", outcome,
+                         _settle_pnl, _w["gross_pnl_usd"], _w["fees_usd"]))
+                else:
+                    conn.execute(
+                        "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,"
+                        "outcome,pnl_usd) VALUES(?,?,?,?,?,?)",
+                        (t["id"], None, now_ts, f"kalshi+{wx_eval['actual_source']}", outcome,
+                         _settle_pnl))
                 append_entry(conn, "weather_settlement", {
                     "trade_id": t["id"], "ticker": t["ticker"], "outcome": outcome,
-                    "pnl_usd": _settle_pnl, "actual_value": wx_eval["actual_value"],
+                    "pnl_usd": _settle_pnl, "gross_pnl_usd": _w["gross_pnl_usd"],
+                    "fees_usd": _w["fees_usd"], "actual_value": wx_eval["actual_value"],
                     "filled_contracts": _cls["filled_contracts"],
                 }, ts=now_ts)
                 weather_settled.append({"trade_id": t["id"], "ticker": t["ticker"],
                                         "outcome": outcome, "pnl_usd": _settle_pnl,
+                                        "gross_pnl_usd": _w["gross_pnl_usd"],
+                                        "fees_usd": _w["fees_usd"],
                                         "filled_contracts": _cls["filled_contracts"]})
 
     if weather_settled:
