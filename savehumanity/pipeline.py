@@ -28,7 +28,7 @@ from .db import (connect, log_limitation, rows)
 from .estimators import (estimator_a, estimator_c_winpct_logit,
                           luck_zscore, rest_profile, three_way_disagreement)
 from .ledger import append_entry, publish_pick_hash, verify_chain
-from .market_slate import SLATE_SOURCE
+from .market_slate import SLATE_SOURCE, _open_position_in_event
 from .simulation import blend_with_market, simulate_game
 from .staking import (client_order_id, confidence_tier_units,
                       ev_per_contract, kelly_fraction, order_plan)
@@ -698,8 +698,26 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
                                   disagreement=disagreement, ev_usd=ev, cfg=cfg)
     units = float(stake["units"]) if ev >= cfg.min_ev_per_contract_usd else 0.0
     exposure_after = _open_exposure(conn, cfg) + (units * cfg.unit_usd * price / cfg.bankroll_usd if units and price else 0.0)
-    dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", 
+    dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?",
                        (client_order_id(strategy_id, f"{ticker}|{game['game_id']}|{side}"),)).fetchone() is not None
+    # Event-level duplicate guard (session arena/71904ce6, claim #386;
+    # complements #377 arena/b682dfa8 whose position_guard refines this to
+    # same-direction equivalence — integrator: prefer #377 on merge).
+    # The client_order_id key above is strategy-scoped, so a second
+    # strategy (or this pipeline on a later cycle) could stack a second
+    # correlating position — or an opposing, hedging one — on the same
+    # event. market_slate already blocks any open position in the event;
+    # the main pipeline path now does the same, fail-closed on error.
+    if not dup:
+        try:
+            _ev_row = conn.execute(
+                "SELECT event_ticker FROM markets WHERE ticker=?", (ticker,)).fetchone()
+            _event_ticker = (_ev_row[0] if _ev_row else None) or (
+                ticker.rsplit("-", 1)[0] if "-" in ticker else None)
+            if _event_ticker:
+                dup = _open_position_in_event(conn, _event_ticker)
+        except Exception:
+            dup = True  # fail closed: an unchecked event must not stack
     # A gate-passing model is not sufficient to execute.  Require an explicit
     # mock/live mode, an available client, successful live authentication, and
     # an exact demo base URL.  Otherwise RISK_LIMITS fails closed and no local
