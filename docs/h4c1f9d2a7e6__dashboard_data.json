@@ -1,21 +1,21 @@
 {
-  "generated_at": 1798663283.6146426,
-  "generated_at_iso": "2026-12-30T20:41:23Z",
+  "generated_at": 1798645597.0693622,
+  "generated_at_iso": "2026-12-30T15:46:37Z",
   "summary": {
     "session_id": "arena/b6744936-savehumanity",
-    "started_at": 1798663192.6925845,
-    "finished_at": 1798663283.326738,
+    "started_at": 1798645503.7696745,
+    "finished_at": 1798645596.8213933,
     "games_evaluated": 6,
     "trades_placed_this_run": 0,
     "trades_total": 22,
-    "trades_settled": 19,
-    "realized_pnl_usd": -15.04,
+    "trades_settled": 18,
+    "realized_pnl_usd": -12.87,
     "gates_passed_avg": 6.5,
     "jumps_detected": 468,
     "parlay_legs": 2,
     "suggestions": 2,
     "ledger_ok": true,
-    "ledger_records": 63,
+    "ledger_records": 62,
     "auth_check": {
       "authenticated": false,
       "simulated": false,
@@ -31,7 +31,7 @@
         "http_status": 410,
         "response_body": "{\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}"
       },
-      "checked_at": 1798663274.2921333
+      "checked_at": 1798645585.009001
     },
     "limitations_logged": 3,
     "time_price_events": 572,
@@ -43,13 +43,13 @@
   "portfolio": {
     "session_id": "arena/b6744936-savehumanity",
     "bankroll_start": 1000.0,
-    "bankroll": 116.76,
-    "open_exposure_usd": 14.31,
-    "open_positions": 3,
-    "settled_positions": 19,
-    "realized_pnl_usd": -15.04,
-    "win_rate": 0.2632,
-    "updated_at": 1798663282.6380367,
+    "bankroll": 144.67,
+    "open_exposure_usd": 16.48,
+    "open_positions": 4,
+    "settled_positions": 18,
+    "realized_pnl_usd": -12.87,
+    "win_rate": 0.2778,
+    "updated_at": 1798645596.373006,
     "demo_only": true,
     "order_mode": "demo_api",
     "exchange": {
@@ -64,9 +64,9 @@
       "estimator_b": 0.6552,
       "disagreement": 0.0229,
       "blend": 0.6666,
-      "mc_se": 0.00614,
-      "expected_margin": 6.07,
-      "expected_total": 227.72,
+      "mc_se": 0.00616,
+      "expected_margin": 5.9,
+      "expected_total": 227.46,
       "expected_value": 0.0301,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -77,8 +77,8 @@
       "disagreement": 0.0945,
       "blend": 0.5012,
       "mc_se": 0.00644,
-      "expected_margin": 1.54,
-      "expected_total": 234.63,
+      "expected_margin": 1.42,
+      "expected_total": 234.86,
       "expected_value": -0.0263,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -88,9 +88,9 @@
       "estimator_b": 0.7278,
       "disagreement": 0.0369,
       "blend": 0.7462,
-      "mc_se": 0.00568,
-      "expected_margin": 10.02,
-      "expected_total": 232.0,
+      "mc_se": 0.00566,
+      "expected_margin": 9.89,
+      "expected_total": 231.45,
       "expected_value": 0.1492,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -100,9 +100,9 @@
       "estimator_b": 0.3848,
       "disagreement": 0.2104,
       "blend": 0.49,
-      "mc_se": 0.0064,
-      "expected_margin": 2.59,
-      "expected_total": 226.39,
+      "mc_se": 0.00636,
+      "expected_margin": 3.34,
+      "expected_total": 226.7,
       "expected_value": 0.0026,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -113,8 +113,8 @@
       "disagreement": 0.0065,
       "blend": 0.6492,
       "mc_se": 0.00626,
-      "expected_margin": 4.82,
-      "expected_total": 33.09,
+      "expected_margin": 4.57,
+      "expected_total": 33.25,
       "expected_value": 0.0818,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     },
@@ -124,9 +124,9 @@
       "estimator_b": 0.5393,
       "disagreement": 0.105,
       "blend": 0.5918,
-      "mc_se": 0.00632,
-      "expected_margin": 3.99,
-      "expected_total": 34.59,
+      "mc_se": 0.00629,
+      "expected_margin": 4.3,
+      "expected_total": 34.75,
       "expected_value": 0.0843,
       "note": "Projection surface \u2014 not a bet. Headline is estimator disagreement."
     }
@@ -285,9 +285,9 @@
       "units": 0.25,
       "confidence": "Low",
       "gates_passed": 9,
-      "outcome": "no",
-      "pnl_usd": -2.17,
-      "settlement_stamp": "2026-12-30T20:41:19Z via espn",
+      "outcome": "open",
+      "pnl_usd": null,
+      "settlement_stamp": null,
       "entry_reasoning": "Buy YES on LOU at $0.31: model 0.496 (home 0.504) vs market 0.325 after fees (EV +0.171); estimators A=0.409 B=0.599, disagreement 0.190; luck_z +1.85; 0.25 unit (Low confidence); pick hash 722922f3285c290b published before tip.",
       "hash": "f1cb67fd2efbca773000d5715d16f29a86dd12b7fc7f85230030d7f2c9d9c2b6",
       "demo_simulated": false
@@ -1226,7 +1226,7 @@
     "rho_adjusted": 0.2504432881239471,
     "rho": 0.1,
     "note": "Naive product assumes independence; rho-adjusted accounts for measured leg correlation.",
-    "generated_at": 1798663283.2430851,
+    "generated_at": 1798645596.762719,
     "projection_only": true
   },
   "exchange": {
@@ -1692,14 +1692,14 @@
     {
       "event_type": "sports_full_game",
       "trades": 22,
-      "pnl_usd": -15.04,
-      "roi": -0.2492
+      "pnl_usd": -12.87,
+      "roi": -0.2133
     }
   ],
   "gate_evaluations": [
     {
       "event_id": "SEED-NBA-0001",
-      "evaluated_at": 1798663282.5742803,
+      "evaluated_at": 1798645596.3300426,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1710,7 +1710,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0061 n=6000",
+          "evidence": "SE=0.0062 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -1781,7 +1781,7 @@
     },
     {
       "event_id": "SEED-NBA-0002",
-      "evaluated_at": 1798663282.5868032,
+      "evaluated_at": 1798645596.3384533,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1863,7 +1863,7 @@
     },
     {
       "event_id": "SEED-NBA-0003",
-      "evaluated_at": 1798663282.5990982,
+      "evaluated_at": 1798645596.3468895,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1945,7 +1945,7 @@
     },
     {
       "event_id": "SEED-NBA-0004",
-      "evaluated_at": 1798663282.6113644,
+      "evaluated_at": 1798645596.3554094,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -2027,7 +2027,7 @@
     },
     {
       "event_id": "SEED-NFL-1001",
-      "evaluated_at": 1798663282.6243625,
+      "evaluated_at": 1798645596.3638873,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -2109,7 +2109,7 @@
     },
     {
       "event_id": "SEED-NFL-1002",
-      "evaluated_at": 1798663282.6374772,
+      "evaluated_at": 1798645596.3724475,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -8044,30 +8044,30 @@
   ],
   "suggestions": [
     {
-      "id": "sug-1798663283-gate",
+      "id": "sug-1798645596-gate",
       "idea": "Tighten or re-threshold gate 'data_freshness_provenance' (fails most often: 32x)",
       "rationale": "Most-failed gate is the binding constraint on trade flow.",
       "status": "implemented-candidate",
-      "created_at": 1798663283.2437606,
+      "created_at": 1798645596.7631514,
       "test": {
-        "suggestion_id": "sug-1798663283-gate",
+        "suggestion_id": "sug-1798645596-gate",
         "evidence_trades": 34,
         "verdict": "keep",
-        "tested_at": 1798663283.2438378,
+        "tested_at": 1798645596.7632394,
         "note": "In-sample check; out-of-sample validation runs in GitHub Actions."
       }
     },
     {
-      "id": "sug-1798663283-sports_full_game",
-      "idea": "Remove or down-weight event type 'sports_full_game' (ROI -24.9%)",
+      "id": "sug-1798645596-sports_full_game",
+      "idea": "Remove or down-weight event type 'sports_full_game' (ROI -21.3%)",
       "rationale": "Negative ROI after fees over >= 3 trades.",
       "status": "implemented-candidate",
-      "created_at": 1798663283.2438347,
+      "created_at": 1798645596.7632358,
       "test": {
-        "suggestion_id": "sug-1798663283-sports_full_game",
+        "suggestion_id": "sug-1798645596-sports_full_game",
         "evidence_trades": 34,
         "verdict": "keep",
-        "tested_at": 1798663283.2438388,
+        "tested_at": 1798645596.76324,
         "note": "In-sample check; out-of-sample validation runs in GitHub Actions."
       }
     }
@@ -17375,62 +17375,6 @@
       "impact": "No second order placed.",
       "mitigation_or_next_step": "Fingerprint + game ledger check.",
       "logged_at": 1798645596.3638978
-    },
-    {
-      "area": "official_data_refresh",
-      "issue": "One or more official sources were unreachable or unverified; seed fallback used.",
-      "impact": "Freshness/provenance gate blocks dependent trades on this run.",
-      "mitigation_or_next_step": "Re-run the refresh job; check source URLs and egress.",
-      "logged_at": 1798648881.0952175
-    },
-    {
-      "area": "data_collection",
-      "issue": "Official endpoints unreachable from this runtime; labelled seed slate used",
-      "impact": "Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed.",
-      "mitigation_or_next_step": "GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls.",
-      "logged_at": 1798648962.2398014
-    },
-    {
-      "area": "backtest",
-      "issue": "26 historical games replayed and settled offline (labelled replay)",
-      "impact": "Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance.",
-      "mitigation_or_next_step": "Live rows accumulate in the demo ledger each scheduled run.",
-      "logged_at": 1798648967.562474
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "SEED-NFL-1001 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798648968.4292383
-    },
-    {
-      "area": "official_data_refresh",
-      "issue": "One or more official sources were unreachable or unverified; seed fallback used.",
-      "impact": "Freshness/provenance gate blocks dependent trades on this run.",
-      "mitigation_or_next_step": "Re-run the refresh job; check source URLs and egress.",
-      "logged_at": 1798663192.5439594
-    },
-    {
-      "area": "data_collection",
-      "issue": "Official endpoints unreachable from this runtime; labelled seed slate used",
-      "impact": "Simulations run on seed inputs (provenance=seed), so the data_freshness_provenance gate fails as designed.",
-      "mitigation_or_next_step": "GitHub Actions job (network egress to official sources) re-runs the same pipeline with live pulls.",
-      "logged_at": 1798663273.6662188
-    },
-    {
-      "area": "backtest",
-      "issue": "26 historical games replayed and settled offline (labelled replay)",
-      "impact": "Provides settled outcomes for hypothesis testing; rows are tagged replay=True and are never presented as live performance.",
-      "mitigation_or_next_step": "Live rows accumulate in the demo ledger each scheduled run.",
-      "logged_at": 1798663279.6912165
-    },
-    {
-      "area": "duplicate_prevention",
-      "issue": "SEED-NFL-1001 already traded",
-      "impact": "No second order placed.",
-      "mitigation_or_next_step": "Fingerprint + game ledger check.",
-      "logged_at": 1798663282.6243763
     }
   ],
   "questions": [
@@ -17449,7 +17393,7 @@
   ],
   "injuries": {
     "revision_time": null,
-    "retrieval_time": 1798663192.5383115,
+    "retrieval_time": 1798645503.6592886,
     "players": [
       {
         "name": "J. Tatum",
@@ -18410,26 +18354,12 @@
         "revision_time": null,
         "retrieval_time": 1798645503.6592886,
         "stored_at": 1798645503.6599975
-      },
-      {
-        "sha256": "42a0dd4d41b5085b8ab2ed4683ffe72a45d9978d4ae3558a2dfe9acf4ffa1885",
-        "bytes": 25646,
-        "revision_time": null,
-        "retrieval_time": 1798648881.0911157,
-        "stored_at": 1798648881.0918858
-      },
-      {
-        "sha256": "d837cfd6b5f477b2dee256234a6a8a9f3280bf780e57906fc5b0224b4a05616e",
-        "bytes": 25836,
-        "revision_time": null,
-        "retrieval_time": 1798663192.5383115,
-        "stored_at": 1798663192.5393045
       }
     ]
   },
   "ledger": {
     "ok": true,
-    "records": 63,
+    "records": 62,
     "reason": "chain intact"
   },
   "time_price": {
