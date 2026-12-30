@@ -1,20 +1,25 @@
 """Tests for `savehumanity.roi_rank__sh6cae3694` — the simple ROI front door.
 
-Two layers:
+Three layers:
 
 * pure unit tests (fee/ROI/fingerprint/dedup/slice math) — no DB needed;
-* invariant tests on the committed databases (``data/savehumanity.db``).
-  The DB is immutable in git, so these are stable fixtures. If they fail
-  after a legitimate data refresh, run ``python3 -m savehumanity.roi_rank__sh6cae3694``
-  and commit the regenerated artifacts in the same change — the failure
-  message says so explicitly.
+* historical invariants against an **immutable fixture**
+  (``tests/fixtures/roi_fixture__sh6cae3694/``) frozen at the commit where the
+  ROI artifacts were last regenerated.  The live production DB grows on every
+  cycle (settlements land hourly), so asserting frozen historical numbers
+  against it is unstable by design; the fixture keeps those assertions exact
+  and lets the live DB evolve freely;
+* artifact consistency against the committed DB + committed JSON/CSV/MD.
+  A failure here means the DB or the code drifted — run
+  ``python3 -m savehumanity.roi_rank__sh6cae3694`` and commit the refreshed
+  artifacts in the same change.
 """
 from __future__ import annotations
 
 import copy
 import csv
+import hashlib
 import json
-import sqlite3
 import unittest
 from pathlib import Path
 
@@ -24,6 +29,15 @@ from savehumanity.config import Config
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "savehumanity.db"
 FINALS = ROOT / "data" / "savehumanity.sqlite3"
+
+FIXTURE = ROOT / "tests" / "fixtures" / "roi_fixture__sh6cae3694"
+FIXTURE_DB = FIXTURE / "savehumanity.db"
+FIXTURE_FINALS = FIXTURE / "finals.sqlite3"
+FIXTURE_MANIFEST = FIXTURE / "MANIFEST.sha256"
+
+
+def _sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 class PureHelpers(unittest.TestCase):
@@ -115,14 +129,34 @@ def _tiny_payload():
     return {"settled_signals": rows}
 
 
-@unittest.skipUnless(DB.exists(), "committed DB not present")
-class CommittedDatabaseInvariants(unittest.TestCase):
-    """Fixtures are the committed databases; a failure here means either the
-    code drifted or the DB changed without regenerating artifacts."""
+@unittest.skipUnless(FIXTURE_DB.exists() and FIXTURE_FINALS.exists(),
+                     "immutable ROI fixture not present")
+class FrozenFixtureInvariants(unittest.TestCase):
+    """Historical invariants frozen at the artifact-regeneration commit.
+
+    These numbers describe the settled book **as of the frozen fixture**, so
+    they are exact and independent of the continuously growing production DB.
+    """
 
     @classmethod
     def setUpClass(cls):
-        cls.payload = roi_rank.compute(DB, FINALS)
+        cls.payload = roi_rank.compute(FIXTURE_DB, FIXTURE_FINALS)
+
+    def test_fixture_manifest_matches(self):
+        """The fixture itself is immutable — a tampered file fails here."""
+        self.assertTrue(FIXTURE_MANIFEST.exists(),
+                        "fixture MANIFEST.sha256 missing — fixture provenance lost")
+        expected = {}
+        for line in FIXTURE_MANIFEST.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            digest, _, name = line.partition("  ")
+            expected[Path(name).name] = digest
+        for path in (FIXTURE_DB, FIXTURE_FINALS):
+            self.assertIn(path.name, expected, f"{path.name} not in manifest")
+            self.assertEqual(_sha256_file(path), expected[path.name],
+                             f"fixture {path.name} drifted from its manifest")
 
     def test_counts(self):
         c = self.payload["counts"]
@@ -152,6 +186,40 @@ class CommittedDatabaseInvariants(unittest.TestCase):
         self.assertEqual(g["n_stable"], 0)
         self.assertEqual(g["n_bonferroni_significant"], 0)
 
+    def test_fixture_reproduces_frozen_payload(self):
+        """The frozen fixture must recompute to the fixture's own fingerprint.
+
+        The manifest records the expected ``payload_sha256`` for this exact
+        fixture, so the fixture is self-verifying: any drift in the fixture
+        files, the ROI code, the fee assumption, or the staking ladder flips
+        the fingerprint and fails here.
+        """
+        expected = {}
+        for line in FIXTURE_MANIFEST.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            digest, _, name = line.partition("  ")
+            expected[Path(name).name] = digest
+        self.assertIn("expected_payload_sha256", expected,
+                      "fixture manifest missing expected_payload_sha256")
+        self.assertEqual(self.payload["payload_sha256"],
+                         expected["expected_payload_sha256"])
+
+
+@unittest.skipUnless(DB.exists(), "committed DB not present")
+class CommittedArtifactConsistency(unittest.TestCase):
+    """Live-DB consistency: committed artifacts must equal a live recompute.
+
+    Unlike the historical invariants above, these checks intentionally read
+    the current production DB — they are the drift detector for the
+    continuously growing data, not a frozen historical assertion.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.payload = roi_rank.compute(DB, FINALS)
+
     def test_committed_artifacts_match_recompute(self):
         committed = json.loads((ROOT / "data" / "roi_rankings__sh6cae3694.json")
                                .read_text(encoding="utf-8"))
@@ -167,8 +235,18 @@ class CommittedDatabaseInvariants(unittest.TestCase):
     def test_csv_has_all_settled_rows(self):
         committed = json.loads((ROOT / "data" / "roi_rankings__sh6cae3694.json")
                                .read_text(encoding="utf-8"))
-        self.assertEqual(len(committed["settled_signals"]), 63)
+        self.assertEqual(len(committed["settled_signals"]),
+                         self.payload["counts"]["settled"])
         self.assertEqual(committed["settled_signals"][0]["rank"], 1)
+
+    def test_live_counts_are_positive_and_settled_matches_csv(self):
+        # Structural sanity on the live DB: never assert frozen numbers here.
+        c = self.payload["counts"]
+        self.assertGreater(c["signals_total"], 0)
+        self.assertEqual(c["settled"],
+                         len(self.payload["settled_signals"]),
+                         "settled count must match the settled_signals rows")
+        self.assertGreaterEqual(self.payload["distinct_settled_games"], 0)
 
 
 if __name__ == "__main__":
