@@ -20,11 +20,12 @@ on:
         default: "auth-check"
         type: choice
         options: [auth-check, collect, live]
+permissions:
+  contents: write
 concurrency:
   group: savehumanity-write
   cancel-in-progress: false
-permissions:
-  contents: write
+
 jobs:
   cycle:
     runs-on: ubuntu-latest

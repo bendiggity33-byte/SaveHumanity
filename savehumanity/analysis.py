@@ -39,6 +39,23 @@ def trade_pnl(decision: str, side: str, price: float, contracts: float,
             "roi": round(pnl / stake, 4) if stake > 0 else None}
 
 
+def pnl_or_empty(record: dict) -> dict:
+    """Return the record's pnl dict, or {} when pnl is missing/None/not a dict.
+
+    Live-tracker crash (2026-12-30 runs 52781712007/52772505490): ledger
+    rows merged from JSON can carry an explicit ``"pnl": null``, and
+    ``r.get("pnl", {}).get(...)`` still dereferences None because the
+    default only applies when the key is *absent*. Every pnl access must
+    go through this guard.
+    """
+    pnl = record.get("pnl") if isinstance(record, dict) else None
+    return pnl if isinstance(pnl, dict) else {}
+
+
+def pnl_settled(record: dict) -> bool:
+    return bool(pnl_or_empty(record).get("settled"))
+
+
 def pearson(xs: list[float], ys: list[float]) -> float | None:
     if len(xs) < 3 or len(xs) != len(ys):
         return None
@@ -75,7 +92,7 @@ def analyse_trades(records: list[dict]) -> dict:
     ``synthetic_excluded`` summary."""
     synthetic = [r for r in records if is_synthetic_record(r)]
     records = [r for r in records if not is_synthetic_record(r)]
-    settled = [r for r in records if r.get("pnl", {}).get("settled")]
+    settled = [r for r in records if pnl_settled(r)]
     by_strategy: dict[str, dict] = {}
     by_event: dict[str, dict] = {}
 
@@ -83,11 +100,11 @@ def analyse_trades(records: list[dict]) -> dict:
         b = store.setdefault(key, {"n": 0, "settled": 0, "wins": 0, "pnl": 0.0,
                                    "stake": 0.0, "ev_sum": 0.0})
         b["n"] += 1
-        if r.get("pnl", {}).get("settled"):
+        if pnl_settled(r):
             b["settled"] += 1
-            b["pnl"] += r["pnl"]["pnl_dollars"]
+            b["pnl"] += float(pnl_or_empty(r).get("pnl_dollars") or 0.0)
             b["stake"] += (r.get("contracts") or 0) * (r.get("price_dollars") or 0)
-            if r["pnl"]["pnl_dollars"] > 0:
+            if pnl_or_empty(r)["pnl_dollars"] > 0:
                 b["wins"] += 1
         b["ev_sum"] += r.get("ev_per_contract") or 0.0
 
@@ -109,7 +126,7 @@ def analyse_trades(records: list[dict]) -> dict:
     gate_rows = []
     for r in settled:
         gate_rows.append({"pass_fraction": r.get("gate_pass_fraction") or 0.0,
-                          "won": 1 if r["pnl"]["pnl_dollars"] > 0 else 0})
+                          "won": 1 if pnl_or_empty(r)["pnl_dollars"] > 0 else 0})
     corr_gate = pearson([g["pass_fraction"] for g in gate_rows],
                         [g["won"] for g in gate_rows])
 
@@ -130,10 +147,10 @@ def analyse_trades(records: list[dict]) -> dict:
 
     # Edge calibration: realised edge per contract vs predicted EV
     edge_corr = pearson([r.get("ev_per_contract") or 0.0 for r in settled],
-                        [r["pnl"]["pnl_dollars"] / max(r.get("contracts") or 1, 1) for r in settled])
+                        [pnl_or_empty(r)["pnl_dollars"] / max(r.get("contracts") or 1, 1) for r in settled])
 
     ranked_trades = sorted(
-        settled, key=lambda r: (r["pnl"]["roi"] if r["pnl"]["roi"] is not None else -9), reverse=True)
+        settled, key=lambda r: (pnl_or_empty(r).get("roi") if pnl_or_empty(r).get("roi") is not None else -9), reverse=True)
     rank_event = sorted(finalise(by_event).items(),
                         key=lambda kv: (kv[1]["roi"] is None, -(kv[1]["roi"] or 0)))
     rank_strategy = sorted(finalise(by_strategy).items(),
@@ -142,9 +159,9 @@ def analyse_trades(records: list[dict]) -> dict:
     return {
         "synthetic_excluded": {
             "n": len(synthetic),
-            "settled": sum(1 for r in synthetic if r.get("pnl", {}).get("settled")),
-            "pnl_dollars": round(sum(r["pnl"]["pnl_dollars"] for r in synthetic
-                                     if r.get("pnl", {}).get("settled")), 4),
+            "settled": sum(1 for r in synthetic if pnl_settled(r)),
+            "pnl_dollars": round(sum(pnl_or_empty(r)["pnl_dollars"] for r in synthetic
+                                     if pnl_settled(r)), 4),
         },
         "total_evaluations": len(records),
         "trades_placed": sum(1 for r in records if r.get("decision") == "TRADE"),
@@ -156,7 +173,7 @@ def analyse_trades(records: list[dict]) -> dict:
             {"event_label": r.get("event_label"), "strategy_id": r.get("strategy_id"),
              "event_family": r.get("event_family"), "side": r.get("side"),
              "price_dollars": r.get("price_dollars"), "contracts": r.get("contracts"),
-             "pnl_dollars": r["pnl"]["pnl_dollars"], "roi": r["pnl"]["roi"],
+             "pnl_dollars": pnl_or_empty(r).get("pnl_dollars"), "roi": pnl_or_empty(r).get("roi"),
              "model_prob": r.get("model_prob"), "outcome_yes": r.get("outcome_yes")}
             for r in ranked_trades],
         "event_type_ranking": [{"event_family": k, **v} for k, v in rank_event],
@@ -216,9 +233,9 @@ def generate_suggestions(analysis: dict, records: list[dict]) -> list[dict]:
     disagree_rows = [r for r in records if r.get("estimator_disagreement") is not None]
     if len(disagree_rows) >= 15:
         hi = [r for r in disagree_rows if (r["estimator_disagreement"] or 0) > 0.15]
-        settled_hi = [r for r in hi if r.get("pnl", {}).get("settled")]
+        settled_hi = [r for r in hi if pnl_settled(r)]
         if settled_hi:
-            winrate_hi = sum(1 for r in settled_hi if r["pnl"]["pnl_dollars"] > 0) / len(settled_hi)
+            winrate_hi = sum(1 for r in settled_hi if pnl_or_empty(r)["pnl_dollars"] > 0) / len(settled_hi)
             add("Tighten estimator-agreement gate if disagreement predicts losses",
                 f"{len(settled_hi)} settled trades with disagreement>0.15, win rate {winrate_hi:.0%}.",
                 "If win rate trails overall by >10pts, cut max disagreement 0.15 -> 0.10 "

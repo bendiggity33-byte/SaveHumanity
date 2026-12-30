@@ -24,7 +24,7 @@ permissions:
   contents: write  # commits only the payload, report, and session log
 
 concurrency:
-  group: category-strategy-shf10f1aa9
+  group: savehumanity-write
   cancel-in-progress: false
 
 jobs:
@@ -64,7 +64,7 @@ jobs:
             if git push origin "HEAD:${GITHUB_REF_NAME}"; then
               exit 0
             fi
-            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git pull --rebase origin "${GITHUB_REF_NAME}" || git rebase --abort
             sleep $((i * 3))
           done
           echo "::error::push failed after retries"

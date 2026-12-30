@@ -30,7 +30,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: roi-ranking
+  group: savehumanity-write
   cancel-in-progress: false
 
 jobs:
@@ -113,7 +113,7 @@ jobs:
             echo "no new resolutions"
           else
             git commit -m "chore(roi): resolution backfill $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || git rebase --abort
             git push
           fi
         continue-on-error: true
@@ -183,7 +183,7 @@ jobs:
             echo "no ranking change"
           else
             git commit -m "chore(roi): ranking snapshot $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || git rebase --abort
             git push
           fi
         continue-on-error: true

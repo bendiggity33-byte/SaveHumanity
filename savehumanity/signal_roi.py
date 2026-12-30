@@ -254,13 +254,28 @@ def verdict(n: int, roi: float | None, p: float | None,
     return "RANKED (not significant)"
 
 
+def _event_key_of(row: dict) -> str:
+    """Cluster identity for a signal row: game if known, else ticker."""
+    return str(row.get("game_id") or row.get("ticker") or f"signal-{row.get('id')}")
+
+
 def stats(rows: list[dict]) -> dict:
-    """The one metric block used by every table on the page."""
+    """The one metric block used by every table on the page.
+
+    Clustering (arena/0b42067a): repeated signals on the same event are
+    NOT independent observations. ``n`` stays the raw signal count, but
+    ``n_unique_events`` is reported alongside, significance is judged on
+    a cluster-robust t-stat (event clusters), and the verdict's sample
+    size is the unique-event count — 80 signals on 4 seed games can no
+    longer clear the n>=30 RANKED bar. When every row is its own event
+    the clustered SE reduces to the IID SE and behaviour is unchanged.
+    """
     n = len(rows)
     if n == 0:
-        return {"n": 0, "wins": 0, "losses": 0, "win_rate": None, "win_rate_ci": [None, None],
+        return {"n": 0, "n_unique_events": 0, "wins": 0, "losses": 0, "win_rate": None, "win_rate_ci": [None, None],
                 "staked_usd": None, "pnl_usd": None, "roi": None, "ev_per_contract": None,
                 "avg_entry_price": None, "t_stat": None, "p_value": None,
+                "t_stat_clustered": None, "p_value_clustered": None,
                 "max_drawdown_usd": None, "profit_factor": None, "verdict": "NO DATA"}
     pnls = [r["pnl_usd"] for r in rows]
     stakes = [r["stake_usd"] for r in rows]
@@ -277,8 +292,19 @@ def stats(rows: list[dict]) -> dict:
     gross_profit = sum(wins)
     gross_loss = abs(sum(losses))
     lo, hi = wilson(len(wins), n)
+    # Event-clustered inference (research_stats, CR0 with G/(G-1)).
+    from .research_stats import cluster_robust_se_mean
+    _recs = [{"event_id": _event_key_of(r)} for r in rows]
+    _cl = cluster_robust_se_mean(pnls, _recs, event_key="event_id")
+    n_events = _cl["n_clusters"]
+    t_cl = _cl["t_clustered"]
+    p_cl = two_sided_p(float(t_cl) if t_cl is not None else None)
+    # Verdict sample size = unique events (the defensible effective n).
+    eff_verdict = verdict(n_events, roi, p_cl if n_events != n else p_val) \
+        if n_events != n else verdict(n, roi, p_val)
     return {
         "n": n,
+        "n_unique_events": n_events,
         "wins": len(wins),
         "losses": len(losses),
         "win_rate": round(len(wins) / n, 4),
@@ -290,9 +316,12 @@ def stats(rows: list[dict]) -> dict:
         "avg_entry_price": round(sum(float(r["price_usd"]) for r in rows) / n, 4),
         "t_stat": round(t_stat, 3) if t_stat is not None else None,
         "p_value": p_val,
+        "t_stat_clustered": t_cl,
+        "p_value_clustered": p_cl,
+        "se_clustered": _cl["se_clustered"],
         "max_drawdown_usd": max_drawdown(r["pnl_usd"] for r in ordered),
         "profit_factor": round(gross_profit / gross_loss, 3) if gross_loss > 0 else None,
-        "verdict": verdict(n, roi, p_val),
+        "verdict": eff_verdict,
     }
 
 
@@ -343,49 +372,122 @@ def category_readiness(conn) -> list[dict]:
     return sorted(out.values(), key=lambda c: (-c["settled_markets"], c["category"]))
 
 
+def _calibration_model_prob(row: dict) -> tuple[float | None, str]:
+    """(probability, basis) for calibration: independent preferred.
+
+    Legacy ``model_prob`` on blended strategies is the market-anchored
+    final probability; calibrating it against the market compares the
+    market to itself (the pre-2026-12-30 behaviour of this function,
+    which produced the README's "model beat the price" claim). Basis
+    labels: ``independent`` (independent_model_prob present, or
+    basis=independent_simulation), ``market_anchored`` (basis declared
+    blended), ``legacy_unknown`` (no basis information at all).
+    """
+    indep = row.get("independent_model_prob")
+    if indep is not None:
+        return float(indep), "independent"
+    basis = row.get("probability_basis")
+    if basis == "independent_simulation" and row.get("model_prob") is not None:
+        return float(row["model_prob"]), "independent"
+    if basis == "market_anchored_blend":
+        return (float(row["model_prob"]) if row.get("model_prob") is not None else None), "market_anchored"
+    if row.get("model_prob") is not None:
+        return float(row["model_prob"]), "legacy_unknown"
+    return None, "none"
+
+
 def calibration(rows: list[dict]) -> dict:
-    """Did the model beat the price? Model vs market vs what actually happened.
+    """Did the INDEPENDENT model beat the price? Model vs market vs outcome.
 
     ``edge_vs_market`` is the honest bottom line: realized win rate minus the
     mean market-implied probability at signal time. Positive means the model
     found real disagreement with the price and was right about it.
+
+    Basis discipline (arena/0b42067a): the headline model scores use the
+    independent (pre-market) probability. Records whose only probability
+    is a market-anchored blend are excluded from the independent block
+    and counted in ``n_market_anchored_excluded``; records with no basis
+    information at all are counted in ``n_legacy_unknown`` and used only
+    when NO independent record exists (labelled in ``basis``). The
+    model-vs-market verdict compares scores on the SAME paired sample
+    (the pre-fix code compared unpaired model Brier against paired
+    market Brier). Paired differences carry event-clustered bootstrap
+    CIs via research_stats.
     """
-    usable = [r for r in rows if r.get("model_prob") is not None and r.get("won") is not None]
+    tagged = []
+    for r in rows:
+        p, basis = _calibration_model_prob(r)
+        if p is not None and r.get("won") is not None:
+            tagged.append((r, p, basis))
+    n_indep = sum(1 for _, _, b in tagged if b == "independent")
+    use_basis = "independent" if n_indep else ("legacy_unknown"
+                                               if any(b == "legacy_unknown" for _, _, b in tagged)
+                                               else "market_anchored")
+    usable = [(r, p) for r, p, b in tagged if b == use_basis] if tagged else []
+    counts = {"independent": n_indep,
+              "legacy_unknown": sum(1 for _, _, b in tagged if b == "legacy_unknown"),
+              "market_anchored": sum(1 for _, _, b in tagged if b == "market_anchored")}
     if not usable:
-        return {"n": 0, "mean_model_prob": None, "mean_market_prob": None,
+        return {"n": 0, "basis": use_basis if tagged else "none",
+                "n_independent": counts["independent"],
+                "n_legacy_unknown": counts["legacy_unknown"],
+                "n_market_anchored_excluded": counts["market_anchored"],
+                "n_unique_events": 0,
+                "mean_model_prob": None, "mean_market_prob": None,
                 "realized_win_rate": None, "brier_model": None, "brier_market": None,
                 "logloss_model": None, "logloss_market": None, "edge_vs_market": None,
-                "model_beat_market": None}
-    ys = [1.0 if r["won"] else 0.0 for r in usable]
+                "model_beat_market": None,
+                "brier_diff_cluster_ci": None, "logloss_diff_cluster_ci": None}
+    ys = [1.0 if r["won"] else 0.0 for r, _ in usable]
     mp = [min(0.999, max(0.001, float(r["market_prob"]))) if r.get("market_prob") is not None
-          else None for r in usable]
-    paired = [(float(r["model_prob"]), m, y) for r, m, y in zip(usable, mp, ys)
-              if m is not None]
+          else None for r, _ in usable]
+    paired = [(p, m, y, r) for (r, p), m, y in zip(usable, mp, ys) if m is not None]
     n = len(usable)
-    mean_model = sum(float(r["model_prob"]) for r in usable) / n
+    mean_model = sum(p for _, p in usable) / n
     realized = sum(ys) / n
-    brier_model = sum((float(r["model_prob"]) - y) ** 2 for r, y in zip(usable, ys)) / n
-    ll_model = -sum(y * math.log(min(0.999, max(0.001, float(r["model_prob"]))))
-                    + (1 - y) * math.log(1 - min(0.999, max(0.001, float(r["model_prob"]))))
-                    for r, y in zip(usable, ys)) / n
-    out = {"n": n, "mean_model_prob": round(mean_model, 4),
+    brier_model = sum((p - y) ** 2 for (_, p), y in zip(usable, ys)) / n
+    ll_model = -sum(y * math.log(min(0.999, max(0.001, p)))
+                    + (1 - y) * math.log(1 - min(0.999, max(0.001, p)))
+                    for (_, p), y in zip(usable, ys)) / n
+    out = {"n": n, "basis": use_basis,
+           "n_independent": counts["independent"],
+           "n_legacy_unknown": counts["legacy_unknown"],
+           "n_market_anchored_excluded": counts["market_anchored"] if use_basis == "independent" else 0,
+           "n_unique_events": len({_event_key_of(r) for r, _ in usable}),
+           "mean_model_prob": round(mean_model, 4),
            "mean_market_prob": None, "realized_win_rate": round(realized, 4),
            "brier_model": round(brier_model, 4), "brier_market": None,
            "logloss_model": round(ll_model, 4), "logloss_market": None,
-           "edge_vs_market": None, "model_beat_market": None}
+           "edge_vs_market": None, "model_beat_market": None,
+           "brier_diff_cluster_ci": None, "logloss_diff_cluster_ci": None}
     if not paired:
         return out
     k = len(paired)
     mean_market = sum(p[1] for p in paired) / k
+    # Paired model scores on the SAME k rows as the market scores.
+    brier_model_paired = sum((p[0] - p[2]) ** 2 for p in paired) / k
+    ll_model_paired = -sum(p[2] * math.log(min(0.999, max(0.001, p[0])))
+                            + (1 - p[2]) * math.log(1 - min(0.999, max(0.001, p[0])))
+                            for p in paired) / k
     brier_market = sum((p[1] - p[2]) ** 2 for p in paired) / k
     ll_market = -sum(p[2] * math.log(p[1]) + (1 - p[2]) * math.log(1 - p[1])
                      for p in paired) / k
+    from .research_stats import paired_diff_cluster_ci
+    _recs = [{"p_model": p[0], "p_market": p[1], "y": int(p[2]),
+              "event_id": _event_key_of(p[3])} for p in paired]
     out.update({
         "mean_market_prob": round(mean_market, 4),
+        "brier_model_paired": round(brier_model_paired, 4),
+        "logloss_model_paired": round(ll_model_paired, 4),
         "brier_market": round(brier_market, 4),
         "logloss_market": round(ll_market, 4),
         "edge_vs_market": round(realized - mean_market, 4),
-        "model_beat_market": bool(brier_model < brier_market and ll_model < ll_market),
+        "model_beat_market": bool(brier_model_paired < brier_market
+                                  and ll_model_paired < ll_market),
+        "brier_diff_cluster_ci": paired_diff_cluster_ci(
+            _recs, "p_model", "p_market", score="brier"),
+        "logloss_diff_cluster_ci": paired_diff_cluster_ci(
+            _recs, "p_model", "p_market", score="logloss"),
     })
     return out
 
@@ -479,14 +581,16 @@ def _group(rows: list[dict], key) -> list[dict]:
 def _ranked(rows: list[dict]) -> list[dict]:
     """Ranked groups first (by ROI desc), then directional ones, then no-evidence."""
     def sort_key(r):
-        n = r["n"]
+        # Rankability is judged on UNIQUE EVENTS (arena/0b42067a): raw
+        # signal counts inflated by re-emission on one event cannot rank.
+        n = r.get("n_unique_events", r["n"])
         tier = 0 if n >= MIN_N_RANKED else (1 if n >= MIN_N_DIRECTIONAL else 2)
         roi = r["roi"] if r["roi"] is not None else float("-inf")
         return (tier, -roi, -n, r["group"])
     out = _apply_fdr(sorted(rows, key=sort_key))
     for i, r in enumerate(out, 1):
         r["rank"] = i
-        r["rankable"] = r["n"] >= MIN_N_RANKED
+        r["rankable"] = r.get("n_unique_events", r["n"]) >= MIN_N_RANKED
     return out
 
 
@@ -694,6 +798,10 @@ def build(db_path: str | Path = DEFAULT_DB,
         "stake_usd": r["stake_usd"],
         "roi": round(r["pnl_usd"] / r["stake_usd"], 4) if r["stake_usd"] else None,
         "model_prob": r.get("model_prob"), "market_prob": r.get("market_prob"),
+        "independent_model_prob": r.get("independent_model_prob"),
+        "market_anchored_prob": r.get("market_anchored_prob"),
+        "probability_basis": r.get("probability_basis"),
+        "game_id": r.get("game_id"),
         "evidence_ts": r.get("evidence_ts"), "resolution_source": r.get("resolution_source"),
         "signal_ts": r.get("ts"),
     } for r in ranked_signals]

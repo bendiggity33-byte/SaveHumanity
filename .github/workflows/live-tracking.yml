@@ -18,6 +18,10 @@ on:
     - cron: "*/5 * * * *"
 permissions:
   contents: write
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   track:
     runs-on: ubuntu-latest

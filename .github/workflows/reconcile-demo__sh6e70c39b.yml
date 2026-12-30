@@ -20,7 +20,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: reconcile-demo-sh6e70c39b
+  group: savehumanity-write
   cancel-in-progress: false
 
 jobs:

@@ -86,15 +86,18 @@ def test_planner_skips_resolution_predating_order(tmp_path):
 
     conn = dbmod.connect(tmp_path / "plan.db")
     # placed_at 1798000000 = 2026-12-26T...; resolution ISO before that
+    # Priority-1 (session arena/3cc2740c): filled_contracts=10 makes these
+    # CONFIRMED positions so planning reaches the predates-order guard
+    # (a zero-fill resting order now stops earlier at SKIP_UNFILLED).
     conn.execute("INSERT INTO trades(id,ticker,side,contracts,price_usd,units,strategy_id,"
-                 "status,placed_at,kalshi_order_id,source) VALUES(1,'KXOLD-1','yes',10,0.40,"
-                 "0.25,'S','resting',1798000000,'oid-old','kalshi_demo')")
+                 "status,placed_at,kalshi_order_id,source,filled_contracts) VALUES(1,'KXOLD-1','yes',10,0.40,"
+                 "0.25,'S','resting',1798000000,'oid-old','kalshi_demo',10)")
     conn.execute("INSERT INTO trades(id,ticker,side,contracts,price_usd,units,strategy_id,"
-                 "status,placed_at,kalshi_order_id,source) VALUES(2,'KXNEW-1','yes',10,0.40,"
-                 "0.25,'S','resting',1798000000,'oid-new','kalshi_demo')")
+                 "status,placed_at,kalshi_order_id,source,filled_contracts) VALUES(2,'KXNEW-1','yes',10,0.40,"
+                 "0.25,'S','resting',1798000000,'oid-new','kalshi_demo',10)")
     conn.execute("INSERT INTO trades(id,ticker,side,contracts,price_usd,units,strategy_id,"
-                 "status,placed_at,kalshi_order_id,source) VALUES(3,'KXNODATE-1','yes',10,0.40,"
-                 "0.25,'S','resting',1798000000,'oid-nodate','kalshi_demo')")
+                 "status,placed_at,kalshi_order_id,source,filled_contracts) VALUES(3,'KXNODATE-1','yes',10,0.40,"
+                 "0.25,'S','resting',1798000000,'oid-nodate','kalshi_demo',10)")
     conn.execute("INSERT INTO market_resolutions(ticker,result,settlement_ts,close_time,"
                  "source,retrieved_at) VALUES('KXOLD-1','yes','2026-12-01T00:00:00Z',"
                  "'2026-12-01T00:00:00Z','kalshi_demo',1797000000)")

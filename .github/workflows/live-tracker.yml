@@ -6,6 +6,18 @@ name: Live tracker — price × time polling (24/7-capable, best-effort cron)
 # Settings -> Secrets and variables -> Actions -> Variables.
 # NOTE: GitHub cron is best-effort (delays/drops). For continuous streaming
 # run the same pipeline on a persistent host instead. See limitations log.
+#
+# 2026-12-30 repair (runs 52781712007/52772505490 crashed):
+#  * canonical code only: savehumanity.arena_d6aa.cli (the legacy
+#    savehumanity_534a81c9.pipeline copy dereferenced a null `pnl`).
+#  * TRACKED_TICKERS is passed via env (never interpolated unquoted into
+#    the shell line, where an empty value turned `--tickers --branch ...`
+#    into an argparse/API failure or a silent auto-discovery sweep).
+#  * empty/whitespace TRACKED_TICKERS => explicit NO_TICKERS_CONFIGURED
+#    report and NO API request; the run is reported as skipped, not as a
+#    successful poll.
+#  * serialized with the other data writers (concurrency group) and the
+#    commit step uses a scoped `git add` + rebase-retry, never `-X ours`.
 
 on:
   schedule:
@@ -14,6 +26,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
 
 jobs:
   poll:
@@ -30,10 +46,40 @@ jobs:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
           KALSHI_DEMO_LIVE: "0"
-        run: python3 -m savehumanity_534a81c9.pipeline --mode live --tickers ${{ vars.TRACKED_TICKERS }} --branch ${{ github.ref_name }}
+          TRACKED_TICKERS: ${{ vars.TRACKED_TICKERS }}
+        run: |
+          set -eu
+          # Word-split the variable deliberately; reject empty input before
+          # any CLI/API invocation so `--tickers` always has >=1 argument.
+          # shellcheck disable=SC2086
+          TICKER_ARGS=$(printf '%s' "$TRACKED_TICKERS" | tr -s ' \t\n\r' ' ' | sed -e 's/^ //' -e 's/ $//')
+          if [ -z "$TICKER_ARGS" ]; then
+            echo "NO_TICKERS_CONFIGURED: vars.TRACKED_TICKERS is empty; skipping poll, no API request made."
+            echo "### Live tracker: SKIPPED (NO_TICKERS_CONFIGURED)" >> "$GITHUB_STEP_SUMMARY"
+            echo "TRACKED_TICKERS is unset/empty. No Kalshi API request was made and no ticks were collected. Set the repository variable to enable polling." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "Polling tickers: $TICKER_ARGS"
+          # shellcheck disable=SC2086
+          python3 -m savehumanity.arena_d6aa.cli track --seconds 120 --interval 10 --tickers $TICKER_ARGS
+          echo "### Live tracker: poll completed for: $TICKER_ARGS" >> "$GITHUB_STEP_SUMMARY"
       - name: Commit refreshed tracking data and reports
         run: |
+          set -eu
           git config user.name "savehumanity-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add data docs reports strategies_prereg SUPREME_MASTER_RESEARCH_LINKS.md || true
-          if git diff --cached --quiet; then echo "No changes"; else git commit -m "live-tracker: price-time ticks refresh [skip ci]" && git push; fi
+          git add data docs reports strategies_prereg SUPREME_MASTER_RESEARCH_LINKS.md
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "live-tracker: price-time ticks refresh [skip ci]"
+            for attempt in 1 2 3 4 5; do
+              git fetch origin "${GITHUB_REF_NAME}"
+              git rebase "origin/${GITHUB_REF_NAME}"
+              if git push; then echo "pushed"; exit 0; fi
+              echo "push retry $attempt failed"
+              sleep $((attempt * 10))
+            done
+            echo "::error title=live-tracker push failed::could not push tracking data after 5 rebased retries; data remains on the runner only"
+            exit 1
+          fi

@@ -6,6 +6,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: write  # only to commit the SANITIZED auth result file (no keys, no balances)
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   auth-check:
     runs-on: ubuntu-latest
@@ -93,7 +97,7 @@ jobs:
           git add data/auth_checks/latest_auth_check.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "auth-check: sanitized result $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
-          git pull --rebase -q origin "$GITHUB_REF_NAME" || true
+          git pull --rebase -q origin "$GITHUB_REF_NAME" || git rebase --abort
           if git push origin "HEAD:$GITHUB_REF_NAME"; then echo "pushed sanitized result"; else echo "::warning::push of sanitized auth result was rejected (token write scope?) - see artifact kalshi-auth-check-sanitized"; fi
       - name: Upload sanitized auth result artifact
         if: always()

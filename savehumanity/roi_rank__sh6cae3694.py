@@ -79,6 +79,19 @@ FEE_RATE = 0.07  # ASSUMED (project frozen assumption); labeled in outputs
 # small pure helpers
 # ---------------------------------------------------------------------------
 
+def _rel_or_str(path) -> str:
+    """Repo-relative path when possible; absolute paths outside ROOT
+    (e.g. a /tmp CI smoke DB) must not crash compute() — ValueError from
+    Path.relative_to is caught and the string form is used."""
+    p = Path(path)
+    if p.is_absolute():
+        try:
+            return str(p.relative_to(ROOT))
+        except ValueError:
+            return str(p)
+    return str(p)
+
+
 def _sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as fh:
@@ -391,9 +404,9 @@ def compute(db_path: Path, finals_path: Path | None, base: Config | None = None)
         "ran_at_iso": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "fee_rate_assumed": FEE_RATE,
         "fee_label": "ASSUMED (price*(1-price) per contract); not verified vs live fee schedule",
-        "db_path": str(db_path.relative_to(ROOT)) if db_path.is_absolute() else str(db_path),
+        "db_path": _rel_or_str(db_path),
         "db_sha256": db_sha,
-        "finals_path": str(finals_path.relative_to(ROOT)) if finals_path and Path(finals_path).is_absolute() else (str(finals_path) if finals_path else None),
+        "finals_path": _rel_or_str(finals_path) if finals_path else None,
         "finals_sha256": finals_sha,
         "sources": list(sources),
         "counts": counts,
@@ -845,9 +858,9 @@ def main(argv: list[str] | None = None) -> int:
     payload = compute(args.db, args.finals)
     _write_all(payload, args.out_md, args.out_csv, args.out_json)
     counts = payload["counts"]
-    print(f"wrote {args.out_md.relative_to(ROOT) if args.out_md.is_absolute() else args.out_md}")
-    print(f"wrote {args.out_csv.relative_to(ROOT) if args.out_csv.is_absolute() else args.out_csv}")
-    print(f"wrote {args.out_json.relative_to(ROOT) if args.out_json.is_absolute() else args.out_json}")
+    print(f"wrote {_rel_or_str(args.out_md)}")
+    print(f"wrote {_rel_or_str(args.out_csv)}")
+    print(f"wrote {_rel_or_str(args.out_json)}")
     print(f"settled={counts.get('settled', 0)} "
           f"games={payload['distinct_settled_games']} "
           f"payload_sha256={payload['payload_sha256']}")
