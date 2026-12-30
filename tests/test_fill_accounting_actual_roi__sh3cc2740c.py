@@ -136,7 +136,8 @@ def test_partial_fill_settles_partial_only_and_never_duplicates(conn):
     tid = _world(conn, status="accepted", filled=4)
     out = settle_ready_trades(conn)
     assert len(out) == 1 and out[0]["filled_contracts"] == 4
-    assert out[0]["pnl_usd"] == pytest.approx(4 * 0.40)
+    # NET stored (combined PR #420+#421 contract): gross 4*0.40=1.60 minus taker fee 0.0672 -> 1.53 stored 2dp
+    assert out[0]["pnl_usd"] == pytest.approx(1.53) and out[0]["gross_pnl_usd"] == pytest.approx(1.60)
     assert settle_ready_trades(conn) == []  # idempotent
     assert conn.execute(
         "SELECT COUNT(*) FROM settlements WHERE trade_id=?", (tid,)).fetchone()[0] == 1
@@ -160,7 +161,8 @@ def test_resolution_settlement_skips_unfilled_and_settles_partial(conn):
     out = settle_from_resolutions(conn, dry_run=False)
     settled = out["settled"]
     assert len(settled) == 1 and settled[0]["filled_contracts"] == 3
-    assert settled[0]["pnl_usd"] == pytest.approx(3 * 0.40)
+    # NET stored: gross 3*0.40=1.20 minus fee 0.0504 -> 1.15 stored 2dp
+    assert settled[0]["pnl_usd"] == pytest.approx(1.15) and settled[0]["gross_pnl_usd"] == pytest.approx(1.20)
     assert settle_from_resolutions(conn, dry_run=False)["settled"] == []  # no dupes
 
 
@@ -207,7 +209,8 @@ def test_live_sell_must_confirm_fill_before_pnl(conn):
     res = apply_exit(conn, trade, _exit_decision(), current_held_price=0.49,
                      client=filled_client, mode="live")
     assert res["action"] == "EXIT" and res["kalshi_order_id"]
-    assert res["realized_pnl_usd"] == pytest.approx((0.49 - 0.60) * 10)
+    # NET of entry+exit taker fees: gross (0.49-0.60)*10=-1.10 minus 0.343 fees -> -1.44
+    assert res["realized_pnl_usd"] == pytest.approx(-1.44)
 
 
 class _StubOrdersClient:

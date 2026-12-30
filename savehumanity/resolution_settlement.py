@@ -56,7 +56,7 @@ def _evidence_epoch(v) -> float | None:
 
 def _plan_rows(conn, now_ts: float) -> list[dict]:
     from .db import OPEN_TRADE_STATUSES, open_status_sql
-    from .order_lifecycle import classify_order, settlement_pnl
+    from .order_lifecycle import classify_order
     # Explicit fill columns may not exist on a DB that has not been through
     # db.connect()'s migration (read-only planner used on raw files).
     _cols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
@@ -105,11 +105,18 @@ def _plan_rows(conn, now_ts: float) -> list[dict]:
         # full-order counterfactual is derivable from ordered_contracts.
         filled_qty = _cls["filled_contracts"]
         price = float(t["price_usd"] or 0)
-        pnl = settlement_pnl(price, filled_qty, won)
+        # NET of taker fee on the CONFIRMED FILLED quantity only
+        # (combined PR #420 + PR #421 contract): pnl_usd stored NET,
+        # gross/fees alongside; full-order counterfactual derivable
+        # from ordered_contracts.
+        from .trade_accounting import settlement_economics as _econ
+        _e = _econ(price=price, contracts=filled_qty, won=won)
         plan.append({"trade_id": t["id"], "ticker": t["ticker"], "action": "SETTLE",
                      "result": result, "side": side, "won": won,
                      "outcome": "win" if won else "loss",
-                     "pnl_usd": pnl,
+                     "pnl_usd": round(_e["net_pnl_usd"], 2),
+                     "gross_pnl_usd": _e["gross_pnl_usd"],
+                     "fees_usd": _e["fees_usd"],
                      "filled_contracts": filled_qty,
                      "ordered_contracts": _cls["ordered_contracts"],
                      "fill_basis": _cls["fill_basis"],
@@ -131,27 +138,44 @@ def settle_from_resolutions(conn, *, dry_run: bool = True,
     plan = _plan_rows(conn, now_ts)
     settled = []
     if not dry_run:
+        from .settlement import _already_settled
+        _tcols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
+        _scols = {r[1] for r in conn.execute("PRAGMA table_info(settlements)")}
         for item in plan:
             if item["action"] != "SETTLE":
                 continue
+            if _already_settled(conn, item["trade_id"]):
+                continue  # never book the same trade twice
             # Atomic claim on the as-read status: a concurrent writer that
             # already settled this trade wins; we never insert a duplicate.
-            cur = conn.execute(
-                "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
-                "exit_reason=? WHERE id=? AND status=?",
-                (now_ts, item["outcome"], item["pnl_usd"],
-                 f"settled from Kalshi demo resolution result={item['result']} "
-                 f"(exchange-settled; official-final settlement unchanged); "
-                 f"filled {item['filled_contracts']:g}/{item['ordered_contracts']:g} "
-                 f"({item['fill_basis']})" + ("; PARTIAL fill" if item["partial_fill"] else ""),
-                 item["trade_id"], item["status"]))
+            _exit_reason = (
+                f"settled from Kalshi demo resolution result={item['result']} "
+                f"(exchange-settled; official-final settlement unchanged); "
+                f"filled {item['filled_contracts']:g}/{item['ordered_contracts']:g} "
+                f"({item['fill_basis']})" + ("; PARTIAL fill" if item["partial_fill"] else ""))
+            _upd = ("UPDATE trades SET status='settled', settled_at=?, outcome=?, "
+                    "pnl_usd=?, exit_reason=?")
+            _params = [now_ts, item["outcome"], item["pnl_usd"], _exit_reason]
+            if "fees_usd" in _tcols:
+                _upd += ", gross_pnl_usd=?, fees_usd=?"
+                _params += [item.get("gross_pnl_usd"), item.get("fees_usd")]
+            _upd += " WHERE id=? AND status=?"
+            _params += [item["trade_id"], item["status"]]
+            cur = conn.execute(_upd, _params)
             if cur.rowcount != 1:
-                continue
-            conn.execute(
-                "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) "
-                "VALUES(?,?,?,?,?,?)",
-                (item["trade_id"], None, now_ts, "kalshi_demo_resolution",
-                 item["outcome"], item["pnl_usd"]))
+                continue  # claimed by a concurrent writer
+            if "fees_usd" in _scols:
+                conn.execute(
+                    "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd,gross_pnl_usd,fees_usd) "
+                    "VALUES(?,?,?,?,?,?,?,?)",
+                    (item["trade_id"], None, now_ts, "kalshi_demo_resolution",
+                     item["outcome"], item["pnl_usd"], item.get("gross_pnl_usd"), item.get("fees_usd")))
+            else:
+                conn.execute(
+                    "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) "
+                    "VALUES(?,?,?,?,?,?)",
+                    (item["trade_id"], None, now_ts, "kalshi_demo_resolution",
+                     item["outcome"], item["pnl_usd"]))
             append_entry(conn, "resolution_settlement",
                          {"trade_id": item["trade_id"], "ticker": item["ticker"],
                           "result": item["result"], "outcome": item["outcome"],

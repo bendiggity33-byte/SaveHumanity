@@ -9,7 +9,10 @@ import sqlite3
 import time
 from pathlib import Path
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2  # v2 (2026-12-30, arena/0b42067a): explicit probability-basis
+# columns on simulations/signals + fill/fee columns on trades/settlements.
+# All additive & nullable: legacy rows keep NULL where their basis is
+# unknowable (see _migrate) — never backfilled with a guessed basis.
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
@@ -69,12 +72,15 @@ CREATE TABLE IF NOT EXISTS simulations (
   id INTEGER PRIMARY KEY AUTOINCREMENT, game_id TEXT, ts REAL,
   estimator_a_home_win REAL, estimator_b_home_win REAL, estimator_c_home_win REAL,
   disagreement REAL, blended_home_win REAL, market_home_win REAL,
-  final_home_win REAL, n_sims INTEGER, inj_swing REAL, notes TEXT);
+  final_home_win REAL, n_sims INTEGER, inj_swing REAL, notes TEXT,
+  independent_model_home_win REAL, market_anchored_home_win REAL);
 CREATE TABLE IF NOT EXISTS signals (
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, game_id TEXT, ticker TEXT,
   strategy_id TEXT, side TEXT, model_prob REAL, market_prob REAL,
   price_usd REAL, ev_per_contract REAL, units INTEGER,
-  decision TEXT NOT NULL, decision_reason TEXT, created_at REAL);
+  decision TEXT NOT NULL, decision_reason TEXT, created_at REAL,
+  independent_model_prob REAL, estimator_a_prob REAL, estimator_b_prob REAL,
+  estimator_c_prob REAL, market_anchored_prob REAL, probability_basis TEXT);
 CREATE TABLE IF NOT EXISTS validation_gates (
   id INTEGER PRIMARY KEY AUTOINCREMENT, signal_id INTEGER, gate_name TEXT,
   passed INTEGER NOT NULL, value TEXT, detail TEXT,
@@ -86,7 +92,8 @@ CREATE TABLE IF NOT EXISTS trades (
   status TEXT, entry_reason TEXT, exit_reason TEXT,
   placed_at REAL, settled_at REAL, outcome TEXT, pnl_usd REAL,
   kalshi_order_id TEXT, source TEXT DEFAULT 'kalshi_demo',
-  filled_contracts REAL, avg_fill_price_usd REAL, entry_fee_usd REAL);
+  filled_contracts REAL, avg_fill_price_usd REAL, entry_fee_usd REAL,
+  gross_pnl_usd REAL, fees_usd REAL, fill_evidence TEXT);
 CREATE TABLE IF NOT EXISTS ledger (
   seq INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL NOT NULL, kind TEXT NOT NULL,
   payload TEXT NOT NULL, prev_hash TEXT NOT NULL, entry_hash TEXT NOT NULL UNIQUE);
@@ -94,7 +101,8 @@ CREATE TABLE IF NOT EXISTS preregistrations (
   strategy_id TEXT PRIMARY KEY, frozen_at REAL, payload TEXT, payload_sha256 TEXT);
 CREATE TABLE IF NOT EXISTS settlements (
   id INTEGER PRIMARY KEY AUTOINCREMENT, trade_id INTEGER, game_id TEXT,
-  settled_at REAL, verified_source TEXT, outcome TEXT, pnl_usd REAL);
+  settled_at REAL, verified_source TEXT, outcome TEXT, pnl_usd REAL,
+  gross_pnl_usd REAL, fees_usd REAL);
 CREATE TABLE IF NOT EXISTS portfolio_snapshots (
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, bankroll_usd REAL,
   open_exposure_usd REAL, note TEXT);
@@ -151,6 +159,25 @@ def open_status_sql(column: str = "status") -> str:
     return f"{column} IN ({','.join('?' * len(OPEN_TRADE_STATUSES))})"
 
 
+# v2 additive columns (arena/0b42067a): (table, column, type)
+_V2_COLUMNS = (
+    ("simulations", "independent_model_home_win", "REAL"),
+    ("simulations", "market_anchored_home_win", "REAL"),
+    ("signals", "independent_model_prob", "REAL"),
+    ("signals", "estimator_a_prob", "REAL"),
+    ("signals", "estimator_b_prob", "REAL"),
+    ("signals", "estimator_c_prob", "REAL"),
+    ("signals", "market_anchored_prob", "REAL"),
+    ("signals", "probability_basis", "TEXT"),
+    ("trades", "filled_contracts", "REAL"),
+    ("trades", "gross_pnl_usd", "REAL"),
+    ("trades", "fees_usd", "REAL"),
+    ("trades", "fill_evidence", "TEXT"),
+    ("settlements", "gross_pnl_usd", "REAL"),
+    ("settlements", "fees_usd", "REAL"),
+)
+
+
 def _migrate(conn) -> None:
     """Idempotent column migrations for DBs created by older schemas."""
     cols = {r[1] for r in conn.execute("PRAGMA table_info(markets)")}
@@ -159,11 +186,11 @@ def _migrate(conn) -> None:
     sim_cols = {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}
     if sim_cols and "estimator_c_home_win" not in sim_cols:
         conn.execute("ALTER TABLE simulations ADD COLUMN estimator_c_home_win REAL")
-    # Order-lifecycle columns (Priority 1, session arena/3cc2740c): the
-    # ORDERED quantity stays in `contracts`; the exchange-confirmed FILLED
-    # quantity, its average price and the estimated entry fee live here.
-    # NULL means "not recorded" (legacy rows) — order_lifecycle then falls
-    # back to status inference and says so in its basis field.
+    # v2/v3 additive columns (PR #420 + PR #421): ORDERED quantity stays in
+    # `contracts`; exchange-confirmed FILLED quantity, avg fill price, entry
+    # fee, gross/fees and explicit probability basis live here. NULL means
+    # "not recorded" (legacy rows) — order_lifecycle and the research layer
+    # state their basis explicitly instead of guessing.
     trade_cols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
     if trade_cols:
         for col, decl in (("filled_contracts", "REAL"),
@@ -171,10 +198,29 @@ def _migrate(conn) -> None:
                           ("entry_fee_usd", "REAL")):
             if col not in trade_cols:
                 conn.execute(f"ALTER TABLE trades ADD COLUMN {col} {decl}")
-    # Duplicate-settlement guard (Priority 1): at most one settlements row
-    # per trade. ONLY created when the existing data has no duplicates —
-    # a dirty DB keeps working (the atomic claim in the settlers still
-    # prevents new dupes) and the limitation is logged for cleanup.
+    # v2 (2026-12-30): probability-basis + fill/fee columns. Existing
+    # simulations rows CAN be labelled honestly because pipeline.py has
+    # always written blended_home_win = the PRE-market A+B blend and
+    # final_home_win = the market-anchored blend; the v2 columns are
+    # aliases under explicit names. Legacy signals rows CANNOT: their
+    # model_prob mixes both bases by strategy, so the new columns stay
+    # NULL there (callers must treat NULL basis as "unknown", never as
+    # independent) until the row is re-emitted under current code.
+    for table, column, ctype in _V2_COLUMNS:
+        tcols = {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}
+        if tcols and column not in tcols:
+            conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {ctype}")
+    if sim_cols:
+        conn.execute(
+            "UPDATE simulations SET independent_model_home_win=blended_home_win "
+            "WHERE independent_model_home_win IS NULL AND blended_home_win IS NOT NULL")
+        conn.execute(
+            "UPDATE simulations SET market_anchored_home_win=final_home_win "
+            "WHERE market_anchored_home_win IS NULL AND final_home_win IS NOT NULL")
+    # Duplicate-settlement guard: at most one settlements row per trade.
+    # ONLY created when existing data has no duplicates — a dirty DB keeps
+    # working (atomic claim in settlers still prevents new dupes) and the
+    # limitation is logged for cleanup.
     try:
         dupes = conn.execute(
             "SELECT COUNT(*) FROM (SELECT trade_id FROM settlements "
@@ -185,7 +231,7 @@ def _migrate(conn) -> None:
     if not dupes:
         conn.execute(
             "CREATE UNIQUE INDEX IF NOT EXISTS idx_settlements_trade_unique "
-            "ON settlements(trade_id)")
+            "ON settlements(trade_id) WHERE trade_id IS NOT NULL")
     else:
         try:
             conn.execute(

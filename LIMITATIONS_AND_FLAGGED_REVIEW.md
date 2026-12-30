@@ -344,3 +344,31 @@ Three fixes:
 Lesson recorded because it will recur: **any new default path in this project must point at
 nothing**, and artefact mutation is now enforced by the suite, not by asking people to check
 `git status`.
+
+---
+
+## arena/0b42067a (2026-12-30) — statistical-independence pass
+
+- **Circular calibration (fixed).** Legacy `signals.model_prob` held the market-anchored
+  blend, so "model vs market" calibration compared the market to itself. Signals now store
+  independent/estimator-A/B/C/market-anchored probabilities with `probability_basis`;
+  legacy rows keep NULL basis (unknown) and are never relabelled. README claim corrected.
+- **Gross-of-fees PnL (fixed).** Settlement/exit paths stored gross PnL. They now store
+  gross + fees + net; reports restate legacy rows net by recomputation (report layer only).
+- **Repeated-signal significance inflation (fixed).** 63 resolved signals = 16 unique
+  events. `signal_roi` verdicts/rankability now key on unique events with cluster-robust SEs.
+- **Verified-finals population empty (open blocker).** All 94 canonical `games` rows have
+  `verified=0`; nothing can be scored out-of-sample until verification lands. The
+  authoritative dashboard reports the verified population as empty rather than substituting
+  unverified finals.
+- **Resting orders settle without fill confirmation (open, flagged).** Fill evidence is now
+  recorded (`recorded_fill` > `exchange_filled_status` > `order_id_only`) and realized
+  order-id-only rows are flagged by reconciliation, but settlement behaviour is unchanged
+  pending an explicit policy decision and demo-API fill confirmation.
+- **Concurrent workflow writers (fixed).** All 60 `contents: write` workflows shared the DB
+  commit path under separate concurrency groups, and 16 used `git pull -X ours`. Writers are
+  now serialized under `savehumanity-write`; the ours-strategy shortcut is removed.
+  `savehumanity/workflow_audit.py` inventories what remains for cycle-by-cycle consolidation.
+- **Unauditable margin distributions (open).** `simulations` stores win probabilities only;
+  margin mean/SD and MC batch diagnostics are computed but not persisted. Score-distribution
+  calibration cannot be audited from the DB until schema v3 persists them.

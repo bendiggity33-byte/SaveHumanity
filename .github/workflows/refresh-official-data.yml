@@ -3,9 +3,6 @@ on:
   workflow_dispatch:
   schedule: [{cron: "23 */6 * * *"}]  # every 6h rolling slate refresh
 permissions: {contents: write}
-# Priority 3 (session arena/3cc2740c): every contents:write workflow shares
-# the savehumanity-write group (cancel-in-progress: false) so scheduled
-# writers can never commit the shared SQLite DB/ledgers concurrently.
 concurrency:
   group: savehumanity-write
   cancel-in-progress: false

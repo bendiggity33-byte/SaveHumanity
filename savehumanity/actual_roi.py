@@ -344,7 +344,16 @@ def build_report(db_path: str | Path, *, generated_at: str | None = None) -> dic
                 won = outcome == "win"
                 actual_gross = settlement_pnl(price, filled, won)
             elif t.get("pnl_usd") is not None:
-                actual_gross = float(t["pnl_usd"])
+                # Combined contract: post-fix rows store NET pnl_usd with
+                # gross_pnl_usd/fees_usd alongside. Prefer the stored
+                # gross; reconstruct it from net+fees when only fees are
+                # present; legacy rows stored gross directly in pnl_usd.
+                if t.get("gross_pnl_usd") is not None:
+                    actual_gross = float(t["gross_pnl_usd"])
+                elif t.get("fees_usd") is not None:
+                    actual_gross = float(t["pnl_usd"]) + float(t["fees_usd"])
+                else:
+                    actual_gross = float(t["pnl_usd"])
                 won = actual_gross > 0 if status == "closed" else None
                 if status == "settled" and outcome in ("win", "loss"):
                     won = outcome == "win"

@@ -157,7 +157,10 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
     body = "<h1>Headline confidence = estimator disagreement</h1>"
     body += ("<p>The two independent estimators (A: points/pinned-HCA, B: player-rotation) publish their "
              "<strong>disagreement</strong> as the headline. The blended probability sits underneath it. "
-             "A single blended rating is never the headline.</p>")
+             "A single blended rating is never the headline. "
+             "<strong>Bases (2026-12-30):</strong> “Blend” is the independent pre-market A+B average "
+             "(no market input — the probability calibration judges); “Final” is the "
+             "market-anchored blend and is never presented as the model prediction.</p>")
     body += _table(["Game", "Disagreement (HEADLINE)", "Blend (underneath)", "Est A", "Est B", "Market", "Final (market-anchored)"],
                    [[s["game_id"], round(s["disagreement"], 3), round(s["blended_home_win"], 3),
                      round(s["estimator_a_home_win"], 3), round(s["estimator_b_home_win"], 3),
@@ -190,10 +193,23 @@ def generate_dashboard(conn, cfg: Config, out_dir: Path) -> dict:
     settled = [t for t in real_trades if t["status"] == "settled"]
     exited = [t for t in real_trades if t["status"] == "closed"]
     realized = settled + exited  # both are realized cash (fix sh20e0bddf)
-    pnl = sum(t["pnl_usd"] or 0 for t in settled)
-    r_pnl = sum(t["pnl_usd"] or 0 for t in realized)
-    cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in settled)
-    r_cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in realized)
+    # NET of fees (arena/0b42067a): legacy gross-stored rows are restated
+    # via the shared helper so every surface reports the same realized PnL;
+    # cost basis includes the taker fee actually charged to stake.
+    from .trade_accounting import realized_row_economics
+
+    def _net(t):
+        e = realized_row_economics(t)
+        return e["net_pnl_usd"] if e else (t["pnl_usd"] or 0)
+
+    def _cost(t):
+        e = realized_row_economics(t)
+        return e["cost_incl_fees_usd"] if e else (t["contracts"] or 0) * (t["price_usd"] or 0)
+
+    pnl = sum(_net(t) for t in settled)
+    r_pnl = sum(_net(t) for t in realized)
+    cost = sum(_cost(t) for t in settled)
+    r_cost = sum(_cost(t) for t in realized)
     body = "<h1>Trade Analysis (main focus)</h1>"
     body += (f"<p>Settled: {len(settled)} · PnL ${pnl:.2f} · Exited: {len(exited)} · "
              f"Realized (settled+exited): ${r_pnl:.2f} · Realized ROI {(r_pnl/r_cost*100 if r_cost else 0):.1f}% · "
