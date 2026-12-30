@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2762,
+  "count": 2766,
   "files": [
     {
       "bytes": 576,
@@ -1037,6 +1037,13 @@
       "path": "SESSION_LOG__shd83c46fd.md",
       "sha256": "4eecf78d8ae52964eff7fcaa9566df1addef6472689c5f7c75eba698b20f1b80",
       "unique_id": "sh-4eecf78d8ae52964"
+    },
+    {
+      "bytes": 2457,
+      "logical_name": "SESSION_LOG__she5055b7d.md",
+      "path": "SESSION_LOG__she5055b7d.md",
+      "sha256": "8c2e203f85acf211260c9ddcf505a079309a8b851d9ee5a195f495b462f83379",
+      "unique_id": "sh-8c2e203f85acf211"
     },
     {
       "bytes": 7844,
@@ -14080,6 +14087,13 @@
       "unique_id": "sh-aae7e442396280cb"
     },
     {
+      "bytes": 30813,
+      "logical_name": "savehumanity/expanded_sports_audit__she5055b7d.py",
+      "path": "savehumanity/expanded_sports_audit__she5055b7d.py",
+      "sha256": "bfdb8105ae1c7725b2320a8bccb09df9a17a02dd045ec364e80f99e4bc81f01b",
+      "unique_id": "sh-bfdb8105ae1c7725"
+    },
+    {
       "bytes": 8249,
       "logical_name": "savehumanity/fee_audit__sh22b68fa5.py",
       "path": "savehumanity/fee_audit__sh22b68fa5.py",
@@ -17531,6 +17545,13 @@
       "unique_id": "sh-bd10962d82252fd9"
     },
     {
+      "bytes": 13065,
+      "logical_name": "sh_e5055b7d/EXPANDED_SPORTS_AUDIT__she5055b7d.md",
+      "path": "sh_e5055b7d/EXPANDED_SPORTS_AUDIT__she5055b7d.md",
+      "sha256": "dae1db3e9a142777910c8b950aad51aa5f1dc0775544b71edaa60d8c687e1e66",
+      "unique_id": "sh-dae1db3e9a142777"
+    },
+    {
       "bytes": 3705,
       "logical_name": "src/arena_coordinates_sh2c892a902e460f914.py",
       "path": "src/arena_coordinates_sh2c892a902e460f914.py",
@@ -18656,6 +18677,13 @@
       "path": "tests/test_exits_tiers_official_ingest__sh3210d634.py",
       "sha256": "2d479678b1855b9fa6d26385178e47595173da234b324934f1a1aef1920c5a36",
       "unique_id": "sh-2d479678b1855b9f"
+    },
+    {
+      "bytes": 13031,
+      "logical_name": "tests/test_expanded_sports_audit__she5055b7d.py",
+      "path": "tests/test_expanded_sports_audit__she5055b7d.py",
+      "sha256": "60d47462b0f3fb4ba5151086ab1049bcb670bbb4c75a9bf0c3c0fb65d0393953",
+      "unique_id": "sh-60d47462b0f3fb4b"
     },
     {
       "bytes": 7734,
