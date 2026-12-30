@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2773,
+  "count": 2786,
   "files": [
     {
       "bytes": 576,
@@ -1037,6 +1037,13 @@
       "path": "SESSION_LOG__shcf882b50.md",
       "sha256": "e7bc80149b65a6ba3ec8231a9fddd33e8560739184bbac3fe3a3880919aa8685",
       "unique_id": "sh-e7bc80149b65a6ba"
+    },
+    {
+      "bytes": 1830,
+      "logical_name": "SESSION_LOG__shd62c3eb3.md",
+      "path": "SESSION_LOG__shd62c3eb3.md",
+      "sha256": "95e56845f9132238c963405e5056c01a5ff1385e8963a65e6a9390100a7d5b0c",
+      "unique_id": "sh-95e56845f9132238"
     },
     {
       "bytes": 9039,
@@ -14045,11 +14052,11 @@
       "unique_id": "sh-6c20ab33dcfb81c7"
     },
     {
-      "bytes": 17004,
+      "bytes": 17257,
       "logical_name": "savehumanity/category_gates.py",
       "path": "savehumanity/category_gates.py",
-      "sha256": "4933b57ad3d8a0b46ef7b8ea8363e732247a2502b044e7c9426a5f56e515d3e9",
-      "unique_id": "sh-4933b57ad3d8a0b4"
+      "sha256": "c447cff6d4bb379606f6524cf77be7cbe4393c65e9d699b827d4934a2a3bbeae",
+      "unique_id": "sh-c447cff6d4bb3796"
     },
     {
       "bytes": 22724,
@@ -14087,11 +14094,11 @@
       "unique_id": "sh-e1f2286d38855945"
     },
     {
-      "bytes": 19972,
+      "bytes": 20669,
       "logical_name": "savehumanity/config.py",
       "path": "savehumanity/config.py",
-      "sha256": "27498fd45b5e33f724cf4f2dbfdaa76faf1588d6cff99a73c00d4394101bf5cc",
-      "unique_id": "sh-27498fd45b5e33f7"
+      "sha256": "20140a36d4ca83632044b330b9feb877e153d6eb108257e6148f26fd6c0746e1",
+      "unique_id": "sh-20140a36d4ca8363"
     },
     {
       "bytes": 10000,
@@ -14134,6 +14141,13 @@
       "path": "savehumanity/estimators.py",
       "sha256": "e291a4f7bbab85e8e2e4ad13eb4ffd9f91eb95b6978282d793a5ccd197d80fb4",
       "unique_id": "sh-e291a4f7bbab85e8"
+    },
+    {
+      "bytes": 16195,
+      "logical_name": "savehumanity/event_direction_guard__shf5ecea1c.py",
+      "path": "savehumanity/event_direction_guard__shf5ecea1c.py",
+      "sha256": "dd4bae74b4ad83b9ce6aeada5819cab04d80189d37d368d9035fd4f989926971",
+      "unique_id": "sh-dd4bae74b4ad83b9"
     },
     {
       "bytes": 21591,
@@ -14332,6 +14346,13 @@
       "unique_id": "sh-5ec2147b59e4a7ca"
     },
     {
+      "bytes": 18468,
+      "logical_name": "savehumanity/rules_aware_position_audit__shd62c3eb3.py",
+      "path": "savehumanity/rules_aware_position_audit__shd62c3eb3.py",
+      "sha256": "1d19529240ddb4c62c942cec9b1c559f0028d6b936cc3a3fb541e061655b339c",
+      "unique_id": "sh-1d19529240ddb4c6"
+    },
+    {
       "bytes": 7015,
       "logical_name": "savehumanity/sample_data.py",
       "path": "savehumanity/sample_data.py",
@@ -14407,6 +14428,20 @@
       "path": "savehumanity/simulator.py",
       "sha256": "02db572febb27cf0957859d78aa2ba8f6111288f04790979792c8e7f937a86d0",
       "unique_id": "sh-02db572febb27cf0"
+    },
+    {
+      "bytes": 9580,
+      "logical_name": "savehumanity/sport_evidence__shf5ecea1c.py",
+      "path": "savehumanity/sport_evidence__shf5ecea1c.py",
+      "sha256": "7bf1c64a6f27d38bead33b4302786cc4fa2b1aecdbbd9ab39365fbe222c875ef",
+      "unique_id": "sh-7bf1c64a6f27d38b"
+    },
+    {
+      "bytes": 24330,
+      "logical_name": "savehumanity/sport_expansion_audit__sh59258a41.py",
+      "path": "savehumanity/sport_expansion_audit__sh59258a41.py",
+      "sha256": "886440fbe2bf088708fc25b54d5992cf77aa21da9fb241dbf86a0e9340694312",
+      "unique_id": "sh-886440fbe2bf0887"
     },
     {
       "bytes": 29584,
@@ -16033,6 +16068,13 @@
       "unique_id": "sh-e881efca5078f153"
     },
     {
+      "bytes": 12840,
+      "logical_name": "sh_59258a41/SPORT_EXPANSION_AUDIT__sh59258a41.md",
+      "path": "sh_59258a41/SPORT_EXPANSION_AUDIT__sh59258a41.md",
+      "sha256": "69c82d1ee08daaa61a444f6590470d7bce5d49d0a843966f8892af58ad2110b7",
+      "unique_id": "sh-69c82d1ee08daaa6"
+    },
+    {
       "bytes": 27789,
       "logical_name": "sh_5d218550__staking_standardization.py",
       "path": "sh_5d218550__staking_standardization.py",
@@ -17405,6 +17447,20 @@
       "unique_id": "sh-ccab843705f266a9"
     },
     {
+      "bytes": 10035,
+      "logical_name": "sh_d62c3eb3/SPORT_EXPANSION_REVIEW__shd62c3eb3.md",
+      "path": "sh_d62c3eb3/SPORT_EXPANSION_REVIEW__shd62c3eb3.md",
+      "sha256": "3378d682a94d0ccc3d19c1cf0e44e07589c2d5e55c43e7d8dd8cd6a86a6f221a",
+      "unique_id": "sh-3378d682a94d0ccc"
+    },
+    {
+      "bytes": 26478,
+      "logical_name": "sh_d62c3eb3/audit__shd62c3eb3.json",
+      "path": "sh_d62c3eb3/audit__shd62c3eb3.json",
+      "sha256": "ec0d6975d77372189f1cde6dcfc3ee421fb67c53d89291ba7ef3cf5db3c2e33d",
+      "unique_id": "sh-ec0d6975d7737218"
+    },
+    {
       "bytes": 2110,
       "logical_name": "sh_dcdc714b/__init__.py",
       "path": "sh_dcdc714b/__init__.py",
@@ -17599,6 +17655,13 @@
       "path": "sh_dcdc714b/ws_client__884d813446e0.py",
       "sha256": "bd10962d82252fd981fa88025f23423c49c1abd22a254a6597822259cb0aca66",
       "unique_id": "sh-bd10962d82252fd9"
+    },
+    {
+      "bytes": 11700,
+      "logical_name": "sh_f5ecea1c/SPORT_EXPANSION_EVIDENCE_AND_GUARD__shf5ecea1c.md",
+      "path": "sh_f5ecea1c/SPORT_EXPANSION_EVIDENCE_AND_GUARD__shf5ecea1c.md",
+      "sha256": "58e3d0f093371210054092ba01baaf7e5e914392ea8b1b8cb41bdfd4d19b0f19",
+      "unique_id": "sh-58e3d0f093371210"
     },
     {
       "bytes": 3705,
@@ -18721,6 +18784,13 @@
       "unique_id": "sh-d8814856816a7438"
     },
     {
+      "bytes": 11508,
+      "logical_name": "tests/test_event_direction_guard__shf5ecea1c.py",
+      "path": "tests/test_event_direction_guard__shf5ecea1c.py",
+      "sha256": "b46336fa97eeb46375d644240d02c6c578e4203e420b093eb2bca98aa4f1b885",
+      "unique_id": "sh-b46336fa97eeb463"
+    },
+    {
       "bytes": 20029,
       "logical_name": "tests/test_exits_tiers_official_ingest__sh3210d634.py",
       "path": "tests/test_exits_tiers_official_ingest__sh3210d634.py",
@@ -19120,6 +19190,13 @@
       "unique_id": "sh-bfa98891d4a55a96"
     },
     {
+      "bytes": 9544,
+      "logical_name": "tests/test_rules_aware_position_audit__shd62c3eb3.py",
+      "path": "tests/test_rules_aware_position_audit__shd62c3eb3.py",
+      "sha256": "310c1458302eb1a48947dc226da0c45262f7cce3de0d3e20e8a7938b00443e2d",
+      "unique_id": "sh-310c1458302eb1a4"
+    },
+    {
       "bytes": 2152,
       "logical_name": "tests/test_scope.py",
       "path": "tests/test_scope.py",
@@ -19279,6 +19356,20 @@
       "path": "tests/test_slate_v2_exits_reports__sh20e0bddf.py",
       "sha256": "b802aebc2dc5fc5221a53cd8578337dd4363fa3858dd9f04caa3472836831125",
       "unique_id": "sh-b802aebc2dc5fc52"
+    },
+    {
+      "bytes": 4971,
+      "logical_name": "tests/test_sport_evidence__shf5ecea1c.py",
+      "path": "tests/test_sport_evidence__shf5ecea1c.py",
+      "sha256": "9697fe2e6e16554e04e3af4926900508cab4d836c88182dd6c24afb3f3f47a73",
+      "unique_id": "sh-9697fe2e6e16554e"
+    },
+    {
+      "bytes": 16668,
+      "logical_name": "tests/test_sport_expansion_audit__sh59258a41.py",
+      "path": "tests/test_sport_expansion_audit__sh59258a41.py",
+      "sha256": "c7c1e9fd9fc8b00c599bc70af71bac4b97a87cb431d41ae6854da1aae58ed78e",
+      "unique_id": "sh-c7c1e9fd9fc8b00c"
     },
     {
       "bytes": 16057,
