@@ -1,12 +1,12 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh_c57367ad
 
-Generated 2026-12-30T01:29:25Z · Venue: **Kalshi DEMO only** (real-money trading is hard-disabled in code) · Hypothesis (see SCIENTIFIC_METHOD.md): full-game simulation results can justify entering a position in any sports market when >=75% of ten validation gates pass (here: >=8/10, hard gates G02+G10 mandatory).
+Generated 2026-12-30T07:35:58Z · Venue: **Kalshi DEMO only** (real-money trading is hard-disabled in code) · Hypothesis (see SCIENTIFIC_METHOD.md): full-game simulation results can justify entering a position in any sports market when >=75% of ten validation gates pass (here: >=8/10, hard gates G02+G10 mandatory).
 
 ## Executive summary
 - Auth check: `PUBLIC_DEMO_OK_BUT_NO_SIGNED_CREDENTIALS -> paper mode for orders`
-- Price/time archive: 368677 rows, 11607 tickers, 13015 sharp moves (|Δ| >= $0.10).
+- Price/time archive: 368679 rows, 11607 tickers, 13015 sharp moves (|Δ| >= $0.10).
 - Research-replay trades: 32030; sports simulation evaluations: 4 (0 passed session rule — seed provenance blocks live betting by design).
-- Ledger entries: 118, chain VERIFIED.
+- Ledger entries: 124, chain VERIFIED.
 
 ## Rankings by event type
 | Event type | n | Settled n | Win rate | PnL total | ROI on stake |
@@ -27,10 +27,10 @@ Generated 2026-12-30T01:29:25Z · Venue: **Kalshi DEMO only** (real-money tradin
 | NCAA Women's Basketball | 144 | 0 | None | -1.6632 | -0.0272 |
 | NFL | 3488 | 0 | None | -38.9132 | -0.0322 |
 | NHL | 876 | 0 | None | -9.8652 | -0.0367 |
-| Other | 1032 | 0 | None | -11.8684 | -0.0272 |
+| Other | 1000 | 0 | None | -11.4552 | -0.0273 |
 | Perps/Futures | 52 | 0 | None | -0.596 | -0.0147 |
 | Soccer | 156 | 0 | None | -1.8108 | -0.0247 |
-| Tennis | 40 | 0 | None | -0.5416 | -0.0259 |
+| Tennis | 72 | 0 | None | -0.9548 | -0.0262 |
 | Weather | 272 | 0 | None | -2.7788 | -0.0194 |
 
 ## Rankings by strategy (best performing signals only)
@@ -139,6 +139,7 @@ Joined 117 of 845 resolutions to archive tickers.
 | Elections/Politics | 150 | 38220 | 172 | 0.004 | 1.0 |
 | Esports | 252 | 4942 | 5 | 0.0009 | 1.0 |
 | Finance | 648 | 2973 | 744 | 0.0818 | 12.0 |
+| Golf | 2 | 32 | 0 | 0.0 | 1169.2 |
 | Intl Basketball | 74 | 573 | 176 | 0.1627 | 5.2 |
 | Intl Hockey | 8 | 41 | 2 | 0.0056 | 0.0 |
 | Mentions | 2 | 5 | 0 | 0.0042 | 2.5 |
@@ -149,12 +150,12 @@ Joined 117 of 845 resolutions to archive tickers.
 | NCAA Women's Basketball | 118 | 1040 | 44 | 0.0436 | 1.0 |
 | NFL | 1181 | 63458 | 1169 | 0.037 | 1.0 |
 | NHL | 391 | 4055 | 298 | 0.0601 | 6.0 |
-| Other | 777 | 59257 | 391 | 0.0242 | 1.0 |
+| Other | 767 | 58928 | 383 | 0.0244 | 1.0 |
 | Perps/Futures | 17 | 163 | 15 | 0.0287 | 1.5 |
 | Politics | 3 | 13 | 0 | 0.0015 | 0.0 |
 | Soccer | 221 | 2701 | 68 | 0.0505 | 0.5 |
 | Tech/Science | 1 | 2 | 1 | 0.325 | 1.0 |
-| Tennis | 52 | 582 | 18 | 0.049 | 1.0 |
+| Tennis | 60 | 879 | 26 | 0.0434 | 1.0 |
 | Weather | 364 | 24039 | 76 | 0.0169 | 1.0 |
 
 Sharp moves >= $0.10 (top 25 by |Δ|; news-search links must be verified manually):
@@ -188,7 +189,7 @@ Sharp moves >= $0.10 (top 25 by |Δ|; news-search links must be verified manuall
 
 ## Weather markets
 - Seed-demo event study (synthetic, method only): {"ticker": "KXHIGH-SEED-DEMO", "threshold": 60.0, "unit": "F", "station": "SEED-STATION", "revisions": [{"offset_s": -7200, "forecast_value": 58.5}, {"offset_s": -3600, "forecast_value": 61.0}, {"offset_s": -10, "forecast_value": 60.2}], "final_forecast": 60.2, "forecast_outcome_over": true, "revision_range": 2.5, "note": "SYNTHETIC demo for method validation only \u2014 not a market observation."}
-- Real NWS fetch census from collected file: {"attempts": 40, "ok": 32, "failed": 8, "note": "Failures in sandbox (TLS egress) are WHY live weather polling must run in GitHub Actions; see limitations."}
+- Real NWS fetch census from collected file: {"attempts": 48, "ok": 40, "failed": 8, "note": "Failures in sandbox (TLS egress) are WHY live weather polling must run in GitHub Actions; see limitations."}
 - Protocol: join NWS forecast revisions (timestamped) to KXHIGH/KXLOW/KXPRECIP/KXWIND price series; test revision→price lead/lag; unexpected-event jumps >=$0.10 get the same sharp-move treatment. Live polling runs in GitHub Actions (sandbox egress cannot reach NWS).
 
 ## Parlays (9-of-10 legs, copula vs naive)

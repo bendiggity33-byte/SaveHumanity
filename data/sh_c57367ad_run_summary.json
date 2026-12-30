@@ -1,23 +1,23 @@
 {
   "session": "sh_c57367ad",
-  "generated_at": "2026-12-30T01:29:25Z",
+  "generated_at": "2026-12-30T07:35:58Z",
   "auth": {
-    "checked_at": "2026-12-30T01:29:17Z",
+    "checked_at": "2026-12-30T07:35:51Z",
     "venue": "Kalshi DEMO",
     "mode": "read_only_auth_check",
     "credentials_present": true,
     "public_probe": {
       "url": "https://external-api-read.demo.kalshi.co/trade-api/v2/markets?limit=1",
       "http_status": 200,
-      "body_preview": "{\"cursor\":\"CgwI5bzR2QYQqMXnuQISMktYTVZFQ1JPU1NDQVRFR09SWS1TMjAyNlhUVktRQVhSNkxHUEk1MkotQUROWEwyVkpW\",\"markets\":[{\"allowed_leg_misses\":0,\"can_close_early\":true,\"close_time\":\"2027-01-03T01:15:00Z\",\"created_time\":\"2026-12-30T01:29:09.658105Z\",\"custom_strike\":{\"Associated Events\":\"KXNBAGAME-26DEC29CHIAT"
+      "body_preview": "{\"cursor\":\"CgsIyejS2QYQiN_gOxIyS1hNVkVDUk9TU0NBVEVHT1JZLVMyMDI2NEFMNVdGNkozRU4ySk5RQy1RNDVYN1IyUlg\",\"markets\":[{\"allowed_leg_misses\":0,\"can_close_early\":true,\"close_time\":\"2026-12-30T07:45:00Z\",\"created_time\":\"2026-12-30T07:35:37.125317Z\",\"custom_strike\":{\"Associated Events\":\"KXXRP15M-26DEC300245,KX"
     },
     "signed_check": {
       "authenticated": true,
       "balance": {
-        "balance": 2948257,
+        "balance": 3015423,
         "balance_breakdown": [
           {
-            "balance": "29374.4071",
+            "balance": "30080.2570",
             "exchange_index": 0
           },
           {
@@ -25,11 +25,11 @@
             "exchange_index": 1
           },
           {
-            "balance": "94.3743",
+            "balance": "61.8990",
             "exchange_index": 2
           },
           {
-            "balance": "20.1198",
+            "balance": "18.4041",
             "exchange_index": 3
           },
           {
@@ -37,18 +37,18 @@
             "exchange_index": 4
           }
         ],
-        "balance_dollars": "29482.5754",
-        "portfolio_value": 396986,
-        "portfolio_value_dollars": "3969.8629",
-        "updated_ts": 1798594159
+        "balance_dollars": "30154.2343",
+        "portfolio_value": 349059,
+        "portfolio_value_dollars": "3490.5975",
+        "updated_ts": 1798616153
       }
     },
     "verdict": "PUBLIC_DEMO_OK_BUT_NO_SIGNED_CREDENTIALS -> paper mode for orders"
   },
   "archive": {
-    "rows": 368677,
+    "rows": 368679,
     "bad_json": 0,
-    "no_price": 7085,
+    "no_price": 7087,
     "tickers": 11607,
     "sharp_moves": 13015
   },
@@ -437,6 +437,14 @@
       "median_gap_s": 12.0
     },
     {
+      "category": "Golf",
+      "tickers": 2,
+      "obs": 32,
+      "sharp": 0,
+      "mean_abs_step": 0.0,
+      "median_gap_s": 1169.2
+    },
+    {
       "category": "Intl Basketball",
       "tickers": 74,
       "obs": 573,
@@ -518,10 +526,10 @@
     },
     {
       "category": "Other",
-      "tickers": 777,
-      "obs": 59257,
-      "sharp": 391,
-      "mean_abs_step": 0.02418,
+      "tickers": 767,
+      "obs": 58928,
+      "sharp": 383,
+      "mean_abs_step": 0.02442,
       "median_gap_s": 1.0
     },
     {
@@ -558,10 +566,10 @@
     },
     {
       "category": "Tennis",
-      "tickers": 52,
-      "obs": 582,
-      "sharp": 18,
-      "mean_abs_step": 0.04899,
+      "tickers": 60,
+      "obs": 879,
+      "sharp": 26,
+      "mean_abs_step": 0.04337,
       "median_gap_s": 1.0
     },
     {
@@ -850,8 +858,8 @@
       "note": "SYNTHETIC demo for method validation only \u2014 not a market observation."
     },
     "real_fetch_census": {
-      "attempts": 40,
-      "ok": 32,
+      "attempts": 48,
+      "ok": 40,
       "failed": 8,
       "note": "Failures in sandbox (TLS egress) are WHY live weather polling must run in GitHub Actions; see limitations."
     }
@@ -1059,11 +1067,11 @@
     },
     {
       "group": "Other",
-      "n": 1032,
+      "n": 1000,
       "settled_n": 0,
       "win_rate": null,
-      "pnl_total": -11.8684,
-      "roi_on_stake": -0.0272,
+      "pnl_total": -11.4552,
+      "roi_on_stake": -0.0273,
       "mean_pnl": -0.0115
     },
     {
@@ -1086,12 +1094,12 @@
     },
     {
       "group": "Tennis",
-      "n": 40,
+      "n": 72,
       "settled_n": 0,
       "win_rate": null,
-      "pnl_total": -0.5416,
-      "roi_on_stake": -0.0259,
-      "mean_pnl": -0.0135
+      "pnl_total": -0.9548,
+      "roi_on_stake": -0.0262,
+      "mean_pnl": -0.0133
     },
     {
       "group": "Weather",
@@ -3508,8 +3516,8 @@
   ],
   "ledger": {
     "ok": true,
-    "entries": 118,
-    "head": "f7c47b729ccc46a35ec27d5284f0d6ed617c106689dd977f7d1d900c0e36fcd2"
+    "entries": 124,
+    "head": "8228bbc15843748d35c0f993eb4cd2de746a12591c45a3848f866a2fade42514"
   },
   "open_questions": [
     "Does the momentum sharp-move replay (n=7982, mean PnL/contract $-0.1768) survive out-of-sample on the NEXT 30 days of demo archive data, or is it an in-sample artifact of Dec 25-26?",
