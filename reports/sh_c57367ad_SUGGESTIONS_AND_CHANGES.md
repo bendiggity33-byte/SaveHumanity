@@ -1,5 +1,5 @@
 # Suggestions & Changes — sh_c57367ad
-Generated 2026-12-30T13:24:08Z.
+Generated 2026-12-30T19:17:55Z.
 
 ## Implemented this run (tested, not just proposed)
 1. **`require_quote` backtest variant** — after run-1 ablation showed raw sharp-move PnL is dominated by $0.50 midquote-reset artifacts, entries now optionally require a two-sided quote with spread <= $0.10 (`sharp_*_quoted` strategies in the rankings).

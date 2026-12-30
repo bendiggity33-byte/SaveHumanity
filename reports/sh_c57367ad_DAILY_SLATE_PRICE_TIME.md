@@ -1,5 +1,5 @@
 # Daily slate — player props & full-game markets (sh_c57367ad)
-Generated 2026-12-30T13:24:08Z from the collected Kalshi-demo archive (latest observation per ticker; price in USD, time in seconds since ticker's first obs).
+Generated 2026-12-30T19:17:55Z from the collected Kalshi-demo archive (latest observation per ticker; price in USD, time in seconds since ticker's first obs).
 
 ## Full-game / major-league snapshot (latest per ticker)
 | Ticker | Category | Last price (USD) | t (s since first obs) | Obs | Ask | Bid | Spread | Vol 24h |
