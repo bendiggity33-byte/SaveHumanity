@@ -442,8 +442,8 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
     candidates = dbmod.rows(conn, """SELECT s.id signal_id, s.ticker, s.model_prob, s.side,
                                       s.market_prob, sim.disagreement, sim.n_sims,
                                       sim.estimator_a_home_win, sim.estimator_b_home_win,
-                                      m.yes_bid, m.yes_ask, m.open_interest, m.close_time,
-                                      m.retrieved_at, m.source market_source
+                                      m.yes_bid, m.yes_ask, m.open_interest, m.event_ticker,
+                                      m.close_time, m.retrieved_at, m.source market_source
                                      FROM signals s
                                      LEFT JOIN markets m ON m.ticker = s.ticker
                                      LEFT JOIN simulations sim ON sim.game_id = s.game_id
@@ -454,24 +454,76 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
         if ticker in done_tickers or c.get("yes_ask") is None or c.get("model_prob") is None:
             continue
         done_tickers.add(ticker)
-        summary["candidates_evaluated"] += 1
+        # Correlating-position gate (integrity: trades must have a correlating
+        # position, and this cycle must not re-enter or oppose an open trade).
+        # The stored signal is the slate's gate verdict; placing against a
+        # stored REJECT is exactly what created duplicated/cross-event
+        # same-side exposure (e.g. 26DEC29CHIATL, 26DEC29LACIND, 26DEC29MIADAL,
+        # 26DEC31ORLIND) in 2026-12-29/30. Never re-evaluate around it here.
+        stored = dbmod.rows(conn, "SELECT decision FROM signals WHERE id=?", (c["signal_id"],))
+        stored_decision = (stored[0].get("decision") if stored else None)
+        if stored_decision == "REJECT":
+            summary["rejections"].append({"ticker": ticker,
+                                           "reason": f"stored slate signal was REJECT; refusing to re-enter (signal_id={c['signal_id']})"})
+            summary["rejections_logged"] += 1
+            try:
+                from .ledger import append_entry
+                append_entry(conn, "cycle_evaluation", {"ticker": ticker, "decision": "REJECT",
+                                                       "reason": "stored slate signal was REJECT; not re-entering",
+                                                       "signal_id": c["signal_id"]}, ts=now_ts)
+            except Exception as exc:  # noqa: BLE001
+                summary["errors"].append(f"ledger: {exc}")
+            continue
         market = {"yes_bid": c["yes_bid"], "yes_ask": c["yes_ask"],
                   "open_interest": c["open_interest"]}
         m_age = max(0.0, (now_ts - float(c["retrieved_at"])) / 3600.0) if c.get("retrieved_at") else 999.0
         prov_ok = bool(c.get("market_source")) and "sample" not in str(c.get("market_source")).lower() \
             and "seed" not in str(c.get("market_source")).lower()
+        # Real portfolio exposure + duplicate check. The live slate path
+        # (market_slate.emit_signal) passes real values; this cycle must too —
+        # hardcoding 0.0/False fabricated a clean state and made same-event
+        # duplicated and opposite-side trades pass the gates.
+        open_cost = dbmod.rows(conn, "SELECT COALESCE(SUM(contracts*price_usd),0) e "
+                                     "FROM trades WHERE status IN ('pending','accepted','open',"
+                                     "'resting','matched','executed','filled','placed','placed_local')")
+        open_cost = float(open_cost[0]["e"] or 0.0) if open_cost else 0.0
+        event_ticker = c.get("event_ticker")
+        open_same_event = (conn.execute(
+            "SELECT 1 FROM trades t JOIN markets m ON m.ticker = t.ticker "
+            "WHERE m.event_ticker = ? AND t.status IN ('pending','accepted','open',"
+            "'resting','matched','executed','filled','placed','placed_local') LIMIT 1",
+            (event_ticker,)).fetchone() is not None) if event_ticker else None
+        # Cheap sizing preview (same formulas as evaluate_candidate) so the
+        # exposure input is honest without running the gate evaluation twice.
+        side_now = "yes" if float(c["model_prob"]) >= 0.5 else "no"
+        yes_ask_now = _f(c.get("yes_ask"))
+        yes_bid_now = _f(c.get("yes_bid"))
+        entry_now = yes_ask_now if side_now == "yes" else (
+            1.0 - yes_bid_now if yes_bid_now is not None else None)
+        p_final_now = float(c["model_prob"]) if side_now == "yes" else 1.0 - float(c["model_prob"])
+        ev_now = ev_per_contract(p_final_now, entry_now, cfg.fee_rate) if entry_now else -1.0
+        stake_now = confidence_tier_units(
+            p_final=p_final_now, price_usd=entry_now or 0.0,
+            disagreement=float(c["disagreement"] or 0.15), ev_usd=ev_now, cfg=cfg)
+        planned_units_now = float(stake_now["units"]) if ev_now >= cfg.min_ev_per_contract_usd else 0.0
+        planned_cost = planned_units_now * cfg.unit_usd * float(entry_now or 0.0) if entry_now else 0.0
+        exposure_after_fraction = (open_cost + planned_cost) / cfg.bankroll_usd if cfg.bankroll_usd else 0.0
+        dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?",
+                           (client_order_id(STRATEGY_ID, ticker),)).fetchone() is not None
+        duplicate_open_order = dup or bool(open_same_event)
+        summary["candidates_evaluated"] += 1
         evd = evaluate_candidate(
             cfg, market=market, model_prob=float(c["model_prob"]),
             disagreement=float(c["disagreement"] or 0.15), n_sims=int(c["n_sims"] or 0),
             mc_stderr=0.0035, market_age_hours=m_age, ratings_age_hours=m_age,
             provenance_ok=prov_ok,
             provenance_reasons=[] if prov_ok else ["market source missing/sample"],
-            exposure_after_fraction=0.0, units_used_today=units_used,
-            duplicate_open_order=False, execution_ready=execution_ready,
+            exposure_after_fraction=exposure_after_fraction, units_used_today=units_used,
+            duplicate_open_order=duplicate_open_order, execution_ready=execution_ready,
             event_integrity=(True, "stored two-leg market row"))
         dec = evd["decision"]
         coid = client_order_id(STRATEGY_ID, ticker)
-        dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", (coid,)).fetchone() is not None
+        dup = duplicate_open_order
         if dec["decision"] == "BET" and not dup:
             summary["bet_decisions"] += 1
             units_used += float(evd["sizing"]["units"])

@@ -94,6 +94,7 @@ SPORT_MAP = {  # project sport -> (espn sport segment, league segment)
     "NCAAF": ("football", "college-football"),
     "NCAAMB": ("basketball", "mens-college-basketball"),
     "NCAWB": ("basketball", "womens-college-basketball"),
+    "NHL": ("icehockey", "nhl"),  # session sh51f308e3: single-league club sports
 }
 
 

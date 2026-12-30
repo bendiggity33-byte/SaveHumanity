@@ -65,6 +65,12 @@ GAME_SERIES_LEAGUE = {
     "KXNCAAGAME": "NCAA Men's Basketball",
     "KXNCAAWGAME": "NCAA Women's Basketball",
     "KXNCAAFGAME": "NCAA Football",
+    # NHL (session sh51f308e3, 2026-12-30): KXNHLGAME series exists in the
+    # stored demo ingest (30 rows in data/savehumanity.db). ESPN code feed
+    # ("icehockey","nhl") is added in collectors.SPORT_MAP; if the feed is
+    # unavailable the slate honestly reports "no sourced club-code map" and
+    # skips — the same fail-safe behavior as the existing leagues.
+    "KXNHLGAME": "NHL",
 }
 SLATE_SOURCE = "kalshi_demo_event_ticker"
 from .strategies import (STRATEGY_ID_MARKET_SLATE_V2 as STRATEGY_ID)  # 005-v2 emits; v1/006 frozen history
@@ -132,7 +138,14 @@ def espn_teams_map(payload) -> dict[str, str]:
 CODE_FEED_SPORT = {"NBA": "NBA", "NFL": "NFL",
                    "NCAA Men's Basketball": "NCAAMB",
                    "NCAA Women's Basketball": "NCAWB",
-                   "NCAA Football": "NCAAF"}
+                   "NCAA Football": "NCAAF",
+                   # NHL (session sh51f308e3): ESPN segment ("icehockey","nhl");
+                   # SPORT_MAP maps the NHL key. Soccer/tennis/cricket/golf/
+                   # MMA/boxing/rugby deliberately do NOT get slate support
+                   # here: they carry no single-league ESPN club-code feed
+                   # (or no demo series at all), so a slate entry would be a
+                   # guess. They are covered by the league-coverage audit.
+                   "NHL": "NHL"}
 #: a half-populated map makes ticker-code splits ambiguous (see split_codes)
 MIN_CODES_FOR_SLATE = 8
 
