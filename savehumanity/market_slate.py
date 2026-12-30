@@ -624,11 +624,18 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
     # fall back to equal weights rather than skipping the blend silently.
     ll_model = float(model_ll) if model_ll else 0.60
     ll_market = float(market_ll) if market_ll else 0.60
+    # Probability independence (session arena/e1d5d193, F1): p_model is the
+    # INDEPENDENT model output; p_final below is the market-anchored blend.
+    # Both are persisted (raw_model_prob vs model_prob) so calibration never
+    # has to read a market-contaminated probability as the model's own.
+    market_w = None
     if p_market_opp is None:
         p_final = p_model
+        market_w = 0.0
     else:
         blend = blend_with_market(p_model, p_market_opp, ll_model, ll_market)
         p_final = blend.get("final_prob", p_model) if isinstance(blend, dict) else p_model
+        market_w = (blend.get("weights") or {}).get("market") if isinstance(blend, dict) else None
 
     ev = ev_per_contract(p_final, ask, cfg.fee_rate)
     stake = confidence_tier_units(p_final=p_final, price_usd=ask, disagreement=disagreement,
@@ -683,9 +690,12 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
               + ("" if closes is None else f"; closes in {max(0, int(closes - time.time()))}s"))
     cur = conn.execute(
         "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
-        "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        "ev_per_contract,units,decision,decision_reason,created_at,"
+        "raw_model_prob,estimator_a_prob,estimator_b_prob,market_anchor_weight) "
+        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         (time.time(), game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_final, p_market_opp,
-         ask, ev, units, dec["decision"], reason, time.time()))
+         ask, ev, units, dec["decision"], reason, time.time(),
+         p_model, p_a, p_b, market_w))
     sid = cur.lastrowid
     for g in gates:
         conn.execute("INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail) "

@@ -90,6 +90,9 @@ from pathlib import Path
 from typing import Iterable
 
 from .gate_tournament import load_signals
+from .event_stats import (BOOTSTRAP_RESAMPLES, clustered_roi, event_key_from_ticker,
+                          first_per_market, one_position_per_event, score_paired)
+from .probability_audit import independent_model_prob
 from .kalshi_fees__sh22b68fa5 import taker_fee_usd
 from .settlement_replay__sh5b82e809 import (
     _to_epoch as to_epoch,  # noqa: N812  (single ISO/epoch parser, shared on purpose)
@@ -214,7 +217,7 @@ def _apply_fdr(rows: list[dict]) -> list[dict]:
     for r, q in zip(rows, qs):
         r["q_value"] = q
         r["significant_fdr"] = bool(q is not None and q < 0.05)
-        r["verdict"] = verdict(r["n"], r["roi"], r.get("p_value"), q)
+        r["verdict"] = verdict(r.get("unique_events", r["n"]), r["roi"], r.get("p_value"), q)
     return rows
 
 
@@ -254,13 +257,31 @@ def verdict(n: int, roi: float | None, p: float | None,
     return "RANKED (not significant)"
 
 
+def _event_of(r: dict) -> str:
+    """Event key: explicit event_ticker, else the market ticker minus its last segment."""
+    return r.get("event_ticker") or event_key_from_ticker(r.get("ticker"))
+
+
 def stats(rows: list[dict]) -> dict:
-    """The one metric block used by every table on the page."""
+    """The one metric block used by every table on the page.
+
+    Session arena/e1d5d193 (finding F5): signals on the same game are NOT
+    independent. ``n`` keeps counting signals (for transparency), but every
+    verdict, p-value and tier threshold now uses UNIQUE EVENTS:
+
+    * ``p_value`` / ``t_stat`` — t-test on per-event net PnL (event-clustered);
+    * ``roi_ci95_event_bootstrap`` — percentile bootstrap over whole events;
+    * ``naive_p_value`` / ``naive_t_stat`` — the old signal-level test, shown only
+      so the inflation it caused is visible.
+    """
     n = len(rows)
     if n == 0:
         return {"n": 0, "wins": 0, "losses": 0, "win_rate": None, "win_rate_ci": [None, None],
                 "staked_usd": None, "pnl_usd": None, "roi": None, "ev_per_contract": None,
                 "avg_entry_price": None, "t_stat": None, "p_value": None,
+                "naive_t_stat": None, "naive_p_value": None,
+                "unique_events": 0, "unique_markets": 0, "signals_per_event": None,
+                "roi_ci95_event_bootstrap": [None, None],
                 "max_drawdown_usd": None, "profit_factor": None, "verdict": "NO DATA"}
     pnls = [r["pnl_usd"] for r in rows]
     stakes = [r["stake_usd"] for r in rows]
@@ -269,9 +290,10 @@ def stats(rows: list[dict]) -> dict:
     total_pnl = round(sum(pnls), 6)
     total_stake = round(sum(stakes), 6)
     mean = total_pnl / n
-    sd = math.sqrt(sum((p - mean) ** 2 for p in pnls) / (n - 1)) if n >= 2 else None
-    t_stat = (mean / (sd / math.sqrt(n))) if (sd and sd > 0) else None
-    p_val = two_sided_p(t_stat)
+    clus = clustered_roi(rows, key=_event_of, resamples=BOOTSTRAP_RESAMPLES)
+    n_events = clus["unique_events"]
+    t_stat = clus["t_stat"]
+    p_val = clus["p_value"]
     roi = (total_pnl / total_stake) if total_stake > 0 else None
     ordered = sorted(rows, key=lambda r: (r.get("evidence_ts") or 0.0, r["id"]))
     gross_profit = sum(wins)
@@ -279,6 +301,12 @@ def stats(rows: list[dict]) -> dict:
     lo, hi = wilson(len(wins), n)
     return {
         "n": n,
+        "unique_events": n_events,
+        "unique_markets": len({r.get("ticker") for r in rows}),
+        "signals_per_event": round(n / n_events, 2) if n_events else None,
+        "roi_ci95_event_bootstrap": clus["roi_ci95"],
+        "naive_t_stat": _naive_t(pnls),
+        "naive_p_value": _naive_p(pnls),
         "wins": len(wins),
         "losses": len(losses),
         "win_rate": round(len(wins) / n, 4),
@@ -292,8 +320,22 @@ def stats(rows: list[dict]) -> dict:
         "p_value": p_val,
         "max_drawdown_usd": max_drawdown(r["pnl_usd"] for r in ordered),
         "profit_factor": round(gross_profit / gross_loss, 3) if gross_loss > 0 else None,
-        "verdict": verdict(n, roi, p_val),
+        "verdict": verdict(n_events, roi, p_val),
     }
+
+
+def _naive_t(pnls: list[float]) -> float | None:
+    n = len(pnls)
+    if n < 2:
+        return None
+    m = sum(pnls) / n
+    sd = math.sqrt(sum((p - m) ** 2 for p in pnls) / (n - 1))
+    return round(m / (sd / math.sqrt(n)), 3) if sd > 0 else None
+
+
+def _naive_p(pnls: list[float]) -> float | None:
+    from .event_stats import t_two_sided_p
+    return t_two_sided_p(_naive_t(pnls), len(pnls) - 1) if len(pnls) >= 2 else None
 
 
 def category_readiness(conn) -> list[dict]:
@@ -343,19 +385,66 @@ def category_readiness(conn) -> list[dict]:
     return sorted(out.values(), key=lambda c: (-c["settled_markets"], c["category"]))
 
 
+def _independent_block(rows: list[dict]) -> dict:
+    """Probability-independence block (session arena/e1d5d193, F1).
+
+    Scores ONLY signals that carry an independent raw model probability (stored
+    or reconstructed from the audit text), one observation per market, outcome
+    expressed on the YES side, with event-clustered bootstrap intervals. The
+    market-anchored ``model_prob`` never enters this block.
+    """
+    pool = []
+    for r in rows:
+        raw, basis = independent_model_prob(r)
+        if raw is None or r.get("market_prob") is None or r.get("won") is None:
+            continue
+        side = str(r.get("side") or "yes").strip().lower()
+        won = bool(r["won"])
+        y = int(won) if side == "yes" else int(not won)
+        pool.append({"ticker": r.get("ticker"), "ts": float(r.get("ts") or 0.0), "id": r.get("id") or 0,
+                     "ev": _event_of(r), "raw": raw, "market": float(r["market_prob"]),
+                     "y": y, "basis": basis})
+    pool = first_per_market(pool, order_key="ts", market_key="ticker")
+    out = {"n_markets": len(pool), "unique_events": len({p["ev"] for p in pool}),
+           "stored": sum(1 for p in pool if p["basis"] == "stored"),
+           "reconstructed": sum(1 for p in pool if p["basis"] == "reconstructed"),
+           "brier_model": None, "brier_market": None, "logloss_model": None,
+           "logloss_market": None, "brier_diff_ci95": [None, None],
+           "model_beat_market": None}
+    if not pool:
+        return out
+    res = score_paired(pool, "raw", "market", "y", key=lambda r: r["ev"],
+                       resamples=BOOTSTRAP_RESAMPLES)
+    out.update({"brier_model": res["brier_a"], "brier_market": res["brier_b"],
+                "logloss_model": res["logloss_a"], "logloss_market": res["logloss_b"],
+                "brier_diff_a_minus_b": res["brier_diff_a_minus_b"],
+                "brier_diff_ci95": res["brier_diff_ci95"],
+                "model_beat_market": (res["brier_diff_ci95"][1] is not None
+                                      and res["brier_diff_ci95"][1] < 0)})
+    return out
+
+
 def calibration(rows: list[dict]) -> dict:
     """Did the model beat the price? Model vs market vs what actually happened.
 
-    ``edge_vs_market`` is the honest bottom line: realized win rate minus the
-    mean market-implied probability at signal time. Positive means the model
-    found real disagreement with the price and was right about it.
+    IMPORTANT (session arena/e1d5d193): the top-level ``*_model`` fields score
+    ``model_prob``, which is the MARKET-ANCHORED blend, so they measure the
+    deployed product, not an independent forecast. The independent test lives
+    in ``independent`` and is the only input allowed to claim model skill.
+
+    ``edge_vs_market`` is the realized win rate minus the mean market-implied
+    probability at signal time. Positive means the disagreement with the price
+    was right, but it is still product-level, not independence evidence.
     """
+    independent = _independent_block(rows)
     usable = [r for r in rows if r.get("model_prob") is not None and r.get("won") is not None]
     if not usable:
         return {"n": 0, "mean_model_prob": None, "mean_market_prob": None,
                 "realized_win_rate": None, "brier_model": None, "brier_market": None,
                 "logloss_model": None, "logloss_market": None, "edge_vs_market": None,
-                "model_beat_market": None}
+                "model_beat_market": None,
+                "model_prob_basis": "market-anchored blend (NOT an independent prediction)",
+                "independent": independent}
     ys = [1.0 if r["won"] else 0.0 for r in usable]
     mp = [min(0.999, max(0.001, float(r["market_prob"]))) if r.get("market_prob") is not None
           else None for r in usable]
@@ -372,7 +461,9 @@ def calibration(rows: list[dict]) -> dict:
            "mean_market_prob": None, "realized_win_rate": round(realized, 4),
            "brier_model": round(brier_model, 4), "brier_market": None,
            "logloss_model": round(ll_model, 4), "logloss_market": None,
-           "edge_vs_market": None, "model_beat_market": None}
+           "edge_vs_market": None, "model_beat_market": None,
+           "model_prob_basis": "market-anchored blend (NOT an independent prediction)",
+           "independent": independent}
     if not paired:
         return out
     k = len(paired)
@@ -404,8 +495,22 @@ def load_universe(conn) -> list[dict]:
     game_league = {}
     for r in conn.execute("SELECT game_id, league, source FROM games"):
         game_league[r["game_id"]] = {"league": r["league"], "game_source": r["source"]}
+    # load_signals() selects a fixed column list that omits the audit text and the
+    # independent-probability columns. Merge them in by id so the independence block
+    # (raw_model_prob / estimator_a / estimator_b / decision_reason) can see them.
+    extra = {}
+    try:
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(signals)")}
+        want = [c for c in ("decision_reason", "raw_model_prob", "estimator_a_prob",
+                            "estimator_b_prob", "market_anchor_weight") if c in cols]
+        if want:
+            for r in conn.execute(f"SELECT id, {', '.join(want)} FROM signals"):
+                extra[r[0]] = {c: r[i + 1] for i, c in enumerate(want)}
+    except sqlite3.Error:
+        extra = {}
     out = []
     for s in sigs:
+        s = {**s, **extra.get(s.get("id"), {})}
         meta = market_meta.get(s.get("ticker"), {})
         game = game_league.get(s.get("game_id"), {})
         gates = s.get("gates") or {}
@@ -539,6 +644,11 @@ def gate_diagnostics(resolved: list[dict]) -> list[dict]:
     return out
 
 
+def _fmt_p(p) -> str:
+    """Format a p-value; None means not computable (fewer than 2 events)."""
+    return "n/a (fewer than 2 games)" if p is None else f"{p:.2g}"
+
+
 def _headline(totals: dict, strategies: list[dict]) -> str:
     if totals["resolved"] == 0:
         bits = ["No stored signal has a verified outcome yet, so no ROI can be ranked."]
@@ -554,10 +664,12 @@ def _headline(totals: dict, strategies: list[dict]) -> str:
     roi = totals["roi"]
     word = "made" if (total_pnl := totals["pnl_usd"] or 0) >= 0 else "lost"
     parts = [
-        f"Across {totals['resolved']} signals with a verified outcome, one contract each "
-        f"held to settlement {word} **${abs(total_pnl):.2f}** on "
+        f"Across {totals['resolved']} signals with a verified outcome "
+        f"({totals.get('unique_events', '?')} unique games; signals repeat within a game), "
+        f"one contract each held to settlement {word} **${abs(total_pnl):.2f}** on "
         f"**${totals['staked_usd']:.2f}** staked — ROI **{roi * 100:+.1f}%** "
-        f"(win rate {totals['win_rate'] * 100:.1f}%, p={totals['p_value']})."
+        f"(win rate {totals['win_rate'] * 100:.1f}%; game-clustered p={_fmt_p(totals['p_value'])}, "
+        f"naive signal-level p={_fmt_p(totals['naive_p_value'])})."
     ]
     if best:
         parts.append(f"Best rankable strategy: `{best['group']}` at ROI "
@@ -680,6 +792,12 @@ def build(db_path: str | Path = DEFAULT_DB,
                               ("pending only" if sig["pending"] > 0 else "excluded only"))),
         })
     category_coverage.sort(key=lambda c: (-c["settled_markets_in_db"], c["category"]))
+    # One-position-per-event counterfactuals (session arena/e1d5d193). A real book
+    # holds one position per game; the signal table holds both sides of many games.
+    totals["one_position_per_event"] = {
+        rule: clustered_roi(one_position_per_event(resolved, rule=rule, key=_event_of),
+                            key=_event_of, resamples=BOOTSTRAP_RESAMPLES)
+        for rule in ("first", "max_edge")}
     totals["resolved_pct_of_eligible"] = round(
         100.0 * len(resolved) / max(1, len(resolved) + len(pending)), 2)
     totals["category_coverage"] = category_coverage
@@ -886,11 +1004,13 @@ def recommendations(payload: dict) -> list[dict]:
             "structural")
 
     calib = t.get("calibration") or {}
-    if calib.get("model_beat_market") and (t["roi"] is not None and t["roi"] < 0):
+    ind = calib.get("independent") or {}
+    if (ind.get("model_beat_market") and (t["roi"] is not None and t["roi"] < 0)
+            and (ind.get("unique_events") or 0) >= 30):
         add("edge_eaten_by_cost",
-            f"The model beats the market on Brier ({calib['brier_model']:.4f} vs "
-            f"{calib['brier_market']:.4f}) and log-loss ({calib['logloss_model']:.4f} vs "
-            f"{calib['logloss_market']:.4f}), yet net ROI is {t['roi'] * 100:+.1f}%.",
+            f"The INDEPENDENT model beats the market on Brier ({ind['brier_model']:.4f} vs "
+            f"{ind['brier_market']:.4f}; 95% CI of the difference excludes 0) across "
+            f"{ind['unique_events']} unique events, yet net ROI is {t['roi'] * 100:+.1f}%.",
             "Test an entry rule that pays no more than the model's fair value (limit below "
             "the ask) instead of crossing the spread; measure with the same 1-contract "
             "metric before changing any pre-registration.",
@@ -1063,7 +1183,7 @@ def render_markdown(payload: dict, trend: dict | None = None) -> str:
         lines += _table(
             ["Resolved n", "Mean model prob", "Mean market prob", "Realized win rate",
              "Edge vs market", "Brier model", "Brier market", "Log-loss model",
-             "Log-loss market", "Model beat market?"],
+             "Log-loss market", "Blend beat market? (product, not independent)"],
             [[c["n"],
               f"{c['mean_model_prob'] * 100:.1f}%" if c["mean_model_prob"] is not None else "—",
               f"{c['mean_market_prob'] * 100:.1f}%" if c["mean_market_prob"] is not None else "—",
@@ -1073,6 +1193,25 @@ def render_markdown(payload: dict, trend: dict | None = None) -> str:
               f"{c['logloss_model']:.4f}", f"{c['logloss_market']:.4f}",
               "YES" if c.get("model_beat_market") else
               ("NO" if c.get("model_beat_market") is not None else "—")]])
+    opp = t.get("one_position_per_event") or {}
+    if opp:
+        lines += [
+            "### 2.2 One position per game (counterfactual, not realized trading)",
+            "",
+            "_The table above counts every signal, including both sides of the same game. "
+            "A book holds at most one position per game, so these rows keep ONE signal per "
+            "event, chosen without looking at the outcome: `first` = earliest signal; "
+            "`max_edge` = largest ex-ante `model_prob − price` at signal time._",
+            "",
+        ]
+        labels = {"first": "first signal per game", "max_edge": "largest ex-ante edge per game"}
+        lines += _table(
+            ["Policy", "Unique games", "Net PnL (1 contract)", "ROI", "ROI 95% CI (game bootstrap)",
+             "p (game t-test)"],
+            [[labels[k], v["unique_events"], _money(v["pnl_usd"]), _pct(v["roi"]),
+              (f"[{_pct(v['roi_ci95'][0])}, {_pct(v['roi_ci95'][1])}]" if v["roi_ci95"][0] is not None else "—"),
+              _num(v["p_value"], 4) if v["p_value"] is not None else "—"]
+             for k, v in opp.items()])
     lines += [
         "> Too long? `reports/ROI_BOTTOM_LINE.md` is the same answer in 20 lines.",
         "",

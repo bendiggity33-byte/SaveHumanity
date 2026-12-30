@@ -1,0 +1,204 @@
+{
+  "actual_demo_account": {
+    "closed_or_settled_with_pnl": 5,
+    "estimated_entry_fees_on_open_positions_usd": 3.4615,
+    "estimated_fees_usd": 1.0202,
+    "estimated_net_pnl_usd": 4.9298,
+    "filled_or_exited": 22,
+    "max_drawdown_realized_usd": 2.42,
+    "open_filled_cost_basis_usd": 70.26,
+    "pnl_basis_note": "recorded pnl is computed by the pipeline from quoted/settled prices, not from exchange fill prices, and excludes fees; estimated fees use the published taker schedule on entry and exit fills (assumption).",
+    "realized_roi_on_notional_closed": 0.4045,
+    "recorded_realized_pnl_usd_gross_of_fees": 5.95,
+    "resting_reserved_usd": 21.96,
+    "sent_to_exchange": 32,
+    "trades_total": 32,
+    "wins": 2
+  },
+  "counterfactual_signal_roi": {
+    "n": 63,
+    "naive_p_value": 0.654997,
+    "p_value": 3.54976e-08,
+    "pnl_usd": -1.6524,
+    "roi": -0.0506,
+    "roi_ci95_event_bootstrap": [
+      -0.0558,
+      -0.0459
+    ],
+    "stake_usd": null,
+    "unique_events": 16,
+    "unique_markets": 31
+  },
+  "integrity": [
+    {
+      "check": "duplicate client_order_id (double-send risk)",
+      "id": "D1",
+      "ids": [],
+      "status": "PASS",
+      "violations": 0
+    },
+    {
+      "check": "duplicate kalshi_order_id (one exchange order recorded twice)",
+      "id": "D2",
+      "ids": [],
+      "status": "PASS",
+      "violations": 0
+    },
+    {
+      "check": "more than one open position on the same game (one-position-per-event rule)",
+      "id": "D3",
+      "ids": [
+        12,
+        14,
+        16,
+        18,
+        19,
+        22,
+        29,
+        30,
+        31,
+        32
+      ],
+      "status": "FAIL",
+      "violations": 10
+    },
+    {
+      "check": "closed/settled rows without recorded pnl (unreconciled)",
+      "id": "D4",
+      "ids": [],
+      "status": "PASS",
+      "violations": 0
+    },
+    {
+      "check": "placed_local rows that carry an exchange order id (inconsistent state)",
+      "id": "D5",
+      "ids": [],
+      "status": "PASS",
+      "violations": 0
+    },
+    {
+      "check": "exited (closed) by quoted price with no confirmed sell fill (fill price not reconciled)",
+      "id": "D6",
+      "ids": [
+        1,
+        2,
+        11,
+        21,
+        24
+      ],
+      "status": "FLAG",
+      "violations": 5
+    },
+    {
+      "check": "executed positions with no settlement row (settlement reconciliation pending)",
+      "id": "D7",
+      "ids": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        22,
+        25,
+        26
+      ],
+      "status": "FLAG",
+      "violations": 17
+    },
+    {
+      "check": "trades whose signal_id does not exist (orphan)",
+      "id": "D8",
+      "ids": [],
+      "status": "PASS",
+      "violations": 0
+    },
+    {
+      "check": "invalid contracts or price (must be >0 contracts and 0<price<1)",
+      "id": "D9",
+      "ids": [],
+      "status": "PASS",
+      "violations": 0
+    },
+    {
+      "check": "settled trades vs settlements-table rows (must match)",
+      "detail": {
+        "settled_status_rows": 0,
+        "settlements_rows": 0
+      },
+      "id": "D10",
+      "ids": [],
+      "status": "PASS",
+      "violations": 0
+    }
+  ],
+  "labels": {
+    "actual_demo_account": "Real demo-API orders in the trades table. Money-like, but DEMO.",
+    "backtest_roi": "Produced by the backtest tournament; never mixed with either of the above.",
+    "counterfactual_signal_roi": "Every stored signal at one contract, held to settlement. Research metric, NOT trades."
+  },
+  "lifecycle": {
+    "canceled": {
+      "contracts": 0,
+      "notional_usd": 0.0,
+      "recorded_pnl_usd": 0.0,
+      "trades": 0
+    },
+    "cancelled": {
+      "contracts": 0,
+      "notional_usd": 0.0,
+      "recorded_pnl_usd": 0.0,
+      "trades": 0
+    },
+    "closed": {
+      "contracts": 163,
+      "notional_usd": 14.71,
+      "recorded_pnl_usd": 5.95,
+      "trades": 5
+    },
+    "executed": {
+      "contracts": 261,
+      "notional_usd": 70.26,
+      "recorded_pnl_usd": 0.0,
+      "trades": 17
+    },
+    "expired": {
+      "contracts": 0,
+      "notional_usd": 0.0,
+      "recorded_pnl_usd": 0.0,
+      "trades": 0
+    },
+    "placed_local": {
+      "contracts": 0,
+      "notional_usd": 0.0,
+      "recorded_pnl_usd": 0.0,
+      "trades": 0
+    },
+    "rejected": {
+      "contracts": 0,
+      "notional_usd": 0.0,
+      "recorded_pnl_usd": 0.0,
+      "trades": 0
+    },
+    "resting": {
+      "contracts": 52,
+      "notional_usd": 21.96,
+      "recorded_pnl_usd": 0.0,
+      "trades": 10
+    },
+    "settled": {
+      "contracts": 0,
+      "notional_usd": 0.0,
+      "recorded_pnl_usd": 0.0,
+      "trades": 0
+    }
+  }
+}

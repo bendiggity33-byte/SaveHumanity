@@ -156,6 +156,20 @@ def _migrate(conn) -> None:
     sim_cols = {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}
     if sim_cols and "estimator_c_home_win" not in sim_cols:
         conn.execute("ALTER TABLE simulations ADD COLUMN estimator_c_home_win REAL")
+    # Probability-independence columns (session arena/e1d5d193, finding F1).
+    # `model_prob` historically stores the MARKET-BLENDED probability. These
+    # nullable columns keep the independent quantities separately:
+    #   raw_model_prob      – YES-side (A+B)/2 model output BEFORE any market blend
+    #   estimator_a_prob    – YES-side Estimator A alone
+    #   estimator_b_prob    – YES-side Estimator B alone
+    #   market_anchor_weight– weight the blend gave the market (NULL = no blend)
+    # Legacy rows keep NULL here; probability_audit reconstructs them from
+    # decision_reason and labels them as reconstructed.
+    sig_cols = {r[1] for r in conn.execute("PRAGMA table_info(signals)")}
+    if sig_cols:
+        for col in ("raw_model_prob", "estimator_a_prob", "estimator_b_prob", "market_anchor_weight"):
+            if col not in sig_cols:
+                conn.execute(f"ALTER TABLE signals ADD COLUMN {col} REAL")
 
 
 def connect(db_path: str | Path) -> sqlite3.Connection:

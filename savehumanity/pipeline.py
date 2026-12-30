@@ -590,6 +590,10 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
             conn, cfg, game=game, ticker=moneyline["ticker"],
             strategy_id="SH-STRAT-001-fullgame-dual-estimator-v2", side="yes",
             p_final=final_prob, market_p=market_p, price=float(price),
+            raw_model_p=_yes_side(blended_model, is_home_market),
+            estimator_a_p=_yes_side(sim["estimator_a_home_win"], is_home_market),
+            estimator_b_p=_yes_side(sim["estimator_b_home_win"], is_home_market),
+            market_anchor_weight=blend["weights"].get("market"),
             disagreement=sim["disagreement"], luck_z=relied_z, n_sims=sim["n_sims"],
             mc_stderr=sim["mc_stderr"], injury_swing=sim["injury_swing_home_win"],
             relied_out=relied_out,
@@ -675,10 +679,31 @@ def _num(s):
         return 0.0
 
 
+def _yes_side(p_home, is_home_yes):
+    """Convert a HOME-win probability to the YES side of a moneyline ticker.
+
+    Mirrors the conversion applied to ``final_prob`` so that the raw model
+    value and the stored blend are always on the same side of the market.
+    ``is_home_yes`` None means "unknown side": return the value unchanged.
+    """
+    if p_home is None:
+        return None
+    if is_home_yes is None or is_home_yes:
+        return float(p_home)
+    return 1.0 - float(p_home)
+
+
 def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_p, price,
                  disagreement, luck_z, n_sims, mc_stderr, injury_swing, relied_out,
                  spread, open_interest, freshness, provenance_ok, kalshi_client,
-                 summary, mode, sim, extra_reason=""):
+                 summary, mode, sim, extra_reason="",
+                 raw_model_p=None, estimator_a_p=None, estimator_b_p=None,
+                 market_anchor_weight=None):
+    # Probability independence (session arena/e1d5d193, F1): `p_final` may be a
+    # market-anchored blend. The independent model output is stored separately;
+    # when no blend was applied (e.g. player props) the model output IS p_final.
+    if raw_model_p is None:
+        raw_model_p = p_final
     # Idempotency (sh292edc48, Issue #275; merged round 2 by sh_4b843912):
     # identical re-emissions inside the market-SLA window (same
     # ticker/strategy/side/model/price) inflate per-signal statistics.
@@ -734,9 +759,12 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
               f"kelly={kelly_fraction(p_final, price):.3f}. " + extra_reason +
               (f" {stake['kelly_flag']}." if stake.get("kelly_flag") else ""))
     cur = conn.execute("INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
-                       "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       "ev_per_contract,units,decision,decision_reason,created_at,"
+                       "raw_model_prob,estimator_a_prob,estimator_b_prob,market_anchor_weight) "
+                       "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                        (time.time(), game["game_id"], ticker, strategy_id, side, p_final, market_p,
-                        price, ev, units, dec["decision"], reason, time.time()))
+                        price, ev, units, dec["decision"], reason, time.time(),
+                        raw_model_p, estimator_a_p, estimator_b_p, market_anchor_weight))
     sid = cur.lastrowid
     for g in gates:
         conn.execute("INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail) VALUES(?,?,?,?,?)",
