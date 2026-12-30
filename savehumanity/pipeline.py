@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sqlite3
 import time
 from pathlib import Path
 
@@ -809,17 +810,34 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
             summary["errors"].append(f"order {ticker}: {e}")
             return
     mkt = conn.execute("SELECT category, league FROM markets WHERE ticker=?", (ticker,)).fetchone()
-    conn.execute("INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,strategy_id,"
-                 "category,league,status,entry_reason,placed_at,kalshi_order_id,source) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                 (sid, coid, ticker, side, contracts, limit_px, units, strategy_id,
-                  mkt["category"] if mkt else categorize_series(ticker, cfg),
-                  mkt["league"] if mkt else game["league"], status,
-                  f"gates {dec['n_pass']}/10; limit {plan['limit_cents']}c x {contracts} = "
-                  f"${plan['cost_usd']:.2f} (cap ${plan['stake_cap_usd']:.2f}); {reason}", placed_at, kalshi_oid,
-                  "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
+    try:
+        _tcur = conn.execute("INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,strategy_id,"
+                     "category,league,status,entry_reason,placed_at,kalshi_order_id,source) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                     (sid, coid, ticker, side, contracts, limit_px, units, strategy_id,
+                      mkt["category"] if mkt else categorize_series(ticker, cfg),
+                      mkt["league"] if mkt else game["league"], status,
+                      f"gates {dec['n_pass']}/10; limit {plan['limit_cents']}c x {contracts} = "
+                      f"${plan['cost_usd']:.2f} (cap ${plan['stake_cap_usd']:.2f}); {reason}", placed_at, kalshi_oid,
+                      "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
+    except sqlite3.IntegrityError:
+        # Concurrent writer won the client_order_id race (UNIQUE constraint):
+        # the order already exists — never duplicate-submit/duplicate-record.
+        conn.rollback()
+        log_limitation(conn, "kalshi",
+                       f"duplicate order submission prevented for {ticker} (client_order_id={coid})",
+                       "no second order sent or recorded",
+                       "concurrent-agent dedup is enforced by trades.client_order_id UNIQUE", status="open")
+        return
+    # Capture exchange fill evidence NOW (resting != filled): settlement and
+    # exits later consult order_fills via order_lifecycle and will book only
+    # the confirmed quantity. A resting placement records fill 0 explicitly.
+    if mode == "live" and kalshi_client is not None and order_resp:
+        from .order_lifecycle import record_order_response
+        record_order_response(conn, _tcur.lastrowid, order_resp,
+                              ticker=ticker, client_order_id=coid, contracts=contracts)
     conn.commit()
     append_entry(conn, "demo_order", {"ticker": ticker, "contracts": contracts, "price_usd": limit_px,
-                                      "cost_usd": plan["cost_usd"],
+                                      "cost_usd": plan["cost_usd"], "order_status": status,
                                       "client_order_id": coid, "kalshi_order_id": kalshi_oid})
     summary["bets"] += 1
 

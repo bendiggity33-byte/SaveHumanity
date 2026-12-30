@@ -94,6 +94,15 @@ CREATE TABLE IF NOT EXISTS preregistrations (
 CREATE TABLE IF NOT EXISTS settlements (
   id INTEGER PRIMARY KEY AUTOINCREMENT, trade_id INTEGER, game_id TEXT,
   settled_at REAL, verified_source TEXT, outcome TEXT, pnl_usd REAL);
+CREATE TABLE IF NOT EXISTS order_fills (
+  -- Fill evidence captured from real exchange responses (additive table;
+  -- trades keeps its historical 20-column shape). One latest row per
+  -- exchange order (INSERT OR REPLACE on kalshi_order_id) plus trade_id
+  -- linkage for orders whose id was never returned.
+  id INTEGER PRIMARY KEY AUTOINCREMENT, trade_id INTEGER,
+  kalshi_order_id TEXT UNIQUE, client_order_id TEXT, ticker TEXT,
+  filled_contracts REAL, avg_fill_price_usd REAL, entry_fee_usd REAL,
+  status TEXT, basis TEXT, captured_at REAL);
 CREATE TABLE IF NOT EXISTS portfolio_snapshots (
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, bankroll_usd REAL,
   open_exposure_usd REAL, note TEXT);
@@ -156,17 +165,86 @@ def _migrate(conn) -> None:
     sim_cols = {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}
     if sim_cols and "estimator_c_home_win" not in sim_cols:
         conn.execute("ALTER TABLE simulations ADD COLUMN estimator_c_home_win REAL")
+    # Duplicate-settlement guard (Priority 2/3): at most one settlement row
+    # per trade. A legacy DB that already contains duplicates cannot take
+    # the index — skip it there (settlement code still claims trades with
+    # an atomic UPDATE ... WHERE status IN open, so it stays safe) rather
+    # than making every connect() fail on historical data.
+    try:
+        has_settlements = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='settlements'"
+        ).fetchone()
+        if has_settlements:
+            dup = conn.execute(
+                "SELECT COUNT(*) FROM (SELECT trade_id FROM settlements "
+                "WHERE trade_id IS NOT NULL GROUP BY trade_id HAVING COUNT(*) > 1)"
+            ).fetchone()[0]
+            if not dup:
+                conn.execute(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS idx_settlements_trade_id_unique "
+                    "ON settlements(trade_id)")
+    except sqlite3.Error:
+        pass
 
 
-def connect(db_path: str | Path) -> sqlite3.Connection:
-    conn = sqlite3.connect(str(db_path))
+def connect(db_path: str | Path, *, timeout: float = 30.0) -> sqlite3.Connection:
+    conn = sqlite3.connect(str(db_path), timeout=timeout)
     conn.row_factory = sqlite3.Row
+    # Concurrent agents/workflows share this DB: wait briefly on the write
+    # lock instead of failing instantly with SQLITE_BUSY, and serialize
+    # writers at the SQLite layer (single-writer transactions).
+    try:
+        conn.execute("PRAGMA busy_timeout=5000")
+    except sqlite3.Error:
+        pass
     conn.executescript(SCHEMA)
     _migrate(conn)
     conn.execute("INSERT OR REPLACE INTO meta(key,value) VALUES('schema_version',?)",
                  (str(SCHEMA_VERSION),))
     conn.commit()
     return conn
+
+
+def checkpoint_db(db_path: str | Path, backup_path: str | Path) -> dict:
+    """Verified online backup of the store (Priority 3: keep the
+    tamper-evident history safe and recoverable under concurrent writers).
+
+    Uses SQLite's backup API (consistent snapshot even with a concurrent
+    writer), then verifies integrity + row counts and records the
+    SHA-256 of the backup file. Returns a summary dict; raises only when
+    the source is missing or the backup fails verification — callers in
+    scheduled workflows should treat that as a failed cycle, not a
+    silent skip.
+    """
+    src = Path(db_path)
+    if not src.exists():
+        raise FileNotFoundError(f"checkpoint_db: source DB does not exist: {src}")
+    dst = Path(backup_path)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    ro = connect_readonly(src)
+    try:
+        out = sqlite3.connect(str(dst))
+        try:
+            with out:
+                ro.backup(out)
+        finally:
+            out.close()
+    finally:
+        ro.close()
+    chk = sqlite3.connect(f"file:{dst}?mode=ro", uri=True)
+    try:
+        integrity = chk.execute("PRAGMA integrity_check").fetchone()[0]
+        tables = {}
+        for (name,) in chk.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"):
+            tables[name] = chk.execute(
+                f'SELECT COUNT(*) FROM "{name}"').fetchone()[0]  # noqa: S608 - names from sqlite_master
+    finally:
+        chk.close()
+    if integrity != "ok":
+        raise RuntimeError(f"checkpoint_db: backup integrity_check={integrity!r}")
+    return {"source": str(src), "backup": str(dst), "integrity": integrity,
+            "sha256": sha256_file(dst), "tables": tables}
 
 
 def now() -> float:

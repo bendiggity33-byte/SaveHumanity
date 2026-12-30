@@ -68,20 +68,31 @@ def test_status_lists_are_disjoint_and_complete():
 
 
 @pytest.mark.parametrize("status", LIVE_STATUSES)
-def test_accepted_and_siblings_are_settled_and_counted(conn, status):
+def test_accepted_and_siblings_count_exposure_but_only_filled_settle(conn, status):
+    # Corrected contract (2026-12-30, Priority 2 — fill-confirmed accounting):
+    # every live status counts toward EXPOSURE (risk), but only terminal
+    # filled statuses (filled/executed) may SETTLE. Resting/accepted/pending/
+    # open/matched/placed orders are unfilled: settling them booked
+    # fictitious PnL on contracts never bought. The pre-fix version of this
+    # test asserted the opposite and was updated openly.
     if status == "placed_local":
         pytest.skip("placed_local = never sent to Kalshi; covered by test_unsent_position_never_settles (issue #109)")
     tid = _setup(conn, status)
     assert _open_exposure(conn, Config()) == pytest.approx(10 * 0.60 / 1000.0), \
         "an unclosed position must count toward exposure before it settles"
     settled = settle_ready_trades(conn)
-    assert [s["trade_id"] for s in settled] == [tid], f"status {status} was skipped by settlement"
     row = conn.execute("SELECT status,outcome,pnl_usd FROM trades WHERE id=?", (tid,)).fetchone()
-    assert row["status"] == "settled" and row["outcome"] == "win"
-    assert row["pnl_usd"] == pytest.approx(10 * (1.0 - 0.60))
-    # settled => no longer exposure, and settlement is idempotent
-    assert _open_exposure(conn, Config()) == pytest.approx(0.0)
-    assert settle_ready_trades(conn) == []
+    if status in ("filled", "executed"):
+        assert [s["trade_id"] for s in settled] == [tid], f"status {status} was skipped by settlement"
+        assert row["status"] == "settled" and row["outcome"] == "win"
+        assert row["pnl_usd"] == pytest.approx(10 * (1.0 - 0.60))
+        # settled => no longer exposure, and settlement is idempotent
+        assert _open_exposure(conn, Config()) == pytest.approx(0.0)
+        assert settle_ready_trades(conn) == []
+    else:
+        assert settled == [], f"unfilled status {status} must never settle"
+        assert row["status"] == status and row["outcome"] is None and row["pnl_usd"] is None
+        assert _open_exposure(conn, Config()) == pytest.approx(10 * 0.60 / 1000.0)
 
 
 @pytest.mark.parametrize("status", ["settled", "closed", "cancelled", "rejected", "expired"])
@@ -94,20 +105,32 @@ def test_terminal_statuses_are_never_resurrected(conn, status):
     assert evaluate_open_exits(conn, Config(), client=None, mode="live") == []
 
 
-def test_exit_engine_acts_on_an_accepted_position(conn):
-    """Hard stop: held-side price <= 50% of entry must fire even when the
-    exchange only ever answered 'accepted'."""
+def test_exit_engine_defers_unfilled_accepted_then_acts_on_filled(conn):
+    """Corrected contract (2026-12-30): an 'accepted' (unfilled) order has
+    no contracts to sell — the exit DEFERS and the trade stays open. Once
+    the exchange confirms a fill (executed), the hard stop fires."""
     tid = _setup(conn, "accepted", gstatus="scheduled", verified=0, yes_ask=0.25)
     out = evaluate_open_exits(conn, Config(), client=None, mode="live")
     reasons = [o for o in out if o.get("trade_id") == tid]
-    assert reasons, f"accepted position skipped by the exiter: {out}"
+    assert reasons and reasons[0]["action"] == "EXIT_DEFERRED_UNFILLED", \
+        f"unfilled accepted order must defer, not locally close: {out}"
+    row = conn.execute("SELECT status,exit_reason FROM trades WHERE id=?", (tid,)).fetchone()
+    assert row["status"] == "accepted"  # still open, nothing booked
+    # Exchange fills it -> now the hard stop (price <=50% of entry) acts.
+    conn.execute("UPDATE trades SET status='executed' WHERE id=?", (tid,))
+    conn.commit()
+    out = evaluate_open_exits(conn, Config(), client=None, mode="live")
+    reasons = [o for o in out if o.get("trade_id") == tid]
+    assert reasons, f"filled position skipped by the exiter: {out}"
     row = conn.execute("SELECT status,exit_reason FROM trades WHERE id=?", (tid,)).fetchone()
     assert row["status"] == "closed"
     assert row["exit_reason"]
 
 
 def test_reports_count_every_live_status(conn):
-    _setup(conn, "accepted")
+    # 'filled' (not 'accepted'): reports count a SETTLED trade only once a
+    # confirmed fill settles — accepted/unfilled orders no longer settle.
+    _setup(conn, "filled")
     stats = _trade_stats(conn)
     assert stats["open"] == 1, "dashboard/report must show the position as open"
     settle_ready_trades(conn)

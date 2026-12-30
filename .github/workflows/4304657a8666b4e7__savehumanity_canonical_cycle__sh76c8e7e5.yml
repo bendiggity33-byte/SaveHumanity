@@ -90,6 +90,7 @@ jobs:
           print("authenticated:", rec["authenticated"], "errors:", rec["errors"])
           PYEOF
       - name: Canonical cycle (collect */15; full live refresh hourly on :00 or on dispatch)
+        id: cycle-run
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             MODE="${{ inputs.mode }}"
@@ -99,7 +100,20 @@ jobs:
             MODE="collect"
           fi
           echo "Running canonical pipeline mode=$MODE"
-          python -m savehumanity.pipeline --mode "$MODE" > /tmp/run-summary.json 2>/tmp/run.err || echo "pipeline reported errors; limitations logged in DB, continuing to artifact commit"
+          # Never mask a pipeline failure (Priority 5): capture the exit
+          # code, still verify/commit whatever artifacts were produced
+          # (limitations are logged in the DB), then FAIL the job at the
+          # final step below. Previously `|| echo ...` made a crashed
+          # pipeline indistinguishable from a clean cycle.
+          set +e
+          python -m savehumanity.pipeline --mode "$MODE" > /tmp/run-summary.json 2>/tmp/run.err
+          rc=$?
+          set -e
+          echo "pipeline_rc=$rc" >> "$GITHUB_OUTPUT"
+          if [ "$rc" != "0" ]; then
+            echo "::warning::canonical pipeline exited rc=$rc — artifacts/ledger will still be committed, then this job FAILS"
+            tail -n 50 /tmp/run.err || true
+          fi
           python3 - << 'PYEOF'
           import json
           try:
@@ -169,6 +183,7 @@ jobs:
           json.dump(rec, open("data/auth_checks/reconcile_latest.json", "w"), indent=2)
           PYEOF
       - name: "Commit regenerated research outputs [skip ci] (#182 fix: fresh commit on latest origin)"
+        id: commit-artifacts
         if: always()
         run: |
           git config user.name "savehumanity-canonical[bot]"
@@ -236,7 +251,8 @@ jobs:
             if git push origin "HEAD:$BR"; then echo "text-only fallback pushed"; exit 0; fi
             sleep $((attempt * 5))
           done
-          echo "::warning::ALL pushes failed; DB + text artifacts retained as workflow artifacts (see Upload step)"
+          echo "publish_failed=true" >> "$GITHUB_OUTPUT"
+          echo "::warning::ALL pushes failed; DB + text artifacts retained as workflow artifacts (see Upload step) — the final step fails this job so a lost publication is never a silent success"
       - name: "Upload run summary + DB snapshot (#182)"
         uses: actions/upload-artifact@v4
         if: always()
@@ -250,3 +266,19 @@ jobs:
             data/auth_checks/reconcile_latest.json
             data/ledger_export.jsonl
           if-no-files-found: ignore
+      - name: "Fail job if pipeline or publication failed (completion report)"
+        if: always()
+        run: |
+          rc="${{ steps.cycle-run.outputs.pipeline_rc }}"
+          pub="${{ steps.commit-artifacts.outputs.publish_failed }}"
+          echo "completion: pipeline_rc=${rc:-unset} publish_failed=${pub:-false}"
+          failed=0
+          if [ -n "$rc" ] && [ "$rc" != "0" ]; then
+            echo "::error::canonical pipeline failed rc=$rc (artifacts were committed for audit; see limitations log)"
+            failed=1
+          fi
+          if [ "$pub" = "true" ]; then
+            echo "::error::artifact publication failed after all retries — DB snapshot is in workflow artifacts only"
+            failed=1
+          fi
+          exit "$failed"

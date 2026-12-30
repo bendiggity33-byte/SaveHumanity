@@ -74,8 +74,11 @@ def test_mock_order_idempotent_on_v2_endpoint():
 def test_no_side_exit_sends_yes_terms_price(tmp_path):
     """Held NO at $0.30 -> YES price $0.70 must be sent (side=bid for sell/no)."""
     conn = connect(tmp_path / "t.db")
+    # 'executed' (held position): unfilled statuses defer in apply_exit
+    # under the fill-confirmed contract (2026-12-30); price-terms intent
+    # of this test is unchanged.
     conn.execute("INSERT INTO trades(id,ticker,side,contracts,price_usd,strategy_id,status) "
-                 "VALUES(1,'T1','no',10,0.30,'SH-STRAT-001-fullgame-dual-estimator-v2','open')")
+                 "VALUES(1,'T1','no',10,0.30,'SH-STRAT-001-fullgame-dual-estimator-v2','executed')")
     conn.commit()
     client = _mock_client({"T1": {"ticker": "T1"}})
     dec = evaluate_exit(entry_price=0.30, current_price=0.10, model_prob_now=None, cfg=Config())

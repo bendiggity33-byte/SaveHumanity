@@ -117,20 +117,43 @@ def apply_exit(conn, trade, decision: dict, *, current_held_price: float,
     fresh = conn.execute("SELECT * FROM trades WHERE id=?", (trade["id"],)).fetchone()
     if fresh is None or fresh["status"] not in OPEN_TRADE_STATUSES:
         return None  # already closed/settled — never double-sell
-    # v3 unfilled-order guard (session sh20e0bddf): a 'resting' order is
+    # Fill-confirmed guard (Priority 2/3, supersedes the v3 resting-only
+    # guard): a 'resting'/'accepted'/'pending'/'placed_local' order is
     # accepted-but-unfilled on Kalshi — there are no contracts to sell yet.
     # Blindly SELLing it produced HTTP 403s against the demo account (see
-    # limitations_log, trade 2) and no position change. Defer instead: keep
-    # the trade open, log the deferral, and let refresh_open_order_statuses()
-    # (called each cycle) promote it once the exchange reports a fill.
-    if (fresh["status"] or "") == "resting" and mode == "live" and client is not None:
+    # limitations_log, trade 2) and no position change; locally closing it
+    # in seed/live-without-client modes booked fictitious realized PnL.
+    # Defer in ALL modes until a confirmed fill exists (order_lifecycle):
+    # keep the trade open, log the deferral, and let
+    # refresh_open_order_statuses() (called each cycle) promote it once the
+    # exchange reports a fill. Partial fills also defer: the exit engine
+    # must not guess which quantity to sell or silently drop the unfilled
+    # remainder — reconciliation adjusts the trade first. DB errors fail
+    # closed (defer), never open.
+    from .order_lifecycle import fill_evidence_for_trade
+    try:
+        _ev = fill_evidence_for_trade(conn, fresh)
+    except Exception as _ex:  # noqa: BLE001 - fail closed
         append_entry(conn, "exit_deferred_unfilled",
                      {"trade_id": fresh["id"], "ticker": fresh["ticker"],
                       "rule": decision["rule"], "kalshi_order_id": fresh["kalshi_order_id"],
-                      "reason": "order still resting/unfilled; no contracts held to sell"})
+                      "reason": f"fill-evidence read failed ({_ex.__class__.__name__}); exit deferred"})
         return {"trade_id": fresh["id"], "action": "EXIT_DEFERRED_UNFILLED",
                 "rule": decision["rule"],
-                "reason": "resting order unfilled; sell deferred until a fill is confirmed"}
+                "reason": "fill evidence unreadable; sell deferred (fail closed)"}
+    _contracts_total = float(fresh["contracts"] or 0)
+    if _ev.quantity <= 0 or _ev.quantity < _contracts_total - 1e-9:
+        _why = ("no confirmed fill; no contracts held to sell" if _ev.quantity <= 0
+                else f"partial fill ({_ev.quantity:g} of {_contracts_total:g}); "
+                     "quantity to sell needs reconciliation first")
+        append_entry(conn, "exit_deferred_unfilled",
+                     {"trade_id": fresh["id"], "ticker": fresh["ticker"],
+                      "rule": decision["rule"], "kalshi_order_id": fresh["kalshi_order_id"],
+                      "reason": _why, "fill_basis": _ev.basis,
+                      "filled_contracts": _ev.quantity})
+        return {"trade_id": fresh["id"], "action": "EXIT_DEFERRED_UNFILLED",
+                "rule": decision["rule"],
+                "reason": f"sell deferred until a full confirmed fill: {_why}"}
     contracts = int(fresh["contracts"] or 0)
     entry = float(fresh["price_usd"] or 0)
     exit_coid = client_order_id(fresh["strategy_id"] or "SH-EXIT",
@@ -149,6 +172,25 @@ def apply_exit(conn, trade, decision: dict, *, current_held_price: float,
                 yes_price_dollars=yes_price,
                 client_order_id=exit_coid)
             kalshi_oid = (resp.get("order") or {}).get("order_id")
+            # Fill-confirmed exit (Priority 2): a sell RESPONSE is not a sell
+            # FILL. Real Kalshi responses carry status + fill_count_fp: a
+            # resting sell with fill_count 0 (or a partial fill) must leave
+            # the trade OPEN for retry/reconciliation — never locally close
+            # a demo position without confirmed exchange execution.
+            from .order_lifecycle import order_response_confirms_fill
+            _sell_ev = order_response_confirms_fill(resp, contracts=contracts)
+            if not kalshi_oid or _sell_ev is None or _sell_ev.quantity < contracts - 1e-9:
+                _why = ("sell response carried no order_id" if not kalshi_oid
+                        else f"sell not confirmed filled (basis={_sell_ev.basis if _sell_ev else 'none'}, "
+                             f"filled={_sell_ev.quantity if _sell_ev else 0:g} of {contracts})")
+                append_entry(conn, "exit_deferred_unfilled",
+                             {"trade_id": fresh["id"], "ticker": fresh["ticker"],
+                              "rule": decision["rule"], "kalshi_order_id": kalshi_oid,
+                              "exit_client_order_id": exit_coid,
+                              "reason": _why})
+                return {"trade_id": fresh["id"], "action": "EXIT_DEFERRED_UNFILLED",
+                        "rule": decision["rule"],
+                        "reason": f"{_why}; trade left open for retry/reconciliation"}
         except Exception as e:
             log_limitation(conn, "exits",
                            f"demo SELL failed for trade {fresh['id']} {fresh['ticker']}: {e}",
@@ -220,20 +262,55 @@ def refresh_open_order_statuses(conn, *, client=None, mode: str = "seed") -> lis
         return []
 
     now = time.time()
+    from .order_lifecycle import record_fill_evidence as _record_fill
+
+    def _reported_fill(order: dict) -> float | None:
+        for _k in ("fill_count_fp", "fill_count", "filled_contracts"):
+            _v = order.get(_k)
+            if _v is not None and _v != "":
+                try:
+                    return float(_v)
+                except (TypeError, ValueError):
+                    return None
+        return None
+
     for t in conn.execute("SELECT * FROM trades WHERE status='resting' AND kalshi_order_id IS NOT NULL").fetchall():
         oid = t["kalshi_order_id"]
         if oid in exec_by_id:
+            _qty = _reported_fill(exec_by_id[oid])
+            _record_fill(conn, t["id"], oid,
+                         filled_contracts=_qty if _qty is not None else float(t["contracts"] or 0),
+                         status="executed", ticker=t["ticker"],
+                         client_order_id=t["client_order_id"])
             conn.execute("UPDATE trades SET status='executed' WHERE id=?", (t["id"],))
             changed.append({"trade_id": t["id"], "ticker": t["ticker"],
-                            "from": "resting", "to": "executed"})
+                            "from": "resting", "to": "executed",
+                            "filled_contracts": _qty})
         elif oid in canc_by_id:
             ex_st = str(canc_by_id[oid].get("status") or "canceled").lower()
-            conn.execute(
-                "UPDATE trades SET status='canceled', outcome='unfilled_canceled', "
-                "pnl_usd=0.0, settled_at=?, exit_reason=? WHERE id=?",
-                (now, f"exchange reported {ex_st} while resting/unfilled", t["id"]))
-            changed.append({"trade_id": t["id"], "ticker": t["ticker"],
-                            "from": "resting", "to": "canceled", "exchange_status": ex_st})
+            _qty = _reported_fill(canc_by_id[oid]) or 0.0
+            _record_fill(conn, t["id"], oid, filled_contracts=_qty,
+                         status=ex_st, ticker=t["ticker"],
+                         client_order_id=t["client_order_id"])
+            if 0 < _qty < float(t["contracts"] or 0):
+                # Partially filled, remainder cancelled: the filled part is
+                # a real position — promote to executed (settlement books
+                # only the confirmed qty) instead of zeroing it as unfilled.
+                _ex_st2 = f"partially filled ({_qty:g} confirmed) then remainder {ex_st}"
+                conn.execute(
+                    "UPDATE trades SET status='executed', exit_reason=? WHERE id=?",
+                    (_ex_st2, t["id"]))
+                changed.append({"trade_id": t["id"], "ticker": t["ticker"],
+                                "from": "resting", "to": "executed",
+                                "filled_contracts": _qty, "exchange_status": ex_st})
+            else:
+                conn.execute(
+                    "UPDATE trades SET status='canceled', outcome='unfilled_canceled', "
+                    "pnl_usd=0.0, settled_at=?, exit_reason=? WHERE id=?",
+                    (now, f"exchange reported {ex_st} while resting/unfilled", t["id"]))
+                changed.append({"trade_id": t["id"], "ticker": t["ticker"],
+                                "from": "resting", "to": "canceled", "exchange_status": ex_st,
+                                "filled_contracts": _qty})
     if changed:
         conn.commit()
         append_entry(conn, "order_status_refresh", {

@@ -119,6 +119,11 @@ def enrich_jumps_with_news(jumps: list[dict], query_for_ticker: Callable[[dict],
 
 def poll_market_once(client, ticker: str, data_dir: Path) -> dict:
     """One REST poll: fetch market, append (price, ts_s) tick, return summary."""
+    ticker = str(ticker or "").strip()
+    if not ticker:
+        # An empty ticker must never become an API request (Priority 1,
+        # empty TRACKED_TICKERS): fail loudly to the caller, which logs it.
+        raise ValueError("poll_market_once called with an empty ticker; refusing to issue an invalid API request")
     m = client.get_market(ticker)
     market = m.get("market", m)
     price_raw = (market.get("last_price_dollars") or market.get("yes_bid_dollars")
