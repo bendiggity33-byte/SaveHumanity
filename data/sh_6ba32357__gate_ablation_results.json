@@ -1,0 +1,308 @@
+{
+  "generated_at_utc": "2026-12-28T05:31:20.902879+00:00",
+  "signals_total": 193,
+  "eligible_75_pct": 49,
+  "eligible_strict_100_pct": 1,
+  "pass_count_distribution": {
+    "5": 8,
+    "6": 62,
+    "7": 74,
+    "8": 41,
+    "9": 7,
+    "10": 1
+  },
+  "decision_counts": {
+    "REJECT": 181,
+    "BET": 12
+  },
+  "unit_buckets": {
+    "0.0": 134,
+    "0.25": 41,
+    "2.0": 6,
+    "4.0": 6,
+    "5.0": 6
+  },
+  "mean_ev_per_contract": -0.0538,
+  "gate_ablation": [
+    {
+      "dropped_gate": "RISK_LIMITS",
+      "times_failed": 151,
+      "eligible_75_without_gate": 118,
+      "delta_vs_baseline": 69
+    },
+    {
+      "dropped_gate": "EDGE_EV",
+      "times_failed": 134,
+      "eligible_75_without_gate": 109,
+      "delta_vs_baseline": 60
+    },
+    {
+      "dropped_gate": "LIQUIDITY",
+      "times_failed": 102,
+      "eligible_75_without_gate": 82,
+      "delta_vs_baseline": 33
+    },
+    {
+      "dropped_gate": "PROVENANCE",
+      "times_failed": 104,
+      "eligible_75_without_gate": 79,
+      "delta_vs_baseline": 30
+    },
+    {
+      "dropped_gate": "AGREEMENT",
+      "times_failed": 63,
+      "eligible_75_without_gate": 66,
+      "delta_vs_baseline": 17
+    },
+    {
+      "dropped_gate": "EDGE_VS_MARKET",
+      "times_failed": 22,
+      "eligible_75_without_gate": 57,
+      "delta_vs_baseline": 8
+    },
+    {
+      "dropped_gate": "FRESHNESS",
+      "times_failed": 23,
+      "eligible_75_without_gate": 54,
+      "delta_vs_baseline": 5
+    },
+    {
+      "dropped_gate": "CONCENTRATION",
+      "times_failed": 0,
+      "eligible_75_without_gate": 49,
+      "delta_vs_baseline": 0
+    },
+    {
+      "dropped_gate": "EVENT_INTEGRITY",
+      "times_failed": 0,
+      "eligible_75_without_gate": 49,
+      "delta_vs_baseline": 0
+    },
+    {
+      "dropped_gate": "INJURY_RISK",
+      "times_failed": 0,
+      "eligible_75_without_gate": 49,
+      "delta_vs_baseline": 0
+    },
+    {
+      "dropped_gate": "LUCK_BAND",
+      "times_failed": 0,
+      "eligible_75_without_gate": 49,
+      "delta_vs_baseline": 0
+    },
+    {
+      "dropped_gate": "SAMPLE_MC",
+      "times_failed": 0,
+      "eligible_75_without_gate": 49,
+      "delta_vs_baseline": 0
+    }
+  ],
+  "trades": [
+    {
+      "trade_id": 1,
+      "signal_id": 81,
+      "ticker": "KXNBAGAME-26DEC25PHILAL-LAL",
+      "side": "yes",
+      "category": "NBA",
+      "league": "NBA",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "status": "closed",
+      "contracts": 125,
+      "price_usd": 0.02,
+      "units": 0.25,
+      "ev_per_contract": 0.2394,
+      "model_prob": 0.2607,
+      "market_prob": 0.0,
+      "gates_passed": "9/10",
+      "failed_gates": [
+        "AGREEMENT"
+      ]
+    },
+    {
+      "trade_id": 2,
+      "signal_id": 82,
+      "ticker": "KXNBAGAME-26DEC25OKCMIN-OKC",
+      "side": "yes",
+      "category": "NBA",
+      "league": "NBA",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "status": "closed",
+      "contracts": 6,
+      "price_usd": 0.39,
+      "units": 0.25,
+      "ev_per_contract": 0.0784,
+      "model_prob": 0.485,
+      "market_prob": 0.38,
+      "gates_passed": "9/10",
+      "failed_gates": [
+        "AGREEMENT"
+      ]
+    },
+    {
+      "trade_id": 3,
+      "signal_id": 84,
+      "ticker": "KXNBAGAME-26DEC26PHXDAL-PHX",
+      "side": "yes",
+      "category": "NBA",
+      "league": "NBA",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "status": "resting",
+      "contracts": 6,
+      "price_usd": 0.36,
+      "units": 0.25,
+      "ev_per_contract": 0.0893,
+      "model_prob": 0.4654,
+      "market_prob": 0.35,
+      "gates_passed": "8/10",
+      "failed_gates": [
+        "AGREEMENT",
+        "LIQUIDITY"
+      ]
+    },
+    {
+      "trade_id": 4,
+      "signal_id": 87,
+      "ticker": "KXNBAGAME-26DEC26MEMLAC-LAC",
+      "side": "yes",
+      "category": "NBA",
+      "league": "NBA",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "status": "resting",
+      "contracts": 10,
+      "price_usd": 0.25,
+      "units": 0.25,
+      "ev_per_contract": 0.1382,
+      "model_prob": 0.4013,
+      "market_prob": 0.22,
+      "gates_passed": "9/10",
+      "failed_gates": [
+        "AGREEMENT"
+      ]
+    },
+    {
+      "trade_id": 5,
+      "signal_id": 88,
+      "ticker": "KXNBAGAME-26DEC26CHAATL-CHA",
+      "side": "yes",
+      "category": "NBA",
+      "league": "NBA",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "status": "resting",
+      "contracts": 6,
+      "price_usd": 0.37,
+      "units": 0.25,
+      "ev_per_contract": 0.0572,
+      "model_prob": 0.4435,
+      "market_prob": 0.36,
+      "gates_passed": "9/10",
+      "failed_gates": [
+        "AGREEMENT"
+      ]
+    },
+    {
+      "trade_id": 6,
+      "signal_id": 101,
+      "ticker": "KXNBAGAME-26DEC27PHILAC-LAC",
+      "side": "yes",
+      "category": "NBA",
+      "league": "NBA",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "status": "resting",
+      "contracts": 8,
+      "price_usd": 0.29,
+      "units": 0.25,
+      "ev_per_contract": 0.0776,
+      "model_prob": 0.3821,
+      "market_prob": 0.25,
+      "gates_passed": "9/10",
+      "failed_gates": [
+        "AGREEMENT"
+      ]
+    },
+    {
+      "trade_id": 7,
+      "signal_id": 103,
+      "ticker": "KXNBAGAME-26DEC27CHAMIA-CHA",
+      "side": "yes",
+      "category": "NBA",
+      "league": "NBA",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "status": "resting",
+      "contracts": 7,
+      "price_usd": 0.35,
+      "units": 0.25,
+      "ev_per_contract": 0.0631,
+      "model_prob": 0.429,
+      "market_prob": 0.33,
+      "gates_passed": "9/10",
+      "failed_gates": [
+        "AGREEMENT"
+      ]
+    },
+    {
+      "trade_id": 8,
+      "signal_id": 105,
+      "ticker": "KXNBAGAME-26DEC27MILORL-MIL",
+      "side": "yes",
+      "category": "NBA",
+      "league": "NBA",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "status": "resting",
+      "contracts": 9,
+      "price_usd": 0.27,
+      "units": 0.25,
+      "ev_per_contract": 0.0465,
+      "model_prob": 0.3302,
+      "market_prob": 0.24,
+      "gates_passed": "8/10",
+      "failed_gates": [
+        "AGREEMENT",
+        "LIQUIDITY"
+      ]
+    },
+    {
+      "trade_id": 9,
+      "signal_id": 106,
+      "ticker": "KXNBAGAME-26DEC27OKCHOU-OKC",
+      "side": "yes",
+      "category": "NBA",
+      "league": "NBA",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "status": "resting",
+      "contracts": 8,
+      "price_usd": 0.29,
+      "units": 0.25,
+      "ev_per_contract": 0.1197,
+      "model_prob": 0.4241,
+      "market_prob": 0.28,
+      "gates_passed": "8/10",
+      "failed_gates": [
+        "AGREEMENT",
+        "LIQUIDITY"
+      ]
+    },
+    {
+      "trade_id": 10,
+      "signal_id": 110,
+      "ticker": "KXNBAGAME-26DEC28CLEBOS-CLE",
+      "side": "yes",
+      "category": "NBA",
+      "league": "NBA",
+      "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+      "status": "resting",
+      "contracts": 11,
+      "price_usd": 0.21,
+      "units": 0.25,
+      "ev_per_contract": 0.102,
+      "model_prob": 0.3236,
+      "market_prob": 0.19,
+      "gates_passed": "9/10",
+      "failed_gates": [
+        "AGREEMENT"
+      ]
+    }
+  ],
+  "nine_of_ten_players_count": 0,
+  "nine_of_ten_players_sample": [],
+  "parlay_pricing_examples": []
+}
