@@ -681,11 +681,19 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
               f"neutral-venue slate (HCA=0); "
               + ("ratings verified" if ratings_ok else "ratings unverified")
               + ("" if closes is None else f"; closes in {max(0, int(closes - time.time()))}s"))
+    # Explicit probability provenance (audit Priority 1): the independent model
+    # is stored separately from the market-anchored blend in model_prob.
+    p_indep = p_model
+    now_ts = time.time()
     cur = conn.execute(
         "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
-        "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        (time.time(), game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_final, p_market_opp,
-         ask, ev, units, dec["decision"], reason, time.time()))
+        "ev_per_contract,units,decision,decision_reason,created_at,"
+        "p_estimator_a,p_estimator_b,p_indep_model,p_market_implied,p_blend_market_anchored,"
+        "prob_schema,prob_observed_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        (now_ts, game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_final, p_market_opp,
+         ask, ev, units, dec["decision"], reason, now_ts,
+         round(p_a, 6), round(p_b, 6), round(p_indep, 6), p_market_opp,
+         round(p_final, 6), "v2_independent", now_ts))
     sid = cur.lastrowid
     for g in gates:
         conn.execute("INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail) "

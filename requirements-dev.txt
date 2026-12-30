@@ -2,3 +2,4 @@
 # for workflow compatibility — see the note there).
 -r requirements.txt
 ruff>=0.8.0
+pyyaml>=6.0,<7

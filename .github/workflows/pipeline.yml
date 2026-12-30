@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: savehumanity-write       # shared across workflows: one writer at a time
+  group: savehumanity-db-writer
   cancel-in-progress: false
 
 jobs:

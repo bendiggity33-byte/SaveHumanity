@@ -73,24 +73,24 @@ def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
         won = _side_won(t, g, conn=conn)
         if won is None:
             continue
-        contracts = int(t["contracts"] or 0)
-        price = float(t["price_usd"] or 0)
-        # payout: $1/contract if won; cost basis = price*contracts
-        pnl = ((1.0 - price) * contracts) if won else (-price * contracts)
-        outcome = "win" if won else "loss"
-        conn.execute("UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
-                     "exit_reason=? WHERE id=?",
-                     (now_ts, outcome, round(pnl, 2),
-                      f"settled from verified final {g['away_team']} {g['away_score']} @ {g['home_team']} {g['home_score']}",
-                      t["id"]))
-        conn.execute("INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) "
-                     "VALUES(?,?,?,?,?,?)",
-                     (t["id"], game_id, now_ts, g["source"], outcome, round(pnl, 2)))
+        # Net settlement through the shared accounting path (order_accounting):
+        # confirmed exchange fills when present, else the intended order with
+        # a schedule-estimated fee. Never settles twice (status guard + UNIQUE).
+        from .order_accounting import settle_trade_once
+        rec = settle_trade_once(conn, t["id"], won=bool(won), settled_at=now_ts,
+                                outcome_source=f"official_final {g['source']}",
+                                game_id=game_id, verified_source=g["source"])
+        if rec is None:
+            continue
+        outcome = rec["outcome"]
         append_entry(conn, "settlement",
                      {"trade_id": t["id"], "ticker": t["ticker"], "game_id": game_id,
-                      "outcome": outcome, "pnl_usd": round(pnl, 2)}, ts=now_ts)
+                      "outcome": outcome, "pnl_usd": rec["gross_pnl_usd"],
+                      "net_pnl_usd": rec["net_pnl_usd"], "fees_usd": rec["fees_usd"],
+                      "pnl_basis": rec["basis"]}, ts=now_ts)
         settled.append({"trade_id": t["id"], "ticker": t["ticker"], "outcome": outcome,
-                        "pnl_usd": round(pnl, 2)})
+                        "pnl_usd": rec["gross_pnl_usd"], "net_pnl_usd": rec["net_pnl_usd"],
+                        "pnl_basis": rec["basis"]})
     conn.commit()
     return settled
 

@@ -24,7 +24,7 @@ permissions:
   contents: write  # commits only the payload, report, and session log
 
 concurrency:
-  group: category-strategy-shf10f1aa9
+  group: savehumanity-db-writer
   cancel-in-progress: false
 
 jobs:

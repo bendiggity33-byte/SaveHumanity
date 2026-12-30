@@ -23,7 +23,7 @@ permissions:
   contents: write  # commits only data/category_probe/ and the category report
 
 concurrency:
-  group: category-probe-sh41d75d7f
+  group: savehumanity-db-writer
   cancel-in-progress: false
 
 jobs:

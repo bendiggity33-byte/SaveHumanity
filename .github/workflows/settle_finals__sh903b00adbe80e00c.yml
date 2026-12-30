@@ -6,6 +6,9 @@ on:
     - cron: "11 7 * * *"   # daily after US game windows
 permissions:
   contents: write
+concurrency:
+  group: savehumanity-db-writer
+  cancel-in-progress: false
 jobs:
   settle:
     runs-on: ubuntu-latest

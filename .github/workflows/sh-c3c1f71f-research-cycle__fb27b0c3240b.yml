@@ -14,6 +14,9 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: savehumanity-db-writer
+  cancel-in-progress: false
 jobs:
   cycle:
     runs-on: ubuntu-latest
@@ -57,7 +60,7 @@ jobs:
           if git push; then echo "pushed"; else
             for attempt in 1 2 3 4 5; do
               sleep 10
-              git pull --no-rebase --no-edit -X ours origin "${GITHUB_REF_NAME}" || true
+              git pull --no-rebase --no-edit origin "${GITHUB_REF_NAME}" || { git merge --abort 2>/dev/null || true; echo "::error::pull conflict or failure: refusing to overwrite remote data (no ours-strategy merge)"; false; }
               git push && break || echo "push retry $attempt failed"
             done
           fi

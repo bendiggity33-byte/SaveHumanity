@@ -157,19 +157,38 @@ def apply_exit(conn, trade, decision: dict, *, current_held_price: float,
                            status="open")
             return {"trade_id": fresh["id"], "action": "EXIT_FAILED", "rule": decision["rule"],
                     "reason": f"sell failed: {e}; trade left open for retry"}
+    # Realized PnL (session arena/c1b7be9a): use the CONFIRMED entry fill when
+    # the trade has exchange fills (quantity, average price, fee), else the
+    # intended order. Both legs carry fees; the exit fill is not yet confirmed,
+    # so its fee is the published taker schedule and the basis says so.
+    from .order_accounting import (FILL_SOURCE_EXCHANGE, PNL_BASIS_EXCHANGE,
+                                   PNL_BASIS_UNVERIFIED, schedule_taker_fee)
+    verified = (fresh["fill_source"] == FILL_SOURCE_EXCHANGE and fresh["filled_contracts"] is not None)
+    qty = float(fresh["filled_contracts"]) if verified else float(contracts)
+    entry_px = float(fresh["avg_fill_price_usd"]) if verified else entry
+    entry_fee = (float(fresh["fees_usd"]) if verified and fresh["fees_usd"] is not None
+                 else schedule_taker_fee(entry_px, qty))
+    exit_fee = schedule_taker_fee(current_held_price, qty)
     # Held-side convention: realized PnL = (exit - entry) * contracts either side.
-    realized = round((current_held_price - entry) * contracts, 2)
+    realized = round((current_held_price - entry_px) * qty, 2)
+    net = round(realized - entry_fee - exit_fee, 4)
+    basis = PNL_BASIS_EXCHANGE if verified else PNL_BASIS_UNVERIFIED
     now = time.time()
-    conn.execute("UPDATE trades SET status='closed', exit_reason=?, pnl_usd=?, settled_at=? WHERE id=?",
-                 (decision["reason"] + f" [exit_coid={exit_coid}]", realized, now, fresh["id"]))
+    conn.execute("UPDATE trades SET status='closed', exit_reason=?, pnl_usd=?, net_pnl_usd=?, "
+                 "fees_usd=?, pnl_basis=?, lifecycle_state='closed', settled_at=?, exit_order_id=? "
+                 "WHERE id=?",
+                 (decision["reason"] + f" [exit_coid={exit_coid}]", realized, net,
+                  round(entry_fee + exit_fee, 4), basis, now, kalshi_oid, fresh["id"]))
     conn.commit()
     append_entry(conn, "exit", {"trade_id": fresh["id"], "ticker": fresh["ticker"],
                                 "rule": decision["rule"], "exit_price": round(current_held_price, 4),
-                                "entry_price": entry, "contracts": contracts,
-                                "realized_pnl_usd": realized, "client_order_id": exit_coid,
-                                "kalshi_order_id": kalshi_oid}, ts=now)
+                                "entry_price": entry_px, "contracts": qty,
+                                "realized_pnl_usd": realized, "net_pnl_usd": net,
+                                "fees_usd": round(entry_fee + exit_fee, 4), "pnl_basis": basis,
+                                "client_order_id": exit_coid, "kalshi_order_id": kalshi_oid}, ts=now)
     return {"trade_id": fresh["id"], "action": "EXIT", "rule": decision["rule"],
             "exit_price": round(current_held_price, 4), "realized_pnl_usd": realized,
+            "net_pnl_usd": net, "pnl_basis": basis,
             "exit_client_order_id": exit_coid, "kalshi_order_id": kalshi_oid}
 
 
@@ -216,9 +235,6 @@ def refresh_open_order_statuses(conn, *, client=None, mode: str = "seed") -> lis
     except Exception:
         pass  # best-effort; executed-promotion above still stands
 
-    if not exec_by_id and not canc_by_id:
-        return []
-
     now = time.time()
     for t in conn.execute("SELECT * FROM trades WHERE status='resting' AND kalshi_order_id IS NOT NULL").fetchall():
         oid = t["kalshi_order_id"]
@@ -234,6 +250,21 @@ def refresh_open_order_statuses(conn, *, client=None, mode: str = "seed") -> lis
                 (now, f"exchange reported {ex_st} while resting/unfilled", t["id"]))
             changed.append({"trade_id": t["id"], "ticker": t["ticker"],
                             "from": "resting", "to": "canceled", "exchange_status": ex_st})
+    # Confirmed fills (session arena/c1b7be9a): import every fill page idempotently
+    # and reconcile each order-linked trade from stored fills only. A fill
+    # fetch failure never changes trade status; it is logged.
+    try:
+        from .fills_fee_check__sh22b68fa5 import fetch_fills
+        from .order_accounting import import_fills, reconcile_trade
+        fetched = fetch_fills(client)
+        import_fills(conn, fetched, source="kalshi_demo_portfolio_fills")
+        for t in conn.execute("SELECT id, status FROM trades WHERE kalshi_order_id IS NOT NULL").fetchall():
+            reconcile_trade(conn, t["id"])
+        conn.commit()
+    except Exception as e:  # noqa: BLE001 - fill sync must never break the cycle
+        log_limitation(conn, "exits", f"fill sync failed: {e}",
+                       "trades keep their previous fill evidence this cycle",
+                       "check GET /portfolio/fills access from Actions", status="open")
     if changed:
         conn.commit()
         append_entry(conn, "order_status_refresh", {

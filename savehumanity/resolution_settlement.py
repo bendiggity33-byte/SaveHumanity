@@ -108,21 +108,22 @@ def settle_from_resolutions(conn, *, dry_run: bool = True,
         for item in plan:
             if item["action"] != "SETTLE":
                 continue
-            conn.execute(
-                "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
-                "exit_reason=? WHERE id=?",
-                (now_ts, item["outcome"], item["pnl_usd"],
-                 f"settled from Kalshi demo resolution result={item['result']} "
-                 f"(exchange-settled; official-final settlement unchanged)", item["trade_id"]))
-            conn.execute(
-                "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) "
-                "VALUES(?,?,?,?,?,?)",
-                (item["trade_id"], None, now_ts, "kalshi_demo_resolution",
-                 item["outcome"], item["pnl_usd"]))
+            from .order_accounting import settle_trade_once
+            rec = settle_trade_once(
+                conn, item["trade_id"], won=(item["outcome"] == "win"), settled_at=now_ts,
+                outcome_source=f"kalshi_demo_resolution result={item['result']} "
+                               "(exchange-settled; official-final settlement unchanged)",
+                verified_source="kalshi_demo_resolution")
+            if rec is None:
+                continue
+            item["pnl_usd"] = rec["gross_pnl_usd"]
+            item["net_pnl_usd"] = rec["net_pnl_usd"]
+            item["pnl_basis"] = rec["basis"]
             append_entry(conn, "resolution_settlement",
                          {"trade_id": item["trade_id"], "ticker": item["ticker"],
                           "result": item["result"], "outcome": item["outcome"],
-                          "pnl_usd": item["pnl_usd"],
+                          "pnl_usd": item["pnl_usd"], "net_pnl_usd": item["net_pnl_usd"],
+                          "pnl_basis": item["pnl_basis"],
                           "verified_source": "kalshi_demo_resolution"}, ts=now_ts)
             settled.append(item)
         conn.commit()

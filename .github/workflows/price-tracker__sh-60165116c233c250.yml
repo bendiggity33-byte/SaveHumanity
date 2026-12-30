@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: sh-price-tracker
+  group: savehumanity-db-writer
   cancel-in-progress: false
 jobs:
   track:

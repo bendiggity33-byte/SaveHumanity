@@ -9,6 +9,9 @@ on:
     - cron: "23 */2 * * *"
 permissions:
   contents: write
+concurrency:
+  group: savehumanity-db-writer
+  cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest

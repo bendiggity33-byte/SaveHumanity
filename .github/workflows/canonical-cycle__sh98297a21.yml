@@ -37,7 +37,7 @@ permissions:
 # Serialize ALL writers (shared with other canonical workflows) so bot
 # commits never race each other.
 concurrency:
-  group: savehumanity-write
+  group: savehumanity-db-writer
   cancel-in-progress: false
 
 jobs:
@@ -52,8 +52,11 @@ jobs:
       - name: Install deps
         run: pip install --no-cache-dir -r requirements.txt
 
-      - name: Tests (canonical suite, offline)
-        run: python3 -m pytest tests -q 2>&1 | tail -5
+      - name: Tests (canonical suite, offline; failures block publication)
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 -m pytest tests -q 2>&1 | tail -5
 
       - name: Read-only Kalshi DEMO auth check (never trades)
         continue-on-error: true

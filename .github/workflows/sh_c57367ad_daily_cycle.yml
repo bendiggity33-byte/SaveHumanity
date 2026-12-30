@@ -17,7 +17,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: sh-c57367ad-cycle
+  group: savehumanity-db-writer
   cancel-in-progress: false
 jobs:
   cycle:
@@ -61,7 +61,7 @@ jobs:
                   strategies/prereg_sh_c57367ad_sim_edge_1unit.json || true
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "sh_c57367ad cycle $(date -u +%FT%TZ) [demo-only]"
-          git push || { sleep 10; git pull --no-rebase --no-edit -X ours origin "${GITHUB_REF_NAME}" || true; git push; }
+          git push || { sleep 10; git pull --no-rebase --no-edit origin "${GITHUB_REF_NAME}" || { git merge --abort 2>/dev/null || true; echo "::error::pull conflict or failure: refusing to overwrite remote data (no ours-strategy merge)"; false; }; git push; }
       - name: Upload cycle logs
         if: always()
         uses: actions/upload-artifact@v4

@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: sh2622-probe
+  group: savehumanity-db-writer
   cancel-in-progress: false
 
 jobs:

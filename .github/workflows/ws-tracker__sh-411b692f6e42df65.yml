@@ -14,7 +14,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: sh-ws-tracker
+  group: savehumanity-db-writer
   cancel-in-progress: false
 jobs:
   stream:

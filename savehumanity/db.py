@@ -122,7 +122,47 @@ CREATE TABLE IF NOT EXISTS market_resolutions (
   result TEXT NOT NULL, close_time TEXT, settlement_ts TEXT,
   source TEXT DEFAULT 'kalshi_demo', retrieved_at REAL);
 CREATE INDEX IF NOT EXISTS idx_resolutions_result ON market_resolutions(result);
+CREATE TABLE IF NOT EXISTS order_fills (
+  fill_id TEXT PRIMARY KEY, order_id TEXT NOT NULL, ticker TEXT, side TEXT NOT NULL,
+  action TEXT, count REAL NOT NULL, price_usd REAL NOT NULL, yes_price_usd REAL,
+  no_price_usd REAL, fee_usd REAL,
+  is_taker INTEGER, created_time TEXT, source TEXT NOT NULL, source_sha256 TEXT,
+  retrieved_at REAL NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_order_fills_order ON order_fills(order_id);
 """
+
+#: Explicit probability provenance on every signal (session arena/c1b7be9a,
+#: audit Priority 1). ``model_prob`` remains the legacy MARKET-ANCHORED blend;
+#: the independent quantities are stored here so they are never parsed out of
+#: free text. NULL on legacy rows (prob_schema IS NULL).
+SIGNAL_PROBABILITY_COLUMNS: tuple[tuple[str, str], ...] = (
+    ("p_estimator_a", "REAL"),
+    ("p_estimator_b", "REAL"),
+    ("p_indep_model", "REAL"),        # mean(A, B): the independent model output
+    ("p_market_implied", "REAL"),     # 1 - opposite-leg ask at signal time
+    ("p_blend_market_anchored", "REAL"),  # == model_prob on v2 rows (documented as a blend)
+    ("prob_schema", "TEXT"),          # 'v2_independent' on rows written with the columns
+    ("prob_observed_at", "REAL"),     # epoch of the quote + estimator inputs
+)
+
+#: Columns added by session arena/c1b7be9a (order accounting). Additive only;
+#: NULL means "not yet reconciled against exchange fills".
+TRADE_ACCOUNTING_COLUMNS: tuple[tuple[str, str], ...] = (
+    ("filled_contracts", "REAL"),
+    ("avg_fill_price_usd", "REAL"),
+    ("fees_usd", "REAL"),
+    ("net_pnl_usd", "REAL"),
+    ("fill_source", "TEXT"),
+    ("pnl_basis", "TEXT"),
+    ("lifecycle_state", "TEXT"),
+    ("fills_checked_at", "REAL"),
+    ("exit_order_id", "TEXT"),
+    ("exit_filled_contracts", "REAL"),
+    ("avg_exit_price_usd", "REAL"),
+    ("exit_fees_usd", "REAL"),
+    ("exit_fill_source", "TEXT"),
+)
+
 
 
 #: Order statuses that still represent a LIVE position.
@@ -156,6 +196,38 @@ def _migrate(conn) -> None:
     sim_cols = {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}
     if sim_cols and "estimator_c_home_win" not in sim_cols:
         conn.execute("ALTER TABLE simulations ADD COLUMN estimator_c_home_win REAL")
+    fill_cols = {r[1] for r in conn.execute("PRAGMA table_info(order_fills)")}
+    if fill_cols:
+        for name in ("yes_price_usd", "no_price_usd"):
+            if name not in fill_cols:
+                conn.execute(f"ALTER TABLE order_fills ADD COLUMN {name} REAL")
+        # Backfill both quotes from the stored side price (binary complement is exact).
+        conn.execute("UPDATE order_fills SET yes_price_usd = CASE WHEN side='yes' THEN price_usd "
+                     "ELSE 1.0 - price_usd END WHERE yes_price_usd IS NULL")
+        conn.execute("UPDATE order_fills SET no_price_usd = CASE WHEN side='no' THEN price_usd "
+                     "ELSE 1.0 - price_usd END WHERE no_price_usd IS NULL")
+    sig_cols = {r[1] for r in conn.execute("PRAGMA table_info(signals)")}
+    if sig_cols:
+        for name, typ in SIGNAL_PROBABILITY_COLUMNS:
+            if name not in sig_cols:
+                conn.execute(f"ALTER TABLE signals ADD COLUMN {name} {typ}")
+    trade_cols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
+    if trade_cols:
+        for name, typ in TRADE_ACCOUNTING_COLUMNS:
+            if name not in trade_cols:
+                conn.execute(f"ALTER TABLE trades ADD COLUMN {name} {typ}")
+    # At most one settlement row per trade (prevents double-counted P&L).
+    if conn.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='settlements'").fetchone():
+        settle_cols = {r[1] for r in conn.execute("PRAGMA table_info(settlements)")}
+        for name, typ in (("net_pnl_usd", "REAL"), ("fees_usd", "REAL"), ("pnl_basis", "TEXT"),
+                          ("filled_contracts", "REAL"), ("avg_price_usd", "REAL")):
+            if name not in settle_cols:
+                conn.execute(f"ALTER TABLE settlements ADD COLUMN {name} {typ}")
+        dup = conn.execute("SELECT trade_id FROM settlements WHERE trade_id IS NOT NULL "
+                           "GROUP BY trade_id HAVING COUNT(*)>1 LIMIT 1").fetchone()
+        if dup is None:
+            conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS ux_settlements_trade "
+                         "ON settlements(trade_id) WHERE trade_id IS NOT NULL")
 
 
 def connect(db_path: str | Path) -> sqlite3.Connection:

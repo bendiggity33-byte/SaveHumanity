@@ -13,7 +13,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: sh-daily-cycle
+  group: savehumanity-db-writer
   cancel-in-progress: false
 jobs:
   cycle:

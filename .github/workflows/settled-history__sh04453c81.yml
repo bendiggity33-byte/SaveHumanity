@@ -28,7 +28,7 @@ permissions:
   contents: write  # commits only data/settled_history/ and the sh04453c81 reports
 
 concurrency:
-  group: settled-history-sh04453c81
+  group: savehumanity-db-writer
   cancel-in-progress: false
 
 jobs:

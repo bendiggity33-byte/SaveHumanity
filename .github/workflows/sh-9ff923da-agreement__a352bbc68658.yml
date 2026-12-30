@@ -22,7 +22,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: sh-9ff923da-agreement
+  group: savehumanity-db-writer
   cancel-in-progress: false
 
 jobs:

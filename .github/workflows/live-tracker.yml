@@ -15,6 +15,9 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: savehumanity-db-writer
+  cancel-in-progress: false
 jobs:
   poll:
     runs-on: ubuntu-latest

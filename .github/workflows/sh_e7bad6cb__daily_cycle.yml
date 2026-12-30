@@ -11,7 +11,7 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: sh_e7bad6cb-cycle
+  group: savehumanity-db-writer
   cancel-in-progress: false
 jobs:
   cycle:

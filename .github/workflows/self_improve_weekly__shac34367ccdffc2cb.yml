@@ -6,6 +6,9 @@ on:
     - cron: "41 8 * * 1"
 permissions:
   contents: write
+concurrency:
+  group: savehumanity-db-writer
+  cancel-in-progress: false
 jobs:
   improve:
     runs-on: ubuntu-latest

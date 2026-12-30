@@ -2,12 +2,12 @@
   "report": "ROI_ANALYSIS",
   "generator": "savehumanity.roi_rank__sh6cae3694",
   "spec_note": "content-addressed; --check recomputes from the committed databases and compares payload_sha256",
-  "ran_at_epoch": 1798612734.5566664,
-  "ran_at_iso": "2026-12-30T06:38:54Z",
+  "ran_at_epoch": 1798613945.2165084,
+  "ran_at_iso": "2026-12-30T06:59:05Z",
   "fee_rate_assumed": 0.07,
   "fee_label": "ASSUMED (price*(1-price) per contract); not verified vs live fee schedule",
   "db_path": "data/savehumanity.db",
-  "db_sha256": "a831d04885894e46a8997da6d400a35683bbedbdf9dbcc4332b1bb5a6da47d29",
+  "db_sha256": "ecc606359800ee94a8cf127616ff82802669f185ede769ee51b9181f43d71dfa",
   "finals_path": "data/savehumanity.sqlite3",
   "finals_sha256": "3e615ec06fdd1c24683325e9d36b37bccba3344ef8352f240e9738121afff3c9",
   "sources": [
@@ -26,8 +26,8 @@
   "headline": {
     "recorded_trades_n": 5,
     "recorded_cost_usd": 14.71,
-    "recorded_pnl_usd": 5.95,
-    "recorded_roi_pct": 40.45,
+    "recorded_pnl_usd": 7.2,
+    "recorded_roi_pct": 48.95,
     "hold_to_settlement_n": 12,
     "hold_to_settlement_wins": 5,
     "hold_to_settlement_net_usd": 8.52,
@@ -1739,7 +1739,7 @@
       "price_usd": 0.02,
       "status": "closed",
       "strategy_id": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
-      "recorded_pnl_usd": -1.25,
+      "recorded_pnl_usd": 0.0,
       "placed_at": 1798245921.483585,
       "placed_day": "2026-12-26",
       "hold_net_usd": -2.67,
@@ -2192,5 +2192,5 @@
       "hold_status": "unresolved_no_evidence"
     }
   ],
-  "payload_sha256": "769524af201affa8551b81f9a0cca6775748219512b2427e61a699288b93207e"
+  "payload_sha256": "64c5f0ca7ac1eb3258ee32389c533f5516f25ecadc3008b611ffe020f25eb80f"
 }
