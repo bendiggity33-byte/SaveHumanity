@@ -31,13 +31,33 @@ MARGIN_SD = {"NBA": 12.0, "NFL": 13.5, "NCAA Football": 17.0,
              # before treating any NHL/EPL projection as calibrated.
              # Soccer caveat: binary estimators ignore draw mass (see
              # sports_coverage); these SDs serve research projections only.
-             "NHL": 2.9, "EPL": 1.9}
+             "NHL": 2.9, "EPL": 1.9,
+             # Soccer aliases (session arena/ff526c15, 2026-12-30): every soccer
+             # league that kalshi_markets.LEAGUE_PREFIXES labels would otherwise
+             # inherit the 12.0 basketball fallback — the same silent-squash
+             # class the NHL/EPL entries exist to prevent. Same VERIFY status
+             # and the same caveat: the binary margin estimator ignores draw
+             # mass for three-way soccer; these SDs serve research projections.
+             "La Liga": 1.9, "Serie A": 1.9, "Serie B": 1.9, "Serie C": 1.9,
+             "Bundesliga": 1.9, "Liga MX": 1.9, "Saudi Pro League": 1.9,
+             "UAE Pro League": 1.9, "Israeli Premier League": 1.9, "EFL": 1.9,
+             "Scottish Premiership": 1.9, "Thai League 1": 1.9, "Botola": 1.9,
+             "A-League": 1.9, "Liga Profesional Argentina": 1.9,
+             "Liga Portugal": 1.9}
 # Pythagorean exponents (literature values; flagged VERIFY in limitations log).
 PYTH_EXPONENT = {"NBA": 13.91, "NFL": 2.37, "NCAA Football": 2.36,
                  "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0,
                  # Expansion (arena/145520e3): goal-based exponents,
                  # literature-scale, flagged VERIFY as above.
-                 "NHL": 2.37, "EPL": 1.9}
+                 "NHL": 2.37, "EPL": 1.9,
+                 # Soccer aliases (session arena/ff526c15) — goal-based
+                 # exponents, same VERIFY status as the EPL entry above.
+                 "La Liga": 1.9, "Serie A": 1.9, "Serie B": 1.9, "Serie C": 1.9,
+                 "Bundesliga": 1.9, "Liga MX": 1.9, "Saudi Pro League": 1.9,
+                 "UAE Pro League": 1.9, "Israeli Premier League": 1.9, "EFL": 1.9,
+                 "Scottish Premiership": 1.9, "Thai League 1": 1.9, "Botola": 1.9,
+                 "A-League": 1.9, "Liga Profesional Argentina": 1.9,
+                 "Liga Portugal": 1.9}
 INJURY_MINUTES_FACTOR = {"OUT": 0.0, "DOUBTFUL": 0.25, "QUESTIONABLE": 0.70,
                          "PROBABLE": 0.95, "ACTIVE": 1.0, "": 1.0}
 

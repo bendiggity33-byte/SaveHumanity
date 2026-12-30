@@ -51,6 +51,13 @@ LEAGUE_PREFIXES = {
     "KXBOXING": "Boxing",
     "KXPGATOUR": "PGA Tour",
     "KXPREMMATCH": "Premiership Rugby",
+    # Session arena/ff526c15 (2026-12-30), every prefix DB-verified:
+    # KXSIXKINGSMATCH 2 rows / 1 event, title "Alexander Zverev wins";
+    # KXWODIMATCH 2 rows / 1 event, title "Chhattisgarh Women wins" (women's
+    # ODI). KXISRNLGAME ("Bnei Yehuda wins", 15 rows / 5 events) is NOT
+    # labelled: its league (Israeli National/Premier?) is unverified.
+    "KXSIXKINGSMATCH": "Tennis",
+    "KXWODIMATCH": "Cricket",
 }
 
 
