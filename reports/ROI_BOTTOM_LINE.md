@@ -1,17 +1,17 @@
 # ROI — bottom line
 
-Across 63 signals with a verified outcome, one contract each held to settlement lost **$1.65** on **$32.65** staked — ROI **-5.1%** (win rate 49.2%, p=0.653766). No strategy has both ≥30 settled signals and a positive, statistically significant ROI — so there is no defensible "best strategy" yet, only directional hints ranked below. 160 more signal(s) are pending settlement and will enter this ranking automatically.
+Across 141 signals with a verified outcome, one contract each held to settlement lost **$3.93** on **$73.93** staked — ROI **-5.3%** (win rate 49.6%, p=0.433432). No strategy has both ≥30 settled signals and a positive, statistically significant ROI — so there is no defensible "best strategy" yet, only directional hints ranked below. 82 more signal(s) are pending settlement and will enter this ranking automatically.
 
 | Resolved | Pending | Excluded (synth/lookahead/bad) | Net P&L | Staked | ROI | p | Verdict |
 |---|---|---|---|---|---|---|---|
-| 63 | 160 | 128/0/0 | $-1.65 | $32.65 | -5.1% | 0.654 | DIRECTIONAL (small n, negative) |
+| 141 | 82 | 128/0/0 | $-3.93 | $73.93 | -5.3% | 0.433 | DIRECTIONAL (small n, negative) |
 
 ## Strategies by ROI
 
 | # | Strategy | n | ROI | Verdict |
 |---|---|---|---|---|
-| 1 | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 59 | -5.1% | RANKED (not significant) |
-| 2 | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 4 | -3.7% | NO EVIDENCE |
+| 1 | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 52 | -4.2% | RANKED (not significant) |
+| 2 | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 89 | -5.9% | RANKED (not significant) |
 
 ## Best individual signals (per-dollar ROI)
 
@@ -25,8 +25,8 @@ Across 63 signals with a verified outcome, one contract each held to settlement 
 
 ## The single most important next step
 
-**sample_is_the_constraint** — 160 signals are pending versus 63 resolved; coverage is 28.25% of the scoreable universe.  
-_Proposed:_ Run the resolution backfill on a schedule (it is read-only) and do not tune thresholds until resolved n at least doubles — tuning at this n is overfitting. (structural, nothing changed)
+**untested_gate** — `concentration` passed on every resolved signal, so its ROI contribution is unmeasured.  
+_Proposed:_ Log the gate's raw value alongside its pass/fail so a future run can test the threshold, rather than assuming it protects anything. (structural, nothing changed)
 
 ## Verify it yourself
 
@@ -35,4 +35,4 @@ python3 -m savehumanity.signal_roi --verify        # RECOMPUTES and compares
 python3 -m savehumanity.signal_roi --explain <id>  # trace one row by hand
 ```
 
-_Full method, every table and the exclusions: `reports/SIGNAL_ROI_RANKING.md`. Result fingerprint `0a4e9814f1051f80…`. Rule: 1 contract at the recorded price, held to verified settlement, net of the published taker fee._
+_Full method, every table and the exclusions: `reports/SIGNAL_ROI_RANKING.md`. Result fingerprint `e53a2d9daaf56f87…`. Rule: 1 contract at the recorded price, held to verified settlement, net of the published taker fee._
