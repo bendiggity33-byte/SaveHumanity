@@ -39,7 +39,10 @@ jobs:
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
           # Demo-only live placement. Remove/override to force dry-run.
           KALSHI_TRADING_ENABLED: "1"
+        # pipefail so the tee below cannot mask a nonzero pipeline exit (P4:
+        # shell pipelines must never hide failures).
         run: |
+          set -o pipefail
           ARGS=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
           python3 src/run_pipeline_sh2e0bb46dd28ff7bf0.py $ARGS | tee cycle.log
@@ -49,15 +52,18 @@ jobs:
         run: |
           git config user.name "sh2-automation[bot]"
           git config user.email "sh2-automation@users.noreply.github.com"
-          git add data reports docs strategies SUPREME_MASTER_RESEARCH_LINKS.md || true
+          git add data reports docs strategies SUPREME_MASTER_RESEARCH_LINKS.md
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "SH2 cycle $(date -u +%FT%TZ): ledger/ticks/report/dashboard [demo-only]"
           if git push; then echo "pushed"; else
             for attempt in 1 2 3 4 5; do
               sleep 10
               git pull --no-rebase --no-edit origin "${GITHUB_REF_NAME}"  # ours-strategy conflict shortcut removed (arena/0b42067a): conflicts fail loudly
-              git push && break || echo "push retry $attempt failed"
+              if git push; then echo "pushed (attempt $attempt)"; exit 0; fi
+              echo "push retry $attempt failed"
             done
+            echo "::error::SH2 cycle artifacts could not be pushed after 5 attempts; the cycle data exists only in this run's uploaded log — investigate before the next cycle"
+            exit 1
           fi
       - name: Upload cycle log
         if: always()

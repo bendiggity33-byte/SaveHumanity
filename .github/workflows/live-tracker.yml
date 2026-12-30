@@ -37,10 +37,17 @@ jobs:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
           KALSHI_DEMO_LIVE: "0"
-        run: python3 -m savehumanity_534a81c9.pipeline --mode live --tickers ${{ vars.TRACKED_TICKERS }} --branch ${{ github.ref_name }}
+        # Empty/missing TRACKED_TICKERS is valid input: the pipeline falls
+        # back to discover_tickers() and must never issue invalid API
+        # requests for empty input (regression: 2026-12-30 null-pnl crash +
+        # empty-tickers handling; see tests/test_live_tracker_pnl_guard.py).
+        run: |
+          TICKERS="${{ vars.TRACKED_TICKERS }}"
+          python3 -m savehumanity_534a81c9.pipeline --mode live --tickers $TICKERS --branch ${{ github.ref_name }}
       - name: Commit refreshed tracking data and reports
         run: |
           git config user.name "savehumanity-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add data docs reports strategies_prereg SUPREME_MASTER_RESEARCH_LINKS.md || true
+          mkdir -p data docs reports strategies_prereg
+          git add data docs reports strategies_prereg SUPREME_MASTER_RESEARCH_LINKS.md
           if git diff --cached --quiet; then echo "No changes"; else git commit -m "live-tracker: price-time ticks refresh [skip ci]" && git push; fi
