@@ -85,7 +85,8 @@ CREATE TABLE IF NOT EXISTS trades (
   strategy_id TEXT, category TEXT, league TEXT,
   status TEXT, entry_reason TEXT, exit_reason TEXT,
   placed_at REAL, settled_at REAL, outcome TEXT, pnl_usd REAL,
-  kalshi_order_id TEXT, source TEXT DEFAULT 'kalshi_demo');
+  kalshi_order_id TEXT, source TEXT DEFAULT 'kalshi_demo',
+  filled_contracts REAL, avg_fill_price_usd REAL, entry_fee_usd REAL);
 CREATE TABLE IF NOT EXISTS ledger (
   seq INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL NOT NULL, kind TEXT NOT NULL,
   payload TEXT NOT NULL, prev_hash TEXT NOT NULL, entry_hash TEXT NOT NULL UNIQUE);
@@ -140,7 +141,9 @@ OPEN_TRADE_STATUSES: tuple[str, ...] = (
     "pending", "accepted", "open", "resting", "matched", "executed",
     "filled", "placed", "placed_local",
 )
-CLOSED_TRADE_STATUSES: tuple[str, ...] = ("closed", "settled", "cancelled", "rejected", "expired")
+#: 'canceled' (US spelling, written by exits.refresh_open_order_statuses
+#: historically) is the same terminal state as 'cancelled'; both are closed.
+CLOSED_TRADE_STATUSES: tuple[str, ...] = ("closed", "settled", "cancelled", "canceled", "rejected", "expired")
 
 
 def open_status_sql(column: str = "status") -> str:
@@ -156,6 +159,107 @@ def _migrate(conn) -> None:
     sim_cols = {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}
     if sim_cols and "estimator_c_home_win" not in sim_cols:
         conn.execute("ALTER TABLE simulations ADD COLUMN estimator_c_home_win REAL")
+    # Order-lifecycle columns (Priority 1, session arena/3cc2740c): the
+    # ORDERED quantity stays in `contracts`; the exchange-confirmed FILLED
+    # quantity, its average price and the estimated entry fee live here.
+    # NULL means "not recorded" (legacy rows) — order_lifecycle then falls
+    # back to status inference and says so in its basis field.
+    trade_cols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
+    if trade_cols:
+        for col, decl in (("filled_contracts", "REAL"),
+                          ("avg_fill_price_usd", "REAL"),
+                          ("entry_fee_usd", "REAL")):
+            if col not in trade_cols:
+                conn.execute(f"ALTER TABLE trades ADD COLUMN {col} {decl}")
+    # Duplicate-settlement guard (Priority 1): at most one settlements row
+    # per trade. ONLY created when the existing data has no duplicates —
+    # a dirty DB keeps working (the atomic claim in the settlers still
+    # prevents new dupes) and the limitation is logged for cleanup.
+    try:
+        dupes = conn.execute(
+            "SELECT COUNT(*) FROM (SELECT trade_id FROM settlements "
+            "WHERE trade_id IS NOT NULL GROUP BY trade_id HAVING COUNT(*) > 1)"
+        ).fetchone()[0]
+    except Exception:
+        dupes = 0
+    if not dupes:
+        conn.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_settlements_trade_unique "
+            "ON settlements(trade_id)")
+    else:
+        try:
+            conn.execute(
+                "INSERT INTO limitations_log(ts,area,issue,impact,workaround,status) "
+                "VALUES(?,?,?,?,?,?)",
+                (time.time(), "settlement",
+                 f"{dupes} trade_id(s) have duplicate settlements rows; "
+                 "unique index NOT created",
+                 "SUM(settlements.pnl_usd) can double-count until cleaned",
+                 "dedupe settlements by trade_id keeping the first row, then restart",
+                 "open"))
+        except Exception:
+            pass
+
+
+def checkpoint_db(db_path: str | Path, dest_path: str | Path) -> dict:
+    """Write a verified point-in-time backup of a SaveHumanity DB.
+
+    Priority-3 recovery primitive: scheduled writers commit the live DB
+    back to git, so an operator checkpoint (before a settle run, a schema
+    migration, or a workflow change) must be a consistent copy, not a raw
+    file copy taken mid-transaction. Uses SQLite's online backup API into a
+    fresh file, then verifies the copy: row counts of the core tables must
+    match the source, and the hash-chained ledger must verify in the copy.
+    Returns paths/hashes/counts; raises on any mismatch (a checkpoint that
+    cannot be verified is not a checkpoint)."""
+    src = Path(db_path)
+    dst = Path(dest_path)
+    if not src.exists():
+        raise FileNotFoundError(f"checkpoint source missing: {src}")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.resolve() == src.resolve():
+        raise ValueError("checkpoint destination must differ from the source DB")
+    src_conn = sqlite3.connect(str(src))
+    try:
+        dst_conn = sqlite3.connect(str(dst))
+        try:
+            src_conn.backup(dst_conn)
+        finally:
+            dst_conn.close()
+    finally:
+        src_conn.close()
+    # Verify the copy against the source, table by table.
+    def _counts(path):
+        c = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+        try:
+            out = {}
+            for tbl in ("trades", "signals", "settlements", "ledger"):
+                try:
+                    out[tbl] = c.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()[0]
+                except sqlite3.Error:
+                    out[tbl] = None
+            return out
+        finally:
+            c.close()
+    expected, actual = _counts(src), _counts(dst)
+    mismatched = {k: (expected.get(k), actual.get(k)) for k in expected
+                  if expected.get(k) != actual.get(k)}
+    if mismatched:
+        raise RuntimeError(f"checkpoint verification failed (row counts): {mismatched}")
+    chain = {"ok": True, "entries": actual.get("ledger") or 0}
+    if actual.get("ledger"):
+        from .ledger import verify_chain
+        c = sqlite3.connect(f"file:{dst}?mode=ro", uri=True)
+        c.row_factory = sqlite3.Row
+        try:
+            chain = verify_chain(c)
+        finally:
+            c.close()
+        if not chain["ok"]:
+            raise RuntimeError(f"checkpoint ledger chain broken: {chain}")
+    return {"source": str(src), "checkpoint": str(dst),
+            "source_sha256": sha256_file(src), "checkpoint_sha256": sha256_file(dst),
+            "row_counts": actual, "ledger_verify": chain}
 
 
 def connect(db_path: str | Path) -> sqlite3.Connection:
