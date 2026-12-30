@@ -1,9 +1,9 @@
 {
-  "generated_at": 1798648968.5730026,
+  "generated_at": 1798663283.3168957,
   "evaluations": [
     {
       "event_id": "SEED-NBA-0001",
-      "evaluated_at": 1798648968.3902915,
+      "evaluated_at": 1798663282.5742803,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -85,7 +85,7 @@
     },
     {
       "event_id": "SEED-NBA-0002",
-      "evaluated_at": 1798648968.4003096,
+      "evaluated_at": 1798663282.5868032,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -167,7 +167,7 @@
     },
     {
       "event_id": "SEED-NBA-0003",
-      "evaluated_at": 1798648968.409901,
+      "evaluated_at": 1798663282.5990982,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -178,7 +178,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0056 n=6000",
+          "evidence": "SE=0.0057 n=6000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -249,7 +249,7 @@
     },
     {
       "event_id": "SEED-NBA-0004",
-      "evaluated_at": 1798648968.4194758,
+      "evaluated_at": 1798663282.6113644,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -331,7 +331,7 @@
     },
     {
       "event_id": "SEED-NFL-1001",
-      "evaluated_at": 1798648968.4292285,
+      "evaluated_at": 1798663282.6243625,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -413,7 +413,7 @@
     },
     {
       "event_id": "SEED-NFL-1002",
-      "evaluated_at": 1798648968.438996,
+      "evaluated_at": 1798663282.6374772,
       "gates": [
         {
           "gate": "data_freshness_provenance",
