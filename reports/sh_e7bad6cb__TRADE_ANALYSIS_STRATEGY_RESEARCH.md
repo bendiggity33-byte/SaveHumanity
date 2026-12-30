@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh_e7bad6cb deep-analysis cycle
 
-Generated 2026-12-30T10:57:20.945511+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': False, 'error': 'HTTPError: HTTP Error 410: Gone'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
+Generated 2026-12-30T20:54:34.034511+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': False, 'error': 'HTTPError: HTTP Error 410: Gone'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
 
 ## Coverage (honest denominators)
 | artifact | n |
@@ -8,14 +8,14 @@ Generated 2026-12-30T10:57:20.945511+00:00 · demo only · live-refresh probe: K
 | live_gate_evals | 6 |
 | sim_results | 6 |
 | backtest_evals | 26 |
-| ledger_records | 62 |
+| ledger_records | 63 |
 | live_trades | 22 |
-| live_settled | 18 |
+| live_settled | 19 |
 | backtest_trades | 12 |
-| finals_rows | 123 |
+| finals_rows | 124 |
 | jump_events | 468 |
 
-Ledger chain audit: {'ok': True, 'records': 62, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 209.02, 'realized_pnl_usd': -12.87, 'open_positions': 4, 'win_rate': 0.2778, 'order_mode': 'demo_api'}
+Ledger chain audit: {'ok': True, 'records': 63, 'linkage_breaks': [], 'method': 'prev_hash continuity in file order (full re-hash in savehumanity.ledger)'} · Portfolio snapshot: {'bankroll': 116.76, 'realized_pnl_usd': -15.04, 'open_positions': 3, 'win_rate': 0.2632, 'order_mode': 'demo_api'}
 
 ## Best performing trades (settled, ranked)
 | rank | game | league | ticker | PnL $ | won | gates |
@@ -28,23 +28,24 @@ Ledger chain audit: {'ok': True, 'records': 62, 'linkage_breaks': [], 'method': 
 | 6 | ESPN-401910197 | NBA | KXNBAGAME-26DEC27CHAMIA-MIA | -1.21 | False | 8 |
 | 7 | ESPN-401873153 | NFL | KXNFLGAME-26DEC27SFKC-SF | -1.6 | False | 8 |
 | 8 | ESPN-401873152 | NFL | KXNFLGAME-26DEC27TENLV-TEN | -2.12 | False | 9 |
-| 9 | ESPN-401910189 | NBA | KXNBAGAME-26DEC26INDUTA-UTA | -2.17 | False | 8 |
-| 10 | ESPN-401874419 | NCAA_FOOTBALL | KXNCAAFGAME-26DEC26ILLUNC-UNC | -2.17 | False | 8 |
-| 11 | ESPN-401873150 | NFL | KXNFLGAME-26DEC27LACMIA-MIA | -2.27 | False | 9 |
-| 12 | ESPN-401874418 | NCAA_FOOTBALL | KXNCAAFGAME-26DEC26JMUPITT-PITT | -2.28 | False | 9 |
-| 13 | ESPN-401874423 | NCAA_FOOTBALL | KXNCAAFGAME-26DEC28ARMYVT-VT | -2.32 | False | 8 |
-| 14 | ESPN-401873145 | NFL | KXNFLGAME-26DEC26CININD-IND | -2.36 | False | 9 |
-| 15 | ESPN-401873149 | NFL | KXNFLGAME-26DEC27CLEBAL-CLE | -2.37 | False | 9 |
-| 16 | ESPN-401873142 | NFL | KXNFLGAME-26DEC25BUFDEN-DEN | -2.39 | False | 9 |
-| 17 | ESPN-401873144 | NFL | KXNFLGAME-26DEC27CARPIT-PIT | -2.43 | False | 9 |
-| 18 | ESPN-401915453 | NCAA_FOOTBALL | KXNCAAFGAME-26DEC28DUKEARIZ-DUKE | -9.57 | False | 10 |
+| 9 | ESPN-401874427 | NCAA_FOOTBALL | KXNCAAFGAME-26DEC30LOUAUB-LOU | -2.17 | False | 9 |
+| 10 | ESPN-401910189 | NBA | KXNBAGAME-26DEC26INDUTA-UTA | -2.17 | False | 8 |
+| 11 | ESPN-401874419 | NCAA_FOOTBALL | KXNCAAFGAME-26DEC26ILLUNC-UNC | -2.17 | False | 8 |
+| 12 | ESPN-401873150 | NFL | KXNFLGAME-26DEC27LACMIA-MIA | -2.27 | False | 9 |
+| 13 | ESPN-401874418 | NCAA_FOOTBALL | KXNCAAFGAME-26DEC26JMUPITT-PITT | -2.28 | False | 9 |
+| 14 | ESPN-401874423 | NCAA_FOOTBALL | KXNCAAFGAME-26DEC28ARMYVT-VT | -2.32 | False | 8 |
+| 15 | ESPN-401873145 | NFL | KXNFLGAME-26DEC26CININD-IND | -2.36 | False | 9 |
+| 16 | ESPN-401873149 | NFL | KXNFLGAME-26DEC27CLEBAL-CLE | -2.37 | False | 9 |
+| 17 | ESPN-401873142 | NFL | KXNFLGAME-26DEC25BUFDEN-DEN | -2.39 | False | 9 |
+| 18 | ESPN-401873144 | NFL | KXNFLGAME-26DEC27CARPIT-PIT | -2.43 | False | 9 |
+| 19 | ESPN-401915453 | NCAA_FOOTBALL | KXNCAAFGAME-26DEC28DUKEARIZ-DUKE | -9.57 | False | 10 |
 
 ## ROI ranking by league × event type (live settled)
 | league | event_type | n | PnL $ | ROI/1u stake | maxDD $ | win% |
 |---|---|---|---|---|---|---|
 | NBA | sports_full_game | 5 | 18.3 | 0.366 | 2.17 | 0.6 |
 | NFL | sports_full_game | 9 | -14.83 | -0.1648 | 14.83 | 0.2222 |
-| NCAA_FOOTBALL | sports_full_game | 4 | -16.34 | -0.4085 | 16.34 | 0.0 |
+| NCAA_FOOTBALL | sports_full_game | 5 | -18.51 | -0.3702 | 18.51 | 0.0 |
 
 ## ROI ranking by league × event type (backtest replay — labelled, not live)
 | league | event_type | n | PnL $ | ROI/1u stake | maxDD $ | win% |
@@ -57,7 +58,7 @@ Coverage: {'settled_with_prob': 12, 'live': 0, 'replay': 12}
 - model: {'n': 12, 'brier': 0.2172, 'log_loss': 0.6254}
 - market: {'n': 12, 'brier': 0.2332, 'log_loss': 0.658}
 - disagreement on live slate: {'n': 6, 'mean': 0.0793, 'median': 0.0657, 'frac_over_0.10_gate': 0.3333, 'corr_disagreement_vs_abs_blend_minus_market': -0.8311}
-- estimator means: {'A': 0.6461, 'B': 0.5689, 'mc_se_mean': 0.006213}
+- estimator means: {'A': 0.6461, 'B': 0.5689, 'mc_se_mean': 0.006205}
 
 ## Gate ablation (10 gates; trade allowed at >=75% = 8/10)
 | gate | n | pass_rate | win%|pass | win%|fail | n_outcome_joined |
@@ -77,31 +78,31 @@ Live gate evaluations lack joined official outcomes for most events; win-rate co
 
 ## 1-unit confidence staking standardization
 {
-  "n_usable": 30,
+  "n_usable": 31,
   "unit_usd": 10.0,
   "flat_1unit": {
-    "n": 30,
-    "pnl_usd": 54.92,
-    "max_drawdown_usd": 100.0,
-    "win_rate": 0.4667,
-    "roi_on_flat_stake": 0.1831
+    "n": 31,
+    "pnl_usd": 44.92,
+    "max_drawdown_usd": 110.0,
+    "win_rate": 0.4516,
+    "roi_on_flat_stake": 0.1449
   },
   "tiered_confidence": {
-    "n": 30,
-    "pnl_usd": 37.72,
-    "max_drawdown_usd": 25.0,
-    "win_rate": 0.4667,
-    "roi_on_flat_stake": 0.1257
+    "n": 31,
+    "pnl_usd": 35.22,
+    "max_drawdown_usd": 27.5,
+    "win_rate": 0.4516,
+    "roi_on_flat_stake": 0.1136
   },
   "quarter_kelly_capped_1unit": {
-    "n": 30,
+    "n": 31,
     "pnl_usd": 5.24,
     "max_drawdown_usd": 2.31,
-    "win_rate": 0.2333,
-    "roi_on_flat_stake": 0.0175
+    "win_rate": 0.2258,
+    "roi_on_flat_stake": 0.0169
   },
   "best_system": "flat_1unit",
-  "recommendation": "Standardized staking: 1 unit = $10 (1% bankroll), max 1.0 unit/event. On n=30 usable settled/replay trades, 'flat_1unit' has the highest PnL ($54.92, maxDD $100.0); tiered confidence placement (PnL $37.72, maxDD $25.0) halves drawdown. Adopt: flat-to-tiered 1-unit system \u2014 1.0u only when disagreement<=0.03 & EV>=0.05, 0.5u when <=0.08 & EV>=0.02, else 0.25u; Kelly fraction capped at 1 unit. Re-rank once live settled n>=100 (replay n is small; treat as provisional)."
+  "recommendation": "Standardized staking: 1 unit = $10 (1% bankroll), max 1.0 unit/event. On n=31 usable settled/replay trades, 'flat_1unit' has the highest PnL ($44.92, maxDD $110.0); tiered confidence placement (PnL $35.22, maxDD $27.5) halves drawdown. Adopt: flat-to-tiered 1-unit system \u2014 1.0u only when disagreement<=0.03 & EV>=0.05, 0.5u when <=0.08 & EV>=0.02, else 0.25u; Kelly fraction capped at 1 unit. Re-rank once live settled n>=100 (replay n is small; treat as provisional)."
 }
 
 ## Time ↔ price (REAL Kalshi demo ticks, Actions-collected)
@@ -175,10 +176,10 @@ Jump events on file: 468 (see data/hca571eda900__jump_events.json)
 - Decision: 8/10 gates passed (80% vs required 75%); disagreement=0.011, EV=-0.050, luck_z=+1.67
 - Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: 2026-12-28T23:08:45Z via espn · demo_simulated=False
 
-### ESPN-401874427 · NCAA_FOOTBALL · KXNCAAFGAME-26DEC30LOUAUB-LOU · price $0.31 · model None · gates 9/10 · Low · contracts 7 · outcome open · PnL None
+### ESPN-401874427 · NCAA_FOOTBALL · KXNCAAFGAME-26DEC30LOUAUB-LOU · price $0.31 · model None · gates 9/10 · Low · contracts 7 · outcome no · PnL -2.17
 - Entry: Buy YES on LOU at $0.31: model 0.496 (home 0.504) vs market 0.325 after fees (EV +0.171); estimators A=0.409 B=0.599, disagreement 0.190; luck_z +1.85; 0.25 unit (Low confidence); pick hash 722922f3285c290b published before tip.
 - Decision: 9/10 gates passed (90% vs required 75%); disagreement=0.190, EV=+0.171, luck_z=+1.85
-- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: None · demo_simulated=False
+- Exit plan/recorded: Hold to resolution; settle from official final score feed. · settlement stamp: 2026-12-30T20:41:19Z via espn · demo_simulated=False
 
 ### ESPN-401874429 · NCAA_FOOTBALL · KXNCAAFGAME-26DEC31FLANEB-NEB · price $0.42 · model None · gates 8/10 · Low · contracts 5 · outcome open · PnL None
 - Entry: Buy YES on NEB at $0.42: model 0.610 (home 0.610) vs market 0.437 after fees (EV +0.173); estimators A=0.761 B=0.458, disagreement 0.302; luck_z +1.72; 0.25 unit (Low confidence); pick hash e389c83b2143e6c8 published before tip.
