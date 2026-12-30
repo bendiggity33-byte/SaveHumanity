@@ -67,10 +67,14 @@ def test_status_lists_are_disjoint_and_complete():
     assert open_status_sql().count("?") == len(OPEN_TRADE_STATUSES)
 
 
-@pytest.mark.parametrize("status", LIVE_STATUSES)
-def test_accepted_and_siblings_are_settled_and_counted(conn, status):
-    if status == "placed_local":
-        pytest.skip("placed_local = never sent to Kalshi; covered by test_unsent_position_never_settles (issue #109)")
+FILLED_LIKE_STATUSES = ["executed", "filled"]
+UNFILLED_LIVE_STATUSES = ["pending", "accepted", "open", "resting", "matched", "placed"]
+
+
+@pytest.mark.parametrize("status", FILLED_LIKE_STATUSES)
+def test_filled_positions_are_settled_and_counted(conn, status):
+    # Corrected semantics (Priority 1): only CONFIRMED-FILLED positions
+    # settle. executed/filled legacy statuses carry that confirmation.
     tid = _setup(conn, status)
     assert _open_exposure(conn, Config()) == pytest.approx(10 * 0.60 / 1000.0), \
         "an unclosed position must count toward exposure before it settles"
@@ -84,6 +88,19 @@ def test_accepted_and_siblings_are_settled_and_counted(conn, status):
     assert settle_ready_trades(conn) == []
 
 
+@pytest.mark.parametrize("status", UNFILLED_LIVE_STATUSES)
+def test_unfilled_orders_never_settle(conn, status):
+    # Priority 1 regression: accepted/submitted != executed. An order
+    # with zero confirmed fills holds no contracts, so settlement must
+    # book zero P&L and leave the row open (exposure still counts it,
+    # since it may fill before close).
+    tid = _setup(conn, status)
+    assert _open_exposure(conn, Config()) == pytest.approx(10 * 0.60 / 1000.0)
+    assert settle_ready_trades(conn) == [], f"unfilled status {status} must never settle"
+    row = conn.execute("SELECT status,outcome,pnl_usd FROM trades WHERE id=?", (tid,)).fetchone()
+    assert row["status"] == status and row["outcome"] is None and row["pnl_usd"] is None
+
+
 @pytest.mark.parametrize("status", ["settled", "closed", "cancelled", "rejected", "expired"])
 def test_terminal_statuses_are_never_resurrected(conn, status):
     tid = _setup(conn, status)
@@ -94,20 +111,22 @@ def test_terminal_statuses_are_never_resurrected(conn, status):
     assert evaluate_open_exits(conn, Config(), client=None, mode="live") == []
 
 
-def test_exit_engine_acts_on_an_accepted_position(conn):
-    """Hard stop: held-side price <= 50% of entry must fire even when the
-    exchange only ever answered 'accepted'."""
+def test_exit_engine_defers_unfilled_accepted_position_in_live(conn):
+    """Corrected semantics (Priority 1): 'accepted' is not a position.
+    A hard-stop signal on an unfilled order must DEFER the sell (there
+    is nothing to sell), not book a local realized exit — especially
+    with no exchange client in live mode."""
     tid = _setup(conn, "accepted", gstatus="scheduled", verified=0, yes_ask=0.25)
     out = evaluate_open_exits(conn, Config(), client=None, mode="live")
     reasons = [o for o in out if o.get("trade_id") == tid]
-    assert reasons, f"accepted position skipped by the exiter: {out}"
-    row = conn.execute("SELECT status,exit_reason FROM trades WHERE id=?", (tid,)).fetchone()
-    assert row["status"] == "closed"
-    assert row["exit_reason"]
+    assert reasons and reasons[0]["action"] == "EXIT_DEFERRED_UNFILLED", \
+        f"unfilled accepted order must defer, not close: {out}"
+    row = conn.execute("SELECT status,pnl_usd FROM trades WHERE id=?", (tid,)).fetchone()
+    assert row["status"] == "accepted" and row["pnl_usd"] is None
 
 
 def test_reports_count_every_live_status(conn):
-    _setup(conn, "accepted")
+    _setup(conn, "executed")  # filled position: counts open, then settles
     stats = _trade_stats(conn)
     assert stats["open"] == 1, "dashboard/report must show the position as open"
     settle_ready_trades(conn)

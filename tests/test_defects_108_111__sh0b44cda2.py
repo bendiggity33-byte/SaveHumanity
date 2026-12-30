@@ -86,13 +86,27 @@ def test_settle_only_if_sent_blocks_local_only_live_row(tmp_path):
 
 
 def test_sent_live_and_mock_rows_still_settle(tmp_path):
+    # Corrected semantics (Priority 1): SENT is not FILLED. A resting
+    # live order with zero confirmed fills must NOT settle; an executed
+    # (legacy full-fill) row settles normally. Mock rows settle only
+    # with mock fill evidence (recorded by the pipeline mock path).
     conn, tid = _settled_trade_fixture(
         tmp_path, source="kalshi_demo", status="resting", order_id="abc-123")
+    assert settle_ready_trades(conn) == []
+    row = conn.execute("SELECT status,pnl_usd FROM trades WHERE id=?", (tid,)).fetchone()
+    assert row["status"] == "resting" and row["pnl_usd"] is None
+    conn.execute("UPDATE trades SET status='executed' WHERE id=?", (tid,))
+    conn.commit()
     out = settle_ready_trades(conn)
     assert [o["outcome"] for o in out] == ["win"]
     conn2, tid2 = _settled_trade_fixture(
         tmp_path, source="mock_kalshi_demo", status="placed_local", order_id=None,
         ticker="KXTEST-2")
+    out2 = settle_ready_trades(conn2)
+    assert out2 == []  # no mock fill evidence recorded -> nothing to settle
+    from savehumanity.order_lifecycle import record_fill_snapshot
+    record_fill_snapshot(conn2, tid2, filled_contracts=20, price_usd=0.50,
+                         source="mock_transport")
     out2 = settle_ready_trades(conn2)
     assert [o["outcome"] for o in out2] == ["win"]
 

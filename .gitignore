@@ -58,3 +58,9 @@ coverage.xml
 *_review/
 .venv-review/
 venv_review/
+
+# savehumanity.checkpoint artifacts (operator/runner recovery points — never commit;
+# canonical cycle uploads them as workflow artifacts instead)
+*.checkpoint-*.db
+*.checkpoint-*.db.manifest.json
+*.pre-restore-*

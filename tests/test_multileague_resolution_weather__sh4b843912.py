@@ -122,7 +122,7 @@ def test_link_espn_finals_to_slate_games_orientation(tmp_path):
 # ---------------------------------------------------------------- resolutions
 def _open_trade(conn, tid, ticker, side, contracts=10, price=0.40, oid="oid-1"):
     conn.execute("INSERT INTO trades(id,ticker,side,contracts,price_usd,units,strategy_id,status,placed_at,kalshi_order_id,source) "
-                 "VALUES(?,?,?,?,?,0.25,'SH-STRAT-005-market-slate-neutral-fullgame-v1','resting',1798000000,?,'kalshi_demo')",
+                 "VALUES(?,?,?,?,?,0.25,'SH-STRAT-005-market-slate-neutral-fullgame-v1','executed',1798000000,?,'kalshi_demo')",
                  (tid, ticker, side, contracts, price, oid))
 
 def test_resolution_settlement_dry_run_then_apply(tmp_path):
@@ -137,7 +137,7 @@ def test_resolution_settlement_dry_run_then_apply(tmp_path):
     conn.commit()
     plan = settle_from_resolutions(conn, dry_run=True, now_ts=1799000000.0)
     assert plan["dry_run"] and len([p for p in plan["planned"] if p["action"] == "SETTLE"]) == 2
-    assert conn.execute("SELECT status FROM trades WHERE id=1").fetchone()[0] == "resting"  # no writes
+    assert conn.execute("SELECT status FROM trades WHERE id=1").fetchone()[0] == "executed"  # no writes in dry-run
     applied = settle_from_resolutions(conn, dry_run=False, now_ts=1799000000.0)
     assert len(applied["settled"]) == 2
     t1 = conn.execute("SELECT status, outcome, pnl_usd FROM trades WHERE id=1").fetchone()

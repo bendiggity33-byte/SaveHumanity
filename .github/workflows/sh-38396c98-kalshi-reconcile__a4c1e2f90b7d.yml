@@ -14,6 +14,13 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+# Priority 3: shared write lock — every workflow that commits/pushes
+# serializes on this group so scheduled writers can never race on
+# data/savehumanity.db / ledger artifacts (see checkpoint.py).
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   reconcile:
     runs-on: ubuntu-latest

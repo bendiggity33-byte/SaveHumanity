@@ -14,6 +14,20 @@ from pathlib import Path
 from .config import Config
 from .db import OPEN_TRADE_STATUSES, rows, open_status_sql
 from .ids import sha256_hex, unique_filename
+from .order_lifecycle import effective_fill, fills_map
+
+
+def _filled_qty(conn, trade) -> float:
+    """Confirmed filled contracts for cost-basis math (Priority 1).
+
+    Trades carrying fill records cost only their filled quantity;
+    legacy settled/closed rows without fill records keep the historical
+    full-contracts basis (``legacy_terminal_assumed`` in
+    order_lifecycle). Never counts ordered-but-unfilled contracts that
+    fill records prove were not filled.
+    """
+    fmap = fills_map(conn, [trade.get("id")]) if trade.get("id") is not None else {}
+    return float(effective_fill(trade, fmap.get(trade.get("id")))["filled_contracts"])
 
 #: How many content-addressed snapshots to keep on disk per report. Older
 #: snapshots are audit evidence, so this is a generous ceiling rather than 1;
@@ -107,7 +121,7 @@ def _synthetic_settled_summary(conn):
 
 def _trade_stats(conn):
     settled = _real_settled_trades(conn)
-    cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in settled)
+    cost = sum(_filled_qty(conn, t) * (t["price_usd"] or 0) for t in settled)
     pnl = sum(t["pnl_usd"] or 0 for t in settled)
     wins = sum(1 for t in settled if t["outcome"] == "win")
     stats = {"settled": len(settled), "cost": cost, "pnl": pnl,
@@ -121,7 +135,7 @@ def _trade_stats(conn):
     # so the first demo exit (-$1.25) vanished from every headline number.
     # Synthetic fixtures excluded from realized too (#108, sh0b44cda2).
     realized = _real_realized_trades(conn)
-    r_cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in realized)
+    r_cost = sum(_filled_qty(conn, t) * (t["price_usd"] or 0) for t in realized)
     r_pnl = sum(t["pnl_usd"] or 0 for t in realized)
     stats.update({
         "exited": sum(1 for t in realized if t["status"] == "closed"),
@@ -145,7 +159,7 @@ def _category_ranking(conn):
         a["wins"] += 1 if t["outcome"] == "win" else 0
         a["exited"] += 1 if t["status"] == "closed" else 0
         a["pnl"] += t["pnl_usd"] or 0
-        a["cost"] += (t["contracts"] or 0) * (t["price_usd"] or 0)
+        a["cost"] += _filled_qty(conn, t) * (t["price_usd"] or 0)
     out = [{"category": k, **v, "roi_pct": (v["pnl"] / v["cost"] * 100 if v["cost"] else 0.0),
             # win rate is over SETTLED trades only; exits are not wins/losses
             "win_rate": (v["wins"] / (v["n"] - v["exited"]) if (v["n"] - v["exited"]) else 0.0),

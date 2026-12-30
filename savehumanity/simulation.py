@@ -22,6 +22,27 @@ from .estimators import (MARGIN_SD, fatigue_points, norm_cdf,
                          adjusted_player_minutes)
 
 
+def stable_seed(base_seed: int, *parts: object) -> int:
+    """Deterministic per-stream seed derived from ``base_seed`` + parts.
+
+    Priority 4 (reproducibility): the pipeline previously passed the
+    SAME ``cfg.rng_seed`` to every game's Monte Carlo, so all games in
+    a slate consumed identical RNG streams (perfectly correlated MC
+    error across games) and any time-/order-dependent seeding would
+    silently change results between runs. ``stable_seed`` derives an
+    independent stream per game/ticker from a SHA-256 digest — never
+    Python's salted ``hash()`` — so identical inputs always reproduce
+    identical simulations on any machine, in any process, regardless
+    of PYTHONHASHSEED or evaluation order.
+
+    The returned value is a 31-bit non-negative int.
+    """
+    import hashlib
+    material = "|".join([str(int(base_seed))] + [str(p) for p in parts])
+    digest = hashlib.sha256(material.encode("utf-8")).digest()
+    return int.from_bytes(digest[:4], "big") & 0x7FFFFFFF
+
+
 def log_loss(p: float, y: int, eps: float = 1e-12) -> float:
     p = min(max(p, eps), 1 - eps)
     return -(y * math.log(p) + (1 - y) * math.log(1 - p))

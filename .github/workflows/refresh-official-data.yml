@@ -3,6 +3,13 @@ on:
   workflow_dispatch:
   schedule: [{cron: "23 */6 * * *"}]  # every 6h rolling slate refresh
 permissions: {contents: write}
+# Priority 3: shared write lock — every workflow that commits/pushes
+# serializes on this group so scheduled writers can never race on
+# data/savehumanity.db / ledger artifacts (see checkpoint.py).
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest

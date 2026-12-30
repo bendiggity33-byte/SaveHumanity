@@ -122,6 +122,14 @@ CREATE TABLE IF NOT EXISTS market_resolutions (
   result TEXT NOT NULL, close_time TEXT, settlement_ts TEXT,
   source TEXT DEFAULT 'kalshi_demo', retrieved_at REAL);
 CREATE INDEX IF NOT EXISTS idx_resolutions_result ON market_resolutions(result);
+CREATE TABLE IF NOT EXISTS order_fills (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, trade_id INTEGER NOT NULL,
+  kalshi_order_id TEXT, fill_id TEXT, contracts REAL NOT NULL,
+  price_usd REAL, fee_usd REAL, is_taker INTEGER,
+  source TEXT NOT NULL DEFAULT 'exchange_fills_endpoint', retrieved_at REAL);
+CREATE INDEX IF NOT EXISTS idx_order_fills_trade ON order_fills(trade_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_order_fills_fill_id
+  ON order_fills(fill_id) WHERE fill_id IS NOT NULL;
 """
 
 

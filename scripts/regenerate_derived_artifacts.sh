@@ -39,6 +39,8 @@ TOUCHED=(
   data/roi
   reports/SIGNAL_ROI_RANKING.md
   reports/ROI_BOTTOM_LINE.md
+  reports/AUTHORITATIVE_ROI.md
+  data/roi/authoritative_roi_latest.json
 )
 
 if [[ "${1:-}" == "--check" ]]; then
@@ -46,6 +48,7 @@ if [[ "${1:-}" == "--check" ]]; then
   "$PY" -m savehumanity.roi_rank__sh6cae3694 --check
   "$PY" -m savehumanity.roi_rank rank --check
   "$PY" -m savehumanity.signal_roi --verify
+  "$PY" -m savehumanity.authoritative_roi --check
   echo "ALL DERIVED-ARTIFACT GATES OK"
   exit 0
 fi
@@ -59,10 +62,14 @@ echo "== regenerate: frozen snapshot ranking (roi_rank) =="
 echo "== regenerate: signal ROI leaderboard (signal_roi) =="
 "$PY" -m savehumanity.signal_roi
 
+echo "== regenerate: authoritative ROI (actual vs counterfactual, Priority 2) =="
+"$PY" -m savehumanity.authoritative_roi
+
 echo "== verify all gates =="
 "$PY" -m savehumanity.roi_rank__sh6cae3694 --check
 "$PY" -m savehumanity.roi_rank rank --check
 "$PY" -m savehumanity.signal_roi --verify
+"$PY" -m savehumanity.authoritative_roi --check
 
 echo
 echo "== stage these paths in the same commit that stages data/savehumanity.db =="

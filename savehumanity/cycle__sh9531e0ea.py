@@ -572,7 +572,7 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
                             count=plan["contracts"],
                             yes_price_cents=plan["limit_cents"], client_order_id=coid)
                         oid = (resp.get("order") or {}).get("order_id", "")
-                        conn.execute(
+                        _cur = conn.execute(
                             """INSERT INTO trades (signal_id, client_order_id, ticker, side,
                                contracts, price_usd, units, strategy_id, category, status,
                                entry_reason, placed_at, kalshi_order_id, source)
@@ -585,6 +585,16 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
                              f"seconds_to_close={seconds_to_close(c.get('close_time'), now_ts)}",
                              now_ts, oid, "kalshi_demo"))
                         conn.commit()
+                        # Priority 1: capture exchange-reported fills so
+                        # settlement/exits act on confirmed quantity only.
+                        try:
+                            from .order_lifecycle import record_order_response_fill
+                            record_order_response_fill(
+                                conn, _cur.lastrowid, resp,
+                                kalshi_order_id=oid or None,
+                                fallback_price_usd=float(plan["limit_price_usd"]))
+                        except Exception:
+                            pass
                         summary["orders_placed"] += 1
                     except Exception as exc:  # noqa: BLE001
                         summary["errors"].append(f"order {ticker}: {exc}")

@@ -3,6 +3,13 @@ on:
   workflow_dispatch:
   schedule: [{cron: "31 6 * * *"}, {cron: "31 11 * * *"}]  # twice daily; settlement after game days end (ET mornings)
 permissions: {contents: write}
+# Priority 3: shared write lock — every workflow that commits/pushes
+# serializes on this group so scheduled writers can never race on
+# data/savehumanity.db / ledger artifacts (see checkpoint.py).
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   pipeline:
     runs-on: ubuntu-latest

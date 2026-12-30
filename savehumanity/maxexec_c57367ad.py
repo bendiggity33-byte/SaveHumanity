@@ -288,8 +288,22 @@ def try_place_demo_order(*, ticker, side_yes: bool, price, contracts,
                                       side="yes" if side_yes else "no",
                                       count=int(contracts), price_dollars=float(price),
                                       client_order_id=client_order_id)
-            return {"status": "PLACED_DEMO", "client_order_id": client_order_id,
-                    "response": resp}
+            out = {"status": "PLACED_DEMO", "client_order_id": client_order_id,
+                   "response": resp}
+            # Priority 1: surface the exchange-confirmed fill (if any) on
+            # the returned record so callers persisting a trade row can
+            # record it via order_lifecycle.record_order_response_fill.
+            # The Kalshi place-order response rarely reports fills, so
+            # `confirmed_fill` is usually None (order rests unfilled).
+            try:
+                from .order_lifecycle import order_fill_snapshot
+                snap = order_fill_snapshot((resp or {}).get("order") or {})
+                if snap is not None:
+                    oid = ((resp or {}).get("order") or {}).get("order_id")
+                    out["confirmed_fill"] = {**snap, "kalshi_order_id": oid}
+            except Exception:
+                pass
+            return out
         except Exception as exc:
             return {"status": "DEMO_ORDER_FAILED_PAPER_FALLBACK", "client_order_id": client_order_id,
                     "error": f"{type(exc).__name__}: {exc}",

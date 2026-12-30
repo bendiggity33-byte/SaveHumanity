@@ -26,7 +26,8 @@ import time
 from datetime import datetime, timezone
 
 from .ledger import append_entry
-from .settlement import was_order_sent
+from .order_lifecycle import effective_fill, fills_map
+from .settlement import _already_settled, _settlement_pnl, was_order_sent
 
 
 def _evidence_epoch(v) -> float | None:
@@ -62,10 +63,24 @@ def _plan_rows(conn, now_ts: float) -> list[dict]:
         "FROM trades t JOIN market_resolutions r ON r.ticker = t.ticker "
         "WHERE " + open_status_sql("t.status") + " AND r.result IN ('yes','no')",
         OPEN_TRADE_STATUSES).fetchall()
+    fmap = fills_map(conn, [t["id"] for t in rows])
     plan = []
     for t in rows:
+        if _already_settled(conn, t["id"]):
+            plan.append({"trade_id": t["id"], "ticker": t["ticker"], "action": "SKIP_ALREADY_SETTLED"})
+            continue
         if not was_order_sent(t):
             plan.append({"trade_id": t["id"], "ticker": t["ticker"], "action": "SKIP_UNSENT"})
+            continue
+        # SENT != FILLED: an accepted/resting order with zero confirmed
+        # fills holds nothing to settle (Priority 1). Partial fills
+        # settle their filled quantity only.
+        _td = {k: t[k] for k in t.keys()}
+        eff = effective_fill(_td, fmap.get(t["id"]))
+        if eff["filled_contracts"] <= 0:
+            plan.append({"trade_id": t["id"], "ticker": t["ticker"], "action": "SKIP_UNFILLED",
+                         "db_status": t["status"], "fill_basis": eff["fill_basis"],
+                         "ordered_contracts": t["contracts"]})
             continue
         # Lookahead guard (session sh5b82e809): resolution evidence that
         # predates order placement can never settle this trade (stale or
@@ -84,11 +99,16 @@ def _plan_rows(conn, now_ts: float) -> list[dict]:
         won = (result == "yes") == (side == "yes")
         contracts = int(t["contracts"] or 0)
         price = float(t["price_usd"] or 0)
-        pnl = ((1.0 - price) * contracts) if won else (-price * contracts)
+        money = _settlement_pnl(won=won, price=price,
+                                filled_contracts=float(eff["filled_contracts"]),
+                                fees_known_usd=eff["fees_known_usd"])
         plan.append({"trade_id": t["id"], "ticker": t["ticker"], "action": "SETTLE",
                      "result": result, "side": side, "won": won,
                      "outcome": "win" if won else "loss",
-                     "pnl_usd": round(pnl, 2),
+                     "pnl_usd": money["pnl_usd"], "gross_pnl_usd": money["gross_pnl_usd"],
+                     "fees_usd_known": money["fees_usd"], "fee_basis": eff["fee_basis"],
+                     "filled_contracts": float(eff["filled_contracts"]),
+                     "ordered_contracts": contracts, "fill_basis": eff["fill_basis"],
                      "settlement_ts": t["settlement_ts"]})
     return plan
 
@@ -108,12 +128,19 @@ def settle_from_resolutions(conn, *, dry_run: bool = True,
         for item in plan:
             if item["action"] != "SETTLE":
                 continue
-            conn.execute(
+            if _already_settled(conn, item["trade_id"]):
+                continue  # never double-settle (Priority 1)
+            cur = conn.execute(
                 "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
-                "exit_reason=? WHERE id=?",
+                "exit_reason=? WHERE id=? AND status IN "
+                "('pending','accepted','open','resting','matched','executed','filled','placed','placed_local')",
                 (now_ts, item["outcome"], item["pnl_usd"],
-                 f"settled from Kalshi demo resolution result={item['result']} "
+                 f"settled {item['filled_contracts']:g} confirmed-filled of "
+                 f"{item['ordered_contracts']} ordered contracts from Kalshi demo "
+                 f"resolution result={item['result']} "
                  f"(exchange-settled; official-final settlement unchanged)", item["trade_id"]))
+            if cur.rowcount != 1:
+                continue
             conn.execute(
                 "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) "
                 "VALUES(?,?,?,?,?,?)",
@@ -122,7 +149,11 @@ def settle_from_resolutions(conn, *, dry_run: bool = True,
             append_entry(conn, "resolution_settlement",
                          {"trade_id": item["trade_id"], "ticker": item["ticker"],
                           "result": item["result"], "outcome": item["outcome"],
-                          "pnl_usd": item["pnl_usd"],
+                          "pnl_usd": item["pnl_usd"], "gross_pnl_usd": item["gross_pnl_usd"],
+                          "fees_usd_known": item["fees_usd_known"], "fee_basis": item["fee_basis"],
+                          "filled_contracts": item["filled_contracts"],
+                          "ordered_contracts": item["ordered_contracts"],
+                          "fill_basis": item["fill_basis"],
                           "verified_source": "kalshi_demo_resolution"}, ts=now_ts)
             settled.append(item)
         conn.commit()

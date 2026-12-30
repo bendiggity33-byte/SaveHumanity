@@ -29,7 +29,7 @@ from .estimators import (estimator_a, estimator_c_winpct_logit,
                           luck_zscore, rest_profile, three_way_disagreement)
 from .ledger import append_entry, publish_pick_hash, verify_chain
 from .market_slate import SLATE_SOURCE
-from .simulation import blend_with_market, simulate_game
+from .simulation import blend_with_market, simulate_game, stable_seed
 from .staking import (client_order_id, confidence_tier_units,
                       ev_per_contract, kelly_fraction, order_plan)
 from .sports_data import load_arena_coords, load_seed_slate, seed_into_db, arena_travel_miles
@@ -461,7 +461,10 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
         exp_margin_a=est_a["expected_home_margin"], injuries=injuries,
         home_rest=home_rest, away_rest=away_rest,
         home_travel_miles=home_travel, away_travel_miles=away_travel,
-        n_sims=cfg.n_simulations, seed=cfg.rng_seed, pace_sd=cfg.pace_sd,
+        # Per-game deterministic stream (Priority 4): identical inputs
+        # reproduce bit-identical sims, but different games no longer
+        # share one RNG stream (correlated MC error across a slate).
+        n_sims=cfg.n_simulations, seed=stable_seed(cfg.rng_seed, game["game_id"]), pace_sd=cfg.pace_sd,
         prop_lines=prop_lines, parlay_leg_ids=parlay_leg_ids)
 
     # Select a moneyline without ever treating an away-YES price as P(home).
@@ -567,7 +570,8 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
                   est_c["home_win_prob"],
                   sim["disagreement"], blended_model, home_market_p, blend["final_prob"], sim["n_sims"],
                   sim["injury_swing_home_win"], json.dumps({
-                      "weights": blend["weights"], "hca_pinned": est_a["hca_points_pinned"],
+                      "weights": blend["weights"], "rng_seed": stable_seed(cfg.rng_seed, game["game_id"]),
+                      "hca_pinned": est_a["hca_points_pinned"],
                       "estimator_c": est_c, "disagreement_3way": dis3,
                       "game_provenance_ok": game_provenance_ok,
                       "game_provenance_reasons": game_reasons,
@@ -809,18 +813,36 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
             summary["errors"].append(f"order {ticker}: {e}")
             return
     mkt = conn.execute("SELECT category, league FROM markets WHERE ticker=?", (ticker,)).fetchone()
-    conn.execute("INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,strategy_id,"
-                 "category,league,status,entry_reason,placed_at,kalshi_order_id,source) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                 (sid, coid, ticker, side, contracts, limit_px, units, strategy_id,
-                  mkt["category"] if mkt else categorize_series(ticker, cfg),
-                  mkt["league"] if mkt else game["league"], status,
-                  f"gates {dec['n_pass']}/10; limit {plan['limit_cents']}c x {contracts} = "
-                  f"${plan['cost_usd']:.2f} (cap ${plan['stake_cap_usd']:.2f}); {reason}", placed_at, kalshi_oid,
-                  "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
+    _cur = conn.execute("INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,strategy_id,"
+                        "category,league,status,entry_reason,placed_at,kalshi_order_id,source) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        (sid, coid, ticker, side, contracts, limit_px, units, strategy_id,
+                         mkt["category"] if mkt else categorize_series(ticker, cfg),
+                         mkt["league"] if mkt else game["league"], status,
+                         f"gates {dec['n_pass']}/10; limit {plan['limit_cents']}c x {contracts} = "
+                         f"${plan['cost_usd']:.2f} (cap ${plan['stake_cap_usd']:.2f}); {reason}", placed_at, kalshi_oid,
+                         "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
     conn.commit()
+    # Confirmed-fill accounting (Priority 1): persist whatever fill the
+    # exchange actually reported on the order response (full/partial/
+    # zero). Settlement later settles ONLY this quantity. In mock mode
+    # the mock transport IS the exchange, so record its fill at the
+    # limit (labelled mock_transport; mock rows stay excluded from
+    # realized-performance reports).
+    from .order_lifecycle import record_fill_snapshot, record_order_response_fill
+    _fill_rec = None
+    if mode == "live":
+        _fill_rec = record_order_response_fill(conn, _cur.lastrowid, order_resp,
+                                               kalshi_order_id=kalshi_oid,
+                                               fallback_price_usd=limit_px)
+    else:
+        _fill_rec = record_fill_snapshot(conn, _cur.lastrowid, filled_contracts=float(contracts),
+                                         price_usd=limit_px, kalshi_order_id=None,
+                                         source="mock_transport", ts=placed_at)
     append_entry(conn, "demo_order", {"ticker": ticker, "contracts": contracts, "price_usd": limit_px,
                                       "cost_usd": plan["cost_usd"],
-                                      "client_order_id": coid, "kalshi_order_id": kalshi_oid})
+                                      "client_order_id": coid, "kalshi_order_id": kalshi_oid,
+                                      "order_status": status,
+                                      "fill_snapshot": (_fill_rec or {}).get("filled_contracts")})
     summary["bets"] += 1
 
 

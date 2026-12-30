@@ -23,7 +23,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: savehumanity-live-cycle
+  group: savehumanity-write
   cancel-in-progress: false
 
 jobs:

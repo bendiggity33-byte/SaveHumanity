@@ -498,7 +498,11 @@ class MockKalshiTransport:
             coid = payload.get("client_order_id")
             if coid in self.orders:
                 return 200, {"order": self.orders[coid], "duplicate_prevented": True}
-            order = {"order_id": f"mock-{len(self.orders)+1}", "status": "resting", **payload}
+            # Explicit zero fill: a resting mock order holds NO contracts
+            # (Priority 1). Callers must not mistake it for a filled
+            # position; fill evidence is read from fill_count_fp.
+            order = {"order_id": f"mock-{len(self.orders)+1}", "status": "resting",
+                     "fill_count_fp": "0.00", **payload}
             self.orders[coid] = order
             return 201, {"order": order}
         if method == "GET" and path == "/exchange/status":

@@ -88,3 +88,10 @@ human-maintained source that pipeline runs append context to.
 
 - v1.0.0 (2026-12-25): initial end-to-end system. See the generated
   TRADE_ANALYSIS report §9 for per-run suggestions with evidence.
+- 2026-12-30 (arena/66fe8bc8): Priority programme landed — confirmed-fill
+  accounting (`order_lifecycle`, settlement/exits fill-gated), single
+  authoritative ROI system (`reports/AUTHORITATIVE_ROI.md`), shared
+  workflow write-lock + DB checkpoints, deterministic per-game seeds.
+  Full suite 1,986 tests green. Details, verified numbers, unresolved
+  issues and next-session checkpoint:
+  `docs/PRIORITY_PROGRAMME_2026-12-30_arena66fe8bc8.md`.

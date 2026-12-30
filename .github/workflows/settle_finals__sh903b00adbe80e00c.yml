@@ -6,6 +6,13 @@ on:
     - cron: "11 7 * * *"   # daily after US game windows
 permissions:
   contents: write
+# Priority 3: shared write lock — every workflow that commits/pushes
+# serializes on this group so scheduled writers can never race on
+# data/savehumanity.db / ledger artifacts (see checkpoint.py).
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   settle:
     runs-on: ubuntu-latest
@@ -22,4 +29,4 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add data/finals data/ledger data/processed reports dashboard || true
           git diff --cached --quiet || git commit -m "settle: official finals + ledger settlement [skip ci]"
-          git push || true
+          git push || { echo "push rejected; retrying with fetch+rebase -X ours (bot data files)"; ok=0; for a in 1 2 3; do sleep 5; git rebase --abort 2>/dev/null || true; if git fetch origin && git rebase -X ours "origin/${GITHUB_REF_NAME:-main}" && git push; then ok=1; break; fi; done; [ "$ok" = 1 ] || { echo "::error::git push failed after 3 rebase retries - NOT swallowed"; exit 1; }; }

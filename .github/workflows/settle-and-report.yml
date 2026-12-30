@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: settle-report
+  group: savehumanity-write
   cancel-in-progress: false
 jobs:
   settle:

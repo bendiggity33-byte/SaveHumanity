@@ -17,7 +17,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: sh-c57367ad-cycle
+  group: savehumanity-write
   cancel-in-progress: false
 jobs:
   cycle:

@@ -249,7 +249,7 @@ def test_fetch_official_nba_offline_fetcher(tmp_path):
 def test_totals_settlement_over_loses_below_line(tmp_path):
     conn = dbmod.connect(tmp_path / "x.db")
     _open_trade(conn, tmp_path, ticker="KXTOT-1", entry=0.50, contracts=10,
-                kind="total", line=219.5, side_team="over", final_verified=True, game_id="GT")
+                kind="total", line=219.5, side_team="over", final_verified=True, game_id="GT", status="executed")
     out = settle_ready_trades(conn)
     assert len(out) == 1 and out[0]["outcome"] == "loss"  # 110+100=210 < 219.5: over loses
     assert out[0]["pnl_usd"] == pytest.approx(-5.0)
@@ -258,14 +258,14 @@ def test_totals_settlement_over_loses_below_line(tmp_path):
 def test_totals_over_actually_wins_and_push_waits(tmp_path):
     conn = dbmod.connect(tmp_path / "x.db")
     _open_trade(conn, tmp_path, ticker="KXTOT-2", entry=0.50, contracts=10,
-                kind="total", line=209.5, side_team="over", final_verified=True, game_id="GT2")
+                kind="total", line=209.5, side_team="over", final_verified=True, game_id="GT2", status="executed")
     out = settle_ready_trades(conn)
     assert out and out[0]["outcome"] == "win"  # 210 > 209.5
     conn.close()
 
     conn = dbmod.connect(tmp_path / "z.db")
     _open_trade(conn, tmp_path, ticker="KXTOT-3", entry=0.50, contracts=10,
-                kind="total", line=210.0, side_team="over", final_verified=True, game_id="GT3")
+                kind="total", line=210.0, side_team="over", final_verified=True, game_id="GT3", status="executed")
     assert settle_ready_trades(conn) == []  # push: stays open, never guessed
     conn.close()
 
@@ -273,7 +273,7 @@ def test_prop_settlement_requires_verified_boxscore(tmp_path):
     conn = dbmod.connect(tmp_path / "x.db")
     _open_trade(conn, tmp_path, ticker="KXPROP-1", entry=0.51, contracts=10,
                 kind="player_prop", line=24.5, side_team="NBA-1628369",
-                final_verified=True, game_id="GP1")
+                final_verified=True, game_id="GP1", status="executed")
     # unverified box score must NOT settle
     conn.execute("INSERT INTO player_game_stats VALUES(?,?,?,?,?,?,?)",
                  ("GP1", "NBA-1628369", "Boston Celtics", 30.0, "stats.nba.com", 0, time.time()))

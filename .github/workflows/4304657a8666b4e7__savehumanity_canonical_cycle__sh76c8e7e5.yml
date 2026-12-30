@@ -11,7 +11,9 @@ name: SaveHumanity canonical cycle (consolidated, auth-first)
 # are deliberately NOT touched; they do not write canonical artifacts.
 #
 # Order every run:
-#   1. unit tests (offline)
+#   1. unit tests (offline) + pre-run DB checkpoint (savehumanity.checkpoint,
+#      uploaded as a workflow artifact — the recovery point if a run corrupts
+#      the committed DB; restore with `python -m savehumanity.checkpoint restore`)
 #   2. READ-ONLY Kalshi DEMO auth check FIRST (GET /portfolio/balance);
 #      failure is logged and the run continues with research — never aborts.
 #   3. mode run: */15 collect (price ticks + >=$0.10 move alerts + yes/no
@@ -63,6 +65,13 @@ jobs:
         run: pip install -r requirements.txt
       - name: Unit tests (offline, no secrets needed)
         run: python -m pytest tests/ -q
+      - name: "Pre-run DB checkpoint (Priority 3: recovery point, uploaded as artifact — never committed)"
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/checkpoints
+          python -m savehumanity.checkpoint create --db data/savehumanity.db --out-dir /tmp/checkpoints \
+            || echo "::warning::pre-run checkpoint failed; cycle continues (post-run DB snapshot still uploaded)"
+          ls -la /tmp/checkpoints || true
       - name: Read-only Kalshi DEMO auth check FIRST (never trades; failure never aborts)
         continue-on-error: true
         run: |
@@ -245,6 +254,7 @@ jobs:
           path: |
             /tmp/run-summary.json
             /tmp/auth.json
+            /tmp/checkpoints/
             /tmp/artifacts/data/savehumanity.db
             data/auth_checks/latest_auth_check.json
             data/auth_checks/reconcile_latest.json

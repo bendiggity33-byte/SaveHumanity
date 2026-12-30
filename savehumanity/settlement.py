@@ -7,6 +7,45 @@ from __future__ import annotations
 import time
 
 from .ledger import append_entry
+from .order_lifecycle import effective_fill, fills_map
+
+
+def _log_block_once(conn, area: str, issue: str, impact: str, workaround: str) -> None:
+    """Log a settlement block once per unique issue (no per-cycle spam)."""
+    from .db import log_limitation
+    already = conn.execute(
+        "SELECT 1 FROM limitations_log WHERE area=? AND issue=? LIMIT 1",
+        (area, issue)).fetchone()
+    if not already:
+        log_limitation(conn, area, issue, impact, workaround, status="open")
+
+
+def _already_settled(conn, trade_id) -> bool:
+    """True when a settlements row already exists for this trade.
+
+    Duplicate-settlement guard (Priority 1): status flips make a second
+    pass a no-op in the common path, but a row whose status was reset
+    (manual repair, legacy import) must never book P&L twice.
+    """
+    try:
+        return conn.execute(
+            "SELECT 1 FROM settlements WHERE trade_id=? LIMIT 1", (trade_id,)).fetchone() is not None
+    except Exception:
+        return False
+
+
+def _settlement_pnl(*, won: bool, price: float, filled_contracts: float,
+                    fees_known_usd: float = 0.0) -> dict:
+    """Gross/net settlement P&L on CONFIRMED fills only.
+
+    Fees are deducted only when the exchange reported them
+    (``fees_known_usd`` from fill records); legacy rows keep the
+    historical gross convention and say so in ``fee_basis`` upstream.
+    """
+    gross = ((1.0 - price) * filled_contracts) if won else (-price * filled_contracts)
+    return {"gross_pnl_usd": round(gross, 4),
+            "fees_usd": round(float(fees_known_usd or 0.0), 4),
+            "pnl_usd": round(gross - float(fees_known_usd or 0.0), 2)}
 
 
 def was_order_sent(trade) -> bool:
@@ -45,19 +84,29 @@ def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
         OPEN_TRADE_STATUSES).fetchall()
     # trades without a linked market row (props) settle via signals.game_id
     settled = []
+    fmap = fills_map(conn, [t["id"] for t in open_trades])
     for t in open_trades:
+        if _already_settled(conn, t["id"]):
+            continue  # duplicate-settlement guard (Priority 1)
         if not was_order_sent(t):
-            # Never settle an order that was never sent (#109). Log once
-            # per ticker so repeated cycles don't spam the limitations log.
-            from .db import log_limitation
-            issue = f"trade {t['id']} {t['ticker']}: kalshi_demo row settled-blocked — order never sent (no kalshi_order_id, local status)"
-            already = conn.execute(
-                "SELECT 1 FROM limitations_log WHERE area='settlement' AND issue=? LIMIT 1",
-                (issue,)).fetchone()
-            if not already:
-                log_limitation(conn, "settlement", issue,
-                               "trade excluded from settlement/P&L until a sent order exists",
-                               "investigate pipeline insert path; live rows must carry kalshi_order_id", status="open")
+            # Never settle an order that was never sent (#109).
+            _log_block_once(
+                conn, "settlement",
+                f"trade {t['id']} {t['ticker']}: kalshi_demo row settled-blocked — order never sent (no kalshi_order_id, local status)",
+                "trade excluded from settlement/P&L until a sent order exists",
+                "investigate pipeline insert path; live rows must carry kalshi_order_id")
+            continue
+        # SENT != FILLED (Priority 1): only confirmed executed quantities
+        # settle. A resting/accepted/pending order — however real its
+        # submission — holds zero contracts and books zero P&L. Partial
+        # fills settle the filled portion only (see order_lifecycle).
+        eff = effective_fill(dict(t), fmap.get(t["id"]))
+        if eff["filled_contracts"] <= 0:
+            _log_block_once(
+                conn, "settlement_fill",
+                f"trade {t['id']} {t['ticker']}: settlement blocked — no confirmed fill (status={t['status']}, fill_basis={eff['fill_basis']})",
+                "unfilled order excluded from settlement/P&L; ordered quantity is NOT a position",
+                "sync fills (order response fill_count / GET /portfolio/fills) or promote on executed status; never settle ordered contracts")
             continue
         game_id = t["m_game_id"]
         if not game_id and t["signal_id"]:
@@ -73,24 +122,35 @@ def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
         won = _side_won(t, g, conn=conn)
         if won is None:
             continue
-        contracts = int(t["contracts"] or 0)
         price = float(t["price_usd"] or 0)
-        # payout: $1/contract if won; cost basis = price*contracts
-        pnl = ((1.0 - price) * contracts) if won else (-price * contracts)
+        filled = float(eff["filled_contracts"])
+        money = _settlement_pnl(won=won, price=price, filled_contracts=filled,
+                                fees_known_usd=eff["fees_known_usd"])
+        pnl = money["pnl_usd"]
         outcome = "win" if won else "loss"
-        conn.execute("UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
-                     "exit_reason=? WHERE id=?",
-                     (now_ts, outcome, round(pnl, 2),
-                      f"settled from verified final {g['away_team']} {g['away_score']} @ {g['home_team']} {g['home_score']}",
-                      t["id"]))
+        # Conditional UPDATE: only an OPEN row may transition (rowcount
+        # guard against a concurrent settler double-booking the row).
+        cur = conn.execute("UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
+                           "exit_reason=? WHERE id=? AND status IN ('pending','accepted','open','resting','matched','executed','filled','placed','placed_local')",
+                           (now_ts, outcome, pnl,
+                            f"settled {filled:g} confirmed-filled of {t['contracts']} ordered contracts "
+                            f"from verified final {g['away_team']} {g['away_score']} @ {g['home_team']} {g['home_score']}"
+                            + (f"; fees ${money['fees_usd']:.4f} deducted (exchange-reported)" if money["fees_usd"] else ""),
+                            t["id"]))
+        if cur.rowcount != 1:
+            continue
         conn.execute("INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) "
                      "VALUES(?,?,?,?,?,?)",
-                     (t["id"], game_id, now_ts, g["source"], outcome, round(pnl, 2)))
+                     (t["id"], game_id, now_ts, g["source"], outcome, pnl))
         append_entry(conn, "settlement",
                      {"trade_id": t["id"], "ticker": t["ticker"], "game_id": game_id,
-                      "outcome": outcome, "pnl_usd": round(pnl, 2)}, ts=now_ts)
+                      "outcome": outcome, "pnl_usd": pnl,
+                      "gross_pnl_usd": money["gross_pnl_usd"], "fees_usd_known": money["fees_usd"],
+                      "fee_basis": eff["fee_basis"], "filled_contracts": filled,
+                      "ordered_contracts": t["contracts"], "fill_basis": eff["fill_basis"]}, ts=now_ts)
         settled.append({"trade_id": t["id"], "ticker": t["ticker"], "outcome": outcome,
-                        "pnl_usd": round(pnl, 2)})
+                        "pnl_usd": pnl, "filled_contracts": filled,
+                        "ordered_contracts": t["contracts"]})
     conn.commit()
     return settled
 
@@ -189,8 +249,10 @@ def reconcile_resolved_markets(conn, *, settle_weather: bool = False,
     }
     trade_audits: list[dict] = []
     weather_settled: list[dict] = []
+    _all_trades = conn.execute("SELECT * FROM trades ORDER BY id").fetchall()
+    _fmap = fills_map(conn, [t["id"] for t in _all_trades])
 
-    for t in conn.execute("SELECT * FROM trades ORDER BY id").fetchall():
+    for t in _all_trades:
         mr = res_map.get(t["ticker"])
         if not mr:
             continue
@@ -199,7 +261,16 @@ def reconcile_resolved_markets(conn, *, settle_weather: bool = False,
         won = (side == res)
         contracts = int(t["contracts"] or 0)
         price = float(t["price_usd"] or 0.0)
-        cf_pnl = round(((1.0 - price) * contracts) if won else (-price * contracts), 2)
+        # Counterfactual on CONFIRMED fills only (Priority 1): an
+        # unfilled order's "would-have" P&L at ordered size is reported
+        # separately as hypothetical_full_order_pnl_usd, never as the
+        # trade counterfactual. Fees deducted only when exchange-known.
+        eff = effective_fill(dict(t), _fmap.get(t["id"]))
+        filled = float(eff["filled_contracts"])
+        money = _settlement_pnl(won=won, price=price, filled_contracts=filled,
+                                fees_known_usd=eff["fees_known_usd"])
+        cf_pnl = money["pnl_usd"]
+        full_order_pnl = round(((1.0 - price) * contracts) if won else (-price * contracts), 2)
         wx_eval = None
         is_wx = str(t["ticker"] or "").upper().startswith(("KXHIGH", "KXLOW", "KXRAIN"))
         if is_wx:
@@ -207,31 +278,44 @@ def reconcile_resolved_markets(conn, *, settle_weather: bool = False,
         rec = {
             "trade_id": t["id"], "ticker": t["ticker"], "db_status": t["status"],
             "side": side, "contracts": contracts, "price_usd": price,
+            "filled_contracts": filled, "fill_basis": eff["fill_basis"],
             "market_result": res, "would_win": won,
             "counterfactual_pnl_usd": cf_pnl, "db_pnl_usd": t["pnl_usd"],
+            "gross_pnl_usd": money["gross_pnl_usd"], "fees_usd_known": money["fees_usd"],
+            "hypothetical_full_order_pnl_usd": full_order_pnl,
             "weather_actual": wx_eval,
         }
         trade_audits.append(rec)
 
         if (settle_weather and is_wx and t["status"] in OPEN_TRADE_STATUSES
-                and was_order_sent(t) and wx_eval is not None):
+                and was_order_sent(t) and filled > 0 and wx_eval is not None
+                and not _already_settled(conn, t["id"])):
             wx_res = "yes" if wx_eval["outcome_yes"] else "no"
             if wx_res == res:
                 outcome = "win" if won else "loss"
-                conn.execute(
-                    "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, exit_reason=? WHERE id=?",
+                cur = conn.execute(
+                    "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, exit_reason=? "
+                    "WHERE id=? AND status IN ('pending','accepted','open','resting','matched','executed','filled','placed','placed_local')",
                     (now_ts, outcome, cf_pnl,
-                     f"settled from Kalshi resolution={res} + Tier-A weather actual={wx_eval['actual_value']} ({wx_eval['actual_source']})",
+                     f"settled {filled:g} confirmed-filled of {contracts} ordered contracts "
+                     f"from Kalshi resolution={res} + Tier-A weather actual={wx_eval['actual_value']} ({wx_eval['actual_source']})",
                      t["id"]))
+                if cur.rowcount != 1:
+                    continue
                 conn.execute(
                     "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) VALUES(?,?,?,?,?,?)",
                     (t["id"], None, now_ts, f"kalshi+{wx_eval['actual_source']}", outcome, cf_pnl))
                 append_entry(conn, "weather_settlement", {
                     "trade_id": t["id"], "ticker": t["ticker"], "outcome": outcome,
-                    "pnl_usd": cf_pnl, "actual_value": wx_eval["actual_value"],
+                    "pnl_usd": cf_pnl, "gross_pnl_usd": money["gross_pnl_usd"],
+                    "fees_usd_known": money["fees_usd"], "fee_basis": eff["fee_basis"],
+                    "filled_contracts": filled, "ordered_contracts": contracts,
+                    "fill_basis": eff["fill_basis"],
+                    "actual_value": wx_eval["actual_value"],
                 }, ts=now_ts)
                 weather_settled.append({"trade_id": t["id"], "ticker": t["ticker"],
-                                        "outcome": outcome, "pnl_usd": cf_pnl})
+                                        "outcome": outcome, "pnl_usd": cf_pnl,
+                                        "filled_contracts": filled})
 
     if weather_settled:
         conn.commit()

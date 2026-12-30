@@ -52,7 +52,7 @@ from .db import log_limitation, rows
 from .estimators import MARGIN_SD, norm_cdf
 from .sports_data import parse_event_ticker, split_codes
 from .ledger import append_entry, publish_pick_hash
-from .simulation import blend_with_market
+from .simulation import blend_with_market, stable_seed
 from .staking import (client_order_id, confidence_tier_units, order_plan,
                       ev_per_contract, kelly_fraction)
 from .validation import decision_from_gates, evaluate_market_gates, market_provenance
@@ -604,7 +604,8 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
         return
 
     sim = simulate_margin_mc(home_ratings, away_ratings, game["league"],
-                             n_sims=cfg.n_simulations, seed=cfg.rng_seed)
+                             n_sims=cfg.n_simulations,
+                             seed=stable_seed(cfg.rng_seed, leg["ticker"]))
     p_a = sim["p_home_model"]  # Estimator A: P(team wins); team is the "home" slot here
     # Estimator B (v2): win/loss record only — independent of the market AND
     # of estimator A's point-differential input. Headline disagreement is
@@ -731,7 +732,7 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
                            "signal logged; no position taken", "retry next cycle", status="open")
             summary["errors"].append(f"market_slate order {leg['ticker']}: {exc}")
             return
-    conn.execute(
+    _cur = conn.execute(
         "INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,"
         "strategy_id,category,league,status,entry_reason,placed_at,kalshi_order_id,source) "
         "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
@@ -740,9 +741,22 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
          f"gates {dec['n_pass']}/10; {reason}", placed_at, kalshi_oid,
          "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
     conn.commit()
+    # Confirmed-fill accounting (Priority 1) — see pipeline._emit_signal.
+    from .order_lifecycle import record_fill_snapshot, record_order_response_fill
+    _fill_rec = None
+    if mode == "live":
+        _fill_rec = record_order_response_fill(conn, _cur.lastrowid, order_resp,
+                                               kalshi_order_id=kalshi_oid,
+                                               fallback_price_usd=ask)
+    else:
+        _fill_rec = record_fill_snapshot(conn, _cur.lastrowid, filled_contracts=float(contracts),
+                                         price_usd=ask, kalshi_order_id=None,
+                                         source="mock_transport", ts=placed_at)
     append_entry(conn, "demo_order", {"ticker": leg["ticker"], "contracts": contracts,
                                       "price_usd": ask, "client_order_id": coid,
-                                      "kalshi_order_id": kalshi_oid, "strategy_id": STRATEGY_ID})
+                                      "kalshi_order_id": kalshi_oid, "strategy_id": STRATEGY_ID,
+                                      "order_status": status,
+                                      "fill_snapshot": (_fill_rec or {}).get("filled_contracts")})
     summary["bets"] += 1
 
 
