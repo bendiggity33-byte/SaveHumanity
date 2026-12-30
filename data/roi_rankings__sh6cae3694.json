@@ -2,12 +2,12 @@
   "report": "ROI_ANALYSIS",
   "generator": "savehumanity.roi_rank__sh6cae3694",
   "spec_note": "content-addressed; --check recomputes from the committed databases and compares payload_sha256",
-  "ran_at_epoch": 1798595862.0747385,
-  "ran_at_iso": "2026-12-30T01:57:42Z",
+  "ran_at_epoch": 1798597063.6165845,
+  "ran_at_iso": "2026-12-30T02:17:43Z",
   "fee_rate_assumed": 0.07,
   "fee_label": "ASSUMED (price*(1-price) per contract); not verified vs live fee schedule",
   "db_path": "data/savehumanity.db",
-  "db_sha256": "697d6ea13c5376b0035f7e3e97c18b8aac62e1dfee196f40d31daa3fd9b35a03",
+  "db_sha256": "b699702d421d76c6c2444ac21c51ee0b27f39e96acca617010ada6a68e1d4d1a",
   "finals_path": "data/savehumanity.sqlite3",
   "finals_sha256": "bd23e93063e0895bfdb2f5d5457271adadc16445fa34d7b74db553f1c7594325",
   "sources": [
@@ -2134,7 +2134,63 @@
       "placed_day": "2026-12-29",
       "hold_net_usd": null,
       "hold_status": "unresolved_no_evidence"
+    },
+    {
+      "trade_id": 29,
+      "ticker": "KXNBAGAME-26DEC29LACIND-IND",
+      "side": "yes",
+      "contracts": 9,
+      "price_usd": 0.26,
+      "status": "resting",
+      "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+      "recorded_pnl_usd": null,
+      "placed_at": 1798597059.2264137,
+      "placed_day": "2026-12-30",
+      "hold_net_usd": null,
+      "hold_status": "unresolved_no_evidence"
+    },
+    {
+      "trade_id": 30,
+      "ticker": "KXNBAGAME-26DEC29LACIND-LAC",
+      "side": "no",
+      "contracts": 9,
+      "price_usd": 0.26,
+      "status": "resting",
+      "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+      "recorded_pnl_usd": null,
+      "placed_at": 1798597059.2264137,
+      "placed_day": "2026-12-30",
+      "hold_net_usd": null,
+      "hold_status": "unresolved_no_evidence"
+    },
+    {
+      "trade_id": 31,
+      "ticker": "KXNBAGAME-26DEC29CHIATL-ATL",
+      "side": "yes",
+      "contracts": 4,
+      "price_usd": 0.54,
+      "status": "resting",
+      "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+      "recorded_pnl_usd": null,
+      "placed_at": 1798597059.2264137,
+      "placed_day": "2026-12-30",
+      "hold_net_usd": null,
+      "hold_status": "unresolved_no_evidence"
+    },
+    {
+      "trade_id": 32,
+      "ticker": "KXNBAGAME-26DEC29CHIATL-CHI",
+      "side": "no",
+      "contracts": 4,
+      "price_usd": 0.54,
+      "status": "resting",
+      "strategy_id": "SH-9531E0EA-integrated-cycle-v1",
+      "recorded_pnl_usd": null,
+      "placed_at": 1798597059.2264137,
+      "placed_day": "2026-12-30",
+      "hold_net_usd": null,
+      "hold_status": "unresolved_no_evidence"
     }
   ],
-  "payload_sha256": "fb1890796294bd8a14cdd9b0f95839921037d9ce8fab2c0dc65d6aafcae30758"
+  "payload_sha256": "f115588263edf7674e6a8fa724f8cd2951cb8c1416e5dab6765ad0e1b58613ab"
 }
