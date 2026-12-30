@@ -34,10 +34,27 @@ jobs:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
           KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
           KALSHI_DEMO_LIVE: "0"
-        run: python3 -m savehumanity_534a81c9.pipeline --mode live --tickers ${{ vars.TRACKED_TICKERS }} --branch ${{ github.ref_name }}
+        run: |
+          set -e
+          # Empty/missing TRACKED_TICKERS: the pipeline auto-discovers
+          # pollable tickers (discover_tickers). Never pass an empty
+          # --tickers list that could trigger an invalid API request.
+          TICKERS="${{ vars.TRACKED_TICKERS }}"
+          if [ -z "$TICKERS" ]; then
+            echo "TRACKED_TICKERS not set — pipeline will auto-discover tickers"
+            python3 -m savehumanity_534a81c9.pipeline --mode live --branch ${{ github.ref_name }}
+          else
+            python3 -m savehumanity_534a81c9.pipeline --mode live --tickers $TICKERS --branch ${{ github.ref_name }}
+          fi
       - name: Commit refreshed tracking data and reports
         run: |
+          set -e
           git config user.name "savehumanity-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add data docs reports strategies_prereg SUPREME_MASTER_RESEARCH_LINKS.md || true
-          if git diff --cached --quiet; then echo "No changes"; else git commit -m "live-tracker: price-time ticks refresh [skip ci]" && git push; fi
+          git add data docs reports strategies_prereg SUPREME_MASTER_RESEARCH_LINKS.md
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "live-tracker: price-time ticks refresh [skip ci]"
+            git push
+          fi

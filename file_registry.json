@@ -255,11 +255,11 @@
       "unique_id": "sh-452d62de80cb24b1"
     },
     {
-      "bytes": 1729,
+      "bytes": 2305,
       "logical_name": ".github/workflows/live-tracker.yml",
       "path": ".github/workflows/live-tracker.yml",
-      "sha256": "00cf71175e8264211ed8dab469d93687a18a30ccdbe65ce860bbac855cddcd2b",
-      "unique_id": "sh-00cf71175e826421"
+      "sha256": "afcc1268096781e9f3e5d0875f5746359c1517adda71cfc6d7b8703504b4341b",
+      "unique_id": "sh-afcc1268096781e9"
     },
     {
       "bytes": 2497,
@@ -353,11 +353,11 @@
       "unique_id": "sh-4a098cad82f52f29"
     },
     {
-      "bytes": 1675,
+      "bytes": 1766,
       "logical_name": ".github/workflows/refresh_and_rebuild__sh73a88f6795f10d73.yml",
       "path": ".github/workflows/refresh_and_rebuild__sh73a88f6795f10d73.yml",
-      "sha256": "260e268e7b956c033c3ee3952f48239b7e490f2d1d09ab8f9954cd6a489a96c1",
-      "unique_id": "sh-260e268e7b956c03"
+      "sha256": "89a25d98b5763b0b2e6306d780ed9c4c20648b56694bb0624defab44c6ab0ac8",
+      "unique_id": "sh-89a25d98b5763b0b"
     },
     {
       "bytes": 1360,
@@ -11140,11 +11140,11 @@
       "unique_id": "sh-92655796270f3be0"
     },
     {
-      "bytes": 6339,
+      "bytes": 5743,
       "logical_name": "docs/AGENT_TASK_REGISTRY.md",
       "path": "docs/AGENT_TASK_REGISTRY.md",
-      "sha256": "c87b2bdbfa584c29f6bbb25d8624b1de1b5de59921a01eeba04d6d2082517c79",
-      "unique_id": "sh-c87b2bdbfa584c29"
+      "sha256": "490707f49fb4b890cde158840f61259483db1d81d35d88a90156b26bb08e03b5",
+      "unique_id": "sh-490707f49fb4b890"
     },
     {
       "bytes": 3390,
