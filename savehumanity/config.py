@@ -265,6 +265,15 @@ class Config:
         "KXTRUMPENDORSEMENTS": "Politics", "KXMAMDANIEO": "Politics",
         "KXTRUMPVH": "Politics", "KXCOPPERD": "Commodities",
         "KXNORTHSTARSNOW": "Weather", "KXISRNLGAME": "Soccer",
+        # Sixth wave (session sh0a099c18, 2026-12-30; every title below
+        # verified read-only in data/savehumanity.db — all were "Other"):
+        # PGA Tour winner markets, Premiership Rugby match winners, boxing
+        # bout winners, Six Kings tennis match winners, Women's ODI cricket.
+        # MMA deliberately absent: no KXUFC/KXMMA series exists in the DB
+        # (taxonomy + token fallback only, see sport_coverage__sh0a099c18).
+        "KXPGATOUR": "Golf", "KXPREMMATCH": "Rugby",
+        "KXBOXING": "Boxing", "KXSIXKINGSMATCH": "Tennis",
+        "KXWODIMATCH": "Cricket",
     })
 
     @classmethod
@@ -288,6 +297,16 @@ class Config:
 # segments of series/event tickers, so e.g. KXPERP-BTC... or an event
 # ticker containing BTC classify without inventing series names.
 _TOKEN_CATEGORIES = (
+    # Fight/racket/field sports with no evidenced series prefix yet (session
+    # sh0a099c18): exact '-' token matches only, so KXGOLD (Commodities,
+    # prefix map above) and KXWT20 (Cricket, prefix map above) are unaffected
+    # — GOLF != GOLD and WT20MATCH != WTA as tokens.
+    ({"UFC", "MMA"}, "MMA"),
+    ({"BOXING"}, "Boxing"),
+    ({"RUGBY"}, "Rugby"),
+    ({"GOLF", "PGA"}, "Golf"),
+    ({"ATP", "WTA"}, "Tennis"),
+    ({"NHL"}, "NHL"),
     ({"PERP", "PERPS"}, "Perps (crypto/finance)"),
     ({"BTC", "BITCOIN", "ETH", "ETHEREUM", "DOGE", "DOGECOIN", "SOL", "SOLANA",
       "XRP", "CRYPTO"}, "Crypto"),

@@ -94,6 +94,17 @@ SPORT_MAP = {  # project sport -> (espn sport segment, league segment)
     "NCAAF": ("football", "college-football"),
     "NCAAMB": ("basketball", "mens-college-basketball"),
     "NCAWB": ("basketball", "womens-college-basketball"),
+    # Tier-B expansion (session sh0a099c18, #387): NHL/soccer/golf segments.
+    # VERIFY: sandbox egress cannot reach ESPN, so these slugs are the
+    # well-known site-API league codes, not live-probed today; every fetch
+    # still fails soft with provenance, and no model input is accepted from
+    # a failed fetch. Tennis/MMA/boxing/cricket/rugby segments are
+    # deliberately NOT added — their ESPN slugs are not uniform league codes
+    # and were not verifiable here (see sport_coverage__sh0a099c18 registry).
+    "NHL": ("hockey", "nhl"),
+    "EPL": ("soccer", "eng.1"),
+    "MLS": ("soccer", "usa.1"),
+    "PGA": ("golf", "pga"),
 }
 
 

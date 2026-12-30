@@ -37,6 +37,11 @@ GEO_BLOCKED_CATEGORIES = frozenset({
     "NBA", "NFL", "NCAA Football", "NCAA Men's Basketball",
     "NCAA Women's Basketball", "NHL", "Soccer", "Intl Basketball",
     "Intl Hockey", "Baseball", "Tennis", "Cricket", "Esports",
+    # Session sh0a099c18 (#387): labels created by the config sixth wave.
+    # "Sports" is geo-blocked wholesale in the documented 403, so new sports
+    # labels fail closed (research-only) until an Actions-egress probe in a
+    # permitted region proves otherwise per-category.
+    "Golf", "Rugby", "MMA", "Boxing",
 })
 
 # Shared roster keys (stable across categories for sweep aggregation).

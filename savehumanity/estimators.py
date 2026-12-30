@@ -21,10 +21,23 @@ import math
 # Typical margin standard deviations (points) by league — calibration inputs,
 # recorded in pre-registrations; re-estimate from official results when live.
 MARGIN_SD = {"NBA": 12.0, "NFL": 13.5, "NCAA Football": 17.0,
-             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0}
+             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0,
+             # Session sh0a099c18 (#387) VERIFY priors (goals / rugby points):
+             # re-estimate from verified finals before any emitting use; no
+             # games/team_stats rows exist for these leagues yet, so these
+             # entries change no current pipeline behaviour. Cricket is
+             # deliberately absent — margin SD in runs is format-dependent
+             # (T20/ODI/Test); see CRICKET_MARGIN_SD in
+             # sport_coverage__sh0a099c18.
+             "NHL": 2.8, "Soccer": 1.7, "Rugby": 13.5}
 # Pythagorean exponents (literature values; flagged VERIFY in limitations log).
 PYTH_EXPONENT = {"NBA": 13.91, "NFL": 2.37, "NCAA Football": 2.36,
-                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0}
+                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0,
+                 # NHL only (goals exponent ~2, VERIFY). Soccer/Rugby are
+                 # deliberately absent: the expected-wins formula assumes no
+                 # draws, and both sports draw often enough (~25% soccer)
+                 # to make a PYTH win% meaningless without a 3-way model.
+                 "NHL": 2.0}
 INJURY_MINUTES_FACTOR = {"OUT": 0.0, "DOUBTFUL": 0.25, "QUESTIONABLE": 0.70,
                          "PROBABLE": 0.95, "ACTIVE": 1.0, "": 1.0}
 
