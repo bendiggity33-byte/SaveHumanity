@@ -46,7 +46,7 @@ Correlating-position failures found (all from the integrated cycle `SH-9531E0EA-
 
 | File | Change |
 |---|---|
-| `savehumanity/collectors.py` | `SPORT_MAP["NHL"] = ("icehockey", "nhl")` — single-league ESPN code feed segment. |
+| `savehumanity/collectors.py` | `SPORT_MAP["NHL"] = ("hockey", "nhl")` — single-league ESPN code feed segment. |
 | `savehumanity/market_slate.py` | `GAME_SERIES_LEAGUE["KXNHLGAME"] = "NHL"`; `CODE_FEED_SPORT["NHL"] = "NHL"`. Slate stays honest on failure (skips with reason). |
 | `savehumanity/cycle__sh9531e0ea.py` | Exposure/dup fix + stored-REJECT re-entry block + `event_ticker` carried into the candidate query. |
 | `savehumanity/league_coverage__sh8ad98666.py` | 13-league coverage map (5 existing + 8 targets); same-event open-exposure classification (over-concentration vs opposite-net conflict vs ambiguous); data-driven findings (no more hardcoded NF/NCAA dependency, no hardcoded "4 leagues"). |
@@ -69,7 +69,7 @@ Correlating-position failures found (all from the integrated cycle `SH-9531E0EA-
 | Rugby | **0** | — | 0 | 0 | blocked | audit-only |
 
 **Findings**
-- **NHL** — 30 `KXNHLGAME` markets exist; the slate now parses them through the same sourced-code-feed path as NBA/NFL/NCAA/NCAAF. It is safe-fail: if the ESPN `icehockey/nhl` feed is unavailable or the codes cannot be sourced, the slate skips NHL honestly with reason `"no sourced club-code map for league"` — the game never gets invented. Two-sided book share is 0.1% (3/3,465) — NHL books are barely liquid; gates will not pass without deeper markets.
+- **NHL** — 30 `KXNHLGAME` markets exist; the slate now parses them through the same sourced-code-feed path as NBA/NFL/NCAA/NCAAF. It is safe-fail: if the ESPN `hockey/nhl` feed is unavailable or the codes cannot be sourced, the slate skips NHL honestly with reason `"no sourced club-code map for league"` — the game never gets invented. Two-sided book share is 0.1% (3/3,465) — NHL books are barely liquid; gates will not pass without deeper markets.
 - **Soccer** — 18 club-style GAME series across distinct leagues (`KXUAEPLGAME`, `KXLIGAMXGAME`, `KXSERIEAGAME`, `KXBOTOLAGAME`, ...). A single ESPN slug cannot cover all of them, and inventing a generic `"Soccer"` ESPN mapping would fabricate codes. Honest: audit-only. To enable the slate, one per-league code feed (e.g. ESPN `soccer/eng.1`, `soccer/esp.1`, ...) and one `GAME_SERIES_LEAGUE` entry per verified series is required.
 - **Tennis** — parseable events (`KXITFMATCH-26DEC25MATBOO` → 2 player codes, 6 chars) but no ESPN club-code feed exists for players; would be a guess. Audit-only. Note the tennis series are *two-player* (not club-vs-club), which the slate's `split_codes` machinery does not model.
 - **Cricket** — event tickers carry an embedded time segment (`KX...26DEC280130...`) that the canonical regex `([A-Z]{4,8})$` does not match (codes contain digits). Also two-team, but the slate's parse would need a cricket-specific event parser. Audit-only.
@@ -79,7 +79,7 @@ Correlating-position failures found (all from the integrated cycle `SH-9531E0EA-
 
 1. **Owner action (now):** close or align the 4 same-event exposures in §2 (LACIND is the only conflict/hedge; the other 3 are over-concentration). Do not open new orders until the net exposure is aligned. *Owner: project lead / Kalshi DEMO account holder.*
 2. **Harden the integrated cycle** (done): stored-REJECT re-entry block + honest exposure/dup gate. Optional further: same-event opposite-net conflict detection hard-gate in `evaluate_market_gates` (a duplicate-event check already exists at `market_slate._open_position_in_event` — the integrated cycle now also uses it).
-3. **NHL first:** let the next live cycle attempt NHL with the new slate support (NHL: `icehockey/nhl` ESPN code feed + 30 `KXNHLGAME` markets). Track `slate.created`/`skipped` in the cycle summary; expect `no sourced club-code map` or `club codes ambiguous` skips until the feed is sourced.
+3. **NHL first:** let the next live cycle attempt NHL with the new slate support (NHL: `hockey/nhl` ESPN code feed + 30 `KXNHLGAME` markets). Track `slate.created`/`skipped` in the cycle summary; expect `no sourced club-code map` or `club codes ambiguous` skips until the feed is sourced.
 4. **Per-league soccer slate rollout** (one league per change): ESPN per-league `soccer/<league>` feed + one verified `GAME_SERIES_LEAGUE` entry per series; no generic "Soccer" ESPN mapping.
 5. **Cricket parser** (`_EVENT_RE` extension for time-embedded segments) + `GAME_SERIES_LEAGUE` entries for `KXT20MATCH`/`KXODIMATCH`/`KXWT20MATCH` once an official two-player/two-team code feed is sourced; same standard as tennis.
 6. **Golf/MMA/Boxing/Rugby**: no action until demo series exist; then a single verified `series_categories` prefix per verified series, audit-row only (no slate until a games source exists).
@@ -103,3 +103,27 @@ Correlating-position failures found (all from the integrated cycle `SH-9531E0EA-
 - The league-coverage module is a session artifact extended in place (`league_coverage__sh8ad98666`) rather than a clean-slate module — kept deliberately so existing tests and artefacts remain valid.
 - Slot-gates/readiness verdicts are directional: a league "blocked" verdict means *zero prior BET signals/games in the stored DB*, not that the league cannot be enabled.
 - No secrets were printed, stored, or transmitted. Keys remain in GitHub Actions secrets only per `SECURITY.md`; this session used no API key.
+
+---
+
+## Appendix — merge note (2026-12-30)
+
+`main` absorbed the parallel sports-expansion work from arena/145520e3 (PR #408)
+mid-session: `savehumanity/sports_coverage.py` (registry), `config.py` categories,
+`estimators.MARGIN_SD`, `sports_data.ESPN_TIERB_LEAGUES`, `market_slate` NHL slate
+eligibility and the cross-agent `position_block_reason` anti-hedge guard on both
+emit paths. This branch now merges on top of that work.
+
+What this branch still owns (not duplicated, not in #408):
+- The integrated-cycle placement block (`cycle__sh9531e0ea.py`) now skips
+  stored-REJECT slate signals and passes real open-event exposure + duplicate
+  checks to the gates — a coverage gap the market-slate emit path cannot fix
+  (it covers `market_slate` only).
+- The league-coverage audit extends to 13 leagues (8 target + 5 existing) with
+  a same-event open-exposure classifier (over-concentration vs opposite-net
+  conflict vs ambiguous-net).
+- Honest zero-market reporting for Golf/MMA/Boxing/Rugby and research-only,
+  no-slate outcomes for Soccer/Tennis/Cricket (none of these series pass the
+  slate's sourced-2-leg-club-code machinery, so none are silently forced through).
+
+The NHL ESPN segment is `("hockey", "nhl")`, per the main-branch expansion (#408).

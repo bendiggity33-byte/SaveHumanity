@@ -107,7 +107,7 @@ def test_nhl_slate_wiring():
     sport = ms.CODE_FEED_SPORT.get("NHL")
     assert sport == "NHL"
     segment = collectors.SPORT_MAP.get(sport)
-    assert segment == ("icehockey", "nhl")
+    assert segment == ("hockey", "nhl")
 
 
 def test_slate_not_extended_to_uncovered_leagues():
