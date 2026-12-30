@@ -740,6 +740,25 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
         summary["rejections"] += 1
         return
     ask = plan["limit_price_usd"]  # the whole-cent price actually sent / recorded
+    # Fail-closed preflight (session arena/d814528d, Priority 3): BET-only
+    # eligibility, duplicate/opposing/event positions, unresolved submission
+    # states, knowable exposure and a DB that can actually answer. Any block
+    # is logged with its stable code; nothing is sent.
+    from .order_safety import preflight as _preflight
+    _pf = _preflight(conn, ticker=leg["ticker"], side="yes", contracts=contracts,
+                     signal_id=sid, client_order_id=coid,
+                     cost_usd=ask * contracts, bankroll_usd=cfg.bankroll_usd,
+                     max_open_exposure_fraction=cfg.max_event_exposure_fraction)
+    if not _pf.allowed:
+        summary["rejections"] += 1
+        summary.setdefault("blocked_preflight", []).append(
+            {"ticker": leg["ticker"], "code": _pf.code, "reason": _pf.reason})
+        log_limitation(conn, "order_safety",
+                       f"market-slate order blocked ({_pf.code}) for {leg['ticker']}: {_pf.reason}",
+                       "no order sent; signal and gates are still recorded",
+                       "review the block code; only confirmed-clear conditions may retry",
+                       status="open")
+        return
     placed_at = time.time()
     order_resp, status, kalshi_oid = {}, "placed_local", None
     if mode == "live" and kalshi_client is not None:

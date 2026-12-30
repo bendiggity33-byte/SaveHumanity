@@ -459,8 +459,15 @@ def position_block_reason(conn, ticker: str, side: str = "yes") -> str | None:
            "ON m.ticker = t.ticker WHERE " + open_status_sql(column="t.status"))
     try:
         rows = [dict(r) for r in conn.execute(sql, OPEN_TRADE_STATUSES).fetchall()]
-    except Exception:
-        return None  # no trades table readable: callers keep their own guards
+    except Exception as exc:  # noqa: BLE001 - any read failure must BLOCK
+        # FAIL CLOSED (session arena/d814528d, Priority 3). This used to
+        # return None ("no block") when the trades table could not be read,
+        # so a database error or a half-migrated schema silently permitted a
+        # new order — exactly the failure mode the guard exists to prevent.
+        # Returning a reason string keeps the signature (`str | None`) while
+        # making the unknown case block, and the caller's gate records why.
+        return (f"position audit unavailable for {ticker} "
+                f"({exc.__class__.__name__}: {exc}); failing closed")
     return block_reason_for_new_trade(rows, ticker=ticker, side=side,
                                       event_ticker=event_ticker)
 

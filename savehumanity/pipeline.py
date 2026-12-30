@@ -864,6 +864,25 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
     coid = client_order_id(strategy_id, f"{ticker}|{game['game_id']}|{side}")
     if conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", (coid,)).fetchone():
         return  # duplicate prevented
+    # Fail-closed preflight (session arena/d814528d, Priority 3). Runs in every
+    # mode, before any row or request is created, so seed/mock cycles cannot
+    # book a position the live guards would have refused. Blocks are recorded
+    # with a stable code and never retried blindly.
+    from .order_safety import preflight as _preflight
+    _pf = _preflight(conn, ticker=ticker, side=side, contracts=contracts,
+                     signal_id=sid, client_order_id=coid,
+                     event_key=game["game_id"], cost_usd=plan["cost_usd"],
+                     bankroll_usd=cfg.bankroll_usd,
+                     max_open_exposure_fraction=cfg.max_event_exposure_fraction)
+    if not _pf.allowed:
+        summary["rejections"] = summary.get("rejections", 0) + 1
+        summary.setdefault("blocked_preflight", []).append(
+            {"ticker": ticker, "code": _pf.code, "reason": _pf.reason})
+        append_entry(conn, "order_blocked_preflight",
+                     {"ticker": ticker, "signal_id": sid, "side": side,
+                      "contracts": contracts, "code": _pf.code, "reason": _pf.reason,
+                      "detail": _pf.detail, "strategy_id": strategy_id})
+        return
     placed_at = time.time()
     order_resp, status, kalshi_oid = {}, "placed_local", None
     if mode == "live" and kalshi_client is not None:
