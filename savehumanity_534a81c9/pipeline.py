@@ -35,7 +35,7 @@ from .kalshi_client import KalshiDemoClient
 from .ledger import (HARD_MAX_UNITS_PER_EVENT, Ledger, deterministic_client_order_id,
                      has_verified_final_outcome, is_synthetic_record, order_id_from_response,
                      write_trades_csv)
-from .models import (luck_z_scores, phi, simulate_game)
+from .models import (luck_z_scores, simulate_game)
 from .reports import write_dashboard_json, write_master_links, write_reports
 from .simulator import prop_clear_rate
 from .strategies import (DEFAULT_STRATEGIES, build_daily_parlays,

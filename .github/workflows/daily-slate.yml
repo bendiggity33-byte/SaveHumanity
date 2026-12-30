@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Optional fast signer
-        run: pip install cryptography || true
+        run: pip install cryptography
       - name: Refresh official schedules/finals (ESPN) for yesterday + today
         run: |
           Y=$(date -u -d yesterday +%Y%m%d); T=$(date -u +%Y%m%d)
@@ -64,7 +64,7 @@ jobs:
         run: |
           git config user.name "savehumanity-actions[bot]"
           git config user.email "actions@users.noreply.github.com"
-          git add data reports docs SUPREME_MASTER_RESEARCH_LINKS.md FILE_MANIFEST.json || true
+          git add data reports docs SUPREME_MASTER_RESEARCH_LINKS.md FILE_MANIFEST.json
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "daily-slate: refresh feeds, settle, rebuild report/dashboard [skip ci]"
           git push || echo "push skipped (branch protections) - artifacts remain in run logs"

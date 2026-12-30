@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "sh2-automation[bot]"
           git config user.email "sh2-automation@users.noreply.github.com"
-          git add data reports docs strategies SUPREME_MASTER_RESEARCH_LINKS.md || true
+          git add data reports docs strategies SUPREME_MASTER_RESEARCH_LINKS.md
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "SH2 daily settlement/verification $(date -u +%FT%TZ) [demo-only]"
           if git push; then echo "pushed"; else

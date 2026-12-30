@@ -59,7 +59,7 @@ jobs:
           bash scripts/regenerate_derived_artifacts.sh >/tmp/derive.log 2>&1 \
             || echo "::warning::derived ROI artifacts failed to regenerate; committing as-is"
           tail -5 /tmp/derive.log || true
-          git add data/savehumanity.db data/price_time__sh9531e0ea.jsonl data/roi_rankings__sh6cae3694.json data/signal_roi_rankings__sh6cae3694.csv data/roi data/roi_dataset reports/ROI_ANALYSIS.md reports/SIGNAL_ROI_RANKING.md reports/ROI_BOTTOM_LINE.md reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh9531e0ea.md reports/DAILY_SLATE_PRICE_TIME__sh9531e0ea.md reports/DAILY_PARLAYS__sh9531e0ea.md || true
+          git add data/savehumanity.db data/price_time__sh9531e0ea.jsonl data/roi_rankings__sh6cae3694.json data/signal_roi_rankings__sh6cae3694.csv data/roi data/roi_dataset reports/ROI_ANALYSIS.md reports/SIGNAL_ROI_RANKING.md reports/ROI_BOTTOM_LINE.md reports/TRADE_ANALYSIS_AND_STRATEGY_RESEARCH__sh9531e0ea.md reports/DAILY_SLATE_PRICE_TIME__sh9531e0ea.md reports/DAILY_PARLAYS__sh9531e0ea.md
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "cycle__sh9531e0ea $(date -u +%FT%TZ) [demo-only]"
           BR="${GITHUB_REF_NAME}"

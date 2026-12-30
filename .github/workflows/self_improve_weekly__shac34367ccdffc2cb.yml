@@ -24,6 +24,6 @@ jobs:
         run: |
           git config user.name "savehumanity-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/processed reports dashboard || true
+          git add data/processed reports dashboard
           git diff --cached --quiet || git commit -m "self-improve: weekly gate/ROI review [skip ci]"
-          git push || true
+          git push

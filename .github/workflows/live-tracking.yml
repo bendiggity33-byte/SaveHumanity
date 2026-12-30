@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Optional fast signer
-        run: pip install cryptography || true
+        run: pip install cryptography
       - name: REST poll watchlist (scheduled mode)
         if: github.event_name == 'schedule'
         env:
@@ -53,7 +53,7 @@ jobs:
         run: |
           git config user.name "savehumanity-actions[bot]"
           git config user.email "actions@users.noreply.github.com"
-          git add data || true
+          git add data
           if git diff --cached --quiet; then echo "no tick changes"; exit 0; fi
           git commit -m "live-tracking: price-time ticks [skip ci]"
           git push || echo "push skipped"

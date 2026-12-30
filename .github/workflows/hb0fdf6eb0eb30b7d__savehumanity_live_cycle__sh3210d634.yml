@@ -97,7 +97,7 @@ jobs:
         run: |
           git config user.name "savehumanity-bot"
           git config user.email "savehumanity-bot@users.noreply.github.com"
-          git add reports docs file_registry.json data/savehumanity.db data/injury_reports || true
+          git add reports docs file_registry.json data/savehumanity.db data/injury_reports
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

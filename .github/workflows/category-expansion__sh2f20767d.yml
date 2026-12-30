@@ -80,7 +80,7 @@ jobs:
             cp -f /tmp/catart/reports/CATEGORY_EXPANSION_AND_GATE_TOURNAMENT__sh2f20767d.md reports/ 2>/dev/null || true
             cp -f /tmp/catart/data/category_sweep__sh2f20767d.json data/ 2>/dev/null || true
             cp -f /tmp/catart/data/category_sweep_history__sh2f20767d.jsonl data/ 2>/dev/null || true
-            git add reports/CATEGORY_EXPANSION_AND_GATE_TOURNAMENT__sh2f20767d.md data/category_sweep__sh2f20767d.json data/category_sweep_history__sh2f20767d.jsonl || true
+            git add reports/CATEGORY_EXPANSION_AND_GATE_TOURNAMENT__sh2f20767d.md data/category_sweep__sh2f20767d.json data/category_sweep_history__sh2f20767d.jsonl
             if git diff --cached --quiet; then echo "No changes to commit."; exit 0; fi
             git commit -q -m "chore: category sweep $(date -u +%Y-%m-%dT%H:%M:%SZ) [demo-only, sh2f20767d] [skip ci]" || true
             if git push origin "HEAD:$BR"; then echo "pushed (attempt $attempt)"; exit 0; fi

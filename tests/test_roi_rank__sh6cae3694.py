@@ -21,7 +21,6 @@ from __future__ import annotations
 import copy
 import csv
 import json
-import sqlite3
 import unittest
 from pathlib import Path
 

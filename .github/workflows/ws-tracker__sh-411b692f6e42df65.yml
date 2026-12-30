@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "savehumanity-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state/price-series__sh-98fac96a54f6fae7.jsonl state/ws-track-last-run.json state/ws-track-runs.jsonl || true
+          git add state/price-series__sh-98fac96a54f6fae7.jsonl state/ws-track-last-run.json state/ws-track-runs.jsonl
           git diff --cached --quiet || git commit -m "ws-track: streamed price-time rows [skip ci]"
           # Push with retries; a silent `|| echo` previously hid rejected pushes.
           pushed=0

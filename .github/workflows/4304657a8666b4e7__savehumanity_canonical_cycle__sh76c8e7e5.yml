@@ -218,7 +218,7 @@ jobs:
             git fetch origin "$BR" || { sleep $((attempt * 5)); continue; }
             git reset --hard "origin/$BR" >/dev/null 2>&1 || true
             overlay with-db
-            git add -A reports docs file_registry.json data/savehumanity.db data/roi_rankings__sh6cae3694.json data/signal_roi_rankings__sh6cae3694.csv data/roi data/roi_dataset data/ledger_export.jsonl data/injury_reports data/auth_checks || true
+            git add -A reports docs file_registry.json data/savehumanity.db data/roi_rankings__sh6cae3694.json data/signal_roi_rankings__sh6cae3694.csv data/roi data/roi_dataset data/ledger_export.jsonl data/injury_reports data/auth_checks
             if git diff --cached --quiet; then echo "No changes to commit."; exit 0; fi
             git commit -q -m "chore: canonical cycle $(date -u +%Y-%m-%dT%H:%M:%SZ) [demo-only, sh76c8e7e5] [skip ci]" || true
             if git push origin "HEAD:$BR"; then echo "pushed (attempt $attempt)"; exit 0; fi
@@ -230,7 +230,7 @@ jobs:
             git fetch origin "$BR" || { sleep $((attempt * 5)); continue; }
             git reset --hard "origin/$BR" >/dev/null 2>&1 || true
             overlay text-only
-            git add -A reports docs file_registry.json data/ledger_export.jsonl data/injury_reports data/auth_checks || true
+            git add -A reports docs file_registry.json data/ledger_export.jsonl data/injury_reports data/auth_checks
             if git diff --cached --quiet; then echo "No text changes to commit."; exit 0; fi
             git commit -q -m "chore: canonical cycle TEXT-ONLY fallback $(date -u +%Y-%m-%dT%H:%M:%SZ) [demo-only, #182] [skip ci]" || true
             if git push origin "HEAD:$BR"; then echo "text-only fallback pushed"; exit 0; fi

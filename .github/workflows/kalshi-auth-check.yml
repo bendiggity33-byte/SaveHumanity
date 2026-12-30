@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Optional fast signer (pure-Python fallback works without it)
-        run: pip install cryptography || true
+        run: pip install cryptography
       - name: Read-only authentication check against Kalshi DEMO
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
