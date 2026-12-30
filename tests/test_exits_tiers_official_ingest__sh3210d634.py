@@ -91,7 +91,8 @@ def test_exit_hold_and_no_price():
 # ---------------------------------------------------------------- exits (applied)
 def _open_trade(conn, tmp_path, *, ticker="KXTEST-1", entry=0.60, contracts=20,
                 side="yes", status="resting", game_id="G1", final_verified=False,
-                market_price=0.60, kind="moneyline", line=None, side_team=None):
+                market_price=0.60, kind="moneyline", line=None, side_team=None,
+                source="kalshi_demo"):
     conn.execute(
         "INSERT INTO games(game_id,league,date,away_team,home_team,status,away_score,home_score,source,verified) "
         "VALUES(?,?,?,?,?,?,?,?,?,?)",
@@ -110,7 +111,7 @@ def _open_trade(conn, tmp_path, *, ticker="KXTEST-1", entry=0.60, contracts=20,
         "INSERT INTO trades(client_order_id,ticker,side,contracts,price_usd,units,strategy_id,"
         "status,entry_reason,placed_at,source) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
         (f"coid-{ticker}", ticker, side, contracts, entry, 1.0, "SH-STRAT-001-fullgame-dual-estimator-v2",
-         status, "test entry", time.time(), "kalshi_demo"))
+         status, "test entry", time.time(), source))
     conn.execute("UPDATE trades SET kalshi_order_id='KOID-FIXTURE' WHERE id=?", (cur.lastrowid,))  # sent order (#109)
     conn.commit()
     return cur.lastrowid
@@ -118,11 +119,16 @@ def _open_trade(conn, tmp_path, *, ticker="KXTEST-1", entry=0.60, contracts=20,
 
 def test_apply_exit_closes_once_and_realizes_pnl(tmp_path):
     conn = dbmod.connect(tmp_path / "x.db")
-    tid = _open_trade(conn, tmp_path, entry=0.60, contracts=20)
+    # Canonical Priority-1 rule: a real demo position can only exit with a
+    # confirmed exchange sell. Seed-mode local close is permitted only for
+    # MOCK-source rows (the mock IS the exchange), so test the close+realize
+    # path on a mock trade with a confirmed fill.
+    tid = _open_trade(conn, tmp_path, entry=0.60, contracts=20,
+                      status="executed", source="mock_kalshi_demo")
     trade = conn.execute("SELECT * FROM trades WHERE id=?", (tid,)).fetchone()
     dec = evaluate_exit(entry_price=0.60, current_price=0.49, model_prob_now=0.55, cfg=CFG)
     applied = apply_exit(conn, trade, dec, current_held_price=0.49, mode="seed")
-    assert applied["action"] == "EXIT" and applied["realized_pnl_usd"] == pytest.approx(-2.20)
+    assert applied["action"] == "EXIT" and applied["realized_pnl_usd"] == pytest.approx(-2.89)  # NET of entry+exit taker fees (arena/0b42067a; gross was -2.20)
     row = conn.execute("SELECT status, pnl_usd, exit_reason FROM trades WHERE id=?", (tid,)).fetchone()
     assert row["status"] == "closed" and "STOP_LOSS" in row["exit_reason"]
     # idempotent: second apply is a no-op
@@ -138,7 +144,9 @@ def test_apply_exit_live_sell_via_mock_and_failure_keeps_open(tmp_path):
     tid = _open_trade(conn, tmp_path, entry=0.40, contracts=10, status="executed")
     trade = conn.execute("SELECT * FROM trades WHERE id=?", (tid,)).fetchone()
     dec = evaluate_exit(entry_price=0.40, current_price=0.72, model_prob_now=0.80, cfg=CFG)
-    client = KalshiClient(transport=MockKalshiTransport())
+    # immediate_fill=True: the canonical Priority-1 rule requires the SELL to
+    # be confirmed filled before any PnL is realized (a resting sell defers).
+    client = KalshiClient(transport=MockKalshiTransport(immediate_fill=True))
     applied = apply_exit(conn, trade, dec, current_held_price=0.72, client=client, mode="live")
     assert applied["action"] == "EXIT"
     sells = [json.loads(b.decode()) for (_m, _u, _h, b) in client.transport.calls if b]
@@ -249,23 +257,26 @@ def test_fetch_official_nba_offline_fetcher(tmp_path):
 def test_totals_settlement_over_loses_below_line(tmp_path):
     conn = dbmod.connect(tmp_path / "x.db")
     _open_trade(conn, tmp_path, ticker="KXTOT-1", entry=0.50, contracts=10,
-                kind="total", line=219.5, side_team="over", final_verified=True, game_id="GT")
+                kind="total", line=219.5, side_team="over", final_verified=True,
+                game_id="GT", status="executed")
     out = settle_ready_trades(conn)
     assert len(out) == 1 and out[0]["outcome"] == "loss"  # 110+100=210 < 219.5: over loses
-    assert out[0]["pnl_usd"] == pytest.approx(-5.0)
+    assert out[0]["pnl_usd"] == pytest.approx(-5.17)  # NET of taker fee (arena/0b42067a)
     conn.close()
 
 def test_totals_over_actually_wins_and_push_waits(tmp_path):
     conn = dbmod.connect(tmp_path / "x.db")
     _open_trade(conn, tmp_path, ticker="KXTOT-2", entry=0.50, contracts=10,
-                kind="total", line=209.5, side_team="over", final_verified=True, game_id="GT2")
+                kind="total", line=209.5, side_team="over", final_verified=True,
+                game_id="GT2", status="executed")
     out = settle_ready_trades(conn)
     assert out and out[0]["outcome"] == "win"  # 210 > 209.5
     conn.close()
 
     conn = dbmod.connect(tmp_path / "z.db")
     _open_trade(conn, tmp_path, ticker="KXTOT-3", entry=0.50, contracts=10,
-                kind="total", line=210.0, side_team="over", final_verified=True, game_id="GT3")
+                kind="total", line=210.0, side_team="over", final_verified=True,
+                game_id="GT3", status="executed")
     assert settle_ready_trades(conn) == []  # push: stays open, never guessed
     conn.close()
 
@@ -273,7 +284,7 @@ def test_prop_settlement_requires_verified_boxscore(tmp_path):
     conn = dbmod.connect(tmp_path / "x.db")
     _open_trade(conn, tmp_path, ticker="KXPROP-1", entry=0.51, contracts=10,
                 kind="player_prop", line=24.5, side_team="NBA-1628369",
-                final_verified=True, game_id="GP1")
+                final_verified=True, game_id="GP1", status="executed")
     # unverified box score must NOT settle
     conn.execute("INSERT INTO player_game_stats VALUES(?,?,?,?,?,?,?)",
                  ("GP1", "NBA-1628369", "Boston Celtics", 30.0, "stats.nba.com", 0, time.time()))

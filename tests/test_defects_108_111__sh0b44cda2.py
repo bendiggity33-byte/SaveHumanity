@@ -86,12 +86,15 @@ def test_settle_only_if_sent_blocks_local_only_live_row(tmp_path):
 
 
 def test_sent_live_and_mock_rows_still_settle(tmp_path):
+    # Canonical Priority-1 rule: only CONFIRMED FILLED quantity settles. The
+    # fixture rows carry an exchange order id (sent) — use a confirmed-fill
+    # status so the filled quantity is inferred and the row is settleable.
     conn, tid = _settled_trade_fixture(
-        tmp_path, source="kalshi_demo", status="resting", order_id="abc-123")
+        tmp_path, source="kalshi_demo", status="executed", order_id="abc-123")
     out = settle_ready_trades(conn)
     assert [o["outcome"] for o in out] == ["win"]
     conn2, tid2 = _settled_trade_fixture(
-        tmp_path, source="mock_kalshi_demo", status="placed_local", order_id=None,
+        tmp_path, source="mock_kalshi_demo", status="executed", order_id=None,
         ticker="KXTEST-2")
     out2 = settle_ready_trades(conn2)
     assert [o["outcome"] for o in out2] == ["win"]
@@ -116,12 +119,12 @@ def test_synthetic_trades_excluded_from_report_stats(tmp_path):
     _insert_settled(conn, "KXREAL-3", "mock_kalshi_demo", 50.0)       # mock source
     stats = _trade_stats(conn)
     assert stats["settled"] == 1
-    assert stats["pnl"] == pytest.approx(5.0)
+    assert stats["pnl"] == pytest.approx(4.825)  # NET restated: gross 5.0 - taker fee 0.175 (arena/0b42067a)
     assert stats["win_rate"] == pytest.approx(1.0)
     assert stats["synthetic_excluded"]["n"] == 3
     assert stats["synthetic_excluded"]["pnl"] == pytest.approx(100.0)
     assert is_synthetic_trade({"ticker": "X-SYN-Y", "source": "kalshi_demo"})
-    assert _category_ranking(conn)[0]["pnl"] == pytest.approx(5.0)
+    assert _category_ranking(conn)[0]["pnl"] == pytest.approx(4.825)  # NET of taker fee (arena/0b42067a)
 
 
 def test_synthetic_records_excluded_from_analysis():

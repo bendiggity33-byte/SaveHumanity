@@ -739,7 +739,7 @@ def settle_from_feed(ledger: Ledger, settings: Settings, feed_rows: list[dict],
             "source": "official_results_feed", "source_url": row.get("source_url", ""),
             "retrieved_at": row.get("retrieved_at", ""), "sha256": row.get("sha256", ""),
             "verified_final": True}, client=client)
-        if settled.get("settlement_eligible") and settled.get("pnl", {}).get("settled"):
+        if settled.get("settlement_eligible") and (settled.get("pnl") or {}).get("settled"):
             n += 1
     return n
 
@@ -1115,6 +1115,12 @@ def run_live(settings: Settings, ledger: Ledger, client: KalshiDemoClient,
                            "read-only auth check skipped; public demo markets still collected. "
                            "Set repo secrets (see README) to enable authenticated checks/orders.")
 
+    # Defensive: an empty/whitespace TRACKED_TICKERS value (e.g. an unset
+    # repo variable expanded to "") must never reach the exchange as a
+    # pollable ticker — that would issue an invalid API request. Drop blanks
+    # first; only genuine configured tickers (or intentional auto-discovery
+    # when truly none are configured) are polled.
+    tickers = [t for t in tickers if t and str(t).strip()]
     if not tickers:
         tickers = discover_tickers(client, ledger)
     tracking_summary: dict[str, Any] = {}
@@ -1340,7 +1346,7 @@ def live_opportunities(settings: Settings, ledger: Ledger, client: KalshiDemoCli
     _merged = _merged_records(ledger, settings)
     _mp, _kp, _oc = [], [], []
     for _r in _merged:
-        if _r.get("pnl", {}).get("settled") and _r.get("model_prob") is not None \
+        if (_r.get("pnl") or {}).get("settled") and _r.get("model_prob") is not None \
                 and _r.get("outcome_yes") is not None and _r.get("market_prob") is not None:
             _mp.append(_r["model_prob"] if _r.get("side") == "yes" else 1 - _r["model_prob"])
             _kp.append(_r["market_prob"] if _r.get("side") == "yes" else 1 - _r["market_prob"])

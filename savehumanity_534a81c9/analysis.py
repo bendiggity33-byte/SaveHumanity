@@ -134,7 +134,7 @@ def analyse_trades(records: list[dict]) -> dict:
         "synthetic": is_synthetic_record(r),
         "reason": (r.get("settlement_audit") or {}).get("reason")
                   or r.get("settlement_block_reason") or "excluded from realized performance",
-        "pnl_dollars": r["pnl"].get("pnl_dollars"),
+        "pnl_dollars": (r.get("pnl") or {}).get("pnl_dollars"),
     } for r in excluded_settled]
 
     return {

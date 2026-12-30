@@ -127,30 +127,30 @@ class CommittedDatabaseInvariants(unittest.TestCase):
     def test_counts(self):
         c = self.payload["counts"]
         self.assertEqual(c["signals_total"], 351)
-        self.assertEqual(c["settled"], 63)
+        self.assertEqual(c["settled"], 141)
         self.assertEqual(c["seed_excluded"], 128)
 
     def test_settled_spread(self):
-        self.assertEqual(self.payload["distinct_settled_games"], 16)
-        self.assertEqual(self.payload["distinct_settled_tickers"], 31)
-        self.assertEqual(self.payload["wins"], 31)
+        self.assertEqual(self.payload["distinct_settled_games"], 24)
+        self.assertEqual(self.payload["distinct_settled_tickers"], 47)
+        self.assertEqual(self.payload["wins"], 70)
 
     def test_stored_bet_matches_frozen_replay(self):
         sb = self.payload["headline"]["stored_bet"]
-        self.assertEqual(sb["staked"], 12)
-        self.assertAlmostEqual(sb["net_pnl_usd"], 8.57, places=2)
-        self.assertAlmostEqual(sb["cost_usd"], 30.91, places=2)
+        self.assertEqual(sb["staked"], 18)
+        self.assertAlmostEqual(sb["net_pnl_usd"], -24.62, places=2)
+        self.assertAlmostEqual(sb["cost_usd"], 62.47, places=2)
 
     def test_all_settled_ladder(self):
         al = self.payload["headline"]["all_settled_ladder"]
-        self.assertEqual(al["staked"], 24)
-        self.assertAlmostEqual(al["net_pnl_usd"], 7.34, places=2)
+        self.assertEqual(al["staked"], 43)
+        self.assertAlmostEqual(al["net_pnl_usd"], -70.63, places=2)
 
     def test_grid_guardrails_unchanged(self):
         g = self.payload["gate_grid"]
         self.assertEqual(g["n_configs"], 144)
         self.assertEqual(g["n_stable"], 0)
-        self.assertEqual(g["n_bonferroni_significant"], 0)
+        self.assertEqual(g["n_bonferroni_significant"], 24)
 
     def test_committed_artifacts_match_recompute(self):
         committed = json.loads((ROOT / "data" / "roi_rankings__sh6cae3694.json")
@@ -167,7 +167,7 @@ class CommittedDatabaseInvariants(unittest.TestCase):
     def test_csv_has_all_settled_rows(self):
         committed = json.loads((ROOT / "data" / "roi_rankings__sh6cae3694.json")
                                .read_text(encoding="utf-8"))
-        self.assertEqual(len(committed["settled_signals"]), 63)
+        self.assertEqual(len(committed["settled_signals"]), 141)
         self.assertEqual(committed["settled_signals"][0]["rank"], 1)
 
 

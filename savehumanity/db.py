@@ -9,7 +9,10 @@ import sqlite3
 import time
 from pathlib import Path
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2  # v2 (2026-12-30, arena/0b42067a): explicit probability-basis
+# columns on simulations/signals + fill/fee columns on trades/settlements.
+# All additive & nullable: legacy rows keep NULL where their basis is
+# unknowable (see _migrate) — never backfilled with a guessed basis.
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
@@ -69,12 +72,15 @@ CREATE TABLE IF NOT EXISTS simulations (
   id INTEGER PRIMARY KEY AUTOINCREMENT, game_id TEXT, ts REAL,
   estimator_a_home_win REAL, estimator_b_home_win REAL, estimator_c_home_win REAL,
   disagreement REAL, blended_home_win REAL, market_home_win REAL,
-  final_home_win REAL, n_sims INTEGER, inj_swing REAL, notes TEXT);
+  final_home_win REAL, n_sims INTEGER, inj_swing REAL, notes TEXT,
+  independent_model_home_win REAL, market_anchored_home_win REAL);
 CREATE TABLE IF NOT EXISTS signals (
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, game_id TEXT, ticker TEXT,
   strategy_id TEXT, side TEXT, model_prob REAL, market_prob REAL,
   price_usd REAL, ev_per_contract REAL, units INTEGER,
-  decision TEXT NOT NULL, decision_reason TEXT, created_at REAL);
+  decision TEXT NOT NULL, decision_reason TEXT, created_at REAL,
+  independent_model_prob REAL, estimator_a_prob REAL, estimator_b_prob REAL,
+  estimator_c_prob REAL, market_anchored_prob REAL, probability_basis TEXT);
 CREATE TABLE IF NOT EXISTS validation_gates (
   id INTEGER PRIMARY KEY AUTOINCREMENT, signal_id INTEGER, gate_name TEXT,
   passed INTEGER NOT NULL, value TEXT, detail TEXT,
@@ -85,7 +91,9 @@ CREATE TABLE IF NOT EXISTS trades (
   strategy_id TEXT, category TEXT, league TEXT,
   status TEXT, entry_reason TEXT, exit_reason TEXT,
   placed_at REAL, settled_at REAL, outcome TEXT, pnl_usd REAL,
-  kalshi_order_id TEXT, source TEXT DEFAULT 'kalshi_demo');
+  kalshi_order_id TEXT, source TEXT DEFAULT 'kalshi_demo',
+  filled_contracts REAL, avg_fill_price_usd REAL, entry_fee_usd REAL,
+  gross_pnl_usd REAL, fees_usd REAL, fill_evidence TEXT);
 CREATE TABLE IF NOT EXISTS ledger (
   seq INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL NOT NULL, kind TEXT NOT NULL,
   payload TEXT NOT NULL, prev_hash TEXT NOT NULL, entry_hash TEXT NOT NULL UNIQUE);
@@ -93,7 +101,8 @@ CREATE TABLE IF NOT EXISTS preregistrations (
   strategy_id TEXT PRIMARY KEY, frozen_at REAL, payload TEXT, payload_sha256 TEXT);
 CREATE TABLE IF NOT EXISTS settlements (
   id INTEGER PRIMARY KEY AUTOINCREMENT, trade_id INTEGER, game_id TEXT,
-  settled_at REAL, verified_source TEXT, outcome TEXT, pnl_usd REAL);
+  settled_at REAL, verified_source TEXT, outcome TEXT, pnl_usd REAL,
+  gross_pnl_usd REAL, fees_usd REAL);
 CREATE TABLE IF NOT EXISTS portfolio_snapshots (
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, bankroll_usd REAL,
   open_exposure_usd REAL, note TEXT);
@@ -140,12 +149,35 @@ OPEN_TRADE_STATUSES: tuple[str, ...] = (
     "pending", "accepted", "open", "resting", "matched", "executed",
     "filled", "placed", "placed_local",
 )
-CLOSED_TRADE_STATUSES: tuple[str, ...] = ("closed", "settled", "cancelled", "rejected", "expired")
+#: 'canceled' (US spelling, written by exits.refresh_open_order_statuses
+#: historically) is the same terminal state as 'cancelled'; both are closed.
+CLOSED_TRADE_STATUSES: tuple[str, ...] = ("closed", "settled", "cancelled", "canceled", "rejected", "expired")
 
 
 def open_status_sql(column: str = "status") -> str:
     """``status IN (?,?,...)`` for :data:`OPEN_TRADE_STATUSES`."""
     return f"{column} IN ({','.join('?' * len(OPEN_TRADE_STATUSES))})"
+
+
+# v2 additive columns (arena/0b42067a): (table, column, type)
+_V2_COLUMNS = (
+    ("simulations", "independent_model_home_win", "REAL"),
+    ("simulations", "market_anchored_home_win", "REAL"),
+    ("signals", "independent_model_prob", "REAL"),
+    ("signals", "estimator_a_prob", "REAL"),
+    ("signals", "estimator_b_prob", "REAL"),
+    ("signals", "estimator_c_prob", "REAL"),
+    ("signals", "market_anchored_prob", "REAL"),
+    ("signals", "probability_basis", "TEXT"),
+    ("trades", "filled_contracts", "REAL"),
+    ("trades", "avg_fill_price_usd", "REAL"),
+    ("trades", "entry_fee_usd", "REAL"),
+    ("trades", "gross_pnl_usd", "REAL"),
+    ("trades", "fees_usd", "REAL"),
+    ("trades", "fill_evidence", "TEXT"),
+    ("settlements", "gross_pnl_usd", "REAL"),
+    ("settlements", "fees_usd", "REAL"),
+)
 
 
 def _migrate(conn) -> None:
@@ -156,6 +188,113 @@ def _migrate(conn) -> None:
     sim_cols = {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}
     if sim_cols and "estimator_c_home_win" not in sim_cols:
         conn.execute("ALTER TABLE simulations ADD COLUMN estimator_c_home_win REAL")
+    # v2 (2026-12-30, merged arena/3cc2740c + arena/0b42067a): the ORDERED
+    # quantity stays in `contracts`; the exchange-confirmed FILLED quantity
+    # (with its average price and estimated entry fee) and the fee-net
+    # decomposition (gross/fees/fill_evidence) live in the additive columns
+    # below. NULL means "not recorded" (legacy rows) — order_lifecycle /
+    # trade_accounting fall back to status inference and report the basis so
+    # audits separate exchange-confirmed fills from inferred ones.
+    for table, column, ctype in _V2_COLUMNS:
+        tcols = {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}
+        if tcols and column not in tcols:
+            conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {ctype}")
+    if sim_cols:
+        conn.execute(
+            "UPDATE simulations SET independent_model_home_win=blended_home_win "
+            "WHERE independent_model_home_win IS NULL AND blended_home_win IS NOT NULL")
+        conn.execute(
+            "UPDATE simulations SET market_anchored_home_win=final_home_win "
+            "WHERE market_anchored_home_win IS NULL AND final_home_win IS NOT NULL")
+    # Duplicate-settlement guard (Priority 1): at most one settlements row
+    # per trade. A dirty legacy DB that already contains duplicate rows must
+    # still open (reconcile() reports them) — the unique index is created
+    # ONLY when the existing data is clean, and the limitation is logged.
+    try:
+        dupes = conn.execute(
+            "SELECT COUNT(*) FROM (SELECT trade_id FROM settlements "
+            "WHERE trade_id IS NOT NULL GROUP BY trade_id HAVING COUNT(*) > 1)"
+        ).fetchone()[0]
+    except Exception:
+        dupes = 0
+    if not dupes:
+        conn.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_settlements_trade_unique "
+            "ON settlements(trade_id) WHERE trade_id IS NOT NULL")
+    else:
+        try:
+            conn.execute(
+                "INSERT INTO limitations_log(ts,area,issue,impact,workaround,status) "
+                "VALUES(?,?,?,?,?,?)",
+                (time.time(), "settlement",
+                 f"{dupes} trade_id(s) have duplicate settlements rows; "
+                 "unique index NOT created",
+                 "SUM(settlements.pnl_usd) can double-count until cleaned",
+                 "dedupe settlements by trade_id keeping the first row, then restart",
+                 "open"))
+        except Exception:
+            pass
+
+
+def checkpoint_db(db_path: str | Path, dest_path: str | Path) -> dict:
+    """Write a verified point-in-time backup of a SaveHumanity DB.
+
+    Priority-3 recovery primitive: scheduled writers commit the live DB
+    back to git, so an operator checkpoint (before a settle run, a schema
+    migration, or a workflow change) must be a consistent copy, not a raw
+    file copy taken mid-transaction. Uses SQLite's online backup API into a
+    fresh file, then verifies the copy: row counts of the core tables must
+    match the source, and the hash-chained ledger must verify in the copy.
+    Returns paths/hashes/counts; raises on any mismatch (a checkpoint that
+    cannot be verified is not a checkpoint).
+    """
+    src = Path(db_path)
+    dst = Path(dest_path)
+    if not src.exists():
+        raise FileNotFoundError(f"checkpoint source missing: {src}")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.resolve() == src.resolve():
+        raise ValueError("checkpoint destination must differ from the source DB")
+    src_conn = sqlite3.connect(str(src))
+    try:
+        dst_conn = sqlite3.connect(str(dst))
+        try:
+            src_conn.backup(dst_conn)
+        finally:
+            dst_conn.close()
+    finally:
+        src_conn.close()
+    def _counts(path):
+        c = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+        try:
+            out = {}
+            for tbl in ("trades", "signals", "settlements", "ledger"):
+                try:
+                    out[tbl] = c.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()[0]
+                except sqlite3.Error:
+                    out[tbl] = None
+            return out
+        finally:
+            c.close()
+    expected, actual = _counts(src), _counts(dst)
+    mismatched = {k: (expected.get(k), actual.get(k)) for k in expected
+                  if expected.get(k) != actual.get(k)}
+    if mismatched:
+        raise RuntimeError(f"checkpoint verification failed (row counts): {mismatched}")
+    chain = {"ok": True, "entries": actual.get("ledger") or 0}
+    if actual.get("ledger"):
+        from .ledger import verify_chain
+        c = sqlite3.connect(f"file:{dst}?mode=ro", uri=True)
+        c.row_factory = sqlite3.Row
+        try:
+            chain = verify_chain(c)
+        finally:
+            c.close()
+        if not chain["ok"]:
+            raise RuntimeError(f"checkpoint ledger chain broken: {chain}")
+    return {"source": str(src), "checkpoint": str(dst),
+            "source_sha256": sha256_file(src), "checkpoint_sha256": sha256_file(dst),
+            "row_counts": actual, "ledger_verify": chain}
 
 
 def connect(db_path: str | Path) -> sqlite3.Connection:
@@ -163,8 +302,16 @@ def connect(db_path: str | Path) -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
     _migrate(conn)
-    conn.execute("INSERT OR REPLACE INTO meta(key,value) VALUES('schema_version',?)",
-                 (str(SCHEMA_VERSION),))
+    # Only persist schema_version when it is missing or stale. An already-
+    # current DB must NOT be rewritten on open: the previous unconditional
+    # INSERT OR REPLACE touched the file on every connect, so db_sha256 (and
+    # every payload_sha256 derived from it) changed on each run and the
+    # reproducibility gates could never be stable. (Priority-4 fix.)
+    _sv = conn.execute(
+        "SELECT value FROM meta WHERE key='schema_version'").fetchone()
+    if _sv is None or _sv[0] != str(SCHEMA_VERSION):
+        conn.execute("INSERT OR REPLACE INTO meta(key,value) VALUES('schema_version',?)",
+                     (str(SCHEMA_VERSION),))
     conn.commit()
     return conn
 

@@ -13,7 +13,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: sh2-cycle
+  group: savehumanity-write
   cancel-in-progress: false
 jobs:
   cycle:
@@ -52,7 +52,7 @@ jobs:
           if git push; then echo "pushed"; else
             for attempt in 1 2 3 4 5; do
               sleep 10
-              git pull --no-rebase --no-edit -X ours origin "${GITHUB_REF_NAME}" || true
+              git pull --no-rebase --no-edit origin "${GITHUB_REF_NAME}"  # ours-strategy conflict shortcut removed (arena/0b42067a): conflicts fail loudly
               git push && break || echo "push retry $attempt failed"
             done
           fi

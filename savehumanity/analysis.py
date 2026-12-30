@@ -75,7 +75,7 @@ def analyse_trades(records: list[dict]) -> dict:
     ``synthetic_excluded`` summary."""
     synthetic = [r for r in records if is_synthetic_record(r)]
     records = [r for r in records if not is_synthetic_record(r)]
-    settled = [r for r in records if r.get("pnl", {}).get("settled")]
+    settled = [r for r in records if (r.get("pnl") or {}).get("settled")]
     by_strategy: dict[str, dict] = {}
     by_event: dict[str, dict] = {}
 
@@ -83,11 +83,12 @@ def analyse_trades(records: list[dict]) -> dict:
         b = store.setdefault(key, {"n": 0, "settled": 0, "wins": 0, "pnl": 0.0,
                                    "stake": 0.0, "ev_sum": 0.0})
         b["n"] += 1
-        if r.get("pnl", {}).get("settled"):
+        if (r.get("pnl") or {}).get("settled"):
             b["settled"] += 1
-            b["pnl"] += r["pnl"]["pnl_dollars"]
+            _pd = (r["pnl"] or {}).get("pnl_dollars") or 0.0
+            b["pnl"] += _pd
             b["stake"] += (r.get("contracts") or 0) * (r.get("price_dollars") or 0)
-            if r["pnl"]["pnl_dollars"] > 0:
+            if _pd > 0:
                 b["wins"] += 1
         b["ev_sum"] += r.get("ev_per_contract") or 0.0
 
@@ -109,31 +110,80 @@ def analyse_trades(records: list[dict]) -> dict:
     gate_rows = []
     for r in settled:
         gate_rows.append({"pass_fraction": r.get("gate_pass_fraction") or 0.0,
-                          "won": 1 if r["pnl"]["pnl_dollars"] > 0 else 0})
+                          "won": 1 if ((r.get("pnl") or {}).get("pnl_dollars") or 0.0) > 0 else 0})
     corr_gate = pearson([g["pass_fraction"] for g in gate_rows],
                         [g["won"] for g in gate_rows])
 
-    # Calibration: predicted prob vs realised frequency (settled TRADE rows)
-    calib = {"n": 0}
-    probs, outs = [], []
+    # Calibration by probability BASIS (arena/0b42067a). Legacy
+    # `model_prob` on blended strategies is the MARKET-ANCHORED final
+    # probability; calibrating it as "the model" partly compares the
+    # market to itself. Records now carry independent_model_prob +
+    # probability_basis: those form the independent calibration. Records
+    # with basis='independent_simulation' have model_prob == independent.
+    # Records with NO basis information (legacy rows / hand fixtures) are
+    # reported separately as legacy_unknown and must not be described as
+    # independent-model calibration. The headline `calibration` key is
+    # the independent block when available, else the legacy block (with
+    # its basis labelled) for backward compatibility.
+    def _side_to_home(prob, r):
+        return prob if r.get("side") == "yes" else 1 - prob
+
+    def _calib_block(pairs):
+        if not pairs:
+            return {"n": 0}
+        ps = [p for p, _ in pairs]
+        ys = [y for _, y in pairs]
+        return {"n": len(ps), "log_loss": round(log_loss(ps, ys), 4),
+                "brier": round(statistics.mean([(p - y) ** 2 for p, y in pairs]), 4),
+                "mean_predicted": round(statistics.mean(ps), 4),
+                "mean_outcome": round(statistics.mean(ys), 4),
+                "mean_error": round(statistics.mean(ps) - statistics.mean(ys), 4)}
+
+    _by_basis: dict[str, list] = {"independent": [], "market_anchored": [], "legacy_unknown": []}
+    _by_basis_events: dict[str, set] = {k: set() for k in _by_basis}
     for r in settled:
-        if r.get("model_prob") is not None and r.get("outcome_yes") is not None:
-            # model_prob is the *side* probability; convert back to P(home/YES)
-            # before pairing with outcome_yes (NO-side rows would invert otherwise).
-            p_home = r["model_prob"] if r.get("side") == "yes" else 1 - r["model_prob"]
-            probs.append(p_home); outs.append(1 if r["outcome_yes"] else 0)
-    if probs:
-        calib = {"n": len(probs), "log_loss": round(log_loss(probs, outs), 4),
-                 "mean_predicted": round(statistics.mean(probs), 4),
-                 "mean_outcome": round(statistics.mean(outs), 4),
-                 "mean_error": round(statistics.mean(probs) - statistics.mean(outs), 4)}
+        if r.get("outcome_yes") is None:
+            continue
+        y = 1 if r["outcome_yes"] else 0
+        basis = r.get("probability_basis")
+        indep = r.get("independent_model_prob")
+        if indep is not None:
+            _by_basis["independent"].append((_side_to_home(indep, r), y))
+            _by_basis_events["independent"].add(str(r.get("game_id") or r.get("ticker")))
+        elif basis == "independent_simulation" and r.get("model_prob") is not None:
+            _by_basis["independent"].append((_side_to_home(r["model_prob"], r), y))
+            _by_basis_events["independent"].add(str(r.get("game_id") or r.get("ticker")))
+        elif basis == "market_anchored_blend" and r.get("model_prob") is not None:
+            _by_basis["market_anchored"].append((_side_to_home(r["model_prob"], r), y))
+            _by_basis_events["market_anchored"].add(str(r.get("game_id") or r.get("ticker")))
+        elif r.get("model_prob") is not None:
+            # No basis declared: unknown. Kept for continuity, never
+            # presented as independent calibration.
+            _by_basis["legacy_unknown"].append((_side_to_home(r["model_prob"], r), y))
+            _by_basis_events["legacy_unknown"].add(str(r.get("game_id") or r.get("ticker")))
+    calibration_by_basis = {}
+    for _k, _pairs in _by_basis.items():
+        _b = _calib_block(_pairs)
+        if _pairs:
+            _b["n_unique_events"] = len(_by_basis_events[_k])
+        calibration_by_basis[_k] = _b
+    if _by_basis["independent"]:
+        calib = {**calibration_by_basis["independent"], "basis": "independent"}
+    elif _by_basis["legacy_unknown"]:
+        calib = {**calibration_by_basis["legacy_unknown"], "basis": "legacy_unknown"}
+    elif _by_basis["market_anchored"]:
+        calib = {**calibration_by_basis["market_anchored"], "basis": "market_anchored_blend"}
+    else:
+        calib = {"n": 0, "basis": "none"}
 
     # Edge calibration: realised edge per contract vs predicted EV
     edge_corr = pearson([r.get("ev_per_contract") or 0.0 for r in settled],
-                        [r["pnl"]["pnl_dollars"] / max(r.get("contracts") or 1, 1) for r in settled])
+                        [((r.get("pnl") or {}).get("pnl_dollars") or 0.0)
+                         / max(r.get("contracts") or 1, 1) for r in settled])
 
     ranked_trades = sorted(
-        settled, key=lambda r: (r["pnl"]["roi"] if r["pnl"]["roi"] is not None else -9), reverse=True)
+        settled, key=lambda r: ((r["pnl"] or {}).get("roi")
+                               if (r["pnl"] or {}).get("roi") is not None else -9), reverse=True)
     rank_event = sorted(finalise(by_event).items(),
                         key=lambda kv: (kv[1]["roi"] is None, -(kv[1]["roi"] or 0)))
     rank_strategy = sorted(finalise(by_strategy).items(),
@@ -142,9 +192,10 @@ def analyse_trades(records: list[dict]) -> dict:
     return {
         "synthetic_excluded": {
             "n": len(synthetic),
-            "settled": sum(1 for r in synthetic if r.get("pnl", {}).get("settled")),
-            "pnl_dollars": round(sum(r["pnl"]["pnl_dollars"] for r in synthetic
-                                     if r.get("pnl", {}).get("settled")), 4),
+            "settled": sum(1 for r in synthetic if (r.get("pnl") or {}).get("settled")),
+            "pnl_dollars": round(sum(((r.get("pnl") or {}).get("pnl_dollars") or 0.0)
+                                     for r in synthetic
+                                     if (r.get("pnl") or {}).get("settled")), 4),
         },
         "total_evaluations": len(records),
         "trades_placed": sum(1 for r in records if r.get("decision") == "TRADE"),
@@ -156,8 +207,11 @@ def analyse_trades(records: list[dict]) -> dict:
             {"event_label": r.get("event_label"), "strategy_id": r.get("strategy_id"),
              "event_family": r.get("event_family"), "side": r.get("side"),
              "price_dollars": r.get("price_dollars"), "contracts": r.get("contracts"),
-             "pnl_dollars": r["pnl"]["pnl_dollars"], "roi": r["pnl"]["roi"],
-             "model_prob": r.get("model_prob"), "outcome_yes": r.get("outcome_yes")}
+             "pnl_dollars": (r.get("pnl") or {}).get("pnl_dollars"),
+             "roi": (r.get("pnl") or {}).get("roi"),
+             "model_prob": r.get("model_prob"), "outcome_yes": r.get("outcome_yes"),
+             "independent_model_prob": r.get("independent_model_prob"),
+             "probability_basis": r.get("probability_basis")}
             for r in ranked_trades],
         "event_type_ranking": [{"event_family": k, **v} for k, v in rank_event],
         "strategy_ranking": [{"strategy_id": k, **v} for k, v in rank_strategy],
@@ -166,6 +220,12 @@ def analyse_trades(records: list[dict]) -> dict:
             "Positive correlation = higher gate pass-fraction actually predicts wins; "
             "near-zero/negative = gates are not discriminating and must be redesigned."),
         "calibration": calib,
+        "calibration_by_basis": calibration_by_basis,
+        "calibration_note": (
+            "calibration is the INDEPENDENT (pre-market) probability when "
+            "basis-labelled records exist; market_anchored records are "
+            "reported separately and must never be described as "
+            "independent-model calibration (arena/0b42067a)."),
         "ev_vs_realised_correlation": edge_corr,
     }
 
@@ -216,9 +276,10 @@ def generate_suggestions(analysis: dict, records: list[dict]) -> list[dict]:
     disagree_rows = [r for r in records if r.get("estimator_disagreement") is not None]
     if len(disagree_rows) >= 15:
         hi = [r for r in disagree_rows if (r["estimator_disagreement"] or 0) > 0.15]
-        settled_hi = [r for r in hi if r.get("pnl", {}).get("settled")]
+        settled_hi = [r for r in hi if (r.get("pnl") or {}).get("settled")]
         if settled_hi:
-            winrate_hi = sum(1 for r in settled_hi if r["pnl"]["pnl_dollars"] > 0) / len(settled_hi)
+            winrate_hi = sum(1 for r in settled_hi
+                             if ((r.get("pnl") or {}).get("pnl_dollars") or 0.0) > 0) / len(settled_hi)
             add("Tighten estimator-agreement gate if disagreement predicts losses",
                 f"{len(settled_hi)} settled trades with disagreement>0.15, win rate {winrate_hi:.0%}.",
                 "If win rate trails overall by >10pts, cut max disagreement 0.15 -> 0.10 "

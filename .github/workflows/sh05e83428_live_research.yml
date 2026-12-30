@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: sh05e83428-live-research
+  group: savehumanity-write
   cancel-in-progress: false
 
 jobs:

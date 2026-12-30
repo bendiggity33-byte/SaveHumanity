@@ -9,6 +9,10 @@ on:
     - cron: "0 12 * * *"  # daily 12:00 UTC
 permissions:
   contents: write
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   daily:
     runs-on: ubuntu-latest
