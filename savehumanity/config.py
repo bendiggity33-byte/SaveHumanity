@@ -265,6 +265,77 @@ class Config:
         "KXTRUMPENDORSEMENTS": "Politics", "KXMAMDANIEO": "Politics",
         "KXTRUMPVH": "Politics", "KXCOPPERD": "Commodities",
         "KXNORTHSTARSNOW": "Weather", "KXISRNLGAME": "Soccer",
+        # Sixth wave (session arena/cf6683c7, 2026-12-30): every prefix below
+        # was verified against the titles of the stored demo rows in
+        # data/savehumanity.db (mode=ro). These were all in "Other" before
+        # this change (market-side coverage of the 8 expansion sports plus
+        # adjacent evidenced series). KXSERIEA/KXSERIEB/KXEL... prefixes
+        # already existed and keep their Soccer mapping.
+        # Soccer (Reg Time / BTTS / advance markers, and league-named clubs:
+        # KXSERIECGAME=Italian Serie C "Tie is the result"/Ospitaletto/
+        # Lumezzane/Crotone; KXCOPPAITALIAGAME=Italian Coppa Italia Reg
+        # Time; KXCOPADOBRASILGAME=Copa do Brasil Reg Time; KXTACAPORTGAME=
+        # Taca de Portugal Reg Time; KXINDSLGAME=Indian Super League
+        # Odisha/East Bengal/Kerala with ties; KXHKPLGAME=Hong Kong Premier
+        # League ties; KXMYSL*=Malaysia Super League Penang FA/Kuching
+        # City/Brunei DPMM, goals totals/BTTS semantics):
+        "KXSERIEC": "Soccer", "KXCOPPAITALIA": "Soccer",
+        "KXCOPADOBRASIL": "Soccer", "KXTACAPORT": "Soccer",
+        "KXINDSL": "Soccer", "KXHKPL": "Soccer", "KXMYSL": "Soccer",
+        # Golf (KXPGATOUR: "Masters Tournament: Brooks Koepka wins"):
+        "KXPGATOUR": "Golf",
+        # Boxing (KXBOXING: "Jean Carlos Vargas wins", "Kazuto Ioka wins"):
+        "KXBOXING": "Boxing",
+        # Rugby (KXPREMMATCH: English Premiership rugby union — Northampton
+        # Saints / Harlequin FC / Gloucester / Bristol Bears; all rugby):
+        "KXPREMMATCH": "Rugby",
+        # Tennis (KXSIXKINGSMATCH: Six Kings Slam, Zverev/Djokovic — tennis):
+        "KXSIXKINGSMATCH": "Tennis",
+        # Cricket (KXWODIMATCH: "Uttarakhand Women wins"/"Chhattisgarh
+        # Women wins" — Indian women's domestic one-day cricket):
+        "KXWODIMATCH": "Cricket",
+        # International basketball (league-named clubs, all point-spread/
+        # points-total semantics, no ties): KXNBB*=Novo Basquete Brasil
+        # (EC Uniao Corinthians; "by over N points" + 150+/165+ point
+        # totals), KXBBSERIEAGAME=Italy Lega Basket Serie A (Pallacanestro
+        # Varese/Olimpia Milano), KXACBGAME=Spain ACB (Valencia Basket/
+        # Obradoiro/Bilbao), KXTBLGAME=Turkiye basketball (OGM
+        # Ormanspor/MKE Ankaragucu), KXCNBLGAME=China NBL, KXLPBCGAME=
+        # Colombia LPB (Toros de Sincelejo/Leones de Barranquilla),
+        # KXWNBLGAME=Australia WNBL, KXWKBLGAME=Korea WKBL, KXWCBAGAME=
+        # China WCBA (women), KXEASLGAME=East Asia Super League, KXNKLGAME=
+        # Lithuania NKL, KXKLSGAME=Serbia KLS (KK Tamis/KK Vojvodina),
+        # KXSESBLGAME=Sweden (KFUM Umea/BC Lulea), KXBIHD1GAME=Bosnia H1,
+        # KXCZENBLGAME=Czech NBL (USK Prague/Slavia Prague), KXINLGAME=
+        # Israel NBL (Ironi Nahariya/Elitzur Yavne BC), KXNBIGAME=Hungary
+        # NB I (Kaposvari KK/Falco Szombathely), KXSLB*=Super League
+        # Basketball UK (Surrey 89ers/Newcastle Eagles), KXLATESTGAME=
+        # Baltics (BC Parnu/BC Kalev/Keila), KXSKLGAME=Slovenia
+        # (Zlatorog Lasko/KD Ilirija):
+        "KXNBB": "Intl Basketball", "KXBBSERIEA": "Intl Basketball",
+        "KXACB": "Intl Basketball", "KXTBL": "Intl Basketball",
+        "KXCNBL": "Intl Basketball", "KXLPBC": "Intl Basketball",
+        "KXWNBL": "Intl Basketball", "KXWKBL": "Intl Basketball",
+        "KXWCB": "Intl Basketball", "KXEASL": "Intl Basketball",
+        "KXNKL": "Intl Basketball", "KXKLS": "Intl Basketball",
+        "KXSESBL": "Intl Basketball", "KXBIHD1": "Intl Basketball",
+        "KXCZENBL": "Intl Basketball", "KXINL": "Intl Basketball",
+        "KXNBIG": "Intl Basketball", "KXSLB": "Intl Basketball",
+        "KXLATESTGAME": "Intl Basketball", "KXSKLGAME": "Intl Basketball",
+        # International hockey (KXLIIGAGAME: Finnish SM-liiga — KooKoo
+        # Kouvola/Jokerit Helsinki/TPS Turku/HPK):
+        "KXLIIGA": "Intl Hockey",
+        # Baseball (KXABLGAME: Sydney Blue Sox/Brisbane Bandits — Australian
+        # Baseball League; NOT basketball):
+        "KXABL": "Baseball",
+        # Lacrosse (KXNLLGAME: National Lacrosse League — Georgia Swarm/
+        # Colorado Mammoth/Vancouver Warriors/Rochester Knighthawks):
+        "KXNLL": "Lacrosse",
+        # Darts (KXDARTSMATCH: named darts fixtures):
+        "KXDARTS": "Darts",
+        # Chess (KXTITLEDTUESDAY/KXTITLEDTUESTOP: chess.com 'Titled
+        # Tuesday' — named grandmaster field winners/Top 3 finishers):
+        "KXTITLEDTUESDAY": "Chess", "KXTITLEDTUESTOP": "Chess",
     })
 
     @classmethod
@@ -304,6 +375,26 @@ _TOKEN_CATEGORIES = (
     ({"EARNINGS", "IPO", "COMPANY", "STOCK", "STOCKS"}, "Companies"),
     ({"OSCARS", "GRAMMY", "GRAMMYS", "EMMY", "EMMYS", "MOVIE", "BOXOFFICE",
       "SUPERBOWL", "WORLDUP"}, "Culture"),
+    # Sports expansion tokens (session arena/cf6683c7, 2026-12-30). Prefix
+    # mappings above cover the stored demo series; these tokens catch
+    # dash-separated event tickers whose series prefix is not yet mapped.
+    # Token match is exact whole-token equality, so e.g. "PGATOUR" (one
+    # token) deliberately does not fire — KXPGATOUR is prefix-mapped and
+    # "MASTERS" is intentionally NOT a token (too many non-golf uses).
+    # MMA has no demo markets at all today (audited 2026-12-30); UFC/MMA/
+    # BELLATOR/PFL tokens are forward-looking, they categorize nothing until
+    # such a ticker actually appears.
+    ({"NHL"}, "NHL"),
+    ({"SOCCER", "EPL", "MLS", "LALIGA", "BUNDESLIGA", "SERIEA", "SERIEB"}, "Soccer"),
+    ({"TENNIS", "ATP", "WTA"}, "Tennis"),
+    ({"GOLF", "PGA", "LPGA"}, "Golf"),
+    ({"CRICKET"}, "Cricket"),
+    ({"BOXING"}, "Boxing"),
+    ({"UFC", "MMA", "BELLATOR", "PFL"}, "MMA"),
+    ({"RUGBY", "NRL"}, "Rugby"),
+    ({"LACROSSE", "NLL"}, "Lacrosse"),
+    ({"DARTS"}, "Darts"),
+    ({"CHESS"}, "Chess"),
 )
 
 
