@@ -1,9 +1,9 @@
 {
-  "status": "ok",
+  "status": "error",
   "endpoint": "/portfolio/balance",
-  "detail": "",
+  "detail": "HTTP 410: {\"error\":{\"code\":\"read_endpoint_moved\",\"message\":\"Use https://external-api-read.demo.kalshi.co with the same request path.\"}}",
   "base": "https://external-api.demo.kalshi.co/trade-api/v2",
   "demo_only": true,
   "key_id_fingerprint": "36b9\u202636 chars",
-  "checked_at": "2026-12-28T06:33:02+00:00"
+  "checked_at": "2026-12-30T07:02:17+00:00"
 }
