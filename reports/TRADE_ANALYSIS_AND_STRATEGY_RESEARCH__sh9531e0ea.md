@@ -1,11 +1,11 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2026-12-30T15:29:34.946199+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2026-12-30T16:19:50.155686+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
-- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3017405, 'balance_breakdown': [{'balance': '30084.0825', 'exchange_index')
-- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 3
+- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3018605, 'balance_breakdown': [{'balance': '30095.0825', 'exchange_index')
+- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 0
 - Candidates evaluated: 54; BET decisions: 0; demo orders placed: 0; rejections logged: 54
 - Open trades exit-evaluated: 10; settled this cycle: 0
 
@@ -393,7 +393,7 @@ _Generated 2026-12-30T15:29:34.946199+00:00 by `savehumanity/cycle__sh9531e0ea.p
 - `KXNBAGAME-26DEC31MIAOKC-MIA` — signal decision 'REJECT' is not BET
 - `KXNBAGAME-26DEC31MIAOKC-OKC` — signal decision 'REJECT' is not BET
 - `KXNBAGAME-26DEC30BOSCHI-BOS` — signal decision 'REJECT' is not BET
-- `KXNBAGAME-26DEC30BOSCHI-CHI` — 6/10 weighted gates (60%); complete; hard_ok=False; failed: EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]; duplicate open order/position on event; side flip refused (signal side=yes, model side=no)
+- `KXNBAGAME-26DEC30BOSCHI-CHI` — 5/10 weighted gates (50%); complete; hard_ok=False; failed: FRESHNESS [freshness], EDGE_VS_MARKET [edge_vs_market], EDGE_EV [edge_ev], SAMPLE_MC [sample_mc], RISK_LIMITS [risk_limits]; duplicate open order/position on event; side flip refused (signal side=yes, model side=no)
 - `KXNBAGAME-26DEC30PHIPHX-PHI` — signal decision 'REJECT' is not BET
 - `KXNBAGAME-26DEC30PHIPHX-PHX` — signal decision 'REJECT' is not BET
 - `KXNBAGAME-26DEC29LACIND-IND` — signal decision 'REJECT' is not BET
@@ -434,9 +434,7 @@ _Generated 2026-12-30T15:29:34.946199+00:00 by `savehumanity/cycle__sh9531e0ea.p
 
 ## Jumps >= $0.10 this cycle (news links)
 
-- `KXUSDPLN15M-26DEC301030-30` +0.26 (0.5 -> 0.755): [market](https://kalshi.com/markets/kxusdpln15m-26dec301030-30) · [news search](https://news.google.com/search?q=Will+USD%2FPLN+end+at+or+above+its+opening+rate+at+2026-12-30T16%3A30%3A00%2B01%3A00+%28Europe%2FWarsaw%29%3F+Kalshi+KXUSDPLN15M-26DEC301030-30)
-- `KXUSDPHP15M-26DEC301030-30` +0.46 (0.05 -> 0.505): [market](https://kalshi.com/markets/kxusdphp15m-26dec301030-30) · [news search](https://news.google.com/search?q=Will+USD%2FPHP+end+at+or+above+its+opening+rate+at+2026-12-30T23%3A30%3A00%2B08%3A00+%28Asia%2FManila%29%3F+Kalshi+KXUSDPHP15M-26DEC301030-30)
-- `KXDEMOFUTHOURLY-26DEC30H16-UP` +0.17 (0.795 -> 0.965): [market](https://kalshi.com/markets/kxdemofuthourly-26dec30h16-up) · [news search](https://news.google.com/search?q=Demo+BTC+at+or+above+49076.56+USD+Kalshi+KXDEMOFUTHOURLY-26DEC30H16-UP)
+- No >= $0.10 moves between consecutive recorded ticks this cycle.
 
 ## Weather markets
 
