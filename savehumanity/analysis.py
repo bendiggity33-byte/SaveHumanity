@@ -66,16 +66,42 @@ def is_synthetic_record(r: dict) -> bool:
                 or "seed" in source or "synthetic" in source)
 
 
+def _safe_pnl(record: dict) -> dict:
+    """Return the record's PnL dict with safe defaults.
+
+    Records merged from raw ledger rows can have a missing, None, or
+    non-dict ``pnl`` field. Direct ``record.get("pnl", {}).get(...)``
+    chains crash with ``AttributeError`` when ``pnl`` is explicitly
+    ``None`` (``None.get`` does not exist). This helper normalizes any
+    malformed/missing PnL to a safe unsettled dict so analysis never
+    crashes on bad data.
+    """
+    pnl = record.get("pnl")
+    if not isinstance(pnl, dict):
+        return {"settled": False, "pnl_dollars": 0.0, "roi": None}
+    out = dict(pnl)
+    out.setdefault("settled", False)
+    out.setdefault("pnl_dollars", 0.0)
+    out.setdefault("roi", None)
+    return out
+
+
+def _is_settled(record: dict) -> bool:
+    return _safe_pnl(record).get("settled") is True
+
+
 def analyse_trades(records: list[dict]) -> dict:
     """records: merged evaluation+settlement dicts (see pipeline.merge_outcomes).
 
     Synthetic fixture records (#108) are split out FIRST: all aggregates
     below (ROI by strategy/event, calibration, rankings, suggestions)
     are computed on real records only; fixtures appear solely in the
-    ``synthetic_excluded`` summary."""
+    ``synthetic_excluded`` summary. Rows with a missing/None/non-dict
+    ``pnl`` field are treated as unsettled (never crash the analysis).
+    """
     synthetic = [r for r in records if is_synthetic_record(r)]
     records = [r for r in records if not is_synthetic_record(r)]
-    settled = [r for r in records if r.get("pnl", {}).get("settled")]
+    settled = [r for r in records if _is_settled(r)]
     by_strategy: dict[str, dict] = {}
     by_event: dict[str, dict] = {}
 
@@ -83,11 +109,11 @@ def analyse_trades(records: list[dict]) -> dict:
         b = store.setdefault(key, {"n": 0, "settled": 0, "wins": 0, "pnl": 0.0,
                                    "stake": 0.0, "ev_sum": 0.0})
         b["n"] += 1
-        if r.get("pnl", {}).get("settled"):
+        if _is_settled(r):
             b["settled"] += 1
-            b["pnl"] += r["pnl"]["pnl_dollars"]
+            b["pnl"] += _safe_pnl(r)["pnl_dollars"]
             b["stake"] += (r.get("contracts") or 0) * (r.get("price_dollars") or 0)
-            if r["pnl"]["pnl_dollars"] > 0:
+            if _safe_pnl(r)["pnl_dollars"] > 0:
                 b["wins"] += 1
         b["ev_sum"] += r.get("ev_per_contract") or 0.0
 
@@ -109,7 +135,7 @@ def analyse_trades(records: list[dict]) -> dict:
     gate_rows = []
     for r in settled:
         gate_rows.append({"pass_fraction": r.get("gate_pass_fraction") or 0.0,
-                          "won": 1 if r["pnl"]["pnl_dollars"] > 0 else 0})
+                          "won": 1 if _safe_pnl(r)["pnl_dollars"] > 0 else 0})
     corr_gate = pearson([g["pass_fraction"] for g in gate_rows],
                         [g["won"] for g in gate_rows])
 
@@ -130,10 +156,10 @@ def analyse_trades(records: list[dict]) -> dict:
 
     # Edge calibration: realised edge per contract vs predicted EV
     edge_corr = pearson([r.get("ev_per_contract") or 0.0 for r in settled],
-                        [r["pnl"]["pnl_dollars"] / max(r.get("contracts") or 1, 1) for r in settled])
+                        [_safe_pnl(r)["pnl_dollars"] / max(r.get("contracts") or 1, 1) for r in settled])
 
     ranked_trades = sorted(
-        settled, key=lambda r: (r["pnl"]["roi"] if r["pnl"]["roi"] is not None else -9), reverse=True)
+        settled, key=lambda r: (_safe_pnl(r)["roi"] if _safe_pnl(r)["roi"] is not None else -9), reverse=True)
     rank_event = sorted(finalise(by_event).items(),
                         key=lambda kv: (kv[1]["roi"] is None, -(kv[1]["roi"] or 0)))
     rank_strategy = sorted(finalise(by_strategy).items(),
@@ -142,9 +168,9 @@ def analyse_trades(records: list[dict]) -> dict:
     return {
         "synthetic_excluded": {
             "n": len(synthetic),
-            "settled": sum(1 for r in synthetic if r.get("pnl", {}).get("settled")),
-            "pnl_dollars": round(sum(r["pnl"]["pnl_dollars"] for r in synthetic
-                                     if r.get("pnl", {}).get("settled")), 4),
+            "settled": sum(1 for r in synthetic if _is_settled(r)),
+            "pnl_dollars": round(sum(_safe_pnl(r)["pnl_dollars"] for r in synthetic
+                                     if _is_settled(r)), 4),
         },
         "total_evaluations": len(records),
         "trades_placed": sum(1 for r in records if r.get("decision") == "TRADE"),
@@ -156,7 +182,7 @@ def analyse_trades(records: list[dict]) -> dict:
             {"event_label": r.get("event_label"), "strategy_id": r.get("strategy_id"),
              "event_family": r.get("event_family"), "side": r.get("side"),
              "price_dollars": r.get("price_dollars"), "contracts": r.get("contracts"),
-             "pnl_dollars": r["pnl"]["pnl_dollars"], "roi": r["pnl"]["roi"],
+             "pnl_dollars": _safe_pnl(r)["pnl_dollars"], "roi": _safe_pnl(r)["roi"],
              "model_prob": r.get("model_prob"), "outcome_yes": r.get("outcome_yes")}
             for r in ranked_trades],
         "event_type_ranking": [{"event_family": k, **v} for k, v in rank_event],
@@ -216,9 +242,9 @@ def generate_suggestions(analysis: dict, records: list[dict]) -> list[dict]:
     disagree_rows = [r for r in records if r.get("estimator_disagreement") is not None]
     if len(disagree_rows) >= 15:
         hi = [r for r in disagree_rows if (r["estimator_disagreement"] or 0) > 0.15]
-        settled_hi = [r for r in hi if r.get("pnl", {}).get("settled")]
+        settled_hi = [r for r in hi if _is_settled(r)]
         if settled_hi:
-            winrate_hi = sum(1 for r in settled_hi if r["pnl"]["pnl_dollars"] > 0) / len(settled_hi)
+            winrate_hi = sum(1 for r in settled_hi if _safe_pnl(r)["pnl_dollars"] > 0) / len(settled_hi)
             add("Tighten estimator-agreement gate if disagreement predicts losses",
                 f"{len(settled_hi)} settled trades with disagreement>0.15, win rate {winrate_hi:.0%}.",
                 "If win rate trails overall by >10pts, cut max disagreement 0.15 -> 0.10 "
