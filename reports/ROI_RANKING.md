@@ -41,7 +41,7 @@ python -m savehumanity.roi_rank export --db data/savehumanity.db
 ## Provenance
 
 - Snapshot: `data/roi_dataset/signals_snapshot.csv` sha256 `e764f7c61310e54c9441745bc3b5fcf6c0c1600128fd92b738df3109afc97440`
-- Exported from DB sha256 `6fc95d9ba07b7356621b288c244ac9dcd1a6d5faa818308f7a42ea3183c0f2aa` at `2026-12-30T14:12:57Z` (git `6ebd5af9c664d58835c241fc1022e5c496d8ac26`)
+- Exported from DB sha256 `ad3a98e2dbc3a80792e28536f2837f5fc7f669f5c578dfbd7433723a14fc2d60` at `2026-12-30T15:04:07Z` (git `e6ef5c44ad70c89a839bb0a31d3f97fad14f094e`)
 - Settlement status counts (all stored signals): seed_excluded 128, settled 141, unresolved_no_evidence 82
 - Fee: 0.07 x price x (1 - price) per contract — **ASSUMED**, not read from Kalshi fee schedule. Gross ROI is in `ranking.csv`.
 - Settlement rules: settlement_replay spec v2 (S1 resolutions > S3 main-DB final > S2 ESPN finals; seed excluded).
