@@ -76,6 +76,9 @@ def simulate_player_prop(player: PlayerSeasonLine, stat: str, line: float,
                          minutes: float | None = None, n_sims: int = 4000,
                          seed: int = 777, rate_cv: float = 0.20) -> dict:
     """P(stat > line) via Poisson-gamma mixture around per-minute rates."""
+    if n_sims is None or int(n_sims) < 1:
+        raise ValueError(f"simulate_player_prop requires n_sims >= 1, got {n_sims!r}")
+    n_sims = int(n_sims)
     rates = {"pts": player.pts_per_game, "reb": player.reb_per_game,
              "ast": player.ast_per_game}
     if stat not in rates:

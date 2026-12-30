@@ -23,7 +23,7 @@ permissions:
   contents: write  # commits only data/category_probe/ and the category report
 
 concurrency:
-  group: category-probe-sh41d75d7f
+  group: savehumanity-write
   cancel-in-progress: false
 
 jobs:
@@ -63,7 +63,7 @@ jobs:
             if git push origin "HEAD:${GITHUB_REF_NAME}"; then
               exit 0
             fi
-            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git pull --rebase origin "${GITHUB_REF_NAME}" || git rebase --abort
             sleep $((i * 3))
           done
           echo "::error::push failed after retries"

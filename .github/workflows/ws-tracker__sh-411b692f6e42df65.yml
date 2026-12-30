@@ -14,8 +14,9 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: sh-ws-tracker
+  group: savehumanity-write
   cancel-in-progress: false
+
 jobs:
   stream:
     runs-on: ubuntu-latest

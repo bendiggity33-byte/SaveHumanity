@@ -459,8 +459,13 @@ def position_block_reason(conn, ticker: str, side: str = "yes") -> str | None:
            "ON m.ticker = t.ticker WHERE " + open_status_sql(column="t.status"))
     try:
         rows = [dict(r) for r in conn.execute(sql, OPEN_TRADE_STATUSES).fetchall()]
-    except Exception:
-        return None  # no trades table readable: callers keep their own guards
+    except Exception as exc:
+        # FAIL CLOSED (2026-12-30 directive P3): position protection must
+        # never fail open. A missing/unreadable trades table, schema drift
+        # or any DB error blocks NEW orders until exposure is known-good;
+        # callers treat any non-None return as "duplicate/blocked".
+        return (f"position check unavailable (fail-closed): {type(exc).__name__}: {exc}; "
+                "new orders blocked until trade exposure can be verified")
     return block_reason_for_new_trade(rows, ticker=ticker, side=side,
                                       event_ticker=event_ticker)
 

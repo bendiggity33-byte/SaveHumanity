@@ -14,6 +14,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   reconcile:
     runs-on: ubuntu-latest
@@ -25,7 +29,7 @@ jobs:
       - name: Install deps
         run: pip install --no-cache-dir -r requirements.txt
       - name: Reconciliation self-tests (offline, no secrets)
-        run: python3 -m pytest sh_38396c98/tests -q 2>&1 | tail -3
+        run: set -o pipefail; python3 -m pytest sh_38396c98/tests -q 2>&1 | tail -3
       - name: Read-only Kalshi DEMO reconciliation (never trades)
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}

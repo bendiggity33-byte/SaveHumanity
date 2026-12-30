@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: savehumanity-write       # shared across workflows: one writer at a time
+  group: savehumanity-write
   cancel-in-progress: false
 
 jobs:
@@ -67,7 +67,7 @@ jobs:
             echo "::warning::push attempt $attempt failed, retrying"
             sleep $((attempt * 5))
           done
-          [ "$ok" = "1" ] || echo "::warning::artefacts committed locally but not pushed after 4 attempts"
+          if [ "$ok" != "1" ]; then echo "::error::artefacts committed locally but NOT pushed after 4 attempts — this run's data did NOT land on the branch"; exit 1; fi
 
       - name: Upload artefacts
         if: always()

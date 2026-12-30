@@ -131,6 +131,10 @@ def test_resolution_settlement_dry_run_then_apply(tmp_path):
     _open_trade(conn, 2, "KXNBAGAME-B-BBB", "no", 10, 0.60)
     _open_trade(conn, 3, "KXNBAGAME-C-CCC", "yes", 10, 0.50, oid=None)
     conn.execute("UPDATE trades SET status='placed_local', placed_at=NULL WHERE id=3")  # unsent signature
+    # Priority-1 (session arena/3cc2740c): trades 1-2 are CONFIRMED FILLED
+    # positions (resting alone would now plan SKIP_UNFILLED, not SETTLE).
+    conn.execute("UPDATE trades SET filled_contracts=contracts WHERE id IN (1,2)")
+    conn.commit()
     for tk, res in (("KXNBAGAME-A-AAA", "yes"), ("KXNBAGAME-B-BBB", "no"), ("KXNBAGAME-C-CCC", "yes")):
         conn.execute("INSERT INTO market_resolutions(ticker,result,source,retrieved_at) VALUES(?,?,?,?)",
                      (tk, res, "kalshi_demo", 1798000000))

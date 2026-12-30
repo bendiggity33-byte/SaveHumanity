@@ -13,8 +13,9 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: sh-daily-cycle
+  group: savehumanity-write
   cancel-in-progress: false
+
 jobs:
   cycle:
     runs-on: ubuntu-latest

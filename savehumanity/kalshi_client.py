@@ -472,11 +472,19 @@ KalshiDemoClient = KalshiClient
 class MockKalshiTransport:
     """Deterministic in-memory Kalshi demo for offline tests/pipeline.
     Enforces the same idempotency rule as the real API: a repeated
-    client_order_id returns the original order instead of duplicating."""
+    client_order_id returns the original order instead of duplicating.
 
-    def __init__(self, markets=None, balance_cents=100_000):
+    ``immediate_fill=False`` (default) mimics a resting limit order: the
+    order is accepted but NOTHING is filled (fill_count 0.00) — the honest
+    offline analogue of a real resting Kalshi order. Tests that need a
+    filled mock position pass ``immediate_fill=True`` (status executed,
+    fill_count == count) instead of having production code pretend an
+    accepted order filled (Priority-1 accounting rule)."""
+
+    def __init__(self, markets=None, balance_cents=100_000, *, immediate_fill: bool = False):
         self.markets = markets or {}
         self.balance_cents = balance_cents
+        self.immediate_fill = immediate_fill
         self.orders: dict[str, dict] = {}
         self.calls: list[tuple] = []
 
@@ -499,6 +507,12 @@ class MockKalshiTransport:
             if coid in self.orders:
                 return 200, {"order": self.orders[coid], "duplicate_prevented": True}
             order = {"order_id": f"mock-{len(self.orders)+1}", "status": "resting", **payload}
+            if self.immediate_fill:
+                order["status"] = "executed"
+                order["fill_count"] = payload.get("count", "0.00")
+                order["remaining_count"] = "0.00"
+            else:
+                order.setdefault("fill_count", "0.00")
             self.orders[coid] = order
             return 201, {"order": order}
         if method == "GET" and path == "/exchange/status":

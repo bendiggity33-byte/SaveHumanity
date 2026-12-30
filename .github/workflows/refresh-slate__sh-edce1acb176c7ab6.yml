@@ -11,8 +11,9 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: sh-refresh-slate
+  group: savehumanity-write
   cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest

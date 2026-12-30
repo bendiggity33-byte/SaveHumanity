@@ -3,6 +3,10 @@ on:
   workflow_dispatch:
   schedule: [{cron: "23 */6 * * *"}]  # every 6h rolling slate refresh
 permissions: {contents: write}
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest

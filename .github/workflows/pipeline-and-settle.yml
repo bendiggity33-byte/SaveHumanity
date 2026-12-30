@@ -3,6 +3,10 @@ on:
   workflow_dispatch:
   schedule: [{cron: "31 6 * * *"}, {cron: "31 11 * * *"}]  # twice daily; settlement after game days end (ET mornings)
 permissions: {contents: write}
+concurrency:
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   pipeline:
     runs-on: ubuntu-latest

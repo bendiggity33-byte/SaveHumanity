@@ -11,8 +11,9 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: sh_e7bad6cb-cycle
+  group: savehumanity-write
   cancel-in-progress: false
+
 jobs:
   cycle:
     runs-on: ubuntu-latest
