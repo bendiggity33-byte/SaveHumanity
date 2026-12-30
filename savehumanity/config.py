@@ -265,12 +265,17 @@ class Config:
         "KXTRUMPENDORSEMENTS": "Politics", "KXMAMDANIEO": "Politics",
         "KXTRUMPVH": "Politics", "KXCOPPERD": "Commodities",
         "KXNORTHSTARSNOW": "Weather", "KXISRNLGAME": "Soccer",
-        # Sixth wave (session arena/cf6683c7, 2026-12-30): every prefix below
-        # was verified against the titles of the stored demo rows in
+        # Sixth wave (session arena/cf6683c7, 2026-12-30; merged with the
+        # same-content sixth waves arena/145520e3 + sh59258a41 that reached
+        # main — overlapping Golf/Boxing/Rugby/Tennis/Cricket/Serie C
+        # mappings are identical on both sides). Every prefix below was
+        # verified against the titles of the stored demo rows in
         # data/savehumanity.db (mode=ro). These were all in "Other" before
         # this change (market-side coverage of the 8 expansion sports plus
-        # adjacent evidenced series). KXSERIEA/KXSERIEB/KXEL... prefixes
-        # already existed and keep their Soccer mapping.
+        # adjacent evidenced series). KXSERIEA/KXSERIEB/KXITF prefixes
+        # already existed; KXITFW kept explicit from main (KXITF already
+        # covered it; the narrower prefix just makes the tennis mapping
+        # obvious).
         # Soccer (Reg Time / BTTS / advance markers, and league-named clubs:
         # KXSERIECGAME=Italian Serie C "Tie is the result"/Ospitaletto/
         # Lumezzane/Crotone; KXCOPPAITALIAGAME=Italian Coppa Italia Reg
@@ -336,6 +341,10 @@ class Config:
         # Chess (KXTITLEDTUESDAY/KXTITLEDTUESTOP: chess.com 'Titled
         # Tuesday' — named grandmaster field winners/Top 3 finishers):
         "KXTITLEDTUESDAY": "Chess", "KXTITLEDTUESTOP": "Chess",
+        # Explicit WTA-forward alias kept from main's sixth wave (KXITFW
+        # prefix: women's ITF matches; covered by KXITF already, spelled out
+        # there for clarity):
+        "KXITFW": "Tennis",
     })
 
     @classmethod
@@ -375,15 +384,16 @@ _TOKEN_CATEGORIES = (
     ({"EARNINGS", "IPO", "COMPANY", "STOCK", "STOCKS"}, "Companies"),
     ({"OSCARS", "GRAMMY", "GRAMMYS", "EMMY", "EMMYS", "MOVIE", "BOXOFFICE",
       "SUPERBOWL", "WORLDUP"}, "Culture"),
-    # Sports expansion tokens (session arena/cf6683c7, 2026-12-30). Prefix
-    # mappings above cover the stored demo series; these tokens catch
-    # dash-separated event tickers whose series prefix is not yet mapped.
-    # Token match is exact whole-token equality, so e.g. "PGATOUR" (one
-    # token) deliberately does not fire — KXPGATOUR is prefix-mapped and
-    # "MASTERS" is intentionally NOT a token (too many non-golf uses).
-    # MMA has no demo markets at all today (audited 2026-12-30); UFC/MMA/
-    # BELLATOR/PFL tokens are forward-looking, they categorize nothing until
-    # such a ticker actually appears.
+    # Sports expansion tokens (sessions arena/cf6683c7 + arena/145520e3 +
+    # sh59258a41). Prefix mappings above cover the stored demo series; these
+    # tokens catch dash-separated event tickers whose series prefix is not
+    # yet mapped. Token match is exact whole-token equality, so series-glued
+    # tokens like KXUFCMATCH deliberately do NOT match — and "PGATOUR" (one
+    # token) does not fire either (KXPGATOUR is prefix-mapped, and GOLD
+    # stays Commodities). "MASTERS" is intentionally NOT a token. MMA has no
+    # stored series yet (0 rows, no UFC/MMA titles at audit 2026-12-30);
+    # UFC/MMA tokens are forward-looking and categorize nothing until such a
+    # ticker appears.
     ({"NHL"}, "NHL"),
     ({"SOCCER", "EPL", "MLS", "LALIGA", "BUNDESLIGA", "SERIEA", "SERIEB"}, "Soccer"),
     ({"TENNIS", "ATP", "WTA"}, "Tennis"),

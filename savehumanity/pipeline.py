@@ -33,6 +33,7 @@ from .simulation import blend_with_market, simulate_game
 from .staking import (client_order_id, confidence_tier_units,
                       ev_per_contract, kelly_fraction, order_plan)
 from .sports_data import load_arena_coords, load_seed_slate, seed_into_db, arena_travel_miles
+from .sports_coverage import position_block_reason
 from .strategies import evaluate_predictions, freeze_all, suggest_strategy_changes
 from .validation import (align_moneyline, current_injury_rows, decision_from_gates,
                          evaluate_gates, game_provenance, input_freshness,
@@ -698,8 +699,15 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
                                   disagreement=disagreement, ev_usd=ev, cfg=cfg)
     units = float(stake["units"]) if ev >= cfg.min_ev_per_contract_usd else 0.0
     exposure_after = _open_exposure(conn, cfg) + (units * cfg.unit_usd * price / cfg.bankroll_usd if units and price else 0.0)
-    dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", 
+    dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?",
                        (client_order_id(strategy_id, f"{ticker}|{game['game_id']}|{side}"),)).fetchone() is not None
+    # Cross-agent / anti-hedge guard (arena/145520e3): the client_order_id
+    # check above only dedupes THIS strategy+ticker+side. Any open trade on
+    # the same event from any agent/path — either leg, either side — now
+    # blocks a new order (RISK_LIMITS duplicate): a second order on a held
+    # event could only double the thesis or hedge it, and neither is done.
+    # Existing positions are never touched by this check.
+    dup = dup or position_block_reason(conn, ticker, side) is not None
     # A gate-passing model is not sufficient to execute.  Require an explicit
     # mock/live mode, an available client, successful live authentication, and
     # an exact demo base URL.  Otherwise RISK_LIMITS fails closed and no local
@@ -1019,7 +1027,7 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
         if not _any_rows:
             log_limitation(conn, "sports_data",
                            f"Tier-B ESPN multi-league ingest stored no rows: {_espn_summary}",
-                           "NFL/NCAA projections rely on seed rows only this cycle",
+                           "Tier-B league projections rely on stored rows only this cycle",
                            "verify ESPN scoreboard/standings reachability from Actions egress", status="open")
     except Exception as e:
         log_limitation(conn, "sports_data", f"Tier-B ESPN multi-league ingest failed: {e}",
@@ -1064,6 +1072,18 @@ def _live_ingest(conn, cfg, kalshi_client, summary) -> bool:
         log_limitation(conn, "injuries", f"official injury report fetch failed: {e}",
                        "injury freshness relies on last stored report",
                        "retry next cycle from Actions egress", status="open")
+    # Cross-agent open-position audit (arena/145520e3): other agents may
+    # have placed trades this cycle is unaware of. Report — read-only —
+    # any event with duplicate/correlated/hedged open positions in the
+    # summary for owner review. This code cancels, sells and hedges
+    # NOTHING; it only makes conflicts visible and (via
+    # position_block_reason in both emit paths) refuses NEW orders on
+    # already-held events.
+    try:
+        from .sports_coverage import audit_open_positions
+        summary["open_position_audit"] = audit_open_positions(conn)
+    except Exception as e:
+        summary["errors"].append(f"open position audit: {e}")
     # Seed fallback ONLY when no real team rows exist at all. Previously any
     # official failure seeded fictional rows that shadowed real fallback rows
     # (session sh0672a977): ESPN Tier-B rows are real measurements and must

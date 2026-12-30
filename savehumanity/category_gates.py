@@ -37,6 +37,10 @@ GEO_BLOCKED_CATEGORIES = frozenset({
     "NBA", "NFL", "NCAA Football", "NCAA Men's Basketball",
     "NCAA Women's Basketball", "NHL", "Soccer", "Intl Basketball",
     "Intl Hockey", "Baseball", "Tennis", "Cricket", "Esports",
+    # Expanded-sports labels introduced by the sh59258a41 config wave
+    # (Golf/Rugby/Boxing/MMA; NHL/Soccer/Tennis/Cricket already above):
+    # fail-closed research-only until a frozen spec + geo ruling exists.
+    "Golf", "Rugby", "Boxing", "MMA",
 })
 
 # Shared roster keys (stable across categories for sweep aggregation).

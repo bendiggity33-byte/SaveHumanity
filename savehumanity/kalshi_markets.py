@@ -15,15 +15,42 @@ import json
 import time
 
 from .config import Config, KALSHI_DEMO_BASE_URLS, categorize_series
+from .sports_coverage import EXPANDED_MATCH_SERIES, EXPANDED_PROP_SERIES
 
 # Series-prefix -> league. Conservative: anything not listed stays None (unclassified).
 # TODO(verify): confirm each prefix against the official Kalshi series list before relying on it.
+# Expansion wave (session arena/145520e3, 2026-12-30): every prefix below was
+# verified against stored demo-DB titles (see sports_coverage.SPORTS_COVERAGE
+# for per-sport evidence). league_for matches longest-prefix-first, so e.g.
+# KXLALIGA2GAME resolves via KXLALIGA and KXEFLL1GAME via KXEFL.
 LEAGUE_PREFIXES = {
     "KXNBA": "NBA",
     "KXNFL": "NFL",
     "KXNCAAF": "NCAA-FB",
     "KXNCAAMB": "NCAA-MB",
     "KXNCAAWB": "NCAA-WB",
+    # --- expanded sports (2026-12-30 audit) ---
+    "KXNHL": "NHL",
+    "KXEPL": "EPL",
+    "KXLALIGA": "La Liga",
+    "KXSERIEA": "Serie A", "KXSERIEB": "Serie B", "KXSERIEC": "Serie C",
+    "KXBUNDESLIGA": "Bundesliga",
+    "KXLIGAMX": "Liga MX",
+    "KXSAUDIPL": "Saudi Pro League",
+    "KXUAEPL": "UAE Pro League",
+    "KXISRPL": "Israeli Premier League",
+    "KXEFL": "EFL",
+    "KXSCOTTISHPREM": "Scottish Premiership",
+    "KXTHAIL1": "Thai League 1",
+    "KXBOTOLA": "Botola",
+    "KXALEAGUE": "A-League",
+    "KXARGLNB": "Liga Profesional Argentina",
+    "KXLIGAPORTUGAL": "Liga Portugal",
+    "KXITF": "Tennis",
+    "KXT20MATCH": "Cricket", "KXODIMATCH": "Cricket", "KXWT20MATCH": "Cricket",
+    "KXBOXING": "Boxing",
+    "KXPGATOUR": "PGA Tour",
+    "KXPREMMATCH": "Premiership Rugby",
 }
 
 
@@ -137,7 +164,16 @@ def fetch_open_markets(client, *, max_pages: int = 20, page_size: int = 200, exc
 # the official Kalshi series list before relying on it for a new league —
 # a wrong name returns zero rows, never wrong rows.
 SPORTS_FULLGAME_SERIES = ("KXNBAGAME", "KXNFLGAME", "KXNCAAFGAME",
-                          "KXNCAAMBGAME", "KXNCAAWBGAME")
+                          "KXNCAAMBGAME", "KXNCAAWBGAME",
+                          # Expansion (arena/145520e3): the only new
+                          # slate-shaped series — verified 2 complementary
+                          # legs x 22 events in the stored universe. Soccer
+                          # *GAME series are three-way (incl. TIE), tennis/
+                          # cricket are player/team-fragment codes, golf is
+                          # an outright field: those ride EXPANDED_MATCH_SERIES
+                          # (research ingest + resolution sweeps) and are
+                          # deliberately NOT full-game slate series.
+                          "KXNHLGAME")
 
 # Verified live US weather series + active non-sports research series
 # (category_probe__sh41d75d7f.json, 2026-12-28T00:57Z).
@@ -188,6 +224,12 @@ DISCOVERY_CATEGORY_LABELS = (
     "Climate and Weather", "Economics", "Financials", "Commodities",
     "Companies", "Science and Technology", "Crypto",
 )
+# Expansion (arena/145520e3): Kalshi's own /events category for sports,
+# discovered in a SEPARATE capped pass so the sports universe (incl. any
+# future MMA/UFC, golf or rugby series — none guessed here) cannot crowd
+# out the research categories above, or vice versa. Series come from the
+# live listing itself; a wrong/absent label simply discovers nothing.
+SPORTS_DISCOVERY_LABELS = ("Sports",)
 # Default per-series resolution sweeps (session arena/2f20767d): sports
 # full-game (frozen sh5b82e809 behaviour) PLUS the verified non-sports
 # research series, so weather/politics/mentions/culture/crypto settlement
@@ -195,18 +237,25 @@ DISCOVERY_CATEGORY_LABELS = (
 # Bounded subset of the weather city list to keep the hourly sweep sane.
 RESEARCH_RESOLUTION_SERIES = (
     SPORTS_FULLGAME_SERIES
+    # Expansion (arena/145520e3): expanded match-winner series get the same
+    # anti-crowding settled sweeps (soccer 3-way, tennis, cricket, boxing,
+    # rugby, golf outright). Prop series settle via the global/targeted
+    # sweeps; adding them here would multiply hourly pages for little gain.
+    + EXPANDED_MATCH_SERIES
     + WEATHER_RESEARCH_SERIES[:14]
     + NON_SPORTS_RESEARCH_SERIES
     + POLITICS_RESEARCH_SERIES
     + MENTIONS_RESEARCH_SERIES
     + CULTURE_RESEARCH_SERIES
 )
+# Expansion (arena/145520e3): NHL + EPL headline props appended from the
+# registry-verified EXPANDED_PROP_SERIES.
 SPORTS_PROP_SERIES = (
     "KXNBAPTS", "KXNBAREB", "KXNBAAST", "KXNBA3PT",
     "KXNBASPREAD", "KXNBATOTAL",
     "KXNFLPASSYDS", "KXNFLRSHYDS", "KXNFLRECYDS", "KXNFLREC",
     "KXNFLTD", "KXNFLSPREAD", "KXNFLTOTAL",
-)
+) + EXPANDED_PROP_SERIES
 
 
 def discover_category_series(client, *, categories=DISCOVERY_CATEGORY_LABELS,
@@ -386,6 +435,7 @@ def ingest_kalshi_markets(conn, client, cfg: Config, summary: dict, max_pages: i
 def ingest_research_markets(conn, client, cfg: Config, summary: dict, *, max_pages: int = 20,
                             series_max_pages: int = 10, discover: bool = True,
                             discovery_max_series: int = 120,
+                            sports_discovery_max_series: int = 80,
                             discovery_max_pages: int = 30) -> int:
     """Ingest the full research universe in one provenance batch.
 
@@ -403,7 +453,12 @@ def ingest_research_markets(conn, client, cfg: Config, summary: dict, *, max_pag
     from .db import log_limitation
     extra = (WEATHER_RESEARCH_SERIES + NON_SPORTS_RESEARCH_SERIES
              + SPORTS_PROP_SERIES + POLITICS_RESEARCH_SERIES
-             + MENTIONS_RESEARCH_SERIES + CULTURE_RESEARCH_SERIES)
+             + MENTIONS_RESEARCH_SERIES + CULTURE_RESEARCH_SERIES
+             # Expansion (arena/145520e3): verified expanded match-winner
+             # series (NHL/soccer/tennis/golf/cricket/boxing/rugby). These
+             # ride the bounded extra_series pass (<=4 pages/series); the
+             # registry in sports_coverage.py is the evidence record.
+             + EXPANDED_MATCH_SERIES)
     if discover:
         try:
             found = discover_category_series(client, max_pages=discovery_max_pages)
@@ -418,6 +473,22 @@ def ingest_research_markets(conn, client, cfg: Config, summary: dict, *, max_pag
                            "elections/politics/mentions/culture ingest falls back to static verified lists",
                            "check GET /events reachability from Actions egress", status="open")
         extra = extra + tuple(s for s in found if s not in extra)[:discovery_max_series]
+        # Separate Sports discovery pass (arena/145520e3): finds live sports
+        # series from Kalshi's own category=Sports listing — this is how
+        # MMA/golf-futures/etc. enter coverage with zero guessed tickers.
+        # Fail-soft exactly like the pass above; capped independently.
+        try:
+            found_sports = discover_category_series(
+                client, categories=SPORTS_DISCOVERY_LABELS,
+                max_pages=discovery_max_pages)
+        except Exception as e:
+            found_sports = {}
+            summary.setdefault("errors", []).append(f"sports discovery failed: {e}")
+        summary["discovered_sports_series"] = dict(
+            list(found_sports.items())[:sports_discovery_max_series])
+        summary["discovered_sports_series_total"] = len(found_sports)
+        extra = extra + tuple(s for s in found_sports
+                              if s not in extra)[:sports_discovery_max_series]
     return ingest_kalshi_markets(
         conn, client, cfg, summary, max_pages=max_pages,
         sports_series=SPORTS_FULLGAME_SERIES, series_max_pages=series_max_pages,
