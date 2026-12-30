@@ -94,6 +94,20 @@ SPORT_MAP = {  # project sport -> (espn sport segment, league segment)
     "NCAAF": ("football", "college-football"),
     "NCAAMB": ("basketball", "mens-college-basketball"),
     "NCAWB": ("basketball", "womens-college-basketball"),
+    # Expanded sports (session arena/71904ce6, claim #386): Tier-B ESPN
+    # segments so scoreboard/teams/standings fetchers resolve for research.
+    # Deliberately NOT added to sports_data.ESPN_TIERB_LEAGUES (the live
+    # pipeline loop) until per-sport standings parsers are verified against
+    # real payloads — a missing segment fails soft ({"error": ...}), never
+    # invents data. Boxing/rugby/cricket have no verified ESPN segment
+    # here and stay absent rather than guessed.
+    "NHL": ("hockey", "nhl"),
+    "EPL": ("soccer", "eng.1"),
+    "MLS": ("soccer", "usa.1"),
+    "ATP": ("tennis", "atp"),
+    "WTA": ("tennis", "wta"),
+    "PGA": ("golf", "pga"),
+    "UFC": ("mma", "ufc"),
 }
 
 
@@ -358,6 +372,7 @@ def parse_espn_team_lines(standings: dict, sport: str) -> dict[str, dict]:
         entries = (standings or {}).get("entries") or \
             (((standings or {}).get("standings") or {}).get("entries") or [])
     is_football = sport.upper() in ("NFL", "NCAAF")
+    is_basketball = sport.upper() in ("NBA", "NCAAMB", "NCAWB")
     for e in entries:
         team = (e.get("team") or {})
         name = team.get("displayName") or team.get("shortDisplayName")
@@ -386,12 +401,16 @@ def parse_espn_team_lines(standings: dict, sport: str) -> dict[str, dict]:
             line.update({"drives_per_game": 11.0,
                          "p_td_per_drive": max(0.02, min(0.5, pf / 11.0 / 7.0 * 0.85)),
                          "p_fg_per_drive": 0.16})
-        else:
+        elif is_basketball:
             # Shooting-profile defaults consistent with pf are NOT measured
             # splits; Estimator B then approximates possessions. Flagged.
             line.update({"p_two_pt_make": 0.36, "p_three_pt_make": 0.13,
                          "p_free_throw_trip_pts": 0.18, "possessions_per_game": 100.0,
                          "shooting_profile_source": "DEFAULT_APPROX_FLAGGED (replace with official splits)"})
+        # else: non-basketball/non-football sports (NHL, soccer, tennis, ...)
+        # keep the plain measured line only. Stamping basketball shooting
+        # defaults (or football drive defaults) onto them would fabricate
+        # model inputs; pf/pa here are goals/points per game as reported.
         out[name] = line
     return out
 

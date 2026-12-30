@@ -24,6 +24,22 @@ LEAGUE_PREFIXES = {
     "KXNCAAF": "NCAA-FB",
     "KXNCAAMB": "NCAA-MB",
     "KXNCAAWB": "NCAA-WB",
+    # Expanded sports (session arena/71904ce6, claim #386). Every prefix is
+    # evidenced by stored demo-DB titles (read-only audit 2026-12-30);
+    # longest-prefix matching in league_for keeps KXNHL... props under NHL
+    # and KXEPL... soccer props under Soccer instead of league=None.
+    "KXNHL": "NHL",
+    "KXEPL": "Soccer",
+    "KXSERIEC": "Soccer",
+    "KXITF": "Tennis",
+    "KXSIXKINGS": "Tennis",
+    "KXT20": "Cricket",
+    "KXWT20": "Cricket",
+    "KXODI": "Cricket",
+    "KXWODI": "Cricket",
+    "KXPGATOUR": "Golf",
+    "KXPREMMATCH": "Rugby",
+    "KXBOXING": "Boxing",
 }
 
 
@@ -193,8 +209,28 @@ DISCOVERY_CATEGORY_LABELS = (
 # research series, so weather/politics/mentions/culture/crypto settlement
 # outcomes are tracked with the same anti-crowding protection sports got.
 # Bounded subset of the weather city list to keep the hourly sweep sane.
+# Expanded-sports full-game/match-winner series (session arena/71904ce6,
+# claim #386). Every series below is present in the stored demo DB with
+# verified titles (read-only audit 2026-12-30; market counts in
+# reports/SPORT_EXPANSION__sh71904ce6.md). Before this change the default
+# resolution sweep never queried them, so soccer/tennis/cricket/golf/
+# rugby/boxing had ZERO stored resolutions (NHL resolutions existed only
+# for prop series caught by the generic sweep). A wrong series name
+# returns zero rows, never wrong rows; per-series failures are logged and
+# never abort the sweep. Cost bounded by ingest_resolutions
+# series_max_pages (default 3 pages/series).
+EXPANDED_SPORTS_RESOLUTION_SERIES = (
+    "KXNHLGAME",
+    "KXBUNDESLIGAGAME", "KXEFLL2GAME", "KXSERIECGAME", "KXUAEPLGAME",
+    "KXLIGAMXGAME", "KXLALIGAGAME", "KXSERIEAGAME", "KXLALIGA2GAME",
+    "KXSCOTTISHPREMGAME", "KXISRPLGAME", "KXBOTOLAGAME",
+    "KXITFMATCH", "KXSIXKINGSMATCH",
+    "KXT20MATCH", "KXODIMATCH", "KXWODIMATCH",
+    "KXPGATOUR", "KXPREMMATCH", "KXBOXING",
+)
 RESEARCH_RESOLUTION_SERIES = (
     SPORTS_FULLGAME_SERIES
+    + EXPANDED_SPORTS_RESOLUTION_SERIES
     + WEATHER_RESEARCH_SERIES[:14]
     + NON_SPORTS_RESEARCH_SERIES
     + POLITICS_RESEARCH_SERIES

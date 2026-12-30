@@ -265,6 +265,24 @@ class Config:
         "KXTRUMPENDORSEMENTS": "Politics", "KXMAMDANIEO": "Politics",
         "KXTRUMPVH": "Politics", "KXCOPPERD": "Commodities",
         "KXNORTHSTARSNOW": "Weather", "KXISRNLGAME": "Soccer",
+        # Sixth wave (session arena/71904ce6, claim #386, 2026-12-30; every
+        # title below verified in the stored demo DB read-only audit):
+        # PGA Tour Masters winner market ("Masters Tournament: Brooks
+        # Koepka wins", KXPGATOUR, was Other), Premiership Rugby match
+        # winners (KXPREMMATCH: "Northampton Saints wins" / "Bristol Bears
+        # wins" — no KXPREM* soccer series exists in the DB, so this prefix
+        # cannot collide with soccer), boxing match winners (KXBOXING:
+        # "Kazuto Ioka wins", 8 rows), Six Kings tennis (KXSIXKINGSMATCH:
+        # "Alexander Zverev wins"), Women's ODI cricket (KXWODIMATCH:
+        # "Chhattisgarh Women wins"), and Italian Serie C soccer full-game
+        # markets including the draw leg (KXSERIECGAME: "Tie is the
+        # result", 45 rows). MMA/UFC has NO evidenced series in the demo DB
+        # (2026-12-30 audit: zero KXUFC/KXMMA/KXFIGHT rows) — deliberately
+        # not mapped here; the token fallback below classifies a future
+        # UFC/MMA series without inventing a ticker.
+        "KXPGATOUR": "Golf", "KXPREMMATCH": "Rugby", "KXBOXING": "Boxing",
+        "KXSIXKINGSMATCH": "Tennis", "KXWODIMATCH": "Cricket",
+        "KXSERIECGAME": "Soccer",
     })
 
     @classmethod
@@ -304,6 +322,21 @@ _TOKEN_CATEGORIES = (
     ({"EARNINGS", "IPO", "COMPANY", "STOCK", "STOCKS"}, "Companies"),
     ({"OSCARS", "GRAMMY", "GRAMMYS", "EMMY", "EMMYS", "MOVIE", "BOXOFFICE",
       "SUPERBOWL", "WORLDUP"}, "Culture"),
+    # Expanded-sports token fallbacks (session arena/71904ce6, claim #386).
+    # Tokens are '-'-separated segments (plus the KX-stripped first token),
+    # so a future series such as KXUFC-... or KXATP-... classifies without
+    # inventing a series name today. Order matters only where tokens could
+    # collide: GOLD (commodities, above) != GOLF (sport, here), and the
+    # exact-prefix table still wins for evidenced series (KXWT20 cricket,
+    # KXGOLD commodities, KXQUICKSETTLE frozen Other).
+    ({"UFC", "MMA"}, "MMA"),
+    ({"BOXING"}, "Boxing"),
+    ({"RUGBY"}, "Rugby"),
+    ({"GOLF", "PGA"}, "Golf"),
+    ({"ATP", "WTA"}, "Tennis"),
+    ({"CRICKET"}, "Cricket"),
+    ({"NHL"}, "NHL"),
+    ({"SOCCER"}, "Soccer"),
 )
 
 

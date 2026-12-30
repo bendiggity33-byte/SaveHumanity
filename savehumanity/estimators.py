@@ -21,10 +21,20 @@ import math
 # Typical margin standard deviations (points) by league — calibration inputs,
 # recorded in pre-registrations; re-estimate from official results when live.
 MARGIN_SD = {"NBA": 12.0, "NFL": 13.5, "NCAA Football": 17.0,
-             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0}
+             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0,
+             # Expanded-sports priors (session arena/71904ce6, claim #386).
+             # VERIFY: literature-scale starting points ONLY — re-estimate
+             # from verified finals per sport before any strategy relies on
+             # them (the expanded-sports models in sport_expansion.py use
+             # sport-native Poisson/Normal forms and do not read these).
+             "NHL": 2.7,        # goals; NHL margin sd ~2.6-2.8
+             "Soccer": 1.6,     # goals; soccer goal-diff sd ~1.5-1.7
+             "Rugby": 13.0,     # points; union margin sd ~12-14 (VERIFY)
+             "Cricket": 70.0}   # runs; mixed-format placeholder (VERIFY per format)
 # Pythagorean exponents (literature values; flagged VERIFY in limitations log).
 PYTH_EXPONENT = {"NBA": 13.91, "NFL": 2.37, "NCAA Football": 2.36,
-                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0}
+                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0,
+                 "NHL": 2.0, "Soccer": 1.4, "Rugby": 1.8, "Cricket": 1.5}  # VERIFY (see above)
 INJURY_MINUTES_FACTOR = {"OUT": 0.0, "DOUBTFUL": 0.25, "QUESTIONABLE": 0.70,
                          "PROBABLE": 0.95, "ACTIVE": 1.0, "": 1.0}
 
