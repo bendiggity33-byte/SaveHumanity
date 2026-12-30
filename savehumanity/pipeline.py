@@ -29,7 +29,7 @@ from .estimators import (estimator_a, estimator_c_winpct_logit,
                           luck_zscore, rest_profile, three_way_disagreement)
 from .ledger import append_entry, publish_pick_hash, verify_chain
 from .market_slate import SLATE_SOURCE
-from .simulation import blend_with_market, simulate_game
+from .simulation import blend_with_market, derived_seed, simulate_game
 from .staking import (client_order_id, confidence_tier_units,
                       ev_per_contract, kelly_fraction, order_plan)
 from .sports_data import load_arena_coords, load_seed_slate, seed_into_db, arena_travel_miles
@@ -461,7 +461,10 @@ def _process_game(conn, cfg, game, coords, model_ll, market_ll, freshness,
         exp_margin_a=est_a["expected_home_margin"], injuries=injuries,
         home_rest=home_rest, away_rest=away_rest,
         home_travel_miles=home_travel, away_travel_miles=away_travel,
-        n_sims=cfg.n_simulations, seed=cfg.rng_seed, pace_sd=cfg.pace_sd,
+        # Priority 4: per-game derived seed (independent MC streams per
+        # game, still fully reproducible from cfg.rng_seed + game_id).
+        n_sims=cfg.n_simulations, seed=derived_seed(cfg.rng_seed, league, game["game_id"]),
+        pace_sd=cfg.pace_sd,
         prop_lines=prop_lines, parlay_leg_ids=parlay_leg_ids)
 
     # Select a moneyline without ever treating an away-YES price as P(home).
@@ -808,20 +811,52 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
                            "signal logged; no position taken", "retry next run; check demo balance/limits", status="open")
             summary["errors"].append(f"order {ticker}: {e}")
             return
+    # Priority 1: record the exchange-confirmed FILL separately from the
+    # ORDERED quantity. `contracts` is what we asked for; `filled_contracts`
+    # is what the exchange says executed (0 for a resting/unfilled order).
+    from .order_lifecycle import order_fill_contracts as _ofc
+    _filled = _ofc(order_resp) if order_resp else None
+    if _filled is None and str(status).lower() in ("executed", "filled"):
+        _filled = float(contracts)
+    _fee_est = None
+    if _filled:
+        from .order_lifecycle import taker_fee_estimate as _tfe
+        _fee_est = _tfe(limit_px, _filled)
     mkt = conn.execute("SELECT category, league FROM markets WHERE ticker=?", (ticker,)).fetchone()
-    conn.execute("INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,strategy_id,"
-                 "category,league,status,entry_reason,placed_at,kalshi_order_id,source) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                 (sid, coid, ticker, side, contracts, limit_px, units, strategy_id,
-                  mkt["category"] if mkt else categorize_series(ticker, cfg),
-                  mkt["league"] if mkt else game["league"], status,
-                  f"gates {dec['n_pass']}/10; limit {plan['limit_cents']}c x {contracts} = "
-                  f"${plan['cost_usd']:.2f} (cap ${plan['stake_cap_usd']:.2f}); {reason}", placed_at, kalshi_oid,
-                  "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
+    try:
+        conn.execute("INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,strategy_id,"
+                     "category,league,status,entry_reason,placed_at,kalshi_order_id,source,"
+                     "filled_contracts,avg_fill_price_usd,entry_fee_usd) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                     (sid, coid, ticker, side, contracts, limit_px, units, strategy_id,
+                      mkt["category"] if mkt else categorize_series(ticker, cfg),
+                      mkt["league"] if mkt else game["league"], status,
+                      f"gates {dec['n_pass']}/10; limit {plan['limit_cents']}c x {contracts} = "
+                      f"${plan['cost_usd']:.2f} (cap ${plan['stake_cap_usd']:.2f}); {reason}", placed_at, kalshi_oid,
+                      "kalshi_demo" if mode == "live" else "mock_kalshi_demo",
+                      _filled, limit_px if _filled else None, _fee_est))
+    except Exception:
+        # A concurrent writer (Priority-3 race) may have inserted the same
+        # deterministic client_order_id first: UNIQUE rejects the duplicate.
+        # That is idempotency working — count it, never crash the cycle.
+        conn.rollback()
+        if conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", (coid,)).fetchone():
+            summary["duplicate_orders_prevented"] = summary.get("duplicate_orders_prevented", 0) + 1
+            return
+        raise
     conn.commit()
     append_entry(conn, "demo_order", {"ticker": ticker, "contracts": contracts, "price_usd": limit_px,
                                       "cost_usd": plan["cost_usd"],
-                                      "client_order_id": coid, "kalshi_order_id": kalshi_oid})
-    summary["bets"] += 1
+                                      "client_order_id": coid, "kalshi_order_id": kalshi_oid,
+                                      "exchange_status": status,
+                                      "filled_contracts": _filled,
+                                      "entry_fee_est_usd": _fee_est})
+    summary["bets"] += 1  # orders submitted/accepted (NOT necessarily filled)
+    if _filled and _filled >= contracts:
+        summary["bets_filled"] = summary.get("bets_filled", 0) + 1
+    elif _filled:
+        summary["bets_partially_filled"] = summary.get("bets_partially_filled", 0) + 1
+    else:
+        summary["orders_unfilled_at_placement"] = summary.get("orders_unfilled_at_placement", 0) + 1
 
 
 def _seed_weather_demo(conn, seed):
@@ -879,11 +914,20 @@ def _oos_evaluation(conn, cfg):
     # A+B). Using signals.model_prob here would be circular: it is already
     # the market-anchored final prob, so "model vs market" log-loss would
     # partly compare the market to itself (fixed session sh76c8e7e5).
+    from .price_tracker import parse_close_ts as _parse_ts
     for s in rows(conn, """SELECT sim.blended_home_win AS p_model, sim.market_home_win AS p_market,
-                                  g.home_score, g.away_score
+                                  sim.ts AS sim_ts, g.tip_time, g.home_score, g.away_score
                             FROM simulations sim JOIN games g ON g.game_id=sim.game_id
                             WHERE g.status='final' AND g.verified=1
                               AND sim.blended_home_win IS NOT NULL AND sim.market_home_win IS NOT NULL"""):
+        # Look-ahead guard (Priority 4): a simulation stamped at/after tip
+        # was computed with post-tip inputs (current team_stats include the
+        # final itself) and is NOT an out-of-sample prediction. When the
+        # tip time is unparseable the row is kept (cannot prove leakage);
+        # when parseable, leaked rows are excluded from the blend weights.
+        _tip = _parse_ts(s.get("tip_time"))
+        if _tip is not None and s.get("sim_ts") is not None and float(s["sim_ts"]) >= _tip:
+            continue
         y = 1 if s["home_score"] > s["away_score"] else 0
         preds.append({"p_model": s["p_model"], "p_market": s["p_market"], "y": y})
     return evaluate_predictions(preds)

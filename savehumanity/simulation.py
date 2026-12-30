@@ -22,6 +22,21 @@ from .estimators import (MARGIN_SD, fatigue_points, norm_cdf,
                          adjusted_player_minutes)
 
 
+def derived_seed(master_seed: int, *parts) -> int:
+    """Deterministic per-entity seed (Priority 4 reproducibility).
+
+    The pipeline previously passed the SAME cfg.rng_seed to every game's
+    simulation, so every game consumed the identical RNG stream (identical
+    pace-factor sequence, perfectly correlated MC error across games).
+    Deriving the seed from (master_seed, game identity) via SHA-256 gives
+    each game an independent but fully reproducible stream: identical
+    inputs + master seed always produce identical outputs, on any machine,
+    regardless of Python's salted hash()."""
+    import hashlib
+    material = "|".join([str(int(master_seed))] + [str(p) for p in parts])
+    return int(hashlib.sha256(material.encode("utf-8")).hexdigest()[:8], 16) % (2 ** 31)
+
+
 def log_loss(p: float, y: int, eps: float = 1e-12) -> float:
     p = min(max(p, eps), 1 - eps)
     return -(y * math.log(p) + (1 - y) * math.log(1 - p))
@@ -57,6 +72,10 @@ def simulate_game(*, league: str, home_players: list[dict], away_players: list[d
     pricing), and an injury-swing estimate (win prob with vs without the
     current injury report)."""
     from .estimators import estimator_b_expected_points
+    if n_sims is None or int(n_sims) < 1:
+        raise ValueError(f"simulate_game requires n_sims >= 1, got {n_sims!r} "
+                         "(a zero-simulation probability is undefined, not 0.5)")
+    n_sims = int(n_sims)
     rng = random.Random(seed)
     sd = MARGIN_SD.get(league, 12.0)
 
@@ -152,7 +171,8 @@ def simulate_game(*, league: str, home_players: list[dict], away_players: list[d
         "margin_mean": statistics.fmean(margins) if margins else 0.0,
         "margin_sd": statistics.pstdev(margins) if len(margins) > 1 else sd,
         "n_sims": n_sims,
-        "mc_stderr": math.sqrt(max(p_b_final * (1 - p_b_final), 0.0) / n_sims) if n_sims else 1.0,
+        "seed": seed,
+        "mc_stderr": math.sqrt(max(p_b_final * (1 - p_b_final), 0.0) / n_sims),
         "props": props,
         "parlay": None,
     }

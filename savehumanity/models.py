@@ -336,6 +336,9 @@ def price_parlay_copula(leg_probs: list[float], corr: list[list[float]],
     n = len(leg_probs)
     if n == 0:
         return {"p_copula": 1.0, "p_naive_product": 1.0, "rho_mean": 0.0, "n_sims": 0}
+    if n_sims is None or int(n_sims) < 1:
+        raise ValueError(f"price_parlay_copula requires n_sims >= 1, got {n_sims!r}")
+    n_sims = int(n_sims)
     # Cholesky with ridge stabilisation
     a = [[corr[i][j] + (1e-6 if i == j else 0.0) for j in range(n)] for i in range(n)]
     L = [[0.0] * n for _ in range(n)]

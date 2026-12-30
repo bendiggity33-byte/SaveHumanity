@@ -53,8 +53,9 @@ jobs:
         run: pip install --no-cache-dir -r requirements.txt
 
       - name: Tests (canonical suite, offline)
-        # Blocking gate: no pipe, no continue-on-error — a red suite fails
-        # the cycle before any collection/trading runs.
+        # Blocking gate (also Priority 3 pipefail fix, session arena/3cc2740c):
+        # no pipe to tail — a red suite fails the cycle before any
+        # collection/trading runs, with the full log visible.
         run: python3 -m pytest tests -q
 
       - name: Read-only Kalshi DEMO auth check (never trades, fail-closed)
