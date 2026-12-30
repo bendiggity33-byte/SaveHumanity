@@ -52,7 +52,7 @@ from .db import log_limitation, rows
 from .estimators import MARGIN_SD, norm_cdf
 from .sports_data import parse_event_ticker, split_codes
 from .ledger import append_entry, publish_pick_hash
-from .simulation import blend_with_market
+from .simulation import blend_with_market, event_seed
 from .staking import (client_order_id, confidence_tier_units, order_plan,
                       ev_per_contract, kelly_fraction)
 from .validation import decision_from_gates, evaluate_market_gates, market_provenance
@@ -690,11 +690,30 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
               f"neutral-venue slate (HCA=0); "
               + ("ratings verified" if ratings_ok else "ratings unverified")
               + ("" if closes is None else f"; closes in {max(0, int(closes - time.time()))}s"))
-    cur = conn.execute(
-        "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
-        "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        (time.time(), game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_final, p_market_opp,
-         ask, ev, units, dec["decision"], reason, time.time()))
+    # Probability bases (arena/0b42067a): model_prob keeps the legacy
+    # decision probability (market-anchored blend); the INDEPENDENT
+    # pre-market probability and estimators A/B are stored separately
+    # under explicit names with probability_basis='market_anchored_blend'
+    # (or 'independent_simulation' when no opposite-leg quote exists and
+    # p_final == p_model).
+    _basis = "market_anchored_blend" if p_market_opp is not None else "independent_simulation"
+    _sig_cols = {r[1] for r in conn.execute("PRAGMA table_info(signals)")}
+    if "probability_basis" in _sig_cols:
+        cur = conn.execute(
+            "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
+            "ev_per_contract,units,decision,decision_reason,created_at,"
+            "independent_model_prob,estimator_a_prob,estimator_b_prob,estimator_c_prob,"
+            "market_anchored_prob,probability_basis) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (time.time(), game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_final, p_market_opp,
+             ask, ev, units, dec["decision"], reason, time.time(),
+             p_model, p_a, p_b, None,
+             p_final if _basis == "market_anchored_blend" else None, _basis))
+    else:  # pre-v2 DB without migration (defensive)
+        cur = conn.execute(
+            "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
+            "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (time.time(), game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_final, p_market_opp,
+             ask, ev, units, dec["decision"], reason, time.time()))
     sid = cur.lastrowid
     for g in gates:
         conn.execute("INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail) "

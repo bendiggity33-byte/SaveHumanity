@@ -11,6 +11,16 @@ model estimate with the market probability with weights proportional to
 inverse out-of-sample log-loss, measured per source. Disagreement between
 the two independent estimators is published as the headline confidence
 signal; the blend is printed underneath it.
+
+Probability bases (2026-12-30, arena/0b42067a) — never conflated in
+storage or reporting: ``estimator_a_home_win`` / ``estimator_b_home_win``
+are the two independent estimators; ``independent_model_home_win`` is
+their pre-market average (contains NO market input); the caller-produced
+market-anchored blend from :func:`blend_with_market` is a DIFFERENT
+quantity and is stored as ``market_anchored_home_win`` downstream.
+Calibrating "the model" against the market must use the independent
+probability — calibrating the market-anchored blend against the market
+partly compares the market to itself.
 """
 from __future__ import annotations
 
@@ -20,6 +30,7 @@ import statistics
 
 from .estimators import (MARGIN_SD, fatigue_points, norm_cdf,
                          adjusted_player_minutes)
+from .research_stats import event_seed  # noqa: F401  (re-exported: callers derive per-event seeds here)
 
 
 def derived_seed(master_seed: int, *parts) -> int:
@@ -95,6 +106,7 @@ def simulate_game(*, league: str, home_players: list[dict], away_players: list[d
 
     prop_ids = [p["player_id"] for p in (hp + ap)]
     prop_sums = {pid: 0.0 for pid in prop_ids}
+    prop_sumsq = {pid: 0.0 for pid in prop_ids}
     prop_hits = {pid: 0 for pid in prop_ids}
     line_map = {l["player_id"]: l for l in (prop_lines or [])}
     # Subset parlay (e.g. the 9-of-10 legs): priced jointly in the SAME
@@ -120,6 +132,7 @@ def simulate_game(*, league: str, home_players: list[dict], away_players: list[d
                     psd = max(1.0, math.sqrt(max(mean, 1.0)))
                 val = max(0.0, rng.gauss(mean, psd))
                 prop_sums[p["player_id"]] += val
+                prop_sumsq[p["player_id"]] += val * val
                 tot += val
                 p["_last"] = val
             game_scores[team] = tot
@@ -147,23 +160,61 @@ def simulate_game(*, league: str, home_players: list[dict], away_players: list[d
 
     p_b_sim = home_wins / n_sims if n_sims else 0.5
     p_b = analytic(h_exp, a_exp)
-    # average analytic + simulated (sim captures per-player variance shape)
+    # average analytic + simulated (sim captures per-player variance shape).
+    # The 0.5/0.5 average is a documented modelling choice, not a fitted
+    # weight: both components are returned separately so calibration can
+    # judge them (and the average) independently out-of-sample.
     p_b_final = 0.5 * p_b + 0.5 * p_b_sim
     p_a = norm_cdf(exp_margin_a / sd)
+    # --- Monte Carlo convergence diagnostics (arena/0b42067a) -------------
+    # Batch the margin signs into 20 contiguous batches; the SE of batch
+    # means is a model-free MC error estimate for the SIMULATED component.
+    # mc_stderr stays the conservative binomial formula on p_b_final for
+    # gate continuity; mc_stderr_batch / mc_converged tell the truth about
+    # whether the simulated component itself has converged.
+    _n_batches = 20 if n_sims >= 200 else (10 if n_sims >= 20 else 1)
+    _batch_wins = [0] * _n_batches
+    _batch_n = [0] * _n_batches
+    for _i, _m in enumerate(margins):
+        _b = min(_n_batches - 1, _i * _n_batches // max(len(margins), 1))
+        _batch_n[_b] += 1
+        if _m > 0:
+            _batch_wins[_b] += 1
+    _batch_means = [_batch_wins[b] / _batch_n[b] for b in range(_n_batches) if _batch_n[b]]
+    if len(_batch_means) >= 2:
+        mc_stderr_batch = statistics.stdev(_batch_means) / math.sqrt(len(_batch_means))
+    else:
+        mc_stderr_batch = None
     props = {}
     for pid, ln in line_map.items():
-        p = prop_hits[pid] / n_sims
-        mean = prop_sums[pid] / n_sims
-        var = max(statistics.variance([0]) if n_sims < 2 else 0.0, 0.0)
-        psd = float(player_by_id[pid].get("season_sd") or max(1.0, math.sqrt(mean)))
-        props[pid] = {"prob": p, "sim_mean": mean, "sim_sd": psd,
+        p = prop_hits[pid] / n_sims if n_sims else 0.0
+        mean = prop_sums[pid] / n_sims if n_sims else 0.0
+        # Actual SIMULATED sd (was: the input season_sd echoed back, which
+        # made edge_z look empirically grounded when it was not).
+        if n_sims >= 2:
+            _var = max(prop_sumsq[pid] / n_sims - mean * mean, 0.0)
+            sim_sd = math.sqrt(_var)
+        else:
+            sim_sd = 0.0
+        if sim_sd <= 0:
+            sim_sd = float(player_by_id[pid].get("season_sd") or max(1.0, math.sqrt(max(mean, 1.0))))
+        props[pid] = {"prob": p, "sim_mean": mean, "sim_sd": sim_sd,
+                      "sim_sd_input_season_sd": float(player_by_id[pid].get("season_sd") or 0.0),
                       "line": float(ln["line"]), "side": ln.get("side", "over"),
-                      "edge_z": (mean - float(ln["line"])) / psd}
+                      "edge_z": (mean - float(ln["line"])) / sim_sd}
     result = {
         "estimator_a_home_win": p_a,
         "estimator_b_home_win": p_b_final,
         "estimator_b_sim_home_win": p_b_sim,
         "estimator_b_analytic_home_win": p_b,
+        # Explicit probability bases (arena/0b42067a): the INDEPENDENT model
+        # probability is the pre-market A+B average. It never touches the
+        # market. The market-anchored blend is produced by the CALLER via
+        # blend_with_market and must be stored/reported under its own name
+        # (simulations.market_anchored_home_win / signals.market_anchored_prob),
+        # never substituted for the independent probability.
+        "independent_model_home_win": 0.5 * (p_a + p_b_final),
+        "estimator_b_blend": {"analytic_weight": 0.5, "simulated_weight": 0.5},
         "disagreement": abs(p_a - p_b_final),
         "expected_home_points": h_exp, "expected_away_points": a_exp,
         "expected_home_points_healthy": h0, "expected_away_points_healthy": a0,
@@ -172,7 +223,15 @@ def simulate_game(*, league: str, home_players: list[dict], away_players: list[d
         "margin_sd": statistics.pstdev(margins) if len(margins) > 1 else sd,
         "n_sims": n_sims,
         "seed": seed,
+        # Conservative binomial SE on the published probability (kept for gate
+        # continuity) plus the model-free batch-mean SE of the simulated
+        # component itself (arena/0b42067a MC diagnostics).
         "mc_stderr": math.sqrt(max(p_b_final * (1 - p_b_final), 0.0) / n_sims),
+        "mc_stderr_batch": round(mc_stderr_batch, 6) if mc_stderr_batch is not None else None,
+        "mc_batches": len(_batch_means),
+        "mc_batch_means_min": round(min(_batch_means), 6) if _batch_means else None,
+        "mc_batch_means_max": round(max(_batch_means), 6) if _batch_means else None,
+        "mc_converged": bool(mc_stderr_batch is not None and mc_stderr_batch <= 0.01),
         "props": props,
         "parlay": None,
     }

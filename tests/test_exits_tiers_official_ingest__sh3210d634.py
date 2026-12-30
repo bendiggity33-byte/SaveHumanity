@@ -129,7 +129,7 @@ def test_apply_exit_closes_once_and_realizes_pnl(tmp_path):
     trade = conn.execute("SELECT * FROM trades WHERE id=?", (tid,)).fetchone()
     dec = evaluate_exit(entry_price=0.60, current_price=0.49, model_prob_now=0.55, cfg=CFG)
     applied = apply_exit(conn, trade, dec, current_held_price=0.49, mode="seed")
-    assert applied["action"] == "EXIT" and applied["realized_pnl_usd"] == pytest.approx(-2.20)
+    assert applied["action"] == "EXIT" and applied["realized_pnl_usd"] == pytest.approx(-2.89)  # NET of entry+exit taker fees (arena/0b42067a; gross was -2.20)
     row = conn.execute("SELECT status, pnl_usd, exit_reason FROM trades WHERE id=?", (tid,)).fetchone()
     assert row["status"] == "closed" and "STOP_LOSS" in row["exit_reason"]
     # idempotent: second apply is a no-op
@@ -262,7 +262,7 @@ def test_totals_settlement_over_loses_below_line(tmp_path):
                 status="executed", filled_contracts=10)
     out = settle_ready_trades(conn)
     assert len(out) == 1 and out[0]["outcome"] == "loss"  # 110+100=210 < 219.5: over loses
-    assert out[0]["pnl_usd"] == pytest.approx(-5.0)
+    assert out[0]["pnl_usd"] == pytest.approx(-5.17)  # NET of taker fee (arena/0b42067a)
     conn.close()
 
 def test_totals_over_actually_wins_and_push_waits(tmp_path):
