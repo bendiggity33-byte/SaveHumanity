@@ -9,7 +9,7 @@ import sqlite3
 import time
 from pathlib import Path
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2  # v2 (2026-12-30): probability-independence columns, order_fills, settlement uniqueness guard
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
@@ -69,12 +69,24 @@ CREATE TABLE IF NOT EXISTS simulations (
   id INTEGER PRIMARY KEY AUTOINCREMENT, game_id TEXT, ts REAL,
   estimator_a_home_win REAL, estimator_b_home_win REAL, estimator_c_home_win REAL,
   disagreement REAL, blended_home_win REAL, market_home_win REAL,
-  final_home_win REAL, n_sims INTEGER, inj_swing REAL, notes TEXT);
+  final_home_win REAL, n_sims INTEGER, inj_swing REAL, notes TEXT,
+  -- v2 probability-independence columns (2026-12-30). Legacy semantics:
+  -- blended_home_win = pre-market A+B mean (the INDEPENDENT model),
+  -- final_home_win = market-anchored blend. The v2 names say so explicitly.
+  independent_model_home_win REAL, market_anchored_home_win REAL);
 CREATE TABLE IF NOT EXISTS signals (
   id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, game_id TEXT, ticker TEXT,
   strategy_id TEXT, side TEXT, model_prob REAL, market_prob REAL,
   price_usd REAL, ev_per_contract REAL, units INTEGER,
-  decision TEXT NOT NULL, decision_reason TEXT, created_at REAL);
+  decision TEXT NOT NULL, decision_reason TEXT, created_at REAL,
+  -- v2 (2026-12-30): model_prob now stores the INDEPENDENT model probability
+  -- on the signalled side; blended_prob stores the market-anchored decision
+  -- probability (what pre-v2 model_prob held). prob_kind records provenance:
+  -- emitted_v2 | prop_identity | simulations_join |
+  -- reason_rounded_estA_estB | v1_algebraic_from_disagreement | unreconstructable.
+  independent_model_prob REAL, blended_prob REAL,
+  estimator_a_prob REAL, estimator_b_prob REAL, estimator_c_prob REAL,
+  prob_kind TEXT);
 CREATE TABLE IF NOT EXISTS validation_gates (
   id INTEGER PRIMARY KEY AUTOINCREMENT, signal_id INTEGER, gate_name TEXT,
   passed INTEGER NOT NULL, value TEXT, detail TEXT,
@@ -85,7 +97,17 @@ CREATE TABLE IF NOT EXISTS trades (
   strategy_id TEXT, category TEXT, league TEXT,
   status TEXT, entry_reason TEXT, exit_reason TEXT,
   placed_at REAL, settled_at REAL, outcome TEXT, pnl_usd REAL,
-  kalshi_order_id TEXT, source TEXT DEFAULT 'kalshi_demo');
+  kalshi_order_id TEXT, source TEXT DEFAULT 'kalshi_demo',
+  -- v2 (2026-12-30): fill evidence. NULL = no fill record exists (the
+  -- pre-v2 state for every row); never backfill these from the limit price.
+  filled_contracts INTEGER, avg_fill_price_usd REAL, fees_usd REAL);
+CREATE TABLE IF NOT EXISTS order_fills (
+  -- One row per confirmed exchange fill. fill_id is the exchange fill id
+  -- when available, else a deterministic hash of the fill payload; the
+  -- UNIQUE constraint makes re-ingesting the same fill a no-op.
+  fill_id TEXT PRIMARY KEY, client_order_id TEXT, kalshi_order_id TEXT,
+  ticker TEXT, side TEXT, contracts INTEGER, price_usd REAL, fee_usd REAL,
+  ts REAL, source TEXT DEFAULT 'kalshi_demo');
 CREATE TABLE IF NOT EXISTS ledger (
   seq INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL NOT NULL, kind TEXT NOT NULL,
   payload TEXT NOT NULL, prev_hash TEXT NOT NULL, entry_hash TEXT NOT NULL UNIQUE);
@@ -148,6 +170,12 @@ def open_status_sql(column: str = "status") -> str:
     return f"{column} IN ({','.join('?' * len(OPEN_TRADE_STATUSES))})"
 
 
+def _add_column(conn, table: str, column: str, decl: str) -> None:
+    cols = {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}
+    if cols and column not in cols:
+        conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {decl}")
+
+
 def _migrate(conn) -> None:
     """Idempotent column migrations for DBs created by older schemas."""
     cols = {r[1] for r in conn.execute("PRAGMA table_info(markets)")}
@@ -156,6 +184,51 @@ def _migrate(conn) -> None:
     sim_cols = {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}
     if sim_cols and "estimator_c_home_win" not in sim_cols:
         conn.execute("ALTER TABLE simulations ADD COLUMN estimator_c_home_win REAL")
+    # --- schema v2 (2026-12-30): probability independence + fill evidence ---
+    _add_column(conn, "simulations", "independent_model_home_win", "REAL")
+    _add_column(conn, "simulations", "market_anchored_home_win", "REAL")
+    # Legacy semantics made explicit: blended_home_win was always the
+    # pre-market A+B mean; final_home_win the market-anchored blend.
+    conn.execute(
+        "UPDATE simulations SET independent_model_home_win=blended_home_win "
+        "WHERE independent_model_home_win IS NULL AND blended_home_win IS NOT NULL")
+    conn.execute(
+        "UPDATE simulations SET market_anchored_home_win=final_home_win "
+        "WHERE market_anchored_home_win IS NULL AND final_home_win IS NOT NULL")
+    for col, decl in (("independent_model_prob", "REAL"), ("blended_prob", "REAL"),
+                      ("estimator_a_prob", "REAL"), ("estimator_b_prob", "REAL"),
+                      ("estimator_c_prob", "REAL"), ("prob_kind", "TEXT")):
+        _add_column(conn, "signals", col, decl)
+    # Legacy signals: model_prob held the market-anchored blend (001/005) or
+    # the raw prop simulation (002). Preserve the blended value under its
+    # honest name BEFORE any emitter writes the v2 semantics there; the
+    # independent value itself is reconstructed only by the explicit,
+    # provenance-labelled backfill (probability_independence), never here.
+    conn.execute(
+        "UPDATE signals SET blended_prob=model_prob "
+        "WHERE blended_prob IS NULL AND prob_kind IS NULL "
+        "AND strategy_id NOT LIKE '%SH-STRAT-002%'")
+    conn.execute(
+        "UPDATE signals SET prob_kind='legacy_market_blended' "
+        "WHERE prob_kind IS NULL AND strategy_id NOT LIKE '%SH-STRAT-002%' "
+        "AND (strategy_id LIKE '%SH-STRAT-001%' OR strategy_id LIKE '%SH-STRAT-005%')")
+    conn.execute(
+        "UPDATE signals SET prob_kind='prop_identity', blended_prob=model_prob, "
+        "independent_model_prob=model_prob "
+        "WHERE prob_kind IS NULL AND strategy_id LIKE '%SH-STRAT-002%' "
+        "AND model_prob IS NOT NULL")
+    for col, decl in (("filled_contracts", "INTEGER"),
+                      ("avg_fill_price_usd", "REAL"), ("fees_usd", "REAL")):
+        _add_column(conn, "trades", col, decl)
+    # One settlement per trade, enforced by the DB itself. Guarded: a legacy
+    # DB already containing duplicate settlement rows must still open (the
+    # duplicates stay visible to trade_accounting.reconcile_trades).
+    try:
+        conn.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_settlements_one_per_trade "
+            "ON settlements(trade_id) WHERE trade_id IS NOT NULL")
+    except sqlite3.IntegrityError:
+        pass
 
 
 def connect(db_path: str | Path) -> sqlite3.Connection:

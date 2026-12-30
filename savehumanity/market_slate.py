@@ -52,7 +52,7 @@ from .db import log_limitation, rows
 from .estimators import MARGIN_SD, norm_cdf
 from .sports_data import parse_event_ticker, split_codes
 from .ledger import append_entry, publish_pick_hash
-from .simulation import blend_with_market
+from .simulation import blend_with_market, event_seed
 from .staking import (client_order_id, confidence_tier_units, order_plan,
                       ev_per_contract, kelly_fraction)
 from .validation import decision_from_gates, evaluate_market_gates, market_provenance
@@ -603,8 +603,11 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
                        "no signal emitted", "refresh the team-ratings feed", status="open")
         return
 
+    # Per-event seed (2026-12-30): deterministic hash of (base, ticker) —
+    # the old shared global seed drew every slate game's MC from one stream.
     sim = simulate_margin_mc(home_ratings, away_ratings, game["league"],
-                             n_sims=cfg.n_simulations, seed=cfg.rng_seed)
+                             n_sims=cfg.n_simulations,
+                             seed=event_seed(cfg.rng_seed, leg["ticker"]))
     p_a = sim["p_home_model"]  # Estimator A: P(team wins); team is the "home" slot here
     # Estimator B (v2): win/loss record only — independent of the market AND
     # of estimator A's point-differential input. Headline disagreement is
@@ -666,7 +669,7 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
         cfg=cfg, market_age_hours=market_age,
         ratings_age_hours=(ratings_age if ratings_age is not None else float("inf")),
         provenance_ok=provenance_ok, provenance_reasons=provenance_reasons,
-        edge_prob=abs(p_final - ask), entry_price_usd=ask, ev_usd=ev, disagreement=disagreement,
+        edge_prob=abs(p_model - ask), entry_price_usd=ask, ev_usd=ev, disagreement=disagreement,
         n_sims=sim["n_sims"], mc_stderr=sim["mc_stderr"],
         spreads_usd=[spread, _spread_of(other)],
         open_interests=[leg.get("open_interest"), other.get("open_interest")],
@@ -677,15 +680,19 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
     reason = (dec["reason"] + f"; EV=${ev:.3f}/contract at ask ${ask:.2f}; tier={stake['tier']} "
               f"{stake['reason']}; kelly={kelly_fraction(p_final, ask):.3f}; MC n={sim['n_sims']} "
               f"stderr={sim['mc_stderr']:.4f}; estA={p_a:.3f} estB={p_b:.3f} ({est_b['method']}) "
-              f"disagreement={disagreement:.3f} edge_vs_mkt={(p_final - ask) if p_market_opp is not None else float('nan'):+.3f}; "
+              f"disagreement={disagreement:.3f} indep_edge_vs_mkt={(p_model - ask) if p_market_opp is not None else float('nan'):+.3f} "
+              f"blended_edge_vs_mkt={(p_final - ask) if p_market_opp is not None else float('nan'):+.3f}; "
               f"neutral-venue slate (HCA=0); "
               + ("ratings verified" if ratings_ok else "ratings unverified")
               + ("" if closes is None else f"; closes in {max(0, int(closes - time.time()))}s"))
     cur = conn.execute(
         "INSERT INTO signals(ts,game_id,ticker,strategy_id,side,model_prob,market_prob,price_usd,"
-        "ev_per_contract,units,decision,decision_reason,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        (time.time(), game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_final, p_market_opp,
-         ask, ev, units, dec["decision"], reason, time.time()))
+        "ev_per_contract,units,decision,decision_reason,created_at,"
+        "independent_model_prob,blended_prob,estimator_a_prob,estimator_b_prob,prob_kind) "
+        "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        (time.time(), game["game_id"], leg["ticker"], STRATEGY_ID, "yes", p_model, p_market_opp,
+         ask, ev, units, dec["decision"], reason, time.time(),
+         p_model, p_final, p_a, p_b, "emitted_v2"))
     sid = cur.lastrowid
     for g in gates:
         conn.execute("INSERT OR REPLACE INTO validation_gates(signal_id,gate_name,passed,value,detail) "
@@ -695,7 +702,8 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
     summary["signals"] += 1
     publish_pick_hash(conn, {"signal_id": sid, "ticker": leg["ticker"], "game_id": game["game_id"],
                              "strategy_id": STRATEGY_ID, "side": "yes", "price_usd": ask,
-                             "model_prob": round(p_final, 4), "decision": dec["decision"],
+                             "model_prob": round(p_model, 4), "blended_prob": round(p_final, 4),
+                             "decision": dec["decision"],
                              "gates_passed": dec["n_pass"],
                              "estimator_a": round(p_a, 4), "estimator_b": round(p_b, 4),
                              "estimator_b_method": est_b["method"],

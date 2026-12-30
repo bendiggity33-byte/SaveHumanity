@@ -223,9 +223,18 @@ def load_signals(conn) -> list[dict]:
     disagreement (simulations join preferred, gate value fallback), and a
     mark-to-market held-side price from the latest usable market quote."""
     from .price_tracker import usable_yes_price
+    # v2 probability columns (2026-12-30) ride along when present so
+    # consumers can score the INDEPENDENT prob, never the blend that
+    # legacy model_prob carried. Backwards-compatible: pre-v2 DBs lack them.
+    sig_cols = {r[1] for r in conn.execute("PRAGMA table_info(signals)")}
+    prob_cols = [c for c in ("independent_model_prob", "blended_prob",
+                             "estimator_a_prob", "estimator_b_prob",
+                             "estimator_c_prob", "prob_kind")
+                 if c in sig_cols]
+    cols_sql = (", " + ", ".join(prob_cols)) if prob_cols else ""
     sigs = conn.execute(
         "SELECT id, ts, game_id, ticker, strategy_id, side, model_prob, "
-        "market_prob, price_usd, ev_per_contract, units, decision FROM signals "
+        f"market_prob, price_usd, ev_per_contract, units, decision{cols_sql} FROM signals "
         "ORDER BY id").fetchall()
     markets = {r["ticker"]: r for r in conn.execute(
         "SELECT ticker, yes_bid, yes_ask, yes_mid, last_price FROM markets").fetchall()}

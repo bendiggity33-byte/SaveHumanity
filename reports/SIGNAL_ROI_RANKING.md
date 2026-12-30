@@ -2,7 +2,7 @@
 
 **Bottom line.** Across 63 signals with a verified outcome, one contract each held to settlement lost **$1.65** on **$32.65** staked — ROI **-5.1%** (win rate 49.2%, p=0.653766). No strategy has both ≥30 settled signals and a positive, statistically significant ROI — so there is no defensible "best strategy" yet, only directional hints ranked below. 160 more signal(s) are pending settlement and will enter this ranking automatically.
 
-_Generated 2026-12-30T06:38:55Z by `savehumanity/signal_roi.py` (signal-roi-v1). Inputs: `/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db` SHA-256 `a831d04885894e46…`, opened **read-only (mode=ro)**. Result fingerprint `21c2dc8ea498d416…`._
+_Generated 2026-12-30T06:52:44Z by `savehumanity/signal_roi.py` (signal-roi-v1). Inputs: `/home/user/SaveHumanity/data/savehumanity.db` SHA-256 `ddaf573887c84622…`, opened **read-only (mode=ro)**. Result fingerprint `ce06d96ff2a7cf5a…`._
 
 ## 1. How to read this in 60 seconds
 
@@ -32,7 +32,7 @@ _The model's probability and the market's probability, both scored against what 
 
 | Resolved n | Mean model prob | Mean market prob | Realized win rate | Edge vs market | Brier model | Brier market | Log-loss model | Log-loss market | Model beat market? |
 |---|---|---|---|---|---|---|---|---|---|
-| 63 | 49.0% | 48.1% | 49.2% | +1.1 pts | 0.2069 | 0.2121 | 0.6041 | 0.6089 | YES |
+| 63 | 50.0% | 48.1% | 49.2% | +1.1 pts | 0.2208 | 0.2121 | 0.6335 | 0.6089 | NO |
 
 > Too long? `reports/ROI_BOTTOM_LINE.md` is the same answer in 20 lines.
 
@@ -235,8 +235,8 @@ python3 -m savehumanity.signal_roi --explain <ID>   # trace one row's arithmetic
 Every number below can be re-derived by hand from `data/roi/signal_roi_latest.csv` with the formula in §1 and the fee table.
 
 - Input fingerprint: `935eb82c83516a5ab3fcc7d8593bbb61e4c6c122312524d348cb9793394af2ba`
-- Result fingerprint: `21c2dc8ea498d416dfcd902448f0b2422dfc35a0aa18f81f4335a601de9d920d`
-- DB SHA-256: `a831d04885894e46a8997da6d400a35683bbedbdf9dbcc4332b1bb5a6da47d29`
+- Result fingerprint: `ce06d96ff2a7cf5a8c0c50674e90a31fe7fce395c53e0412dea6f7f85b907610`
+- DB SHA-256: `ddaf573887c846227e0c762c2120ede7ccf5a555b88f5887907453ceb28f442c`
 - Resolution sources in force: `resolutions, finals`
 - The analysis opens the DB **read-only**, uses no network, and has no random component, so the same signals always yield the same fingerprints.
 - `--verify` compares the two **fingerprints** (pass/fail). The DB file hash is reported too but is informational: the canonical DB gains price ticks and ledger rows between runs, so its bytes change while the ranked signals do not.
@@ -256,14 +256,13 @@ _Each row states the numbers it read and is **PROPOSED only**: no frozen pre-reg
 | # | Rule | What the data says | Proposed next step | Evidence |
 |---|---|---|---|---|
 | 1 | `sample_is_the_constraint` | 160 signals are pending versus 63 resolved; coverage is 28.25% of the scoreable universe. | Run the resolution backfill on a schedule (it is read-only) and do not tune thresholds until resolved n at least doubles — tuning at this n is overfitting. | structural |
-| 2 | `edge_eaten_by_cost` | The model beats the market on Brier (0.2069 vs 0.2121) and log-loss (0.6041 vs 0.6089), yet net ROI is -5.1%. | Test an entry rule that pays no more than the model's fair value (limit below the ask) instead of crossing the spread; measure with the same 1-contract metric before changing any pre-registration. | strong |
-| 3 | `effective_gate` | `risk_limits` shows a +44.2 pt ROI edge across 12 passes / 51 fails. | Keep `risk_limits` as a hard requirement and re-measure at n>=100; if the edge survives, tighten its threshold under a new strategy id. | directional |
-| 4 | `effective_gate` | `edge_ev` shows a +34.3 pt ROI edge across 21 passes / 42 fails. | Keep `edge_ev` as a hard requirement and re-measure at n>=100; if the edge survives, tighten its threshold under a new strategy id. | directional |
-| 5 | `counterproductive_gate` | `edge_vs_market` passed 51× at ROI -12.6% and failed 12× at ROI +26.2% (edge -38.8 pts). | Pre-register a variant that gates `edge_vs_market` differently (or drops it) as a NEW strategy id — research only, never by editing the frozen spec. | directional |
-| 6 | `untested_gate` | `concentration` passed on every resolved signal, so its ROI contribution is unmeasured. | Log the gate's raw value alongside its pass/fail so a future run can test the threshold, rather than assuming it protects anything. | structural |
-| 7 | `untested_gate` | `event_integrity` passed on every resolved signal, so its ROI contribution is unmeasured. | Log the gate's raw value alongside its pass/fail so a future run can test the threshold, rather than assuming it protects anything. | structural |
-| 8 | `untested_gate` | `freshness` passed on every resolved signal, so its ROI contribution is unmeasured. | Log the gate's raw value alongside its pass/fail so a future run can test the threshold, rather than assuming it protects anything. | structural |
-| 9 | `untested_gate` | `provenance` passed on every resolved signal, so its ROI contribution is unmeasured. | Log the gate's raw value alongside its pass/fail so a future run can test the threshold, rather than assuming it protects anything. | structural |
-| 10 | `price_history_prerequisite` | No category has 100+ settled markets with a pre-close quote; the best is `NBA` with 30 of 649 settled markets (4.6% usable). | Before adding signals to weather/economics/crypto/culture, fix the prerequisite: snapshot a two-sided quote at a fixed horizon before close for those series and store it with its timestamp. Without that, any category ROI number is lookahead. | structural |
-| 11 | `filter_adds_value` | BET ROI +34.1% (n=12) versus REJECT -10.1% (n=51) — a +44.2 pt gap. | Keep the current gate floor; the filter is separating outcomes. Re-run a paired test (same events, both arms) before claiming significance. | directional |
-| 12 | `price_floor_candidate` | Entries in `b. $0.10-0.30` returned ROI -63.6% over n=10. | Pre-register a minimum entry price (e.g. $0.10) as a separate strategy variant and compare on the same events; do not edit the live spec. | directional |
+| 2 | `effective_gate` | `risk_limits` shows a +44.2 pt ROI edge across 12 passes / 51 fails. | Keep `risk_limits` as a hard requirement and re-measure at n>=100; if the edge survives, tighten its threshold under a new strategy id. | directional |
+| 3 | `effective_gate` | `edge_ev` shows a +34.3 pt ROI edge across 21 passes / 42 fails. | Keep `edge_ev` as a hard requirement and re-measure at n>=100; if the edge survives, tighten its threshold under a new strategy id. | directional |
+| 4 | `counterproductive_gate` | `edge_vs_market` passed 51× at ROI -12.6% and failed 12× at ROI +26.2% (edge -38.8 pts). | Pre-register a variant that gates `edge_vs_market` differently (or drops it) as a NEW strategy id — research only, never by editing the frozen spec. | directional |
+| 5 | `untested_gate` | `concentration` passed on every resolved signal, so its ROI contribution is unmeasured. | Log the gate's raw value alongside its pass/fail so a future run can test the threshold, rather than assuming it protects anything. | structural |
+| 6 | `untested_gate` | `event_integrity` passed on every resolved signal, so its ROI contribution is unmeasured. | Log the gate's raw value alongside its pass/fail so a future run can test the threshold, rather than assuming it protects anything. | structural |
+| 7 | `untested_gate` | `freshness` passed on every resolved signal, so its ROI contribution is unmeasured. | Log the gate's raw value alongside its pass/fail so a future run can test the threshold, rather than assuming it protects anything. | structural |
+| 8 | `untested_gate` | `provenance` passed on every resolved signal, so its ROI contribution is unmeasured. | Log the gate's raw value alongside its pass/fail so a future run can test the threshold, rather than assuming it protects anything. | structural |
+| 9 | `price_history_prerequisite` | No category has 100+ settled markets with a pre-close quote; the best is `NBA` with 30 of 649 settled markets (4.6% usable). | Before adding signals to weather/economics/crypto/culture, fix the prerequisite: snapshot a two-sided quote at a fixed horizon before close for those series and store it with its timestamp. Without that, any category ROI number is lookahead. | structural |
+| 10 | `filter_adds_value` | BET ROI +34.1% (n=12) versus REJECT -10.1% (n=51) — a +44.2 pt gap. | Keep the current gate floor; the filter is separating outcomes. Re-run a paired test (same events, both arms) before claiming significance. | directional |
+| 11 | `price_floor_candidate` | Entries in `b. $0.10-0.30` returned ROI -63.6% over n=10. | Pre-register a minimum entry price (e.g. $0.10) as a separate strategy variant and compare on the same events; do not edit the live spec. | directional |

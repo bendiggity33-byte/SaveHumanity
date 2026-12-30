@@ -10,16 +10,38 @@ Blend rule (market-anchored prior): final published probability blends the
 model estimate with the market probability with weights proportional to
 inverse out-of-sample log-loss, measured per source. Disagreement between
 the two independent estimators is published as the headline confidence
-signal; the blend is printed underneath it.
+signal; the blend is printed underneath it. The blend is a DECISION
+probability only — see probability_independence.py for the canonical
+taxonomy (estimator / independent / market / market-anchored) that every
+report must use; the independent probability is never the blend.
+
+Seeds (2026-12-30): callers must pass an event-specific seed via
+:func:`event_seed`. Reusing one global seed for every game (the old
+behaviour) draws every game's Monte Carlo from the same RNG stream, which
+correlates simulation error across events and breaks reproducibility
+accounting. ``event_seed`` is a deterministic hash of (base seed, event
+id): same event + same base seed always reproduce, different events get
+independent streams.
 """
 from __future__ import annotations
 
+import hashlib
 import math
 import random
 import statistics
 
 from .estimators import (MARGIN_SD, fatigue_points, norm_cdf,
                          adjusted_player_minutes)
+
+
+def event_seed(base_seed: int, event_id: str) -> int:
+    """Deterministic per-event RNG seed derived from (base_seed, event_id).
+
+    Stable across runs/machines (sha256, first 8 bytes), distinct across
+    events. This replaces the single global seed every game used to share.
+    """
+    digest = hashlib.sha256(f"{int(base_seed)}:{event_id}".encode("utf-8")).digest()
+    return int.from_bytes(digest[:8], "big") % (2 ** 31 - 1)
 
 
 def log_loss(p: float, y: int, eps: float = 1e-12) -> float:
@@ -76,6 +98,7 @@ def simulate_game(*, league: str, home_players: list[dict], away_players: list[d
 
     prop_ids = [p["player_id"] for p in (hp + ap)]
     prop_sums = {pid: 0.0 for pid in prop_ids}
+    prop_sumsq = {pid: 0.0 for pid in prop_ids}
     prop_hits = {pid: 0 for pid in prop_ids}
     line_map = {l["player_id"]: l for l in (prop_lines or [])}
     # Subset parlay (e.g. the 9-of-10 legs): priced jointly in the SAME
@@ -86,10 +109,11 @@ def simulate_game(*, league: str, home_players: list[dict], away_players: list[d
     subset_hits = 0
     parlay_hits = 0
     home_wins = 0
+    home_wins_first_half = 0
     margins = []
     player_by_id = {p["player_id"]: p for p in (hp + ap)}
     # per-player sd: season_sd if present else sqrt(mean) Poisson-ish floor
-    for _ in range(n_sims):
+    for sim_i in range(n_sims):
         pace = rng.gauss(1.0, pace_sd)
         game_scores = {}
         for team, plist, base in (("home", hp, h_exp), ("away", ap, a_exp)):
@@ -101,6 +125,7 @@ def simulate_game(*, league: str, home_players: list[dict], away_players: list[d
                     psd = max(1.0, math.sqrt(max(mean, 1.0)))
                 val = max(0.0, rng.gauss(mean, psd))
                 prop_sums[p["player_id"]] += val
+                prop_sumsq[p["player_id"]] += val * val
                 tot += val
                 p["_last"] = val
             game_scores[team] = tot
@@ -110,6 +135,8 @@ def simulate_game(*, league: str, home_players: list[dict], away_players: list[d
         margins.append(margin)
         if margin > 0:
             home_wins += 1
+            if sim_i < n_sims // 2:
+                home_wins_first_half += 1
         # prop / parlay evaluation with shared pace factor
         all_hit = bool(line_map)
         subset_all = bool(subset_ids)
@@ -133,13 +160,20 @@ def simulate_game(*, league: str, home_players: list[dict], away_players: list[d
     p_a = norm_cdf(exp_margin_a / sd)
     props = {}
     for pid, ln in line_map.items():
-        p = prop_hits[pid] / n_sims
-        mean = prop_sums[pid] / n_sims
-        var = max(statistics.variance([0]) if n_sims < 2 else 0.0, 0.0)
-        psd = float(player_by_id[pid].get("season_sd") or max(1.0, math.sqrt(mean)))
-        props[pid] = {"prob": p, "sim_mean": mean, "sim_sd": psd,
+        p = prop_hits[pid] / n_sims if n_sims else 0.0
+        mean = prop_sums[pid] / n_sims if n_sims else 0.0
+        # FIX (2026-12-30): sim_sd is the ACTUAL simulated standard deviation
+        # (from accumulated sumsq). Previously it echoed the input season_sd
+        # and a dead `var` expression pretended to measure spread — so the
+        # reported prop uncertainty never reflected the simulation at all.
+        sim_var = max(prop_sumsq[pid] / n_sims - mean ** 2, 0.0) if n_sims else 0.0
+        sim_sd = math.sqrt(sim_var)
+        input_sd = float(player_by_id[pid].get("season_sd") or max(1.0, math.sqrt(max(mean, 1.0))))
+        sd_used = sim_sd if sim_sd > 0 else input_sd
+        props[pid] = {"prob": p, "sim_mean": mean, "sim_sd": sim_sd,
+                      "input_season_sd": input_sd,
                       "line": float(ln["line"]), "side": ln.get("side", "over"),
-                      "edge_z": (mean - float(ln["line"])) / psd}
+                      "edge_z": (mean - float(ln["line"])) / sd_used if sd_used > 0 else 0.0}
     result = {
         "estimator_a_home_win": p_a,
         "estimator_b_home_win": p_b_final,
@@ -153,6 +187,14 @@ def simulate_game(*, league: str, home_players: list[dict], away_players: list[d
         "margin_sd": statistics.pstdev(margins) if len(margins) > 1 else sd,
         "n_sims": n_sims,
         "mc_stderr": math.sqrt(max(p_b_final * (1 - p_b_final), 0.0) / n_sims) if n_sims else 1.0,
+        # Convergence diagnostics (2026-12-30): stderr of the SIMULATED leg
+        # alone, and the split-half difference of win rates. p_b_final mixes
+        # in the deterministic analytic leg, so mc_stderr above understates
+        # pure MC noise; the split-half gap is the honest convergence check.
+        "mc_stderr_sim": math.sqrt(max(p_b_sim * (1 - p_b_sim), 0.0) / n_sims) if n_sims else 1.0,
+        "mc_split_half_diff": (abs(home_wins_first_half / max(n_sims // 2, 1)
+                                   - (home_wins - home_wins_first_half) / max(n_sims - n_sims // 2, 1))
+                               if n_sims >= 2 else 0.0),
         "props": props,
         "parlay": None,
     }

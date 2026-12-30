@@ -47,7 +47,16 @@ best signals by ROI. Three new artefacts do exactly that (nothing existing was r
 First measured result on the canonical DB (2026-12-29): **63 resolved / 114 pending /
 120 synthetic-excluded** of 297 stored signals → **−$1.65 net on $32.65 staked, ROI −5.1%,
 p=0.65**, i.e. indistinguishable from zero. The honest read is the interesting part: the
-model *did* beat the price on calibration (Brier 0.2048 vs 0.2138, log-loss 0.6001 vs 0.6146
+> **RETRACTION (2026-12-30, session arena/f0b5f8d9):** the sentence below
+> claiming the model beat the price on calibration was circular and is
+> withdrawn. It scored the market-anchored blend stored in
+> `signals.model_prob` (pre-fix columns) against the market itself.
+> Corrected figures live in `reports/AUTHORITATIVE_RESEARCH_DASHBOARD.md`:
+> on the 63 settled signals the market-free estimator A scores Brier 0.2203
+> vs the market's 0.2121 (paired event-cluster 95% CI includes 0) — the
+> independent model does **not** beat the market at this sample size.
+
+The model *did* beat the price on calibration (Brier 0.2048 vs 0.2138, log-loss 0.6001 vs 0.6146
 on the 51-signal sample; realized 49.2% vs market), and the fees plus paying above the model's edge still turned
 the book negative. Gate diagnostics say `edge_ev` (+42.7 pts ROI edge) and `risk_limits`
 (+36.8) carry the signal while `edge_vs_market` (−20.4) is currently counter-productive —

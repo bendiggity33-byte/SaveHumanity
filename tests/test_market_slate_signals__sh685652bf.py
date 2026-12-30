@@ -263,6 +263,10 @@ def test_market_slate_places_idempotent_demo_order_when_all_gates_pass(conn):
     _live_setup(conn, bid=0.30, ask=0.32, oi=64501)
     cfg.min_ev_per_contract_usd = 0.0
     cfg.min_edge_prob = 0.0
+    # EDGE_VS_MARKET now measures the INDEPENDENT edge (2026-12-30 fix);
+    # this fixture's gap is legitimately >0.20, so widen the sanity cap
+    # alongside the other forced thresholds.
+    cfg.max_model_market_gap = 0.99
     cfg.max_estimator_disagreement = 0.99
     cfg.max_market_spread_usd = 0.5
     summary = {"signals": 0, "bets": 0, "rejections": 0, "errors": [],

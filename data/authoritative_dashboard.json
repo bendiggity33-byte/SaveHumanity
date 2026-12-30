@@ -1,0 +1,1342 @@
+{
+ "book1_actual_demo": {
+  "by_category": {
+   "filled_unverified_qty": 17,
+   "realised": 5,
+   "submitted_not_filled": 10
+  },
+  "fee_basis": "taker schedule estimate from recorded limit price; no fill records exist, so maker/taker at fill is unknown (order_fills schema v2 removes this going forward)",
+  "label": "ACTUAL demo-account (kalshi_demo, filled/realised only) \u2014 never blended with signals",
+  "n_demo_trades": 32,
+  "n_mock_or_other_trades_excluded": 0,
+  "n_open_filled_positions": 17,
+  "n_realised": 5,
+  "n_realised_unique_events": 4,
+  "n_unfilled_intentions": 10,
+  "open_filled_stake_usd": 70.26,
+  "realised_fee_estimate_usd_taker": 0.7221,
+  "realised_max_drawdown_usd": -2.42,
+  "realised_pnl_gross_usd": 5.95,
+  "realised_pnl_net_taker_estimate_usd": 5.2279,
+  "realised_stake_usd": 14.71,
+  "reconciliation": {
+   "anomalies": [
+    {
+     "detail": "trade 1 status='closed' pnl=-1.25 but no settlements row (PnL is exit-engine booked, not settlement booked)",
+     "kind": "realised_without_settlement_row",
+     "trade_id": 1
+    },
+    {
+     "detail": "trade 1 booked PnL -1.25 with outcome=None: gross PnL cannot be recomputed",
+     "kind": "realised_missing_outcome",
+     "trade_id": 1
+    },
+    {
+     "detail": "trade 2 status='closed' pnl=0.66 but no settlements row (PnL is exit-engine booked, not settlement booked)",
+     "kind": "realised_without_settlement_row",
+     "trade_id": 2
+    },
+    {
+     "detail": "trade 2 booked PnL 0.66 with outcome=None: gross PnL cannot be recomputed",
+     "kind": "realised_missing_outcome",
+     "trade_id": 2
+    },
+    {
+     "detail": "trade 11 status='closed' pnl=8.96 but no settlements row (PnL is exit-engine booked, not settlement booked)",
+     "kind": "realised_without_settlement_row",
+     "trade_id": 11
+    },
+    {
+     "detail": "trade 11 booked PnL 8.96 with outcome=None: gross PnL cannot be recomputed",
+     "kind": "realised_missing_outcome",
+     "trade_id": 11
+    },
+    {
+     "detail": "trade 21 status='closed' pnl=-0.08 but no settlements row (PnL is exit-engine booked, not settlement booked)",
+     "kind": "realised_without_settlement_row",
+     "trade_id": 21
+    },
+    {
+     "detail": "trade 21 booked PnL -0.08 with outcome=None: gross PnL cannot be recomputed",
+     "kind": "realised_missing_outcome",
+     "trade_id": 21
+    },
+    {
+     "detail": "trade 24 status='closed' pnl=-2.34 but no settlements row (PnL is exit-engine booked, not settlement booked)",
+     "kind": "realised_without_settlement_row",
+     "trade_id": 24
+    },
+    {
+     "detail": "trade 24 booked PnL -2.34 with outcome=None: gross PnL cannot be recomputed",
+     "kind": "realised_missing_outcome",
+     "trade_id": 24
+    }
+   ],
+   "duplicate_fill_ids": {},
+   "n_anomalies": 10,
+   "n_fill_rows": 0,
+   "n_settlement_rows": 0,
+   "pnl_checks": [],
+   "unique_fill_ids": 0
+  },
+  "roi_gross": 0.4045,
+  "roi_net_taker_estimate": 0.3554,
+  "unfilled_intention_stake_usd": 21.96
+ },
+ "book2_counterfactual_signals": {
+  "all_settled_signals": {
+   "n": 63,
+   "n_unique_events": 16,
+   "pnl_net_usd": -1.6524,
+   "roi_net": -0.0506,
+   "stake_usd": 32.6524,
+   "win_rate": 0.4921,
+   "wins": 31
+  },
+  "bet_signals_only": {
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "win_rate": 0.4167,
+   "wins": 5
+  },
+  "by_strategy": [
+   {
+    "avg_entry_price": 0.5031,
+    "ev_per_contract": -0.026702,
+    "group": "SH-STRAT-005-market-slate-neutral-fullgame-v1",
+    "losses": 30,
+    "max_drawdown_usd": 2.2062,
+    "n": 59,
+    "p_value": 0.657189,
+    "pnl_usd": -1.5754,
+    "profit_factor": 0.882,
+    "q_value": 0.945975,
+    "rank": 1,
+    "rankable": true,
+    "roi": -0.0515,
+    "significant_fdr": false,
+    "staked_usd": 30.5754,
+    "t_stat": -0.444,
+    "verdict": "RANKED (not significant)",
+    "win_rate": 0.4915,
+    "win_rate_ci": [
+     0.3684,
+     0.6156
+    ],
+    "wins": 29
+   },
+   {
+    "avg_entry_price": 0.505,
+    "ev_per_contract": -0.01925,
+    "group": "SH-STRAT-005-market-slate-neutral-fullgame-v2",
+    "losses": 2,
+    "max_drawdown_usd": 0.6758,
+    "n": 4,
+    "p_value": 0.945975,
+    "pnl_usd": -0.077,
+    "profit_factor": 0.917,
+    "q_value": 0.945975,
+    "rank": 2,
+    "rankable": false,
+    "roi": -0.0371,
+    "significant_fdr": false,
+    "staked_usd": 2.077,
+    "t_stat": -0.068,
+    "verdict": "NO EVIDENCE",
+    "win_rate": 0.5,
+    "win_rate_ci": [
+     0.15,
+     0.85
+    ],
+    "wins": 2
+   }
+  ],
+  "label": "COUNTERFACTUAL signal ROI (hypothetical 1 contract/signal at recorded price, net taker fee) \u2014 NOT actual trading profitability",
+  "signal_roi_totals": {
+   "excluded_lookahead": 0,
+   "excluded_synthetic": 128,
+   "losses": 32,
+   "max_drawdown_usd": 2.2414,
+   "n": 63,
+   "p_value": 0.653766,
+   "pending": 160,
+   "pnl_usd": -1.6524,
+   "resolved": 63,
+   "roi": -0.0506,
+   "signals_total": 351,
+   "staked_usd": 32.6524,
+   "verdict": "RANKED (not significant)",
+   "win_rate": 0.4921,
+   "wins": 31
+  }
+ },
+ "book3_independent_vs_market": {
+  "estimator_a_minus_market_brier_cluster_ci": {
+   "ci95": [
+    -0.08236,
+    0.09033
+   ],
+   "ci_hi": 0.09033,
+   "ci_lo": -0.08236,
+   "n_boot": 2000,
+   "n_events": 16,
+   "n_rows": 63,
+   "note": "percentile CI over event-cluster resamples (2000 valid bootstraps)",
+   "point_estimate": 0.008216705555555554,
+   "seed": 20261230
+  },
+  "estimator_a_scores_same_rows": {
+   "estimator_a": {
+    "accuracy": 0.63492,
+    "bins": [
+     {
+      "hi": 0.4,
+      "lo": 0.3,
+      "mean_pred": 0.3483,
+      "n": 4,
+      "obs_rate": 0.0
+     },
+     {
+      "hi": 0.5,
+      "lo": 0.4,
+      "mean_pred": 0.4436,
+      "n": 27,
+      "obs_rate": 0.4074
+     },
+     {
+      "hi": 0.6,
+      "lo": 0.5,
+      "mean_pred": 0.5537,
+      "n": 28,
+      "obs_rate": 0.5714
+     },
+     {
+      "hi": 0.7,
+      "lo": 0.6,
+      "mean_pred": 0.6511,
+      "n": 4,
+      "obs_rate": 1.0
+     }
+    ],
+    "brier": 0.22029,
+    "ece": 0.06767,
+    "logloss": 0.63252,
+    "mean_prob": 0.49967,
+    "n": 63
+   },
+   "market_same_rows": {
+    "accuracy": 0.68254,
+    "bins": [
+     {
+      "hi": 0.1,
+      "lo": 0.0,
+      "mean_pred": 0.0,
+      "n": 1,
+      "obs_rate": 0.0
+     },
+     {
+      "hi": 0.2,
+      "lo": 0.1,
+      "mean_pred": 0.19,
+      "n": 1,
+      "obs_rate": 0.0
+     },
+     {
+      "hi": 0.3,
+      "lo": 0.2,
+      "mean_pred": 0.2509,
+      "n": 11,
+      "obs_rate": 0.2727
+     },
+     {
+      "hi": 0.4,
+      "lo": 0.3,
+      "mean_pred": 0.351,
+      "n": 10,
+      "obs_rate": 0.5
+     },
+     {
+      "hi": 0.5,
+      "lo": 0.4,
+      "mean_pred": 0.4089,
+      "n": 9,
+      "obs_rate": 0.2222
+     },
+     {
+      "hi": 0.6,
+      "lo": 0.5,
+      "mean_pred": 0.566,
+      "n": 10,
+      "obs_rate": 0.8
+     },
+     {
+      "hi": 0.7,
+      "lo": 0.6,
+      "mean_pred": 0.6367,
+      "n": 9,
+      "obs_rate": 0.4444
+     },
+     {
+      "hi": 0.8,
+      "lo": 0.7,
+      "mean_pred": 0.7325,
+      "n": 12,
+      "obs_rate": 0.75
+     }
+    ],
+    "brier": 0.21207,
+    "ece": 0.12508,
+    "logloss": 0.60891,
+    "mean_prob": 0.48127,
+    "n": 63
+   },
+   "n": 63,
+   "n_events": 16
+  },
+  "independent_minus_market_brier_cluster_ci": {
+   "ci95": [
+    -0.14868,
+    0.15612
+   ],
+   "ci_hi": 0.15612,
+   "ci_lo": -0.14868,
+   "n_boot": 2000,
+   "n_events": 16,
+   "n_rows": 63,
+   "note": "percentile CI over event-cluster resamples (1780 valid bootstraps)",
+   "point_estimate": 0.0037206874999999723,
+   "seed": 20261230
+  },
+  "independent_sources": {
+   "native_independent_column": 4,
+   "v1_algebraic_from_disagreement": 59
+  },
+  "reconstruction": {
+   "seed_excluded": 64,
+   "settled": 63,
+   "signals": 351,
+   "unreconstructable": 0,
+   "unresolved": 224
+  },
+  "scores": {
+   "deduped_per_event": null,
+   "leakage": {
+    "missing_prediction_ts": 0,
+    "n_rows": 63,
+    "prediction_at_or_after_outcome": 0
+   },
+   "n": 63,
+   "n_events": 16,
+   "paired_diff": {
+    "brier_independent_minus_market": 0.00372,
+    "logloss_independent_minus_market": 0.01873,
+    "n_paired": 4,
+    "note": "negative = independent model beats market (lower is better)"
+   },
+   "sources": {
+    "blended": {
+     "accuracy": 0.66667,
+     "bins": [
+      {
+       "hi": 0.3,
+       "lo": 0.2,
+       "mean_pred": 0.2607,
+       "n": 1,
+       "obs_rate": 0.0
+      },
+      {
+       "hi": 0.4,
+       "lo": 0.3,
+       "mean_pred": 0.3586,
+       "n": 13,
+       "obs_rate": 0.0
+      },
+      {
+       "hi": 0.5,
+       "lo": 0.4,
+       "mean_pred": 0.4394,
+       "n": 19,
+       "obs_rate": 0.5789
+      },
+      {
+       "hi": 0.6,
+       "lo": 0.5,
+       "mean_pred": 0.5634,
+       "n": 21,
+       "obs_rate": 0.5238
+      },
+      {
+       "hi": 0.7,
+       "lo": 0.6,
+       "mean_pred": 0.6442,
+       "n": 9,
+       "obs_rate": 1.0
+      }
+     ],
+     "brier": 0.20688,
+     "ece": 0.18426,
+     "logloss": 0.60409,
+     "mean_prob": 0.49049,
+     "n": 63
+    },
+    "estimator_a": {
+     "accuracy": 0.63492,
+     "bins": [
+      {
+       "hi": 0.4,
+       "lo": 0.3,
+       "mean_pred": 0.3483,
+       "n": 4,
+       "obs_rate": 0.0
+      },
+      {
+       "hi": 0.5,
+       "lo": 0.4,
+       "mean_pred": 0.4436,
+       "n": 27,
+       "obs_rate": 0.4074
+      },
+      {
+       "hi": 0.6,
+       "lo": 0.5,
+       "mean_pred": 0.5537,
+       "n": 28,
+       "obs_rate": 0.5714
+      },
+      {
+       "hi": 0.7,
+       "lo": 0.6,
+       "mean_pred": 0.6511,
+       "n": 4,
+       "obs_rate": 1.0
+      }
+     ],
+     "brier": 0.22029,
+     "ece": 0.06767,
+     "logloss": 0.63252,
+     "mean_prob": 0.49967,
+     "n": 63
+    },
+    "estimator_b": {
+     "accuracy": 0.5,
+     "bins": [
+      {
+       "hi": 0.5,
+       "lo": 0.4,
+       "mean_pred": 0.474,
+       "n": 2,
+       "obs_rate": 0.5
+      },
+      {
+       "hi": 0.6,
+       "lo": 0.5,
+       "mean_pred": 0.526,
+       "n": 2,
+       "obs_rate": 0.5
+      }
+     ],
+     "brier": 0.25368,
+     "ece": 0.026,
+     "logloss": 0.70054,
+     "mean_prob": 0.5,
+     "n": 4
+    },
+    "independent": {
+     "accuracy": 0.5,
+     "bins": [
+      {
+       "hi": 0.5,
+       "lo": 0.4,
+       "mean_pred": 0.4645,
+       "n": 2,
+       "obs_rate": 0.5
+      },
+      {
+       "hi": 0.6,
+       "lo": 0.5,
+       "mean_pred": 0.5343,
+       "n": 2,
+       "obs_rate": 0.5
+      }
+     ],
+     "brier": 0.24587,
+     "ece": 0.03487,
+     "logloss": 0.68484,
+     "mean_prob": 0.49938,
+     "n": 4
+    },
+    "market": {
+     "accuracy": 0.68254,
+     "bins": [
+      {
+       "hi": 0.1,
+       "lo": 0.0,
+       "mean_pred": 0.0,
+       "n": 1,
+       "obs_rate": 0.0
+      },
+      {
+       "hi": 0.2,
+       "lo": 0.1,
+       "mean_pred": 0.19,
+       "n": 1,
+       "obs_rate": 0.0
+      },
+      {
+       "hi": 0.3,
+       "lo": 0.2,
+       "mean_pred": 0.2509,
+       "n": 11,
+       "obs_rate": 0.2727
+      },
+      {
+       "hi": 0.4,
+       "lo": 0.3,
+       "mean_pred": 0.351,
+       "n": 10,
+       "obs_rate": 0.5
+      },
+      {
+       "hi": 0.5,
+       "lo": 0.4,
+       "mean_pred": 0.4089,
+       "n": 9,
+       "obs_rate": 0.2222
+      },
+      {
+       "hi": 0.6,
+       "lo": 0.5,
+       "mean_pred": 0.566,
+       "n": 10,
+       "obs_rate": 0.8
+      },
+      {
+       "hi": 0.7,
+       "lo": 0.6,
+       "mean_pred": 0.6367,
+       "n": 9,
+       "obs_rate": 0.4444
+      },
+      {
+       "hi": 0.8,
+       "lo": 0.7,
+       "mean_pred": 0.7325,
+       "n": 12,
+       "obs_rate": 0.75
+      }
+     ],
+     "brier": 0.21207,
+     "ece": 0.12508,
+     "logloss": 0.60891,
+     "mean_prob": 0.48127,
+     "n": 63
+    }
+   }
+  },
+  "walk_forward_blend": {
+   "folds": [
+    {
+     "fold": 1,
+     "n_test": 12,
+     "n_test_events": 3,
+     "n_train": 7,
+     "w_model_fit": null
+    },
+    {
+     "fold": 2,
+     "n_test": 8,
+     "n_test_events": 2,
+     "n_train": 19,
+     "w_model_fit": null
+    },
+    {
+     "fold": 3,
+     "n_test": 12,
+     "n_test_events": 3,
+     "n_train": 27,
+     "w_model_fit": null
+    },
+    {
+     "fold": 4,
+     "n_test": 12,
+     "n_test_events": 3,
+     "n_train": 39,
+     "w_model_fit": null
+    },
+    {
+     "fold": 5,
+     "n_test": 12,
+     "n_test_events": 2,
+     "n_train": 51,
+     "w_model_fit": null
+    }
+   ],
+   "n_folds": 5,
+   "note": "blend weights fitted per-fold on earlier events only; pooled scores cover every out-of-sample test row once",
+   "pooled_out_of_sample": {
+    "blended_train_weighted": {
+     "brier": null,
+     "logloss": null,
+     "n": 0
+    },
+    "independent": {
+     "brier": 0.24587,
+     "logloss": 0.68484,
+     "n": 4
+    },
+    "market": {
+     "brier": 0.21441,
+     "logloss": 0.61611,
+     "n": 56
+    }
+   }
+  }
+ },
+ "data_coverage_by_category": [
+  {
+   "category": "NBA",
+   "db_categories": [
+    "NBA"
+   ],
+   "markets_stored": 26725,
+   "resolutions_yes_no": 649,
+   "settled_signals": 63,
+   "signals_stored": 319,
+   "sufficiency": "MARGINAL (30\u201399 tick-joined resolutions)",
+   "tick_joined_resolutions_approx": 59
+  },
+  {
+   "category": "NFL",
+   "db_categories": [
+    "NFL"
+   ],
+   "markets_stored": 13631,
+   "resolutions_yes_no": 635,
+   "settled_signals": 0,
+   "signals_stored": 16,
+   "sufficiency": "MARGINAL (30\u201399 tick-joined resolutions)",
+   "tick_joined_resolutions_approx": 30
+  },
+  {
+   "category": "NCAA Football",
+   "db_categories": [
+    "NCAA Football"
+   ],
+   "markets_stored": 2059,
+   "resolutions_yes_no": 565,
+   "settled_signals": 0,
+   "signals_stored": 0,
+   "sufficiency": "INSUFFICIENT (resolutions without usable price history)",
+   "tick_joined_resolutions_approx": 14
+  },
+  {
+   "category": "NCAA Men's Basketball",
+   "db_categories": [
+    "NCAA Men's Basketball"
+   ],
+   "markets_stored": 4884,
+   "resolutions_yes_no": 622,
+   "settled_signals": 0,
+   "signals_stored": 16,
+   "sufficiency": "MARGINAL (30\u201399 tick-joined resolutions)",
+   "tick_joined_resolutions_approx": 48
+  },
+  {
+   "category": "NCAA Women's Basketball",
+   "db_categories": [
+    "NCAA Women's Basketball"
+   ],
+   "markets_stored": 2440,
+   "resolutions_yes_no": 634,
+   "settled_signals": 0,
+   "signals_stored": 0,
+   "sufficiency": "MARGINAL (30\u201399 tick-joined resolutions)",
+   "tick_joined_resolutions_approx": 48
+  },
+  {
+   "category": "Weather",
+   "db_categories": [
+    "Weather"
+   ],
+   "markets_stored": 1329,
+   "resolutions_yes_no": 40,
+   "settled_signals": 0,
+   "signals_stored": 0,
+   "sufficiency": "INSUFFICIENT (resolutions without usable price history)",
+   "tick_joined_resolutions_approx": 0
+  },
+  {
+   "category": "Culture",
+   "db_categories": [
+    "Culture"
+   ],
+   "markets_stored": 381,
+   "resolutions_yes_no": 0,
+   "settled_signals": 0,
+   "signals_stored": 0,
+   "sufficiency": "NO RESOLVED HISTORY (open markets only)",
+   "tick_joined_resolutions_approx": 0
+  },
+  {
+   "category": "Elections & Politics",
+   "db_categories": [
+    "Politics",
+    "Elections/Politics",
+    "Elections"
+   ],
+   "markets_stored": 57,
+   "resolutions_yes_no": 0,
+   "settled_signals": 0,
+   "signals_stored": 0,
+   "sufficiency": "NO RESOLVED HISTORY (open markets only)",
+   "tick_joined_resolutions_approx": 0
+  },
+  {
+   "category": "Mentions",
+   "db_categories": [
+    "Mentions"
+   ],
+   "markets_stored": 45,
+   "resolutions_yes_no": 0,
+   "settled_signals": 0,
+   "signals_stored": 0,
+   "sufficiency": "NO RESOLVED HISTORY (open markets only)",
+   "tick_joined_resolutions_approx": 0
+  },
+  {
+   "category": "Economics",
+   "db_categories": [
+    "Economics"
+   ],
+   "markets_stored": 7940,
+   "resolutions_yes_no": 868,
+   "settled_signals": 0,
+   "signals_stored": 0,
+   "sufficiency": "INSUFFICIENT (resolutions without usable price history)",
+   "tick_joined_resolutions_approx": 1
+  },
+  {
+   "category": "Crypto",
+   "db_categories": [
+    "Crypto"
+   ],
+   "markets_stored": 6916,
+   "resolutions_yes_no": 137,
+   "settled_signals": 0,
+   "signals_stored": 0,
+   "sufficiency": "INSUFFICIENT (resolutions without usable price history)",
+   "tick_joined_resolutions_approx": 0
+  },
+  {
+   "category": "Finance",
+   "db_categories": [
+    "Finance"
+   ],
+   "markets_stored": 6018,
+   "resolutions_yes_no": 0,
+   "settled_signals": 0,
+   "signals_stored": 0,
+   "sufficiency": "NO RESOLVED HISTORY (open markets only)",
+   "tick_joined_resolutions_approx": 0
+  },
+  {
+   "category": "Commodities",
+   "db_categories": [
+    "Commodities"
+   ],
+   "markets_stored": 1086,
+   "resolutions_yes_no": 0,
+   "settled_signals": 0,
+   "signals_stored": 0,
+   "sufficiency": "NO RESOLVED HISTORY (open markets only)",
+   "tick_joined_resolutions_approx": 0
+  },
+  {
+   "category": "Companies",
+   "db_categories": [
+    "Companies"
+   ],
+   "markets_stored": 0,
+   "resolutions_yes_no": 0,
+   "settled_signals": 0,
+   "signals_stored": 0,
+   "sufficiency": "NO DATA (category absent from demo DB)",
+   "tick_joined_resolutions_approx": 0
+  },
+  {
+   "category": "NHL",
+   "db_categories": [
+    "NHL"
+   ],
+   "markets_stored": 3643,
+   "resolutions_yes_no": 35,
+   "settled_signals": 0,
+   "signals_stored": 0,
+   "sufficiency": "INSUFFICIENT (resolutions without usable price history)",
+   "tick_joined_resolutions_approx": 0
+  },
+  {
+   "category": "Soccer",
+   "db_categories": [
+    "Soccer"
+   ],
+   "markets_stored": 2379,
+   "resolutions_yes_no": 0,
+   "settled_signals": 0,
+   "signals_stored": 0,
+   "sufficiency": "NO RESOLVED HISTORY (open markets only)",
+   "tick_joined_resolutions_approx": 0
+  },
+  {
+   "category": "Esports",
+   "db_categories": [
+    "Esports"
+   ],
+   "markets_stored": 3507,
+   "resolutions_yes_no": 89,
+   "settled_signals": 0,
+   "signals_stored": 0,
+   "sufficiency": "INSUFFICIENT (resolutions without usable price history)",
+   "tick_joined_resolutions_approx": 0
+  },
+  {
+   "category": "Other / unmapped",
+   "db_categories": [
+    "Other",
+    "Multivariate (MVE)"
+   ],
+   "markets_stored": 7233,
+   "resolutions_yes_no": 494,
+   "settled_signals": 0,
+   "signals_stored": 0,
+   "sufficiency": "INSUFFICIENT (resolutions without usable price history)",
+   "tick_joined_resolutions_approx": 6
+  }
+ ],
+ "db": {
+  "path": "data/savehumanity.db",
+  "sha256": "ddaf573887c846227e0c762c2120ede7ccf5a555b88f5887907453ceb28f442c",
+  "table_counts": {
+   "distinct_simulation_games": 35,
+   "distinct_tick_tickers": 28259,
+   "games": 94,
+   "games_verified_final": 0,
+   "market_resolutions": 4777,
+   "markets": 92436,
+   "price_ticks": 71276,
+   "settlements": 0,
+   "signals": 351,
+   "simulations": 99,
+   "trades": 32,
+   "validation_gates": 3510
+  }
+ },
+ "gate_tournament_summary": {
+  "detail_report": "reports/GATE_TOURNAMENT_CONTROLLED.md",
+  "discrimination": [
+   {
+    "fail": {
+     "n": 35,
+     "n_unique_events": 10,
+     "pnl_net_usd": -0.8519,
+     "roi_cluster_ci95": null,
+     "roi_net": -0.0477,
+     "stake_usd": 17.8519,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": 0.4857,
+     "wins": 17
+    },
+    "gate": "agreement",
+    "pass": {
+     "n": 28,
+     "n_unique_events": 7,
+     "pnl_net_usd": -0.8005,
+     "roi_cluster_ci95": null,
+     "roi_net": -0.0541,
+     "stake_usd": 14.8005,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": 0.5,
+     "wins": 14
+    },
+    "roi_edge_pp_pass_minus_fail": -0.6
+   },
+   {
+    "fail": {
+     "n": 0,
+     "n_unique_events": 0,
+     "pnl_net_usd": 0,
+     "roi_cluster_ci95": null,
+     "roi_net": null,
+     "stake_usd": 0,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": null,
+     "wins": 0
+    },
+    "gate": "concentration",
+    "pass": {
+     "n": 63,
+     "n_unique_events": 16,
+     "pnl_net_usd": -1.6524,
+     "roi_cluster_ci95": null,
+     "roi_net": -0.0506,
+     "stake_usd": 32.6524,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": 0.4921,
+     "wins": 31
+    },
+    "roi_edge_pp_pass_minus_fail": null
+   },
+   {
+    "fail": {
+     "n": 42,
+     "n_unique_events": 15,
+     "pnl_net_usd": -3.1149,
+     "roi_cluster_ci95": null,
+     "roi_net": -0.1193,
+     "stake_usd": 26.1149,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": 0.5476,
+     "wins": 23
+    },
+    "gate": "edge_ev",
+    "pass": {
+     "n": 21,
+     "n_unique_events": 12,
+     "pnl_net_usd": 1.4625,
+     "roi_cluster_ci95": null,
+     "roi_net": 0.2237,
+     "stake_usd": 6.5375,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": 0.381,
+     "wins": 8
+    },
+    "roi_edge_pp_pass_minus_fail": 34.3
+   },
+   {
+    "fail": {
+     "n": 12,
+     "n_unique_events": 5,
+     "pnl_net_usd": 1.6601,
+     "roi_cluster_ci95": null,
+     "roi_net": 0.2618,
+     "stake_usd": 6.3399,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": 0.6667,
+     "wins": 8
+    },
+    "gate": "edge_vs_market",
+    "pass": {
+     "n": 51,
+     "n_unique_events": 15,
+     "pnl_net_usd": -3.3125,
+     "roi_cluster_ci95": null,
+     "roi_net": -0.1259,
+     "stake_usd": 26.3125,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": 0.451,
+     "wins": 23
+    },
+    "roi_edge_pp_pass_minus_fail": -38.8
+   },
+   {
+    "fail": {
+     "n": 0,
+     "n_unique_events": 0,
+     "pnl_net_usd": 0,
+     "roi_cluster_ci95": null,
+     "roi_net": null,
+     "stake_usd": 0,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": null,
+     "wins": 0
+    },
+    "gate": "event_integrity",
+    "pass": {
+     "n": 63,
+     "n_unique_events": 16,
+     "pnl_net_usd": -1.6524,
+     "roi_cluster_ci95": null,
+     "roi_net": -0.0506,
+     "stake_usd": 32.6524,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": 0.4921,
+     "wins": 31
+    },
+    "roi_edge_pp_pass_minus_fail": null
+   },
+   {
+    "fail": {
+     "n": 0,
+     "n_unique_events": 0,
+     "pnl_net_usd": 0,
+     "roi_cluster_ci95": null,
+     "roi_net": null,
+     "stake_usd": 0,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": null,
+     "wins": 0
+    },
+    "gate": "freshness",
+    "pass": {
+     "n": 63,
+     "n_unique_events": 16,
+     "pnl_net_usd": -1.6524,
+     "roi_cluster_ci95": null,
+     "roi_net": -0.0506,
+     "stake_usd": 32.6524,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": 0.4921,
+     "wins": 31
+    },
+    "roi_edge_pp_pass_minus_fail": null
+   },
+   {
+    "fail": {
+     "n": 20,
+     "n_unique_events": 6,
+     "pnl_net_usd": -0.5247,
+     "roi_cluster_ci95": null,
+     "roi_net": -0.0499,
+     "stake_usd": 10.5247,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": 0.5,
+     "wins": 10
+    },
+    "gate": "liquidity",
+    "pass": {
+     "n": 43,
+     "n_unique_events": 12,
+     "pnl_net_usd": -1.1277,
+     "roi_cluster_ci95": null,
+     "roi_net": -0.051,
+     "stake_usd": 22.1277,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": 0.4884,
+     "wins": 21
+    },
+    "roi_edge_pp_pass_minus_fail": -0.1
+   },
+   {
+    "fail": {
+     "n": 0,
+     "n_unique_events": 0,
+     "pnl_net_usd": 0,
+     "roi_cluster_ci95": null,
+     "roi_net": null,
+     "stake_usd": 0,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": null,
+     "wins": 0
+    },
+    "gate": "provenance",
+    "pass": {
+     "n": 63,
+     "n_unique_events": 16,
+     "pnl_net_usd": -1.6524,
+     "roi_cluster_ci95": null,
+     "roi_net": -0.0506,
+     "stake_usd": 32.6524,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": 0.4921,
+     "wins": 31
+    },
+    "roi_edge_pp_pass_minus_fail": null
+   },
+   {
+    "fail": {
+     "n": 51,
+     "n_unique_events": 15,
+     "pnl_net_usd": -2.925,
+     "roi_cluster_ci95": null,
+     "roi_net": -0.1011,
+     "stake_usd": 28.925,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": 0.5098,
+     "wins": 26
+    },
+    "gate": "risk_limits",
+    "pass": {
+     "n": 12,
+     "n_unique_events": 12,
+     "pnl_net_usd": 1.2726,
+     "roi_cluster_ci95": null,
+     "roi_net": 0.3414,
+     "stake_usd": 3.7274,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": 0.4167,
+     "wins": 5
+    },
+    "roi_edge_pp_pass_minus_fail": 44.2
+   },
+   {
+    "fail": {
+     "n": 4,
+     "n_unique_events": 2,
+     "pnl_net_usd": -0.077,
+     "roi_cluster_ci95": null,
+     "roi_net": -0.0371,
+     "stake_usd": 2.077,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": 0.5,
+     "wins": 2
+    },
+    "gate": "sample_mc",
+    "pass": {
+     "n": 59,
+     "n_unique_events": 16,
+     "pnl_net_usd": -1.5754,
+     "roi_cluster_ci95": null,
+     "roi_net": -0.0515,
+     "stake_usd": 30.5754,
+     "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+     "win_rate": 0.4915,
+     "wins": 29
+    },
+    "roi_edge_pp_pass_minus_fail": -1.4
+   }
+  ],
+  "k_sweep": [
+   {
+    "k": 1,
+    "n": 12,
+    "n_unique_events": 12,
+    "roi_cluster_ci95": [
+     -0.46408,
+     1.12734
+    ],
+    "roi_net": 0.3414,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   },
+   {
+    "k": 2,
+    "n": 12,
+    "n_unique_events": 12,
+    "roi_cluster_ci95": [
+     -0.46408,
+     1.12734
+    ],
+    "roi_net": 0.3414,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   },
+   {
+    "k": 3,
+    "n": 12,
+    "n_unique_events": 12,
+    "roi_cluster_ci95": [
+     -0.46408,
+     1.12734
+    ],
+    "roi_net": 0.3414,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   },
+   {
+    "k": 4,
+    "n": 12,
+    "n_unique_events": 12,
+    "roi_cluster_ci95": [
+     -0.46408,
+     1.12734
+    ],
+    "roi_net": 0.3414,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   },
+   {
+    "k": 5,
+    "n": 12,
+    "n_unique_events": 12,
+    "roi_cluster_ci95": [
+     -0.46408,
+     1.12734
+    ],
+    "roi_net": 0.3414,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   },
+   {
+    "k": 6,
+    "n": 12,
+    "n_unique_events": 12,
+    "roi_cluster_ci95": [
+     -0.46408,
+     1.12734
+    ],
+    "roi_net": 0.3414,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   },
+   {
+    "k": 7,
+    "n": 12,
+    "n_unique_events": 12,
+    "roi_cluster_ci95": [
+     -0.46408,
+     1.12734
+    ],
+    "roi_net": 0.3414,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   },
+   {
+    "k": 8,
+    "n": 12,
+    "n_unique_events": 12,
+    "roi_cluster_ci95": [
+     -0.46408,
+     1.12734
+    ],
+    "roi_net": 0.3414,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   },
+   {
+    "k": 9,
+    "n": 9,
+    "n_unique_events": 9,
+    "roi_cluster_ci95": [
+     -0.53588,
+     1.2865
+    ],
+    "roi_net": 0.4478,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   },
+   {
+    "k": 10,
+    "n": 1,
+    "n_unique_events": 1,
+    "roi_cluster_ci95": null,
+    "roi_net": -1.0,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   }
+  ],
+  "k_sweep_no_hard": [
+   {
+    "k": 1,
+    "n": 63,
+    "n_unique_events": 16,
+    "roi_cluster_ci95": [
+     -0.0554,
+     -0.04606
+    ],
+    "roi_net": -0.0506,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   },
+   {
+    "k": 2,
+    "n": 63,
+    "n_unique_events": 16,
+    "roi_cluster_ci95": [
+     -0.0554,
+     -0.04606
+    ],
+    "roi_net": -0.0506,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   },
+   {
+    "k": 3,
+    "n": 63,
+    "n_unique_events": 16,
+    "roi_cluster_ci95": [
+     -0.0554,
+     -0.04606
+    ],
+    "roi_net": -0.0506,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   },
+   {
+    "k": 4,
+    "n": 63,
+    "n_unique_events": 16,
+    "roi_cluster_ci95": [
+     -0.0554,
+     -0.04606
+    ],
+    "roi_net": -0.0506,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   },
+   {
+    "k": 5,
+    "n": 63,
+    "n_unique_events": 16,
+    "roi_cluster_ci95": [
+     -0.0554,
+     -0.04606
+    ],
+    "roi_net": -0.0506,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   },
+   {
+    "k": 6,
+    "n": 63,
+    "n_unique_events": 16,
+    "roi_cluster_ci95": [
+     -0.0554,
+     -0.04606
+    ],
+    "roi_net": -0.0506,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   },
+   {
+    "k": 7,
+    "n": 53,
+    "n_unique_events": 16,
+    "roi_cluster_ci95": [
+     -0.21969,
+     0.08198
+    ],
+    "roi_net": -0.0807,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   },
+   {
+    "k": 8,
+    "n": 25,
+    "n_unique_events": 14,
+    "roi_cluster_ci95": [
+     -0.46046,
+     0.66016
+    ],
+    "roi_net": 0.0549,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   },
+   {
+    "k": 9,
+    "n": 9,
+    "n_unique_events": 9,
+    "roi_cluster_ci95": [
+     -0.53588,
+     1.2865
+    ],
+    "roi_net": 0.4478,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   },
+   {
+    "k": 10,
+    "n": 1,
+    "n_unique_events": 1,
+    "roi_cluster_ci95": null,
+    "roi_net": -1.0,
+    "verdict": "NO EVIDENCE (fewer than 20 independent events)"
+   }
+  ],
+  "n_unique_events_universe": 16,
+  "payload_sha256": "a7dccbb5a5054d077ac9e228754daebd239e417e93db90230e54e6e626cad921",
+  "production_rule_k8": {
+   "n": 12,
+   "n_unique_events": 12,
+   "pnl_net_usd": 1.2726,
+   "roi_cluster_ci95": [
+    -0.46408,
+    1.12734
+   ],
+   "roi_net": 0.3414,
+   "stake_usd": 3.7274,
+   "verdict": "NO EVIDENCE (fewer than 20 independent events)",
+   "win_rate": 0.4167,
+   "wins": 5
+  },
+  "universe": {
+   "n_excluded_non_resolved": 288,
+   "n_resolved": 63,
+   "n_signals_total": 351
+  }
+ },
+ "payload_sha256": "c42b4b0ce2c801faa52a19cfbbf5df52a8ba17204e77a9a65b4108de1c15d51c"
+}

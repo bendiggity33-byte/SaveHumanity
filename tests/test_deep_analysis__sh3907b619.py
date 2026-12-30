@@ -111,12 +111,19 @@ def _fixture_db(tmp_path):
          ("KXNBAGAME-26DEC29LACIND-LAC", "KXNBAGAME", "NBA", "kalshi_demo"),
          ("KXMVEONEMISS-S1", "KXMVEONEMISS", "Other", "kalshi_demo"),
          ("KXTRUMPACTD-26DEC26A", "KXTRUMPACTD", "Other", "kalshi_demo")])
+    # v2 invariant (2026-12-30): calibration scores the market-free
+    # probability, so the fixture's model_prob values live in
+    # independent_model_prob; legacy model_prob alone would be excluded.
     conn.executemany(
-        "INSERT INTO signals(ts, ticker, strategy_id, side, model_prob, market_prob,"
-        " price_usd, ev_per_contract, units, decision) VALUES(?,?,?,?,?,?,?,?,?,?)",
-        [(1.0, "KXNBAGAME-26DEC29LACIND-LAC", "S1", "yes", 0.6, 0.5, 0.4, 0.1, 0.25, "BET"),
-         (2.0, "KXNBAGAME-X", "S1", "yes", 0.4, 0.5, 0.55, -0.05, 0, "REJECT"),
-         (3.0, "KXNBAGAME-Y", "S2", "yes", 0.5, 0.5, 0.5, -0.01, 0, "REJECT")])
+        "INSERT INTO signals(ts, ticker, strategy_id, side, model_prob,"
+        " independent_model_prob, prob_kind, market_prob,"
+        " price_usd, ev_per_contract, units, decision) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+        [(1.0, "KXNBAGAME-26DEC29LACIND-LAC", "S1", "yes", 0.6, 0.6, "emitted_v2",
+          0.5, 0.4, 0.1, 0.25, "BET"),
+         (2.0, "KXNBAGAME-X", "S1", "yes", 0.4, 0.4, "emitted_v2",
+          0.5, 0.55, -0.05, 0, "REJECT"),
+         (3.0, "KXNBAGAME-Y", "S2", "yes", 0.5, None, "emitted_v2",
+          0.5, 0.5, -0.01, 0, "REJECT")])
     names9 = ["FRESHNESS", "PROVENANCE", "EDGE_EV", "AGREEMENT", "LUCK_BAND",
               "SAMPLE_MC", "INJURY_RISK", "CONCENTRATION", "SAMPLE_MC"]
     gate_rows = [(1, n, 1, "ok", "") for n in names9[:8]] + [(1, "LIQUIDITY", 0, "spread=0.06000000000000005 OI=120", "")]
