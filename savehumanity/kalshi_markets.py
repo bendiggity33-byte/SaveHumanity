@@ -24,6 +24,51 @@ LEAGUE_PREFIXES = {
     "KXNCAAF": "NCAA-FB",
     "KXNCAAMB": "NCAA-MB",
     "KXNCAAWB": "NCAA-WB",
+    # --- Eight-sport expansion: evidence-only mappings (session arena/e5944949,
+    # 2026-12-30). Every prefix below is present in the tracked demo DB
+    # (data/savehumanity.db, read-only audit that date) and every listed series'
+    # stored category corroborates the league:
+    #   * NHL / Soccer / Tennis / Cricket series are stored with those exact
+    #     categories already;
+    #   * KXBOXING, KXPREMMATCH, KXPGATOUR, KXSIXKINGSMATCH, KXWODIMATCH are
+    #     stored as 'Other' today (misclassification) — fixed here at the league
+    #     layer only; the category taxonomy is the coverage-claim #376's lane.
+    # MMA has NO series evidence in the stored DB and is deliberately absent
+    # (NO_EVIDENCE — do not invent tickers). Intl Hockey (AHL/KHL/SHL/ELH/Liiga)
+    # is a different scope and intentionally not mapped. Full evidence and the
+    # coverage/trade review: sh_e5944949/COVERAGE_AND_TRADE_REVIEW__e5944949.md.
+    "KXNHL": "NHL",
+    "KXEPL": "Soccer",
+    "KXEFL": "Soccer",          # EFL incl. EFLL1/EFLL2/EFLCHAMPIONSHIP — all soccer
+    "KXENGNL": "Soccer",        # English National League
+    "KXBUNDESLIGA": "Soccer",   # incl. KXBUNDESLIGAGAME (3-way, draws)
+    "KXLALIGA": "Soccer",       # incl. KXLALIGA2GAME (3-way, draws)
+    "KXSERIEA": "Soccer",
+    "KXSERIEB": "Soccer",
+    "KXLIGAPORTUGAL": "Soccer", # incl. KXLIGAPORTUGAL2*
+    "KXSCOTTISHPREM": "Soccer",
+    "KXSCOCHAMP": "Soccer",     # Scottish Championship
+    "KXALEAGUE": "Soccer",      # A-League incl. KXALEAGUEW*
+    "KXUAEPL": "Soccer",
+    "KXSAUDIPL": "Soccer",
+    "KXBELGIANPL": "Soccer",
+    "KXISRPL": "Soccer",
+    "KXBOTOLA": "Soccer",
+    "KXTHAIL1": "Soccer",
+    "KXIDNSL": "Soccer",
+    "KXAFCCL": "Soccer",        # AFC Champions League
+    "KXARGLNB": "Soccer",       # Argentina Primera B Nacional
+    "KXLIGAMX": "Soccer",       # Liga MX
+    "KXVLEAGUE1": "Soccer",
+    "KXITF": "Tennis",          # ATP/WTA-calibre ITF futures/challengers
+    "KXSIXKINGSMATCH": "Tennis",  # Six Kings Slam (Zverev/Djokovic titles)
+    "KXT20MATCH": "Cricket",
+    "KXWT20MATCH": "Cricket",
+    "KXODIMATCH": "Cricket",
+    "KXWODIMATCH": "Cricket",   # Women's T20 domestic (e.g. Uttarakhand/Chhattisgarh Women)
+    "KXPGATOUR": "Golf",        # incl. Masters Tournament (Koepka) titled market
+    "KXPREMMATCH": "Rugby",     # Premiership Rugby (Northampton/Harlequins/Gloucester)
+    "KXBOXING": "Boxing",       # professional boxers only (Ioka, Vargas, Kira)
 }
 
 
