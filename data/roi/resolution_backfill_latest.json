@@ -1,16 +1,16 @@
 {
   "already_settled_exchange_but_no_result": 0,
   "apply": true,
-  "candidates": 46,
+  "candidates": 30,
   "db": "/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db",
   "dry_run": false,
   "errors": [],
-  "finished_at": "2026-12-30T07:28:12Z",
+  "finished_at": "2026-12-30T13:15:31Z",
   "mode": "kalshi_demo_read_only",
-  "queried": 46,
-  "resolved": 16,
-  "signals_covered": 160,
-  "signals_newly_scoreable": 78,
+  "queried": 30,
+  "resolved": 0,
+  "signals_covered": 82,
+  "signals_newly_scoreable": 0,
   "skipped": [
     {
       "ticker": "KXNBAGAME-27JAN03MEMORL-MEM",
@@ -133,88 +133,7 @@
       "why": "active"
     }
   ],
-  "started_at": "2026-12-30T07:27:56Z",
+  "started_at": "2026-12-30T13:15:23Z",
   "still_open": 30,
-  "written": [
-    {
-      "n_signals": 4,
-      "result": "yes",
-      "ticker": "KXNBAGAME-26DEC29LACIND-IND"
-    },
-    {
-      "n_signals": 4,
-      "result": "no",
-      "ticker": "KXNBAGAME-26DEC29LACIND-LAC"
-    },
-    {
-      "n_signals": 5,
-      "result": "yes",
-      "ticker": "KXNBAGAME-26DEC29PHISAC-PHI"
-    },
-    {
-      "n_signals": 5,
-      "result": "no",
-      "ticker": "KXNBAGAME-26DEC29PHISAC-SAC"
-    },
-    {
-      "n_signals": 5,
-      "result": "no",
-      "ticker": "KXNBAGAME-26DEC29BKNPOR-BKN"
-    },
-    {
-      "n_signals": 5,
-      "result": "yes",
-      "ticker": "KXNBAGAME-26DEC29BKNPOR-POR"
-    },
-    {
-      "n_signals": 5,
-      "result": "yes",
-      "ticker": "KXNBAGAME-26DEC29ORLCHA-CHA"
-    },
-    {
-      "n_signals": 5,
-      "result": "no",
-      "ticker": "KXNBAGAME-26DEC29ORLCHA-ORL"
-    },
-    {
-      "n_signals": 5,
-      "result": "yes",
-      "ticker": "KXNBAGAME-26DEC29MIADAL-DAL"
-    },
-    {
-      "n_signals": 5,
-      "result": "no",
-      "ticker": "KXNBAGAME-26DEC29MIADAL-MIA"
-    },
-    {
-      "n_signals": 5,
-      "result": "yes",
-      "ticker": "KXNBAGAME-26DEC29CHIATL-ATL"
-    },
-    {
-      "n_signals": 5,
-      "result": "no",
-      "ticker": "KXNBAGAME-26DEC29CHIATL-CHI"
-    },
-    {
-      "n_signals": 5,
-      "result": "no",
-      "ticker": "KXNBAGAME-26DEC29HOULAL-HOU"
-    },
-    {
-      "n_signals": 5,
-      "result": "yes",
-      "ticker": "KXNBAGAME-26DEC29HOULAL-LAL"
-    },
-    {
-      "n_signals": 5,
-      "result": "no",
-      "ticker": "KXNBAGAME-26DEC29MILOKC-MIL"
-    },
-    {
-      "n_signals": 5,
-      "result": "yes",
-      "ticker": "KXNBAGAME-26DEC29MILOKC-OKC"
-    }
-  ]
+  "written": []
 }
