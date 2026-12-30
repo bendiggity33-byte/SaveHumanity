@@ -21,10 +21,21 @@ import math
 # Typical margin standard deviations (points) by league — calibration inputs,
 # recorded in pre-registrations; re-estimate from official results when live.
 MARGIN_SD = {"NBA": 12.0, "NFL": 13.5, "NCAA Football": 17.0,
-             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0}
+             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0,
+             # Expanded-sports priors (session arena/3ab8efc1, 2026-12-30):
+             # goal/run/point margin scales for the new coverage sports,
+             # VERIFY against verified finals once collectors land. Soccer
+             # margin-sd is a luck-diagnostic input ONLY — soccer win probs
+             # come from the Poisson model (sport_expansion__3ab8efc1), never
+             # from a binary Normal margin (draws!). Tennis/golf/MMA/boxing
+             # have no margin sd by design (not margin sports).
+             "NHL": 2.3, "Soccer": 1.3, "Rugby Union": 13.5,
+             "Rugby League": 11.0, "Cricket T20": 30.0, "Cricket ODI": 55.0}
 # Pythagorean exponents (literature values; flagged VERIFY in limitations log).
 PYTH_EXPONENT = {"NBA": 13.91, "NFL": 2.37, "NCAA Football": 2.36,
-                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0}
+                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0,
+                 "NHL": 2.0, "Soccer": 1.4, "Rugby Union": 1.8,
+                 "Rugby League": 2.4, "Cricket T20": 1.6, "Cricket ODI": 1.6}
 INJURY_MINUTES_FACTOR = {"OUT": 0.0, "DOUBTFUL": 0.25, "QUESTIONABLE": 0.70,
                          "PROBABLE": 0.95, "ACTIVE": 1.0, "": 1.0}
 

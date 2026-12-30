@@ -219,6 +219,16 @@ class Config:
         "KXBNBL": "Intl Basketball", "KXLBPRC": "Intl Basketball",
         "KXSHL": "Intl Hockey", "KXAHL": "Intl Hockey", "KXELH": "Intl Hockey",
         "KXWT20": "Cricket", "KXLIDOM": "Baseball",
+        # Expanded-sports wave (session arena/3ab8efc1, 2026-12-30; every
+        # title verified in tracked data/savehumanity.db read-only audit):
+        # boxing bouts (8 rows, were "Other"), PGA Tour outrights (1 row),
+        # Premiership Rugby matches (4 rows), Six Kings tennis (2 rows),
+        # Women's ODI cricket (2 rows), Serie C soccer 3-way games (45 rows,
+        # "Tie is the result" titles). MMA has NO evidenced series — no
+        # prefix invented for it (see sport_expansion__3ab8efc1 registry).
+        "KXBOXING": "Boxing", "KXPGATOUR": "Golf", "KXPREMMATCH": "Rugby",
+        "KXSIXKINGSMATCH": "Tennis", "KXWODIMATCH": "Cricket",
+        "KXSERIEC": "Soccer",
         "KXGOODHOPE": "Economics", "KXTAIWANSTRAIT": "Economics",
         "KXBOSPORUS": "Economics", "KXMALACCA": "Economics",
         "KXTRUMPAPPROVE": "Politics", "KXVHAPRPOTUS": "Politics",

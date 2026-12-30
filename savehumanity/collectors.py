@@ -94,6 +94,18 @@ SPORT_MAP = {  # project sport -> (espn sport segment, league segment)
     "NCAAF": ("football", "college-football"),
     "NCAAMB": ("basketball", "mens-college-basketball"),
     "NCAWB": ("basketball", "womens-college-basketball"),
+    # Expanded sports (session arena/3ab8efc1, 2026-12-30): ESPN site-API
+    # segments for scoreboard/teams/summary fetchers (Tier B, fail-soft with
+    # provenance). Deliberately NOT added to services that parse standings
+    # pf/pa (sports_data.ESPN_TIERB_LEAGUES): ESPN stat names per sport are
+    # unverified offline (e.g. NHL "points" must never ingest as goals) —
+    # verify live, then enable Tier-B per sport. Cricket/boxing/rugby ESPN
+    # segments are unconfirmed, so no entry is invented for them.
+    "NHL": ("hockey", "nhl"),
+    "EPL": ("soccer", "eng.1"),
+    "ATP": ("tennis", "atp"),
+    "PGA": ("golf", "pga"),
+    "UFC": ("mma", "ufc"),
 }
 
 
