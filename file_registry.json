@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2899,
+  "count": 2900,
   "files": [
     {
       "bytes": 576,
@@ -11880,6 +11880,13 @@
       "path": "reports/DATA_COVERAGE_AUDIT__she20c04a8.md",
       "sha256": "0fbe2d686c2708ab52164ae0efd87a38fa34993c25fe227b4e38c0162bb42c50",
       "unique_id": "sh-0fbe2d686c2708ab"
+    },
+    {
+      "bytes": 7389,
+      "logical_name": "reports/END_OF_SESSION__she20c04a8.md",
+      "path": "reports/END_OF_SESSION__she20c04a8.md",
+      "sha256": "a048c1bf3e8f0fddf4dfb932135adf1b3b78641b01124a72e41de0950cd7fe8b",
+      "unique_id": "sh-a048c1bf3e8f0fdd"
     },
     {
       "bytes": 10115,
