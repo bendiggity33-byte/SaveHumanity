@@ -160,7 +160,10 @@ class TestLeagueCoverage(unittest.TestCase):
         # sorted order assertion via summary
         lines = lc.audit_summary_line(audit)
         kinds = {l["league"] for l in lines}
-        self.assertEqual(kinds, {"NBA", "NFL", "NCAA Football", "NCAA Men's Basketball", "NCAA Women's Basketball"})
+        # Coverage expansion (session arena/51f308e3): the audit now covers the
+        # 8 target sports in addition to the 5 original leagues.
+        self.assertEqual(kinds, {"NBA", "NFL", "NCAA Football", "NCAA Men's Basketball", "NCAA Women's Basketball",
+                                 "NHL", "Soccer", "Tennis", "Cricket", "Golf", "MMA", "Boxing", "Rugby"})
 
     def test_audit_nfl_signals_provenance_split(self):
         audit = lc.build_audit(self.db)

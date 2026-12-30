@@ -27,7 +27,14 @@ import time
 import urllib.parse
 from datetime import datetime, timezone
 
-SPORT_LEAGUES = ("NBA", "NFL", "NCAA Football", "NCAA Men's Basketball", "NCAA Women's Basketball")
+SPORT_LEAGUES = ("NBA", "NFL", "NCAA Football", "NCAA Men's Basketball", "NCAA Women's Basketball",
+                 # --- Coverage expansion (session sh51f308e3, 2026-12-30) ---
+                 # Target sports. NHL/Soccer/Tennis/Cricket carry stored demo
+                 # markets; Golf/MMA/Boxing/Rugby have none (they are reported
+                 # with zero markets rather than guessed). Slate support exists
+                 # for NHL only; the rest are audit-only until per-league code
+                 # feeds are sourced (see reports/COVERAGE_EXPANSION__sh51f308e3.md).
+                 "NHL", "Soccer", "Tennis", "Cricket", "Golf", "MMA", "Boxing", "Rugby")
 
 # Market-category labels as they appear in the stored markets/resolutions tables.
 CATEGORY_TO_LEAGUE = {
@@ -36,6 +43,15 @@ CATEGORY_TO_LEAGUE = {
     "NCAA Football": "NCAA Football",
     "NCAA Men's Basketball": "NCAA Men's Basketball",
     "NCAA Women's Basketball": "NCAA Women's Basketball",
+    # --- Coverage expansion (session sh51f308e3) ---
+    "NHL": "NHL",
+    "Soccer": "Soccer",
+    "Tennis": "Tennis",
+    "Cricket": "Cricket",
+    "Golf": "Golf",
+    "MMA": "MMA",
+    "Boxing": "Boxing",
+    "Rugby": "Rugby",
 }
 
 
@@ -247,6 +263,64 @@ def _tick_coverage(conn, league):
             "rows_per_ticker": round(len(rows) / len(tickers), 2)}
 
 
+def _legs_for_prefix(conn, prefix: str) -> list[str]:
+    """Effective YES-leg codes for one event prefix (e.g. MIADAL -> [DAL, MIA])."""
+    rows = _rows(conn, "SELECT DISTINCT ticker FROM markets WHERE ticker LIKE ?", (prefix + "-%",))
+    return sorted({(r["ticker"] or "").split("-")[-1] for r in rows
+                    if (r["ticker"] or "").split("-")[-1]})
+
+
+def _same_event_exposure(conn) -> list[dict]:
+    """Classify every event holding 2+ open trades by net direction.
+
+    A trade on leg X with side ``yes`` nets to ``X wins``; side ``no`` nets to
+    ``other leg wins``. Same net outcome across trades = OVER-concentration
+    (one club bet at several sizes); opposite net outcomes = CONFLICT/hedge —
+    same event bet long on one club and long on the other in the same account,
+    which caps the edge and pays taker fees on both legs. Never fix by opening
+    another order. Surface for the owner to act on (close/align the position).
+    """
+    rows = _rows(conn,
+                 "SELECT id, ticker, side, status, contracts, price_usd, units, strategy_id FROM trades "
+                 "WHERE status IN ('resting','executed','pending','accepted','open','matched','filled','placed','placed_local')")
+    groups: dict = {}
+    for r in rows:
+        prefix = "-".join((r["ticker"] or "").split("-")[:-1])
+        if not prefix:
+            continue
+        groups.setdefault(prefix, []).append(r)
+    out = []
+    for prefix, items in groups.items():
+        if len(items) < 2:
+            continue
+        legs = _legs_for_prefix(conn, prefix)
+        outcomes = []
+        net = []
+        for it in items:
+            suf = (it["ticker"] or "").split("-")[-1]
+            if len(legs) == 2 and suf in legs:
+                other = next((l for l in legs if l != suf), None)
+                net_item = suf if it["side"] == "yes" else other
+            else:
+                net_item = "?"
+            net.append(net_item)
+            outcomes.append({"id": it["id"], "ticker": it["ticker"], "side": it["side"],
+                             "status": it["status"], "contracts": it["contracts"],
+                             "price_usd": it["price_usd"], "units": it["units"],
+                             "strategy_id": it.get("strategy_id"), "net_outcome": net_item})
+        if any(o == "?" for o in net):
+            classification = "ambiguous-net"
+        elif len(set(net)) == 1:
+            classification = "same-net-outcome (over-concentration)"
+        else:
+            classification = "opposite-net-outcome (conflict / hedge)"
+        units = sum(float(it.get("units") or 0.0) for it in items)
+        out.append({"event": prefix, "count": len(items), "outcomes": outcomes,
+                    "net_outcomes": sorted(set(net)), "classification": classification,
+                    "total_units": round(units, 3)})
+    return sorted(out, key=lambda o: (0 if o["classification"].startswith("opposite") else 1, -o["count"]))
+
+
 def _opposing_side_events(conn) -> list[dict]:
     """Find events (ticker prefix) holding more than one resting/open trade.
 
@@ -286,6 +360,7 @@ def build_audit(db_path: str) -> dict:
                 "price_ticks": _tick_coverage(conn, league),
             }
         audit["opposing_side_same_event_trades"] = _opposing_side_events(conn)
+        audit["same_event_open_exposure"] = _same_event_exposure(conn)
         audit["readiness"] = {}
         for lg, m in audit["leagues"].items():
             gates = m["validation_gates"]
@@ -429,49 +504,59 @@ def render_markdown(audit) -> str:
     for m in L.values():
         c_rows += m["simulations"].get("estimator_c_nonnull", 0)
         total_sim_rows += m["simulations"]["n"]
-    # optional: detect opposing-side same-event resting holds directly from data
-    try:
-        pass  # detection stays in the markdown-side findings; module does not parse trades rows here
-    except Exception:
-        pass
     two_sided_rates = {lg: (m["markets"].get("two_sided_rate") or 0.0) for lg, m in L.items()}
     games_verified_0 = sum(m["games"]["by_status"].get("final|verified=0", 0)
                           + m["games"]["by_status"].get("scheduled|verified=0", 0) for m in L.values())
-    # NON-NBA leagues with zero BET signals
     non_nba_zero = [lg for lg, m in L.items()
                     if lg != "NBA" and m["signals"]["bet_summary"]["n"] == 0]
     mkt_n = {lg: L[lg]["markets"]["n"] for lg in L}
     bet_n = {lg: L[lg]["signals"]["bet_summary"]["n"] for lg in L}
+    mkt_with_bet = {lg for lg, v in mkt_n.items() if bet_n.get(lg, 0) > 0}
+    zero_bet_leagues = [lg for lg in mkt_n if lg not in mkt_with_bet and mkt_n[lg] > 0]
+    zero_market_leagues = [lg for lg in mkt_n if mkt_n[lg] == 0]
     sub_a = sum(m["simulations"].get("estimator_a_nonnull",0) for m in L.values())
     sub_b = sum(m["simulations"].get("estimator_b_nonnull",0) for m in L.values())
     tw_bits = []
     for lg in L:
         m = L[lg]
-        tw_bits.append("{lg} {pct:.1f}% ({two}/{tot})".format(lg=lg, pct=(m["markets"].get("two_sided_rate") or 0.0)*100, two=m["markets"]["two_sided"], tot=m["markets"]["n"]))
+        if m["markets"]["n"]:
+            tw_bits.append("{lg} {pct:.1f}% ({two}/{tot})".format(
+                lg=lg, pct=(m["markets"].get("two_sided_rate") or 0.0)*100,
+                two=m["markets"]["two_sided"], tot=m["markets"]["n"]))
     out.append("## Key findings")
     out.append("")
-    NCAAMB = "NCAA Men's Basketball"
-    NCAAWB = "NCAA Women's Basketball"
+    markets_total = sum(mkt_n.values())
     out.append(("1. Market-to-bet coverage mismatch across leagues. NBA stores {nba} markets with {bet} BET signals; "
-                "non-NBA leagues store {nfl}/{ncaf}/{nmb}/{nwb} markets (NFL/NCAAF/NCAA-MB/NCAA-WB) but {zero}/4 leagues have zero BET signals.").format(
-                    nba=f"{mkt_n['NBA']:,}", bet=bet_n["NBA"], nfl=f"{mkt_n['NFL']:,}",
-                    ncaf=f"{mkt_n['NCAA Football']:,}", nmb=f"{mkt_n[NCAAMB]:,}", nwb=f"{mkt_n[NCAAWB]:,}",
-                    zero=len(non_nba_zero)))
+                "leagues with markets but zero BET signals ({zero}/{total}): {zero_list}.").format(
+                    nba=f"{mkt_n.get('NBA', 0):,}", bet=bet_n.get("NBA", 0),
+                    zero=len(zero_bet_leagues), total=len([lg for lg in mkt_n if mkt_n[lg] > 0]),
+                    zero_list=", ".join(zero_bet_leagues) or "none"))
+    if zero_market_leagues:
+        out.append(("    _Leagues stored with zero demo markets ({n}): {list}. They are listed for completeness of the "
+                    "coverage map only and carry no markets in the DB — do not expect slate/gates to cover them yet._").format(
+                        n=len(zero_market_leagues), list=", ".join(zero_market_leagues)))
     out.append(f"2. SEED fixtures: {seed_signal_rows} of the stored signals are on SEED-ticker markets; {real_signal_rows} are on real tickers, all in NBA. Real non-NBA market tickers stored in the DB carry no signals — they are not in the stored games/slate the pipeline evaluates.")
     mins = [m['signals']['bet_summary']['min_ev'] for m in L.values() if m['signals']['bet_summary']['min_ev'] is not None]
     means = [m['signals']['bet_summary']['mean_ev'] for m in L.values() if m['signals']['bet_summary']['mean_ev'] is not None]
     bet_leagues = {lg for lg, m in L.items() if m['signals']['bet_summary']['n'] > 0}
-    bet_nb = ", ".join(sorted(bet_leagues))
+    bet_nb = ", ".join(sorted(bet_leagues)) or "none"
     out.append((f"3. BET slate: {real_bet_rows} real-ticker BET signals across leagues (total {total_bet_units} units; "
                 f"min EV ${min(mins):.3f} (when present), mean EV ${round(sum(means)/len(means), 3) if means else 0:.3f}); BETs sit in {bet_nb}.") if mins else "3. BET slate: 0 real-ticker BET signals across leagues.")
     out.append(f"4. Stored simulations carry estimator_c_home_win non-null for {c_rows}/{total_sim_rows} rows across all leagues (A={sub_a}, B={sub_b}, C={c_rows}).")
-    out.append(f"5. Two-sided book share (stored): {', '.join(tw_bits)}.")
+    out.append(f"5. Two-sided book share (stored): {', '.join(tw_bits) if tw_bits else 'no stored markets'}.")
     out.append(f"6. Games: {games_verified_0} stored games are verified=0 across final/scheduled statuses; no verified external final settles a trade from the stored DB.")
     opp = audit.get("opposing_side_same_event_trades") or []
-    if opp:
-        out.append(f"7. Resting/executed trades in {len(opp)} events hold opposing sides of the same event (same ticker-prefix, mixed yes/no sides). Flagged for the #298 exposure/dup audit; not fixed here.")
-    else:
-        out.append("7. No opposing-side same-event resting/executed trades detected in the stored DB.")
+    same_net = [e for e in (audit.get("same_event_open_exposure") or [])
+                if e["classification"].startswith("same-net")]
+    conflict = [e for e in (audit.get("same_event_open_exposure") or [])
+                if e["classification"].startswith("opposite")]
+    summary = audit.get("same_event_open_exposure") or []
+    if conflict:
+        out.append(f"7. OPPOSITE-side same-event open trades: {len(conflict)} event(s) bet on both sides of the same event (net outcomes {[e['event'] for e in conflict]}). This is a conflict/hedge — flag for the owner before further exposure; do NOT fix by adding another order.")
+    elif opp:
+        out.append(f"7. Resting/executed trades in {len(opp)} events hold mixed yes/no sides of the same event (same ticker-prefix). Flagged; not fixed here.")
+    if same_net:
+        out.append(f"8. Over-concentration (same net outcome, multiple open trades): {len(same_net)} event(s) — {[e['event'] for e in same_net]}. Same club bet at several sizes; consolidate or close, never add a third order.")
     out.append("")
     out.append("## Provenance & scope")
     out.append("")
