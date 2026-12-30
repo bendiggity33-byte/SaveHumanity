@@ -24,6 +24,15 @@ LEAGUE_PREFIXES = {
     "KXNCAAF": "NCAA-FB",
     "KXNCAAMB": "NCAA-MB",
     "KXNCAAWB": "NCAA-WB",
+    # 8-sport expansion (session __sh8cb7fc82): prefixes evidenced in the
+    # tracked DB @2586e3f (titles verified read-only). Longest-prefix
+    # matching keeps KXWT20MATCH etc. correct. MMA: no evidenced series,
+    # deliberately absent — league_for stays None rather than guessing.
+    "KXNHL": "NHL",
+    "KXITF": "Tennis",
+    "KXT20MATCH": "Cricket", "KXODIMATCH": "Cricket",
+    "KXWT20MATCH": "Cricket",
+    "KXBOXING": "Boxing", "KXPREMMATCH": "Rugby", "KXPGATOUR": "Golf",
 }
 
 
@@ -137,7 +146,16 @@ def fetch_open_markets(client, *, max_pages: int = 20, page_size: int = 200, exc
 # the official Kalshi series list before relying on it for a new league —
 # a wrong name returns zero rows, never wrong rows.
 SPORTS_FULLGAME_SERIES = ("KXNBAGAME", "KXNFLGAME", "KXNCAAFGAME",
-                          "KXNCAAMBGAME", "KXNCAAWBGAME")
+                          "KXNCAAMBGAME", "KXNCAAWBGAME",
+                          # Evidenced in the tracked DB @2586e3f (session
+                          # __sh8cb7fc82): KXNHLGAME 44 rows; the soccer
+                          # series carry explicit -TIE legs (verified for
+                          # KXSERIECGAME) — 3-leg payoff sets, swept for
+                          # RESOLUTION/coverage, NOT added to the emitting
+                          # market slate (GAME_SERIES_LEAGUE unchanged).
+                          # A misnamed series returns 0 rows, never wrong rows.
+                          "KXNHLGAME", "KXSERIECGAME", "KXMYSLGAME",
+                          "KXINDSLGAME", "KXHKPLGAME")
 
 # Verified live US weather series + active non-sports research series
 # (category_probe__sh41d75d7f.json, 2026-12-28T00:57Z).

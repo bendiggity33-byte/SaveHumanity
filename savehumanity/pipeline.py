@@ -698,8 +698,22 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
                                   disagreement=disagreement, ev_usd=ev, cfg=cfg)
     units = float(stake["units"]) if ev >= cfg.min_ev_per_contract_usd else 0.0
     exposure_after = _open_exposure(conn, cfg) + (units * cfg.unit_usd * price / cfg.bankroll_usd if units and price else 0.0)
-    dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?", 
+    dup = conn.execute("SELECT 1 FROM trades WHERE client_order_id=?",
                        (client_order_id(strategy_id, f"{ticker}|{game['game_id']}|{side}"),)).fetchone() is not None
+    # Event-level duplicate guard (session __sh8cb7fc82, defect #389 lane):
+    # the client_order_id check above is keyed by strategy id, so another
+    # strategy (or another agent's cycle) could already hold an open
+    # position on THIS game — including the opposing leg. Any open trade
+    # whose market is linked to this game makes this a duplicate (the
+    # CONCENTRATION/RISK gate then fails closed). No offsetting order is
+    # ever placed instead; the existing position stands for owner review.
+    # Mirrors market_slate._open_position_in_event for the sports path.
+    if not dup:
+        from .db import OPEN_TRADE_STATUSES, open_status_sql
+        dup = conn.execute(
+            "SELECT 1 FROM trades t JOIN markets m ON m.ticker = t.ticker "
+            "WHERE m.game_id = ? AND " + open_status_sql(column="t.status") + " LIMIT 1",
+            (game["game_id"], *OPEN_TRADE_STATUSES)).fetchone() is not None
     # A gate-passing model is not sufficient to execute.  Require an explicit
     # mock/live mode, an available client, successful live authentication, and
     # an exact demo base URL.  Otherwise RISK_LIMITS fails closed and no local

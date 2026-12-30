@@ -94,6 +94,22 @@ SPORT_MAP = {  # project sport -> (espn sport segment, league segment)
     "NCAAF": ("football", "college-football"),
     "NCAAMB": ("basketball", "mens-college-basketball"),
     "NCAWB": ("basketball", "womens-college-basketball"),
+    # 8-sport expansion Tier-B segments (session __sh8cb7fc82, issue #411).
+    # Tier-B = reputable public API, NOT league-official: rows fetched via
+    # these keys feed projections/calibration only, never settlement or the
+    # PROVENANCE hard gate. Segments are VERIFY-on-Actions (sandbox egress
+    # to ESPN is blocked; collectors fail soft with a provenance error).
+    # Boxing, rugby and cricket deliberately have NO entry: no verified
+    # ESPN segment was established in this session, and an invented segment
+    # that 404s (or worse, returns another sport's payload shape silently
+    # misparsed) is worse than an honest absence. Soccer enters as one
+    # exemplar league key (eng.1); additional soccer leagues are separate
+    # keys when their ingest is wired, not a silent fan-out.
+    "NHL": ("hockey", "nhl"),
+    "SOCCER_EPL": ("soccer", "eng.1"),
+    "TENNIS_ATP": ("tennis", "atp"),
+    "GOLF_PGA": ("golf", "pga"),
+    "MMA_UFC": ("mma", "ufc"),
 }
 
 

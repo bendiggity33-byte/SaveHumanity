@@ -155,12 +155,31 @@ def _side_won(trade, game, conn=None) -> bool | None:
         yes_won = (total > float(line)) if side_team == "over" else (total < float(line))
         return (not yes_won) if t_side == "no" else yes_won
     if kind in ("moneyline", "game", ""):
-        home_won = game["home_score"] > game["away_score"]
-        if side_team:
-            backed_home = side_team == game["home_team"]
+        # Draw-aware moneyline (session __sh8cb7fc82, defect class #389):
+        # the pre-fix code computed home_won = home > away, so on a DRAW
+        # the away leg silently "won" YES and an explicit Draw leg won
+        # whenever the away team won. Correct payoff sets:
+        #   * team leg YES pays only on a strict win for that team;
+        #   * an explicit Draw/Tie leg YES pays only on a draw;
+        #   * side_team=None keeps the seed convention YES == home win
+        #     (home leg loses on a draw, NO-home wins on a draw);
+        #   * a side_team matching NEITHER club nor a draw token is
+        #     unverifiable -> None (stays open), never guessed as "away".
+        hs, as_ = game["home_score"], game["away_score"]
+        st = str(side_team).strip() if side_team else ""
+        is_draw_leg = st.casefold() in ("draw", "tie", "tied", "d")
+        if hs == as_:
+            yes_won = is_draw_leg if st else False
+        elif is_draw_leg:
+            yes_won = False
+        elif not st:
+            yes_won = hs > as_  # yes == home win by seed/pipeline convention
+        elif st.casefold() == str(game["home_team"]).strip().casefold():
+            yes_won = hs > as_
+        elif st.casefold() == str(game["away_team"]).strip().casefold():
+            yes_won = as_ > hs
         else:
-            backed_home = True  # yes == home win by seed/pipeline convention
-        yes_won = (backed_home and home_won) or ((not backed_home) and (not home_won))
+            return None
     else:
         return None
     if t_side in ("no",):

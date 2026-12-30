@@ -265,6 +265,19 @@ class Config:
         "KXTRUMPENDORSEMENTS": "Politics", "KXMAMDANIEO": "Politics",
         "KXTRUMPVH": "Politics", "KXCOPPERD": "Commodities",
         "KXNORTHSTARSNOW": "Weather", "KXISRNLGAME": "Soccer",
+        # Sixth wave (session __sh8cb7fc82, 2026-12-30; every title below
+        # verified read-only in the tracked DB @2586e3f): boxing match
+        # winners, Premiership Rugby match winners (currently "Other"),
+        # PGA Tour field-winner legs, and the evidenced 3-leg soccer
+        # full-game series (KXSERIECGAME carries explicit -TIE legs;
+        # KXMYSL/KXINDSL/KXHKPL titles are club match winners).
+        # KXGOLD stays Commodities (longest-prefix/token rules keep the
+        # gold-price series out of Golf); MMA has no evidenced series and
+        # none is invented — the UFC/MMA token heuristic below covers
+        # future series without guessing a ticker today.
+        "KXBOXING": "Boxing", "KXPREMMATCH": "Rugby", "KXPGATOUR": "Golf",
+        "KXSERIEC": "Soccer", "KXMYSL": "Soccer", "KXINDSL": "Soccer",
+        "KXHKPL": "Soccer",
     })
 
     @classmethod
@@ -304,6 +317,18 @@ _TOKEN_CATEGORIES = (
     ({"EARNINGS", "IPO", "COMPANY", "STOCK", "STOCKS"}, "Companies"),
     ({"OSCARS", "GRAMMY", "GRAMMYS", "EMMY", "EMMYS", "MOVIE", "BOXOFFICE",
       "SUPERBOWL", "WORLDUP"}, "Culture"),
+    # 8-sport token heuristics (session __sh8cb7fc82): EXACT '-'-segment
+    # tokens only, so KXGOLD (token GOLD, commodities) can never classify
+    # as Golf and KXPREMMATCH's "MMA" substring cannot classify as MMA
+    # (its series prefix above wins: Rugby). PGATOUR covers KXPGATOUR-*
+    # tickers whose first token strips to PGATOUR.
+    ({"NHL", "HOCKEY"}, "NHL"),
+    ({"GOLF", "PGATOUR", "PGA"}, "Golf"),
+    ({"BOXING"}, "Boxing"),
+    ({"RUGBY"}, "Rugby"),
+    ({"UFC", "MMA"}, "MMA"),
+    ({"TENNIS", "ATP", "WTA", "ITF"}, "Tennis"),
+    ({"CRICKET", "IPL", "T20"}, "Cricket"),
 )
 
 

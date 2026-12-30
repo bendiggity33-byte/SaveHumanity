@@ -21,10 +21,23 @@ import math
 # Typical margin standard deviations (points) by league — calibration inputs,
 # recorded in pre-registrations; re-estimate from official results when live.
 MARGIN_SD = {"NBA": 12.0, "NFL": 13.5, "NCAA Football": 17.0,
-             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0}
+             "NCAA Men's Basketball": 11.0, "NCAA Women's Basketball": 13.0,
+             # 8-sport expansion priors (session __sh8cb7fc82, issue #411):
+             # units follow each sport's team_stats points_for/points_against
+             # convention — goals for NHL/Soccer, points for Rugby, runs for
+             # Cricket (per-innings totals; only meaningful once a cricket
+             # ingest exists). Literature-scale calibration priors, VERIFY
+             # out-of-sample before any emitting use; no games/team_stats
+             # rows exist for these leagues in the tracked DB yet, so these
+             # entries size nothing today.
+             "NHL": 1.9, "Soccer": 1.45, "Rugby": 13.0, "Cricket": 55.0}
 # Pythagorean exponents (literature values; flagged VERIFY in limitations log).
 PYTH_EXPONENT = {"NBA": 13.91, "NFL": 2.37, "NCAA Football": 2.36,
-                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0}
+                 "NCAA Men's Basketball": 10.0, "NCAA Women's Basketball": 10.0,
+                 # Same VERIFY status as MARGIN_SD above. Soccer's exponent
+                 # operates on goals scored/conceded; Cricket runs exponent
+                 # is a placeholder prior only (no cricket team_stats exist).
+                 "NHL": 2.0, "Soccer": 1.7, "Rugby": 2.2, "Cricket": 2.0}
 INJURY_MINUTES_FACTOR = {"OUT": 0.0, "DOUBTFUL": 0.25, "QUESTIONABLE": 0.70,
                          "PROBABLE": 0.95, "ACTIVE": 1.0, "": 1.0}
 
