@@ -2,7 +2,7 @@
 
 [
   {
-    "name": "Daily parlay \u2014 cleared line 9+ of last 10 (2026-12-29)",
+    "name": "Daily parlay \u2014 cleared line 9+ of last 10 (2026-12-30)",
     "legs": [
       {
         "player": "Synthetic Guard A (NY)",
@@ -16,11 +16,11 @@
       }
     ],
     "pricing": {
-      "p_correlated": 0.4781,
+      "p_correlated": 0.48955,
       "p_naive_product": 0.43874592,
       "rho": 0.3,
       "n_legs": 2,
-      "fair_price_correlated": 0.4781,
+      "fair_price_correlated": 0.4895,
       "fair_price_naive": 0.4387,
       "note": "Correlated price is the tradable estimate; naive product shown for comparison only."
     },

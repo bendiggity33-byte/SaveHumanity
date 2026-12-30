@@ -368675,3 +368675,5 @@
 {"channel": "trade", "count_fp": "0.01", "price_usd": 0.11, "seq": 4692, "source": "kalshi_demo_ws", "ticker": "KXBTCD-26DEC2917-T49499.99", "trade_id": "0729c761-90a1-bd41-c180-beadf2b2de91", "ts": 1798546178}
 {"channel": "trade", "count_fp": "8.00", "price_usd": 0.17, "seq": 4693, "source": "kalshi_demo_ws", "ticker": "KXMAXSHARDINGTEST-27DEC2416-T90000", "trade_id": "0729c766-6b99-8b0f-85a6-228444737b73", "ts": 1798546178}
 {"channel": "trade", "count_fp": "81.00", "price_usd": 0.008, "seq": 4694, "source": "kalshi_demo_ws", "ticker": "KXNFLSBOUTCOME-27-NYGDEN", "trade_id": "0729c761-afe1-8fa3-bd4a-3dfc9073650d", "ts": 1798546178}
+{"retrieved_at": "2026-12-30T06:52:40.826090+00:00", "ticker": "KXBTC-26DEC3017-T58249.99", "ts": 1798563600, "yes_mid": null}
+{"retrieved_at": "2026-12-30T06:52:40.826178+00:00", "ticker": "KXBTC-26DEC3017-T58249.99", "ts": 1798596000, "yes_mid": null}
