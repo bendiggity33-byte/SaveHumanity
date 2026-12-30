@@ -1,0 +1,15 @@
+{
+  "strategy_id": "SH-2CE6636F-FULLGAME-DUAL-v1",
+  "frozen_at": "2026-12-26T21:27:31Z",
+  "status": "frozen_before_any_session_order",
+  "account": "Kalshi DEMO only; real-money host and trading are hard-disabled",
+  "signal": "Two independent formulas: A from NBA official traditional/opponent points; B from NBA official advanced pace/offense/defense Monte Carlo. Independent formula inputs, not independent league providers. Headline = |A-B|; equal blend underneath until 100 independent out-of-sample pairs calibrate an inverse-logloss market prior.",
+  "universe": ["NBA full-game moneylines with official schedule, official 3-table stats and two-sided Kalshi demo quotes"],
+  "observational_universe": ["NFL", "NCAA Football", "NCAA Men's Basketball", "NCAA Women's Basketball", "Weather", "Culture", "Crypto", "Elections/Politics", "Tech/Science", "Mentions", "Economics", "Commodities", "Finance", "Companies", "Perps", "Invest"],
+  "thresholds": {"gate_fraction": 0.75, "gate_count": 10, "hard": ["PROVENANCE", "RISK"], "min_edge": 0.03, "min_ev": 0.03, "max_disagreement": 0.15, "min_sims": 10000, "max_mc_stderr": 0.005, "max_spread": 0.06, "min_open_interest": 50, "max_event_exposure": 0.20, "max_daily_units": 20, "unit_fraction": 0.01, "max_units_per_trade": 1, "tiers": {"high": [1.0,0.03,0.05], "medium": [0.5,0.08,0.02], "low": [0.25,null,0]}, "fee_assumption": 0.07, "margin_sd": 12.0},
+  "settlement": "Only a verified official NBA final, gameStatus=3, and quarter-score sums equal final totals. Do not infer a win from a market price, a local order acknowledgment, or an ESPN-only final. Market settlement YES/NO is separately recorded from the Kalshi demo market result and never substituted for sports result provenance. Tie/cancel/postpone follows each market's rules; unresolved stays open.",
+  "exits": {"hard_stop": "held-side executable bid ≤50% of entry", "stop_loss": "held-side bid down ≥$0.10 from entry", "take_profit": "held-side bid up ≥$0.30 or ≥$0.90", "thesis_invalidated": "fresh model EV <0", "unknown": "no exit order when quote is missing or no official final is verified"},
+  "data": "Official league pages and Kalshi demo only for executable decisions. ESPN may provide secondary schedule/standings discovery but is not official settlement evidence. Injury PDF revision and retrieval must be distinct. No synthetic fixture may pass PROVENANCE.",
+  "publication": "Every candidate and rejection is hashed, published before tip when applicable, and linked to its strategy; a local acknowledgment is not a verified fill.",
+  "limitations": ["7% fee and NBA margin SD are pre-registered assumptions, not claims of measured Kalshi fee or calibrated volatility.", "NFL and NCAA stats/props remain observation-only until an independent official model is verified.", "A 75% gate fraction is a minimum, not an override of hard gates; 8/10 is the smallest integer passing 75%."]
+}

@@ -1,0 +1,5 @@
+cryptography>=42
+requests>=2.31
+websockets>=12
+pytest>=8
+pypdf>=5,<7
