@@ -459,8 +459,15 @@ def position_block_reason(conn, ticker: str, side: str = "yes") -> str | None:
            "ON m.ticker = t.ticker WHERE " + open_status_sql(column="t.status"))
     try:
         rows = [dict(r) for r in conn.execute(sql, OPEN_TRADE_STATUSES).fetchall()]
-    except Exception:
-        return None  # no trades table readable: callers keep their own guards
+    except Exception as exc:  # noqa: BLE001
+        # Priority 3 fail-closed: a database error, a missing table, or any
+        # unreadable exposure information must BLOCK new orders, never wave
+        # them through. The pre-2026-12-30 behavior returned None (= "event
+        # is flat, proceed"), which turned every DB failure into a fail-open
+        # position guard.
+        return (f"position guard could not read open trades from the database "
+                f"({exc.__class__.__name__}); refusing new order on {ticker} "
+                f"(fail-closed: incomplete exposure information blocks)")
     return block_reason_for_new_trade(rows, ticker=ticker, side=side,
                                       event_ticker=event_ticker)
 

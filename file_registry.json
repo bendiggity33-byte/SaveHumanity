@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2890,
+  "count": 2891,
   "files": [
     {
       "bytes": 576,
@@ -15018,11 +15018,11 @@
       "unique_id": "sh-886440fbe2bf0887"
     },
     {
-      "bytes": 29584,
+      "bytes": 30092,
       "logical_name": "savehumanity/sports_coverage.py",
       "path": "savehumanity/sports_coverage.py",
-      "sha256": "39b69754e22e2af2ace06564f0dab2516aa13a432798f8b011730e84b107e7e7",
-      "unique_id": "sh-39b69754e22e2af2"
+      "sha256": "7267055cca2a0f1cd6f2f2486dbbd01d839775664a454a2b2b1a9c53079a7d76",
+      "unique_id": "sh-7267055cca2a0f1c"
     },
     {
       "bytes": 66605,
@@ -19776,6 +19776,13 @@
       "path": "tests/test_position_audit__sh6a0f7ee3.py",
       "sha256": "c27f2173781d3f732bf89b8220301e634c6c2fa27435ef895d43d78fd98b0b24",
       "unique_id": "sh-c27f2173781d3f73"
+    },
+    {
+      "bytes": 2941,
+      "logical_name": "tests/test_position_guard_failclosed.py",
+      "path": "tests/test_position_guard_failclosed.py",
+      "sha256": "a7e614375bddc0274720490f8dffdedf5b842e30252c5c8d00fb792f0d25c01e",
+      "unique_id": "sh-a7e614375bddc027"
     },
     {
       "bytes": 8489,
