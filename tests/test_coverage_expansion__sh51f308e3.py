@@ -237,6 +237,15 @@ def _seed_cycle_fixture(tmp_path, *, stored_decision="BET", open_trade=False):
                      "500,100,'2026-12-29T00:00:00Z','g1','fullgame','BBB',NULL,"
                      "'https://external-api.demo.kalshi.co/trade-api/v2/markets',"
                      "1798700000,NULL)")
+        # A second leg in the same event: the cycle's stored-event integrity
+        # gate (#388) requires >=2 stored legs to correlate a counterparty.
+        conn.execute("INSERT INTO markets (ticker,event_ticker,series_ticker,title,category,"
+                     "league,yes_bid,yes_ask,yes_mid,last_price,open_interest,volume,close_time,"
+                     "game_id,market_kind,side_team,line,source,retrieved_at,price_ranges) "
+                     "VALUES ('KXTEST-2','KXTEST-A','KXNBA','Test game','NBA','NBA',0.56,0.60,0.58,0.58,"
+                     "500,100,'2026-12-29T00:00:00Z','g1','fullgame','AAA',NULL,"
+                     "'https://external-api.demo.kalshi.co/trade-api/v2/markets',"
+                     "1798700000,NULL)")
         if open_trade:
             # an open trade on the same event — a second order must never land
             conn.execute("INSERT INTO trades (id,signal_id,client_order_id,ticker,side,contracts,"

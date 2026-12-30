@@ -32,6 +32,12 @@
       "name": "NCAA men's basketball",
       "season_source": "https://stats.ncaa.org",
       "injuries": "https://stats.ncaa.org"
+    },
+    {
+      "code": "NHL",
+      "name": "NHL (research-only; Tier-B ESPN ingest, no emitting strategy yet)",
+      "season_source": "https://site.api.espn.com (Tier B)",
+      "injuries": "https://www.nhl.com (official feed pending)"
     }
   ],
   "kalshi_categories": [

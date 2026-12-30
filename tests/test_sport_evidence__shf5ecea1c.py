@@ -70,10 +70,9 @@ def test_audit_statuses_and_structures(tmp_path):
     assert golf["status"] == "PARTIAL_SINGLE_LEG_AS_STORED"
     assert golf["series"][0]["structure"] == "SINGLE_LEG_AS_STORED_UNKNOWN"
     assert golf["totals"]["miscategorized_series"] == ["KXPGATOUR"]
-    # #408 deliberate config change (2026-12-30): KXPGATOUR now config-maps to
-    # Golf (see config.py "Golf" block). The stored demo rows still carry the
-    # legacy "Other" category (self-heals on re-ingest), hence the miscategorized
-    # assertion above — but config-map-to-Other is empty by design now.
+    # Integration fix (PR #405 merge, 2026-12-30): the sixth-wave config
+    # mapping KXPGATOUR->Golf landed via arena/145520e3 (#408) after this
+    # lane was written, so KXPGATOUR no longer maps to Other in config.
     assert golf["totals"]["config_mapped_to_other_now"] == []
 
     for empty in ("MMA", "Tennis", "Cricket", "Boxing", "Rugby"):
@@ -92,8 +91,8 @@ def test_overlay_guards_known_traps():
     cfg = Config()
     assert categorize_series("KXGOLD-27JAN01", cfg) == "Commodities"
     assert categorize_series("KXQUICKSETTLE-27JAN01", cfg) == "Other"
-    # already-mapped evidenced prefixes classify today (#408 deliberately
-    # maps KXPGATOUR -> Golf); the comedy/weather traps stay out of sport labels
+    # already-mapped evidenced prefixes classify today (golf included
+    # since the sixth-wave KXPGATOUR->Golf mapping landed via #408)
     assert categorize_series("KXNHLGAME-27JAN01AAA", cfg) == "NHL"
     assert categorize_series("KXT20MATCH-27JAN01AAA", cfg) == "Cricket"
     assert categorize_series("KXPGATOUR-MAST27-BKOE", cfg) == "Golf"

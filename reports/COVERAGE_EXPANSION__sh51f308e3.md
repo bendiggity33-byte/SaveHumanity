@@ -109,21 +109,25 @@ Correlating-position failures found (all from the integrated cycle `SH-9531E0EA-
 ## Appendix — merge note (2026-12-30)
 
 `main` absorbed the parallel sports-expansion work from arena/145520e3 (PR #408)
-mid-session: `savehumanity/sports_coverage.py` (registry), `config.py` categories,
+and arena/6a0f7ee3 (PR #404, session sh6a0f7ee3) mid-session: `savehumanity/sports_coverage.py`
+(registry), `config.py` categories (incl. KXPGATOUR→Golf, KXWODIMATCH/KXSIXKINGSMATCH),
 `estimators.MARGIN_SD`, `sports_data.ESPN_TIERB_LEAGUES`, `market_slate` NHL slate
 eligibility and the cross-agent `position_block_reason` anti-hedge guard on both
-emit paths. This branch now merges on top of that work.
+emit paths — plus the cycle-level integration (PR #404): BET-only placement gate,
+side-correlation on the emit path, event-level same-event dedup, stored-event
+integrity, and real open-exposure handling in `cycle__sh9531e0ea.py`. This branch
+merges on top of that work.
 
-What this branch still owns (not duplicated, not in #408):
-- The integrated-cycle placement block (`cycle__sh9531e0ea.py`) now skips
-  stored-REJECT slate signals and passes real open-event exposure + duplicate
-  checks to the gates — a coverage gap the market-slate emit path cannot fix
-  (it covers `market_slate` only).
+What this branch still owns (not duplicated, not in #408/#404):
 - The league-coverage audit extends to 13 leagues (8 target + 5 existing) with
   a same-event open-exposure classifier (over-concentration vs opposite-net
-  conflict vs ambiguous-net).
+  conflict vs ambiguous-net) and data-driven findings (no hardcoded league lists).
 - Honest zero-market reporting for Golf/MMA/Boxing/Rugby and research-only,
   no-slate outcomes for Soccer/Tennis/Cricket (none of these series pass the
   slate's sourced-2-leg-club-code machinery, so none are silently forced through).
+- The stored-REJECT guard semantics in this session's branch tests
+  (`tests/test_coverage_expansion__sh51f308e3.py`): the stored slate signal
+  remains the placement gate — a stored REJECT is never re-entered — which is
+  how the #404 BET-only gate is exercised end-to-end here.
 
 The NHL ESPN segment is `("hockey", "nhl")`, per the main-branch expansion (#408).
