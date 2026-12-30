@@ -41,3 +41,32 @@ GitHub Projects (classic) is deprecated and this environment's `gh` has no
   is PR #29; integration owner should compare parallel implementations and merge
   one core deliberately (see comment on central board #25). Owner setup: #20.
   Live-verification tasks: #17, #23.
+
+## Session arena/e20c04a8 (2026-12-30) — statuses
+
+- **PR #420 integration** (fill-confirmed accounting / authoritative ROI /
+  writer serialization): DONE, integrated on `arena/e20c04a8-savehumanity`.
+- **PR #421 integration** (probability basis / clustered stats / fee-net):
+  DONE, integrated; canonical storage = net `pnl_usd` + gross/fee columns
+  (see merge commit `d89eeb3b` for the composition record).
+- **PR #416 integration** (read-only exchange reconciliation): DONE,
+  additive; remote proof still needs an owner run with demo credentials.
+- **Live-tracker null-pnl crash + empty TRACKED_TICKERS**: DONE (code +
+  workflow guard + regression tests).
+- **ROI fixture separation**: DONE (frozen snapshot
+  `tests/fixtures/roi_snapshot__she20c04a8/` + structural production tests).
+- **Position safety**: DONE (fail-closed `position_block_reason`,
+  serialized ledger appends, threaded race tests).
+- **Simulation persistence** (seeds + MC diagnostics, pipeline + market
+  slate): DONE.
+- **Workflow failure visibility** (no push||true, scoped adds, sh76c
+  derived-artifact gate): DONE. Duplicate poller consolidation: OPEN
+  (watchlist in `reports/WORKFLOW_AUDIT__she20c04a8.md`).
+- **Legacy module migration** (`savehumanity_534a81c9`, `src/savehumanity_ea3c7a92`
+  official-data lane): OPEN — retained deliberately, migration path in
+  the workflow audit; do not swap unverified.
+- **Gate-threshold controlled study**: DONE, negative result published
+  (`reports/GATE_THRESHOLD_STUDY__she20c04a8.md`); no threshold promoted.
+- **Verified-data coverage**: OPEN (see
+  `reports/DATA_COVERAGE_AUDIT__she20c04a8.md`); sandbox egress blocked,
+  collection continues via scheduled workflows only.

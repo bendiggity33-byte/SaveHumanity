@@ -647,11 +647,11 @@
       "unique_id": "sh-8985439d0367c448"
     },
     {
-      "bytes": 2413,
+      "bytes": 4123,
       "logical_name": "AGENT_COORDINATION.md",
       "path": "AGENT_COORDINATION.md",
-      "sha256": "ec16f9d65ac3a9a935df9fa78433324eaddf38162ddf42f73aa0e9f1262834bd",
-      "unique_id": "sh-ec16f9d65ac3a9a9"
+      "sha256": "eb520d0a8d620d93054a9e4201a35119b19a0232afa18f48c6b6bad23b3d0aa7",
+      "unique_id": "sh-eb520d0a8d620d93"
     },
     {
       "bytes": 10472,
