@@ -6,6 +6,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: write  # only to commit the SANITIZED auth result file (no keys, no balances)
+concurrency:
+  # Session 454d39a0: one group for every DB/report writer. Queue, never cancel,
+  # so a run cannot be killed mid-commit.
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   auth-check:
     runs-on: ubuntu-latest

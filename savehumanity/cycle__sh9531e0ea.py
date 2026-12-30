@@ -567,12 +567,16 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
                 plan = evd["order_plan"]
                 if plan.get("contracts", 0) > 0 and plan.get("limit_cents"):
                     try:
+                        # Session 454d39a0: the DB row (not the candidate dict) must
+                        # say BET before any order reaches the exchange.
+                        from .order_lifecycle import assert_bet_signal, stamp_live_placement
+                        assert_bet_signal(conn, c["signal_id"])
                         resp = client.place_order(
                             ticker=ticker, action="buy", side=evd["side"],
                             count=plan["contracts"],
                             yes_price_cents=plan["limit_cents"], client_order_id=coid)
                         oid = (resp.get("order") or {}).get("order_id", "")
-                        conn.execute(
+                        _cur = conn.execute(
                             """INSERT INTO trades (signal_id, client_order_id, ticker, side,
                                contracts, price_usd, units, strategy_id, category, status,
                                entry_reason, placed_at, kalshi_order_id, source)
@@ -584,6 +588,7 @@ def run_cycle(root: str | Path = ".", *, client=None, execute: bool = True,
                              f"EV=${evd['ev_usd']:.4f}/contract; {evd['sizing']['reason']}; "
                              f"seconds_to_close={seconds_to_close(c.get('close_time'), now_ts)}",
                              now_ts, oid, "kalshi_demo"))
+                        stamp_live_placement(conn, _cur.lastrowid, resp.get("order") or {}, plan["contracts"])
                         conn.commit()
                         summary["orders_placed"] += 1
                     except Exception as exc:  # noqa: BLE001

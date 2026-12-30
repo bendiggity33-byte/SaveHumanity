@@ -109,47 +109,159 @@ def _latest_model_prob(conn, trade) -> float | None:
     return None
 
 
+def _order_snapshot(client, oid: str) -> dict | None:
+    """Fetch one exchange order (read-only). None when unavailable."""
+    if client is None or not oid or not hasattr(client, "get_order"):
+        return None
+    resp = client.get_order(oid) or {}
+    o = resp.get("order") if isinstance(resp, dict) else None
+    return o if isinstance(o, dict) else None
+
+
+def _book_exit_fill(conn, trade_id: int, parsed: dict, *, source: str) -> dict | None:
+    """Book a CONFIRMED exit-sell result against an ``exit_pending`` trade.
+
+    Only a terminal sell order (filled / cancelled / expired) is booked, and
+    only its confirmed fill quantity and reported fill price. A sell whose
+    fill price is unavailable stays pending: no P&L is computed from a guessed
+    price. A cancelled sell with zero fill returns the position to ``executed``
+    (still held). A partial sell books the filled part and keeps the remainder.
+    """
+    from .order_lifecycle import (CANCELLED, EXPIRED, FILLED, log_event)
+    t = conn.execute("SELECT * FROM trades WHERE id=?", (trade_id,)).fetchone()
+    if t is None or str(t["status"] or "") != "exit_pending":
+        return None
+    state = parsed["state"]
+    if state not in (FILLED, CANCELLED, EXPIRED):
+        return None  # still working on the book (accepted / partially filled)
+    sold = float(parsed.get("fill_count") or 0.0)
+    now = time.time()
+    if sold <= 0:
+        conn.execute("UPDATE trades SET status='executed', exit_kalshi_order_id=NULL, "
+                     "exit_reason=?, last_synced_at=? WHERE id=?",
+                     (f"exit sell {parsed.get('status')} with zero fills; position still held",
+                      now, trade_id))
+        log_event(conn, trade_id, "exit_pending", "exit_unfilled", fill_count=0.0, source=source,
+                  detail="exit sell terminal with zero fills", kalshi_order_id=t["exit_kalshi_order_id"], ts=now)
+        append_entry(conn, "exit_unfilled", {"trade_id": trade_id, "ticker": t["ticker"],
+                                             "exit_kalshi_order_id": t["exit_kalshi_order_id"],
+                                             "exchange_status": parsed.get("status")}, ts=now)
+        return {"trade_id": trade_id, "action": "EXIT_UNFILLED", "ticker": t["ticker"]}
+    price = parsed.get("avg_fill_price_usd")
+    if price is None:
+        log_limitation(conn, "exits", f"exit sell for trade {trade_id} filled {sold} but fill price is unreported",
+                       "position stays exit_pending; no realized P&L booked", "check order fill cost fields", status="open")
+        return None
+    entry = float(t["price_usd"] or 0)
+    fee = float(parsed.get("fees_usd") or 0.0)
+    realized_now = round((float(price) - entry) * sold - fee, 2)
+    prior = float(t["realized_partial_usd"] or 0.0)
+    held = float(t["filled_contracts"]) if t["filled_contracts"] is not None else float(t["contracts"] or 0)
+    remaining = round(held - sold, 6)
+    if remaining > 1e-9:
+        conn.execute("UPDATE trades SET status='executed', filled_contracts=?, remaining_contracts=?, "
+                     "realized_partial_usd=?, exit_kalshi_order_id=NULL, exit_reason=?, last_synced_at=? WHERE id=?",
+                     (remaining, remaining, round(prior + realized_now, 2),
+                      f"partial exit sold {sold} @ {price}; {remaining} still held", now, trade_id))
+        to_state = "exit_partial"
+        pnl_closed = None
+    else:
+        total = round(prior + realized_now, 2)
+        conn.execute("UPDATE trades SET status='closed', filled_contracts=0, remaining_contracts=0, "
+                     "realized_partial_usd=?, pnl_usd=?, settled_at=?, last_synced_at=?, "
+                     "exit_reason=COALESCE(exit_reason,'')||? WHERE id=?",
+                     (round(prior + realized_now, 2), total, now, now,
+                      f" [exit confirmed filled {sold} @ {price}, fee {fee}]", trade_id))
+        to_state = "exit_filled"
+        pnl_closed = total
+    log_event(conn, trade_id, "exit_pending", to_state, fill_count=sold, source=source,
+              detail=f"exit fill {sold} @ {price} fee {fee} realized_now {realized_now}",
+              kalshi_order_id=t["exit_kalshi_order_id"], ts=now)
+    rec = {"trade_id": trade_id, "ticker": t["ticker"], "exit_fill": sold, "exit_price": float(price),
+           "entry_price": entry, "fee_usd": fee, "realized_now_usd": realized_now,
+           "pnl_closed_usd": pnl_closed, "remaining_contracts": remaining,
+           "exit_kalshi_order_id": t["exit_kalshi_order_id"], "fill_basis": "exchange_fill"}
+    append_entry(conn, "exit_fill", rec, ts=now)
+    return {"trade_id": trade_id, "action": "EXIT_FILLED" if pnl_closed is not None else "EXIT_PARTIAL",
+            "ticker": t["ticker"], "realized_pnl_usd": pnl_closed, "realized_now_usd": realized_now}
+
+
+def confirm_exit_fills(conn, *, client=None, mode: str = "seed") -> list[dict]:
+    """Poll each ``exit_pending`` sell and book only what the exchange confirms."""
+    if mode != "live" or client is None:
+        return []
+    out = []
+    for t in conn.execute("SELECT * FROM trades WHERE status='exit_pending'").fetchall():
+        try:
+            o = _order_snapshot(client, t["exit_kalshi_order_id"])
+        except Exception as e:  # noqa: BLE001 - one failed read must not stop the cycle
+            log_limitation(conn, "exits", f"exit order read failed for trade {t['id']}: {e}",
+                           "position stays exit_pending; retried next cycle", "check demo API", status="open")
+            continue
+        if o is None:
+            continue
+        from .order_lifecycle import parse_order
+        res = _book_exit_fill(conn, t["id"], parse_order(o), source="exit_poll")
+        if res:
+            out.append(res)
+    conn.commit()
+    return out
+
+
+def _next_exit_coid(conn, trade) -> str:
+    """Deterministic exit client_order_id; a retry gets a new suffix so a
+    cancelled exit id is never reused (Kalshi rejects duplicate ids)."""
+    n = conn.execute("SELECT COUNT(*) FROM order_events WHERE trade_id=? AND to_state='exit_unfilled'",
+                     (trade["id"],)).fetchone()[0]
+    key = f"EXIT|{trade['ticker']}|trade{trade['id']}" + (f"|retry{n}" if n else "")
+    return client_order_id(trade["strategy_id"] or "SH-EXIT", key)
+
+
 def apply_exit(conn, trade, decision: dict, *, current_held_price: float,
                client=None, mode: str = "seed") -> dict | None:
-    """Execute an EXIT decision for one open trade. Idempotent: a trade that
-    is no longer open is a no-op (returns None). Returns the applied record.
+    """Execute an EXIT decision for one open trade. Idempotent.
+
+    Session 454d39a0 (fill-confirmed accounting):
+    * only CONFIRMED filled contracts are sold (``confirmed_fill``); a resting
+      or unfilled order has nothing to sell and is deferred;
+    * in live mode the SELL is only SUBMITTED here (status ``exit_pending``).
+      Realized P&L is booked by :func:`confirm_exit_fills` after the exchange
+      confirms a fill and its price. A submitted sell never closes a position;
+    * non-live (offline) mode has no exchange; the exit is a labelled local
+      simulation and is booked on the simulated quantity (``fill_basis``
+      stays ``synthetic_mock_full_fill`` for mock-source rows).
     """
+    from .order_lifecycle import (EXPIRED, CANCELLED, FILLED, confirmed_fill, fill_basis, log_event, parse_order)
     fresh = conn.execute("SELECT * FROM trades WHERE id=?", (trade["id"],)).fetchone()
     if fresh is None or fresh["status"] not in OPEN_TRADE_STATUSES:
         return None  # already closed/settled — never double-sell
-    # v3 unfilled-order guard (session sh20e0bddf): a 'resting' order is
-    # accepted-but-unfilled on Kalshi — there are no contracts to sell yet.
-    # Blindly SELLing it produced HTTP 403s against the demo account (see
-    # limitations_log, trade 2) and no position change. Defer instead: keep
-    # the trade open, log the deferral, and let refresh_open_order_statuses()
-    # (called each cycle) promote it once the exchange reports a fill.
-    if (fresh["status"] or "") == "resting" and mode == "live" and client is not None:
+    if fresh["status"] == "exit_pending":
+        return None  # a sell is already working; confirm_exit_fills owns it
+    held = confirmed_fill(fresh)
+    if held <= 0:
         append_entry(conn, "exit_deferred_unfilled",
                      {"trade_id": fresh["id"], "ticker": fresh["ticker"],
                       "rule": decision["rule"], "kalshi_order_id": fresh["kalshi_order_id"],
-                      "reason": "order still resting/unfilled; no contracts held to sell"})
+                      "reason": "no confirmed fill; no contracts held to sell"})
         return {"trade_id": fresh["id"], "action": "EXIT_DEFERRED_UNFILLED",
                 "rule": decision["rule"],
-                "reason": "resting order unfilled; sell deferred until a fill is confirmed"}
-    contracts = int(fresh["contracts"] or 0)
+                "reason": "no confirmed fill; sell deferred until a fill is confirmed"}
+    contracts = int(round(held))
     entry = float(fresh["price_usd"] or 0)
-    exit_coid = client_order_id(fresh["strategy_id"] or "SH-EXIT",
-                                f"EXIT|{fresh['ticker']}|trade{fresh['id']}")
-    kalshi_oid = None
-    if mode == "live" and client is not None:
+    held_side = (fresh["side"] or "yes").lower()
+    if mode == "live":
+        if client is None:
+            return {"trade_id": fresh["id"], "action": "EXIT_DEFERRED_UNFILLED",
+                    "rule": decision["rule"], "reason": "live mode without an exchange client"}
+        exit_coid = _next_exit_coid(conn, fresh)
         try:
             # Kalshi quotes price in YES terms: a NO position held at $h has
-            # yes_price = 1 - h. (Passing the held price for a NO side was a
-            # bug: it would sell at the complement price.)
-            held_side = (fresh["side"] or "yes").lower()
+            # yes_price = 1 - h.
             yes_price = current_held_price if held_side == "yes" else 1.0 - current_held_price
-            resp = client.place_order(
-                ticker=fresh["ticker"], action="sell", side=held_side,
-                count=contracts,
-                yes_price_dollars=yes_price,
-                client_order_id=exit_coid)
-            kalshi_oid = (resp.get("order") or {}).get("order_id")
-        except Exception as e:
+            resp = client.place_order(ticker=fresh["ticker"], action="sell", side=held_side,
+                                      count=contracts, yes_price_dollars=yes_price,
+                                      client_order_id=exit_coid)
+        except Exception as e:  # noqa: BLE001
             log_limitation(conn, "exits",
                            f"demo SELL failed for trade {fresh['id']} {fresh['ticker']}: {e}",
                            "position remains OPEN; exit will be retried next cycle",
@@ -157,89 +269,106 @@ def apply_exit(conn, trade, decision: dict, *, current_held_price: float,
                            status="open")
             return {"trade_id": fresh["id"], "action": "EXIT_FAILED", "rule": decision["rule"],
                     "reason": f"sell failed: {e}; trade left open for retry"}
-    # Held-side convention: realized PnL = (exit - entry) * contracts either side.
-    realized = round((current_held_price - entry) * contracts, 2)
+        now = time.time()
+        sell = parse_order((resp or {}).get("order") or {})
+        if not sell["order_id"]:
+            log_limitation(conn, "exits", f"sell for trade {fresh['id']} returned no order id",
+                           "position remains OPEN; no exit recorded", "inspect demo order response", status="open")
+            return {"trade_id": fresh["id"], "action": "EXIT_FAILED", "rule": decision["rule"],
+                    "reason": "sell response carried no order id"}
+        conn.execute(
+            "UPDATE trades SET status='exit_pending', exit_kalshi_order_id=?, exit_client_order_id=?, "
+            "exit_contracts=?, exit_limit_price_usd=?, exit_reason=?, last_synced_at=? WHERE id=?",
+            (sell["order_id"], exit_coid, float(contracts), round(current_held_price, 4),
+             decision["reason"] + f" [exit_coid={exit_coid}]", now, fresh["id"]))
+        log_event(conn, fresh["id"], "executed", "exit_submitted", fill_count=0.0, source="exit_submit",
+                  detail=f"sell {contracts} {held_side} limit {round(current_held_price, 4)}",
+                  kalshi_order_id=sell["order_id"], ts=now)
+        append_entry(conn, "exit_submitted", {
+            "trade_id": fresh["id"], "ticker": fresh["ticker"], "rule": decision["rule"],
+            "limit_price": round(current_held_price, 4), "contracts": contracts,
+            "client_order_id": exit_coid, "kalshi_order_id": sell["order_id"]}, ts=now)
+        conn.commit()
+        result = {"trade_id": fresh["id"], "action": "EXIT_SUBMITTED", "rule": decision["rule"],
+                  "exit_limit_price": round(current_held_price, 4),
+                  "exit_client_order_id": exit_coid, "kalshi_order_id": sell["order_id"]}
+        if sell["state"] in (FILLED, CANCELLED, EXPIRED):
+            booked = _book_exit_fill(conn, fresh["id"], sell, source="exit_submit")
+            conn.commit()
+            if booked:
+                result.update(booked)
+        return result
+    # Offline / non-live: no exchange exists. Labelled local simulation.
+    realized = round((current_held_price - entry) * held, 2)
     now = time.time()
-    conn.execute("UPDATE trades SET status='closed', exit_reason=?, pnl_usd=?, settled_at=? WHERE id=?",
-                 (decision["reason"] + f" [exit_coid={exit_coid}]", realized, now, fresh["id"]))
+    exit_coid = client_order_id(fresh["strategy_id"] or "SH-EXIT",
+                                f"EXIT|{fresh['ticker']}|trade{fresh['id']}")
+    conn.execute("UPDATE trades SET status='closed', exit_reason=?, pnl_usd=?, settled_at=?, "
+                 "realized_partial_usd=COALESCE(realized_partial_usd,0), last_synced_at=? WHERE id=?",
+                 (decision["reason"] + f" [local simulated exit, no exchange order; exit_coid={exit_coid}]",
+                  realized, now, now, fresh["id"]))
     conn.commit()
     append_entry(conn, "exit", {"trade_id": fresh["id"], "ticker": fresh["ticker"],
                                 "rule": decision["rule"], "exit_price": round(current_held_price, 4),
-                                "entry_price": entry, "contracts": contracts,
+                                "entry_price": entry, "contracts": held,
                                 "realized_pnl_usd": realized, "client_order_id": exit_coid,
-                                "kalshi_order_id": kalshi_oid}, ts=now)
+                                "kalshi_order_id": None, "fill_basis": fill_basis(fresh),
+                                "simulated": True}, ts=now)
     return {"trade_id": fresh["id"], "action": "EXIT", "rule": decision["rule"],
             "exit_price": round(current_held_price, 4), "realized_pnl_usd": realized,
-            "exit_client_order_id": exit_coid, "kalshi_order_id": kalshi_oid}
+            "exit_client_order_id": exit_coid, "kalshi_order_id": None, "simulated": True}
 
 
 def refresh_open_order_statuses(conn, *, client=None, mode: str = "seed") -> list[dict]:
-    """Synchronize DB 'resting' orders with the Kalshi DEMO exchange.
+    """Synchronize open trade orders with the Kalshi DEMO exchange.
 
-    Promotes resting orders reported as ``executed`` / ``filled`` to
-    ``status='executed'``, and transitions resting orders reported as
-    ``canceled`` / ``cancelled`` / ``expired`` to ``status='canceled'``
-    with ``pnl_usd=0.0`` and ``outcome='unfilled_canceled'``.
-
-    Explicitly inspects each returned order's ``status`` field so minimal test
-    doubles that ignore the ``status=`` kwarg never misclassify executed
-    orders as canceled. Failures leave DB state untouched and are logged once."""
-    if client is None or mode != "live" or not hasattr(client, "get_orders"):
+    Session 454d39a0: every snapshot is applied through
+    ``order_lifecycle.apply_snapshot`` so the stored fill quantity, normalized
+    state and audit event come from the exchange's fill fields. An order
+    promotes to ``executed`` only when its confirmed fill is > 0. A
+    zero-fill cancel or expiry is recorded as ``unfilled_*`` with no P&L.
+    Orders the exchange does not report are left unchanged (unknown, not
+    cancelled). Read-only with respect to the exchange."""
+    from .order_lifecycle import apply_snapshot, parse_order
+    if client is None or mode != "live":
         return []
+    # Working orders are re-read every cycle. A legacy 'executed' row is read
+    # once (to take its fill fields); after that its fill is stored and final.
+    rows = conn.execute(
+        "SELECT * FROM trades WHERE kalshi_order_id IS NOT NULL AND ("
+        "status IN ('resting','pending','accepted','open','placed','matched') OR "
+        "(status='executed' AND order_state IS NULL))").fetchall()
+    if not rows:
+        return []
+    index = None
+    if not hasattr(client, "get_order"):
+        # List-only clients: one read per status, then match by order id.
+        index = {}
+        try:
+            for st in ("executed", "canceled", "resting"):
+                payload = client.get_orders(status=st) or {}
+                for o in (payload.get("orders") if isinstance(payload, dict) else []) or []:
+                    if isinstance(o, dict) and o.get("order_id"):
+                        index.setdefault(o["order_id"], o)
+        except Exception as e:  # noqa: BLE001 - refresh must never break the cycle
+            log_limitation(conn, "exits", f"order-status refresh failed: {e}",
+                           "trades keep their stored state this cycle", "check demo get_orders", status="open")
+            return []
     changed: list[dict] = []
-    exec_by_id: dict[str, dict] = {}
-    canc_by_id: dict[str, dict] = {}
-    try:
-        payload = client.get_orders(status="executed") or {}
-        for o in (payload.get("orders") if isinstance(payload, dict) else []) or []:
-            if not isinstance(o, dict) or not o.get("order_id"):
-                continue
-            st = str(o.get("status") or "executed").strip().lower()
-            if st in ("executed", "filled"):
-                exec_by_id[o["order_id"]] = o
-            elif st in ("canceled", "cancelled", "expired"):
-                canc_by_id[o["order_id"]] = o
-    except Exception as e:  # noqa: BLE001 - refresh must never break the cycle
-        log_limitation(conn, "exits", f"order-status refresh failed: {e}",
-                       "resting trades keep their DB status this cycle; sells stay deferred",
-                       "check demo get_orders status names in Actions logs", status="open")
-        return []
-
-    try:
-        cpayload = client.get_orders(status="canceled") or {}
-        for o in (cpayload.get("orders") if isinstance(cpayload, dict) else []) or []:
-            if not isinstance(o, dict) or not o.get("order_id"):
-                continue
-            st = str(o.get("status") or "").strip().lower()
-            if st in ("canceled", "cancelled", "expired") and o["order_id"] not in exec_by_id:
-                canc_by_id[o["order_id"]] = o
-    except Exception:
-        pass  # best-effort; executed-promotion above still stands
-
-    if not exec_by_id and not canc_by_id:
-        return []
-
-    now = time.time()
-    for t in conn.execute("SELECT * FROM trades WHERE status='resting' AND kalshi_order_id IS NOT NULL").fetchall():
-        oid = t["kalshi_order_id"]
-        if oid in exec_by_id:
-            conn.execute("UPDATE trades SET status='executed' WHERE id=?", (t["id"],))
-            changed.append({"trade_id": t["id"], "ticker": t["ticker"],
-                            "from": "resting", "to": "executed"})
-        elif oid in canc_by_id:
-            ex_st = str(canc_by_id[oid].get("status") or "canceled").lower()
-            conn.execute(
-                "UPDATE trades SET status='canceled', outcome='unfilled_canceled', "
-                "pnl_usd=0.0, settled_at=?, exit_reason=? WHERE id=?",
-                (now, f"exchange reported {ex_st} while resting/unfilled", t["id"]))
-            changed.append({"trade_id": t["id"], "ticker": t["ticker"],
-                            "from": "resting", "to": "canceled", "exchange_status": ex_st})
+    for t in rows:
+        try:
+            o = index.get(t["kalshi_order_id"]) if index is not None else _order_snapshot(client, t["kalshi_order_id"])
+        except Exception as e:  # noqa: BLE001 - refresh must never break the cycle
+            log_limitation(conn, "exits", f"order read failed for trade {t['id']}: {e}",
+                           "trade keeps its stored state this cycle", "check demo API", status="open")
+            continue
+        if o is None:
+            continue
+        rec = apply_snapshot(conn, t, parse_order(o), source="order_refresh")
+        if rec:
+            changed.append(rec)
     if changed:
         conn.commit()
-        append_entry(conn, "order_status_refresh", {
-            "promoted": [c for c in changed if c["to"] == "executed"],
-            "canceled": [c for c in changed if c["to"] == "canceled"],
-        }, ts=now)
     return changed
 
 
@@ -333,6 +462,12 @@ def evaluate_open_exits(conn, cfg: Config, *, client=None, mode: str = "seed") -
         refresh_open_order_statuses(conn, client=client, mode=mode)
     except Exception:  # noqa: BLE001 - refresh is best-effort; evaluation continues
         pass
+    try:
+        # Book exit sells the exchange has confirmed (session 454d39a0).
+        confirm_exit_fills(conn, client=client, mode=mode)
+    except Exception as e:  # noqa: BLE001 - a poll failure must not stop the cycle
+        log_limitation(conn, "exits", f"exit fill confirmation failed: {e}",
+                       "pending sells keep their state this cycle", "check demo API", status="open")
     open_trades = conn.execute(
         "SELECT * FROM trades WHERE " + open_status_sql(), OPEN_TRADE_STATUSES).fetchall()
     outcomes, holds = [], []

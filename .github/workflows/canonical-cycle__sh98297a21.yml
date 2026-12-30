@@ -53,7 +53,8 @@ jobs:
         run: pip install --no-cache-dir -r requirements.txt
 
       - name: Tests (canonical suite, offline)
-        run: python3 -m pytest tests -q 2>&1 | tail -5
+        # Session 454d39a0: no pipe here. A pipe into tail hides pytest's exit status.
+        run: python3 -m pytest tests -q
 
       - name: Read-only Kalshi DEMO auth check (never trades)
         continue-on-error: true

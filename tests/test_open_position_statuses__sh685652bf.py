@@ -4,10 +4,23 @@ A Kalshi DEMO order answered ``accepted`` was invisible to the rest of the
 system: the exit engine, the settler, the exposure sum and the report counters
 each enumerated only ``('open','resting','filled')`` (+ ``placed_local`` in the
 exiter). Consequence: a live position was never exited on a stop, never settled
-from a verified final, and its cost was excluded from ``_open_exposure`` — so
-the CONCENTRATION and RISK_LIMITS gates under-counted real exposure while the
-position was open. Reproduced by replaying a gated market-slate trade (the
-slate records the raw exchange status) through settlement.
+from a verified final, and its cost was excluded from ``_open_exposure``.
+
+DOCUMENTED SEMANTIC UPDATE (session 454d39a0, 2026-12-30)
+---------------------------------------------------------
+The 2025-12-25 fix was right about *exposure* and wrong about *settlement*: it
+let an ``accepted`` order with ZERO confirmed fills settle at its full requested
+size and book full P&L (committed demo DB: 10 resting trades, 0 fills). The
+rules are now split:
+
+* EXPOSURE: every working or held status still counts (reserved capital is
+  real). ``OPEN_TRADE_STATUSES`` is unchanged for that purpose.
+* SETTLEMENT, EXITS, P&L: only CONFIRMED filled contracts
+  (``order_lifecycle.confirmed_fill``). An accepted/resting order has nothing
+  to settle or sell, so settlement skips it and the exit engine defers it.
+
+Tests below that asserted the old behavior were rewritten to assert the new
+one; the rewritten tests are named for the new rule.
 
 No network, no credentials.
 """
@@ -67,10 +80,23 @@ def test_status_lists_are_disjoint_and_complete():
     assert open_status_sql().count("?") == len(OPEN_TRADE_STATUSES)
 
 
-@pytest.mark.parametrize("status", LIVE_STATUSES)
-def test_accepted_and_siblings_are_settled_and_counted(conn, status):
-    if status == "placed_local":
-        pytest.skip("placed_local = never sent to Kalshi; covered by test_unsent_position_never_settles (issue #109)")
+UNFILLED_LIVE = [s for s in LIVE_STATUSES if s not in ("executed", "filled", "placed_local")]
+
+
+@pytest.mark.parametrize("status", UNFILLED_LIVE)
+def test_unfilled_live_status_counts_as_exposure_but_never_settles(conn, status):
+    """Session 454d39a0: an order the exchange has not filled holds no
+    contracts. It reserves exposure, but settlement must not book P&L on it."""
+    tid = _setup(conn, status)
+    assert _open_exposure(conn, Config()) == pytest.approx(10 * 0.60 / 1000.0), \
+        "an unclosed order must count toward exposure"
+    assert settle_ready_trades(conn) == [], f"unfilled status {status} was settled"
+    row = conn.execute("SELECT status,outcome,pnl_usd FROM trades WHERE id=?", (tid,)).fetchone()
+    assert row["status"] == status and row["pnl_usd"] is None, "no P&L from an unfilled order"
+
+
+@pytest.mark.parametrize("status", ["executed", "filled"])
+def test_confirmed_fill_statuses_are_settled_and_counted(conn, status):
     tid = _setup(conn, status)
     assert _open_exposure(conn, Config()) == pytest.approx(10 * 0.60 / 1000.0), \
         "an unclosed position must count toward exposure before it settles"
@@ -94,22 +120,83 @@ def test_terminal_statuses_are_never_resurrected(conn, status):
     assert evaluate_open_exits(conn, Config(), client=None, mode="live") == []
 
 
-def test_exit_engine_acts_on_an_accepted_position(conn):
-    """Hard stop: held-side price <= 50% of entry must fire even when the
-    exchange only ever answered 'accepted'."""
+class _FakeExchange:
+    """Minimal demo-exchange double: order book by id, scripted responses."""
+
+    def __init__(self):
+        self.orders = {}
+        self.placed = []
+
+    def get_order(self, oid):
+        return {"order": self.orders[oid]}
+
+    def get_orders(self, status="resting", **_):
+        return {"orders": [o for o in self.orders.values() if o["status"] == status]}
+
+    def place_order(self, *, ticker, action, side, count, yes_price_dollars=None,
+                    client_order_id=None, **_):
+        oid = f"SELL-{len(self.placed) + 1}"
+        self.placed.append({"order_id": oid, "action": action, "side": side,
+                            "count": count, "client_order_id": client_order_id})
+        self.orders[oid] = {"order_id": oid, "status": "resting", "initial_count_fp": f"{count}.00",
+                            "fill_count_fp": "0.00", "remaining_count_fp": f"{count}.00"}
+        return {"order": self.orders[oid]}
+
+
+def test_accepted_position_is_deferred_and_never_exited(conn):
+    """Session 454d39a0 (replaces the 2025-12-25 expectation that an accepted
+    position is closed by the exiter). With zero confirmed fills there is
+    nothing to sell: the exit is deferred and the trade stays open, unchanged."""
     tid = _setup(conn, "accepted", gstatus="scheduled", verified=0, yes_ask=0.25)
     out = evaluate_open_exits(conn, Config(), client=None, mode="live")
-    reasons = [o for o in out if o.get("trade_id") == tid]
-    assert reasons, f"accepted position skipped by the exiter: {out}"
-    row = conn.execute("SELECT status,exit_reason FROM trades WHERE id=?", (tid,)).fetchone()
+    actions = [o["action"] for o in out if o.get("trade_id") == tid]
+    assert actions == ["EXIT_DEFERRED_UNFILLED"], f"unfilled position was not deferred: {out}"
+    row = conn.execute("SELECT status,pnl_usd FROM trades WHERE id=?", (tid,)).fetchone()
+    assert row["status"] == "accepted" and row["pnl_usd"] is None
+
+
+def test_filled_position_exit_books_pnl_only_after_sell_fill_is_confirmed(conn):
+    """Hard stop on a confirmed 10-contract fill. The sell is SUBMITTED first
+    (exit_pending, still held, no P&L). P&L is booked only when the exchange
+    confirms the sell fill and its price."""
+    from savehumanity.exits import confirm_exit_fills
+    tid = _setup(conn, "executed", gstatus="scheduled", verified=0, yes_ask=0.25)
+    ex = _FakeExchange()
+    ex.orders["KOID-FIXTURE"] = {"order_id": "KOID-FIXTURE", "status": "executed",
+                                 "initial_count_fp": "10.00", "fill_count_fp": "10.00",
+                                 "remaining_count_fp": "0.00", "taker_fill_cost_dollars": "6.00"}
+    out = evaluate_open_exits(conn, Config(), client=ex, mode="live")
+    assert [o["action"] for o in out if o.get("trade_id") == tid] == ["EXIT_SUBMITTED"]
+    row = conn.execute("SELECT status,pnl_usd,exit_kalshi_order_id,exit_contracts FROM trades WHERE id=?",
+                       (tid,)).fetchone()
+    assert row["status"] == "exit_pending" and row["pnl_usd"] is None, "submitted sell must not book P&L"
+    assert row["exit_kalshi_order_id"] == "SELL-1" and row["exit_contracts"] == 10
+    assert _open_exposure(conn, Config()) > 0, "a pending exit is still held exposure"
+    # Re-evaluating must NOT place a second sell (no duplicate exit orders).
+    evaluate_open_exits(conn, Config(), client=ex, mode="live")
+    assert len(ex.placed) == 1, "duplicate exit sell placed while one is working"
+    # Sell still resting: nothing booked.
+    assert confirm_exit_fills(conn, client=ex, mode="live") == []
+    # Exchange confirms the sell fill at 0.23 with a fee.
+    ex.orders["SELL-1"].update({"status": "executed", "fill_count_fp": "10.00",
+                                "remaining_count_fp": "0.00", "taker_fill_cost_dollars": "2.30",
+                                "taker_fees_dollars": "0.02"})
+    done = confirm_exit_fills(conn, client=ex, mode="live")
+    assert [d["action"] for d in done] == ["EXIT_FILLED"]
+    row = conn.execute("SELECT status,pnl_usd,exit_reason FROM trades WHERE id=?", (tid,)).fetchone()
     assert row["status"] == "closed"
+    assert row["pnl_usd"] == pytest.approx((0.23 - 0.60) * 10 - 0.02)
     assert row["exit_reason"]
 
 
 def test_reports_count_every_live_status(conn):
     _setup(conn, "accepted")
     stats = _trade_stats(conn)
-    assert stats["open"] == 1, "dashboard/report must show the position as open"
+    assert stats["open"] == 1, "dashboard/report must show the working order as open"
+    assert settle_ready_trades(conn) == []
+    assert _trade_stats(conn)["settled"] == 0, "an unfilled order is never reported as settled"
+    conn.execute("UPDATE trades SET status='executed' WHERE id=1")
+    conn.commit()
     settle_ready_trades(conn)
     stats = _trade_stats(conn)
     assert stats["open"] == 0 and stats["settled"] == 1

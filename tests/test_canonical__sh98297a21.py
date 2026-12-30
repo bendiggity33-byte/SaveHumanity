@@ -74,15 +74,18 @@ def test_mock_order_idempotent_on_v2_endpoint():
 def test_no_side_exit_sends_yes_terms_price(tmp_path):
     """Held NO at $0.30 -> YES price $0.70 must be sent (side=bid for sell/no)."""
     conn = connect(tmp_path / "t.db")
-    conn.execute("INSERT INTO trades(id,ticker,side,contracts,price_usd,strategy_id,status) "
-                 "VALUES(1,'T1','no',10,0.30,'SH-STRAT-001-fullgame-dual-estimator-v2','open')")
+    # Session 454d39a0: a held position is a CONFIRMED fill (status 'executed'
+    # with the exchange order id). The original 'open' fixture had no order id.
+    conn.execute("INSERT INTO trades(id,ticker,side,contracts,price_usd,strategy_id,status,kalshi_order_id) "
+                 "VALUES(1,'T1','no',10,0.30,'SH-STRAT-001-fullgame-dual-estimator-v2','executed','oid-no')")
     conn.commit()
     client = _mock_client({"T1": {"ticker": "T1"}})
     dec = evaluate_exit(entry_price=0.30, current_price=0.10, model_prob_now=None, cfg=Config())
     assert dec["action"] == "EXIT"
     out = apply_exit(conn, conn.execute("SELECT * FROM trades WHERE id=1").fetchone(),
                      dec, current_held_price=0.10, client=client, mode="live")
-    assert out["action"] == "EXIT"
+    # Session 454d39a0: a live exit submits the sell; the close waits for a fill.
+    assert out["action"] in ("EXIT_SUBMITTED", "EXIT_FILLED")
     payload = json.loads(client.transport.calls[-1][3].decode())
     assert payload["side"] == "bid"         # sell NO -> bid
     assert payload["price"] == "0.9000"     # YES terms: 1 - 0.10

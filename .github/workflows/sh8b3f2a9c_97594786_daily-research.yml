@@ -9,6 +9,12 @@ on:
     - cron: "0 12 * * *"  # daily 12:00 UTC
 permissions:
   contents: write
+concurrency:
+  # Session 454d39a0: one group for every DB/report writer. Queue, never cancel,
+  # so a run cannot be killed mid-commit.
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   daily:
     runs-on: ubuntu-latest

@@ -779,6 +779,10 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
                                              "contracts": contracts, "limit_price_usd": limit_px,
                                              "cost_usd": plan["cost_usd"], "client_order_id": coid})
         try:
+            # Session 454d39a0 defense in depth: re-read the signal row at send
+            # time. Only a stored BET may reach the exchange.
+            from .order_lifecycle import assert_bet_signal
+            assert_bet_signal(conn, sid)
             order_resp = kalshi_client.place_order(
                 ticker=ticker, action="buy", side=side, count=contracts,
                 yes_price_cents=plan["limit_cents"], client_order_id=coid)
@@ -809,7 +813,7 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
             summary["errors"].append(f"order {ticker}: {e}")
             return
     mkt = conn.execute("SELECT category, league FROM markets WHERE ticker=?", (ticker,)).fetchone()
-    conn.execute("INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,strategy_id,"
+    _cur = conn.execute("INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,strategy_id,"
                  "category,league,status,entry_reason,placed_at,kalshi_order_id,source) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                  (sid, coid, ticker, side, contracts, limit_px, units, strategy_id,
                   mkt["category"] if mkt else categorize_series(ticker, cfg),
@@ -817,6 +821,9 @@ def _emit_signal(conn, cfg, *, game, ticker, strategy_id, side, p_final, market_
                   f"gates {dec['n_pass']}/10; limit {plan['limit_cents']}c x {contracts} = "
                   f"${plan['cost_usd']:.2f} (cap ${plan['stake_cap_usd']:.2f}); {reason}", placed_at, kalshi_oid,
                   "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
+    if mode == "live":
+        from .order_lifecycle import stamp_live_placement
+        stamp_live_placement(conn, _cur.lastrowid, order, contracts)
     conn.commit()
     append_entry(conn, "demo_order", {"ticker": ticker, "contracts": contracts, "price_usd": limit_px,
                                       "cost_usd": plan["cost_usd"],

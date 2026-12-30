@@ -9,7 +9,7 @@ import sqlite3
 import time
 from pathlib import Path
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2  # 2: fill-confirmed lifecycle columns + order_events (454d39a0)
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
@@ -139,6 +139,10 @@ CREATE INDEX IF NOT EXISTS idx_resolutions_result ON market_resolutions(result);
 OPEN_TRADE_STATUSES: tuple[str, ...] = (
     "pending", "accepted", "open", "resting", "matched", "executed",
     "filled", "placed", "placed_local",
+    # Session 454d39a0: a confirmed-filled position whose exit SELL is working
+    # on the book. The position is still held (exposure, settlement) until the
+    # sell fill is confirmed; realized P&L is booked only then.
+    "exit_pending",
 )
 CLOSED_TRADE_STATUSES: tuple[str, ...] = ("closed", "settled", "cancelled", "rejected", "expired")
 
@@ -146,6 +150,33 @@ CLOSED_TRADE_STATUSES: tuple[str, ...] = ("closed", "settled", "cancelled", "rej
 def open_status_sql(column: str = "status") -> str:
     """``status IN (?,?,...)`` for :data:`OPEN_TRADE_STATUSES`."""
     return f"{column} IN ({','.join('?' * len(OPEN_TRADE_STATUSES))})"
+
+
+#: Columns added to ``trades`` by session 454d39a0 (fill-confirmed accounting).
+#: NULL ``filled_contracts`` means "legacy row, fill inferred by
+#: order_lifecycle.confirmed_fill with an explicit fill_basis label".
+TRADE_LIFECYCLE_COLUMNS: tuple[tuple[str, str], ...] = (
+    ("order_state", "TEXT"),
+    ("filled_contracts", "REAL"),
+    ("remaining_contracts", "REAL"),
+    ("avg_fill_price_usd", "REAL"),
+    ("fees_usd", "REAL"),
+    ("fill_basis", "TEXT"),
+    ("exit_kalshi_order_id", "TEXT"),
+    ("exit_client_order_id", "TEXT"),
+    ("exit_contracts", "REAL"),
+    ("exit_limit_price_usd", "REAL"),
+    ("realized_partial_usd", "REAL"),
+    ("last_synced_at", "REAL"),
+)
+
+ORDER_EVENTS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS order_events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, trade_id INTEGER NOT NULL,
+  ts REAL NOT NULL, from_state TEXT, to_state TEXT NOT NULL,
+  fill_count REAL, source TEXT, detail TEXT, kalshi_order_id TEXT);
+CREATE INDEX IF NOT EXISTS idx_order_events_trade ON order_events(trade_id, id);
+"""
 
 
 def _migrate(conn) -> None:
@@ -156,6 +187,25 @@ def _migrate(conn) -> None:
     sim_cols = {r[1] for r in conn.execute("PRAGMA table_info(simulations)")}
     if sim_cols and "estimator_c_home_win" not in sim_cols:
         conn.execute("ALTER TABLE simulations ADD COLUMN estimator_c_home_win REAL")
+    trade_cols = {r[1] for r in conn.execute("PRAGMA table_info(trades)")}
+    if trade_cols:
+        for name, decl in TRADE_LIFECYCLE_COLUMNS:
+            if name not in trade_cols:
+                conn.execute(f"ALTER TABLE trades ADD COLUMN {name} {decl}")
+        conn.executescript(ORDER_EVENTS_SCHEMA)
+        # One settlement per trade, ever (duplicate-settlement guard). Skipped
+        # quietly if a legacy DB already holds duplicates; the audit reports them.
+        try:
+            conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS ux_settlements_trade "
+                         "ON settlements(trade_id) WHERE trade_id IS NOT NULL")
+        except sqlite3.IntegrityError:
+            pass
+        # One trade row per exchange order id (duplicate-order guard).
+        try:
+            conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS ux_trades_kalshi_order "
+                         "ON trades(kalshi_order_id) WHERE kalshi_order_id IS NOT NULL")
+        except sqlite3.IntegrityError:
+            pass
 
 
 def connect(db_path: str | Path) -> sqlite3.Connection:

@@ -6,6 +6,12 @@ on:
     - cron: "11 7 * * *"   # daily after US game windows
 permissions:
   contents: write
+concurrency:
+  # Session 454d39a0: one group for every DB/report writer. Queue, never cancel,
+  # so a run cannot be killed mid-commit.
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   settle:
     runs-on: ubuntu-latest

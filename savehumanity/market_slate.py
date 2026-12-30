@@ -716,6 +716,8 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
     order_resp, status, kalshi_oid = {}, "placed_local", None
     if mode == "live" and kalshi_client is not None:
         try:
+            from .order_lifecycle import assert_bet_signal
+            assert_bet_signal(conn, sid)  # session 454d39a0: stored BET required
             order_resp = kalshi_client.place_order(
                 ticker=leg["ticker"], action="buy", side="yes", count=contracts,
                 yes_price_cents=plan["limit_cents"], client_order_id=coid)
@@ -731,7 +733,7 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
                            "signal logged; no position taken", "retry next cycle", status="open")
             summary["errors"].append(f"market_slate order {leg['ticker']}: {exc}")
             return
-    conn.execute(
+    _cur = conn.execute(
         "INSERT INTO trades(signal_id,client_order_id,ticker,side,contracts,price_usd,units,"
         "strategy_id,category,league,status,entry_reason,placed_at,kalshi_order_id,source) "
         "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
@@ -739,6 +741,9 @@ def emit_signal(conn, cfg: Config, *, game, leg, other, team, opp_team, ratings_
          game["league"], game["league"], status,
          f"gates {dec['n_pass']}/10; {reason}", placed_at, kalshi_oid,
          "kalshi_demo" if mode == "live" else "mock_kalshi_demo"))
+    if mode == "live":
+        from .order_lifecycle import stamp_live_placement
+        stamp_live_placement(conn, _cur.lastrowid, order_resp.get("order") or {}, contracts)
     conn.commit()
     append_entry(conn, "demo_order", {"ticker": leg["ticker"], "contracts": contracts,
                                       "price_usd": ask, "client_order_id": coid,

@@ -3,6 +3,12 @@ on:
   workflow_dispatch:
   schedule: [{cron: "23 */6 * * *"}]  # every 6h rolling slate refresh
 permissions: {contents: write}
+concurrency:
+  # Session 454d39a0: one group for every DB/report writer. Queue, never cancel,
+  # so a run cannot be killed mid-commit.
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest

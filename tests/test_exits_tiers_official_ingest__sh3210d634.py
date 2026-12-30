@@ -90,7 +90,7 @@ def test_exit_hold_and_no_price():
 
 # ---------------------------------------------------------------- exits (applied)
 def _open_trade(conn, tmp_path, *, ticker="KXTEST-1", entry=0.60, contracts=20,
-                side="yes", status="resting", game_id="G1", final_verified=False,
+                side="yes", status="executed", game_id="G1", final_verified=False,
                 market_price=0.60, kind="moneyline", line=None, side_team=None):
     conn.execute(
         "INSERT INTO games(game_id,league,date,away_team,home_team,status,away_score,home_score,source,verified) "
@@ -140,7 +140,10 @@ def test_apply_exit_live_sell_via_mock_and_failure_keeps_open(tmp_path):
     dec = evaluate_exit(entry_price=0.40, current_price=0.72, model_prob_now=0.80, cfg=CFG)
     client = KalshiClient(transport=MockKalshiTransport())
     applied = apply_exit(conn, trade, dec, current_held_price=0.72, client=client, mode="live")
-    assert applied["action"] == "EXIT"
+    # Session 454d39a0: a live exit only SUBMITS the sell (exit_pending). The
+    # position closes and P&L is booked when the sell fill is confirmed.
+    assert applied["action"] == "EXIT_SUBMITTED"
+    assert conn.execute("SELECT status, pnl_usd FROM trades WHERE id=?", (tid,)).fetchone()[0] == "exit_pending"
     sells = [json.loads(b.decode()) for (_m, _u, _h, b) in client.transport.calls if b]
     # CreateOrder V2 (session sh98297a21): legacy action/side body removed by
     # Kalshi June 2026 — sell YES is book side "ask" at a dollar-string price.
@@ -160,7 +163,7 @@ def test_apply_exit_live_sell_via_mock_and_failure_keeps_open(tmp_path):
 def test_evaluate_open_exits_skips_final_verified(tmp_path):
     conn = dbmod.connect(tmp_path / "x.db")
     tid = _open_trade(conn, tmp_path, ticker="KXF-1", entry=0.60, market_price=0.40,
-                      final_verified=True, game_id="GF")
+                      final_verified=True, game_id="GF", status="resting")
     out = evaluate_open_exits(conn, CFG, mode="seed")
     assert out == []
     assert conn.execute("SELECT status FROM trades WHERE id=?", (tid,)).fetchone()[0] == "resting"

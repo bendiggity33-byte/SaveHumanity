@@ -296,7 +296,10 @@ def test_exits_cancels_expired_resting_and_reconciles_readonly(tmp_path):
     by_to = {c["trade_id"]: c["to"] for c in changed}
     assert by_to == {1: "canceled", 2: "executed"}
     row1 = conn.execute("SELECT status, outcome, pnl_usd FROM trades WHERE id=1").fetchone()
-    assert tuple(row1) == ("canceled", "unfilled_canceled", 0.0)
+    # Session 454d39a0: a zero-fill cancel has NO realized P&L. The old
+    # expectation (pnl 0.0) claimed a realized value for an order that never
+    # executed; it is now NULL.
+    assert tuple(row1) == ("canceled", "unfilled_canceled", None)
     conn.close()
 
 
@@ -305,7 +308,7 @@ def test_settlement_reconcile_resolved_markets_and_weather(tmp_path):
     conn.execute(
         "INSERT INTO trades(client_order_id,ticker,side,contracts,price_usd,units,"
         "strategy_id,status,entry_reason,placed_at,kalshi_order_id,source) "
-        "VALUES('sh-w1','KXHIGHNY-26DEC26-T45','yes',10,0.40,0.25,'SH-STRAT-004','resting','wx',1,'oid-w1','kalshi_demo')"
+        "VALUES('sh-w1','KXHIGHNY-26DEC26-T45','yes',10,0.40,0.25,'SH-STRAT-004','executed','wx',1,'oid-w1','kalshi_demo')"
     )
     conn.execute(
         "INSERT INTO market_resolutions(ticker,series_ticker,category,title,result,source,retrieved_at) "

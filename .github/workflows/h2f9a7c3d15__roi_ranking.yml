@@ -61,9 +61,9 @@ jobs:
       - name: Did the last commit drop settlement rows?
         # data/savehumanity.db is one mutable binary file committed by several
         # automation jobs, so an overlapping push can carry a DB without another
-        # job's rows. Append-only tables must never shrink. Non-blocking: we want
-        # this loud in the summary, not to stop the ranking from being published.
-        continue-on-error: true
+        # job's rows. Append-only tables must never shrink. BLOCKING (session
+        # 454d39a0): a shrink is a data-loss event, so the ranking must not be
+        # published from a DB that lost rows.
         run: |
           python scripts/h1d5c3e8a96__db_continuity.py check \
             --against "HEAD~1:data/savehumanity.db" --db data/savehumanity.db \

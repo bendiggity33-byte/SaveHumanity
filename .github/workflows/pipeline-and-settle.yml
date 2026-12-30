@@ -3,6 +3,12 @@ on:
   workflow_dispatch:
   schedule: [{cron: "31 6 * * *"}, {cron: "31 11 * * *"}]  # twice daily; settlement after game days end (ET mornings)
 permissions: {contents: write}
+concurrency:
+  # Session 454d39a0: one group for every DB/report writer. Queue, never cancel,
+  # so a run cannot be killed mid-commit.
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   pipeline:
     runs-on: ubuntu-latest

@@ -85,16 +85,18 @@ def test_planner_skips_resolution_predating_order(tmp_path):
     from savehumanity.resolution_settlement import settle_from_resolutions
 
     conn = dbmod.connect(tmp_path / "plan.db")
-    # placed_at 1798000000 = 2026-12-26T...; resolution ISO before that
+    # placed_at 1798000000 = 2026-12-26T...; resolution ISO before that.
+    # Session 454d39a0: fixtures are 'executed' (confirmed fills). A 'resting'
+    # row is skipped as SKIP_UNFILLED before the predates check runs.
     conn.execute("INSERT INTO trades(id,ticker,side,contracts,price_usd,units,strategy_id,"
                  "status,placed_at,kalshi_order_id,source) VALUES(1,'KXOLD-1','yes',10,0.40,"
-                 "0.25,'S','resting',1798000000,'oid-old','kalshi_demo')")
+                 "0.25,'S','executed',1798000000,'oid-old','kalshi_demo')")
     conn.execute("INSERT INTO trades(id,ticker,side,contracts,price_usd,units,strategy_id,"
                  "status,placed_at,kalshi_order_id,source) VALUES(2,'KXNEW-1','yes',10,0.40,"
-                 "0.25,'S','resting',1798000000,'oid-new','kalshi_demo')")
+                 "0.25,'S','executed',1798000000,'oid-new','kalshi_demo')")
     conn.execute("INSERT INTO trades(id,ticker,side,contracts,price_usd,units,strategy_id,"
                  "status,placed_at,kalshi_order_id,source) VALUES(3,'KXNODATE-1','yes',10,0.40,"
-                 "0.25,'S','resting',1798000000,'oid-nodate','kalshi_demo')")
+                 "0.25,'S','executed',1798000000,'oid-nodate','kalshi_demo')")
     conn.execute("INSERT INTO market_resolutions(ticker,result,settlement_ts,close_time,"
                  "source,retrieved_at) VALUES('KXOLD-1','yes','2026-12-01T00:00:00Z',"
                  "'2026-12-01T00:00:00Z','kalshi_demo',1797000000)")
@@ -111,5 +113,5 @@ def test_planner_skips_resolution_predating_order(tmp_path):
     assert by_id[3] == "SETTLE"  # no evidence ts -> prior behavior preserved
     applied = settle_from_resolutions(conn, dry_run=False, now_ts=1799000000.0)
     assert [s["trade_id"] for s in applied["settled"]] == [2, 3]
-    assert conn.execute("SELECT status FROM trades WHERE id=1").fetchone()[0] == "resting"
+    assert conn.execute("SELECT status FROM trades WHERE id=1").fetchone()[0] == "executed"
     conn.close()

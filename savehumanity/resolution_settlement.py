@@ -26,6 +26,7 @@ import time
 from datetime import datetime, timezone
 
 from .ledger import append_entry
+from .order_lifecycle import confirmed_fill, fill_basis
 from .settlement import was_order_sent
 
 
@@ -57,8 +58,7 @@ def _evidence_epoch(v) -> float | None:
 def _plan_rows(conn, now_ts: float) -> list[dict]:
     from .db import OPEN_TRADE_STATUSES, open_status_sql
     rows = conn.execute(
-        "SELECT t.id, t.ticker, t.side, t.contracts, t.price_usd, t.source, "
-        "t.kalshi_order_id, t.status, t.placed_at, r.result, r.settlement_ts "
+        "SELECT t.*, r.result, r.settlement_ts "
         "FROM trades t JOIN market_resolutions r ON r.ticker = t.ticker "
         "WHERE " + open_status_sql("t.status") + " AND r.result IN ('yes','no')",
         OPEN_TRADE_STATUSES).fetchall()
@@ -79,16 +79,24 @@ def _plan_rows(conn, now_ts: float) -> list[dict]:
                          "action": "SKIP_PREDATES_ORDER",
                          "evidence_ts": ev_ts, "placed_at": placed})
             continue
+        # Session 454d39a0: settle only CONFIRMED filled contracts. An unfilled
+        # (accepted/resting/cancelled-with-zero-fill) order is never settled.
+        contracts = confirmed_fill(t)
+        if contracts <= 0:
+            plan.append({"trade_id": t["id"], "ticker": t["ticker"],
+                         "action": "SKIP_UNFILLED", "db_status": t["status"]})
+            continue
         result = str(t["result"]).lower()
         side = (t["side"] or "yes").lower()
         won = (result == "yes") == (side == "yes")
-        contracts = int(t["contracts"] or 0)
         price = float(t["price_usd"] or 0)
         pnl = ((1.0 - price) * contracts) if won else (-price * contracts)
         plan.append({"trade_id": t["id"], "ticker": t["ticker"], "action": "SETTLE",
                      "result": result, "side": side, "won": won,
                      "outcome": "win" if won else "loss",
                      "pnl_usd": round(pnl, 2),
+                     "confirmed_contracts": contracts,
+                     "fill_basis": fill_basis(t),
                      "settlement_ts": t["settlement_ts"]})
     return plan
 

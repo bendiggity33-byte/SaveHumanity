@@ -106,6 +106,16 @@ def roi_pct(net_pnl: float, cost: float) -> float | None:
     return round(100.0 * net_pnl / cost, 2)
 
 
+def _display_path(p) -> str:
+    """Repo-relative path when inside the repo, else the path as given (tests
+    use temp DBs outside the repo)."""
+    p = Path(p)
+    try:
+        return str(p.relative_to(ROOT)) if p.is_absolute() else str(p)
+    except ValueError:
+        return str(p)
+
+
 def iso_day(ts) -> str:
     if ts is None:
         return "????-??-??"
@@ -213,12 +223,16 @@ def trade_counterfactuals(conn, ctx, sources, base: Config) -> list[dict]:
     out = []
     for t in conn.execute("SELECT * FROM trades ORDER BY id").fetchall():
         t = dict(t)
+        # Session 454d39a0: evidence class of the recorded P&L. Only exchange-
+        # confirmed evidence may enter the ACTUAL headline (see accounting_audit).
+        from .accounting_audit import classify_trade
         row = {"trade_id": t["id"], "ticker": t["ticker"], "side": t["side"],
                "contracts": t["contracts"], "price_usd": t["price_usd"],
                "status": t["status"], "strategy_id": t["strategy_id"],
                "recorded_pnl_usd": t["pnl_usd"],
                "placed_at": t["placed_at"], "placed_day": iso_day(t["placed_at"]),
-               "hold_net_usd": None, "hold_status": "unresolved"}
+               "hold_net_usd": None, "hold_status": "unresolved",
+               "pnl_class": classify_trade(t)["pnl_class"]}
         ref = {"ticker": t["ticker"], "side": t["side"], "ts": t["placed_at"],
                "game_id": signal_game.get(t.get("signal_id"))
                or ctx.get("markets", {}).get(t["ticker"], {}).get("game_id")}
@@ -374,8 +388,13 @@ def compute(db_path: Path, finals_path: Path | None, base: Config | None = None)
         rows, lambda r: r["strategy_id"])]
 
     # recorded demo trades: headline realized numbers
+    from .accounting_audit import ACTUAL_CLASSES
     recorded = [t for t in trades
-                if t["status"] in ("settled", "closed") and t["recorded_pnl_usd"] is not None]
+                if t["status"] in ("settled", "closed") and t["recorded_pnl_usd"] is not None
+                and t.get("pnl_class") in ACTUAL_CLASSES]
+    unconfirmed = [t for t in trades
+                   if t["recorded_pnl_usd"] is not None and t.get("pnl_class") not in ACTUAL_CLASSES]
+    unconfirmed_pnl = round(sum(t["recorded_pnl_usd"] for t in unconfirmed), 2)
     rec_cost = sum((t["contracts"] or 0) * (t["price_usd"] or 0) for t in recorded)
     rec_pnl = sum(t["recorded_pnl_usd"] for t in recorded)
     hold = [t for t in trades if t["hold_net_usd"] is not None]
@@ -391,7 +410,7 @@ def compute(db_path: Path, finals_path: Path | None, base: Config | None = None)
         "ran_at_iso": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "fee_rate_assumed": FEE_RATE,
         "fee_label": "ASSUMED (price*(1-price) per contract); not verified vs live fee schedule",
-        "db_path": str(db_path.relative_to(ROOT)) if db_path.is_absolute() else str(db_path),
+        "db_path": _display_path(db_path),
         "db_sha256": db_sha,
         "finals_path": str(finals_path.relative_to(ROOT)) if finals_path and Path(finals_path).is_absolute() else (str(finals_path) if finals_path else None),
         "finals_sha256": finals_sha,
@@ -402,6 +421,8 @@ def compute(db_path: Path, finals_path: Path | None, base: Config | None = None)
         "wins": wins,
         "headline": {
             "recorded_trades_n": len(recorded),
+            "unconfirmed_recorded_trades_n": len(unconfirmed),
+            "unconfirmed_recorded_pnl_usd": unconfirmed_pnl,
             "recorded_cost_usd": round(rec_cost, 2),
             "recorded_pnl_usd": round(rec_pnl, 2),
             "recorded_roi_pct": roi_pct(rec_pnl, rec_cost),
@@ -521,10 +542,12 @@ def render_markdown(payload: dict) -> str:
     A("")
     sb = h["stored_bet"]
     al = h["all_settled_ladder"]
-    A(f"- **Actual demo trades that are closed with a recorded PnL: "
+    A(f"- **Exchange-CONFIRMED demo trades with realized PnL: "
       f"{h['recorded_trades_n']} trade(s), {_fmt_usd(h['recorded_pnl_usd'])} on "
       f"${h['recorded_cost_usd']:.2f} deployed "
-      f"({_fmt_pct(h['recorded_roi_pct'])} ROI).** This is the only number that is "
+      f"({_fmt_pct(h['recorded_roi_pct'])} ROI).** Excluded as UNCONFIRMED (exit sell "
+      f"never shown filled): {h['unconfirmed_recorded_trades_n']} trade(s), "
+      f"{_fmt_usd(h['unconfirmed_recorded_pnl_usd'])}. This is the only number that is "
       f"literally \"profit\". It is small; it means nothing yet.")
     A(f"- **Hold-to-settlement counterfactual on those same trades: "
       f"{_fmt_plain_usd(h['hold_to_settlement_net_usd'])} net over "

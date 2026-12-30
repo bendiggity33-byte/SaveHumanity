@@ -86,8 +86,12 @@ def test_settle_only_if_sent_blocks_local_only_live_row(tmp_path):
 
 
 def test_sent_live_and_mock_rows_still_settle(tmp_path):
+    # Session 454d39a0: a live row settles only when the exchange confirmed a
+    # fill ('executed'). The original fixture used 'resting' (zero fills) and
+    # asserted a full-size settlement; that is the defect fixed in this session
+    # (see test_resting_unfilled_live_row_never_settles below).
     conn, tid = _settled_trade_fixture(
-        tmp_path, source="kalshi_demo", status="resting", order_id="abc-123")
+        tmp_path, source="kalshi_demo", status="executed", order_id="abc-123")
     out = settle_ready_trades(conn)
     assert [o["outcome"] for o in out] == ["win"]
     conn2, tid2 = _settled_trade_fixture(
@@ -257,3 +261,15 @@ def test_geo_circuit_breaker_in_pipeline_emit(tmp_path):
     assert conn.execute(
         "SELECT COUNT(*) FROM limitations_log WHERE issue LIKE '%geo-restriction%'"
     ).fetchone()[0] == 1
+
+
+def test_resting_unfilled_live_row_never_settles(tmp_path):
+    """Session 454d39a0 regression: an exchange-accepted order with zero
+    confirmed fills must not settle at its requested size, must not book P&L,
+    and must stay open (exposure). Mirrors the 10 resting trades in the
+    committed demo DB that the old settler would have settled."""
+    conn, tid = _settled_trade_fixture(
+        tmp_path, source="kalshi_demo", status="resting", order_id="abc-resting")
+    assert settle_ready_trades(conn) == []
+    row = conn.execute("SELECT status, pnl_usd, outcome FROM trades WHERE id=?", (tid,)).fetchone()
+    assert row["status"] == "resting" and row["pnl_usd"] is None and row["outcome"] is None

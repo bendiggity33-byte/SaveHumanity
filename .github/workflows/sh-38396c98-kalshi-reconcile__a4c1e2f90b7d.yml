@@ -14,6 +14,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  # Session 454d39a0: one group for every DB/report writer. Queue, never cancel,
+  # so a run cannot be killed mid-commit.
+  group: savehumanity-write
+  cancel-in-progress: false
+
 jobs:
   reconcile:
     runs-on: ubuntu-latest
@@ -25,7 +31,8 @@ jobs:
       - name: Install deps
         run: pip install --no-cache-dir -r requirements.txt
       - name: Reconciliation self-tests (offline, no secrets)
-        run: python3 -m pytest sh_38396c98/tests -q 2>&1 | tail -3
+        # Session 454d39a0: no pipe; a pipe into tail hides pytest's exit status.
+        run: python3 -m pytest sh_38396c98/tests -q
       - name: Read-only Kalshi DEMO reconciliation (never trades)
         env:
           KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}

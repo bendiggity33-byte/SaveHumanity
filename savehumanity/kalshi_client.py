@@ -377,8 +377,13 @@ class KalshiClient:
     def get_positions(self) -> dict:
         return self.request("GET", "/portfolio/positions")
 
-    def get_orders(self, *, status="resting") -> dict:
-        return self.request("GET", f"/portfolio/orders?status={status}")
+    def get_orders(self, *, status="resting", cursor=None, limit=None) -> dict:
+        q = f"?status={status}"
+        if limit:
+            q += f"&limit={int(limit)}"
+        if cursor:
+            q += f"&cursor={cursor}"
+        return self.request("GET", f"/portfolio/orders{q}")
 
     # CreateOrder V2 book-side mapping (verified against the official Kalshi
     # API docs, 2026-12-25 session sh98297a21): the legacy
@@ -390,6 +395,16 @@ class KalshiClient:
     # fixed-point string; time_in_force + self_trade_prevention_type required.
     _V2_SIDE = {("buy", "yes"): "bid", ("sell", "no"): "bid",
                 ("buy", "no"): "ask", ("sell", "yes"): "ask"}
+
+    def get_order(self, order_id: str) -> dict:
+        """Single-order read (GET /portfolio/orders/{id}). Read-only; used by
+        the fill-confirmation path (order_lifecycle / exits)."""
+        if not order_id or not str(order_id).strip() or "/" in str(order_id):
+            raise KalshiError("get_order needs a plain order_id")
+        resp = self.request("GET", f"/portfolio/orders/{order_id}")
+        if isinstance(resp, dict) and "order" not in resp and resp.get("order_id"):
+            resp = {"order": resp}
+        return resp
 
     def place_order(self, *, ticker: str, action: str, side: str, count: int,
                     yes_price_cents: int = None, client_order_id: str = None,

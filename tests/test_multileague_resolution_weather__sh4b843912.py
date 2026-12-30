@@ -120,24 +120,26 @@ def test_link_espn_finals_to_slate_games_orientation(tmp_path):
 
 
 # ---------------------------------------------------------------- resolutions
-def _open_trade(conn, tid, ticker, side, contracts=10, price=0.40, oid="oid-1"):
+def _open_trade(conn, tid, ticker, side, contracts=10, price=0.40, oid="oid-1", status="executed"):
+    # Session 454d39a0: default is 'executed' (a CONFIRMED fill). Settlement
+    # never acts on a 'resting' row; see test_resting_order_is_not_settled_by_resolution.
     conn.execute("INSERT INTO trades(id,ticker,side,contracts,price_usd,units,strategy_id,status,placed_at,kalshi_order_id,source) "
-                 "VALUES(?,?,?,?,?,0.25,'SH-STRAT-005-market-slate-neutral-fullgame-v1','resting',1798000000,?,'kalshi_demo')",
-                 (tid, ticker, side, contracts, price, oid))
+                 "VALUES(?,?,?,?,?,0.25,'SH-STRAT-005-market-slate-neutral-fullgame-v1',?,1798000000,?,'kalshi_demo')",
+                 (tid, ticker, side, contracts, price, status, oid))
 
 def test_resolution_settlement_dry_run_then_apply(tmp_path):
     conn = dbmod.connect(tmp_path / "t3.db")
     _open_trade(conn, 1, "KXNBAGAME-A-AAA", "yes", 10, 0.40)
-    _open_trade(conn, 2, "KXNBAGAME-B-BBB", "no", 10, 0.60)
-    _open_trade(conn, 3, "KXNBAGAME-C-CCC", "yes", 10, 0.50, oid=None)
-    conn.execute("UPDATE trades SET status='placed_local', placed_at=NULL WHERE id=3")  # unsent signature
+    _open_trade(conn, 2, "KXNBAGAME-B-BBB", "no", 10, 0.60, oid="oid-2")
+    _open_trade(conn, 3, "KXNBAGAME-C-CCC", "yes", 10, 0.50, oid="oid-3")
+    conn.execute("UPDATE trades SET status='placed_local', placed_at=NULL, kalshi_order_id=NULL WHERE id=3")  # unsent signature
     for tk, res in (("KXNBAGAME-A-AAA", "yes"), ("KXNBAGAME-B-BBB", "no"), ("KXNBAGAME-C-CCC", "yes")):
         conn.execute("INSERT INTO market_resolutions(ticker,result,source,retrieved_at) VALUES(?,?,?,?)",
                      (tk, res, "kalshi_demo", 1798000000))
     conn.commit()
     plan = settle_from_resolutions(conn, dry_run=True, now_ts=1799000000.0)
     assert plan["dry_run"] and len([p for p in plan["planned"] if p["action"] == "SETTLE"]) == 2
-    assert conn.execute("SELECT status FROM trades WHERE id=1").fetchone()[0] == "resting"  # no writes
+    assert conn.execute("SELECT status FROM trades WHERE id=1").fetchone()[0] == "executed"  # no writes
     applied = settle_from_resolutions(conn, dry_run=False, now_ts=1799000000.0)
     assert len(applied["settled"]) == 2
     t1 = conn.execute("SELECT status, outcome, pnl_usd FROM trades WHERE id=1").fetchone()
@@ -178,4 +180,21 @@ def test_refresh_live_weather_with_injected_fetcher(tmp_path):
     assert calls == [(35.68, 139.69, "high", "C")]
     rev = conn.execute("SELECT forecast_value, source FROM weather_revisions WHERE ticker='KXHIGHCRJTT-26DEC26-T11.9'").fetchone()
     assert rev[0] == 13.5 and rev[1] == "Open-Meteo"
+    conn.close()
+
+
+def test_resting_order_is_not_settled_by_resolution(tmp_path):
+    """Session 454d39a0 regression: exchange resolution must not settle an
+    order with zero confirmed fills (it held no contracts to pay out)."""
+    conn = dbmod.connect(tmp_path / "t5.db")
+    _open_trade(conn, 1, "KXNBAGAME-R-RRR", "yes", 10, 0.40, oid="oid-r", status="resting")
+    conn.execute("INSERT INTO market_resolutions(ticker,result,source,retrieved_at) VALUES(?,?,?,?)",
+                 ("KXNBAGAME-R-RRR", "yes", "kalshi_demo", 1798000000))
+    conn.commit()
+    plan = settle_from_resolutions(conn, dry_run=True, now_ts=1799000000.0)
+    assert [p["action"] for p in plan["planned"]] == ["SKIP_UNFILLED"]
+    applied = settle_from_resolutions(conn, dry_run=False, now_ts=1799000000.0)
+    assert applied["settled"] == []
+    row = conn.execute("SELECT status, pnl_usd FROM trades WHERE id=1").fetchone()
+    assert row[0] == "resting" and row[1] is None
     conn.close()

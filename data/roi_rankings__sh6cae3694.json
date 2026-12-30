@@ -2,8 +2,8 @@
   "report": "ROI_ANALYSIS",
   "generator": "savehumanity.roi_rank__sh6cae3694",
   "spec_note": "content-addressed; --check recomputes from the committed databases and compares payload_sha256",
-  "ran_at_epoch": 1798612734.5566664,
-  "ran_at_iso": "2026-12-30T06:38:54Z",
+  "ran_at_epoch": 1798613911.3464537,
+  "ran_at_iso": "2026-12-30T06:58:31Z",
   "fee_rate_assumed": 0.07,
   "fee_label": "ASSUMED (price*(1-price) per contract); not verified vs live fee schedule",
   "db_path": "data/savehumanity.db",
@@ -24,10 +24,12 @@
   "distinct_settled_tickers": 31,
   "wins": 31,
   "headline": {
-    "recorded_trades_n": 5,
-    "recorded_cost_usd": 14.71,
-    "recorded_pnl_usd": 5.95,
-    "recorded_roi_pct": 40.45,
+    "recorded_trades_n": 0,
+    "unconfirmed_recorded_trades_n": 5,
+    "unconfirmed_recorded_pnl_usd": 5.95,
+    "recorded_cost_usd": 0,
+    "recorded_pnl_usd": 0,
+    "recorded_roi_pct": null,
     "hold_to_settlement_n": 12,
     "hold_to_settlement_wins": 5,
     "hold_to_settlement_net_usd": 8.52,
@@ -1744,6 +1746,7 @@
       "placed_day": "2026-12-26",
       "hold_net_usd": -2.67,
       "hold_status": "settled:S1_kalshi_resolution",
+      "pnl_class": "UNCONFIRMED_EXIT_PNL",
       "hold_win": false
     },
     {
@@ -1759,6 +1762,7 @@
       "placed_day": "2026-12-26",
       "hold_net_usd": 3.56,
       "hold_status": "settled:S1_kalshi_resolution",
+      "pnl_class": "UNCONFIRMED_EXIT_PNL",
       "hold_win": true
     },
     {
@@ -1774,6 +1778,7 @@
       "placed_day": "2026-12-26",
       "hold_net_usd": -2.26,
       "hold_status": "settled:S1_kalshi_resolution",
+      "pnl_class": "NO_REALIZED_PNL",
       "hold_win": false
     },
     {
@@ -1789,6 +1794,7 @@
       "placed_day": "2026-12-26",
       "hold_net_usd": -2.63,
       "hold_status": "settled:S1_kalshi_resolution",
+      "pnl_class": "NO_REALIZED_PNL",
       "hold_win": false
     },
     {
@@ -1804,6 +1810,7 @@
       "placed_day": "2026-12-26",
       "hold_net_usd": 3.68,
       "hold_status": "settled:S1_kalshi_resolution",
+      "pnl_class": "NO_REALIZED_PNL",
       "hold_win": true
     },
     {
@@ -1819,6 +1826,7 @@
       "placed_day": "2026-12-26",
       "hold_net_usd": -2.44,
       "hold_status": "settled:S1_kalshi_resolution",
+      "pnl_class": "NO_REALIZED_PNL",
       "hold_win": false
     },
     {
@@ -1834,6 +1842,7 @@
       "placed_day": "2026-12-26",
       "hold_net_usd": 4.44,
       "hold_status": "settled:S1_kalshi_resolution",
+      "pnl_class": "NO_REALIZED_PNL",
       "hold_win": true
     },
     {
@@ -1849,6 +1858,7 @@
       "placed_day": "2026-12-26",
       "hold_net_usd": -2.55,
       "hold_status": "settled:S1_kalshi_resolution",
+      "pnl_class": "NO_REALIZED_PNL",
       "hold_win": false
     },
     {
@@ -1864,6 +1874,7 @@
       "placed_day": "2026-12-26",
       "hold_net_usd": 5.56,
       "hold_status": "settled:S1_kalshi_resolution",
+      "pnl_class": "NO_REALIZED_PNL",
       "hold_win": true
     },
     {
@@ -1879,6 +1890,7 @@
       "placed_day": "2026-12-26",
       "hold_net_usd": -2.44,
       "hold_status": "settled:S1_kalshi_resolution",
+      "pnl_class": "NO_REALIZED_PNL",
       "hold_win": false
     },
     {
@@ -1894,6 +1906,7 @@
       "placed_day": "2026-12-28",
       "hold_net_usd": 8.88,
       "hold_status": "settled:S1_kalshi_resolution",
+      "pnl_class": "UNCONFIRMED_EXIT_PNL",
       "hold_win": true
     },
     {
@@ -1908,7 +1921,8 @@
       "placed_at": 1798441936.361767,
       "placed_day": "2026-12-28",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     },
     {
       "trade_id": 13,
@@ -1922,7 +1936,8 @@
       "placed_at": 1798441936.487619,
       "placed_day": "2026-12-28",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     },
     {
       "trade_id": 14,
@@ -1936,7 +1951,8 @@
       "placed_at": 1798441936.593239,
       "placed_day": "2026-12-28",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     },
     {
       "trade_id": 15,
@@ -1950,7 +1966,8 @@
       "placed_at": 1798441936.7564104,
       "placed_day": "2026-12-28",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     },
     {
       "trade_id": 16,
@@ -1964,7 +1981,8 @@
       "placed_at": 1798441936.8469734,
       "placed_day": "2026-12-28",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     },
     {
       "trade_id": 17,
@@ -1978,7 +1996,8 @@
       "placed_at": 1798441936.951833,
       "placed_day": "2026-12-28",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     },
     {
       "trade_id": 18,
@@ -1992,7 +2011,8 @@
       "placed_at": 1798445218.9804373,
       "placed_day": "2026-12-28",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     },
     {
       "trade_id": 19,
@@ -2006,7 +2026,8 @@
       "placed_at": 1798445218.9804373,
       "placed_day": "2026-12-28",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     },
     {
       "trade_id": 20,
@@ -2020,7 +2041,8 @@
       "placed_at": 1798520734.4328558,
       "placed_day": "2026-12-29",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     },
     {
       "trade_id": 21,
@@ -2034,7 +2056,8 @@
       "placed_at": 1798520734.4328558,
       "placed_day": "2026-12-29",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "UNCONFIRMED_EXIT_PNL"
     },
     {
       "trade_id": 22,
@@ -2048,7 +2071,8 @@
       "placed_at": 1798520734.4328558,
       "placed_day": "2026-12-29",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     },
     {
       "trade_id": 23,
@@ -2062,7 +2086,8 @@
       "placed_at": 1798520734.4328558,
       "placed_day": "2026-12-29",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     },
     {
       "trade_id": 24,
@@ -2077,6 +2102,7 @@
       "placed_day": "2026-12-29",
       "hold_net_usd": -2.61,
       "hold_status": "settled:S1_kalshi_resolution",
+      "pnl_class": "UNCONFIRMED_EXIT_PNL",
       "hold_win": false
     },
     {
@@ -2091,7 +2117,8 @@
       "placed_at": 1798525658.5484848,
       "placed_day": "2026-12-29",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     },
     {
       "trade_id": 26,
@@ -2105,7 +2132,8 @@
       "placed_at": 1798525659.0796502,
       "placed_day": "2026-12-29",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     },
     {
       "trade_id": 27,
@@ -2119,7 +2147,8 @@
       "placed_at": 1798563421.3956718,
       "placed_day": "2026-12-29",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     },
     {
       "trade_id": 28,
@@ -2133,7 +2162,8 @@
       "placed_at": 1798575202.5329392,
       "placed_day": "2026-12-29",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     },
     {
       "trade_id": 29,
@@ -2147,7 +2177,8 @@
       "placed_at": 1798597059.2264137,
       "placed_day": "2026-12-30",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     },
     {
       "trade_id": 30,
@@ -2161,7 +2192,8 @@
       "placed_at": 1798597059.2264137,
       "placed_day": "2026-12-30",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     },
     {
       "trade_id": 31,
@@ -2175,7 +2207,8 @@
       "placed_at": 1798597059.2264137,
       "placed_day": "2026-12-30",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     },
     {
       "trade_id": 32,
@@ -2189,8 +2222,9 @@
       "placed_at": 1798597059.2264137,
       "placed_day": "2026-12-30",
       "hold_net_usd": null,
-      "hold_status": "unresolved_no_evidence"
+      "hold_status": "unresolved_no_evidence",
+      "pnl_class": "NO_REALIZED_PNL"
     }
   ],
-  "payload_sha256": "769524af201affa8551b81f9a0cca6775748219512b2427e61a699288b93207e"
+  "payload_sha256": "8dbf996262f4174188775f46e4f543224e4af405f04f9b7f20d36195de738f9c"
 }

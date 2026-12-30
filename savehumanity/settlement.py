@@ -7,6 +7,7 @@ from __future__ import annotations
 import time
 
 from .ledger import append_entry
+from .order_lifecycle import confirmed_fill, fill_basis
 
 
 def was_order_sent(trade) -> bool:
@@ -59,6 +60,11 @@ def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
                                "trade excluded from settlement/P&L until a sent order exists",
                                "investigate pipeline insert path; live rows must carry kalshi_order_id", status="open")
             continue
+        # Fill-confirmed quantity only (session 454d39a0). A resting/unfilled
+        # order holds no contracts, so it cannot settle or book P&L.
+        qty = confirmed_fill(t)
+        if qty <= 0:
+            continue
         game_id = t["m_game_id"]
         if not game_id and t["signal_id"]:
             s = conn.execute("SELECT game_id FROM signals WHERE id=?", (t["signal_id"],)).fetchone()
@@ -73,9 +79,9 @@ def settle_ready_trades(conn, *, now_ts: float | None = None) -> list[dict]:
         won = _side_won(t, g, conn=conn)
         if won is None:
             continue
-        contracts = int(t["contracts"] or 0)
+        contracts = qty
         price = float(t["price_usd"] or 0)
-        # payout: $1/contract if won; cost basis = price*contracts
+        # payout: $1/contract if won; cost basis = price*confirmed contracts
         pnl = ((1.0 - price) * contracts) if won else (-price * contracts)
         outcome = "win" if won else "loss"
         conn.execute("UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, "
@@ -199,7 +205,11 @@ def reconcile_resolved_markets(conn, *, settle_weather: bool = False,
         won = (side == res)
         contracts = int(t["contracts"] or 0)
         price = float(t["price_usd"] or 0.0)
+        # Counterfactual: as if the REQUESTED size had filled. Labelled as such.
         cf_pnl = round(((1.0 - price) * contracts) if won else (-price * contracts), 2)
+        held = confirmed_fill(t)
+        # Realized P&L on the CONFIRMED quantity (0 for unfilled orders).
+        real_pnl = round(((1.0 - price) * held) if won else (-price * held), 2)
         wx_eval = None
         is_wx = str(t["ticker"] or "").upper().startswith(("KXHIGH", "KXLOW", "KXRAIN"))
         if is_wx:
@@ -209,29 +219,32 @@ def reconcile_resolved_markets(conn, *, settle_weather: bool = False,
             "side": side, "contracts": contracts, "price_usd": price,
             "market_result": res, "would_win": won,
             "counterfactual_pnl_usd": cf_pnl, "db_pnl_usd": t["pnl_usd"],
+            "confirmed_contracts": held, "fill_basis": fill_basis(t),
+            "confirmed_pnl_usd": real_pnl,
             "weather_actual": wx_eval,
         }
         trade_audits.append(rec)
 
         if (settle_weather and is_wx and t["status"] in OPEN_TRADE_STATUSES
-                and was_order_sent(t) and wx_eval is not None):
+                and was_order_sent(t) and wx_eval is not None and held > 0):
             wx_res = "yes" if wx_eval["outcome_yes"] else "no"
             if wx_res == res:
                 outcome = "win" if won else "loss"
                 conn.execute(
                     "UPDATE trades SET status='settled', settled_at=?, outcome=?, pnl_usd=?, exit_reason=? WHERE id=?",
-                    (now_ts, outcome, cf_pnl,
+                    (now_ts, outcome, real_pnl,
                      f"settled from Kalshi resolution={res} + Tier-A weather actual={wx_eval['actual_value']} ({wx_eval['actual_source']})",
                      t["id"]))
                 conn.execute(
                     "INSERT INTO settlements(trade_id,game_id,settled_at,verified_source,outcome,pnl_usd) VALUES(?,?,?,?,?,?)",
-                    (t["id"], None, now_ts, f"kalshi+{wx_eval['actual_source']}", outcome, cf_pnl))
+                    (t["id"], None, now_ts, f"kalshi+{wx_eval['actual_source']}", outcome, real_pnl))
                 append_entry(conn, "weather_settlement", {
                     "trade_id": t["id"], "ticker": t["ticker"], "outcome": outcome,
-                    "pnl_usd": cf_pnl, "actual_value": wx_eval["actual_value"],
+                    "pnl_usd": real_pnl, "actual_value": wx_eval["actual_value"],
+                    "confirmed_contracts": held,
                 }, ts=now_ts)
                 weather_settled.append({"trade_id": t["id"], "ticker": t["ticker"],
-                                        "outcome": outcome, "pnl_usd": cf_pnl})
+                                        "outcome": outcome, "pnl_usd": real_pnl})
 
     if weather_settled:
         conn.commit()
