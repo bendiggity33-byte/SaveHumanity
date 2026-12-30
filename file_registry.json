@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2896,
+  "count": 2899,
   "files": [
     {
       "bytes": 576,
@@ -11875,6 +11875,13 @@
       "unique_id": "sh-b81f2aaddd8b8b98"
     },
     {
+      "bytes": 3727,
+      "logical_name": "reports/DATA_COVERAGE_AUDIT__she20c04a8.md",
+      "path": "reports/DATA_COVERAGE_AUDIT__she20c04a8.md",
+      "sha256": "0fbe2d686c2708ab52164ae0efd87a38fa34993c25fe227b4e38c0162bb42c50",
+      "unique_id": "sh-0fbe2d686c2708ab"
+    },
+    {
       "bytes": 10115,
       "logical_name": "reports/GATE_SWEEP_AND_SETTLEMENT_AUDIT__shf7b3867f.md",
       "path": "reports/GATE_SWEEP_AND_SETTLEMENT_AUDIT__shf7b3867f.md",
@@ -11887,6 +11894,13 @@
       "path": "reports/GATE_SWEEP_LEADERBOARD__sh_a46ec4f9.md",
       "sha256": "3342eac46ac73ab031f1e21832030678d95f04499b1d1f96ad85ab7b804f9a99",
       "unique_id": "sh-3342eac46ac73ab0"
+    },
+    {
+      "bytes": 3973,
+      "logical_name": "reports/GATE_THRESHOLD_STUDY__she20c04a8.md",
+      "path": "reports/GATE_THRESHOLD_STUDY__she20c04a8.md",
+      "sha256": "1d13a47053e4b645bb463093de0053eb86331f9a10f4312df03857be9b658af6",
+      "unique_id": "sh-1d13a47053e4b645"
     },
     {
       "bytes": 5990,
@@ -15324,6 +15338,13 @@
       "path": "scripts/gate_sweep_leaderboard__sh_a46ec4f9.py",
       "sha256": "d96c14e50dbdf8f9209c51bf15175a5356ec1a80b9f03604ffee07569c20c814",
       "unique_id": "sh-d96c14e50dbdf8f9"
+    },
+    {
+      "bytes": 15998,
+      "logical_name": "scripts/gate_threshold_study__she20c04a8.py",
+      "path": "scripts/gate_threshold_study__she20c04a8.py",
+      "sha256": "7740aff8136e04a6e83b7e74ff9f2525a6309f1adf405e4811c24560a0e4776f",
+      "unique_id": "sh-7740aff8136e04a6"
     },
     {
       "bytes": 3373,
