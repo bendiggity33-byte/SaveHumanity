@@ -442,25 +442,34 @@ def block_reason_for_new_trade(open_trades: Iterable[Mapping], *, ticker: str,
 
 
 def position_block_reason(conn, ticker: str, side: str = "yes") -> str | None:
-    """DB wrapper for block_reason_for_new_trade (SELECT-only; no writes)."""
+    """DB wrapper for block_reason_for_new_trade (SELECT-only; no writes).
+
+    FAIL CLOSED (2026-12-30 safety fix): any database error — missing
+    tables, closed connection, unreadable schema — returns a block reason,
+    never None. Previously a trades-read exception returned None ("callers
+    keep their own guards"), i.e. the cross-agent duplicate/opposing
+    position guard silently opened exactly when the DB was broken.
+    """
     from .db import OPEN_TRADE_STATUSES, open_status_sql
     event = event_base_for_ticker(ticker)
     # Resolve via markets first (canonical event_ticker), fall back to the
     # ticker-derived base so trades placed by other paths still correlate.
-    mk = None
     try:
         mk = conn.execute("SELECT event_ticker FROM markets WHERE ticker=?",
                           (ticker,)).fetchone()
-    except Exception:
-        mk = None
-    event_ticker = (mk["event_ticker"] if mk else None) or event
+        mk_event = mk[0] if mk is not None else None
+    except Exception as e:
+        return (f"position-protection check FAILED CLOSED: markets lookup "
+                f"error ({e}); new {side} order on {ticker} refused")
+    event_ticker = mk_event or event
     sql = ("SELECT t.id, t.ticker, t.side, t.status, t.strategy_id, "
            "m.event_ticker FROM trades t LEFT JOIN markets m "
            "ON m.ticker = t.ticker WHERE " + open_status_sql(column="t.status"))
     try:
         rows = [dict(r) for r in conn.execute(sql, OPEN_TRADE_STATUSES).fetchall()]
-    except Exception:
-        return None  # no trades table readable: callers keep their own guards
+    except Exception as e:
+        return (f"position-protection check FAILED CLOSED: open-trades read "
+                f"error ({e}); new {side} order on {ticker} refused")
     return block_reason_for_new_trade(rows, ticker=ticker, side=side,
                                       event_ticker=event_ticker)
 

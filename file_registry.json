@@ -1,6 +1,6 @@
 {
   "collisions": [],
-  "count": 2893,
+  "count": 2894,
   "files": [
     {
       "bytes": 576,
@@ -14668,11 +14668,11 @@
       "unique_id": "sh-2dd7b29dc04e8c73"
     },
     {
-      "bytes": 19581,
+      "bytes": 19844,
       "logical_name": "savehumanity/db.py",
       "path": "savehumanity/db.py",
-      "sha256": "0fcc9754ec91778b68c1c20dc0412a5db3655b19332d5d14804876ee8cec7937",
-      "unique_id": "sh-0fcc9754ec91778b"
+      "sha256": "dd04459015b55526c2fd0c5fd14a47293219038da6b82bd4220df6ea2bf0abec",
+      "unique_id": "sh-dd04459015b55526"
     },
     {
       "bytes": 31629,
@@ -14815,11 +14815,11 @@
       "unique_id": "sh-7bd18bd3865a8e49"
     },
     {
-      "bytes": 5044,
+      "bytes": 5826,
       "logical_name": "savehumanity/ledger.py",
       "path": "savehumanity/ledger.py",
-      "sha256": "2f7fc37c4dd378124d618b6249a53887dd6a1eedd5aa6ccb751581ddc889fb54",
-      "unique_id": "sh-2f7fc37c4dd37812"
+      "sha256": "910304e9482476c03f22e56517a5c1ec3cba2e30b7dd6e2421ad1ff27de13856",
+      "unique_id": "sh-910304e9482476c0"
     },
     {
       "bytes": 42698,
@@ -15025,11 +15025,11 @@
       "unique_id": "sh-886440fbe2bf0887"
     },
     {
-      "bytes": 29584,
+      "bytes": 30168,
       "logical_name": "savehumanity/sports_coverage.py",
       "path": "savehumanity/sports_coverage.py",
-      "sha256": "39b69754e22e2af2ace06564f0dab2516aa13a432798f8b011730e84b107e7e7",
-      "unique_id": "sh-39b69754e22e2af2"
+      "sha256": "e7c0f19d08497eaf03fe2badef3d377766ebfc08e74c8f01a84d6e7ec303b0bc",
+      "unique_id": "sh-e7c0f19d08497eaf"
     },
     {
       "bytes": 66605,
@@ -19797,6 +19797,13 @@
       "path": "tests/test_position_audit__sh6a0f7ee3.py",
       "sha256": "c27f2173781d3f732bf89b8220301e634c6c2fa27435ef895d43d78fd98b0b24",
       "unique_id": "sh-c27f2173781d3f73"
+    },
+    {
+      "bytes": 6961,
+      "logical_name": "tests/test_position_safety_failclosed__she20c04a8.py",
+      "path": "tests/test_position_safety_failclosed__she20c04a8.py",
+      "sha256": "98228b64552d24f8dd2bdaed2f15ed3087874db5da3549edad5a055d4d2d4a05",
+      "unique_id": "sh-98228b64552d24f8"
     },
     {
       "bytes": 8489,

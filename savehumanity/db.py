@@ -311,6 +311,10 @@ def checkpoint_db(db_path: str | Path, dest_path: str | Path) -> dict:
 def connect(db_path: str | Path) -> sqlite3.Connection:
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
+    # Concurrent writers (parallel agents/workflows) must WAIT briefly for
+    # the write lock instead of failing instantly with SQLITE_BUSY; the
+    # ledger append path relies on this together with BEGIN IMMEDIATE.
+    conn.execute("PRAGMA busy_timeout=5000")
     conn.executescript(SCHEMA)
     _migrate(conn)
     conn.execute("INSERT OR REPLACE INTO meta(key,value) VALUES('schema_version',?)",
