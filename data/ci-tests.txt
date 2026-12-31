@@ -19,7 +19,7 @@
 ........................................................................ [ 65%]
 ........................................................................ [ 68%]
 ........................................................................ [ 72%]
-........................................................................ [ 75%]
+.......................................................FF............... [ 75%]
 ........................................................................ [ 79%]
 .............................................................x.......... [ 82%]
 ........................................................................ [ 86%]
@@ -29,6 +29,39 @@
 ......................................................................FF [ 99%]
 ....                                                                     [100%]
 =================================== FAILURES ===================================
+__________ ProductionArtifactConsistency.test_check_entrypoint_passes __________
+
+self = <test_roi_rank__sh6cae3694.ProductionArtifactConsistency testMethod=test_check_entrypoint_passes>
+
+    def test_check_entrypoint_passes(self):
+        rc = roi_rank.main(["--check"])
+>       self.assertEqual(rc, 0)
+E       AssertionError: 1 != 0
+
+tests/test_roi_rank__sh6cae3694.py:244: AssertionError
+----------------------------- Captured stdout call -----------------------------
+db sha256    : c6c21b193307f383db7316a7da8ad38064af914a9eb2e045e57ae1a91fd193cf
+finals sha256: e1cb0acce41abdd32110249cda5d824c43b97ffa26fcb9650c70b9db7c5e4548
+payload sha256 (numbers only): 85730690956a24d8e899f755b893c30e5a2a67dad29b50ddfe6e88532caed3e7
+REPRODUCE FAILED:
+  - payload sha256 mismatch: committed d1f8b4e6b31cd84085ee7d172e3b5dc57e2d8ff46acd25f373d6215354e099ae != recomputed 85730690956a24d8e899f755b893c30e5a2a67dad29b50ddfe6e88532caed3e7
+  - Markdown mismatch: /home/runner/work/SaveHumanity/SaveHumanity/reports/ROI_ANALYSIS.md
+Regenerate with `python3 -m savehumanity.roi_rank__sh6cae3694` and commit the refreshed artifacts in the same change.
+____ ProductionArtifactConsistency.test_committed_artifacts_match_recompute ____
+
+self = <test_roi_rank__sh6cae3694.ProductionArtifactConsistency testMethod=test_committed_artifacts_match_recompute>
+
+    def test_committed_artifacts_match_recompute(self):
+>       self.assertEqual(self.committed["payload_sha256"],
+                         self.payload["payload_sha256"],
+                         "DB or code drift — run `python3 -m savehumanity.roi_rank__sh6cae3694` "
+                         "and commit the regenerated artifacts in the same change.")
+E       AssertionError: 'd1f8b4e6b31cd84085ee7d172e3b5dc57e2d8ff46acd25f373d6215354e099ae' != '85730690956a24d8e899f755b893c30e5a2a67dad29b50ddfe6e88532caed3e7'
+E       - d1f8b4e6b31cd84085ee7d172e3b5dc57e2d8ff46acd25f373d6215354e099ae
+E       + 85730690956a24d8e899f755b893c30e5a2a67dad29b50ddfe6e88532caed3e7
+E        : DB or code drift — run `python3 -m savehumanity.roi_rank__sh6cae3694` and commit the regenerated artifacts in the same change.
+
+tests/test_roi_rank__sh6cae3694.py:237: AssertionError
 ________________________ test_post_to_read_host_refused ________________________
 
     def test_post_to_read_host_refused():
@@ -164,6 +197,11 @@ E       ModuleNotFoundError: No module named 'websockets'
 
 tests/test_ws_tracker_ad912669__1afeb983e02f.py:130: ModuleNotFoundError
 =========================== short test summary info ============================
+FAILED tests/test_roi_rank__sh6cae3694.py::ProductionArtifactConsistency::test_check_entrypoint_passes - AssertionError: 1 != 0
+FAILED tests/test_roi_rank__sh6cae3694.py::ProductionArtifactConsistency::test_committed_artifacts_match_recompute - AssertionError: 'd1f8b4e6b31cd84085ee7d172e3b5dc57e2d8ff46acd25f373d6215354e099ae' != '85730690956a24d8e899f755b893c30e5a2a67dad29b50ddfe6e88532caed3e7'
+- d1f8b4e6b31cd84085ee7d172e3b5dc57e2d8ff46acd25f373d6215354e099ae
++ 85730690956a24d8e899f755b893c30e5a2a67dad29b50ddfe6e88532caed3e7
+ : DB or code drift — run `python3 -m savehumanity.roi_rank__sh6cae3694` and commit the regenerated artifacts in the same change.
 FAILED tests/test_src_read_routing__sh73ffd36c.py::test_post_to_read_host_refused - RuntimeError: requests library required for live demo calls
 FAILED tests/test_ws_tracker_ad912669__1afeb983e02f.py::test_stream_captures_raw_frames_and_persists_them - ModuleNotFoundError: No module named 'websockets'
 FAILED tests/test_ws_tracker_ad912669__1afeb983e02f.py::test_sequence_gap_is_flagged_without_dropping_the_frame - ModuleNotFoundError: No module named 'websockets'
