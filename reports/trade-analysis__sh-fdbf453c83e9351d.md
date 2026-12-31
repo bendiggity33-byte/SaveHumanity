@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
-_Generated 2026-12-31T03:14:44.326365+00:00 by the autonomous cycle (engine.run_cycle). Data provenance: **Live ingest partially succeeded — see §10 ingest log; un-fetched inputs remain sample-labelled.**. Kalshi DEMO only — no real-money orders._
+_Generated 2026-12-31T04:19:39.556435+00:00 by the autonomous cycle (engine.run_cycle). Data provenance: **Live ingest partially succeeded — see §10 ingest log; un-fetched inputs remain sample-labelled.**. Kalshi DEMO only — no real-money orders._
 
 ## 1. Headline result
 
@@ -38,13 +38,13 @@ _No settled demo trades yet in this cycle — rankings populate after official f
 
 | gate | passed | evidence |
 |---|---|---|
-| 1_freshness | False | data age 134.2h (limit 30.0h) |
+| 1_freshness | False | data age 135.3h (limit 30.0h) |
 | 2_provenance_official | True | source=sample (url=https://stats.nba.com/stats/leaguedashteamstats (SAMPLE — live Actions re-reads traditional/opponent/advanced pages)) — PAPER SAMPLE MODE: recorded as a paper trade, live demo order suppressed |
 | 3_simulation_edge | True | backed-side anchored p=0.559 vs price=0.440 -> edge +0.119 (min 0.05) |
 | 4_estimator_agreement | False | |pA-pB|=0.157 (max 0.12); disagreement is the headline confidence signal |
 | 5_luck_band | True | home luck z=+0.80 (band ±1.5); refusing to lean on a team outside the noise band |
 | 6_market_anchor | True | |anchored-blend|=0.051 (tol 0.15); blend=0.610 anchored=0.559 |
-| 7_injury_certainty | False | max key-player minutes impact=0.40 (cap 0.25); injury report revised 135.7h ago |
+| 7_injury_certainty | False | max key-player minutes impact=0.40 (cap 0.25); injury report revised 136.8h ago |
 | 9_correlation | True | single-leg market: no parlay correlation to price |
 | 8_rest_travel | False | 3rd game in 4 days on one side; travel 4176km > 2500km |
 | 10_risk_liquidity | True | spread=2.0c backed-side price=0.44 no duplicate |
@@ -61,13 +61,13 @@ _No settled demo trades yet in this cycle — rankings populate after official f
 
 | gate | passed | evidence |
 |---|---|---|
-| 1_freshness | False | data age 134.2h (limit 30.0h) |
+| 1_freshness | False | data age 135.3h (limit 30.0h) |
 | 2_provenance_official | True | source=sample (url=https://stats.nba.com/stats/leaguedashteamstats (SAMPLE)) — PAPER SAMPLE MODE: recorded as a paper trade, live demo order suppressed |
 | 3_simulation_edge | True | backed-side anchored p=0.586 vs price=0.530 -> edge +0.056 (min 0.05) |
 | 4_estimator_agreement | True | |pA-pB|=0.074 (max 0.12); disagreement is the headline confidence signal |
 | 5_luck_band | True | away luck z=+0.18 (band ±1.5); refusing to lean on a team outside the noise band |
 | 6_market_anchor | True | |anchored-blend|=0.024 (tol 0.15); blend=0.390 anchored=0.414 |
-| 7_injury_certainty | False | max key-player minutes impact=1.00 (cap 0.25); injury report revised 135.7h ago |
+| 7_injury_certainty | False | max key-player minutes impact=1.00 (cap 0.25); injury report revised 136.8h ago |
 | 9_correlation | True | single-leg market: no parlay correlation to price |
 | 8_rest_travel | True | rest home=3d away=2d; max travel 1521km |
 | 10_risk_liquidity | False | duplicate open position on KXNBGAME-26DEC25GSWDEN-GSW — order blocked |
@@ -84,13 +84,13 @@ _No settled demo trades yet in this cycle — rankings populate after official f
 
 | gate | passed | evidence |
 |---|---|---|
-| 1_freshness | False | data age 134.2h (limit 30.0h) |
+| 1_freshness | False | data age 135.3h (limit 30.0h) |
 | 2_provenance_official | True | source=sample (url=https://stats.nba.com/stats/leaguedashteamstats (SAMPLE)) — PAPER SAMPLE MODE: recorded as a paper trade, live demo order suppressed |
 | 3_simulation_edge | False | backed-side anchored p=0.557 vs price=0.520 -> edge +0.037 (min 0.05) |
 | 4_estimator_agreement | True | |pA-pB|=0.020 (max 0.12); disagreement is the headline confidence signal |
 | 5_luck_band | True | home luck z=-0.07 (band ±1.5); refusing to lean on a team outside the noise band |
 | 6_market_anchor | True | |anchored-blend|=0.016 (tol 0.15); blend=0.573 anchored=0.557 |
-| 7_injury_certainty | False | max key-player minutes impact=0.00 (cap 0.25); injury report revised 135.7h ago |
+| 7_injury_certainty | False | max key-player minutes impact=0.00 (cap 0.25); injury report revised 136.8h ago |
 | 9_correlation | True | single-leg market: no parlay correlation to price |
 | 8_rest_travel | True | rest home=3d away=2d; max travel 1760km |
 | 10_risk_liquidity | False | duplicate open position on KXNBGAME-26DEC25NYKMIA-NYK — order blocked |
@@ -106,13 +106,13 @@ _No settled demo trades yet in this cycle — rankings populate after official f
 
 | gate | passed | evidence |
 |---|---|---|
-| 1_freshness | False | data age 134.2h (limit 30.0h) |
+| 1_freshness | False | data age 135.3h (limit 30.0h) |
 | 2_provenance_official | True | source=sample (url=SAMPLE (live: official NFL schedule/stats feeds in Actions)) — PAPER SAMPLE MODE: recorded as a paper trade, live demo order suppressed |
 | 3_simulation_edge | True | backed-side anchored p=0.447 vs price=0.390 -> edge +0.057 (min 0.05) |
 | 4_estimator_agreement | True | |pA-pB|=0.035 (max 0.12); disagreement is the headline confidence signal |
 | 5_luck_band | True | home luck z=+0.27 (band ±1.5); refusing to lean on a team outside the noise band |
 | 6_market_anchor | True | |anchored-blend|=0.024 (tol 0.15); blend=0.529 anchored=0.553 |
-| 7_injury_certainty | False | max key-player minutes impact=0.00 (cap 0.25); injury report revised 135.7h ago |
+| 7_injury_certainty | False | max key-player minutes impact=0.00 (cap 0.25); injury report revised 136.8h ago |
 | 9_correlation | True | single-leg market: no parlay correlation to price |
 | 8_rest_travel | True | rest home=3d away=3d; max travel 1380km |
 | 10_risk_liquidity | False | duplicate open position on KXNFLGAME-26DEC25KCBUF-KC — order blocked |
@@ -128,13 +128,13 @@ _No settled demo trades yet in this cycle — rankings populate after official f
 
 | gate | passed | evidence |
 |---|---|---|
-| 1_freshness | False | data age 134.2h (limit 30.0h) |
+| 1_freshness | False | data age 135.3h (limit 30.0h) |
 | 2_provenance_official | True | source=sample (url=SAMPLE (live: official school/conference stats feeds in Actions)) — PAPER SAMPLE MODE: recorded as a paper trade, live demo order suppressed |
 | 3_simulation_edge | True | backed-side anchored p=0.410 vs price=0.340 -> edge +0.070 (min 0.05) |
 | 4_estimator_agreement | True | |pA-pB|=0.028 (max 0.12); disagreement is the headline confidence signal |
 | 5_luck_band | True | home luck z=+0.48 (band ±1.5); refusing to lean on a team outside the noise band |
 | 6_market_anchor | True | |anchored-blend|=0.030 (tol 0.15); blend=0.560 anchored=0.590 |
-| 7_injury_certainty | False | max key-player minutes impact=0.00 (cap 0.25); injury report revised 135.7h ago |
+| 7_injury_certainty | False | max key-player minutes impact=0.00 (cap 0.25); injury report revised 136.8h ago |
 | 9_correlation | True | single-leg market: no parlay correlation to price |
 | 8_rest_travel | True | rest home=2d away=1d; max travel 866km |
 | 10_risk_liquidity | False | duplicate open position on KXNCAAMBGAME-DUKEUCONN-DUKE — order blocked |
@@ -150,13 +150,13 @@ _No settled demo trades yet in this cycle — rankings populate after official f
 
 | gate | passed | evidence |
 |---|---|---|
-| 1_freshness | False | data age 134.2h (limit 30.0h) |
+| 1_freshness | False | data age 135.3h (limit 30.0h) |
 | 2_provenance_official | True | source=sample (url=SAMPLE (live: official school/conference stats feeds in Actions)) — PAPER SAMPLE MODE: recorded as a paper trade, live demo order suppressed |
 | 3_simulation_edge | True | backed-side anchored p=0.335 vs price=0.260 -> edge +0.075 (min 0.05) |
 | 4_estimator_agreement | True | |pA-pB|=0.031 (max 0.12); disagreement is the headline confidence signal |
 | 5_luck_band | True | home luck z=+0.99 (band ±1.5); refusing to lean on a team outside the noise band |
 | 6_market_anchor | True | |anchored-blend|=0.032 (tol 0.15); blend=0.632 anchored=0.665 |
-| 7_injury_certainty | False | max key-player minutes impact=0.75 (cap 0.25); injury report revised 135.7h ago |
+| 7_injury_certainty | False | max key-player minutes impact=0.75 (cap 0.25); injury report revised 136.8h ago |
 | 9_correlation | True | single-leg market: no parlay correlation to price |
 | 8_rest_travel | True | rest home=2d away=1d; max travel 1254km |
 | 10_risk_liquidity | False | duplicate open position on KXNCAAWBGAME-SCIOWA-SC — order blocked |
@@ -172,13 +172,13 @@ _No settled demo trades yet in this cycle — rankings populate after official f
 
 | gate | passed | evidence |
 |---|---|---|
-| 1_freshness | False | data age 134.2h (limit 30.0h) |
+| 1_freshness | False | data age 135.3h (limit 30.0h) |
 | 2_provenance_official | True | source=sample (url=SAMPLE (live: official NCAA/conference stats feeds in Actions)) — PAPER SAMPLE MODE: recorded as a paper trade, live demo order suppressed |
 | 3_simulation_edge | False | backed-side anchored p=0.451 vs price=0.430 -> edge +0.021 (min 0.05) |
 | 4_estimator_agreement | True | |pA-pB|=0.047 (max 0.12); disagreement is the headline confidence signal |
 | 5_luck_band | True | home luck z=+0.52 (band ±1.5); refusing to lean on a team outside the noise band |
 | 6_market_anchor | True | |anchored-blend|=0.009 (tol 0.15); blend=0.540 anchored=0.549 |
-| 7_injury_certainty | False | max key-player minutes impact=0.00 (cap 0.25); injury report revised 135.7h ago |
+| 7_injury_certainty | False | max key-player minutes impact=0.00 (cap 0.25); injury report revised 136.8h ago |
 | 9_correlation | True | single-leg market: no parlay correlation to price |
 | 8_rest_travel | True | rest home=5d away=4d; max travel 673km |
 | 10_risk_liquidity | False | duplicate open position on KXNCAAGAME-26DEC25UGAOSU-UGA — order blocked |
@@ -197,27 +197,27 @@ _No open position has moved >=10c for/against since entry in the tracked series.
 
 | player | team | line | status | adj_mean | p_over_analytic | p_over_MC | cleared_last_10 |
 |---|---|---|---|---|---|---|---|
-| L. James (SAMPLE) | Los Angeles Lakers | 24.5 | active | 25.8 | 0.5844 | 0.5292 | 9 |
-| A. Davis (SAMPLE) | Los Angeles Lakers | 23.5 | active | 24.6 | 0.5807 | 0.5258 | 8 |
-| A. Reaves (SAMPLE) | Los Angeles Lakers | 18.5 | questionable | 13.91 | 0.1389 | 0.1812 | 7 |
-| J. Tatum (SAMPLE) | Boston Celtics | 26.5 | active | 27.03 | 0.5355 | 0.4899 | 8 |
-| J. Brown (SAMPLE) | Boston Celtics | 22.5 | active | 23.38 | 0.5681 | 0.5078 | 7 |
-| S. Curry (SAMPLE) | Golden State Warriors | 26.5 | active | 27.65 | 0.5713 | 0.5208 | 8 |
-| A. Wiggins (SAMPLE) | Golden State Warriors | 16.5 | out | 7.0 | 0.0088 | 0.0288 | 8 |
-| N. Jokic (SAMPLE) | Denver Nuggets | 27.5 | active | 28.55 | 0.5535 | 0.512 | 9 |
-| J. Murray (SAMPLE) | Denver Nuggets | 20.5 | active | 21.3 | 0.5611 | 0.5097 | 8 |
-| J. Brunson (SAMPLE) | New York Knicks | 25.5 | active | 26.0 | 0.5362 | 0.4832 | 8 |
-| K. Towns (SAMPLE) | New York Knicks | 22.5 | active | 23.67 | 0.5776 | 0.531 | 8 |
-| T. Herro (SAMPLE) | Miami Heat | 21.5 | active | 22.47 | 0.573 | 0.5184 | 8 |
-| B. Adebayo (SAMPLE) | Miami Heat | 18.5 | active | 19.02 | 0.5427 | 0.4947 | 7 |
-| P. Mahomes passing yards (SAMPLE) | Kansas City Chiefs | 249.5 | active | 259.75 | 0.5964 | 0.4849 | 9 |
-| J. Allen passing yards (SAMPLE) | Buffalo Bills | 259.5 | active | 271.0 | 0.5947 | 0.4959 | 9 |
-| C. Flagg-style FR (SAMPLE) | Duke Blue Devils | 18.5 | active | 19.35 | 0.5766 | 0.5165 | 9 |
-| Huskies lead G (SAMPLE) | UConn Huskies | 17.5 | active | 18.17 | 0.5654 | 0.5164 | 8 |
-| Gamecocks F (SAMPLE) | South Carolina Gamecocks | 16.5 | active | 17.67 | 0.6155 | 0.5586 | 10 |
-| Hawkeyes G (SAMPLE) | Iowa Hawkeyes | 20.5 | doubtful | 10.58 | 0.0065 | 0.0314 | 9 |
-| Bulldogs QB passing yards (SAMPLE) | Georgia Bulldogs | 259.5 | active | 270.75 | 0.5873 | 0.496 | 9 |
-| Buckeyes QB passing yards (SAMPLE) | Ohio State Buckeyes | 251.5 | active | 264.0 | 0.6049 | 0.5068 | 9 |
+| L. James (SAMPLE) | Los Angeles Lakers | 24.5 | active | 25.8 | 0.5844 | 0.5322 | 9 |
+| A. Davis (SAMPLE) | Los Angeles Lakers | 23.5 | active | 24.6 | 0.5807 | 0.5259 | 8 |
+| A. Reaves (SAMPLE) | Los Angeles Lakers | 18.5 | questionable | 13.91 | 0.1389 | 0.1813 | 7 |
+| J. Tatum (SAMPLE) | Boston Celtics | 26.5 | active | 27.03 | 0.5355 | 0.4729 | 8 |
+| J. Brown (SAMPLE) | Boston Celtics | 22.5 | active | 23.38 | 0.5681 | 0.5087 | 7 |
+| S. Curry (SAMPLE) | Golden State Warriors | 26.5 | active | 27.65 | 0.5713 | 0.5211 | 8 |
+| A. Wiggins (SAMPLE) | Golden State Warriors | 16.5 | out | 7.0 | 0.0088 | 0.0274 | 8 |
+| N. Jokic (SAMPLE) | Denver Nuggets | 27.5 | active | 28.55 | 0.5535 | 0.503 | 9 |
+| J. Murray (SAMPLE) | Denver Nuggets | 20.5 | active | 21.3 | 0.5611 | 0.515 | 8 |
+| J. Brunson (SAMPLE) | New York Knicks | 25.5 | active | 26.0 | 0.5362 | 0.4723 | 8 |
+| K. Towns (SAMPLE) | New York Knicks | 22.5 | active | 23.67 | 0.5776 | 0.5247 | 8 |
+| T. Herro (SAMPLE) | Miami Heat | 21.5 | active | 22.47 | 0.573 | 0.5235 | 8 |
+| B. Adebayo (SAMPLE) | Miami Heat | 18.5 | active | 19.02 | 0.5427 | 0.4931 | 7 |
+| P. Mahomes passing yards (SAMPLE) | Kansas City Chiefs | 249.5 | active | 259.75 | 0.5964 | 0.4908 | 9 |
+| J. Allen passing yards (SAMPLE) | Buffalo Bills | 259.5 | active | 271.0 | 0.5947 | 0.4962 | 9 |
+| C. Flagg-style FR (SAMPLE) | Duke Blue Devils | 18.5 | active | 19.35 | 0.5766 | 0.5238 | 9 |
+| Huskies lead G (SAMPLE) | UConn Huskies | 17.5 | active | 18.17 | 0.5654 | 0.5111 | 8 |
+| Gamecocks F (SAMPLE) | South Carolina Gamecocks | 16.5 | active | 17.67 | 0.6155 | 0.5579 | 10 |
+| Hawkeyes G (SAMPLE) | Iowa Hawkeyes | 20.5 | doubtful | 10.58 | 0.0065 | 0.0313 | 9 |
+| Bulldogs QB passing yards (SAMPLE) | Georgia Bulldogs | 259.5 | active | 270.75 | 0.5873 | 0.4897 | 9 |
+| Buckeyes QB passing yards (SAMPLE) | Ohio State Buckeyes | 251.5 | active | 264.0 | 0.6049 | 0.5031 | 9 |
 
 **Prop signal ranking (model P(over), descending; sample props carry no market prices so no edge column):**
 
