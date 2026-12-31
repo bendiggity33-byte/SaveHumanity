@@ -40,11 +40,11 @@ E       AssertionError: 1 != 0
 
 tests/test_roi_rank__sh6cae3694.py:244: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-db sha256    : 461eb0e2ff5b1a2bc397215747bfaadd588288875add23195653b36f276b8fb6
-finals sha256: ab1e5d6a51c549dfb91cdf12e5f19dd8bb27d66e4d11b7e783f6d2e1d4b00bfa
-payload sha256 (numbers only): a8d314437f75c1f98168e8b91f6caa5b513d7e6a674402a812a30203fe80f7d7
+db sha256    : 60c2a6bf7bb1bbb2cc9a91365d9643dc745c9f7d34cbcbcf7099877218607962
+finals sha256: 8fc9f4c1429978d161383204799cbf4c65666e21c546a2a347fc20636a292400
+payload sha256 (numbers only): e90ea7f244ca72d3fa4e29ffa276d64072d7db9929b5880476c9d9681f971df4
 REPRODUCE FAILED:
-  - payload sha256 mismatch: committed 4ca3974b6aa620e1dcd3a72de27d7d1ea4c86f37940537762fadd158fbbae6a9 != recomputed a8d314437f75c1f98168e8b91f6caa5b513d7e6a674402a812a30203fe80f7d7
+  - payload sha256 mismatch: committed 6a0891b2481cef1334f100a81ad2cb616f26142b5529f4308528b5922357352b != recomputed e90ea7f244ca72d3fa4e29ffa276d64072d7db9929b5880476c9d9681f971df4
   - Markdown mismatch: /home/runner/work/SaveHumanity/SaveHumanity/reports/ROI_ANALYSIS.md
 Regenerate with `python3 -m savehumanity.roi_rank__sh6cae3694` and commit the refreshed artifacts in the same change.
 ____ ProductionArtifactConsistency.test_committed_artifacts_match_recompute ____
@@ -56,9 +56,9 @@ self = <test_roi_rank__sh6cae3694.ProductionArtifactConsistency testMethod=test_
                          self.payload["payload_sha256"],
                          "DB or code drift — run `python3 -m savehumanity.roi_rank__sh6cae3694` "
                          "and commit the regenerated artifacts in the same change.")
-E       AssertionError: '4ca3974b6aa620e1dcd3a72de27d7d1ea4c86f37940537762fadd158fbbae6a9' != 'a8d314437f75c1f98168e8b91f6caa5b513d7e6a674402a812a30203fe80f7d7'
-E       - 4ca3974b6aa620e1dcd3a72de27d7d1ea4c86f37940537762fadd158fbbae6a9
-E       + a8d314437f75c1f98168e8b91f6caa5b513d7e6a674402a812a30203fe80f7d7
+E       AssertionError: '6a0891b2481cef1334f100a81ad2cb616f26142b5529f4308528b5922357352b' != 'e90ea7f244ca72d3fa4e29ffa276d64072d7db9929b5880476c9d9681f971df4'
+E       - 6a0891b2481cef1334f100a81ad2cb616f26142b5529f4308528b5922357352b
+E       + e90ea7f244ca72d3fa4e29ffa276d64072d7db9929b5880476c9d9681f971df4
 E        : DB or code drift — run `python3 -m savehumanity.roi_rank__sh6cae3694` and commit the regenerated artifacts in the same change.
 
 tests/test_roi_rank__sh6cae3694.py:237: AssertionError
@@ -198,9 +198,9 @@ E       ModuleNotFoundError: No module named 'websockets'
 tests/test_ws_tracker_ad912669__1afeb983e02f.py:130: ModuleNotFoundError
 =========================== short test summary info ============================
 FAILED tests/test_roi_rank__sh6cae3694.py::ProductionArtifactConsistency::test_check_entrypoint_passes - AssertionError: 1 != 0
-FAILED tests/test_roi_rank__sh6cae3694.py::ProductionArtifactConsistency::test_committed_artifacts_match_recompute - AssertionError: '4ca3974b6aa620e1dcd3a72de27d7d1ea4c86f37940537762fadd158fbbae6a9' != 'a8d314437f75c1f98168e8b91f6caa5b513d7e6a674402a812a30203fe80f7d7'
-- 4ca3974b6aa620e1dcd3a72de27d7d1ea4c86f37940537762fadd158fbbae6a9
-+ a8d314437f75c1f98168e8b91f6caa5b513d7e6a674402a812a30203fe80f7d7
+FAILED tests/test_roi_rank__sh6cae3694.py::ProductionArtifactConsistency::test_committed_artifacts_match_recompute - AssertionError: '6a0891b2481cef1334f100a81ad2cb616f26142b5529f4308528b5922357352b' != 'e90ea7f244ca72d3fa4e29ffa276d64072d7db9929b5880476c9d9681f971df4'
+- 6a0891b2481cef1334f100a81ad2cb616f26142b5529f4308528b5922357352b
++ e90ea7f244ca72d3fa4e29ffa276d64072d7db9929b5880476c9d9681f971df4
  : DB or code drift — run `python3 -m savehumanity.roi_rank__sh6cae3694` and commit the regenerated artifacts in the same change.
 FAILED tests/test_src_read_routing__sh73ffd36c.py::test_post_to_read_host_refused - RuntimeError: requests library required for live demo calls
 FAILED tests/test_ws_tracker_ad912669__1afeb983e02f.py::test_stream_captures_raw_frames_and_persists_them - ModuleNotFoundError: No module named 'websockets'
