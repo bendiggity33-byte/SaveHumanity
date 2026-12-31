@@ -234,3 +234,6 @@
 {"duration_s": 0.15, "event": "done", "kind": "cycle", "rejections": 0, "report": "/home/runner/work/SaveHumanity/SaveHumanity/sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-31-7b5a0d__5310bd68f2ad.md", "run_id": "2026-12-31-7b5a0d", "t_s": 1798678825, "trades": 0}
 {"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-31-9b501f", "t_s": 1798681385}
 {"backend": "live", "env": "live-actions", "event": "start", "kind": "cycle", "run_id": "2026-12-31-88c7e0", "t_s": 1798697814}
+{"backend": "mock", "env": "mock-sandbox", "event": "start", "kind": "cycle", "run_id": "2026-12-31-7456b5", "t_s": 1798701250}
+{"event": "mock-markets", "kind": "cycle", "n_existing": 32, "n_new": 0, "t_s": 1798701250}
+{"duration_s": 0.12, "event": "done", "kind": "cycle", "rejections": 0, "report": "/home/runner/work/SaveHumanity/SaveHumanity/sh_c3c1f71f/reports/trade-analysis-strategy-research-2026-12-31-7456b5__a92bebc74672.md", "run_id": "2026-12-31-7456b5", "t_s": 1798701250, "trades": 0}
