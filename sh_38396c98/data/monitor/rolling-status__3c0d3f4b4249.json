@@ -14,7 +14,8 @@
       "2026-12-26",
       "2026-12-27",
       "2026-12-28",
-      "2026-12-29"
+      "2026-12-29",
+      "2026-12-30"
     ],
     "skipped_dates": [],
     "per_day": [
@@ -57,30 +58,38 @@
         "winner_mismatches": 0,
         "coverage_gaps": 0,
         "run_id": "2026-12-30T13:54:51Z"
+      },
+      {
+        "date": "2026-12-30",
+        "games_matched": 6,
+        "finals_mismatches": 0,
+        "winner_mismatches": 0,
+        "coverage_gaps": 0,
+        "run_id": "2026-12-31T13:56:58Z"
       }
     ],
-    "games_matched": 38,
+    "games_matched": 44,
     "games_only_in_espn": 0,
     "games_only_in_br": 0,
-    "distinct_games": 38,
-    "finals_compared": 76,
+    "distinct_games": 44,
+    "finals_compared": 88,
     "finals_mismatches": 0,
     "finals_agreement_rate": 1.0,
-    "winner_compared": 38,
+    "winner_compared": 44,
     "winner_mismatches": 0,
     "winner_agreement_rate": 1.0,
     "coverage_rate": 1.0,
-    "last_successful_comparison": "2026-12-30T13:54:51Z",
+    "last_successful_comparison": "2026-12-31T13:56:58Z",
     "stats_expired": false
   },
   "checks": {
     "finals_agreement": true,
     "winner_agreement": true,
     "coverage": true,
-    "sample": false,
+    "sample": true,
     "not_expired": true
   },
-  "state": "TIER-C",
-  "reason": "insufficient sample: 38/40 matched games (fail closed until min_sample met)",
-  "as_of_newest_evidence": "2026-12-30T13:54:51Z"
+  "state": "MEASUREMENT-PASS",
+  "reason": "window meets all PROPOSED thresholds; policy remains DRAFT-NOT-ACTIVATED \u2014 owner decision per issue #97",
+  "as_of_newest_evidence": "2026-12-31T13:56:58Z"
 }
