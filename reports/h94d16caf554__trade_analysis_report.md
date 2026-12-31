@@ -6,9 +6,9 @@ Demo account only. No real-money trades.
 ## Summary
 
 - Trades recorded: 34 (live demo: 22, replay: 12)
-- Settled trades: 31
-- Total PnL (demo): $23.21
-- ROI (demo): 19.82%
+- Settled trades: 32
+- Total PnL (demo): $26.11
+- ROI (demo): 22.30%
 - Gate evaluations logged: 32
 - Sharp jumps (>= $0.10) detected: 468
 
@@ -24,15 +24,15 @@ Demo account only. No real-money trades.
 | 6 | BT-NBA-1009 (replay) | yes | $0.49 | $4.90 | $5.10 | 104.1% |
 | 7 | ESPN-401910188 | yes | $0.34 | $2.01 | $3.99 | 198.5% |
 | 8 | BT-NBA-1015 (replay) | yes | $0.39 | $2.34 | $3.66 | 156.4% |
-| 9 | BT-NBA-1002 (replay) | yes | $0.47 | $2.35 | $2.65 | 112.8% |
-| 10 | BT-NFL-2005 (replay) | yes | $0.48 | $2.40 | $2.60 | 108.3% |
+| 9 | ESPN-401874429 | yes | $0.42 | $2.10 | $2.90 | 138.1% |
+| 10 | BT-NBA-1002 (replay) | yes | $0.47 | $2.35 | $2.65 | 112.8% |
 
 ## Best performing event types (ranked)
 
 | Event type | Trades | PnL | ROI |
 |------------|--------|-----|-----|
 | sports_full_game_backtest | 12 | $38.25 | 67.4% |
-| sports_full_game | 22 | $-15.04 | -24.9% |
+| sports_full_game | 22 | $-12.14 | -20.1% |
 
 ## Every trade: reasoning
 
@@ -133,7 +133,7 @@ Demo account only. No real-money trades.
 - **Exit reasoning:** Hold to resolution; settle from official final score feed.
 - **Gates:** 8 passed — 8/10 gates passed (80% vs required 75%); disagreement=0.302, EV=+0.173, luck_z=+1.72
 - **Price / time:** $0.42 at 2026-12-25T23:14:19Z
-- **Outcome:** open | PnL: $0.00
+- **Outcome:** yes | PnL: $2.90 | final 22-18
 
 ### ESPN-401923399 — TRADE [LIVE DEMO]
 
