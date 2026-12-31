@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-30T22:15:24.676567+00:00",
+  "checked_at": "2026-12-31T04:57:37.218483+00:00",
   "demo_orders": 100,
-  "demo_positions": 229,
+  "demo_positions": 220,
   "db_open_trades": 27,
   "mismatch": true,
   "errors": []
