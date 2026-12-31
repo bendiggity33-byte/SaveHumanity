@@ -1,6 +1,6 @@
 # AUTHORITATIVE RESEARCH DASHBOARD — SaveHumanity
 
-_Generated 2026-12-31T15:04:41Z UTC from `/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db` (sha256 `38e9fb5ed452133a…`, opened read-only)._
+_Generated 2026-12-31T15:53:51Z UTC from `/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db` (sha256 `f506fe3e2cc78e7a…`, opened read-only)._
 
 > **Three books, never blended.** (1) Actual demo-account ROI: confirmed Kalshi-demo trades only, net of the published taker fee. (2) Counterfactual signal ROI: hypothetical 1-contract signals held to settlement — NOT actual trading profit. (3) Model-implied backtest ROI: expected value at frozen model probabilities — NOT realized profit. Probability bases are likewise never blended: the **independent** (pre-market) probability is calibrated against the market; the **market-anchored** blend is reported under its own name.
 
