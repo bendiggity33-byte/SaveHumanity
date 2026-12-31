@@ -3070,6 +3070,11 @@
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/nba_injury_20261231T204745Z_sh231f14e8a2b51.pdf"
     },
     {
+      "path": "data/injuries/nba_injury_20261231T224551Z_sh266fc2bd71ce9.pdf",
+      "sh_uid": "dc7a39cd58efff0a",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/nba_injury_20261231T224551Z_sh266fc2bd71ce9.pdf"
+    },
+    {
       "path": "data/injuries/ncaaf/injuries__20261225T220532Z.json",
       "sh_uid": "5b09e2d7745b36ec",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/injuries/ncaaf/injuries__20261225T220532Z.json"
@@ -7775,6 +7780,11 @@
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/official/price_ticks/ticks__20261231T205015Z.csv"
     },
     {
+      "path": "data/official/price_ticks/ticks__20261231T235346Z.csv",
+      "sh_uid": "3a78763d89d23aa5",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/official/price_ticks/ticks__20261231T235346Z.csv"
+    },
+    {
       "path": "data/preregistrations/FULLGAME_V1__preregistered__sh26cf085fa203eed6.json",
       "sh_uid": "828cb9d1ae4e44bb",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/data/preregistrations/FULLGAME_V1__preregistered__sh26cf085fa203eed6.json"
@@ -10738,6 +10748,11 @@
       "path": "reports/trade_analysis_report_20261231_sh28ee7dcb7d647.md",
       "sh_uid": "8bb4e4933920c6b3",
       "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/trade_analysis_report_20261231_sh28ee7dcb7d647.md"
+    },
+    {
+      "path": "reports/trade_analysis_report_20261231_sh2c8aca58a46db.md",
+      "sh_uid": "3b324dadb24542d3",
+      "github_url": "https://github.com/bendiggity33-byte/SaveHumanity/blob/arena/dc1ff319-savehumanity/reports/trade_analysis_report_20261231_sh2c8aca58a46db.md"
     },
     {
       "path": "reports/trade_analysis_report_20261231_sh2d891be68a276.md",
