@@ -1,10 +1,10 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2026-12-31T06:19:22.546555+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2026-12-31T08:36:25.729654+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
-- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3023566, 'balance_breakdown': [{'balance': '30129.6925', 'exchange_index')
+- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3023678, 'balance_breakdown': [{'balance': '30130.8125', 'exchange_index')
 - Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 0
 - Candidates evaluated: 54; BET decisions: 0; demo orders placed: 0; rejections logged: 54
 - Open trades exit-evaluated: 10; settled this cycle: 0
@@ -421,16 +421,16 @@ _Generated 2026-12-31T06:19:22.546555+00:00 by `savehumanity/cycle__sh9531e0ea.p
 
 | Ticker | Ticks | Span (s) | Price range $ |
 |---|---|---|---|
-| KXBTCMAXH-BTC-26DEC2721-4970000 | 63 | 275418 | 0.0 |
-| KXNFLGAME-27JAN03BUFMIA-MIA | 63 | 450019 | 0.02 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF10 | 63 | 275418 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF11 | 63 | 275418 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF14 | 63 | 275418 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF15 | 63 | 275418 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF18 | 63 | 275418 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF2 | 63 | 275418 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF21 | 63 | 275418 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF24 | 63 | 275418 | 0.0 |
+| KXBTCMAXH-BTC-26DEC2721-4970000 | 64 | 283203 | 0.0 |
+| KXNFLGAME-27JAN03BUFMIA-MIA | 64 | 457804 | 0.02 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF10 | 64 | 283203 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF11 | 64 | 283203 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF14 | 64 | 283203 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF15 | 64 | 283203 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF18 | 64 | 283203 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF2 | 64 | 283203 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF21 | 64 | 283203 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF24 | 64 | 283203 | 0.0 |
 
 ## Jumps >= $0.10 this cycle (news links)
 
