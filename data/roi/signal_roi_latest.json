@@ -222,12 +222,12 @@
   "db": {
     "counts": {
       "market_resolutions": 4793,
-      "markets": 145216,
-      "price_ticks": 150871
+      "markets": 147351,
+      "price_ticks": 153738
     },
     "opened": "read-only (mode=ro)",
     "path": "/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db",
-    "sha256": "8792f22ffa473a462fc11f13576826ebcbd89becd9ff4b6ac5e048c081888277"
+    "sha256": "d0a58431413eabdbfbc841a6efbfe4a50d967613409b87fca61aae1ef03a3164"
   },
   "exclusions": {
     "synthetic fixture ticker (-SEED-); never settles": 128
@@ -781,7 +781,7 @@
       "roi_edge_when_passed": null
     }
   ],
-  "generated_at": "2026-12-31T20:19:20Z",
+  "generated_at": "2026-12-31T20:26:45Z",
   "headline": "Across 141 signals with a verified outcome, one contract each held to settlement lost **$3.93** on **$73.93** staked \u2014 ROI **-5.3%** (win rate 49.6%, p=0.433432). No strategy has both \u226530 settled signals and a positive, statistically significant ROI \u2014 so there is no defensible \"best strategy\" yet, only directional hints ranked below. 82 more signal(s) are pending settlement and will enter this ranking automatically.",
   "method": {
     "metric": "1 contract at the recorded signal price, held to verified settlement, net of the published Kalshi taker fee",
