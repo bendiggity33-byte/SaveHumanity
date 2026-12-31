@@ -8,38 +8,41 @@ Frozen spec: `strategies_prereg/SH-CATEGORY-EXPANSION__sh2f20767d_v1.json` sha25
 
 | Category | Markets | Series | Live books now | Ticks | Resolutions | Res. with ticks |
 |---|---:|---:|---:|---:|---:|---:|
-| Baseball | 151 | 6 | 0 | 70 | 0 | 0 |
-| Commodities | 1086 | 58 | 31 | 512 | 0 | 0 |
-| Cricket | 70 | 3 | 0 | 36 | 0 | 0 |
-| Crypto | 6871 | 27 | 1 | 3762 | 137 | 0 |
-| Culture | 381 | 5 | 0 | 284 | 0 | 0 |
-| Economics | 7925 | 63 | 21 | 441 | 868 | 1 |
-| Esports | 3431 | 9 | 145 | 4074 | 89 | 0 |
-| Finance | 2798 | 5 | 100 | 3768 | 0 | 0 |
-| Intl Basketball | 1528 | 40 | 12 | 1232 | 0 | 0 |
-| Intl Hockey | 104 | 5 | 0 | 52 | 0 | 0 |
-| Mentions | 45 | 3 | 8 | 109 | 0 | 0 |
+| Baseball | 169 | 6 | 0 | 70 | 0 | 0 |
+| Boxing | 12 | 2 | 0 | 0 | 0 | 0 |
+| Commodities | 1868 | 61 | 174 | 3238 | 0 | 0 |
+| Cricket | 82 | 4 | 2 | 40 | 0 | 0 |
+| Crypto | 8716 | 27 | 2 | 3805 | 137 | 0 |
+| Culture | 393 | 5 | 0 | 284 | 0 | 0 |
+| Economics | 13825 | 66 | 43 | 1108 | 868 | 1 |
+| Elections/Politics | 4 | 1 | 0 | 0 | 0 | 0 |
+| Esports | 5205 | 9 | 206 | 7286 | 89 | 0 |
+| Finance | 6023 | 5 | 278 | 9926 | 0 | 0 |
+| Intl Basketball | 2000 | 41 | 54 | 1914 | 0 | 0 |
+| Intl Hockey | 136 | 5 | 0 | 52 | 0 | 0 |
+| Mentions | 53 | 3 | 8 | 201 | 0 | 0 |
 | Multivariate (MVE) | 1959 | 3 | 0 | 1959 | 0 | 0 |
-| NBA | 26180 | 52 | 1321 | 27283 | 649 | 59 |
-| NCAA Football | 2059 | 32 | 33 | 809 | 565 | 14 |
-| NCAA Men's Basketball | 4878 | 10 | 41 | 1080 | 622 | 48 |
-| NCAA Women's Basketball | 2431 | 8 | 4 | 140 | 634 | 48 |
-| NFL | 13631 | 87 | 488 | 20058 | 635 | 30 |
-| NHL | 3639 | 20 | 5 | 374 | 35 | 0 |
-| Other | 5274 | 136 | 216 | 1392 | 494 | 6 |
-| Perps/Futures | 39 | 1 | 2 | 28 | 9 | 0 |
-| Politics | 57 | 8 | 7 | 63 | 0 | 0 |
-| Soccer | 2368 | 125 | 67 | 1581 | 0 | 0 |
-| Tech/Science | 18 | 1 | 0 | 9 | 0 | 0 |
-| Tennis | 218 | 6 | 4 | 154 | 0 | 0 |
-| Weather | 1289 | 142 | 36 | 686 | 40 | 0 |
+| NBA | 35412 | 52 | 1978 | 43317 | 665 | 75 |
+| NCAA Football | 2725 | 32 | 47 | 1058 | 565 | 14 |
+| NCAA Men's Basketball | 6443 | 10 | 112 | 2197 | 622 | 48 |
+| NCAA Women's Basketball | 4353 | 8 | 31 | 217 | 634 | 48 |
+| NFL | 16433 | 88 | 512 | 29008 | 635 | 30 |
+| NHL | 5011 | 20 | 14 | 516 | 35 | 0 |
+| Other | 8886 | 214 | 268 | 4396 | 494 | 6 |
+| Perps/Futures | 58 | 1 | 5 | 31 | 9 | 0 |
+| Politics | 67 | 8 | 7 | 86 | 0 | 0 |
+| Rugby | 6 | 1 | 0 | 0 | 0 | 0 |
+| Soccer | 3550 | 135 | 100 | 2153 | 0 | 0 |
+| Tech/Science | 27 | 1 | 0 | 9 | 0 | 0 |
+| Tennis | 484 | 6 | 26 | 419 | 0 | 0 |
+| Weather | 1910 | 146 | 152 | 1889 | 40 | 0 |
 
 ## 2. REAL tier — market-price calibration (resolved + ticked)
 
 | Category | n | Market Brier | Market log-loss | Buy-YES@last-tick EV/contract* | Status |
 |---|---:|---:|---:|---:|---|
 | Economics | 1 | 0.2862 | 0.7657 | 0.5350 | INSUFFICIENT_DATA |
-| NBA | 59 | 0.1533 | 0.4914 | -0.0240 | RANKED |
+| NBA | 75 | 0.1454 | 0.4705 | -0.0189 | RANKED |
 | NCAA Football | 13 | 0.1831 | 0.5547 | 0.0185 | INSUFFICIENT_DATA |
 | NCAA Men's Basketball | 4 | 0.0002 | 0.0151 | 0.0000 | INSUFFICIENT_DATA |
 | NCAA Women's Basketball | 1 | 0.2116 | 0.6162 | 0.4600 | INSUFFICIENT_DATA |
@@ -48,7 +51,7 @@ Frozen spec: `strategies_prereg/SH-CATEGORY-EXPANSION__sh2f20767d_v1.json` sha25
 
 \*Counterfactual at the last usable live-book tick before close. This is a market-efficiency baseline, **not** a strategy result.
 
-**Near-close caveat:** stored ticks are sparse (69956 ticks over 28256 tickers — most tickers have a single recorded tick), so the last usable tick is often minutes-to-seconds before settlement when prices have already converged to the outcome. Near-zero Brier on tiny late-tick samples (e.g. NCAA Men's n=4) measures that convergence, not tradable edge. Horizon-controlled entry studies require the denser tick collection the */15 collector now provides.
+**Near-close caveat:** stored ticks are sparse (115179 ticks over 30100 tickers — most tickers have a single recorded tick), so the last usable tick is often minutes-to-seconds before settlement when prices have already converged to the outcome. Near-zero Brier on tiny late-tick samples (e.g. NCAA Men's n=4) measures that convergence, not tradable edge. Horizon-controlled entry studies require the denser tick collection the */15 collector now provides.
 
 ## 3. REAL tier — category model evaluation status
 
@@ -62,7 +65,7 @@ Frozen spec: `strategies_prereg/SH-CATEGORY-EXPANSION__sh2f20767d_v1.json` sha25
 - **Finance** — `INSUFFICIENT_DATA` (stored resolutions=0, with ticks=0). no stored model signals; index spot history not persisted at signal time. Market calibration only.
 - **Commodities** — `INSUFFICIENT_DATA` (stored resolutions=0, with ticks=0). no stored model signals; spot history not persisted. Market calibration only.
 - **Tech/Science** — `INSUFFICIENT_DATA` (stored resolutions=0, with ticks=0). single stored series; no resolved sample.
-- **NBA** — `SEE_SPORTS_PIPELINE` (stored resolutions=649, with ticks=59). Sports models/signals live in the canonical pipeline (settlement replay: reports/SETTLEMENT_REPLAY__sh5b82e809.md); this sweep does not duplicate that frozen evaluation.
+- **NBA** — `SEE_SPORTS_PIPELINE` (stored resolutions=665, with ticks=75). Sports models/signals live in the canonical pipeline (settlement replay: reports/SETTLEMENT_REPLAY__sh5b82e809.md); this sweep does not duplicate that frozen evaluation.
 - **NCAA Football** — `SEE_SPORTS_PIPELINE` (stored resolutions=565, with ticks=14). Sports models/signals live in the canonical pipeline (settlement replay: reports/SETTLEMENT_REPLAY__sh5b82e809.md); this sweep does not duplicate that frozen evaluation.
 - **NCAA Men's Basketball** — `SEE_SPORTS_PIPELINE` (stored resolutions=622, with ticks=48). Sports models/signals live in the canonical pipeline (settlement replay: reports/SETTLEMENT_REPLAY__sh5b82e809.md); this sweep does not duplicate that frozen evaluation.
 - **NCAA Women's Basketball** — `SEE_SPORTS_PIPELINE` (stored resolutions=634, with ticks=48). Sports models/signals live in the canonical pipeline (settlement replay: reports/SETTLEMENT_REPLAY__sh5b82e809.md); this sweep does not duplicate that frozen evaluation.

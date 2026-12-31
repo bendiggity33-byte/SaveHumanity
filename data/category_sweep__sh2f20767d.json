@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T06:20:00Z",
+  "generated_at": "2026-12-31T06:22:53Z",
   "prereg": {
     "path": "strategies_prereg/SH-CATEGORY-EXPANSION__sh2f20767d_v1.json",
     "sha256": "11ebbfd3e1ed0ab7eb6513aa0a6ba1a41cabc97e16a48be1ec2642e7cae6f763",
@@ -9,7 +9,7 @@
     {
       "category": "Baseball",
       "live_book_now": 0,
-      "markets": 151,
+      "markets": 169,
       "res_no": 0,
       "res_yes": 0,
       "resolutions": 0,
@@ -19,45 +19,57 @@
       "ticks": 70
     },
     {
-      "category": "Commodities",
-      "live_book_now": 31,
-      "markets": 1086,
+      "category": "Boxing",
+      "live_book_now": 0,
+      "markets": 12,
       "res_no": 0,
       "res_yes": 0,
       "resolutions": 0,
       "resolutions_with_ticks": 0,
-      "series": 58,
-      "tickers_with_ticks": 337,
-      "ticks": 512
+      "series": 2,
+      "tickers_with_ticks": 0,
+      "ticks": 0
+    },
+    {
+      "category": "Commodities",
+      "live_book_now": 174,
+      "markets": 1868,
+      "res_no": 0,
+      "res_yes": 0,
+      "resolutions": 0,
+      "resolutions_with_ticks": 0,
+      "series": 61,
+      "tickers_with_ticks": 506,
+      "ticks": 3238
     },
     {
       "category": "Cricket",
-      "live_book_now": 0,
-      "markets": 70,
+      "live_book_now": 2,
+      "markets": 82,
       "res_no": 0,
       "res_yes": 0,
       "resolutions": 0,
       "resolutions_with_ticks": 0,
-      "series": 3,
-      "tickers_with_ticks": 36,
-      "ticks": 36
+      "series": 4,
+      "tickers_with_ticks": 38,
+      "ticks": 40
     },
     {
       "category": "Crypto",
-      "live_book_now": 1,
-      "markets": 6871,
+      "live_book_now": 2,
+      "markets": 8716,
       "res_no": 137,
       "res_yes": 0,
       "resolutions": 137,
       "resolutions_with_ticks": 0,
       "series": 27,
-      "tickers_with_ticks": 3723,
-      "ticks": 3762
+      "tickers_with_ticks": 3724,
+      "ticks": 3805
     },
     {
       "category": "Culture",
       "live_book_now": 0,
-      "markets": 381,
+      "markets": 393,
       "res_no": 0,
       "res_yes": 0,
       "resolutions": 0,
@@ -68,56 +80,68 @@
     },
     {
       "category": "Economics",
-      "live_book_now": 21,
-      "markets": 7925,
+      "live_book_now": 43,
+      "markets": 13825,
       "res_no": 412,
       "res_yes": 456,
       "resolutions": 868,
       "resolutions_with_ticks": 1,
-      "series": 63,
-      "tickers_with_ticks": 147,
-      "ticks": 441
+      "series": 66,
+      "tickers_with_ticks": 179,
+      "ticks": 1108
+    },
+    {
+      "category": "Elections/Politics",
+      "live_book_now": 0,
+      "markets": 4,
+      "res_no": 0,
+      "res_yes": 0,
+      "resolutions": 0,
+      "resolutions_with_ticks": 0,
+      "series": 1,
+      "tickers_with_ticks": 0,
+      "ticks": 0
     },
     {
       "category": "Esports",
-      "live_book_now": 145,
-      "markets": 3431,
+      "live_book_now": 206,
+      "markets": 5205,
       "res_no": 55,
       "res_yes": 34,
       "resolutions": 89,
       "resolutions_with_ticks": 0,
       "series": 9,
-      "tickers_with_ticks": 1568,
-      "ticks": 4074
+      "tickers_with_ticks": 1668,
+      "ticks": 7286
     },
     {
       "category": "Finance",
-      "live_book_now": 100,
-      "markets": 2798,
+      "live_book_now": 278,
+      "markets": 6023,
       "res_no": 0,
       "res_yes": 0,
       "resolutions": 0,
       "resolutions_with_ticks": 0,
       "series": 5,
-      "tickers_with_ticks": 100,
-      "ticks": 3768
+      "tickers_with_ticks": 282,
+      "ticks": 9926
     },
     {
       "category": "Intl Basketball",
-      "live_book_now": 12,
-      "markets": 1528,
+      "live_book_now": 54,
+      "markets": 2000,
       "res_no": 0,
       "res_yes": 0,
       "resolutions": 0,
       "resolutions_with_ticks": 0,
-      "series": 40,
-      "tickers_with_ticks": 722,
-      "ticks": 1232
+      "series": 41,
+      "tickers_with_ticks": 820,
+      "ticks": 1914
     },
     {
       "category": "Intl Hockey",
       "live_book_now": 0,
-      "markets": 104,
+      "markets": 136,
       "res_no": 0,
       "res_yes": 0,
       "resolutions": 0,
@@ -129,14 +153,14 @@
     {
       "category": "Mentions",
       "live_book_now": 8,
-      "markets": 45,
+      "markets": 53,
       "res_no": 0,
       "res_yes": 0,
       "resolutions": 0,
       "resolutions_with_ticks": 0,
       "series": 3,
       "tickers_with_ticks": 25,
-      "ticks": 109
+      "ticks": 201
     },
     {
       "category": "Multivariate (MVE)",
@@ -152,128 +176,140 @@
     },
     {
       "category": "NBA",
-      "live_book_now": 1321,
-      "markets": 26180,
-      "res_no": 338,
-      "res_yes": 311,
-      "resolutions": 649,
-      "resolutions_with_ticks": 59,
+      "live_book_now": 1978,
+      "markets": 35412,
+      "res_no": 346,
+      "res_yes": 319,
+      "resolutions": 665,
+      "resolutions_with_ticks": 75,
       "series": 52,
-      "tickers_with_ticks": 10537,
-      "ticks": 27283
+      "tickers_with_ticks": 11262,
+      "ticks": 43317
     },
     {
       "category": "NCAA Football",
-      "live_book_now": 33,
-      "markets": 2059,
+      "live_book_now": 47,
+      "markets": 2725,
       "res_no": 277,
       "res_yes": 288,
       "resolutions": 565,
       "resolutions_with_ticks": 14,
       "series": 32,
-      "tickers_with_ticks": 392,
-      "ticks": 809
+      "tickers_with_ticks": 410,
+      "ticks": 1058
     },
     {
       "category": "NCAA Men's Basketball",
-      "live_book_now": 41,
-      "markets": 4878,
+      "live_book_now": 112,
+      "markets": 6443,
       "res_no": 311,
       "res_yes": 311,
       "resolutions": 622,
       "resolutions_with_ticks": 48,
       "series": 10,
-      "tickers_with_ticks": 429,
-      "ticks": 1080
+      "tickers_with_ticks": 571,
+      "ticks": 2197
     },
     {
       "category": "NCAA Women's Basketball",
-      "live_book_now": 4,
-      "markets": 2431,
+      "live_book_now": 31,
+      "markets": 4353,
       "res_no": 321,
       "res_yes": 313,
       "resolutions": 634,
       "resolutions_with_ticks": 48,
       "series": 8,
-      "tickers_with_ticks": 103,
-      "ticks": 140
+      "tickers_with_ticks": 147,
+      "ticks": 217
     },
     {
       "category": "NFL",
-      "live_book_now": 488,
-      "markets": 13631,
+      "live_book_now": 512,
+      "markets": 16433,
       "res_no": 324,
       "res_yes": 311,
       "resolutions": 635,
       "resolutions_with_ticks": 30,
-      "series": 87,
-      "tickers_with_ticks": 5012,
-      "ticks": 20058
+      "series": 88,
+      "tickers_with_ticks": 5036,
+      "ticks": 29008
     },
     {
       "category": "NHL",
-      "live_book_now": 5,
-      "markets": 3639,
+      "live_book_now": 14,
+      "markets": 5011,
       "res_no": 34,
       "res_yes": 1,
       "resolutions": 35,
       "resolutions_with_ticks": 0,
       "series": 20,
-      "tickers_with_ticks": 370,
-      "ticks": 374
+      "tickers_with_ticks": 399,
+      "ticks": 516
     },
     {
       "category": "Other",
-      "live_book_now": 216,
-      "markets": 5274,
+      "live_book_now": 268,
+      "markets": 8886,
       "res_no": 262,
       "res_yes": 232,
       "resolutions": 494,
       "resolutions_with_ticks": 6,
-      "series": 136,
-      "tickers_with_ticks": 292,
-      "ticks": 1392
+      "series": 214,
+      "tickers_with_ticks": 344,
+      "ticks": 4396
     },
     {
       "category": "Perps/Futures",
-      "live_book_now": 2,
-      "markets": 39,
+      "live_book_now": 5,
+      "markets": 58,
       "res_no": 5,
       "res_yes": 4,
       "resolutions": 9,
       "resolutions_with_ticks": 0,
       "series": 1,
-      "tickers_with_ticks": 15,
-      "ticks": 28
+      "tickers_with_ticks": 18,
+      "ticks": 31
     },
     {
       "category": "Politics",
       "live_book_now": 7,
-      "markets": 57,
+      "markets": 67,
       "res_no": 0,
       "res_yes": 0,
       "resolutions": 0,
       "resolutions_with_ticks": 0,
       "series": 8,
       "tickers_with_ticks": 48,
-      "ticks": 63
+      "ticks": 86
     },
     {
-      "category": "Soccer",
-      "live_book_now": 67,
-      "markets": 2368,
+      "category": "Rugby",
+      "live_book_now": 0,
+      "markets": 6,
       "res_no": 0,
       "res_yes": 0,
       "resolutions": 0,
       "resolutions_with_ticks": 0,
-      "series": 125,
-      "tickers_with_ticks": 1339,
-      "ticks": 1581
+      "series": 1,
+      "tickers_with_ticks": 0,
+      "ticks": 0
+    },
+    {
+      "category": "Soccer",
+      "live_book_now": 100,
+      "markets": 3550,
+      "res_no": 0,
+      "res_yes": 0,
+      "resolutions": 0,
+      "resolutions_with_ticks": 0,
+      "series": 135,
+      "tickers_with_ticks": 1408,
+      "ticks": 2153
     },
     {
       "category": "Tech/Science",
       "live_book_now": 0,
-      "markets": 18,
+      "markets": 27,
       "res_no": 0,
       "res_yes": 0,
       "resolutions": 0,
@@ -284,27 +320,27 @@
     },
     {
       "category": "Tennis",
-      "live_book_now": 4,
-      "markets": 218,
+      "live_book_now": 26,
+      "markets": 484,
       "res_no": 0,
       "res_yes": 0,
       "resolutions": 0,
       "resolutions_with_ticks": 0,
       "series": 6,
-      "tickers_with_ticks": 86,
-      "ticks": 154
+      "tickers_with_ticks": 124,
+      "ticks": 419
     },
     {
       "category": "Weather",
-      "live_book_now": 36,
-      "markets": 1289,
+      "live_book_now": 152,
+      "markets": 1910,
       "res_no": 24,
       "res_yes": 16,
       "resolutions": 40,
       "resolutions_with_ticks": 0,
-      "series": 142,
-      "tickers_with_ticks": 608,
-      "ticks": 686
+      "series": 146,
+      "tickers_with_ticks": 724,
+      "ticks": 1889
     }
   ],
   "real_market_calibration": [
@@ -326,25 +362,25 @@
       "status": "INSUFFICIENT_DATA"
     },
     {
-      "buy_yes_at_last_tick_counterfactual_ev_per_contract": -0.024,
+      "buy_yes_at_last_tick_counterfactual_ev_per_contract": -0.0189,
       "category": "NBA",
-      "market_brier": 0.153251,
-      "market_logloss": 0.491401,
-      "n_resolved_with_entry_tick": 59,
+      "market_brier": 0.145414,
+      "market_logloss": 0.470505,
+      "n_resolved_with_entry_tick": 75,
       "reliability_bins": [
         {
           "bin_hi": 0.1,
           "bin_lo": 0.0,
-          "mean_pred": 0.0372,
-          "n": 9,
+          "mean_pred": 0.0341,
+          "n": 11,
           "realised_freq": 0.0
         },
         {
           "bin_hi": 0.2,
           "bin_lo": 0.1,
-          "mean_pred": 0.1617,
-          "n": 3,
-          "realised_freq": 0.0
+          "mean_pred": 0.1572,
+          "n": 9,
+          "realised_freq": 0.1111
         },
         {
           "bin_hi": 0.3,
@@ -391,16 +427,16 @@
         {
           "bin_hi": 0.9,
           "bin_lo": 0.8,
-          "mean_pred": 0.835,
-          "n": 3,
-          "realised_freq": 1.0
+          "mean_pred": 0.8417,
+          "n": 9,
+          "realised_freq": 0.8889
         },
         {
           "bin_hi": 1.0,
           "bin_lo": 0.9,
-          "mean_pred": 0.9614,
-          "n": 7,
-          "realised_freq": 0.8571
+          "mean_pred": 0.9656,
+          "n": 9,
+          "realised_freq": 0.8889
         }
       ],
       "status": "RANKED"
@@ -664,8 +700,8 @@
       "category": "NBA",
       "model_roi_status": "SEE_SPORTS_PIPELINE",
       "note": "Sports models/signals live in the canonical pipeline (settlement replay: reports/SETTLEMENT_REPLAY__sh5b82e809.md); this sweep does not duplicate that frozen evaluation.",
-      "resolved_with_ticks": 59,
-      "stored_resolutions": 649
+      "resolved_with_ticks": 75,
+      "stored_resolutions": 665
     },
     {
       "category": "NCAA Football",
