@@ -5,7 +5,7 @@
   "db": "/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db",
   "dry_run": false,
   "errors": [],
-  "finished_at": "2026-12-30T19:09:25Z",
+  "finished_at": "2026-12-31T01:18:02Z",
   "mode": "kalshi_demo_read_only",
   "queried": 30,
   "resolved": 0,
@@ -133,7 +133,7 @@
       "why": "active"
     }
   ],
-  "started_at": "2026-12-30T19:09:19Z",
+  "started_at": "2026-12-31T01:17:57Z",
   "still_open": 30,
   "written": []
 }
