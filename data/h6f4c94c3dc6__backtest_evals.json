@@ -1,10 +1,10 @@
 {
-  "generated_at": 1798754884.4845834,
+  "generated_at": 1798757006.414373,
   "replay": true,
   "evaluations": [
     {
       "event_id": "BT-NBA-1000",
-      "evaluated_at": 1798754884.0157719,
+      "evaluated_at": 1798757005.9463997,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -87,7 +87,7 @@
     },
     {
       "event_id": "BT-NBA-1001",
-      "evaluated_at": 1798754884.0343745,
+      "evaluated_at": 1798757005.9647803,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -170,7 +170,7 @@
     },
     {
       "event_id": "BT-NBA-1002",
-      "evaluated_at": 1798754884.0529253,
+      "evaluated_at": 1798757005.9832394,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -253,7 +253,7 @@
     },
     {
       "event_id": "BT-NBA-1003",
-      "evaluated_at": 1798754884.071907,
+      "evaluated_at": 1798757006.001843,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -336,7 +336,7 @@
     },
     {
       "event_id": "BT-NBA-1004",
-      "evaluated_at": 1798754884.0906386,
+      "evaluated_at": 1798757006.0204687,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -419,7 +419,7 @@
     },
     {
       "event_id": "BT-NBA-1005",
-      "evaluated_at": 1798754884.109394,
+      "evaluated_at": 1798757006.039014,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -502,7 +502,7 @@
     },
     {
       "event_id": "BT-NBA-1006",
-      "evaluated_at": 1798754884.1282601,
+      "evaluated_at": 1798757006.057662,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -585,7 +585,7 @@
     },
     {
       "event_id": "BT-NBA-1007",
-      "evaluated_at": 1798754884.146985,
+      "evaluated_at": 1798757006.0763283,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -668,7 +668,7 @@
     },
     {
       "event_id": "BT-NBA-1008",
-      "evaluated_at": 1798754884.1655583,
+      "evaluated_at": 1798757006.0948122,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -751,7 +751,7 @@
     },
     {
       "event_id": "BT-NBA-1009",
-      "evaluated_at": 1798754884.1840973,
+      "evaluated_at": 1798757006.113912,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -834,7 +834,7 @@
     },
     {
       "event_id": "BT-NBA-1010",
-      "evaluated_at": 1798754884.2026265,
+      "evaluated_at": 1798757006.1325412,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -917,7 +917,7 @@
     },
     {
       "event_id": "BT-NBA-1011",
-      "evaluated_at": 1798754884.2216954,
+      "evaluated_at": 1798757006.151184,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1000,7 +1000,7 @@
     },
     {
       "event_id": "BT-NBA-1012",
-      "evaluated_at": 1798754884.2401783,
+      "evaluated_at": 1798757006.169718,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1083,7 +1083,7 @@
     },
     {
       "event_id": "BT-NBA-1013",
-      "evaluated_at": 1798754884.2588735,
+      "evaluated_at": 1798757006.1883905,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1166,7 +1166,7 @@
     },
     {
       "event_id": "BT-NBA-1014",
-      "evaluated_at": 1798754884.2773948,
+      "evaluated_at": 1798757006.2069955,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1249,7 +1249,7 @@
     },
     {
       "event_id": "BT-NBA-1015",
-      "evaluated_at": 1798754884.296029,
+      "evaluated_at": 1798757006.2256327,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1332,7 +1332,7 @@
     },
     {
       "event_id": "BT-NBA-1016",
-      "evaluated_at": 1798754884.314576,
+      "evaluated_at": 1798757006.2442656,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1415,7 +1415,7 @@
     },
     {
       "event_id": "BT-NBA-1017",
-      "evaluated_at": 1798754884.3331716,
+      "evaluated_at": 1798757006.262753,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1498,7 +1498,7 @@
     },
     {
       "event_id": "BT-NBA-1018",
-      "evaluated_at": 1798754884.351718,
+      "evaluated_at": 1798757006.2814763,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1581,7 +1581,7 @@
     },
     {
       "event_id": "BT-NBA-1019",
-      "evaluated_at": 1798754884.3701656,
+      "evaluated_at": 1798757006.3000607,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1664,7 +1664,7 @@
     },
     {
       "event_id": "BT-NFL-2000",
-      "evaluated_at": 1798754884.3890576,
+      "evaluated_at": 1798757006.3190932,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1747,7 +1747,7 @@
     },
     {
       "event_id": "BT-NFL-2001",
-      "evaluated_at": 1798754884.4082038,
+      "evaluated_at": 1798757006.3382769,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1830,7 +1830,7 @@
     },
     {
       "event_id": "BT-NFL-2002",
-      "evaluated_at": 1798754884.4271603,
+      "evaluated_at": 1798757006.3572545,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1913,7 +1913,7 @@
     },
     {
       "event_id": "BT-NFL-2003",
-      "evaluated_at": 1798754884.4461777,
+      "evaluated_at": 1798757006.376169,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1996,7 +1996,7 @@
     },
     {
       "event_id": "BT-NFL-2004",
-      "evaluated_at": 1798754884.4651203,
+      "evaluated_at": 1798757006.3951008,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -2079,7 +2079,7 @@
     },
     {
       "event_id": "BT-NFL-2005",
-      "evaluated_at": 1798754884.4843252,
+      "evaluated_at": 1798757006.4140973,
       "gates": [
         {
           "gate": "data_freshness_provenance",
