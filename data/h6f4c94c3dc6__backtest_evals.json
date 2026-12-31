@@ -1,10 +1,10 @@
 {
-  "generated_at": 1798672118.8283486,
+  "generated_at": 1798692680.3289223,
   "replay": true,
   "evaluations": [
     {
       "event_id": "BT-NBA-1000",
-      "evaluated_at": 1798672118.3600304,
+      "evaluated_at": 1798692679.9316163,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -87,7 +87,7 @@
     },
     {
       "event_id": "BT-NBA-1001",
-      "evaluated_at": 1798672118.3782732,
+      "evaluated_at": 1798692679.9474545,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -170,7 +170,7 @@
     },
     {
       "event_id": "BT-NBA-1002",
-      "evaluated_at": 1798672118.3966918,
+      "evaluated_at": 1798692679.9632318,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -253,7 +253,7 @@
     },
     {
       "event_id": "BT-NBA-1003",
-      "evaluated_at": 1798672118.4152725,
+      "evaluated_at": 1798692679.979384,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -336,7 +336,7 @@
     },
     {
       "event_id": "BT-NBA-1004",
-      "evaluated_at": 1798672118.434217,
+      "evaluated_at": 1798692679.9955895,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -419,7 +419,7 @@
     },
     {
       "event_id": "BT-NBA-1005",
-      "evaluated_at": 1798672118.4530442,
+      "evaluated_at": 1798692680.0114222,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -502,7 +502,7 @@
     },
     {
       "event_id": "BT-NBA-1006",
-      "evaluated_at": 1798672118.4718175,
+      "evaluated_at": 1798692680.0274754,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -585,7 +585,7 @@
     },
     {
       "event_id": "BT-NBA-1007",
-      "evaluated_at": 1798672118.4906054,
+      "evaluated_at": 1798692680.0433044,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -668,7 +668,7 @@
     },
     {
       "event_id": "BT-NBA-1008",
-      "evaluated_at": 1798672118.5092773,
+      "evaluated_at": 1798692680.0589519,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -751,7 +751,7 @@
     },
     {
       "event_id": "BT-NBA-1009",
-      "evaluated_at": 1798672118.5278406,
+      "evaluated_at": 1798692680.0747223,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -763,7 +763,7 @@
         {
           "gate": "simulation_convergence",
           "passed": true,
-          "evidence": "SE=0.0049 n=10000",
+          "evidence": "SE=0.0048 n=10000",
           "reasoning": "Monte Carlo standard error must be <= 0.01."
         },
         {
@@ -834,7 +834,7 @@
     },
     {
       "event_id": "BT-NBA-1010",
-      "evaluated_at": 1798672118.5465565,
+      "evaluated_at": 1798692680.090573,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -917,7 +917,7 @@
     },
     {
       "event_id": "BT-NBA-1011",
-      "evaluated_at": 1798672118.5654376,
+      "evaluated_at": 1798692680.1063156,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1000,7 +1000,7 @@
     },
     {
       "event_id": "BT-NBA-1012",
-      "evaluated_at": 1798672118.5839272,
+      "evaluated_at": 1798692680.1221662,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1083,7 +1083,7 @@
     },
     {
       "event_id": "BT-NBA-1013",
-      "evaluated_at": 1798672118.6025715,
+      "evaluated_at": 1798692680.1379178,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1166,7 +1166,7 @@
     },
     {
       "event_id": "BT-NBA-1014",
-      "evaluated_at": 1798672118.621178,
+      "evaluated_at": 1798692680.153683,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1249,7 +1249,7 @@
     },
     {
       "event_id": "BT-NBA-1015",
-      "evaluated_at": 1798672118.6398964,
+      "evaluated_at": 1798692680.1694157,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1332,7 +1332,7 @@
     },
     {
       "event_id": "BT-NBA-1016",
-      "evaluated_at": 1798672118.6585045,
+      "evaluated_at": 1798692680.1851833,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1415,7 +1415,7 @@
     },
     {
       "event_id": "BT-NBA-1017",
-      "evaluated_at": 1798672118.6771226,
+      "evaluated_at": 1798692680.2011633,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1498,7 +1498,7 @@
     },
     {
       "event_id": "BT-NBA-1018",
-      "evaluated_at": 1798672118.6957638,
+      "evaluated_at": 1798692680.2168684,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1581,7 +1581,7 @@
     },
     {
       "event_id": "BT-NBA-1019",
-      "evaluated_at": 1798672118.7141669,
+      "evaluated_at": 1798692680.232616,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1664,7 +1664,7 @@
     },
     {
       "event_id": "BT-NFL-2000",
-      "evaluated_at": 1798672118.7329695,
+      "evaluated_at": 1798692680.2486348,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1747,7 +1747,7 @@
     },
     {
       "event_id": "BT-NFL-2001",
-      "evaluated_at": 1798672118.7521205,
+      "evaluated_at": 1798692680.264649,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1830,7 +1830,7 @@
     },
     {
       "event_id": "BT-NFL-2002",
-      "evaluated_at": 1798672118.7711134,
+      "evaluated_at": 1798692680.2806773,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1913,7 +1913,7 @@
     },
     {
       "event_id": "BT-NFL-2003",
-      "evaluated_at": 1798672118.7901258,
+      "evaluated_at": 1798692680.2966218,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -1996,7 +1996,7 @@
     },
     {
       "event_id": "BT-NFL-2004",
-      "evaluated_at": 1798672118.809119,
+      "evaluated_at": 1798692680.3127954,
       "gates": [
         {
           "gate": "data_freshness_provenance",
@@ -2079,7 +2079,7 @@
     },
     {
       "event_id": "BT-NFL-2005",
-      "evaluated_at": 1798672118.8280566,
+      "evaluated_at": 1798692680.3287685,
       "gates": [
         {
           "gate": "data_freshness_provenance",
