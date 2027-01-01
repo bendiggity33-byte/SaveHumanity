@@ -1,11 +1,11 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2027-01-01T20:06:21.534488+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2027-01-01T20:47:25.141977+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
-- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3088922, 'balance_breakdown': [{'balance': '30768.2497', 'exchange_index')
-- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 0
+- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3088775, 'balance_breakdown': [{'balance': '30766.7797', 'exchange_index')
+- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 2
 - Candidates evaluated: 54; BET decisions: 0; demo orders placed: 0; rejections logged: 54
 - Open trades exit-evaluated: 10; settled this cycle: 0
 
@@ -421,20 +421,21 @@ _Generated 2027-01-01T20:06:21.534488+00:00 by `savehumanity/cycle__sh9531e0ea.p
 
 | Ticker | Ticks | Span (s) | Price range $ |
 |---|---|---|---|
-| KXNFLGAME-27JAN03BUFMIA-MIA | 80 | 571329 | 0.03 |
-| KXNCAAFGAME-27JAN01BYUUGA-BYU | 65 | 580077 | 0.025 |
-| KXNFLGAME-27JAN03BUFMIA-BUF | 62 | 580077 | 0.02 |
+| KXNFLGAME-27JAN03BUFMIA-MIA | 81 | 588573 | 0.03 |
+| KXNCAAFGAME-27JAN01BYUUGA-BYU | 66 | 588573 | 0.025 |
+| KXNFLGAME-27JAN03BUFMIA-BUF | 63 | 588573 | 0.02 |
+| KXNBAGAME-27JAN01ORLDET-DET | 61 | 321581 | 0.09 |
 | KXNCAAFGAME-27JAN01IOWAND-IOWA | 61 | 580077 | 0.205 |
-| KXNBAGAME-27JAN01ORLDET-DET | 60 | 313084 | 0.09 |
 | KXNFLGAME-27JAN03PHISF-SF | 60 | 580077 | 0.02 |
-| KXNCAAFGAME-27JAN01BYUUGA-UGA | 58 | 573675 | 0.02 |
+| KXNCAAFGAME-27JAN01BYUUGA-UGA | 59 | 588573 | 0.02 |
+| KXNFLGAME-27JAN03NYGDAL-NYG | 57 | 588573 | 0.09 |
 | KXNFLGAME-26DEC31BALCIN-CIN | 56 | 530543 | 0.33 |
-| KXNFLGAME-27JAN03NYGDAL-NYG | 56 | 580077 | 0.09 |
 | KXNFLGAME-27JAN03PHISF-PHI | 56 | 580077 | 0.01 |
 
 ## Jumps >= $0.10 this cycle (news links)
 
-- No >= $0.10 moves between consecutive recorded ticks this cycle.
+- `KXEPLGOAL-27JAN01LEEEVE-LEEDCALVE9-2` +0.18 (0.035 -> 0.22): [market](https://kalshi.com/markets/kxeplgoal-27jan01leeeve-leedcalve9-2) · [news search](https://news.google.com/search?q=Dominic+Calvert-Lewin%3A+2%2B+goals+Kalshi+KXEPLGOAL-27JAN01LEEEVE-LEEDCALVE9-2)
+- `KXEPLGOAL-27JAN01LEEEVE-LEEDCALVE9-1` +0.47 (0.29 -> 0.76): [market](https://kalshi.com/markets/kxeplgoal-27jan01leeeve-leedcalve9-1) · [news search](https://news.google.com/search?q=Dominic+Calvert-Lewin%3A+1%2B+goals+Kalshi+KXEPLGOAL-27JAN01LEEEVE-LEEDCALVE9-1)
 
 ## Weather markets
 
