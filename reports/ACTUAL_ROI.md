@@ -1,6 +1,6 @@
 # SaveHumanity authoritative ROI — actual vs counterfactual (never blended)
 
-Generated: `2027-01-01T12:15:18.668614+00:00` · DB sha256 `3e93d8d0d4196029ce8d873295669d5e3276aa643779ea7750ce2ce0b2082714` · fill columns present: **True**
+Generated: `2027-01-01T14:07:47.163805+00:00` · DB sha256 `672c7aefeeb32d3a9a1b2e9abad8d720660c2bdf248c8669793f4f3c45df36d2` · fill columns present: **True**
 
 
 > **Separation rule:** ACTUAL (exchange-confirmed fills) and COUNTERFACTUAL (hypothetical full-fill) figures are reported in separate sections and are never combined into one profitability number.
@@ -69,25 +69,26 @@ HYPOTHETICAL: BET signals held to resolution at the signal price, full fill assu
 
 | counterfactual | n | contracts | win% | gross $ | fees est $ | net $ | stake $ | ROI net | EV/ctr net |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| total | 18 | 18.0 | +27.8% | -0.18 | 0.2461 | -0.43 | 5.43 | -7.8% | -0.0237 |
+| total | 23 | 23.0 | +26.1% | -0.64 | 0.3148 | -0.95 | 6.95 | -13.7% | -0.0415 |
 
 
 | strategy | n | win% | net $ | ROI net | EV/ctr net |
 |---|---:|---:|---:|---:|---:|
 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 12 | +33.3% | 0.30 | +8.2% | 0.0253 |
-| SH-STRAT-005-market-slate-neutral-fullgame-v2 | 6 | +16.7% | -0.73 | -42.2% | -0.1216 |
+| SH-STRAT-005-market-slate-neutral-fullgame-v2 | 11 | +18.2% | -1.26 | -38.6% | -0.1144 |
 
 
 | entry price | n | win% | net $ | ROI net | EV/ctr net |
 |---|---:|---:|---:|---:|---:|
-| 0.00-0.30 | 10 | +10.0% | -1.27 | -56.0% | -0.1275 |
+| 0.00-0.30 | 14 | +7.1% | -2.29 | -69.6% | -0.1633 |
 | 0.30-0.50 | 8 | +50.0% | 0.85 | +26.9% | 0.1061 |
+| 0.50-0.70 | 1 | +100.0% | 0.48 | +93.2% | 0.4825 |
 
 
 | gates passed | n | win% | net $ | ROI net | EV/ctr net |
 |---|---:|---:|---:|---:|---:|
-| 10 | 3 | +0.0% | -0.79 | -100.0% | -0.2623 |
-| 8 | 6 | +16.7% | -0.82 | -44.9% | -0.1360 |
+| 10 | 5 | +0.0% | -1.24 | -100.0% | -0.2481 |
+| 8 | 9 | +22.2% | -0.89 | -30.8% | -0.0990 |
 | 9 | 9 | +44.4% | 1.18 | +41.7% | 0.1307 |
 
 
@@ -97,29 +98,29 @@ HYPOTHETICAL: signals the gates REJECTED, held to resolution at the signal price
 
 | counterfactual | n | contracts | win% | gross $ | fees est $ | net $ | stake $ | ROI net | EV/ctr net |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| total | 123 | 123.0 | +52.8% | -1.60 | 1.9033 | -3.50 | 68.50 | -5.1% | -0.0285 |
+| total | 166 | 166.0 | +53.0% | -1.89 | 2.5813 | -4.47 | 92.47 | -4.8% | -0.0269 |
 
 
 | strategy | n | win% | net $ | ROI net | EV/ctr net |
 |---|---:|---:|---:|---:|---:|
 | SH-STRAT-005-market-slate-neutral-fullgame-v1 | 77 | +51.9% | -3.08 | -7.1% | -0.0400 |
-| SH-STRAT-005-market-slate-neutral-fullgame-v2 | 46 | +54.4% | -0.42 | -1.7% | -0.0092 |
+| SH-STRAT-005-market-slate-neutral-fullgame-v2 | 89 | +53.9% | -1.39 | -2.8% | -0.0156 |
 
 
 | entry price | n | win% | net $ | ROI net | EV/ctr net |
 |---|---:|---:|---:|---:|---:|
-| 0.00-0.30 | 12 | +0.0% | -3.30 | -100.0% | -0.2752 |
-| 0.30-0.50 | 34 | +29.4% | -3.92 | -28.2% | -0.1153 |
-| 0.50-0.70 | 47 | +59.6% | -0.36 | -1.3% | -0.0076 |
-| 0.70-0.90 | 30 | +90.0% | 4.08 | +17.8% | 0.1360 |
+| 0.00-0.30 | 17 | +0.0% | -4.63 | -100.0% | -0.2723 |
+| 0.30-0.50 | 42 | +26.2% | -6.66 | -37.7% | -0.1586 |
+| 0.50-0.70 | 68 | +60.3% | 0.78 | +1.9% | 0.0115 |
+| 0.70-0.90 | 39 | +92.3% | 6.04 | +20.2% | 0.1548 |
 
 
 | gates passed | n | win% | net $ | ROI net | EV/ctr net |
 |---|---:|---:|---:|---:|---:|
-| 6 | 32 | +53.1% | -0.67 | -3.8% | -0.0209 |
-| 7 | 59 | +55.9% | -1.64 | -4.7% | -0.0278 |
-| 8 | 25 | +48.0% | -0.69 | -5.5% | -0.0278 |
-| <6 | 7 | +42.9% | -0.50 | -14.3% | -0.0715 |
+| 6 | 48 | +50.0% | -2.79 | -10.4% | -0.0582 |
+| 7 | 76 | +57.9% | -1.01 | -2.2% | -0.0132 |
+| 8 | 33 | +48.5% | -0.44 | -2.7% | -0.0134 |
+| <6 | 9 | +44.4% | -0.23 | -5.5% | -0.0256 |
 
 
 ## 4. EXECUTION-ADJUSTED bridge (accepted → actual)
@@ -128,8 +129,8 @@ Bridge between the accepted-signal counterfactual and actuals on the trades that
 
 - BET-linked real trades: **20**, ordered **406** ctr, confirmed filled **401** ctr → fill rate **+98.8%**
 - Partial-fill trades: **0** · unfilled open orders: **10**
-- Counterfactual EV/contract (net of est. taker fee): **-0.0237** → fill-rate-adjusted (modelled): **-0.0234**
-- As-sized counterfactual on attempted signals: gross **-14.26** vs actual gross on those trades **8.37** → measured execution gap **-22.63**
+- Counterfactual EV/contract (net of est. taker fee): **-0.0415** → fill-rate-adjusted (modelled): **-0.0410**
+- As-sized counterfactual on attempted signals: gross **-28.85** vs actual gross on those trades **8.37** → measured execution gap **-37.22**
 - Estimated fee drag: **17.15%** of actual gross
 
 ## 5. RECONCILIATION — how the old headline differed, and what is owed
@@ -139,8 +140,8 @@ Bridge between the accepted-signal counterfactual and actuals on the trades that
 - Trades linked to REJECTED signals (old-path contamination): **12** [18, 20, 21, 22, 23, 24, 27, 28, 29, 30, 31, 32] (stored PnL -2.42).
 - Exits booked with NO exchange sell order: **[2]**.
 - Settled rows lacking a settlements-table row: **[]** · duplicate settlements: **none** (0 settlements rows total).
-- Settleable backlog (filled, exchange-resolved, not yet settled): **12** trades worth **-22.17** at filled quantity — a settlement run will book these; they are NOT in section 1 yet.
-- Signals: 351 total; resolution counts {'resolved_BET': 18, 'resolved_REJECT': 123, 'synthetic': 64, 'unresolved_or_unsupported:unresolved': 146}.
+- Settleable backlog (filled, exchange-resolved, not yet settled): **17** trades worth **-34.26** at filled quantity — a settlement run will book these; they are NOT in section 1 yet.
+- Signals: 351 total; resolution counts {'resolved_BET': 23, 'resolved_REJECT': 166, 'synthetic': 64, 'unresolved_or_unsupported:unresolved': 98}.
 - Flag counts (real trades): {'EXIT_NO_EXCHANGE_ORDER': 1, 'LEGACY_INFERRED_FILL': 22, 'REJECT_LINKED': 12}.
 
 ## Method notes

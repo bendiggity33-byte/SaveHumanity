@@ -1,6 +1,6 @@
 # AUTHORITATIVE RESEARCH DASHBOARD — SaveHumanity
 
-_Generated 2027-01-01T12:15:21Z UTC from `/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db` (sha256 `3e93d8d0d4196029…`, opened read-only)._
+_Generated 2027-01-01T14:07:48Z UTC from `/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db` (sha256 `672c7aefeeb32d3a…`, opened read-only)._
 
 > **Three books, never blended.** (1) Actual demo-account ROI: confirmed Kalshi-demo trades only, net of the published taker fee. (2) Counterfactual signal ROI: hypothetical 1-contract signals held to settlement — NOT actual trading profit. (3) Model-implied backtest ROI: expected value at frozen model probabilities — NOT realized profit. Probability bases are likewise never blended: the **independent** (pre-market) probability is calibrated against the market; the **market-anchored** blend is reported under its own name.
 
@@ -43,8 +43,8 @@ Simulations scored: 1 raw → 1 unique events (latest pre-game per event). Exclu
 
 ## Counterfactual signal ROI (hypothetical — not actual profit)
 
-- Resolved signals: 141 / 351 stored (24 unique events); 1-contract net $-3.93 on $73.93 staked → ROI -5.3% (p=0.433432, clustered p=0.0).
-- Calibration basis: **legacy_unknown** (independent n=0, legacy-unknown n=141, market-anchored excluded n=0); model Brier 0.1914 vs market 0.1772 (paired); model_beat_market=False.
+- Resolved signals: 189 / 351 stored (32 unique events); 1-contract net $-5.43 on $99.43 staked → ROI -5.5% (p=0.344164, clustered p=0.0).
+- Calibration basis: **legacy_unknown** (independent n=0, legacy-unknown n=189, market-anchored excluded n=0); model Brier 0.1849 vs market 0.1732 (paired); model_beat_market=False.
 
 > Earlier pages described the blended (market-anchored) probability as the model prediction. That comparison was circular. This dashboard reports the independent probability only; see the checkpoint for the retraction detail.
 
@@ -54,17 +54,17 @@ _COUNTERFACTUAL signal ROI (1 contract, net fee) — NOT actual demo PnL. Identi
 
 | Required passes | Signals | Unique events | Stake $ | Net $ | ROI | Half-1 ROI | Half-2 (OOS) ROI |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| passes>=1/10 | 141 | 24 | $73.93 | $-3.93 | -5.3% | -5.1% | -5.4% |
-| passes>=2/10 | 141 | 24 | $73.93 | $-3.93 | -5.3% | -5.1% | -5.4% |
-| passes>=3/10 | 141 | 24 | $73.93 | $-3.93 | -5.3% | -5.1% | -5.4% |
-| passes>=4/10 | 141 | 24 | $73.93 | $-3.93 | -5.3% | -5.1% | -5.4% |
-| passes>=5/10 | 141 | 24 | $73.93 | $-3.93 | -5.3% | -5.1% | -5.4% |
-| passes>=6/10 | 134 | 24 | $70.43 | $-3.43 | -4.9% | -5.1% | -4.8% |
-| passes>=7/10 | 102 | 24 | $52.76 | $-2.76 | -5.2% | -14.5% | -0.2% |
-| passes>=8/10 | 43 | 19 | $18.12 | $-1.12 | -6.2% | +40.6% | -27.6% |
-| passes>=9/10 | 12 | 11 | $3.61 | $0.39 | +10.8% | +71.6% | -46.3% |
-| passes>=10/10 | 3 | 2 | $0.79 | $-0.79 | -100.0% | -100.0% | -100.0% |
-| EMITTING decision=BET | 18 | 16 | $5.43 | $-0.43 | -7.8% | +24.6% | -33.7% |
+| passes>=1/10 | 189 | 32 | $99.43 | $-5.43 | -5.5% | -5.1% | -5.7% |
+| passes>=2/10 | 189 | 32 | $99.43 | $-5.43 | -5.5% | -5.1% | -5.7% |
+| passes>=3/10 | 189 | 32 | $99.43 | $-5.43 | -5.5% | -5.1% | -5.7% |
+| passes>=4/10 | 189 | 32 | $99.43 | $-5.43 | -5.5% | -5.1% | -5.7% |
+| passes>=5/10 | 189 | 32 | $99.43 | $-5.43 | -5.5% | -5.1% | -5.7% |
+| passes>=6/10 | 180 | 32 | $95.20 | $-5.20 | -5.5% | -5.1% | -5.7% |
+| passes>=7/10 | 132 | 32 | $68.40 | $-2.40 | -3.5% | -4.3% | -2.9% |
+| passes>=8/10 | 56 | 23 | $23.40 | $-1.40 | -6.0% | +12.4% | -15.5% |
+| passes>=9/10 | 14 | 12 | $4.06 | $-0.06 | -1.6% | +71.6% | -56.8% |
+| passes>=10/10 | 5 | 3 | $1.24 | $-1.24 | -100.0% | -100.0% | -100.0% |
+| EMITTING decision=BET | 23 | 20 | $6.95 | $-0.95 | -13.7% | +36.3% | -50.2% |
 
 _MODEL-IMPLIED expected ROI at frozen probabilities — NOT realized profit — see `gate_tournament` leaderboard for the full model-implied sweep; it ranks hypotheses and is never realized ROI._
 
@@ -72,7 +72,7 @@ _MODEL-IMPLIED expected ROI at frozen probabilities — NOT realized profit — 
 
 | Category | Settled markets | With pre-close tick | Class |
 |---|---:|---:|:---:|
-| NBA | 665 | 75 | MARGINAL |
+| NBA | 681 | 91 | MARGINAL |
 | NFL | 635 | 30 | MARGINAL |
 | NCAA Football | 565 | 14 | INSUFFICIENT |
 | NCAA Men's Basketball | 622 | 48 | MARGINAL |

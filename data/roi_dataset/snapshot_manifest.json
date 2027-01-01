@@ -1,17 +1,17 @@
 {
   "spec": "ROI_RANK_v1",
-  "generated_at_utc": "2027-01-01T12:23:26Z",
-  "git_head": "8abb11d52972ffe60c32acc63bac4860060d9497",
+  "generated_at_utc": "2027-01-01T14:07:45Z",
+  "git_head": "1d876bcee5566fa7f1a15d4a2df815b75d601f2e",
   "db_path": "/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db",
-  "db_sha256": "beb564e437dc6acc06bd5a4046c7744fd5d0d30c6285455da3920739d8e61f5a",
-  "finals_db_sha256": "b1f920314849eba503a34a28166bd98f439a251f8225b02f45448f2c967d5d7b",
+  "db_sha256": "672c7aefeeb32d3a9a1b2e9abad8d720660c2bdf248c8669793f4f3c45df36d2",
+  "finals_db_sha256": "fa5795f9afc40b65ba15f6e289231de3ef102c6a6f66d291e09c2e1ea2ab3cc6",
   "snapshot_file": "signals_snapshot.csv",
-  "snapshot_sha256": "e764f7c61310e54c9441745bc3b5fcf6c0c1600128fd92b738df3109afc97440",
+  "snapshot_sha256": "b4d067057f29150ef68652607cf3a91a9c1c74cc4b384601be85a7f2c166f821",
   "snapshot_rows": 351,
   "settle_status_counts": {
     "seed_excluded": 128,
-    "settled": 141,
-    "unresolved_no_evidence": 82
+    "settled": 189,
+    "unresolved_no_evidence": 34
   },
   "fee_rate_assumed": 0.07,
   "settlement_rules": "settlement_replay spec v2 (S1 resolutions > S3 main-DB final > S2 ESPN finals; seed excluded)"
