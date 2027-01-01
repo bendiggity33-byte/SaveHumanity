@@ -1,6 +1,6 @@
 # WEATHER MARKET RESEARCH
 
-- NWS probe this run: ok=True at 2026-12-30T06:52:35.437011+00:00 (None)
+- NWS probe this run: ok=True at 2027-01-01T06:58:27.392807+00:00 (None)
 - Forecast snapshots added this run: 8 · observations added: 8 (files: data/sh8b3f2a9c_ef410d93_weather_forecasts.jsonl, data/sh8b3f2a9c_510c1949_weather_observations.jsonl)
 - Forecast revisions detected (temp ≥2F / wind ≥10mph / precip ≥20pp between consecutive snapshots): 7
 - Denver period 2026-12-27T06:00:00-07:00: changes temp +3F (detected 2026-12-27T06:39:44.076885+00:00); weather-ticker ±1h alignment: no ≥$0.10 range
