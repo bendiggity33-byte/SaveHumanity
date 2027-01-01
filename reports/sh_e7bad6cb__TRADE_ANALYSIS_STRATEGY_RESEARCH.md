@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh_e7bad6cb deep-analysis cycle
 
-Generated 2027-01-01T10:57:15.511580+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': False, 'error': 'HTTPError: HTTP Error 410: Gone'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
+Generated 2027-01-01T13:08:13.947504+00:00 · demo only · live-refresh probe: Kalshi demo public = {'ok': False, 'error': 'HTTPError: HTTP Error 410: Gone'}; ESPN = {'ok': True, 'http': 200, 'events': 8}
 
 ## Coverage (honest denominators)
 | artifact | n |
@@ -107,7 +107,7 @@ Live gate evaluations lack joined official outcomes for most events; win-rate co
 }
 
 ## Time ↔ price (REAL Kalshi demo ticks, Actions-collected)
-Rows scanned 295125 · tickers 5867 · mean corr(t,p) -0.062 · mean |corr| 0.3759
+Rows scanned 300001 · tickers 5885 · mean corr(t,p) -0.061 · mean |corr| 0.3766
 | ticker | ticks | span_h | first | last | drift | corr(t,p) | stdev | jumps>=.10 |
 |---|---|---|---|---|---|---|---|---|
 | KXNCAAFTOTAL-26DEC31USCMISS-63 | 52 | 1.66 | 0.41 | 0.875 | 0.465 | 0.9996 | 0.224 | 1 |
