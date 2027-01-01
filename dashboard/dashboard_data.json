@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-31T12:02:19.330782+00:00",
+  "generated_at_utc": "2027-01-01T12:00:42.311343+00:00",
   "mode": "sample",
   "mode_note": "SAMPLE mode: deterministic SYNTHETIC universe for end-to-end verification. NOT official data. No Kalshi order sent (dry-run default).",
   "limitations": [],
   "live_markets_sample": [],
   "injury_banner": {
     "revision_time": "SEE_OFFICIAL_PAGE_PER_RUN (sample mode: n/a)",
-    "retrieval_time_utc": "2026-12-31T12:02:19.330782+00:00",
+    "retrieval_time_utc": "2027-01-01T12:00:42.311343+00:00",
     "note": "Live runs stamp official injury-report revision label + retrieval time here (docs/09)."
   },
   "projections_surface": [
@@ -21,7 +21,7 @@
       "luck_z_home": 3.797,
       "luck_outside_band_home": true,
       "surface": "PROJECTION_SAFE_TO_PUBLISH",
-      "published_at_utc": "2026-12-31T12:02:19.330782+00:00"
+      "published_at_utc": "2027-01-01T12:00:42.311343+00:00"
     },
     {
       "home": "SYN-DEN",
@@ -34,7 +34,7 @@
       "luck_z_home": 0.457,
       "luck_outside_band_home": false,
       "surface": "PROJECTION_SAFE_TO_PUBLISH",
-      "published_at_utc": "2026-12-31T12:02:19.330782+00:00"
+      "published_at_utc": "2027-01-01T12:00:42.311343+00:00"
     },
     {
       "home": "SYN-OKC",
@@ -47,7 +47,7 @@
       "luck_z_home": 1.706,
       "luck_outside_band_home": false,
       "surface": "PROJECTION_SAFE_TO_PUBLISH",
-      "published_at_utc": "2026-12-31T12:02:19.330782+00:00"
+      "published_at_utc": "2027-01-01T12:00:42.311343+00:00"
     },
     {
       "home": "SYN-KC",
@@ -60,7 +60,7 @@
       "luck_z_home": 1.636,
       "luck_outside_band_home": false,
       "surface": "PROJECTION_SAFE_TO_PUBLISH",
-      "published_at_utc": "2026-12-31T12:02:19.330782+00:00"
+      "published_at_utc": "2027-01-01T12:00:42.311343+00:00"
     },
     {
       "home": "SYN-BUF",
@@ -73,7 +73,7 @@
       "luck_z_home": 0.94,
       "luck_outside_band_home": false,
       "surface": "PROJECTION_SAFE_TO_PUBLISH",
-      "published_at_utc": "2026-12-31T12:02:19.330782+00:00"
+      "published_at_utc": "2027-01-01T12:00:42.311343+00:00"
     },
     {
       "home": "SYN-NYK",
@@ -86,7 +86,7 @@
       "luck_z_home": 2.491,
       "luck_outside_band_home": true,
       "surface": "PROJECTION_SAFE_TO_PUBLISH",
-      "published_at_utc": "2026-12-31T12:02:19.330782+00:00"
+      "published_at_utc": "2027-01-01T12:00:42.311343+00:00"
     }
   ],
   "bet_surface_gated_only": [
@@ -277,11 +277,11 @@
       "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
       "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=1d away=2d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
       "data_mode": "sample",
-      "published_hash": "ac5f6f306f183ddcf58dd0732d13c388a323e343d0d14f0176ba75b1de475c63",
+      "published_hash": "e481fef359ef175caf2a0af991e9939102cd524a9b2f35890bd4dd6e691494f6",
       "settlement": "SETTLED",
       "won": false,
       "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
-      "settlement_stamp_utc": "2026-12-31T12:02:19.362724+00:00",
+      "settlement_stamp_utc": "2027-01-01T12:00:42.344883+00:00",
       "final_score": "SYN-NYK 110 @ SYN-BOS 118",
       "_pnl_usd": -10.0,
       "_roi": -1.0
@@ -473,11 +473,11 @@
       "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
       "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=2d away=2d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
       "data_mode": "sample",
-      "published_hash": "c81c69f7c70dfc9e4c01f79cc95e7353bce54d13844f1034c1ebf1fffa48f132",
+      "published_hash": "8464169cc591ef3e56db4e37376397f0066428ab3da4d4f619b943be0f741135",
       "settlement": "SETTLED",
       "won": false,
       "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
-      "settlement_stamp_utc": "2026-12-31T12:02:19.378271+00:00",
+      "settlement_stamp_utc": "2027-01-01T12:00:42.361159+00:00",
       "final_score": "SYN-LAL 115 @ SYN-DEN 112",
       "_pnl_usd": -10.0,
       "_roi": -1.0
@@ -669,11 +669,11 @@
       "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
       "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=3d away=3d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
       "data_mode": "sample",
-      "published_hash": "9811fcbdcf880957f6919e2c91a47a550b63cbbdf93a76ee1d4c1bb6538d15a9",
+      "published_hash": "55dd7065fd4a8d4f3c94ad8dce96e96fe5f7839bb1ead3898cd858c53b7db53b",
       "settlement": "SETTLED",
       "won": true,
       "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
-      "settlement_stamp_utc": "2026-12-31T12:02:19.393906+00:00",
+      "settlement_stamp_utc": "2027-01-01T12:00:42.377005+00:00",
       "final_score": "SYN-DAL 104 @ SYN-OKC 121",
       "_pnl_usd": 3.0,
       "_roi": 0.3
@@ -865,11 +865,11 @@
       "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
       "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=6d away=6d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
       "data_mode": "sample",
-      "published_hash": "8eec3eaaa69f6b7cba9efeaf692401c4be8fde671bfd962311d0a238d5a78666",
+      "published_hash": "da95065820fc2cd90a504b17a72e330def75026adfaed66ece9ab7884c76af5a",
       "settlement": "SETTLED",
       "won": true,
       "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
-      "settlement_stamp_utc": "2026-12-31T12:02:19.409584+00:00",
+      "settlement_stamp_utc": "2027-01-01T12:00:42.392929+00:00",
       "final_score": "SYN-PHI 24 @ SYN-KC 27",
       "_pnl_usd": 7.0,
       "_roi": 0.7
@@ -1061,11 +1061,11 @@
       "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
       "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=2d away=1d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
       "data_mode": "sample",
-      "published_hash": "1f41e4d114081aebac47d0273b6a7eb608da28748185c8c7cd97b8a9748a5744",
+      "published_hash": "ef8bda1a26b865a19702b42c21a26a5ddcd4351b094e3f966bf25eefad00a446",
       "settlement": "SETTLED",
       "won": true,
       "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
-      "settlement_stamp_utc": "2026-12-31T12:02:19.440894+00:00",
+      "settlement_stamp_utc": "2027-01-01T12:00:42.427179+00:00",
       "final_score": "SYN-BOS 109 @ SYN-NYK 103",
       "_pnl_usd": 6.0,
       "_roi": 0.6
@@ -1259,11 +1259,11 @@
       "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
       "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=1d away=2d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
       "data_mode": "sample",
-      "published_hash": "ac5f6f306f183ddcf58dd0732d13c388a323e343d0d14f0176ba75b1de475c63",
+      "published_hash": "e481fef359ef175caf2a0af991e9939102cd524a9b2f35890bd4dd6e691494f6",
       "settlement": "SETTLED",
       "won": false,
       "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
-      "settlement_stamp_utc": "2026-12-31T12:02:19.362724+00:00",
+      "settlement_stamp_utc": "2027-01-01T12:00:42.344883+00:00",
       "final_score": "SYN-NYK 110 @ SYN-BOS 118",
       "_pnl_usd": -10.0,
       "_roi": -1.0
@@ -1455,11 +1455,11 @@
       "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
       "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=2d away=2d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
       "data_mode": "sample",
-      "published_hash": "c81c69f7c70dfc9e4c01f79cc95e7353bce54d13844f1034c1ebf1fffa48f132",
+      "published_hash": "8464169cc591ef3e56db4e37376397f0066428ab3da4d4f619b943be0f741135",
       "settlement": "SETTLED",
       "won": false,
       "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
-      "settlement_stamp_utc": "2026-12-31T12:02:19.378271+00:00",
+      "settlement_stamp_utc": "2027-01-01T12:00:42.361159+00:00",
       "final_score": "SYN-LAL 115 @ SYN-DEN 112",
       "_pnl_usd": -10.0,
       "_roi": -1.0
@@ -1651,11 +1651,11 @@
       "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
       "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=3d away=3d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
       "data_mode": "sample",
-      "published_hash": "9811fcbdcf880957f6919e2c91a47a550b63cbbdf93a76ee1d4c1bb6538d15a9",
+      "published_hash": "55dd7065fd4a8d4f3c94ad8dce96e96fe5f7839bb1ead3898cd858c53b7db53b",
       "settlement": "SETTLED",
       "won": true,
       "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
-      "settlement_stamp_utc": "2026-12-31T12:02:19.393906+00:00",
+      "settlement_stamp_utc": "2027-01-01T12:00:42.377005+00:00",
       "final_score": "SYN-DAL 104 @ SYN-OKC 121",
       "_pnl_usd": 3.0,
       "_roi": 0.3
@@ -1847,11 +1847,11 @@
       "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
       "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=6d away=6d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
       "data_mode": "sample",
-      "published_hash": "8eec3eaaa69f6b7cba9efeaf692401c4be8fde671bfd962311d0a238d5a78666",
+      "published_hash": "da95065820fc2cd90a504b17a72e330def75026adfaed66ece9ab7884c76af5a",
       "settlement": "SETTLED",
       "won": true,
       "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
-      "settlement_stamp_utc": "2026-12-31T12:02:19.409584+00:00",
+      "settlement_stamp_utc": "2027-01-01T12:00:42.392929+00:00",
       "final_score": "SYN-PHI 24 @ SYN-KC 27",
       "_pnl_usd": 7.0,
       "_roi": 0.7
@@ -2041,11 +2041,11 @@
       "status_note": "REJECTED_BY_GATES (counterfactual tracked, no stake)",
       "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=6d away=6d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
       "data_mode": "sample",
-      "published_hash": "82ee278eeebd9f10caea133c6670f6bf09d5f3c60a938731f5098a1236b8280d",
+      "published_hash": "ffba7f96c45707775296527cdda36052475f68fdf1585cf32600356381317ec9",
       "settlement": "SETTLED",
       "won": false,
       "settlement_source": "REJECTED_COUNTERFACTUAL_SYNTHETIC",
-      "settlement_stamp_utc": "2026-12-31T12:02:19.425330+00:00",
+      "settlement_stamp_utc": "2027-01-01T12:00:42.409792+00:00",
       "final_score": "SYN-MIA 31 @ SYN-BUF 24"
     },
     {
@@ -2235,11 +2235,11 @@
       "status_note": "PAPER_TRADE_ACCEPTED_1UNIT",
       "extra_reasoning": "Injury flow scenario: SYN-STAR-A out (minutes_share=0) vs healthy swing=0.253 (game 1 only). Rest/travel: travel_km_diff(away-home)=0; rest home=2d away=1d b2b_home=False b2b_away=False 3in4_home=False 3in4_away=False",
       "data_mode": "sample",
-      "published_hash": "1f41e4d114081aebac47d0273b6a7eb608da28748185c8c7cd97b8a9748a5744",
+      "published_hash": "ef8bda1a26b865a19702b42c21a26a5ddcd4351b094e3f966bf25eefad00a446",
       "settlement": "SETTLED",
       "won": true,
       "settlement_source": "SYNTHETIC_SAMPLE_FINAL_NOT_OFFICIAL",
-      "settlement_stamp_utc": "2026-12-31T12:02:19.440894+00:00",
+      "settlement_stamp_utc": "2027-01-01T12:00:42.427179+00:00",
       "final_score": "SYN-BOS 109 @ SYN-NYK 103",
       "_pnl_usd": 6.0,
       "_roi": 0.6
@@ -3255,43 +3255,43 @@
   "ledger_verify": {
     "ok": true,
     "entries": 6,
-    "tip_hash": "1f41e4d114081aebac47d0273b6a7eb608da28748185c8c7cd97b8a9748a5744"
+    "tip_hash": "ef8bda1a26b865a19702b42c21a26a5ddcd4351b094e3f966bf25eefad00a446"
   },
   "published_hashes": [
     {
       "pick_id": "PICK-001-SYN-BOSvsSYN-NYK-NBA_full_game",
-      "hash": "ac5f6f306f183ddcf58dd0732d13c388a323e343d0d14f0176ba75b1de475c63",
-      "published_at_utc": "2026-12-31T12:02:19.330782+00:00",
+      "hash": "e481fef359ef175caf2a0af991e9939102cd524a9b2f35890bd4dd6e691494f6",
+      "published_at_utc": "2027-01-01T12:00:42.311343+00:00",
       "event_start_utc": "2026-12-25T20:00:00Z"
     },
     {
       "pick_id": "PICK-002-SYN-DENvsSYN-LAL-NBA_full_game",
-      "hash": "c81c69f7c70dfc9e4c01f79cc95e7353bce54d13844f1034c1ebf1fffa48f132",
-      "published_at_utc": "2026-12-31T12:02:19.330782+00:00",
+      "hash": "8464169cc591ef3e56db4e37376397f0066428ab3da4d4f619b943be0f741135",
+      "published_at_utc": "2027-01-01T12:00:42.311343+00:00",
       "event_start_utc": "2026-12-25T20:00:00Z"
     },
     {
       "pick_id": "PICK-003-SYN-OKCvsSYN-DAL-NBA_full_game",
-      "hash": "9811fcbdcf880957f6919e2c91a47a550b63cbbdf93a76ee1d4c1bb6538d15a9",
-      "published_at_utc": "2026-12-31T12:02:19.330782+00:00",
+      "hash": "55dd7065fd4a8d4f3c94ad8dce96e96fe5f7839bb1ead3898cd858c53b7db53b",
+      "published_at_utc": "2027-01-01T12:00:42.311343+00:00",
       "event_start_utc": "2026-12-25T20:00:00Z"
     },
     {
       "pick_id": "PICK-004-SYN-KCvsSYN-PHI-NFL_full_game",
-      "hash": "8eec3eaaa69f6b7cba9efeaf692401c4be8fde671bfd962311d0a238d5a78666",
-      "published_at_utc": "2026-12-31T12:02:19.330782+00:00",
+      "hash": "da95065820fc2cd90a504b17a72e330def75026adfaed66ece9ab7884c76af5a",
+      "published_at_utc": "2027-01-01T12:00:42.311343+00:00",
       "event_start_utc": "2026-12-25T20:00:00Z"
     },
     {
       "pick_id": "PICK-005-SYN-BUFvsSYN-MIA-NFL_full_game",
-      "hash": "82ee278eeebd9f10caea133c6670f6bf09d5f3c60a938731f5098a1236b8280d",
-      "published_at_utc": "2026-12-31T12:02:19.330782+00:00",
+      "hash": "ffba7f96c45707775296527cdda36052475f68fdf1585cf32600356381317ec9",
+      "published_at_utc": "2027-01-01T12:00:42.311343+00:00",
       "event_start_utc": "2026-12-25T20:00:00Z"
     },
     {
       "pick_id": "PICK-006-SYN-NYKvsSYN-BOS-NBA_full_game",
-      "hash": "1f41e4d114081aebac47d0273b6a7eb608da28748185c8c7cd97b8a9748a5744",
-      "published_at_utc": "2026-12-31T12:02:19.330782+00:00",
+      "hash": "ef8bda1a26b865a19702b42c21a26a5ddcd4351b094e3f966bf25eefad00a446",
+      "published_at_utc": "2027-01-01T12:00:42.311343+00:00",
       "event_start_utc": "2026-12-25T20:00:00Z"
     }
   ],
