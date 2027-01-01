@@ -8,7 +8,7 @@
  "deduped_this_process": 0,
  "flushes": 1,
  "dedup_policy": "exchange identity/sequence when available; full event fingerprint otherwise",
- "updated_at": 1798765688.214,
+ "updated_at": 1798787678.653,
  "files": {
   "ticks": "ticks-20270101__c65483a01930.jsonl",
   "raw_sample": "raw-sample-20270101__4a8f24e0d10e.jsonl"
