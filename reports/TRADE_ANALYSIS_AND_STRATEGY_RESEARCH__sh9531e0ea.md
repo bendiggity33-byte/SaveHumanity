@@ -1,11 +1,11 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2027-01-01T23:15:07.291004+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2027-01-01T23:47:16.762236+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
-- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3090919, 'balance_breakdown': [{'balance': '30760.2197', 'exchange_index')
-- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 0
+- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3090744, 'balance_breakdown': [{'balance': '30758.4637', 'exchange_index')
+- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 3
 - Candidates evaluated: 54; BET decisions: 0; demo orders placed: 0; rejections logged: 54
 - Open trades exit-evaluated: 10; settled this cycle: 0
 
@@ -422,19 +422,21 @@ _Generated 2027-01-01T23:15:07.291004+00:00 by `savehumanity/cycle__sh9531e0ea.p
 | Ticker | Ticks | Span (s) | Price range $ |
 |---|---|---|---|
 | KXNFLGAME-27JAN03BUFMIA-MIA | 82 | 594584 | 0.03 |
-| KXNCAAFGAME-27JAN01BYUUGA-BYU | 67 | 594584 | 0.125 |
-| KXNFLGAME-27JAN03BUFMIA-BUF | 64 | 594584 | 0.02 |
+| KXNCAAFGAME-27JAN01BYUUGA-BYU | 68 | 598016 | 0.125 |
+| KXNFLGAME-27JAN03BUFMIA-BUF | 65 | 598016 | 0.02 |
 | KXNBAGAME-27JAN01ORLDET-DET | 62 | 327592 | 0.09 |
+| KXNFLGAME-27JAN03PHISF-SF | 62 | 598016 | 0.02 |
+| KXNCAAFGAME-27JAN01BYUUGA-UGA | 61 | 598016 | 0.12 |
 | KXNCAAFGAME-27JAN01IOWAND-IOWA | 61 | 580077 | 0.205 |
-| KXNFLGAME-27JAN03PHISF-SF | 61 | 594584 | 0.02 |
-| KXNCAAFGAME-27JAN01BYUUGA-UGA | 60 | 594584 | 0.12 |
-| KXNFLGAME-27JAN03NYGDAL-NYG | 58 | 594584 | 0.09 |
-| KXNFLGAME-26DEC31BALCIN-CIN | 56 | 530543 | 0.33 |
-| KXNFLGAME-27JAN03NYGDAL-DAL | 56 | 594584 | 0.09 |
+| KXNFLGAME-27JAN03NYGDAL-NYG | 59 | 598016 | 0.09 |
+| KXNFLGAME-27JAN03NYGDAL-DAL | 57 | 598016 | 0.09 |
+| KXNBAGAME-27JAN01DALHOU-DAL | 56 | 408501 | 0.24 |
 
 ## Jumps >= $0.10 this cycle (news links)
 
-- No >= $0.10 moves between consecutive recorded ticks this cycle.
+- `KXNCAAFTEAMRECYDS-27JAN01BYUUGA-UGA150` +0.23 (0.77 -> 0.995): [market](https://kalshi.com/markets/kxncaafteamrecyds-27jan01byuuga-uga150) · [news search](https://news.google.com/search?q=Georgia%3A+150%2B+receiving+yards+Kalshi+KXNCAAFTEAMRECYDS-27JAN01BYUUGA-UGA150)
+- `KXNBAPRA-27JAN01SASWAS-WASASARR20-15` +0.21 (0.26 -> 0.47500000000000003): [market](https://kalshi.com/markets/kxnbapra-27jan01saswas-wasasarr20-15) · [news search](https://news.google.com/search?q=Alex+Sarr%3A+15%2B+combined+points%2C+rebounds%2C+and+assists+Kalshi+KXNBAPRA-27JAN01SASWAS-WASASARR20-15)
+- `KXNBAREB-27JAN01SASWAS-WASBCARRINGTON7-8` +0.21 (0.02 -> 0.23500000000000001): [market](https://kalshi.com/markets/kxnbareb-27jan01saswas-wasbcarrington7-8) · [news search](https://news.google.com/search?q=Bub+Carrington%3A+8%2B+rebounds+Kalshi+KXNBAREB-27JAN01SASWAS-WASBCARRINGTON7-8)
 
 ## Weather markets
 
