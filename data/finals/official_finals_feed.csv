@@ -1,27 +1,27 @@
 game_id,league,date,home_team,home_abbr,away_team,away_abbr,home_score,away_score,home_period_scores,away_period_scores,venue,verified_official_final,source,settled_stamp
-401874421,NCAAF,2026-12-12T17:00Z,South Carolina State Bulldogs,SCST,Prairie View A&M Panthers,PV,34,51,10|10|0|14,14|17|7|13,Mercedes-Benz Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718071+00:00
-401874403,NCAAF,2026-12-15T22:30Z,Tulsa Golden Hurricane,TLSA,Kennesaw State Owls,KENN,29,23,7|7|7|8,10|7|3|3,Cramton Bowl,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718082+00:00
-401874404,NCAAF,2026-12-16T02:00Z,North Texas Mean Green,UNT,Buffalo Bulls,BUFF,44,35,14|14|0|16,3|17|9|6,Ford Center At The Star,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718089+00:00
-401932016,NCAAF,2026-12-17T00:30Z,Fresno State Bulldogs,FRES,South Alabama Jaguars,USA,38,7,7|10|14|7,0|0|7|0,Hiram Bithorn Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718095+00:00
-401874405,NCAAF,2026-12-18T16:00Z,Florida Atlantic Owls,FAU,UConn Huskies,CONN,17,42,0|0|7|10,14|14|7|7,Flagler Credit Union Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718110+00:00
-401874406,NCAAF,2026-12-18T19:30Z,Alabama Crimson Tide,ALA,Cincinnati Bearcats,CIN,37,27,6|7|14|10,0|3|14|10,Raymond James Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718105+00:00
-401874295,NCAAF,2026-12-19T01:00Z,BYU Cougars,BYU,Indiana Hoosiers,IU,31,21,14|14|0|3,0|14|7|0,LaVell Edwards Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718100+00:00
-401874296,NCAAF,2026-12-19T17:00Z,Tennessee Volunteers,TENN,Iowa Hawkeyes,IOWA,24,25,0|7|10|7,9|7|0|9,Neyland Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718120+00:00
-401874297,NCAAF,2026-12-19T20:30Z,Texas Longhorns,TEX,Boise State Broncos,BOIS,44,18,7|17|10|10,0|0|12|6,DKR-Texas Memorial Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718115+00:00
-401935634,NCAAF,2026-12-19T21:00Z,South Dakota State Jackrabbits,SDST,South Dakota Coyotes,SDAK,38,14,14|14|10|0,0|7|0|7,Dana J. Dykhouse Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718130+00:00
-401874298,NCAAF,2026-12-20T00:30Z,Miami Hurricanes,MIA,Texas Tech Red Raiders,TTU,35,33,0|14|0|6|7|8,0|3|14|3|7|6,Hard Rock Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718125+00:00
-401935635,NCAAF,2026-12-20T01:00Z,Montana State Bobcats,MTST,Stephen F. Austin Lumberjacks,SFA,32,20,0|12|6|14,0|7|7|6,Bobcat Stadium (MT),true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718135+00:00
-401874407,NCAAF,2026-12-21T16:00Z,Middle Tennessee Blue Raiders,MTSU,App State Mountaineers,APP,10,45,0|7|0|3,10|21|7|7,Brooks Stadium (SC),true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718139+00:00
-401874408,NCAAF,2026-12-21T19:30Z,Texas State Bobcats,TXST,Western Michigan Broncos,WMU,65,17,14|23|7|21,0|7|10|0,Albertsons Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718144+00:00
-401874409,NCAAF,2026-12-22T18:30Z,Miami (OH) RedHawks,M-OH,Delaware Blue Hens,DEL,28,9,0|7|7|14,0|3|0|6,Juan Ramón Loubriel Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718154+00:00
-401874410,NCAAF,2026-12-22T22:00Z,Georgia Southern Eagles,GASO,Toledo Rockets,TOL,21,13,7|7|0|7,3|0|10|0,Acrisure Bounce House,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718173+00:00
-401874411,NCAAF,2026-12-23T01:40Z,Washington Huskies,WASH,Arizona State Sun Devils,ASU,41,23,14|17|7|3,14|0|6|3,Independence Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718149+00:00
-401874412,NCAAF,2026-12-23T19:00Z,Jacksonville State Gamecocks,JXST,Louisiana Ragin' Cajuns,UL,25,31,3|7|0|15,7|14|10|0,Caesars Superdome,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718178+00:00
-401874413,NCAAF,2026-12-23T22:30Z,Air Force Falcons,AFA,UTSA Roadrunners,UTSA,31,7,10|21|0|0,0|0|0|7,Amon G. Carter Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718183+00:00
-401915245,NCAAF,2026-12-24T00:30Z,Oregon State Beavers,ORST,Stanford Cardinal,STAN,35,50,7|14|0|14,17|13|3|17,Snapdragon Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718188+00:00
-401874414,NCAAF,2026-12-24T02:00Z,New Mexico Lobos,UNM,Liberty Flames,LIB,34,20,6|10|8|10,0|3|7|10,Ford Center At The Star,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718192+00:00
-401874415,NCAAF,2026-12-24T19:30Z,Tulane Green Wave,TULN,Wyoming Cowboys,WYO,26,34,7|3|0|16,10|17|0|7,University Stadium (NM),true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718197+00:00
-401874416,NCAAF,2026-12-25T00:00Z,UNLV Rebels,UNLV,San Diego State Aztecs,SDSU,47,25,14|12|14|7,7|18|0|0,Clarence T.C. Ching Athletics Complex,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718202+00:00
+401874421,NCAAF,2026-12-12T17:00Z,South Carolina State Bulldogs,SCST,Prairie View A&M Panthers,PV,34,51,10|10|0|14,14|17|7|13,Mercedes-Benz Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913789+00:00
+401874403,NCAAF,2026-12-15T22:30Z,Tulsa Golden Hurricane,TLSA,Kennesaw State Owls,KENN,29,23,7|7|7|8,10|7|3|3,Cramton Bowl,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913793+00:00
+401874404,NCAAF,2026-12-16T02:00Z,North Texas Mean Green,UNT,Buffalo Bulls,BUFF,44,35,14|14|0|16,3|17|9|6,Ford Center At The Star,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913796+00:00
+401932016,NCAAF,2026-12-17T00:30Z,Fresno State Bulldogs,FRES,South Alabama Jaguars,USA,38,7,7|10|14|7,0|0|7|0,Hiram Bithorn Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913800+00:00
+401874405,NCAAF,2026-12-18T16:00Z,Florida Atlantic Owls,FAU,UConn Huskies,CONN,17,42,0|0|7|10,14|14|7|7,Flagler Credit Union Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913811+00:00
+401874406,NCAAF,2026-12-18T19:30Z,Alabama Crimson Tide,ALA,Cincinnati Bearcats,CIN,37,27,6|7|14|10,0|3|14|10,Raymond James Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913808+00:00
+401874295,NCAAF,2026-12-19T01:00Z,BYU Cougars,BYU,Indiana Hoosiers,IU,31,21,14|14|0|3,0|14|7|0,LaVell Edwards Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913804+00:00
+401874296,NCAAF,2026-12-19T17:00Z,Tennessee Volunteers,TENN,Iowa Hawkeyes,IOWA,24,25,0|7|10|7,9|7|0|9,Neyland Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913835+00:00
+401874297,NCAAF,2026-12-19T20:30Z,Texas Longhorns,TEX,Boise State Broncos,BOIS,44,18,7|17|10|10,0|0|12|6,DKR-Texas Memorial Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913815+00:00
+401935634,NCAAF,2026-12-19T21:00Z,South Dakota State Jackrabbits,SDST,South Dakota Coyotes,SDAK,38,14,14|14|10|0,0|7|0|7,Dana J. Dykhouse Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913845+00:00
+401874298,NCAAF,2026-12-20T00:30Z,Miami Hurricanes,MIA,Texas Tech Red Raiders,TTU,35,33,0|14|0|6|7|8,0|3|14|3|7|6,Hard Rock Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913842+00:00
+401935635,NCAAF,2026-12-20T01:00Z,Montana State Bobcats,MTST,Stephen F. Austin Lumberjacks,SFA,32,20,0|12|6|14,0|7|7|6,Bobcat Stadium (MT),true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913849+00:00
+401874407,NCAAF,2026-12-21T16:00Z,Middle Tennessee Blue Raiders,MTSU,App State Mountaineers,APP,10,45,0|7|0|3,10|21|7|7,Brooks Stadium (SC),true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913852+00:00
+401874408,NCAAF,2026-12-21T19:30Z,Texas State Bobcats,TXST,Western Michigan Broncos,WMU,65,17,14|23|7|21,0|7|10|0,Albertsons Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913856+00:00
+401874409,NCAAF,2026-12-22T18:30Z,Miami (OH) RedHawks,M-OH,Delaware Blue Hens,DEL,28,9,0|7|7|14,0|3|0|6,Juan Ramón Loubriel Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913863+00:00
+401874410,NCAAF,2026-12-22T22:00Z,Georgia Southern Eagles,GASO,Toledo Rockets,TOL,21,13,7|7|0|7,3|0|10|0,Acrisure Bounce House,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913867+00:00
+401874411,NCAAF,2026-12-23T01:40Z,Washington Huskies,WASH,Arizona State Sun Devils,ASU,41,23,14|17|7|3,14|0|6|3,Independence Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913860+00:00
+401874412,NCAAF,2026-12-23T19:00Z,Jacksonville State Gamecocks,JXST,Louisiana Ragin' Cajuns,UL,25,31,3|7|0|15,7|14|10|0,Caesars Superdome,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913871+00:00
+401874413,NCAAF,2026-12-23T22:30Z,Air Force Falcons,AFA,UTSA Roadrunners,UTSA,31,7,10|21|0|0,0|0|0|7,Amon G. Carter Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913874+00:00
+401915245,NCAAF,2026-12-24T00:30Z,Oregon State Beavers,ORST,Stanford Cardinal,STAN,35,50,7|14|0|14,17|13|3|17,Snapdragon Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913878+00:00
+401874414,NCAAF,2026-12-24T02:00Z,New Mexico Lobos,UNM,Liberty Flames,LIB,34,20,6|10|8|10,0|3|7|10,Ford Center At The Star,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913881+00:00
+401874415,NCAAF,2026-12-24T19:30Z,Tulane Green Wave,TULN,Wyoming Cowboys,WYO,26,34,7|3|0|16,10|17|0|7,University Stadium (NM),true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913885+00:00
+401874416,NCAAF,2026-12-25T00:00Z,UNLV Rebels,UNLV,San Diego State Aztecs,SDSU,47,25,14|12|14|7,7|18|0|0,Clarence T.C. Ching Athletics Complex,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913888+00:00
 401873140,NFL,2026-12-25T01:15Z,Philadelphia Eagles,PHI,Houston Texans,HOU,13,17,0|7|3|3,7|3|0|7,Lincoln Financial Field,true,ESPN scoreboard (league-official feed),2026-12-30T04:27:52.855935+00:00
 401909097,NBA,2026-12-25T17:00Z,New York Knicks,NY,San Antonio Spurs,SA,91,93,18|24|19|30,21|33|14|25,Madison Square Garden,true,ESPN scoreboard (league-official feed),2026-12-26T15:46:28.876520+00:00
 401873141,NFL,2026-12-25T18:00Z,Chicago Bears,CHI,Green Bay Packers,GB,21,19,7|0|7|7,0|10|0|9,Soldier Field,true,ESPN scoreboard (league-official feed),2026-12-30T04:27:52.855941+00:00
@@ -31,17 +31,17 @@ game_id,league,date,home_team,home_abbr,away_team,away_abbr,home_score,away_scor
 401909100,NBA,2026-12-26T01:00Z,Minnesota Timberwolves,MIN,Oklahoma City Thunder,OKC,107,114,35|21|22|29,26|26|28|34,Target Center,true,ESPN scoreboard (league-official feed),2026-12-26T15:46:28.876535+00:00
 401873143,NFL,2026-12-26T01:15Z,Seattle Seahawks,SEA,Los Angeles Rams,LAR,20,13,3|7|0|10,7|3|0|3,Lumen Field,true,ESPN scoreboard (league-official feed),2026-12-30T04:27:52.855953+00:00
 401909101,NBA,2026-12-26T03:30Z,Golden State Warriors,GS,Denver Nuggets,DEN,108,116,30|29|25|24,24|31|37|24,Chase Center,true,ESPN scoreboard (league-official feed),2026-12-26T15:46:28.876539+00:00
-401874417,NCAAF,2026-12-26T17:00Z,Northwestern Wildcats,NU,Virginia Cavaliers,UVA,20,14,0|7|3|10,0|7|0|7,Yankee Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718207+00:00
+401874417,NCAAF,2026-12-26T17:00Z,Northwestern Wildcats,NU,Virginia Cavaliers,UVA,20,14,0|7|3|10,0|7|0|7,Yankee Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913892+00:00
 401910187,NBA,2026-12-26T18:00Z,Washington Wizards,WSH,Portland Trail Blazers,POR,123,113,36|28|31|28,22|34|28|29,Capital One Arena,true,ESPN scoreboard (league-official feed),2026-12-27T15:47:07.867732+00:00
-401874418,NCAAF,2026-12-26T19:00Z,Pittsburgh Panthers,PITT,James Madison Dukes,JMU,17,31,0|10|7|0,7|14|7|3,Fenway Park,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718211+00:00
-401874419,NCAAF,2026-12-26T20:30Z,North Carolina Tar Heels,UNC,Illinois Fighting Illini,ILL,14,35,7|0|0|7,7|7|14|7,Bank of America Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718216+00:00
+401874418,NCAAF,2026-12-26T19:00Z,Pittsburgh Panthers,PITT,James Madison Dukes,JMU,17,31,0|10|7|0,7|14|7|3,Fenway Park,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913895+00:00
+401874419,NCAAF,2026-12-26T20:30Z,North Carolina Tar Heels,UNC,Illinois Fighting Illini,ILL,14,35,7|0|0|7,7|7|14|7,Bank of America Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913899+00:00
 401910188,NBA,2026-12-26T20:30Z,Atlanta Hawks,ATL,Charlotte Hornets,CHA,107,111,37|29|23|18,36|26|30|19,State Farm Arena,true,ESPN scoreboard (league-official feed),2026-12-27T15:47:07.867741+00:00
 401873145,NFL,2026-12-26T21:30Z,Indianapolis Colts,IND,Cincinnati Bengals,CIN,23,41,6|10|0|7,7|13|14|7,Lucas Oil Stadium,true,ESPN scoreboard (league-official feed),2026-12-30T04:27:52.855958+00:00
 401910189,NBA,2026-12-26T22:00Z,Utah Jazz,UTAH,Indiana Pacers,IND,114,118,17|32|34|31,27|34|36|21,Delta Center,true,ESPN scoreboard (league-official feed),2026-12-27T15:47:07.867746+00:00
-401874420,NCAAF,2026-12-26T22:30Z,Central Michigan Chippewas,CMU,Marshall Thundering Herd,MRSH,24,41,7|10|7|0,7|14|3|17,Hancock Whitney Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718221+00:00
+401874420,NCAAF,2026-12-26T22:30Z,Central Michigan Chippewas,CMU,Marshall Thundering Herd,MRSH,24,41,7|10|7|0,7|14|3|17,Hancock Whitney Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913903+00:00
 401910190,NBA,2026-12-26T23:00Z,Brooklyn Nets,BKN,New Orleans Pelicans,NO,113,110,28|29|24|32,27|28|22|33,Barclays Center,true,ESPN scoreboard (league-official feed),2026-12-27T15:47:07.867751+00:00
 401910191,NBA,2026-12-27T00:00Z,Orlando Magic,ORL,Toronto Raptors,TOR,94,84,25|18|28|23,22|31|13|18,Kia Center,true,ESPN scoreboard (league-official feed),2026-12-27T15:47:07.867755+00:00
-401874422,NCAAF,2026-12-27T00:30Z,UCF Knights,UCF,Minnesota Golden Gophers,MINN,24,3,0|10|7|7,3|0|0|0,Mountain America Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718225+00:00
+401874422,NCAAF,2026-12-27T00:30Z,UCF Knights,UCF,Minnesota Golden Gophers,MINN,24,3,0|10|7|7,3|0|0|0,Mountain America Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913906+00:00
 401873147,NFL,2026-12-27T01:00Z,Minnesota Vikings,MIN,Washington Commanders,WSH,10,17,7|3|0|0,0|3|7|7,U.S. Bank Stadium,true,ESPN scoreboard (league-official feed),2026-12-30T04:27:52.855964+00:00
 401910192,NBA,2026-12-27T01:00Z,Chicago Bulls,CHI,Detroit Pistons,DET,106,115,30|28|25|23,36|27|28|24,United Center,true,ESPN scoreboard (league-official feed),2026-12-27T15:47:07.867760+00:00
 401910193,NBA,2026-12-27T01:00Z,Dallas Mavericks,DAL,Phoenix Suns,PHX,117,109,29|23|32|33,29|26|34|20,American Airlines Center,true,ESPN scoreboard (league-official feed),2026-12-27T15:47:07.867764+00:00
@@ -73,10 +73,10 @@ game_id,league,date,home_team,home_abbr,away_team,away_abbr,home_score,away_scor
 401910204,NBA,2026-12-28T01:30Z,Golden State Warriors,GS,Minnesota Timberwolves,MIN,105,104,33|22|20|30,16|32|31|25,Chase Center,true,ESPN scoreboard (league-official feed),2026-12-28T15:30:36.023475+00:00
 401910205,NBA,2026-12-28T02:00Z,LA Clippers,LAC,Philadelphia 76ers,PHI,117,119,30|28|27|32,34|27|28|30,Intuit Dome,true,ESPN scoreboard (league-official feed),2026-12-28T15:30:36.023480+00:00
 401910206,NBA,2026-12-28T02:00Z,Los Angeles Lakers,LAL,Memphis Grizzlies,MEM,110,98,25|24|36|25,30|27|16|25,crypto.com Arena,true,ESPN scoreboard (league-official feed),2026-12-28T15:30:36.023486+00:00
-401874423,NCAAF,2026-12-28T19:00Z,Virginia Tech Hokies,VT,Army Black Knights,ARMY,18,34,7|5|0|6,7|20|7|0,Navy-Marine Corps Memorial Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718235+00:00
+401874423,NCAAF,2026-12-28T19:00Z,Virginia Tech Hokies,VT,Army Black Knights,ARMY,18,34,7|5|0|6,7|20|7|0,Navy-Marine Corps Memorial Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913914+00:00
 401916023,NCAAW,2026-12-28T19:00Z,Virginia Tech Hokies,VT,Charleston Cougars,COFC,88,52,22|26|25|15,11|14|16|11,Cassell Coliseum,true,ESPN scoreboard (league-official feed),2026-12-29T15:45:33.471139+00:00
 401929061,NCAAW,2026-12-28T20:00Z,Kentucky Wildcats,UK,Kent State Golden Flashes,KENT,81,42,21|17|22|21,11|8|12|11,Memorial Coliseum (KY),true,ESPN scoreboard (league-official feed),2026-12-29T15:45:33.471127+00:00
-401915453,NCAAF,2026-12-28T22:00Z,Arizona Wildcats,ARIZ,Duke Blue Devils,DUKE,24,14,0|3|14|7,0|0|7|7,Snapdragon Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718231+00:00
+401915453,NCAAF,2026-12-28T22:00Z,Arizona Wildcats,ARIZ,Duke Blue Devils,DUKE,24,14,0|3|14|7,0|0|7|7,Snapdragon Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913910+00:00
 401911502,NCAAW,2026-12-28T23:00Z,South Carolina Gamecocks,SC,Gardner-Webb Runnin' Bulldogs,GWEB,107,38,34|28|29|16,9|18|2|9,Colonial Life Arena,true,ESPN scoreboard (league-official feed),2026-12-29T15:45:33.471120+00:00
 401918268,NCAAW,2026-12-28T23:00Z,Duke Blue Devils,DUKE,Syracuse Orange,SYR,74,55,12|20|29|13,6|12|11|26,Cameron Indoor Stadium,true,ESPN scoreboard (league-official feed),2026-12-29T15:45:33.471136+00:00
 401911400,NCAAM,2026-12-29T00:00Z,Kentucky Wildcats,UK,Gardner-Webb Runnin' Bulldogs,GWEB,73,60,39|34,29|31,Rupp Arena,true,ESPN scoreboard (league-official feed),2026-12-29T15:45:33.471117+00:00
@@ -94,10 +94,10 @@ game_id,league,date,home_team,home_abbr,away_team,away_abbr,home_score,away_scor
 401910210,NBA,2026-12-29T03:30Z,Denver Nuggets,DEN,Minnesota Timberwolves,MIN,101,113,22|27|24|28,31|37|18|27,Ball Arena,true,ESPN scoreboard (league-official feed),2026-12-29T15:45:33.470895+00:00
 401918095,NCAAM,2026-12-29T17:00Z,Clemson Tigers,CLEM,Virginia Cavaliers,UVA,65,74,36|29,32|42,Littlejohn Coliseum,true,ESPN scoreboard (league-official feed),2026-12-30T16:00:11.315068+00:00
 401921856,NCAAW,2026-12-29T18:00Z,Illinois Fighting Illini,ILL,Iowa Hawkeyes,IOWA,61,85,17|16|13|15,20|20|19|26,State Farm Center,true,ESPN scoreboard (league-official feed),2026-12-30T16:00:11.315115+00:00
-401874424,NCAAF,2026-12-29T19:00Z,South Carolina Gamecocks,SC,East Carolina Pirates,ECU,35,27,7|14|0|14,21|3|3|0,Protective Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718245+00:00
+401874424,NCAAF,2026-12-29T19:00Z,South Carolina Gamecocks,SC,East Carolina Pirates,ECU,35,27,7|14|0|14,21|3|3|0,Protective Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913922+00:00
 401925102,NCAAM,2026-12-29T19:00Z,Houston Cougars,HOU,Texas A&M-Corpus Christi Islanders,AMCC,95,58,47|48,26|32,Fertitta Center,true,ESPN scoreboard (league-official feed),2026-12-30T16:00:11.315043+00:00
 401922062,NCAAW,2026-12-29T20:00Z,Wisconsin Badgers,WIS,USC Trojans,USC,55,79,15|8|12|20,16|22|22|19,Kohl Center,true,ESPN scoreboard (league-official feed),2026-12-30T16:00:11.315110+00:00
-401874425,NCAAF,2026-12-29T22:30Z,Clemson Tigers,CLEM,Oklahoma State Cowboys,OKST,21,44,0|10|3|8,7|17|10|10,Camping World Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718250+00:00
+401874425,NCAAF,2026-12-29T22:30Z,Clemson Tigers,CLEM,Oklahoma State Cowboys,OKST,21,44,0|10|3|8,7|17|10|10,Camping World Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913925+00:00
 401906778,NCAAM,2026-12-29T23:00Z,Florida Gators,FLA,Long Island University Sharks,LIU,77,48,37|40,17|31,Tower Hill Arena,true,ESPN scoreboard (league-official feed),2026-12-30T16:00:11.315072+00:00
 401921857,NCAAW,2026-12-29T23:00Z,Michigan Wolverines,MICH,Michigan State Spartans,MSU,89,78,19|22|29|19,31|11|14|22,Crisler Center,true,ESPN scoreboard (league-official feed),2026-12-30T16:00:11.315106+00:00
 401921858,NCAAW,2026-12-29T23:30Z,Ohio State Buckeyes,OSU,Oregon Ducks,ORE,81,43,24|13|17|27,9|11|14|9,Schottenstein Center,true,ESPN scoreboard (league-official feed),2026-12-30T16:00:11.315124+00:00
@@ -116,21 +116,21 @@ game_id,league,date,home_team,home_abbr,away_team,away_abbr,home_score,away_scor
 401921190,NCAAM,2026-12-30T01:00Z,Michigan State Spartans,MSU,Pennsylvania Quakers,PENN,110,65,61|49,30|35,Breslin Center,true,ESPN scoreboard (league-official feed),2026-12-30T16:00:11.315063+00:00
 401921830,NCAAM,2026-12-30T01:00Z,Vanderbilt Commodores,VAN,Alcorn State Braves,ALCN,106,71,55|51,21|50,Memorial Gymnasium (TN),true,ESPN scoreboard (league-official feed),2026-12-30T16:00:11.315076+00:00
 401922063,NCAAW,2026-12-30T01:00Z,Nebraska Cornhuskers,NEB,Washington Huskies,WASH,73,75,15|14|23|21,28|16|4|27,Pinnacle Bank Arena,true,ESPN scoreboard (league-official feed),2026-12-30T16:00:11.315120+00:00
-401874426,NCAAF,2026-12-30T02:00Z,Oregon Ducks,ORE,Houston Cougars,HOU,38,16,10|7|7|14,3|7|3|3,Alamodome,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718240+00:00
+401874426,NCAAF,2026-12-30T02:00Z,Oregon Ducks,ORE,Houston Cougars,HOU,38,16,10|7|7|14,3|7|3|3,Alamodome,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913918+00:00
 401917592,NCAAM,2026-12-30T02:00Z,Utah State Aggies,USU,Pacific Tigers,PAC,81,53,31|50,16|37,Dee Glen Smith Spectrum,true,ESPN scoreboard (league-official feed),2026-12-30T16:00:11.315088+00:00
 401910217,NBA,2026-12-30T03:00Z,Portland Trail Blazers,POR,Brooklyn Nets,BKN,132,118,29|42|29|32,28|30|34|26,Moda Center,true,ESPN scoreboard (league-official feed),2026-12-30T16:00:11.314846+00:00
 401910218,NBA,2026-12-30T03:00Z,Sacramento Kings,SAC,Philadelphia 76ers,PHI,85,128,11|21|25|28,33|29|38|28,Golden 1 Center,true,ESPN scoreboard (league-official feed),2026-12-30T16:00:11.314852+00:00
 401926140,NCAAM,2026-12-30T03:00Z,UCLA Bruins,UCLA,San Diego State Aztecs,SDSU,85,84,41|44,39|45,Pauley Pavilion,true,ESPN scoreboard (league-official feed),2026-12-30T16:00:11.315080+00:00
 401910219,NBA,2026-12-30T03:30Z,Los Angeles Lakers,LAL,Houston Rockets,HOU,131,113,36|24|34|37,27|32|24|30,crypto.com Arena,true,ESPN scoreboard (league-official feed),2026-12-30T16:00:11.314857+00:00
-401874427,NCAAF,2026-12-30T16:30Z,Auburn Tigers,AUB,Louisville Cardinals,LOU,61,17,3|21|21|16,7|10|0|0,EverBank Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718259+00:00
+401874427,NCAAF,2026-12-30T16:30Z,Auburn Tigers,AUB,Louisville Cardinals,LOU,61,17,3|21|21|16,7|10|0|0,EverBank Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913933+00:00
 401926066,NCAAM,2026-12-30T19:00Z,Nebraska Cornhuskers,NEB,New Haven Chargers,NHVN,93,53,57|36,25|28,Pinnacle Bank Arena,true,ESPN scoreboard (league-official feed),2026-12-31T15:31:32.514362+00:00
-401874428,NCAAF,2026-12-30T20:00Z,Kentucky Wildcats,UK,Penn State Nittany Lions,PSU,20,27,7|13|0|0,7|7|3|10,Nissan Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718264+00:00
+401874428,NCAAF,2026-12-30T20:00Z,Kentucky Wildcats,UK,Penn State Nittany Lions,PSU,20,27,7|13|0|0,7|7|3|10,Nissan Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913936+00:00
 401922064,NCAAW,2026-12-30T21:00Z,Maryland Terrapins,MD,Minnesota Golden Gophers,MINN,84,81,16|20|21|27,7|25|27|22,XFINITY Center,true,ESPN scoreboard (league-official feed),2026-12-31T15:31:32.514374+00:00
 401920581,NCAAM,2026-12-30T23:00Z,Providence Friars,PROV,St. John's Red Storm,SJU,79,58,36|43,35|23,Amica Mutual Pavilion,true,ESPN scoreboard (league-official feed),2026-12-31T15:31:32.514352+00:00
 401921892,NCAAM,2026-12-30T23:00Z,Purdue Boilermakers,PUR,USC Trojans,USC,81,76,44|37,35|41,Mackey Arena,true,ESPN scoreboard (league-official feed),2026-12-31T15:31:32.514357+00:00
 401910220,NBA,2026-12-31T00:00Z,Detroit Pistons,DET,New Orleans Pelicans,NO,115,97,31|23|34|27,23|34|14|26,Little Caesars Arena,true,ESPN scoreboard (league-official feed),2026-12-31T15:31:32.514068+00:00
 401922868,NCAAW,2026-12-31T00:00Z,West Virginia Mountaineers,WVU,Kansas Jayhawks,KU,77,68,19|22|20|16,28|19|15|6,Hope Coliseum,true,ESPN scoreboard (league-official feed),2026-12-31T15:31:32.514385+00:00
-401874299,NCAAF,2026-12-31T00:30Z,Utah Utes,UTAH,Miami Hurricanes,MIA,35,18,0|7|14|14,7|3|0|8,State Farm Stadium,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718254+00:00
+401874299,NCAAF,2026-12-31T00:30Z,Utah Utes,UTAH,Miami Hurricanes,MIA,35,18,0|7|14|14,7|3|0|8,State Farm Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913929+00:00
 401910221,NBA,2026-12-31T00:30Z,Toronto Raptors,TOR,Washington Wizards,WSH,113,100,36|28|24|25,26|32|16|26,Scotiabank Arena,true,ESPN scoreboard (league-official feed),2026-12-31T15:31:32.514082+00:00
 401918098,NCAAM,2026-12-31T00:30Z,Georgia Tech Yellow Jackets,GT,Duke Blue Devils,DUKE,60,80,30|30,40|40,McCamish Pavilion,true,ESPN scoreboard (league-official feed),2026-12-31T15:31:32.514347+00:00
 401922870,NCAAW,2026-12-31T00:30Z,Iowa State Cyclones,ISU,TCU Horned Frogs,TCU,84,75,11|12|25|20|5|11,14|11|22|21|5|2,Hilton Coliseum,true,ESPN scoreboard (league-official feed),2026-12-31T15:31:32.514368+00:00
@@ -140,4 +140,16 @@ game_id,league,date,home_team,home_abbr,away_team,away_abbr,home_score,away_scor
 401910224,NBA,2026-12-31T02:00Z,Utah Jazz,UTAH,New York Knicks,NY,111,115,29|28|32|22,44|23|17|31,Delta Center,true,ESPN scoreboard (league-official feed),2026-12-31T15:31:32.514103+00:00
 401922065,NCAAW,2026-12-31T02:00Z,UCLA Bruins,UCLA,Northwestern Wildcats,NU,73,48,16|21|15|21,9|6|15|18,Pauley Pavilion,true,ESPN scoreboard (league-official feed),2026-12-31T15:31:32.514380+00:00
 401910225,NBA,2026-12-31T03:00Z,Golden State Warriors,GS,Houston Rockets,HOU,106,105,30|27|26|23,30|24|30|21,Chase Center,true,ESPN scoreboard (league-official feed),2026-12-31T15:31:32.514109+00:00
-401918044,NCAAW,2026-12-31T17:00Z,Boston College Eagles,BC,Louisville Cardinals,LOU,59,78,18|15|18|8,19|17|22|20,Conte Forum,true,ESPN scoreboard (league-official feed),2026-12-31T19:54:25.718268+00:00
+401874429,NCAAF,2026-12-31T17:00Z,Nebraska Cornhuskers,NEB,Florida Gators,FLA,22,18,3|5|0|14,7|0|8|3,Raymond James Stadium,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913785+00:00
+401918044,NCAAW,2026-12-31T17:00Z,Boston College Eagles,BC,Louisville Cardinals,LOU,59,78,18|15|18|8,19|17|22|20,Conte Forum,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913950+00:00
+401910226,NBA,2026-12-31T18:00Z,Charlotte Hornets,CHA,San Antonio Spurs,SA,93,115,29|29|14|21,24|31|27|33,Spectrum Center,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913756+00:00
+401874396,NCAAF,2026-12-31T19:00Z,UCLA Bruins,UCLA,SMU Mustangs,SMU,30,0,7|10|10|3,0|0|0|0,Sun Bowl,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913781+00:00
+401912828,NCAAW,2026-12-31T19:00Z,Georgia Lady Bulldogs,UGA,Texas Longhorns,TEX,50,70,6|10|21|13,20|16|13|21,Stegeman Coliseum,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913940+00:00
+401918277,NCAAW,2026-12-31T19:00Z,Pittsburgh Panthers,PITT,Virginia Tech Hokies,VT,70,98,16|12|22|20,20|28|22|28,Petersen Events Center,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913956+00:00
+401910227,NBA,2026-12-31T20:00Z,Atlanta Hawks,ATL,Milwaukee Bucks,MIL,128,111,31|25|37|35,26|20|34|31,State Farm Arena,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913766+00:00
+401910228,NBA,2026-12-31T20:00Z,Cleveland Cavaliers,CLE,LA Clippers,LAC,135,123,35|30|36|34,24|39|22|38,Rocket Arena,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913770+00:00
+401910229,NBA,2026-12-31T20:00Z,Indiana Pacers,IND,Orlando Magic,ORL,110,135,19|27|26|38,32|29|36|38,Gainbridge Fieldhouse,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913774+00:00
+401912827,NCAAW,2026-12-31T20:00Z,Florida Gators,FLA,Kentucky Wildcats,UK,59,79,16|16|10|17,26|20|14|19,Tower Hill Arena,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913943+00:00
+401910230,NBA,2026-12-31T21:00Z,Minnesota Timberwolves,MIN,Denver Nuggets,DEN,114,123,25|28|30|31,32|21|38|32,Target Center,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913778+00:00
+401918270,NCAAW,2026-12-31T22:00Z,Notre Dame Fighting Irish,ND,California Golden Bears,CAL,83,75,17|20|22|24,21|17|17|20,Purcell Pavilion,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913947+00:00
+401923030,NCAAW,2026-12-31T22:00Z,Xavier Musketeers,XAV,UConn Huskies,CONN,44,94,10|12|13|9,12|35|18|29,Cintas Center,true,ESPN scoreboard (league-official feed),2027-01-01T00:17:36.913953+00:00
