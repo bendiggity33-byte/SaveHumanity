@@ -1,11 +1,11 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2027-01-01T20:47:25.141977+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2027-01-01T22:00:35.893516+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
-- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3088775, 'balance_breakdown': [{'balance': '30766.7797', 'exchange_index')
-- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 2
+- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3088171, 'balance_breakdown': [{'balance': '30760.7397', 'exchange_index')
+- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 0
 - Candidates evaluated: 54; BET decisions: 0; demo orders placed: 0; rejections logged: 54
 - Open trades exit-evaluated: 10; settled this cycle: 0
 
@@ -434,8 +434,7 @@ _Generated 2027-01-01T20:47:25.141977+00:00 by `savehumanity/cycle__sh9531e0ea.p
 
 ## Jumps >= $0.10 this cycle (news links)
 
-- `KXEPLGOAL-27JAN01LEEEVE-LEEDCALVE9-2` +0.18 (0.035 -> 0.22): [market](https://kalshi.com/markets/kxeplgoal-27jan01leeeve-leedcalve9-2) · [news search](https://news.google.com/search?q=Dominic+Calvert-Lewin%3A+2%2B+goals+Kalshi+KXEPLGOAL-27JAN01LEEEVE-LEEDCALVE9-2)
-- `KXEPLGOAL-27JAN01LEEEVE-LEEDCALVE9-1` +0.47 (0.29 -> 0.76): [market](https://kalshi.com/markets/kxeplgoal-27jan01leeeve-leedcalve9-1) · [news search](https://news.google.com/search?q=Dominic+Calvert-Lewin%3A+1%2B+goals+Kalshi+KXEPLGOAL-27JAN01LEEEVE-LEEDCALVE9-1)
+- No >= $0.10 moves between consecutive recorded ticks this cycle.
 
 ## Weather markets
 
