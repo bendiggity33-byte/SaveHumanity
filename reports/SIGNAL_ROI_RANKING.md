@@ -1,8 +1,8 @@
 # SIGNAL ROI RANKING — the simple version
 
-**Bottom line.** Across 141 signals with a verified outcome, one contract each held to settlement lost **$3.93** on **$73.93** staked — ROI **-5.3%** (win rate 49.6%, p=0.433432). No strategy has both ≥30 settled signals and a positive, statistically significant ROI — so there is no defensible "best strategy" yet, only directional hints ranked below. 82 more signal(s) are pending settlement and will enter this ranking automatically.
+**Bottom line.** Across 189 signals with a verified outcome, one contract each held to settlement lost **$5.43** on **$99.43** staked — ROI **-5.5%** (win rate 49.7%, p=0.344164). No strategy has both ≥30 settled signals and a positive, statistically significant ROI — so there is no defensible "best strategy" yet, only directional hints ranked below. 34 more signal(s) are pending settlement and will enter this ranking automatically.
 
-_Generated 2027-01-01T12:23:27Z by `savehumanity/signal_roi.py` (signal-roi-v1). Inputs: `/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db` SHA-256 `beb564e437dc6acc…`, opened **read-only (mode=ro)**. Result fingerprint `e53a2d9daaf56f87…`._
+_Generated 2027-01-01T13:13:37Z by `savehumanity/signal_roi.py` (signal-roi-v1). Inputs: `/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db` SHA-256 `a49a42b3ef082dcc…`, opened **read-only (mode=ro)**. Result fingerprint `bef45d778314bb9f…`._
 
 ## 1. How to read this in 60 seconds
 
@@ -22,9 +22,9 @@ One-line intuition: **a win pays `1 − price`, a loss costs `price`, and the fe
 
 | Resolved signals | W / L | Win rate | Net P&L | Staked | ROI | p | Max drawdown | Verdict |
 |---|---|---|---|---|---|---|---|---|
-| 141 | 70/71 | 49.6% | $-3.93 | $73.93 | -5.3% | 0.433 | $4.50 | DIRECTIONAL (small n, negative) |
+| 189 | 94/95 | 49.7% | $-5.43 | $99.43 | -5.5% | 0.344 | $6.14 | RANKED (losing, significant) |
 
-Universe: **351 stored signals** → **141 resolved** (scored), **82 pending** (waiting on events), **128 excluded as synthetic fixtures**, **0 excluded for lookahead**, **0 excluded for bad data**.
+Universe: **351 stored signals** → **189 resolved** (scored), **34 pending** (waiting on events), **128 excluded as synthetic fixtures**, **0 excluded for lookahead**, **0 excluded for bad data**.
 
 ### 2.1 Did the model beat the price?
 
@@ -32,7 +32,7 @@ _The model's probability and the market's probability, both scored against what 
 
 | Resolved n | Mean model prob | Mean market prob | Realized win rate | Edge vs market | Brier model | Brier market | Log-loss model | Log-loss market | Model beat market? |
 |---|---|---|---|---|---|---|---|---|---|
-| 141 | 49.2% | 48.4% | 49.6% | +1.2 pts | 0.1914 | 0.1772 | 0.5705 | 0.5358 | NO |
+| 189 | 49.2% | 48.4% | 49.7% | +1.3 pts | 0.1849 | 0.1732 | 0.5575 | 0.5273 | NO |
 
 > Too long? `reports/ROI_BOTTOM_LINE.md` is the same answer in 20 lines.
 
@@ -42,8 +42,8 @@ _Ranked rows first (n ≥ 30). Everything else is a hint, not a ranking._
 
 | Rank | Strategy | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | q (FDR) | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 52 | 26/26 | 50.0% | [37–63%] | $-1.15 | $27.15 | -4.2% | 0.685 | 0.685 | RANKED (not significant) |
-| 2 | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 89 | 44/45 | 49.4% | [39–60%] | $-2.78 | $46.78 | -5.9% | 0.504 | 0.685 | RANKED (not significant) |
+| 1 | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 100 | 50/50 | 50.0% | [40–60%] | $-2.65 | $52.65 | -5.0% | 0.505 | 0.505 | RANKED (not significant) |
+| 2 | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 89 | 44/45 | 49.4% | [39–60%] | $-2.78 | $46.78 | -5.9% | 0.504 | 0.505 | RANKED (not significant) |
 
 ## 4. Do the validation gates help? (ROI by gates passed)
 
@@ -51,12 +51,12 @@ _If gates work, ROI should rise with the number passed. This table is the test._
 
 | Rank | Gates passed | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | q (FDR) | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `6/10` | 32 | 17/15 | 53.1% | [36–69%] | $-0.67 | $17.67 | -3.8% | 0.791 | 0.791 | RANKED (not significant) |
-| 2 | `7/10` | 59 | 33/26 | 55.9% | [43–68%] | $-1.64 | $34.64 | -4.7% | 0.612 | 0.791 | RANKED (not significant) |
-| 3 | `8/10` | 31 | 13/18 | 41.9% | [26–59%] | $-1.51 | $14.51 | -10.4% | 0.513 | 0.791 | RANKED (not significant) |
-| 4 | `9/10` | 9 | 4/5 | 44.4% | [19–73%] | $+1.18 | $2.82 | +41.7% | 0.412 | 0.791 | NO EVIDENCE |
-| 5 | `5/10` | 7 | 3/4 | 42.9% | [16–75%] | $-0.50 | $3.50 | -14.3% | 0.661 | 0.791 | NO EVIDENCE |
-| 6 | `10/10` | 3 | 0/3 | 0.0% | [0–56%] | $-0.79 | $0.79 | -100.0% | 0.00149 | 0.00894 | NO EVIDENCE |
+| 1 | `7/10` | 76 | 44/32 | 57.9% | [47–68%] | $-1.01 | $45.01 | -2.2% | 0.784 | 0.859 | RANKED (not significant) |
+| 2 | `8/10` | 42 | 18/24 | 42.9% | [29–58%] | $-1.33 | $19.33 | -6.9% | 0.602 | 0.859 | RANKED (not significant) |
+| 3 | `6/10` | 48 | 24/24 | 50.0% | [36–64%] | $-2.79 | $26.79 | -10.4% | 0.363 | 0.824 | RANKED (not significant) |
+| 4 | `9/10` | 9 | 4/5 | 44.4% | [19–73%] | $+1.18 | $2.82 | +41.7% | 0.412 | 0.824 | NO EVIDENCE |
+| 5 | `5/10` | 9 | 4/5 | 44.4% | [19–73%] | $-0.23 | $4.23 | -5.5% | 0.859 | 0.859 | NO EVIDENCE |
+| 6 | `10/10` | 5 | 0/5 | 0.0% | [0–43%] | $-1.24 | $1.24 | -100.0% | 0 | 0 | NO EVIDENCE |
 
 ## 5. Did the trade/no-trade filter make the right calls?
 
@@ -64,14 +64,14 @@ _`BET` rows are signals the system acted on; `REJECT` rows are the ones it decli
 
 | Rank | Decision | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | q (FDR) | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `REJECT` | 123 | 65/58 | 52.8% | [44–61%] | $-3.50 | $68.50 | -5.1% | 0.455 | 0.816 | RANKED (not significant) |
-| 2 | `BET` | 18 | 5/13 | 27.8% | [12–51%] | $-0.43 | $5.43 | -7.8% | 0.816 | 0.816 | DIRECTIONAL (small n) |
+| 1 | `REJECT` | 166 | 88/78 | 53.0% | [45–60%] | $-4.47 | $92.47 | -4.8% | 0.409 | 0.624 | RANKED (not significant) |
+| 2 | `BET` | 23 | 6/17 | 26.1% | [13–46%] | $-0.95 | $6.95 | -13.7% | 0.624 | 0.624 | DIRECTIONAL (small n) |
 
 ## 6. By category
 
 | Rank | Category | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | q (FDR) | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `NBA` | 141 | 70/71 | 49.6% | [42–58%] | $-3.93 | $73.93 | -5.3% | 0.433 | 0.433 | RANKED (not significant) |
+| 1 | `NBA` | 189 | 94/95 | 49.7% | [43–57%] | $-5.43 | $99.43 | -5.5% | 0.344 | 0.344 | RANKED (not significant) |
 
 ## 7. Where the edge lives: ROI by entry price
 
@@ -80,10 +80,10 @@ _Cheap contracts are lottery tickets: a winner returns many multiples, a loser c
 | Entry price band | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | q (FDR) | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `a. <$0.10 (longshot)` | 1 | 0/1 | 0.0% | [0–79%] | $-0.02 | $0.02 | -100.0% | — | — | NO EVIDENCE |
-| `b. $0.10-0.30` | 21 | 1/20 | 4.8% | [1–23%] | $-4.56 | $5.56 | -82.0% | 3e-06 | 1.2e-05 | DIRECTIONAL (small n, negative) |
-| `c. $0.30-0.50` | 42 | 14/28 | 33.3% | [21–48%] | $-3.07 | $17.07 | -18.0% | 0.313 | 0.417 | RANKED (not significant) |
-| `d. $0.50-0.70` | 47 | 28/19 | 59.6% | [45–72%] | $-0.36 | $28.36 | -1.3% | 0.914 | 0.914 | RANKED (not significant) |
-| `e. $0.70-0.90` | 30 | 27/3 | 90.0% | [74–97%] | $+4.08 | $22.92 | +17.8% | 0.0119 | 0.0238 | RANKED (profitable, significant) |
+| `b. $0.10-0.30` | 30 | 1/29 | 3.3% | [1–17%] | $-6.89 | $7.89 | -87.3% | 0 | 0 | RANKED (losing, significant) |
+| `c. $0.30-0.50` | 50 | 15/35 | 30.0% | [19–44%] | $-5.81 | $20.81 | -27.9% | 0.0745 | 0.0993 | RANKED (not significant) |
+| `d. $0.50-0.70` | 69 | 42/27 | 60.9% | [49–72%] | $+1.26 | $40.74 | +3.1% | 0.752 | 0.752 | RANKED (not significant) |
+| `e. $0.70-0.90` | 39 | 36/3 | 92.3% | [80–97%] | $+6.04 | $29.96 | +20.2% | 0.000215 | 0.00043 | RANKED (profitable, significant) |
 
 ## 8. Side and resolution source
 
@@ -93,13 +93,13 @@ _Side sanity check, plus which resolver produced each outcome (S1 exchange resol
 
 | Rank | Side | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | q (FDR) | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `yes` | 141 | 70/71 | 49.6% | [42–58%] | $-3.93 | $73.93 | -5.3% | 0.433 | 0.433 | RANKED (not significant) |
+| 1 | `yes` | 189 | 94/95 | 49.7% | [43–57%] | $-5.43 | $99.43 | -5.5% | 0.344 | 0.344 | RANKED (not significant) |
 
 ### 8b. Resolution source
 
 | Rank | Source | Signals | W/L | Win rate | 95% CI | Net P&L | Staked | ROI | p | q (FDR) | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `S1_kalshi_resolution` | 141 | 70/71 | 49.6% | [42–58%] | $-3.93 | $73.93 | -5.3% | 0.433 | 0.433 | RANKED (not significant) |
+| 1 | `S1_kalshi_resolution` | 189 | 94/95 | 49.7% | [43–57%] | $-5.43 | $99.43 | -5.5% | 0.344 | 0.344 | RANKED (not significant) |
 
 ## 9. Best individual signals by ROI
 
@@ -118,15 +118,23 @@ _Highest return per dollar staked. Note the bias: cheap winning longshots always
 | #158 | `KXNBAGAME-26DEC28MINDEN-MIN` | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 7 | $0.44 | WIN | $+0.54 | +118.7% |
 | #308 | `KXNBAGAME-26DEC29HOULAL-LAL` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 6 | $0.44 | WIN | $+0.54 | +118.7% |
 | #164 | `KXNBAGAME-26DEC29HOULAL-LAL` | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 6 | $0.46 | WIN | $+0.52 | +109.5% |
+| #222 | `KXNBAGAME-26DEC30PHIPHX-PHX` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 5 | $0.46 | WIN | $+0.52 | +109.5% |
 | #108 | `KXNBAGAME-26DEC28MINDEN-MIN` | `SH-STRAT-005-market-slate-neutral-fullgame-v1` | 7 | $0.47 | WIN | $+0.51 | +105.1% |
 | #254 | `KXNBAGAME-26DEC29HOULAL-LAL` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 6 | $0.48 | WIN | $+0.50 | +101.0% |
 | #313 | `KXNBAGAME-26DEC29MIADAL-DAL` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 8 | $0.48 | WIN | $+0.50 | +101.0% |
-| #259 | `KXNBAGAME-26DEC29MIADAL-DAL` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 8 | $0.49 | WIN | $+0.49 | +97.0% |
 
 ## 10. Worst individual signals by ROI
 
 | Signal | Ticker | Strategy | Gates | Entry | Outcome | Net P&L | ROI |
 |---|---|---|---|---|---|---|---|
+| #336 | `KXNBAGAME-26DEC31LACCLE-LAC` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 8 | $0.24 | LOSS | $-0.25 | -100.0% |
+| #334 | `KXNBAGAME-26DEC31DENMIN-MIN` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 7 | $0.52 | LOSS | $-0.54 | -100.0% |
+| #333 | `KXNBAGAME-26DEC31ORLIND-IND` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 7 | $0.53 | LOSS | $-0.55 | -100.0% |
+| #330 | `KXNBAGAME-26DEC31MILATL-MIL` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 8 | $0.26 | LOSS | $-0.27 | -100.0% |
+| #328 | `KXNBAGAME-26DEC31BKNSAC-SAC` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 7 | $0.40 | LOSS | $-0.42 | -100.0% |
+| #327 | `KXNBAGAME-26DEC31MIAOKC-MIA` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 7 | $0.49 | LOSS | $-0.51 | -100.0% |
+| #324 | `KXNBAGAME-26DEC30BOSCHI-CHI` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 10 | $0.21 | LOSS | $-0.22 | -100.0% |
+| #323 | `KXNBAGAME-26DEC30PHIPHX-PHI` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 6 | $0.44 | LOSS | $-0.46 | -100.0% |
 | #320 | `KXNBAGAME-26DEC29LACIND-LAC` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 8 | $0.29 | LOSS | $-0.30 | -100.0% |
 | #318 | `KXNBAGAME-26DEC29PHISAC-SAC` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 8 | $0.25 | LOSS | $-0.26 | -100.0% |
 | #317 | `KXNBAGAME-26DEC29BKNPOR-BKN` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 7 | $0.30 | LOSS | $-0.31 | -100.0% |
@@ -134,14 +142,6 @@ _Highest return per dollar staked. Note the bias: cheap winning longshots always
 | #312 | `KXNBAGAME-26DEC29MIADAL-MIA` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 8 | $0.53 | LOSS | $-0.55 | -100.0% |
 | #310 | `KXNBAGAME-26DEC29CHIATL-CHI` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 7 | $0.36 | LOSS | $-0.38 | -100.0% |
 | #309 | `KXNBAGAME-26DEC29HOULAL-HOU` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 6 | $0.55 | LOSS | $-0.57 | -100.0% |
-| #307 | `KXNBAGAME-26DEC29MILOKC-MIL` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 10 | $0.16 | LOSS | $-0.17 | -100.0% |
-| #266 | `KXNBAGAME-26DEC29LACIND-LAC` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 8 | $0.30 | LOSS | $-0.31 | -100.0% |
-| #264 | `KXNBAGAME-26DEC29PHISAC-SAC` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 7 | $0.28 | LOSS | $-0.29 | -100.0% |
-| #263 | `KXNBAGAME-26DEC29BKNPOR-BKN` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 7 | $0.34 | LOSS | $-0.36 | -100.0% |
-| #260 | `KXNBAGAME-26DEC29ORLCHA-ORL` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 7 | $0.51 | LOSS | $-0.53 | -100.0% |
-| #258 | `KXNBAGAME-26DEC29MIADAL-MIA` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 8 | $0.53 | LOSS | $-0.55 | -100.0% |
-| #256 | `KXNBAGAME-26DEC29CHIATL-CHI` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 7 | $0.37 | LOSS | $-0.39 | -100.0% |
-| #255 | `KXNBAGAME-26DEC29HOULAL-HOU` | `SH-STRAT-005-market-slate-neutral-fullgame-v2` | 6 | $0.54 | LOSS | $-0.56 | -100.0% |
 
 ## 11. Which single gates discriminate?
 
@@ -149,16 +149,16 @@ _`ROI edge` = ROI when the gate passed minus ROI when it failed. A gate near zer
 
 | Gate | Passed n | ROI when passed | Failed n | ROI when failed | ROI edge | What the sample says |
 |---|---|---|---|---|---|---|
-| `edge_vs_market` | 96 | -4.3% | 45 | -7.8% | +3.6% | indistinguishable: adds no measurable information |
-| `liquidity` | 67 | -4.8% | 74 | -5.8% | +1.0% | indistinguishable: adds no measurable information |
-| `agreement` | 104 | -5.5% | 37 | -4.8% | -0.7% | indistinguishable: adds no measurable information |
-| `sample_mc` | 121 | -5.4% | 20 | -4.6% | -0.9% | indistinguishable: adds no measurable information |
-| `risk_limits` | 18 | -7.8% | 123 | -5.1% | -2.7% | indistinguishable: adds no measurable information |
-| `edge_ev` | 29 | -9.7% | 112 | -4.7% | -4.9% | indistinguishable: adds no measurable information |
-| `concentration` | 141 | -5.3% | 0 | — | — | never failed on resolved signals — untested by this sample |
-| `event_integrity` | 141 | -5.3% | 0 | — | — | never failed on resolved signals — untested by this sample |
-| `freshness` | 141 | -5.3% | 0 | — | — | never failed on resolved signals — untested by this sample |
-| `provenance` | 141 | -5.3% | 0 | — | — | never failed on resolved signals — untested by this sample |
+| `edge_vs_market` | 137 | -3.5% | 52 | -11.3% | +7.8% | indistinguishable: adds no measurable information |
+| `liquidity` | 71 | -4.8% | 118 | -5.9% | +1.1% | indistinguishable: adds no measurable information |
+| `sample_mc` | 153 | -5.5% | 36 | -5.4% | -0.1% | indistinguishable: adds no measurable information |
+| `agreement` | 152 | -5.6% | 37 | -4.8% | -0.8% | indistinguishable: adds no measurable information |
+| `edge_ev` | 40 | -11.9% | 149 | -4.5% | -7.4% | indistinguishable: adds no measurable information |
+| `risk_limits` | 23 | -13.7% | 166 | -4.8% | -8.9% | indistinguishable: adds no measurable information |
+| `concentration` | 189 | -5.5% | 0 | — | — | never failed on resolved signals — untested by this sample |
+| `event_integrity` | 189 | -5.5% | 0 | — | — | never failed on resolved signals — untested by this sample |
+| `freshness` | 189 | -5.5% | 0 | — | — | never failed on resolved signals — untested by this sample |
+| `provenance` | 189 | -5.5% | 0 | — | — | never failed on resolved signals — untested by this sample |
 
 ## 12. Waiting in the queue (pending settlement)
 
@@ -166,9 +166,9 @@ _These will enter the ranking automatically once their events resolve. Nothing h
 
 | Category | Pending signals | Next close (UTC) |
 |---|---|---|
-| `NBA` | 82 | 2027-01-02T01:00:00Z |
+| `NBA` | 34 | 2027-01-04T00:30:00Z |
 
-Pending reasons: `unresolved_no_evidence` × 82
+Pending reasons: `unresolved_no_evidence` × 34
 
 ## 13. What is excluded, and why
 
@@ -183,7 +183,7 @@ _`Settled markets in DB` counts exchange resolutions the system has ingested, wh
 | Category | Settled markets in DB | Stored signals | Resolved | Pending | Excluded | State |
 |---|---|---|---|---|---|---|
 | `Economics` | 868 | 0 | 0 | 0 | 0 | no signals |
-| `NBA` | 665 | 319 | 141 | 82 | 96 | scored |
+| `NBA` | 681 | 319 | 189 | 34 | 96 | scored |
 | `NFL` | 635 | 16 | 0 | 0 | 16 | excluded only |
 | `NCAA Women's Basketball` | 634 | 0 | 0 | 0 | 0 | no signals |
 | `NCAA Men's Basketball` | 622 | 16 | 0 | 0 | 16 | excluded only |
@@ -202,7 +202,7 @@ _A category ROI study needs two things per settled market: the verified result *
 | Category | Settled markets | With a market row | Usable quote | Pre-close quote | Usable % | Research ready? |
 |---|---|---|---|---|---|---|
 | `Economics` | 868 | 345 | 1 | 1 | 0.1% | needs price history |
-| `NBA` | 665 | 99 | 32 | 32 | 4.8% | marginal (n<100) |
+| `NBA` | 681 | 115 | 38 | 38 | 5.6% | marginal (n<100) |
 | `NFL` | 635 | 45 | 22 | 22 | 3.5% | needs price history |
 | `NCAA Women's Basketball` | 634 | 48 | 0 | 0 | 0.0% | needs price history |
 | `NCAA Men's Basketball` | 622 | 48 | 3 | 3 | 0.5% | needs price history |
@@ -216,14 +216,14 @@ _A category ROI study needs two things per settled market: the verified result *
 
 ## 13.1 Change since the previous snapshot
 
-_Previous snapshot 2026-12-30T07:27:34Z._
+_Previous snapshot 2026-12-30T16:01:51Z._
 
 | Metric | Previous | Now | Change |
 |---|---|---|---|
-| Resolved signals | 63 | 141 | +78 |
-| Net P&L | $-1.65 | $-3.93 | $-2.28 |
-| ROI | -5.1% | -5.3% | -0.3% |
-| Win rate | 49.2% | 49.6% | — |
+| Resolved signals | 141 | 189 | +48 |
+| Net P&L | $-3.93 | $-5.43 | $-1.50 |
+| ROI | -5.3% | -5.5% | -0.1% |
+| Win rate | 49.6% | 49.7% | — |
 
 ## 14. Reproduce these exact numbers
 
@@ -235,9 +235,9 @@ python3 -m savehumanity.signal_roi --explain <ID>   # trace one row's arithmetic
 
 Every number below can be re-derived by hand from `data/roi/signal_roi_latest.csv` with the formula in §1 and the fee table.
 
-- Input fingerprint: `12e62af4f526beafdc5214d076fc0989d6afb6af14916a76c0902f69704b2510`
-- Result fingerprint: `e53a2d9daaf56f8721b2b37dfb86cd57e3d9a1fd1f815089a08a55c8dc2af34f`
-- DB SHA-256: `beb564e437dc6acc06bd5a4046c7744fd5d0d30c6285455da3920739d8e61f5a`
+- Input fingerprint: `17720996253064cc895077b4f49b660944c9e30fb94b69040e91ad32b36bdeb1`
+- Result fingerprint: `bef45d778314bb9fbd62ae660a16748d8ffc02b2c551c25b1c4c8e6d13450661`
+- DB SHA-256: `a49a42b3ef082dcc4c4b63c366f30e935533a9a2464b48d63455a5f272b1d87e`
 - Resolution sources in force: `resolutions, finals`
 - The analysis opens the DB **read-only**, uses no network, and has no random component, so the same signals always yield the same fingerprints.
 - `--verify` compares the two **fingerprints** (pass/fail). The DB file hash is reported too but is informational: the canonical DB gains price ticks and ledger rows between runs, so its bytes change while the ranked signals do not.
@@ -260,5 +260,5 @@ _Each row states the numbers it read and is **PROPOSED only**: no frozen pre-reg
 | 2 | `untested_gate` | `event_integrity` passed on every resolved signal, so its ROI contribution is unmeasured. | Log the gate's raw value alongside its pass/fail so a future run can test the threshold, rather than assuming it protects anything. | structural |
 | 3 | `untested_gate` | `freshness` passed on every resolved signal, so its ROI contribution is unmeasured. | Log the gate's raw value alongside its pass/fail so a future run can test the threshold, rather than assuming it protects anything. | structural |
 | 4 | `untested_gate` | `provenance` passed on every resolved signal, so its ROI contribution is unmeasured. | Log the gate's raw value alongside its pass/fail so a future run can test the threshold, rather than assuming it protects anything. | structural |
-| 5 | `price_history_prerequisite` | No category has 100+ settled markets with a pre-close quote; the best is `NBA` with 32 of 665 settled markets (4.8% usable). | Before adding signals to weather/economics/crypto/culture, fix the prerequisite: snapshot a two-sided quote at a fixed horizon before close for those series and store it with its timestamp. Without that, any category ROI number is lookahead. | structural |
-| 6 | `price_floor_candidate` | Entries in `b. $0.10-0.30` returned ROI -82.0% over n=21. | Pre-register a minimum entry price (e.g. $0.10) as a separate strategy variant and compare on the same events; do not edit the live spec. | directional |
+| 5 | `price_history_prerequisite` | No category has 100+ settled markets with a pre-close quote; the best is `NBA` with 38 of 681 settled markets (5.6% usable). | Before adding signals to weather/economics/crypto/culture, fix the prerequisite: snapshot a two-sided quote at a fixed horizon before close for those series and store it with its timestamp. Without that, any category ROI number is lookahead. | structural |
+| 6 | `price_floor_candidate` | Entries in `b. $0.10-0.30` returned ROI -87.3% over n=30. | Pre-register a minimum entry price (e.g. $0.10) as a separate strategy variant and compare on the same events; do not edit the live spec. | directional |
