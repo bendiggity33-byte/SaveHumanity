@@ -1,0 +1,47 @@
+{
+ "fetched_at": 1798809865.5847201,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20270101",
+ "sha256": "51acf8ab6d4e062b4e6359b85ecb4c9ef1a07212a4af3f93eaa57094ab79f740",
+ "games": [
+  {
+   "game_id": "401922067",
+   "date": "2027-01-01",
+   "home": {
+    "team": "Purdue Boilermakers",
+    "abbrev": "PUR",
+    "score": 0,
+    "linescores": [],
+    "record": "9-5"
+   },
+   "away": {
+    "team": "Michigan Wolverines",
+    "abbrev": "MICH",
+    "score": 0,
+    "linescores": [],
+    "record": "13-0"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Michigan Wolverines at Purdue Boilermakers"
+  },
+  {
+   "game_id": "401922066",
+   "date": "2027-01-01",
+   "home": {
+    "team": "Michigan State Spartans",
+    "abbrev": "MSU",
+    "score": 0,
+    "linescores": [],
+    "record": "12-2"
+   },
+   "away": {
+    "team": "Iowa Hawkeyes",
+    "abbrev": "IOWA",
+    "score": 0,
+    "linescores": [],
+    "record": "13-1"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Iowa Hawkeyes at Michigan State Spartans"
+  }
+ ]
+}

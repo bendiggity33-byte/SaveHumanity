@@ -1,0 +1,127 @@
+{
+ "fetched_at": 1798809865.0413566,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20270101",
+ "sha256": "459e8139b829dbfbfdecfa4a9f4a9bc72e5a4ac44e5c80b412eb011f2f5e1503",
+ "games": [
+  {
+   "game_id": "401910235",
+   "date": "2027-01-01",
+   "home": {
+    "team": "Washington Wizards",
+    "abbrev": "WSH",
+    "score": 0,
+    "linescores": [],
+    "record": "12-22"
+   },
+   "away": {
+    "team": "San Antonio Spurs",
+    "abbrev": "SA",
+    "score": 0,
+    "linescores": [],
+    "record": "30-6"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "San Antonio Spurs at Washington Wizards"
+  },
+  {
+   "game_id": "401910236",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Detroit Pistons",
+    "abbrev": "DET",
+    "score": 0,
+    "linescores": [],
+    "record": "20-13"
+   },
+   "away": {
+    "team": "Orlando Magic",
+    "abbrev": "ORL",
+    "score": 0,
+    "linescores": [],
+    "record": "18-15"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Orlando Magic at Detroit Pistons"
+  },
+  {
+   "game_id": "401910237",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Toronto Raptors",
+    "abbrev": "TOR",
+    "score": 0,
+    "linescores": [],
+    "record": "14-19"
+   },
+   "away": {
+    "team": "LA Clippers",
+    "abbrev": "LAC",
+    "score": 0,
+    "linescores": [],
+    "record": "6-27"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "LA Clippers at Toronto Raptors"
+  },
+  {
+   "game_id": "401910238",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Milwaukee Bucks",
+    "abbrev": "MIL",
+    "score": 0,
+    "linescores": [],
+    "record": "5-30"
+   },
+   "away": {
+    "team": "Philadelphia 76ers",
+    "abbrev": "PHI",
+    "score": 0,
+    "linescores": [],
+    "record": "22-12"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Philadelphia 76ers at Milwaukee Bucks"
+  },
+  {
+   "game_id": "401910239",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Houston Rockets",
+    "abbrev": "HOU",
+    "score": 0,
+    "linescores": [],
+    "record": "22-11"
+   },
+   "away": {
+    "team": "Dallas Mavericks",
+    "abbrev": "DAL",
+    "score": 0,
+    "linescores": [],
+    "record": "20-11"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Dallas Mavericks at Houston Rockets"
+  },
+  {
+   "game_id": "401910240",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Utah Jazz",
+    "abbrev": "UTAH",
+    "score": 0,
+    "linescores": [],
+    "record": "9-25"
+   },
+   "away": {
+    "team": "Boston Celtics",
+    "abbrev": "BOS",
+    "score": 0,
+    "linescores": [],
+    "record": "25-8"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Boston Celtics at Utah Jazz"
+  }
+ ]
+}

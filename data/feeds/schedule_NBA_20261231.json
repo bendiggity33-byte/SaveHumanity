@@ -1,0 +1,277 @@
+{
+ "fetched_at": 1798809864.2631006,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261231",
+ "sha256": "7c693409527fa73c2b2ad36bb29f74089d0eaf237f8fa4154ffd364d2ddd0737",
+ "games": [
+  {
+   "game_id": "401910226",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Charlotte Hornets",
+    "abbrev": "CHA",
+    "score": 93,
+    "linescores": [
+     29.0,
+     29.0,
+     14.0,
+     21.0
+    ],
+    "record": "14-19"
+   },
+   "away": {
+    "team": "San Antonio Spurs",
+    "abbrev": "SA",
+    "score": 115,
+    "linescores": [
+     24.0,
+     31.0,
+     27.0,
+     33.0
+    ],
+    "record": "30-6"
+   },
+   "status": "STATUS_FINAL",
+   "name": "San Antonio Spurs at Charlotte Hornets"
+  },
+  {
+   "game_id": "401910227",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Atlanta Hawks",
+    "abbrev": "ATL",
+    "score": 128,
+    "linescores": [
+     31.0,
+     25.0,
+     37.0,
+     35.0
+    ],
+    "record": "20-13"
+   },
+   "away": {
+    "team": "Milwaukee Bucks",
+    "abbrev": "MIL",
+    "score": 111,
+    "linescores": [
+     26.0,
+     20.0,
+     34.0,
+     31.0
+    ],
+    "record": "5-30"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Milwaukee Bucks at Atlanta Hawks"
+  },
+  {
+   "game_id": "401910228",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Cleveland Cavaliers",
+    "abbrev": "CLE",
+    "score": 135,
+    "linescores": [
+     35.0,
+     30.0,
+     36.0,
+     34.0
+    ],
+    "record": "16-18"
+   },
+   "away": {
+    "team": "LA Clippers",
+    "abbrev": "LAC",
+    "score": 123,
+    "linescores": [
+     24.0,
+     39.0,
+     22.0,
+     38.0
+    ],
+    "record": "6-27"
+   },
+   "status": "STATUS_FINAL",
+   "name": "LA Clippers at Cleveland Cavaliers"
+  },
+  {
+   "game_id": "401910229",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Indiana Pacers",
+    "abbrev": "IND",
+    "score": 110,
+    "linescores": [
+     19.0,
+     27.0,
+     26.0,
+     38.0
+    ],
+    "record": "15-19"
+   },
+   "away": {
+    "team": "Orlando Magic",
+    "abbrev": "ORL",
+    "score": 135,
+    "linescores": [
+     32.0,
+     29.0,
+     36.0,
+     38.0
+    ],
+    "record": "18-15"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Orlando Magic at Indiana Pacers"
+  },
+  {
+   "game_id": "401910230",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Minnesota Timberwolves",
+    "abbrev": "MIN",
+    "score": 114,
+    "linescores": [
+     25.0,
+     28.0,
+     30.0,
+     31.0
+    ],
+    "record": "22-13"
+   },
+   "away": {
+    "team": "Denver Nuggets",
+    "abbrev": "DEN",
+    "score": 123,
+    "linescores": [
+     32.0,
+     21.0,
+     38.0,
+     32.0
+    ],
+    "record": "19-13"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Denver Nuggets at Minnesota Timberwolves"
+  },
+  {
+   "game_id": "401910231",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Sacramento Kings",
+    "abbrev": "SAC",
+    "score": 105,
+    "linescores": [
+     31.0,
+     21.0,
+     24.0,
+     29.0
+    ],
+    "record": "4-28"
+   },
+   "away": {
+    "team": "Brooklyn Nets",
+    "abbrev": "BKN",
+    "score": 129,
+    "linescores": [
+     25.0,
+     41.0,
+     31.0,
+     32.0
+    ],
+    "record": "13-21"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Brooklyn Nets at Sacramento Kings"
+  },
+  {
+   "game_id": "401910232",
+   "date": "2027-01-01",
+   "home": {
+    "team": "New Orleans Pelicans",
+    "abbrev": "NO",
+    "score": 111,
+    "linescores": [
+     28.0,
+     31.0,
+     19.0,
+     33.0
+    ],
+    "record": "8-28"
+   },
+   "away": {
+    "team": "Los Angeles Lakers",
+    "abbrev": "LAL",
+    "score": 116,
+    "linescores": [
+     32.0,
+     37.0,
+     21.0,
+     26.0
+    ],
+    "record": "26-8"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Los Angeles Lakers at New Orleans Pelicans"
+  },
+  {
+   "game_id": "401910233",
+   "date": "2027-01-01",
+   "home": {
+    "team": "Oklahoma City Thunder",
+    "abbrev": "OKC",
+    "score": 114,
+    "linescores": [
+     23.0,
+     33.0,
+     30.0,
+     28.0
+    ],
+    "record": "20-14"
+   },
+   "away": {
+    "team": "Miami Heat",
+    "abbrev": "MIA",
+    "score": 109,
+    "linescores": [
+     24.0,
+     30.0,
+     33.0,
+     22.0
+    ],
+    "record": "20-14"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Miami Heat at Oklahoma City Thunder"
+  },
+  {
+   "game_id": "401910234",
+   "date": "2027-01-01",
+   "home": {
+    "team": "Phoenix Suns",
+    "abbrev": "PHX",
+    "score": 121,
+    "linescores": [
+     33.0,
+     38.0,
+     23.0,
+     27.0
+    ],
+    "record": "18-16"
+   },
+   "away": {
+    "team": "New York Knicks",
+    "abbrev": "NY",
+    "score": 102,
+    "linescores": [
+     25.0,
+     27.0,
+     29.0,
+     21.0
+    ],
+    "record": "17-17"
+   },
+   "status": "STATUS_FINAL",
+   "name": "New York Knicks at Phoenix Suns"
+  }
+ ]
+}

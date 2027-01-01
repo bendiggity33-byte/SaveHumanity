@@ -1,0 +1,127 @@
+{
+ "fetched_at": 1798809864.537909,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261231",
+ "sha256": "2ea6884df11faa2407d32693eb0a32473f95b2eb0b952c37bd48764fbb3d09f6",
+ "games": [
+  {
+   "game_id": "401874430",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Ole Miss Rebels",
+    "abbrev": "MISS",
+    "score": 35,
+    "linescores": [
+     0.0,
+     14.0,
+     14.0,
+     7.0
+    ],
+    "record": "9-4"
+   },
+   "away": {
+    "team": "USC Trojans",
+    "abbrev": "USC",
+    "score": 24,
+    "linescores": [
+     10.0,
+     7.0,
+     7.0,
+     0.0
+    ],
+    "record": "9-4"
+   },
+   "status": "STATUS_FINAL",
+   "name": "USC Trojans at Ole Miss Rebels"
+  },
+  {
+   "game_id": "401874396",
+   "date": "2026-12-31",
+   "home": {
+    "team": "UCLA Bruins",
+    "abbrev": "UCLA",
+    "score": 30,
+    "linescores": [
+     7.0,
+     10.0,
+     10.0,
+     3.0
+    ],
+    "record": "11-3"
+   },
+   "away": {
+    "team": "SMU Mustangs",
+    "abbrev": "SMU",
+    "score": 0,
+    "linescores": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "record": "7-6"
+   },
+   "status": "STATUS_FINAL",
+   "name": "SMU Mustangs at UCLA Bruins"
+  },
+  {
+   "game_id": "401874429",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Nebraska Cornhuskers",
+    "abbrev": "NEB",
+    "score": 22,
+    "linescores": [
+     3.0,
+     5.0,
+     0.0,
+     14.0
+    ],
+    "record": "8-5"
+   },
+   "away": {
+    "team": "Florida Gators",
+    "abbrev": "FLA",
+    "score": 18,
+    "linescores": [
+     7.0,
+     0.0,
+     8.0,
+     3.0
+    ],
+    "record": "8-5"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Florida Gators at Nebraska Cornhuskers"
+  },
+  {
+   "game_id": "401874431",
+   "date": "2027-01-01",
+   "home": {
+    "team": "Missouri Tigers",
+    "abbrev": "MIZ",
+    "score": 31,
+    "linescores": [
+     7.0,
+     14.0,
+     3.0,
+     7.0
+    ],
+    "record": "8-5"
+   },
+   "away": {
+    "team": "Baylor Bears",
+    "abbrev": "BAY",
+    "score": 28,
+    "linescores": [
+     0.0,
+     3.0,
+     19.0,
+     6.0
+    ],
+    "record": "6-7"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Baylor Bears at Missouri Tigers"
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "fetched_at": 1798809864.8896916,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20261231",
+ "sha256": "7ab0d3c34adb3af630f6a74359042368c6c7d4852b8562fc5dbecc8a799cd16e",
+ "games": [
+  {
+   "game_id": "401912830",
+   "date": "2027-01-01",
+   "home": {
+    "team": "South Carolina Gamecocks",
+    "abbrev": "SC",
+    "score": 110,
+    "linescores": [
+     25.0,
+     26.0,
+     24.0,
+     35.0
+    ],
+    "record": "17-0"
+   },
+   "away": {
+    "team": "Alabama Crimson Tide",
+    "abbrev": "ALA",
+    "score": 68,
+    "linescores": [
+     13.0,
+     17.0,
+     21.0,
+     17.0
+    ],
+    "record": "13-4"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Alabama Crimson Tide at South Carolina Gamecocks"
+  },
+  {
+   "game_id": "401912828",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Georgia Lady Bulldogs",
+    "abbrev": "UGA",
+    "score": 50,
+    "linescores": [
+     6.0,
+     10.0,
+     21.0,
+     13.0
+    ],
+    "record": "12-4"
+   },
+   "away": {
+    "team": "Texas Longhorns",
+    "abbrev": "TEX",
+    "score": 70,
+    "linescores": [
+     20.0,
+     16.0,
+     13.0,
+     21.0
+    ],
+    "record": "17-0"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Texas Longhorns at Georgia Lady Bulldogs"
+  },
+  {
+   "game_id": "401912827",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Florida Gators",
+    "abbrev": "FLA",
+    "score": 59,
+    "linescores": [
+     16.0,
+     16.0,
+     10.0,
+     17.0
+    ],
+    "record": "10-5"
+   },
+   "away": {
+    "team": "Kentucky Wildcats",
+    "abbrev": "UK",
+    "score": 79,
+    "linescores": [
+     26.0,
+     20.0,
+     14.0,
+     19.0
+    ],
+    "record": "15-0"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Kentucky Wildcats at Florida Gators"
+  },
+  {
+   "game_id": "401912824",
+   "date": "2027-01-01",
+   "home": {
+    "team": "Auburn Tigers",
+    "abbrev": "AUB",
+    "score": 64,
+    "linescores": [
+     15.0,
+     11.0,
+     21.0,
+     17.0
+    ],
+    "record": "11-5"
+   },
+   "away": {
+    "team": "LSU Tigers",
+    "abbrev": "LSU",
+    "score": 91,
+    "linescores": [
+     22.0,
+     29.0,
+     21.0,
+     19.0
+    ],
+    "record": "16-0"
+   },
+   "status": "STATUS_FINAL",
+   "name": "LSU Tigers at Auburn Tigers"
+  },
+  {
+   "game_id": "401918270",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Notre Dame Fighting Irish",
+    "abbrev": "ND",
+    "score": 83,
+    "linescores": [
+     17.0,
+     20.0,
+     22.0,
+     24.0
+    ],
+    "record": "13-2"
+   },
+   "away": {
+    "team": "California Golden Bears",
+    "abbrev": "CAL",
+    "score": 75,
+    "linescores": [
+     21.0,
+     17.0,
+     17.0,
+     20.0
+    ],
+    "record": "13-2"
+   },
+   "status": "STATUS_FINAL",
+   "name": "California Golden Bears at Notre Dame Fighting Irish"
+  },
+  {
+   "game_id": "401918044",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Boston College Eagles",
+    "abbrev": "BC",
+    "score": 59,
+    "linescores": [
+     18.0,
+     15.0,
+     18.0,
+     8.0
+    ],
+    "record": "8-7"
+   },
+   "away": {
+    "team": "Louisville Cardinals",
+    "abbrev": "LOU",
+    "score": 78,
+    "linescores": [
+     19.0,
+     17.0,
+     22.0,
+     20.0
+    ],
+    "record": "16-2"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Louisville Cardinals at Boston College Eagles"
+  },
+  {
+   "game_id": "401923030",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Xavier Musketeers",
+    "abbrev": "XAV",
+    "score": 44,
+    "linescores": [
+     10.0,
+     12.0,
+     13.0,
+     9.0
+    ],
+    "record": "9-6"
+   },
+   "away": {
+    "team": "UConn Huskies",
+    "abbrev": "CONN",
+    "score": 94,
+    "linescores": [
+     12.0,
+     35.0,
+     18.0,
+     29.0
+    ],
+    "record": "11-5"
+   },
+   "status": "STATUS_FINAL",
+   "name": "UConn Huskies at Xavier Musketeers"
+  },
+  {
+   "game_id": "401912831",
+   "date": "2027-01-01",
+   "home": {
+    "team": "Vanderbilt Commodores",
+    "abbrev": "VAN",
+    "score": 118,
+    "linescores": [
+     35.0,
+     20.0,
+     33.0,
+     30.0
+    ],
+    "record": "14-2"
+   },
+   "away": {
+    "team": "Arkansas Razorbacks",
+    "abbrev": "ARK",
+    "score": 78,
+    "linescores": [
+     17.0,
+     14.0,
+     27.0,
+     20.0
+    ],
+    "record": "12-2"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Arkansas Razorbacks at Vanderbilt Commodores"
+  },
+  {
+   "game_id": "401918271",
+   "date": "2027-01-01",
+   "home": {
+    "team": "Virginia Cavaliers",
+    "abbrev": "UVA",
+    "score": 88,
+    "linescores": [
+     21.0,
+     21.0,
+     10.0,
+     22.0,
+     14.0
+    ],
+    "record": "11-6"
+   },
+   "away": {
+    "team": "Duke Blue Devils",
+    "abbrev": "DUKE",
+    "score": 90,
+    "linescores": [
+     17.0,
+     21.0,
+     10.0,
+     26.0,
+     16.0
+    ],
+    "record": "9-5"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Duke Blue Devils at Virginia Cavaliers"
+  },
+  {
+   "game_id": "401918277",
+   "date": "2026-12-31",
+   "home": {
+    "team": "Pittsburgh Panthers",
+    "abbrev": "PITT",
+    "score": 70,
+    "linescores": [
+     16.0,
+     12.0,
+     22.0,
+     20.0
+    ],
+    "record": "10-4"
+   },
+   "away": {
+    "team": "Virginia Tech Hokies",
+    "abbrev": "VT",
+    "score": 98,
+    "linescores": [
+     20.0,
+     28.0,
+     22.0,
+     28.0
+    ],
+    "record": "16-0"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Virginia Tech Hokies at Pittsburgh Panthers"
+  },
+  {
+   "game_id": "401912829",
+   "date": "2027-01-01",
+   "home": {
+    "team": "Ole Miss Rebels",
+    "abbrev": "MISS",
+    "score": 85,
+    "linescores": [
+     23.0,
+     13.0,
+     16.0,
+     33.0
+    ],
+    "record": "13-2"
+   },
+   "away": {
+    "team": "Oklahoma Sooners",
+    "abbrev": "OU",
+    "score": 77,
+    "linescores": [
+     21.0,
+     15.0,
+     21.0,
+     20.0
+    ],
+    "record": "12-3"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Oklahoma Sooners at Ole Miss Rebels"
+  }
+ ]
+}

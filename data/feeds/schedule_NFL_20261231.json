@@ -1,0 +1,39 @@
+{
+ "fetched_at": 1798809864.4043775,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261231",
+ "sha256": "b38c19d1f6e68c2beb22dd426eb2001236c30173797733bfc652018b5af27763",
+ "games": [
+  {
+   "game_id": "401873156",
+   "date": "2027-01-01",
+   "home": {
+    "team": "Cincinnati Bengals",
+    "abbrev": "CIN",
+    "score": 37,
+    "linescores": [
+     7.0,
+     10.0,
+     6.0,
+     7.0,
+     7.0
+    ],
+    "record": "11-5"
+   },
+   "away": {
+    "team": "Baltimore Ravens",
+    "abbrev": "BAL",
+    "score": 30,
+    "linescores": [
+     0.0,
+     17.0,
+     7.0,
+     6.0,
+     0.0
+    ],
+    "record": "5-10-1"
+   },
+   "status": "STATUS_FINAL",
+   "name": "Baltimore Ravens at Cincinnati Bengals"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "fetched_at": 1798809864.7461586,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261231",
+ "sha256": "52f6ae49a3606295c0b0b3098fd3635eb04d736f0da632a7d149161b99aa3899",
+ "games": [
+  {
+   "game_id": "401920583",
+   "date": "2027-01-01",
+   "home": {
+    "team": "Butler Bulldogs",
+    "abbrev": "BTLR",
+    "score": 60,
+    "linescores": [
+     24.0,
+     36.0
+    ],
+    "record": "8-7"
+   },
+   "away": {
+    "team": "UConn Huskies",
+    "abbrev": "CONN",
+    "score": 72,
+    "linescores": [
+     35.0,
+     37.0
+    ],
+    "record": "10-4"
+   },
+   "status": "STATUS_FINAL",
+   "name": "UConn Huskies at Butler Bulldogs"
+  }
+ ]
+}

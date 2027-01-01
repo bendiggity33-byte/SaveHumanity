@@ -1,0 +1,27 @@
+{
+ "fetched_at": 1798809865.452156,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270101",
+ "sha256": "99b1d7a857cc77389204080ec62116bfeaaddce7438e62dcdc52c0548bbc13d7",
+ "games": [
+  {
+   "game_id": "401929294",
+   "date": "2027-01-01",
+   "home": {
+    "team": "Utah State Aggies",
+    "abbrev": "USU",
+    "score": 0,
+    "linescores": [],
+    "record": "12-2"
+   },
+   "away": {
+    "team": "Westminster (UT) Griffins",
+    "abbrev": "WUUT",
+    "score": 0,
+    "linescores": [],
+    "record": ""
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Westminster (UT) Griffins at Utah State Aggies"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "fetched_at": 1798809865.2930913,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20270101",
+ "sha256": "51f6917372d53798d24f30ab0f504c100fcdca7f3f231c1415cf1a2773957f66",
+ "games": [
+  {
+   "game_id": "401874320",
+   "date": "2027-01-01",
+   "home": {
+    "team": "Notre Dame Fighting Irish",
+    "abbrev": "ND",
+    "score": 0,
+    "linescores": [],
+    "record": "11-1"
+   },
+   "away": {
+    "team": "Iowa Hawkeyes",
+    "abbrev": "IOWA",
+    "score": 0,
+    "linescores": [],
+    "record": "11-2"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Iowa Hawkeyes at Notre Dame Fighting Irish"
+  },
+  {
+   "game_id": "401874342",
+   "date": "2027-01-01",
+   "home": {
+    "team": "Georgia Bulldogs",
+    "abbrev": "UGA",
+    "score": 0,
+    "linescores": [],
+    "record": "12-1"
+   },
+   "away": {
+    "team": "BYU Cougars",
+    "abbrev": "BYU",
+    "score": 0,
+    "linescores": [],
+    "record": "11-2"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "BYU Cougars at Georgia Bulldogs"
+  },
+  {
+   "game_id": "401874321",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Wake Forest Demon Deacons",
+    "abbrev": "WAKE",
+    "score": 0,
+    "linescores": [],
+    "record": "12-1"
+   },
+   "away": {
+    "team": "Texas Longhorns",
+    "abbrev": "TEX",
+    "score": 0,
+    "linescores": [],
+    "record": "11-3"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Texas Longhorns at Wake Forest Demon Deacons"
+  }
+ ]
+}
