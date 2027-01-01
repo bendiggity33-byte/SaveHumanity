@@ -2,7 +2,7 @@
 
 **Bottom line.** Across 189 signals with a verified outcome, one contract each held to settlement lost **$5.43** on **$99.43** staked — ROI **-5.5%** (win rate 49.7%, p=0.344164). No strategy has both ≥30 settled signals and a positive, statistically significant ROI — so there is no defensible "best strategy" yet, only directional hints ranked below. 34 more signal(s) are pending settlement and will enter this ranking automatically.
 
-_Generated 2027-01-01T14:07:46Z by `savehumanity/signal_roi.py` (signal-roi-v1). Inputs: `/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db` SHA-256 `672c7aefeeb32d3a…`, opened **read-only (mode=ro)**. Result fingerprint `bef45d778314bb9f…`._
+_Generated 2027-01-01T15:02:06Z by `savehumanity/signal_roi.py` (signal-roi-v1). Inputs: `/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db` SHA-256 `672c7aefeeb32d3a…`, opened **read-only (mode=ro)**. Result fingerprint `bef45d778314bb9f…`._
 
 ## 1. How to read this in 60 seconds
 
