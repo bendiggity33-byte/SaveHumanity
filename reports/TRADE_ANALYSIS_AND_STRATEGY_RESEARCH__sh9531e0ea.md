@@ -1,11 +1,11 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2027-01-01T04:10:03.441261+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2027-01-01T05:06:17.888344+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
-- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3035518, 'balance_breakdown': [{'balance': '30234.2125', 'exchange_index')
-- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 0
+- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3037505, 'balance_breakdown': [{'balance': '30254.0825', 'exchange_index')
+- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 9
 - Candidates evaluated: 54; BET decisions: 0; demo orders placed: 0; rejections logged: 54
 - Open trades exit-evaluated: 10; settled this cycle: 0
 
@@ -421,20 +421,28 @@ _Generated 2027-01-01T04:10:03.441261+00:00 by `savehumanity/cycle__sh9531e0ea.p
 
 | Ticker | Ticks | Span (s) | Price range $ |
 |---|---|---|---|
-| KXBTCMAXH-BTC-26DEC2721-4970000 | 83 | 348391 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF10 | 83 | 348392 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF11 | 83 | 348392 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF14 | 83 | 348392 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF15 | 83 | 348392 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF18 | 83 | 348392 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF2 | 83 | 348392 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF21 | 83 | 348392 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF24 | 83 | 348392 | 0.0 |
-| KXNFLSPREAD-27JAN03BUFMIA-BUF28 | 83 | 348392 | 0.0 |
+| KXBTCMAXH-BTC-26DEC2721-4970000 | 84 | 355942 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF10 | 84 | 355942 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF11 | 84 | 355942 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF14 | 84 | 355942 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF15 | 84 | 355942 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF18 | 84 | 355942 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF2 | 84 | 355942 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF21 | 84 | 355942 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF24 | 84 | 355942 | 0.0 |
+| KXNFLSPREAD-27JAN03BUFMIA-BUF28 | 84 | 355942 | 0.0 |
 
 ## Jumps >= $0.10 this cycle (news links)
 
-- No >= $0.10 moves between consecutive recorded ticks this cycle.
+- `KXNFLRECYDS-26DEC31BALCIN-BALMHIBNER88-80` +0.41 (0.085 -> 0.5): [market](https://kalshi.com/markets/kxnflrecyds-26dec31balcin-balmhibner88-80) · [news search](https://news.google.com/search?q=Matt+Hibner%3A+80%2B+receiving+yards+Kalshi+KXNFLRECYDS-26DEC31BALCIN-BALMHIBNER88-80)
+- `KXNBA3PT-26DEC31NYKPHX-NYKMBRIDGES25-6` +0.48 (0.015 -> 0.5): [market](https://kalshi.com/markets/kxnba3pt-26dec31nykphx-nykmbridges25-6) · [news search](https://news.google.com/search?q=Mikal+Bridges%3A+6%2B+threes+Kalshi+KXNBA3PT-26DEC31NYKPHX-NYKMBRIDGES25-6)
+- `KXNBAAST-26DEC31NYKPHX-PHXDBOOKER15-10` +0.46 (0.04 -> 0.5): [market](https://kalshi.com/markets/kxnbaast-26dec31nykphx-phxdbooker15-10) · [news search](https://news.google.com/search?q=Devin+Booker%3A+10%2B+assists+Kalshi+KXNBAAST-26DEC31NYKPHX-PHXDBOOKER15-10)
+- `KXNBATEAMTOTAL-26DEC31NYKPHX-PHX127` +0.48 (0.015 -> 0.5): [market](https://kalshi.com/markets/kxnbateamtotal-26dec31nykphx-phx127) · [news search](https://news.google.com/search?q=Phoenix+over+126.5+points+scored+Kalshi+KXNBATEAMTOTAL-26DEC31NYKPHX-PHX127)
+- `KXNBATEAMTOTAL-26DEC31NYKPHX-PHX125` +0.46 (0.045 -> 0.5): [market](https://kalshi.com/markets/kxnbateamtotal-26dec31nykphx-phx125) · [news search](https://news.google.com/search?q=Phoenix+over+124.5+points+scored+Kalshi+KXNBATEAMTOTAL-26DEC31NYKPHX-PHX125)
+- `KXNFLTOTAL-26DEC31BALCIN-78` +0.48 (0.015 -> 0.5): [market](https://kalshi.com/markets/kxnfltotal-26dec31balcin-78) · [news search](https://news.google.com/search?q=Full+Game%3A+over+77.5+points+scored%3F+Kalshi+KXNFLTOTAL-26DEC31BALCIN-78)
+- `KXNFLTOTAL-26DEC31BALCIN-75` +0.42 (0.08 -> 0.5): [market](https://kalshi.com/markets/kxnfltotal-26dec31balcin-75) · [news search](https://news.google.com/search?q=Full+Game%3A+over+74.5+points+scored%3F+Kalshi+KXNFLTOTAL-26DEC31BALCIN-75)
+- `KXESOCCERGAME-27JAN010033DANNFREN-DANN` -0.21 (0.535 -> 0.32): [market](https://kalshi.com/markets/kxesoccergame-27jan010033dannfren-dann) · [news search](https://news.google.com/search?q=Villarreal+CF+%28Danny%29+wins+Kalshi+KXESOCCERGAME-27JAN010033DANNFREN-DANN)
+- `KXEBASKETBALLGAME-27JAN010050WEMBDAVI-WEMB` +0.15 (0.35 -> 0.505): [market](https://kalshi.com/markets/kxebasketballgame-27jan010050wembdavi-wemb) · [news search](https://news.google.com/search?q=New+Orleans+Pelicans+%28Wemby%29+wins+Kalshi+KXEBASKETBALLGAME-27JAN010050WEMBDAVI-WEMB)
 
 ## Weather markets
 
