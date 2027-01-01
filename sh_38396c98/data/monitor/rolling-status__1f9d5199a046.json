@@ -15,7 +15,8 @@
       "2026-12-27",
       "2026-12-28",
       "2026-12-29",
-      "2026-12-30"
+      "2026-12-30",
+      "2026-12-31"
     ],
     "skipped_dates": [],
     "per_day": [
@@ -66,20 +67,28 @@
         "winner_mismatches": 0,
         "coverage_gaps": 0,
         "run_id": "2026-12-31T13:56:58Z"
+      },
+      {
+        "date": "2026-12-31",
+        "games_matched": 9,
+        "finals_mismatches": 0,
+        "winner_mismatches": 0,
+        "coverage_gaps": 0,
+        "run_id": "2027-01-01T13:53:04Z"
       }
     ],
-    "games_matched": 44,
+    "games_matched": 53,
     "games_only_in_espn": 0,
     "games_only_in_br": 0,
-    "distinct_games": 44,
-    "finals_compared": 88,
+    "distinct_games": 53,
+    "finals_compared": 106,
     "finals_mismatches": 0,
     "finals_agreement_rate": 1.0,
-    "winner_compared": 44,
+    "winner_compared": 53,
     "winner_mismatches": 0,
     "winner_agreement_rate": 1.0,
     "coverage_rate": 1.0,
-    "last_successful_comparison": "2026-12-31T13:56:58Z",
+    "last_successful_comparison": "2027-01-01T13:53:04Z",
     "stats_expired": false
   },
   "checks": {
@@ -91,5 +100,5 @@
   },
   "state": "MEASUREMENT-PASS",
   "reason": "window meets all PROPOSED thresholds; policy remains DRAFT-NOT-ACTIVATED \u2014 owner decision per issue #97",
-  "as_of_newest_evidence": "2026-12-31T13:56:58Z"
+  "as_of_newest_evidence": "2027-01-01T13:53:04Z"
 }
