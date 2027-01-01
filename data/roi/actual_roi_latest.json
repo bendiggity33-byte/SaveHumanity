@@ -1087,7 +1087,7 @@
   "reconciliation": {
     "actual_clean_gross_usd": 7.71,
     "db_file": "data/savehumanity.db",
-    "db_sha256": "fa2abb2391d20f0effd0f91182d3ba0f727bcaa6a228c086acfb478635122c7e",
+    "db_sha256": "a4d098f21a2ea75f5d5d4549e4100ca56c1568155fdb3fe7cc3cfb5ec39cc809",
     "duplicate_settlement_trade_ids": {},
     "exit_no_exchange_order_trade_ids": [
       2
@@ -1098,7 +1098,7 @@
       "LEGACY_INFERRED_FILL": 22,
       "REJECT_LINKED": 12
     },
-    "generated_at": "2027-01-01T11:32:56.618433+00:00",
+    "generated_at": "2027-01-01T11:39:44.085357+00:00",
     "lifecycle_counts_real_trades": {
       "EXITED_CLOSED": 5,
       "FILLED_OPEN": 17,
