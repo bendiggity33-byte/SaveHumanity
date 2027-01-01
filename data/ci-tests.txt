@@ -19,7 +19,7 @@
 ........................................................................ [ 65%]
 ........................................................................ [ 68%]
 ........................................................................ [ 72%]
-.......................................................FF............... [ 75%]
+........................................................................ [ 75%]
 ........................................................................ [ 79%]
 .............................................................x.......... [ 82%]
 ........................................................................ [ 86%]
@@ -31,7 +31,7 @@
 =================================== FAILURES ===================================
 ________ test_resolution_settlement_skips_unfilled_and_settles_partial _________
 
-conn = <sqlite3.Connection object at 0x7fb88c9694e0>
+conn = <sqlite3.Connection object at 0x7fd5e4fad4e0>
 
     def test_resolution_settlement_skips_unfilled_and_settles_partial(conn):
         _world(conn, status="resting")
@@ -50,39 +50,6 @@ E       assert (0 == 1)
 E        +  where 0 = len([])
 
 tests/test_fill_accounting_actual_roi__sh3cc2740c.py:168: AssertionError
-__________ ProductionArtifactConsistency.test_check_entrypoint_passes __________
-
-self = <test_roi_rank__sh6cae3694.ProductionArtifactConsistency testMethod=test_check_entrypoint_passes>
-
-    def test_check_entrypoint_passes(self):
-        rc = roi_rank.main(["--check"])
->       self.assertEqual(rc, 0)
-E       AssertionError: 1 != 0
-
-tests/test_roi_rank__sh6cae3694.py:244: AssertionError
------------------------------ Captured stdout call -----------------------------
-db sha256    : 0c4cb7d187af406eb78b42799762a06626a4cdbc19c1881bb9273f1411c0147e
-finals sha256: 410f65abdf0ad788c8a9be74747958f3e73e5b22e13c6a98a016ff29044cbe70
-payload sha256 (numbers only): 10b5a7f0ec4763e557c46e6e0df68ad310eceaa69401b0ca2730b52a6a692bf8
-REPRODUCE FAILED:
-  - payload sha256 mismatch: committed df3345155bd7bc398adbb6fba472b974d735076933e9fa8260d5eb3fb7047075 != recomputed 10b5a7f0ec4763e557c46e6e0df68ad310eceaa69401b0ca2730b52a6a692bf8
-  - Markdown mismatch: /home/runner/work/SaveHumanity/SaveHumanity/reports/ROI_ANALYSIS.md
-Regenerate with `python3 -m savehumanity.roi_rank__sh6cae3694` and commit the refreshed artifacts in the same change.
-____ ProductionArtifactConsistency.test_committed_artifacts_match_recompute ____
-
-self = <test_roi_rank__sh6cae3694.ProductionArtifactConsistency testMethod=test_committed_artifacts_match_recompute>
-
-    def test_committed_artifacts_match_recompute(self):
->       self.assertEqual(self.committed["payload_sha256"],
-                         self.payload["payload_sha256"],
-                         "DB or code drift — run `python3 -m savehumanity.roi_rank__sh6cae3694` "
-                         "and commit the regenerated artifacts in the same change.")
-E       AssertionError: 'df3345155bd7bc398adbb6fba472b974d735076933e9fa8260d5eb3fb7047075' != '10b5a7f0ec4763e557c46e6e0df68ad310eceaa69401b0ca2730b52a6a692bf8'
-E       - df3345155bd7bc398adbb6fba472b974d735076933e9fa8260d5eb3fb7047075
-E       + 10b5a7f0ec4763e557c46e6e0df68ad310eceaa69401b0ca2730b52a6a692bf8
-E        : DB or code drift — run `python3 -m savehumanity.roi_rank__sh6cae3694` and commit the regenerated artifacts in the same change.
-
-tests/test_roi_rank__sh6cae3694.py:237: AssertionError
 ________________________ test_post_to_read_host_refused ________________________
 
     def test_post_to_read_host_refused():
@@ -220,11 +187,6 @@ tests/test_ws_tracker_ad912669__1afeb983e02f.py:130: ModuleNotFoundError
 =========================== short test summary info ============================
 FAILED tests/test_fill_accounting_actual_roi__sh3cc2740c.py::test_resolution_settlement_skips_unfilled_and_settles_partial - assert (0 == 1)
  +  where 0 = len([])
-FAILED tests/test_roi_rank__sh6cae3694.py::ProductionArtifactConsistency::test_check_entrypoint_passes - AssertionError: 1 != 0
-FAILED tests/test_roi_rank__sh6cae3694.py::ProductionArtifactConsistency::test_committed_artifacts_match_recompute - AssertionError: 'df3345155bd7bc398adbb6fba472b974d735076933e9fa8260d5eb3fb7047075' != '10b5a7f0ec4763e557c46e6e0df68ad310eceaa69401b0ca2730b52a6a692bf8'
-- df3345155bd7bc398adbb6fba472b974d735076933e9fa8260d5eb3fb7047075
-+ 10b5a7f0ec4763e557c46e6e0df68ad310eceaa69401b0ca2730b52a6a692bf8
- : DB or code drift — run `python3 -m savehumanity.roi_rank__sh6cae3694` and commit the regenerated artifacts in the same change.
 FAILED tests/test_src_read_routing__sh73ffd36c.py::test_post_to_read_host_refused - RuntimeError: requests library required for live demo calls
 FAILED tests/test_ws_tracker_ad912669__1afeb983e02f.py::test_stream_captures_raw_frames_and_persists_them - ModuleNotFoundError: No module named 'websockets'
 FAILED tests/test_ws_tracker_ad912669__1afeb983e02f.py::test_sequence_gap_is_flagged_without_dropping_the_frame - ModuleNotFoundError: No module named 'websockets'
