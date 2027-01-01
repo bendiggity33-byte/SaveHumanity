@@ -8,34 +8,34 @@ Frozen spec: `strategies_prereg/SH-CATEGORY-EXPANSION__sh2f20767d_v1.json` sha25
 
 | Category | Markets | Series | Live books now | Ticks | Resolutions | Res. with ticks |
 |---|---:|---:|---:|---:|---:|---:|
-| Baseball | 169 | 6 | 0 | 70 | 0 | 0 |
+| Baseball | 245 | 6 | 0 | 70 | 0 | 0 |
 | Boxing | 12 | 2 | 0 | 0 | 0 | 0 |
-| Commodities | 1868 | 61 | 174 | 3238 | 0 | 0 |
-| Cricket | 82 | 4 | 2 | 40 | 0 | 0 |
-| Crypto | 8716 | 27 | 2 | 3805 | 137 | 0 |
-| Culture | 393 | 5 | 0 | 284 | 0 | 0 |
-| Economics | 13825 | 66 | 43 | 1108 | 868 | 1 |
-| Elections/Politics | 4 | 1 | 0 | 0 | 0 | 0 |
-| Esports | 5205 | 9 | 206 | 7286 | 89 | 0 |
-| Finance | 6023 | 5 | 278 | 9926 | 0 | 0 |
-| Intl Basketball | 2000 | 41 | 54 | 1914 | 0 | 0 |
-| Intl Hockey | 136 | 5 | 0 | 52 | 0 | 0 |
-| Mentions | 53 | 3 | 8 | 201 | 0 | 0 |
+| Commodities | 2338 | 68 | 189 | 6523 | 0 | 0 |
+| Cricket | 100 | 4 | 2 | 82 | 0 | 0 |
+| Crypto | 9284 | 39 | 2 | 3847 | 137 | 0 |
+| Culture | 414 | 5 | 0 | 284 | 0 | 0 |
+| Economics | 16099 | 66 | 54 | 2036 | 868 | 1 |
+| Elections/Politics | 5 | 2 | 0 | 0 | 0 | 0 |
+| Esports | 6695 | 9 | 237 | 11208 | 89 | 0 |
+| Finance | 6026 | 5 | 278 | 15722 | 0 | 0 |
+| Intl Basketball | 2225 | 42 | 54 | 2377 | 0 | 0 |
+| Intl Hockey | 186 | 5 | 0 | 52 | 0 | 0 |
+| Mentions | 61 | 3 | 8 | 285 | 0 | 0 |
 | Multivariate (MVE) | 1959 | 3 | 0 | 1959 | 0 | 0 |
-| NBA | 35412 | 52 | 1978 | 43317 | 665 | 75 |
-| NCAA Football | 2725 | 32 | 47 | 1058 | 565 | 14 |
-| NCAA Men's Basketball | 6443 | 10 | 112 | 2197 | 622 | 48 |
-| NCAA Women's Basketball | 4353 | 8 | 31 | 217 | 634 | 48 |
-| NFL | 16433 | 88 | 512 | 29008 | 635 | 30 |
-| NHL | 5011 | 20 | 14 | 516 | 35 | 0 |
-| Other | 8886 | 214 | 268 | 4396 | 494 | 6 |
-| Perps/Futures | 58 | 1 | 5 | 31 | 9 | 0 |
-| Politics | 67 | 8 | 7 | 86 | 0 | 0 |
-| Rugby | 6 | 1 | 0 | 0 | 0 | 0 |
-| Soccer | 3550 | 135 | 100 | 2153 | 0 | 0 |
-| Tech/Science | 27 | 1 | 0 | 9 | 0 | 0 |
-| Tennis | 484 | 6 | 26 | 419 | 0 | 0 |
-| Weather | 1910 | 146 | 152 | 1889 | 40 | 0 |
+| NBA | 43002 | 53 | 2529 | 70604 | 665 | 75 |
+| NCAA Football | 3036 | 32 | 46 | 1307 | 565 | 14 |
+| NCAA Men's Basketball | 7144 | 10 | 167 | 3456 | 622 | 48 |
+| NCAA Women's Basketball | 5117 | 8 | 46 | 415 | 634 | 48 |
+| NFL | 22581 | 88 | 584 | 37886 | 635 | 30 |
+| NHL | 7054 | 20 | 24 | 735 | 35 | 0 |
+| Other | 15602 | 285 | 358 | 7960 | 494 | 6 |
+| Perps/Futures | 74 | 1 | 5 | 31 | 9 | 0 |
+| Politics | 77 | 8 | 7 | 107 | 0 | 0 |
+| Rugby | 8 | 1 | 0 | 0 | 0 | 0 |
+| Soccer | 5213 | 164 | 101 | 2889 | 0 | 0 |
+| Tech/Science | 36 | 1 | 0 | 9 | 0 | 0 |
+| Tennis | 568 | 6 | 58 | 914 | 0 | 0 |
+| Weather | 2220 | 146 | 219 | 3989 | 40 | 0 |
 
 ## 2. REAL tier — market-price calibration (resolved + ticked)
 
@@ -51,7 +51,7 @@ Frozen spec: `strategies_prereg/SH-CATEGORY-EXPANSION__sh2f20767d_v1.json` sha25
 
 \*Counterfactual at the last usable live-book tick before close. This is a market-efficiency baseline, **not** a strategy result.
 
-**Near-close caveat:** stored ticks are sparse (115179 ticks over 30100 tickers — most tickers have a single recorded tick), so the last usable tick is often minutes-to-seconds before settlement when prices have already converged to the outcome. Near-zero Brier on tiny late-tick samples (e.g. NCAA Men's n=4) measures that convergence, not tradable edge. Horizon-controlled entry studies require the denser tick collection the */15 collector now provides.
+**Near-close caveat:** stored ticks are sparse (174747 ticks over 31289 tickers — most tickers have a single recorded tick), so the last usable tick is often minutes-to-seconds before settlement when prices have already converged to the outcome. Near-zero Brier on tiny late-tick samples (e.g. NCAA Men's n=4) measures that convergence, not tradable edge. Horizon-controlled entry studies require the denser tick collection the */15 collector now provides.
 
 ## 3. REAL tier — category model evaluation status
 
