@@ -1,11 +1,11 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2027-01-01T22:00:35.893516+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2027-01-01T22:43:04.915396+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
-- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3088171, 'balance_breakdown': [{'balance': '30760.7397', 'exchange_index')
-- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 0
+- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3090971, 'balance_breakdown': [{'balance': '30760.7397', 'exchange_index')
+- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 9
 - Candidates evaluated: 54; BET decisions: 0; demo orders placed: 0; rejections logged: 54
 - Open trades exit-evaluated: 10; settled this cycle: 0
 
@@ -421,20 +421,28 @@ _Generated 2027-01-01T22:00:35.893516+00:00 by `savehumanity/cycle__sh9531e0ea.p
 
 | Ticker | Ticks | Span (s) | Price range $ |
 |---|---|---|---|
-| KXNFLGAME-27JAN03BUFMIA-MIA | 81 | 588573 | 0.03 |
-| KXNCAAFGAME-27JAN01BYUUGA-BYU | 66 | 588573 | 0.025 |
-| KXNFLGAME-27JAN03BUFMIA-BUF | 63 | 588573 | 0.02 |
-| KXNBAGAME-27JAN01ORLDET-DET | 61 | 321581 | 0.09 |
+| KXNFLGAME-27JAN03BUFMIA-MIA | 82 | 594584 | 0.03 |
+| KXNCAAFGAME-27JAN01BYUUGA-BYU | 67 | 594584 | 0.125 |
+| KXNFLGAME-27JAN03BUFMIA-BUF | 64 | 594584 | 0.02 |
+| KXNBAGAME-27JAN01ORLDET-DET | 62 | 327592 | 0.09 |
 | KXNCAAFGAME-27JAN01IOWAND-IOWA | 61 | 580077 | 0.205 |
-| KXNFLGAME-27JAN03PHISF-SF | 60 | 580077 | 0.02 |
-| KXNCAAFGAME-27JAN01BYUUGA-UGA | 59 | 588573 | 0.02 |
-| KXNFLGAME-27JAN03NYGDAL-NYG | 57 | 588573 | 0.09 |
+| KXNFLGAME-27JAN03PHISF-SF | 61 | 594584 | 0.02 |
+| KXNCAAFGAME-27JAN01BYUUGA-UGA | 60 | 594584 | 0.12 |
+| KXNFLGAME-27JAN03NYGDAL-NYG | 58 | 594584 | 0.09 |
 | KXNFLGAME-26DEC31BALCIN-CIN | 56 | 530543 | 0.33 |
-| KXNFLGAME-27JAN03PHISF-PHI | 56 | 580077 | 0.01 |
+| KXNFLGAME-27JAN03NYGDAL-DAL | 56 | 594584 | 0.09 |
 
 ## Jumps >= $0.10 this cycle (news links)
 
-- No >= $0.10 moves between consecutive recorded ticks this cycle.
+- `KXNHLGOAL-27JAN01PHISJ-SJCLUND46-2` +0.41 (0.095 -> 0.505): [market](https://kalshi.com/markets/kxnhlgoal-27jan01phisj-sjclund46-2) · [news search](https://news.google.com/search?q=Cam+Lund%3A+2%2B+goals+Kalshi+KXNHLGOAL-27JAN01PHISJ-SJCLUND46-2)
+- `KXNHLGOAL-27JAN01PHISJ-SJCLUND46-1` -0.14 (0.175 -> 0.030000000000000002): [market](https://kalshi.com/markets/kxnhlgoal-27jan01phisj-sjclund46-1) · [news search](https://news.google.com/search?q=Cam+Lund%3A+1%2B+goals+Kalshi+KXNHLGOAL-27JAN01PHISJ-SJCLUND46-1)
+- `KXNBAAST-27JAN01SASWAS-WASASARR20-2` -0.10 (0.765 -> 0.665): [market](https://kalshi.com/markets/kxnbaast-27jan01saswas-wasasarr20-2) · [news search](https://news.google.com/search?q=Alex+Sarr%3A+2%2B+assists+Kalshi+KXNBAAST-27JAN01SASWAS-WASASARR20-2)
+- `KXNBAPTSPROT-27JAN01SASWAS-SASLKORNET7-5` -0.15 (0.42 -> 0.27): [market](https://kalshi.com/markets/kxnbaptsprot-27jan01saswas-saslkornet7-5) · [news search](https://news.google.com/search?q=Luke+Kornet%3A+5%2B+points+Kalshi+KXNBAPTSPROT-27JAN01SASWAS-SASLKORNET7-5)
+- `KXNBAPTSPROT-27JAN01SASWAS-SASLKORNET7-10` +0.20 (0.12 -> 0.325): [market](https://kalshi.com/markets/kxnbaptsprot-27jan01saswas-saslkornet7-10) · [news search](https://news.google.com/search?q=Luke+Kornet%3A+10%2B+points+Kalshi+KXNBAPTSPROT-27JAN01SASWAS-SASLKORNET7-10)
+- `KXNBAPTSPROT-27JAN01SASWAS-SASHBARNESPF-5` -0.12 (0.52 -> 0.395): [market](https://kalshi.com/markets/kxnbaptsprot-27jan01saswas-sashbarnespf-5) · [news search](https://news.google.com/search?q=Harrison+Barnes%3A+5%2B+points+Kalshi+KXNBAPTSPROT-27JAN01SASWAS-SASHBARNESPF-5)
+- `KXNBAPTSPROT-27JAN01SASWAS-SASHBARNESPF-10` -0.10 (0.19 -> 0.09): [market](https://kalshi.com/markets/kxnbaptsprot-27jan01saswas-sashbarnespf-10) · [news search](https://news.google.com/search?q=Harrison+Barnes%3A+10%2B+points+Kalshi+KXNBAPTSPROT-27JAN01SASWAS-SASHBARNESPF-10)
+- `KXNBAPTS-27JAN01SASWAS-SASLKORNET7-5` -0.15 (0.42 -> 0.265): [market](https://kalshi.com/markets/kxnbapts-27jan01saswas-saslkornet7-5) · [news search](https://news.google.com/search?q=Luke+Kornet%3A+5%2B+points+Kalshi+KXNBAPTS-27JAN01SASWAS-SASLKORNET7-5)
+- `KXNBAPTS-27JAN01SASWAS-SASHBARNESPF-5` -0.13 (0.52 -> 0.39): [market](https://kalshi.com/markets/kxnbapts-27jan01saswas-sashbarnespf-5) · [news search](https://news.google.com/search?q=Harrison+Barnes%3A+5%2B+points+Kalshi+KXNBAPTS-27JAN01SASWAS-SASHBARNESPF-5)
 
 ## Weather markets
 
