@@ -8,41 +8,41 @@ Frozen spec: `strategies_prereg/SH-CATEGORY-EXPANSION__sh2f20767d_v1.json` sha25
 
 | Category | Markets | Series | Live books now | Ticks | Resolutions | Res. with ticks |
 |---|---:|---:|---:|---:|---:|---:|
-| Baseball | 245 | 6 | 0 | 70 | 0 | 0 |
+| Baseball | 277 | 6 | 0 | 70 | 0 | 0 |
 | Boxing | 12 | 2 | 0 | 0 | 0 | 0 |
-| Commodities | 2338 | 68 | 189 | 6523 | 0 | 0 |
-| Cricket | 100 | 4 | 2 | 82 | 0 | 0 |
-| Crypto | 9284 | 39 | 2 | 3847 | 137 | 0 |
-| Culture | 414 | 5 | 0 | 284 | 0 | 0 |
-| Economics | 16099 | 66 | 54 | 2036 | 868 | 1 |
+| Commodities | 2693 | 72 | 215 | 2604 | 0 | 0 |
+| Cricket | 120 | 4 | 2 | 60 | 0 | 0 |
+| Crypto | 13633 | 54 | 4 | 3759 | 137 | 0 |
+| Culture | 444 | 5 | 0 | 284 | 0 | 0 |
+| Economics | 16232 | 68 | 55 | 750 | 868 | 1 |
 | Elections/Politics | 5 | 2 | 0 | 0 | 0 | 0 |
-| Esports | 6695 | 9 | 237 | 11208 | 89 | 0 |
-| Finance | 6026 | 5 | 278 | 15722 | 0 | 0 |
-| Intl Basketball | 2225 | 42 | 54 | 2377 | 0 | 0 |
-| Intl Hockey | 186 | 5 | 0 | 52 | 0 | 0 |
-| Mentions | 61 | 3 | 8 | 285 | 0 | 0 |
+| Esports | 8288 | 10 | 255 | 5304 | 89 | 0 |
+| Finance | 8813 | 9 | 475 | 5746 | 0 | 0 |
+| Intl Basketball | 2756 | 43 | 57 | 1633 | 0 | 0 |
+| Intl Hockey | 190 | 5 | 0 | 52 | 0 | 0 |
+| Mentions | 82 | 3 | 12 | 98 | 0 | 0 |
 | Multivariate (MVE) | 1959 | 3 | 0 | 1959 | 0 | 0 |
-| NBA | 43002 | 53 | 2529 | 70604 | 665 | 75 |
-| NCAA Football | 3036 | 32 | 46 | 1307 | 565 | 14 |
-| NCAA Men's Basketball | 7144 | 10 | 167 | 3456 | 622 | 48 |
-| NCAA Women's Basketball | 5117 | 8 | 46 | 415 | 634 | 48 |
-| NFL | 22581 | 88 | 584 | 37886 | 635 | 30 |
-| NHL | 7054 | 20 | 24 | 735 | 35 | 0 |
-| Other | 15602 | 285 | 358 | 7960 | 494 | 6 |
-| Perps/Futures | 74 | 1 | 5 | 31 | 9 | 0 |
-| Politics | 77 | 8 | 7 | 107 | 0 | 0 |
+| NBA | 50812 | 53 | 3553 | 44816 | 681 | 91 |
+| NCAA Football | 3190 | 32 | 47 | 1322 | 565 | 14 |
+| NCAA Men's Basketball | 12396 | 12 | 483 | 3814 | 622 | 48 |
+| NCAA Women's Basketball | 7569 | 8 | 56 | 395 | 634 | 48 |
+| NFL | 24430 | 89 | 618 | 12082 | 635 | 30 |
+| NHL | 8061 | 20 | 63 | 896 | 35 | 0 |
+| Other | 20007 | 558 | 420 | 3239 | 494 | 6 |
+| Perps/Futures | 90 | 1 | 5 | 31 | 9 | 0 |
+| Politics | 129 | 11 | 13 | 125 | 0 | 0 |
 | Rugby | 8 | 1 | 0 | 0 | 0 | 0 |
-| Soccer | 5213 | 164 | 101 | 2889 | 0 | 0 |
-| Tech/Science | 36 | 1 | 0 | 9 | 0 | 0 |
-| Tennis | 568 | 6 | 58 | 914 | 0 | 0 |
-| Weather | 2220 | 146 | 219 | 3989 | 40 | 0 |
+| Soccer | 6851 | 173 | 135 | 2062 | 0 | 0 |
+| Tech/Science | 45 | 1 | 0 | 9 | 0 | 0 |
+| Tennis | 666 | 6 | 74 | 864 | 0 | 0 |
+| Weather | 2453 | 148 | 261 | 2490 | 40 | 0 |
 
 ## 2. REAL tier — market-price calibration (resolved + ticked)
 
 | Category | n | Market Brier | Market log-loss | Buy-YES@last-tick EV/contract* | Status |
 |---|---:|---:|---:|---:|---|
 | Economics | 1 | 0.2862 | 0.7657 | 0.5350 | INSUFFICIENT_DATA |
-| NBA | 75 | 0.1454 | 0.4705 | -0.0189 | RANKED |
+| NBA | 91 | 0.1378 | 0.4474 | -0.0140 | RANKED |
 | NCAA Football | 13 | 0.1831 | 0.5547 | 0.0185 | INSUFFICIENT_DATA |
 | NCAA Men's Basketball | 4 | 0.0002 | 0.0151 | 0.0000 | INSUFFICIENT_DATA |
 | NCAA Women's Basketball | 1 | 0.2116 | 0.6162 | 0.4600 | INSUFFICIENT_DATA |
@@ -51,7 +51,7 @@ Frozen spec: `strategies_prereg/SH-CATEGORY-EXPANSION__sh2f20767d_v1.json` sha25
 
 \*Counterfactual at the last usable live-book tick before close. This is a market-efficiency baseline, **not** a strategy result.
 
-**Near-close caveat:** stored ticks are sparse (174747 ticks over 31289 tickers — most tickers have a single recorded tick), so the last usable tick is often minutes-to-seconds before settlement when prices have already converged to the outcome. Near-zero Brier on tiny late-tick samples (e.g. NCAA Men's n=4) measures that convergence, not tradable edge. Horizon-controlled entry studies require the denser tick collection the */15 collector now provides.
+**Near-close caveat:** stored ticks are sparse (94464 ticks over 33563 tickers — most tickers have a single recorded tick), so the last usable tick is often minutes-to-seconds before settlement when prices have already converged to the outcome. Near-zero Brier on tiny late-tick samples (e.g. NCAA Men's n=4) measures that convergence, not tradable edge. Horizon-controlled entry studies require the denser tick collection the */15 collector now provides.
 
 ## 3. REAL tier — category model evaluation status
 
@@ -65,7 +65,7 @@ Frozen spec: `strategies_prereg/SH-CATEGORY-EXPANSION__sh2f20767d_v1.json` sha25
 - **Finance** — `INSUFFICIENT_DATA` (stored resolutions=0, with ticks=0). no stored model signals; index spot history not persisted at signal time. Market calibration only.
 - **Commodities** — `INSUFFICIENT_DATA` (stored resolutions=0, with ticks=0). no stored model signals; spot history not persisted. Market calibration only.
 - **Tech/Science** — `INSUFFICIENT_DATA` (stored resolutions=0, with ticks=0). single stored series; no resolved sample.
-- **NBA** — `SEE_SPORTS_PIPELINE` (stored resolutions=665, with ticks=75). Sports models/signals live in the canonical pipeline (settlement replay: reports/SETTLEMENT_REPLAY__sh5b82e809.md); this sweep does not duplicate that frozen evaluation.
+- **NBA** — `SEE_SPORTS_PIPELINE` (stored resolutions=681, with ticks=91). Sports models/signals live in the canonical pipeline (settlement replay: reports/SETTLEMENT_REPLAY__sh5b82e809.md); this sweep does not duplicate that frozen evaluation.
 - **NCAA Football** — `SEE_SPORTS_PIPELINE` (stored resolutions=565, with ticks=14). Sports models/signals live in the canonical pipeline (settlement replay: reports/SETTLEMENT_REPLAY__sh5b82e809.md); this sweep does not duplicate that frozen evaluation.
 - **NCAA Men's Basketball** — `SEE_SPORTS_PIPELINE` (stored resolutions=622, with ticks=48). Sports models/signals live in the canonical pipeline (settlement replay: reports/SETTLEMENT_REPLAY__sh5b82e809.md); this sweep does not duplicate that frozen evaluation.
 - **NCAA Women's Basketball** — `SEE_SPORTS_PIPELINE` (stored resolutions=634, with ticks=48). Sports models/signals live in the canonical pipeline (settlement replay: reports/SETTLEMENT_REPLAY__sh5b82e809.md); this sweep does not duplicate that frozen evaluation.
