@@ -1,10 +1,10 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2027-01-02T07:01:40.704681+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2027-01-02T07:58:24.341260+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
-- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3098531, 'balance_breakdown': [{'balance': '30836.3337', 'exchange_index')
+- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3098731, 'balance_breakdown': [{'balance': '30838.3337', 'exchange_index')
 - Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 0
 - Candidates evaluated: 54; BET decisions: 0; demo orders placed: 0; rejections logged: 54
 - Open trades exit-evaluated: 10; settled this cycle: 0
