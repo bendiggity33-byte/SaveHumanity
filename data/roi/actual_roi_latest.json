@@ -773,48 +773,48 @@
   },
   "counterfactual_rejected_signals": {
     "aggregate": {
-      "contracts": 166.0,
-      "ev_per_contract_net": -0.0269,
-      "fees_est_usd": 2.5813,
-      "gross_pnl_usd": -1.89,
-      "n": 166,
+      "contracts": 184.0,
+      "ev_per_contract_net": -0.0288,
+      "fees_est_usd": 2.8632,
+      "gross_pnl_usd": -2.44,
+      "n": 184,
       "net_pnl_ci95_normal": [
-        -15.07,
-        6.13
+        -16.6,
+        5.99
       ],
-      "net_pnl_usd": -4.47,
-      "roi_gross": -0.0204,
-      "roi_net": -0.0484,
-      "stake_usd": 92.47,
-      "win_rate": 0.5301,
+      "net_pnl_usd": -5.3,
+      "roi_gross": -0.0239,
+      "roi_net": -0.0518,
+      "stake_usd": 102.3,
+      "win_rate": 0.5272,
       "win_rate_ci95": [
-        0.4544,
-        0.6045
+        0.4552,
+        0.598
       ],
-      "wins": 88
+      "wins": 97
     },
     "breakdowns": {
       "by_category": {
         "NBA": {
-          "contracts": 166.0,
-          "ev_per_contract_net": -0.0269,
-          "fees_est_usd": 2.5813,
-          "gross_pnl_usd": -1.89,
-          "n": 166,
+          "contracts": 184.0,
+          "ev_per_contract_net": -0.0288,
+          "fees_est_usd": 2.8632,
+          "gross_pnl_usd": -2.44,
+          "n": 184,
           "net_pnl_ci95_normal": [
-            -15.07,
-            6.13
+            -16.6,
+            5.99
           ],
-          "net_pnl_usd": -4.47,
-          "roi_gross": -0.0204,
-          "roi_net": -0.0484,
-          "stake_usd": 92.47,
-          "win_rate": 0.5301,
+          "net_pnl_usd": -5.3,
+          "roi_gross": -0.0239,
+          "roi_net": -0.0518,
+          "stake_usd": 102.3,
+          "win_rate": 0.5272,
           "win_rate_ci95": [
-            0.4544,
-            0.6045
+            0.4552,
+            0.598
           ],
-          "wins": 88
+          "wins": 97
         }
       },
       "by_entry_price": {
@@ -840,111 +840,111 @@
           "wins": 0
         },
         "0.30-0.50": {
-          "contracts": 42.0,
-          "ev_per_contract_net": -0.1586,
-          "fees_est_usd": 0.6992,
-          "gross_pnl_usd": -5.96,
-          "n": 42,
+          "contracts": 51.0,
+          "ev_per_contract_net": -0.1399,
+          "fees_est_usd": 0.8463,
+          "gross_pnl_usd": -6.29,
+          "n": 51,
           "net_pnl_ci95_normal": [
-            -12.2,
-            -1.11
+            -13.36,
+            -0.91
           ],
-          "net_pnl_usd": -6.66,
-          "roi_gross": -0.3375,
-          "roi_net": -0.3771,
-          "stake_usd": 17.66,
-          "win_rate": 0.2619,
+          "net_pnl_usd": -7.14,
+          "roi_gross": -0.2976,
+          "roi_net": -0.3376,
+          "stake_usd": 21.14,
+          "win_rate": 0.2745,
           "win_rate_ci95": [
-            0.153,
-            0.4107
+            0.1711,
+            0.4095
           ],
-          "wins": 11
+          "wins": 14
         },
         "0.50-0.70": {
-          "contracts": 68.0,
-          "ev_per_contract_net": 0.0115,
-          "fees_est_usd": 1.1508,
-          "gross_pnl_usd": 1.93,
-          "n": 68,
+          "contracts": 73.0,
+          "ev_per_contract_net": 0.0043,
+          "fees_est_usd": 1.2274,
+          "gross_pnl_usd": 1.54,
+          "n": 73,
           "net_pnl_ci95_normal": [
-            -7.0,
-            8.56
+            -7.77,
+            8.4
           ],
-          "net_pnl_usd": 0.78,
-          "roi_gross": 0.048,
-          "roi_net": 0.0194,
-          "stake_usd": 40.22,
-          "win_rate": 0.6029,
+          "net_pnl_usd": 0.31,
+          "roi_gross": 0.0353,
+          "roi_net": 0.0072,
+          "stake_usd": 43.69,
+          "win_rate": 0.6027,
           "win_rate_ci95": [
-            0.4842,
-            0.7107
+            0.4881,
+            0.7071
           ],
-          "wins": 41
+          "wins": 44
         },
         "0.70-0.90": {
-          "contracts": 39.0,
-          "ev_per_contract_net": 0.1548,
-          "fees_est_usd": 0.5026,
-          "gross_pnl_usd": 6.54,
-          "n": 39,
+          "contracts": 43.0,
+          "ev_per_contract_net": 0.143,
+          "fees_est_usd": 0.5608,
+          "gross_pnl_usd": 6.71,
+          "n": 43,
           "net_pnl_ci95_normal": [
-            2.84,
-            9.23
+            2.5,
+            9.8
           ],
-          "net_pnl_usd": 6.04,
-          "roi_gross": 0.2183,
-          "roi_net": 0.2015,
-          "stake_usd": 29.96,
-          "win_rate": 0.9231,
+          "net_pnl_usd": 6.15,
+          "roi_gross": 0.2043,
+          "roi_net": 0.1872,
+          "stake_usd": 32.85,
+          "win_rate": 0.907,
           "win_rate_ci95": [
-            0.7968,
-            0.9735
+            0.784,
+            0.9632
           ],
-          "wins": 36
+          "wins": 39
         }
       },
       "by_gates_passed": {
         "6": {
-          "contracts": 48.0,
-          "ev_per_contract_net": -0.0582,
-          "fees_est_usd": 0.7717,
-          "gross_pnl_usd": -2.02,
-          "n": 48,
+          "contracts": 55.0,
+          "ev_per_contract_net": -0.0864,
+          "fees_est_usd": 0.8842,
+          "gross_pnl_usd": -3.87,
+          "n": 55,
           "net_pnl_ci95_normal": [
-            -8.81,
-            3.23
+            -11.18,
+            1.67
           ],
-          "net_pnl_usd": -2.79,
-          "roi_gross": -0.0754,
-          "roi_net": -0.1042,
-          "stake_usd": 26.79,
-          "win_rate": 0.5,
+          "net_pnl_usd": -4.75,
+          "roi_gross": -0.1301,
+          "roi_net": -0.1598,
+          "stake_usd": 29.75,
+          "win_rate": 0.4545,
           "win_rate_ci95": [
-            0.3639,
-            0.6361
+            0.3303,
+            0.5848
           ],
-          "wins": 24
+          "wins": 25
         },
         "7": {
-          "contracts": 76.0,
-          "ev_per_contract_net": -0.0132,
-          "fees_est_usd": 1.1854,
-          "gross_pnl_usd": 0.18,
-          "n": 76,
+          "contracts": 87.0,
+          "ev_per_contract_net": 0.0014,
+          "fees_est_usd": 1.3548,
+          "gross_pnl_usd": 1.48,
+          "n": 87,
           "net_pnl_ci95_normal": [
-            -8.18,
-            6.17
+            -7.67,
+            7.92
           ],
-          "net_pnl_usd": -1.01,
-          "roi_gross": 0.004,
-          "roi_net": -0.0223,
-          "stake_usd": 45.01,
-          "win_rate": 0.5789,
+          "net_pnl_usd": 0.13,
+          "roi_gross": 0.0285,
+          "roi_net": 0.0024,
+          "stake_usd": 51.87,
+          "win_rate": 0.5977,
           "win_rate_ci95": [
-            0.4668,
-            0.6835
+            0.4926,
+            0.6945
           ],
-          "wins": 44
+          "wins": 52
         },
         "8": {
           "contracts": 33.0,
@@ -991,25 +991,25 @@
       },
       "by_league": {
         "NBA": {
-          "contracts": 166.0,
-          "ev_per_contract_net": -0.0269,
-          "fees_est_usd": 2.5813,
-          "gross_pnl_usd": -1.89,
-          "n": 166,
+          "contracts": 184.0,
+          "ev_per_contract_net": -0.0288,
+          "fees_est_usd": 2.8632,
+          "gross_pnl_usd": -2.44,
+          "n": 184,
           "net_pnl_ci95_normal": [
-            -15.07,
-            6.13
+            -16.6,
+            5.99
           ],
-          "net_pnl_usd": -4.47,
-          "roi_gross": -0.0204,
-          "roi_net": -0.0484,
-          "stake_usd": 92.47,
-          "win_rate": 0.5301,
+          "net_pnl_usd": -5.3,
+          "roi_gross": -0.0239,
+          "roi_net": -0.0518,
+          "stake_usd": 102.3,
+          "win_rate": 0.5272,
           "win_rate_ci95": [
-            0.4544,
-            0.6045
+            0.4552,
+            0.598
           ],
-          "wins": 88
+          "wins": 97
         }
       },
       "by_strategy": {
@@ -1035,25 +1035,25 @@
           "wins": 40
         },
         "SH-STRAT-005-market-slate-neutral-fullgame-v2": {
-          "contracts": 89.0,
-          "ev_per_contract_net": -0.0156,
-          "fees_est_usd": 1.3813,
-          "gross_pnl_usd": -0.01,
-          "n": 89,
+          "contracts": 107.0,
+          "ev_per_contract_net": -0.0208,
+          "fees_est_usd": 1.6632,
+          "gross_pnl_usd": -0.56,
+          "n": 107,
           "net_pnl_ci95_normal": [
-            -8.87,
-            6.09
+            -10.66,
+            6.21
           ],
-          "net_pnl_usd": -1.39,
-          "roi_gross": -0.0002,
-          "roi_net": -0.0282,
-          "stake_usd": 49.39,
-          "win_rate": 0.5393,
+          "net_pnl_usd": -2.22,
+          "roi_gross": -0.0095,
+          "roi_net": -0.0375,
+          "stake_usd": 59.22,
+          "win_rate": 0.5327,
           "win_rate_ci95": [
-            0.4363,
-            0.6391
+            0.4387,
+            0.6245
           ],
-          "wins": 48
+          "wins": 57
         }
       }
     },
@@ -1105,7 +1105,7 @@
   "reconciliation": {
     "actual_clean_gross_usd": 7.71,
     "db_file": "data/savehumanity.db",
-    "db_sha256": "bbc29eed8d3dc77b12ca87cf27a90946eb9c677dc68475766b457cb933269d04",
+    "db_sha256": "3903a461153b69e9b55625748559831f72475d3e99de423fe023d2d9d88d89b6",
     "duplicate_settlement_trade_ids": {},
     "exit_no_exchange_order_trade_ids": [
       2
@@ -1116,7 +1116,7 @@
       "LEGACY_INFERRED_FILL": 22,
       "REJECT_LINKED": 12
     },
-    "generated_at": "2027-01-02T12:30:03.028516+00:00",
+    "generated_at": "2027-01-02T13:25:05.238439+00:00",
     "lifecycle_counts_real_trades": {
       "EXITED_CLOSED": 5,
       "FILLED_OPEN": 17,
@@ -1286,9 +1286,9 @@
     "settlements_rows_total": 0,
     "signal_resolution_counts": {
       "resolved_BET": 23,
-      "resolved_REJECT": 166,
+      "resolved_REJECT": 184,
       "synthetic": 64,
-      "unresolved_or_unsupported:unresolved": 98
+      "unresolved_or_unsupported:unresolved": 80
     },
     "signals_total": 351,
     "stored_realized_gross_fill_confirmed_usd": 5.95,

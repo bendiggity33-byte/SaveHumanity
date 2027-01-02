@@ -1,6 +1,6 @@
 # AUTHORITATIVE RESEARCH DASHBOARD — SaveHumanity
 
-_Generated 2027-01-02T12:21:27Z UTC from `/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db` (sha256 `d659e7490923a31d…`, opened read-only)._
+_Generated 2027-01-02T13:25:07Z UTC from `/home/runner/work/SaveHumanity/SaveHumanity/data/savehumanity.db` (sha256 `3903a461153b69e9…`, opened read-only)._
 
 > **Three books, never blended.** (1) Actual demo-account ROI: confirmed Kalshi-demo trades only, net of the published taker fee. (2) Counterfactual signal ROI: hypothetical 1-contract signals held to settlement — NOT actual trading profit. (3) Model-implied backtest ROI: expected value at frozen model probabilities — NOT realized profit. Probability bases are likewise never blended: the **independent** (pre-market) probability is calibrated against the market; the **market-anchored** blend is reported under its own name.
 
@@ -43,8 +43,8 @@ Simulations scored: 1 raw → 1 unique events (latest pre-game per event). Exclu
 
 ## Counterfactual signal ROI (hypothetical — not actual profit)
 
-- Resolved signals: 189 / 351 stored (32 unique events); 1-contract net $-5.43 on $99.43 staked → ROI -5.5% (p=0.344164, clustered p=0.0).
-- Calibration basis: **legacy_unknown** (independent n=0, legacy-unknown n=189, market-anchored excluded n=0); model Brier 0.1849 vs market 0.1732 (paired); model_beat_market=False.
+- Resolved signals: 207 / 351 stored (36 unique events); 1-contract net $-6.26 on $109.26 staked → ROI -5.7% (p=0.302607, clustered p=0.0).
+- Calibration basis: **legacy_unknown** (independent n=0, legacy-unknown n=207, market-anchored excluded n=0); model Brier 0.1899 vs market 0.1773 (paired); model_beat_market=False.
 
 > Earlier pages described the blended (market-anchored) probability as the model prediction. That comparison was circular. This dashboard reports the independent probability only; see the checkpoint for the retraction detail.
 
@@ -54,13 +54,13 @@ _COUNTERFACTUAL signal ROI (1 contract, net fee) — NOT actual demo PnL. Identi
 
 | Required passes | Signals | Unique events | Stake $ | Net $ | ROI | Half-1 ROI | Half-2 (OOS) ROI |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| passes>=1/10 | 189 | 32 | $99.43 | $-5.43 | -5.5% | -5.1% | -5.7% |
-| passes>=2/10 | 189 | 32 | $99.43 | $-5.43 | -5.5% | -5.1% | -5.7% |
-| passes>=3/10 | 189 | 32 | $99.43 | $-5.43 | -5.5% | -5.1% | -5.7% |
-| passes>=4/10 | 189 | 32 | $99.43 | $-5.43 | -5.5% | -5.1% | -5.7% |
-| passes>=5/10 | 189 | 32 | $99.43 | $-5.43 | -5.5% | -5.1% | -5.7% |
-| passes>=6/10 | 180 | 32 | $95.20 | $-5.20 | -5.5% | -5.1% | -5.7% |
-| passes>=7/10 | 132 | 32 | $68.40 | $-2.40 | -3.5% | -4.3% | -2.9% |
+| passes>=1/10 | 207 | 36 | $109.26 | $-6.26 | -5.7% | -5.1% | -6.1% |
+| passes>=2/10 | 207 | 36 | $109.26 | $-6.26 | -5.7% | -5.1% | -6.1% |
+| passes>=3/10 | 207 | 36 | $109.26 | $-6.26 | -5.7% | -5.1% | -6.1% |
+| passes>=4/10 | 207 | 36 | $109.26 | $-6.26 | -5.7% | -5.1% | -6.1% |
+| passes>=5/10 | 207 | 36 | $109.26 | $-6.26 | -5.7% | -5.1% | -6.1% |
+| passes>=6/10 | 198 | 36 | $105.03 | $-6.03 | -5.7% | -4.6% | -6.5% |
+| passes>=7/10 | 143 | 36 | $75.27 | $-1.27 | -1.7% | -4.3% | +0.5% |
 | passes>=8/10 | 56 | 23 | $23.40 | $-1.40 | -6.0% | +12.4% | -15.5% |
 | passes>=9/10 | 14 | 12 | $4.06 | $-0.06 | -1.6% | +71.6% | -56.8% |
 | passes>=10/10 | 5 | 3 | $1.24 | $-1.24 | -100.0% | -100.0% | -100.0% |
@@ -72,7 +72,7 @@ _MODEL-IMPLIED expected ROI at frozen probabilities — NOT realized profit — 
 
 | Category | Settled markets | With pre-close tick | Class |
 |---|---:|---:|:---:|
-| NBA | 681 | 91 | MARGINAL |
+| NBA | 689 | 99 | MARGINAL |
 | NFL | 635 | 30 | MARGINAL |
 | NCAA Football | 565 | 14 | INSUFFICIENT |
 | NCAA Men's Basketball | 622 | 48 | MARGINAL |
