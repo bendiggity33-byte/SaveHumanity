@@ -1,11 +1,11 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2027-01-02T03:13:56.805006+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2027-01-02T03:58:13.182886+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
 - Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3092426, 'balance_breakdown': [{'balance': '30775.2837', 'exchange_index')
-- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 0
+- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 2
 - Candidates evaluated: 54; BET decisions: 0; demo orders placed: 0; rejections logged: 54
 - Open trades exit-evaluated: 10; settled this cycle: 0
 
@@ -423,18 +423,19 @@ _Generated 2027-01-02T03:13:56.805006+00:00 by `savehumanity/cycle__sh9531e0ea.p
 |---|---|---|---|
 | KXNFLGAME-27JAN03BUFMIA-MIA | 85 | 610830 | 0.03 |
 | KXNCAAFGAME-27JAN01BYUUGA-BYU | 68 | 598016 | 0.125 |
-| KXNFLGAME-27JAN03BUFMIA-BUF | 67 | 610830 | 0.02 |
+| KXNFLGAME-27JAN03BUFMIA-BUF | 68 | 613022 | 0.02 |
+| KXNFLGAME-27JAN03PHISF-SF | 65 | 613022 | 0.02 |
 | KXNBAGAME-27JAN01ORLDET-DET | 64 | 341407 | 0.305 |
-| KXNFLGAME-27JAN03PHISF-SF | 64 | 610830 | 0.02 |
 | KXNCAAFGAME-27JAN01BYUUGA-UGA | 61 | 598016 | 0.12 |
 | KXNCAAFGAME-27JAN01IOWAND-IOWA | 61 | 580077 | 0.205 |
+| KXNBAGAME-27JAN01DALHOU-DAL | 60 | 423508 | 0.785 |
 | KXNFLGAME-27JAN03NYGDAL-NYG | 60 | 608399 | 0.09 |
-| KXNBAGAME-27JAN01DALHOU-DAL | 59 | 421316 | 0.58 |
-| KXNFLGAME-27JAN03NYGDAL-DAL | 58 | 601760 | 0.09 |
+| KXNFLGAME-27JAN03PHISF-PHI | 59 | 613022 | 0.01 |
 
 ## Jumps >= $0.10 this cycle (news links)
 
-- No >= $0.10 moves between consecutive recorded ticks this cycle.
+- `KXNBAPTS-27JAN01DALHOU-DALSALDAMA34-30` +0.48 (0.015 -> 0.5): [market](https://kalshi.com/markets/kxnbapts-27jan01dalhou-dalsaldama34-30) · [news search](https://news.google.com/search?q=Santi+Aldama%3A+30%2B+points+Kalshi+KXNBAPTS-27JAN01DALHOU-DALSALDAMA34-30)
+- `KXNBATEAMTOTAL-27JAN01DALHOU-HOU101` +0.22 (0.775 -> 0.995): [market](https://kalshi.com/markets/kxnbateamtotal-27jan01dalhou-hou101) · [news search](https://news.google.com/search?q=Houston+over+100.5+points+scored+Kalshi+KXNBATEAMTOTAL-27JAN01DALHOU-HOU101)
 
 ## Weather markets
 
