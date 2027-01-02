@@ -31,7 +31,7 @@
 =================================== FAILURES ===================================
 ________ test_resolution_settlement_skips_unfilled_and_settles_partial _________
 
-conn = <sqlite3.Connection object at 0x7f86dd8494e0>
+conn = <sqlite3.Connection object at 0x7f75254dfe20>
 
     def test_resolution_settlement_skips_unfilled_and_settles_partial(conn):
         _world(conn, status="resting")
