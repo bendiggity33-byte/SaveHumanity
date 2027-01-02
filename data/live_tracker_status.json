@@ -1,5 +1,5 @@
 {
   "status": "skipped",
   "reason": "demo REST market list failed: HTTPError: 410 Client Error: Gone for url: https://external-api.demo.kalshi.co/trade-api/v2/markets?limit=1000&status=open&mve_filter=exclude",
-  "ts_utc": "2027-01-02T14:19:23Z"
+  "ts_utc": "2027-01-02T14:59:02Z"
 }
