@@ -1,6 +1,6 @@
 # SaveHumanity authoritative ROI — actual vs counterfactual (never blended)
 
-Generated: `2027-01-02T02:46:58.373936+00:00` · DB sha256 `d88874fb253bff88707cfd0006f55f034d7ae6ae88b69d2dad4fbad2943232ac` · fill columns present: **True**
+Generated: `2027-01-02T03:30:16.355354+00:00` · DB sha256 `a2d192f1bef5e56c12d5b9df1e29a9bc882e3efcec1dc9f22e114ced1735e9bc` · fill columns present: **True**
 
 
 > **Separation rule:** ACTUAL (exchange-confirmed fills) and COUNTERFACTUAL (hypothetical full-fill) figures are reported in separate sections and are never combined into one profitability number.
