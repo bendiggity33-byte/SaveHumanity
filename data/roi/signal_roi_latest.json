@@ -781,7 +781,7 @@
       "roi_edge_when_passed": null
     }
   ],
-  "generated_at": "2027-01-02T13:25:04Z",
+  "generated_at": "2027-01-02T14:10:31Z",
   "headline": "Across 207 signals with a verified outcome, one contract each held to settlement lost **$6.26** on **$109.26** staked \u2014 ROI **-5.7%** (win rate 49.8%, p=0.302607). No strategy has both \u226530 settled signals and a positive, statistically significant ROI \u2014 so there is no defensible \"best strategy\" yet, only directional hints ranked below. 16 more signal(s) are pending settlement and will enter this ranking automatically.",
   "method": {
     "metric": "1 contract at the recorded signal price, held to verified settlement, net of the published Kalshi taker fee",

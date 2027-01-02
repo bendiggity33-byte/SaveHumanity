@@ -2,14 +2,14 @@
   "report": "ROI_ANALYSIS",
   "generator": "savehumanity.roi_rank__sh6cae3694",
   "spec_note": "content-addressed; --check recomputes from the committed databases and compares payload_sha256",
-  "ran_at_epoch": 1798896302.4251857,
-  "ran_at_iso": "2027-01-02T13:25:02Z",
+  "ran_at_epoch": 1798899030.2111862,
+  "ran_at_iso": "2027-01-02T14:10:30Z",
   "fee_rate_assumed": 0.07,
   "fee_label": "ASSUMED (price*(1-price) per contract); not verified vs live fee schedule",
   "db_path": "data/savehumanity.db",
   "db_sha256": "3903a461153b69e9b55625748559831f72475d3e99de423fe023d2d9d88d89b6",
   "finals_path": "data/savehumanity.sqlite3",
-  "finals_sha256": "1a18696947e739a80ea8d30ae8cb51d68e32d3b22889054cb65b77b3b70a18e5",
+  "finals_sha256": "ebf56c8b9a24f193243bb6aab3c61908c2d33406cad36eff17577f4da0208d4d",
   "sources": [
     "resolutions",
     "finals"
@@ -5336,5 +5336,5 @@
       "hold_win": true
     }
   ],
-  "payload_sha256": "98839d47f16f83e16e8f6fb46ad6364c98db4b91db501fd57b87ab9018326f8c"
+  "payload_sha256": "4ccbc58d032d78dd564ff0d56f8157670f58a93e6e5edd8424812f0aba3c0854"
 }
