@@ -1,11 +1,11 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2027-01-02T00:33:55.573249+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2027-01-02T02:27:00.840587+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
-- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3090811, 'balance_breakdown': [{'balance': '30759.1421', 'exchange_index')
-- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 1
+- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3092426, 'balance_breakdown': [{'balance': '30775.2837', 'exchange_index')
+- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 0
 - Candidates evaluated: 54; BET decisions: 0; demo orders placed: 0; rejections logged: 54
 - Open trades exit-evaluated: 10; settled this cycle: 0
 
@@ -421,20 +421,20 @@ _Generated 2027-01-02T00:33:55.573249+00:00 by `savehumanity/cycle__sh9531e0ea.p
 
 | Ticker | Ticks | Span (s) | Price range $ |
 |---|---|---|---|
-| KXNFLGAME-27JAN03BUFMIA-MIA | 83 | 601760 | 0.03 |
+| KXNFLGAME-27JAN03BUFMIA-MIA | 84 | 608399 | 0.03 |
 | KXNCAAFGAME-27JAN01BYUUGA-BYU | 68 | 598016 | 0.125 |
-| KXNFLGAME-27JAN03BUFMIA-BUF | 65 | 598016 | 0.02 |
-| KXNBAGAME-27JAN01ORLDET-DET | 63 | 334768 | 0.09 |
+| KXNFLGAME-27JAN03BUFMIA-BUF | 66 | 608399 | 0.02 |
+| KXNBAGAME-27JAN01ORLDET-DET | 64 | 341407 | 0.305 |
 | KXNFLGAME-27JAN03PHISF-SF | 63 | 601760 | 0.02 |
 | KXNCAAFGAME-27JAN01BYUUGA-UGA | 61 | 598016 | 0.12 |
 | KXNCAAFGAME-27JAN01IOWAND-IOWA | 61 | 580077 | 0.205 |
-| KXNFLGAME-27JAN03NYGDAL-NYG | 59 | 598016 | 0.09 |
+| KXNFLGAME-27JAN03NYGDAL-NYG | 60 | 608399 | 0.09 |
+| KXNBAGAME-27JAN01DALHOU-DAL | 58 | 418885 | 0.24 |
 | KXNFLGAME-27JAN03NYGDAL-DAL | 58 | 601760 | 0.09 |
-| KXNBAGAME-27JAN01DALHOU-DAL | 57 | 412246 | 0.24 |
 
 ## Jumps >= $0.10 this cycle (news links)
 
-- `KXNBA2D-27JAN01LACTOR-TORJBATTLE77` -0.47 (0.5 -> 0.030000000000000002): [market](https://kalshi.com/markets/kxnba2d-27jan01lactor-torjbattle77) · [news search](https://news.google.com/search?q=Jamison+Battle%3A+Double+Double+Kalshi+KXNBA2D-27JAN01LACTOR-TORJBATTLE77)
+- No >= $0.10 moves between consecutive recorded ticks this cycle.
 
 ## Weather markets
 
