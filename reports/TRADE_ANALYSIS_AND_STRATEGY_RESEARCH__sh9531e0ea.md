@@ -1,11 +1,11 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2027-01-02T06:05:50.840652+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2027-01-02T07:01:40.704681+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
-- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3098467, 'balance_breakdown': [{'balance': '30835.6937', 'exchange_index')
-- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 1
+- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3098531, 'balance_breakdown': [{'balance': '30836.3337', 'exchange_index')
+- Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 0
 - Candidates evaluated: 54; BET decisions: 0; demo orders placed: 0; rejections logged: 54
 - Open trades exit-evaluated: 10; settled this cycle: 0
 
@@ -421,10 +421,10 @@ _Generated 2027-01-02T06:05:50.840652+00:00 by `savehumanity/cycle__sh9531e0ea.p
 
 | Ticker | Ticks | Span (s) | Price range $ |
 |---|---|---|---|
-| KXNFLGAME-27JAN03BUFMIA-MIA | 86 | 621237 | 0.03 |
-| KXNFLGAME-27JAN03BUFMIA-BUF | 69 | 621237 | 0.02 |
+| KXNFLGAME-27JAN03BUFMIA-MIA | 87 | 623485 | 0.03 |
+| KXNFLGAME-27JAN03BUFMIA-BUF | 70 | 623485 | 0.02 |
 | KXNCAAFGAME-27JAN01BYUUGA-BYU | 68 | 598016 | 0.125 |
-| KXNFLGAME-27JAN03PHISF-SF | 67 | 621237 | 0.02 |
+| KXNFLGAME-27JAN03PHISF-SF | 68 | 623485 | 0.02 |
 | KXNBAGAME-27JAN01ORLDET-DET | 64 | 341407 | 0.305 |
 | KXNFLGAME-27JAN03NYGDAL-NYG | 62 | 621237 | 0.09 |
 | KXNCAAFGAME-27JAN01BYUUGA-UGA | 61 | 598016 | 0.12 |
@@ -434,7 +434,7 @@ _Generated 2027-01-02T06:05:50.840652+00:00 by `savehumanity/cycle__sh9531e0ea.p
 
 ## Jumps >= $0.10 this cycle (news links)
 
-- `KXALEAGUETOTAL-27JAN01WPHNUJ-7` +0.47 (0.025 -> 0.5): [market](https://kalshi.com/markets/kxaleaguetotal-27jan01wphnuj-7) · [news search](https://news.google.com/search?q=Will+over+6.5+goals+be+scored%3F+Kalshi+KXALEAGUETOTAL-27JAN01WPHNUJ-7)
+- No >= $0.10 moves between consecutive recorded ticks this cycle.
 
 ## Weather markets
 
