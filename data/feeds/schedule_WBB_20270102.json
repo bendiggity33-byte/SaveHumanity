@@ -1,0 +1,167 @@
+{
+ "fetched_at": 1798895709.168326,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20270102",
+ "sha256": "e9d393ccc2f37f4f27bdc9918848e283606eb3dd700a2f1c7d6a960f6e061ae3",
+ "games": [
+  {
+   "game_id": "401922872",
+   "date": "2027-01-02",
+   "home": {
+    "team": "UCF Knights",
+    "abbrev": "UCF",
+    "score": 0,
+    "linescores": [],
+    "record": "11-5"
+   },
+   "away": {
+    "team": "Arizona State Sun Devils",
+    "abbrev": "ASU",
+    "score": 0,
+    "linescores": [],
+    "record": "16-0"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Arizona State Sun Devils at UCF Knights"
+  },
+  {
+   "game_id": "401922069",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Rutgers Scarlet Knights",
+    "abbrev": "RUTG",
+    "score": 0,
+    "linescores": [],
+    "record": "13-3"
+   },
+   "away": {
+    "team": "Illinois Fighting Illini",
+    "abbrev": "ILL",
+    "score": 0,
+    "linescores": [],
+    "record": "13-1"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Illinois Fighting Illini at Rutgers Scarlet Knights"
+  },
+  {
+   "game_id": "401922071",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Ohio State Buckeyes",
+    "abbrev": "OSU",
+    "score": 0,
+    "linescores": [],
+    "record": "13-2"
+   },
+   "away": {
+    "team": "Maryland Terrapins",
+    "abbrev": "MD",
+    "score": 0,
+    "linescores": [],
+    "record": "11-3"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Maryland Terrapins at Ohio State Buckeyes"
+  },
+  {
+   "game_id": "401922073",
+   "date": "2027-01-02",
+   "home": {
+    "team": "USC Trojans",
+    "abbrev": "USC",
+    "score": 0,
+    "linescores": [],
+    "record": "14-1"
+   },
+   "away": {
+    "team": "Northwestern Wildcats",
+    "abbrev": "NU",
+    "score": 0,
+    "linescores": [],
+    "record": "10-6"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Northwestern Wildcats at USC Trojans"
+  },
+  {
+   "game_id": "401922074",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Washington Huskies",
+    "abbrev": "WASH",
+    "score": 0,
+    "linescores": [],
+    "record": "13-1"
+   },
+   "away": {
+    "team": "Wisconsin Badgers",
+    "abbrev": "WIS",
+    "score": 0,
+    "linescores": [],
+    "record": "10-5"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Wisconsin Badgers at Washington Huskies"
+  },
+  {
+   "game_id": "401922070",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Minnesota Golden Gophers",
+    "abbrev": "MINN",
+    "score": 0,
+    "linescores": [],
+    "record": "14-1"
+   },
+   "away": {
+    "team": "Indiana Hoosiers",
+    "abbrev": "IU",
+    "score": 0,
+    "linescores": [],
+    "record": "13-2"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Indiana Hoosiers at Minnesota Golden Gophers"
+  },
+  {
+   "game_id": "401922877",
+   "date": "2027-01-03",
+   "home": {
+    "team": "TCU Horned Frogs",
+    "abbrev": "TCU",
+    "score": 0,
+    "linescores": [],
+    "record": "14-2"
+   },
+   "away": {
+    "team": "Texas Tech Lady Raiders",
+    "abbrev": "TTU",
+    "score": 0,
+    "linescores": [],
+    "record": "10-4"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Texas Tech Lady Raiders at TCU Horned Frogs"
+  },
+  {
+   "game_id": "401922072",
+   "date": "2027-01-03",
+   "home": {
+    "team": "UCLA Bruins",
+    "abbrev": "UCLA",
+    "score": 0,
+    "linescores": [],
+    "record": "11-3"
+   },
+   "away": {
+    "team": "Nebraska Cornhuskers",
+    "abbrev": "NEB",
+    "score": 0,
+    "linescores": [],
+    "record": "11-2"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Nebraska Cornhuskers at UCLA Bruins"
+  }
+ ]
+}

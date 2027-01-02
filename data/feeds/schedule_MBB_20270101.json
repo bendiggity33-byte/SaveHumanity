@@ -1,7 +1,7 @@
 {
- "fetched_at": 1798809865.452156,
+ "fetched_at": 1798895708.2447112,
  "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270101",
- "sha256": "99b1d7a857cc77389204080ec62116bfeaaddce7438e62dcdc52c0548bbc13d7",
+ "sha256": "24e305ffd03cfd756c3ec07f8ce869314f715c605d35ed4d8433d690f08628d9",
  "games": [
   {
    "game_id": "401929294",
@@ -9,18 +9,24 @@
    "home": {
     "team": "Utah State Aggies",
     "abbrev": "USU",
-    "score": 0,
-    "linescores": [],
-    "record": "12-2"
+    "score": 87,
+    "linescores": [
+     38.0,
+     49.0
+    ],
+    "record": "13-2"
    },
    "away": {
     "team": "Westminster (UT) Griffins",
     "abbrev": "WUUT",
-    "score": 0,
-    "linescores": [],
+    "score": 57,
+    "linescores": [
+     28.0,
+     29.0
+    ],
     "record": ""
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Westminster (UT) Griffins at Utah State Aggies"
   }
  ]

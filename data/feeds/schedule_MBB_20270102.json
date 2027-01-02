@@ -1,0 +1,347 @@
+{
+ "fetched_at": 1798895709.010209,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20270102",
+ "sha256": "a16a72b760cd93c81061713c32889fd64d87dd6a6c254969f1e135761cf6049e",
+ "games": [
+  {
+   "game_id": "401922769",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Iowa State Cyclones",
+    "abbrev": "ISU",
+    "score": 0,
+    "linescores": [],
+    "record": "11-3"
+   },
+   "away": {
+    "team": "Arizona Wildcats",
+    "abbrev": "ARIZ",
+    "score": 0,
+    "linescores": [],
+    "record": "12-2"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Arizona Wildcats at Iowa State Cyclones"
+  },
+  {
+   "game_id": "401922774",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Cincinnati Bearcats",
+    "abbrev": "CIN",
+    "score": 0,
+    "linescores": [],
+    "record": "13-1"
+   },
+   "away": {
+    "team": "Texas Tech Red Raiders",
+    "abbrev": "TTU",
+    "score": 0,
+    "linescores": [],
+    "record": "10-3"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Texas Tech Red Raiders at Cincinnati Bearcats"
+  },
+  {
+   "game_id": "401902308",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Ole Miss Rebels",
+    "abbrev": "MISS",
+    "score": 0,
+    "linescores": [],
+    "record": "13-1"
+   },
+   "away": {
+    "team": "Georgia Bulldogs",
+    "abbrev": "UGA",
+    "score": 0,
+    "linescores": [],
+    "record": "11-3"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Georgia Bulldogs at Ole Miss Rebels"
+  },
+  {
+   "game_id": "401922776",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Kansas Jayhawks",
+    "abbrev": "KU",
+    "score": 0,
+    "linescores": [],
+    "record": "12-2"
+   },
+   "away": {
+    "team": "West Virginia Mountaineers",
+    "abbrev": "WVU",
+    "score": 0,
+    "linescores": [],
+    "record": "12-2"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "West Virginia Mountaineers at Kansas Jayhawks"
+  },
+  {
+   "game_id": "401921782",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Indiana Hoosiers",
+    "abbrev": "IU",
+    "score": 0,
+    "linescores": [],
+    "record": "14-0"
+   },
+   "away": {
+    "team": "USC Trojans",
+    "abbrev": "USC",
+    "score": 0,
+    "linescores": [],
+    "record": "13-2"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "USC Trojans at Indiana Hoosiers"
+  },
+  {
+   "game_id": "401918103",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Pittsburgh Panthers",
+    "abbrev": "PITT",
+    "score": 0,
+    "linescores": [],
+    "record": "13-1"
+   },
+   "away": {
+    "team": "Miami Hurricanes",
+    "abbrev": "MIA",
+    "score": 0,
+    "linescores": [],
+    "record": "12-3"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Miami Hurricanes at Pittsburgh Panthers"
+  },
+  {
+   "game_id": "401918100",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Duke Blue Devils",
+    "abbrev": "DUKE",
+    "score": 0,
+    "linescores": [],
+    "record": "12-2"
+   },
+   "away": {
+    "team": "California Golden Bears",
+    "abbrev": "CAL",
+    "score": 0,
+    "linescores": [],
+    "record": "11-4"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "California Golden Bears at Duke Blue Devils"
+  },
+  {
+   "game_id": "401902304",
+   "date": "2027-01-02",
+   "home": {
+    "team": "LSU Tigers",
+    "abbrev": "LSU",
+    "score": 0,
+    "linescores": [],
+    "record": "13-0"
+   },
+   "away": {
+    "team": "South Carolina Gamecocks",
+    "abbrev": "SC",
+    "score": 0,
+    "linescores": [],
+    "record": "12-2"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "South Carolina Gamecocks at LSU Tigers"
+  },
+  {
+   "game_id": "401921896",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Nebraska Cornhuskers",
+    "abbrev": "NEB",
+    "score": 0,
+    "linescores": [],
+    "record": "13-1"
+   },
+   "away": {
+    "team": "Michigan State Spartans",
+    "abbrev": "MSU",
+    "score": 0,
+    "linescores": [],
+    "record": "13-1"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Michigan State Spartans at Nebraska Cornhuskers"
+  },
+  {
+   "game_id": "401902306",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Oklahoma Sooners",
+    "abbrev": "OU",
+    "score": 0,
+    "linescores": [],
+    "record": "9-5"
+   },
+   "away": {
+    "team": "Kentucky Wildcats",
+    "abbrev": "UK",
+    "score": 0,
+    "linescores": [],
+    "record": "11-3"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Kentucky Wildcats at Oklahoma Sooners"
+  },
+  {
+   "game_id": "401902310",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Texas Longhorns",
+    "abbrev": "TEX",
+    "score": 0,
+    "linescores": [],
+    "record": "14-0"
+   },
+   "away": {
+    "team": "Florida Gators",
+    "abbrev": "FLA",
+    "score": 0,
+    "linescores": [],
+    "record": "12-2"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Florida Gators at Texas Longhorns"
+  },
+  {
+   "game_id": "401918102",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Virginia Cavaliers",
+    "abbrev": "UVA",
+    "score": 0,
+    "linescores": [],
+    "record": "13-1"
+   },
+   "away": {
+    "team": "SMU Mustangs",
+    "abbrev": "SMU",
+    "score": 0,
+    "linescores": [],
+    "record": "12-2"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "SMU Mustangs at Virginia Cavaliers"
+  },
+  {
+   "game_id": "401921894",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Maryland Terrapins",
+    "abbrev": "MD",
+    "score": 0,
+    "linescores": [],
+    "record": "7-7"
+   },
+   "away": {
+    "team": "UCLA Bruins",
+    "abbrev": "UCLA",
+    "score": 0,
+    "linescores": [],
+    "record": "13-1"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "UCLA Bruins at Maryland Terrapins"
+  },
+  {
+   "game_id": "401921836",
+   "date": "2027-01-03",
+   "home": {
+    "team": "Wisconsin Badgers",
+    "abbrev": "WIS",
+    "score": 0,
+    "linescores": [],
+    "record": "9-5"
+   },
+   "away": {
+    "team": "Illinois Fighting Illini",
+    "abbrev": "ILL",
+    "score": 0,
+    "linescores": [],
+    "record": "12-1"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Illinois Fighting Illini at Wisconsin Badgers"
+  },
+  {
+   "game_id": "401922773",
+   "date": "2027-01-03",
+   "home": {
+    "team": "Houston Cougars",
+    "abbrev": "HOU",
+    "score": 0,
+    "linescores": [],
+    "record": "13-1"
+   },
+   "away": {
+    "team": "TCU Horned Frogs",
+    "abbrev": "TCU",
+    "score": 0,
+    "linescores": [],
+    "record": "12-2"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "TCU Horned Frogs at Houston Cougars"
+  },
+  {
+   "game_id": "401902309",
+   "date": "2027-01-03",
+   "home": {
+    "team": "Tennessee Volunteers",
+    "abbrev": "TENN",
+    "score": 0,
+    "linescores": [],
+    "record": "11-3"
+   },
+   "away": {
+    "team": "Vanderbilt Commodores",
+    "abbrev": "VAN",
+    "score": 0,
+    "linescores": [],
+    "record": "14-0"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Vanderbilt Commodores at Tennessee Volunteers"
+  },
+  {
+   "game_id": "401902307",
+   "date": "2027-01-03",
+   "home": {
+    "team": "Texas A&M Aggies",
+    "abbrev": "TA&M",
+    "score": 0,
+    "linescores": [],
+    "record": "13-1"
+   },
+   "away": {
+    "team": "Auburn Tigers",
+    "abbrev": "AUB",
+    "score": 0,
+    "linescores": [],
+    "record": "10-4"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Auburn Tigers at Texas A&M Aggies"
+  }
+ ]
+}

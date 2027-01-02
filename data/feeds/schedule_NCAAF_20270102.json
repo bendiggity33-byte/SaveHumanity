@@ -1,0 +1,107 @@
+{
+ "fetched_at": 1798895708.837254,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20270102",
+ "sha256": "da102473c7de68cb118953b1a7fd778ef6919e518eaee6f6f25f8bde21ea30e1",
+ "games": [
+  {
+   "game_id": "401874432",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Wisconsin Badgers",
+    "abbrev": "WIS",
+    "score": 0,
+    "linescores": [],
+    "record": "8-4"
+   },
+   "away": {
+    "team": "Oklahoma Sooners",
+    "abbrev": "OU",
+    "score": 0,
+    "linescores": [],
+    "record": "8-4"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Oklahoma Sooners at Wisconsin Badgers"
+  },
+  {
+   "game_id": "401874321",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Wake Forest Demon Deacons",
+    "abbrev": "WAKE",
+    "score": 0,
+    "linescores": [],
+    "record": "12-1"
+   },
+   "away": {
+    "team": "Texas Longhorns",
+    "abbrev": "TEX",
+    "score": 0,
+    "linescores": [],
+    "record": "11-3"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Texas Longhorns at Wake Forest Demon Deacons"
+  },
+  {
+   "game_id": "401874433",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Louisiana Tech Bulldogs",
+    "abbrev": "LT",
+    "score": 0,
+    "linescores": [],
+    "record": "9-4"
+   },
+   "away": {
+    "team": "Memphis Tigers",
+    "abbrev": "MEM",
+    "score": 0,
+    "linescores": [],
+    "record": "8-4"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Memphis Tigers at Louisiana Tech Bulldogs"
+  },
+  {
+   "game_id": "401923399",
+   "date": "2027-01-02",
+   "home": {
+    "team": "North Dakota State Bison",
+    "abbrev": "NDSU",
+    "score": 0,
+    "linescores": [],
+    "record": "10-3"
+   },
+   "away": {
+    "team": "Ohio Bobcats",
+    "abbrev": "OHIO",
+    "score": 0,
+    "linescores": [],
+    "record": "8-4"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Ohio Bobcats at North Dakota State Bison"
+  },
+  {
+   "game_id": "401874395",
+   "date": "2027-01-03",
+   "home": {
+    "team": "LSU Tigers",
+    "abbrev": "LSU",
+    "score": 0,
+    "linescores": [],
+    "record": "7-5"
+   },
+   "away": {
+    "team": "Iowa State Cyclones",
+    "abbrev": "ISU",
+    "score": 0,
+    "linescores": [],
+    "record": "6-6"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Iowa State Cyclones at LSU Tigers"
+  }
+ ]
+}

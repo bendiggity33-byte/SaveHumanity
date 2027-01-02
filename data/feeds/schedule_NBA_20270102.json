@@ -1,0 +1,207 @@
+{
+ "fetched_at": 1798895708.555943,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20270102",
+ "sha256": "8637c014fd2de47a2e5f2522ba004a509616a6f333ab3c0c32053c46bb71239f",
+ "games": [
+  {
+   "game_id": "401910241",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Charlotte Hornets",
+    "abbrev": "CHA",
+    "score": 0,
+    "linescores": [],
+    "record": "14-19"
+   },
+   "away": {
+    "team": "Cleveland Cavaliers",
+    "abbrev": "CLE",
+    "score": 0,
+    "linescores": [],
+    "record": "16-18"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Cleveland Cavaliers at Charlotte Hornets"
+  },
+  {
+   "game_id": "401910242",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Denver Nuggets",
+    "abbrev": "DEN",
+    "score": 0,
+    "linescores": [],
+    "record": "19-13"
+   },
+   "away": {
+    "team": "New York Knicks",
+    "abbrev": "NY",
+    "score": 0,
+    "linescores": [],
+    "record": "17-17"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "New York Knicks at Denver Nuggets"
+  },
+  {
+   "game_id": "401910243",
+   "date": "2027-01-03",
+   "home": {
+    "team": "Indiana Pacers",
+    "abbrev": "IND",
+    "score": 0,
+    "linescores": [],
+    "record": "15-19"
+   },
+   "away": {
+    "team": "Minnesota Timberwolves",
+    "abbrev": "MIN",
+    "score": 0,
+    "linescores": [],
+    "record": "22-13"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Minnesota Timberwolves at Indiana Pacers"
+  },
+  {
+   "game_id": "401910244",
+   "date": "2027-01-03",
+   "home": {
+    "team": "New Orleans Pelicans",
+    "abbrev": "NO",
+    "score": 0,
+    "linescores": [],
+    "record": "8-28"
+   },
+   "away": {
+    "team": "Miami Heat",
+    "abbrev": "MIA",
+    "score": 0,
+    "linescores": [],
+    "record": "20-14"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Miami Heat at New Orleans Pelicans"
+  },
+  {
+   "game_id": "401910245",
+   "date": "2027-01-03",
+   "home": {
+    "team": "Atlanta Hawks",
+    "abbrev": "ATL",
+    "score": 0,
+    "linescores": [],
+    "record": "20-13"
+   },
+   "away": {
+    "team": "Dallas Mavericks",
+    "abbrev": "DAL",
+    "score": 0,
+    "linescores": [],
+    "record": "21-11"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Dallas Mavericks at Atlanta Hawks"
+  },
+  {
+   "game_id": "401910246",
+   "date": "2027-01-03",
+   "home": {
+    "team": "Chicago Bulls",
+    "abbrev": "CHI",
+    "score": 0,
+    "linescores": [],
+    "record": "13-20"
+   },
+   "away": {
+    "team": "Los Angeles Lakers",
+    "abbrev": "LAL",
+    "score": 0,
+    "linescores": [],
+    "record": "26-8"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Los Angeles Lakers at Chicago Bulls"
+  },
+  {
+   "game_id": "401910247",
+   "date": "2027-01-03",
+   "home": {
+    "team": "Oklahoma City Thunder",
+    "abbrev": "OKC",
+    "score": 0,
+    "linescores": [],
+    "record": "20-14"
+   },
+   "away": {
+    "team": "Utah Jazz",
+    "abbrev": "UTAH",
+    "score": 0,
+    "linescores": [],
+    "record": "9-26"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Utah Jazz at Oklahoma City Thunder"
+  },
+  {
+   "game_id": "401910248",
+   "date": "2027-01-03",
+   "home": {
+    "team": "Golden State Warriors",
+    "abbrev": "GS",
+    "score": 0,
+    "linescores": [],
+    "record": "17-17"
+   },
+   "away": {
+    "team": "Brooklyn Nets",
+    "abbrev": "BKN",
+    "score": 0,
+    "linescores": [],
+    "record": "13-21"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Brooklyn Nets at Golden State Warriors"
+  },
+  {
+   "game_id": "401910249",
+   "date": "2027-01-03",
+   "home": {
+    "team": "Phoenix Suns",
+    "abbrev": "PHX",
+    "score": 0,
+    "linescores": [],
+    "record": "18-16"
+   },
+   "away": {
+    "team": "Sacramento Kings",
+    "abbrev": "SAC",
+    "score": 0,
+    "linescores": [],
+    "record": "4-28"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Sacramento Kings at Phoenix Suns"
+  },
+  {
+   "game_id": "401910250",
+   "date": "2027-01-03",
+   "home": {
+    "team": "Portland Trail Blazers",
+    "abbrev": "POR",
+    "score": 0,
+    "linescores": [],
+    "record": "18-15"
+   },
+   "away": {
+    "team": "Boston Celtics",
+    "abbrev": "BOS",
+    "score": 0,
+    "linescores": [],
+    "record": "26-8"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Boston Celtics at Portland Trail Blazers"
+  }
+ ]
+}

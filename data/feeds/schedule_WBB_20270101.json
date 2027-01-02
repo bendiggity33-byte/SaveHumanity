@@ -1,7 +1,7 @@
 {
- "fetched_at": 1798809865.5847201,
+ "fetched_at": 1798895708.4171567,
  "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard?dates=20270101",
- "sha256": "51acf8ab6d4e062b4e6359b85ecb4c9ef1a07212a4af3f93eaa57094ab79f740",
+ "sha256": "f9815fa916e10ef1b0fbf1742b137c69cec643f4752398d5389e7e2c351ac6fc",
  "games": [
   {
    "game_id": "401922067",
@@ -9,18 +9,28 @@
    "home": {
     "team": "Purdue Boilermakers",
     "abbrev": "PUR",
-    "score": 0,
-    "linescores": [],
-    "record": "9-5"
+    "score": 53,
+    "linescores": [
+     13.0,
+     7.0,
+     18.0,
+     15.0
+    ],
+    "record": "9-6"
    },
    "away": {
     "team": "Michigan Wolverines",
     "abbrev": "MICH",
-    "score": 0,
-    "linescores": [],
-    "record": "13-0"
+    "score": 81,
+    "linescores": [
+     15.0,
+     19.0,
+     26.0,
+     21.0
+    ],
+    "record": "14-0"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Michigan Wolverines at Purdue Boilermakers"
   },
   {
@@ -29,18 +39,28 @@
    "home": {
     "team": "Michigan State Spartans",
     "abbrev": "MSU",
-    "score": 0,
-    "linescores": [],
-    "record": "12-2"
+    "score": 67,
+    "linescores": [
+     10.0,
+     17.0,
+     18.0,
+     22.0
+    ],
+    "record": "12-3"
    },
    "away": {
     "team": "Iowa Hawkeyes",
     "abbrev": "IOWA",
-    "score": 0,
-    "linescores": [],
-    "record": "13-1"
+    "score": 75,
+    "linescores": [
+     17.0,
+     17.0,
+     17.0,
+     24.0
+    ],
+    "record": "14-1"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Iowa Hawkeyes at Michigan State Spartans"
   }
  ]

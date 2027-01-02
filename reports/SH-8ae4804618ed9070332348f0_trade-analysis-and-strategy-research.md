@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH REPORT
 
-_Generated 2027-01-01T13:24:29Z UTC by `python -m savehumanity.cli report`. Demo/paper accounting only — real-money trading is hard-disabled in code._
+_Generated 2027-01-02T13:15:13Z UTC by `python -m savehumanity.cli report`. Demo/paper accounting only — real-money trading is hard-disabled in code._
 
 ## 0. Executive summary (read first)
 

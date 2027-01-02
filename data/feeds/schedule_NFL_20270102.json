@@ -1,0 +1,47 @@
+{
+ "fetched_at": 1798895708.6943886,
+ "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20270102",
+ "sha256": "616de2f252a237f8769f8c941c87df8133b52767e2cbd61c3abfc77958deada4",
+ "games": [
+  {
+   "game_id": "401873160",
+   "date": "2027-01-02",
+   "home": {
+    "team": "Jacksonville Jaguars",
+    "abbrev": "JAX",
+    "score": 0,
+    "linescores": [],
+    "record": "11-4"
+   },
+   "away": {
+    "team": "Washington Commanders",
+    "abbrev": "WSH",
+    "score": 0,
+    "linescores": [],
+    "record": "7-7-1"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Washington Commanders at Jacksonville Jaguars"
+  },
+  {
+   "game_id": "401873158",
+   "date": "2027-01-03",
+   "home": {
+    "team": "Los Angeles Chargers",
+    "abbrev": "LAC",
+    "score": 0,
+    "linescores": [],
+    "record": "3-12"
+   },
+   "away": {
+    "team": "Kansas City Chiefs",
+    "abbrev": "KC",
+    "score": 0,
+    "linescores": [],
+    "record": "10-5"
+   },
+   "status": "STATUS_SCHEDULED",
+   "name": "Kansas City Chiefs at Los Angeles Chargers"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
- "fetched_at": 1798809865.0413566,
+ "fetched_at": 1798895707.798711,
  "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20270101",
- "sha256": "459e8139b829dbfbfdecfa4a9f4a9bc72e5a4ac44e5c80b412eb011f2f5e1503",
+ "sha256": "da7ed5eae9d48a44bdb83a7f394cbd86c40026b85a62adfbb403567ac82590ce",
  "games": [
   {
    "game_id": "401910235",
@@ -9,18 +9,28 @@
    "home": {
     "team": "Washington Wizards",
     "abbrev": "WSH",
-    "score": 0,
-    "linescores": [],
-    "record": "12-22"
+    "score": 101,
+    "linescores": [
+     31.0,
+     22.0,
+     20.0,
+     28.0
+    ],
+    "record": "12-23"
    },
    "away": {
     "team": "San Antonio Spurs",
     "abbrev": "SA",
-    "score": 0,
-    "linescores": [],
-    "record": "30-6"
+    "score": 120,
+    "linescores": [
+     38.0,
+     24.0,
+     37.0,
+     21.0
+    ],
+    "record": "31-6"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "San Antonio Spurs at Washington Wizards"
   },
   {
@@ -29,18 +39,28 @@
    "home": {
     "team": "Detroit Pistons",
     "abbrev": "DET",
-    "score": 0,
-    "linescores": [],
-    "record": "20-13"
+    "score": 119,
+    "linescores": [
+     34.0,
+     31.0,
+     32.0,
+     22.0
+    ],
+    "record": "21-13"
    },
    "away": {
     "team": "Orlando Magic",
     "abbrev": "ORL",
-    "score": 0,
-    "linescores": [],
-    "record": "18-15"
+    "score": 104,
+    "linescores": [
+     23.0,
+     31.0,
+     32.0,
+     18.0
+    ],
+    "record": "18-16"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Orlando Magic at Detroit Pistons"
   },
   {
@@ -49,18 +69,28 @@
    "home": {
     "team": "Toronto Raptors",
     "abbrev": "TOR",
-    "score": 0,
-    "linescores": [],
-    "record": "14-19"
+    "score": 130,
+    "linescores": [
+     33.0,
+     27.0,
+     28.0,
+     42.0
+    ],
+    "record": "15-19"
    },
    "away": {
     "team": "LA Clippers",
     "abbrev": "LAC",
-    "score": 0,
-    "linescores": [],
-    "record": "6-27"
+    "score": 95,
+    "linescores": [
+     29.0,
+     18.0,
+     25.0,
+     23.0
+    ],
+    "record": "6-28"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "LA Clippers at Toronto Raptors"
   },
   {
@@ -69,18 +99,28 @@
    "home": {
     "team": "Milwaukee Bucks",
     "abbrev": "MIL",
-    "score": 0,
-    "linescores": [],
-    "record": "5-30"
+    "score": 101,
+    "linescores": [
+     19.0,
+     32.0,
+     29.0,
+     21.0
+    ],
+    "record": "5-31"
    },
    "away": {
     "team": "Philadelphia 76ers",
     "abbrev": "PHI",
-    "score": 0,
-    "linescores": [],
-    "record": "22-12"
+    "score": 113,
+    "linescores": [
+     29.0,
+     24.0,
+     30.0,
+     30.0
+    ],
+    "record": "23-12"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Philadelphia 76ers at Milwaukee Bucks"
   },
   {
@@ -89,18 +129,28 @@
    "home": {
     "team": "Houston Rockets",
     "abbrev": "HOU",
-    "score": 0,
-    "linescores": [],
-    "record": "22-11"
+    "score": 104,
+    "linescores": [
+     20.0,
+     27.0,
+     31.0,
+     26.0
+    ],
+    "record": "22-12"
    },
    "away": {
     "team": "Dallas Mavericks",
     "abbrev": "DAL",
-    "score": 0,
-    "linescores": [],
-    "record": "20-11"
+    "score": 114,
+    "linescores": [
+     26.0,
+     38.0,
+     26.0,
+     24.0
+    ],
+    "record": "21-11"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Dallas Mavericks at Houston Rockets"
   },
   {
@@ -109,18 +159,28 @@
    "home": {
     "team": "Utah Jazz",
     "abbrev": "UTAH",
-    "score": 0,
-    "linescores": [],
-    "record": "9-25"
+    "score": 107,
+    "linescores": [
+     28.0,
+     36.0,
+     24.0,
+     19.0
+    ],
+    "record": "9-26"
    },
    "away": {
     "team": "Boston Celtics",
     "abbrev": "BOS",
-    "score": 0,
-    "linescores": [],
-    "record": "25-8"
+    "score": 121,
+    "linescores": [
+     35.0,
+     39.0,
+     23.0,
+     24.0
+    ],
+    "record": "26-8"
    },
-   "status": "STATUS_SCHEDULED",
+   "status": "STATUS_FINAL",
    "name": "Boston Celtics at Utah Jazz"
   }
  ]
