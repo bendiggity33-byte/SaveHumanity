@@ -1,6 +1,6 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2027-01-02T11:45:32.164343+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2027-01-02T12:29:55.706628+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
@@ -421,12 +421,12 @@ _Generated 2027-01-02T11:45:32.164343+00:00 by `savehumanity/cycle__sh9531e0ea.p
 
 | Ticker | Ticks | Span (s) | Price range $ |
 |---|---|---|---|
-| KXNFLGAME-27JAN03BUFMIA-MIA | 87 | 623485 | 0.03 |
-| KXNFLGAME-27JAN03BUFMIA-BUF | 71 | 632143 | 0.02 |
-| KXNFLGAME-27JAN03PHISF-SF | 69 | 629905 | 0.02 |
+| KXNFLGAME-27JAN03BUFMIA-MIA | 88 | 644876 | 0.03 |
+| KXNFLGAME-27JAN03BUFMIA-BUF | 72 | 644876 | 0.02 |
+| KXNFLGAME-27JAN03PHISF-SF | 70 | 644876 | 0.02 |
 | KXNCAAFGAME-27JAN01BYUUGA-BYU | 68 | 598016 | 0.125 |
 | KXNBAGAME-27JAN01ORLDET-DET | 64 | 341407 | 0.305 |
-| KXNFLGAME-27JAN03NYGDAL-NYG | 62 | 621237 | 0.09 |
+| KXNFLGAME-27JAN03NYGDAL-NYG | 63 | 644876 | 0.09 |
 | KXNFLGAME-27JAN03PHISF-PHI | 62 | 632143 | 0.015 |
 | KXNCAAFGAME-27JAN01BYUUGA-UGA | 61 | 598016 | 0.12 |
 | KXNCAAFGAME-27JAN01IOWAND-IOWA | 61 | 580077 | 0.205 |
