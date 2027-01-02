@@ -1,10 +1,10 @@
 # TRADE ANALYSIS & STRATEGY RESEARCH — sh9531e0ea
 
-_Generated 2027-01-02T07:58:24.341260+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
+_Generated 2027-01-02T08:38:37.053527+00:00 by `savehumanity/cycle__sh9531e0ea.py`. Kalshi DEMO only; every row below is a demo trade or a logged rejection._
 
 ## Cycle summary
 
-- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3098731, 'balance_breakdown': [{'balance': '30838.3337', 'exchange_index')
+- Auth verdict: `AUTHENTICATED` (read-only GET balance ok: {'authenticated': True, 'balance': {'balance': 3098667, 'balance_breakdown': [{'balance': '30837.6937', 'exchange_index')
 - Live markets fetched: 100; ticks recorded: 100; jumps >= $0.1: 0
 - Candidates evaluated: 54; BET decisions: 0; demo orders placed: 0; rejections logged: 54
 - Open trades exit-evaluated: 10; settled this cycle: 0
@@ -423,8 +423,8 @@ _Generated 2027-01-02T07:58:24.341260+00:00 by `savehumanity/cycle__sh9531e0ea.p
 |---|---|---|---|
 | KXNFLGAME-27JAN03BUFMIA-MIA | 87 | 623485 | 0.03 |
 | KXNFLGAME-27JAN03BUFMIA-BUF | 70 | 623485 | 0.02 |
+| KXNFLGAME-27JAN03PHISF-SF | 69 | 629905 | 0.02 |
 | KXNCAAFGAME-27JAN01BYUUGA-BYU | 68 | 598016 | 0.125 |
-| KXNFLGAME-27JAN03PHISF-SF | 68 | 623485 | 0.02 |
 | KXNBAGAME-27JAN01ORLDET-DET | 64 | 341407 | 0.305 |
 | KXNFLGAME-27JAN03NYGDAL-NYG | 62 | 621237 | 0.09 |
 | KXNCAAFGAME-27JAN01BYUUGA-UGA | 61 | 598016 | 0.12 |
