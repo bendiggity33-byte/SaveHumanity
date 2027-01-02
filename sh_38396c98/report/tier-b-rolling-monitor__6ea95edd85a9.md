@@ -6,18 +6,18 @@
 
 - **State:** `MEASUREMENT-PASS`
 - **Reason:** window meets all PROPOSED thresholds; policy remains DRAFT-NOT-ACTIVATED — owner decision per issue #97
-- **As of newest evidence:** 2027-01-01T13:53:04Z (outputs are deterministic: no wall-clock stamps; the workflow run log carries the wall-clock)
+- **As of newest evidence:** 2027-01-02T13:43:41Z (outputs are deterministic: no wall-clock stamps; the workflow run log carries the wall-clock)
 - **History file:** sh_9ff923da/data/agreement/live-agreement__*.json
 
 ## Measured rolling window
 
 | Metric | Value | PROPOSED threshold | Check |
 | --- | --- | --- | --- |
-| Matched games (sample) | 53 | >= 40 | PASS |
+| Matched games (sample) | 59 | >= 40 | PASS |
 | Finals agreement | 1.0000 | >= 0.995 | PASS |
 | Winner agreement | 1.0000 | >= 0.990 | PASS |
 | Coverage (matched / distinct) | 1.0000 | >= 0.950 | PASS |
-| Stats fresh (<= 90 days) | yes | newest success 2027-01-01T13:53:04Z | PASS |
+| Stats fresh (<= 90 days) | yes | newest success 2027-01-02T13:43:41Z | PASS |
 
 ## Per-day detail (deduped: last successful record per game date)
 
@@ -30,6 +30,7 @@
 | 2026-12-29 | 2026-12-30T13:54:51 | 9 | 0 | 0 | 0 |
 | 2026-12-30 | 2026-12-31T13:56:58 | 6 | 0 | 0 | 0 |
 | 2026-12-31 | 2027-01-01T13:53:04 | 9 | 0 | 0 | 0 |
+| 2027-01-01 | 2027-01-02T13:43:41 | 6 | 0 | 0 | 0 |
 
 Skipped (no-comparison) dates, logged honestly and excluded: _none_
 
